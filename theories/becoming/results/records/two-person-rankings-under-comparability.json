@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "On two people's whole-number values, the anonymous, strongly Paretian weak orders unchanged by every common order embedding are exactly leximin's and leximax's; the reflexive, anonymous, strongly Paretian relations unchanged by separate shifts of each person's values are exactly the sum's order."
+    "en": "On two people's whole-number values, the anonymous, strongly Paretian rankings are exactly leximin and leximax under ordinal level comparability (the ordinal rung) and exactly the sum under unit comparability (the unit rung), as follows. Take pairs of whole numbers, the first and the second person's values, and relations between pairs read as “at most as good as”. A relation is anonymous when swapping the two values within either pair leaves it unchanged, and strongly Paretian when a pair at least as high in both values and higher in one is ranked strictly above (the relation holds from the dominated pair to the dominating one and not back). Leximin ranks a pair above another when its smaller value is higher, or the smaller values tie and its larger value is higher; leximax does the same with the larger value first. Each rule's weak order holds from one pair to another exactly when the rule does not rank the first strictly above the second. Ordinal rung: a weak order (reflexive, transitive and total) on these pairs is anonymous, strongly Paretian and unchanged by every common order embedding (every ordinal move, that is every map g of the whole numbers into themselves with g(x) ≤ g(y) exactly when x ≤ y, applied to both people's values in both pairs) if and only if it agrees pair by pair with leximin's weak order or with leximax's; so a weak order meeting the three premises ranks strictly exactly as leximin does or exactly as leximax does. Under the same three premises, any transitive relation, whether or not reflexive or total, holds both ways between two pairs only when their sorted values agree (the same two values, in either order). Unit rung: a relation on these pairs, with no transitivity or totality assumed, is reflexive, anonymous, strongly Paretian and unchanged by every separate shift (adding any whole number to the first person's values in both pairs and any whole number to the second person's) if and only if it holds from one pair to another exactly when the first pair's sum is at most the second's; so such a relation is transitive and total. Each premise does work, except reflexivity at the ordinal rung, which totality already gives. At the ordinal rung, weak sorted dominance (a pair at most as good as another when its smaller value and its larger value are each at most the other pair's; reflexive and transitive) is not total; the pattern-split rule (reflexive and total; it ranks a pair strictly above another when the pair's smaller and larger values are each at least the other's and one is higher, or, where one pair's two values lie strictly between the other's, as leximin does if the inner values differ and as leximax does if they are equal) is not transitive; reversed leximin's weak order is not strongly Paretian; leximin's weak order refined by the first person's value is not anonymous; and the sum's weak order is not unchanged by common order embeddings. Each of these meets the other ordinal premises, and none ranks strictly exactly as leximin does or exactly as leximax does. Strong Pareto cannot be weakened to weak Pareto (a pair higher in both values ranked strictly above): maximin's weak order (by the smaller value alone) is anonymous, unchanged by common order embeddings and weakly Paretian, is not strongly Paretian, and ranks strictly as neither rule. At the unit rung, the strict sum order (holding from one pair to another when the first pair's sum is smaller) is not reflexive, the weak order by twice the first value plus the second is not anonymous, total indifference is not strongly Paretian, and leximin's weak order is not unchanged by separate shifts; each of these meets the other unit premises, and none holds exactly where the first pair's sum is at most the second's. Take two pairs whose sorted values are strictly nested (the outer pair's smaller value below the inner pair's smaller value and its larger value above the inner pair's larger value): any relation unchanged by common order embeddings compares their sorted forms (each pair's values with the smaller first) as it compares (0, 3) with (1, 2) when the inner pair's two values differ, and as (0, 2) with (1, 1) when they are equal, the outer pair in the place of (0, 3) or (0, 2). A transitive, strongly Paretian relation unchanged by common order embeddings cannot rank (1, 2) strictly above (0, 3), as leximin does, while ranking (0, 2) strictly above (1, 1), as leximax does; nor (0, 3) strictly above (1, 2), as leximax does, while ranking (1, 1) strictly above (0, 2), as leximin does: each mix closes a cycle. Between (4, 0) and (2, 1), every relation meeting the unit premises ranks (4, 0) strictly above (2, 1), while every weak order meeting the ordinal premises ranks one of them strictly above the other, (4, 0) above (2, 1) exactly when it ranks (0, 3) above (1, 2), and (2, 1) above (4, 0) exactly when it ranks (1, 2) above (0, 3); both verdicts occur, leximax ranking (4, 0) first and leximin (2, 1). Hence, for any law about a dynamics alone that holds at some dynamics, it is false that at every dynamics where the law holds every weak order meeting the ordinal premises ranks (4, 0) strictly above (2, 1), and false that every such order ranks (2, 1) strictly above (4, 0). The sum's strict order is unchanged by every common interval move (x ↦ k·x + c with whole numbers k and c and 0 < k, applied to all four values), and one common order embedding reverses it between (4, 0) and (2, 1). Leximin's weak order has no whole-number score (no map φ of the pairs to the whole numbers with a at most as good as b exactly when φ(a) ≤ φ(b)), since the pairs (0, n) rise without end below (1, 1); leximax's weak order has one: the triangular number of the larger value (0 + 1 + … + the larger value) plus the smaller value, which is the place, counting from 0, at which the diagonal walk (0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2), … through all pairs of whole numbers, each diagonal taken from (d, 0) down to (0, d), lists the pair (larger value minus smaller value, smaller value)."
   },
   "laws": [
     {
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "en": "A relation invariant under common order embeddings compares the sorted pairs of every four-valued nested configuration as it compares (0, 3) and (1, 2), and those of every three-valued one as (0, 2) and (1, 1). With transitivity and strong Pareto, leximin's verdict on one of these with leximax's on the other is refuted by a cycle.",
+      "en": "A relation unchanged by common order embeddings compares the sorted pairs of every four-valued nested configuration as it compares (0, 3) and (1, 2), and those of every three-valued one as (0, 2) and (1, 1). With transitivity and strong Pareto, leximin's verdict on one of these with leximax's on the other is refuted by a cycle.",
       "declarations": [
         "Becoming.LevelComparability.classify",
         "Becoming.LevelComparability.embed4_move",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "en": "Each ordinal premise is needed: weak sorted dominance is not total, the pattern-split rule is total and not transitive, reversed leximin is not Paretian, leximin refined by the first value is not anonymous, and the sum order is not invariant. Each meets the other premises and its strict part is neither rule.",
+      "en": "Each ordinal premise is needed, except reflexivity, which totality gives: weak sorted dominance is not total, the pattern-split rule is total and not transitive, reversed leximin is not strongly Paretian, leximin refined by the first value is not anonymous, and the sum's weak order is not unchanged by common order embeddings. Each meets the other premises and its strict part is neither rule.",
       "declarations": [
         "Becoming.LevelComparability.totality_needed",
         "Becoming.LevelComparability.transitivity_needed",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "en": "Strong Pareto cannot be weakened to weak Pareto: maximin, whose strict part is the floor order, is a weak order, anonymous, invariant under common order embeddings and weakly Paretian, and its strict part is neither leximin's nor leximax's.",
+      "en": "Strong Pareto cannot be weakened to weak Pareto: maximin, the weak order by the smaller value alone (its strict part is the floor order), is anonymous, unchanged by common order embeddings and weakly Paretian, is not strongly Paretian, and its strict part is neither leximin's nor leximax's.",
       "declarations": [
         "Becoming.LevelComparability.WeakPareto",
         "Becoming.LevelComparability.maximin",
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "en": "Each unit premise is needed: the strict sum order is not reflexive, twice the first value plus the second is not anonymous, total indifference is not Paretian, and leximin is not shift invariant. Each meets the other premises and none is represented by the sum.",
+      "en": "Each unit premise is needed: the strict sum order is not reflexive, twice the first value plus the second is not anonymous, total indifference is not strongly Paretian, and leximin is not unchanged by separate shifts. Each meets the other premises, and none holds exactly where the first pair's sum is at most the second's.",
       "declarations": [
         "Becoming.LevelComparability.unit_reflexivity_needed",
         "Becoming.LevelComparability.unit_anonymity_needed",
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "en": "Between (4, 0) and (2, 1), every relation meeting the unit premises ranks (4, 0) strictly first. Every weak order meeting the ordinal premises is strict between them, as it is between (0, 3) and (1, 2), and both verdicts occur: leximax ranks (4, 0) first and leximin (2, 1). A common order embedding reverses the sum's strict order there; every common interval move keeps it on all pairs.",
+      "en": "Between (4, 0) and (2, 1), every relation meeting the unit premises ranks (4, 0) strictly first. Every weak order meeting the ordinal premises is strict between them, with the verdict it gives between (0, 3) and (1, 2), and both verdicts occur: leximax ranks (4, 0) first and leximin (2, 1). A common order embedding reverses the sum's strict order there; every common interval move (x ↦ k·x + c, 0 < k) leaves it unchanged on all pairs.",
       "declarations": [
         "Becoming.LevelComparability.comparability_fixes_verdict",
         "Becoming.LevelComparability.ordinal_rung_verdict",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "en": "On whole-number pairs leximin has no whole-number representation, the pairs (0, n) rising without end below (1, 1); leximax has one, the triangular number of the larger value plus the smaller, which is the place at which the diagonal walk through all pairs lists the pair of the spread and the smaller value.",
+      "en": "On whole-number pairs leximin's weak order has no whole-number score, the pairs (0, n) rising without end below (1, 1); leximax's has one, the triangular number of the larger value plus the smaller, which is the place at which the diagonal walk through all pairs lists the pair (larger value minus smaller value, smaller value).",
       "declarations": [
         "Becoming.LevelComparability.leximin_no_whole_score",
         "Becoming.LevelComparability.tri_cross",
@@ -111,10 +111,10 @@
       "en": "A pair holds two whole-number values, the first and the second person's. Anonymity: swapping either pair's values leaves the relation unchanged. Strong Pareto: a pair at least as high in both values and higher in one is ranked strictly above."
     },
     {
-      "en": "Ordinal rung: a weak order (reflexive, transitive, total) unchanged when one order embedding of the whole numbers (g a ≤ g b exactly when a ≤ b) is applied to both people's values in both pairs, for every such embedding."
+      "en": "Ordinal rung: a weak order (reflexive, transitive, total) unchanged when one order embedding of the whole numbers (an ordinal move: g a ≤ g b exactly when a ≤ b) is applied to both people's values in both pairs, for every such embedding."
     },
     {
-      "en": "Unit rung: reflexivity only, with no transitivity or totality; unchanged when the same whole number is added to the first person's values in both pairs and another to the second person's, for every two such numbers: a common fixed unit with free origins."
+      "en": "Unit rung: reflexivity only, with no transitivity or totality; unchanged by every separate shift, one whole number added to the first person's values in both pairs and one, the same or another, to the second person's: a common fixed unit with free origins."
     }
   ],
   "does_not_show": [
@@ -124,7 +124,7 @@
       "witness": "Becoming.LevelComparability.totality_needed"
     },
     {
-      "en": "A total relation meeting the ordinal premises need not be transitive: the pattern-split rule follows leximin on four-valued nested pairs and leximax on three-valued ones.",
+      "en": "A reflexive, total relation that is anonymous, strongly Paretian and unchanged by common order embeddings need not be transitive: the pattern-split rule follows leximin on four-valued nested pairs and leximax on three-valued ones.",
       "kind": "non-implication",
       "witness": "Becoming.LevelComparability.transitivity_needed"
     },
@@ -139,7 +139,7 @@
       "witness": "Becoming.LevelComparability.ordinal_rung_both_verdicts"
     },
     {
-      "en": "Anonymity, strong Pareto and shift invariance without reflexivity do not give the sum's order: the strict sum order meets all three.",
+      "en": "Anonymity, strong Pareto and invariance under separate shifts without reflexivity do not give the sum's order: the strict sum order meets all three.",
       "kind": "non-implication",
       "witness": "Becoming.LevelComparability.unit_reflexivity_needed"
     },
@@ -160,10 +160,10 @@
   "counterexamples": [],
   "standard_boundaries": [],
   "validation_scope": {
-    "en": "A focused scratch build of the joint overlay (273 modules) audits this module, 95 theorems in 132 declarations, and its scale-types import with empty axiom reports; Init and core modules only. The lister's proof heads show the calls named in the dependencies. An independent AI checker read both files in full and checked the proofs by hand; a confirming pass found nothing unhandled. The core run, the full suite and a person's review are not yet done. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Init and core modules only. Every cited theorem is in its module's passed core receipt, bound by source hash; that run lists the module at 95 theorems in 132 declarations, each kernel-checked with no axiom dependency. Before landing, row MP's focused scratch builds (the joint overlay's build, a 273-module closure, and the payload build, a 280-module closure) audited the module at the same counts with an empty axiom report, and the joint build audited its ScaleTypes import likewise; the lister's proof heads show the calls named in the dependencies, except the helper lexPre_invariant's, which has no lister row and shows in its source. An independent AI checker read this module and ScaleTypes in full at the version before the finishing pass (which here removed one helper, whose caller unit_reflexivity_needed now calls the stock Naturals.lt_of_add_lt_add_left, and changed docstrings, and in ScaleTypes added the laws on equally spaced data and changed docstrings) and checked the proofs by hand; an AI confirming pass of the fixes found nothing unhandled. In row MP7 this record's text, rewritten to carry the whole claim, was read against the Lean by an independent AI reader and a final AI reader, whose findings were checked against the Lean. No person has reviewed it."
   },
   "next_delta": {
-    "en": "State both characterizations for any finite number of people, and the cardinal-unit rung as a theorem; check the welfarist attributions against their texts."
+    "en": "State the unit rung for any finite number of people, and the ordinal rung there with the separability premise it needs beyond two people (without it, rank-ordered lexicographic rules such as median-first for three people, comparing the middle value, then the smallest, then the largest, also meet the three ordinal premises and are neither leximin nor leximax, as argued, not proved); state the cardinal-unit rung (invariance under the common-unit moves u ↦ c_i + k·u, with an origin c_i for each person and one 0 < k) as a theorem; check the welfarist attributions against their texts."
   },
   "correspondence": {
     "en": "The two rungs are two-person cases of the welfarist characterizations under levels of comparability (as recalled, unchecked against the texts): under ordinal level comparability an anonymous, strongly Paretian social ordering is leximin or leximax (d'Aspremont and Gevers 1977, whose step from extreme equity to leximin or leximax is Hammond's argument, Hammond 1976, Econometrica 44, with a debt to Strasnick 1976; the two-person case in Hammond 1979, 'Equity in two person situations', Econometrica 47; Gevers 1979; Deschamps and Gevers 1978 for the joint characterization with more than two people, where separability has force); under unit comparability a reflexive, anonymous, strongly Paretian relation unchanged by separate shifts is the sum's order (Milnor's argument, 1954, 'Games against nature', as used in d'Aspremont and Gevers 1977; without transitivity, Denicolò 1999, Social Choice and Welfare 16). The levels as invariance classes are Sen's (Collective Choice and Social Welfare, 1970; 'On Weights and Measures', 1977). Here the values are fixed pairs, so welfarism and independence are not premises, and the invariance class is the monoid of order embeddings of the whole numbers in place of a group of bijections. Arrow's setting, ordinal values with no comparison between people, is the rung below. Locators unverified."
@@ -302,6 +302,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/measurement/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement brought to the record's whole claim, led by one headline clause on both rungs: the reading of a relation as “at most as good as”, anonymity as a swap within either pair, strong Pareto in its strict-part form, leximin and leximax glossed, with each rule's weak order as “not ranked strictly above by the rule”, the common order embedding defined as any ordinal move (a map of the whole numbers into themselves that keeps and reflects order, the name the scale-types record uses), applied to all four values (not only bijections), and the separate shifts as any two whole numbers added to each person's values; both directions of each characterization (the reverse direction at the ordinal rung said once, by the if-and-only-if; every relation the sum represents meets the unit premises), the strict-part form at the ordinal rung, and transitivity and totality following at the unit rung, where only reflexivity is assumed; the walls, each with what it meets: each premise needed at both rungs, reflexivity at the ordinal rung aside, which totality gives (weak sorted dominance, the pattern-split rule, reversed leximin, leximin refined by the first value and the sum's weak order at the ordinal rung; the strict sum order, twice the first value plus the second, total indifference and leximin at the unit rung), and weak Pareto not enough (maximin, which is not strongly Paretian); and, each with its premises, the theorems the laws carry beside the two characterizations: indifference only between pairs with the same sorted values for any transitive relation under the ordinal premises, the reduction of strictly nested pairs to (0, 3) against (1, 2) or (0, 2) against (1, 1) for any relation unchanged by common order embeddings, with the two mixed verdicts refuted by a cycle under transitivity and strong Pareto, the verdict between (4, 0) and (2, 1) at both rungs and its tie to (0, 3) against (1, 2), the sum's strict order kept by every common interval move and reversed by one order embedding, and the whole-number scores of the two rules, with the diagonal walk's order stated (each diagonal from (d, 0) down to (0, d)); and the non-entailment the does_not_show item cites: no law about a dynamics alone, holding at some dynamics, entails either verdict for every weak order meeting the ordinal premises. Laws, hypotheses and does_not_show read against the Lean (every named declaration present); the fourth law now excepts reflexivity, which the ordinal premises' totality gives and no wall separates; across the laws, hypotheses and does_not_show one word now names each notion (“unchanged by” for invariance, “strongly Paretian”, “whole-number score”, “separate shift”, “common interval move”, the larger value minus the smaller in place of “spread”), and the second hypothesis names the order embedding an ordinal move; the fifth law adds that maximin is not strongly Paretian; the eighth says the ordinal-rung verdict between (4, 0) and (2, 1) is the one given between (0, 3) and (1, 2); and the non-implication on transitivity names its premises in place of “the ordinal premises”, which include transitivity. The scope states the passed core receipt bound by source hash (the core run re-run by trains TR-30C to TR-30J), with the module's counts (95 theorems, 132 declarations) checked against it, the payload build added and both scratch builds' figures named as closures, in place of one receipt's time and a core run said not yet done, says the independent check read the files before the finishing pass and what that pass changed, notes that the helper lexPre_invariant's calls show in its source, not in a lister row, names the AI reads of this text and ends that no person has reviewed it; the next step spells out the cardinal-unit moves and, beyond two people, asks for the unit rung and for the ordinal rung with the separability premise it needs there, in place of both characterizations on the same premises. AI-written."
     }
   ],
   "text_versions": []

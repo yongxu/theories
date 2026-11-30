@@ -1,0 +1,3 @@
+import ChainLength
+
+/-! The six-dimensional subalgebra theorem and its chain bounds are in `ChainLength`. -/

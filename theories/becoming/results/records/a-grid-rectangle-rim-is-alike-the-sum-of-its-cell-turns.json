@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "For any difference-pair edge labels on a grid rectangle, bottom then right is alike left then top plus the sum of the cell turns (right then up less up then right). If every cell turn is alike zero, the two side sums are alike."
+    "en": "For any edge labels valued in difference pairs and any whole numbers w and k, zero included, Green's identity holds on the rectangle of w columns and k rows of unit cells with its lower-left corner at the origin: the sum along its bottom and up its right side is alike the sum up its left side and along its top plus the sum of its cell turns; equivalently, in rim form, the sum of its cell turns is alike bottom plus right less the sum of left and top. A difference pair is a pair of natural numbers (a, b) read as a − b; pairs add componentwise, a pair is subtracted by adding it with its two entries swapped, and (a, b) is alike (c, d) exactly when a + d = c + b. The labels are any functions of the two coordinates, with no bound, nearness or flatness assumed: h(x, y) sits on the rightward edge from (x, y) to (x + 1, y) and v(x, y) on the upward edge from (x, y) to (x, y + 1). The bottom is the sum of h(x, 0) and the top the sum of h(x, k) over x < w; the left is the sum of v(0, y) and the right the sum of v(w, y) over y < k; an empty sum is (0, 0). The turn of the cell with lower-left corner (x, y) is right then up less up then right, h(x, y) + v(x + 1, y) less v(x, y) + h(x, y + 1), and the cell sum adds the turns of the cells x < w in each row y < k, then adds the rows. Any other rectangle is reached by applying the identity to the labels shifted to its corner. A cell is flat when right then up is alike up then right. On the square of N by N cells, if every cell is flat then every cell turn is alike zero, and if every cell turn is alike zero then every cell is flat. The flat case of the identity: if every cell of the w by k rectangle is flat, bottom then right is alike left then top, on the N by N square of flat cells in particular; and if every cell of the N by N square is flat, then for every column x < N and every height y ≤ N, the sum up column x from row 0 to row y followed by h(x, y) is alike h(x, 0) followed by the sum up column x + 1 from row 0 to row y."
   },
   "laws": [
     {
-      "en": "For edge labels h (rightward) and v (upward) valued in difference pairs on a grid of w columns and k rows of cells, w and k any, zero included: the cell turns summed row by row are alike the rim, bottom row plus right column less left column and top row; so bottom then right is alike left then top plus that sum. Strips glue because each shared edge enters once each way.",
+      "en": "For edge labels h (rightward) and v (upward) valued in difference pairs, any functions of the two grid coordinates, on a rectangle of w columns and k rows of unit cells with its lower-left corner at the origin, w and k any, zero included (any other rectangle by shifting the labels): the cell turns, summed over the columns of each row and then over the rows, are alike the rim, bottom row plus right column less the sum of left column and top row; so bottom then right is alike left then top plus that sum. The proof glues cells into a row strip at any height, whose turns are alike its rim, and strips into the rectangle: a shared edge enters once each way, and adding a pair together with its swap leaves a sum alike itself.",
       "declarations": [
         "Becoming.CircleAggregation.Diff",
         "Becoming.CircleAggregation.GridLabels",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "en": "Every cell of the square grid 0, …, N is flat, right then up alike up then right, exactly where every cell turn is alike zero. Where every cell of a rectangle is flat, bottom then right is alike left then top.",
+      "en": "On the square of N by N cells (grid points 0, …, N), every cell is flat, right then up alike up then right, exactly when every cell turn is alike zero: each implies the other. If every cell of a w by k rectangle with its lower-left corner at the origin is flat, bottom then right is alike left then top, since every turn and so their sum is alike zero; so too on the N by N square of flat cells, and GridFixedPoint's two-sides law, boundary_same_of_flat, is a call of this square case.",
       "declarations": [
         "Becoming.CircleAggregation.loop_zero_of_same",
         "Becoming.CircleAggregation.flat_iff_zero",
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "en": "For difference-pair labels flat on the N-square, x < N and y ≤ N, up column x then right at height y is alike right at height 0 then up column x + 1. The proof applies the flat rectangle law to width 1, height y and labels shifted to column x.",
+      "en": "For difference-pair labels flat on every cell of the N by N square, a column x < N and a height y ≤ N: the sum up column x from row 0 to row y, then the rightward label h(x, y) from column x at height y, is alike the rightward label h(x, 0) at height 0, then the sum up column x + 1 from row 0 to row y. The proof applies the flat rectangle law at width 1 and height y to the labels shifted to column x, and reads the shifted column sums back in place: summing up column i of the labels shifted by x is summing up column x + i.",
       "declarations": [
         "Becoming.CircleAggregation.colSum_shift",
         "Becoming.CircleAggregation.strip_same"
@@ -56,7 +56,7 @@
       "en": "No axiom; pure core, Init only. Integers are difference pairs of naturals, (a, b) read as a − b and alike to (c, d) where a + d = c + b; in the rectangle identity the two edge labels are arbitrary functions of the two grid coordinates, with no nearness, flatness or bound assumed."
     },
     {
-      "en": "At (x, y) subtract the sum v(x, y) + h(x, y + 1) from h(x, y) + v(x + 1, y). For each y < k sum the turns over x < w, then sum those rows."
+      "en": "At (x, y) subtract the sum v(x, y) + h(x, y + 1) from h(x, y) + v(x + 1, y), subtracting a pair by adding it swapped. For each y < k sum the turns over x < w, then sum those rows. Every row sum starts at column 0, every column sum at row 0 and the cell sum at the cell (0, 0), so the rectangle's lower-left corner is the origin; an empty sum is (0, 0)."
     }
   ],
   "does_not_show": [
@@ -81,7 +81,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The lane's guarded build.json covers the overlay before the header edits; the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here. Both report no unclean module and empty axiom reports for CircleAggregation (185 declarations, 136 theorems), GridFixedPoint, Equilibria, OpenGamesOneShot and GridSperner. An independent reader compared the fold with stock: all earlier CircleAggregation statements were byte-identical and among existing proofs only strip_same changed."
+    "en": "Every declaration the laws cite is in Becoming.CircleAggregation's passed core receipt (becoming-verification.json), bound by the module's source hash at its current bytes, with an empty axiom report for each of the module's 177 declarations, 130 of them theorems; Lean's generated injectivity lemmas of NearGrid and NearRule, which the receipt lists apart from the 177, use propext, and no cited declaration calls them. Before the core run, the lane's guarded build (build.json) and the row's joint scratch build (payload-scratch-build.json) reported no unclean module and empty axiom reports for the module as folded, the lane's build before the header edits. An independent AI reader compared the fold with stock: every earlier statement of the module was byte-identical and, among existing proofs, only strip_same changed; an independent AI reader (reader A of row MP4's assembly) checked the later move that made GridFixedPoint's two-sides law a call of flat_square_sides and its degree law the flat case of boundary_cell_sum. Read in the source: flat_rectangle_sides is a call of green_identity, which rests on rectangle_turns; flat_square_sides and strip_same are calls of flat_rectangle_sides. No person has reviewed it."
   },
   "next_delta": {
     "en": "The identity on the faces of a cube, toward Sperner's lemma on Kuhn's triangulation in every dimension."
@@ -182,6 +182,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/green/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement now carries the whole claim: what a difference pair is, how it adds and subtracts and when two are alike; which edge each label sits on, the labels arbitrary; the rectangle of any w by k cells, zero included, with its lower-left corner at the origin (any other by shifting the labels); its four side sums, the cell turn and the cell sum; the identity in both forms, with the rim form; flatness and zero turns, each implying the other, on the N by N square; the flat rectangle's sides and the flat square's; and the strip law with its premises, every cell of the N by N square flat, x < N and y ≤ N. Laws 1 and 2 name the corner at the origin; law 1 also says the labels are arbitrary, that any other rectangle is reached by shifting them, in what order the turns are summed and that left and top are subtracted together, and gives the row strip at any height and why a shared edge cancels, a pair added with its swap leaving a sum alike itself; law 2 gives the reason the flat sides agree and names GridFixedPoint's two-sides law as a call of the square case; law 3 names the column of each rightward label and the column shift it rests on; the second hypothesis says a pair is subtracted by adding it swapped and where each row, column and cell sum starts. The validation scope is restated against the core receipt by source hash, with the module's current counts (177 declarations, 130 theorems, after row MP5 retired eight path helpers) in place of the folded payload's, and discloses that Lean's generated injectivity lemmas of NearGrid and NearRule use propext and no cited declaration calls them; it drops the payload build's claim to the bytes now hashed, which row MP5 changed, names the AI reader of the later move, adds the calls read in the source, and ends that no person has reviewed it. AI-written."
     }
   ],
   "text_versions": []

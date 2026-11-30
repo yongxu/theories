@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Two continuous real readings on the unit square, the first ≤ 0 on the left side and ≥ 0 on the right, the second ≤ 0 on the bottom and ≥ 0 on the top, have a common zero; so every continuous map of the square, or of a nonempty closed rectangle, to itself fixes some point."
+    "en": "Let u and v be continuous real functions on the unit square, the product of two copies of the closed interval [0, 1] with the product of their subspace topologies, such that u(0, y) ≤ 0 and u(1, y) ≥ 0 for every y in [0, 1], and v(x, 0) ≤ 0 and v(x, 1) ≥ 0 for every x in [0, 1]. Then for every real ε > 0 some point of the square has |u| < ε and |v| < ε, and some point has u = 0 and v = 0 (Poincaré–Miranda on the square). So every continuous map f of the unit square to itself has a fixed point, a point p with f(p) = p (Brouwer on the square); and for real numbers a ≤ b and c ≤ d, every continuous map of the closed rectangle [a, b] × [c, d], with the product of its sides' subspace topologies, to itself has a fixed point, also when one or both sides have length zero (a segment or a single point). All of this is proved classically, on Lean's three standard axioms (propositional extensionality, choice and the soundness of quotients)."
   },
   "laws": [
     {
-      "en": "Let u, v be continuous real functions on [0,1]² with u ≤ 0 on the left, u ≥ 0 on the right, v ≤ 0 on the bottom and v ≥ 0 on the top. For every ε > 0 some point has |u| < ε and |v| < ε. Otherwise a sufficiently fine grid has near quadrant labels across every cell from its lower-left corner. The grid law gives either a left-edge common zero or a cell carrying all four quadrants, ruling out this case.",
+      "en": "Let u, v be continuous real functions on [0,1]² with u ≤ 0 on the left, u ≥ 0 on the right, v ≤ 0 on the bottom and v ≥ 0 on the top. For every ε > 0 some point has |u| < ε and |v| < ε. Otherwise a sufficiently fine grid has near quadrant labels across every cell from its lower-left corner. The grid law then gives a common zero of the grid readings on the left side or a cell carrying all four quadrants, and each contradicts this case.",
       "declarations": [
         "PlaneFixedPoint.Square",
         "PlaneFixedPoint.SideSigns",
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "en": "Every continuous self-map of the unit square fixes a point where both coordinate displacements vanish. Every continuous self-map of [a,b] × [c,d] with a ≤ b and c ≤ d also fixes a point, including when a side length is zero. If b < a or d < c, the rectangle is empty and no self-map fixes a point.",
+      "en": "Every continuous map of the unit square to itself fixes a point where both coordinate displacements vanish. Every continuous map of [a,b] × [c,d] to itself with a ≤ b and c ≤ d also fixes a point, including when a side length is zero. If b < a or d < c, the rectangle is empty and no map of it to itself fixes a point.",
       "declarations": [
         "PlaneFixedPoint.brouwer_square",
         "PlaneFixedPoint.brouwer_rectangle",
@@ -60,7 +60,7 @@
       "en": "The square is the product of two copies of the unit interval with the product of the subspace topologies; continuity is on the whole square, and each side condition is a weak inequality at every point of that side, corners included."
     },
     {
-      "en": "The rectangle is [a,b] × [c,d] with real endpoints and the product topology. Fixed-point existence assumes a ≤ b, c ≤ d and a continuous self-map. The empty-rectangle obstruction assumes b < a or d < c and applies to every self-map."
+      "en": "The rectangle is [a,b] × [c,d] with real endpoints and the product of its sides' subspace topologies. Fixed-point existence assumes a ≤ b, c ≤ d and a continuous map of the rectangle to itself. The empty-rectangle obstruction assumes b < a or d < c and applies to every map of the rectangle to itself."
     }
   ],
   "does_not_show": [
@@ -79,7 +79,7 @@
       "kind": "scope"
     },
     {
-      "en": "The real existence proofs compute no common zero or fixed point. Their finite core input gives a disjunction between a left-edge common zero and a cell carrying all four quadrants under the grid side and nearness premises.",
+      "en": "The real existence proofs compute no common zero or fixed point. Their finite core input gives a disjunction between a common zero on the left side and a cell carrying all four quadrants under the grid side and nearness premises.",
       "kind": "scope"
     },
     {
@@ -94,13 +94,13 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "These bytes compiled with Lean 4.30.0-rc2 against the pinned Mathlib, warnings as errors, over the payload's core build of the referenced GridFixedPoint bytes (payload-mathlib.txt): exit 0, axioms propext, Classical.choice and Quot.sound only. The lane's build.log, over the earlier core, counts 20 theorem declarations (13 stated, four field projections, three defining equations). Read against the Lean by an independent AI statement reader at the earlier bytes and again at these; not reviewed by a person; its periphery checker is on the branch and has not run."
+    "en": "Every cited theorem of PlaneFixedPoint is in its periphery receipt, bound by source hash to these bytes and to the GridFixedPoint bytes it imports: its status is passed, and its run, under Lean 4.30.0-rc2 with the pinned Mathlib, kernel-checked the module and audited each of its 19 declarations, 13 of them theorems, as using no axiom beyond propext, Classical.choice and Quot.sound. The core declarations this record cites (the grid law zero_or_sign_change_cell, the sign and quadrant readings with their bounds, and AllPlaces) are in GridFixedPoint's passed core receipt, bound by source hash, each with an empty axiom report; CircleAggregation.Near, which PlaneFixedPoint also uses, is likewise in the passed core receipt, bound by CircleAggregation's source hash, with an empty axiom report. Before those runs, a compile of these bytes with warnings as errors, over a core build of row MP4's GridFixedPoint bytes, before row MP5 retired loop_shift (payload-mathlib.txt in row MP4's study folder), exited 0 with the axioms propext, Classical.choice and Quot.sound only. An independent AI statement reader read PlaneFixedPoint against its frozen targets at its earlier bytes (lanes/brouwer2/READ-1.md) and read its changes again at these bytes: the counterexample for the left condition, the empty rectangle, uniform continuity at ε and the module header (lanes/brouwer2/RECORDS-RETURN.md), both in row MP4's study folder. In row MP7 the restated text was read against the Lean by an independent AI reader and then by a final AI reader. No person has reviewed it."
   },
   "next_delta": {
-    "en": "A grid law on the cube, by induction on its faces, and through it a fixed point for every continuous self-map of the unit cube."
+    "en": "A grid law on the cube, by induction on its faces, and through it a fixed point for every continuous map of the unit cube to itself; and the passage from rectangles to the disk and to every nonempty compact convex set of the plane, for instance through a continuous retraction of a rectangle that contains the set onto it."
   },
   "correspondence": {
-    "en": "Brouwer's fixed-point theorem (Brouwer 1911/1912, Über Abbildung von Mannigfaltigkeiten, Mathematische Annalen 71; Bohl 1904 for an earlier equivalent) and the Poincaré–Miranda theorem (Poincaré 1883, 1886; Miranda 1940, Bollettino dell'Unione Matematica Italiana; Kulpa 1997, American Mathematical Monthly 104). The classical results extend to higher finite dimensions. This module proves the common-zero theorem on the unit square for two continuous real functions with the stated weak side signs. It proves the fixed-point theorem for continuous self-maps of the square and every nonempty closed rectangle. The proof uses a discrete winding count. Reading: this resembles Gale’s route through Hex (Gale 1979, American Mathematical Monthly 86). The historical locators are unverified."
+    "en": "Brouwer's fixed-point theorem (Brouwer 1911/1912, Über Abbildung von Mannigfaltigkeiten, Mathematische Annalen 71; Bohl 1904 for an earlier equivalent) and the Poincaré–Miranda theorem (Poincaré 1883, 1886; Miranda 1940, Bollettino dell'Unione Matematica Italiana; Kulpa 1997, American Mathematical Monthly 104). The classical results extend to higher finite dimensions. This module proves the common-zero theorem on the unit square for two continuous real functions with the stated weak side conditions. It proves the fixed-point theorem for continuous maps of the square, and of every nonempty closed rectangle, to themselves. The proof uses a discrete winding count. Reading: this resembles Gale’s route through Hex (Gale 1979, American Mathematical Monthly 86). The historical locators are unverified."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean",
   "aliases": [
@@ -231,6 +231,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/brouwer2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement now carries every result that holds, with its premises (the two walls stay in laws and does_not_show): the square as the product of two copies of [0, 1] with the product of their subspace topologies; the four side conditions as weak inequalities at every point of their sides, corners included; the approximate common zero for every real ε > 0 beside the exact one; on [a, b] × [c, d] the real endpoints with a ≤ b and c ≤ d, sides of length zero included, and the rectangle's topology; and the classical basis, Lean's three standard axioms. Laws, hypotheses and not-shown items read against the Lean, their content unchanged; their words, with the next step's and the correspondence's, brought to one per notion (a map of a set to itself for \"self-map\", the left side for \"left edge\", side conditions for \"side signs\", the rectangle's topology named as in the statement), and the first law now says that each of the grid law's two outcomes contradicts the case; in the statement the fixed point is now named at its first use. Scope: the stale \"its periphery checker is on the branch and has not run\" and the earlier build log's count replaced by the timeless binding (PlaneFixedPoint's periphery receipt passed, bound by source hash to these bytes and to GridFixedPoint's, 19 declarations, 13 of them theorems, no axiom beyond the three; the cited core declarations, and CircleAggregation.Near, which the file also uses, in the passed core receipt with empty axiom reports), and the line \"not reviewed by a person\" replaced by the reads of row MP7, by an independent and a final AI reader, and the closing \"No person has reviewed it.\"; the payload compile kept and dated to row MP4's core bytes, before row MP5 retired loop_shift; the independent reads kept and tied to what they read: PlaneFixedPoint against its frozen targets at the earlier bytes, and its changes at these. Next step: the passage to the disk and to every nonempty compact convex set of the plane added beside the cube. AI-written."
     }
   ],
   "text_versions": []

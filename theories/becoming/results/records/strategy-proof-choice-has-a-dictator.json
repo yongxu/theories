@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Every onto choice rule on all strict ballots of a finite nonempty electorate, with three distinct alternatives and decidable equality, that is strategy-proof has a dictator: one voter on whose ballot nothing stands strictly above the choice. There strategy-proofness is exactly Maskin monotonicity."
+    "en": "Given three pairwise distinct alternatives, of any type with decidable equality, every onto strategy-proof choice rule on all strict-ballot profiles of a finite nonempty electorate (voters numbered 0 to m, for any natural number m) has a dictator. The voters and the decidable equality of alternatives stand throughout, except where a sentence below widens them; three distinct alternatives and ontoness are assumed only where a sentence says so. A strict ballot ranks the alternatives by a decidable, complete and transitive relation “stands at least as high as” with no tie between distinct alternatives; x stands strictly above y on it where y does not stand at least as high as x. A choice rule gives one alternative at every profile, a profile being one strict ballot for each voter, with every profile admitted. It is onto where every alternative is chosen at some profile, and strategy-proof where, for every two profiles that give every voter but one, v, the same ballot, the choice at the second does not stand strictly above the choice at the first on v's ballot at the first profile (v judges by the ballot of the first profile, read as v's sincere one). A voter is a dictator where, at every profile, no alternative stands strictly above the choice on that voter's ballot. The proof applies Arrow's theorem for decidable weak orders, proved in the core (with decidable equality, three pairwise distinct alternatives and voters 0 to m, a rule giving a decidable, complete and transitive order at every profile of such orders that meets Pareto and pairwise independence has a voter who dictates it), to the welfare rule the choice rule induces. At a profile of decidable weak orders, each is first made strict by breaking its ties lexicographically with one fixed strict ballot (the weak order first, that ballot where it ties); then a stands at least as high as b where a = b or the choice rule chooses a once a and b are lifted to the top of every ballot, each ballot keeping its order within the pair and among the rest. For an onto strategy-proof choice rule this relation is a decidable, complete and transitive order at every profile of strict ballots, and the welfare rule it gives meets Pareto (where every voter ranks x strictly above y, so does the social order) and pairwise independence (at two profiles on which every voter compares x and y alike, the social orders compare them alike), whichever strict ballot breaks the ties. Arrow's theorem then gives a voter who dictates the welfare rule (wherever that voter ranks x strictly above y, so does the social order), and that voter is a dictator of the choice rule. Range form: given a decidable set of alternatives holding three pairwise distinct alternatives, every strategy-proof choice rule whose range is exactly that set (each member chosen at some profile, nothing outside the set chosen at any) has a voter on whose ballot, at every profile, no member of the set stands strictly above the choice; the rule need not be onto. Onto or not, a choice rule is strategy-proof if and only if it is Maskin-monotone: wherever it chooses a at a profile P, it chooses a at every profile P′ on which, for every voter, each alternative strictly below a on that voter's ballot at P is strictly below a on that voter's ballot at P′; the half from Maskin monotonicity to strategy-proofness holds for voters of any type with decidable equality. A strategy-proof choice rule gives one choice at two profiles on which each voter's two ballots compare every two alternatives alike; an onto strategy-proof one chooses an alternative that every ballot ranks strictly above every other, and never chooses an alternative that every ballot ranks strictly below one same other alternative. For voters of any type with decidable equality and one voter given, and alternatives of any type, strategy-proofness is equivalent to the single-update form (replacing one voter's ballot at a profile by any ballot never gives a choice strictly above the first choice on that voter's ballot at the first profile) together with giving one choice at two profiles that give every voter the same ballot; for voters of any type with one voter given, that last property follows from strategy-proofness. Majority between two given alternatives x and y over three voters (x where at least two of the three rank x strictly above y, y otherwise) is strategy-proof, for alternatives of any type. For the lottery that draws one voter uniformly and takes their top, take ballots that each name a top (an alternative at least as high as every other on that ballot) and count the mass on a set of alternatives as the number of voters whose named top lies in it (m + 1 times the chance of the set): for alternatives of any type, when one voter alone changes ballot, the mass on every upper set of that voter's ballot at the first profile (the alternatives at least as high as a given alternative on it) is at the second profile at most what it was at the first; with decidable equality of alternatives, where every voter names the same alternative as top, that alternative gets the whole mass m + 1, and where two voters name different tops, no alternative gets the whole mass. For three voters each reporting a natural-number set point at every condition, the conditions of any type, take the median of the three reports at each condition. Where two report profiles differ only in one voter's report, at every condition the median at the first lies between that voter's report at the first (read as the voter's set point) and the median at the second: on the side of the set point where the median at the second lies, and no farther from the set point than the median at the second. Hence, on any finite list of conditions, either the median is the same at every listed condition, or the median at the first is nearer the voter's set point on the list (between at each listed condition and strictly nearer at one) and every relation between outcomes that nears that set point on the list (holding from an outcome to another wherever the first is nearer in that sense) holds from the median at the first to the median at the second. Three equal reports give that report at every condition. On one condition, with each of three voters ranking natural-number outcomes by their distance from the voter's own point, the median of the three reported points is strategy-proof in the sense above, read through these distance orders: no voter's other report brings the median strictly nearer that voter's point."
   },
   "laws": [
     {
-      "en": "With decidable equality and three distinct alternatives, every onto choice rule on all strict ballots of Fin (m+1) voters that is strategy-proof has a dictator, a voter on whose ballot nothing stands strictly above the choice at any profile. Strategy-proof: at two profiles agreeing off one voter, the choice at the second never stands strictly above the choice at the first on that voter's ballot at the first.",
+      "en": "With decidable equality of alternatives and three pairwise distinct alternatives, every onto choice rule on all strict ballots of Fin (m+1) voters that is strategy-proof has a dictator, a voter on whose ballot nothing stands strictly above the choice at any profile. Onto: every alternative is chosen at some profile. Strategy-proof: at two profiles agreeing off one voter, the choice at the second never stands strictly above the choice at the first on that voter's ballot at the first.",
       "declarations": [
         "Becoming.StrategyProof.gibbard_satterthwaite",
         "Becoming.StrategyProof.StrategyProof",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "en": "With decidable equality of alternatives, on all strict ballots of Fin (m+1) voters a rule is strategy-proof exactly where it is Maskin-monotone: what is chosen at one profile stays chosen at every profile where, for every voter, whatever stood strictly below it still does. A strategy-proof rule reads ballots only through their pairwise comparisons; an onto one chooses what every ballot puts on top, and never what every ballot ranks strictly below one other.",
+      "en": "With decidable equality of alternatives, on all strict ballots of Fin (m+1) voters a rule is strategy-proof exactly where it is Maskin-monotone: what is chosen at one profile stays chosen at every profile where, for every voter, whatever stood strictly below it still does; the half from Maskin monotonicity to strategy-proofness holds for voters of any type with decidable equality. A strategy-proof rule reads ballots only through their pairwise comparisons; an onto one chooses what every ballot puts strictly above every other, and never what every ballot ranks strictly below one same other alternative.",
       "declarations": [
         "Becoming.StrategyProof.strategyProof_iff_monotone",
         "Becoming.StrategyProof.Monotone",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "en": "A strategy-proof rule whose range is exactly a decidable set holding three distinct alternatives has a dictator on that range: at every profile no member of the set stands strictly above the choice on one voter's ballot. It is the theorem applied to the rule read on ballots of the range, those ballots extended to all alternatives with the range on top.",
+      "en": "With decidable equality of alternatives, on all strict ballots of Fin (m+1) voters, a strategy-proof rule whose range is exactly a decidable set holding three distinct alternatives has a dictator on that range: one voter on whose ballot, at every profile, no member of the set stands strictly above the choice. It is the theorem applied to the rule read on ballots of the range, those ballots extended to all alternatives with the range on top.",
       "declarations": [
         "Becoming.StrategyProof.gibbard_satterthwaite_range",
         "Becoming.StrategyProof.onRange",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "en": "Majority between two fixed alternatives over three voters is strategy-proof. On two alternatives it is onto and no voter is a dictator; on three, its range is exactly the two it is between, and for each voter some profile has a member of that range strictly above the choice on that voter's ballot.",
+      "en": "Majority between two fixed alternatives over three voters is strategy-proof, for alternatives of any type. On two alternatives it is onto and no voter is a dictator; on three, its range is exactly the two it is between, and for each voter some profile has a member of that range strictly above the choice on that voter's ballot.",
       "declarations": [
         "Becoming.StrategyProof.pairChoice",
         "Becoming.StrategyProof.pairChoice_strategyProof",
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "en": "Choosing one voter uniformly and taking their top: on every upper set of a voter's sincere ballot, the mass after another report by that voter is at most the mass before. Unanimous tops get the whole mass and two different tops leave no alternative the whole mass; at three voters and three alternatives every alternative gets the whole mass at some profile.",
+      "en": "Over Fin (m+1) voters, with ballots that name their top and the mass on a set counted as the number of voters whose top lies in it, choosing one voter uniformly and taking their top: on every upper set of a voter's sincere ballot, the mass after another report by that voter is at most the mass before, for alternatives of any type. With decidable equality, unanimous tops get the whole mass and two different tops leave no alternative the whole mass; at three voters and three alternatives every alternative gets the whole mass at some profile.",
       "declarations": [
         "Becoming.StrategyProof.TopBallot",
         "Becoming.StrategyProof.rdMass",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "en": "For three voters reporting set points on a family of conditions, the median at each condition lies between a voter's set point and the median after that voter's other report; where it changes the median on the family, every order nearing the voter's set point ranks the sincere median above. Three equal reports give that report; for each voter some profile has that voter's report differ from the median at every condition.",
+      "en": "For three voters reporting natural-number set points on conditions of any type, the median at each condition lies between a voter's set point and the median after that voter's other report. On a listed family of conditions, either the report leaves the median unchanged at every listed condition, or the sincere median is nearer the voter's set point on the family (between at each listed condition, strictly nearer at one) and every relation between outcomes that nears the voter's set point ranks it above. Three equal reports give that report; for each voter some profile has that voter's report differ from the median at every condition.",
       "declarations": [
         "Becoming.StrategyProof.medianAt",
         "Becoming.StrategyProof.median_between",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "en": "On one condition, with outcomes on a line ranked by their distance from a voter's point, the median of three reported points is strategy-proof in the same ballot-reading definition: no report brings it strictly nearer the reporter's point.",
+      "en": "On one condition, with natural-number outcomes on a line ranked by their distance from a voter's point, the median of three reported points is strategy-proof in the same ballot-reading definition: no report brings it strictly nearer the reporter's point.",
       "declarations": [
         "Becoming.StrategyProof.nearOrder",
         "Becoming.StrategyProof.median3",
@@ -122,19 +122,19 @@
   ],
   "hypotheses": [
     {
-      "en": "The voters are Fin (m+1), a finite nonempty electorate. Equality of alternatives is decidable, and three pairwise distinct alternatives are given; the alternatives may be of any type."
+      "en": "For the theorem and its range form, the voters are Fin (m+1), a finite nonempty electorate; the alternatives, of any type, have decidable equality; and three pairwise distinct alternatives are given. The Maskin equivalence keeps the voters and decidable equality and needs neither three alternatives nor ontoness; the agree-off form is compared with the single-update form for voters of any type with decidable equality and one voter given."
     },
     {
-      "en": "Every profile of strict ballots is admitted. A strict ballot is a decidable complete transitive weak order with no tie between distinct alternatives. The rule returns one alternative at every profile and is onto, or, in the range form, has exactly the given decidable set as its range."
+      "en": "Every profile of strict ballots is admitted. A strict ballot is a decidable complete transitive weak order with no tie between distinct alternatives. The rule returns one alternative at every profile; for the theorem it is onto, and in the range form its range is exactly the given decidable set."
     },
     {
       "en": "Strategy-proofness is the agree-off-one-voter form, judged on the voter's ballot at the first of the two profiles."
     },
     {
-      "en": "Arrow's theorem for decidable weak orders is used as proved, at the welfare rule the choice rule induces, whose premises (a finite nonempty electorate, three distinct alternatives, every weak-order profile) are met there."
+      "en": "Arrow's theorem for decidable weak orders is used as proved, at the welfare rule the choice rule induces, whose premises (decidable equality, a finite nonempty electorate, three distinct alternatives, every weak-order profile, Pareto and pairwise independence) are met there, the last two proved of the induced rule."
     },
     {
-      "en": "The walls fix their own carriers: three voters; Bool or three places for majority; ballots with a named top, and masses counted in voters, for the lottery; natural-number set points and orders nearing a set point for the median."
+      "en": "The walls fix their own carriers: three voters; Bool or three places for majority; ballots with a named top, and masses counted in voters, for the lottery; natural-number set points and relations nearing a set point for the median."
     }
   ],
   "does_not_show": [
@@ -154,12 +154,12 @@
       "witness": "Becoming.StrategyProof.randomDictatorship_wall"
     },
     {
-      "en": "On reported set points the theorem stops: the median of three is unanimous and follows no single voter, and a report that moves it leaves an outcome every order nearing the reporter's set point ranks below the sincere one.",
+      "en": "On reported set points the theorem stops: the median of three is unanimous (median_unanimous) and follows no single voter (median_outvoted), and a report that moves it leaves an outcome every relation nearing the reporter's set point ranks below the sincere one.",
       "kind": "non-implication",
       "witness": "Becoming.StrategyProof.median_strategyProof"
     },
     {
-      "en": "For a rule with no dictator the theorem refutes strategy-proofness and exhibits no manipulating profile; finding one is a search the core does not assume.",
+      "en": "For an onto rule with no dictator, on voters numbered 0 to m and given three pairwise distinct alternatives with decidable equality, the theorem refutes strategy-proofness (by its contrapositive) and exhibits no manipulating profile; finding one is a search the core does not assume.",
       "kind": "scope"
     },
     {
@@ -182,13 +182,13 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "A focused scratch build of row MP's joint overlay against main audits StrategyProof, stacked unedited on ArrowAggregation: unclean empty, every axiom report empty, 85 theorems and 136 declarations. The lister, on the lane's earlier build, shows gibbard_satterthwaite calling ArrowAggregation.arrow and reaching lexRule and lex_view, and the range form calling it. A Python enumeration checks the definitions at two voters by three and four alternatives, the walls, the lottery and the median; its later checks were written after the build. No core run or full suite."
+    "en": "Init and core modules only. Every cited theorem is in its module's passed core receipt, bound by source hash; that receipt lists StrategyProof at 85 theorems in 136 declarations and holds ArrowAggregation, SetPointOptimum and Regulation, every cited declaration's axiom report empty; apart from the declarations, it lists as using propext the injectivity lemmas the compiler generates for StrategyProof's structures Ballot and TopBallot, ArrowAggregation's structure WO and the store constructor of SetPointOptimum's TwoStores.Place (Ballot.mk.injEq, TopBallot.mk.injEq, WO.mk.injEq, TwoStores.Place.store.injEq), none for Regulation, and none of them is a cited declaration. Before landing, row MP's focused scratch builds (the joint overlay build, a 273-module closure auditing the overlay's 30 modules, and the payload build, a 280-module closure auditing 45) audited StrategyProof, stacked unedited on ArrowAggregation, at the same counts and the same bytes: unclean empty, every axiom report empty. The repository's proof-uses index (theories/becoming/results/atlas/proof-uses/), printed from the same passed core run, shows gibbard_satterthwaite calling ArrowAggregation.arrow and, through refine_views and refine_view, ArrowAggregation.lex_view, and the range form calling gibbard_satterthwaite. A Python enumeration checks the definitions at two voters by three and four alternatives, the walls, the lottery and the median; its first round was, by the implementer's account, written before the first build (no file time dates it); its later checks were written after the build, their counts derived by hand from the range form (machine-local, tmp/math-logic-gaps-2026-11-30/lanes/social-choice/t4_enumeration.py with its log; not in the repository). Two reads of the lane by AI readers who did not write it, each followed by a fix round, and a confirming AI read that found nothing unhandled. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Bind the integrated core receipt to the checked source, landed with or after ArrowAggregation. Then Gibbard's characterization of the strategy-proof random rules on the lottery form, and the generalized median for any number of voters."
+    "en": "Gibbard's characterization of the strategy-proof random rules on the lottery form, and the generalized median for any number of voters."
   },
   "correspondence": {
-    "en": "Gibbard (1973) and Satterthwaite (1975): a social choice function onto at least three outcomes that no voter can manipulate is dictatorial. Here on strict ballots and a finite nonempty electorate, derived from Arrow's theorem through the social welfare function a strategy-proof rule induces, the route of Gibbard (1973), of Satterthwaite's correspondence theorem (1975) and of Schmeidler and Sonnenschein (1978). Strategy-proofness as Maskin monotonicity on strict ballots is Muller and Satterthwaite (1977). The random dictatorship is the elementary rule of Gibbard (1977), whose characterization of strategy-proof random rules as mixtures of unilateral and duple rules is not stated. The median of reported set points with orders nearing a set point is Black's (1948) median in Moulin's (1980) strategy-proof form, for three voters. Sources from the AI's knowledge; locators unverified. Read in the account, a reading and not a theorem: where a rule reads only reports and no voter alone decides, the rule is not strategy-proof, so shaping a report becomes part of what a member selects for; shared structure in the ballots, as on a line, removes that."
+    "en": "Gibbard (1973) and Satterthwaite (1975): a social choice function onto at least three outcomes that no voter can manipulate is dictatorial. Here on strict ballots and a finite nonempty electorate, derived from Arrow's theorem through the social welfare function a strategy-proof rule induces, the route of Gibbard (1973), of Satterthwaite's correspondence theorem (1975) and of Schmeidler and Sonnenschein (1978). Strategy-proofness as Maskin monotonicity on strict ballots is Muller and Satterthwaite (1977). The random dictatorship is the elementary rule of Gibbard (1977), whose characterization of strategy-proof random rules as mixtures of unilateral and duple rules is not stated. The median of reported set points with relations nearing a set point is Black's (1948) median in Moulin's (1980) strategy-proof form, for three voters. Sources from the AI's knowledge; locators unverified. Read in the account, a reading and not a theorem: where a rule reads only reports and no voter alone decides, the rule is not strategy-proof, so shaping a report becomes part of what a member selects for; shared structure in the ballots, as on a line, removes that."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrategyProof.lean",
   "aliases": [
@@ -207,7 +207,7 @@
       "id": "what-a-set-point-optimum-does-beyond",
       "relation": "formal-reuse",
       "detail": {
-        "en": "median_nearer concludes Optimum.Nearer at the reporter's set point, and median_strategyProof quantifies over the orders meeting Optimum.Nearing, those nearing a set point."
+        "en": "median_nearer concludes Optimum.Nearer at the reporter's set point, and median_strategyProof quantifies over every relation meeting Optimum.Nearing, those nearing a set point."
       }
     },
     {
@@ -381,6 +381,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/social-choice/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now states the record's whole claim with its premises, opening with the theorem: what a strict ballot, a choice rule, ontoness, strategy-proofness (agree off one voter, judged on that voter's ballot at the first profile) and a dictator (at every profile) are; the proof's route through Arrow's theorem (law 2), absent before: the order the rule induces (a above b where it chooses a once the pair is lifted to the top of every ballot, weak ballots first made strict lexicographically with one fixed strict ballot), complete and transitive for an onto strategy-proof rule, and the welfare rule it gives meeting Pareto and pairwise independence, whose dictator dictates the choice rule; the voters numbered 0 to m and decidable equality of the alternatives, which may be of any type, standing throughout unless a sentence widens them, with three distinct alternatives and ontoness assumed only where a sentence says so; the range form, absent before, with its decidable set holding three distinct alternatives, its exact range and no ontoness; the Maskin equivalence glossed, stated as needing neither ontoness nor three alternatives (the old \"There\" carried both), its monotone-to-strategy-proof half for voters of any type with decidable equality; the pairwise reading, unanimity and Pareto of onto strategy-proof rules; the agree-off and single-update forms for voters of any type with decidable equality and one voter given; and the positive theorems behind the walls with their premises (majority between two alternatives strategy-proof for any alternatives; the lottery's bound for ballots naming their top and mass counted in voters, for alternatives of any type, and its whole-mass facts with decidable equality, all voters naming the same top giving that top the whole mass; the median of three set points between, read as on the side of the set point where the median after the report lies and no farther from it than that median, nearer and ranked above on a listed family, unanimous, and strategy-proof by distance on a line). Laws 1, 3, 5, 6, 7, 8 and 9 gain the premises or generality their declarations carry (decidable equality of alternatives, Fin (m+1) voters, the Maskin half for any decidable voters, the lottery's voters and mass, the median's natural-number set points and the nearer alternative); hypotheses 1, 2 and 4 now say which premises belong to which theorem and list Arrow's premises in full; every named declaration was found in the current Lean. Two items of what is not shown are corrected: the scope item on a rule with no dictator now carries ontoness, the voters and three distinct alternatives with decidable equality (without them majority between two of three alternatives is strategy-proof with no dictator), and the median item names median_unanimous and median_outvoted for the two clauses its witness does not prove. Law 8, that median item, hypothesis 5, the correspondence and the Optimum dependency's detail now say, as the statement does, every relation nearing the set point, not every order: the theorem quantifies over any relation that ranks nearer outcomes above, with no order axioms. The scope now states the passed core receipt, bound by source hash (re-run at trains TR-30C to TR-30J), with the module's counts (85 theorems, 136 declarations) checked against it, the compiler-generated injectivity lemmas it lists as using propext for these modules' types disclosed (none cited), the two scratch builds named by their closures (273 and 280 modules) and the modules they audited (30 and 45), the repository's proof-uses index, printed from the passed core run, added, the enumeration's machine-local place named and its first round's timing given as the implementer's account, and the lane's reads named as reads by AI readers, in place of \"no core run\", closing with \"No person has reviewed it.\"; the next step drops binding the receipt, done, and keeps the open mathematics. AI-written."
     }
   ],
   "text_versions": []
