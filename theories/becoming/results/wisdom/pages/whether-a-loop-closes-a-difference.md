@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
+| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -30,4 +30,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="cmn-Hans">drive如果可以channel到一个和谐幸福的方向，而不是corruption</span>  
   theories/relational-self-and-datong/README.md, Claim 19; own words 26 · crosswalk cx-rsd-feedback-topology, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-rsd-feedback-topology`, independent line 137
   - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The target is the topology of feedback on drives. — Status, dominance and hatred as the drives concerned, and channelling a drive toward happiness rather than removing it. Exact conditions for closing, keeping or exceeding every bound, and a limit on negative feedback itself: a late or oversized opposing exchange does not settle. Re-read under the defined relations (registry at 2fabada680): Directing drives toward harmonious happiness supplies an end for regulation that the no-overshoot and delay bounds leave open. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The passage proposes directing reinforcing drives toward harmony and happiness, supplying a valued end beyond what attenuation or amplification around a loop entails; case changed from two-sided-regulation-and-late-reading to whether-a-loop-closes-a-difference. Version 4 re-read: step 3, divergence unchanged. The return around a loop depends on its links. Choosing its topology to direct drives toward happiness adds a design objective. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader

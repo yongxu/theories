@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 1 | 1 | 0 | 0 of 2 |
+| 2 | 2 | 1 | 2 | 0 | 1 | 1 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,4 +34,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">A learned strategy can become stale or inapplicable; retrieval must check its conditions.</span>  
   theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, Section 4; README Updated ambition; VISION The user experience; PLAN How to react when we lose · crosswalk cx-ecs-learned-procedure-applicability, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-learned-procedure-applicability`, independent line 96
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): A learned procedure carries only where its conditions hold. — Retrieval that checks conditions, provenance kept with a strategy, transfer across communities and the cost of learning. That protection of the action does not carry over the comparative reason for preferring the practice. Re-read under the defined relations (registry at 2fabada680): The demand to check a strategy's present conditions before retrieving it remains even after allowing that its learned procedure was faithfully passed on. Version 2 re-read: step 1, rejudged from step 2 at step 3 — A strategy may have lost the conditions for its execution, and the sentence requires checking them at retrieval; case changed from learned-procedure-transmission to pending-task-context-applicability. Version 4 re-read: step 3, divergence unchanged. The risk and stock at execution govern whether a reviewed task can complete safely. The injunction to check conditions at retrieval also specifies a practice and its timing. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader

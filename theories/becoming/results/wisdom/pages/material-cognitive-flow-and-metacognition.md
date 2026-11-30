@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 2 | 3 | 0 | 2 of 5 |
+| 3 | 3 | 3 | 3 | 0 | 2 | 3 | 0 | 3 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -52,4 +52,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="zxx-Zmth">势 ≡ d化/d时</span>  
   theories/jian-and-wenyan-as-formal-language/README.md, Claims 94, 130 · crosswalk cx-jianwen-shi-as-derivative, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-chinese-jianwen-shi-as-derivative`, independent line 79
   - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Jianwen reads 勢 as the direction and rate of change. On a ramp its temporal slope specifies the change each step. In the quadratic learning model the local gradient and step size specify the next displacement. — 势 as a rate of change, and the priority claim for 孙子. Basin laws on listed configurations, with a bound on entry. Re-read under the defined relations (registry at 2fabada680): Identifying 勢 with a derivative of change gives the tendency a direction and rate that membership in a basin of a determined law does not supply. Version 2 re-read: step 1 — The equation identifies 勢 with the time derivative of 化, while the rate, gradient and sensitivity records concern particular changes or update parameters and give no such identification; case changed from basins-of-a-determined-law to []. Amended step 1: Searched for 勢, 势, tendency, derivative, gradient, time units, slope and rate of change. The ramp’s slope d determines the lag of older readings. In the quadratic model the update subtracts the learning rate times the gradient. These are cases of the temporal and structural readings respectively, with distinct quantities. Jianwen identifies the two in its reading of Sunzi. A basin classifies courses that meet and supplies neither quantity. Version 4 re-read: step 3, divergence unchanged. The ramp has a rate over time and the learning rule updates along a gradient. Even taken together they do not identify 勢 with the time derivative of transformation. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); amended step-1 re-read (astra); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader

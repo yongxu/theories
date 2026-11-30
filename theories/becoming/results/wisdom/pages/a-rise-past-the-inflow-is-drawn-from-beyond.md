@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 3 | 0 | 1 | 2 | 0 | 1 of 3 |
+| 3 | 3 | 1 | 3 | 0 | 1 | 2 | 0 | 2 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,7 +23,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">external material input = net increase in stock + material leaving the system</span>  
   theories/architecture-for-a-living-earth/README.md, The city as a circulating stock of useful things · crosswalk cx-archearth-material-identity, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-science-archearth-material-identity`, independent line 147
   - **scope** (read under the wisdom `w-reversal`, of which this law is a case): External input equals stock growth plus what leaves. — The conclusion the folder draws: more buildings and robots in service must be fed from outside their own future dismantling. And the identity as an equality for physical matter in a defined system, stocks including useful inventories and leaving including exports and unrecovered losses. What the rise does beyond: past the slack there a named dependence breaks, unseen by every selection rewarding the rise. All in whole-number amounts and discrete steps. No law here compares two courses. Re-read under the defined relations (registry at 2fabada680): External input equaling net stock increase plus outflow carries the balance identity itself, with nothing further about which unseen source pays for a subsystem's gain. Version 4 re-read: step 4, scope unchanged. Summing balanced exchanges over the stock yields the bookkeeping identity for material entering and leaving its boundary. That identity does not recover which outside formation must draw when a subsystem's rise exceeds the containing inflow. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 

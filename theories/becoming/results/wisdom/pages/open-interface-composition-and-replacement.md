@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 2 | 0 | 1 | 2 | 0 | 2 of 3 |
+| 3 | 3 | 1 | 2 | 0 | 1 | 2 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -30,7 +30,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">not one, but many, capitalist, libertarian, socialist</span>  
   theories/the-fork-and-cooperative-infrastructure/README.md, Claims 4 and 5; Genealogy, 2024-07 to 2024-11 and 2026-06-03/05; In Ren's own words, 2024-07-31 · crosswalk cx-fork-plurality-many-societies, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-economics-fork-plurality-many-societies`, independent line 114
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): A shared substrate carrying many societies; plurality as survival architecture. — The architecture as a whole, each society free to fail, ugly societies permitted, the argument that plurality is for survival, and Ren's correction that variety, not irreversibility, is the real danger; the account keeps points of no return as exact laws. That a single shared layer couples what stands on it, which the folder's own architecture has to answer. Re-read under the defined relations (registry at 2fabada680): The shared substrate should let different political societies try their own arrangements, a demand for freedom to experiment beyond survival under independent failure causes. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The proposed shared layer would let unlike societies build on one interface and adds the political aim that each be free to experiment with its own arrangements; case changed from reviewers-count-by-independent-causes to open-interface-composition-and-replacement. Version 4 re-read: step 3, divergence unchanged. Composition preserves viability for components meeting their interface contracts. Political communities' ability to agree on a common layer and pursue their own social ends adds claims about their agreements. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### lineage/theway
 

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 2 of 3 |
+| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -39,4 +39,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="cmn-Hans">足够富足，能过上好日子，就会自然走向大同的方向</span>  
   theories/relational-self-and-datong/README.md, Claim 17; Register one · crosswalk cx-rsd-two-modes, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-rsd-two-modes`, independent line 138
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Environment selects struggle or cooperation. — The default direction under sufficiency, and the empirical claim about human repertoires. The folder itself marks this as not following from the ontology. That a set-point order still draws its shortfall and can break a dependence beyond it. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: That enough wealth to live well leads naturally toward 大同 ties giving to material sufficiency, which the threshold law, under which restoring giving needs a formation giving whatever it waits on, does not carry. Version 4 re-read: step 3, divergence unchanged. Waiting thresholds can sustain or prevent a start to cooperation. The passage assigns abundance and a good life a tendency to move people toward 大同, beyond the threshold conditions. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30; v4 re-read r-wd-v4-2026-11-30)
-  - relation adopted from the second reader by the link's owner (That enough wealth to live well leads naturally toward 大同 ties giving to material sufficiency, which the threshold law, under which restoring giving needs a formation giving whatever it waits on, does not carry.)
+  - **checked** by a second reader

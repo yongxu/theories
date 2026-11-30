@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 10 | 8 | 10 | 0 | 1 | 8 | 1 | 4 of 10 |
+| 10 | 10 | 8 | 10 | 0 | 1 | 8 | 1 | 6 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -75,7 +75,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="cmn-Hans">我想，他要说了，我即刻便受了宽恕，我的心从此也宽松了罢。</span>  
   魯迅《野草·風箏》, Narrator imagining his younger brother’s answer, 1925 CE; cited; saying `s-chinese-forgiveness-sought`, independent line 74
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The narrator seeks forgiveness for destroying his brother’s kite. — The brother has forgotten the incident, so renewed contact gives the narrator no answer to his request. Re-read under the defined relations (registry at 2fabada680): The narrator hopes that being forgiven will relieve his own distress, an inward consequence distinct from resuming mutual giving. Version 4 re-read: step 3, divergence unchanged. Resuming giving after pardon does not settle the narrator's expectation that his brother's words would bring forgiveness and relieve his own distress. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Pali (`pli`)
 
@@ -103,4 +103,4 @@ An independent line counts sayings that come from one another (translation, comm
   Tiruvaḷḷuvar, Tirukkuṟaḷ, 314, closing words, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-repair`, independent line 631
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">with kindly benefits the doers ply</span>
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Doing good in return for injury can bring the offender to shame. — The return to giving is modeled, the offender’s moral response is a further claim. Re-read under the defined relations (registry at 2fabada680): Doing good in answer to an injury adds a moral aim for the injured party and the prospect of shaming the offender beyond restoring the exchange. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Responding to injury with a benefit is prescribed to bring the wrongdoer to shame, an aim beyond restoring mutual giving; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. Version 4 re-read: step 3, divergence unchanged. Giving after injury can restore exchange. The Kural commends a benefit in response to harm and attributes shame to the offender, neither of which follows from two clean deliveries. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader

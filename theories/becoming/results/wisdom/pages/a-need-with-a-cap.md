@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 11 | 11 | 7 | 10 | 0 | 9 | 5 | 0 | 4 of 14 |
+| 11 | 11 | 7 | 10 | 0 | 9 | 5 | 0 | 5 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -73,7 +73,7 @@ prasannātmendriyamanāḥ svastha ity abhidhīyate ||41||</span>
   Tiruvaḷḷuvar, Tirukkuṟaḷ, 475, excerpt, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-axle`, independent line 630
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">the axle snaps in twain</span>
   - **scope** (read under the wisdom `w-ruin-and-time`, of which this law is a case): An additional small load may cause the loss of the whole cart. — The band and reserve cases let one ask which load the carrier can still bear. Re-read under the defined relations (registry at 2fabada680): Reserve depletion is the wrong law because a-need-with-a-cap captures the upper load limit crossed by a cartful of feathers, which leaves nothing further about how long activity can continue without support. Version 4 re-read: step 4, scope unchanged. Treating load as the capped condition, the upper margin explains why enough individually light feathers can put the whole cart out of service. It gives only one side of the exact band. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)
 
