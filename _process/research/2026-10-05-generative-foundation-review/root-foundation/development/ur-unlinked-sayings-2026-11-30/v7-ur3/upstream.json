@@ -1,8 +1,74 @@
 {
-  "reviewed": "MP7 739fdfac9 against the UR3 source snapshot c12450c041",
-  "lines": [112, 157, 199, 278, 280, 334],
-  "reason": "An independent reader compared the six complete incoming records with each affected reading. The relations, bindings and three blind decisions stand. ShareMixing.no_return_keeps_gap specifies a positive carrier-to-carrier count and two particular starts.",
-  "line": 199,
-  "old": "The record adds what the saying does not state: where the others leave carriers, every pair of courses forgets its start, and where carriers leave others while others leave none, the courses keep their gap.",
-  "new": "The record adds that when others leave carriers, every pair of courses forgets its start uniformly. When carriers leave carriers and others leave no carriers, the courses starting from one carrier with one other and from one other alone keep a positive cross gap equal to their spread at every generation."
+ "reviewed": "MP7 739fdfac9 against the UR3 source snapshot c12450c041",
+ "lines": [
+  112,
+  157,
+  199,
+  278,
+  280,
+  334
+ ],
+ "reason": "An independent reader compared the six complete incoming records with each affected reading. The relations, bindings and three blind decisions stand. ShareMixing.no_return_keeps_gap specifies a positive carrier-to-carrier count and two particular starts.",
+ "line": 199,
+ "old": "The record adds what the saying does not state: where the others leave carriers, every pair of courses forgets its start, and where carriers leave others while others leave none, the courses keep their gap.",
+ "new": "The record adds that when others leave carriers, every pair of courses forgets its start uniformly. When carriers leave carriers and others leave no carriers, the courses starting from one carrier with one other and from one other alone keep a positive cross gap equal to their spread at every generation.",
+ "train": {
+  "reviewed": "TR-30M a04323e23: four further consulted records changed; two internal-model regulation records added.",
+  "lines": [
+   72,
+   79,
+   80,
+   108,
+   109,
+   117,
+   121,
+   245,
+   268
+  ],
+  "reason": "The independent integration reader checked all nine lines and the two new records against the 293 readings. The mountain/sea, price-adjustment and excess/growth clauses supply no universally regulating coupling or internal model. The jury record now gives exact finite unanimity weights and the positivity criterion. Relations and blind decisions stand.",
+  "edits": [
+   [
+    79,
+    "part",
+    "(ninth law)",
+    "(Becoming.JudgingTogether.copy_share)"
+   ],
+   [
+    80,
+    "law",
+    "Becoming.JudgingTogether.copy_share",
+    "Becoming.JudgingTogether.unanimous_course, Becoming.JudgingTogether.unanimous_error_le and Becoming.JudgingTogether.copy_share"
+   ],
+   [
+    80,
+    "part",
+    "unanimity in error meets the copied-reports law, whose unanimous reports share their source's error",
+    "on the independent common-weight model the all-wrong course of odd length n weighs qⁿ, while unanimous copies retain their common source’s error"
+   ],
+   [
+    80,
+    "note",
+    "Read alone, the clause asserts",
+    "At the original reading only the second clause was available. Read alone, it asserts"
+   ],
+   [
+    80,
+    "note",
+    "The claim that the community will not agree on error, in the clause not reached, would speak",
+    "The original reader anticipated that the then-unreached claim about agreement on error would speak"
+   ],
+   [
+    80,
+    "note",
+    "a later reader who reaches the whole hadith should read it against them.",
+    "the UR3 reader subsequently reached the previously missing clause."
+   ],
+   [
+    117,
+    "note",
+    "it states no finite jury whose error is nil",
+    "for every odd finite jury its error mass is positive exactly when the wrong-vote weight q is positive (Becoming.JudgingTogether.jury_error_pos_iff)"
+   ]
+  ]
+ }
 }

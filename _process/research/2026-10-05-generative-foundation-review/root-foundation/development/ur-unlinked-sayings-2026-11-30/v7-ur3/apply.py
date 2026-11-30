@@ -91,6 +91,10 @@ def main():
         if n == correction['line']:
             assert link['note'].count(correction['old']) == 1
             link['note'] = link['note'].replace(correction['old'], correction['new'])
+        for line, field, before, after in correction['train']['edits']:
+            if line == n:
+                assert link[field].count(before) == 1
+                link[field] = link[field].replace(before, after)
         source[n-1] = link
         modified[n] = link
         if link['relation'] == 'no-counterpart':
