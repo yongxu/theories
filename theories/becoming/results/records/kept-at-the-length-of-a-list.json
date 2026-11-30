@@ -353,7 +353,7 @@
         "Becoming.reach_within_pred_length",
         "Becoming.regionStep"
       ],
-      "sha256": "5fc99e5f1c4a3135cc0d801079a39d2c256e406815ecdb9909d0b25cffd04ca5"
+      "sha256": "0fc43c3bb366b5d085844e694afeb6f2a50e15ebe69539d3e405a5a0ee1225a0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
@@ -411,7 +411,7 @@
         "Becoming.GuardHorizon.viable_iff_every_horizon",
         "Becoming.GuardHorizon.viable_persists"
       ],
-      "sha256": "7788acb674068ace5eac5bc2d9e90b8c3a0d69ddfe1620ba1d40a66d35d7d461"
+      "sha256": "11160789c57f629b7004bd51e26e5c0cb48ff521c8610742bb83e596fd9be5d1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
@@ -422,7 +422,7 @@
         "Becoming.Viability.iter_iff_kept",
         "Becoming.Viability.readingStep"
       ],
-      "sha256": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec"
+      "sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarCandidates.lean",
@@ -479,7 +479,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],

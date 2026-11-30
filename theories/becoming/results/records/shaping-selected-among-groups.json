@@ -238,7 +238,7 @@
     {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
-      "sha256": "c68dd25e4a3155b6f39d5490e46763d5170a76ac1493c9a39c87a4b2b03b71d9"
+      "sha256": "152f6835f8835f8564cdbdb5aa657a27a6ea0f8df58ed3fe1123c0ad76fece67"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/us-unequal-sizes/NOTE.md",
@@ -248,7 +248,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],

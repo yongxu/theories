@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F02",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
   "statement": {
     "en": "Given a choice over the readings, good moves chosen from readings exist exactly where each reading has one move good at every configuration giving it. Inquiry can resolve a conflict within a reading but changes the history the response occurs in, as the checked dosing case shows.",
     "zh": "在读数上有选择时，由读数选出的好动作存在，恰当每个读数都有一个在给出它的每个构形上都好的动作。探究能化解一个读数之内的冲突，却改变回应所在的历史，如所检查的给药例所示。"
@@ -83,6 +83,19 @@
         "InquiryChoice.repaired_selection_retains_useful_inquiry",
         "InquiryChoice.repaired_selection_rejects_insufficient_support"
       ]
+    },
+    {
+      "en": "Suppose a policy is best among the open acts at each listed candidate. If the reading cells do not all admit an open act tying its value at every positive-weight listed candidate in the cell, its weighted total strictly exceeds that of every rule choosing an open act at each reading. Given choice from cells into acts, this condition is also necessary.",
+      "declarations": [
+        "Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match",
+        "Becoming.HoldingReadingFit.held_reading_gains_iff"
+      ]
+    },
+    {
+      "en": "Call a reply rule successful when the inquiry is enabled at every designated start and its reply is good at every successor reached from each. Given choice from reading pairs into acts, such a rule exists exactly when the inquiry is enabled at every designated start and each pair of initial reading and step observation admits an act good at all successors reached with it.",
+      "declarations": [
+        "Becoming.InquiryReadingFit.inquiry_reply_iff"
+      ]
     }
   ],
   "hypotheses": [
@@ -93,6 +106,12 @@
     {
       "en": "The dosing model is supplied: a constant loss per step, recorded exactly by the reading step, an additive dose bounded by what is left to give, a two-step horizon, the target and the work each step draws; the selectors are supplied rules, and selecting draws no work.",
       "zh": "给药模型为给定：每步损失恒定且由读取一步精确记录，剂量相加且以剩余可给者为界，时域两步，目标与每步所用之功；选择器为给定规则，选择本身不用功。"
+    },
+    {
+      "en": "The holding comparison uses a list of candidates with natural weights, a list of open acts and natural values. The supplied policy chooses an open act of maximal value at every listed candidate. Even a reading cell with no positive-weight listed candidate requires an open act."
+    },
+    {
+      "en": "The inquiry, designated starts, step relation, initial reading, observation of the step and requirement on its successor are supplied. A reply rule is defined on every reading pair, including pairs that no such step produces."
     }
   ],
   "does_not_show": [
@@ -108,8 +127,15 @@
       "witness": "InquiryChoice.selected_inquiry_can_lack_support"
     },
     {
-      "en": "Anything about other losses, horizons or dose laws: the dosing results are witnesses on named numbers.",
-      "zh": "关于其他损失、时域或剂量律的任何结论：给药结果是具名数值上的见证。",
+      "en": "The numbered dosing examples use fixed parameter values. The guarded selector’s guarantee covers every loss in the supplied interval if it selects inquiry or an immediate dose under the given two-step dose law.",
+      "kind": "scope"
+    },
+    {
+      "en": "The new inquiry law concerns one supplied inquiry. Selecting among inquiries and pricing the wait lie outside the comparison.",
+      "kind": "scope"
+    },
+    {
+      "en": "The proposed union of the selection, move, own-act and holding proofs was withdrawn. The holding case uses its own weighted tie law. The inquiry case invokes the fibre theorem on pairs of readings.",
       "kind": "scope"
     }
   ],
@@ -138,12 +164,10 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked: GuardHorizon and Keeping by the consolidated core checker (Lean 4.29.1, receipt 20261025T212948.819150Z), empty axiom reports; InquiryChoice by its package checker (Lean 4.30.0-rc2 with Mathlib), axioms as named. The reading-policy declarations now live in Keeping under their original names. Read against the Lean for this record; not independently reviewed.",
-    "zh": "Lean 实查：GuardHorizon 与 Keeping 经合并核心检查器（Lean 4.29.1，回执 20261025T212948.819150Z），公理报告皆空；InquiryChoice 经其包检查器（Lean 4.30.0-rc2 与 Mathlib），公理如所列。由读数决定策略的诸声明现位于 Keeping，声明名如旧。为本记录对照 Lean 审读；未经独立审查。"
+    "en": "The previous core receipt covers the policy declarations before their move. The combined core run must bind Keeping, GuardHorizon and the new RuleAndWeighing source. The independent InquiryChoice package receipt still binds the dosing results. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report."
   },
   "next_delta": {
-    "en": "State the dosing case on the core: inquiry as a move of a process whose readings are formed by its own steps, so that when inquiry serves the response is read from the reachable readings rather than from named numbers.",
-    "zh": "在核心上陈述给药例：探究作为一个过程的动作，其读数由其自身之步形成，使探究何时有助于回应由可达读数读出，而非由具名数值。"
+    "en": "Compare several available inquiries, including what each wait costs. The general one-step law can be specialized to the dosing process by identifying its step relation, observations and replies."
   },
   "correspondence": {
     "en": "Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the proposed reading. The worker-handoff study checks the common-response question by exhaustive replay against individual client deadlines on a journal and SQLite queue.",
@@ -156,15 +180,48 @@
     "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible",
     "InquiryChoice.observed_class_policy_iff"
   ],
-  "dependencies": [],
-  "related": [
+  "dependencies": [
     {
       "id": "finite-continuation-plans",
       "detail": {
         "en": "Viability for n steps is a plan branching on observations, and given a choice over observations the equivalence holds for any type; here the one-step choice from readings and its use for a guard.",
         "zh": "保持 n 步即依观察分支之计划，在观察上有选择时等价对任意类型成立；此处为由读数作一步选择及其对守护条件之用。"
+      },
+      "relation": "formal-reuse",
+      "interface": {
+        "output": {
+          "en": "Viability.Seen gives the successors reached by an act from the designated starts at one supplied observation. Viability.ChoiceOver states choice from observations into acts."
+        },
+        "input": {
+          "en": "The cell of successors sharing the initial reading and observation of the inquiry step, and the choice hypothesis used to assemble its reply."
+        },
+        "conditions": {
+          "en": "Instantiate the observation at a step from s to t by the pair consisting of the initial reading at s and the observation of that step."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean"
       }
     },
+    {
+      "id": "what-holding-for-a-reading-is-worth",
+      "detail": {
+        "en": "HoldingReadingFit uses after_le_after and after_eq_after_iff to compare an open rule with the best policy, then cell_policy_iff for the converse. This weighted case meets the fibre description by recognition."
+      },
+      "relation": "formal-reuse",
+      "interface": {
+        "output": {
+          "en": "An open rule totals at most a policy best at each listed candidate, equal exactly when they tie on positive-weight candidates; with choice over cells, a tying cell rule exists where each cell admits one."
+        },
+        "input": {
+          "en": "The total bound and tie criterion give strict gain when the cells cannot all match the best policy. The tying cell rule proves the converse."
+        },
+        "conditions": {
+          "en": "Use the same candidate list, weights, values and open acts for both policies. A supplied policy is best at every listed candidate. The converse uses choice from cells into acts."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean"
+      }
+    }
+  ],
+  "related": [
     {
       "id": "testing-within-couplings",
       "detail": {
@@ -210,9 +267,30 @@
         "Becoming.GuardHorizon.fiber_of_uniform",
         "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible",
         "Becoming.Viability.ChoiceOver",
-        "Becoming.Viability.choiceOver_fin"
+        "Becoming.Viability.choiceOver_fin",
+        "Becoming.Viability.Seen"
       ],
       "sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d"
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean",
+      "sha256": "05ce5fa733e9cca47f2de3fe29b85d9d7ea72a2b2c8d2f59a36d8a2ba93146aa",
+      "declarations": [
+        "Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match",
+        "Becoming.HoldingReadingFit.held_reading_gains_iff",
+        "Becoming.InquiryReadingFit.inquiry_reply_iff"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
+      "sha256": "edfbaeb95b61d480cc844066735654eebeed97b34d3c0c3dd1b94135f3846d78",
+      "declarations": [
+        "Becoming.HeldForReading.after_le_after",
+        "Becoming.HeldForReading.after_eq_after_iff",
+        "Becoming.HeldForReading.cell_policy_iff"
+      ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean",
@@ -265,7 +343,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],
@@ -290,6 +368,20 @@
       "sha256_pointer": "/modules/5/source_sha256",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RuleAndWeighing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.HeldForReading",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -306,6 +398,24 @@
     },
     {
       "en": "26 November 2026 (AI-written): added the finite worker-handoff correspondence. The policy is exported from the separately checked EndogenousHeadroomDP prototype. The common-response law here supplies the comparison question."
+    },
+    {
+      "en": "Previous next step. State the dosing case on the core: inquiry as a move of a process whose readings are formed by its own steps, so that when inquiry serves the response is read from the reachable readings rather than from named numbers.",
+      "zh": "先前的下一步。在核心上陈述给药例：探究作为一个过程的动作，其读数由其自身之步形成，使探究何时有助于回应由可达读数读出，而非由具名数值。"
+    },
+    {
+      "en": "Row DT adds the holding and inquiry cases of the fibre law. The fibre theorem keeps its name in Becoming.Keeping. The Chinese for the additions, validation_scope and next_delta is owed. Bind the core proofs to the combined run at install."
+    },
+    {
+      "en": "Replaced the dosing scope sentence in English; its Chinese is owed. The earlier wording covered only the numbered examples. Earlier wording: Anything about other losses, horizons or dose laws: the dosing results are witnesses on named numbers.",
+      "zh": "给药例的范围说明已改写英文，修订后的中文待补。原说明只适用于取定数值的例子。原文为：关于其他损失、时域或剂量律的任何结论：给药结果是具名数值上的见证。"
+    },
+    {
+      "en": "zh owed — laws[7–8], hypotheses[2–3], does_not_show[2–4], validation_scope, next_delta, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, dependencies[1].detail, history[5]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：laws[7–8], hypotheses[2–3], does_not_show[2–4], validation_scope, next_delta, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, dependencies[1].detail, history[5]。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
     }
   ]
 }

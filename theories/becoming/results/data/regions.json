@@ -3240,6 +3240,76 @@
       "region": "knowing",
       "base": "general",
       "note": "two runs kept related off what a difference reaches (row AU); four inductions of Testing, TimedResponse, Observation and Thresholds as cases"
+    },
+    "comparing-courses-by-keeping-widening": {
+      "region": "significance",
+      "base": "old-base",
+      "note": "priority for courses that keep widening, its compatibility with eventual widening, and what finite records can decide (row DT/S, 07)"
+    },
+    "counted-levels-that-carry-an-opening": {
+      "region": "significance",
+      "base": "general",
+      "note": "a carrier of retained and recurring new admissions takes arbitrarily many distinct values (row DT/R, 02)"
+    },
+    "how-much-of-a-fresh-reading-keeps-a-margin": {
+      "region": "knowing",
+      "base": "general",
+      "note": "fresh and retained weights determine an exact tracking margin and settling rate (row DT/F, 03)"
+    },
+    "renewal-from-an-opening": {
+      "region": "life",
+      "base": "frame",
+      "note": "widening of the held possible, recurring arising and ceasing, and the cost of a record counted as a level (row DT/R, 04)"
+    },
+    "the-cost-of-acting-on-old-readings": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the sharp tracking cost of the newest reading's age and of the weighted mean age (row DT/F and J, 03)"
+    },
+    "what-does-not-end-holds-room": {
+      "region": "root",
+      "base": "old-base",
+      "note": "room left by lasting members of a bounded census and when withholding is invisible to a reader (row DT/F, 01)"
+    },
+    "when-an-older-reading-helps": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the minimax width of an equal reading window and when such a window improves on the newest (row DT/N, 03)"
+    },
+    "where-two-classmates-split": {
+      "region": "root",
+      "base": "general",
+      "note": "refinement of kinds defined by future readings, the location of a split, and the widening of least-member names (row DT/K, 01)"
+    },
+    "division-across-permitted-conditions": {
+      "region": "collective",
+      "base": "general",
+      "note": "Hall's condition; division across conditions within every provision (row WT, 05, 荀子's 分)"
+    },
+    "how-many-reports-preserve-local-answers": {
+      "region": "knowing",
+      "base": "general",
+      "note": "k reports exactly where the conflict graph is k-colourable; two fail at a parity contradiction (row WT, 03)"
+    },
+    "one-end-when-forks-rejoin": {
+      "region": "root",
+      "base": "general",
+      "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
+    },
+    "when-clearing-receipts-raises-the-assessment": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a ledger that clears names charges recurring liabilities again; Huang Zongxi's law (row WT, 05)"
+    },
+    "when-two-periodic-readings-meet": {
+      "region": "knowing",
+      "base": "general",
+      "note": "two periodic readings: which phases meet, once per lcm window; the kernel phase lemma as a case (row WT)"
+    },
+    "when-a-tree-can-supply-every-withdrawal": {
+      "region": "root",
+      "base": "general",
+      "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
     }
   },
   "modules": {

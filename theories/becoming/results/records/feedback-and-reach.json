@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
   "statement": {
     "zh": "反馈至多承载影响闭包，部分在所到达之处显出：平衡的流中水平随其交换；在某步之前没有到达的，在该步有与无部分时同样被接纳。",
     "en": "Feedback carries at most the influence closure, and a part shows where it reaches: in a balanced flow levels follow their exchanges, and whatever a part has not reached before a step is admitted alike with and without it there."
@@ -117,6 +117,12 @@
         "Becoming.Clearing.clearer_own",
         "Becoming.Clearing.reaches_dweller"
       ]
+    },
+    {
+      "en": "Withhold a part’s exchanges from the same initial levels. If balance holds on a condition at every step before t and each present withheld member takes exactly as much from that condition as it gives there at each such step, its level at t agrees with and without the part.",
+      "declarations": [
+        "Becoming.Flow.level_eq_of_even_members"
+      ]
     }
   ],
   "hypotheses": [
@@ -143,6 +149,9 @@
     {
       "en": "Discrete steps, counted from step 0; natural-number levels, needs and amounts.",
       "zh": "离散的步（从第 0 步计）；自然数的水平、所需与数量。"
+    },
+    {
+      "en": "The per-member equality test needs balance only on the condition being read and only at the steps strictly before the reading."
     }
   ],
   "does_not_show": [
@@ -179,8 +188,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261013T094743.528770Z，同一字节在 20261013T221720.428753Z 再次通过；Continuation 的当前字节绑定回执 20261014T141427.442103Z）：Becoming.Feedback 的定理公理报告为空；检查器并核对核心纯净。作者反审见整合文档；整合之前经第十六次独立审查，其处理之后的文本尚未经独立审查。",
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261013T094743.528770Z, the same bytes passing again in 20261013T221720.428753Z; current Becoming.Continuation bound to receipt 20261014T141427.442103Z): the theorems of Becoming.Feedback have empty axiom reports; core purity verified. Author counterreview in the integration note; the sixteenth independent review read it before integration, and the text after its treatment is not yet independently reviewed."
+    "en": "The earlier consolidated receipt covered the Feedback results before the quiet-exchange proof was folded. The combined core run must bind the revised Feedback source and the shared theorem in Retaining. The source bindings retained for Admission, Flow, Clearing, Regions and Continuation refer to their previously checked versions. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report."
   },
   "next_delta": {
     "zh": "中心怎样表示其所及。在给出的、读已立者的交换律之下，comparison-where-the-rest-responds 与 counterfactual-is-the-course 在回应所及之内决定比较，不另给第二个流与回应。",
@@ -321,13 +329,19 @@
         "zh": "回答其下一步中的度量：其余遵从具有给定耦合强度之律时，到达的差别至多是所携带的量，且恰好达到（most_difference_arrives）。",
         "en": "Answers the measure in its next step: where the rest follows a law with given coupling strengths, the difference that arrives is at most the carried amount, which is attained (most_difference_arrives)."
       }
+    },
+    {
+      "id": "the-run-classes-and-widening",
+      "detail": {
+        "en": "In a balanced flow satisfying Taking and Acting, a part that is always inactive has neither a take nor a gift at any condition. Applying the per-member test at each condition and step yields equal levels and hence equal admission."
+      }
     }
   ],
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
       "role": "proof",
-      "sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
       "declarations": [
         "Becoming.Flow.Balances.levels_agree",
         "Becoming.Flow.Balances.support_agrees",
@@ -370,6 +384,14 @@
         "Becoming.Late.flow",
         "Becoming.Late.web",
         "Becoming.Late.latePart"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "declarations": [
+        "Becoming.Flow.level_eq_of_even_members"
       ]
     },
     {
@@ -436,18 +458,11 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],
   "proof_bindings": [
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Feedback",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Admission.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -480,6 +495,20 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Continuation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Feedback",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Retaining",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -577,6 +606,16 @@
     },
     {
       "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
+    },
+    {
+      "en": "Row DT, frozen payload 36cf73fab. The shared proof of the quiet-exchange and inactive-part cases now lives in Retaining. The Feedback source hash follows its shortened proof. Its former core binding and the new Retaining binding are due with the combined run. The added law and hypothesis await Chinese."
+    },
+    {
+      "en": "zh owed — laws[10], hypotheses[6], validation_scope, related[4].detail, history[24]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：laws[10], hypotheses[6], validation_scope, related[4].detail, history[24]。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
     }
   ],
   "text_versions": [

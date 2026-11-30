@@ -182,7 +182,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending.",
+    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
     "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树的回执与源码绑定待补。"
   },
   "next_delta": {
@@ -200,7 +200,7 @@
     "autocatalytic closure of a lasting composition",
     "Becoming.WhatLasts.lasting_composition_fed_from_a_loop",
     "Becoming.WhatLasts.lasting_composition_plural_loop",
-    "Becoming.WhatLasts.hasPredecessors_iff_reached_from_cycle"
+    "Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle"
   ],
   "dependencies": [
     {
@@ -374,23 +374,38 @@
       "sha256": "c23b58cc91311f8bfb7d9f59a4243e1d1da563f315bdbe22b99870702e1ed28d"
     },
     {
-      "path": "TO-BIND",
-      "role": "receipt",
-      "sha256": "TO-BIND"
-    },
-    {
       "path": "sources/15-codex-theory-conversations/2026-11-30-no-toy-work-the-link-to-complete.md",
       "role": "provenance",
       "sha256": "55e5ff63909956b77e4bb6a873537f3adf808ccc9434ca963da11b6e78a3462f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
-      "receipt": "TO-BIND",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
       "success_pointer": "/status",
-      "success_value": "TO-BIND"
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FiniteCycles",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Centers.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Centers",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [

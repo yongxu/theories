@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F02",
-  "reviewed_at_utc": "2026-11-02T05:15:44+00:00",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
   "statement": {
     "en": "The occurrences whose closure under a relation stays in a region form its largest closed part, the invariance kernel at a process's steps. A response common over a reading within a requirement exists exactly where the acts' kernels cover the situations: judgment is viability indexed by acts.",
     "zh": "依一关系之闭包留在一区域之内的诸事，构成该区域对该关系封闭的最大部分，在一过程之步即不变核。读之共应在要求之内存在，当且仅当诸行之不变核遍盖诸情境：判断即以行为索引的生存性。"
@@ -99,6 +99,12 @@
         "Becoming.GuardHorizon.uniform_policy_iff_common",
         "Becoming.GuardHorizon.ungiven_reading_not_uniform"
       ]
+    },
+    {
+      "en": "Fix reading and act types in Type. Turning a common response over equal readings into a good rule for every configuration type in Type, every surjective reading and every requirement is equivalent to choice from the reading type into the act type.",
+      "declarations": [
+        "Becoming.InquiryReadingFit.common_to_rule_iff_choice"
+      ]
     }
   ],
   "hypotheses": [
@@ -124,11 +130,6 @@
       "en": "Which requirement is right or better: the requirement is supplied, and no law here ranks requirements.",
       "zh": "哪个要求是对的或更好：要求为所给，此处无律排序要求。",
       "kind": "non-implication"
-    },
-    {
-      "en": "That choice over the reading and act types follows from a rule for one fixed reading and requirement. For fixed types, the proved converse ranges over every surjective reading and every requirement (InquiryReadingFit.common_to_rule_iff_choice in Becoming.RuleAndWeighing).",
-      "zh": "仅由一个固定读数映射和一个固定要求所得的规则，能推出读数类型与行类型间的选择。对固定的两类型，已证的逆向命题遍及所有满射读数和所有要求（Becoming.RuleAndWeighing 中的 InquiryReadingFit.common_to_rule_iff_choice）。",
-      "kind": "converse"
     },
     {
       "en": "That every situation having an act whose requirement holds at every situation the reading relates to it gives a common response, for a reading that is not both reflexive and transitive (here reflexive and symmetric, not transitive).",
@@ -216,6 +217,18 @@
       "detail": {
         "en": "The seventh law reads that record's uniform policy: uniform_policy_iff_common is its uniform_policy_iff_fiber_feasible with, every reading given, the condition rearranged into this record's covering law, and its example statewise_not_uniform is re-proved from this record's witness, its statement unchanged.",
         "zh": "第七律读该记录之一致策略：uniform_policy_iff_common 即其 uniform_policy_iff_fiber_feasible，每一读数皆被给出时，条件改写为本记录之遍盖律；其例 statewise_not_uniform 由本记录之见证重证，陈述不变。"
+      },
+      "interface": {
+        "output": {
+          "en": "Given choice from readings into acts, a good rule on readings exists exactly when every reading has one act good throughout its fibre."
+        },
+        "input": {
+          "en": "For a surjective reading, fibre feasibility is equivalent to common response, so choice supplies a rule for each common response."
+        },
+        "conditions": {
+          "en": "The reading and act types are fixed. Each reading is attained, and the same requirement applies throughout the comparison."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean"
       }
     }
   ],
@@ -312,6 +325,14 @@
       ]
     },
     {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean",
+      "sha256": "05ce5fa733e9cca47f2de3fe29b85d9d7ea72a2b2c8d2f59a36d8a2ba93146aa",
+      "declarations": [
+        "Becoming.InquiryReadingFit.common_to_rule_iff_choice"
+      ]
+    },
+    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/DESIGN.md",
       "role": "provenance",
       "sha256": "9aee44a4e51a0e890bf3be5cf44ad4f92eac12e7b0611f007c893b5bff1fa219",
@@ -332,7 +353,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],
@@ -364,6 +385,13 @@
       "sha256_pointer": "/source_sha256/Becoming.GuardHorizon",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RuleAndWeighing",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -374,6 +402,16 @@
     {
       "en": "2 November 2026, board item SJ's last parts: the seventh law, GuardHorizon's bridge (uniform_policy_iff_common and its witness ungiven_reading_not_uniform), with statewise_not_uniform re-proved from the sixth law's witness; checked at core receipt 20261102T051236.940686Z; the map of what a response takes in at 08 §7 and one sentence in 07 §5 land with it.",
       "zh": "2026年11月2日，工作板条目 SJ 之余部：第七律，GuardHorizon 之桥（uniform_policy_iff_common 及其见证 ungiven_reading_not_uniform），statewise_not_uniform 由第六律之见证重证；由核心回执 20261102T051236.940686Z 检查；08 §7 之回应所取者之图与 07 §5 之一句随之落地。"
+    },
+    {
+      "en": "Row DT. Added the choice equivalence from RuleAndWeighing. Its proof applies the common-response theorem for the identity reading and the surjective-reading rule theorem now in Keeping. The train owes Chinese for the additions and the combined core receipt."
+    },
+    {
+      "en": "zh owed — laws[7], dependencies[4].interface.output, dependencies[4].interface.input, dependencies[4].interface.conditions, history[2]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：laws[7], dependencies[4].interface.output, dependencies[4].interface.input, dependencies[4].interface.conditions, history[2]。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
     }
   ]
 }

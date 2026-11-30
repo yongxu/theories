@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T21:14:48Z",
+  "reviewed_at_utc": "2026-11-30T06:38:50+00:00",
   "statement": {
     "en": "On shared independent draws the larger geometric block wins on a share tending to one, whatever the means; a block below holding ends below each fixed fraction of its start on a share tending to one. At a fixed horizon a capped stake reaches r times Kelly wealth on at most 1/r of the weight."
   },
@@ -224,7 +224,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],

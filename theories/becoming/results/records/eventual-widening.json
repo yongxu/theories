@@ -8,10 +8,10 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
   "statement": {
-    "en": "Eventual widening is first-order widening on late tails: with widening a strict partial order, never reversing it, reading only tails, dense both ways and insulable against every record. Widening sees neither keeping widening nor what carries a range. Near-definitional; 生生's second order stays open.",
-    "zh": "最终扩大是晚期尾段上的一阶扩大：与扩大合为严格偏序，从不逆转扩大，只读尾段，其判定两向皆稠密、可对一切记录隔绝。扩大既看不见持续扩大，也看不见承载一个范围者。近乎定义；扩大的二阶方向仍未定。"
+    "en": "Widening on late tails joins widening in a strict partial order. If some course eventually widens a fixed one, either verdict fits any prefix. Widening can miss continued opening and its carrier. Comparing courses by keeping widening gives a second order; when its priority is warranted stays open.",
+    "zh": "晚期尾段上的扩大与扩大合为严格偏序。若有进程最终扩大某一固定进程，则任一前缀皆可延续至两种判定中的任一种。扩大可看不出持续开出及其承载者。按是否持续扩大比较进程给出一种二阶序；何时应赋予它优先地位仍待回答。"
   },
   "laws": [
     {
@@ -243,8 +243,8 @@
   ],
   "does_not_show": [
     {
-      "en": "The second-order direction of widening, a range whose widening keeps widening compared with one merely wider now: eventual widening needs no growth (a steady course eventually widens one that collapses) and is silent on a lag. It stays open, and the study names what a next attempt needs.",
-      "zh": "扩大的二阶方向，即扩大持续扩大的范围与仅当下更宽者之比较：最终扩大无需增长（稳定的进程最终扩大崩溃者），且对滞后不置一词。它仍未定，研究列出下一次尝试所需。",
+      "en": "The second-order direction of widening, a range whose widening keeps widening compared with one merely wider now: eventual widening needs no growth (a steady course eventually widens one that collapses) and is silent on a lag. Comparing courses by keeping widening gives one; when its priority is warranted stays open.",
+      "zh": "扩大的二阶方向，即扩大持续扩大的范围与仅当下更宽者之比较：最终扩大无需增长（稳定的进程最终扩大崩溃者），且对滞后不置一词。按是否持续扩大比较进程给出一种二阶序；何时应赋予它优先地位仍待回答。",
       "kind": "scope"
     },
     {
@@ -300,7 +300,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410.",
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T152131.281884Z）：Becoming.EventualWidening 与 Becoming.EventualWideningInstances，142 项声明，公理报告皆空，本记录全引。于一会话中构建；另一 AI 代理作独立只读审查，其所见皆采，修订复查，见研究第 410 节。"
   },
   "next_delta": {
@@ -422,6 +422,13 @@
       "detail": {
         "en": "What a course keeps reachable: covering implies inclusion now, so it puts a range that keeps widening above one wider now that starts a course only read with a lag, and not every such pair.",
         "zh": "进程保持可达者：覆盖蕴含当下之包含，故仅带滞后读时把持续扩大之范围置于起进程且当下更宽者之上，且非每一此种对。"
+      }
+    },
+    {
+      "id": "comparing-courses-by-keeping-widening",
+      "detail": {
+        "en": "The keeper-first order ranks every course that keeps widening above every course that does not and agrees with eventual widening within each status.",
+        "zh": "优先持续扩大的序将每个持续扩大的进程置于每个不持续扩大的进程之上，两者状态相同时则与最终扩大一致。"
       }
     }
   ],
@@ -579,7 +586,7 @@
         "Becoming.Web.splice_from",
         "Becoming.Web.stepBound"
       ],
-      "sha256": "fa4c95fd910cff1300cf53d44182a7f472935d53c93d7b3eca4393af0e31df09"
+      "sha256": "54ff76acfa95437d4e3f0d8542ed6fdb8ec339df9c8ff91f2eb4b5fa724c491f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regions.lean",
@@ -624,7 +631,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "fc01ab23c3b7ad7ca3bf0a672a53e40c60069b9e9649305942f968e85a2627e7"
+      "sha256": "7d5ae9dbe6d789e227a5bae90036c633355b78407be2d15fd0c174829618e040"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
@@ -637,7 +644,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],
@@ -650,6 +657,13 @@
       "success_value": "passed"
     },
     {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWideningInstances.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EventualWideningInstances",
@@ -657,9 +671,44 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regions.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "sha256_pointer": "/source_sha256/Becoming.Regions",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ContinuedClasses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Verification",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Horizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Horizon",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Weightings",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Admission.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Admission",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -704,6 +753,13 @@
     {
       "en": "10 November 2026, AG eighth pass: the fifth law says \"the characterization of widening by weightings\" for \"the weighting characterization of C\": the weightings characterize widening, and C is a requirement on an order. No law changed (on the seventh pass's two cold readings and Ren's messages 9 to 12, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).",
       "zh": "2026年11月10日，AG 第八轮：第五律「C 的加权刻画」改言「以加权对扩大的刻画」：加权所刻画者是扩大，C 是对次序的一项要求。诸律不变（据第七轮两份冷读与 Ren 之第 9 至 12 条，sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md）。"
+    },
+    {
+      "en": "Row DT updates the scope in English and Chinese. The cited validation describes the earlier core run. The changed proof sources await rebinding after the combined core run. All existing laws retain both language versions.",
+      "zh": "DT 行更新范围说明的中英文。所引核验记述先前的核心核验。证明源文件有改动者，待合并核心核验后重新绑定。原有定理条目的中英文均照旧。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
     }
   ]
 }

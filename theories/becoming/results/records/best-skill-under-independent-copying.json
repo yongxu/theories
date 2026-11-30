@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T21:14:48Z",
+  "reviewed_at_utc": "2026-11-30T06:38:50+00:00",
   "statement": {
     "en": "In nonempty cohorts copying the last best by independent unit steps, the learner share ending against the bias vanishes along odd horizons. Mean change is linear in time at positive total weight, and with positive gain weight the bias is toward a fall below the first rising size except at a tie."
   },
@@ -470,7 +470,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],

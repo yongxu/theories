@@ -1,0 +1,279 @@
+{
+  "schema_version": 2,
+  "id": "where-two-classmates-split",
+  "title": {
+    "en": "Where two classmates split"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
+  "statement": {
+    "en": "With refining future classes, earlier membership settled along the joint new orbit and a finite reading exposing refuted agreement, earlier classmates split exactly when a pair there still shares an earlier kind and either reads differently now or steps into different earlier kinds."
+  },
+  "laws": [
+    {
+      "en": "Take two starts of one earlier kind. Suppose later kinds refine earlier ones, earlier membership is settled along the joint new orbit, and refuted new agreement gives a finite separating reading. The starts split exactly when some pair on that orbit still shares an earlier kind and either reads differently now or steps into different earlier kinds.",
+      "declarations": [
+        "Becoming.Law.split_iff_read_or_step_on_orbit"
+      ]
+    },
+    {
+      "en": "For starts related by E, where equal new futures imply E, their new futures agree exactly when every E-related pair on their joint new orbit reads alike and has E-related successors. Given instead a separating reading at h and settled E-membership through h, one can locate a reading or step break by h, with all pairs through that place E-related.",
+      "declarations": [
+        "Becoming.Law.sameFuture_iff_read_and_carry_on_orbit",
+        "Becoming.Law.break_by_separating_reading"
+      ]
+    },
+    {
+      "en": "With earlier membership settled and new readings decidably comparable along the joint new orbit, uniformly finding a reading or step break for two earlier classmates from refuted new agreement is equivalent to Markov’s principle for binary streams.",
+      "declarations": [
+        "Becoming.LocatingKindChange.locating_splits_iff_markov"
+      ]
+    },
+    {
+      "en": "For two members of a finite list closed under the step, with reading equality settled on the list, either their futures agree or a reading separates them before the list’s length minus one. If one list contains every configuration, both readings have settled equality and later kinds refine earlier ones, some earlier kind splits exactly when the new reading or step breaks some earlier class.",
+      "declarations": [
+        "Becoming.Law.sameFuture_or_parts_before",
+        "Becoming.Law.listed_strictRefinement_iff_read_or_step"
+      ]
+    },
+    {
+      "en": "On natural-numbered configurations, decidable future equivalence gives each kind a least member. If later kinds refine earlier ones and each kind at both stages has a least member, some least member is new exactly when some earlier classmates split.",
+      "declarations": [
+        "Becoming.Law.firstOfKind_exists",
+        "Becoming.Law.newFirstOfKind_iff_split"
+      ]
+    },
+    {
+      "en": "On natural-numbered configurations with decidable future equivalence at every stage and each later kind contained in a kind at every preceding stage, the least-member names keep widening exactly when at every stage some pair of classmates splits at a later stage, and exactly when names arise arbitrarily late outside every finite list.",
+      "declarations": [
+        "Becoming.Law.firstOfKind_opening"
+      ]
+    },
+    {
+      "en": "On numbered configurations assume decidable future equivalence at each stage, refinement at each next stage and a finite separating reading there for every pair that splits across that change. Least-member names arise arbitrarily late outside every finite list exactly when, arbitrarily late, the next reading distinguishes some current classmates or the next step sends them into different current kinds.",
+      "declarations": [
+        "Becoming.Law.firstOfKind_arises_iff_read_or_step"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "At each stage a determined step and a reading on the same configuration type define a kind. Two configurations belong to one kind when their readings at every equal offset agree."
+    },
+    {
+      "en": "Refinement means every pair with equal later futures has equal earlier futures. Refinement alone suffices to infer disagreement from a break. Locating a break from a finite separating reading uses settled earlier membership along the orbit through that horizon."
+    },
+    {
+      "en": "The uniform location equivalence uses a decision procedure for each comparison of new readings on the orbit and a proof or refutation of each earlier membership there. Markov’s principle says a binary stream whose being false everywhere is refuted has a true entry."
+    },
+    {
+      "en": "For the widening of names the configuration type is the natural numbers. The step and reading can vary by stage. A name is a class’s least index. A name arises across a step when it holds at the end and was absent at the start."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A swap can send earlier classmates into different earlier kinds while a constant new reading makes all new futures agree. The implication from such a break to a split needs refinement.",
+      "kind": "converse",
+      "witness": "Becoming.ChangedKindCases.exchange_without_reading"
+    },
+    {
+      "en": "Changing both the reading and the step can preserve every kind.",
+      "kind": "non-implication",
+      "witness": "Becoming.ChangedKindCases.change_keeps_classes"
+    },
+    {
+      "en": "Two classmates can split while their starting pair has neither a reading break nor a step break. The break can occur further along their joint orbit.",
+      "kind": "non-implication",
+      "witness": "Becoming.ChangedKindCases.split_first_appears_later"
+    },
+    {
+      "en": "A finite separating reading alone does not locate a class break. On the three-place witness the classmates read differently at step one, and exhibiting any local break settles equality of two arbitrary earlier reading values.",
+      "kind": "non-implication",
+      "witness": "Becoming.LocatingKindChange.locating_split_iff_equality_decision"
+    },
+    {
+      "en": "Without refinement a split can accompany a merger and leave every least-member name unchanged.",
+      "kind": "non-implication",
+      "witness": "Becoming.Law.MovedClass.split_with_same_first_members"
+    },
+    {
+      "en": "Widening least-member names can coexist with a population in which only zero is active and no new kind arises.",
+      "kind": "non-implication",
+      "witness": "Becoming.Law.ReadingThrough.widening_with_only_zero_active"
+    },
+    {
+      "en": "The configurations, step and reading at each stage are supplied. How a system acquires configurations or chooses its next couplings lies beyond this construction.",
+      "kind": "scope"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean",
+      "detail": {
+        "en": "ChangedKindCases.exchange_without_reading swaps Boolean coordinates while reading a constant. ChangedKindCases.change_keeps_classes flips the hidden bit and reverses the first-bit reading, preserving every class."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean",
+      "detail": {
+        "en": "ChangedKindCases.split_first_appears_later starts at 0 and 1 with one earlier class. Under successor and the predecessor reading, their readings first differ after one step."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean",
+      "detail": {
+        "en": "LocatingKindChange.locating_split_iff_equality_decision uses stay, leave and arrive. Stay and leave read apart at step one. Exhibiting a reading or step break somewhere is equivalent to x = y or x ≠ y for the two supplied values. LocatingKindChange.locating_stream_split_iff_true compares a stream whose all-false reading is refuted with the constant false stream. Exhibiting a break yields a true entry."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean",
+      "detail": {
+        "en": "Law.MovedClass.split_with_same_first_members keeps 0 and 1 as the only least members while 2 leaves the class of 0 and joins that of 1. Law.ReadingThrough.widening_with_only_zero_active distinguishes each index below the stage and groups the tail, with only zero active in the separate population."
+      }
+    }
+  ],
+  "validation_scope": {
+    "en": "The orbit criterion, constructive location and widening of names are theorems in FormedKinds. The Boolean-pair, three-place, stream and numbered-population witnesses give their stated limits. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Describe a course in which the supply of configurations or the later couplings are themselves formed."
+  },
+  "correspondence": {
+    "en": "At each stage the future readings determine a partition of supplied configurations. Using the least-member names themselves as a population realizes each such name. Realization in a separately given active population requires its own premise."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean",
+  "aliases": [
+    "Becoming.Law.split_iff_read_or_step_on_orbit",
+    "Becoming.LocatingKindChange.locating_splits_iff_markov",
+    "Becoming.Law.firstOfKind_opening"
+  ],
+  "dependencies": [
+    {
+      "id": "the-split-that-makes-sense",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The orbit criterion uses the coarseness and step preservation of future equivalence."
+      },
+      "interface": {
+        "output": {
+          "en": "Equal futures preserve the present reading and are preserved by the step. Every relation doing both lies within future equivalence."
+        },
+        "input": {
+          "en": "Apply coarseness to the pairs reached together along the new orbit, and carry equal futures forward from a pair of starts."
+        },
+        "conditions": {
+          "en": "A determined step and reading on one configuration type."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean"
+      }
+    },
+    {
+      "id": "identification-where-bounded",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The finite-list case uses the finite horizon for future agreement."
+      },
+      "interface": {
+        "output": {
+          "en": "On a closed list with reading equality settled, agreement for the first length minus one readings determines equality of futures."
+        },
+        "input": {
+          "en": "Finite search gives equal futures or a separating time, discharging the location premises when the list contains all configurations."
+        },
+        "conditions": {
+          "en": "The starts are list members, the step preserves membership, and reading equality is settled on the list."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean",
+      "sha256": "971eba2eeda5be3416f4e6996de4538c2911a410f07c2bc29553eaf70fc9fd50",
+      "declarations": [
+        "Becoming.Law.split_iff_read_or_step_on_orbit",
+        "Becoming.Law.sameFuture_iff_read_and_carry_on_orbit",
+        "Becoming.Law.break_by_separating_reading",
+        "Becoming.LocatingKindChange.locating_splits_iff_markov",
+        "Becoming.Law.sameFuture_or_parts_before",
+        "Becoming.Law.listed_strictRefinement_iff_read_or_step",
+        "Becoming.Law.firstOfKind_exists",
+        "Becoming.Law.newFirstOfKind_iff_split",
+        "Becoming.Law.firstOfKind_opening",
+        "Becoming.Law.firstOfKind_arises_iff_read_or_step",
+        "Becoming.ChangedKindCases.exchange_without_reading",
+        "Becoming.ChangedKindCases.change_keeps_classes",
+        "Becoming.ChangedKindCases.split_first_appears_later",
+        "Becoming.LocatingKindChange.locating_split_iff_equality_decision",
+        "Becoming.Law.MovedClass.split_with_same_first_members",
+        "Becoming.Law.ReadingThrough.widening_with_only_zero_active",
+        "Becoming.LocatingKindChange.locating_stream_split_iff_true"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/IdentificationRuns.lean",
+      "sha256": "e18cc3cf73fb2e1489958d9dcc9fff0408603c512697dc441fc26002d23eb627",
+      "declarations": [
+        "Becoming.Law.sameFuture_coarsest"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Identification.lean",
+      "sha256": "5f8eaa5d7e6255243ab0a72df9a711c0a49da7e361b0b413c906adedc84d31ac",
+      "declarations": [
+        "Becoming.Law.sameFuture_iff_classes"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FormedKinds.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FormedKinds",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/IdentificationRuns.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.IdentificationRuns",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Identification.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Identification",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "Row DT draft from the frozen payload. Chinese text and binding to the combined core receipt are due at installation."
+    },
+    {
+      "en": "zh owed — title, statement, laws[0–6], hypotheses[0–3], does_not_show[0–6], counterexamples[0–3].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：title, statement, laws[0–6], hypotheses[0–3], does_not_show[0–6], counterexamples[0–3].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    }
+  ]
+}
