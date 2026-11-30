@@ -73,7 +73,11 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   a member consumes, nothing more: the same map as the grouping `q` of the wholes below. Under the
   window premise `wholes_plural_loops_in_time` is its counterpart in time at the wholes' scale, a loop
   of wholes and not a loop of members of differing kinds; the two are compared by their statements,
-  and no theorem joins them. A formation whose needs at a horizon the
+  and no theorem joins them. Being reached from a loop does not join a composition into one: two
+  pairs, each feeding within itself, meet every premise of the loops-in-time theorems and last apart,
+  the first pair's feeding closure not holding the second (`two_pairs_last_apart`); members sharing a
+  consumed condition, consumed beyond its stock, have a common feeder, their feeding closures meeting
+  in it (`shared_need_common_feeder`). A formation whose needs at a horizon the
   starting levels already meet is supported at that horizon, where on every earlier step each
   condition it then requires balances and its giving covers its uptake (`members_supported_of_cover`,
   a finite-stretch generalization of `Flow.supported_of_within` and `Flow.level_kept`).
@@ -103,7 +107,11 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   step `stock` both conditions stand at zero. At `stock = cap` and `gift = cap + 1` that is
   `2 · cap + 1` steps, so at two members the capacity form's stretch cannot be one step shorter; from
   empty conditions it is `gift` steps for any `gift`, from which it follows that without a capacity
-  no bound in the members and their starting stocks holds.
+  no bound in the members and their starting stocks holds. The bound is exact at every number of
+  members: `n` formations round a circle, each refilling the next with `cap + 1` once a round, meet
+  every premise of the capacity form on `n · (cap + 1) - 1` steps with no loop in time, a chain of
+  feeding before moving one place round the circle per refill while fewer than `n - 1` refills are
+  done (`rotation_without_loop_in_time`, `Rotation.chain`).
 * **Wholes close loops in time at their own scale.** Group the members into wholes by `q`, listing
   the wholes so that each member's whole is listed and each listed whole holds a member. Read feeding
   before through the grouping by the grammar's image (`WholesFeedBefore`, `«像»`): a whole feeds
@@ -145,7 +153,12 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   (`unfed_runs_down`). Each side holds without the other at window size one: the steady pair is fed at
   every step and renews (`fed_and_renewing`); of two formations exchanging two units once at step zero
   from empty conditions, one's condition goes unfed at step one, and no loop in time exists
-  (`unfed_without_renewing`).
+  (`unfed_without_renewing`). Where members consume, an unfed condition is drawn down, taken from
+  more than it is given to at each step, so at every window size some member's condition is drawn
+  down across a window or loops in time close (`drawn_down_or_renewed`); a certified drain is drawn
+  down on its gated steps (`DrawGate.DrainedBy.drawn_down`), so it falls on the first side wherever
+  its condition meets its gate through a window. That a drawn-down window is certified by a kind and
+  a gate is not shown.
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -565,6 +578,23 @@ theorem lasting_composition_two_needs
     | ⟨g, listed, apart, _⟩ => ⟨f, g, member, listed, apart⟩
 
 end Lasting
+
+/-- **Members sharing a consumed condition have a common feeder.** In a list closed under feeding
+with a member, where every member requires one condition `c` throughout a balanced stretch of positive
+uptake longer than `c`'s starting level allows, one member gives to `c` at a step of the stretch at
+which every member requires it, so it feeds every member: their feeding closures meet in it. Without
+a shared condition this fails: two pairs on separate conditions last apart
+(`two_pairs_last_apart`). -/
+theorem shared_need_common_feeder {L : Flow F C} {W : Web F C} {members : List F} {c : C}
+    {T n : Nat} {f₀ : F} (closed : L.FedClosed W (fun f => f ∈ members)) (member : f₀ ∈ members)
+    (balances : ∀ k, k < n → L.BalancesOn W [c] (T + k))
+    (requires : ∀ f ∈ members, ∀ k, k < n → W.requires (T + k) f c)
+    (uptake : ∀ k, k < n → 0 < L.taken (T + k) c)
+    (beyond : W.level T c < W.level (T + n) c + n) :
+    ∃ g, g ∈ members ∧ ∀ f ∈ members, Feeds L W g f :=
+  match givenFromWithin_of_stock_lt closed member balances (requires f₀ member) uptake beyond with
+  | ⟨k, below, g, listed, present, gives⟩ =>
+    ⟨g, listed, fun f inside => ⟨T + k, rfl, c, requires f inside k below, present, gives⟩⟩
 
 open Overshoot (steadyFlow steadyWeb)
 
@@ -1049,6 +1079,36 @@ theorem unfed_runs_down {c : C} {f : F} {T w : Nat}
     rw [none]
     exact total_pos_of_mem (q := fun g => L.take (T + j) g c) (takes j below).1 (takes j below).2
 
+/-- **Drawn down or renewed.** In a list closed under feeding whose members each consume, at every
+step of a stretch, a required condition, at every window size `w` one of two holds: some member's
+condition is drawn down across some `w` steps of the stretch, what is taken from it exceeding what is
+given to it at each of them; or every member at every step `t` from `T + length · w` through `T + N`
+is the end of, or is reached by feeding before from the end of, a loop in time that starts at most
+`length · w` steps before `t` and ends by `t`. A condition given nothing while its member takes from
+it is drawn down, so this follows from `unfed_or_renewed`. A certified drain is drawn down on its
+gated steps (`DrawGate.DrainedBy.drawn_down`); where its condition balances, a drawn-down window
+falls by at least its length (`Flow.excess_bounded_at`). -/
+theorem drawn_down_or_renewed {T N : Nat} (need : F → C)
+    (closed : L.FedClosed W (fun f => f ∈ members))
+    (consumes : ∀ f ∈ members, ∀ k, k < N →
+      W.requires (T + k) f (need f) ∧ f ∈ L.present (T + k) ∧ 0 < L.take (T + k) f (need f))
+    (w : Nat) :
+    (∃ f, f ∈ members ∧ ∃ k, k + w ≤ N ∧
+      ∀ j, j < w → L.given (T + k + j) (need f) < L.taken (T + k + j) (need f)) ∨
+    (∀ f ∈ members, ∀ t, T + members.length * w ≤ t → t ≤ T + N →
+      ∃ g s s', g ∈ members ∧ t ≤ s + members.length * w ∧ s' ≤ t ∧
+        LoopInTime L W members g s s' ∧ «所闭» (FeedsBefore L W members) (g, s') (f, t)) :=
+  match unfed_or_renewed (T := T) (N := N) need closed (fun f member k below =>
+      (consumes f member k below).1) w with
+  | .inl ⟨f, member, k, room, unfed⟩ => .inl ⟨f, member, k, room, fun j below => by
+      have inside : k + j < N := Nat.lt_of_lt_of_le (Nat.add_lt_add_left below k) room
+      obtain ⟨_, present, takes⟩ := consumes f member (k + j) inside
+      rw [← Nat.add_assoc] at present takes
+      have none : L.given (T + k + j) (need f) = 0 := total_eq_zero (unfed j below)
+      rw [none]
+      exact total_pos_of_mem (q := fun g => L.take (T + k + j) g (need f)) present takes⟩
+  | .inr renewed => .inr renewed
+
 /-- **A capacity keeps every window.** A condition holding at most `cap` at the start of a window of
 `cap + 1` steps falls by less than `cap + 1` across it. -/
 theorem keeps_of_capped {T N cap : Nat} {need : F → C}
@@ -1411,6 +1471,301 @@ theorem two_wholes_loop_without_member_loop :
     | .inr ⟨_, ended⟩, .inr ⟨start, _⟩ =>
       exact nomatch (ended.symm.trans (congrArg Prod.fst start) : Four.a₂ = Four.b₂)
 
+/-! ### Two pairs that last apart -/
+
+namespace TwoPairs
+
+/-- Four formations in two pairs, `(p, m)` the member `m` of pair `p`. -/
+def all : List (Bool × Bool) := [(true, true), (true, false), (false, true), (false, false)]
+
+theorem listed : ∀ f : Bool × Bool, f ∈ all
+  | (true, true) => .head _
+  | (true, false) => .tail _ (.head _)
+  | (false, true) => .tail _ (.tail _ (.head _))
+  | (false, false) => .tail _ (.tail _ (.tail _ (.head _)))
+
+/-- The other member of the same pair. -/
+def partner (f : Bool × Bool) : Bool × Bool := (f.1, !f.2)
+
+/-- Each formation takes one unit of its own condition and gives one to its partner's, at every
+step. -/
+def flow : Flow (Bool × Bool) (Bool × Bool) :=
+  ⟨fun _ => all, fun _ f c => if c = f then 1 else 0, fun _ f c => if c = partner f then 1 else 0⟩
+
+/-- Each formation requires its own condition, which stands at one. -/
+def web : Web (Bool × Bool) (Bool × Bool) :=
+  ⟨fun _ _ => 1, fun _ _ => True, fun _ f c => c = f, fun _ _ _ => 1, fun _ _ _ => True⟩
+
+theorem amounts (t : Nat) : ∀ c, flow.taken t c = 1 ∧ flow.given t c = 1
+  | (true, true) => ⟨rfl, rfl⟩
+  | (true, false) => ⟨rfl, rfl⟩
+  | (false, true) => ⟨rfl, rfl⟩
+  | (false, false) => ⟨rfl, rfl⟩
+
+end TwoPairs
+
+open TwoPairs in
+/-- **Lasting does not make a composition one.** Two pairs, each member taking one unit of its own
+condition and giving one to its partner's at every step, form a list closed under feeding that
+balances, consumes at every step and holds each condition at one, so it meets every premise of the
+loops-in-time theorems at every length; yet the first pair's feeding closure does not hold the second
+pair: the region of the first pair is closed under feeding. Being reached from loops does not join a
+composition into one; a shared consumed condition does (`shared_need_common_feeder`). -/
+theorem two_pairs_last_apart :
+    flow.FedClosed web (fun f => f ∈ all) ∧ (∀ t c, flow.BalancesOn web [c] t) ∧
+    (∀ t f, web.requires t f f ∧ f ∈ flow.present t ∧ 0 < flow.take t f f) ∧
+    (∀ t f, web.level t f ≤ 1) ∧
+    ¬ flow.WithinFeeding web (true, true) (false, true) := by
+  refine ⟨fun _ f _ _ => listed f, fun t c d _ => ?_, fun t f => ⟨rfl, listed f, ?_⟩,
+    fun _ _ => Nat.le_refl 1, fun within => ?_⟩
+  · show 1 + flow.taken t d = 1 + flow.given t d
+    rw [(TwoPairs.amounts t d).1, (TwoPairs.amounts t d).2]
+  · show 0 < (if f = f then 1 else 0)
+    rw [if_pos rfl]
+    exact Nat.zero_lt_one
+  · have closedFirst : ClosedUnder (flow.FedFrom web) (fun x : Bool × Bool => x.1 = true) := by
+      intro x y inside ⟨t, _, c, required, _, gives⟩
+      change c = x at required
+      subst required
+      change 0 < (if c = partner y then 1 else 0) at gives
+      match decEq c (partner y) with
+      | isTrue same => exact (congrArg Prod.fst same).symm.trans inside
+      | isFalse other => rw [if_neg other] at gives; exact absurd gives (Nat.lt_irrefl 0)
+    exact Bool.noConfusion (within (fun x : Bool × Bool => x.1 = true) closedFirst rfl)
+
+/-! ### A rotation: the bound attained for every number of members -/
+
+namespace Rotation
+
+/-- Steps since the last refill: zero, one, …, `cap`, then zero again. -/
+def phase (cap : Nat) : Nat → Nat
+  | 0 => 0
+  | t + 1 => if phase cap t = cap then 0 else phase cap t + 1
+
+/-- Refills before step `t`: how many times the phase has come round. -/
+def refills (cap : Nat) : Nat → Nat
+  | 0 => 0
+  | t + 1 => if phase cap t = cap then refills cap t + 1 else refills cap t
+
+theorem phase_le (cap : Nat) : ∀ t, phase cap t ≤ cap
+  | 0 => Nat.zero_le cap
+  | t + 1 => by
+    show (if phase cap t = cap then 0 else phase cap t + 1) ≤ cap
+    match Nat.decEq (phase cap t) cap with
+    | isTrue same => rw [if_pos same]; exact Nat.zero_le cap
+    | isFalse other => rw [if_neg other]; exact Nat.lt_of_le_of_ne (phase_le cap t) other
+
+theorem step_clock (cap r p : Nat) :
+    (if p = cap then r + 1 else r) * (cap + 1) + (if p = cap then 0 else p + 1) =
+      r * (cap + 1) + p + 1 :=
+  match Nat.decEq p cap with
+  | isTrue same => by
+    rw [if_pos same, if_pos same, Nat.add_zero, Nat.succ_mul, same, Nat.add_assoc]
+  | isFalse other => by
+    rw [if_neg other, if_neg other, Nat.add_assoc]
+
+/-- **The clock.** Every step is so many whole rounds of `cap + 1` steps and the phase. -/
+theorem clock (cap : Nat) : ∀ t, t = refills cap t * (cap + 1) + phase cap t
+  | 0 => (Nat.zero_mul (cap + 1)).symm
+  | t + 1 => by
+    show t + 1 = (if phase cap t = cap then refills cap t + 1 else refills cap t) * (cap + 1) +
+      (if phase cap t = cap then 0 else phase cap t + 1)
+    rw [step_clock, ← clock cap t]
+
+theorem lt_of_mul_lt_mul {a b c : Nat} (lt : a * c < b * c) : a < b :=
+  Nat.lt_of_not_le fun le => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le lt (Nat.mul_le_mul_right c le))
+
+/-- Refill steps come in order of their counts. -/
+theorem refills_lt {cap s u : Nat} (before : s < u) (atS : phase cap s = cap)
+    (atU : phase cap u = cap) : refills cap s < refills cap u :=
+  Nat.lt_of_not_le fun le => Nat.lt_irrefl s (Nat.lt_of_lt_of_le before (by
+    rw [clock cap u, clock cap s, atS, atU]
+    exact Nat.add_le_add_right (Nat.mul_le_mul_right (cap + 1) le) cap))
+
+/-- Before the stretch of `n · (cap + 1) - 1` steps ends, a refill step has count below `n - 1`. -/
+theorem refills_bound {n cap t : Nat} (within : t + 1 < n * (cap + 1)) (at_ : phase cap t = cap) :
+    refills cap t + 1 < n := by
+  apply lt_of_mul_lt_mul (c := cap + 1)
+  rw [Nat.succ_mul]
+  have round := clock cap t
+  rw [at_] at round
+  have : t + 1 = refills cap t * (cap + 1) + (cap + 1) :=
+    (congrArg (· + 1) round).trans (Nat.add_assoc _ _ _)
+  rw [← this]
+  exact within
+
+/-- The member feeding condition `c`: the one before it round the circle of `n`. -/
+def prev (n c : Nat) : Nat := if c = 0 then n - 1 else c - 1
+
+/-- What a member gives across a refill step: `cap + 1` while fewer than `n - 1` refills are done. -/
+def pulse (n cap t : Nat) : Nat := if phase cap t = cap ∧ refills cap t + 1 < n then cap + 1 else 0
+
+/-- `n` formations round a circle, each taking one unit of its own condition at every step and
+giving `pulse` to the next one's. -/
+def flow (n cap : Nat) : Flow Nat Nat :=
+  ⟨fun _ => Undecided.upto n, fun _ j c => if c = j then 1 else 0,
+    fun t j c => if prev n c = j then pulse n cap t else 0⟩
+
+/-- Each formation requires its own condition; every condition stands at `cap` less the phase. -/
+def web (cap : Nat) : Web Nat Nat :=
+  ⟨fun t _ => cap - phase cap t, fun _ _ => True, fun _ j c => c = j, fun _ _ _ => 1,
+    fun _ _ _ => True⟩
+
+theorem lt_of_mem_upto : ∀ {n i : Nat}, i ∈ Undecided.upto n → i < n
+  | 0, _, listed => nomatch listed
+  | n + 1, _, .head _ => Nat.lt_succ_self n
+  | _ + 1, _, .tail _ listed => Nat.lt_succ_of_lt (lt_of_mem_upto listed)
+
+theorem distinct_upto : ∀ n, Distinct (Undecided.upto n)
+  | 0 => trivial
+  | n + 1 => ⟨fun listed => Nat.lt_irrefl n (lt_of_mem_upto listed), distinct_upto n⟩
+
+theorem length_upto : ∀ n, (Undecided.upto n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg Nat.succ (length_upto n)
+
+theorem prev_lt {n c : Nat} (inside : c < n) : prev n c < n := by
+  unfold prev
+  match Nat.decEq c 0 with
+  | isTrue zero =>
+    rw [if_pos zero]
+    exact Nat.sub_lt (Nat.lt_of_le_of_lt (Nat.zero_le c) inside) Nat.zero_lt_one
+  | isFalse other =>
+    rw [if_neg other]
+    exact Nat.lt_of_le_of_lt (Nat.sub_le c 1) inside
+
+theorem prev_cases {n x y : Nat} (pos : 0 < n) (fed : prev n y = x) :
+    (y = 0 ∧ x + 1 = n) ∨ y = x + 1 := by
+  unfold prev at fed
+  match Nat.decEq y 0 with
+  | isTrue zero =>
+    rw [if_pos zero] at fed
+    subst fed
+    exact .inl ⟨zero, Naturals.sub_add_cancel pos⟩
+  | isFalse other =>
+    rw [if_neg other] at fed
+    subst fed
+    exact .inr (Naturals.sub_add_cancel (Nat.pos_of_ne_zero other)).symm
+
+/-- Each link of feeding before here leaves a member at a refill step with fewer than `n - 1`
+refills done, for the next member round the circle. -/
+theorem link {n cap : Nat} {a b : Nat × Nat}
+    (step : FeedsBefore (flow n cap) (web cap) (Undecided.upto n) a b) :
+    a.1 < n ∧ b.1 < n ∧ prev n b.1 = a.1 ∧ phase cap a.2 = cap ∧ refills cap a.2 + 1 < n := by
+  obtain ⟨giver, fed, _, _, c, required, _, gives⟩ := step
+  change c = b.1 at required
+  change 0 < (if prev n c = a.1 then pulse n cap a.2 else 0) at gives
+  match Nat.decEq (prev n c) a.1 with
+  | isFalse other => rw [if_neg other] at gives; exact absurd gives (Nat.lt_irrefl 0)
+  | isTrue same =>
+    rw [if_pos same] at gives
+    unfold pulse at gives
+    match Nat.decEq (phase cap a.2) cap, Nat.decLt (refills cap a.2 + 1) n with
+    | isTrue atRefill, isTrue fewer =>
+      exact ⟨lt_of_mem_upto giver, lt_of_mem_upto fed, required ▸ same, atRefill, fewer⟩
+    | isFalse other, _ =>
+      rw [if_neg (fun both => other both.1)] at gives; exact absurd gives (Nat.lt_irrefl 0)
+    | _, isFalse other =>
+      rw [if_neg (fun both => other both.2)] at gives; exact absurd gives (Nat.lt_irrefl 0)
+
+/-- **Along a chain of feeding before, a member moves round the circle once per refill.** A chain
+from `a` to `b` takes `m` links, `0 < m`, all at distinct refill steps from `a`'s on, so
+`refills + m < n`, and `b` sits `m` places after `a`, wrapping round at most once. -/
+theorem chain {n cap : Nat} : ∀ {a b : Nat × Nat},
+    «及» (FeedsBefore (flow n cap) (web cap) (Undecided.upto n)) a b →
+      a.1 < n ∧ phase cap a.2 = cap ∧
+        ∃ m, 0 < m ∧ refills cap a.2 + m < n ∧ (b.1 = a.1 + m ∨ b.1 + n = a.1 + m) := by
+  intro a b reach
+  induction reach with
+  | one step =>
+    obtain ⟨giver, _, fed, atRefill, fewer⟩ := link step
+    refine ⟨giver, atRefill, 1, Nat.zero_lt_one, fewer, ?_⟩
+    match prev_cases (Nat.lt_of_le_of_lt (Nat.zero_le _) giver) fed with
+    | .inl ⟨zero, wrap⟩ => exact .inr (by rw [zero, Nat.zero_add]; exact wrap.symm)
+    | .inr next => exact .inl next
+  | more step _ ih =>
+    obtain ⟨giver, _, fed, atRefill, _⟩ := link step
+    obtain ⟨_, atNext, m, _, fewer, place⟩ := ih
+    have earlier := refills_lt step.2.2.1 atRefill atNext
+    refine ⟨giver, atRefill, m + 1, Nat.succ_pos m, ?_, ?_⟩
+    · rw [← Nat.add_assoc, Nat.add_right_comm]
+      exact Nat.lt_of_le_of_lt (Nat.add_le_add_right earlier m) fewer
+    · match prev_cases (Nat.lt_of_le_of_lt (Nat.zero_le _) giver) fed, place with
+      | .inr next, .inl ahead =>
+        exact .inl (by rw [ahead, next, Nat.add_assoc, Nat.add_comm 1 m])
+      | .inr next, .inr round =>
+        exact .inr (by rw [round, next, Nat.add_assoc, Nat.add_comm 1 m])
+      | .inl ⟨zero, wrap⟩, .inl ahead =>
+        exact .inr (by rw [ahead, zero, Nat.zero_add, ← wrap]; exact Nat.add_left_comm m _ 1)
+      | .inl ⟨zero, _⟩, .inr round =>
+        rw [zero, Nat.zero_add] at round
+        exact absurd (Nat.lt_of_le_of_lt (Nat.le_trans (Nat.le_add_left n _) (Nat.le_of_eq round))
+          (Nat.lt_of_le_of_lt (Nat.le_add_left m _) fewer)) (Nat.lt_irrefl n)
+
+end Rotation
+
+open Rotation in
+/-- **The bound is attained for every number of members.** For every `n` and every `cap`, `n`
+formations round a circle, each refilling the next with `cap + 1` once a round, form a list of `n`
+closed under feeding that, at every step `k` with `k + 1 < n · (cap + 1)`, balances, requires, holds
+and takes its conditions, each at most `cap`; and no loop in time exists at any steps. So they meet
+every premise of `loop_in_time_within_capacity` on a stretch of `n · (cap + 1) - 1` steps, one fewer
+than it asks: its bound `length · (cap + 1)` cannot be shortened at any number of members. A chain
+of feeding before moves one place round the circle per refill, and fewer than `n - 1` refills are
+done (`Rotation.chain`). -/
+theorem rotation_without_loop_in_time (n cap : Nat) :
+    (flow n cap).FedClosed (web cap) (fun f => f ∈ Undecided.upto n) ∧
+    (∀ f ∈ Undecided.upto n, ∀ k, k + 1 < n * (cap + 1) →
+      (flow n cap).BalancesOn (web cap) [f] (0 + k)) ∧
+    (∀ f ∈ Undecided.upto n, ∀ k, k + 1 < n * (cap + 1) →
+      (web cap).requires (0 + k) f f ∧ f ∈ (flow n cap).present (0 + k) ∧
+        0 < (flow n cap).take (0 + k) f f) ∧
+    (∀ f ∈ Undecided.upto n, ∀ k, (web cap).level (0 + k) f ≤ cap) ∧
+    (Undecided.upto n).length = n ∧
+    ¬ ∃ g s s', LoopInTime (flow n cap) (web cap) (Undecided.upto n) g s s' := by
+  refine ⟨fun _ _ _ ⟨_, _, _, _, present, _⟩ => present, ?_, ?_,
+    fun _ _ k => Nat.sub_le cap _, length_upto n, ?_⟩
+  · intro f inside k within
+    rw [Nat.zero_add]
+    intro d listed
+    have same : d = f := match listed with
+      | .head _ => rfl
+      | .tail _ nothing => nomatch nothing
+    subst same
+    have taken : (flow n cap).taken k d = 1 :=
+      total_single (distinct_upto n) (Undecided.mem_upto (lt_of_mem_upto inside)) 1
+    have given : (flow n cap).given k d = pulse n cap k :=
+      total_single (distinct_upto n) (Undecided.mem_upto (prev_lt (lt_of_mem_upto inside)))
+        (pulse n cap k)
+    show cap - phase cap (k + 1) + (flow n cap).taken k d =
+      cap - phase cap k + (flow n cap).given k d
+    rw [taken, given]
+    unfold pulse
+    show cap - (if phase cap k = cap then 0 else phase cap k + 1) + 1 =
+      cap - phase cap k + (if phase cap k = cap ∧ refills cap k + 1 < n then cap + 1 else 0)
+    match Nat.decEq (phase cap k) cap with
+    | isTrue atRefill =>
+      rw [if_pos atRefill, if_pos ⟨atRefill, refills_bound within atRefill⟩, atRefill,
+        Nat.sub_zero, Nat.sub_self, Nat.zero_add]
+    | isFalse other =>
+      rw [if_neg other, if_neg (fun both => other both.1), Nat.add_zero]
+      exact ExchangeOnce.sub_succ_add_one (Nat.lt_of_le_of_ne (phase_le cap k) other)
+  · intro f inside k _
+    refine ⟨rfl, inside, ?_⟩
+    show 0 < (if f = f then 1 else 0)
+    rw [if_pos rfl]
+    exact Nat.zero_lt_one
+  · intro ⟨g, s, s', loop⟩
+    obtain ⟨_, _, m, positive, fewer, place⟩ := chain loop
+    match place with
+    | .inl same =>
+      have zero : 0 = m := Naturals.add_left_cancel (k := g) (by rw [Nat.add_zero]; exact same)
+      exact Nat.lt_irrefl 0 (zero ▸ positive)
+    | .inr round =>
+      have equal : n = m := Naturals.add_left_cancel round
+      exact Nat.lt_irrefl n (Nat.lt_of_le_of_lt (Nat.le_trans (Nat.le_of_eq equal)
+        (Nat.le_add_left m _)) fewer)
+
 end InTime
 
 namespace Trio
@@ -1551,6 +1906,24 @@ theorem DrawGate.DrainedBy.below {q : DrawGate C}
   obtain ⟨k, rfl⟩ := le_dest late
   exact deficit_while_met_ends balances acting dependent drain.gated drain.strict
     (fun j lt met => deficit_of_memberDraw (drain.deficit j lt met)) k
+
+/-- **A certified drain is drawn down on its gated steps.** Wherever, before its deadline, the
+drained condition meets its gate at each of `w` steps from `start + k`, what is taken from it
+exceeds what is given to it at each of them: the drawers' draw alone exceeds all giving by
+`loss > 0` (`deficit_of_memberDraw`). So a certified drain whose condition meets its gate through a
+window is on the first side of `drawn_down_or_renewed` there. -/
+theorem DrawGate.DrainedBy.drawn_down {q : DrawGate C} (drain : q.DrainedBy L W drawers) {k w : Nat}
+    (within : k + w ≤ drawDeadline (W.level q.start q.condition) q.gate q.loss)
+    (met : ∀ j, j < w → q.gate ≤ W.level (q.start + k + j) q.condition) :
+    ∀ j, j < w → L.given (q.start + k + j) q.condition < L.taken (q.start + k + j) q.condition :=
+  fun j below => by
+    have lt : k + j < drawDeadline (W.level q.start q.condition) q.gate q.loss :=
+      Nat.lt_of_lt_of_le (Nat.add_lt_add_left below k) within
+    have gated : q.gate ≤ W.level (q.start + (k + j)) q.condition := by
+      rw [← Nat.add_assoc]; exact met j below
+    have deficit := deficit_of_memberDraw (drain.deficit (k + j) lt gated)
+    rw [← Nat.add_assoc] at deficit
+    exact Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right drain.strict) deficit
 
 /-- **On a balanced flow, a stretch of positive uptake after a drain starts costs at least
 as many stock units as there are steps.** Only active formations give, and activity needs

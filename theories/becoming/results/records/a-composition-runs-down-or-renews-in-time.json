@@ -43,6 +43,14 @@
         "Becoming.WhatLasts.fed_and_renewing",
         "Becoming.WhatLasts.unfed_without_renewing"
       ]
+    },
+    {
+      "en": "Where members consume, a condition given nothing while it is taken from is drawn down, taken from more than it is given to at each step; so at every window size some member's condition is drawn down across a window, or loops in time close. A certified drain is drawn down on its gated steps before its deadline.",
+      "zh": "若成员在消耗，被汲取而无所受的条件即被耗下：每步所取多于所受；故在每个窗口大小，或某成员的条件在某窗口间被耗下，或时间之环闭合。已证实的耗尽在其截止前的达门之步上被耗下。",
+      "declarations": [
+        "Becoming.WhatLasts.drawn_down_or_renewed",
+        "Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down"
+      ]
     }
   ],
   "hypotheses": [
@@ -53,8 +61,8 @@
   ],
   "does_not_show": [
     {
-      "en": "Going unfed is no certified drain (DrawGate.DrainedBy); the dichotomy is of unfed windows and loops in time, not of certified drains and renewal.",
-      "zh": "未受供给并非已证实的耗尽（DrawGate.DrainedBy）；二分是关于未受供给的窗口与时间之环，而非已证实的耗尽与更新。",
+      "en": "A certified drain (DrawGate.DrainedBy) is drawn down on its gated steps, so it falls on the first side of drawn_down_or_renewed; a drawn-down window is not shown to be certified by a kind and a gate.",
+      "zh": "已证实的耗尽（DrawGate.DrainedBy）在其达门之步上被耗下，故落在 drawn_down_or_renewed 的第一边；未证明被耗下的窗口可由某类与某门证实。",
       "kind": "scope"
     },
     {
@@ -90,8 +98,8 @@
     "zh": "暂存构建已编译 Becoming.WholeFlows（9 项定理）与 Becoming.WhatLasts（79 项定理），连同 Becoming.Grammar、GrammarTransport、ContinuedClasses 与 FiniteCycles，公理列表均为空；六个模块生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。一次独立审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "A dichotomy with certified drains in place of unfed windows; how often a composition can go unfed within a stretch and still renew.",
-    "zh": "以已证实的耗尽代替未受供给窗口的二分；组合在一个区间内能多少次未受供给而仍更新。"
+    "en": "Whether a drawn-down window is certified by some kind and gate; how often a composition can go unfed within a stretch and still renew.",
+    "zh": "被耗下的窗口是否可由某类与某门证实；组合在一个区间内能多少次未受供给而仍更新。"
   },
   "correspondence": {
     "en": "To read the theorem on a living composition a reader must recognise discrete steps, closure under feeding, and each member's requiring its condition at every step of a stretch. Then, as a reading, at any chosen window either some member's condition is seen to receive nothing across a window of that size, and, if that member consumes and the condition balances, to fall by at least a unit a step there, or every member, from length·w steps in, is fed, directly or through others, from a chain of givings that returns to its start. Against the reading: a composition so recognised in which every condition is given to in every window yet no chain of givings returns would show a premise misrecognised (an outside feeder, or a member not requiring its condition).",
@@ -103,7 +111,8 @@
     "drain or renew",
     "未受供给或更新",
     "Becoming.WhatLasts.unfed_or_renewed",
-    "Becoming.WhatLasts.predecessorsWithin_of_fed"
+    "Becoming.WhatLasts.predecessorsWithin_of_fed",
+    "drawn down or renewed"
   ],
   "dependencies": [
     {
@@ -134,8 +143,8 @@
     {
       "id": "a-certified-drain-lets-nothing-outlast-its-stock",
       "detail": {
-        "en": "Certified drains, which this dichotomy does not use.",
-        "zh": "已证实的耗尽；此二分并未使用它。"
+        "en": "Certified drains, drawn down on their gated steps and so on the first side of drawn_down_or_renewed.",
+        "zh": "已证实的耗尽：在达门之步上被耗下，故在 drawn_down_or_renewed 的第一边。"
       }
     },
     {
@@ -150,13 +159,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "fdeccf10c6b23844edb0d8bd2204c26f3b0aefd9221792805d7ec13e88a6ebbb",
+      "sha256": "52bedf74687cb2a368e5404b73258f6ed0d3a7283b2940f2e2f02b5f79144bbb",
       "declarations": [
         "Becoming.WhatLasts.predecessorsWithin_of_fed",
         "Becoming.WhatLasts.unfed_or_renewed",
         "Becoming.WhatLasts.unfed_runs_down",
         "Becoming.WhatLasts.fed_and_renewing",
-        "Becoming.WhatLasts.unfed_without_renewing"
+        "Becoming.WhatLasts.unfed_without_renewing",
+        "Becoming.WhatLasts.drawn_down_or_renewed",
+        "Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down"
       ]
     },
     {
@@ -181,6 +192,10 @@
     {
       "en": "30 November 2026. At Ren's word \"finish still open and all named but not built\", row EV22 proved that at every window some member goes unfed or every member is reached from loops in time, needing only closure and requiring; with consumption of a balanced condition an unfed member runs it down by at least w; each side holds without the other.",
       "zh": "2026年11月30日，依 Ren“完成仍开放的与所有已命名而未建的”之言，EV22 证明：在每个窗口，或某成员未受供给，或每个成员都由时间之环所达及，只需闭合与需要；若在消耗一项平衡的条件，未受供给者使其至少下降 w；两边各可单独成立。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"Yes, please claim them. Keep pushing frontier.\", row EV23 added the drawn-down form, where members consume, and showed a certified drain drawn down on its gated steps.",
+      "zh": "2026年11月30日，依 Ren“请认领它们，继续推进前沿”之言，EV23 加入成员消耗时的“被耗下”形式，并表明已证实的耗尽在达门之步上被耗下。"
     }
   ]
 }
