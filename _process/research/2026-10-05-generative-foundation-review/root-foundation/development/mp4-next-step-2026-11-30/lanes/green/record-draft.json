@@ -108,7 +108,7 @@
     {
       "id": "a-grid-map-nearly-fixes-some-point",
       "detail": {
-        "en": "For flat difference-pair edge labels on the N-square, GridFixedPoint.boundary_same_of_flat equates the two side sums up to Same. Its proof calls path_potential on an in-bounds up-and-right path, which uses potential_first and hence strip_same on in-bounds strips."
+        "en": "For flat difference-pair edge labels on the N-square, GridFixedPoint.boundary_same_of_flat equates the two side sums up to Same; it is a call of flat_square_sides, this identity's flat case on the square. For a near grid on at least three places GridFixedPoint.boundary_cell_sum applies rectangle_turns to hMove and vMove, and the degree law boundary_turns_zero_of_flat is its flat case."
       }
     },
     {
@@ -122,7 +122,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
       "role": "proof",
-      "sha256": "9d8b35e848f977bf13a5c45783e504a0d07c7026d029d99a6443ec9ef6d0a80b",
+      "sha256": "81d2b3864e8ae9f5542d1ead8c65d695def4a79000210f36db5de5b7e744a8d5",
       "declarations": [
         "Becoming.CircleAggregation.Diff",
         "Becoming.CircleAggregation.GridLabels",
@@ -162,6 +162,9 @@
     },
     {
       "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026, later. At row MP's owner's word that one proof is right, GridFixedPoint.boundary_same_of_flat became a call of flat_square_sides, and the degree law the flat case of boundary_cell_sum, moved down from GridSperner. The path law stays in CircleAggregation, resting on the same flat rectangle law through strip_same; the nearly fixed point no longer calls it. No statement changed. An independent reader checked the move."
     }
   ],
   "text_versions": []

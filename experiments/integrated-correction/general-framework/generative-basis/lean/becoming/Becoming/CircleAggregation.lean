@@ -40,10 +40,9 @@ grid is the discrete torus.
   choosers on `0, …, N` with natural payoffs whose unit gains are flat on every cell has an exact
   potential (`Equilibria.exact_of_flat`, through `flat_iff_potential`), and on a near grid into a
   cycle of at least three places the walk round the boundary is alike the sum of the cell turns
-  (`GridSperner.boundary_cell_sum`, through `rectangle_turns`). The flat square's rim law is
-  proved twice, neither proof calling the other: `flat_square_sides` here is
-  `flat_rectangle_sides` on the square, and `GridFixedPoint.boundary_same_of_flat` goes through
-  `path_potential`, which reaches `flat_rectangle_sides` through `strip_same`.
+  (`GridFixedPoint.boundary_cell_sum`, through `rectangle_turns`). The flat square's rim law,
+  `flat_square_sides`, is `flat_rectangle_sides` on the square, and
+  `GridFixedPoint.boundary_same_of_flat` is a call of it.
 * **Turns add, without anonymity.** For a near rule on the torus whose cells are flat, the
   outcome's turns along the staircase are alike the first party's turns plus the second's
   (`stair_turns_same_row_add_column_of_flat`). Cells are flat on a cycle of at least five places

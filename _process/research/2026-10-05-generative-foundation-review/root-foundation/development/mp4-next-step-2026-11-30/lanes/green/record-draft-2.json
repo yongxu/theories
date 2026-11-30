@@ -13,15 +13,6 @@
   },
   "laws": [
     {
-      "en": "On a near square grid into a cycle of n ≥ 3 places, the boundary walk (top and left walked back) is alike both the rim of the four forward sides and the sum of the edge-label cell turns. If all cells are flat, this walk is alike zero. On a flat near square grid of any cycle size, bottom then right is alike left then top.",
-      "declarations": [
-        "Becoming.GridSperner.boundary_rim",
-        "Becoming.GridSperner.boundary_cell_sum",
-        "Becoming.GridSperner.flat_boundary_walk",
-        "Becoming.GridSperner.flat_forward_sides"
-      ]
-    },
-    {
       "en": "At each in-bounds cell of a three-place near grid, cut from lower right to upper left. A walk turn alike (3, 0) or (0, 3) gives one tricolored triangle. The only other turn is alike zero and gives zero or two. The edge-label turn is alike (3p, 3m), where p and m mark a forward and a backward round.",
       "declarations": [
         "Becoming.GridSperner.atCorners",
@@ -126,7 +117,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The lane's build.json covers the overlay before the header edits; the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here. Both report no unclean module and empty axiom reports, GridSperner at 38 declarations and 23 theorems. An independent reader checked the statements and all 81 corner labellings. A Python transcription of triangleCount agreed with a separate enumeration of the N² triangles and gave odd counts on 18,000 sampled labellings satisfying the triangle premises, for N = 1 through 6."
+    "en": "The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: no unclean module, empty axiom reports, GridSperner at 34 declarations and 19 theorems. The lane's build.json covers the overlay before the header edits and before four boundary laws left the module. An independent reader checked the statements and all 81 corner labellings. A Python transcription of triangleCount agreed with a separate enumeration of the N² triangles and gave odd counts on 18,000 sampled labellings satisfying the triangle premises, for N = 1 through 6."
   },
   "next_delta": {
     "en": "Sperner's lemma on Kuhn's triangulation of the cube in every dimension, and fixed points above two dimensions through it."
@@ -145,14 +136,14 @@
       "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
       "relation": "formal-reuse",
       "detail": {
-        "en": "For a near square grid on at least three places, boundary_cell_sum applies CircleAggregation.rectangle_turns to hMove and vMove. On flat near grids flat_boundary_walk uses flat_iff_zero and pairSum_zero when the cycle has at least three places, and flat_forward_sides uses flat_square_sides at any cycle size. The three-place counts use cellTurn, pairSum_succ and sumBelow_succ."
+        "en": "grid_counts sums the three-place cell counts against GridFixedPoint.boundary_cell_sum, which applies CircleAggregation.rectangle_turns to hMove and vMove on a near square grid of at least three places. The three-place counts use cellTurn, pairSum_succ and sumBelow_succ."
       }
     },
     {
       "id": "a-grid-map-nearly-fixes-some-point",
       "relation": "formal-reuse",
       "detail": {
-        "en": "boundary_rim calls GridFixedPoint.turns_reverse for the top and left sides of boundaryTurns; boundary_cell_sum and flat_forward_sides call rowSum_eq_at; three_place_cell reads cellTurns; repeated_corner_wall uses upto_one."
+        "en": "grid_counts calls GridFixedPoint.boundary_cell_sum and triangle_sperner_signed calls GridFixedPoint.boundary_rim: the boundary walk of a near grid on at least three places as the rim of its forward sides and as the sum of its cell turns, placed in that module by this row, where the degree law is their flat case; three_place_cell reads cellTurns; repeated_corner_wall uses upto_one."
       }
     },
     {
@@ -182,7 +173,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridSperner.lean",
       "role": "proof",
-      "sha256": "354ab004ad73e1af51ec1fdf1fef0a62a360528eb5ab1d5f06c486b67be7ec26",
+      "sha256": "ef95218164f6abefa1dd0088c6a52065d27fab4940a628554f69f64d17056704",
       "declarations": [
         "Becoming.GridSperner.atCorners",
         "Becoming.GridSperner.walkTurn",
@@ -194,10 +185,6 @@
         "Becoming.GridSperner.on_corners",
         "Becoming.GridSperner.three_place_cell",
         "Becoming.GridSperner.cell_counts",
-        "Becoming.GridSperner.boundary_rim",
-        "Becoming.GridSperner.boundary_cell_sum",
-        "Becoming.GridSperner.flat_boundary_walk",
-        "Becoming.GridSperner.flat_forward_sides",
         "Becoming.GridSperner.gridTotal",
         "Becoming.GridSperner.sumBelow_congr",
         "Becoming.GridSperner.gridTotal_congr",
@@ -236,6 +223,9 @@
     },
     {
       "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026, later. At row MP's owner's word that one proof is right, the two boundary laws (boundary_rim, boundary_cell_sum) moved down into GridFixedPoint, to be told by a-grid-map-nearly-fixes-some-point and no longer as a law of this record, and there the stock degree law boundary_turns_zero_of_flat became the flat case of boundary_cell_sum, and the two laws that restated stock statements (flat_boundary_walk, flat_forward_sides) were removed. No statement that stays changed. GridSperner is at 19 theorems and 34 declarations. An independent reader checked the move."
     }
   ],
   "text_versions": []

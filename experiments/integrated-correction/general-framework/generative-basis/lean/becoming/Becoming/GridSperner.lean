@@ -4,10 +4,9 @@ import Becoming.Flow
 /-!
 # Winding and Sperner parity on the square and the right triangle
 
-For a near grid on a cycle of at least three places, `boundary_cell_sum` identifies the
-boundary walk with the sum of the cell turns. If the cells are flat, the boundary walk
-is alike zero. For every cycle size, the stock equal-sides law for flat grids follows from
-the edge-label identity without reversing a walk.
+For a near grid on a cycle of at least three places, `GridFixedPoint.boundary_cell_sum`
+identifies the boundary walk with the sum of the cell turns. This module counts those turns on
+three places.
 
 For a square grid on three places with w whole boundary rounds in either direction,
 `square_winding` gives the signed cell excess in that direction and the parity of w for the
@@ -88,37 +87,6 @@ theorem cell_counts {N : Nat} (F : NearGrid N 3) {x y : Nat} (hx : x < N) (hy : 
     triangles a b c d = forward a b c d + backward a b c d + (doubleHit a b c d + doubleHit a b c d))
     _ F hx hy
   apply below_three <;> apply below_three <;> apply below_three <;> apply below_three <;> decide
-
-/-- For a near grid on at least three places, the boundary walk is alike the rim formed from the four forward side sums. -/
-theorem boundary_rim {N n : Nat} (hn : 3 ≤ n) (F : NearGrid N n) :
-    Same (boundaryTurns F) (rim (bottomTurns F) (rightTurns F) (leftTurns F) (topTurns F)) := by
-  have topBack := @turns_reverse n hn N (fun t => F.rule t N)
-    (fun t ht => F.nearFirst t N ht (Nat.le_refl _))
-  have leftBack := @turns_reverse n hn N (fun t => F.rule 0 t)
-    (fun t ht => F.nearSecond 0 t (Nat.zero_le _) ht)
-  exact (Integers.Same.refl _).add ((topBack.add leftBack).trans
-    (Integers.Same.of_eq (congrArg swap (plus_comm _ _))))
-
-/-- For a near grid on at least three places, the boundary walk is alike the sum of all edge-label cell turns. -/
-theorem boundary_cell_sum {N n : Nat} (hn : 3 ≤ n) (F : NearGrid N n) :
-    Same (boundaryTurns F) (cellSum N N (cellTurn (hMove F) (vMove F))) := by
-  have rect := rectangle_turns (hMove F) (vMove F) N N
-  rw [rowSum_eq_at, rowSum_eq_at, colSum_eq, colSum_eq] at rect
-  exact (boundary_rim hn F).trans rect.symm
-
-/-- For a flat near grid on at least three places, summing the zero cell turns gives zero
-boundary walk, with the stock zero-walk theorem's type. -/
-theorem flat_boundary_walk {N n : Nat} (three : 3 ≤ n) (F : NearGrid N n)
-    (flat : CellsFlat F) : Same (boundaryTurns F) (0, 0) :=
-  (boundary_cell_sum three F).trans (pairSum_zero N fun y hy =>
-    pairSum_zero N fun x hx => flat_iff_zero.mp flat x y hx hy)
-
-/-- On a flat near grid of any cycle size, bottom then right and left then top have alike sums. -/
-theorem flat_forward_sides {N n : Nat} (F : NearGrid N n) (flat : CellsFlat F) :
-    Same (plus (bottomTurns F) (rightTurns F)) (plus (leftTurns F) (topTurns F)) := by
-  have sides := flat_square_sides flat
-  rw [rowSum_eq_at, rowSum_eq_at, colSum_eq, colSum_eq] at sides
-  exact sides
 
 /-- Sum a natural-valued reading over the cells of a rectangle of width w and height k. -/
 def gridTotal (w k : Nat) (f : GridLabels Nat) := sumBelow k fun y => sumBelow w fun x => f x y

@@ -7,7 +7,7 @@ AXIOMS Becoming.CircleAggregation.NearGrid.mk.injEq [propext]
 AXIOMS Becoming.CircleAggregation.NearRule.mk.injEq [propext]
 CONSTANTS Becoming.CircleAggregation 379
 AXIOMS Becoming.GridFixedPoint.GridMap.mk.injEq [propext]
-CONSTANTS Becoming.GridFixedPoint 259
-CONSTANTS Becoming.GridSperner 47
+CONSTANTS Becoming.GridFixedPoint 261
+CONSTANTS Becoming.GridSperner 43
 CONSTANTS Becoming.Equilibria 299
 CONSTANTS Becoming.OpenGamesOneShot 9

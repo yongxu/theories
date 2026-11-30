@@ -1,5 +1,7 @@
 Row MP4, Mathlib side, on the payload's placed bytes: compiled with lean (leanprover/lean4:v4.30.0-rc2, warnings as errors) from the worktree's paths against the main checkout's Mathlib and library objects, private objects of Mathlib's six Computability files and of the Representation modules, and the joint scratch build's core objects. No output from a compile means no error and no warning.
 
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+info: mathlib: checking out revision 'ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa'
 == Representation.Perron
 exit 0
 == Representation.PerronGap (docstring pointer)

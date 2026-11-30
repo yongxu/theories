@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean",
       "role": "proof",
-      "sha256": "b8a38e160f25fc625d4df8a8fc0ee9e99f79bb462d55d997655444b1d58a3d91",
+      "sha256": "67013606c7cd5a90f32b2c70070b95a0d3bde8b51f7c6d9fd76d2b249fdbcf08",
       "declarations": [
         "Becoming.GridFixedPoint.zero_or_sign_change_cell",
         "Becoming.GridFixedPoint.quadrant",

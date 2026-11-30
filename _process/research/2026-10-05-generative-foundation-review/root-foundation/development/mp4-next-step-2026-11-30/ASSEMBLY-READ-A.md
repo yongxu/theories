@@ -166,3 +166,161 @@ Confirmed, reader A. All six corrections are right against the Lean. One of them
 7. **Record id (my finding 10):** the decision to leave it is fine. The note and the record's statement carry the universal form.
 
 The explanation of the receipt (modules restored by hash, the four edited modules in `audits`) settles my side observation.
+
+---
+
+## Read of the move in GridFixedPoint (after the owner's answer)
+
+*After the hand-over the owner of CircleAggregation asked that the stock laws with a second proof have one. The reader was sent the change and the texts around it.*
+
+Reader A, third read. **The move stands.**
+- Every claimed call is real.
+- No proof in `GridFixedPoint` calls `path_potential` or `path_independent`.
+- Both chains reach `CircleAggregation.flat_rectangle_sides`.
+- The statement counts match yours in all three files.
+
+The findings are in the texts around the move: 3 FALSE, 2 STALE, 3 UNCLEAR. The most important is that two declarations you did not list, `pathEnd_append` and `pathSum_append`, are now also called by no proof. That makes nine uncalled declarations, not seven. Nothing was built, run or edited. My lister outputs are in `tmp/mp-round3-2026-11-30/assembly/read-A/`: `gfp-base.stm`, `gfp-new.stm`, `gs-9d.stm`, `gs-new.stm`, `circle-new3.stm`.
+
+## a. Statement lister
+- **GridFixedPoint** (`68013e5032` against now): 126 entries become 128. All 126 earlier entries are byte-identical and in order, none is removed, and two are added after `loop_shift`: `boundary_rim` and `boundary_cell_sum`. Content agrees with your `gridfixedpoint-statements.diff`.
+- **GridSperner** (`9d24cd8d7d` against now): 38 entries become 34. Exactly `boundary_rim`, `boundary_cell_sum`, `flat_boundary_walk` and `flat_forward_sides` are gone. The other 34 are byte-identical and in order. The two moved statements are byte-identical to their GridSperner originals. There are 19 `theorem`s.
+- **CircleAggregation:** identical to the list from my first read: 163 earlier entries unchanged, 22 added.
+
+## b. Proof bodies
+- **Claimed calls, all real:**
+  - `boundary_same_of_flat` is the term `flat_square_sides flat`.
+  - `flat_square_sides` is `flat_rectangle_sides flat`, and `flat_rectangle_sides` is `(green_identity h v w k).trans …`.
+  - `boundary_cell_sum` uses `rectangle_turns (hMove F) (vMove F) N N`, then `(boundary_rim hn F).trans rect.symm`.
+  - `boundary_turns_zero_of_flat` is `(boundary_cell_sum three F).trans (pairSum_zero N fun y hy => pairSum_zero N fun x hx => flat_iff_zero.mp flat x y hx hy)`.
+  - `sides_same_of_flat` calls `boundary_same_of_flat flat`.
+  - In GridSperner, `grid_counts` calls `boundary_cell_sum` and `triangle_sperner_signed` calls `boundary_rim`, both through `open … GridFixedPoint`.
+- **`path_potential` / `path_independent` in GridFixedPoint:** they appear only in header text (lines 23–24). No proof calls them.
+- **`loop_shift`:** its definition is its only occurrence in the Lean root, the Mathlib-side folders included.
+- **`ups`, `rights`, `pathEnd_ups`, `pathEnd_rights`, `ups_sum`, `rights_sum`:** no proof outside this group calls them. Within the group, `ups` and `rights` appear in the statements and recursions of `pathEnd_ups`, `pathEnd_rights`, `ups_sum` and `rights_sum`.
+- **New: `CircleAggregation.pathEnd_append` and `pathSum_append` are also now uncalled.** Their only callers were the old body of `boundary_same_of_flat` (lines 126 and 129 at `68013e5032`). Now they occur only in their own recursion. Nine declarations are uncalled, not seven.
+- **`flat_boundary_walk`, `flat_forward_sides`, `GridSperner.boundary_cell_sum`:** no `.lean`, `.py` or `.json` file in the Lean root names them. They survive only in text: the HOME draft (STALE 2 below), the green-lane history and reports, and the old copies under SF in W, which are replaced when the new texts are copied.
+
+## c. Changed header and docstring sentences
+- **The two chains to `flat_rectangle_sides`, both verified.**
+  - Two-sides law: `boundary_same_of_flat` → `flat_square_sides` → `flat_rectangle_sides`.
+  - Obstruction: `anonymous_stair_turns_even_of_flat` → `stair_turns_same_row_add_column_of_flat` → `stair_same_row_then_column` → `stair_same_upto` → `path_potential` → `potential_first` → `strip_same` → `flat_rectangle_sides`.
+  - The nearly fixed point also reaches it: `nearly_fixed_point` → `small_readings_point` → `sign_change_cell` → `unflat_cell_of_sides` → `sides_same_of_flat` → `boundary_same_of_flat`.
+- **GridFixedPoint:** right, apart from UNCLEAR 6 below. This covers the first bullet, the reworded degree-law bullet, the section title, the Sperner "for one triangulation" sentence, and the docstrings of `boundary_same_of_flat`, `boundary_rim`, `boundary_cell_sum` and `boundary_turns_zero_of_flat`.
+- **GridSperner header:** right.
+- **CircleAggregation header:** right. `flat_square_sides` is `flat_rectangle_sides` on the square, `boundary_same_of_flat` is a call of it, and the `GridFixedPoint.boundary_cell_sum` name is now correct.
+
+## d. README rows
+- **GridFixedPoint row:** right ("a call of `CircleAggregation.flat_square_sides`", `boundary_cell_sum` on at least three places, and the degree law as its flat case).
+- **GridSperner row:** right.
+
+## e. Texts for the batch
+- **`landed-record-edits.json`:** the record is unchanged since `68013e5032`. All eight `old` values equal the file's current values. Every name in edits 3, 8 and 9 exists in its module under `Becoming.GridFixedPoint` or `Becoming.CircleAggregation`, with no duplicates.
+  - Edits 1, 2, 4, 5, 6, 7 and 8 are right against the Lean. Edit 9 and the history entry (edit 10) have findings below.
+  - In the new reference list of edit 8, only `decidableSame` (a local instance, absent before too) and `loop_shift` are missing.
+- **Record drafts** (tmp copies compared with the SF copies in W):
+  - `record-draft-2.json`: law 0 is right. So are its declaration lists, the two dependency details, the 34 / 19 scope and the new history entry. All names exist. The GridSperner reference lists 33 of the 34 declarations; the missing one is `decidableSame`.
+  - `record-draft.json`: the related detail and the new history entry are right.
+  - Both drafts' pins have a problem (FALSE 3 below).
+- **HOME-draft:**
+  - Item 6's `old` occurs exactly once in `03-KNOWING.md`. Its link target `05-COLLECTIVES.md#r-a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns` is the anchor that paragraph 1 carries. Its `new` has UNCLEAR 7.
+  - The item 4 note is right.
+  - The item 2 "In part: …" text is right against `triangle_sperner`'s premises.
+- **Assembly README** section 6 and the last paragraph of "How it was made": right, including every "rest on" claim. The sentence "Reader A checked the move" is true now.
+- **INSTALL:** the "One proof" bullet (126 + 2, no path-law call in GridFixedPoint), the counts (GridSperner 19 / 34, GridFixedPoint 75 / 128, CircleAggregation 136 / 185) and the new first row of the record-edit table are right. The "Later pieces" bullet has FALSE 1.
+
+## Findings
+
+**FALSE**
+
+1. **`assembly/INSTALL.md`, "Later pieces".**
+   - As written: "Seven declarations are now called by no proof: `GridFixedPoint.loop_shift`, and in `CircleAggregation` the path helpers `ups`, `rights`, `pathEnd_ups`, `pathEnd_rights`, `ups_sum` and `rights_sum` … (row MP for the six)."
+   - Lean: `pathEnd_append` and `pathSum_append` are also uncalled (b above). Both are in the landed record's lists.
+   - Replacement: "Nine declarations are now called by no proof: `GridFixedPoint.loop_shift`, and in `CircleAggregation` the path helpers `ups`, `rights`, `pathEnd_append`, `pathSum_append`, `pathEnd_ups`, `pathEnd_rights`, `ups_sum` and `rights_sum` … (row MP for the eight)."
+   - The same two names belong in the edit 10 history sentence of `landed-record-edits.json`, which lists the same seven.
+
+2. **`landed-record-edits.json`, edit 9** (removes `Becoming.CircleAggregation.plus_zero_right` from `references[1].declarations`).
+   - Its reason as written: "No proof of this record calls it now."
+   - Lean: `plus_zero_right` is called by `path_potential`'s empty-path case (`Integers.Same.of_eq (plus_zero_right _)`) and by the base cases of `rights_sum`, `ups_sum` and `stairs_sum`. All four stay in this record's law 0 and its reference list.
+   - With edit 3 (which rightly drops it from law 1) and no other record naming it, a called declaration would be bound by no record.
+   - Replacement: keep `plus_zero_right` in `references[1].declarations`, and add it to `laws[0].declarations`, the path law that calls it. Edit 9 then changes nothing and can be dropped.
+
+3. **Reference pins in the tmp record drafts.**
+   - `record-draft.json` pins CircleAggregation at `3558109699f0…` and `record-draft-2.json` pins GridSperner at `a1102bcf9900…`.
+   - These are the bytes of `tmp/…/lanes/green/overlay/Becoming/{CircleAggregation,GridSperner}.lean`, the lane overlay from before assembly. They are not the payload bytes: now `81d2b3864e8a…` and `ef95218164f6…`.
+   - The SF copy had pinned the right file at `9d24cd8d7d` (`9d8b35e848f9…`), so the tmp copy is a regression.
+   - Fix: re-pin both at the copy step, not only the GridFixedPoint placeholder.
+
+**STALE** (HOME-draft paragraphs the move made untrue; untouched by this change)
+
+1. **Paragraph 1 (Green):**
+   - As written: "The path proof supplies both the staircase case on a flat square and the two-sides law on that square (link to `03-KNOWING.md#r-a-grid-map-nearly-fixes-some-point`)."
+   - Lean: the two-sides law is now `flat_square_sides` and no longer comes from the path proof.
+   - Replacement: "The path proof supplies the staircase case on a flat square; the two-sides law on that square (link to `03-KNOWING.md#r-a-grid-map-nearly-fixes-some-point`) is the flat case on the square (`CircleAggregation.flat_square_sides`)."
+
+2. **Paragraph 2 (Sperner):** it names removed or moved declarations.
+   - "(`GridSperner.boundary_cell_sum`, …)" should be `GridFixedPoint.boundary_cell_sum`.
+   - Its sentence on `GridSperner.flat_boundary_walk` and `GridSperner.flat_forward_sides` names declarations that no longer exist.
+   - Replacement for that sentence: "With flat cells on at least three places the boundary walk is alike zero, the stock degree law (`GridFixedPoint.boundary_turns_zero_of_flat`), and bottom then right is alike left then top for any cycle size (`GridFixedPoint.sides_same_of_flat`)."
+
+**UNCLEAR**
+
+1. **`GridFixedPoint.lean` header, new first bullet.**
+   - As written: "For any edge labels on a rectangle of the grid".
+   - Lean: `green_identity` is stated for the rectangle with its corner at the origin.
+   - Replacement: "on a rectangle of the grid with its corner at the origin (any other by shifting the labels)". This matches the README and section 6.
+
+2. **HOME item 6 `new`.**
+   - As written: "For any edge labels, the walk round the boundary of a near grid on at least three places is alike the sum of its cell turns".
+   - Lean: `boundary_cell_sum` is about a near grid's own labels (`hMove F`, `vMove F`), not arbitrary labels.
+   - Replacement: "For any near grid on at least three places, flat or not, the walk round its boundary is alike the sum of its cell turns (`GridFixedPoint.boundary_cell_sum`, from …)".
+
+3. **Double binding and apply order.**
+   - `GridFixedPoint.boundary_rim` and `boundary_cell_sum` would be declarations of both `a-grid-map-nearly-fixes-some-point` (edit 3, law 1) and `tricolored-…` (`record-draft-2`, law 0, which now only restates GridFixedPoint's laws). Under rule 4 one home suffices; `record-draft-2`'s law 0 could become a pointer to the other record.
+   - Also, edit 7 inserts at `dependencies[0]`, so edits 4–6 (which address `dependencies[0]`) must be applied before it. Saying so in the file would help.
+
+---
+
+## Confirm of the fixes after the move's read
+
+Reader A, last confirm. Seven of the eight fixes are right as they stand. FALSE 1 is right in the history entry, but the "Later pieces" bullet it fixed is still wrong about `loop_shift`: once the record edits apply, `loop_shift` is bound by no record (details at FALSE 1 below). No other fix introduced an error. Nothing was built, run or edited. My only new helper output is `tmp/mp-round3-2026-11-30/assembly/read-A/gfp-new2.stm`.
+
+**FALSE 1: the count is right; the bullet needs one more change.**
+- The INSTALL "Later pieces" bullet now says nine declarations and lists `pathEnd_append` and `pathSum_append` ("row MP for the eight"). The history entry (edit 10) lists the same eight helpers. The count is right.
+- The same bullet still says the nine stay "so that no landed declaration leaves with it (row MP2's landed record names them)". After the edits apply, that is no longer true of `loop_shift`:
+  - Edit 4 drops it from law 1.
+  - Edit 8 drops it from `references[0]`.
+  - No other record names it.
+- The eight `CircleAggregation` helpers stay named in law 0 and in `references[1]`.
+- Fix, either way:
+  - Keep `Becoming.GridFixedPoint.loop_shift` in edit 8's new `references[0].declarations`, and in law 1's list if the schema needs every listed name to sit under a law. Then the parenthetical holds as written.
+  - Or reword the parenthetical to: "(row MP2's landed record names the eight helpers; `loop_shift` is named by no record after this payload's record edits)".
+
+**FALSE 2: right as it stands.**
+- Edit 2's `old` equals the file's current `laws[0].declarations`. Its `new` adds only `Becoming.CircleAggregation.plus_zero_right`.
+- All eight `old` values equal the record's current values.
+- I applied the ten edits in order to an in-memory copy of the record. Every replace matched at apply time, and the two appends leave every earlier index valid. No index shift is needed.
+- Result after applying:
+  - `plus_zero_right` is in law 0 and in `references[1]`, and out of law 1.
+  - Green's record is appended as the fourth dependency.
+
+**FALSE 3 (pins): right as a procedure.** Re-pinning every reference whose sha256 differs from the placed file, then checking all pins, covers both stale overlay pins.
+
+**STALE 1: right.** Paragraph 1 now says: "The path proof supplies the staircase case on a flat square; the two-sides law on that square is the flat case on the square itself (`CircleAggregation.flat_square_sides`)." That matches the Lean.
+
+**STALE 2: right.**
+- Paragraph 2 now cites `GridFixedPoint.boundary_cell_sum`.
+- It says "With flat cells that walk is alike zero: the degree law of the grid paragraph above (`GridFixedPoint.boundary_turns_zero_of_flat`), now the flat case of the sum." Both the `3 ≤ n` premise and the anchor `#r-a-grid-map-nearly-fixes-some-point` are right, since this paragraph lands directly after that one in 03.
+- The removed names are gone from both paragraphs.
+
+**UNCLEAR 1: right.** The header now says "with its corner at the origin (any other by shifting the labels)". I re-ran the lister on `GridFixedPoint.lean`: its output is identical to my third read, so 126 + 2 still holds.
+
+**UNCLEAR 2: right.** Item 6's `new` begins "For any near grid on at least three places, flat or not, the walk round its boundary is alike the sum of its cell turns". That matches `boundary_cell_sum`; the rest of the sentence was right before.
+
+**UNCLEAR 3: right.**
+- `record-draft-2.json` has four laws. Their declarations are exactly the 33 names of its one Lean reference (`GridSperner.lean`), with no duplicates.
+- Every `Becoming.*` name in the draft is in that reference.
+- `GridFixedPoint.boundary_cell_sum` and `boundary_rim` appear only in the dependency details and in the history entry, which is where a dependency names another record's declarations.
+- The dependency detail on `a-grid-map-nearly-fixes-some-point` correctly says that `grid_counts` calls `boundary_cell_sum` and `triangle_sperner_signed` calls `boundary_rim`.
+- The two boundary laws now have one home: law 1 of the landed record, through edits 4 and 8.
+
+*Assembler's note: the one remaining point, the parenthetical on `loop_shift` in the hand-over, was reworded as the reader's second option.*
