@@ -324,3 +324,49 @@ Reader A, last confirm. Seven of the eight fixes are right as they stand. FALSE 
 - The two boundary laws now have one home: law 1 of the landed record, through edits 4 and 8.
 
 *Assembler's note: the one remaining point, the parenthetical on `loop_shift` in the hand-over, was reworded as the reader's second option.*
+
+---
+
+## Read of the merge with main and of the pointer sentence in Equilibria
+
+*After train TR-30F landed, main was merged into the branch and the sentence row MP's owner asked for was added to Equilibria's header.*
+
+Reader A, the merge read. The Equilibria pointer sentence is right, and the merge lost nothing from either side. One hand-over line needs adding: the Re-pointing list (below). Nothing was built, run or edited. My helper outputs are in `tmp/mp-round3-2026-11-30/assembly/read-A/` (`eq-base.stm`, `eq-main.stm`, `eq-new.stm`, `og-base.stm`, `og-new.stm`).
+
+## 1. The pointer sentence in `Equilibria.lean`: right as it stands
+- **Against `GridSperner.triangle_sperner`:** every premise of the theorem is named in the sentence.
+  - "labels in three values" is `within : ∀ x y, y ≤ N → x ≤ N - y → f x y < 3`.
+  - "the three corners labelled differently" is `ab`, `bc` and `ca`.
+  - "each side carrying only its two corners' labels" is `bottom`, `hypotenuse` and `left`.
+  - The conclusion, `∃ j, triangleCount N f = j + j + 1`, is "odd".
+- **"Standard triangulation":** `triangleCount` counts the lower triangle of each cell when `x ≤ N - (y + 1)` and the upper one when `x < N - (y + 1)`. That is the triangle `x + y ≤ N` with every unit square cut from lower right to upper left. "Standard triangulation" is the wording GridSperner's own header uses.
+- **Statements:** the lister gives 143 entries for both main (`34f427007a`) and the working file, byte-identical. `git diff 34f427007a` has a single hunk, in the "Not here" header paragraph.
+- **"Sperner beyond one dimension" is still rightly listed as not in the module.** Equilibria imports `Training`, `Kernel.Enriched`, `LastChange`, `Frontier`, `EndogenousOrder`, `Gluing` and `CircleAggregation`, not GridSperner. Its only Sperner content is `sperner_one`.
+
+## 2. The merge
+- **`check_becoming.py`:** CORE holds 536 names: main's 531 (main added only `Becoming.WholeFlows`) plus my five. No name appears twice and none is lost from either side. INSTANCES (12) and APPLICATIONS (7) are unchanged. The merged file differs from main only in the CORE line.
+- **`regions.json`:** valid JSON.
+  - Records: 712 = 696 at base + my 13 + main's 3. Each value equals its side's, and nothing is lost or extra.
+  - Main added three record entries, not two: `a-composition-runs-down-or-renews-in-time`, `loops-do-not-join-a-composition` and `wholes-summed-into-a-flow-of-their-own`.
+  - Modules: 591 = 581 at base + my 9 + main's `Becoming.WholeFlows`. Each value matches its side, and no key was changed by both sides.
+- **`Becoming.lean`, `README.md`, `lean-architecture.json`:** for each file, the merge against main carries exactly my changes, and the merge against my earlier tip carries exactly main's changes. Nothing is dropped from either side.
+  - `Becoming.lean` keeps my five imports and main's `WholeFlows` import and header line.
+  - The README keeps my five rows and the CircleAggregation (Green) row, and main's `WholeFlows` row with the line edits around it.
+  - `lean-architecture.json` keeps my two libs, four modules and description, and main's 553 / 531 counts.
+  - `lakefile.toml` and `periphery-manifest.json` were not touched by main.
+- **Files the payload relies on or edits, changed by main since `68013e5032`?**
+  - Not changed: `CircleAggregation`, `GridFixedPoint`, `GridSperner`, `InternalModel`, `TreeThreshold`, `ConleyResolution`, `DescriptionComplexity`, `Representation/PerronGap`, `Representation/Perron`, `KolmogorovCodes`. Also unchanged: the imports of the new modules (`ConleySplit`, `RequisiteVariety`, `ReadingSchedule`, `Flow`, `StrictTransport`, `Onward`, `Change`, `Likeness`, `Integers`, `Population`, `CausalGrowth`).
+  - Changed: `Equilibria` and `OpenGamesOneShot`. Main renamed the "pay" vocabulary to "utility" (`twoPay` → `twoUtility`, `byPay` → `byUtility`, `pennies_pay_fst` → `pennies_utility_fst`).
+    - `exact_of_flat` keeps its name and its premise. Its conclusion now reads `ExactPotential (gridDev N) (twoUtility pay₁ pay₂) Φ`, and its body still opens with `CircleAggregation.flat_iff_potential.mp flat`.
+    - So the CircleAggregation header sentence ("… has an exact potential (`Equilibria.exact_of_flat`, through `flat_iff_potential`)") stays true.
+    - No payload text names a renamed declaration. The only place `twoPay` appears is my own dated first report (`ASSEMBLY-READ-A.md`), quoting the Lean as it was then. That is history; leave it as is.
+  - The three landed records the payload edits (`a-grid-map-nearly-fixes-some-point`, `near-aggregation-on-a-cycle`, `sperner-on-a-line`) changed on main only in sha256 pins. All `old` values in `landed-record-edits.json` still equal the merged record.
+
+## Finding
+
+**STALE: `assembly/INSTALL.md`, "Re-pointing".**
+- As written: "Landed records that pin a file this payload changed: `near-aggregation-on-a-cycle` (`CircleAggregation.lean`: the fold), and row MP2's seven records, …"
+- The payload now also changes `Equilibria.lean`, and two landed records pin it at main's bytes (`712b2cc4…`): `sperner-on-a-line` and `where-unilateral-improvement-comes-to-rest`. Neither is listed.
+- Replacement: add "`sperner-on-a-line` and `where-unilateral-improvement-comes-to-rest` (`Equilibria.lean`: one docstring clause)" to the list. No declaration they name changed its statement.
+
+*Assembler's note: the re-pointing list in the hand-over now names the two records that pin Equilibria.*
