@@ -845,23 +845,6 @@ theorem feedback_destroys_openloop_contraction :
     induction n with | zero => rfl | succ n ih => simp [iterKernel, ih, hstep]⟩
   unfold tvDist FiniteProb.tvDist; simp [hcl, FiniteProb.diracDist]; norm_num
 
-/-- **Derived Three-Regime Kernel Error Contrast (`three_regime_kernel_contrast`):**
-Joins open-loop linear drift, kernel-derived `MetricLaxSim` contraction tubes, and feedback/coupled breakdowns. -/
-theorem three_regime_kernel_contrast :
-    (∀ {X : Type} [Fintype X] (K L : FinKernel X X) {ε : ℝ},
-      (∀ x, tvDist (K x) (L x) ≤ ε) → ∀ (n : ℕ) (p0 : FinDist X), tvDist (iterKernel K n p0) (iterKernel L n p0) ≤ (n : ℝ) * ε) ∧
-    (∀ {U O : Type} [Fintype U] [Fintype O] (f : U → O) (K : FinKernel U U) (L : FinKernel O O) {α ε : ℝ},
-      0 ≤ α → α < 1 → 0 ≤ ε → (∀ o o', tvDist (L o) (L o') ≤ α) → (∀ u, rowDefect f K L u ≤ ε) →
-      ∀ (n : ℕ) (p0 : FinDist U) (lam0 : FinDist O),
-        tvDist (pushforward f (iterKernel K n p0)) (iterKernel L n lam0) ≤ α ^ n * tvDist (pushforward f p0) lam0 + ε * (1 - α ^ n) / (1 - α)) ∧
-    (tvDist ((fun s : Bool => (if s then (fun _ => diracDist true) else (fun _ => diracDist false)) s) false)
-      ((fun s : Bool => (if s then (fun _ => diracDist true) else (fun _ => diracDist false)) s) true) = 1 ∧
-     Becoming.OplaxHistory.FiberViabilitySplit Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-       (Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS)) :=
-  ⟨fun K L ε hε n p0 => by simpa [tvDist_self] using sequential_kernel_tv_bound K L hε n p0 p0,
-   fun f K L α ε hα0 hα1 hε0 hL hrow n p0 lam0 => (tvDist_pushKernel_iter_bound f K L hα0 hα1 hε0 hL hrow n p0 lam0).1,
-   ⟨feedback_destroys_openloop_contraction.2.2.2.1, Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split⟩⟩
-
 /-- Zero one-step `rowDefect` on prescribed `(K, L)` holds iff every pushed micro row matches `L (f u)`. -/
 theorem rowDefect_eq_zero_iff_pushforward {U O : Type*} [Fintype U] [Fintype O]
     (f : U → O) (K : FinKernel U U) (L : FinKernel O O) :
