@@ -4,35 +4,101 @@
 
 [English](KERNEL.md) · [首页](../../README.zh.md) · **形式数学核** · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
 
-*2026 年 11 月 29 日版，通读约需 44–57 分钟。*
+*2026 年 11 月 30 日版，通读约需 64–83 分钟。*
 
-把几个过程接起来，或换一个尺度看，哪些性质还能保留？假设一个信号经过两步处理。如果每一步都不会拉大两个可能输入之间的距离，那么把两步接起来，也不会拉大这个距离。这条结构规律只用到了大小关系的传递性。数学核的操作部分进一步证明哪些信道满足这个前提。保正且保持归一化的线性信道不会增大两个态之间的基距离。在有限概率分布上，得到的是总变差距离不增。对有限维量子态，若信道由一组有限的 Kraus 算子给出，则经过信道后迹距离不增。[组合律证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [信道定理证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
+把几个过程接起来，或换一个尺度看，哪些性质还能保留？假设一个信号经过两步处理。如果每一步都不会拉大两个可能输入之间的距离，那么把两步接起来，也不会拉大这个距离。这条结构定理只用到了大小关系的传递性。数学核的操作部分进一步证明哪些信道满足这个前提。保正且保持归一化的线性信道不会增大两个态之间的基距离。在有限概率分布上，得到的是总变差距离不增。对有限维量子态，若信道由一组有限的 Kraus 算子给出，则经过信道后迹距离不增。[组合律证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [信道定理证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
 
-换尺度时也可以问，哪些目标仍然可达？若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确回答这些查询。五个构造性包在同一条经过核验的周期表行中汇合，另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。[五个构造性包共用的周期表行](#五个构造性包共用的周期表行)
+换尺度时也可以问，哪些目标仍然可达？若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确回答这些查询。五个构造性包在同一条经过核验的周期表行中汇合，另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。[五个构造性包共用的周期表行](#共用的构造性行)
 
 | 部分或构造 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
 |---|---|---:|---:|---|---|
-| **结构规律**（Core Kernel I） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `206` / `140` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
-| **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `12` | `449` / `293` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
+| **结构定理**（Core Kernel I） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `206` / `140` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
+| **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `13` | `450` / `294` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
 | **构造层 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `11`（`7` 支柱、`3` 个连接模块、根模块） | `645` / `435` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 重复博弈、反思时钟与 `AG EF`、Ville、指数型越障概率上界、Wald–Chernoff 下界、非平稳 SGD |
-| **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `639` / `331` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
+| **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `637` / `329` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
 | **构造层 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `6` | `165` / `116` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
 | **构造层 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `339` / `176` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
-| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `390` / `179` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
+| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `389` / `178` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
+
+---
+
+<a id="核是带着跨区域案例的诸定律"></a>
+
+## 1. 数学核：一种共同的语言，以及它贯穿整个账本的诸定律
+
+*2026 年 11 月 30 日（KP 行）。Ren 读过本节，说可以合入（[他的原话](../../sources/15-codex-theory-conversations/2026-11-30-the-kernel-page-read-land-it.md)）。本节代他作出的两项选择，凭这句话而成立：诸定律在其证明所在之处点名；尚无案例的陈述就照实说明。*
+
+数学核不是一个文件夹，而是一份很短的定律清单：每条定律在账本的几个区域（认识、地图、意义、根、集体、生命、方法）中都有案例，并且都用同一种共同语言陈述。当用到它的定理分布在几个区域、而它本身又不是清单上另一条定律的案例时，一条定律便属于数学核（[11 月 29 日接受的检验](../../sources/15-codex-theory-conversations/2026-11-29-the-kernel-is-laws-with-cases.md)）。别处的某个定义若经展开、或经一条已证明的等价，被表明是数学核中某个概念的实例，这就是一次*识认*：只陈述一次，不省去任何证明。算术与列表引理属于基础库；需要某种全知原则（LPO、WLPO、Markov）才能得到的结论，是核心包零公理规则的边界，不是数学核的定律。
+
+这份清单接续[方法篇 §7（英文）](chapters/08-METHOD.md#shared-laws-and-connectivity)中的五条共律，它们在[根篇（英文）](chapters/01-ROOT.md#r-shared-laws-on-the-grammar)中以文法陈述：闭包、平衡、有限运行、归并、扩大，各是下表的一行。清单另外加入：最大的存续区域、一族的透支、两条历程保持相关、锁定、防火墙、对角化。§7 还把中心声明放在[一个根的边缘](chapters/08-METHOD.md#r-one-root-to-its-edge)上，平衡位于这一边缘，因为文法能表示它，却不借助数量就无法陈述它；这一放置尚未针对本清单重做。
+
+本节背后的数字（对每条定律：经证明项到达它的定理，以及这些定理所在的模块与区域）由[研究文件夹](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kernel-page-2026-11-30/README.md)中的 [`kernel_table.py`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kernel-page-2026-11-30/kernel_table.py) 从证明调用打印生成；本页不手写任何数字。
+
+### 1.1 语言
+
+共同的语言是关系的文法：一个关系（`«际»`）、它的闭包（`«所闭»`）、在它之下封闭的谓词（`«闭»`）以及所及者（`«及»`）。并非每条定律都已到达这一文法。按[方法篇 §7](chapters/08-METHOD.md#r-one-root-to-its-edge) 的规则放在根的边缘上，下列定律（每条取一条定理）中，一条本身就是文法定律，四条与之相连，两条在陈述中带有平衡，而判者、防火墙、对角化与截止分界在那里尚无位置（研究文件夹中的边缘计数）。在内核文件中，只有模态与不动点的几座桥到达文法（`closed_closure`、`gfp_guardBoxOp_iff_within_closure`、`closed_iff_grammar_closed`、`box_iff_grammar_held`、`contextEq_is_grammar_class`）；耗散、距离、对角化与计数这几个文件没有通往文法的桥。账本在两种很少相遇的载体上读这一文法：一是带有运行与轨迹的进程（`Frame.Run`、`Trace`、`Reach`、`Invariant`；`Invariant` 就是进程各步上的 `«闭»`，见 `Frame.invariant_iff_closedUnder`），二是网上随时间变化的水平与流（`Flow.Balances`、存量、有序标度中的数量）。`Kernel.Modal` 的 `Box` 经展开就是文法的“逆向所承”，它的 `Closed` 经一条已证明的等价就是 `«闭»`。迭代是 `Recurrence.Law.orbit`。沿证明与定义追下去，11 月 29 日提案的十三条定律（每条一条定理）中有八条经过“在一个关系之下封闭”（`«闭»`，或经 `closed_iff_grammar_closed` 的内核 `Closed`），其他任何概念为至多六条所共有；对角化、鸽笼与截止分界与其余各条毫无共有之处（研究文件夹中的一个草稿列举器，经一位独立读者读过）。
+
+两种载体由两座桥相连，各对应一种前提：一个平衡的世界是交换之律（exchange）的一次运行（`World.balancedRun`），它承载每一步都成立的定律；把时间读作状态，则承载前提自某一步起或在某一段上成立的定律。一个在草稿中编译的适配检查把三条定律以识认方式搬过去，一条以证明方式搬过去（研究文件夹中的载体检查）；它尚未合入。另一个同样在草稿中的适配检查经展开表明：沿一个可判定、自反且传递的关系存续的谓词，既是非扩张定律在两值上的情形（真值上的 `IsScaleDPI`），也是存储定律在零流量下的情形；带流量的中性对定律到达不了真值，因为真值不可相消（一个既幂等又可消的加法是平凡的）。两者都是识认。
+
+### 1.2 诸定律
+
+每条定律都给出其前提、陈述它的定理，以及其他区域中经证明项到达它的案例。一条定律有几个陈述时，先列最一般的那个。
+
+| 我们研究什么 | 定律 | 在哪里证明 | 贯穿账本的案例（经证明项） |
+|---|---|---|---|
+| 什么持续存在 | **沿所及而存续。** 一个在关系之下封闭、在 x 处成立的谓词，在从 x 所及的一切处都成立。 | `«闭之及»`（`GrammarLaws`）；在进程上 `Invariant.reach`（`Frame`）；在轨迹上 `Kernel.Modal.postFixed_trace_preserved` | 存续核跨尺度的传递（`lax_kernel_of_certificate` 调用 `Invariant.reach`，链与水平封闭都经它到达） |
+| 什么持续存在 | **存续区域是最大的。** 一个落在守卫之内、每一步都保持的集合，包含于守卫永不失败的那些状态之集；这个集合本身也在守卫之内并被保持。它是一步的最大不动点（`Gfp`）。 | `Viability.Certificate.kernel`；`Kernel.Modal.gfp_greatest`、`gfp_step_viability`；在有限列表上 `PredicateIteration.iter_largest` | `Viability.kernel_iff_gfp`；控制核，即存在某个动作使每个后继都安全的最大区域，其证书与策略相同，以及只经一个关系读取的策略下的控制（`ControlKernel`、`ObservedControl`）；在有限列表上，经列表形式 `PredicateIteration.iter_largest`，有列表迭代（`Iteration.iter_iff_gfp`，它陈述与 `Gfp` 相等，由列表形式证明）与 `GuardHorizon.viable_iff_closed`；一旦失败、锁定或噤声成立就无法再修订者（`Soundness.ReRevisable.not_of_*`）；文法的 `«生生»` 在更新之步上展开为 `Gfp`，它的核 `«核»`，即一个类中该关系保持不变的最大对称关系（`«根»`），是关系上的同一条定律（两者都是识认） |
+| 什么在消耗 | **一段之上的平衡。** 若一段中每一步的新水平加上流出者等于旧水平加上流入者，则在整段上求和后同样成立；以及它的 ≤ 形式。 | `Prelude.balance_over_stretch_on`、`le_over_stretch`；任意数量上只计损失的形式 `Amounts.losses_within`；运行形式 `Kernel.DissipativeOpen.nat_stretch_balance` 由 `le_over_stretch` 证明 | 网上的存量与流（`Flow.accumulates_on`）以及建立在其上的诸读法 |
+| 什么在消耗 | **有界单调的量会停下**，分两半，尚无证明把它们连起来。*下降：* 有序标度中自 T 起从不上升、在某类步上每步至少失去 ε、且 m·ε 不在其 T 时水平之内的量，该类步不会无尽地重现。*秩的稳定：* 若每一步要么某个条件成立，要么一个有见证的整数秩上升一，而秩以 N 为界，则从秩为 c 处起，在 N − c 步之内该条件在某一步成立。 | 下降：`Amounts.rests`，其整数情形 `Renewal.falls_not_recurring`；秩：`Kernel.Enriched.witnessed_rank_stabilizes`，`monotone_chain_stabilizes_within`、`BoundedRankChain.stabilizes` 与 `antitone_chain_stabilizes` 现在都是对它的调用 | 下降：耗竭、耗散与封闭变化的不重现诸定律；秩：`Refinement`、`RenewalBound.renewal_within_rank_bound`、`Undecided`、`Training`、`ReflexivePrediction`、`LoopReturn` |
+| 任何事物怎样消耗维系它者 | **一族的透支。** 在平衡之下，只有活跃的形成给出，活动需要支持，更新以需求 m 为门：一族的摄取超过其补充的 n 步，若起始存量低于 n + m，则自第 T + n 步起，不再有任何需要某个成员达 m 或以上的活跃者。 | `Flow.family_excess_ends`、`joint_excess_ends`、`below_of_excess`（`Continuation`） | 由部分构成的整体、一个群、整体之内的一个谱系、局部设定点的持有者（按 [11 月 23 日的连接笔记](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/connections-across-the-parts-2026-11-23/NOTE.md)共九个模块） |
+| 有界的选择在哪里失明 | **经一个摘要读取者，无法分开摘要所合并者**，分两半，尚无证明把它们连起来。*判断：* 经摘要的判断，在摘要合并之处读数相同；在可判定的纤维上是完全的：从摘要到答案（答案可为任意类型、可只在载体的一部分上）的解码器存在，当且仅当摘要相同的状态答案相同。*反驳：* 在一个关系下相同、一个有某性质一个没有的两个状态，驳倒在该关系之下封闭的任何证书同时既可靠又完备。两半都是必要性的陈述，这或许正是二者看来能连起来的原因。 | 判断：`Kernel.Modal.merged_reads_alike`、`judge_alike_on`；完全形式 `exactSummary_iff_fibers`（`fiberDecode_exact_iff` 加 `merged_reads_alike`）；反驳：`Kernel.Modal.agree_refutes_closed_cert`；对一条步律，分开证明的有 `Mechanism.carries_law_iff`、`Learning.goAlike_iff_lumped`、`ProjectedLaws.reduced_law_exists_iff`；在文法上，归并 `«像定后当且仅当同行»` | 判断的必要形式：`Readout`、`Courses`、`PartialReadout`、`MoveFormation`、`Laws`、`Learnable`、`Parting`、`RuleHandoff`；完全形式：`Granularity`、`IdentificationRuns`、`Presentations`；解码器：`Learning`、`Regrouping`（打印还找到另外十五个到达判断一半的模块，列在研究文件夹中）；反驳：看不见不耦合进来者的选择（`Web.not_tracks_of_alike_couplings`），被读数分开的停止规则（`Measure.split_stop`）；步律形式：无法授权自己所读者的自我认可（`Soundness.capture_selfEndorsement_cannot_authorize`，经 `goAlike_iff_lumped`） |
+| 有界的选择在哪里失明 | **在差异所及之外，两条历程保持相关。** 两次运行在某一视界之前保持相关，只要每一对步都保持该关系，且在两次运行迄今相关之处其动作也相关；在流上，水平在一组可随时间缩小的条件上保持相关，对任何“加上相同数量仍保持”的关系皆然。 | `related_until`、`Flow.levels_related_until`（`LevelsRelated`） | 在一个对耦合封闭的区域中相同（`Flow.alike_within_closed`），在截止时刻之前、在源头已扩散到的范围之外相同（`TimedResponse.levels_alike_before`），在一个条件的下游之外相同（`apart_only_downstream`），以及保持一个固定差额（`held_while`） |
+| 自我强化的竞赛为何锁定 | **锁定会保持。** 对于一个在被偏好的规则下不降低份额的选择、一个对份额单调的读法、以及向上封闭的偏好，锁定区域（施行中的规则被偏好，且不高于对当前份额的读数）在每一次转换下都封闭，无论读或不读；所以一旦锁定，运行在此后每一步都保持锁定。 | 封闭：`RuleCapture.turn_locked`；沿运行保持：`locked_stays`、`locked_not_below`，它们是步调运行上的*沿所及而存续*（`PaceCore` 中的 `Pace.stays_turned`，经 `Invariant.reach`） | 在计数上，其他者的份额低于每个界，当且仅当起点所读的规则严格偏好（`SelectionHorizon.locked_threshold_exceeds_iff`）；被锁定的储备耗尽（`LockedReserve.course_drains`） |
+| 一条定律不能裁定什么 | **防火墙。** 一个不随参数变化、并在某处成立的陈述，不蕴涵关于该参数、而该参数某个取值使之不成立的任何目标。 | `Kernel.Modal.Closed.not_entails`、`ParamIndep.not_entails` | 核心包中每一个名为 `*not_entails` 的定理都到达它，其中包括诸构造性包的防火墙行 |
+| 一族不能就其自身说什么 | **对角化。** 对于一个移动每个值的映射，一个两位之族的对角线经该映射平移后，不为该族的任何成员所说出。 | `Kernel.Diagonal.gap_unsaid` | `Becoming.Diagonal` 的展开，并经由它，一族就其自身所作的诸主张 |
+| 比较历程 | **扩大。** 扩大（一条历程容纳另一条所容纳的并且多出）是非自反、单向且传递的；在延续条件下它就是保有并增添；在一个有限列表上，它恰好是每一个给每个所列之物大于零权重的加法计权都排得更高者。 | 在文法上 `«广不可逆»`、`«广之传递»`；`Weighting.widens_iff_every_positive` | 意义、地图诸区域与方法诸校准中的排序；表格检验中发现的、没有自己一行而反复出现的结果诸次序，是它的邻居，尚未表明是它的案例 |
+| 有限重现 | **鸽笼。** 一个序列的前 n + 1 个值落在长度为 n 的列表中，则在其中重复；一列互不相同之物一一对应地匹配进另一列，则不比后者长。 | `Prelude.revisits_within`、`length_le_of_matched`；它们的整数与函数情形 `Kernel.FiniteCounting.nat_pigeonhole_bounded`、`no_injective_into_shorter_list` | 有限运行的重现、存量之内的构形、计数的码、辨识的界 |
+
+当 11 月 30 日已建成并读过的载荷分支合入时，有两行会改变：透支一行的定理变为 `Flow.family_deficit_while_met_ends`（任意短缺量，只在存量仍满足需求时才需要赤字），`family_excess_ends` 是它在短缺为一时的情形，`SelectionHorizon.deficit_while_met_ends` 是它的单条件情形；有限重现获得它的回路形式 `FiniteCycles.hasPredecessors_iff_reached_from_cycle`（在一个列表上，每个成员都有前驱，当且仅当每个成员都从列表内的一个回路可及），以 `Centers` 的回返行为与持续的供给回路为其案例。
+
+按陈述读来是案例、但经证明项并不到达该定律的，此处不列；研究文件夹列出了它们（其中包括：只在门槛满足时才需要的赤字 `SelectionHorizon.deficit_while_met_ends`，它是透支的一个更强的单条件形式，其族形式尚待一次适配检查；只在其归并块持有一个已读点之处才超出记录而固定的拟合 `FreeMass.errs_only_where_free`；以及在自己的对角线上每一步都错的确定性预测者 `VotedElimination.two_constant_wall`）。
+
+`AGENTS.md` 中那句话有两个分句，尚无清单这样强度的定律：
+
+- **转向何时来得太迟。** `DeadlineCore.NoReturnAt.recoverable_iff`（在 n 处可恢复，当且仅当 n 在无可挽回之点之前）在三个模块中有案例，另有几个模块各自论证同一个分界。按检验，它目前是一条区域性定律。
+- **开放系统怎样跨尺度组合。** 存续核跨尺度的传递（`lax_kernel_of_certificate`）经证明项是*沿所及而存续*的一个案例，每一种组合形状都调用它：纵向经链定律，横向经开放组件的封闭，嵌套经隐藏（§2.3）。它自己的部分，即被吸收的余裕（α Δ + ε ≤ Δ），是 `lax_kernel_of_certificate` 的一个前提，在每一种形状中都由 `Viability.OrderedScale.iterMap_le_of_absorb` 消去；尚无共同引理的，是由各部分的增益给出组合体增益的界。
+
+### 1.3 候选
+
+候选是 11 月 29–30 日诸行提出的、或在某个内核文件中陈述的定律，其跨区域的案例在主线上尚未经证明项表明。逐一点名，使之成为一项决定，而不是遗漏。
+
+| 候选 | 怎样才成为数学核的定律 |
+|---|---|
+| **耗散性在中性网络上汇合**：一个由耗散部分组成、连接中性的网络，本身是一个耗散部分（`Kernel.DissipativeOpen.Network.pooled_le`、`neutral_of_links`） | 内核文件之外经证明项的案例；在核心包中目前只有内核自己的 `coupledPair_le` 调用汇合，`Amounts.network_sublevel_closed` 调用其中性连接的一半；在操作层中有五条 Willems 定理调用它（§2.2）；在 Mathlib 一侧，按其陈述，有一个期望中不上升的存储是带 Ville 界的上鞅（`ConstructiveSynthesis.StochasticDissipativity`），以及一个数据处理不等式是零供给的耗散性（`OperationalSpace.DPIAsDissipation`） |
+| **历程上的权重：独立抽取相乘，大多数历程显出其权重**（`ConditionalWeights.mass_meetsEach`、`whole_courses`、`mass_product`；`Typicality.typical`、`concentrated`） | 由三行各自独立提出；其案例（破产与下注的次序、Condorcet 的陪审团、学习中幸存的抽取）在两三个区域中经证明项到达它 |
+| **有限的记录能驳倒或证实，却永不认证在每个尾部上成立者** | 防火墙 1 的底线；其案例（`PremiseRecognition` 的三类前提、在尾部上保持的读法）在载荷分支上 |
+| **带有终结框架的自指**（Löb 定理，与对角化并列） | 在载荷分支上，其案例在文法、可证性以及相互读取的主体之中 |
+| **局部读法粘合成一个全局读法，当且仅当没有任何一组约束加起来构成矛盾**（`Contextual.glues_iff_agree` 与 `Gluing` 的奇偶定律是它在主线上的案例） | 一个在任意交换群上、在离散域上完全、并在其下推出奇偶定律的一般形式，在一个载荷分支上；一个相邻的形式（k 份报告保持每个语境的答案，当且仅当冲突图可 k 着色）在另一个分支上 |
+| **沿运行保持的对称** | 其案例重述已合入的定律，且比它们更长：一次识认 |
+| **反排序定律**（`Kernel.Enriched.total_refutes_crossed_relations`、`total_safe_iff_nested`）、**`VSimulation`**、**`gfp_step_viability_iff_cert`** | 已陈述，在另一区域中没有案例：反排序定律只在一个包中被调用（`ScaleIrreducibility` 的两处重述），RA 行的探查者在别处没有找到真正的实例；`VSimulation` 与 `gfp_step_viability_iff_cert` 没有调用者；一个在草稿中编译、尚未合入的检查表明：文法的常 `«有常»` 是忽略半径时的 `VSimulation`（单纯的自模拟）的一个情形，它不省去任何证明（研究文件夹中的适配检查） |
+
+上述定律都在其证明所在之处点名。没有任何一条被移入 `Becoming.Kernel.*`：把 `Prelude` 或 `Continuation` 中的定理改名移进内核文件只是搬迁，既不缩短证明，也不连接两个结果。
+
+11 月 29–30 日诸行各用自己的话所作的回答，以及它们带来的、尚在未合入主线的载荷分支上的案例，见[研究文件夹](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kernel-page-2026-11-30/README.md)（英文）。
 
 ---
 
 <a id="1-最小双核架构"></a>
 
-## 1. 数学核的构成
+## 2. 诸定律在哪里证明
 
 <a id="11-core-kernel-i--十原子-0-公理关系与组合基底becomingkernel"></a>
 
-### 1.1 关系与组合的结构规律
+### 2.1 关系与组合的结构定理
 
 以下十项基本构造分布在 `Becoming.Kernel.*`（Core Kernel I）的五个锚点文件中。它们所在的闭合层共 16 个模块，只用 Lean 自带的基础库 `Init` 和仓库内的定义。读者因此可以独立于 Mathlib 检查这些关系规律。公理依赖另行核验，各项证明的公理清单均为空。五个文件除相互引用外，还用到 `Becoming.Prelude`、`Becoming.CoreHelpers`、`Becoming.GrammarLaws` 和 `GenerativeCore`。
 
-在核心包中，证明调用打印列出内核文件的 171 个定理与证明字段，其中 81 个在 `Becoming/Kernel/` 之外 31 个模块的证明中被直接调用。这些调用涉及：闭包与分解定律（第 1–2 项）、参数独立性（第 3 项）、不动点（第 4 项：`gfp_step_viability` 与 `gfp_fixed` 给出 `Viability.kernel_iff_gfp` 与 `kernel_step_iff`，`gfp_guardBoxOp_iff_within_closure` 给出 `held_iff_iter`）、轨迹律与网络律（第 5 项：`Stock.trace_balance` 与 `trace_falls` 是 `DiscreteDissipative.trace_paired_le` 的特例）、非扩张映射、`iterMap` 与 `ScaleTube`（第 6 项）、秩的稳定（第 8 项）、对角化（第 9 项：`Becoming.Diagonal` 的展开就是内核的展开），以及存量、鸽笼与 `(2, 3)` 冲突引理（第 10 项）。在核心包里，内核之外没有任何证明调用 `BoundaryCone`、`VSimulation`、交叉语境诸定理（第 7 项）、互素相位引理、`Network.pooled_le` 或双组件诸定律。其他包的情况按源码读出：`ScaleIrreducibility` 调用交叉语境诸定理，§1.2 的 Willems 定律中有五条是对 `Network.pooled_le` 与单组件定律的调用；第 3 节的信念博弈不动点建立在 Mathlib 的 `OrderHom.gfp` 上，并与内核的 `Gfp` 等同（`mem_winningBelief_iff_gfp`）；该包的回执在 Mathlib 的三条标准公理下核验了这一连接。
+内核文件中哪些定理被 `Becoming/Kernel/` 之外的证明直接调用，由研究文件夹的 `kernel_table.py` 从证明调用打印计数（§1）；这个数字随每次合入而变，本页不手写。这些调用涉及：闭包与分解定理（第 1–2 项）、参数独立性（第 3 项）、不动点（第 4 项：`gfp_step_viability` 与 `gfp_fixed` 给出 `Viability.kernel_iff_gfp` 与 `kernel_step_iff`，`gfp_guardBoxOp_iff_within_closure` 给出 `held_iff_iter`）、轨迹定理与网络定理（第 5 项：`Stock.trace_balance` 与 `trace_falls` 是 `DiscreteDissipative.trace_paired_le` 的特例）、非扩张映射、`iterMap` 与 `ScaleTube`（第 6 项）、秩的稳定（第 8 项）、对角化（第 9 项：`Becoming.Diagonal` 的展开就是内核的展开），以及存量、鸽笼与 `(2, 3)` 冲突引理（第 10 项）。在核心包里，内核之外没有任何证明调用 `BoundaryCone`、`VSimulation`、交叉语境诸定理（第 7 项）、互素相位引理、`Network.pooled_le` 或双组件诸定理。其他包的情况按源码读出：`ScaleIrreducibility` 调用交叉语境诸定理，§2.2 的 Willems 定理中有五条是对 `Network.pooled_le` 与上述组件定理的调用；第 4 节的信念博弈不动点建立在 Mathlib 的 `OrderHom.gfp` 上，并与内核的 `Gfp` 等同（`mem_winningBelief_iff_gfp`）；该包的回执在 Mathlib 的三条标准公理下核验了这一连接。
 
 1. **关系模态方框与闭包（`Modal.lean`）：**
    $$\mathrm{Box}_R(P)(x) :\equiv \forall y,\; R(x, y) \to P(y), \qquad \mathrm{Closed}_R(P) :\equiv \forall x,\; P(x) \to \mathrm{Box}_R(P)(x).$$
@@ -41,7 +107,7 @@
 3. **参数独立性防火墙（`Modal.lean`）：** 将 `ParamIndep law`（`∀ d v v', law d v → law d v'`）等同于同动力学对上的模态闭包（`paramIndep_iff_closed`），推出 `Closed.not_entails`、`ParamIndep.cannot_entail`、`ParamIndep.cannot_entail_dep`、紧全局充要刻画（`entails_iff_universal`、`entails_iff_universal_at_dep`）及辅助前提无关性（`not_strictly_weaker`）。
 4. **非直谓 Knaster–Tarski 最大不动点 `Gfp`（`Modal.lean`）：** `Gfp F x := ∃ K, PostFixed F K ∧ K x`、`gfp_fixed`（对任意单调算子 `F`）及单步存续特化 `gfp_step_viability`：
    $$\mathrm{Gfp}(\mathrm{guardBoxOp}(\mathrm{procStepRel}\;P, \mathrm{guard}))(s) \iff \forall t,\; (\exists \mathit{as},\; \mathrm{Trace}\;P\;s\;\mathit{as}\;t) \to \mathrm{guard}(t).$$
-   > *量词精确注记：* `Modal.Gfp (guardBoxOp ...)` 刻画一切有限可达迹上的全称安全性，因而空真地包含**满足守卫的死锁态**（无出边的 `guard` 状态）。无死锁进展性由第 3 节 `PartialObs.AdmissibleAct` 另行强制。
+   > *量词精确注记：* `Modal.Gfp (guardBoxOp ...)` 刻画一切有限可达迹上的全称安全性，因而空真地包含**满足守卫的死锁态**（无出边的 `guard` 状态）。无死锁进展性由第 4 节 `PartialObs.AdmissibleAct` 另行强制。
 5. **预序加法耗散与环路耦合（`DissipativeOpen.lean`）：** 在具备右消去律 `RightCancellative M` 的 `OrderedScale V`（预序含单位单调加法标度，无需减法、负数或结合律）上，定义关系耗散组件 `DiscreteDissipative`（`storage x' + supply u (out x u) ≤ storage x + draw u (out x u)`）。在成对中性（`draw ≤ supply`）下证得子水平闭集（`neutral_pair_invariant`）、永恒 `Gfp` 证书（`neutral_pair_gfp_viability`）、区间平衡（`nat_stretch_balance`）及 `Nat` 值二组件环路反馈不变性（`coupledPair`、`weightedCoupledPair`、`cyclic_pair_dissipative_invariant`（在允许输入上联合 `draw ≤ supply`）与非空真证人 `cyclic_pair_nonvacuous_witness`）。
 6. **`V`-富化拟度量、DPI、`BoundaryCone` 与 `VSimulation`（`Enriched.lean`）：** 有向拟度量 `QuasiDist M S`、非扩张 `IsScaleDPI`（`dpi_scale_id`、`dpi_scale_comp`、`dpi_scale_iter`）、认证 `Modal.Gfp` 的关系边界锥 `BoundaryCone` 与确定性管道 `ScaleTube`，以及带多步迹模拟 `trace_sim` 与吸收半径迁移 `absorbing_radius_transfer` 的松弛模拟 `VSimulation`。
 7. **交叉语境反排序母定理（`Enriched.lean`）：** 四行母定理 `total_refutes_crossed_relations`（任何全关系均不能跨一对交叉语境一致保活）、精确嵌套刻画 `total_safe_iff_nested`、单调标量坍缩 `monotone_scalar_collapse` 与克隆支配 `monotone_aggregator_clone_dominates`。
@@ -52,7 +118,7 @@
 
 <a id="12-core-kernel-ii--操作基范空间与统一周期表operationalspace"></a>
 
-### 1.2 态、测量与信道的操作数学
+### 2.2 态、测量与信道的操作数学
 
 `OperationalSpace`（Core Kernel II）为态、测量与信道提供共同的数学描述。它从结构层导入 `Becoming.Frame` 与 `Becoming.Viability`；`WillemsDissipative` 在本项目内只导入这两个模块。`Base` 为陈述防火墙还导入 `Becoming.Significance`，`DonskerVaradhan` 导入 `GenerativeViability.Core`，`ClassicalL2` 导入 `ObservationalFidelity` 与 `Becoming.HandoffOptionEntry`（用于把选择权价值损失与基范数精确接合），`QuantumL3` 导入 `QuantumOperatorLayer`。其他包用到它的 Donsker–Varadhan 模块、Willems 网络、收缩管和周期表行接口；基范几何与四项经典性谓词，目前只在 `OperationalSpace` 和 `UniversalKernel` 内部使用。导入检查保证 `OperationalSpace.Base` 和 `OperationalSpace.Classicality` 独立于 `QuantumOperatorLayer` 与 `UniversalKernel`。
 
@@ -65,10 +131,10 @@
   - `θ → 0⁺`：先验期望 `∑ u ∈ S, π u * ℓ u`（`tendsto_riskSensitiveValue_zero_right`）；
   - `θ = 1`：在正似然与 `ℓ = log lik` 下，经 `-dvObjective` 精确还原贝叶斯变分自由能、经 `-riskSensitiveValue` 精确还原惊奇度（`dv_at_one_recovers_freeEnergy`）；
   - `θ → +∞`：精确收敛至最坏情形上确界 `S.sup' hNe ℓ`（`tendsto_riskSensitiveValue_atTop`），并在非空有限动作列表、非空纤维、有限自然数消耗与接口代价下精确还原 `L1` 极小极大负荷 `GenerativeViability.totalBurden`（`dv_atTop_min_act_recovers_totalBurden`）。
-- **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。以实数作为内核有序标度（`realScale`），组件即内核组件，网络即内核网络，其中五条定律是对内核定律的调用：三条单组件定律分别调用 `DiscreteDissipative.storage_step_le`、`neutral_pair_invariant` 与 `DiscreteDissipative.storage_trace_le`，网络的加权单步不等式调用 `Network.pooled_le`，网络的单步定律则是单组件定律用于合成后的网络。取非负组件权重。若所有接线允许的状态与输入的加权总供给均 ≤ 0，每个允许步就保持加权储能上界。若初态属于某个子水平集，且该集包含于守卫范围，`sublevel_certifies_kernel` 保证所有有限步可达状态（含初态）满足守卫。给定始于该初态的无穷轨线，`run_stays_viable` 将此结论用于每一时刻。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
+- **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。以实数作为内核有序标度（`realScale`），组件即内核组件，网络即内核网络，其中五条定理是对内核定理的调用：三条单组件定理分别调用 `DiscreteDissipative.storage_step_le`、`neutral_pair_invariant` 与 `DiscreteDissipative.storage_trace_le`，网络的加权单步不等式调用 `Network.pooled_le`，网络的单步定理则是单组件定理用于合成后的网络。取非负组件权重。若所有接线允许的状态与输入的加权总供给均 ≤ 0，每个允许步就保持加权储能上界。若初态属于某个子水平集，且该集包含于守卫范围，`sublevel_certifies_kernel` 保证所有有限步可达状态（含初态）满足守卫。给定始于该初态的无穷轨线，`run_stays_viable` 将此结论用于每一时刻。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
   $$(\gamma_1^2 y_2^2 - y_1^2) + \lambda_2(\gamma_1, \gamma_2)(\gamma_2^2 y_1^2 - y_2^2) = -\frac{1 - (\gamma_1\gamma_2)^2}{1 + \gamma_2^2}(y_1^2 + y_2^2),$$
   在 `γ₁ * γ₂ ≤ 1` 时认证永恒 `Viability.Kernel`（`quadratic_small_gain_certifies_kernel`）；并配对具体 `gainComp` 环路在**任意** `γ₁, γ₂ > 0, γ₁ * γ₂ > 1`、非零初态与正储能权重下的参数化逃逸证人（`small_gain_gt_one_escapes_parametric`，具体 `(2, 1)` 证人 `small_gain_gt_one_escapes`）与离散 `Nat` 储备桥（`reserve_headroom_is_willems`，在 `draw ≤ res + renewal` 下 `V(res) = -(res : ℝ)`）。
-- **统一四象限周期表（`PeriodicTable.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `four_quadrants_hold` 是四组各自已证命题的合取（`core_kernel_ii_master_synthesis` 另加已登记的周期表行、两个模型的基范数分离性和两个证人）：基底无关定律（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、第 4 节所述的防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
+- **统一四象限周期表（`PeriodicTable.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `four_quadrants_hold` 是四组各自已证命题的合取（`core_kernel_ii_master_synthesis` 另加已登记的周期表行、两个模型的基范数分离性和两个证人）：基底无关定理（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、第 5 节所述的防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
 
 | Tier +1 谓词 | 模型 A：经典 `L2`（`ClassicalL2.lean`） | 模型 B：量子 `L3`（`QuantumL3.lean`） | 精确适用范围与边界说明 |
 |---|---|---|---|
@@ -80,7 +146,7 @@
 
 <a id="13-跨尺度的组合"></a>
 
-### 1.3 跨尺度的组合
+### 2.3 跨尺度的组合
 
 仅依赖 `Init` 的核心中有四项结果，分别把 `Viability.Kernel` 从粗尺度带到细尺度、带过各部分的组合、带过升级。它们都由 `Becoming.Viability` 的证书推出。
 
@@ -89,15 +155,15 @@
 - **两个相互耦合的部分（`PolyComposition.coupled_closed_lax_kernel`）。** 给定基底以及两个取用它的组件各自的松弛模拟（采样步长有界）、耦合粗过程的证书、合成增益的小增益吸收条件 `α Δ + ε ≤ Δ`，以及底线余裕，即得耦合闭环系统的存续核。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
 - **升级（`epochChain_viability_kernel`）。** 只要第一个时期有证书和余裕，无论经过多少次由闸门把关的升级，系统都守住第一个时期的底线和当前时期的守卫。升级可以更换状态空间、接口、传感器和包络；每道闸门要求新时期有证书、底线不降，并在当前储备下留有余裕；基底规律保持不变。[记录（英文）](results/records/open-ended-epoch-handoff.md)
 
-另有两项定律推广了上述结果。沿一族细化、由任意多个收缩型松弛环节组成的链，其累积的边界余裕与偏移余裕可由各环节的数据写成闭式；只要有一个半径在最粗一层的增益下吸收这份累积余裕，并且守卫在累积偏移余裕之内仍然成立，第 0 层的证书就在任意深度给出存续核（`LaxSim.chain_eps`、`LaxSim.chain_eta`、`lax_kernel_of_chain_certificate`）。这一条件是充分而非必要的，所给余量也不声称可达。在一个有两个环节的模为 `d ↦ 2 d` 的加倍实例中，模的复合改变了累积余裕；若把每个复合模都当作恒等映射，所认证的余量会被一个可达状态越出，因此恒等映射在那里不是模（`WitnessChain.identity_not_modulus`）；该实例的证书给出 `206`，高于塔自身的存续核按同样读法给出的 `160`（`WitnessChain.fours_kernel`、`WitnessChain.fours_direct`）。[记录（英文）](results/records/lax-multi-scale-viability.md) 共用一个基底的两个开放松弛模拟，其乘积仍是开放松弛模拟（`OpenSubLaxSim.compose`）。因此，上面的两部分定律就是同一条开放组件封闭定律（`closed_lax_kernel`）作用于这个乘积；共用一个基底的 N 个部分，在由各部分模的和与最大值写成的同一个条件下封闭（`composeList_closed_lax_kernel`）。它的三部分实例只说明定律适用，并不说明定律必需；所有实例的块步长都是 1，因此偏移余裕的累积没有被检验。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
+另有两条定理推广了上述结果。沿一族细化、由任意多个收缩型松弛环节组成的链，其累积的边界余裕与偏移余裕可由各环节的数据写成闭式；只要有一个半径在最粗一层的增益下吸收这份累积余裕，并且守卫在累积偏移余裕之内仍然成立，第 0 层的证书就在任意深度给出存续核（`LaxSim.chain_eps`、`LaxSim.chain_eta`、`lax_kernel_of_chain_certificate`）。这一条件是充分而非必要的，所给余量也不声称可达。在一个有两个环节的模为 `d ↦ 2 d` 的加倍实例中，模的复合改变了累积余裕；若把每个复合模都当作恒等映射，所认证的余量会被一个可达状态越出，因此恒等映射在那里不是模（`WitnessChain.identity_not_modulus`）；该实例的证书给出 `206`，高于塔自身的存续核按同样读法给出的 `160`（`WitnessChain.fours_kernel`、`WitnessChain.fours_direct`）。[记录（英文）](results/records/lax-multi-scale-viability.md) 共用一个基底的两个开放松弛模拟，其乘积仍是开放松弛模拟（`OpenSubLaxSim.compose`）。因此，上面的两部分定理就是同一条开放组件封闭定理（`closed_lax_kernel`）作用于这个乘积；共用一个基底的 N 个部分，在由各部分模的和与最大值写成的同一个条件下封闭（`composeList_closed_lax_kernel`）。它的三部分实例只说明定理适用，并不说明定理必需；所有实例的块步长都是 1，因此偏移余裕的累积没有被检验。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
 
-尚未证明的有：把一个自带基底的封闭集群当作外层基底上的组件，以及上述任何条件的必要性。
+一个自带隐藏基底、经 `OpenComponent.hide` 封装的集群，仍是外层基底上的一个开放组件（`OpenSubLaxSim.hide`）；它与任何外层组件组合后，在一个吸收条件和两个偏移界（外层与内层）之下，对外层与隐藏层一并封闭为一个底线存续核（`PolyComposition.hide_closed_lax_kernel`），所有实例的块步长都是 1。这条定理陈述在深度 2；更深的层重复封装及其增益界（`hide_gain_le`），没有任何定理对深度作量化。在一个两单元的证人中，深度 2 的存续核使外层水平保持在 189 或以上、隐藏层水平保持在 174 或以上；提高隐藏相位权重则使吸收条件失效（`sealed_pair_lax_kernel`、`heavy_phase_absorb_fails`）。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md) 尚未证明的是：上述任何条件的必要性。
 
 ---
 
 <a id="2-最小双核模块速查表"></a>
 
-## 2. 数学核模块速查表
+## 3. 数学核模块速查表
 
 | 模块 | 声明 / 定理 | 公理 | 核心定理与精确前提 | 紧边界壁／范围注记 |
 |---|---:|---:|---|---|
@@ -118,7 +184,7 @@
 
 ---
 
-## 3. 七支柱建设性与随机综合层（`ConstructiveSynthesis`）
+## 4. 七支柱建设性与随机综合层（`ConstructiveSynthesis`）
 
 由总定理 [`ConstructiveSynthesis.constructive_synthesis_master_theorem`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
 
@@ -143,9 +209,9 @@
 
 ---
 
-### 五个构造性包共用的周期表行
+### 共用的构造性行
 
-#26 的 `ConcernEmergence.PeriodicTable` 模块为这一行单列了证明，与总定理 `concern_emergence_periodic_table` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
+第 26 号包的 `ConcernEmergence.PeriodicTable` 模块为这一行单列了证明，与总定理 `concern_emergence_periodic_table` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
 
 `ConcernEmergence.PeriodicTable.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
 
@@ -158,7 +224,7 @@
 - 对 W3 的每个微观初态，以 3/4 概率按策略更新、以 1/4 概率停留。三个伤害块的分布等于 Kraus 演化后的测量分布，也等于二阶塔中三个中心投影的迹，第四扇区概率为零。FT 投影的迹给出抵达 FT 态的概率。在那里若选 A 会伤及少数方，实际策略选 C。从 FF 与 FT 出发，该概率分别为 3/4 与 1/4，合并两者便无法精确解码。 [PeriodicTable.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
 - 在方法篇 §12 的有限模型中，W3 的闭环路径可返回起点，两个动作的伤害读数唯一确定后继宏观块。全称比较与 Hoare 比较在单一结果上相同，在结果集合 {0,4} 与 {3} 上给出不同判断。 [ScaleConcern.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean) · [L2 阶段定理索引](../../_process/LEAN-ELEGANT-L2-RESULT.md)
 
-## 4. 两道形式防火墙
+## 5. 两道形式防火墙
 
 形式数学核及其构造性包中的定理，在各自列明的前提下成立。下面两项结果界定了这些证明可以推出什么。
 
@@ -166,27 +232,27 @@
    - [`Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean)：对任意有限视界 `T`、`drainMax` 与上游流参数，存在两条在 `0..T` 上完全重合的受控对象轨迹 `trGood` 与 `trBad`（因而一切可靠的上游或端口监视器在 `0..T` 上均返回相同的未决裁断 `.u`），其中 `trGood` 永恒满足 `conePlantPremise`，而 `trBad` 在 `T` 之后违反该前提；并伴随对全部上游监视器不可见的空间纤维分裂。
    - *数学后果：* 可靠的确定性证伪（`.f`）否定观测轨迹上的目标前提，而 Ville e-过程在原假设成立的条件下将误报率限制于 `≤ α`（在原假设下仍可能误报）；二者皆不从有限通过前缀证明现实系统永恒满足平稳转移律、星形共强制性、满支集先验或小增益不等式（经验模型对应位于防火墙 1 之外的第 2 层）。
 2. **防火墙 2 — 参数／评价独立性（`not_entails`）：**
-   - [`Becoming.Kernel.Modal.Closed.not_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)、`ParamIndep.cannot_entail`、`ParamIndep.cannot_entail_dep`、[`Becoming.EvaluativeIndependence.Independent.cannot_entail_dep`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean)、[`OperationalSpace.metaethical_firewall_universal`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)、[`ConstructiveSynthesis.APS.coexistence_preserves_not_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean) 及 [`ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean)。以上是同一条定律。后三项把它用于不带评价参数的定律，证明中只用到该定律在某一处成立（重复博弈一项中，这一处就是两个均衡都属于自生集；开放未来一项中，是 `OpenFuture` 在某一状态成立，关于保护义务的一支还用到目标族非空），不再用到模型的其他性质。`metaethical_firewall_universal` 的第二个合取支，原样交还其证人结构中的字段 `¬ Unrestricted adverseEval`。
+   - [`Becoming.Kernel.Modal.Closed.not_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)、`ParamIndep.cannot_entail`、`ParamIndep.cannot_entail_dep`、[`Becoming.EvaluativeIndependence.Independent.cannot_entail_dep`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean)、[`OperationalSpace.metaethical_firewall_universal`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)、[`ConstructiveSynthesis.APS.coexistence_preserves_not_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean) 及 [`ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean)。以上是同一条定理。后三项把它用于不带评价参数的陈述，证明中只用到该陈述在某一处成立（重复博弈一项中，这一处就是两个均衡都属于自生集；开放未来一项中，是 `OpenFuture` 在某一状态成立，关于保护义务的一支还用到目标族非空），不再用到模型的其他性质。`metaethical_firewall_universal` 的第二个合取支，原样交还其证人结构中的字段 `¬ Unrestricted adverseEval`。
    - *形式陈述：* 对任意满足 `ParamIndep law`（`∀ d v v', law d v → law d v'`）的 `law : D → V → Prop`、任意可满足证人 `law d v` 及**同一动力学 `d`** 下的反参数 `v₀`（满足 `¬ Target d v₀`）：
      $$\neg\,(\forall d'\, v',\; \mathrm{law}(d', v') \to \mathrm{Target}(d', v')).$$
      三项前提——参数独立性、可满足性与同 `d` 反参数存在性——均由显式反模型证明缺一不可（`independent_necessary_countermodel`、`counterparameter_necessary_countermodel`、`witness_necessary_countermodel`）。纯动力学不变性、均衡共存或 `AG EF` 可达性定理绝不蕴涵在满足该定律之同动力学 `d` 上存在反参数 `v₀` 的评价谓词。
 
 ---
 
-## 5. 独立核验、篡改测试与分离的非数学分层
+## 6. 独立核验与分离的非数学分层
 
 核验使用 `leanprover/lean4:v4.30.0-rc2`。操作数学包与 `ConstructiveSynthesis` 中用到 Mathlib 的各支柱固定使用修订版 `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`。结构部分与第三支柱只用 `Init` 和仓库内的模块，公理依赖清单为空。
 
 Core Kernel I 核验器（`becoming/check_becoming.py`）采用显式检查，在 Python 优化模式下仍会执行（裸 `assert` 数为零）。Core Kernel II、ConstructiveSynthesis 及其篡改套件也在 `-O` 下运行。以下命令从仓库根目录核查定理签名、公理、导入边界与证明依赖。
 
 ```bash
-# 1. 核验 Core Kernel II 及其规则 9 和篡改测试
+# 1. Core Kernel II 及其规则 9 和篡改测试
 python3 -B tools/research/gate.py hold -- \
   python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest \
   experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/test_operational_space_tampers.py -v
 
-# 2. 核验 ConstructiveSynthesis 及其篡改测试
+# 2. ConstructiveSynthesis 及其篡改测试
 python3 -B tools/research/gate.py hold -- \
   python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/check_constructive_synthesis.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest \

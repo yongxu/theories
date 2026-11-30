@@ -1,0 +1,22 @@
+{
+  "tree": "/private/tmp/claude-501/-Users-ren-theories/01bbd165-671d-44ef-8aaa-b8724127969a/scratchpad/fit2",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/fit2-6504a0cfda1fbe5c",
+  "modules": 12,
+  "ran": [
+    "Becoming.FitCheck.RootJoins",
+    "BecomingFitCheckRootJoinsAxiomAudit"
+  ],
+  "reused": 11,
+  "unclean": [],
+  "audits": {
+    "Becoming.FitCheck.RootJoins": {
+      "theorems": 5,
+      "declarations": 7,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.FitCheck.RootJoins": 0.509,
+    "BecomingFitCheckRootJoinsAxiomAudit": 0.446
+  }
+}

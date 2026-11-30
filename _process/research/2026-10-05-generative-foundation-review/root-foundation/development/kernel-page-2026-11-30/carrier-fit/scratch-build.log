@@ -1,0 +1,27 @@
+{
+  "tree": "/Users/ren/theories/tmp/carrier-fit-1129",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/carrier-fit-1129-08be1ede2b95cc78",
+  "modules": 62,
+  "ran": [
+    "Becoming.CarrierFitCoupling",
+    "BecomingCarrierFitCouplingAxiomAudit"
+  ],
+  "reused": 62,
+  "unclean": [],
+  "audits": {
+    "Becoming.CarrierFitCoupling": {
+      "theorems": 2,
+      "declarations": 5,
+      "with_axioms": {}
+    },
+    "Becoming.CarrierFit": {
+      "theorems": 8,
+      "declarations": 10,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.CarrierFitCoupling": 2.924,
+    "BecomingCarrierFitCouplingAxiomAudit": 0.41
+  }
+}
