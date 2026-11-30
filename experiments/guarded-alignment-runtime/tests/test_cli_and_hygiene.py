@@ -93,7 +93,7 @@ class TestCLIAndHygiene(unittest.TestCase):
             buf_chk = io.StringIO()
             with contextlib.redirect_stdout(buf_chk):
                 rc_chk = cli_main(["check", str(spec_file), "--json"])
-            self.assertEqual(rc_chk, 0)
+            self.assertEqual(rc_chk, 3)  # check exits 3 on a top-level OBSTRUCTED verdict
             rep_json = json.loads(buf_chk.getvalue())
             self.assertEqual(rep_json["verdict"], "OBSTRUCTED")
 
