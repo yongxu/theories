@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T224500.420491Z",
- "core_sources_sha256": "85478f6fcdee850613fd01dc58cb465cb873a3d96f350488284b1a6b8991238b",
+ "core_receipt": "20261130T231222.484441Z",
+ "core_sources_sha256": "cf243cba63a69bce72b2d67d2df44635c13856188f9cd97606de8664b89a9814",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,17 +58,17 @@
   ]
  },
  "counts": {
-  "laws": 5468,
+  "laws": 5514,
   "no_declarations": 10,
   "outside": 641,
-  "grammar": 1358,
-  "balance, represented": 675,
+  "grammar": 1375,
+  "balance, represented": 683,
   "anchor, not reached": 114,
-  "no shared law": 2670,
-  "vocabulary_only": 129,
-  "closure": 790,
-  "balance": 1011,
-  "return": 324,
+  "no shared law": 2691,
+  "vocabulary_only": 134,
+  "closure": 802,
+  "balance": 1031,
+  "return": 327,
   "lumping": 102,
   "order": 124
  },
@@ -3569,6 +3569,70 @@
      "Becoming.LineOnAStock.DrainCase.drain"
     ],
     "shared_laws": [],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
+  "a-lineage-open-to-inflow": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Flow.stock_drawn_on",
+     "Becoming.LineageInflow.outnumbering_within_stock",
+     "Becoming.LineageInflow.returns_with_union_inflow"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.LineageInflow.size_eq_founder_powers",
+     "Becoming.LineageInflow.founder_powers_le_size",
+     "Becoming.LineageInflow.growth_forces_lowering_within"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.SelectionPace.total_within_power_of_carriers",
+     "Becoming.SelectionPace.total_within_layers"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.LineageInflow.drawingCourse_of_exact_kind",
+     "Becoming.LineageInflowCases.Doubling.selected_and_drained"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.LineageInflowCases.Pool.selection_on_draining_source",
+     "Becoming.LineageInflowCases.Recycling.returns_without_loop"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
     "grammar": true,
     "dependence": "grammar"
    }
@@ -28752,6 +28816,52 @@
     "dependence": "no shared law"
    }
   ],
+  "group-selection-under-synergy-mixing-and-inexact-transmission": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.GroupMixing.spread_drawn_balance",
+     "Becoming.GroupMixing.spread_drawn_lt_iff"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.GroupMixing.Mixing.not_raises",
+     "Becoming.GroupMixing.among_mixed",
+     "Becoming.GroupMixing.spread_ge",
+     "Becoming.GroupMixing.Mixing.share"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.GroupReturns.rises_iff_synergy",
+     "Becoming.GroupReturns.Threshold.either_verdict",
+     "Becoming.GroupReturns.ThirdMoment.either_verdict"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.GroupReturns.groups_step_sized",
+     "Becoming.GroupReturns.raises_iff_groups_sized",
+     "Becoming.GroupReturns.Leaky.leaky"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "groups-formed-by-bonds-share-a-founder": [
    {
     "law": 1,
@@ -33542,6 +33652,61 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "joining-read-forward-in-time": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.JoinedInTime.OnePieceWithin.inTime",
+     "Becoming.JoinedInTime.ReachesInTime.within",
+     "Becoming.JoinedInTime.one_piece_in_time_iff_within",
+     "Becoming.JoinedInTime.least_uniform_windows"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.JoinedInTime.rotation_uniform_window_attained",
+     "Becoming.JoinedInTime.pulse_in_time_not_within_sooner"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.JoinedInTime.one_piece_in_time_of_recurring",
+     "Becoming.JoinedInTime.joined_without_every_link_recurring"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.JoinedInTime.gave_once_apart_in_time",
+     "Becoming.JoinedInTime.two_pairs_loops_apart_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "joins-between-the-layers": [
@@ -57922,6 +58087,59 @@
     "dependence": "no shared law"
    }
   ],
+  "selection-and-mutation-in-sampled-generations": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.SampledFixation.sampled_selection_term",
+     "Becoming.SampledGenerations.ends_ge"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.SampledFixation.fixation",
+     "Becoming.SampledFixation.fixation_power_le",
+     "Becoming.SampledFixation.fixation_power_ge",
+     "Becoming.SampledFixation.fixation_le"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.SampledFixation.two_member_fixation_exact"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.SampledFixation.mean_approaches",
+     "Becoming.SampledFixation.mutated_varied_stays"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.SampledFixation.carriers_lost",
+     "Becoming.SampledFixation.TwoCarriers.two_members"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "selection-read-off-continuations": [
    {
     "law": 1,
@@ -59811,6 +60029,99 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "separately-renewing-parts-come-to-live-as-one": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Flow.LastsApart.covers",
+     "Becoming.Flow.DependsAcross.net_import",
+     "Becoming.Flow.FoundedAcross.handover"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.FoundedWholes.liveAsOne_iff_crossings",
+     "Becoming.FoundedWholes.Founded.four_founders"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.FoundedWholes.across_predecessorsWithin_wholes",
+     "Becoming.FiniteCycles.returns_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.FoundedWholes.Founded.unseen",
+     "Becoming.FoundedWholes.Shrinking.founded_while_losing_stock"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.FoundedWholes.Founded.needs_capped_class"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.Flow.ends_after_stock"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.NeededParts.needs_part_iff_capacity_short"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
    }
   ],
   "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice": [
@@ -65722,6 +66033,52 @@
     "law": 1,
     "declarations": [
      "Becoming.Situations.move_underdetermines"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "the-normal-equations-solved": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.NormalEquations.solvable_on",
+     "Becoming.NormalEquations.solvable_listed",
+     "Becoming.NormalEquations.Unbounded.no_everywhere_combination"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.NormalEquations.unique",
+     "Becoming.NormalEquations.least_squares",
+     "Becoming.NormalEquations.normal_iff_least"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.NormalEquations.balance",
+     "Becoming.NormalEquations.response_rises_spanned",
+     "Becoming.NormalEquations.covariance_sq_eq_iff"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.CovariationUnits.recounted",
+     "Becoming.CovariationUnits.balance_recounted",
+     "Becoming.CovariationUnits.recount_agree"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -79215,6 +79572,39 @@
     "dependence": "grammar"
    }
   ],
+  "when-a-follower-outgrows-a-competitor": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.StepsAhead.outgrows_iff_ahead_without_end",
+     "Becoming.StepsAhead.keepsShare_iff_ahead_bounded"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.ReadingsSelected.follower_outgrows_iff_departures_recur",
+     "Becoming.ReadingsSelected.departing_keepsShare_iff_departures_bounded"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.ReadingsSelected.ThreeVerdicts.middle_outgrows_last",
+     "Becoming.ReadingsSelected.counted_alike_iff",
+     "Becoming.ReadingsSelected.no_count_certificate_of_tracking"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "when-a-selection-read-off-continuation-reads": [
    {
     "law": 1,
@@ -82953,6 +83343,51 @@
     "dependence": "grammar"
    }
   ],
+  "wholes-as-units-of-selection": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.UnitsOfSelection.composes_iff_respects",
+     "Becoming.UnitsOfSelection.Merging.not_composed",
+     "Becoming.UnitsOfSelection.wholesIn_distinct"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.UnitsOfSelection.Composes.verdict_of_ratio"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.UnitsOfSelection.whole_transmission",
+     "Becoming.UnitsOfSelection.TwoListings.either",
+     "Becoming.UnitsOfSelection.TwoListings.no_size"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.UnitsOfSelection.livingLineages_composes",
+     "Becoming.UnitsOfSelection.livingLineages_weight",
+     "Becoming.UnitsOfSelection.EmptySuccessor.zero_size",
+     "Becoming.UnitsOfSelection.EmptySuccessor.composes"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "wholes-close-loops-in-time-at-their-own-scale": [
    {
     "law": 1,
@@ -82999,6 +83434,77 @@
     "shared_laws": [],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "wholes-last-where-no-member-does": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.WholesLasting.wholes_last_while_members_turn_over"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.WholesLasting.wholes_consuming_premises",
+     "Becoming.Flow.wholesAlong_fedClosed_iff"
+    ],
+    "shared_laws": [],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.Flow.Balances.wholes_dependent_iff_no_slack"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.Flow.Balances.consumption_ends_with_feeders",
+     "Becoming.Flow.Balances.unfed_consumption_ends",
+     "Becoming.WholesLastingChecks.unfed_iff"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented",
+    "central": [
+     {
+      "declaration": "Becoming.Flow.Balances.consumption_ends_with_feeders",
+      "category": "balance, represented",
+      "dependence": "balance, represented",
+      "shared_laws": [
+       "balance"
+      ]
+     }
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WholesLasting.dependence_fails_on_a_lasting_pair"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
    }
   ],
   "wholes-summed-into-a-flow-of-their-own": [
@@ -83186,6 +83692,68 @@
      "balance"
     ],
     "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
+  "wholes-whose-members-move": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Flow.movingWholes_taken",
+     "Becoming.Flow.movingWholes_given",
+     "Becoming.Flow.movingWholes_balancesOn_iff",
+     "Becoming.Flow.movingWholes_fedBy_iff"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.Flow.More.movingWholes_more"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.MovingWholes.label_loops_in_time",
+     "Becoming.MovingWholes.member_line_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.MovingWholes.linked_iff_lineage",
+     "Becoming.MovingWholes.label_names_one_whole_of_noSplit",
+     "Becoming.MovingWholes.linked_origin_of_noMerge"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.MovingWholes.labelsFeedBefore_iff_through",
+     "Becoming.MovingWholes.split_breaks_converse_bridge"
+    ],
+    "shared_laws": [],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
     "dependence": "grammar"
    }
   ],
@@ -84471,7 +85039,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "228600e4c5bd56026cc0364a7dbe413240561eb7e2219a719962cf19b304270e",
+   "modules_sha256": "6a08a37a866f4d08116c0c9f6dca953a1897b0d121a8f745b61a16eb76805494",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },
