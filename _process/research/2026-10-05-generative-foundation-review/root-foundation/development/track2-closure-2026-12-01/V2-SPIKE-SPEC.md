@@ -1,7 +1,7 @@
 # Unified `v2` Clean-Core Spike Specification (14-Day Executable Plan)
 
 - **Date:** 2026-12-01
-- **Status:** Grounded directly on live [`/Users/ren/theories-spike/`](file:///Users/ren/theories-spike) (HEAD `99f14ed` + Day-2 hardenings) and read-only quarry [`/Users/ren/theories/tmp/v1-archive-2026-12-01.sqlite`](file:///Users/ren/theories/tmp/v1-archive-2026-12-01.sqlite) (`main` frozen at `v1-pause-2026-12-01`), aligning [`tmp/HARMONY-2026-12-01.md`](../HARMONY-2026-12-01.md) and [`SYNTHESIS2.md`](SYNTHESIS2.md).
+- **Status:** Grounded directly on live `/Users/ren/theories-spike` (HEAD `99f14ed` + Day-2 hardenings) and read-only quarry `/Users/ren/theories/tmp/v1-archive-2026-12-01.sqlite` (`main` frozen at `v1-pause-2026-12-01`), aligning `HARMONY-2026-12-01.md` and `SYNTHESIS2.md`.
 - **Primary Question (Hypothesis H5):** Can a minimal clean core (`Core` 0-axiom `Init`-only + thin Mathlib `Models`, ≤ 12 Situation Maps, premise-joined SQLite/IR views, simple baselines upfront, and plain Lean without CJK identifiers or custom DSLs) carry the irreducible mathematics and empirical/wisdom contact of `v1` without reproducing `v1`'s ~27,700-declaration / ~600-module sprawl?
 
 ---
@@ -94,8 +94,8 @@ To absorb `FD`, `Handoff 09`, `WS v9`, `CF`, and human cold reads without revivi
     - `#10 Compositional Multi-Scale Viability` (`CL`–`CL6` coupled stride-2 floor `191` / `SealTree` scope notes + `WS`/`OpenComposition`)
 
 - **Days 11–13 — Empirical Test A + Unfamiliar Human Cold Reads**
-  - **Run `TEST-A-BLIND-AUDIT`** per frozen protocol ([`/Users/ren/theories-spike/experiments/test-a-blind-audit-protocol.md`](file:///Users/ren/theories-spike/experiments/test-a-blind-audit-protocol.md)): lock `3–5` external public AI/agent pipeline post-mortem commits, run blinded Arm A (4-law Premise-Breakdown + `TV=0` + receipt audit, 2h cap) vs. Arm B (independent published 1-page SRE/ML-eval checklist, 2h cap), score blinded precision & recall on executed reproducers/ground truth, and log into `tests.yaml` + `v_cold_read_friction`.
-  - **Run Unfamiliar Human Cold Reads** with Ren using [`/Users/ren/theories/tmp/human-cold-read-kit-2026-12-01/`](../human-cold-read-kit-2026-12-01/README-FOR-REN.md) (`2–5` humans on `ONE-PAGE` + `REPAIR-COOP-TRANSFER`) plus `theories-spike/COLD-READ-TEST.md` (`1–2` humans on `spike/README.md` + 1 law card), logging exact verbatim scores and `Where I got stuck` into `v_cold_read_friction`.
+  - **Run `TEST-A-BLIND-AUDIT`** per frozen protocol (`/Users/ren/theories-spike/experiments/test-a-blind-audit-protocol.md`): lock `3–5` external public AI/agent pipeline post-mortem commits, run blinded Arm A (4-law Premise-Breakdown + `TV=0` + receipt audit, 2h cap) vs. Arm B (independent published 1-page SRE/ML-eval checklist, 2h cap), score blinded precision & recall on executed reproducers/ground truth, and log into `tests.yaml` + `v_cold_read_friction`.
+  - **Run Unfamiliar Human Cold Reads** with Ren using `human-cold-read-kit-2026-12-01/README-FOR-REN.md` (`2–5` humans on `ONE-PAGE` + `REPAIR-COOP-TRANSFER`) plus `theories-spike/COLD-READ-TEST.md` (`1–2` humans on `spike/README.md` + 1 law card), logging exact verbatim scores and `Where I got stuck` into `v_cold_read_friction`.
 
 - **Day 14 — Comprehensive Gate & Go/No-Go Decision (`v2` Promotion vs. Kill)**
   - Run full verification (`lake +leanprover/lean4:v4.30.0-rc2 build Core Models`, `Export.lean`, `check.py --check`, SQLite view integrity checks).

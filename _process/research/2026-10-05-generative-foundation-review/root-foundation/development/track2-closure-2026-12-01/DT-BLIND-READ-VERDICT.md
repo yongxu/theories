@@ -1,12 +1,12 @@
 # Row DT Blind Read Verdict: Zhu Xi (`生生之谓易`) → `two-kinds-breeding-into-each-other-forget-their-start`
 
 - **Date:** 2026-12-01
-- **Handoff inspected:** [`tmp/session-handoffs-2026-12-01/handoffs/07-row-DT-awaiting-blind-read.md`](../../tmp/session-handoffs-2026-12-01/handoffs/07-row-DT-awaiting-blind-read.md)
-- **Target link:** [`theories/becoming/results/wisdom/passes/r-dt-deeper-themes/links.jsonl#L9`](../../theories/becoming/results/wisdom/passes/r-dt-deeper-themes/links.jsonl#L9) (`checked: false`)
-- **Saying:** `s-chinese-zhuxi-benyi-shengsheng` ([`sayings.jsonl`](../../theories/becoming/results/wisdom/passes/r-dt-deeper-themes/sayings.jsonl)):
+- **Handoff inspected:** `tmp/session-handoffs-2026-12-01/handoffs/07-row-DT-awaiting-blind-read.md`
+- **Target link:** [`theories/becoming/results/wisdom/passes/r-dt-deeper-themes/links.jsonl#L9`](../../../../../../theories/becoming/results/wisdom/passes/r-dt-deeper-themes/links.jsonl#L9) (`checked: false`)
+- **Saying:** `s-chinese-zhuxi-benyi-shengsheng` ([`sayings.jsonl`](../../../../../../theories/becoming/results/wisdom/passes/r-dt-deeper-themes/sayings.jsonl)):
   `生生之謂易〈隂生陽陽生隂其變無窮理與書皆然也〉` (`YD-ZX7.txt:14`)
-- **Case record:** [`two-kinds-breeding-into-each-other-forget-their-start`](../../theories/becoming/results/records/two-kinds-breeding-into-each-other-forget-their-start.json) (`Becoming.ShareMixing`)
-- **Rules applied:** [`theories/becoming/results/wisdom/registry.json`](../../theories/becoming/results/wisdom/registry.json) (`relation_definitions` v6 under which DT read, and current v7)
+- **Case record:** [`two-kinds-breeding-into-each-other-forget-their-start`](../../../../../../theories/becoming/results/records/two-kinds-breeding-into-each-other-forget-their-start.json) (`Becoming.ShareMixing`)
+- **Rules applied:** [`theories/becoming/results/wisdom/registry.json`](../../../../../../theories/becoming/results/wisdom/registry.json) (`relation_definitions` v6 under which DT read, and current v7)
 
 ---
 

@@ -40,7 +40,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261130T231222.484441Z`, `prelude_only= True`.
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261201T132058.226185Z`, `prelude_only= True`.
 - `closure= 599`, `core= 577`, `decls= 39406`, `thms= 27683`, and `authored_axioms= 0`.
 - `generated_axiom_entries= 458` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
 - *(Optional, outside the 60-minute window)*: to rebuild all `599` closure modules (`577` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).

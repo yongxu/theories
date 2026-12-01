@@ -1,6 +1,6 @@
 # Triage Ledger: Unrun, Held & Dropped Tests (`TESTS.md` + `EV19`)
 
-*Prepared 1 December 2026 in worktree `antigravity/rt-stage2-20261201` (strictly local disk inspection only; ZERO network downloads, ZERO paid LLM calls). Covers all 15 unrun/held/dropped rows in [`TESTS.md`](../../../../../TESTS.md#L158-L193) (`11` Frozen not run + `3` Held + `1` Dropped) plus held board row [`EV19`](../../../../board/rows/EV19.md).*
+*Prepared 1 December 2026 in worktree `antigravity/rt-stage2-20261201` (strictly local disk inspection only; ZERO network downloads, ZERO paid LLM calls). Covers all 15 unrun/held/dropped rows in [`TESTS.md`](../../../../../../TESTS.md#L158-L193) (`11` Frozen not run + `3` Held + `1` Dropped) plus held board row ``EV19`` (`../../../../../../_process/board/rows/EV19.md`).*
 
 ---
 
