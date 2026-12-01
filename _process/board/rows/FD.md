@@ -1,0 +1,5 @@
+---
+item: FD
+order: 83
+---
+| **FD: the front pages re-drawn with what landed on 30 November and 1 December** | Claude session (the progress report of 1 Dec), 1 Dec; decisions on Opus, inventory, drafting and the independent read on GPT Astra through `cx` (AI-written) | Claimed at [Ren's word](../sources/15-codex-theory-conversations/2026-12-01-consolidate-first.md) ("Consolidate first"), after a progress report found that about sixty rows closed on 30 November and 1 December reach the front pages only as counts. What it advances: a telling a person can follow, and the joins in the map made visible. Each landed result takes its place in the fronts' structure (the law it is a case of, the join it makes, where it stops), and the canonical map's opening is made shorter. No `.lean`. The pages are ones AGENTS.md names, so the payload waits for Ren's read before it lands. | a worktree off main, named here when cut | the README, `KERNEL.md`, `CANONICAL-MAP.md`, `ONE-PAGE.md` and their Chinese editions; nothing under `results/` hand-edited |
