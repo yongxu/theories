@@ -236,12 +236,12 @@ theorem not_tracks_of_alike_couplings {ι : Type} {level : ι → Nat → C → 
       ⟨fun k p => (tracks k).mpr p, fun k sel => (tracks k).mp sel⟩
 
 /-- **A selection read off what couples in that passes only histories meeting `T` refuses every
-history alike through the couplings with one that fails `T`** (`Kernel.Modal.Closed.not_entails`):
+history alike through the couplings with one that fails `T`** (`Kernel.Modal.SoundFor.refuses_blurred`):
 what soundness asks. -/
 theorem sound_refuses_alike {T : (Nat → C → Nat) → Prop}
     (reads : W.ReadOffCouplings obs group select) (sound : ∀ l, select l → T l)
     {l l' : Nat → C → Nat} (alike : W.CouplingsAlike obs group l l') (no : ¬ T l') : ¬ select l :=
-  Kernel.Modal.Closed.not_entails (readOffCouplings_iff_closed.mp reads) sound alike no
+  Kernel.Modal.SoundFor.refuses_blurred ⟨readOffCouplings_iff_closed.mp reads, sound⟩ alike no
 
 /-- **A selection read off continuations is turned exactly by a change in some member's
 continuation.** Two histories are selected alike by every selection read off a group's
