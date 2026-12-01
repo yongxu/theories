@@ -28,10 +28,12 @@ Unifies four recurring relational primitives across the `Becoming` spine under o
    `MonotoneOp`, `PostFixed`, `Gfp`, `gfp_greatest`, `gfp_postfixed`, `gfp_prefixed`, `gfp_fixed`,
    and the step-viability specialization `guardBoxOp` / `gfp_step_viability`, recovering process
    invariance kernels and certificates in two lines without external axioms.
-   Read through an indistinguishability relation, a post-fixed point of the guarded box is a
-   standard sound for its guard (`SoundFor`, `soundFor_iff_postFixed`), and its greatest fixed
-   point is the best sound one (`BestSound`, `SoundFor.within_best`, `best_soundFor`,
-   `best_iff_closure`), which must refuse what the reading blurs (`SoundFor.refuses_blurred`).
+   For any relation `Agree : U → U → Prop` (no symmetry or equivalence assumed), `SoundFor Agree S T`
+   (`Closed Agree S ∧ ∀ u, S u → T u`) is equivalent to `PostFixed (guardBoxOp Agree T) S`
+   (`soundFor_iff_postFixed`); `BestSound Agree T := Gfp (guardBoxOp Agree T)` is itself sound
+   (`best_soundFor`), pointwise contains every `SoundFor Agree S T` (`SoundFor.within_best`), and
+   holds at `u` iff `T` holds throughout the closure `«所闭» Agree u` (`best_iff_closure`). Every
+   `SoundFor Agree S T` refuses `u₁` whenever `Agree u₁ u₂` and `¬ T u₂` (`SoundFor.refuses_blurred`).
 -/
 
 namespace Becoming.Kernel.Modal
@@ -500,46 +502,54 @@ theorem gfp_guardBoxOp_iff_within_closure {S : Type u} (R : «际» S) (guard : 
       fun z hz => ⟨hz z («所闭之自反» R z), fun _ hr y hwy => hz y («所闭之传递» («缘在所闭» hr) hwy)⟩,
       hAll⟩⟩
 
-/-! ### Soundness through a reading (`SoundFor`, `BestSound`)
+/-! ### Soundness through a relation (`SoundFor`, `BestSound`)
 
-A standard `S` reading only what `Agree` keeps and passing only cases of `T` is a post-fixed point
-of `guardBoxOp Agree T`; the most such a standard can pass is its greatest fixed point. Row LG
-(30 November 2026), moved here from `Becoming.Soundness` as the kernel's reading of the guarded box. -/
+For any relation `Agree : U → U → Prop` (no symmetry, reflexivity, or transitivity assumed), a
+predicate `S` that is `Agree`-closed and implies `T` (`SoundFor Agree S T`) is a post-fixed point
+of `guardBoxOp Agree T`, and the pointwise largest such predicate is `BestSound Agree T := Gfp (guardBoxOp Agree T)`.
+When `Agree` is an indistinguishability relation, `Closed Agree S` says `S` reads only what `Agree`
+keeps. Row LG (30 November 2026), moved here from `Becoming.Soundness` as the kernel's reading of
+the guarded box. -/
 
-/-- `S` is sound for `T` through `Agree`: it reads only what `Agree` keeps, and passes only cases
-of `T`. -/
+/-- `S` is sound for `T` under `Agree`: `S` is `Agree`-closed (`Closed Agree S`, i.e. preserved
+forward along `Agree`) and passes only cases of `T` (`∀ u, S u → T u`). When `Agree` is symmetric,
+this says `S` reads only what `Agree` keeps. -/
 def SoundFor {U : Type u} (Agree : U → U → Prop) (S T : U → Prop) : Prop :=
   Closed Agree S ∧ ∀ u, S u → T u
 
-/-- **Sound through `Agree` is a post-fixed point of the guarded box** (`postFixed_guardBoxOp_iff`). -/
+/-- `SoundFor Agree S T` holds iff `S` is a post-fixed point of `guardBoxOp Agree T`
+(`postFixed_guardBoxOp_iff`). -/
 theorem soundFor_iff_postFixed {U : Type u} {Agree : U → U → Prop} {S T : U → Prop} :
     SoundFor Agree S T ↔ PostFixed (guardBoxOp Agree T) S :=
   ⟨fun ⟨closed, within⟩ => (postFixed_guardBoxOp_iff Agree T S).mpr ⟨within, closed⟩,
    fun post => match (postFixed_guardBoxOp_iff Agree T S).mp post with
      | ⟨within, closed⟩ => ⟨closed, within⟩⟩
 
-/-- The most a standard reading through `Agree` can soundly pass. -/
+/-- Greatest fixed point `Gfp (guardBoxOp Agree T)`: pointwise largest among predicates
+satisfying `SoundFor Agree _ T` (`best_soundFor`, `SoundFor.within_best`). -/
 def BestSound {U : Type u} (Agree : U → U → Prop) (T : U → Prop) : U → Prop :=
   Gfp (guardBoxOp Agree T)
 
-/-- **Every sound standard passes only what the best one passes** (`gfp_greatest`). -/
+/-- **Every predicate `S` with `SoundFor Agree S T` implies `BestSound Agree T` pointwise**
+(`gfp_greatest`). -/
 theorem SoundFor.within_best {U : Type u} {Agree : U → U → Prop} {S T : U → Prop}
     (sound : SoundFor Agree S T) : ∀ u, S u → BestSound Agree T u :=
   gfp_greatest (soundFor_iff_postFixed.mp sound)
 
-/-- **The best is itself sound** (`gfp_postfixed`). -/
+/-- **`BestSound Agree T` is itself `SoundFor Agree _ T`** (`gfp_postfixed`), with no extra
+hypotheses on `Agree` or `T`. -/
 theorem best_soundFor {U : Type u} (Agree : U → U → Prop) (T : U → Prop) :
     SoundFor Agree (BestSound Agree T) T :=
   soundFor_iff_postFixed.mpr (gfp_postfixed (guardBoxOp_mono Agree T))
 
-/-- **The best passes exactly the cases whose whole closure under the reading lies in `T`**
-(`gfp_guardBoxOp_iff_within_closure`). -/
+/-- **`BestSound Agree T u` holds iff `T` holds throughout `«所闭» Agree u`** (the forward
+`Agree`-closure from `u`, `gfp_guardBoxOp_iff_within_closure`). -/
 theorem best_iff_closure {U : Type u} (Agree : «际» U) (T : U → Prop) (u : U) :
     BestSound Agree T u ↔ ∀ y, «所闭» Agree u y → T y :=
   gfp_guardBoxOp_iff_within_closure Agree T u
 
-/-- **What soundness asks: refusing every case the reading joins to a failure**, good cases
-included (`Closed.not_entails`). -/
+/-- **Every `SoundFor Agree S T` refuses `u₁` (`¬ S u₁`) whenever `Agree u₁ u₂` and `¬ T u₂`**,
+without assuming symmetry of `Agree` or `¬ T u₁` (`Closed.not_entails`). -/
 theorem SoundFor.refuses_blurred {U : Type u} {Agree : U → U → Prop} {S T : U → Prop}
     (sound : SoundFor Agree S T) {u₁ u₂ : U} (agree : Agree u₁ u₂) (no : ¬ T u₂) : ¬ S u₁ :=
   sound.1.not_entails sound.2 agree no
