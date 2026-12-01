@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "A next generation sampled from listed offspring keeps the listed share on average with an exact spread; the samplings undoing a step's selection, ending among groups included, weigh at most a share falling as 1/n and at least q^n.",
     "zh": "从所列后代中抽样的下一代平均保持所列份额，离散度精确；撤销一步之选择（包括组间终止）的抽样之权重至多为随 1/n 下降的份额，至少为 q^n。"
@@ -113,8 +113,8 @@
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261020T161918.649621Z）：Becoming.Drift 的每项声明公理报告为空；检查器并核对核心纯净。在一个会话中构建并审查，没有另设审查者；作者审查见研究第 276 节；未经人的独立审查。"
   },
   "next_delta": {
-    "en": "drift with selection in one draw; mutation (transmission not exact); an independent review.",
-    "zh": "同一次抽取中的漂变与选择；突变（不精确的传递）；独立审查。"
+    "en": "Wanted. An exponential bound on undoing a selected step, more than two kinds and an independent review.",
+    "zh": "待求。抽样抵消一步选择的指数界，多于两类的情形，以及独立审读。"
   },
   "correspondence": {
     "en": "Wright-Fisher sampling (Fisher 1930; Wright 1931): binomial sampling of a two-allele population, unbiased with variance p q/((p + q)^2 n) of the share; the bound is Chebyshev's inequality for the sampled share falling back by delta = p/(p + q) - h/N, p q/((p + q)^2 delta^2 n). Selection is effective where the population size times the selection differential is large (Kimura): here n delta^2 against p q/(p + q)^2. Readings: a rise by ending among groups is subject to the same drift as any other.",
@@ -231,6 +231,13 @@
         "en": "Many generations of sampling: the count kept, the still-varied histories bounded by a share falling geometrically, and the fixing share within that of the starting share.",
         "zh": "多代抽样：计数保持，仍有差异的历史之份额有按几何下降之界，固定的份额在此界内等于起始份额。"
       }
+    },
+    {
+      "id": "selection-and-mutation-in-sampled-generations",
+      "detail": {
+        "en": "Selection and mutation in sampled generations",
+        "zh": "逐代抽样时的选择与突变"
+      }
     }
   ],
   "references": [
@@ -305,12 +312,12 @@
     {
       "path": "theories/becoming/history/THE-THEORY-OF-EVOLUTION.md",
       "role": "statement",
-      "sha256": "952109cef534744b1d75f28e85eb30e5632f3a380ea3b051874aea2767735708"
+      "sha256": "85c34547ff3e822bb1bd7a098e98bd73d42db50b658e8a42439314e7e5c64004"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     },
     {
@@ -324,7 +331,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
       "declarations": [
         "Becoming.Naturals.twice_le"
       ]
@@ -390,6 +397,10 @@
     {
       "en": "6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列辅助引理现只陈述一次，在 Prelude、Flow、Change 或 Laws，或即 Lean 自有者而从列表除去；改其名，诸律不变。"
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }

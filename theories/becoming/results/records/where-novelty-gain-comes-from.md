@@ -100,7 +100,7 @@ Ren, 15 October 2026: “What's the best choices to make? please make best of yo
 - related, not a proved adapter: [where-a-move-is-formed](where-a-move-is-formed.md). The counterpart for moves: moves formed by a whole, rest or part a list holds repeat within the list's length, and moves that never settle into a cycle need a former no list holds.
 - related, not a proved adapter: [whole-persists-through-generation](whole-persists-through-generation.md). A persisting whole of transient parts needs parts to keep arising; here, where endless novelty comes from.
 
-**Used by:** [what-keeping-widening-needs](what-keeping-widening-needs.md)
+**Used by:** [counted-levels-that-carry-an-opening](counted-levels-that-carry-an-opening.md) · [what-keeping-widening-needs](what-keeping-widening-needs.md)
 
 <a id="sources--来源"></a>
 ### Sources

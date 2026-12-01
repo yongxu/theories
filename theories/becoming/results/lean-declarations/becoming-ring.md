@@ -131,7 +131,7 @@ Definitions and types:
 <a id="module-de2c4a4581b2"></a>
 
 <details>
-<summary>GuardHorizon.lean — 84 explicit declarations</summary>
+<summary>GuardHorizon.lean — 83 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-REFERENCE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-PLAN.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: application layer, bytes as checked
 
@@ -141,93 +141,92 @@ Imports: `Becoming.Acceptance`, `Becoming.Viability`, `Becoming.Keeping`, `Becom
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.GuardHorizon.viable_succ_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L106) | 106 |
-| [Becoming.GuardHorizon.viable_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L110) | 110 |
-| [Becoming.GuardHorizon.not_enabled_not_admissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L115) | 115 |
-| [Becoming.GuardHorizon.shielded_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L121) | 121 |
-| [Becoming.GuardHorizon.choice_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L148) | 148 |
-| [Becoming.GuardHorizon.iter_iff_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L154) | 154 |
-| [Becoming.GuardHorizon.closed_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L160) | 160 |
-| [Becoming.GuardHorizon.viable_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L173) | 173 |
-| [Becoming.GuardHorizon.viable_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L182) | 182 |
-| [Becoming.GuardHorizon.viable_iff_every_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L188) | 188 |
-| [Becoming.GuardHorizon.viable_iff_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L194) | 194 |
-| [Becoming.GuardHorizon.certificate_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L201) | 201 |
-| [Becoming.GuardHorizon.certificate_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L208) | 208 |
-| [Becoming.GuardHorizon.kernel_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L214) | 214 |
-| [Becoming.GuardHorizon.OneMoveKeeps.listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L239) | 239 |
-| [Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L249) | 249 |
-| [Becoming.GuardHorizon.OneMoveKeeps.zero_in_box_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L258) | 258 |
-| [Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L266) | 266 |
-| [Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L275) | 275 |
-| [Becoming.GuardHorizon.OneMoveKeeps.box_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L288) | 288 |
-| [Becoming.GuardHorizon.OneMoveKeeps.one_viable_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L299) | 299 |
-| [Becoming.GuardHorizon.Descent.in_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L314) | 314 |
-| [Becoming.GuardHorizon.Descent.reaches_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L320) | 320 |
-| [Becoming.GuardHorizon.Descent.not_in_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L329) | 329 |
-| [Becoming.GuardHorizon.not_viable_of_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L350) | 350 |
-| [Becoming.GuardHorizon.lose_shortening_decides_negations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L361) | 361 |
-| [Becoming.GuardHorizon.lose_shortening_decides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L385) | 385 |
-| [Becoming.GuardHorizon.lost_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L417) | 417 |
-| [Becoming.GuardHorizon.lost_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L421) | 421 |
-| [Becoming.GuardHorizon.lost_implies_lose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L424) | 424 |
-| [Becoming.GuardHorizon.lost_iff_lose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L428) | 428 |
-| [Becoming.GuardHorizon.lost_not_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L437) | 437 |
-| [Becoming.GuardHorizon.lost_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L445) | 445 |
-| [Becoming.GuardHorizon.lost_shortens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L455) | 455 |
-| [Becoming.GuardHorizon.lost_shortening_distributes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L462) | 462 |
-| [Becoming.GuardHorizon.lpo_of_distributes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L498) | 498 |
-| [Becoming.GuardHorizon.pathSafe_dViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L537) | 537 |
-| [Becoming.GuardHorizon.bellman_bounds_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L544) | 544 |
-| [Becoming.GuardHorizon.recomputed_composition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L558) | 558 |
-| [Becoming.GuardHorizon.recomputed_choice_accepts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L585) | 585 |
-| [Becoming.GuardHorizon.dViable_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L595) | 595 |
-| [Becoming.GuardHorizon.safe_path_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L606) | 606 |
-| [Becoming.GuardHorizon.Kept.trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L619) | 619 |
-| [Becoming.GuardHorizon.Kept.start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L625) | 625 |
-| [Becoming.GuardHorizon.pathSafe_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L641) | 641 |
-| [Becoming.GuardHorizon.kept_return_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L652) | 652 |
-| [Becoming.GuardHorizon.recomputed_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L662) | 662 |
-| [Becoming.GuardHorizon.recomputed_accepts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L678) | 678 |
-| [Becoming.GuardHorizon.fiber_of_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L699) | 699 |
-| [Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L706) | 706 |
-| [Becoming.GuardHorizon.uniform_policy_iff_common](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L716) | 716 |
-| [Becoming.GuardHorizon.ungiven_reading_not_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L734) | 734 |
-| [Becoming.GuardHorizon.statewise_not_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L747) | 747 |
-| [Becoming.GuardHorizon.discriminating_reading_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L756) | 756 |
-| [Becoming.GuardHorizon.uniform_finer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L760) | 760 |
-| [Becoming.GuardHorizon.uniform_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L771) | 771 |
-| [Becoming.GuardHorizon.uniform_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L779) | 779 |
-| [Becoming.GuardHorizon.empty_requirement_hides_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L791) | 791 |
-| [Becoming.GuardHorizon.coverage_transports](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L797) | 797 |
-| [Becoming.GuardHorizon.endpoint_access_hides_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L809) | 809 |
-| [Becoming.GuardHorizon.overlapping_handoff_keeps_access](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L817) | 817 |
-| [Becoming.GuardHorizon.route_retirement_allowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L825) | 825 |
+| [Becoming.GuardHorizon.viable_succ_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L111) | 111 |
+| [Becoming.GuardHorizon.viable_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L115) | 115 |
+| [Becoming.GuardHorizon.not_enabled_not_admissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L120) | 120 |
+| [Becoming.GuardHorizon.shielded_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L126) | 126 |
+| [Becoming.GuardHorizon.choice_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L153) | 153 |
+| [Becoming.GuardHorizon.iter_iff_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L159) | 159 |
+| [Becoming.GuardHorizon.closed_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L165) | 165 |
+| [Becoming.GuardHorizon.viable_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L178) | 178 |
+| [Becoming.GuardHorizon.viable_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L187) | 187 |
+| [Becoming.GuardHorizon.viable_iff_every_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L193) | 193 |
+| [Becoming.GuardHorizon.viable_iff_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L199) | 199 |
+| [Becoming.GuardHorizon.certificate_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L206) | 206 |
+| [Becoming.GuardHorizon.certificate_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L213) | 213 |
+| [Becoming.GuardHorizon.kernel_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L219) | 219 |
+| [Becoming.GuardHorizon.OneMoveKeeps.listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L244) | 244 |
+| [Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L254) | 254 |
+| [Becoming.GuardHorizon.OneMoveKeeps.zero_in_box_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L263) | 263 |
+| [Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L271) | 271 |
+| [Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L280) | 280 |
+| [Becoming.GuardHorizon.OneMoveKeeps.box_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L293) | 293 |
+| [Becoming.GuardHorizon.OneMoveKeeps.steps_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L311) | 311 |
+| [Becoming.GuardHorizon.OneMoveKeeps.box_kernel_computed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L344) | 344 |
+| [Becoming.GuardHorizon.OneMoveKeeps.unguarded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L364) | 364 |
+| [Becoming.GuardHorizon.OneMoveKeeps.one_viable_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L387) | 387 |
+| [Becoming.GuardHorizon.Descent.in_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L402) | 402 |
+| [Becoming.GuardHorizon.Descent.reaches_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L408) | 408 |
+| [Becoming.GuardHorizon.Descent.not_in_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L417) | 417 |
+| [Becoming.GuardHorizon.not_viable_of_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L438) | 438 |
+| [Becoming.GuardHorizon.lose_shortening_decides_negations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L449) | 449 |
+| [Becoming.GuardHorizon.lose_shortening_decides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L473) | 473 |
+| [Becoming.GuardHorizon.lost_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L505) | 505 |
+| [Becoming.GuardHorizon.lost_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L509) | 509 |
+| [Becoming.GuardHorizon.lost_implies_lose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L512) | 512 |
+| [Becoming.GuardHorizon.lost_iff_lose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L516) | 516 |
+| [Becoming.GuardHorizon.lost_not_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L525) | 525 |
+| [Becoming.GuardHorizon.lost_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L533) | 533 |
+| [Becoming.GuardHorizon.lost_shortens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L543) | 543 |
+| [Becoming.GuardHorizon.lost_shortening_distributes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L550) | 550 |
+| [Becoming.GuardHorizon.lpo_of_distributes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L586) | 586 |
+| [Becoming.GuardHorizon.pathSafe_dViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L625) | 625 |
+| [Becoming.GuardHorizon.bellman_bounds_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L632) | 632 |
+| [Becoming.GuardHorizon.recomputed_composition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L646) | 646 |
+| [Becoming.GuardHorizon.recomputed_choice_accepts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L673) | 673 |
+| [Becoming.GuardHorizon.dViable_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L683) | 683 |
+| [Becoming.GuardHorizon.safe_path_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L694) | 694 |
+| [Becoming.GuardHorizon.Kept.trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L707) | 707 |
+| [Becoming.GuardHorizon.Kept.start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L713) | 713 |
+| [Becoming.GuardHorizon.pathSafe_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L729) | 729 |
+| [Becoming.GuardHorizon.kept_return_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L740) | 740 |
+| [Becoming.GuardHorizon.recomputed_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L750) | 750 |
+| [Becoming.GuardHorizon.recomputed_accepts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L766) | 766 |
+| [Becoming.GuardHorizon.ungiven_reading_not_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L782) | 782 |
+| [Becoming.GuardHorizon.statewise_not_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L795) | 795 |
+| [Becoming.GuardHorizon.discriminating_reading_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L804) | 804 |
+| [Becoming.GuardHorizon.uniform_finer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L808) | 808 |
+| [Becoming.GuardHorizon.uniform_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L819) | 819 |
+| [Becoming.GuardHorizon.uniform_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L827) | 827 |
+| [Becoming.GuardHorizon.empty_requirement_hides_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L839) | 839 |
+| [Becoming.GuardHorizon.coverage_transports](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L845) | 845 |
+| [Becoming.GuardHorizon.endpoint_access_hides_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L857) | 857 |
+| [Becoming.GuardHorizon.overlapping_handoff_keeps_access](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L865) | 865 |
+| [Becoming.GuardHorizon.route_retirement_allowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L873) | 873 |
 
 Definitions and types:
 
-- `def` [Becoming.GuardHorizon.Viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L95) (L95)
-- `def` [Becoming.GuardHorizon.Admissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L100) (L100)
-- `abbrev` [Becoming.GuardHorizon.Closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L132) (L132)
-- `abbrev` [Becoming.GuardHorizon.choiceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L144) (L144)
-- `def` [Becoming.GuardHorizon.OneMoveKeeps.plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L228) (L228)
-- `def` [Becoming.GuardHorizon.OneMoveKeeps.safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L236) (L236)
-- `def` [Becoming.GuardHorizon.Descent.plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L311) (L311)
-- `def` [Becoming.GuardHorizon.loseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L345) (L345)
-- `def` [Becoming.GuardHorizon.lostStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L413) (L413)
-- `def` [Becoming.GuardHorizon.DViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L510) (L510)
-- `def` [Becoming.GuardHorizon.DAllowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L515) (L515)
-- `def` [Becoming.GuardHorizon.Return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L520) (L520)
-- `def` [Becoming.GuardHorizon.PathSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L525) (L525)
-- `def` [Becoming.GuardHorizon.Bellman](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L531) (L531)
-- `inductive` [Becoming.GuardHorizon.Kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L612) (L612)
-- `def` [Becoming.GuardHorizon.moves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L630) (L630)
-- `def` [Becoming.GuardHorizon.last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L635) (L635)
-- `def` [Becoming.GuardHorizon.UniformPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L691) (L691)
-- `def` [Becoming.GuardHorizon.FiberFeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L695) (L695)
-- `def` [Becoming.GuardHorizon.Covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L787) (L787)
-- `def` [Becoming.GuardHorizon.RouteAccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L803) (L803)
-- `def` [Becoming.GuardHorizon.PrefixAccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L806) (L806)
+- `def` [Becoming.GuardHorizon.Viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L100) (L100)
+- `def` [Becoming.GuardHorizon.Admissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L105) (L105)
+- `abbrev` [Becoming.GuardHorizon.Closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L137) (L137)
+- `abbrev` [Becoming.GuardHorizon.choiceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L149) (L149)
+- `def` [Becoming.GuardHorizon.OneMoveKeeps.plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L233) (L233)
+- `def` [Becoming.GuardHorizon.OneMoveKeeps.safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L241) (L241)
+- `def` [Becoming.GuardHorizon.OneMoveKeeps.next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L304) (L304)
+- `def` [Becoming.GuardHorizon.Descent.plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L399) (L399)
+- `def` [Becoming.GuardHorizon.loseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L433) (L433)
+- `def` [Becoming.GuardHorizon.lostStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L501) (L501)
+- `def` [Becoming.GuardHorizon.DViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L598) (L598)
+- `def` [Becoming.GuardHorizon.DAllowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L603) (L603)
+- `def` [Becoming.GuardHorizon.Return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L608) (L608)
+- `def` [Becoming.GuardHorizon.PathSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L613) (L613)
+- `def` [Becoming.GuardHorizon.Bellman](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L619) (L619)
+- `inductive` [Becoming.GuardHorizon.Kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L700) (L700)
+- `def` [Becoming.GuardHorizon.moves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L718) (L718)
+- `def` [Becoming.GuardHorizon.last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L723) (L723)
+- `def` [Becoming.GuardHorizon.Covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L835) (L835)
+- `def` [Becoming.GuardHorizon.RouteAccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L851) (L851)
+- `def` [Becoming.GuardHorizon.PrefixAccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean#L854) (L854)
 
 </details>
 
@@ -1907,6 +1906,37 @@ Definitions and types:
 - `def` [Becoming.SeedReachProcesses.FromSeed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeedReach.lean#L49) (L49)
 - `def` [Becoming.SeedReachProcesses.Separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeedReach.lean#L113) (L113)
 - `def` [Becoming.SeedReach.conditional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeedReach.lean#L150) (L150)
+
+</details>
+
+<a id="module-4a2dfe66171d"></a>
+
+<details>
+<summary>SinkTriangleFirings.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: instance layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean`
+
+Imports: `Becoming.OneEndWhateverOrder`, `Becoming.PlaceTransitionNets`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.OneEndWhateverOrder.triangle_firings_from_two_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L34) | 34 |
+| [Becoming.OneEndWhateverOrder.mem_guardedCons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L46) | 46 |
+| [Becoming.OneEndWhateverOrder.triangle_step_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L56) | 56 |
+| [Becoming.OneEndWhateverOrder.triangle_firing_loses_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L72) | 72 |
+| [Becoming.OneEndWhateverOrder.triangle_opposite_firings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L82) | 82 |
+| [Becoming.OneEndWhateverOrder.triangle_forks_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L90) | 90 |
+| [Becoming.OneEndWhateverOrder.triangle_has_one_end](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L104) | 104 |
+| [Becoming.OneEndWhateverOrder.triangle_irreducible_end_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L113) | 113 |
+
+Definitions and types:
+
+- `def` [Becoming.OneEndWhateverOrder.triangleNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L19) (L19)
+- `def` [Becoming.OneEndWhateverOrder.triangleFirings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L25) (L25)
+- `abbrev` [Becoming.OneEndWhateverOrder.TriangleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L39) (L39)
+- `def` [Becoming.OneEndWhateverOrder.guardedCons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean#L41) (L41)
 
 </details>
 

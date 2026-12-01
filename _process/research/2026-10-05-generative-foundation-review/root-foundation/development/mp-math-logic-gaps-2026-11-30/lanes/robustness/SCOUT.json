@@ -1,0 +1,153 @@
+{
+ "lane": "robustness",
+ "read": "Read all of BRIEF.md and Ren's source (2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md). Swept stmts.jsonl (22,957 core statements) by name and by shape: robust, tests, models, auxiliaries, redundancy, same cause, covering, interaction, Triang, and every user of ExactSummary, UniformPolicy and 共应 (29 statements). Ran git grep over the tracked tree for Levins, Wimsatt, \"robustness analysis\", \"robust theorem\" and \"complementary witness\". Read the hits in LENSES L03, the 29 Nov full-review findings (P4 complementary witnesses), ALIGNMENT-FOUNDATION row 8 and §4, ONE-PAGE and CANONICAL-MAP. Opened the Lean of Kernel/Modal (§2 bus and summaries, §3 firewall, whole), Context (gluing), Gluing and Readings headers, PremiseRecognition (monitors, no_green_light_from_agreement), WitnessRefinement, PooledEnvelopes, Reconfiguration (ready, same cause, omitted cause), SelectionPoolCore, RecognitionRaceBridges (XOR), Lexical (classification-robust criterion), CommonResponse header, GuardHorizon uniform policy, Horizon (Markov) and Identification header. Searched the periphery for \"robust\" and opened PracticalJudgment.Robust and systems-complexity InquiryJudgment and InquiryChoice. Checked the unlanded work of rows WD (JudgingTogether: copy_share, jury theorems), PL (VotedElimination) and SY (file list), and the study folders under tmp/. In the theory pages, Levins appears only as an ecologist, in the metapopulation and group-selection records. The search found no derivational robustness and no model-indexed reading with a model-free decoder.",
+ "existing": [
+  {
+   "decl": "Becoming.Kernel.Modal.ParamIndep.entails_iff_universal_at_dep",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean:301",
+   "what": "Derivational robustness (Levins/Weisberg) in exact form. A satisfiable parameter-free core entails a target at a dynamics iff the target holds at every auxiliary parameter there, i.e. iff it is robust across all models. Not to be reproved."
+  },
+  {
+   "decl": "Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep / ParamIndep.admits_rival",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean:286,250",
+   "what": "The Orzack-Sober obstruction. A single unmodelled auxiliary at which the target fails defeats any entailment by the shared core, so the 'intersection of lies' licenses nothing beyond the modelled family. This is Firewall 2 itself."
+  },
+  {
+   "decl": "Becoming.Kernel.Modal.exactSummary_iff_fibers / factorizing_cert_iff_closed / agree_refutes_closed_cert / widening_refines_separates",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean:196,114,125,154",
+   "what": "One reading with context-indexed decoders: exact iff fibers preserve the contexts. Any closed certificate is refuted by a split fiber (shared-idealization blindness), and a finer reading separates it. The proposed law below is a case of exactSummary_iff_fibers on models × worlds."
+  },
+  {
+   "decl": "Becoming.Contextual.glues_iff_agree (with Readings and Gluing)",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Context.lean:128",
+   "what": "Context-free reading exists iff contexts agree where they meet. With models as contexts and observations as claims, a robust decoder across models is a gluing."
+  },
+  {
+   "decl": "Becoming.PooledEnvelopes.pooled_certificate_sound / every_candidate_ready_pool_not / unobserved_change_invalidates",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledEnvelopes.lean:89,227,251",
+   "what": "Decision robustness across causal models in the fault-envelope cast. A pooled certificate is sound whichever listed model is actual, which is coverage as the Rule 2 premise. Each model can be ready while the pool is not (computed). An unmodelled structural change invalidates the coverage."
+  },
+  {
+   "decl": "Becoming.WitnessRefinement.complete_diagnosability_iff_cross_separation / covering_faults_same_transcript",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinement.lean:234,188",
+   "what": "Wimsatt's triangulation by independent means. Opposite answers are told apart on every complete transcript exactly where the fault envelopes are cross-separated, and covering fault sets admit one transcript for both answers. By recognition this is the fault-envelope cast of the cross-fiber condition proposed below."
+  },
+  {
+   "decl": "Becoming.Reconfiguration.same_cause_not_redundant / ready_iff_nonempty_separated / omitted_cause_breaks",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reconfiguration.lean:513,159,585",
+   "what": "Agreement from one cause adds no independence. Readiness counts root causes rather than names. An omitted common cause defeats a ready roster."
+  },
+  {
+   "decl": "Becoming.Web.member_separates_all; Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPoolCore.lean:27; RecognitionRaceBridges.lean:455",
+   "what": "Complementary witnesses. A member's separation lifts to the pool. XOR drift passes each single-channel screen and is caught by the pair. Read as robustness: a 'no drift' verdict shared by every marginal model is an artifact of their shared idealization."
+  },
+  {
+   "decl": "Becoming.PremiseRecognition.no_green_light_from_agreement / passing_finite_monitors_never_entails_eternal_premise",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean:1375,1406",
+   "what": "Rule 2. Sound finite monitors refute or stay undecided and never certify, so a robustness check over finitely many runs never certifies its premise."
+  },
+  {
+   "decl": "Becoming.Lexical.classified_extremes_iff_of_decided / classified_robust_iff_iff_em",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lexical.lean:522,546",
+   "what": "A robustness theorem already in the stock. Being above under every classification of fresh contents reduces to the two extreme classifications, and that criterion over every type is exactly excluded middle."
+  },
+  {
+   "decl": "PracticalJudgment.Robust / robust_at_actual / robust_under_refinement",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalJudgment.lean:183-192",
+   "what": "Periphery (imports Std): robust admissibility over live worlds. Holds at the actual world if it is live (Orzack-Sober coverage) and is kept under narrowing. Makes a separate coverage law near-redundant."
+  },
+  {
+   "decl": "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible; Becoming.«映应共应当且仅当同读同应»",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean:587; CommonResponse.lean:360",
+   "what": "A policy or common response from one reading. A robust policy across models is these laws on models × worlds."
+  },
+  {
+   "decl": "Becoming.Markov",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Horizon.lean:367",
+   "what": "Markov's principle as in L-17 (refutable_passes_iff_markov): the target of the proposed calibration."
+  },
+  {
+   "decl": "Becoming.JudgingTogether.copy_share (row WD, unlanded)",
+   "file": "/Users/ren/theories/.claude/worktrees/wisdom-domains-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean:322",
+   "what": "The probabilistic face of witness independence: the majority of copies of one report has exactly that report's error share. Cite, do not reprove."
+  }
+ ],
+ "held_by_other_row": "None holds robustness analysis. Nearby and cited, not reproved: row WD's JudgingTogether (copy_share, jury_vs_one), the probabilistic counting of independent versus copied witnesses.",
+ "proposals": [
+  {
+   "name": "RobustReading.robustExact_iff_cross_fibers (with defs RobustExact, ExactUnder)",
+   "placement": "core (Init + Becoming only, 0 axioms)",
+   "module": "Becoming.RobustReading (lanes/robustness/overlay/Becoming/RobustReading.lean; imports Becoming.Kernel.Modal, Becoming.Context, Becoming.Horizon)",
+   "statement": "def RobustExact {I : Type u} {W : Type v} {O : Type w} (obs : I → W → O) (R : W → Prop) : Prop := ∃ dec : O → Prop, ∀ i w, dec (obs i w) ↔ R w\ndef ExactUnder {W : Type v} {O : Type w} (read : W → O) (R : W → Prop) : Prop := ∃ dec : O → Prop, ∀ w, dec (read w) ↔ R w\ntheorem robustExact_iff_cross_fibers (obs : I → W → O) (R : W → Prop) :\n    RobustExact obs R ↔ ∀ i j w w', obs i w = obs j w' → (R w ↔ R w')\n-- with one-liners: exactUnder_of_robustExact (i : I) : RobustExact obs R → ExactUnder (obs i) R;\n-- robustExact_of_fewer {J} (f : J → I) : RobustExact obs R → RobustExact (fun j => obs (f j)) R",
+   "joins": "By proof term: Kernel.Modal.exactSummary_iff_fibers at C := Unit, S := I × W, q p := obs p.1 p.2, live _ p := R p.2 (decoders fun _ => dec, ContextEq at ()). By recognition: WitnessRefinement.complete_diagnosability_iff_cross_separation is its fault-envelope cast, and PracticalJudgment.robust_under_refinement is the narrowing half.",
+   "advances": "A join. It states robustness analysis in the form Rule 2 and the runtime need: each model i is a premise set fixing how the world yields the observation. One reading of the target that holds whichever model is true exists exactly where the target agrees across every confused (model, world) pair, cross-model pairs included. The diagonal pairs are per-model exactness, and the off-diagonal pairs are what robustness adds. The derivational form stays at ParamIndep.entails_iff_universal_at_dep.",
+   "classical_remainder": "None. The decoder is constructed as fun o => ∃ i w, obs i w = o ∧ R w.",
+   "est_lines": 25
+  },
+  {
+   "name": "RobustReading.robustExact_pooled_iff (with robustExact_pooled_of)",
+   "placement": "core (Init + Becoming only, 0 axioms)",
+   "module": "Becoming.RobustReading",
+   "statement": "theorem robustExact_pooled_iff {Z : Type x} (obs : I → W → O) (z : I → W → Z) (R : W → Prop) :\n    RobustExact (fun i w => (obs i w, z i w)) R ↔\n      ∀ i j w w', obs i w = obs j w' → z i w = z j w' → (R w ↔ R w')\ntheorem robustExact_pooled_of (z : I → W → Z) (h : RobustExact obs R) :\n    RobustExact (fun i w => (obs i w, z i w)) R",
+   "joins": "By proof term: robustExact_iff_cross_fibers, using Prod.mk.inj (not injEq, which brings propext). Read with Web.member_separates_all and Kernel.Modal.widening_refines_separates as the same act: pooling a witness.",
+   "advances": "The duality between complementary witnesses and robustness, on one law. Adding a model can only add confusions (robustExact_of_fewer). Adding a witness can only remove them (robustExact_pooled_of). A witness restores robust reading exactly where it separates the confused pairs on which the target differs.",
+   "classical_remainder": "None.",
+   "est_lines": 25
+  },
+  {
+   "name": "RobustReading.each_model_exact_none_robust",
+   "placement": "core (Init + Becoming only, 0 axioms)",
+   "module": "Becoming.RobustReading",
+   "statement": "def flipObs : Bool → Bool → Bool | false, w => w | true, w => !w\ndef isTrue (w : Bool) : Prop := w = true\ntheorem each_model_exact_none_robust :\n    (∀ i, ExactUnder (flipObs i) isTrue) ∧\n    ¬ RobustExact flipObs isTrue ∧\n    (∀ cert : Bool → Prop, (∀ i w, cert (flipObs i w) → isTrue w) → ∀ o, ¬ cert o) ∧\n    (∀ cert : Bool → Prop, (∀ i w, cert (flipObs i w) → ¬ isTrue w) → ∀ o, ¬ cert o)",
+   "joins": "The second clause goes through robustExact_iff_cross_fibers (cross pair (false, true), (true, false)). By recognition it generalizes PooledEnvelopes.every_candidate_ready_pool_not (each model ready, pool not) from fault envelopes to any reading.",
+   "advances": "A sharp obstruction, and the dual of the XOR wall. Two premise sets each make the observation fully informative about the target. Under uncertainty between them, no observation soundly certifies the target or its failure: the information is erased entirely, not just weakened. This is the exact sense in which a conclusion's robustness across models is not free, and in which the evidence's meaning is fixed by the model.",
+   "classical_remainder": "None. Bool case splits and rfl, with no decide and no simp.",
+   "est_lines": 40
+  },
+  {
+   "name": "RobustReading.witness_restores_without_identifying",
+   "placement": "core (Init + Becoming only, 0 axioms)",
+   "module": "Becoming.RobustReading",
+   "statement": "inductive Three | a | b | c\ndef threeObs : Three → Bool → Bool | .a, w => w | .b, w => w | .c, w => !w\ndef isC : Three → Bool | .a => false | .b => false | .c => true\ntheorem witness_restores_without_identifying :\n    ¬ RobustExact threeObs isTrue ∧\n    RobustExact (fun i w => (threeObs i w, isC i)) isTrue ∧\n    (∀ w, (threeObs .a w, isC .a) = (threeObs .b w, isC .b)) ∧\n    Three.a ≠ Three.b",
+   "joins": "Calls robustExact_iff_cross_fibers for the first clause. The second is proved by an explicit decoder fun p => cond p.2 (p.1 = false) (p.1 = true), or through robustExact_pooled_iff. Read beside HandoffOptionEntry's pairScreenPass (the XOR pair).",
+   "advances": "A constructive design principle tying Rule 2 to complementary witnesses. Reading a target exactly whatever model holds does not require recognising which model holds, which no proof gives. It requires a witness that separates the confusions the target turns on. Here the pooled reading of models a and b is identical at every world, yet the target is read exactly.",
+   "classical_remainder": "None.",
+   "est_lines": 40
+  },
+  {
+   "name": "RobustReading.robustExact_iff_models_agree",
+   "placement": "core (Init + Becoming only, 0 axioms)",
+   "module": "Becoming.RobustReading",
+   "statement": "theorem robustExact_iff_models_agree (obs : I → W → O) (R : W → Bool)\n    (dec : I → O → Bool) (exact : ∀ i w, dec i (obs i w) = R w)\n    (home : O → I) (arises : ∀ o, ∃ w, obs (home o) w = o) :\n    (∃ v : O → Bool, ∀ i w, v (obs i w) = R w) ↔\n      ∀ i j o, (∃ w, obs i w = o) → (∃ w', obs j w' = o) → dec i o = dec j o",
+   "joins": "By proof term: Becoming.Contextual.glues_iff_agree X home arises () with X : Contextual Unit I O Bool := ⟨fun i o => ∃ w, obs i w = o, fun _ i o => dec i o⟩. This puts robustness across models in the family of Context, Readings and Gluing (Specker, Mermin–Peres) as a gluing of the models' own readings.",
+   "advances": "A join across layers. Robust reading is the gluing of per-model readings, and its failure is a gluing failure: the models disagree on an observation they share. 'Two ways the parts fail a whole' then covers model uncertainty. Bool values keep Prop equality, and so propext, out.",
+   "classical_remainder": "None. home and arises are stated premises: every observation arises under some model.",
+   "est_lines": 40
+  },
+  {
+   "name": "RobustReading.robustExact_coded_iff and RobustReading.confusion_extraction_iff_markov",
+   "placement": "core (Init + Becoming only, 0 axioms)",
+   "module": "Becoming.RobustReading",
+   "statement": "def coded (s : Nat → Bool) : Option Nat → Bool → Bool | none, w => w | some n, w => cond (s n) (!w) w\ntheorem robustExact_coded_iff (s : Nat → Bool) :\n    RobustExact (coded s) isTrue ↔ ∀ n, s n = false\ntheorem confusion_extraction_iff_markov :\n    (∀ s : Nat → Bool, ¬ RobustExact (coded s) isTrue →\n        ∃ i j w w', coded s i w = coded s j w' ∧ ¬ (isTrue w ↔ isTrue w')) ↔ Markov",
+   "joins": "By proof term: robustExact_iff_cross_fibers (inside robustExact_coded_iff) and Becoming.Markov (Horizon). It sits in the shape of L-17's refutable_passes_iff_markov and reduces a Boolean sequence rather than encoding an arbitrary proposition, which answers L-17's 'known weakness' for this case.",
+   "advances": "A calibration at exact strength, the Rule 2 face. Robustness across models is refuted only by exhibiting a confusion: a model, two worlds, one observation and the target differing. Passing a robustness check over the listed models is undecided for an unlisted one. Getting from 'no robust reading' to 'here is the confusion' over countably many models is exactly Markov's principle.",
+   "classical_remainder": "This is the remainder itself, named: extracting a confused pair from the failure of robust exactness equals Markov at the coded families. For arbitrary Prop targets the extraction is stronger and is not stated.",
+   "est_lines": 55
+  },
+  {
+   "name": "RobustReading.robustExact_or_confused (optional, lowest priority)",
+   "placement": "core (Init + Becoming only, 0 axioms)",
+   "module": "Becoming.RobustReading",
+   "statement": "theorem robustExact_or_confused [DecidableEq O] (obs : I → W → O) (R : W → Bool)\n    (models : List I) (allM : ∀ i, i ∈ models) (worlds : List W) (allW : ∀ w, w ∈ worlds) :\n    (∃ v : O → Bool, ∀ i w, v (obs i w) = R w) ∨\n      ∃ i j w w', obs i w = obs j w' ∧ R w ≠ R w'",
+   "joins": "List search with the CoreHelpers/ListTests lemmas WitnessRefinement uses (all_true_iff, any_true_iff, decide_true_iff). The finite counterpart of the Markov calibration.",
+   "advances": "Constructive finite case. With the models and worlds listed and the target decided, robustness analysis is a finite decision that either gives the robust decoder or names the confusion. Build only if the implementer has lines to spare; otherwise tell it.",
+   "classical_remainder": "None under listing and decidable equality.",
+   "est_lines": 60
+  }
+ ],
+ "test_that_could_fail": "Frozen now.\n(1) lanes/robustness/overlay/Becoming/RobustReading.lean builds through scratch_build.py with unclean: [] and with_axioms: {}, with no simp, decide or omega in it.\n(2) The lister shows these calls in the proof terms:\n- robustExact_iff_cross_fibers calls Becoming.Kernel.Modal.exactSummary_iff_fibers;\n- robustExact_iff_models_agree calls Becoming.Contextual.glues_iff_agree;\n- robustExact_pooled_iff and each_model_exact_none_robust call robustExact_iff_cross_fibers;\n- confusion_extraction_iff_markov uses Becoming.Markov and calls robustExact_coded_iff.\nAny join that is not by proof term is withdrawn from the report.\n(3) The statements stay as written. each_model_exact_none_robust keeps both total-erasure clauses (sound certificates for the target and for its failure certify no observation). witness_restores_without_identifying keeps the clause that the pooled readings of models a and b are equal at every world. confusion_extraction_iff_markov stays an iff. Any weakening counts as failure and must be reported as a narrowing.\n(4) A prediction a reader can refute: no declaration in the stock states a reading indexed by a family of models with one model-free decoder. Of what was read, the 29 statements using ExactSummary, UniformPolicy or 共应 index the decoder by context or take a single reading. If a reader finds one, proposals 1-3 are withdrawn and pointed to it.\n(5) If the (←) direction of the calibration needs more than Markov, for instance a decision of isTrue beyond Bool case splits, the theorem is narrowed to (→) and reported so.",
+ "verdict": "build",
+ "verdict_reason": "The derivational form of robustness analysis (Levins and Weisberg's robust theorem, Orzack and Sober's critique) is already in the stock and should not be reproved: point to it.\n- ParamIndep.entails_iff_universal_at_dep: a parameter-free core entails a target iff the target is robust across every auxiliary.\n- ParamIndep.cannot_entail_dep: one unmodelled auxiliary defeats the entailment.\n- Lexical.classified_extremes_iff_of_decided: two extreme models suffice.\n- PracticalJudgment.robust_at_actual.\nA separate coverage law would be near-definitional. Measurement robustness (Wimsatt's triangulation) is also there, in the fault-envelope cast: WitnessRefinement, Reconfiguration, PooledEnvelopes, and row WD's copy_share.\nNot stated in general: robustness of a reading or decision across models, which is the form that ties to Rule 2 and to complementary witnesses. A small 0-axiom leaf adds it as an instance of Kernel I's exactSummary_iff_fibers on models × worlds and as a gluing via Context.glues_iff_agree. The iffs are instances and should be told as such; the sharpness lies elsewhere:\n- the total-erasure obstruction: each model is decisive, yet under uncertainty between them no observation certifies the target or its failure;\n- the restoring witness that does not identify the model: a design principle saying one need not recognise the true model, only separate the confusions the target turns on;\n- an exact calibration: extracting the confusion is Markov's principle on coded families.\nEach of these is more than a triviality and fits in about 225 lines without the optional finite search, about 285 with it.",
+ "risks": "- The cross-fiber, pooled and gluing iffs are instances of existing laws and are near-definitional on their own. Their worth is the case identification and the three sharp results. If the readers judge a module too much for that, fold each_model_exact_none_robust, witness_restores_without_identifying and the Markov calibration into a smaller leaf and tell the rest.\n- Importing Becoming.Horizon for Markov pulls Labelled, Restoration and Ideals. The alternative is to restate Markov's shape and join it to Becoming.Markov by Iff.rfl.\n- Gluing must use Bool-valued targets: Prop equality in Contextual.shows would need propext. Pair equality must use Prod.mk.inj or noConfusion, not Prod.mk.injEq. Computed cases must avoid decide and simp.\n- The WitnessRefinement, PooledEnvelopes and WD copy_share links are joins by recognition, not by proof term. A corollary deriving complete_diagnosability_iff_cross_separation from the cross-fiber law would need an edit to WitnessRefinement, which is out of this round's rules (new modules only).\n- PracticalJudgment.Robust is periphery code (imports Std), so it is cited, not imported.\n- The 'not in the stock' claims rest on the shape searches and files listed under \"read\". The model-free-decoder search covered core statements only (stmts.jsonl); the Mathlib-side packages were swept only for the word \"robust\"."
+}

@@ -1,0 +1,9 @@
+{
+ "lane": "nofreesearch",
+ "unhandled": [],
+ "new_problems": [
+  "Nit (formatting only): line 51 of /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/NoFreeSearch.lean is 122 characters. This is the narrowings paragraph, 'table on the listed keys is counted once. Policies are deterministic. A stochastic policy is a mixture over an independent'. The N1 fix ran this line past 100 characters, and every other line of the file stays within 100. No gate lint was found that enforces line length, since other modules have long lines too, so this does not block. Rewrap it when the file is copied for landing.",
+  "Nit (wording): the half_on_three docstring says 'The first conjunct of each pair is the call of half_given_blind'. That holds for the first two pairs only. The last two conjuncts (the reading event, counts 4 and 4) are computed by rfl and call nothing. The statement itself is correct, so this is a reader-clarity point, not an overclaim."
+ ],
+ "verdict": "ready"
+}

@@ -1,0 +1,115 @@
+{
+ "lane": "kolmogorov",
+ "read": "Frozen brief: tmp/math-logic-gaps-2026-11-30/{BRIEF.md, FREEZE.md, LANES.md (kolmogorov line)} and lanes/kolmogorov/{SCOUT.json, CRITIC.json}. Implementer files: lanes/kolmogorov/overlay/Becoming/ShortDescriptions.lean (all 658 lines; sha256 be1d9fa0…440f matches the report), build-ShortDescriptions.json, Lister.lean, lister-ShortDescriptions.txt. Stock Lean opened (L/becoming/Becoming): Prelude.lean 660-720 (Distinct, distinct_append, length_le_of_matched) and total; Identity.lean 570-770 (NoSplit, arisesFrom_of_more, forces_iff_noSplit, paired, paired_mem, paired_noSplit, paired_covers, forced_iff_more); LossMatching.lean 290-325 (Frame.exists_fresh, namespace checked); Likeness.lean 1535-1660 and 1755-1850 (EitherThroughout, EitherNever, eitherThroughout_iff_eitherNever, LLPO, LLPOForDecided, LLPO.succ_inj, eitherNever_iff_llpoForDecided, eitherThroughout_iff_llpoForDecided, Decided.forall_in, EitherThroughout.list); Decidedness.lean (Decided.not, exists_mem, exists_below, exists_not_in); PacedStock.lean 2895-2945 (upto_length, diagonal_covering_stock_le); Typicality.lean 85-160 and 605-660 (ones, weight, extend, courses, mem_courses_iff, courses_length, atLeast, concentrated, few_far_ahead); TypicalRuns.lean 150-215 (record, mem_courses_iff, distinct_courses, Records); CoreHelpers.boolEq; Diagonal.lean declaration lines (gap, Moves, Unfolds, gaps_differ, unfolding, flip_moves, unfolding_unfolds); Kernel/FiniteCounting.lean 85-160; GrammarLaws.lean (census_le, keep helpers). I grepped stmts.jsonl by shape for: length < length → ∃ member unmatched, Decided with length <, 2 ^ k, List Bool → Option, Distinct/length</¬∀, filter-split and distinct-filter laws, predictor counts over courses, De Morgan / WLEM, and compress/Kolmogorov. I also listed the other lane overlays and the declarations of variety's RequisiteVariety. I built nothing and ran no Lean. The build JSON (unclean [], with_axioms {}) and the lister output are taken as reported.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "module header (lines 18-21), few_short_descriptions docstring",
+   "kind": "docstring-overclaims",
+   "severity": "medium",
+   "detail": "The header says that forces_iff_noSplit 'already shows that the premise that no description describes two things is exactly what the count needs'. That is false for the count at the words shorter than k. forces_iff_noSplit is one-type ([DecidableEq F], S : F → F → Prop) and its 'exactly' quantifies over every earlier list `before`, not over the fixed list `shorter k`. Counterexample: X := Bool, S x p := p = [true]. A described member needs k ≥ 2, so every distinct list of described members has length ≤ 2 < 2^k, and few_short_descriptions' conclusion holds at every xs and k. Yet [true] describes both members of [true, false], so `once` fails. The premise is sufficient, and shared_description_breaks_count shows it cannot be dropped at k = 1. It is not necessary.",
+   "end_form": "Docstring: '`once` is sufficient and cannot be dropped (shared_description_breaks_count, k = 1). Over every list of descriptions, forces_iff_noSplit shows it is exactly what forcing needs. At the words shorter than k it is not necessary (S x p := p = [true] over Bool).' Optionally add that counterexample as a labelled test."
+  },
+  {
+   "id": "F2",
+   "theorem": "predicted_codable",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The theorem is correct (far_ahead_codable composed with replay; replay_rightMarks inverts the recoding). But it stops at codability under a sufficient condition. The count it rests on, which is the 'random is unpredictable' content the critic gave as the reason for this target, is not stated: for every predictor, few records are guessed right often. It follows in about 15 lines. rightMarks is injective on courses n (by replay_rightMarks), so length_le_of_matched maps the well-predicted records into the k-ones filter. total_atLeast_one and Typicality.few_far_ahead then bound it. predicted_codable then becomes codable_of_lt at that count. No such predictor count over courses was found in stmts.jsonl. Parting.free_never_right is its adversarial (single-run) companion.",
+   "end_form": "theorem few_well_predicted (pred : List Bool → Bool) (k n : Nat) : ((Typicality.courses n).filter fun w => decide (k ≤ Typicality.ones (rightMarks pred w))).length * 3 ^ k ≤ 4 ^ n, with predicted_codable derived from it and codable_of_lt."
+  },
+  {
+   "id": "F3",
+   "theorem": "exists_undescribed (docstring), incompressible_exists",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says 'Frame.exists_fresh (LossMatching) is its functional case with decidable equality'. It is not a case. exists_fresh takes any list lb : List C of the same type as the targets, at any length below lw, while exists_undescribed fixes the descriptions to `shorter k : List (List Bool)` and the threshold to 2^k. The true relation runs the other way, and only for incompressible_exists: it is Frame.exists_fresh at lb := shorter n, lw := courses n, image p := (d p).getD p. Its docstring does not say so. The critic's own wording asked for this sentence. Web.arisesFrom_of_more (Identity) is the web-form relational, decided witness of the same law and is not pointed to.",
+   "end_form": "Either fix the docstrings (incompressible_exists is Frame.exists_fresh at image p := (d p).getD p; exists_undescribed is the Prop-decided, web-free form of Web.arisesFrom_of_more at the words shorter than k), or state the general law: for any D, ds : List D, Distinct xs, S decided and functional on members, ds.length < xs.length → ∃ x ∈ xs, ∀ c ∈ ds, ¬ S x c. exists_undescribed is its case at ds := shorter k, and Frame.exists_fresh its case at S x c := image c = x."
+  },
+  {
+   "id": "F4",
+   "theorem": "uncodable_iff",
+   "kind": "trivial-or-repacking",
+   "severity": "low",
+   "detail": "This is forced_iff_more with before := shorter k, the membership rewritten by mem_shorter_iff and the count by shorter_length. It is restricted to X = List Bool only so that the one-type stock law can be called. The general-X relational iff is in reach without the restriction. Backward is few_short_descriptions. Forward follows from Nat.decLe and the functional relation S p x := lookup (shorter k) xs p = some x. So the restricted form is narrower than what the module already proves.",
+   "end_form": "∀ {X} {xs : List X}, Distinct xs → ((∀ S : List Bool → X → Prop, (∀ p x x', S p x → S p x' → x = x') → ¬ ∀ x ∈ xs, ∃ p, p.length < k ∧ S p x) ↔ 2 ^ k ≤ xs.length), with the List Bool case kept as the forced_iff_more call if the join is wanted."
+  },
+  {
+   "id": "F5",
+   "theorem": "codable_of_lt / lookup_covers",
+   "kind": "join-not-by-proof-term",
+   "severity": "low",
+   "detail": "The LANES line says the module is 'joined to … forces_iff_noSplit, paired_covers, paired_noSplit'. None of the three is called; the lister confirms it. lookup_covers re-derives paired_covers plus paired_noSplit in a two-type decoder form. The implementer reported why (Identity.paired pairs lists of one type), and the docstring says 'decoder form of', not 'calls'. The join is still by recognition only.",
+   "end_form": "Owed outside the lane: generalise Identity.paired to two types, so that paired_covers/paired_noSplit and lookup_covers are one law. Until then, the report and the docstring say these three are cited, not called (they do)."
+  },
+  {
+   "id": "F6",
+   "theorem": "undescribedBySearch_iff_llpoForDecided",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The calibration is correct in both directions, and I checked the logic. Forward uses EitherNever at twoSearch at n = 1. Backward uses exists_undescribed at each step, decided and decreasing, then EitherThroughout.list. The forward proof uses the hypothesis only at n = 1, but the statement quantifies over every n, so it does not show that pointing at the single length 1 already is LLPO.",
+   "end_form": "Define UndescribedBySearchAt n and prove UndescribedBySearchAt 1 ↔ LLPOForDecided. The present proof gives it directly, since backward yields every n. The all-n form stays as a corollary."
+  },
+  {
+   "id": "F7",
+   "theorem": "exists_undescribed",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "Nothing shows that the `decided` premise is needed. Drop it and take xs = [true, false], k = 1, S true [] := A, S false [] := B (`once` holds under ¬(A ∧ B)). The conclusion is then ¬A ∨ ¬B, so the decided-free form gives De Morgan's law, which is the premise of the stock Presence.weakly_of_deMorgan. The finite De Morgan gives it back. The Σ1 case is the LLPO calibration already proved.",
+   "end_form": "theorem undescribed_without_decided_iff : (decided-free exists_undescribed) ↔ ∀ p q : Prop, ¬ (p ∧ q) → ¬ p ∨ ¬ q (at least the → direction)."
+  },
+  {
+   "id": "F8",
+   "theorem": "three_codable, four_not_codable, first_two_gaps_need_a_bit, far_ahead_of_predicted, repeatLast_round_trip",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "Several tests are specialisations of theorems already proved for every k, so they can fail only if a stock instance misses a premise. They are non-vacuity checks, not tests.\n- T2: codable_iff already states exactness for every k. three_codable is codable_of_lt at 3 < 4. four_not_codable is a route check through forced_iff_more.\n- T5: first_two_gaps_need_a_bit is gaps_need_long_codes applied to the stock Diagonal.unfolding_unfolds and flip_moves.\n- T5b: far_ahead_of_predicted re-proves far_ahead_codable's identical statement; its only falsifiable content is rightMarks_true. The nonconstant half of repeatLast_round_trip is a specialisation, as the implementer reported, plus one rfl that checks the definition's orientation.\nThe tests that could fail are T1 (shorter_length), T3 (the iff), T3b (determinism_needed and the two premise witnesses), T6 and T7.",
+   "end_form": "Report T2, T5 and T5b as non-vacuity or illustration. A falsifiable T5b would be F2's count at a nonconstant predictor."
+  },
+  {
+   "id": "F9",
+   "theorem": "most_incompressible",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The bound 2^n < U + 2^k (more than 2^n − 2^k undescribed words) is correct and is the sharp textbook bound. That it is attained is not stated: for k ≤ n, codable_of_lt gives a decoder that describes 2^k − 1 distinct n-bit words, leaving exactly 2^n − 2^k + 1.",
+   "end_form": "Optionally: ∀ k ≤ n, ∃ d, ((courses n).filter fun x => !describedBelow d k x).length + 2 ^ k = 2 ^ n + 1."
+  }
+ ],
+ "sound": [
+  "shorter / mem_shorter_iff",
+  "shorter_length",
+  "distinct_shorter",
+  "few_short_descriptions (a case of length_le_of_matched at m := shorter k, as its docstring says)",
+  "uncodable_iff (true; see F4)",
+  "pick_holds / pick_fails / lookup_covers",
+  "codable_of_lt",
+  "codable_iff",
+  "exists_undescribed (true; docstring issue F3)",
+  "decodes_decided",
+  "incompressible_exists",
+  "incompressible_record",
+  "decodesTo_true_iff / length_filter_split / distinct_filter",
+  "most_incompressible",
+  "UndescribedBySearch (definition says what it states)",
+  "search_not_all_described",
+  "twoSearch_decided / twoSearch_once / length_one",
+  "undescribedBySearch_iff_llpoForDecided (both directions checked; calls eitherNever_iff_llpoForDecided, EitherThroughout.list, eitherThroughout_iff_llpoForDecided in the proof text)",
+  "UndescribedBySearch.llpo",
+  "determinism_needed",
+  "gaps_need_long_codes (calls PacedStock.diagonal_covering_stock_le with rep := shorter k, n := 2^k)",
+  "weight_one / total_atLeast_one",
+  "far_ahead_codable (calls Typicality.few_far_ahead; arithmetic via Naturals.lt_of_mul_lt_mul_left checked)",
+  "rightMarks / replay / cond_boolEq / replay_rightMarks / rightMarks_length",
+  "predicted_codable (true; see F2)",
+  "rightMarks_true",
+  "four_not_codable",
+  "three_codable",
+  "repeated_member_breaks_count",
+  "shared_description_breaks_count",
+  "first_two_gaps_need_a_bit",
+  "unfolding_gaps_codable (labelled honestly: the diagonal plays no part)",
+  "far_ahead_of_predicted",
+  "repeatLast_round_trip"
+ ],
+ "summary": "I read every theorem and docstring of Becoming.ShortDescriptions against the stock it cites. No statement is false.\n\n**What checks out:**\n- Every by-proof-term call claimed in the report appears in the proof text: length_le_of_matched, forced_iff_more, Decided.exists_not_in/exists_mem, eitherNever_iff_llpoForDecided, EitherThroughout.list, eitherThroughout_iff_llpoForDecided, LLPO.of_forDecided, diagonal_covering_stock_le and few_far_ahead.\n- The LLPO calibration is right in both directions. Forward uses EitherNever at n = 1 only. Backward takes the count at each step, decided and decreasing, then EitherThroughout.list.\n- Most of the module is honestly labelled thin: stock pigeonhole laws read at the words shorter than k.\n\n**Two medium findings:**\n- **F1.** The header says forces_iff_noSplit shows the \"no description describes two things\" premise is *exactly* what the count needs. That is false at the fixed list `shorter k`. Counterexample: over Bool, with S x p := p = [true], the count holds at every k although [true] describes two things. The premise is sufficient and cannot be dropped at k = 1, but it is not necessary.\n- **F2.** predicted_codable stops at codability. The natural end is a count for every predictor: the records it guesses right at least k times number, times 3^k, at most 4^n. That count is the \"random is unpredictable\" content the critic gave as the reason for this target. It is in reach in about 15 lines through replay_rightMarks, length_le_of_matched and few_far_ahead, and no such count was found in the stock.\n\n**Low findings:**\n- **F3.** Frame.exists_fresh is not \"the functional case\" of exists_undescribed. The reverse holds for incompressible_exists, and Web.arisesFrom_of_more is not pointed to. A general form over any description list would make both of them cases.\n- **F4.** uncodable_iff is forced_iff_more with the shorter list plugged in. It is restricted to List Bool only so that call can be made, while the general-X relational iff is in reach.\n- **F5.** paired_covers, paired_noSplit and forces_iff_noSplit are cited, not called. lookup_covers re-derives the first two in a two-type form.\n- **F6.** The calibration could state that pointing at length 1 alone is already LLPO.\n- **F7.** Nothing shows that exists_undescribed's `decided` premise is needed. Without it the statement gives De Morgan's law.\n- **F8.** T2, T5 and T5b are specialisations of theorems already proved, so they count as non-vacuity checks, not tests. far_ahead_of_predicted re-proves far_ahead_codable's identical statement. The tests that could fail are T1, T3/T3b, the two premise witnesses, T6 and T7.\n- **F9.** most_incompressible does not state that its bound is attained.\n\nI ran no Lean, as a statement reader. The build receipt (unclean [], with_axioms {}) is taken as reported."
+}

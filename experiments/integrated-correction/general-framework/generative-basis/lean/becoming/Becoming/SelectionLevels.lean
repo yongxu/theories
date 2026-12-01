@@ -26,7 +26,11 @@ of equal sizes.
   amount exactly where the means' concordance with the scaled within-group concordances exceeds
   the same for the discordances (`rises_iff_sized`, `none_iff_sized`); where the groups' means are
   alike nothing is selected among them (`means_none_of_alike`) and the whole selects exactly as
-  the groups' own terms, each by its factor, go (`rises_iff_within_of_alike`).
+  the groups' own terms, each by its factor, go (`rises_iff_within_of_alike`). Where the groups'
+  own terms, each by its factor, do not go for the amount and the whole selects for it, the term
+  of the groups' means selects for it (`among_for_of_rises_sized`). At factor one with groups of
+  `m` members each, the term of the means is `m` times `m` times the term among the groups
+  (`means_by_one`), so the two select alike where `m` is positive (`means_lt_iff_among`).
 
 * **The division, an arithmetic identity.** List a family as `k` groups of `m` members each
   (`whole`): the case of `levels_sized` with every factor one, the family read by groups counting
@@ -45,8 +49,8 @@ of equal sizes.
   among groups with `k` times the groups' concordance exceeds the discordance among groups with
   `k` times the groups' discordance (`rises_iff`), and none exactly where they are equal
   (`none_iff`). Where selection within the groups goes against the amount, the whole selects for
-  it only where selection among the groups goes for it (`among_for_of_rises`), and conversely
-  (`within_for_of_rises`). Where every group is uniform in amount, or in weight, nothing is
+  it only where selection among the groups goes for it (`among_for_of_rises`, the case of
+  `among_for_of_rises_sized` at factor one), and conversely (`within_for_of_rises`). Where every group is uniform in amount, or in weight, nothing is
   selected within them and the whole's selection is selection among groups alone
   (`within_none_of_uniform`, `levels_of_uniform`); where the groups' totals are all alike,
   nothing is selected among them and the whole's selection is `k` times selection within
@@ -514,16 +518,63 @@ theorem rises_iff_within_of_alike (gs : List (List α)) (w a : α → Nat) (c : 
     Nat.add_zero] at h
   exact h.trans ⟨Naturals.lt_of_mul_lt_mul_left, fun lt => Nat.mul_lt_mul_of_pos_left lt pos⟩
 
+/-- **Where the groups' own terms do not go for an amount and the whole selects for it, the term of
+the groups' means selects for it**, for groups of any sizes and any amount: `n` a positive common
+multiple of the groups' sizes and each group's factor `n` over its size. Through
+`rises_iff_sized`. -/
+theorem among_for_of_rises_sized (gs : List (List α)) (w a : α → Nat) (c : List α → Nat)
+    {n : Nat} (common : ∀ g, g ∈ gs → g.length * c g = n) (pos : 0 < n)
+    (against : concordWithinBy gs c w a ≤ discordWithinBy gs c w a)
+    (rises : discord (whole gs) w a < concord (whole gs) w a) :
+    discordMeans gs c w a < concordMeans gs c w a :=
+  Nat.lt_of_add_lt_add_left (Nat.lt_of_lt_of_le ((rises_iff_sized gs w a c common pos).mp rises)
+    (Nat.add_le_add_right (Nat.mul_le_mul_left _ against) _))
+
+/-- **At factor one, with groups of `m` members each, the term of the means is `m` times `m` times
+the term among the groups** (`pairs_context` and `among_by_one`). -/
+theorem means_by_one {gs : List (List α)} {m : Nat} (equal : ∀ g, g ∈ gs → g.length = m)
+    (w a : α → Nat) :
+    concordMeans gs (fun _ => 1) w a = m * m * concordAmong gs w a ∧
+      discordMeans gs (fun _ => 1) w a = m * m * discordAmong gs w a :=
+  ⟨(pairs_context equal fun x y =>
+      excess (1 * total x w) (1 * total y w) * excess (1 * total x a) (1 * total y a)).trans
+      (congrArg (m * m * ·) (among_by_one gs w a).1),
+   (pairs_context equal fun x y =>
+      excess (1 * total x w) (1 * total y w) * excess (1 * total y a) (1 * total x a)).trans
+      (congrArg (m * m * ·) (among_by_one gs w a).2)⟩
+
+/-- **So, at factor one with groups of `m > 0` members each, the term of the means selects for an
+amount exactly where the term among the groups does.** -/
+theorem means_lt_iff_among {gs : List (List α)} {m : Nat} (equal : ∀ g, g ∈ gs → g.length = m)
+    (pos : 0 < m) (w a : α → Nat) :
+    discordMeans gs (fun _ => 1) w a < concordMeans gs (fun _ => 1) w a ↔
+      discordAmong gs w a < concordAmong gs w a := by
+  rw [(means_by_one equal w a).1, (means_by_one equal w a).2]
+  exact square_lt_iff pos
+
 /-- Where selection within the groups goes against the amount, the whole selects for it only
-where selection among the groups goes for it. -/
+where selection among the groups goes for it. The case of `among_for_of_rises_sized` at factor one:
+with groups of `m + 1` members each, the groups' own terms by the factor one are their own terms
+(`within_by_one`), and the term of the means selects as the term among the groups does
+(`means_lt_iff_among`); with groups of no members the family is empty (`whole_nil`) and selects
+nothing. -/
 theorem among_for_of_rises (gs : List (List α)) (w a : α → Nat) {m : Nat}
     (equal : ∀ g, g ∈ gs → g.length = m)
     (against : concordWithin gs w a ≤ discordWithin gs w a)
     (rises : discord (whole gs) w a < concord (whole gs) w a) :
     discordAmong gs w a < concordAmong gs w a :=
-  Nat.lt_of_add_lt_add_left (Nat.lt_of_le_of_lt
-    (Nat.add_le_add_right (Nat.mul_le_mul_left _ against) _)
-    ((rises_iff gs w a equal).mp rises))
+  match m, equal with
+  | 0, equal => absurd
+      (Eq.subst (motive := fun l => discord l w a < concord l w a) (whole_nil equal) rises)
+      (Nat.lt_irrefl 0)
+  | m + 1, equal => (means_lt_iff_among equal (Nat.succ_pos m) w a).mp
+      (among_for_of_rises_sized gs w a (fun _ => 1)
+        (fun g mg => (Nat.mul_one _).trans (equal g mg)) (Nat.succ_pos m)
+        (Eq.subst (motive := fun x => x ≤ discordWithinBy gs (fun _ => 1) w a)
+          (within_by_one gs w a).1.symm
+          (Eq.subst (motive := fun y => concordWithin gs w a ≤ y) (within_by_one gs w a).2.symm
+            against))
+        rises)
 
 /-- And where selection among the groups goes against it, the whole selects for it only where
 selection within the groups goes for it. -/

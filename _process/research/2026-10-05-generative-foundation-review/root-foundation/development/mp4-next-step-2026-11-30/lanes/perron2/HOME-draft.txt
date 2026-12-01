@@ -1,0 +1,45 @@
+Row MP4, lane perron2: one home paragraph, then three line edits (C1 to C3) on row MP2's installed paragraph and on 08 §8's Loops cell, as they stand on the worktree .claude/worktrees/mp2-six-pieces-20261130 (branch of row MP2, after row MP's and row MP2's homes and edits). All old strings below were checked to occur exactly once in that file.
+
+=============================================================================
+A. Record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step (Mathlib side, Representation.PerronPrimitive)
+=============================================================================
+
+Home: theories/becoming/chapters/08-METHOD.md, section "## 4. Premise card", under "**What the commitments cost.**".
+Place: a new paragraph group directly AFTER row MP2's paragraph anchored #r-every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root (its last line ends "are recognized as a case, not shown one.") and BEFORE <a id="what-a-summary-keeps"></a>, with one blank line on each side.
+Why there: the block proof applies that record's settling and generalized-eigenvector laws to M ^ k and fills what its paragraph lists as not shown (the settling of a primitive web through its positive power). 08 §8's Loops row links both anchors (edit C3).
+Lean link: the file is placed at representation/Representation/PerronPrimitive.lean (beside PerronGap.lean), module Representation.PerronPrimitive.
+Links resolve from 08-METHOD.md: ../results/records/every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step.md (rendered from the new record).
+
+----- paragraph -----
+
+<a id="r-every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step"></a>
+**Theorem** (periphery, Mathlib with Lean's standard axioms). Settling at every step through a positive power. Take a nonnegative real matrix `M` on a finite nonempty set of `n` kinds whose `k`-th power, for some `k > 0`, has positive entries, and a positive eigenvector `v` of `M` at `ρ`. Then some positive `w` has `Mᵀ w = ρ w`, and such `v` and `w` exist at some `ρ > 0`.
+
+- For any finite nonnegative real matrix `P` with row sums one and any profile `lo ≤ f ≤ hi`, every coordinate of `P f` stays in that interval and any two differ by at most `hi - lo`.
+- Let `δ` be the minimum of the entries `(M ^ k) i j * v j / (ρ ^ k * v i)`. It is positive and attained. For any positive `w` with `Mᵀ w = ρ w` and any real `x` with `lo ≤ x / v ≤ hi`, every ratio `(M ^ t x) i / (ρ ^ t * v i)` is within `(1 - n δ) ^ (t / k) * (hi - lo)` of `(w ⬝ x) / (w ⬝ v)` at every `t`, `t / k` the natural-number quotient, and converges to it. The divided remainder power cannot increase the initial spread. Each of the `t / k` complete blocks contributes one factor of `1 - n δ` to the error bound.
+- For any real square matrix on a finite nonempty set with `M ^ k` entrywise positive for some natural `k`, if `v > 0` and `M v = ρ v`, then every complex `u` killed by `(M - ρI) ^ m` for some natural `m` lies on the line through `v`. The difference `M ^ k - ρ ^ k I` factors as `M - ρI` times a commuting polynomial in `M`.
+
+Three matrices show what can fail without an entrywise positive power. The two-kind swap fixes the ones on both sides, but from `(1, -1)` its first ratio is `(-1) ^ t` and has no real limit. The two-kind identity fixes `(1, 0)`, outside the complex line through the ones. The matrix with rows `(2, 0)` and `(1, 1)` doubles the ones, but every left eigenvector at two has second coordinate zero. Each matrix keeps the other premises of the corresponding law.
+
+The declarations in `Becoming.Representation.PerronPrimitive` are `range_preserved`, `spread_nonincreasing`, `primitive_left_eigen`, `primitive_settles`, `exists_primitive_settling`, `primitive_generalized`, `swap_settling_wall`, `identity_generalized_wall` and `triangular_left_eigen_wall` ([Lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean), [record](../results/records/every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step.md)). The exact second-largest eigenvalue modulus, characteristic-polynomial multiplicity and the general cycle structure of irreducible imprimitive matrices remain open here. *A reading:* if a population follows one fixed nonnegative matrix on finitely many kinds and every kind breeds into every kind in the same positive number of generations, the normalized coordinates approach one another through all generations. Their common level still depends on the initial profile.
+
+=============================================================================
+C. Line edits in 08-METHOD.md (apply after row MP2's homes and B1-B3 are in)
+=============================================================================
+
+C1. 08-METHOD.md, row MP2's paragraph anchored #r-every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root, its 'does not show' sentence. The earlier module's scope still holds. Link the result now proved in the next paragraph.
+old: It does not show the second eigenvalue's modulus (the factor is a bound), the Perron root a simple root of the characteristic polynomial, or the settling of a primitive web through its positive power.
+new: The exact second-largest eigenvalue modulus and characteristic-polynomial simplicity remain open here. For a nonnegative real matrix on a finite nonempty set with an entrywise positive power at some `k > 0`, the full-sequence ratio limit and the complex generalized Perron line are [the next theorem's](#r-every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step).
+
+C2. 08-METHOD.md, §8 'Known results', the row '[Loops](02-MAP.md#r-how-loops-form)', last cell, its opening: the cell lists what Perron–Frobenius states that the account does not; primitive settling is now stated. The crosswalk entry cx-asc-compounding-channels targets[5] quotes 'a primitive one's root is a simple root of its characteristic polynomial' from this cell; that string is kept verbatim.
+old: an irreducible web has a positive eigenvector at its Perron root, a primitive one's root is a simple root of its characteristic polynomial, and a primitive web, not only a positive one, settles into its proportions (here,
+new: an irreducible web has a positive eigenvector at its Perron root, and a primitive one's root is a simple root of its characteristic polynomial (here,
+
+C3. Same cell, the parenthesis closing on row MP2's §4 link: add this lane's.
+old: its generalized eigenspace at the root one line ([§4](#r-every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root)))
+new: its generalized eigenspace at the root one line ([§4](#r-every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root)), and for a finite nonempty nonnegative web with an entrywise positive `k`-th power, `k > 0`, the normalized ratios converge along the whole sequence, with one contraction factor per complete block of `k` steps, and the complex generalized eigenspace at the root is one line ([§4](#r-every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step)))
+
+C4 (optional, for the owner of row MP2's record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root). Its does_not_show item "Settling and the line of eigenvectors are stated for positive matrices, not for a primitive one through its positive power; ..." stays true of that record's own theorems and is left. Append to its related:
+{"id": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step", "detail": {"en": "For real M ≥ 0 on n > 0 kinds with M^k entrywise positive, k > 0, positive right and left eigenvectors v,w exist at ρ > 0. For lo ≤ x/v ≤ hi, each ratio converges to (w·x)/(w·v) with error ≤ (1−nδ)^⌊t/k⌋(hi−lo), δ the least divided entry of M^k. Every complex generalized ρ-eigenvector lies on ℂv."}}
+
+No crosswalk edit: cx-asc-compounding-channels targets[5] quotes only strings C2 and C3 keep, and says nothing of settling.

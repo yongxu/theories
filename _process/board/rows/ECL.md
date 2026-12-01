@@ -1,0 +1,5 @@
+---
+item: ECL
+order: 20
+---
+| **ECL: Hardcore empirical closed loop & SQLite WAL bridge** ([results](../experiments/empirical-closed-loop/RESULTS.md)) | Antigravity session (25–26 Nov, Rounds 1–4 landed) | Rounds 1–4 landed on `main`: non-gameable data-computed 5-state Rule-2 ledger, zero-circularity pure-stdlib verifier (`independent_checks.py` covering Bridges 1–3, SQLite `3.54.0` WAL Batches 1–4 [`1001..1040`, `2001..2040`, `3001..3040` `H1 DEFEATED`, `3101..3140` `H2 INCONCLUSIVE`, `4001..4140` `ville_decoupled_v4` `H1/H2 SUPPORTED`], Live Online Closed-Loop `REINFORCE` Adversary v1–v3 [`5001..5030`, `6001..6030`, `7001..7030`]), 0-axiom [`EmpiricalLoopCracks.lean`](../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean) (`29` thms / `31` decls via `scratch_build.py`, `TAMPER_*_EXIT=1`), `12/12` `-O` unit tests + `55/55` `guarded-alignment-runtime` tests, dual Astra + Claude Opus audits (`CROSS-MODEL-AUDIT.md`); zero core `Becoming/*.lean` edits. | `experiments/empirical-closed-loop/` | → GS3, T3, 08 |

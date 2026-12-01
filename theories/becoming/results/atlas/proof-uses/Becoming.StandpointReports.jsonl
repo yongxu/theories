@@ -1,0 +1,21 @@
+{"name": "Becoming.StandpointReports.closed_conflict_walk_even", "uses": ["Becoming.Gluing.Cycle.lt_of_mem_down", "Becoming.Gluing.Cycle.met_iff_even", "Becoming.Gluing.Cycle.value_pair", "Becoming.StandpointReports.two_reporting_iff_differ", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.StandpointReports.colourReport_fits", "uses": []}
+{"name": "Becoming.StandpointReports.conflictParity_support_iff", "uses": ["Becoming.Gluing.Cycle.value_pair"]}
+{"name": "Becoming.StandpointReports.conflict_irrefl", "uses": []}
+{"name": "Becoming.StandpointReports.conflict_symm", "uses": []}
+{"name": "Becoming.StandpointReports.cycle_conflict_iff", "uses": ["Becoming.StandpointReports.edgeAnswers_conflict_iff"]}
+{"name": "Becoming.StandpointReports.cycle_has_parity_contradiction", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.StandpointReports.cycle_conflict_iff", "Becoming.StandpointReports.cycle_needs_three", "Becoming.StandpointReports.no_two_reports_iff_contradiction"]}
+{"name": "Becoming.StandpointReports.cycle_needs_three", "uses": ["Becoming.StandpointReports.closed_conflict_walk_even", "Becoming.StandpointReports.cycle_conflict_iff", "Becoming.StandpointReports.reporting_iff_colourable"]}
+{"name": "Becoming.StandpointReports.cycle_two_reports_of_omission", "uses": ["Becoming.StandpointReports.cycle_conflict_iff", "Becoming.StandpointReports.reporting_iff_colourable"]}
+{"name": "Becoming.StandpointReports.distinguished_predicates_share_report", "uses": ["Becoming.Contextual.glues_iff_agree", "Becoming.StandpointReports.one_reporting_iff_glues"]}
+{"name": "Becoming.StandpointReports.edgeAnswers_conflict_iff", "uses": []}
+{"name": "Becoming.StandpointReports.glues_iff_agree_of_answers", "uses": ["Becoming.StandpointReports.one_reporting_iff_agree", "Becoming.StandpointReports.one_reporting_iff_glues"]}
+{"name": "Becoming.StandpointReports.no_two_reports_iff_contradiction", "uses": ["Becoming.Gluing.Cycle.lt_of_mem_down", "Becoming.ParitySystem.noGlobal_iff", "Becoming.StandpointReports.two_reporting_iff_parity"]}
+{"name": "Becoming.StandpointReports.one_reporting_iff_agree", "uses": ["Becoming.Contextual.Glues.agree", "Becoming.StandpointReports.one_reporting_iff_glues", "Becoming.StandpointReports.reporting_iff_colourable"]}
+{"name": "Becoming.StandpointReports.one_reporting_iff_glues", "uses": []}
+{"name": "Becoming.StandpointReports.pairwise_possible_without_joint", "uses": ["Becoming.Specker.local_", "Becoming.Specker.noGlobal"]}
+{"name": "Becoming.StandpointReports.pot_needs_two", "uses": ["Becoming.StandpointReports.one_reporting_iff_agree", "Becoming.StandpointReports.reporting_by_context"]}
+{"name": "Becoming.StandpointReports.reporting_by_context", "uses": []}
+{"name": "Becoming.StandpointReports.reporting_iff_colourable", "uses": ["Becoming.StandpointReports.colourReport_fits"]}
+{"name": "Becoming.StandpointReports.two_reporting_iff_differ", "uses": ["Becoming.StandpointReports.reporting_iff_colourable"]}
+{"name": "Becoming.StandpointReports.two_reporting_iff_parity", "uses": ["Becoming.StandpointReports.conflictParity_support_iff", "Becoming.StandpointReports.two_reporting_iff_differ"]}

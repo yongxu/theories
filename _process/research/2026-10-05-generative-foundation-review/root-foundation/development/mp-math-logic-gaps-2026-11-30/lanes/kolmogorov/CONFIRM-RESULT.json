@@ -1,0 +1,8 @@
+{
+ "lane": "kolmogorov",
+ "unhandled": [],
+ "new_problems": [
+  "Nit, in the module header at line 35: 'more than `2 ^ n - 2 ^ k` words of `n` bits have no description shorter than `k`'. This is the same Nat-subtraction reading that the checker's nit (a) flagged in predicted_codable. When k > n the phrase reads 'more than 0', and that is false. Take n = 0, k = 1 and a decoder with d [] = some []: the one word of 0 bits is then described, so the count is 0. The Lean states `2 ^ n < count + 2 ^ k`, which holds there. The most_incompressible docstring adds 'stated without subtraction', so the integer reading is the intended one, but the header line does not say so. End form: add '(stated without subtraction)', or write 'the described ones are fewer than `2 ^ k`'."
+ ],
+ "verdict": "ready"
+}

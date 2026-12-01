@@ -1,0 +1,2215 @@
+{
+ "row": "MP",
+ "made": "2026-11-30",
+ "what": "Row MP's crosswalk corrections, merged from the lanes' crosswalk-edits.json into one list applied in the order given (n). Each edit names a file, an entry or group id and a path inside it. 'replace' sets the value at path to new, after checking the current value equals old as JSON; 'append' adds items at the end of the list at path, after checking its length is old_length; 'insert' puts items at index. A file is written back as json.dumps(indent=1, ensure_ascii=False) plus a newline, which is the files' current layout byte for byte.",
+ "files": [
+  "theories/becoming/results/atlas/entries/correspondences.json",
+  "theories/becoming/results/atlas/entries/correspondence_groups.json"
+ ],
+ "checked_against": "the worktree of claude/math-logic-gaps-20261130 at the train TR-30N tip f76e223f1, with row WD's crosswalk corrections installed (TR-30N commit bbc0e76ec): every old value and list length below matched it",
+ "sha256_before": {
+  "theories/becoming/results/atlas/entries/correspondences.json": "e0dcfdac9ba6dccb45f1bf23e06d1e9a669e55aa6a802726dc2daa4de39e6d35",
+  "theories/becoming/results/atlas/entries/correspondence_groups.json": "eeec2f40949f939bb753a074fa856029cb120b023b319aaa5234dc7b55e7b78b"
+ },
+ "sha256_after_all": {
+  "theories/becoming/results/atlas/entries/correspondences.json": "6c3fb337e28d0f5cadb238eb71a8ea1beead109f2393d091420769cf7a124b55",
+  "theories/becoming/results/atlas/entries/correspondence_groups.json": "cb82a50f6a897745b9f02b7aa7ab47a886028fd91103282af5a7c8fe8dc3fd15"
+ },
+ "sha256_after_without_optional": {
+  "theories/becoming/results/atlas/entries/correspondences.json": "c64d438554b1d87410a2d11459c7db6098a571e69f294f7f2332dbcd73b97b97",
+  "theories/becoming/results/atlas/entries/correspondence_groups.json": "29cff47862793fa48fd14effc15d9789744683ada48ef85f4d9118bbc7461b56"
+ },
+ "apply_after": "the records the new targets name are installed at status recorded-checked and their home paragraphs are in the chapters (the anchors and agreement_of 'law' need both); then render (make research-render / tools/research/atlas.py). Never hand-edit the generated crosswalk pages.",
+ "after_wd": "Three edits (after_wd true) replace row WD's installed wording; their old values are WD's new strings as installed by TR-30N.",
+ "merged_fields": [
+  {
+   "id": "cxg-systems-cybernetics",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "lanes": [
+    "variety",
+    "variety",
+    "bifurcation"
+   ]
+  },
+  {
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "lanes": [
+    "bifurcation",
+    "percolation"
+   ]
+  },
+  {
+   "id": "cx-econ-best-response-frame",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "lanes": [
+    "open-games",
+    "equilibria"
+   ]
+  }
+ ],
+ "lane_notes": {
+  "lob": "Row MP, lane lob (30 November 2026). Applied by the batch after the two records (record-draft.json: lob-axiom-where-every-branch-ends; record-draft-2.json: self-trust-only-for-what-is-proved) and their 03-KNOWING home paragraphs are installed. 'edits' are exact old/new replacements of the field at 'path' in the entry or group named; each old is copied from the current file and must match exactly. 'appends' add one item to the list at 'path'; they are not string edits. Items marked optional may be skipped. Row WD's crosswalk-edits.json edits none of these entries or groups (it touches cxg-greek-roman, cxg-dynamics-physics-complexity, cxg-ecology-evolution and cxg-economics-politics-sociology only), so after_wd is false throughout. Other MP lanes may edit the same group summary; if so, apply on top. Never hand-edit the generated crosswalk pages; re-render with make research-render.",
+  "social-choice": "Row MP, lane social-choice. Apply after row WD's crosswalk-edits.json and after the records arrow-aggregation, strategy-proof-choice-has-a-dictator and pareto-and-two-spheres-cycle are installed with status recorded-checked and their home anchors are in 05 (agreement of law needs a carrying target that is a checked theorem). Each edit names its file, its group or entry id and a path inside it. 'old' is the value at that path as it stands on main at 26b64df03, copied from the file; for the one edit with after_wd true, 'old' is row WD's new string and 'old_on_main' the value on main. Edits on 'carried', 'relation', 'agreement_of', 'targets', 'account_adds' and 'absence' replace non-string JSON values (null, a list, an object): apply them by path, checking that the current value equals 'old' as JSON. The generated .md crosswalk pages are re-rendered, never edited.",
+  "variety": "Row MP, lane variety. Text edits on the current bytes of the two crosswalk source files (each old string occurs once; checked against main at 26b64df03e). Apply after record requisite-variety-and-the-held-regulator and its 03 home anchor are installed, then re-render with tools/research/atlas.py; never edit the generated crosswalk pages. Row WD's crosswalk-edits.json touches neither of these entries nor cxg-systems-cybernetics, so every after_wd is false. For the two 'targets' edits, old/new are byte strings of the indent-1 file layout; 'path' says what they do.",
+  "bifurcation": "Row MP, lane bifurcation. Apply after the records two-thresholds-on-the-draw-axis and fold-rests-and-passage are installed at recorded-checked and their home paragraphs are in 02-MAP and 03-KNOWING (the new targets' anchors and agreement_of law need both). Each old is copied from the current file (for after_wd edits, from row WD's new string, itself checked against the current file); a JSON value is replaced whole. Edits with after_wd true apply only after row WD's crosswalk-edits.json; if WD has not landed, write the same narrowing on main's old instead.",
+  "percolation": "Row MP, lane percolation. Applied by the batch after the record rising-events-hold-together is installed with status recorded-checked (cx-dpc-percolation's agreement of a law needs a checked theorem as its carrying target). Each 'old' is the current value at 'path' in 'file', copied from it: a string byte for byte, other values as parsed JSON. No list item is added or removed, so the index paths of row WD's edits to the same group (coverage.absent[3]) stay valid in either order. Regenerate the pages with make research-render; never hand-edit the generated crosswalk pages. WD overlap: Row WD's crosswalk-edits.json edits group cxg-dynamics-physics-complexity at coverage.absent[3] (hysteresis), a different string from the three edited here; it edits nothing in correspondences.json. No edit here stacks on WD's.",
+  "open-games": "Row MP, lane open-games. Apply after the records equilibria-of-composed-open-games and perfect-profiles-of-drawers-in-turn-exist and their 05 anchors are installed. Each old string is copied byte for byte from main's file (unchanged on row WD's branch); replace it once. Row WD's crosswalk-edits.json edits only correspondence_groups.json and touches no entry here, so after_wd is false. Lane equilibria (row MP) may also edit this entry: its existence for potential and acyclic finite games and its two-by-two mixed equilibria bear on the same reading sentence and on source_adds; merge its clause into new, do not apply two replacements of one old.",
+  "equilibria": "Row MP, lane equilibria. Applied by the batch after the record where-unilateral-improvement-comes-to-rest is installed; each old string is copied from the current file and must match exactly. Row WD's crosswalk-edits.json edits only correspondence_groups.json and not this entry, so no edit here is on top of WD's. Never edit the generated crosswalk pages.",
+  "perron": "Row MP, lane perron. Applied by the batch after the record rate-of-a-nonnegative-web-read-off-positive-profiles is installed and its home paragraph placed (HOME-draft.txt part B), so the appended targets' record and anchor resolve. Each 'old' is the current value at 'path' in 'file', copied from it byte for byte. An edit with \"op\": \"append\" adds 'new' at the end of the list at 'path', whose current length is 'old_length'; it removes nothing and shifts no index, so the index path targets[5] stays valid in either order. Regenerate the pages with make research-render; never hand-edit the generated crosswalk pages. WD overlap: Row WD's crosswalk-edits.json edits only correspondence_groups.json (groups cxg-dynamics-physics-complexity, cxg-ecology-evolution, cxg-economics-politics-sociology, cxg-greek-roman) and nothing in correspondences.json; no edit here stacks on WD's. Row MP's lane percolation edits cx-dpc-percolation, cx-dpc-threshold-contagion and group cxg-dynamics-physics-complexity, and lane open-games cx-econ-best-response-frame: none of the entries edited here.",
+  "sheaf": "Row MP, lane sheaf (30 November 2026). Applied by the batch after the two records of record-draft.json (gluing-over-any-amounts, gluing-by-dual-witnesses) and their 03-KNOWING home paragraphs (HOME-draft.txt) are installed. 'edits' are exact old/new replacements of the field at 'path' in the entry named; old is copied from the current file and must match exactly. 'appends' add one item to the list at 'path'; they are not string edits, and the one here is optional. Row WD's crosswalk-edits.json edits none of these entries (it touches cxg-greek-roman, cxg-dynamics-physics-complexity, cxg-ecology-evolution and cxg-economics-politics-sociology only), so after_wd is false throughout. No other line of correspondences.json or correspondence_groups.json was found wrong: the other entries naming gluing (cx-ctxrt-merge-lattice, cx-ctxrt-bounded-local-context, cx-ecs-scoped-adoption, cx-jianwen-frames-cross-applicable, cx-jianwen-perspectival-no-god-view, cx-oi-anekanta) say only what claims-shown-in-context or unity-of-readings state, and 'general sheaf theory is not' stated stays true. Never hand-edit the generated crosswalk pages; re-render with make research-render.",
+  "conley": "Row MP, lane conley. Applied by the batch after the record falling-exactly-off-what-returns and its 02-MAP home are installed (the new target names both). Each old string is copied from the current file and occurs in it exactly once; applying both edits as raw text gives the same bytes as setting the path values and dumping the list with json indent 1, ensure_ascii false and a final newline (checked). Row WD's crosswalk-edits.json edits only correspondence_groups.json, so neither edit is on top of WD's. Never edit the generated crosswalk pages; render them."
+ },
+ "edits": [
+  {
+   "n": 1,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-lob-theorem",
+   "path": [
+    "carried"
+   ],
+   "op": "replace",
+   "old": "fresh-reading",
+   "new": "carried-in-part",
+   "after_wd": false,
+   "why": "Löb's theorem is now proved in derivability-condition form, its frame side on the kernel box; arithmetic, GL as a syntax and the successor obstacle as a theorem are not, so in part."
+  },
+  {
+   "n": 2,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-lob-theorem",
+   "path": [
+    "agreement_of"
+   ],
+   "op": "replace",
+   "old": "reading",
+   "new": "law",
+   "after_wd": false,
+   "why": "The agreement is now with checked laws; the check needs a carrying target that is a checked theorem, which self-reference-does-not-certify-itself already is, and the two new records are once the batch sets them recorded-checked."
+  },
+  {
+   "n": 3,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-lob-theorem",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Proposed here; 'Löb' is not in the account. Löb has Curry's form under a provability modality, a known remark, and the obstacle to self-trust fits 'self-reference does not certify itself', whose reading the record calls the AI's. A second neighbour, another mechanism: internal criticism does not tell a faithful sensor from a reversing one, an argument without Lean. Cooperation adds a contrast: a monotone self-reading with two truth-valued answers is settled by proof on the cooperative one, where publishing from the bottom reaches the least. It does not refute the sentence.",
+   "new": "Carried in part. Löb's theorem is proved from six derivability conditions with the Löb sentence supplied: that P's provability implies P is proved exactly where P is, and Curry's form is its identity-box case. Its frame side is proved on the kernel box, pointwise and constructively. The obstacle to trusting a successor is the law read with the successor's provability as the box, under premises the record names; that a successor meets them is a recognition. Löbian cooperation stands on the frame of finite depths, not for programs in arithmetic. A neighbour of another mechanism stays: internal criticism does not tell a faithful sensor from a reversing one, an argument without Lean. The contrast stays too: a threshold response, unmodalized, has two right predictions, where a modalized self-reading on a frame that ends has one fixed-point value. It does not refute the sentence.",
+   "after_wd": false,
+   "why": "\"'Löb' is not in the account\" is wrong once the two records land."
+  },
+  {
+   "n": 4,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[3]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-lob-theorem",
+   "path": [
+    "account_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The form with no arithmetic: any Q from the supplied equivalence with hypothesis reuse; contraction admissible exactly where duplication is reachable, a condition of the process.",
+   "new": "The form with no arithmetic: Löb from six supplied conditions and a supplied Löb sentence, necessitation and the 4-condition each shown needed, and Curry's any Q from the supplied equivalence as the identity-box case; the frame condition pointwise and constructive, ending on every branch as inductive accessibility, joined to ending and ceasing on the map; every modalized self-reading's fixed points agreeing at a point exactly where it ends; contraction admissible exactly where duplication is reachable, a condition of the process.",
+   "after_wd": false,
+   "why": "The account now adds the derivability-condition theorem and its frame side, not only Curry and contraction."
+  },
+  {
+   "n": 5,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[4]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-lob-theorem",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The theorem, the modal logic GL and a constructed fixed point, under which not any Q follows but only a Q the theory already proves; the obstacle for agents trusting successors; program equilibrium. L-28 already asks whether 08's conclusion follows; this adds a second reason to ask.",
+   "new": "Arithmetic meeting the conditions, and the diagonal lemma constructing the Löb sentence; the modal logic GL as a syntax, with its fixed-point theorem and Solovay's arithmetic completeness, by which the depth-frame values are outcomes of proof-searching programs; the successor obstacle as a theorem about given successors; program equilibrium for bounded searchers. L-28 already asks whether 08's conclusion follows; this adds a second reason to ask.",
+   "after_wd": false,
+   "why": "'The theorem' and 'only a Q the theory already proves' are now carried (lob_of_fixed, trust_iff_proved); what stays the source's is arithmetic, GL's syntax and Solovay."
+  },
+  {
+   "n": 6,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[5]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-psychology-alignment-logic",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Three fields in one row. Alignment and logic have their own dossiers and credits, and this row maps what those leave. Bostrom, Löb, Moloch and value lock-in go unnamed; natural selection among AIs, influence-seeking and gradual disempowerment are only asked about. Psychology is sparse by name: habit alone is credited, and the links offered for addiction, helplessness, confirmation bias and attachment are this crosswalk's proposals, not the account's. Agreement with a checked law's form stands only for habit's count, Lawvere's diagonal and the calibrations, none claimed as new mathematics; any other agreement is a reader's join. Divergences kept: Turner's theorem is a different question, helplessness's authors reversed the mechanism that fits, addiction's harm is no law's word, disempowerment's object is not ranked. No entry is a contrary reading; contrary evidence stays inside the entries: de Wit on human habit, Heyman, Franzén.",
+   "new": "Three fields in one row. Alignment and logic have their own dossiers and credits, and this row maps what those leave. Bostrom, Moloch and value lock-in go unnamed; natural selection among AIs, influence-seeking and gradual disempowerment are only asked about. Psychology is sparse by name: habit alone is credited, and the links offered for addiction, helplessness, confirmation bias and attachment are this crosswalk's proposals, not the account's. Agreement with a checked law's form stands only for habit's count, Lawvere's diagonal, Löb's theorem in its derivability-condition form and the calibrations, none claimed as new mathematics; any other agreement is a reader's join. Divergences kept: Turner's theorem is a different question, helplessness's authors reversed the mechanism that fits, addiction's harm is no law's word, disempowerment's object is not ranked. No entry is a contrary reading; contrary evidence stays inside the entries: de Wit on human habit, Heyman, Franzén.",
+   "after_wd": false,
+   "why": "Löb is named once the records land, and the entry's agreement becomes one with a checked law."
+  },
+  {
+   "n": 7,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[6]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-psychology-alignment-logic",
+   "path": [
+    "coverage",
+    "absent",
+    5,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Löb's theorem and tiling agents; Gödel only where one record says it lies outside its laws, and 03's note that coding and provability are not stated",
+   "new": "Tiling agents by name, and Löb's theorem in arithmetic: the derivability conditions and the Löb sentence are hypotheses (self-trust-only-for-what-is-proved), the successor obstacle a reading under the premises it names; Gödel only where one record says it lies outside its laws, and 03's note that coding and provability are not stated for the diagonal",
+   "after_wd": false,
+   "why": "Löb's theorem is no longer absent; what stays absent is tiling agents by name and the arithmetic side. The item's searched list is the search of its time and stays."
+  },
+  {
+   "n": 8,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:edits[7]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-godel-incompleteness",
+   "path": [
+    "account_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Nothing of Gödel's claim. Beside it: 08's 'a description within what it describes' bounds, by the diagonal and revision, how far such a description completes itself, in its own terms.",
+   "new": "Nothing of Gödel's claim about arithmetic. Beside it: with the derivability conditions and a Löb sentence for falsity supplied, a theory proving its own consistency proves falsity (self-trust-only-for-what-is-proved, its first law at falsity); and 08's 'a description within what it describes' bounds, by the diagonal and revision, how far such a description completes itself, in its own terms.",
+   "after_wd": false,
+   "optional": true,
+   "why": "Borderline, not wrong: 'Nothing of Gödel's claim' stays true of arithmetic, but the second theorem's derivability-condition skeleton now stands beside it. carried stays not-carried, with no relation and no targets."
+  },
+  {
+   "n": 9,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:appends[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-lob-theorem",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 4,
+   "items": [
+    {
+     "record": "self-trust-only-for-what-is-proved",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-self-trust-only-for-what-is-proved",
+     "says": {
+      "en": "Theorem (any sentences; six derivability conditions and the Löb sentence supplied). If ψ is provably equivalent to box ψ ⇒ P and box P ⇒ P is proved, P is proved, so self-trust holds only for what is already proved. Curry is the identity-box case; necessitation and the 4-condition are each needed. Arithmetic, coding and the diagonal lemma are not stated."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false,
+   "why": "The entry should point at the records that now carry it; the anchors exist once the 03 home paragraphs land."
+  },
+  {
+   "n": 10,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:appends[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-pal-lob-theorem",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 5,
+   "items": [
+    {
+     "record": "lob-axiom-where-every-branch-ends",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-lob-axiom-where-every-branch-ends",
+     "says": {
+      "en": "Theorem (any type and relation; no classical principle). Löb's axiom for the kernel box holds at a point for every predicate exactly where the relation is transitive on the triangles from it and it ends on every branch; a modalized self-reading has one fixed-point value where a point ends. On the frame of finite depths two FairBots, and PrudentBot with itself (the two copies one predicate) or with FairBot, solve their equations exactly where both cooperate at every depth, PrudentBot given the opponent's value against DefectBot; the reading as programs in arithmetic is not stated."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false,
+   "why": "As above, for the frame side."
+  },
+  {
+   "n": 11,
+   "lanes": [
+    "lob"
+   ],
+   "src": [
+    "lob:appends[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-psychology-alignment-logic",
+   "path": [
+    "coverage",
+    "present"
+   ],
+   "op": "append",
+   "old_length": 15,
+   "items": [
+    {
+     "what": "Löb's theorem and the frame of provability logic",
+     "where": "theories/becoming/chapters/03-KNOWING.md#r-lob-axiom-where-every-branch-ends",
+     "extent": "Two records in 03 §6: Löb from six supplied derivability conditions, Curry its identity-box case; Löb's axiom on the kernel box where a point ends and transitivity holds from it, modalized fixed points, and FairBot and PrudentBot on the frame of finite depths"
+    }
+   ],
+   "after_wd": false,
+   "optional": true,
+   "why": "The row's present list names where self-reference stands; Löb now stands in 03 §6."
+  },
+  {
+   "n": 12,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-economics-politics-sociology",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Mostly credits, and each narrower than its source. The capture and commons laws name Goodhart, Stigler, Olson, Acemoglu and Robinson, Collingridge, Schelling, Granovetter, Hardin and Ostrom as nearest prior work, on count models without noise, and 07 credits Sen's intersection on finite listings. Agreement with the form of a checked law stands only for Stigler's shaping and staffing, Collingridge's second horn, Schelling's critical mass, Ostrom's entry rule and Sen's intersection; the agreements on Lucas, the Matthew effect and Granovetter are readings proposed here. What the sources care about most is mostly not stated: substitution of power, institutions causing prosperity, a few staying few, coalitions slowing a society, declining returns on organization, the cycle of states, capabilities valued by reasons. Arrow's and Sen's impossibilities stand only in a process study. Lucas against the capture laws' constants and Schelling's commitment against C's form are kept as contrary readings; I looked for divergence in each. Michels, Soros, Lucas, Tainter and Ibn Khaldun are named nowhere live. Every source is from AI knowledge, and no credit was checked here against the work.",
+   "new": "Mostly credits, and each narrower than its source. The capture and commons laws name Goodhart, Stigler, Olson, Acemoglu and Robinson, Collingridge, Schelling, Granovetter, Hardin and Ostrom as nearest prior work, on count models without noise, and 07 credits Sen's intersection on finite listings. Agreement with the form of a checked law stands only for Stigler's shaping and staffing, Collingridge's second horn, Schelling's critical mass, Ostrom's entry rule, Sen's intersection, and Arrow's and Sen's impossibilities; the agreements on Lucas, the Matthew effect and Granovetter are readings proposed here. What the sources care about most is mostly not stated: substitution of power, institutions causing prosperity, a few staying few, coalitions slowing a society, declining returns on organization, the cycle of states, capabilities valued by reasons. Arrow's impossibility, with Gibbard–Satterthwaite derived from it, is proved on a finite electorate, and Sen's Paretian liberal with no finiteness. Lucas against the capture laws' constants and Schelling's commitment against C's form are kept as contrary readings; I looked for divergence in each. Michels, Soros, Lucas, Tainter and Ibn Khaldun are named nowhere live. Every source is from AI knowledge, and no credit was checked here against the work.",
+   "after_wd": false,
+   "why": "The summary says Arrow's and Sen's impossibilities stand only in a process study, and lists agreements of law without them; after rows WD and MP land, both are checked theorems carried by cx-econ-arrow-sen-impossibility."
+  },
+  {
+   "n": 13,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-modern-philosophy",
+   "path": [
+    "coverage",
+    "absent",
+    4,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Sen's capability approach, process freedom, adaptive preferences, positional objectivity, the Paretian liberal; 'capability' in 07 is reach, a different sense",
+   "new": "Sen's capability approach, process freedom, adaptive preferences, positional objectivity; 'capability' in 07 is reach, a different sense. The Paretian liberal is proved (pareto-and-two-spheres-cycle).",
+   "after_wd": false,
+   "why": "The Paretian liberal is no longer absent."
+  },
+  {
+   "n": 14,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-modern-philosophy",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account holds modern philosophy only for ethics, personal identity and environmental ethics (dossier P), plus one line of neighbours in 08 §9; Whitehead, Jonas, Spinoza, Hegel and ontic structural realism have one to three mentions each, Bergson, Marx and Simondon none. The entries are mostly fresh readings from AI knowledge, with no source text checked: for most of them the account does not state the connection. Agreement here is often with a thesis, a method section or a reader's join; where it is with a checked law it is with the form of a part (Whitehead's enduring object as a serial order, Parfit's fission without his claim that identity is not what matters, Sen's intersection in the finite two-valued case), and stops before the source's own point. Of Marx, only the boundless circuit and the rift have a law's form, and neither reads value. The sharpest refusals: élan, dialectical necessity, labour value, the wage relation read as a share, ought from being, Spinoza's necessity, Bergson's possible, a leap in place of widening.",
+   "new": "The account holds modern philosophy only for ethics, personal identity and environmental ethics (dossier P), plus one line of neighbours in 08 §9; Whitehead, Jonas, Spinoza, Hegel and ontic structural realism have one to three mentions each, Bergson, Marx and Simondon none. The entries are mostly fresh readings from AI knowledge, with no source text checked: for most of them the account does not state the connection. Agreement here is often with a thesis, a method section or a reader's join; where it is with a checked law it is with the form of a part (Whitehead's enduring object as a serial order, Parfit's fission without his claim that identity is not what matters, Sen's intersection in the finite two-valued case), and stops before the source's own point, except Sen's Paretian liberal, proved in his own form (pareto-and-two-spheres-cycle). Of Marx, only the boundless circuit and the rift have a law's form, and neither reads value. The sharpest refusals: élan, dialectical necessity, labour value, the wage relation read as a share, ought from being, Spinoza's necessity, Bergson's possible, a leap in place of widening.",
+   "after_wd": false,
+   "why": "cx-modphil-sen-paretian-liberal becomes an agreement of law with Sen's own theorem."
+  },
+  {
+   "n": 15,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[3]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "carried"
+   ],
+   "op": "replace",
+   "old": "history-only",
+   "new": "carried",
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold."
+  },
+  {
+   "n": 16,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[4]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "relation"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "agreement",
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold."
+  },
+  {
+   "n": 17,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[5]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "agreement_of"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "law",
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold."
+  },
+  {
+   "n": 18,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[6]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account's unanimity is on admission, not preferences, so the theorem does not transfer directly. Nearest is 07 §4.4's standpoints route, a Pareto relation among self-concerned orders: 'an order ranking below every widening that adds nothing to its own', read there as positional concern, stops the relation, the shape of a meddling preference: a proposal here, no stated form. No personal sphere is stated, nor whether one can conflict with widening.",
+   "new": "Sen's theorem transfers on ballots, not on the account's admission: weak Pareto and two distinct voters each decisive both ways over a pair of distinct alternatives give a social cycle at an explicit profile, whose members are a nonempty menu with no undominated member, wherever ballots hold the chains of two to four alternatives; nothing is asked of the social relation. 07 §4.4's standpoints route and rights read as lexical protection sit beside it, not joined by proof.",
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold."
+  },
+  {
+   "n": 19,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[7]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "targets"
+   ],
+   "op": "replace",
+   "old": [],
+   "new": [
+    {
+     "record": "pareto-and-two-spheres-cycle",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-pareto-and-two-spheres-cycle",
+     "says": {
+      "en": "Theorem. With ballots holding the chains of two to four distinct alternatives, a social relation meeting weak Pareto, with two distinct voters each decisive over a pair of distinct alternatives, has a cycle at some profile, and the cycle's members form a nonempty listed menu with no undominated member; nothing is asked of the social relation."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold."
+  },
+  {
+   "n": 20,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[8]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "account_adds"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": {
+    "en": "Walls showing both premises needed: one voter decisive over every pair, with Pareto, and two spheres on different pairs without Pareto each leave the relation acyclic. Beside it a choice law: on a listed menu with weakly decided comparisons, every nonempty part has an undominated member exactly where the relation has no cycle among its members."
+   },
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold."
+  },
+  {
+   "n": 21,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[9]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "A proved limit on unanimity plus liberty. A study names it (foundation-assessment/GOVERNANCE-LITERATURE.md), and ig-integration-gaps/GAP-MAP.md §6.1 flags it, with Arrow, as unstated. P-04's question on rights and constraints is where it would go.",
+   "new": "What the theorem is taken to show of rights: Sen's discussion of what to give up, and Gibbard's waivable rights (1974), are not stated; P-04's question on rights and constraints is where a reading of rights would go.",
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold."
+  },
+  {
+   "n": 22,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[10]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-paretian-liberal",
+   "path": [
+    "absence"
+   ],
+   "op": "replace",
+   "old": {
+    "searched": [
+     "Paretian",
+     "liberal paradox",
+     "minimal liberal",
+     "Arrow",
+     "impossibility",
+     "Sen",
+     "liberty",
+     "right",
+     "autonomy",
+     "coerc"
+    ],
+    "read": [
+     "07 §4.4's standpoints route (cut at 1,800 characters)",
+     "P-24 (cut)",
+     "07 what the chapter does not show",
+     "GAP-MAP.md §6.1",
+     "GOVERNANCE-LITERATURE.md's citation line only"
+    ]
+   },
+   "new": null,
+   "after_wd": false,
+   "why": "Sen's theorem is proved (row MP); the entry's outcome, reading and absence search no longer hold. An absence is only for history-only and not-carried."
+  },
+  {
+   "n": 23,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[11]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "carried"
+   ],
+   "op": "replace",
+   "old": "history-only",
+   "new": "carried",
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold."
+  },
+  {
+   "n": 24,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[12]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "relation"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "agreement",
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold."
+  },
+  {
+   "n": 25,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[13]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "agreement_of"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "law",
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold."
+  },
+  {
+   "n": 26,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[14]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Widening supplies one unanimity comparison; §5 studies practical judgment using additional premises. C asks nothing of mixed comparisons; the live text does not work through these impossibility theorems. It has neighbours only: the Pareto relation among standpoints, positional concern (nearest a meddlesome preference, mine), Askell 2018, May 1952. The theorems stand in a process study, which says a common causal foundation 'does not provide one uncontroversial ranking of everyone's futures'.",
+   "new": "Both are proved as incompatibilities among stated requirements, on ballots, not on the account's admission. Arrow's: on a finite nonempty electorate with three distinct alternatives, a rule on every profile of decidable weak orders meeting Pareto and pairwise independence has a voter prevailing on every pair they rank strictly. Sen's: weak Pareto with two distinct voters each decisive over a pair cycles at an explicit profile. Widening, the account's unanimity comparison, and C's silence on mixed comparisons sit beside them, not joined by proof.",
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold."
+  },
+  {
+   "n": 27,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[15]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "targets"
+   ],
+   "op": "replace",
+   "old": [],
+   "new": [
+    {
+     "record": "arrow-aggregation",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-arrow-aggregation",
+     "says": {
+      "en": "Theorem. One fixed voter prevails on every pair they rank strictly if a finite nonempty electorate has at least three alternatives with decidable equality and a rule on all decidable weak-order profiles returns a decidable weak order, respects unanimous strict rankings and satisfies pairwise independence."
+     },
+     "role": "carries"
+    },
+    {
+     "record": "pareto-and-two-spheres-cycle",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-pareto-and-two-spheres-cycle",
+     "says": {
+      "en": "Theorem. With ballots holding the chains of two to four distinct alternatives, a social relation meeting weak Pareto, with two distinct voters each decisive over a pair of distinct alternatives, has a cycle at some profile, and the cycle's members form a nonempty listed menu with no undominated member; nothing is asked of the social relation."
+     },
+     "role": "carries"
+    },
+    {
+     "record": "strategy-proof-choice-has-a-dictator",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-strategy-proof-choice-has-a-dictator",
+     "says": {
+      "en": "Theorem. Every onto choice rule on all strict ballots of a finite nonempty electorate, with three distinct alternatives and decidable equality, that is strategy-proof has a dictator, derived from Arrow's theorem; strategy-proofness is there exactly Maskin monotonicity."
+     },
+     "role": "neighbour"
+    }
+   ],
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold."
+  },
+  {
+   "n": 28,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[16]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "account_adds"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": {
+    "en": "Gibbard–Satterthwaite derived from Arrow's theorem by proof: on strict ballots an onto strategy-proof rule has a dictator, strategy-proofness being exactly Maskin monotonicity; majority between two alternatives, the random dictatorship and the median of three set points escape it. Walls for Arrow (majority on two alternatives, Borda's reversal) and for Sen (one decisive voter; two spheres without Pareto)."
+   },
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold."
+  },
+  {
+   "n": 29,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[17]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Stands only in _process/research/2026-10-05-generative-foundation-review/foundation-assessment/GOVERNANCE-LITERATURE.md section 6. In the live text 'Arrow' is Arrow and Fisher 1974, and in two records the arrow of a course.",
+   "new": "The free-ultrafilter rule meeting Arrow's conditions on an infinite electorate, which needs an assumption beyond the zero-axiom core, and what each source weighs giving up (domain, independence, the reach of rights), are not stated.",
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold."
+  },
+  {
+   "n": 30,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[18]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-arrow-sen-impossibility",
+   "path": [
+    "absence"
+   ],
+   "op": "replace",
+   "old": {
+    "searched": [
+     "Arrow (live: Arrow and Fisher 1974; two records have Web.Arrow)",
+     "Paretian, social welfare: no hit",
+     "impossibilit (one live line, 08's 684, unrelated)",
+     "social choice (no live line, one record)"
+    ],
+    "read": [
+     "GOVERNANCE-LITERATURE.md section 6, as hit",
+     "07-SIGNIFICANCE line 345",
+     "07's what-would-give-c from does-not-show onward",
+     "the widening record's correspondence"
+    ]
+   },
+   "new": null,
+   "after_wd": false,
+   "why": "Arrow's theorem (row WD, arrow-aggregation) and Sen's (row MP) are proved; the entry's outcome, reading, source_adds and absence search no longer hold. An absence is only for history-only and not-carried."
+  },
+  {
+   "n": 31,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[19]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-modphil-sen-maximal-and-comparative",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "C has the first half: it decides no mixed comparison. The maximal route is stated: with the comparison weakly decided on the menu an undefeated option exists, and L leaves a response with one good and one bad outcome incomparable both ways. No live line joins these to Sen; that join is this reader's. They are laws of choice, not ethics: the maximal-choice law uses its stated decision premise, and §5 separately studies practical judgments under its named premises.",
+   "new": "C has the first half: it decides no mixed comparison. The maximal route is stated: with the comparison weakly decided on the menu an undefeated option exists, and L leaves a response with one good and one bad outcome incomparable both ways. A live line now names Sen's acyclicity lemma for the finite choice law beside the maximal route, a listed menu choosing on every nonempty part exactly where it has no cycle (pareto-and-two-spheres-cycle); the join to his reasoned choice and comparative justice is this reader's. They are laws of choice, not ethics: the maximal-choice law uses its stated decision premise, and §5 separately studies practical judgments under its named premises.",
+   "after_wd": false,
+   "why": "Row MP's home paragraph in 05 names Sen's acyclicity lemma, so a live line now joins maximal choice to Sen."
+  },
+  {
+   "n": 32,
+   "lanes": [
+    "social-choice"
+   ],
+   "src": [
+    "social-choice:edits[20]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-economics-politics-sociology",
+   "path": [
+    "coverage",
+    "absent",
+    6,
+    "en"
+   ],
+   "op": "replace",
+   "old": "The Paretian liberal (Sen). Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation).",
+   "new": "The infinite electorate, where a free ultrafilter gives a rule meeting Arrow's conditions with no dictator, beyond the zero-axiom core. Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation), Gibbard–Satterthwaite is derived from it on strict ballots (strategy-proof-choice-has-a-dictator), and Sen's Paretian liberal is proved with no finiteness (pareto-and-two-spheres-cycle).",
+   "after_wd": true,
+   "old_on_main": "Arrow's impossibility and the Paretian liberal. 'Arrow' in the live text is Arrow and Fisher 1974.",
+   "why": "WD's line still lists the Paretian liberal as absent; row MP proves it, and Gibbard–Satterthwaite beside Arrow."
+  },
+  {
+   "n": 33,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-syscyb-ashby-requisite-variety",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account reads the covering law's failure as requisite variety on relations, a safety composition with a choice from readings as requisite variety along a loop, and 08 marks regulation as restating it. What it states is qualitative and exact: a common response exists where the acts' kernels cover the situations. Its counted neighbours, a reader's schedule and the pace law, count other things. Dossiers S and A both ask whether it adds anything.",
+   "new": "The account reads the covering law's failure as requisite variety on relations, a safety composition with a choice from readings as requisite variety along a loop, and 08 marks regulation as restating it. What it states is exact. Qualitatively, a common response exists where the acts' kernels cover the situations. In counting form, where no response gives one outcome at two disturbances, distinct disturbances number at most the outcomes reached times the responses used, attained at every pair of sizes. Its other counted neighbours, a reader's schedule and the pace law, count other things. Dossiers S and A both ask whether it adds anything.",
+   "after_wd": false,
+   "why": "The account now states the count; 'qualitative' alone is no longer what it states.",
+   "substring": [
+    {
+     "old": "What it states is qualitative and exact: a common response exists where the acts' kernels cover the situations. Its counted neighbours, a reader's schedule and the pace law, count other things.",
+     "new": "What it states is exact. Qualitatively, a common response exists where the acts' kernels cover the situations. In counting form, where no response gives one outcome at two disturbances, distinct disturbances number at most the outcomes reached times the responses used, attained at every pair of sizes. Its other counted neighbours, a reader's schedule and the pace law, count other things."
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-syscyb-ashby-requisite-variety",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The quantitative law bounding outcomes by disturbances over regulator variety, its entropy form, and variety engineering by amplifying and attenuating. No live statement has that count; the reader's capacity and the pace law bound reading against conditions and states, not outcomes.",
+   "new": "The law's entropy form, and variety engineering by amplifying and attenuating. The count is stated for finite lists, under Ashby's premise that no response gives one outcome at two disturbances; the reader's capacity and the pace law bound reading against conditions and states, not outcomes.",
+   "after_wd": false,
+   "why": "'No live statement has that count' becomes false when the record lands."
+  },
+  {
+   "n": 35,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-syscyb-ashby-requisite-variety",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 5,
+   "items": [
+    {
+     "record": "requisite-variety-and-the-held-regulator",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-requisite-variety-and-the-held-regulator",
+     "says": {
+      "en": "Theorem (any types; finite variety as lists without repetition). Where no response gives one outcome at two listed disturbances, they number at most the outcomes reached times the readings or responses used; the bound is attained at every pair of sizes and broken by one table without the premise. Where no column repeats an outcome, a held outcome makes the response one-to-one."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false,
+   "why": "Adds the record that carries the count as a target (role carries), after the 08 target; text edit on the file's indent-1 layout.",
+   "raw": {
+    "old": "\"en\": \"Regulation restates deadbeat control and requisite variety (Dahleh and Pearson 1987; Ashby 1956).\"\n    }\n   }\n  ],\n  \"account_adds\": {\n   \"en\": \"That a task can lack a coarsest adequate reading; that success can change what the next success needs.\"",
+    "new": "\"en\": \"Regulation restates deadbeat control and requisite variety (Dahleh and Pearson 1987; Ashby 1956).\"\n    }\n   },\n   {\n    \"record\": \"requisite-variety-and-the-held-regulator\",\n    \"anchor\": \"theories/becoming/chapters/03-KNOWING.md#r-requisite-variety-and-the-held-regulator\",\n    \"says\": {\n     \"en\": \"Theorem (any types; finite variety as lists without repetition). Where no response gives one outcome at two listed disturbances, they number at most the outcomes reached times the readings or responses used; the bound is attained at every pair of sizes and broken by one table without the premise. Where no column repeats an outcome, a held outcome makes the response one-to-one.\"\n    },\n    \"role\": \"carries\"\n   }\n  ],\n  \"account_adds\": {\n   \"en\": \"That a task can lack a coarsest adequate reading; that success can change what the next success needs.\""
+   }
+  },
+  {
+   "n": 36,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[3]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-syscyb-good-regulator",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account takes up regulation by what couples in and does not assert the conclusion. 03 and 08 both set this law apart from the theorem: a safety composition, not optimality, with nothing proved of a regulator's having to model what it regulates. A coarser reading can suffice where its further worlds ask compatible acts. That bears on the popular wider reading, not on their theorem.",
+   "new": "The account takes up regulation by what couples in and does not assert the conclusion. 03 and 08 both set this law apart from the theorem: a safety composition, not optimality. Beside it a deterministic, possibilistic model necessity is proved: where the blanket's course fixes the world's start, a regulator holding what it senses has internal and active parts that, at held steps, determine the world's part, a relation the step carries; it runs from the regulator to the world, as in the internal model principle, and neither optimality nor simplicity is proved. A coarser reading can suffice where its further worlds ask compatible acts. That bears on the popular wider reading, not on their theorem.",
+   "after_wd": false,
+   "why": "'nothing proved of a regulator's having to model what it regulates' becomes false of the account when the record lands.",
+   "substring": [
+    {
+     "old": "03 and 08 both set this law apart from the theorem: a safety composition, not optimality, with nothing proved of a regulator's having to model what it regulates.",
+     "new": "03 and 08 both set this law apart from the theorem: a safety composition, not optimality. Beside it a deterministic, possibilistic model necessity is proved: where the blanket's course fixes the world's start, a regulator holding what it senses has internal and active parts that, at held steps, determine the world's part, a relation the step carries; it runs from the regulator to the world, as in the internal model principle, and neither optimality nor simplicity is proved."
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[4]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-syscyb-good-regulator",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 1,
+   "items": [
+    {
+     "record": "requisite-variety-and-the-held-regulator",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-requisite-variety-and-the-held-regulator",
+     "says": {
+      "en": "Theorem (any types; a blanketed law). Where the blanket's course fixes the world's start, a regulator holding what it senses has internal and active parts that, at held steps, determine the world's part, and the step carries that relation onto the world's step. Reading [AI]: a deterministic, possibilistic form of the necessity half of the internal model principle; neither optimality nor simplicity is proved."
+     },
+     "role": "neighbour"
+    }
+   ],
+   "after_wd": false,
+   "why": "Adds the record as a neighbour (beside the theorem, not carrying it); carried stays 'changed' and relation 'divergence'.",
+   "raw": {
+    "old": "Reading: nothing of optimality or of having to model what it regulates is proved here.\"\n    },\n    \"role\": \"carries\"\n   }\n  ],",
+    "new": "Reading: nothing of optimality or of having to model what it regulates is proved here.\"\n    },\n    \"role\": \"carries\"\n   },\n   {\n    \"record\": \"requisite-variety-and-the-held-regulator\",\n    \"anchor\": \"theories/becoming/chapters/03-KNOWING.md#r-requisite-variety-and-the-held-regulator\",\n    \"says\": {\n     \"en\": \"Theorem (any types; a blanketed law). Where the blanket's course fixes the world's start, a regulator holding what it senses has internal and active parts that, at held steps, determine the world's part, and the step carries that relation onto the world's step. Reading [AI]: a deterministic, possibilistic form of the necessity half of the internal model principle; neither optimality nor simplicity is proved.\"\n    },\n    \"role\": \"neighbour\"\n   }\n  ],"
+   }
+  },
+  {
+   "n": 38,
+   "lanes": [
+    "variety",
+    "variety",
+    "bifurcation"
+   ],
+   "src": [
+    "variety:edits[5]",
+    "variety:edits[6]",
+    "bifurcation:edits[17]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-systems-cybernetics",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations, the good regulator as not proved, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, qualitative requisite variety, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's, evasion's learning or hysteresis. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance.",
+   "new": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations and proved in counting form, the good regulator's optimality as not proved beside a deterministic model necessity, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, requisite variety, qualitative and in counting form, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's or evasion's learning; hysteresis has a band law on whole-number steps. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance.",
+   "after_wd": false,
+   "why": "variety: Substring of the summary; the rest of the summary (including 'or hysteresis', which another lane may edit) is untouched. | variety: Agreement with a checked law's form now includes the count. | bifurcation: A law of hysteresis now stands.",
+   "merged_from": [
+    {
+     "lane": "variety",
+     "new": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations and proved in counting form, the good regulator's optimality as not proved beside a deterministic model necessity, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, qualitative requisite variety, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's, evasion's learning or hysteresis. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
+    },
+    {
+     "lane": "variety",
+     "new": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations, the good regulator as not proved, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, requisite variety, qualitative and in counting form, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's, evasion's learning or hysteresis. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
+    },
+    {
+     "lane": "bifurcation",
+     "new": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations, the good regulator as not proved, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, qualitative requisite variety, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's or evasion's learning; hysteresis has a band law on whole-number steps. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[7]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-systems-cybernetics",
+   "path": [
+    "coverage",
+    "present",
+    1,
+    "what"
+   ],
+   "op": "replace",
+   "old": "Ashby: requisite variety as a reading of the covering law and of regulation, verdict 'restates'; ultrastability once, in a record's correspondence",
+   "new": "Ashby: requisite variety as a reading of the covering law and of regulation, verdict 'restates', and its counting form proved; ultrastability once, in a record's correspondence",
+   "after_wd": false,
+   "why": "The counting form is proved."
+  },
+  {
+   "n": 40,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[8]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-systems-cybernetics",
+   "path": [
+    "coverage",
+    "present",
+    1,
+    "extent"
+   ],
+   "op": "replace",
+   "old": "2 lines in 03, 2 in 08, 1 each in review/ALIGNMENT.md and review/SCIENCES.md, 4 records",
+   "new": "3 lines in 03, 2 in 08, 1 each in review/ALIGNMENT.md and review/SCIENCES.md, 5 records",
+   "after_wd": false,
+   "why": "Counted after landing: the new Reading line in 03 and the new record name Ashby (grep 'Ashby' over 03 and records gives 2 and 4 today)."
+  },
+  {
+   "n": 41,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[9]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-systems-cybernetics",
+   "path": [
+    "coverage",
+    "present",
+    2,
+    "what"
+   ],
+   "op": "replace",
+   "old": "Conant and Ashby 1970, as what is not proved",
+   "new": "Conant and Ashby 1970: optimality and simplicity as what is not proved, beside a deterministic model necessity for a regulator holding what it senses",
+   "after_wd": false,
+   "why": "A model necessity of the internal-model kind is now proved."
+  },
+  {
+   "n": 42,
+   "lanes": [
+    "variety"
+   ],
+   "src": [
+    "variety:edits[10]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-systems-cybernetics",
+   "path": [
+    "coverage",
+    "present",
+    2,
+    "extent"
+   ],
+   "op": "replace",
+   "old": "1 line in 03, 1 in 08, 1 record's does_not_show",
+   "new": "2 lines in 03, 1 in 08, 2 records' does_not_show",
+   "after_wd": false,
+   "why": "Counted after landing: the new Reading line in 03 and the new record's does_not_show name Conant and Ashby (grep 'Conant' gives 1 line in 03 and 1 record today)."
+  },
+  {
+   "n": 43,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "carried"
+   ],
+   "op": "replace",
+   "old": "not-carried",
+   "new": "carried-in-part",
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong."
+  },
+  {
+   "n": 44,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "relation"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "agreement",
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong."
+  },
+  {
+   "n": 45,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "agreement_of"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "law",
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong. Needs the target record at recorded-checked, which the batch sets first."
+  },
+  {
+   "n": 46,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[3]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Proposal, not a result: no live law states this, and it stands as a candidate for the atlas to prove. In the stag hunt (shaping-read-by-readers-drawn-from-the-selected; c is a constant there, so moving it is the proposal) with lo ≤ hi, raising c past hi loses the shapers' lock; brought back within (lo, hi), the others' lock holds until c ≤ lo, given some shapers left: distinct thresholds, width hi − lo, whose edges are a critical mass meeting an end, not folds. In thresholds-of-waiting's triad tolerance zero collapses, one keeps either state, two restores. Both compositions are this crosswalk's. The records' word 'hysteresis' names memory in giving and a final ending.",
+   "new": "The band law states the phenomenon's two thresholds for whole-number steps that keep the order of levels and fall as the draw rises: within a bound, a low level is kept under every course of draws in a band exactly when its keep threshold is at most the band's foot, a high level exactly when the band's top is below its loss threshold, and leaving either needs a draw past its threshold. On a witness whose middle rest climbs to the held rest and vanishes, the draws before decide which level holds in the band between. The regime's step is such a family where what is left with its giving does not fall. Moving the stag hunt's constant c past hi and back within (lo, hi) (shaping-read-by-readers-drawn-from-the-selected) stays this crosswalk's proposal, its edges a critical mass meeting an end, not folds. Elsewhere the records' word names memory in giving and a final ending.",
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong."
+  },
+  {
+   "n": 47,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[4]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "targets"
+   ],
+   "op": "replace",
+   "old": [],
+   "new": [
+    {
+     "record": "two-thresholds-on-the-draw-axis",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-two-thresholds-on-the-draw-axis",
+     "says": {
+      "en": "Theorem (whole-number steps keeping the order of levels and falling as the draw rises; L ≤ U ≤ hi): under every course of draws in [L, U], a is kept exactly when its keep threshold is at most L, and b exactly when U is below its loss threshold; a rise needs a draw below the keep threshold and a fall a draw at or above the loss threshold; long enough beyond a draw with no middle rest a run settles and later draws in the band keep it, so on a witness the draws before decide the level."
+     },
+     "role": "carries"
+    },
+    {
+     "record": "the-draws-before",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-the-draws-before",
+     "says": {
+      "en": "Theorem (the regime, giving from nothing, the draw changing from step to step): a draw above every giving is enough for collapse and leaving the inflow needs a lower draw: 'separated bounds, not the least draw that breaks the band, nor a draw that brings recovery'."
+     },
+     "role": "neighbour"
+    }
+   ],
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong."
+  },
+  {
+   "n": 48,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[5]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "account_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Not the loop: the one-sided case, each with a witness. Below a need with no raising exchange a level does not return (Flow.never_returns_below); where nothing is given below the need, a level below it stays below whatever is drawn, so a later re-reading restores nothing (05, Optimum.gated_stays_below). That branch has no recovery threshold at all: the account's irreversible limit, not a band. An end absorbs while requirements do not loosen; a dissolved requirement is transformation, not recovery. Restoration by joint net giving is a law of every balanced flow.",
+   "new": "Both thresholds computed within a bound by the law of exact thresholds, and, without a bound, deciding the loss threshold for every such family is equivalent to LPO. An edge law over any parameter type, of which the band law is a case, with walls showing the order and the fall in the draw each needed. The one-sided case stays the account's irreversible limit: where nothing is given below the need, a level below it stays below whatever is drawn (05, Optimum.gated_stays_below), a branch with no recovery threshold at all.",
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong."
+  },
+  {
+   "n": 49,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[6]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The phenomenon as a law: two thresholds of one path, a parameter run forward and back, the band's width as restoration's cost. No live text states these. On a renewing regime under a draw no band is stated; the plan's CY(b) would, and its hysteresis test holds until then, on a 'no law' the proposal above does not lift. Continuous theory gives the band from two folds' positions, which the whole-number regime with a standing draw does not, a run under a changing draw not being the regime.",
+   "new": "The band from two folds' positions over the reals, and the band's width as how far restoration must go back: the band law is of whole-number steps and its loop is shown on one witness. Settling is shown only after at least the bound's number of steps at or beyond the collapse draw, so a brief excursion is not covered, and a draw moving at a rate is not treated. That a measured stock meets the order, the fall in the draw and the no-middle-rest premises is not shown; the plan's hysteresis test is designed and held, not run.",
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong."
+  },
+  {
+   "n": 50,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[7]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-hysteresis",
+   "path": [
+    "absence"
+   ],
+   "op": "replace",
+   "old": {
+    "searched": [
+     "hysteres (0 live lines; 2 records, in correspondence fields only)",
+     "critical mass",
+     "never_returns_below",
+     "tolerance",
+     "forward and backward thresholds, by mechanism"
+    ],
+    "read": [
+     "02-MAP r-shaping-read-by-readers-drawn-from-the-selected, r-regulation-from-one-side-and-locally, r-threshold-in-the-state-plane, r-dormancy-over-a-stretch, r-webs-with-a-recent-giving and t1",
+     "05-COLLECTIVES r-thresholds-of-waiting",
+     "the correspondence fields of dormancy-over-a-stretch and webs-with-a-recent-giving",
+     "aa-attractor-atlas/PLAN.md, CY row and the hysteresis test"
+    ]
+   },
+   "new": null,
+   "after_wd": false,
+   "why": "The band law now states the two thresholds of one path and a loop through the band, so \"no live law states this\" and the empty targets are wrong. An absence is only for history-only and not-carried."
+  },
+  {
+   "n": 51,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[8]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-fold",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Continuous theory states that the local form is generic, with its unfolding, and the bottleneck's inverse-square-root time. Here a level falls below b within any n with x < b + (H − Y)n: a bound inverse in the draw less the most given, not a passage law. The form is a model taken, not joined to the whole-number point. The record says the fold over the reals and the other order of a step are not stated, and yeast past its fold broke days before the constant-regime curve said.",
+   "new": "Continuous theory states that the local form is generic, with its unfolding, and the bottleneck's passage time with its constant. For the discrete normal form the periphery bounds the passage from √(−m) on both sides by the inverse square root of the distance past the fold, without the constant; on the regime the passage across a plateau of giving is exact and inverse in the draw less that giving, not in a square root. The form is a model taken, not joined to the whole-number point. The margin record says the fold over the reals and the other order of a step are not stated, and yeast past its fold broke days before the constant-regime curve said.",
+   "after_wd": false,
+   "why": "The periphery now bounds the bottleneck passage of the fold's normal form and the core gives an exact plateau passage, so \"not a passage law\" is wrong."
+  },
+  {
+   "n": 52,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[9]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-fold",
+   "path": [
+    "account_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Exactness in whole numbers under the regime's premises (short of the draw below y, nothing from nothing, meeting it at every z from y with z + H at most a top the step keeps, and 0 < H + y); rises of joint draws superadditive up to one; and `Notch`, a witness that without giving rising with what is left no level separates the fates. S-12 asks whether this adds anything to the continuous analysis; it is unanswered.",
+   "new": "Exactness in whole numbers under the regime's premises (short of the draw below y, nothing from nothing, meeting it at every z from y with z + H at most a top the step keeps, and 0 < H + y); rises of joint draws superadditive up to one; and `Notch`, a witness that without giving rising with what is left no level separates the fates. Over the reals, for the normal form: the rests' multipliers, convergence near the node at an explicit rate within an explicit radius, and the passage past the fold bounded on both sides. S-12 asks whether this adds anything to the continuous analysis; it is unanswered.",
+   "after_wd": false,
+   "why": "The periphery now bounds the bottleneck passage of the fold's normal form and the core gives an exact plateau passage, so \"not a passage law\" is wrong."
+  },
+  {
+   "n": 53,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[10]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-fold",
+   "path": [
+    "targets"
+   ],
+   "op": "replace",
+   "old": [
+    {
+     "record": "margin-of-a-regime",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-margin-of-a-regime",
+     "says": {
+      "en": "Theorem (the regime; any giving law, whole numbers): where giving falls short of the draw below y, gives nothing from nothing, meets it at every z from y with z + H at most a top hi the step keeps, and 0 < H + y, a level up to hi ends exactly where it starts below H + y. The time to break lies in a band."
+     },
+     "role": "carries"
+    },
+    {
+     "anchor": "theories/becoming/chapters/08-METHOD.md#beyond-the-table",
+     "says": {
+      "en": "The margin of a regime is harvesting under depensation and the fold (Clark 1976; May 1977), in whole numbers."
+     },
+     "role": "carries",
+     "part": "the margin of a regime"
+    },
+    {
+     "record": "slowing-down-before-an-own-end",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-slowing-down-before-an-own-end",
+     "says": {
+      "en": "Record, periphery, discrete steps: at a fold, x + h (m − x²) with rest √m, the multiplier is 1 − 2h√m; it rises to one as the margin m goes to zero, and m = ((1 − a) / (2h))²."
+     },
+     "role": "carries"
+    }
+   ],
+   "new": [
+    {
+     "record": "margin-of-a-regime",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-margin-of-a-regime",
+     "says": {
+      "en": "Theorem (the regime; any giving law, whole numbers): where giving falls short of the draw below y, gives nothing from nothing, meets it at every z from y with z + H at most a top hi the step keeps, and 0 < H + y, a level up to hi ends exactly where it starts below H + y. The time to break lies in a band."
+     },
+     "role": "carries"
+    },
+    {
+     "anchor": "theories/becoming/chapters/08-METHOD.md#beyond-the-table",
+     "says": {
+      "en": "The margin of a regime is harvesting under depensation and the fold (Clark 1976; May 1977), in whole numbers."
+     },
+     "role": "carries",
+     "part": "the margin of a regime"
+    },
+    {
+     "record": "slowing-down-before-an-own-end",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-slowing-down-before-an-own-end",
+     "says": {
+      "en": "Record, periphery, discrete steps: at a fold, x + h (m − x²) with rest √m, the multiplier is 1 − 2h√m; it rises to one as the margin m goes to zero, and m = ((1 − a) / (2h))²."
+     },
+     "role": "carries"
+    },
+    {
+     "record": "fold-rests-and-passage",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-fold-rests-and-passage",
+     "says": {
+      "en": "Theorem (periphery; the normal form x + h (m − x²) taken as a model): for h ≠ 0 the rests are ±√m where m ≥ 0 and none where m < 0; for h, m > 0 with h √m < 1 runs within an explicit radius of √m converge to it at an explicit geometric rate; for h > 0 and m < 0 the run from √(−m) is not below −√(−m) at any n ≤ 1/(h √(−m)) and is below it by some n ≤ 2/(h √(−m)) + 1. No global basin is stated, nor the form's genericity."
+     },
+     "role": "carries"
+    },
+    {
+     "record": "two-thresholds-on-the-draw-axis",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-two-thresholds-on-the-draw-axis",
+     "says": {
+      "en": "Theorem (whole numbers): under a standing draw H, on a window where giving stands at Y ≤ H ≤ b, the run from x stays at or above b for its first n + 1 values exactly when b + (H − Y) n ≤ x; a witness whose middle rest climbs to the held rest and vanishes, a whole-number picture of a saddle meeting a node, not the saddle-node theorem."
+     },
+     "role": "neighbour"
+    }
+   ],
+   "after_wd": false,
+   "why": "The periphery now bounds the bottleneck passage of the fold's normal form and the core gives an exact plateau passage, so \"not a passage law\" is wrong."
+  },
+  {
+   "n": 54,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[11]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-cc-congshan-rudeng",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The form is asymmetry between way out and way back. Pieces hold: what is drawn in does not return; below an exact point a level ends with no giving from beyond; recovery takes net giving and does not guarantee maintenance. 习奢 has two forms: choices counted into the rule (value-free habit), two regions the course never leaves, so a way back comes only from outside, a standing score setting which side the line lies nearer; and a giver's drawing become a descendant's dependence. Since 10 November one law gives, under one draw, separated bounds for collapse and for leaving the inflow, the draws before deciding the level (the-draws-before), not distinct thresholds; no law says return is harder where it stays possible: the scope reaches only where return fails from within. 善 and 恶 carry no valence.",
+   "new": "The form is asymmetry between way out and way back. Pieces hold: what is drawn in does not return; below an exact point a level ends with no giving from beyond; recovery takes net giving and does not guarantee maintenance. 习奢 has two forms: choices counted into the rule (value-free habit), two regions the course never leaves, so a way back comes only from outside, a standing score setting which side the line lies nearer; and a giver's drawing become a descendant's dependence. Under one draw, one law gives separated bounds for collapse and for leaving the inflow, the draws before deciding the level (the-draws-before); where the step keeps the order and falls as the draw rises, a second gives distinct exact thresholds, the way back needing a draw below the band and the way out one above it (two-thresholds-on-the-draw-axis). No law says return is slower where it stays possible. 善 and 恶 carry no valence.",
+   "after_wd": false,
+   "why": "Distinct exact thresholds now stand beside the draws-before bounds."
+  },
+  {
+   "n": 55,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[12]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-cc-congshan-rudeng",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The asymmetry as a general claim: that return is harder or slower even where it is possible, and that falling outpaces rising, with generations counted as evidence. A need raised by having within one life: the account's need drift runs along a lineage, by descents, with a bound, and its habit law is of choices, not needs. Hysteresis stands in the live account only as the correspondence of two records (webs-with-a-recent-giving, dormancy-over-a-stretch).",
+   "new": "The asymmetry as a general claim: that return is harder or slower even where it is possible, and that falling outpaces rising, with generations counted as evidence. A need raised by having within one life: the account's need drift runs along a lineage, by descents, with a bound, and its habit law is of choices, not needs. The account's hysteresis is a band law on whole-number steps with its loop on one witness (two-thresholds-on-the-draw-axis), with no count of generations.",
+   "after_wd": false,
+   "why": "Hysteresis no longer stands only in two correspondence fields."
+  },
+  {
+   "n": 56,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[13]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-syscyb-holling-resilience-stability",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Several domains with a law of shift between them, and resilience as a management aim; that suppressing variation erodes resilience. PLAN lists transitions between regions on the World, and hysteresis, among gaps; the word hysteresis stands only in two records' correspondence fields.",
+   "new": "Several domains with a law of shift between them, and resilience as a management aim; that suppressing variation erodes resilience. PLAN lists transitions between regions on the World among gaps; hysteresis has a band law on whole-number steps, with its loop on one witness (two-thresholds-on-the-draw-axis), joined to no domain of Holling's.",
+   "after_wd": false,
+   "why": "Hysteresis is no longer among the gaps nor only a correspondence word."
+  },
+  {
+   "n": 57,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[14]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-ecoevo-alternative-stable-states",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The loop: a parameter moved past a fold and back, return at a different value, the loop's width. No law of that path stands here (the dynamics row's hysteresis entry). Over the reals the fold as a bifurcation in a moving parameter (the margin record: 'The fold over the reals... neither is stated'), noise-driven shifts between states, which here stand only for shares, and measured lake and reef cases with their dispute. 'Hysteresis' appears only as a correspondence word in two records, 'bistable' in S-16's credit and one market record.",
+   "new": "The loop over the reals: a parameter moved past a fold and back, return at a different value, the loop's width from two folds' positions. In whole numbers a band law stands, with its loop on one witness (two-thresholds-on-the-draw-axis; the dynamics row's hysteresis entry), and the fold's normal form over the reals is a periphery model (fold-rests-and-passage); the regime's own fold over the reals is not stated (the margin record: 'The fold over the reals... neither is stated'). Noise-driven shifts between states, which here stand only for shares, and measured lake and reef cases with their dispute. 'Bistable' appears in S-16's credit and one market record.",
+   "after_wd": false,
+   "why": "A law of the path through a band now stands, and the fold has a normal form over the reals on the periphery."
+  },
+  {
+   "n": 58,
+   "lanes": [
+    "bifurcation",
+    "percolation"
+   ],
+   "src": [
+    "bifurcation:edits[15]",
+    "percolation:edits[9]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, per-graph threshold laws, a critical-mass band in a constant, bounds on carried differences and cycle witnesses. It has no law of hysteresis or a path through a band, Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, percolation or dissipative structure; bounded chaos stands only in a history page. Compositions for hysteresis and rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none.",
+   "new": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none.",
+   "after_wd": false,
+   "why": "bifurcation: A law of hysteresis and a path through a band now stand, and the fold has its rests and passage on the periphery; the remaining hysteresis composition is the stag hunt's.",
+   "merged_from": [
+    {
+     "lane": "bifurcation",
+     "new": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, percolation or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
+    },
+    {
+     "lane": "percolation",
+     "new": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, a critical-mass band in a constant, bounds on carried differences and cycle witnesses. It has no law of hysteresis or a path through a band, Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold or dissipative structure; bounded chaos stands only in a history page. Compositions for hysteresis and rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[16]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "coverage",
+    "present",
+    7,
+    "extent"
+   ],
+   "op": "replace",
+   "old": "fold and transcritical end in one periphery record; the word 'bifurcation' in 5 live lines and in 4 records, 3 of them saying none is stated or follows",
+   "new": "fold and transcritical end in one periphery record, and the fold's two rests, their multipliers and the passage past it in a second (fold-rests-and-passage); the word 'bifurcation', counted before that record, in 5 live lines and in 4 records, 3 of them saying none is stated or follows",
+   "after_wd": false,
+   "why": "A second periphery record now holds the fold."
+  },
+  {
+   "n": 60,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[18]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-systems-cybernetics",
+   "path": [
+    "coverage",
+    "absent",
+    3,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Holling's resilience, adaptive cycle and panarchy, and any law of hysteresis (the word appears only in two records' correspondence fields).",
+   "new": "Holling's resilience, adaptive cycle and panarchy. Hysteresis has a band law on whole-number steps with its loop on one witness (two-thresholds-on-the-draw-axis), joined to none of these.",
+   "after_wd": false,
+   "why": "The word is no longer only in two correspondence fields, and a law of hysteresis stands."
+  },
+  {
+   "n": 61,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[19]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-ecology-evolution",
+   "path": [
+    "summary",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account holds population genetics and harvested renewal as laws in counts, by its own verdict restated and adding no new population-genetic prediction; what the fields state with quantities (rates, folds over the reals, relaxation times, measured r, b, c) it mostly does not state. Where an entry agrees with a checked law, the law is a form in counts under premises, mostly crediting the field itself: a threshold stands in a premise, evolutionary suicide has its pattern only, the major transitions themselves are listed as not shown, and no law of hysteresis stands. Extinction debt, evolutionary traps and Fisher's loop are readings proposed here, not stated. The theses go further and stand mixed: T1's need passed on one yeast experiment's regimes, held out from the fit and not the analyst, while on values not read before no frozen test of it has passed and no field test of a need measured in advance has run; T2 narrowed after failing in the flour beetle; three seabird tests did not reject T6, EW2 at low power, EW4 at moderate. Three of the plan's seeds did not hold as written: Allee's critical mass, suicide's witness, runaway as closed capture. Divergences are kept: Red Queen, runaway's cost, debt against T1, stage structure against T2's former wording, a full taker ending with the rest, persistence through patch turnover, the maximand, Gaia.",
+   "new": "The account holds population genetics and harvested renewal as laws in counts, by its own verdict restated and adding no new population-genetic prediction; what the fields state with quantities (rates, folds over the reals, relaxation times, measured r, b, c) it mostly does not state. Where an entry agrees with a checked law, the law is a form in counts under premises, mostly crediting the field itself: a threshold stands in a premise, evolutionary suicide has its pattern only, the major transitions themselves are listed as not shown, and hysteresis stands only as a band law on whole-number steps with its loop on one witness, with no ecological case run. Extinction debt, evolutionary traps and Fisher's loop are readings proposed here, not stated. The theses go further and stand mixed: T1's need passed on one yeast experiment's regimes, held out from the fit and not the analyst, while on values not read before no frozen test of it has passed and no field test of a need measured in advance has run; T2 narrowed after failing in the flour beetle; three seabird tests did not reject T6, EW2 at low power, EW4 at moderate. Three of the plan's seeds did not hold as written: Allee's critical mass, suicide's witness, runaway as closed capture. Divergences are kept: Red Queen, runaway's cost, debt against T1, stage structure against T2's former wording, a full taker ending with the rest, persistence through patch turnover, the maximand, Gaia.",
+   "after_wd": false,
+   "why": "A law of hysteresis now stands, on whole-number steps."
+  },
+  {
+   "n": 62,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[20]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "coverage",
+    "absent",
+    3,
+    "en"
+   ],
+   "op": "replace",
+   "old": "A path through a hysteresis band in the live chapters. Two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve); no chapter law runs a parameter loop",
+   "new": "Hysteresis over the reals, from two folds' positions, and a draw moving through the band at a rate. A path through a band runs on whole-number steps (two-thresholds-on-the-draw-axis); two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve)",
+   "after_wd": true,
+   "why": "A law now runs a path through a band, so the absent item narrows to what is still absent."
+  },
+  {
+   "n": 63,
+   "lanes": [
+    "bifurcation"
+   ],
+   "src": [
+    "bifurcation:edits[21]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-ecology-evolution",
+   "path": [
+    "coverage",
+    "absent",
+    0,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Alternative stable states with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, and the exact pushes between two rests (when-success-spends-its-reserve); no ecological parameter loop is run",
+   "new": "Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run",
+   "after_wd": true,
+   "why": "A parameter loop now runs on whole-number steps, so \"no parameter loop\" narrows to no ecological case."
+  },
+  {
+   "n": 64,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "carried"
+   ],
+   "op": "replace",
+   "old": "not-carried",
+   "new": "carried-in-part",
+   "after_wd": false
+  },
+  {
+   "n": 65,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "relation"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "agreement",
+   "after_wd": false
+  },
+  {
+   "n": 66,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "agreement_of"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": "law",
+   "after_wd": false
+  },
+  {
+   "n": 67,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[3]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The neighbours are per graph and exact, not statistical over an ensemble: a set relying on at most its tolerance outside it keeps giving; a cascade down chains of total dependence; points of no return not rising under mutual support. None gives a threshold in a share of links or a cluster's size. The next two entries take what per-graph form there is; the plan's 'percolation-like' tolerance gap names this.",
+   "new": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. No law gives a critical kept share, a cluster's size or a threshold for a whole web; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it.",
+   "after_wd": false
+  },
+  {
+   "n": 68,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[4]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "targets"
+   ],
+   "op": "replace",
+   "old": [],
+   "new": [
+    {
+     "record": "rising-events-hold-together",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-rising-events-hold-together",
+     "says": {
+      "en": "Theorem (courses of independent steps with natural product weights, none assumed positive; one weight for the share laws; for connection, every formation listed): two rising events hold together at least as often as independence predicts, and with one weight every rising event's share is nondecreasing from p : q to p' : q' exactly where they are ordered. On a web whose links the steps keep, connection to the start is giving at the step equal to the length of a list of every formation, so connection events are positively correlated and their share rises with the kept share; one tolerating formation has a window at a margin."
+     },
+     "role": "carries"
+    },
+    {
+     "record": "thresholds-of-waiting",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
+     "says": {
+      "en": "Theorem (any type; the web reading on the World): under the tolerating law a formation gives where all but its tolerance of what it waits on gave. A set giving at the start, each member waiting on at most its tolerance outside it, keeps giving whatever the rest does, and a thin withholding passes out in one step. In a triad one withholding spreads to all with tolerance zero and passes out with tolerance one, while total withholding is kept."
+     },
+     "role": "neighbour"
+    }
+   ],
+   "after_wd": false
+  },
+  {
+   "n": 69,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[5]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "account_adds"
+   ],
+   "op": "replace",
+   "old": null,
+   "new": {
+    "en": "Each step of the induction is the account's two-point rearrangement, with no weight assumed positive; the share order is exact, every rising event's share rising from one kept share to another exactly where the two are ordered; and under the tolerating law a cascade makes independent starts strictly correlated one step later."
+   },
+   "after_wd": false
+  },
+  {
+   "n": 70,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[6]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The sharp threshold, its dependence on degree distribution, size scaling and the giant component. No law here reads an ensemble of webs. Plan 4.4 lists thresholds of tolerance on webs as a gap; what 05 states is per graph, a kept set and monotonicity.",
+   "new": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, and one formation's window.",
+   "after_wd": false
+  },
+  {
+   "n": 71,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[7]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "absence"
+   ],
+   "op": "replace",
+   "old": {
+    "searched": [
+     "percolat",
+     "giant component",
+     "connectivity threshold",
+     "interdependen",
+     "Erdos",
+     "bootstrap",
+     "k-core",
+     "tolerance",
+     "cascade"
+    ],
+    "read": [
+     "records coupled-webs, rest-on-coupled-webs, tolerance-monotone-across-laws, thresholds-of-waiting, a-pair-tolerates-only-within-a-window",
+     "05-COLLECTIVES r-thresholds-of-waiting",
+     "PLAN.md 4.2 and 4.4"
+    ]
+   },
+   "new": null,
+   "after_wd": false
+  },
+  {
+   "n": 72,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[8]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-threshold-contagion",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The global cascade window, distributed thresholds, degree distributions, fractions of neighbours and any ensemble. The record excludes amounts of giving, thresholds with memory and how tolerances form.",
+   "new": "The global cascade window over random graphs, distributed thresholds, degree distributions and fractions of neighbours; over ensembles only positive association, kept-share monotonicity and one formation's window are stated (rising-events-hold-together). The record excludes amounts of giving, thresholds with memory and how tolerances form.",
+   "after_wd": false
+  },
+  {
+   "n": 73,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[10]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "coverage",
+    "present",
+    4,
+    "extent"
+   ],
+   "op": "replace",
+   "old": "one record group with a triad witness and a web reading; tolerance-monotone beside it; no ensemble of graphs",
+   "new": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web",
+   "after_wd": false
+  },
+  {
+   "n": 74,
+   "lanes": [
+    "percolation"
+   ],
+   "src": [
+    "percolation:edits[11]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "coverage",
+    "absent",
+    1,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Percolation: a sharp threshold of connection or tolerance over an ensemble of webs (per-graph threshold laws are present)",
+   "new": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling (per-graph threshold laws are present, and over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together)",
+   "after_wd": false
+  },
+  {
+   "n": 75,
+   "lanes": [
+    "open-games",
+    "equilibria"
+   ],
+   "src": [
+    "open-games:edits[0]",
+    "equilibria:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-best-response-frame",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account uses the definition and drops the standing. An optimizer's order is supplied and read through its couplings, so 'best' is a relation formed by that order; existence is not shown; what learners do is a separate question, and the forecast failed for tabular learners (MQ1). The prisoner's dilemma is read as a menu with no claim about choosers. Labelling is uneven: 08 says 'that field's frame', 05 section 7 uses the term under its definitions.",
+   "new": "The account uses the definition and drops the standing. An optimizer's order is supplied and read through its couplings, so 'best' is a relation formed by that order. Existence is shown for classes, not in general: under a bounded potential, or in a finite game with no improvement cycle, every better-response course comes to an equilibrium, and every two-by-two game with natural-number payoffs has a pure or a fully mixed one (where-unilateral-improvement-comes-to-rest); where backward induction reaches, every finite chain of decisions on finite nonempty menus wired in perfect sequence has one, and so do drawers in turn at every floor at most what is given; matching pennies has no pure one, read by unilateral moves, played at once, or with a later mover blind to the first. For several optimizers it is not shown in general. What learners do is a separate question, and the forecast failed for tabular learners (MQ1). The prisoner's dilemma is read as a menu with no claim about choosers, and as two decisions at once its only equilibrium is that both take. Labelling is uneven: 08 says 'that field's frame', 05 section 7 uses the term under its definitions.",
+   "after_wd": false,
+   "why": "open-games: 'existence is not shown' is now wrong: PITerm.perfect_exists and Optimum.InTurn.perfect_exists_iff show existence, and Pennies.par_none, Pennies.seq_blind_none and pennies_no_pureNash show where it fails; par_restraint_iff reads the prisoner's dilemma as two decisions at once. | equilibria: 'existence is not shown' is now wrong for games read by unilateral moves: existence is proved for classes and its failure by witnesses (where-unilateral-improvement-comes-to-rest).",
+   "merged_from": [
+    {
+     "lane": "open-games",
+     "new": "The account uses the definition and drops the standing. An optimizer's order is supplied and read through its couplings, so 'best' is a relation formed by that order; existence is shown where backward induction reaches, for every finite chain of decisions on finite nonempty menus wired in perfect sequence and for drawers in turn at every floor at most what is given, and fails for matching pennies played at once or with a later mover blind to the first; what learners do is a separate question, and the forecast failed for tabular learners (MQ1). The prisoner's dilemma is read as a menu with no claim about choosers, and as two decisions at once its only equilibrium is that both take. Labelling is uneven: 08 says 'that field's frame', 05 section 7 uses the term under its definitions."
+    },
+    {
+     "lane": "equilibria",
+     "new": "The account uses the definition and drops the standing. An optimizer's order is supplied and read through its couplings, so 'best' is a relation formed by that order. Existence is shown for classes, not in general: under a bounded potential, or in a finite game with no improvement cycle, every better-response course comes to an equilibrium, every two-by-two game with natural-number payoffs has a pure or a fully mixed one, and matching pennies has no pure one (where-unilateral-improvement-comes-to-rest); for several optimizers it is not shown. What learners do is a separate question, and the forecast failed for tabular learners (MQ1). The prisoner's dilemma is read as a menu with no claim about choosers. Labelling is uneven: 08 says 'that field's frame', 05 section 7 uses the term under its definitions."
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "lanes": [
+    "open-games"
+   ],
+   "src": [
+    "open-games:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-best-response-frame",
+   "path": [
+    "targets"
+   ],
+   "op": "insert",
+   "index": 1,
+   "old_length": 5,
+   "items": [
+    {
+     "record": "equilibria-of-composed-open-games",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-equilibria-of-composed-open-games",
+     "says": {
+      "en": "Theorem: every finite chain of decisions on finite nonempty menus, wired in perfect sequence, has against each continuation a profile at equilibrium at every history; matching pennies has no equilibrium played at once, nor after a later mover blind to the first; on finitely listed menus two decisions at once are at equilibrium exactly at a pure Nash equilibrium."
+     },
+     "role": "carries"
+    },
+    {
+     "record": "perfect-profiles-of-drawers-in-turn-exist",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-perfect-profiles-of-drawers-in-turn-exist",
+     "says": {
+      "en": "Theorem: drawers in turn have a perfect profile exactly where every floor is at most what is given, reached by revision from every start; a profile is perfect exactly where its rules keep their bounds and no drawer gains anywhere by changing its whole rule within its bounds."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false,
+   "why": "Two carrying targets for the reading's new clause, inserted before the what-would-give-c target; old and new are raw file text, newlines and one-space indentation included.",
+   "raw": {
+    "old": "   {\n    \"record\": \"what-would-give-c\",\n    \"anchor\": \"theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-would-give-c\",\n    \"says\": {\n     \"en\": \"'the prisoner's dilemma read as a menu, at the only mutual best response, the pure Nash equilibrium of one play and no claim about what actual choosers do'. A conflict with widening, with neither reading shown the one that counts.\"\n",
+    "new": "   {\n    \"record\": \"equilibria-of-composed-open-games\",\n    \"anchor\": \"theories/becoming/chapters/05-COLLECTIVES.md#r-equilibria-of-composed-open-games\",\n    \"says\": {\n     \"en\": \"Theorem: every finite chain of decisions on finite nonempty menus, wired in perfect sequence, has against each continuation a profile at equilibrium at every history; matching pennies has no equilibrium played at once, nor after a later mover blind to the first; on finitely listed menus two decisions at once are at equilibrium exactly at a pure Nash equilibrium.\"\n    },\n    \"role\": \"carries\"\n   },\n   {\n    \"record\": \"perfect-profiles-of-drawers-in-turn-exist\",\n    \"anchor\": \"theories/becoming/chapters/05-COLLECTIVES.md#r-perfect-profiles-of-drawers-in-turn-exist\",\n    \"says\": {\n     \"en\": \"Theorem: drawers in turn have a perfect profile exactly where every floor is at most what is given, reached by revision from every start; a profile is perfect exactly where its rules keep their bounds and no drawer gains anywhere by changing its whole rule within its bounds.\"\n    },\n    \"role\": \"carries\"\n   },\n   {\n    \"record\": \"what-would-give-c\",\n    \"anchor\": \"theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-would-give-c\",\n    \"says\": {\n     \"en\": \"'the prisoner's dilemma read as a menu, at the only mutual best response, the pure Nash equilibrium of one play and no claim about what actual choosers do'. A conflict with widening, with neither reading shown the one that counts.\"\n"
+   }
+  },
+  {
+   "n": 77,
+   "lanes": [
+    "equilibria"
+   ],
+   "src": [
+    "equilibria:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-best-response-frame",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Mixed strategies and the existence theorem, absent in the pure core's natural-number setting; refinements other than perfection; restraint by repeated play, which 08 names as not stated, every horizon here finite.",
+   "new": "The existence theorem in general (Nash, through a fixed point) and mixed existence beyond two-by-two games, the pure core's mixes being natural weights of one fixed total; refinements other than perfection; restraint by repeated play, which 08 names as not stated, every horizon here finite.",
+   "after_wd": false,
+   "why": "Mixed strategies are no longer absent: two-by-two games have fully mixed equilibria on weights of one total; the general existence theorem is still absent."
+  },
+  {
+   "n": 78,
+   "lanes": [
+    "equilibria"
+   ],
+   "src": [
+    "equilibria:edits[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-econ-best-response-frame",
+   "path": [
+    "targets",
+    0,
+    "says",
+    "en"
+   ],
+   "op": "replace",
+   "old": "'At a mutual best response of several optimizers, each optimizing alone by its own order'; 'Which formations optimize, by which order and with which capacity, is supplied'. 05 Not shown: 'That a mutual best response exists in general (no existence is shown, and none is shown to fail), or which of several self-consistent outcomes learners come to.'",
+   "new": "'At a mutual best response of several optimizers, each optimizing alone by its own order'; 'Which formations optimize, by which order and with which capacity, is supplied'. 05 Not shown: 'That a mutual best response of several optimizers exists in general, or which of several self-consistent outcomes learners come to; for games read by unilateral moves, existence is shown for classes and its failure by witnesses.'",
+   "after_wd": false,
+   "requires": "HOME-draft.txt, accompanying edit A (05's not-shown bullet); apply both or neither",
+   "why": "Quotes 05's not-shown bullet; follows that bullet's edit (HOME-draft.txt, accompanying edit A)."
+  },
+  {
+   "n": 79,
+   "lanes": [
+    "perron"
+   ],
+   "src": [
+    "perron:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-asc-compounding-channels",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited, and 08 says it is not shown to be the Perron root. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open.",
+   "new": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited. For a nonnegative web the rate is the eigenvalue of every positive eigenvector, at least every complex eigenvalue's modulus, and below one exactly where some positive profile strictly falls, so where D⁻¹B is nonnegative with a positive eigenvector, as a primitive one has, ρ(D⁻¹B) is the rate that law reads. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open.",
+   "after_wd": false
+  },
+  {
+   "n": 80,
+   "lanes": [
+    "perron"
+   ],
+   "src": [
+    "perron:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-asc-compounding-channels",
+   "path": [
+    "targets",
+    5,
+    "says",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Row on loops: 'the periphery's rate decides vanishing and runaway' and 'is not shown to be the Perron root'.",
+   "new": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus'; 'a primitive one's root is simple and strictly dominates its other eigenvalues' is listed as not yet stated.",
+   "after_wd": false,
+   "requires": "HOME-draft.txt C2 (08's Loops row), applied in the same batch; apply both or neither"
+  },
+  {
+   "n": 81,
+   "lanes": [
+    "perron"
+   ],
+   "src": [
+    "perron:edits[2]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-asc-compounding-channels",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 6,
+   "items": [
+    {
+     "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "anchor": "theories/becoming/chapters/08-METHOD.md#r-rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "says": {
+      "en": "Theorem (periphery): for nonnegative M the rate is below one exactly where some positive profile strictly falls, and exactly where some positive weighting does; the rate is the eigenvalue of every positive eigenvector, and every complex eigenvalue has modulus at most the rate."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false
+  },
+  {
+   "n": 82,
+   "lanes": [
+    "perron"
+   ],
+   "src": [
+    "perron:edits[3]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-transcritical",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. 08's Loops row says the rate is not shown to be the Perron root; the record cites Gelfand's formula.",
+   "new": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them; the Perron root's dominance is not stated.",
+   "after_wd": false
+  },
+  {
+   "n": 83,
+   "lanes": [
+    "perron"
+   ],
+   "src": [
+    "perron:edits[4]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-transcritical",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 3,
+   "items": [
+    {
+     "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "anchor": "theories/becoming/chapters/08-METHOD.md#r-rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "says": {
+      "en": "Theorem (periphery): the rate is the eigenvalue of every positive eigenvector, and such a web vanishes exactly where that eigenvalue is below one; a matrix with positive entries, or a nonnegative one some positive power of which has positive entries, has a positive eigenvector at a positive eigenvalue, which is its rate."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false
+  },
+  {
+   "n": 84,
+   "lanes": [
+    "perron"
+   ],
+   "src": [
+    "perron:edits[5]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-stability",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The ranking argument is carried, and whole numbers change the question most here: with a least loss a run arrives, so convergence becomes rest in finitely many steps, bounding how many falls, not when. Without a least loss a closed amount still approaches rest, the asymptotic case. Over the reals the periphery states a band's monotone convergence and damped and web thresholds. Rates appear twice: a multiplier in slowing down, and a web's rate in any normed ring, by Gelfand's formula, not shown the Perron root.",
+   "new": "The ranking argument is carried, and whole numbers change the question most here: with a least loss a run arrives, so convergence becomes rest in finitely many steps, bounding how many falls, not when. Without a least loss a closed amount still approaches rest, the asymptotic case. Over the reals the periphery states a band's monotone convergence and damped and web thresholds. Rates appear twice: a multiplier in slowing down, and a web's rate in any normed ring, read as the spectral radius by Gelfand's formula, cited, and shown to be the Perron root of a nonnegative web with a positive eigenvector; there the rate is below one exactly where a positive weighting falls under the web, a linear storage whose sublevels no course leaves.",
+   "after_wd": false
+  },
+  {
+   "n": 85,
+   "lanes": [
+    "perron"
+   ],
+   "src": [
+    "perron:edits[6]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-stability",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 5,
+   "items": [
+    {
+     "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "anchor": "theories/becoming/chapters/08-METHOD.md#r-rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "says": {
+      "en": "Theorem (periphery): for nonnegative M the rate is below one exactly where some positive weighting w strictly falls; a weighting that does not rise under the web is a storage of it in Willems's sense with supply zero, so from every nonnegative state within a sublevel of the weighted total no course of the web leaves that sublevel."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false
+  },
+  {
+   "n": 86,
+   "lanes": [
+    "sheaf"
+   ],
+   "src": [
+    "sheaf:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-ctxrt-truth-not-flattened",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The shelved sheaf reading is what the account has: what contexts show glues exactly where contexts agree where they meet, and some worlds glue nowhere, the possibilities local with no context-free reading. Its method also says a model represents selected relations. That is contradiction as absence of a global assignment, proved for listed claims and parity, not for an agent's memory. That an unfolding's readings glue is explicitly not shown.",
+   "new": "The shelved sheaf reading is what the account has: what contexts show glues exactly where contexts agree where they meet, and some worlds glue nowhere, the possibilities local with no context-free reading. Its method also says a model represents selected relations. That is contradiction as absence of a global assignment, proved for listed claims: exactly under parity and under linear constraints over a decided field; for sums of contributions in any commutative amounts a contradiction excludes a global assignment, and a four-claim model has no global assignment and no such contradiction. None of it is for an agent's memory. That an unfolding's readings glue is explicitly not shown.",
+   "after_wd": false,
+   "why": "'proved for listed claims and parity' gives parity as the extent of the proved criterion; once gluing-over-any-amounts lands the criterion is exact for linear constraints over a decided field too, a contradiction excludes a global assignment for sums in any commutative amounts, and the four-cycle model is where that witness stops."
+  },
+  {
+   "n": 87,
+   "lanes": [
+    "sheaf"
+   ],
+   "src": [
+    "sheaf:appends[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-ctxrt-truth-not-flattened",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 4,
+   "items": [
+    {
+     "record": "gluing-over-any-amounts",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-gluing-over-any-amounts",
+     "says": {
+      "en": "Theorem (any types; values in any commutative amounts; claims listed; no axiom): a list of contexts read through additive maps, totalling every claim's contributions to nothing while the required totals are not, is met by no context-free reading; over a decided field, each contribution a coefficient times the value, such weighted selections are 'the only obstruction'; four claims with a = b, b = c, c = d, d ∨ a and not both a and c have no context-free reading, 'yet no separable relaxation of their five contexts, over any commutative amounts, has a contradicting witness'."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false,
+   "optional": true,
+   "why": "The reading's new clause should point at the record that carries it; the anchor exists once the 03 home paragraph lands."
+  },
+  {
+   "n": 88,
+   "lanes": [
+    "conley"
+   ],
+   "src": [
+    "conley:edits[0]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-attractor",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A topology-free shadow of Conley's split seems near; that is my reading.",
+   "new": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. It is not Conley's theorem: there is no chain recurrence, and the reading does not separate components.",
+   "after_wd": false,
+   "why": "Its last sentence calls the topology-free Conley split a reading that seems near; Becoming.ConleySplit now proves it (register, owed item 3)."
+  },
+  {
+   "n": 89,
+   "lanes": [
+    "conley"
+   ],
+   "src": [
+    "conley:edits[1]"
+   ],
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-attractor",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 2,
+   "items": [
+    {
+     "record": "falling-exactly-off-what-returns",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-falling-exactly-off-what-returns",
+     "says": {
+      "en": "Theorem (any type; any process): with returning decided, a determined law has a reading that never rises, is 0 exactly where the configuration returns and falls exactly where it does not, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly where a step cannot be undone exactly when no configuration is a juncture for itself. 'a finite form of Conley's split, not his theorem'."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_wd": false,
+   "why": "Adds the new record as a carrying target beside attraction and basins, so the changed reading points to the record that states it.",
+   "raw": {
+    "old": "     \"en\": \"Theorem (any type): courses meeting is an equivalence whose classes are basins; within m listed configurations each basin holds one cycle.\"\n    },\n    \"role\": \"neighbour\"\n   }\n  ],\n  \"account_adds\": {\n   \"en\": \"No finiteness or decidability is needed ",
+    "new": "     \"en\": \"Theorem (any type): courses meeting is an equivalence whose classes are basins; within m listed configurations each basin holds one cycle.\"\n    },\n    \"role\": \"neighbour\"\n   },\n   {\n    \"record\": \"falling-exactly-off-what-returns\",\n    \"anchor\": \"theories/becoming/chapters/02-MAP.md#r-falling-exactly-off-what-returns\",\n    \"says\": {\n     \"en\": \"Theorem (any type; any process): with returning decided, a determined law has a reading that never rises, is 0 exactly where the configuration returns and falls exactly where it does not, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly where a step cannot be undone exactly when no configuration is a juncture for itself. 'a finite form of Conley's split, not his theorem'.\"\n    },\n    \"role\": \"carries\"\n   }\n  ],\n  \"account_adds\": {\n   \"en\": \"No finiteness or decidability is needed "
+   }
+  }
+ ]
+}

@@ -64,7 +64,7 @@ A restricted algebraic instantiation of standard quantum operations with the con
 - related, not a proved adapter: [becoming-context-coherence](becoming-context-coherence.md). Extends the operative comparison beyond existential context support; the prior trace theorem is neither imported nor claimed to represent quantum coherence.
 - related, not a proved adapter: [endpoint-loss-and-return](endpoint-loss-and-return.md). Contrasts loss at a reduced interface with recovery at a retained joint interface; no formal transport to that fixed-law endpoint theorem is claimed.
 
-**Used by:** [theory-of-becoming-foundation](theory-of-becoming-foundation.md) (interpretive) · [where-a-move-is-formed](where-a-move-is-formed.md)
+**Used by:** [dephasing-image-and-effect-compatibility](dephasing-image-and-effect-compatibility.md) · [theory-of-becoming-foundation](theory-of-becoming-foundation.md) (interpretive) · [where-a-move-is-formed](where-a-move-is-formed.md)
 
 <a id="sources--来源"></a>
 ### Sources

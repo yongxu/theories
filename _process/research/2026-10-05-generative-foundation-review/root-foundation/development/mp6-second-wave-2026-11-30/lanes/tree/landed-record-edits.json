@@ -1,0 +1,515 @@
+{
+ "row": "MP6",
+ "lane": "tree",
+ "made": "30 November 2026",
+ "what": "Complete the two landed tree records at either stage. With the fold, apply all 24 numbered edits. Without the fold, apply numbered edits 7, 8 and 14–24 plus the four unnumbered operations in without_the_fold. Edits 1–6 and 11 depend on the fold. Edits 9, 10, 12 and 13 depend on it as worded and have payload-only alternatives. The assembly re-pins edit 4’s TreeWeb.lean reference to the placed fold source. The train handles source and receipt bindings under OWNER-YES.md, sections 3 and 4.",
+ "apply_after": "After installation of the MP6 web and tree records named by the edits, select the operations for the stage being installed. Each replacement gives the worktree record’s exact old value.",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "laws",
+    2,
+    "en"
+   ],
+   "op": "replace",
+   "old": "For all p, q and n, the configurations weighted by their number of kept lines from the root to depth n have total M n with M n · (p+q)^n = (2p)^n · T n, and S n ≤ M n; so S n · (p+q)^n ≤ (2p)^n · T n.",
+   "new": "For all p, q and n, the configurations weighted by their number of kept lines from the root to depth n have total M n with M n · (p+q)^n = (2p)^n · T n. For all p, q and n, S n · (p+q)^n ≤ (2p)^n · T n, proved as the bound on webs of bounded degree at in-degree two on the tree's web of kept links (tree-reach-is-root-reach-on-a-web-of-kept-links).",
+   "why": "Apply only with the fold. reached_le_moment (S n ≤ M n) is retired by the fold, so the old route to the bound is no longer in the module; the bound keeps its name and statement and is proved in Becoming.TreeWeb from the web bound."
+  },
+  {
+   "n": 2,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "laws",
+    2,
+    "declarations"
+   ],
+   "op": "replace",
+   "old": [
+    "Becoming.TreeThreshold.lines",
+    "Becoming.TreeThreshold.moment",
+    "Becoming.TreeThreshold.moment_closed",
+    "Becoming.TreeThreshold.reached_le_moment",
+    "Becoming.TreeThreshold.share_le_first_moment"
+   ],
+   "new": [
+    "Becoming.TreeThreshold.lines",
+    "Becoming.TreeThreshold.moment",
+    "Becoming.TreeThreshold.moment_closed",
+    "Becoming.TreeThreshold.share_le_first_moment"
+   ],
+   "why": "Apply only with the fold. reached_le_moment is removed from TreeThreshold.lean; share_le_first_moment stays named here, bound to TreeWeb.lean by edit 4."
+  },
+  {
+   "n": 3,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "references",
+    0,
+    "declarations"
+   ],
+   "op": "replace",
+   "old": [
+    "Becoming.TreeThreshold.Tree",
+    "Becoming.TreeThreshold.weight",
+    "Becoming.TreeThreshold.joined",
+    "Becoming.TreeThreshold.confs",
+    "Becoming.TreeThreshold.whole",
+    "Becoming.TreeThreshold.reached",
+    "Becoming.TreeThreshold.cut",
+    "Becoming.TreeThreshold.Full",
+    "Becoming.TreeThreshold.mem_confs",
+    "Becoming.TreeThreshold.full_of_mem",
+    "Becoming.TreeThreshold.distinct_confs",
+    "Becoming.TreeThreshold.reached_add_cut",
+    "Becoming.TreeThreshold.whole_succ",
+    "Becoming.TreeThreshold.cut_succ",
+    "Becoming.TreeThreshold.reached_succ_eq",
+    "Becoming.TreeThreshold.reached_succ",
+    "Becoming.TreeThreshold.leftFails",
+    "Becoming.TreeThreshold.rightFails",
+    "Becoming.TreeThreshold.subtree_failures_independent",
+    "Becoming.TreeThreshold.lines",
+    "Becoming.TreeThreshold.moment",
+    "Becoming.TreeThreshold.moment_closed",
+    "Becoming.TreeThreshold.reached_le_moment",
+    "Becoming.TreeThreshold.share_le_first_moment",
+    "Becoming.TreeThreshold.share_floor",
+    "Becoming.TreeThreshold.floor_limit",
+    "Becoming.TreeThreshold.sq_gap",
+    "Becoming.TreeThreshold.share_nonrising",
+    "Becoming.TreeThreshold.share_le_four_over",
+    "Becoming.TreeThreshold.threshold_floor",
+    "Becoming.TreeThreshold.at_threshold",
+    "Becoming.TreeThreshold.Witness.three_sharp",
+    "Becoming.TreeThreshold.whole_pos",
+    "Becoming.TreeThreshold.share_falls",
+    "Becoming.TreeThreshold.floor_iff",
+    "Becoming.TreeThreshold.persists_iff_mean_above_one",
+    "Becoming.TreeThreshold.Witness.values_even",
+    "Becoming.TreeThreshold.Witness.values_above",
+    "Becoming.TreeThreshold.Witness.values_below",
+    "Becoming.TreeThreshold.Witness.moments",
+    "Becoming.TreeThreshold.Witness.depth_three_even",
+    "Becoming.TreeThreshold.Witness.depth_three_above",
+    "Becoming.TreeThreshold.Witness.depth_three_below"
+   ],
+   "new": [
+    "Becoming.TreeThreshold.Tree",
+    "Becoming.TreeThreshold.weight",
+    "Becoming.TreeThreshold.joined",
+    "Becoming.TreeThreshold.confs",
+    "Becoming.TreeThreshold.whole",
+    "Becoming.TreeThreshold.reached",
+    "Becoming.TreeThreshold.cut",
+    "Becoming.TreeThreshold.Full",
+    "Becoming.TreeThreshold.mem_confs",
+    "Becoming.TreeThreshold.full_of_mem",
+    "Becoming.TreeThreshold.distinct_confs",
+    "Becoming.TreeThreshold.reached_add_cut",
+    "Becoming.TreeThreshold.whole_succ",
+    "Becoming.TreeThreshold.cut_succ",
+    "Becoming.TreeThreshold.reached_succ_eq",
+    "Becoming.TreeThreshold.reached_succ",
+    "Becoming.TreeThreshold.leftFails",
+    "Becoming.TreeThreshold.rightFails",
+    "Becoming.TreeThreshold.subtree_failures_independent",
+    "Becoming.TreeThreshold.lines",
+    "Becoming.TreeThreshold.moment",
+    "Becoming.TreeThreshold.moment_closed",
+    "Becoming.TreeThreshold.share_floor",
+    "Becoming.TreeThreshold.floor_limit",
+    "Becoming.TreeThreshold.sq_gap",
+    "Becoming.TreeThreshold.share_nonrising",
+    "Becoming.TreeThreshold.share_le_four_over",
+    "Becoming.TreeThreshold.threshold_floor",
+    "Becoming.TreeThreshold.at_threshold",
+    "Becoming.TreeThreshold.Witness.three_sharp",
+    "Becoming.TreeThreshold.whole_pos",
+    "Becoming.TreeThreshold.share_falls",
+    "Becoming.TreeThreshold.floor_iff",
+    "Becoming.TreeThreshold.persists_iff_mean_above_one",
+    "Becoming.TreeThreshold.Witness.values_even",
+    "Becoming.TreeThreshold.Witness.values_above",
+    "Becoming.TreeThreshold.Witness.values_below",
+    "Becoming.TreeThreshold.Witness.moments",
+    "Becoming.TreeThreshold.Witness.depth_three_even",
+    "Becoming.TreeThreshold.Witness.depth_three_above",
+    "Becoming.TreeThreshold.Witness.depth_three_below"
+   ],
+   "why": "Apply only with the fold. TreeThreshold.lean no longer declares reached_le_moment (removed) or share_le_first_moment (now elaborated in Becoming.TreeWeb). lines_pos and entry_le were never listed. The reference's sha256 is the train's re-point, not this edit."
+  },
+  {
+   "n": 4,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "references"
+   ],
+   "op": "append",
+   "new": {
+    "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+    "role": "proof",
+    "sha256": "b2bde838588846f432f433029f22b93a9f26b1f61105f0616ec834ecc5b37841",
+    "declarations": [
+     "Becoming.TreeThreshold.share_le_first_moment"
+    ]
+   },
+   "why": "Apply only with the fold. Binds share_le_first_moment, named in laws[2], to the file that now elaborates it. The sha256 is that of the bytes read (the lane's overlay TreeWeb.lean); if the landed bytes differ, the train re-points it with repoint.py like any other pin. A new reference, not an edit of an existing pin."
+  },
+  {
+   "n": 5,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "proof_bindings"
+   ],
+   "op": "append",
+   "new": {
+    "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+    "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+    "sha256_pointer": "/source_sha256/Becoming.TreeWeb",
+    "success_pointer": "/status",
+    "success_value": "passed"
+   },
+   "why": "Apply only with the fold. The receipt must find share_le_first_moment elaborated in Becoming.TreeWeb (owner point 4); bound at install with the core receipt that holds TreeWeb."
+  },
+  {
+   "n": 6,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "dependencies",
+    0,
+    "detail",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Reuses ConditionalWeights.mass_product and mass_first (independent parts multiply) for whole_succ, cut_succ, the failure masses and moment_succ; mass_split for reached_add_cut; mass_le_of_entries for reached_le_moment; mass_map, mass_append, mass_mul_left and mass_congr for the branch masses.",
+   "new": "Reuses ConditionalWeights.mass_product and mass_first (independent parts multiply) for whole_succ, cut_succ, the failure masses and moment_succ; mass_split for reached_add_cut; mass_map, mass_append, mass_mul_left and mass_congr for the branch masses.",
+   "why": "Apply only with the fold. The reuse of mass_le_of_entries went with reached_le_moment (owner section 3, the reuse sentence)."
+  },
+  {
+   "n": 7,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "does_not_show",
+    4
+   ],
+   "op": "replace",
+   "old": {
+    "en": "That the tree is a web of kept links whose connection event is reaching depth n, so that positive association of connection events applies, is a recognition: no coding into courses of independent steps is proved.",
+    "kind": "correspondence"
+   },
+   "new": {
+    "en": "For a full depth-n configuration, joined equals inward root reach at step n. With common natural link weights, coding preserves every course event’s mass. The joined-share order assumes p·q′ ≤ p′·q, and positive association is proved for outward all-kept paths to two vertices and for their complements (tree-reach-is-root-reach-on-a-web-of-kept-links). No weight for each link and no floor for other webs containing the tree is stated.",
+    "kind": "scope"
+   },
+   "why": "Apply with or without the fold. TreeWeb.joined_root identifies the event on full configurations. code_mass transfers masses under common natural link weights, code_listing proves exact membership without repetition, and code_count_once gives the numerical count."
+  },
+  {
+   "n": 8,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "next_delta",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Code each configuration as a course of 2^(n+1) − 2 independent steps, the coding listing the courses once each, so that reaching depth n is the connection event of a web of kept links and positive association and kept-share monotonicity apply to it by proof term.",
+   "new": "List the 2^n root-to-leaf paths of the full depth-n tree. For each path exhibit its n distinct course positions below TreeWeb.len n. On each full configuration t identify TreeThreshold.lines t with the number of listed paths whose positions are all kept on TreeWeb.code t. Use this identity and the mass-preserving coding to derive moment_closed from WebSubcritical.kept_chains_moment.",
+   "why": "Apply with or without the fold. The payload proves the listing of codes and their event masses. The missing identity counts kept paths on each configuration."
+  },
+  {
+   "n": 9,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "validation_scope",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Scratch builds of the core overlay through the lane queue: Becoming.TreeThreshold (78 theorems, 96 declarations) reports no unclean module and an empty axiom list at the hash bound here; the row's joint scratch build of the same bytes reports the same (payload-scratch-build.json in the row's study folder). The values at depths 0 to 2 were written before the build and are checked by decide on the listing. Two statement reads by a reader who did not write the Lean, the second of the revision; the core receipt is bound at landing.",
+   "new": "Row MP2’s independent reader reviewed the original and revised statements. The values through depth 2 were checked by decide on the configuration list, and the depth-3 witnesses by the recurrences. TR-30E bound the landed TreeThreshold proof to core receipt 20261130T092030.410040Z. For MP6 the tree reader checked the fold and assembly reader A checked the placed fold. TreeThreshold has 78 theorems and 96 declarations at the payload and 74 and 92 with the fold. The unchanged first-moment upper inequality is then elaborated in TreeWeb, which has 38 theorems and 60 declarations. In the MP6 study folder, payload-scratch-build.json and fold-scratch-build.json cover nine core modules at each stage. Both unclean lists and all nine declaration axiom reports in each are empty. The separate fold environment audit (env-audit.log) found propext only in six generated constructor injEq constants, five in SchemeUniversal and one in TreeThreshold. The train that lands MP6 runs the core verification and binds the installed proofs to its receipt.",
+   "why": "Use this wording with the fold. For the payload alone use the unnumbered alternative. Distinguishes the completed MP2 core binding, the MP6 scratch and generated-constant checks, and the train’s binding of the folded sources."
+  },
+  {
+   "n": 10,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "history"
+   ],
+   "op": "append",
+   "new": {
+    "en": "30 November 2026, row MP6, lane tree, at row MP2's yes as owner: share_le_first_moment, its statement unchanged, is proved in Becoming.TreeWeb as the bound on webs of bounded degree at in-degree two and bound to TreeWeb.lean; reached_le_moment, lines_pos and entry_le are retired, and with them the reuse of mass_le_of_entries; moment_closed stays as a stated law, which no other proof calls. The recognition that the tree is a web of kept links is replaced by the proved coding (tree-reach-is-root-reach-on-a-web-of-kept-links), and the next step by the identification of kept lines with kept chains. Completed the English statement, laws and hypotheses from the Lean binders, including the finite floor-exclusion witness, the two one-sided bounds and the zero-weight cases. The validation scope records the earlier core binding and MP6 assembly checks. AI-written."
+   },
+   "why": "Use this wording with the fold. For the payload alone use the unnumbered alternative. Each edit of a landed record gets one history entry; the declaration lists and the claim's route changed."
+  },
+  {
+   "n": 11,
+   "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+   "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "path": [
+    "dependencies",
+    0,
+    "detail",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Under c + p = q, lower_with_remainder calls TreeThreshold.whole_zero, reached_zero, whole_succ, reached_succ_eq and branch_split. Under c + p = q and p < q, subcritical_rate calls TreeThreshold.share_le_first_moment for its upper bound.",
+   "new": "Under c + p = q, lower_with_remainder calls TreeThreshold.whole_zero, reached_zero, whole_succ, reached_succ_eq and branch_split. Under c + p = q and p < q, subcritical_rate calls TreeThreshold.share_le_first_moment for its upper bound; that theorem now stands in Becoming.TreeWeb, as the bound on webs of bounded degree at in-degree two on the tree's web of kept links (tree-reach-is-root-reach-on-a-web-of-kept-links).",
+   "why": "Apply only with the fold. Owner section 3: the name stays true; the theorem is now elaborated in Becoming.TreeWeb and proved from the web bound."
+  },
+  {
+   "n": 12,
+   "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+   "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "path": [
+    "validation_scope",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: Becoming.TreeSubcritical (7 theorems, 7 declarations), importing only Becoming.TreeThreshold, with no unclean module and an empty axiom list; the lane's own build (build.json) came before one docstring sentence changed. The depth 0 to 2 cases are checked by decide on the listing, not through the theorems. A reader who did not write the Lean checked the algebra by hand and by exact arithmetic; the core receipt is bound at landing.",
+   "new": "Row MP4’s independent reader checked the algebra by hand and exact arithmetic. The two pairs of weights at depths 0 through 2 were checked by decide on the listing. TR-30H bound the landed TreeSubcritical proof to core receipt 20261130T122854.873128Z. In MP6, TreeSubcritical has 7 theorems and 7 declarations at both stages. The only source change is its import, from TreeThreshold to TreeWeb at the fold. The statement diff is empty. The tree reader reviewed the fold and assembly reader A checked it as placed. In the MP6 study folder, payload-scratch-build.json and fold-scratch-build.json cover nine core modules at each stage. Both unclean lists and all nine declaration axiom reports in each are empty. The separate fold environment audit (env-audit.log) found propext only in six generated constructor injEq constants, five in SchemeUniversal and one in TreeThreshold. The train that lands MP6 runs the core verification and binds the installed proofs to its receipt.",
+   "why": "Use this wording with the fold. For the payload alone use the unnumbered alternative. Distinguishes the completed MP4 core binding from the two MP6 scratch receipts and the train’s binding after the import change."
+  },
+  {
+   "n": 13,
+   "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+   "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "path": [
+    "history"
+   ],
+   "op": "append",
+   "new": {
+    "en": "30 November 2026, row MP6, lane tree, at row MP2's yes as TreeThreshold's owner: TreeSubcritical's import became Becoming.TreeWeb, where share_le_first_moment, called by subcritical_rate for its upper bound, now stands as the bound on webs of bounded degree at in-degree two; the Lean statements are unchanged. Completed the English statement and the induction law with their natural-number hypotheses, separating the gap-only lower estimate from the positive-prefactor bounds. Updated the validation scope and the open question on the normalized share. AI-written."
+   },
+   "why": "Use this wording with the fold. For the payload alone use the unnumbered alternative. Each edit of a landed record gets one history entry."
+  },
+  {
+   "n": 14,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "statement",
+    "en"
+   ],
+   "op": "replace",
+   "old": "On the binary tree whose links are kept with natural weight p or dropped with weight q, independently, with 0 < p + q, the share of configurations joining the root to depth n by kept links keeps a positive floor at every depth exactly when q < p; at p = q it lies between 3/(n+3) and 4/(n+4).",
+   "new": "The joined share on the full binary tree has a positive floor at every depth exactly when q < p, provided D = p+q > 0. Each link is kept with natural weight p or dropped with natural weight q, and each configuration weighs the product of its link weights. At natural depth n, let Tₙ, Sₙ and Uₙ be the whole, joined and unjoined masses. Joined means a kept path from the root to a leaf. For D > 0, Tₙ > 0 at every n, and the floor means that there exist natural a,b with a > 0 such that aTₙ ≤ bSₙ for every n. The same condition is equivalent to D < p+p. If p ≤ q and D > 0, every natural a > 0 and b already give b·S(4b) < a·T(4b) at depth 4b.\n\nFor all p,q,n, the configuration list contains each tree whose leaves are all at depth n exactly once and contains only such trees. Sₙ+Uₙ = Tₙ. Write A = DTₙ, B = pSₙ and H = pUₙ+qTₙ. Then Tₙ₊₁ = A², Uₙ₊₁ = H², Sₙ₊₁ = (A+H)B and Sₙ₊₁+B² = 2AB. At depth n+1 the mass of both branches failing times Tₙ₊₁ equals the product of their failure masses. The joined share is nonincreasing in the sense Sₙ₊₁Tₙ ≤ SₙTₙ₊₁. If Mₙ is the sum of configuration weights times their numbers of kept root-to-leaf paths, then MₙD^n = (2p)^n Tₙ and SₙD^n ≤ (2p)^n Tₙ.\n\nFor any natural c with c+q=p, cDTₙ ≤ p²Sₙ and p²SₙD^n ≤ (cD·D^n+(2q)^n q²)Tₙ at every depth, with equality in the second at depth zero. For q < p this bounds the excess of the joined share above cD/p² by (q/p)²(2q/D)^n. The identity (X+d)y+d²=X² for natural y,d,X with y+d=X gives Dc+q²=p². If p ≤ q, (n+4)Sₙ ≤ 4Tₙ. If q ≤ p, 3Tₙ ≤ (n+3)Sₙ. Both bounds hold at p=q, including zero. The lower one is an equality at p=q=1, n=1.\n\nFor (p,q) equal to (1,1), (2,1) and (1,2), respectively, the pairs (Tₙ,Sₙ) all start at (1,1). At depth 1 they are (4,3), (9,8), (9,5), at depth 2 they are (64,39), (729,608), (729,245), and at depth 3 they are (16384,8463), (4782969,3840128), (4782969,1011605). The corresponding U₂ values are 25, 121, 484. The moment pair (M₁,M₂) is (12,1296) at (2,1) and (6,324) at (1,2).",
+   "why": "Apply with or without the fold. Restore the complete finite claim, including the exact domain of each estimate, independently quantified floor witnesses, recurrences and checked examples."
+  },
+  {
+   "n": 15,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "laws",
+    0,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Configurations of depth n are the binary trees of depth n whose links are each kept or dropped, listed each once; a kept link weighs p, a dropped one q, natural numbers. The whole weight T n, the weight S n of those joining the root to depth n by kept links and the rest U n obey T (n+1) = ((p+q)·T n)², U (n+1) = (p·U n + q·T n)², and S (n+1) + (p·S n)² = p·S n · 2·(p+q)·T n.",
+   "new": "For every natural n and binary tree t with kept or dropped links, t belongs to the configuration list at n exactly when all its leaves have depth n. The list has no repetitions. For any common natural weights p:q, write D=p+q and let Tₙ, Sₙ, Uₙ be the whole, joined and unjoined masses, where joined means that a kept path runs from the root to a leaf. Then Sₙ+Uₙ=Tₙ. With A=DTₙ, B=pSₙ and H=pUₙ+qTₙ, Tₙ₊₁=A², Uₙ₊₁=H², Sₙ₊₁=(A+H)B and Sₙ₊₁+B²=2AB.",
+   "why": "Apply with or without the fold. Include both listing implications, the mass partition and both named forms of the joined-mass recursion."
+  },
+  {
+   "n": 16,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "laws",
+    1,
+    "en"
+   ],
+   "op": "replace",
+   "old": "On depth n + 1 the events that the left branch fails and that the right branch fails have mass (both) · T (n+1) = mass (left) · mass (right).",
+   "new": "For all natural p,q,n, on the full depth-(n+1) configurations with product weights p:q, a branch fails if its link is dropped or its subtree is unjoined. The mass of simultaneous left- and right-branch failure times the whole mass T(n+1) equals the product of the two individual failure masses.",
+   "why": "Apply with or without the fold. Specify the listing, weights, branch events and depth of the mass identity."
+  },
+  {
+   "n": 17,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "laws",
+    3,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Where c + q = p, for every n: c·(p+q)·T n ≤ p²·S n, and p²·S n·(p+q)^n ≤ (c·(p+q)·(p+q)^n + (2q)^n·q²)·T n; at n = 0 the two sides of the second are equal, since p² = (p+q)·c + q² (sq_gap). For all p, q and n, S (n+1) · T n ≤ S n · T (n+1).",
+   "new": "For any natural p,q,c with c+q=p and every natural n, write D=p+q. Then cD·Tₙ ≤ p²·Sₙ and p²·Sₙ·D^n ≤ (cD·D^n+(2q)^n·q²)·Tₙ. At depth zero the second is an equality. For all natural X,y,d with y+d=X, (X+d)y+d²=X², giving Dc+q²=p² here. For all natural p,q,n, Sₙ₊₁·Tₙ ≤ Sₙ·Tₙ₊₁.",
+   "why": "Apply with or without the fold. State sq_gap with its own binders and distinguish unconditional monotonicity from the estimates with the gap equation."
+  },
+  {
+   "n": 18,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "laws",
+    6,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Computed on the listing: T and S at depths 0, 1, 2 are 1, 4, 64 and 1, 3, 39 at (1, 1); 1, 9, 729 and 1, 8, 608 at (2, 1); 1, 9, 729 and 1, 5, 245 at (1, 2); the weight times the number of kept lines at depths 1 and 2 is 12 and 1296 at (2, 1), 6 and 324 at (1, 2); at depth 3, through the recursion, T is 16384, 4782969, 4782969 and S is 8463, 3840128, 1011605.",
+   "new": "For (p,q) equal to (1,1), (2,1) and (1,2), respectively, the pairs (Tₙ,Sₙ) all start at (1,1). At depth 1 they are (4,3), (9,8), (9,5), at depth 2 they are (64,39), (729,608), (729,245), and at depth 3 they are (16384,8463), (4782969,3840128), (4782969,1011605). The corresponding U₂ values are 25, 121, 484. The moment pair (M₁,M₂) is (12,1296) at (2,1) and (6,324) at (1,2). The depth-0 to depth-2 examples are computed on the list. The depth-3 pairs use the recursion.",
+   "why": "Apply with or without the fold. Include the three cut weights in the cited witnesses and associate each depth-3 value with its weights."
+  },
+  {
+   "n": 19,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "hypotheses",
+    0,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Weights are natural numbers, one pair p : q for every link, a configuration weighing the product over its links; no weight is assumed positive, except 0 < p + q in the laws of the regimes' exclusion.",
+   "new": "Depth n and link weights p,q are natural numbers. Every link uses the same pair, and the weight of a configuration is the product over its links. The recurrences, the first moment, the first-moment upper inequality and cross-multiplied monotonicity allow zero weights. Whole-mass positivity and both positive-floor equivalences assume 0 < p+q. The explicit failure at depth 4b also assumes p ≤ q and takes arbitrary natural a,b with a > 0.",
+   "why": "Apply with or without the fold. Give positivity its exact scope, with the quantifiers of share_falls and floor_iff."
+  },
+  {
+   "n": 20,
+   "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+   "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+   "path": [
+    "hypotheses",
+    2,
+    "en"
+   ],
+   "op": "replace",
+   "old": "The floor and its approach take c + q = p (so c = p − q, possibly zero); the upper bound at and below the threshold takes p ≤ q, the lower bound q ≤ p.",
+   "new": "The explicit floor and its error estimate take a natural c with c+q=p, including c=0. The bound (n+4)Sₙ ≤ 4Tₙ takes p ≤ q, and 3Tₙ ≤ (n+3)Sₙ takes q ≤ p. Their conjunction at p=q holds by cross-multiplication for every natural p.",
+   "why": "Apply with or without the fold. Separate the two weak orders from one another and from positivity of the whole."
+  },
+  {
+   "n": 21,
+   "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+   "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "path": [
+    "statement",
+    "en"
+   ],
+   "op": "replace",
+   "old": "On the binary tree with natural product weights p for kept links and q for dropped links, suppose p < q and c + p = q. With m = 2p/(p+q), the share joined to depth n is at least [(2q+p)c/(2q²)]·m^n and at most m^n at every depth.",
+   "new": "The share joined to depth n lies between (K/(2q²))·m^n and m^n at every natural depth n when the full binary tree has common natural kept and dropped link weights p and q, p < q, and c is natural with c+p=q. Here D=p+q, m=2p/D and K=(2q+p)c. Each configuration weighs the product over its links. Tₙ is the whole mass and Sₙ is the mass of configurations with a kept path from root to leaf. Both K and 2q² are positive in this case.\n\nFor all natural p,q,n, the upper inequality is SₙD^n ≤ (2p)^n Tₙ. Under c+p=q alone, (2p)^n(KTₙ+pD Sₙ) ≤ 2q²D^n Sₙ, hence K(2p)^n Tₙ ≤ 2q² SₙD^n. At n=0 the stronger inequality is an equality because T₀=S₀=1 and K+pD=2q².\n\nFor arbitrary natural t, r, e, d, W, Y and f with 2r+e=t, f+rY=2tW and dW ≤ f, the one-step inequality gives 2·(d·e·(tW)² + r·t·f·(rY)) ≤ (d·e·W + r·t·Y)·(tf). On the configuration lists at each of n=0,1,2, weights (1,2) give 5·2^n Tₙ ≤ 8·Sₙ·3^n and Sₙ·3^n ≤ 2^n Tₙ. Weights (1,3) give 14·2^n Tₙ ≤ 18·Sₙ·4^n and Sₙ·4^n ≤ 2^n Tₙ.",
+   "why": "Apply with or without the fold. Give the exact two-sided claim, the gap-only refinement and depth-zero identity, the arbitrary one-step inputs, and the two finite checks."
+  },
+  {
+   "n": 22,
+   "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+   "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "path": [
+    "laws",
+    0,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Where c + p = q, write t = p+q, T n for the whole weight and S n for the weight joined to depth n. At every n, (2p)^n·((2q+p)c·T n + pt·S n) ≤ 2q²·t^n·S n. Equality holds at depth zero since T 0 = S 0 = 1 and (2q+p)c + pt = 2q². The induction uses the factor f of p·S n in S (n+1), with 2p+c=t, f+p·S n=2t·T n and (2q+p)·T n≤f.",
+   "new": "For natural p,q,c with c+p=q, put D=p+q and K=(2q+p)c. Write Tₙ for the whole mass and Sₙ for the joined mass on the full depth-n tree with common product weights p:q. At every natural n, (2p)^n(KTₙ+pD Sₙ) ≤ 2q²D^n Sₙ. Equality holds at n=0 since T₀=S₀=1 and K+pD=2q². For arbitrary natural t,p,c,d,W,S,f with 2p+c=t, f+pS=2tW and dW ≤ f, the step inequality is 2·(d·c·(tW)² + p·t·f·(pS)) ≤ (d·c·W + p·t·S)·(tf). The induction uses t=D, d=2q+p, W=Tₙ, S=Sₙ and f=DTₙ+pUₙ+qTₙ, where Uₙ is the unjoined mass.",
+   "why": "Apply with or without the fold. Give weighted_step at its general natural binders and three hypotheses before its tree specialization."
+  },
+  {
+   "n": 23,
+   "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+   "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "path": [
+    "hypotheses",
+    1,
+    "en"
+   ],
+   "op": "replace",
+   "old": "The cross-multiplied lower bound takes c + p = q alone, including p = 0. Under that equation, p < q is equivalent to 0 < c and makes both parts of the lower prefactor positive. The stock first-moment upper inequality holds for all natural p and q.",
+   "new": "For any natural c with c+p=q, the coefficient identity and both cross-multiplied lower estimates hold, including when p=0 or c=0. Adding p < q makes the numerator (2q+p)c and denominator 2q² positive in subcritical_rate. The first-moment upper inequality holds for all natural p,q,n. The standalone one-step inequality only requires natural t,p,c,d,W,S,f with 2p+c=t, f+pS=2tW and dW ≤ f.",
+   "why": "Apply with or without the fold. Separate the general algebraic step, the gap-only estimates and the strict regime used to divide."
+  },
+  {
+   "n": 24,
+   "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+   "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "path": [
+    "next_delta",
+    "en"
+   ],
+   "op": "replace",
+   "old": "For 0 < p < q, prove that the normalized share S n·(p+q)^n / ((2p)^n·T n) is nonincreasing, identify its limit as the best uniform lower prefactor and seek sharper bounds on it.",
+   "new": "For 0 < p < q, prove that the joined share divided by (2p/(p+q))^n is nonincreasing with depth. Its consecutive-depth comparison in counts is (p+q)·S(n+1)·T(n) ≤ 2p·S(n)·T(n+1). Identify the limit of the normalized share as the best lower prefactor uniform in n and seek sharper bounds on it.",
+   "why": "Apply with or without the fold. The comparison of consecutive normalized shares and the optimal lower prefactor are outstanding at both stages."
+  }
+ ],
+ "without_the_fold": {
+  "numbered_edits": [
+   7,
+   8,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "alternatives": [
+   {
+    "instead_of": 9,
+    "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+    "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+    "path": [
+     "validation_scope",
+     "en"
+    ],
+    "op": "replace",
+    "old": "Scratch builds of the core overlay through the lane queue: Becoming.TreeThreshold (78 theorems, 96 declarations) reports no unclean module and an empty axiom list at the hash bound here; the row's joint scratch build of the same bytes reports the same (payload-scratch-build.json in the row's study folder). The values at depths 0 to 2 were written before the build and are checked by decide on the listing. Two statement reads by a reader who did not write the Lean, the second of the revision; the core receipt is bound at landing.",
+    "new": "Row MP2’s independent reader reviewed the original and revised statements. The values through depth 2 were checked by decide on the configuration list, and the depth-3 witnesses by the recurrences. TR-30E bound the landed TreeThreshold proof to core receipt 20261130T092030.410040Z. The MP6 payload-scratch-build.json covers nine core modules with an empty unclean list and empty declaration axiom reports for all nine. At the payload TreeThreshold has 78 theorems and 96 declarations. Its first-moment upper inequality is proved in TreeThreshold. The MP6 tree reader checked the placed payload. The train that lands MP6 runs core verification and binds the installed proofs to its receipt."
+   },
+   {
+    "instead_of": 10,
+    "file": "theories/becoming/results/records/tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.json",
+    "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+    "path": [
+     "history"
+    ],
+    "op": "append",
+    "new": {
+     "en": "30 November 2026, row MP6, lane tree. Completed the English statement, laws and hypotheses from the Lean declarations, including the floor-exclusion witness, the two one-sided bounds and the zero-weight cases. Recorded the payload’s mass-preserving tree coding and the remaining step of identifying kept-line counts with kept-chain counts. Updated the validation scope to distinguish the MP2 core binding from the MP6 payload checks. AI-written."
+    }
+   },
+   {
+    "instead_of": 12,
+    "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+    "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+    "path": [
+     "validation_scope",
+     "en"
+    ],
+    "op": "replace",
+    "old": "The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: Becoming.TreeSubcritical (7 theorems, 7 declarations), importing only Becoming.TreeThreshold, with no unclean module and an empty axiom list; the lane's own build (build.json) came before one docstring sentence changed. The depth 0 to 2 cases are checked by decide on the listing, not through the theorems. A reader who did not write the Lean checked the algebra by hand and by exact arithmetic; the core receipt is bound at landing.",
+    "new": "Row MP4’s independent reader checked the algebra by hand and exact arithmetic. The two pairs of weights at depths 0 through 2 were checked by decide on the listing. TR-30H bound the landed TreeSubcritical proof to core receipt 20261130T122854.873128Z. The MP6 payload-scratch-build.json covers nine core modules with an empty unclean list and empty declaration axiom reports for all nine. At the payload TreeSubcritical imports Becoming.TreeThreshold and has 7 theorems and 7 declarations. The train that lands MP6 runs core verification and binds the installed proofs to its receipt."
+   },
+   {
+    "instead_of": 13,
+    "file": "theories/becoming/results/records/tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json",
+    "record": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+    "path": [
+     "history"
+    ],
+    "op": "append",
+    "new": {
+     "en": "30 November 2026, row MP6, lane tree. Completed the English statement and the induction law from the Lean declarations, with independent natural inputs for the one-step inequality. Distinguished the gap-only lower estimates from the strictly subcritical two-sided rate. Updated the validation scope and specified the consecutive-depth comparison for the normalized share as the next step. AI-written."
+    }
+   }
+  ]
+ }
+}

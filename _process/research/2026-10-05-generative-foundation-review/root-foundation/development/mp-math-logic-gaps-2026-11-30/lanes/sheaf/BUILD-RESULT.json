@@ -1,0 +1,251 @@
+{
+ "lane": "sheaf (row MP, lane 14)",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/overlay/Becoming/LinearGluing.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/overlay/Becoming/FieldElimination.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/overlay/Becoming/LinearGluingCases.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/DualGluing.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/build-LinearGluing.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/build-FieldElimination.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/build-LinearGluingCases.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/build-DualGluing.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/lister/SheafLister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/lister/lister-out.txt"
+ ],
+ "modules": [
+  "Becoming.LinearGluing",
+  "Becoming.FieldElimination",
+  "Becoming.LinearGluingCases",
+  "DualGluing (Mathlib side)"
+ ],
+ "theorems": [
+  {
+   "name": "Becoming.Amounts.Additive.totalOf",
+   "module": "Becoming.LinearGluing",
+   "statement": "An additive reading of amounts commutes with Amounts.totalOf over any list.",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.Amounts.difunctional_of_exchange",
+   "module": "Becoming.LinearGluing",
+   "statement": "Over cancellative amounts, if F and G both obey the exchange law, an equation F = G that holds at three corners of a rectangle holds at the fourth.",
+   "calls": "Amounts.add_comm"
+  },
+  {
+   "name": "Becoming.Weights.sum_comm_of_swap",
+   "module": "Becoming.LinearGluing",
+   "statement": "Weights.sum_comm's statement, with its types in Type, where alternatives commute.",
+   "calls": "Amounts.totalOf_swap, Amounts.totalOf_congr"
+  },
+  {
+   "name": "Becoming.LinearSystem.witness_value",
+   "module": "Becoming.LinearGluing",
+   "statement": "For an annihilating witness, the readings of the values at any reading total nothing.",
+   "calls": "Amounts.totalOf_swap, Amounts.totalOf_zero, Amounts.totalOf_congr"
+  },
+  {
+   "name": "Becoming.LinearSystem.contradicts_noGlobal",
+   "module": "Becoming.LinearGluing",
+   "statement": "If a witness of contexts read through additive maps into any commutative amounts contradicts, then NoGlobal S.support.",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.LinearSystem.contradicts_not_glues",
+   "module": "Becoming.LinearGluing",
+   "statement": "Under a contradiction, no Contextual world with S's within that respects S.support glues.",
+   "calls": "Contextual.not_glues"
+  },
+  {
+   "name": "Becoming.LinearSystem.met_le",
+   "module": "Becoming.LinearGluing",
+   "statement": "With DecidableEq on totals, a context-free reading meets at most m-1 of the m contexts of a contradiction.",
+   "calls": "Population.search (through unmet_of_contradicts)"
+  },
+  {
+   "name": "Becoming.LinearSystem.mixture_le",
+   "module": "Becoming.LinearGluing",
+   "statement": "Every mixture of readings meets at most m-1 of m on average (Gluing's form).",
+   "calls": "total_add, total_ones, total_le"
+  },
+  {
+   "name": "Becoming.LinearSystem.value_exchange",
+   "module": "Becoming.LinearGluing",
+   "statement": "If four readings agree claim by claim in crossed pairs, value v1 + value v3 = value v2 + value v4, at any arity.",
+   "calls": "Amounts.totalOf_add, Amounts.totalOf_congr"
+  },
+  {
+   "name": "Becoming.LinearSystem.support_exchange",
+   "module": "Becoming.LinearGluing",
+   "statement": "Over cancellative amounts, a context met by three readings crossed in this way is met by the fourth.",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.DiscreteField.met_or_contradicts",
+   "module": "Becoming.FieldElimination",
+   "statement": "Over a decided field, with claims Distinct, every list of rows either has one reading meeting all, or has a weighted selection whose coefficients total 0 on the claims and whose required totals do not.",
+   "calls": "Population.search, preimage_of_mem_map"
+  },
+  {
+   "name": "Becoming.DiscreteField.global_or_contradicts",
+   "module": "Becoming.FieldElimination",
+   "statement": "Field-system law: a context-free reading meets every listed context, or a weighted selection of them, read through scalings, Contradicts.",
+   "calls": "Amounts.Additive.totalOf, Amounts.totalOf_map"
+  },
+  {
+   "name": "Becoming.DiscreteField.noGlobal_iff",
+   "module": "Becoming.FieldElimination",
+   "statement": "With every context listed, NoGlobal of a field system holds iff some weighted selection read through scalings contradicts.",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.ParitySystem.contradicts_noGlobal_of_linear",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "Gluing's ParitySystem.contradicts_noGlobal; the lister finds the types alpha-equal.",
+   "calls": "LinearSystem.contradicts_noGlobal"
+  },
+  {
+   "name": "Becoming.ParitySystem.met_le_of_linear",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "Gluing's ParitySystem.met_le; the lister finds the types alpha-equal.",
+   "calls": "LinearSystem.met_le, total_map, total_congr, length_map"
+  },
+  {
+   "name": "Becoming.ParitySystem.mixture_le_of_linear",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "Gluing's ParitySystem.mixture_le; the lister finds the types alpha-equal.",
+   "calls": "LinearSystem.mixture_le"
+  },
+  {
+   "name": "Becoming.ParitySystem.global_or_contradicts_of_field",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "Gluing's ParitySystem.global_or_contradicts, keeping the contexts weighted true; the lister finds the types alpha-equal.",
+   "calls": "DiscreteField.global_or_contradicts, oddOver_congr, true_of_ne_false"
+  },
+  {
+   "name": "Becoming.World.conserves_difunctional_of_exchange",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "World.conserves_difunctional; the lister finds the types alpha-equal.",
+   "calls": "Amounts.difunctional_of_exchange (at Amounts.whole), add_right_cancel"
+  },
+  {
+   "name": "Becoming.Klein.character_contradicts",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "On Z2xZ2 with one claim, pinned=(0,1) and moved second coordinate=0: reading the pinned context by its second coordinate and the moved context by its first, into Z2, contradicts.",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.Klein.no_selection_witness",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "For every ks : List Ctx, the selection ks with identity readings does not Contradict.",
+   "calls": "Amounts.totalOf_map"
+  },
+  {
+   "name": "Becoming.Klein.noGlobal",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "NoGlobal of the Klein system (each context is met alone: Klein.each_met).",
+   "calls": "LinearSystem.contradicts_noGlobal"
+  },
+  {
+   "name": "Becoming.FourCycle.noGlobal / unforced / local_",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "The five contexts a=b, b=c, c=d, d∨a, ¬(a∧c) are Local and Unforced and have no global reading.",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.FourCycle.relaxation_met",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "Let S be any LinearSystem on the four claims over cancellative Amounts whose contexts each contain one of the five. Then the all-false reading meets every context of S.",
+   "calls": "LinearSystem.support_exchange"
+  },
+  {
+   "name": "Becoming.FourCycle.da_not_separable",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "For no separable constraint over cancellative amounts is the support exactly d∨a.",
+   "calls": "LinearSystem.support_exchange"
+  },
+  {
+   "name": "Becoming.FourCycle.no_witness / no_parity_witness",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "No witness of any such relaxation contradicts, and no relaxing ParitySystem has a contradicting selection.",
+   "calls": "LinearSystem.contradicts_noGlobal; ParitySystem.contradicts_noGlobal (Gluing); relaxation_met"
+  },
+  {
+   "name": "Becoming.Square3.selection_contradicts / weighted_contradicts / noGlobal",
+   "module": "Becoming.LinearGluingCases",
+   "statement": "Over Z3, rows sum to 0 and columns to 0,0,1. Two selections contradict: rows once with columns twice (identity readings), and rows weighted 1 with columns weighted 2. So NoGlobal holds.",
+   "calls": "LinearSystem.contradicts_noGlobal"
+  },
+  {
+   "name": "DualGluing.noGlobal_iff_dual_witness",
+   "module": "DualGluing",
+   "statement": "Over a field F, with finite K and C and linear parts G→M: NoGlobal(Σc part k c (v c) = target k) ↔ ∃ χ : K → Dual F M, (∀ c g, Σk χk(part k c g)=0) ∧ Σk χk(target k) ≠ 0.",
+   "calls": "Submodule.exists_dual_map_eq_bot_of_notMem, LinearMap.apply_single, Fintype.sum_pi_single"
+  },
+  {
+   "name": "DualGluing.noGlobal_iff_weights",
+   "module": "DualGluing",
+   "statement": "Fredholm alternative over any field: NoGlobal(Σc a k c * v c = b k) ↔ ∃ w, (∀ c, Σk w k * a k c = 0) ∧ Σk w k * b k ≠ 0.",
+   "calls": "DualGluing.noGlobal_iff_dual_witness"
+  }
+ ],
+ "build": {
+  "runs": 10,
+  "unclean": "[] for all three core modules (run 7, the last core build)",
+  "with_axioms": "{} for Becoming.LinearGluing (19 theorems), Becoming.FieldElimination (14) and Becoming.LinearGluingCases (39)",
+  "theorem_count": 75,
+  "mathlib_clean": "DualGluing.lean: exit 0 with no messages (run 10). Its two theorems use propext, Classical.choice and Quot.sound (run 9, #print axioms). No sorry, no private."
+ },
+ "tests": [
+  {
+   "test": "(1) Gluing's contradicts_noGlobal, met_le and mixture_le, and World.conserves_difunctional, rederived verbatim, each by a call of the general theorem, with 0 axioms",
+   "result": "passed",
+   "why": "The lister reports alpha_equal=true for all four pairs. contradicts_noGlobal_of_linear calls LinearSystem.contradicts_noGlobal, met_le_of_linear calls met_le, mixture_le_of_linear calls mixture_le, and conserves_difunctional_of_exchange calls difunctional_of_exchange. with_axioms {}."
+  },
+  {
+   "test": "(1, critic) a theorem with Weights.sum_comm's verbatim statement, as one call of the swap law",
+   "result": "narrowed",
+   "why": "Weights.sum_comm_of_swap calls Amounts.totalOf_swap. Its types sit in Type, not Type u, because Amounts lives in Type. It is therefore not verbatim."
+  },
+  {
+   "test": "(2) Klein: characters are needed; no selection witness, a character witness, each context met",
+   "result": "passed",
+   "why": "no_selection_witness, character_contradicts and each_met compile with 0 axioms. The arithmetic was already fixed, so the risk was low."
+  },
+  {
+   "test": "(2, critic) Square3 over Z3: the identity selection [r0,r1,r2,c0,c0,c1,c1,c2,c2] contradicts",
+   "result": "passed",
+   "why": "Square3.selection_contradicts compiles. The claim that Square3 needs a weight other than one is withdrawn."
+  },
+  {
+   "test": "(3) FourCycle: noGlobal, unforced, relaxation_met over every cancellative amounts (d∨a case by one support_exchange call), no_parity_witness through Gluing; nothing named cohomological",
+   "result": "passed",
+   "why": "The lister shows relaxation_met calling support_exchange and no_parity_witness calling ParitySystem.contradicts_noGlobal. I added da_not_separable."
+  },
+  {
+   "test": "(4) Mathlib side: noGlobal_iff_character_witness with only the three standard axioms",
+   "result": "narrowed",
+   "why": "Mathlib.Algebra.Module.CharacterModule and Algebra.Module.Injective have no built oleans at the pin. I built the field form instead, noGlobal_iff_dual_witness plus noGlobal_iff_weights. The abelian-group form is not proved."
+  },
+  {
+   "test": "(5) Stage 2: ParitySystem.global_or_contradicts_of_field, Gluing's verbatim statement, through DiscreteField.global_or_contradicts at boolField, 0 axioms",
+   "result": "passed",
+   "why": "The lister reports alpha_equal=true and shows the call. FieldElimination is 356 lines."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "Scout P5: Square3 over Z3 is an obstruction whose witness needs a weight other than one, which no Z2 form expresses.",
+   "counterexample": "Square3.selection_contradicts: identity readings over the selection [row0,row1,row2,col0,col0,col1,col1,col2,col2]. Each cell totals 1+1+1=0 and the targets total 2≠0 (0 axioms).",
+   "end_form": "Over a prime field every weight is a repetition. Square3 is kept as an instance with both witnesses (selection_contradicts, weighted_contradicts). The sharp point is Klein: over Z2×Z2, no selection with identity readings contradicts, while coordinate readings do."
+  },
+  {
+   "original": "Mathlib P4: noGlobal_iff_character_witness over any abelian groups via CharacterModule.",
+   "counterexample": "Not false. It cannot be built at this pin: the CharacterModule and Algebra.Module.Injective oleans are absent.",
+   "end_form": "DualGluing.noGlobal_iff_dual_witness, over any field with linear parts and Dual functionals. The abelian-group form stays not proved."
+  }
+ ],
+ "taken_and_left": "Taken from the critic's list of misses:\n(1) Stock sums. Amounts.totalOf is the only sum used, with totalOf_add, totalOf_zero, totalOf_congr and totalOf_swap. A commutative monoid enters as Amounts.unordered, Amounts under the order that relates every two. The Weights bridge has three parts: Weights.amounts, Weights.totalOf_amounts and Weights.Hom.additive. Weights.sum_comm becomes a case of totalOf_swap at Type.\n(3) The general exchange law replaces value_rect: value_exchange and support_exchange.\n(4) Rect is renamed SumExchange.\n(5) The Square3 claim is withdrawn, with a witness checked in Lean.\nAdded: FourCycle.da_not_separable, which locates the wall.\n\nLeft:\n- Amounts.toSumLaws: not needed, since Amounts is itself the object.\n- (6) The Int x+x=1 companion: an additive parity map on the core's Int was not attempted within the cap.\n- (7) ContextualRuns and ParityReadings would inherit the general bound. Named here for the owner; nothing built.\n- (2) SY's tree is joined-7: noted. The WeightedCourses bridge with Distinct and listing premises was not built and goes to SY as a note.\n- Rewiring Gluing onto these modules is owed. Gluing can import LinearGluing and FieldElimination without a cycle.\n\nCut: the CharacterModule form, because its oleans are absent.",
+ "stacked_on": "",
+ "doubts": "- Reading a commutative monoid as Amounts with the trivial order is a device. The owners may prefer a minimal additive structure placed below Amounts.\n- 'LinearSystem' names a separable constraint. part is not assumed additive, and the docstring says so.\n- Weights.sum_comm_of_swap is not verbatim: it is restricted to universe 0.\n- Two proofs of Gluing's parity laws now stand until Gluing is rewired.\n- Run 5 failed for an outside reason: another session's lake build had removed batteries, aesop and Qq oleans, and its repair finished at 02:42. It is counted as a run.\n- The lister ran with the toolchain lean and LEAN_PATH set to the scratch build directory, not through lake.\n- FourCycle and Square3 are logical models; no physical realization is claimed.\n- Whether the Abramsky et al. cohomology invariant detects FourCycle is not shown.\n- Only focused scratch builds and single-file compiles were run. The full suite, core run and gate were deliberately not run.",
+ "report": "The lane gives Gluing's parity obstruction one general form for separable constraints over any commutative amounts. Gluing becomes a case of it by proof term, and the lane also proves where such witnesses stop.\n\nBecoming.LinearGluing (core, 0 axioms). LinearSystem has constraints of any arity. Each context's total is a sum of per-claim contributions in an Amounts, and the only sum used is the stock's totalOf. A witness is a list of contexts with repetition, each read through an additive map into any amounts.\n- Soundness: witness_value, contradicts_noGlobal, and contradicts_not_glues (through Contextual.not_glues).\n- Gluing's two bounds in general form: met_le (m−1 of m) and mixture_le.\n- The exchange law at every arity: value_exchange and support_exchange. Its difunctional form is difunctional_of_exchange.\n- Bridges to the stock: Weights.amounts, Hom.additive and sum_comm_of_swap.\n\nBecoming.FieldElimination (core, 0 axioms). Gaussian elimination over any decided field (DiscreteField extends Weights), step for step after Gluing. It proves met_or_contradicts, global_or_contradicts and noGlobal_iff: over a field, weighted selections are the only obstruction.\n\nBecoming.LinearGluingCases (core, 0 axioms).\n- Gluing's contradicts_noGlobal, met_le, mixture_le and global_or_contradicts, and World.conserves_difunctional, are each restated verbatim and proved by a call of the general theorems; the lister finds every statement alpha-equal.\n- Klein, a sharp point: over Z2×Z2, Gluing's form of witness (repetition with identity readings) never contradicts, while coordinate readings into Z2 do.\n- FourCycle, a wall: a local, unforced model with no global reading. Every separable relaxation over cancellative amounts is met by the all-false reading, because d∨a breaks the exchange law (da_not_separable). So the separable obstruction is sound but not complete beyond parity.\n- Square3 over Z3 is an instance. Repetition already contradicts, so the scout's claim that it needs a weight other than one is withdrawn.\n\nMathlib side, DualGluing.lean (clean; propext, Classical.choice and Quot.sound only).\n- noGlobal_iff_dual_witness: completeness over any field and any vector spaces, through linear functionals.\n- noGlobal_iff_weights: the Fredholm alternative, the twin of the core field law.\n- The ℚ/ℤ character form for abelian groups was not built, because CharacterModule's olean is absent at the pin. That narrowing is reported.\n\nRuns: 10, one of which failed because another session's dependency rebuild had removed oleans. Only focused builds ran; the full suite was deliberately deferred.\n\nOwed:\n- Rewiring Gluing onto these modules (owner's choice).\n- The WeightedCourses bridge, as a note to SY. It needs Distinct configurations and listed steps.\n- The Int companion, and the downstream inheritance of the bound by ContextualRuns and ParityReadings."
+}

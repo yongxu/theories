@@ -1,0 +1,349 @@
+{
+  "schema_version": 2,
+  "id": "near-aggregation-on-a-cycle",
+  "title": {
+    "en": "Near aggregation of two places on a cycle"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T21:40:00+00:00",
+  "statement": {
+    "en": "A rule giving a place of a cycle of n places to each pair of its places, symmetric, giving each agreed place itself and near (pairs one step apart in one coordinate, the step from n − 1 to 0 included, have outcomes at most one step apart), exists exactly where 1 ≤ n ≤ 4; near also across both coordinates, exactly where 1 ≤ n ≤ 3."
+  },
+  "laws": [
+    {
+      "en": "On a cycle of n places, 0 after n − 1, two places are near where they are equal or one is the place after the other. A step's turn is (0, 0), (1, 0) forward or (0, 1) back, and a walk's turns add those of its steps. On at least three places a near step taken back has the swapped turn; at two places some near step does not.",
+      "declarations": [
+        "Becoming.CircleAggregation.next",
+        "Becoming.CircleAggregation.Near",
+        "Becoming.CircleAggregation.decidableNear",
+        "Becoming.CircleAggregation.Near.symm",
+        "Becoming.CircleAggregation.move",
+        "Becoming.CircleAggregation.turns",
+        "Becoming.CircleAggregation.turns_congr",
+        "Becoming.CircleAggregation.move_reverse",
+        "Becoming.CircleAggregation.move_reverse_fails_two"
+      ]
+    },
+    {
+      "en": "Along a walk whose first m steps are near, at each step t ≤ m the start plus the forward turns plus n·b equals the place reached plus the backward turns plus n·a, for some a and b, with no bound on the walk's values. So a closed near walk has turns alike (n·a, n·b), alike (0, 0) with fewer than n steps, and a walk with first and last places below n is closed exactly when its turns are so alike.",
+      "declarations": [
+        "Becoming.CircleAggregation.turns_track",
+        "Becoming.CircleAggregation.closed_turns_whole",
+        "Becoming.CircleAggregation.turns_le",
+        "Becoming.CircleAggregation.eq_of_wrap",
+        "Becoming.CircleAggregation.short_closed_turns_zero",
+        "Becoming.CircleAggregation.closed_iff_turns_whole"
+      ]
+    },
+    {
+      "en": "For any edge labels h, v on the grid 0, …, N valued in difference pairs, every cell is flat, right then up alike up then right, exactly when some potential has h and v as its differences at every edge; then the sum along the staircase from (0, 0) to (N, N) is alike the sum along row 0 to column N plus the sum up column N.",
+      "declarations": [
+        "Becoming.CircleAggregation.rowSum",
+        "Becoming.CircleAggregation.colSum",
+        "Becoming.CircleAggregation.stairSum",
+        "Becoming.CircleAggregation.Flat",
+        "Becoming.CircleAggregation.gridPotential",
+        "Becoming.CircleAggregation.potential_first",
+        "Becoming.CircleAggregation.potential_second",
+        "Becoming.CircleAggregation.flat_iff_potential",
+        "Becoming.CircleAggregation.stair_same_row_then_column"
+      ]
+    },
+    {
+      "en": "For a near rule on the torus whose cells are flat for the outcome's turns, the staircase's turns are alike the turns along row 0 plus those up column 0, with no symmetry or agreement assumed. Every cell of a near grid is flat on at least five places, and on at least four where outcomes at pairs one step apart in both coordinates are near, a triangle of near steps there having no net turn.",
+      "declarations": [
+        "Becoming.CircleAggregation.NearGrid",
+        "Becoming.CircleAggregation.NearRule",
+        "Becoming.CircleAggregation.hMove",
+        "Becoming.CircleAggregation.vMove",
+        "Becoming.CircleAggregation.rowTurns",
+        "Becoming.CircleAggregation.columnTurns",
+        "Becoming.CircleAggregation.stairTurns",
+        "Becoming.CircleAggregation.CellsFlat",
+        "Becoming.CircleAggregation.stair_turns_same_row_add_column_of_flat",
+        "Becoming.CircleAggregation.cells_flat_of_five",
+        "Becoming.CircleAggregation.triangle_same",
+        "Becoming.CircleAggregation.cells_flat_of_diagonal",
+        "Becoming.CircleAggregation.stair_turns_same_row_add_column"
+      ]
+    },
+    {
+      "en": "On at least two places, no near rule on the torus with flat cells and stairs flat against the diagonal steps they span is both symmetric and unanimous. With flat cells symmetry makes the staircase turn alike (n·(a + a), n·(b + b)) for some a, b; with flat stairs the agreed outcomes turn alike it, so alike no (n·j, n·l) with j + l odd, by the kernel's parity atom; unanimity gives (n, 0).",
+      "declarations": [
+        "Becoming.CircleAggregation.StairFlat",
+        "Becoming.CircleAggregation.Anonymous",
+        "Becoming.CircleAggregation.Unanimous",
+        "Becoming.CircleAggregation.anonymous_stair_turns_even_of_flat",
+        "Becoming.CircleAggregation.stair_turns_same_diagonal_turns_of_stairFlat",
+        "Becoming.CircleAggregation.anonymous_diagonal_turns_even_of_flat",
+        "Becoming.CircleAggregation.anonymous_diagonal_not_odd_of_flat",
+        "Becoming.CircleAggregation.unanimous_diagonal_next",
+        "Becoming.CircleAggregation.unanimous_diagonal_turns_once",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat_and_stair"
+      ]
+    },
+    {
+      "en": "Stairs are flat on at least four places wherever the agreed outcomes form a near walk, which unanimity gives, and on at least five a symmetric near rule's staircase turns alike (n·(a + a), n·(b + b)) for some a, b. So on at least four places no symmetric, unanimous near rule on the torus has flat cells; on at least five none exists; and on at least four none is near across steps in both coordinates.",
+      "declarations": [
+        "Becoming.CircleAggregation.stairFlat_of_four",
+        "Becoming.CircleAggregation.stair_turns_same_diagonal_turns",
+        "Becoming.CircleAggregation.unanimous_diagonal_near",
+        "Becoming.CircleAggregation.anonymous_stair_turns_even",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule_of_diagonal"
+      ]
+    },
+    {
+      "en": "Symmetric, unanimous near rules on the torus exist with flat stairs and a cell not flat at four places, with flat cells and a stair not flat at three, and with both flat at one place. At three places every two places are near, and one such rule, near across steps in both coordinates, has a cell not flat. The four-place rule's staircase turns alike (4, 0).",
+      "declarations": [
+        "Becoming.CircleAggregation.fourTable",
+        "Becoming.CircleAggregation.fourRule",
+        "Becoming.CircleAggregation.four_places_admit",
+        "Becoming.CircleAggregation.threeTable",
+        "Becoming.CircleAggregation.threeRule",
+        "Becoming.CircleAggregation.near_three",
+        "Becoming.CircleAggregation.three_places_admit_diagonal",
+        "Becoming.CircleAggregation.flatThreeTable",
+        "Becoming.CircleAggregation.flatThreeRule",
+        "Becoming.CircleAggregation.three_places_admit_flat",
+        "Becoming.CircleAggregation.oneRule",
+        "Becoming.CircleAggregation.flat_and_stair_each_needed",
+        "Becoming.CircleAggregation.four_stair_turns_once"
+      ]
+    },
+    {
+      "en": "On at least five places: the first party's place, with n read as 0, is a unanimous near rule on the torus that is not symmetric; a fixed place is a symmetric near rule on the torus that is not unanimous; the lower place, clipped at n − 1, is a symmetric, unanimous near rule on the grid not reading place n as 0; the lower place with n read as 0 is symmetric, unanimous and wrapped, and not near.",
+      "declarations": [
+        "Becoming.CircleAggregation.chairRule",
+        "Becoming.CircleAggregation.chair_wall",
+        "Becoming.CircleAggregation.fixedRule",
+        "Becoming.CircleAggregation.fixed_wall",
+        "Becoming.CircleAggregation.cutGrid",
+        "Becoming.CircleAggregation.cut_wall",
+        "Becoming.CircleAggregation.jumpRule",
+        "Becoming.CircleAggregation.jump_wall",
+        "Becoming.CircleAggregation.each_condition_needed"
+      ]
+    },
+    {
+      "en": "A symmetric, unanimous near rule on the torus of n places exists exactly where 1 ≤ n ≤ 4, and one also near across steps in both coordinates exactly where 1 ≤ n ≤ 3; at n = 0 no rule has a value below n.",
+      "declarations": [
+        "Becoming.CircleAggregation.twoTable",
+        "Becoming.CircleAggregation.twoRule",
+        "Becoming.CircleAggregation.near_two",
+        "Becoming.CircleAggregation.two_diag",
+        "Becoming.CircleAggregation.anonymous_unanimous_near_exists_iff",
+        "Becoming.CircleAggregation.anonymous_unanimous_diagonal_near_exists_iff"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Places are the naturals below n on a cycle, 0 after n − 1; two places are near where they are equal or one is the place after the other. Turns are pairs (forward, backward) of naturals, compared as the core's difference pairs: (a, b) is alike (c, d) where a + d = c + b."
+    },
+    {
+      "en": "A near grid on 0, …, N has values below n at every pair and near outcomes at every two pairs one step apart in one coordinate; a near rule on the torus also gives place N the outcome of place 0 in either argument. The main theorems take N = n."
+    },
+    {
+      "en": "Symmetric: the outcome at (x, y) is that at (y, x) for x, y ≤ N. Unanimous: the outcome at (x, x) is x for every x below n. Nearness across both coordinates, where assumed: outcomes at (x, y) and (x + 1, y + 1) are near for x, y below n."
+    },
+    {
+      "en": "Flat cells and flat stairs, stated of the outcome's turns, are the premises of the two-condition law, on at least two places; its cases take at least four or five places."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Five places in the main theorem cannot be lowered: at four places a symmetric, unanimous near rule on the torus exists, with a cell that is not flat.",
+      "kind": "non-implication",
+      "witness": "Becoming.CircleAggregation.four_places_admit"
+    },
+    {
+      "en": "Each premise of the two-condition law is needed: walls at four places with a cell not flat, at three with a stair not flat, and at one place with both flat.",
+      "kind": "non-implication",
+      "witness": "Becoming.CircleAggregation.flat_and_stair_each_needed"
+    },
+    {
+      "en": "With nearness across both coordinates, four places cannot be lowered: at three places a symmetric, unanimous rule near in all three directions exists, with a cell that is not flat.",
+      "kind": "non-implication",
+      "witness": "Becoming.CircleAggregation.three_places_admit_diagonal"
+    },
+    {
+      "en": "On at least five places each of symmetry, unanimity, the wrap and nearness is needed: a chair, a fixed place, the cycle cut open at one seam and a wrapped lower place each meet the other three.",
+      "kind": "non-implication",
+      "witness": "Becoming.CircleAggregation.each_condition_needed"
+    },
+    {
+      "en": "At two places a step back is not the swapped turn, so the reversal law's premise of three places cannot be lowered to two.",
+      "kind": "non-implication",
+      "witness": "Becoming.CircleAggregation.move_reverse_fails_two"
+    },
+    {
+      "en": "That one-step nearness on the discrete torus is the continuity an actual aggregation needs is a reading; the thresholds of five and four places depend on it.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "Continuous rules on the circle, the setting of Chichilnisky's theorem, and rules for more than two parties lie outside these theorems.",
+      "kind": "scope"
+    },
+    {
+      "en": "Restricted profiles, abstention (the circular mean has no answer at antipodal pairs), and agreement kept up to a rotation or reflection of the cycle are not stated.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The joint scratch build of row MP's 30 core modules on main's tree, of these bytes, ends with no unclean module and empty axiom reports for all 146 declarations of the module, 109 of them theorems. The proof-term lister shows the calls the laws name, down to Kernel.FiniteCounting.two_ne_odd. Two independent reads and a confirm checked the statements by hand; an exhaustive enumeration at two to four places found no symmetric, unanimous near rule with both flat conditions."
+  },
+  "next_delta": {
+    "en": "Bind the integrated core receipt to the checked source. Then the two-player exact-potential criterion as a case of the grid potential law, the rotation and reflection cases of the odd law, and a form for more than two parties."
+  },
+  "correspondence": {
+    "en": "Topological social choice. Chichilnisky ('Social choice and the topology of spaces of preferences', Advances in Mathematics 37, 1980) proved that no continuous rule from pairs of points of the circle to the circle is anonymous and unanimous; the older form for means on the circle is G. Aumann's (1943) and Eckmann's (1954), as the AI recalls. Here continuity is read as one-step nearness on the discrete torus, and the proof is the degree argument made finite: discrete path lifting on the cycle, a discrete Stokes step on the grid, symmetry making the diagonal's degree twice the row's, unanimity making it one. The fair rule on the cycle cut open reads beside Chichilnisky and Heal (1983) on contractible spaces, which is not stated here. Baigent (1987, Quarterly Journal of Economics 102, 161–169; see Huang 2004, Social Choice and Welfare 23, 315–332, on a gap in its odd case) is an earlier discrete analogue: anonymity, unanimity and preservation of proximity under a metric are inconsistent on finitely many alternatives; Baryshnikov (1993) gives the simplicial account. The thresholds here are those of discrete homotopy theory: with nearness one step in one coordinate (the box product), the cycle of n places has fundamental group Z exactly for n at least 5 in A-homotopy theory (Barcelo, Kramer, Laubenbacher and Weaver 2001, Advances in Applied Mathematics 26; Babson, Barcelo, de Longueville and Laubenbacher 2006, Journal of Algebraic Combinatorics 24), and the discrete path lifting is that theory's covering argument; with nearness in both coordinates at once (the strong product), the four-place threshold matches the reflexive cycles of length at least 4, which are not contractible and admit no near-unanimity polymorphism (Larose and Tardif 2004, Advances in Mathematics 189). No paper stating this cycle form was found, and no novelty is claimed for the combinatorics. Readings, not containments; all locators unverified, from the AI's knowledge."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
+  "aliases": [
+    "topological social choice, finite two-party form",
+    "discrete lifting lemma on a cycle",
+    "grid potential law",
+    "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule",
+    "Becoming.CircleAggregation.anonymous_unanimous_near_exists_iff",
+    "Becoming.CircleAggregation.flat_iff_potential"
+  ],
+  "dependencies": [],
+  "related": [
+    {
+      "id": "a-swap-symmetric-assignment-singles-out-none",
+      "detail": {
+        "en": "A predicate kept by exchanging two roles holds of neither alone; here a rule kept by exchanging two parties and keeping their agreement is not near on a cycle of at least five places. Joined by telling, not by proof term."
+      }
+    },
+    {
+      "id": "gluing-under-parity",
+      "detail": {
+        "en": "Gluing.Cycle.telescope counts the parities along the path 0, …, n as those of its two ends, the step by which a cycle of equal-or-differ relations with an odd number of differ relations contradicts, a gluing obstruction; the turns here count the rounds a near walk makes on a cycle. Joined by telling, not by proof term."
+      }
+    },
+    {
+      "id": "readings-within-what-they-read",
+      "detail": {
+        "en": "Its law names the parity atom as Diagonal.two_ne_odd, a restatement of the kernel's Kernel.FiniteCounting.two_ne_odd; the odd law here calls the kernel's form directly."
+      }
+    },
+    {
+      "id": "arrow-aggregation",
+      "detail": {
+        "en": "Arrow's theorem for weak orders, another obstruction to aggregation treating voters alike, reached by decisive coalitions rather than by turns. No proof-term join."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
+      "role": "proof",
+      "sha256": "a71139f8e619e99e1e3c1b71d473b75dea1beb349698170a9d10bbb6c9cd706f",
+      "declarations": [
+        "Becoming.CircleAggregation.next",
+        "Becoming.CircleAggregation.Near",
+        "Becoming.CircleAggregation.decidableNear",
+        "Becoming.CircleAggregation.Near.symm",
+        "Becoming.CircleAggregation.move",
+        "Becoming.CircleAggregation.turns",
+        "Becoming.CircleAggregation.turns_congr",
+        "Becoming.CircleAggregation.move_reverse",
+        "Becoming.CircleAggregation.move_reverse_fails_two",
+        "Becoming.CircleAggregation.turns_track",
+        "Becoming.CircleAggregation.closed_turns_whole",
+        "Becoming.CircleAggregation.turns_le",
+        "Becoming.CircleAggregation.eq_of_wrap",
+        "Becoming.CircleAggregation.short_closed_turns_zero",
+        "Becoming.CircleAggregation.closed_iff_turns_whole",
+        "Becoming.CircleAggregation.rowSum",
+        "Becoming.CircleAggregation.colSum",
+        "Becoming.CircleAggregation.stairSum",
+        "Becoming.CircleAggregation.Flat",
+        "Becoming.CircleAggregation.gridPotential",
+        "Becoming.CircleAggregation.potential_first",
+        "Becoming.CircleAggregation.potential_second",
+        "Becoming.CircleAggregation.flat_iff_potential",
+        "Becoming.CircleAggregation.stair_same_row_then_column",
+        "Becoming.CircleAggregation.NearGrid",
+        "Becoming.CircleAggregation.NearRule",
+        "Becoming.CircleAggregation.hMove",
+        "Becoming.CircleAggregation.vMove",
+        "Becoming.CircleAggregation.rowTurns",
+        "Becoming.CircleAggregation.columnTurns",
+        "Becoming.CircleAggregation.stairTurns",
+        "Becoming.CircleAggregation.CellsFlat",
+        "Becoming.CircleAggregation.stair_turns_same_row_add_column_of_flat",
+        "Becoming.CircleAggregation.cells_flat_of_five",
+        "Becoming.CircleAggregation.triangle_same",
+        "Becoming.CircleAggregation.cells_flat_of_diagonal",
+        "Becoming.CircleAggregation.stair_turns_same_row_add_column",
+        "Becoming.CircleAggregation.StairFlat",
+        "Becoming.CircleAggregation.Anonymous",
+        "Becoming.CircleAggregation.Unanimous",
+        "Becoming.CircleAggregation.anonymous_stair_turns_even_of_flat",
+        "Becoming.CircleAggregation.stair_turns_same_diagonal_turns_of_stairFlat",
+        "Becoming.CircleAggregation.anonymous_diagonal_turns_even_of_flat",
+        "Becoming.CircleAggregation.anonymous_diagonal_not_odd_of_flat",
+        "Becoming.CircleAggregation.unanimous_diagonal_next",
+        "Becoming.CircleAggregation.unanimous_diagonal_turns_once",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat_and_stair",
+        "Becoming.CircleAggregation.stairFlat_of_four",
+        "Becoming.CircleAggregation.stair_turns_same_diagonal_turns",
+        "Becoming.CircleAggregation.unanimous_diagonal_near",
+        "Becoming.CircleAggregation.anonymous_stair_turns_even",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule",
+        "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule_of_diagonal",
+        "Becoming.CircleAggregation.fourTable",
+        "Becoming.CircleAggregation.fourRule",
+        "Becoming.CircleAggregation.four_places_admit",
+        "Becoming.CircleAggregation.threeTable",
+        "Becoming.CircleAggregation.threeRule",
+        "Becoming.CircleAggregation.near_three",
+        "Becoming.CircleAggregation.three_places_admit_diagonal",
+        "Becoming.CircleAggregation.flatThreeTable",
+        "Becoming.CircleAggregation.flatThreeRule",
+        "Becoming.CircleAggregation.three_places_admit_flat",
+        "Becoming.CircleAggregation.oneRule",
+        "Becoming.CircleAggregation.flat_and_stair_each_needed",
+        "Becoming.CircleAggregation.four_stair_turns_once",
+        "Becoming.CircleAggregation.chairRule",
+        "Becoming.CircleAggregation.chair_wall",
+        "Becoming.CircleAggregation.fixedRule",
+        "Becoming.CircleAggregation.fixed_wall",
+        "Becoming.CircleAggregation.cutGrid",
+        "Becoming.CircleAggregation.cut_wall",
+        "Becoming.CircleAggregation.jumpRule",
+        "Becoming.CircleAggregation.jump_wall",
+        "Becoming.CircleAggregation.each_condition_needed",
+        "Becoming.CircleAggregation.twoTable",
+        "Becoming.CircleAggregation.twoRule",
+        "Becoming.CircleAggregation.near_two",
+        "Becoming.CircleAggregation.two_diag",
+        "Becoming.CircleAggregation.anonymous_unanimous_near_exists_iff",
+        "Becoming.CircleAggregation.anonymous_unanimous_diagonal_near_exists_iff"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP, on the gaps a sweep found in topology, logic, other mathematics and the philosophy of science, which Ren asked to add (\"let's add them all\"); lane chichilnisky. A read-only scout found no row holding Chichilnisky or topological social choice, and an independent critic amended the targets: the grid law stated once over edge labels so that a potential game's four-cycle criterion can be its case, the cut wall stated inside the same structure, and the continuous Mathlib form cut. The lane built Becoming.CircleAggregation in the pure core. A first independent read raised nine findings: three were pushed to their end (the two-condition law with its walls, closed_iff_turns_whole, the exact existence iffs) and six resolved. A second read raised five docstring and register items, fixed in a finishing pass; a light confirm raised two docstring nits, fixed by hand before the joint build. A recognition script, frozen before the build and given exact-integer variants after the first read, ran the textbook circular mean in four variants up to 360 places: every total variant jumps from five places, the abstaining ones escape only by abstaining at antipodal pairs, and none was total, symmetric, unanimous and near (lane folder, recognition_circmean.py and .txt, not landed). The full suite, the core run and the gate were deferred to the integrator's batch."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

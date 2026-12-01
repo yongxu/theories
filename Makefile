@@ -1,4 +1,4 @@
-.PHONY: research-check research-check-strict research-render research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
+.PHONY: research-check research-check-strict research-render research-render-indexes research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
 export QUERY
 
 lean-check:
@@ -22,10 +22,16 @@ research-check:
 	python3 -B tools/research/research.py secrets
 	python3 -B tools/research/research.py check
 
-# CI: also fails when a render would change any generated page (directory indexes and the Lean catalogue included).
+# CI: also fails when a render would change any generated page (the Lean catalogue included), and, through
+# check --indexes, when the six directory indexes are behind.
 research-check-strict:
 	python3 -B tools/research/research.py secrets
 	python3 -B tools/research/research.py check --strict-fresh
+	python3 -B tools/research/research.py check --indexes
+
+# The six directory indexes alone, in seconds: the integrator's batch runs it after its last merge of main (row NS).
+research-render-indexes:
+	python3 -B tools/research/research.py render --indexes
 
 research-render:
 	python3 -B tools/research/research.py render
@@ -51,11 +57,11 @@ experiment-test:
 artifacts-check:
 	python3 -B -O tools/research/research.py artifacts --staged
 
-# A landing's gate: the checks its changed paths can reach, a pass kept per tree, heavy runs in the
-# slots this repository's worktrees share (tools/research/gate.py). FULL=1 runs every check, reusing only passes on
-# this same tree, at a phase's end and before a push; FRESH=1 with it reuses none.
+# A landing's gate: the checks its changed paths can reach, several at a time (JOBS=N, four by default), a pass kept
+# per tree, heavy runs in the slots this repository's worktrees share (tools/research/gate.py). FULL=1 runs every
+# check, reusing only passes on this same tree, at a phase's end and before a push; FRESH=1 with it reuses none.
 gate:
-	python3 -B tools/research/gate.py run --base $(or $(BASE),main) $(if $(FULL),--full,) $(if $(FRESH),--fresh,)
+	$(if $(JOBS),GATE_JOBS=$(JOBS) ,)python3 -B tools/research/gate.py run --base $(or $(BASE),main) $(if $(FULL),--full,) $(if $(FRESH),--fresh,)
 
 gate-plan:
 	python3 -B tools/research/gate.py plan --base $(or $(BASE),main)

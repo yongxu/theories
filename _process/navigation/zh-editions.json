@@ -14,36 +14,34 @@
    "english_commit": "9f43f57c7"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
-   "revised": "2026-11-30",
-   "english": "c7fc454ef8f8c447289dbb9b881338cf85799f012a5574358044b23e43d10eb1",
-   "chinese": "4682c4cc068815b81fca859250f35e79f52755b00723ce3f064cb0d05c6d8b3a",
-   "english_commit": "5ccd8f27b"
+   "revised": "2026-12-01",
+   "english": "a8f26c83cdb60bf8e81d0709fdf30077c47cc2e7497c984fe818d2bc17f9b33e",
+   "chinese": "2749bbfa337be610d3c6ca9524c4f958f32ebe3d6ff78ad20372b3d1b5628529",
+   "english_commit": "ede3feac3e"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
-   "revised": "2026-11-30",
-   "english": "70bab49c7a93c309f67d25c1e70097bce85a68228c19f81bb2f2aeffd57de4a3",
-   "chinese": "0285e7426b5c6a4a0564d41595d1cfdda82769d8787a6fdc09b5e8d3e6a8da0f",
-   "english_commit": "a8af0ca623",
-   "unchanged": "the English's Tier B parenthesis was shortened to the same content; the Chinese already says it (four modules of the ProbabilisticLearning library, one checker entry each)"
+   "revised": "2026-12-01",
+   "english": "9a7fa3cc97a4100c0aab161d3e02b3aeedeacadd146c3b6874a4c4efc5cacfbd",
+   "chinese": "bf76e6359378e14bc8d53791cb969edd1d09fb0091c4eae8a4443ef75a998b36",
+   "english_commit": "ede3feac3e"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
-   "revised": "2026-11-30",
-   "english": "07a17846c4a662ecb27d3b1a2d6be029d8d176f9ca884f2323776b457c6df9ed",
-   "chinese": "1c36c6896796a75b874d4826288505ac23bc56141c5db74128436235dc33e162",
-   "english_commit": "5ccd8f27b"
+   "revised": "2026-12-01",
+   "english": "4cc89bf139d3f6f0625d91f9e89be74cd533c8a45fa96be5ec88727c2ff1aa3d",
+   "chinese": "4dec646d690271b001793beb1e7ab558ac0625ccb7ed247b1d166c6c026ac83d",
+   "english_commit": "ede3feac3e"
   },
   "theories/becoming/KERNEL.zh.md": {
-   "revised": "2026-11-30",
-   "english": "f5b54daf269af0f94a866a09f83e8c465157283b41328ac7f89a883d6808c32f",
-   "chinese": "5099d15c05e537303b793f5e00068343e83e56da1c4637c44e23d0f1bba94d00",
-   "english_commit": "6d182ba41"
+   "revised": "2026-12-01",
+   "english": "c6053c35066bc561f76e78104e572d8c32495c638c32c79fbfbbfa88a48e91b4",
+   "chinese": "79b77a718623e63310a0eb157931190953b30af873bdfef85b747686e7c8c67d",
+   "english_commit": "67208eafff"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-11-29",
-   "english": "a6ab99ddd4f82c8791c72e0851ad2c79ceab1898d772ae77fc9cc50db2a08ea6",
-   "chinese": "b2baae9edc0227c6f4bb973984ccb449dc513fa84dc14b150b2f1dc59b321106",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "revised": "2026-11-30",
+   "english": "50843d14572a9e2e4926ee56a3e287c28c326fb787fd6f6a7649126095f23846",
+   "chinese": "6828742c1967f78e9cb3537db6865cc26fda38eda4de8271a504e52c90188c2b",
+   "english_commit": "df01acb428"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-29",
@@ -52,11 +50,10 @@
    "english_commit": "0f11b3bbb"
   },
   "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
-   "revised": "2026-11-29",
-   "english": "9e677a1e2d636a0f1ac68bf8222177d2f79e54984ea5cbdd27a0b1019d0e9f46",
-   "chinese": "fb37b90db9566b5b86c6b3561fbf3f35ae6d21270f903ad5a8ca3777cfae59c3",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "revised": "2026-11-30",
+   "english": "ea2d5741dba66805acbddb6273862bf2576328262225225358484d8f4cdf16e3",
+   "chinese": "e1ada2967f0a09bfbbfb3dbbd4b8bd0d29ffc52419d541f6a173172c59344f72",
+   "english_commit": "37a4265bdd"
   },
   "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-29",
@@ -77,10 +74,10 @@
    "english_commit": "0f11b3bbb"
   },
   "theories/becoming/review/README.zh.md": {
-   "revised": "2026-11-29",
-   "english": "7cb0e76512767b0975d1bfcd75274e8f023479b645e16846f1b9a80b980b4c79",
-   "chinese": "375c515b44d30189d814389b313c4aa9bcc246c3e522536f52a7ede0ccefa4ba",
-   "english_commit": "878098ea8"
+   "revised": "2026-11-30",
+   "english": "194d6a8ef4d0834fe5c7214db2721d85b7e5daec3c6d33022f1583b781f3a376",
+   "chinese": "f2712ddedc5829673843cea14827f9b5188a8b1a2e5a832162c79ac7f0c2dc9b",
+   "english_commit": "46d780b52"
   }
  }
 }

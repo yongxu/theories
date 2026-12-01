@@ -1,0 +1,7 @@
+{"name": "Becoming.TreeSubcritical.Witness.bounds_one_three", "uses": []}
+{"name": "Becoming.TreeSubcritical.Witness.bounds_one_two", "uses": []}
+{"name": "Becoming.TreeSubcritical.coefficients_add", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeSubcritical.first_moment_lower", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.TreeSubcritical.lower_with_remainder"]}
+{"name": "Becoming.TreeSubcritical.lower_with_remainder", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.TreeSubcritical.coefficients_add", "Becoming.TreeSubcritical.weighted_step", "Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.reached_zero", "Becoming.TreeThreshold.whole_succ", "Becoming.TreeThreshold.whole_zero", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.TreeSubcritical.subcritical_rate", "uses": ["Becoming.TreeSubcritical.first_moment_lower", "Becoming.TreeThreshold.share_le_first_moment"]}
+{"name": "Becoming.TreeSubcritical.weighted_step", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}

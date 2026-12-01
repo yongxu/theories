@@ -52,6 +52,8 @@ Instrumental concern that lapses when usefulness ends.
 - **formal-reuse**: [closure-verdict-meets-continuation-condition](closure-verdict-meets-continuation-condition.md). Its significance bounded by a closure, here taken from each step.
 - related, not a proved adapter: [civilization-thought-on-the-spine](civilization-thought-on-the-spine.md). States a gap its map found (entries jingshuo-ai-min-fei-yong-min).
 
+**Used by:** [joining-read-forward-in-time](joining-read-forward-in-time.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

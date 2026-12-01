@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "Sampled by drift alone, generation after generation, a population of N keeps each count on average; after k generations its still-varied histories weigh a share at most ((N^N − 2)/N^N)^k, and those fixing the first kind a share at most its starting share and within that of it.",
     "zh": "仅由漂变逐代抽样，N 个成员的种群平均保持每个计数；k 代之后仍有差异的历史所占份额至多为 ((N^N − 2)/N^N)^k，固定第一类的历史所占份额至多为其起始份额，且与之相差不超过此数。"
@@ -125,8 +125,8 @@
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261020T164822.720919Z）：Becoming.Drift 的每项声明公理报告为空；检查器并核对核心纯净。在一个会话中构建并审查，没有另设审查者；作者审查见研究第 278 节；未经人的独立审查。"
   },
   "next_delta": {
-    "en": "Drift with selection in one draw (the fixing share with selection); mutation (transmission not exact); the time to fixation; an independent review.",
-    "zh": "同一次抽取中的漂变与选择（有选择时的固定份额）；突变（不精确的传递）；固定所需时间；独立审查。"
+    "en": "Wanted. Time to fixation beyond the bounds, general exact fixation under selection in larger cohorts, and an independent review.",
+    "zh": "待求。超出现有界限的固定时间，大种群受选择时一般固定份额的精确式，以及独立审读。"
   },
   "correspondence": {
     "en": "The neutral fixation probability of the Wright-Fisher model (Kimura 1962; Moran 1958 for the overlapping case): the allele count is a martingale, the ends absorb, so the probability of fixation is the starting frequency; heterozygosity decays geometrically (Wright 1931). Readings: drift gives no direction and ends variation, as ending among groups uses up the differences it acts on; variation is kept only where something renews it.",
@@ -210,6 +210,13 @@
       "detail": {
         "en": "With selection in the draw, replacement one at a time: the fixing share within a bound of a potential's ratio that falls geometrically where a is positive.",
         "zh": "抽取中有选择时，一次替换一个：固定份额与势之比之差有界，a 为正时按几何下降。"
+      }
+    },
+    {
+      "id": "selection-and-mutation-in-sampled-generations",
+      "detail": {
+        "en": "Selection and mutation in sampled generations",
+        "zh": "逐代抽样时的选择与突变"
       }
     }
   ],
@@ -297,12 +304,12 @@
     {
       "path": "theories/becoming/history/THE-THEORY-OF-EVOLUTION.md",
       "role": "statement",
-      "sha256": "952109cef534744b1d75f28e85eb30e5632f3a380ea3b051874aea2767735708"
+      "sha256": "85c34547ff3e822bb1bd7a098e98bd73d42db50b658e8a42439314e7e5c64004"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     },
     {
@@ -353,6 +360,10 @@
     {
       "en": "6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列辅助引理现只陈述一次，在 Prelude、Flow、Change 或 Laws，或即 Lean 自有者而从列表除去；改其名，诸律不变。"
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }

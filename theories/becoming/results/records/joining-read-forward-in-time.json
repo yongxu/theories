@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "id": "joining-read-forward-in-time",
+  "title": {
+    "en": "How long feeding takes to join a finite composition",
+    "zh": "有限组合中的供给要多久才能使全体相连"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "On a fixed list of at most n+1 members, if feeding connects every ordered pair inside each r-step window of a stretch, strictly ordered gifts connect each pair within n·r steps. Ordered joining at w gives ordinary joining within each w-step window.",
+    "zh": "在至多有 n+1 项的固定列表中，若区间内每个 r 步窗口的供给边都能连通每一有序成员对，则按时间先后供给，至多 n·r 步即可连通。反过来，w 步内有序相连，意味着每个 w 步窗口内都相连。"
+  },
+  "laws": [
+    {
+      "en": "On at most n+1 entries, reach using each r-step block's edges gives chronological reach at n·r. Chronological reach at w gives reach within each w-step block. Hence a uniform window on all stretches exists for either exactly when it exists for the other. Given least uniform windows r and w respectively, r ≤ w ≤ n·r.",
+      "zh": "对至多 n+1 项，逐个 r 步窗口内的边均可连通全体，就能在 n·r 步内按时间先后连通。反向推导保留同一窗宽。因此，一种读法存在适用于所有区间的统一窗宽，当且仅当另一种也存在这样的窗宽。若最小窗宽分别为 r、w，则 r ≤ w ≤ n·r。",
+      "declarations": [
+        "Becoming.JoinedInTime.OnePieceWithin.inTime",
+        "Becoming.JoinedInTime.ReachesInTime.within",
+        "Becoming.JoinedInTime.one_piece_in_time_iff_within",
+        "Becoming.JoinedInTime.least_uniform_windows"
+      ]
+    },
+    {
+      "en": "For any size n+1 ≥ 2 and positive period p, the perpetual rotation joins within each period and its least uniform ordered window is n·p. The balanced simultaneous pulse joins in time at p. For distinct endpoints, r<p and stretch length N≥p+r, some r-step block misses their connection.",
+      "zh": "人数 n+1≥2、周期 p>0 时，持续轮转的每个周期都相连，最小通用有序窗宽恰为 n·p。同步脉冲在 p 步内有序相连。若两端不同、r<p 且区间长度至少 p+r，则有一个 r 步窗口不能连通这两端。",
+      "declarations": [
+        "Becoming.JoinedInTime.rotation_uniform_window_attained",
+        "Becoming.JoinedInTime.pulse_in_time_not_within_sooner"
+      ]
+    },
+    {
+      "en": "If the list is feeding-closed, joined with time collapsed and every historical member feeding recurs in every r-step block, it joins in time at (length−1)·r. A ring can nevertheless join in every one-step block while one historical edge occurs only once.",
+      "zh": "若成员表对供给闭合，忽略时间时全体相连，且每条曾出现的成员供给边都在每个 r 步窗口内重现，则 (表长−1)·r 步足以有序相连。也有一个环每一步均相连，其中一条历史边却只出现一次。",
+      "declarations": [
+        "Becoming.JoinedInTime.one_piece_in_time_of_recurring",
+        "Becoming.JoinedInTime.joined_without_every_link_recurring"
+      ]
+    },
+    {
+      "en": "In the balanced one-time-giver example, on every stretch of length N>w, the requirement to reach the other at all eligible endpoints in width w fails for the lapsed giver. On the stretch from zero its gift can reach step one at width one. Two disjoint pairs each have two-step loops but no cross-pair reach when the window fits.",
+      "zh": "在一次性给予者的平衡例中，在每段长 N>w 的区间内，它都无法满足「每个合格末步都能在此前 w 步内达及对方」这一要求。自零起算，最初的给予仍可在一步内达及第一步。另一个例中的两对各有两步环，但只要窗口放得下，两对之间就不可达。",
+      "declarations": [
+        "Becoming.JoinedInTime.gave_once_apart_in_time",
+        "Becoming.JoinedInTime.two_pairs_loops_apart_in_time"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Time is discrete and the member list is fixed. Windowed reach uses the edges in a block in any order. Timed reach requires strictly increasing dates. A member reaches itself by reflexivity.",
+      "zh": "时间离散，成员表固定。窗口连通允许以任意顺序使用窗内的边；有序连通要求日期严格递增。成员到自身允许零步。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. A chain of dated gifts records who can reach whom. Following particular units of material along that chain requires further observations.",
+      "zh": "解读。有日期的供给链说明谁能达及谁。追踪某一份物质沿链的去向还需另作观测。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. Unbounded delays, necessary renewer conditions under lasting, and sharp late loop windows. A timed shared-giver reformulation is argued.",
+    "zh": "待求。允许延迟无统一上界，找出持续所需的更新者条件及晚期成环的最紧窗宽。以共享给予者重述有序相连，目前仅有论证。"
+  },
+  "correspondence": {
+    "en": "Wanted. Date the individual gifts and the requirements they meet. A window lacking any incoming feeding on an inhabited proper side defeats the proposed block connectivity.",
+    "zh": "待核实。记录每次给予的日期及它满足的需要。若某窗口内有非空真子集从外侧得不到任何供给，逐窗连通的判断即告失败。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JoinedInTime.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "loops-do-not-join-a-composition",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the two disjoint feeding pairs and the collapsed feeding relation.",
+        "zh": "使用两对彼此分离的供给者及忽略时间的供给关系。"
+      }
+    },
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use dated feeding predecessors and the return through a finite list.",
+        "zh": "沿有日期的供给前驱回溯，在有限列表中得到回返。"
+      }
+    },
+    {
+      "id": "feeding-from-a-step",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Place a dated feeding chain in the closure read from its start.",
+        "zh": "把有日期的供给链放入从起步往后的供给闭包。"
+      }
+    },
+    {
+      "id": "need-and-feeding-read-with-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Place that chain in the feeding closure ending at its final date.",
+        "zh": "把该链放入截至末步的供给闭包。"
+      }
+    },
+    {
+      "id": "wholes-summed-into-a-flow-of-their-own",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the summed flow, its per-step totals and its member witnesses for feeding.",
+        "zh": "使用汇总流、逐步总量及成员间供给的见证。"
+      }
+    },
+    {
+      "id": "the-condition-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The timed affecting relation receives ordered feeding under invariant requirements and an all-formation listing.",
+        "zh": "当需求不随时间变化且列全所有形成时，将有序供给接到有时序的影响关系。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JoinedInTime.lean",
+      "role": "proof",
+      "sha256": "7d35a1629a9a7f21eed0a4cd83896f711b741849f00ff3019108144dc9d555c5",
+      "declarations": [
+        "Becoming.JoinedInTime.OnePieceWithin.inTime",
+        "Becoming.JoinedInTime.ReachesInTime.within",
+        "Becoming.JoinedInTime.one_piece_in_time_iff_within",
+        "Becoming.JoinedInTime.least_uniform_windows",
+        "Becoming.JoinedInTime.rotation_uniform_window_attained",
+        "Becoming.JoinedInTime.pulse_in_time_not_within_sooner",
+        "Becoming.JoinedInTime.one_piece_in_time_of_recurring",
+        "Becoming.JoinedInTime.joined_without_every_link_recurring",
+        "Becoming.JoinedInTime.gave_once_apart_in_time",
+        "Becoming.JoinedInTime.two_pairs_loops_apart_in_time"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JoinedInTime.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.JoinedInTime",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

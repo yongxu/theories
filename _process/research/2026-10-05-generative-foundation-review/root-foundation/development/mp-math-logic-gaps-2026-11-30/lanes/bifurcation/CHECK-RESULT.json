@@ -1,0 +1,106 @@
+{
+ "lane": "bifurcation",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "resolved",
+   "note": "Each headline wall is now stated against band_iff_thresholds itself. Walls.order_needed: the jump at (0,2,0,1,1) has lowers, lacks mono, both threshold conditions hold, and ¬Kernel for 2. That breaks the backward direction. Walls.lowering_needed: the dip at (0,2,2,2,2) has mono, both kernels hold, and highLostAt dip 2 2 = 1. That breaks the forward direction. Walls.lowering_needed_back: rise at (0,0,1,1,1) breaks the backward direction. LoopWall.band_law_fails: both kernels hold on [2,3] with highLostAt 8 8 = 1. The edge-check walls are now told as walls of the one-step check, on which the headline holds with both sides false. My inline Python recomputed every value and the 11 Loop mismatches."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "kept_below_iff now reads Kernel ↔ rel a a ∧ rel (f a e) a, with no reflexivity premise. history_below_iff_edge takes only home : rel v v. Walls.self_needed is a Lean counterexample showing the rel a a conjunct cannot be dropped. The failed frozen form is reported with that counterexample."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "regime_order's docstring now says the indexed analogue is OpenComposition.indexedStep_antitone_H, under the stronger premise of rising giving."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "Hump.basins is a bounded decided check over every start x ≤ 8 at draws 2, 3 and 4. Starts below the middle rest are at 1 by step 8, and starts above it at 8. Python agrees; 3 steps are enough."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "fold_node_multiplier_iff is added: for h, m > 0, |1−2h√m| < 1 ↔ h√m < 1. Docstrings now speak of multipliers and of the one-step facts fold_node_draws_closer and fold_saddle_pushes_away, and say plainly that convergence is not shown. Local convergence would be a short further push (new finding)."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "In fold_rests_stability both derivatives now come from foldStep_hasDerivAt_at. falls_at_most is now called by regime_not_before. That not_before and SlowingDown.foldStep_hasDerivAt are cases of the new laws is recorded in the docstrings as a reading for the landing. history_below_iff_edge stays uncalled, and its docstring says so."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "scale_le is gone (no occurrence in the file), and plateau_above uses Nat.mul_le_mul_left. history_below_iff_edge is kept as a helper, described as a thin corollary."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "Renamed plateau_passage, with the premise renamed flat. The docstring now says nothing in the statement places the window near a threshold, and the fold reading is not stated."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "The order_needed docstring now reads 'The jump ignores the draw, so it falls (weakly) as the draw rises; it does not keep the order'."
+  },
+  {
+   "id": "F10",
+   "status": "resolved",
+   "note": "first_rise is now decided values plus uniqueness of j = 3, and the redundant call is gone. Hump.leaving_needs applies both necessity laws over every schedule at thresholds 1 and 5. A bounded Python search found no counterexample."
+  },
+  {
+   "id": "F11",
+   "status": "resolved",
+   "note": "The loop is split into settles_low/high and band_loop_low/high. keeps is required only at Hc or Hr. ahi replaces a ≤ b. Later draws need only be ≥ L, or ≤ U. settles_high also drops x ≤ hi and weakens lifts to ≤. band_low_iff and band_high_iff are separate iffs, and band_iff_thresholds is kept as their conjunction with an honest docstring. Sharper.leaving_needs_nothing is a checked strict-sharpening witness: lowKeptFrom = 1 < inflow 2."
+  },
+  {
+   "id": "F12",
+   "status": "resolved",
+   "note": "The report has 395 alphanumeric words (425 whitespace tokens, counting bullets and symbols), within the 400 cap."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Hysteresis.lowKeptFrom (def docstring)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says 'the least draw up to hi + 1 at and above which one step keeps the level at or below a'. 'At and above which' holds only under `lowers`. The definition is the end of the leading run of draws that lift a. The module uses it without lowers: in Walls.lowering_needed_back, lowKeptFrom rise 0 1 = 0, yet draw 1 lifts 0. Say 'the least draw up to hi + 1 at which one step keeps a at or below a; under lowers every draw from it up to hi keeps it'."
+  },
+  {
+   "theorem": "Hysteresis (module docstring, edge law paragraph)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "'Each premise does work: the order (Walls.order_needed), the domination (Walls.dominated_needed) and the conjunct \"in it\" (Walls.self_needed)'. No wall is given for `trans` or for `edge : adm e`, and the conjunct is not a premise. A wall for edge is one line: with adm empty, Kernel is rel a a while rel (f a e) a can fail. Say 'the order and the domination each do work, and the conjunct rel a a cannot be dropped', or add the two walls."
+  },
+  {
+   "theorem": "Hysteresis (module docstring) / LoopWall.no_draw_threshold",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The module docstring says DrawHistory.Loop.giving is a family 'whose regime has neither' the order nor the fall in the draw. No Lean statement shows this. no_draw_threshold proves only that z + giving z is not monotone. Both negations are true; I computed them. mono fails at H = 0 with 6 ≤ 7, where step 0 6 = 8 > step 0 7 = 7. lowers fails at x = 8 with draws 1 ≤ 2, where step 2 8 = 8 > step 1 8 = 7. Add the two decided negations, or reword to 'whose giving is not ordered'."
+  },
+  {
+   "theorem": "Hysteresis.Sharper.leaving_needs_nothing",
+   "kind": "name-mismatch",
+   "severity": "low",
+   "detail": "The name reads in English as 'leaving needs no condition'. The statement says the opposite: every departure from the inflow 2 needs a draw of zero (∃ j < k, Hs j = 0). The module's 'nothing' for draw 0 is clear in prose but misleading in a name. Rename it leaving_needs_zero_draw or similar."
+  },
+  {
+   "theorem": "FoldBifurcation.fold_node_draws_closer",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says the condition interval −√m < x < 2/h − √m 'contains √m when h √m < 1'. That is false at m = 0, which the theorem allows (hm : 0 ≤ m). Then √m = 0, the interval is (0, 2/h), and h(x + √m) = 0 at x = 0. It needs m > 0."
+  },
+  {
+   "theorem": "FoldBifurcation.fold_node_draws_closer / fold_rests_stability",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The docstrings honestly say that convergence to √m is not shown. But the one-step law already gives it locally in a few lines. For h, m > 0 with h√m < 1, take r > 0 with √m − r > −√m and h(2√m + r) < 2. Points within r of √m stay within r, because each step draws them closer. On that closed neighbourhood |1 − h(x + √m)| ≤ c < 1, so |f^[n] x − √m| ≤ cⁿ |x − √m|. This would turn 'stable' from a multiplier reading into a theorem."
+  }
+ ],
+ "telling": "Take a family of whole-number steps f x H that keeps the order of levels and falls as the draw H rises. Within a bound hi, each level has two thresholds computed by RegimeMargin.leading_exact: the least draw from which one step keeps a at or below a, and the least draw at which one step takes b below b. Under every course of draws in [L, U], with L ≤ U ≤ hi, a is kept exactly when lowKeptFrom ≤ L, and b exactly when U < highLostAt. This goes through an edge law over any parameter type: a down-set is kept under all admissible draws dominated by an admissible edge exactly when rel a a holds and one edge step keeps it. Walls show that the order and the fall in the draw are each needed, and without a bound, deciding the loss threshold for every such family is equivalent to LPO. A rise above a needs a draw below lowKeptFrom in between, provided some draw ≤ hi keeps a, and a fall below b needs a draw at or above highLostAt, with no premise on rests. If the step at a draw Hc has no rest above a and below b, at least hi steps at draws ≥ Hc settle every level ≤ b low, and any later draws ≥ L keep it there; the high side is the mirror. RegimeMargin's regime is such a family when z + g z does not fall, and on the Hump witness this gives level 8 or level 1 under the same draw 2, depending on the draws before. On the Mathlib side, for x + h(m − x²): the rests are ±√m for m ≥ 0 and there are none for m < 0. The multipliers are 1 ∓ 2h√m, and for h, m > 0, |1 − 2h√m| < 1 holds exactly when h√m < 1. For m < 0, the run from √(−m) first falls below −√(−m) after more than 1/(h√(−m)) steps and by step 2/(h√(−m)) + 1. Convergence to √m is not proved.",
+ "verdict": "ready-with-register",
+ "summary": "I read the files as they now stand: Hysteresis.lean (1176 lines, all) and FoldBifurcation.lean (244 lines, all). I also opened the stock definitions they lean on: RegimeMargin step, leading, leading_exact, not_before and falls_within, and DrawHistory underDraws, to_inflow, leaving_needs_a_lower_draw and Loop.giving. I checked the build records against file timestamps. The core run 7 postdates the last Hysteresis edit and reports unclean [] and with_axioms {} over 83 declarations, matching the 68 theorems and 15 defs I counted. The Mathlib run 8 began 3 ms after the last FoldBifurcation save. Its exit 0 is taken from build-FoldBifurcation.txt. I built nothing. Inline Python runs, which read and wrote nothing, recomputed the jump, dip, rise and Loop wall values, the Hump thresholds, basins and first_rise, the Sharper numbers, a bounded check of Hump.leaving_needs, and the 11 headline mismatches on Loop.giving. All agree with the Lean statements.\n\nAll twelve findings are resolved:\n- **F1:** the walls are now aimed at band_iff_thresholds itself.\n- **F2:** kept_below_iff is the exact iff with no reflexivity, witnessed by Walls.self_needed.\n- **F3 to F12:** fixed as described in each note.\n\nThe new findings are all low:\n- the def docstring of lowKeptFrom says 'at and above' without `lowers`;\n- 'each premise does work' leaves trans and edge without walls;\n- 'whose regime has neither' is unproved, though true;\n- the name leaving_needs_nothing reads as its opposite;\n- fold_node_draws_closer's docstring side remark fails at m = 0;\n- local convergence to √m is a few lines away from the one-step law.\n\nStill held from the implementer's report: frozen test (5) is design only, under Ren's hold, and Viability must be re-checked after round-a-joins lands. These checks are selected evidence; the full suite, core run and gate were deliberately deferred."
+}

@@ -1,0 +1,153 @@
+{
+ "lane": "simpson",
+ "read": "I read the whole of BRIEF.md, Ren's source note for 30 Nov (2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md), item 4 of tmp/math-philosophy-gaps-2026-11-30/FINDINGS.md, and row MP's line on the board.\n\nSearches:\n- `grep` for simpson, collapsib, yule, pooled, pooling, stratif and confound over every core and Mathlib-side .lean file under L, with .lake excluded. The core has no hit for Simpson or collapsibility. The confound hits are the deterministic `Experiment.Confound` and `CausalAbstraction.exactCausal_refuted_of_confound_varied`.\n- stmts.jsonl (22,957 statements), searched by name and by shape: pooled, mixture, share, weighted, average, reversal.\n- records, chapters, the crosswalk and LOGIC.md. Every Simpson hit is either Simpson 2009 on reverse mathematics, in one-root-to-its-edge, or the Chuang–Rivoire–Leibler 2009 paper read in _process/.../RECURSIVE-GENERATIVE-SELECTION-SOURCES.md. That paper's reading became `SelectionLevels.AmongWins`.\n- the worktrees of WD, PL and SY, and their study folders in tmp/. None has Simpson. WD's branch has an unlanded `Becoming/Reversal.lean`, which is about success spending its reserve and is not Simpson; it does take the name `Becoming.Reversal`.\n\nLean opened and read: Context.lean (all of it), ConditionalWeights.lean (Share, restrict, mass_split, share, the product and independence lemmas, the witnesses), Weighted.lean (mass, IncludedOn, openSteps), SelectionTerm.lean (concord, discord, covariation, exceeds_iff, lt_iff_of_balance), SelectionLevels.lean (levels, rises_iff, rises_iff_sized, means_none_of_alike, rises_iff_within_of_alike, among_for_of_rises, the AmongWins, WithinWins and ByMeans witnesses), and Kernel/Modal.lean (Closed.not_entails, ParamIndep and its biconditionals). Read in part: Kernel/Enriched (total_refutes_crossed_relations), ClosedCapture (CarrierCounts pool, pool_mono, rearrange), the headers of Weightings, SampledSelection, CausalAbstraction, Experiment, Regrouping, Granularity, LumpingCore, GroupEnding and Population, Tail.lean (ChangedByNoCondition), EvaluativeIndependence (how it calls ParamIndep), and the total lemmas in Prelude and Flow.\n\nRecords read: selection-within-and-among-groups, selection-within-and-among-groups-of-any-sizes, unequal-groups-not-decided-by-the-spread-among-groups, comparison-content-under-regrouping and conditioning-by-restriction. Also read: 04-LIFE §5.\n\nPython checks, not Lean, run inline with no files written, over small cases:\n- the dominant-weight bound;\n- the two-strata positive-weighting iff;\n- common-weights collapsibility and the counterexample showing `within` is needed;\n- the identity between the selection term and the carriers' shares;\n- the every-group witness.\n\nNo counterexample was found.",
+ "existing": [
+  {
+   "decl": "Becoming.SelectionLevels.among_for_of_rises",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
+   "what": "Simpson in covariance form, equal sizes: where selection within the groups goes against an amount and the whole selects for it, selection among groups goes for it. Chapter 04-LIFE §5 states this."
+  },
+  {
+   "decl": "Becoming.SelectionLevels.rises_iff_sized",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
+   "what": "Price's division for groups of any sizes: the whole's verdict comes from the scaled within-group terms and the term of the means."
+  },
+  {
+   "decl": "Becoming.SelectionLevels.rises_iff_within_of_alike",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
+   "what": "Collapsibility in covariance form: where the groups are alike in mean amount, the whole selects as the scaled within-group terms do."
+  },
+  {
+   "decl": "Becoming.SelectionLevels.AmongWins.among_wins",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
+   "what": "Witness: selection goes against within one group, the other group is uniform, and the whole selects for. It is not a strict reversal in every group."
+  },
+  {
+   "decl": "Becoming.ConditionalWeights.Share / Share.le / Share.Same / Share.le_trans / share / share_within",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
+   "what": "Shares as pairs of naturals ordered by cross-multiplication, and an event's share under a weighting. No pooling of shares and no strict order are defined."
+  },
+  {
+   "decl": "Becoming.ConditionalWeights.mass_split, mass_restrict, whole_restrict",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
+   "what": "The law of total weight, and restriction as conditioning. This is the substrate on which pooling a share is a mediant."
+  },
+  {
+   "decl": "Becoming.ConditionalWeights.restrict_independent",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
+   "what": "Under a product weighting, a record of one part leaves the other part's share the same ratio. This is the independence that randomized assignment supplies."
+  },
+  {
+   "decl": "Becoming.ConditionalWeights.Witness.record_reverses",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
+   "what": "A record turns the order of two hypotheses. This is Bayesian reversal, not Simpson."
+  },
+  {
+   "decl": "Becoming.SelectionTerm.covariation / exceeds_iff / lt_iff_of_balance",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionTerm.lean",
+   "what": "Covariance in counting form. For a binary amount, its sign is the comparison of the carriers' and the others' mean weights. That bridge is not stated anywhere."
+  },
+  {
+   "decl": "Becoming.CrossingContexts.pooled_crosses, Becoming.pooledLaw_exact_iff_joinClosed",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContextArrivalTraces.lean",
+   "what": "Qualitative sibling: pooling laws across contexts runs a course that no context runs. It has a different carrier and no proof-term join."
+  },
+  {
+   "decl": "Becoming.ClosedCapture.Drawn.pool_mono, Becoming.ClosedCapture.Drawn.rearrange",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+   "what": "A mixture of readings is monotone in the population share; the rearrangement inequality. This is the engine of reweighting, on CarrierCounts with a positive other."
+  },
+  {
+   "decl": "Becoming.Weighting.mixed_either_way",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
+   "what": "Sibling shape: positive weightings decide a mixed comparison either way."
+  },
+  {
+   "decl": "Becoming.Kernel.Modal.ParamIndep.entails_iff_universal_at_dep",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+   "what": "Firewall 2's biconditional. A weight-free stratum-wise law entails the pooled verdict exactly where the verdict holds under every weighting."
+  },
+  {
+   "decl": "Becoming.Kernel.Enriched.total_refutes_crossed_relations; Becoming.EvaluativeIndependence.mixed_aggregation_reversal_witness",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+   "what": "Other reversals: crossed contexts, and a change of aggregation rule (the second is in EvaluativeIndependence.lean). Neither is weights pooled across strata."
+  }
+ ],
+ "held_by_other_row": "",
+ "proposals": [
+  {
+   "name": "share_split",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.PooledShares (new; imports Becoming.ConditionalWeights and Becoming.Kernel.Modal; namespace Becoming.PooledShares; open ConditionalWeights)",
+   "statement": "def pool (a b : Share) : Share := ⟨a.part + b.part, a.whole + b.whole⟩\ndef poolAll : List Share → Share | [] => ⟨0, 0⟩ | s :: ss => pool s (poolAll ss)\ndef scale (k : Nat) (s : Share) : Share := ⟨k * s.part, k * s.whole⟩\ndef Below (a b : Share) : Prop := a.part * b.whole < b.part * a.whole\n\ntheorem share_split {Ω : Type u} (l : List Ω) (w : Ω → Nat) (r e : Ω → Bool) :\n  share l w e = pool (share l (restrict r w) e) (share l (restrict (fun x => !r x) w) e)",
+   "joins": "Calls ConditionalWeights.mass_split twice (for the part, and for the whole with e := fun _ => true), plus mass_restrict and whole_restrict.",
+   "advances": "A join: the law of total weight read for shares. A pooled share is the mediant of its stratum shares. This one seat is where every Simpson statement meets the conditional-weights substrate.",
+   "classical_remainder": "none",
+   "est_lines": 25
+  },
+  {
+   "name": "pooling stays within its parts (le_pool_iff, pool_le_iff, le_poolAll, poolAll_le, poolAll_le_of_cross, kept_under_every_weighting)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.PooledShares",
+   "statement": "theorem le_pool_iff (a b : Share) : a.le (pool a b) ↔ a.le b\ntheorem pool_le_iff (a b : Share) : (pool a b).le b ↔ a.le b\ntheorem le_poolAll {ρ : Share} : ∀ {ss : List Share}, (∀ s, s ∈ ss → ρ.le s) → ρ.le (poolAll ss)\ntheorem poolAll_le {ρ : Share} : ∀ {ss : List Share}, (∀ s, s ∈ ss → s.le ρ) → (poolAll ss).le ρ\ntheorem poolAll_le_of_cross {cs ts : List Share} (cross : ∀ c, c ∈ cs → ∀ t, t ∈ ts → c.le t) : (poolAll cs).le (poolAll ts)\ntheorem scale_le_scale {a b : Share} (j k : Nat) (h : a.le b) : (scale j a).le (scale k b)\ntheorem kept_under_every_weighting {K : Type} (σ : List K) (c t : K → Share) (cross : ∀ i, i ∈ σ → ∀ j, j ∈ σ → (c i).le (t j)) (wc wt : K → Nat) :\n  (poolAll (σ.map fun k => scale (wc k) (c k))).le (poolAll (σ.map fun k => scale (wt k) (t k)))\n(No premise anywhere: the zero-whole shares need no exclusion. Prove the σ-indexed forms by induction on σ, avoiding List.mem_map.)",
+   "joins": "Uses only ConditionalWeights.Share.le. poolAll_le_of_cross is le_poolAll applied at ρ := poolAll cs, after poolAll_le at each t. No earlier theorem is called.",
+   "advances": "A constructive theorem. Pooling cannot leave the range of its strata. A comparison survives every weighting of the strata wherever every stratum of one arm lies at most every stratum of the other. This is the weight-free side of collapsibility.",
+   "classical_remainder": "none",
+   "est_lines": 80
+  },
+  {
+   "name": "collapsibility under alike weights (poolAll_le_of_alike, within_needed, pooled_le_of_alike_record, randomized_pooled_le)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.PooledShares",
+   "statement": "theorem Share.same_trans' {a b c : Share} (pos : 0 < b.whole) : a.Same b → b.Same c → a.Same c\ntheorem poolAll_le_of_alike {K : Type} (σ : List K) (c t : K → Share)\n  (within : ∀ k, k ∈ σ → (c k).part ≤ (c k).whole)\n  (each : ∀ k, k ∈ σ → (c k).le (t k))\n  (alike : ∀ k, k ∈ σ → Share.Same ⟨(c k).whole, (poolAll (σ.map c)).whole⟩ ⟨(t k).whole, (poolAll (σ.map t)).whole⟩) :\n  (poolAll (σ.map c)).le (poolAll (σ.map t))\ntheorem within_needed : (⟨1,0⟩ : Share).le ⟨0,0⟩ ∧ (⟨0,1⟩ : Share).le ⟨0,1⟩ ∧ Share.Same ⟨0, 1⟩ ⟨0, 1⟩ ∧ Share.Same ⟨1, 1⟩ ⟨1, 1⟩ ∧ ¬ (pool ⟨1,0⟩ ⟨0,1⟩).le (pool ⟨0,0⟩ ⟨0,1⟩)\n  -- every other premise is met by the program; only `within` fails\ntheorem pooled_le_of_alike_record {Ω : Type u} (l : List Ω) (w : Ω → Nat) (x z e : Ω → Bool)\n  (inside : (share l (restrict z (restrict (fun c => !x c) w)) e).le (share l (restrict z (restrict x w)) e))\n  (outside : (share l (restrict (fun c => !z c) (restrict (fun c => !x c) w)) e).le (share l (restrict (fun c => !z c) (restrict x w)) e))\n  (alike : (share l (restrict (fun c => !x c) w) z).Same (share l (restrict x w) z)) :\n  (share l (restrict (fun c => !x c) w) e).le (share l (restrict x w) e)\ntheorem randomized_pooled_le {α β : Type} (w₁ : α → Nat) (w₂ : β → Nat) (as : List α) (bs : List β) (s : α → Bool) (a : β → Bool) (e : α × β → Bool)\n  -- W := fun c => w₁ c.1 * w₂ c.2, arm x := fun c => a c.2, stratum z := fun c => s c.1\n  (inside : ...as above at W, x, z) (outside : ...) :\n  (share (openSteps as bs) (restrict (fun c => !a c.2) W) e).le (share (openSteps as bs) (restrict (fun c => a c.2) W) e)\n  -- no positivity premise: a zero whole makes every share ⟨0,0⟩ (Share.zero_whole); if the implementer adds one, the report must say so",
+   "joins": "pooled_le_of_alike_record calls share_split on each arm and the two-strata case of poolAll_le_of_alike. Its within premises come from ConditionalWeights.share_within. In the two-strata case one alike equation gives the other by cancellation. randomized_pooled_le calls ConditionalWeights.restrict_independent twice, for the records a and !a with event s, then Share.same_trans' through the share of s under W, and then pooled_le_of_alike_record.",
+   "advances": "A constructive design principle. Comparing at common weights carries every stratum-wise verdict to the pool: standardization, and independence of arm and stratum. Randomized assignment, as a product weighting, supplies those common weights. This is Fisher's licence to pool, in counting form, on the existing independence law. The rule-of-thumb premise gets a necessity witness checked by the program. It parallels SelectionLevels.rises_iff_within_of_alike; proposal 7 joins the two.",
+   "classical_remainder": "none",
+   "est_lines": 120
+  },
+  {
+   "name": "sharp: exists_reversing_weight and kept_every_positive_weighting_iff",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.PooledShares",
+   "statement": "theorem exists_reversing_weight {u x : Share} (y v : Share) (below : Below u x) :\n  ∃ k, 0 < k ∧ Below (pool (scale k u) v) (pool (scale k x) y)\n  -- explicit witness k := u.part*y.whole + v.part*x.whole + v.part*y.whole + 1; no positivity premise\ntheorem kept_every_positive_weighting_iff (c₁ t₁ c₂ t₂ : Share) :\n  (∀ i j k l : Nat, 0 < i → 0 < j → 0 < k → 0 < l →\n     (pool (scale i c₁) (scale j c₂)).le (pool (scale k t₁) (scale l t₂))) ↔\n  (c₁.le t₁ ∧ c₁.le t₂ ∧ c₂.le t₁ ∧ c₂.le t₂)\n  -- ⇐ by scale_le_scale and poolAll_le_of_cross; ⇒ each conjunct by Nat.lt_or_ge and one call of exists_reversing_weight (weight K on the offending pair, 1 elsewhere), contradiction with le\n(Optional, if in reach: the σ-list form with a Distinct σ and DecidableEq K.)",
+   "joins": "Calls scale_le_scale, poolAll_le_of_cross and exists_reversing_weight. The algebra may reuse ClosedCapture.Drawn.rearrange. No classical step: the case split is Nat.lt_or_ge.",
+   "advances": "A sharp obstruction. Overlap or positivity does not prevent a reversal. Every arm meets every stratum with positive weight, yet some positive reweighting reverses the pooled verdict exactly when some stratum of the arm favoured everywhere lies strictly below some stratum of the other. A pooled verdict that is robust to weights is exactly cross-stratum dominance. Read for alignment: a judge pooling over contexts reads the mixture, so a policy that shifts its context mixture can win while worse in every context.",
+   "classical_remainder": "none. Over real weights the same fact is a limit statement for the Mathlib side; the Nat form gives an explicit k.",
+   "est_lines": 110
+  },
+  {
+   "name": "witnesses: Witness.reversal, Witness.reversal_on_records, Witness.alike_keeps",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.PooledShares",
+   "statement": "theorem Witness.reversal : Below ⟨0,1⟩ ⟨1,5⟩ ∧ Below ⟨4,5⟩ ⟨1,1⟩ ∧ Below (pool ⟨1,5⟩ ⟨1,1⟩) (pool ⟨0,1⟩ ⟨4,5⟩)\n-- cells (stratum, arm, outcome) listed once, weights the counts 1,4 | 0,1 | 1,0 | 4,1\ntheorem Witness.reversal_on_records : Below (share cells (restrict inS (restrict ctrl count)) ok) (share cells (restrict inS (restrict trt count)) ok) ∧ Below (share cells (restrict outS (restrict ctrl count)) ok) (share cells (restrict outS (restrict trt count)) ok) ∧ Below (share cells (restrict trt count) ok) (share cells (restrict ctrl count) ok)\ntheorem Witness.alike_keeps : -- same stratum rates, alike weights (control ⟨0,5⟩,⟨4,5⟩; treated ⟨1,5⟩,⟨5,5⟩)\n  Below (pool ⟨0,5⟩ ⟨4,5⟩) (pool ⟨1,5⟩ ⟨5,5⟩)\n(Use an inductive Cell type with pattern-matched records, not Fin numerals, which bring in propext.)",
+   "joins": "reversal_on_records is read through share_split, which ties the arithmetic witness to the conditional shares of a weighting.",
+   "advances": "A sharp obstruction: the strict reversal, with every arm and stratum cell positive, on the substrate where shares are conditional probabilities. alike_keeps shows that the weights alone turned the verdict.",
+   "classical_remainder": "none",
+   "est_lines": 50
+  },
+  {
+   "name": "stratumwise_entails_pooled_iff (Firewall-2 seat)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.PooledShares",
+   "statement": "theorem stratumwise_entails_pooled_iff {c₁ t₁ c₂ t₂ : Share} (each₁ : c₁.le t₁) (each₂ : c₂.le t₂) :\n  (∀ v : Nat × Nat × Nat × Nat, (c₁.le t₁ ∧ c₂.le t₂) →\n     (0 < v.1 → 0 < v.2.1 → 0 < v.2.2.1 → 0 < v.2.2.2 →\n       (pool (scale v.1 c₁) (scale v.2.1 c₂)).le (pool (scale v.2.2.1 t₁) (scale v.2.2.2 t₂)))) ↔\n  (c₁.le t₂ ∧ c₂.le t₁)",
+   "joins": "Calls Becoming.Kernel.Modal.ParamIndep.entails_iff_universal_at_dep, with independence from Kernel.Modal.paramIndep_of_dynamics, and then kept_every_positive_weighting_iff.",
+   "advances": "Places the result under Firewall 2. A stratum-wise verdict is a statement that does not read the weights, so it entails the pooled verdict exactly where the strata ranges are separated. The kernel step is near-definitional; the content is proposal 4.",
+   "classical_remainder": "none",
+   "est_lines": 20
+  },
+  {
+   "name": "bridge to Price: carriers_balance, selects_for_iff_carriers_above, reversal_forces_among_means, pooled_not_above_of_alike, EveryGroupAgainst",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.PooledSelection (new; imports Becoming.PooledShares and Becoming.SelectionLevels)",
+   "statement": "def carriers {α : Type} (ps : List α) (w a : α → Nat) : Share := ⟨SelectionTerm.weighted ps w a, total ps a⟩\ntheorem carriers_balance (ps : List α) (w a b : α → Nat) (binary : ∀ p, p ∈ ps → a p + b p = 1) :\n  total ps b * SelectionTerm.weighted ps w a + SelectionTerm.discord ps w a = SelectionTerm.weighted ps w b * total ps a + SelectionTerm.concord ps w a\ntheorem selects_for_iff_carriers_above (ps) (w a b) (binary) : SelectionTerm.discord ps w a < SelectionTerm.concord ps w a ↔ Below (carriers ps w b) (carriers ps w a)\ntheorem not_for_iff_carriers_not_above (ps) (w a b) (binary) : SelectionTerm.concord ps w a ≤ SelectionTerm.discord ps w a ↔ (carriers ps w a).le (carriers ps w b)\ntheorem reversal_forces_among_means (gs : List (List α)) (w a b : α → Nat) (c : List α → Nat) {n : Nat}\n  (common : ∀ g, g ∈ gs → g.length * c g = n) (pos : 0 < n)\n  (binary : ∀ g, g ∈ gs → ∀ p, p ∈ g → a p + b p = 1)\n  (each : ∀ g, g ∈ gs → (carriers g w a).le (carriers g w b))\n  (pooled : Below (carriers (SelectionLevels.whole gs) w b) (carriers (SelectionLevels.whole gs) w a)) :\n  SelectionLevels.discordMeans gs c w a < SelectionLevels.concordMeans gs c w a\ntheorem pooled_not_above_of_alike (gs) (w a b) (c) {n d : Nat} (common) (pos : 0 < n * (SelectionLevels.whole gs).length)\n  (alike : ∀ g, g ∈ gs → c g * total g a = d) (binary) (each) :\n  (carriers (SelectionLevels.whole gs) w a).le (carriers (SelectionLevels.whole gs) w b)\nnamespace EveryGroupAgainst -- two groups of five: four carriers leaving 2 each beside one other leaving 3; one carrier leaving 0 beside four others leaving 1 each\ntheorem every_group_against_whole_for : (∀ g, g ∈ groups → Below (carriers g offspring holds) (carriers g offspring others)) ∧ Below (carriers (SelectionLevels.whole groups) offspring others) (carriers (SelectionLevels.whole groups) offspring holds) ∧ SelectionLevels.discordMeans groups (fun _ => 1) offspring holds < SelectionLevels.concordMeans groups (fun _ => 1) offspring holds",
+   "joins": "carriers_balance calls SelectionTerm.covariation, with |ps| = Σa + Σb and Σw = Σwa + Σwb (Becoming.total_add, total_congr on members). The two iffs call SelectionTerm.lt_iff_of_balance, plus a ≤ analogue. reversal_forces_among_means calls SelectionLevels.rises_iff_sized and Becoming.total_le. pooled_not_above_of_alike calls SelectionLevels.rises_iff_within_of_alike.",
+   "advances": "The main join. For a binary amount, the sign of Price's selection term is exactly the comparison of carriers' and others' mean shares. So Simpson's reversal in rates and the multilevel division are one law. A reversal in every group forces selection among the means to go the other way; the stock's AmongWins becomes a case. Groups alike in mean are collapsibility in rates, derived from the existing alike-means law, which ties PooledShares' common-weights theorem to it. The strict every-group witness is the Chuang–Rivoire–Leibler pattern the project already read.",
+   "classical_remainder": "none",
+   "est_lines": 150
+  }
+ ],
+ "test_that_could_fail": "Frozen now:\n\n1. Both new modules build in one overlay with `unclean: []` and `with_axioms: {}`. The statements must be exactly as written above:\n   - `kept_every_positive_weighting_iff` has no positivity premise on the shares;\n   - `randomized_pooled_le` has no whole-weight premise.\n\n   Any narrowing must be reported. If the ⇒ direction of the iff, or `exists_reversing_weight`, cannot be closed without `omega`, `simp`, `decide` over propext or a classical step, it is reported as not proved, with the obstacle.\n\n2. `within_needed` must be proved by the program, with three parts:\n   - the counterexample c = ⟨1,0⟩,⟨0,1⟩ and t = ⟨0,0⟩,⟨0,1⟩ meets `each` and `alike`;\n   - it fails the pooled conclusion;\n   - so `within` is shown necessary, not argued.\n\n3. Proof-use test with the lister (proof_uses.py or aaRow). Each of the following must call the named declaration. Any one that does not is reported as an island, not as a join.\n   - `share_split` calls `ConditionalWeights.mass_split`.\n   - `pooled_le_of_alike_record` calls `share_split` and the common-weights theorem.\n   - `randomized_pooled_le` calls `ConditionalWeights.restrict_independent`.\n   - `carriers_balance` calls `SelectionTerm.covariation`.\n   - `reversal_forces_among_means` calls `SelectionLevels.rises_iff_sized`.\n   - `pooled_not_above_of_alike` calls `SelectionLevels.rises_iff_within_of_alike`.\n   - `stratumwise_entails_pooled_iff` calls `Kernel.Modal.ParamIndep.entails_iff_universal_at_dep`.\n\n4. For any reading on an actual pooled evaluation (Rule 2), what counts against it is fixed in advance. The theorem says alike context mixtures leave no reversal. So a measured case with alike mixtures, every context favouring A, and the pool favouring B refutes the claimed counts, not the theorem. Whether two arms' mixtures are alike is a recognition that has to be measured.",
+ "verdict": "build",
+ "verdict_reason": "The covariance form is in the stock: `SelectionLevels.among_for_of_rises`, `rises_iff_within_of_alike` and `AmongWins`, together with 04-LIFE §5. The form on shares is not found in what was read. That covers:\n- a comparison of conditional shares that holds in every stratum and reverses when pooled;\n- collapsibility under common weights, or under randomized assignment;\n- the sharp characterization of pooling that holds under every weighting.\n\nConditionalWeights has the shares, restriction, total weight and independence, but no theorem that pools a comparison. No other row holds it. WD's unlanded `Becoming.Reversal` is a different subject.\n\nEverything proposed is finite Nat arithmetic, so it can be proved in Init with 0 axioms, and the case splits are decidable. The proposals join by proof term to:\n- `mass_split` and `restrict_independent`, in ConditionalWeights;\n- `covariation`, `rises_iff_sized` and `rises_iff_within_of_alike`, the Price laws;\n- `ParamIndep.entails_iff_universal_at_dep`, Firewall 2.\n\nThey add one constructive principle: compare at common weights, which randomization supplies. They add one sharp obstruction: positive weights reverse the pooled verdict exactly where the stratum ranges overlap.",
+ "risks": "1. **Re-packing.** The share form duplicates the covariance form in `SelectionLevels` unless the bridge in proposal 7 lands. Build `PooledSelection` together with `PooledShares`, or drop the parallel collapsibility claim.\n\n2. **Arithmetic without tactics.** The dominant-weight lemma and the per-stratum cancellation in `poolAll_le_of_alike` need multiplication done by hand, with no `omega`, `ring` or `simp`. This is where the risk lies. Plan for these lemmas:\n   - `Nat.mul_le_mul`, `Nat.le_of_mul_le_mul_left`, `Nat.lt_or_ge`;\n   - `Naturals.mul_mul_mul_comm` and `Naturals.mul_right_comm`;\n   - `ClosedCapture.Drawn.rearrange` as a model.\n\n3. **Hidden propext.** `List.mem_map` and `List.mem_flatMap` (iff lemmas, often proved with simp), `Fin` numerals and `decide` on large propositions can bring in propext. Induct on σ directly, use Prelude's `mem_append_cases` and `preimage_of_mem_map`, and build witness types as inductives.\n\n4. **Name collision.** WD's branch occupies `Becoming.Reversal`; do not use it. `Becoming.PooledShares` and `Becoming.PooledSelection` are free.\n\n5. **Near-definitional seat.** The Firewall-2 theorem (proposal 6) is close to definitional and must be told as the formal seat, with the content in proposal 4.\n\n6. **Over-reading.** Nothing here says whether the stratified or the pooled comparison is the right one. Pearl's reading depends on whether the stratifier is a confounder or a mediator, and there is no causal graph on this substrate. That belongs under \"does not show\".\n\n7. **Credits only.** No theorem is named after Simpson. These go in the credits: Yule 1903, Simpson 1951, Blyth 1972 (the sure-thing principle), Bishop–Fienberg–Holland 1975 and Whittemore 1978 (collapsibility), Fisher 1935 (randomization), Chuang–Rivoire–Leibler 2009. The attribution of the separation result is not checked: I called it folklore.\n\n8. **Positive-weighting iff only for two strata.** The list form, with a `Distinct σ`, is optional and more fiddly.\n\n9. **For the social-choice lane, not mine.** WD's branch already has `Becoming/ArrowAggregation.lean` (Arrow for weak orders) and `JudgingTogether.majority_cycle`."
+}

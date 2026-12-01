@@ -1,0 +1,64 @@
+**Done.** Applied all 15 review findings in the CL6 transport overlay. `PathLaxSim.compTransport` composes two path simulations given restart at upper block starts, compatible epochs, a monotone modulus bounding the upper projection, lower boundary absorption at `Δ₁`, and the transport inequality. Its boundary slack is `sim₂.ε + μ₂ Δ₁` and its excursion slack is `sim₂.η + (μ₂ (sim₁.β Δ₁ + sim₁.η) + ρ)`.
+
+**Files written.** The fix pass updated [MultiScaleViability.lean](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/becoming/Becoming/MultiScaleViability.lean) and [DESIGN.md](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/DESIGN.md), and wrote [build-2.log](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/build-2.log) and [envaudit.log](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/envaudit.log). I reused the existing [EnvAudit.lean](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/EnvAudit.lean) after comparing it with the supplied template.
+
+### Review findings
+
+| # | Disposition and reason |
+|---|---|
+| 1 | Applied. `compPath` uses `sim₁.toPath`. Lower epoch projection supplies restart, and the triangle inequality converts placement into transport. |
+| 2 | Applied. The `compTransport` docstring conditions restart on fine epoch membership and quantifies transport over independently chosen `q₁` and `q` at every admissible offset pair. |
+| 3 | Applied. `compBound` takes both trace comparisons as premises. Its middle excursion trace is shorter than the **upper block**, and the same trace serves every upper epoch state. |
+| 4 | Applied. `PathLaxSim.compOf` now gives both endpoint inequalities with the fine reading first and identifies the two intermediate points used to call `compBound`. Direction matters because `SlackDist` permits asymmetry. |
+| 5 | Applied. Both helper docstrings describe the returned middle trace, residual fine trace, and length relation. Their conclusions supply no word-factorization equality. |
+| 6 | Applied. The private `LaxSim.compOf` docstring identifies its sole caller, `compAdditive`. |
+| 7 | Applied. The design attributes sufficiency to Lean and the doubling counterexample to the CL5 hand argument. The `compPath` docstring explains how placement supplies transport. |
+| 8 | Applied. The report above states all five groups of composition premises. |
+| 9 | Applied. The module distinguishes empty authored axiom reports from the three generated `injEq` entries printed below. |
+| 10 | Applied. The summary identifies absorption at one radius, epoch compatibility and the modulus as premises, and `sim₂.α` and `sim₂.β` as retained gains. |
+| 11 | Applied. `SlackDist` is described by its fields: a natural-valued directed distance, zero self-distance, and the triangle inequality. |
+| 12 | Applied. The opening states the section premise of `reduced_law_exists_iff` and attributes the differing projected successors and fine kernel at `(40, 0)` to `WitnessTwoScale`. |
+| 13 | Applied. Unit-stride closure now explicitly requires macro-step closure and absorption at `Δ`. |
+| 14 | Applied. The finite-horizon theorem gives a sufficient margin. `compAdditive` retains its original boundary and excursion bounds. Neither statement establishes optimality. |
+| 15 | Applied. `coarsenAux σ t n` searches through `n` and returns zero when no index qualifies. |
+
+### Declaration identity
+
+The fix pass changed only Lean comments. The SHA-256 digest of the module with block comments removed matched before and after editing. Against the package source, a separate declaration comparison found **104 original public signatures and all 33 retained private signatures byte-identical**. All seven added signatures match the design verbatim.
+
+| Transport-lane addition | Declarations |
+|---|---|
+| Public | `PathLaxSim.advance_blocks`, `PathLaxSim.compBound`, `PathLaxSim.compTransport` |
+| Private | `PathLaxSim.macro_block_bound`, `PathLaxSim.macro_excursion_split`, `PathLaxSim.toLax`, `path_comp_distance` |
+
+Six retained bodies differ from the package source:
+
+| Existing declaration | Body change |
+|---|---|
+| `LaxSim.advance_blocks` | Calls `PathLaxSim.advance_blocks` at `sim.toPath`. |
+| `PathLaxSim.compOf` | Calls `compBound` through the projected middle endpoint, using `path_comp_distance` in place of `path_comp_excursion_sum`. |
+| `LaxSim.compPath` | Calls `compTransport` at `sim₁.toPath`. |
+| `LaxSim.comp` | Calls `compPath` at `sim₂.toPath` and converts back with `toLax`. `comp_toPath` still proves the equality by `rfl`. |
+| `LaxSim.compAdditive` | Uses the generalized path helpers with its original boundary and excursion bounds. `LaxSim.macro_block_bound` moved to `PathLaxSim`, and `LaxSim.macro_excursion_place` and `LaxSim.macro_excursion_split` became one path helper retaining the residual-length equation. |
+| Private `LaxSim.compOf` | Incorporates the former `LaxSim.compOfPath` body and uses `PathLaxSim.toLax`. |
+
+### Build, audit, and falsifiers
+
+The last queued build reports `modules: 84`, 28 steps run, `reused: 152`, and `unclean: []`. All six requested targets report `with_axioms: {}` across 388 declarations, including 107 in `MultiScaleViability`. The five named importers compiled from their package sources. [Build JSON](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/build-2.log)
+
+The environment audit inspected 340 constants. Its complete `AXIOMS` output was the three admitted generated cases. [Audit log](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/envaudit.log)
+
+```text
+AXIOMS Becoming.SlackDist.mk.injEq [propext]
+AXIOMS Becoming.LaxSim.mk.injEq [propext]
+AXIOMS Becoming.PathLaxSim.mk.injEq [propext]
+```
+
+**No design falsifier fired.** The finite Boolean calculation reproduced equality in all 24 transport comparisons and zero boundary and excursion error from both matched starts. None of the four unary Boolean maps has complement as its sixth iterate, which excludes coarsen-after-comp for the fixed two-state macro process. This witness is evaluated in the design; Lean verifies the general construction. [Evaluated instance](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/DESIGN.md)
+
+I followed the final CL6 transport assignment where the earlier CL5 stride template conflicted. The two findings about the earlier report are incorporated here, preserving the external scratchpad as the review record. All edits stayed in the transport overlay.
+
+── cx · ok · session 01a22e46-1e35-7ee2-bd9f-2171007917b4 · gpt-6.2-astra/high · bypass (mirrors Claude) · 220s · 1228.3k tokens · 30 cmds
+changed: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/DESIGN.md
+continue: cx -r 01a22e46-1e35-7ee2-bd9f-2171007917b4 "…"
+log: /Users/ren/.cache/cx/runs/20261201-040436-20581

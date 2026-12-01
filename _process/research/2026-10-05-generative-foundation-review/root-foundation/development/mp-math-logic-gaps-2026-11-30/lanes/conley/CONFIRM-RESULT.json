@@ -1,0 +1,8 @@
+{
+ "lane": "conley",
+ "unhandled": [],
+ "new_problems": [
+  "Low, wording only. In law_zero_split's docstring, the module's zero-clause bullet ('the existence form of `returning_split` is a case of the relational split') and REGISTER.md, the claim says more than the Lean. returning_split's conclusion has four clauses, including `∀ x, V x ≤ all.length`. law_zero_split states only three: it never rises, it is 0 exactly on Returns, and it falls exactly off Returns. The bound clause is missing. strayCount ≤ all.length is true by GrammarLaws.count_add_not, as in reach_split's first clause, but nothing here states it. There are two fixes. Add the bound clause to law_zero_split, and to the reading side of zero_split_iff_no_juncture if wanted. Or say 'the existence form of returning_split's last three clauses'. This can be done in the landing edit and does not block."
+ ],
+ "verdict": "ready"
+}

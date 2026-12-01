@@ -80,7 +80,7 @@ Evolutionary game theory of reciprocity, as readings (Interpretation, not formal
 - **interpretive**: [tolerance-monotone-across-laws](tolerance-monotone-across-laws.md). A wider window gives no less, as more tolerance gives no less; window_mono is proved directly on the carrier.
 - related, not a proved adapter: [errors-by-chance-in-a-pair-keeping-mutual-withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md). There errors come by chance and only withhold, and the window delays total withholding.
 
-**Used by:** [errors-by-chance-in-a-pair-keeping-mutual-withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md) · [offspring-read-from-giving-that-waits](offspring-read-from-giving-that-waits.md)
+**Used by:** [an-answered-breach-does-not-end](an-answered-breach-does-not-end.md) · [errors-by-chance-in-a-pair-keeping-mutual-withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md) · [offspring-read-from-giving-that-waits](offspring-read-from-giving-that-waits.md)
 
 <a id="sources--来源"></a>
 ### Sources

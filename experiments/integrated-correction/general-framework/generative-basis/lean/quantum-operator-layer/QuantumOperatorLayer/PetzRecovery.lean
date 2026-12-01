@@ -1,6 +1,4 @@
 import QuantumOperatorLayer.QuantumOperatorBase
-import Becoming.OplaxHistory
-import Becoming.PacedStock
 import ObservationalFidelity
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
@@ -23,7 +21,7 @@ verified prebuilt Mathlib `.olean` whitelist:
    `cptp_traceDist_data_processing`, `chi2_data_processing` (retaining `IsPosDef (Φ.apply σ.mat)`),
    `traceNorm_sq_le_chi2`, `four_mul_traceDist_sq_le_chi2`, and `continuous_chi2_headroom_margin`
    (continuous operator analogue of `Becoming.PacedStock.slack_certifies_fine_kernel`).
-4. **Prop 4D (Classical Bayes–Petz KL + Pinsker & `OplaxHistory`/`PacedStock` Lift):** `klDiv`,
+4. **Prop 4D (Classical Bayes–Petz KL + Pinsker):** `klDiv`,
    `bayesKernel`, `bayesRecover`, `classical_pinsker`, `classical_bayes_petz_recovery_bound`,
    `kl_zero_exact_reversibility` (probabilistic analogue of `OplaxHistory.chi_bijective_iff_bc_all`),
    and `kl_loss_margin_transfer` (joining directly with `ObservationalFidelity.viability_risk_transfer_bound`).
@@ -1579,7 +1577,7 @@ theorem continuous_chi2_headroom_margin {n : Type*} [Fintype n] [DecidableEq n]
     have hdiff := (hObs.trans hChi).trans_lt hrt
     linarith [neg_abs_le ((A * ρ.mat).trace.re - (A * σ.mat).trace.re)]
 
-/-! ## Section 4: Proposition 4D — Classical Bayes–Petz KL + Pinsker & `OplaxHistory`/`PacedStock` Lift -/
+/-! ## Section 4: Proposition 4D — Classical Bayes–Petz KL + Pinsker -/
 
 /-- Classical Kullback–Leibler divergence `∑ u, p(u) log(p(u) / q(u))` on finite distributions. -/
 noncomputable def klDiv {U : Type*} [Fintype U]
@@ -2187,24 +2185,5 @@ theorem kl_loss_margin_transfer {U O Y : Type*} [Fintype U] [Fintype O] [Fintype
     have hnonneg := ObservationalFidelity.tvDist_nonneg pn prec
     nlinarith [sq_nonneg (ObservationalFidelity.tvDist pn prec - δ)]
   linarith [hTransfer, hTri, hPush, hTV_le, hη]
-
-/-- Cross-layer reversibility & cadence summary joining `Becoming.OplaxHistory.chi_bijective_iff_bc_all`
-and `Becoming.PacedStock.slack_certifies_fine_kernel` with `PetzRecovery` bounds. -/
-theorem oplax_paced_petz_summary :
-    (∀ (F : Becoming.OplaxHistory.SpanFunctor) {A D C : Type}
-      (H : Becoming.OplaxHistory.RelSpan A D) (K : Becoming.OplaxHistory.RelSpan D C),
-      Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.chi F H K).map ↔
-        ∀ (E : F.obj H.W → Type) (v : F.obj K.W),
-          Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.bcMap F H K E v)) ∧
-    (∀ {S A B C : Type} (F : Becoming.Frame S A C) (expand : B → List A)
-      (stock : S → ℕ) (thr stepDrop L : ℕ) {s : S},
-      Becoming.PacedStock.CoveredByBlocks F expand s →
-      (∀ {u : S} {a : A} {w : S}, Becoming.Reach F.P s u → F.P.step u a w → stock u ≤ stock w + stepDrop) →
-      (∀ blk, (expand blk).length ≤ L) →
-      Becoming.Viability.Kernel (F.blocks expand).P (fun v => thr + stepDrop * (L - 1) ≤ stock v) s →
-      Becoming.Viability.Kernel F.P (fun v => thr ≤ stock v) s) :=
-  ⟨fun F {_ _ _} H K => Becoming.OplaxHistory.chi_bijective_iff_bc_all F H K,
-   fun {_ _ _ _} F expand stock thr stepDrop L {_} cov drop lenB bk =>
-     Becoming.PacedStock.slack_certifies_fine_kernel F expand stock thr stepDrop L cov drop lenB bk⟩
 
 end QuantumOperatorLayer

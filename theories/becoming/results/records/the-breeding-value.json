@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "An amount combining carried amounts that reproduces offspring number's covariation with each has its covariation with offspring number equal to its own spread, at most the whole; with exact transmission its mean rises by that spread: Fisher's fundamental theorem with breeding values.",
     "zh": "组合所载之量、与每一量的协变同于后代数的量，其与后代数的协变等于其自身离散，至多为全部；传递精确时其均值以该离散上升：以育种值陈述的 Fisher 基本定理。"
@@ -74,8 +74,8 @@
   ],
   "does_not_show": [
     {
-      "en": "That the normal equations have such a solution: solving them is given.",
-      "zh": "正规方程有此种解：其求解是给定的。",
+      "en": "The identity uses a given fit. Its everywhere-combination premise follows from the member-list existence theorem when the list covers the type.",
+      "zh": "此恒等式以给定的拟合解为前提。若列表覆盖整个类型，成员表上的存在定理便给出处处成立的组合。",
       "kind": "scope"
     },
     {
@@ -111,8 +111,8 @@
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261022T145016.701975Z）：Becoming.Reproduction 的每项声明公理报告为空；检查器并核对核心纯净。在一个会话中构建并审查，没有另设审查者；作者审查见研究第 368 节；未经人的独立审查。证明由本会话的子代理依所述规格写出，并由本会话重新构建。"
   },
   "next_delta": {
-    "en": "Solving the normal equations; inexact transmission of the breeding value; an independent review.",
-    "zh": "正规方程的求解；育种值不精确的传递；独立审查。"
+    "en": "Wanted. Inexact transmission of the breeding value and an independent review.",
+    "zh": "待求。育种值在非精确传递下的响应，以及独立审读。"
   },
   "correspondence": {
     "en": "Fisher (1930): the additive genetic variance as the variance of the best linear predictor of fitness, and the fundamental theorem; Price (1972) read it through the covariance. Here in counts, with the normal equations cleared of denominators and nothing subtracted. Readings: Fisher's theorem is Price's equation read on the best additive predictor.",
@@ -166,6 +166,13 @@
       "detail": {
         "en": "Price's equation, read here on the breeding value.",
         "zh": "在育种值上读出的 Price 方程。"
+      }
+    },
+    {
+      "id": "the-normal-equations-solved",
+      "detail": {
+        "en": "The normal equations have a solution on the listed members",
+        "zh": "正规方程在所列成员上有解"
       }
     }
   ],
@@ -343,7 +350,7 @@
     {
       "path": "theories/becoming/history/THE-THEORY-OF-EVOLUTION.md",
       "role": "statement",
-      "sha256": "952109cef534744b1d75f28e85eb30e5632f3a380ea3b051874aea2767735708"
+      "sha256": "85c34547ff3e822bb1bd7a098e98bd73d42db50b658e8a42439314e7e5c64004"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Integers.lean",
@@ -356,7 +363,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "proof",
-      "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+      "sha256": "938203a7f0f9cc6a433bf5c2f5beecda8ff3deb37b2dea64f28af893de246304",
       "declarations": [
         "Becoming.total_replicate"
       ]
@@ -364,7 +371,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
       "declarations": [
         "Becoming.mem_append_cases",
         "Becoming.Naturals.sub_le_of_le_add",
@@ -375,7 +382,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     }
   ],
@@ -425,6 +432,10 @@
     {
       "en": "9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.",
       "zh": "2026年11月9日，工作板条目 WB：据 Ren 11 月 8–9 日之言重述伦理之框架：两个前提称为排序之果所用之两种读法，排序为排序者所持，不求外来之根据；主张、假设与 Lean 皆不变。"
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }

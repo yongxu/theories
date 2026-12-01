@@ -1,0 +1,94 @@
+{"name": "Becoming.ShareMixing.Gap.add_left", "uses": []}
+{"name": "Becoming.ShareMixing.Gap.cancel", "uses": []}
+{"name": "Becoming.ShareMixing.Gap.congr", "uses": []}
+{"name": "Becoming.ShareMixing.Gap.le_add", "uses": []}
+{"name": "Becoming.ShareMixing.Gap.of_eq", "uses": []}
+{"name": "Becoming.ShareMixing.Gap.unique", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.ShareMixing.gap_mixed"]}
+{"name": "Becoming.ShareMixing.add_eq_self", "uses": ["Becoming.Naturals.add_left_cancel"]}
+{"name": "Becoming.ShareMixing.balance_course", "uses": ["Becoming.ShareMixing.balance_eigen", "Becoming.ShareMixing.pool_scale", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.balance_eigen", "uses": ["Becoming.ShareMixing.counts_ext", "Becoming.add_mul_split"]}
+{"name": "Becoming.ShareMixing.below_always_through_pool", "uses": ["Becoming.ShareMixing.mutation_below_through_pool", "Becoming.le_dest", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.ShareMixing.bernoulli_floor", "uses": ["Becoming.FreeEnergyCounting.bernoulli", "Becoming.ShareMixing.bernoulli_identity", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.ShareMixing.bernoulli_identity", "uses": ["Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.bracket_factor_lt_one_iff", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.ShareMixing.factor_lt_one_iff", "Becoming.ShareMixing.pos_left_of_mul_pos"]}
+{"name": "Becoming.ShareMixing.bracket_width", "uses": ["Becoming.ShareMixing.course_spread", "Becoming.ShareMixing.gap_along"]}
+{"name": "Becoming.ShareMixing.bracketed", "uses": ["Becoming.Law.orbit_shift", "Becoming.ShareMixing.course_mono", "Becoming.ShareMixing.mediant_between"]}
+{"name": "Becoming.ShareMixing.carriers_gone", "uses": []}
+{"name": "Becoming.ShareMixing.carriers_stay", "uses": []}
+{"name": "Becoming.ShareMixing.counts_ext", "uses": []}
+{"name": "Becoming.ShareMixing.course_gap", "uses": ["Becoming.ShareMixing.Gap.le_add", "Becoming.ShareMixing.course_spread", "Becoming.ShareMixing.gap_along"]}
+{"name": "Becoming.ShareMixing.course_kept", "uses": ["Becoming.ShareMixing.pool_kept", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.course_mono", "uses": ["Becoming.ClosedCapture.Drawn.pool_mono"]}
+{"name": "Becoming.ShareMixing.course_spread", "uses": ["Becoming.ShareMixing.pool_spread", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.course_two", "uses": ["Becoming.ShareMixing.pool_pool"]}
+{"name": "Becoming.ShareMixing.cross_kept", "uses": ["Becoming.ClosedCapture.Drawn.rearrange_eq"]}
+{"name": "Becoming.ShareMixing.cross_sum", "uses": ["Becoming.Naturals.add_regroup", "Becoming.add_mul_split"]}
+{"name": "Becoming.ShareMixing.deviation_floor", "uses": ["Becoming.ShareMixing.Gap.le_add", "Becoming.ShareMixing.pow_floor", "Becoming.ShareMixing.pow_le_pow_of_le", "Becoming.ShareMixing.run_fst", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.eq_zero_of_mul_le_zero", "uses": []}
+{"name": "Becoming.ShareMixing.factor_lt_one_iff", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.ShareMixing.lt_add_double", "Becoming.ShareMixing.lt_double_add", "Becoming.ShareMixing.pos_left_of_mul_pos"]}
+{"name": "Becoming.ShareMixing.fixed_symmetric_keeps_side_and_forgets", "uses": ["Becoming.ShareMixing.symmetric_keeps_side", "Becoming.ShareMixing.uniform_forgetting"]}
+{"name": "Becoming.ShareMixing.forgets_iff", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.two_mul", "Becoming.ShareMixing.Gap.unique", "Becoming.ShareMixing.carriers_gone", "Becoming.ShareMixing.course_gap", "Becoming.ShareMixing.gap_exists", "Becoming.ShareMixing.no_return_keeps_gap", "Becoming.ShareMixing.uniform_forgetting", "Becoming.ShareMixing.zero_or_pos"]}
+{"name": "Becoming.ShareMixing.forgets_of_factor", "uses": ["Becoming.ShareMixing.course_gap", "Becoming.ShareMixing.many_le_pow_mul", "Becoming.ShareMixing.pow_le_pow_of_le", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.four_mul", "uses": ["Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.gap_along", "uses": ["Becoming.ShareMixing.Gap.of_eq", "Becoming.ShareMixing.pool_gap", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.gap_exists", "uses": ["Becoming.le_dest"]}
+{"name": "Becoming.ShareMixing.gap_mixed", "uses": ["Becoming.ShareMixing.add_eq_self", "Becoming.ShareMixing.zero_of_add_eq_zero"]}
+{"name": "Becoming.ShareMixing.gap_mul", "uses": ["Becoming.ShareMixing.cross_kept"]}
+{"name": "Becoming.ShareMixing.golden_descent", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.add_mul_split", "Becoming.le_dest"]}
+{"name": "Becoming.ShareMixing.golden_reduce", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.ShareMixing.mul_two_add", "Becoming.add_mul_split"]}
+{"name": "Becoming.ShareMixing.le_mul_of_pos", "uses": []}
+{"name": "Becoming.ShareMixing.lt_add_double", "uses": []}
+{"name": "Becoming.ShareMixing.lt_double_add", "uses": []}
+{"name": "Becoming.ShareMixing.many_le_pow", "uses": ["Becoming.ShareMixing.bernoulli_floor", "Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.many_le_pow_mul", "uses": ["Becoming.ShareMixing.many_le_pow"]}
+{"name": "Becoming.ShareMixing.mediant_between", "uses": ["Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.mix_keeps_down", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.ShareMixing.mix_keeps_up", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.ShareMixing.mixing_alone_forgets", "uses": ["Becoming.ShareMixing.uniform_forgetting"]}
+{"name": "Becoming.ShareMixing.mul_two_add", "uses": []}
+{"name": "Becoming.ShareMixing.mutation_above", "uses": ["Becoming.ShareMixing.mutation_above_run"]}
+{"name": "Becoming.ShareMixing.mutation_above_run", "uses": ["Becoming.ShareMixing.mutation_above_step", "Becoming.ShareMixing.pow_succ_mul"]}
+{"name": "Becoming.ShareMixing.mutation_above_step", "uses": ["Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.mutation_below", "uses": ["Becoming.ShareMixing.mutation_below_run"]}
+{"name": "Becoming.ShareMixing.mutation_below_run", "uses": ["Becoming.ShareMixing.mutation_below_step", "Becoming.ShareMixing.pow_succ_mul"]}
+{"name": "Becoming.ShareMixing.mutation_below_step", "uses": ["Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.mutation_below_through_pool", "uses": ["Becoming.Naturals.mul_pow_eq", "Becoming.ShareMixing.balance_course", "Becoming.ShareMixing.course_kept", "Becoming.ShareMixing.pow_pos_of_pos", "Becoming.ShareMixing.run_parts", "Becoming.ShareMixing.sum_pos", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.mutation_converges", "uses": ["Becoming.ShareMixing.Gap.unique", "Becoming.ShareMixing.deviation_floor", "Becoming.ShareMixing.gap_exists", "Becoming.ShareMixing.mutation_deviation"]}
+{"name": "Becoming.ShareMixing.mutation_deviation", "uses": ["Becoming.ShareMixing.mutation_above", "Becoming.ShareMixing.mutation_below"]}
+{"name": "Becoming.ShareMixing.mutation_deviation_through_pool", "uses": ["Becoming.Naturals.mul_pow_eq", "Becoming.ShareMixing.Gap.cancel", "Becoming.ShareMixing.Gap.congr", "Becoming.ShareMixing.balance_course", "Becoming.ShareMixing.course_gap", "Becoming.ShareMixing.pow_pos_of_pos", "Becoming.ShareMixing.run_eq_course", "Becoming.ShareMixing.sum_pos", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ShareMixing.mutation_not_uniform", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.two_mul", "Becoming.ShareMixing.le_mul_of_pos", "Becoming.ShareMixing.mutation_below", "Becoming.ShareMixing.pow_pos_of_pos", "Becoming.ShareMixing.run_fst", "Becoming.le_dest"]}
+{"name": "Becoming.ShareMixing.no_return_keeps_gap", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.ShareMixing.carriers_stay", "Becoming.ShareMixing.none_return"]}
+{"name": "Becoming.ShareMixing.no_share_kept_golden", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.ShareMixing.golden_descent", "Becoming.ShareMixing.golden_reduce"]}
+{"name": "Becoming.ShareMixing.none_return", "uses": []}
+{"name": "Becoming.ShareMixing.one_step_factor_sharp", "uses": ["Becoming.ShareMixing.pool_gap", "Becoming.ShareMixing.spread_one_step", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.pool_cross_left", "uses": ["Becoming.ClosedCapture.Drawn.cross"]}
+{"name": "Becoming.ShareMixing.pool_cross_right", "uses": ["Becoming.ClosedCapture.Drawn.cross"]}
+{"name": "Becoming.ShareMixing.pool_gap", "uses": ["Becoming.ShareMixing.Gap.add_left", "Becoming.ShareMixing.gap_mul", "Becoming.ShareMixing.pool_cross_left", "Becoming.ShareMixing.pool_cross_right"]}
+{"name": "Becoming.ShareMixing.pool_kept", "uses": ["Becoming.ShareMixing.cross_kept", "Becoming.ShareMixing.pool_cross_left", "Becoming.ShareMixing.pool_cross_right"]}
+{"name": "Becoming.ShareMixing.pool_pool", "uses": ["Becoming.ShareMixing.counts_ext", "Becoming.ShareMixing.regroup_two"]}
+{"name": "Becoming.ShareMixing.pool_scale", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.pool_spread", "uses": ["Becoming.ShareMixing.pool_spread_eq"]}
+{"name": "Becoming.ShareMixing.pool_spread_eq", "uses": ["Becoming.Naturals.add_congr", "Becoming.Naturals.two_mul", "Becoming.ShareMixing.cross_sum", "Becoming.ShareMixing.pool_cross_left", "Becoming.ShareMixing.pool_cross_right"]}
+{"name": "Becoming.ShareMixing.pos_left_of_mul_pos", "uses": []}
+{"name": "Becoming.ShareMixing.pow_floor", "uses": ["Becoming.ShareMixing.eq_zero_of_mul_le_zero", "Becoming.ShareMixing.many_le_pow"]}
+{"name": "Becoming.ShareMixing.pow_le_pow_of_le", "uses": []}
+{"name": "Becoming.ShareMixing.pow_pos_of_pos", "uses": []}
+{"name": "Becoming.ShareMixing.pow_succ_mul", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.pow_two_mul", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.regroup_two", "uses": ["Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.run_eq_course", "uses": ["Becoming.ShareMixing.run_parts"]}
+{"name": "Becoming.ShareMixing.run_fst", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.run_parts", "uses": []}
+{"name": "Becoming.ShareMixing.selectThenMix_cross", "uses": ["Becoming.ShareMixing.four_mul", "Becoming.ShareMixing.selectThenMix_keeps_apart"]}
+{"name": "Becoming.ShareMixing.selectThenMix_down", "uses": ["Becoming.ShareMixing.four_mul", "Becoming.ShareMixing.mix_keeps_down"]}
+{"name": "Becoming.ShareMixing.selectThenMix_keeps_apart", "uses": ["Becoming.ShareMixing.selectThenMix_down", "Becoming.ShareMixing.selectThenMix_up"]}
+{"name": "Becoming.ShareMixing.selectThenMix_up", "uses": ["Becoming.ShareMixing.four_mul", "Becoming.ShareMixing.mix_keeps_up"]}
+{"name": "Becoming.ShareMixing.select_keeps_gap", "uses": ["Becoming.Naturals.mul_mul_mul_comm"]}
+{"name": "Becoming.ShareMixing.side_step", "uses": ["Becoming.ShareMixing.mul_two_add"]}
+{"name": "Becoming.ShareMixing.spread_one_step", "uses": ["Becoming.ShareMixing.pool_spread_eq"]}
+{"name": "Becoming.ShareMixing.sum_pos", "uses": []}
+{"name": "Becoming.ShareMixing.symmetric_keeps_side", "uses": ["Becoming.ShareMixing.side_step"]}
+{"name": "Becoming.ShareMixing.two_step_factor", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.ShareMixing.factor_lt_one_iff", "Becoming.ShareMixing.pool_gap"]}
+{"name": "Becoming.ShareMixing.uniform_forgetting", "uses": ["Becoming.ShareMixing.course_two", "Becoming.ShareMixing.forgets_of_factor", "Becoming.ShareMixing.pow_two_mul", "Becoming.ShareMixing.two_step_factor", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ShareMixing.zero_of_add_eq_zero", "uses": ["Becoming.Naturals.succ_ne_zero"]}
+{"name": "Becoming.ShareMixing.zero_or_pos", "uses": []}

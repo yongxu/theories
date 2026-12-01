@@ -1,0 +1,253 @@
+{
+  "schema_version": 2,
+  "id": "dephasing-image-and-effect-compatibility",
+  "title": {
+    "en": "The image of basis dephasing and compatibility of quantum effects"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T21:32:51+00:00",
+  "statement": {
+    "en": "Complete basis dephasing maps finite quantum states onto the embedded classical distributions and makes pulled-back effects pairwise compatible. Partial dephasing retains a calculable fraction of distinguishability. Equally noisy qubit X and Z have an exact joint-measurement threshold."
+  },
+  "laws": [
+    {
+      "en": "The basis Lüders channel retains the diagonal of every square matrix. It sends a density state to the embedded distribution of its basis outcomes, fixes every embedded distribution, and has exactly their image. Pulling an effect back applies the channel adjoint to its Riesz matrix. For this channel the result is diagonal, and every two pulled-back effects have a joint table.",
+      "declarations": [
+        "LayerJoins.pinch_apply",
+        "LayerJoins.pinch_state",
+        "LayerJoins.pinch_range",
+        "LayerJoins.riesz_pullback",
+        "LayerJoins.pinch_pullback_matrix",
+        "LayerJoins.pinched_effects_joint"
+      ]
+    },
+    {
+      "en": "After complete basis dephasing, the trace distance of any two states equals the total variation distance of their basis distributions. For two states with the same diagonal, mixing the identity channel with dephasing at weight t in [0,1] leaves exactly 1 − t times their original trace distance.",
+      "declarations": [
+        "LayerJoins.pinch_traceDist",
+        "LayerJoins.partial_same_diag_distance"
+      ]
+    },
+    {
+      "en": "For 0 ≤ η ≤ 1 the qubit effects (I + ηX)/2 and (I + ηZ)/2 have a joint measurement exactly when 2η² ≤ 1. At η = ½ they are compatible and do not commute. Under partial basis dephasing Z stays sharp. The pulled-back sharp Z and X effects are compatible exactly at dephasing weight t = 1.",
+      "declarations": [
+        "LayerJoins.unsharp_xz_joint_iff",
+        "LayerJoins.unsharp_joint_without_commuting",
+        "LayerJoins.partialPinch_pullback_matrix",
+        "LayerJoins.partialPinch_zx_joint_iff"
+      ]
+    },
+    {
+      "en": "Two effects whose Riesz matrices commute admit a joint measurement in every finite dimension. The four joint outcome matrices are the products of the two outcome matrices or their complements, one factor for each reading. Diagonal effects in a common basis are a case.",
+      "declarations": [
+        "LayerJoins.commuting_effects_joint",
+        "LayerJoins.diagonal_effects_joint"
+      ]
+    },
+    {
+      "en": "For the two-branch integer control prepared with a blank register, cast the four entries of the reduced control matrix to complex numbers. Recording the branch and reducing gives the same numerator matrix as basis dephasing of the initial reduced control.",
+      "declarations": [
+        "LayerJoins.recording_reduces_to_pinch"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The quantum state is a trace-one positive semidefinite matrix on a finite index type with decidable equality. Basis dephasing uses the complete family of rank-one projectors for the chosen basis."
+    },
+    {
+      "en": "Partial basis dephasing mixes the identity and the basis channel with weights 1 − t and t, for 0 ≤ t ≤ 1. The distance scaling assumes equal input diagonals. The X/Z visibility threshold uses one qubit and equal visibilities on the two axes."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "The reduced density matrix gives probabilities for basis records. Selecting one definite measurement outcome is a separate question."
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical",
+    "no-ethical-premise-core-axiom-free"
+  ],
+  "validation_scope": {
+    "en": "The module checkers compile the declarations and audit their axioms. An independent reading checked the threshold necessity against an arbitrary positive joint table, the sharp-Z endpoint, and the entrywise cast of the recording law."
+  },
+  "next_delta": {
+    "en": "Derive the full Bloch-ball compatibility criterion for unequal visibilities and other axes. Extend the single recording model to multiple readable environment fragments as in quantum Darwinism. Determine which results extend to infinite dimension."
+  },
+  "correspondence": {
+    "en": "Our reading is that a classical description can depend on which preparations and readings are coupled inside one quantum model. The two distances and the visibility threshold quantify different ways in which this dependence comes in degrees. For an actual recording device, changes in basis populations or a different residual distance for matched diagonals would count against the specified dephasing channel."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+  "aliases": [
+    "LayerJoins.pinch_range",
+    "LayerJoins.pinched_effects_joint",
+    "LayerJoins.partial_same_diag_distance",
+    "LayerJoins.unsharp_xz_joint_iff",
+    "LayerJoins.partialPinch_zx_joint_iff",
+    "LayerJoins.commuting_effects_joint",
+    "LayerJoins.recording_reduces_to_pinch"
+  ],
+  "dependencies": [
+    {
+      "id": "joins-between-the-layers",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The compatibility proofs use the representation of effects by Hermitian matrices, the sharp-effect commutation criterion and the diagonal-family theorem."
+      }
+    },
+    {
+      "id": "universal-process-kernel-and-classicality-separations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The diagonal embedding identifies its trace distances with total variation. The base-distance mixture law gives the partial-dephasing factor."
+      }
+    },
+    {
+      "id": "control-coherence-loss",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The recording equality uses the integer two-branch recording and reduction law after entrywise casting."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+      "role": "proof",
+      "sha256": "54fd5d6dea8635c251e0730b2dacb5051bf155a86feb9b172eb74035cc0629a1",
+      "declarations": [
+        "LayerJoins.pinch_apply",
+        "LayerJoins.pinch_state",
+        "LayerJoins.pinch_range",
+        "LayerJoins.riesz_pullback",
+        "LayerJoins.pinch_pullback_matrix",
+        "LayerJoins.pinched_effects_joint",
+        "LayerJoins.pinch_traceDist",
+        "LayerJoins.partial_same_diag_distance",
+        "LayerJoins.partialPinch_pullback_matrix",
+        "LayerJoins.partialPinch_zx_joint_iff",
+        "LayerJoins.recording_reduces_to_pinch"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
+      "role": "integration",
+      "sha256": "1aa61aba3f0c92a65577a1cf9c7c0435d2d2ad2bfaaea136a3ed2acf0ad1cef0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "role": "receipt",
+      "sha256": "47d6c9d7d0a376a5821f706b9a83a3f7090fe841dc23be3bee193cc2b8433573"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+      "role": "proof",
+      "sha256": "d821f5042cc82c75c0ed9d6ae29778d3cebe55ee5f05ee5baeda093c29bb4c8d",
+      "declarations": [
+        "LayerJoins.unsharp_xz_joint_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
+      "role": "integration",
+      "sha256": "402d68208bc664ed45b55c6696cd991934e15891002407f180e8edaac47e8840"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "role": "receipt",
+      "sha256": "bfac2f14176c310d753f4bc6cccd9eea8bd0c53754c1ca1f61e06382c827b62a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "role": "proof",
+      "sha256": "db1a4785d77b948f2e27389333a76b39f9cd19036a6f49c002bda1d96c354897",
+      "declarations": [
+        "LayerJoins.commuting_effects_joint"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
+      "role": "integration",
+      "sha256": "423a9335e792bbd63af5302379ca4d66e7b42aecc0ac0df404591a2019837af3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
+      "role": "receipt",
+      "sha256": "05de00346b4fd4683eb29390908c1fd6f571a32d32a568bf986e1055b88e35c5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "role": "proof",
+      "sha256": "95e4fd84469f5c6886d7a3228f42aee3d31cc7d23e85835f7da3215763155379",
+      "declarations": [
+        "LayerJoins.diagonal_effects_joint",
+        "LayerJoins.unsharp_joint_without_commuting"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
+      "role": "integration",
+      "sha256": "46a39d72aacb8286d13d80f9d278eaae2722f86a079625c59f7b4b88bfb685ec"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
+      "role": "receipt",
+      "sha256": "e66786eda13bfc0a749f1ebf1e3485657653f48416689b9fbe8f11f83f6ee31f"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-BUILD.md",
+      "role": "provenance",
+      "sha256": "ce256cb2361d58b349b9b6567da81beaa787058de41e05255810a507a9861691"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-INSTALL.md",
+      "role": "review",
+      "sha256": "1baf13a28c675b955b6e53f5c10389f552a56d119fde0427b633cdc227317e5d"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/REPORT.md",
+      "role": "review",
+      "sha256": "40ccb4c9d9ea21b64f840fedb15e8100b51085cf33a8cc6cd835f3ff735fb59c"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.Dephasing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.PauliCompatibility",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.SharpCompatibility",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.ClassicalFamilies",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row CQ followed Ren’s question about classical systems inside the quantum description. The independent read confirmed the all-tables necessity argument and the two recording and sharpness joins."
+    }
+  ]
+}

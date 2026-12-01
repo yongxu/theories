@@ -250,7 +250,7 @@
         "Becoming.datedOwnClosure",
         "Becoming.unrestrictedAfter_iff_forward"
       ],
-      "sha256": "9b3a6ef4399bab8d8e528f1e550a60604a3ddaffe0ae46ffd1e87474f1012d85"
+      "sha256": "59bc523193c99f3adf19b26485f40d16321933078b37079c9286f576156860a9"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/j3-condition-in-time/NOTE.md",
@@ -261,13 +261,13 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1",
+      "sha256": "fc01ab23c3b7ad7ca3bf0a672a53e40c60069b9e9649305942f968e85a2627e7",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     }
   ],

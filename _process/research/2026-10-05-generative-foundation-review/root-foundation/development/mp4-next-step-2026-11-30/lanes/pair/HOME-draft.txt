@@ -1,0 +1,59 @@
+HOME DRAFT, row MP4, lane pair (records sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms,
+prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them and
+partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing)
+
+Where they go
+- Chapter: theories/becoming/chapters/03-KNOWING.md, section "## 6. 理: lumping".
+- Place: all three paragraphs, in the order below, directly after row MP2's periphery paragraph at
+  <a id="r-partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead"></a> (itself directly after
+  #r-sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead), and before the paragraph at
+  <a id="r-mean-and-typical-growth-on-a-course"></a>, with a blank line before and after each.
+- Why there: the core paragraph pushes row MP2's core paragraph (the bound 4·size s + 3 under word') to the
+  certifier's size plus logarithmic terms, and the periphery paragraph specializes the sharper bound to codes sound for the chosen universal code.
+  Kraft's inequality is proved in the same module by the same counting law and is read beside the obstruction; it
+  is placed here rather than in 03 §2 beside #r-one-reader-several-conditions, whose ReadingSchedule.kraft_reads it
+  joins, because a reader of description lengths looks for it here. If the batch prefers §2, put paragraph 3
+  directly after the paragraph at <a id="r-one-reader-several-conditions"></a> and before
+  <a id="r-when-two-periodic-readings-meet"></a>; its text needs no change.
+- Lean names are written as the neighbouring paragraphs write them (module prefix). Every name is in the records'
+  references. Classical correspondences are marked as readings.
+
+Paragraph 1 (core)
+
+<a id="r-sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms"></a>
+**Theorem** (numbers as indices and inputs, sized by bit length; for the bound, a member universal under the pairing and a sound member, as premises; for the obstruction, a pairing one to one in both arguments jointly with an overhead bound at every index and input). *A length-first pairing, and a sound certifier's bound at its own size plus logarithmic terms.* The pairing `word'' e w` writes the bit length of `e` self-delimited by row MP2's `word'`, then the `size e` bits of `e`, then `w`; it adds at most `size e + 2·size (size e) + 1` bits to the input length (`DescriptionPairing.word''_overhead`). Total decoders, by division by a power of two and fuel taken from the word itself, give back `(e, w)` from `word' e w` and from `word'' e w`, so `word''` is one to one (`DescriptionPairing.readWord'_word'`, `DescriptionPairing.readWord''_word''`, `DescriptionPairing.word''_inj`). Where `U` is universal under `word''` and `s` is sound under `U`, `s` computes nothing on any `n` with `size n + size s + 2·size (size s) + 1 ≤ n`, by the [paragraph above](#r-sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead)'s `silent_where_room` (`DescriptionPairing.silent_where_room_word''`). With `H` that overhead at `s`, this holds on every `n ≥ H + size H + 1`, since `m + size m + 1 < 2 ^ (size m + 1)` and `size (n + d) ≤ size n + d` (`DescriptionPairing.chaitin_limit_word''`, `DescriptionPairing.room_of_ge_size`); the coarser `2·H + 1`, which counts `size s` twice, also holds (`DescriptionPairing.chaitin_limit_word''_double`, by `chaitin_limit`). For a jointly injective pairing on natural indices and inputs with overhead `o`, each finite list of distinct indices with `o e ≤ N` satisfies `Σ 2 ^ (N − o e) ≤ 2 ^ N` (`DescriptionPairing.kraft_of_injective_overhead`, by `length_le_of_matched`). For a proposed allowance `o e = size e + c`, take `D = 2 ^ (1 + c)` and `N = D + 1 + c`. The indices below `2 ^ (D + 1)` then demand more than `2 ^ N` slots, ruling out every constant `c` (`DescriptionPairing.index_size_weight`, `DescriptionPairing.no_constant_index_allowance`). Reading: the silence bound is a computable-certifier form of Chaitin's information-theoretic limit. The counting obstruction concerns the pairing overhead. The least silence threshold and the optimal extra overhead above the index length remain open here ([record](../results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.md)).
+
+Paragraph 2 (periphery)
+
+<a id="r-partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing"></a>
+**Theorem** (periphery: Mathlib's partial recursive codes, Lean's three standard axioms; `K` classical). *Partial recursive codes under the length-first pairing.* The core's `word''` is primitive recursive and one to one, so among Mathlib's partial recursive codes some member is universal under it (`KolmogorovPairing.primrec_word''`, `KolmogorovPairing.exists_universal_word''`, by `KolmogorovCodes.exists_universal_of`). For any such member `U`, let `K_U(x)` be the least description length of `x` under `U`. A code `s` whose every output `x` on input `t` satisfies `t < K_U(x)` is silent on every `n` with `size n + H ≤ n`, and on every `n ≥ H + size H + 1`, where `H = size s + 2·size (size s) + 1` is counted in the bit length of the code's number (`KolmogorovPairing.chaitin_K_word''`, `KolmogorovPairing.chaitin_K_word''_closed`, by the [paragraph above](#r-sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms)'s laws and `KolmogorovCodes.sound_of_K`). Reading: this is a code-level analogue of Chaitin's limitation. An incompleteness theorem for a formal theory would also need an enumeration of its certified bounds and a soundness premise for those bounds. Identifying this `K_U` with classical plain complexity up to an additive constant is a reading ([record](../results/records/partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing.md)).
+
+Paragraph 3 (core)
+
+<a id="r-prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them"></a>
+**Theorem** (finite lists of binary words; prefix-free between distinct positions; every word of length at most `L`). *Kraft's inequality for prefix-free words, and one schedule reading them.* Where no listed word is a prefix of the word at another position and every listed word has length at most `L`, `Σ 2 ^ (L − length) ≤ 2 ^ L`: extending each word by every suffix of the remaining length gives words of length `L` without repetition, and `length_le_of_matched` matches them to the `2 ^ L` words of that length (`DescriptionPairing.completions_distinct`, `DescriptionPairing.kraft_of_prefix_free`). So the weight premise of [one reader's schedule](#r-one-reader-several-conditions) is met, and the code it builds from the words tagged with their lengths reads each listed word `p` within every window of `2 ^ (length p)` steps (`DescriptionPairing.prefix_free_reads`, by `ReadingSchedule.kraft_reads`). The length bound cannot be dropped: at depth zero the two one-bit words are prefix-free and each weigh one in natural subtraction, for a total of two against capacity one (`DescriptionPairing.kraft_depth_needed`). Known: Kraft's inequality (Kraft 1949), here for a finite list in whole numbers; the converse for words, McMillan's inequality for uniquely decodable codes and infinite sets are not stated ([record](../results/records/prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them.md)).
+
+Neighbouring edit, same batch (03-KNOWING.md, row MP2's core paragraph at
+#r-sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead; the old string is copied byte for byte
+from the worktree claude/mp4-next-step-20261130, where that paragraph stands). The sentence stays true of word' and
+points to the sharper shape.
+
+old:
+and the bound under `word'` four times the certifier's size plus three, not its size plus a constant.
+new:
+and the bound under `word'` four times the certifier's size plus three. For a member universal under the length-first pairing and a certifier sound for that member, the [closed bound below](#r-sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms) charges the certifier's bit length once plus logarithmic terms.
+
+Additional neighbouring edit in row MP2's periphery paragraph, in the same section:
+old:
+the core's two words are such pairings
+new:
+the two pairings in `DescriptionComplexity` have these properties
+
+Not a home edit, for the batch to decide with row MP2's owner (named here so it is not lost):
+- Row MP2's record sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead has next_delta
+  beginning "A self-delimiting code of the index with overhead size e plus lower terms, giving the classical shape of
+  the bound;". That step is now done by this lane; the next_delta would keep its other two steps and the record would
+  gain this record as related, with one history entry.
+- DescriptionComplexity.lean's module header says "A fuelled decoder for `word'` in the core is not built." It now
+  is, in DescriptionPairing (readWord', readWord'_word'). A docstring pointer at the owner's yes, as row MP2 did for
+  ShortDescriptions; no statement changes. Changing those bytes re-pins every record referencing that file.

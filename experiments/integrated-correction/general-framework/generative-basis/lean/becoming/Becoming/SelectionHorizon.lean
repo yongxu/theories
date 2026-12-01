@@ -49,11 +49,11 @@ of evolution: "it depends on the horizon, and bigger systems one is in."
   band holds at every step (`refuted_gap_bounds_refute_band`), and locating a step outside it, for
   every schedule, is Markov's principle (`refuted_gap_bounds_leave_band`,
   `markov_of_locating_band_failure`, `threshold_locating_band_failure_iff_markov`).
-* **The draw that ends its condition (World).** Under gated renewal, a deficit `given + loss ≤ taken`
-  at the steps at which the level meets the gate, through `drawDeadline` steps, puts the level below
-  the gate and keeps it there (`deficit_while_met_ends`, through `Flow.below_of_deficit_within`, the
-  crossing theorem `Flow.held_excess_ends_within` calls); the deficit is needed only while the gate is
-  met, and no private store is supposed. Actual draw is needed: a course with equal needs stays at the
+* **The draw that ends its condition (World).** With balance, active givers, supported activity
+  and renewal gated at `m`, a positive deficit `given + loss ≤ taken` at each step meeting the
+  gate in the first `drawDeadline` steps puts the level below `m` from the deadline on.
+  This is `Flow.family_deficit_while_met_below` on one condition (`deficit_while_met_ends`).
+  Actual draw is needed: a course with equal needs stays at the
   gate with nothing taken or given (`met_without_draw`).
 * **Selection within brings the horizon (World).** On a descended course whose drawers, of a kind each
   child inherits, each leave at least two offspring and take at least `d` while the gate is met, the
@@ -779,6 +779,28 @@ theorem deadline_budget (level m : Nat) {loss : Nat} (strict : 0 < loss) :
       (Nat.add_lt_add_right less m)
 
 
+/-- **The deadline is at most `w` exactly where `w` losses would take the level below the gate**: the
+converse of `deadline_budget`, joined with it. -/
+theorem drawDeadline_le_iff (level m : Nat) {loss w : Nat} (strict : 0 < loss) :
+    drawDeadline level m loss ≤ w ↔ level < m + w * loss := by
+  constructor
+  · intro within
+    rw [Nat.add_comm m]
+    exact Nat.lt_of_lt_of_le (deadline_budget level m strict)
+      (Nat.add_le_add_right (Nat.mul_le_mul_right loss within) m)
+  · intro room
+    unfold drawDeadline
+    match Nat.lt_or_ge level m with
+    | .inl low => rw [if_pos low]; exact Nat.zero_le w
+    | .inr met =>
+      rw [if_neg (Nat.not_lt_of_ge met)]
+      obtain ⟨split, _⟩ := CoreHelpers.div_mod_decomp strict (level - m)
+      have short : level - m < w * loss :=
+        Naturals.lt_of_add_lt_add_left (k := m) (by rw [Naturals.add_sub_of_le met]; exact room)
+      exact Nat.lt_of_not_le fun many => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le short
+        (Nat.le_trans (Nat.mul_le_mul_right loss many)
+          (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq split.symm))))
+
 variable {L : Flow F C} {W : Web F C} {c : C} {S m loss : Nat}
 
 /-- **If the gated level meets the threshold now, it met it at every earlier step.** -/
@@ -789,31 +811,30 @@ theorem met_before (balances : L.Balances W) (acting : L.Acting W) (dependent : 
   exact (Nat.lt_or_ge (W.level s c) m).elim
     (fun low => absurd (Flow.stays_below balances acting dependent gated low k) (Nat.not_lt_of_ge met)) id
 
-/-- **A shortfall needed only while the threshold is met puts the level below it by the
-computed deadline and keeps it there.** In the all-met case this is
-`Flow.below_of_deficit_within` on the singleton condition, the very crossing proof in
-`Flow.held_excess_ends_within`. There the private-store hypotheses derive the deficit at
-every step of a prescribed prefix. Here takers may stop as soon as the gate fails. -/
+/-- **The level stays below `m` from `S + drawDeadline (W.level S c) m loss` on.** The
+flow balances, only active formations give, activity requires support, and each present giver
+to `c` requires it at a need of at least `m`. On each step from `S` before the deadline
+where the level meets `m`, uptake covers what is given plus the positive shortfall `loss`. -/
 theorem deficit_while_met_ends (balances : L.Balances W) (acting : L.Acting W)
     (dependent : W.Dependent)
     (gated : ∀ t f, f ∈ L.present t → 0 < L.give t f c → W.requires t f c ∧ m ≤ W.need t f c)
     (strict : 0 < loss)
     (deficit : ∀ j, j < drawDeadline (W.level S c) m loss → m ≤ W.level (S + j) c →
       L.given (S + j) c + loss ≤ L.taken (S + j) c) :
-    ∀ k, W.level (S + drawDeadline (W.level S c) m loss + k) c < m := by
-  let N := drawDeadline (W.level S c) m loss
-  apply Flow.stays_below balances acting dependent gated
-  cases Nat.lt_or_ge (W.level (S + N) c) m with
-  | inl low => exact low
-  | inr met =>
-    exact Flow.below_of_deficit_within (ds := [c]) (d := loss) (n := N)
-      (fun j _ => balances.on [c] (S + j))
-      (fun j lt => deficit j lt (met_before balances acting dependent gated
-        (Nat.add_le_add_left (Nat.le_of_lt lt) S) met)) (deadline_budget _ _ strict)
+    ∀ k, W.level (S + drawDeadline (W.level S c) m loss + k) c < m :=
+  fun k => Flow.family_deficit_while_met_below (ds := [c]) (T := S) (k := k)
+    (fun j _ => balances.on [c] (S + j))
+    (fun j f _ present => Flow.gate_single (gated (S + j) f present))
+    (fun j _ d _ => acting.giversSupported dependent (S + j) d) deficit (deadline_budget _ _ strict)
 
 /-- The actual draw of the named part of the present list. -/
 def memberDraw (L : Flow F C) (kind : F → Bool) (t : Nat) (c : C) : Nat :=
   total (L.present t) fun p => bif kind p then L.take t p c else 0
+
+/-- At the kind of every formation, the draw is what is taken. -/
+theorem memberDraw_all (L : Flow F C) (t : Nat) (c : C) :
+    memberDraw L (fun _ => true) t c = L.taken t c :=
+  rfl
 
 /-- **A shortfall covered by the named members alone is a shortfall on the whole flow.** -/
 theorem deficit_of_memberDraw {kind : F → Bool} {t : Nat}

@@ -350,10 +350,10 @@ class FirstScreenTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'does not have'):
             self.screen('{{time:notes}}', opening='## Truth exists\n\nNo notes.')
 
-    def test_reading_time_counts_visible_prose_as_the_budgets_do(self):
+    def test_reading_time_counts_visible_prose(self):
         self.assertEqual(navigation.prose_counts('Two words <!-- hidden --> [a link](far/away.md) 中文'), (4, 2))
         self.assertEqual(navigation.prose_counts('```\ncode is not read\n```\nread'), (1, 0))
-        self.assertEqual(navigation.reading_time('word ' * 1100), '8–11 minutes')  # ten minutes' budget
+        self.assertEqual(navigation.reading_time('word ' * 1100), '8–11 minutes')
         self.assertEqual(navigation.reading_time('字' * 520), '2–3 minutes')  # a character counts half a word
         self.assertEqual(navigation.reading_time('word ' * 250), '2–3 minutes')  # 2.5 at the slow rate: halves round up
 

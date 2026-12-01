@@ -1,0 +1,31 @@
+{
+ "id": "r-ws-second-reader-round-5-2026-11-30",
+ "owner": "WS",
+ "reader": "a fifth fresh Opus agent session started by row WS; it wrote none of the links and saw none of rounds 1 to 4 nor the owners' revisions. It wrote all 28 relations, then stopped on the account's weekly usage limit before its closing reply, so no remarks on the definitions came back.",
+ "date": "2026-11-30",
+ "scope": "the sample of the round-5 rule frozen in row WS's PLAN.md (sha256 42522ebb24ce0e93302c8c20c7fbd8088e56286e94d1bc7925466a7975609aff, committed at 56c4d44b7 before any read): row WD's main pass at d71192c2a8, 28 of the 114 links whose present relation no reader of rounds 1 to 4 had given against their present law",
+ "method": [
+  "As round 4: blind packets under version 3 of the definitions (registry.json at fafac2af1); verdicts computed afterwards by the round-3 rule's definitions."
+ ],
+ "absent": [
+  "the reader's remarks on the definitions: its session ended on the usage limit after it had written the relations file"
+ ],
+ "results": {
+  "WD": {
+   "sample": 28,
+   "agree": 18,
+   "near": 1,
+   "disagree": 9,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.679,
+   "agree_of_judged": 0.643,
+   "cannot_judge_of_sample": 0.0,
+   "pass": false
+  }
+ },
+ "summary": {
+  "en": "Row WD's main pass does not pass round 5: agree or near 67.9% of judged, agree 64.3%, cannot judge 0% (28 links), on a fresh sample after round 4's 83.3%. 8 of its 9 disagreements sit on the line between scope and divergence (or contrary-reading), in both directions; one names another law. Under version 3, two independent readers still divide on that line for about a third of this pass's links.",
+  "zh": "WD 主批次在第五轮未通过：已判断者中同意或相近 67.9%，同意 64.3%，无法判断 0%（28 条），这是第四轮 83.3% 之后的新样本。9 条不同中有 8 条落在范围与分歧（或相反读法）之间，两个方向都有；一条指向另一定律。在第三版定义下，两位独立读者对本批次约三分之一链接在这条线上仍有分歧。"
+ },
+ "recheck": []
+}

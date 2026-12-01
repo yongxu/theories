@@ -1,0 +1,249 @@
+{
+  "schema_version": 2,
+  "id": "a-lineage-open-to-inflow",
+  "title": {
+    "en": "What a lasting lineage draws and returns",
+    "zh": "世系延续时从何处取用，又向来源归还多少"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "For two balanced condition lists and distinct participating members, ending stocks plus upkeep fit within opening stocks, inflow to the concatenation and positive net gifts to the source. Upkeep is a common lower bound on positive net draw after each member’s own giving, counted per member per step.",
+    "zh": "两个条件表逐项平衡、在场成员互异时，两份期末存量加最低耗用，不超过两份期初存量、拼接两表后的流入与向来源净归还的正部之和。最低耗用取各成员扣除自身给予后净汲取正部的共同下界，逐人逐步累计。"
+  },
+  "laws": [
+    {
+      "en": "On balanced families, let distinct members participate each step with positive net draw after their own giving at least d. If inflow ≤ I and I+e ≤ d·size throughout T steps, final stock + T·e ≤ initial stock. Balance the source too. Both ending stocks plus d times the sum of sizes fit within both opening stocks, inflow to the concatenated lists with multiplicities, and summed positive member net gifts to the source.",
+      "zh": "条件族平衡，逐步在场的成员互异，各自汲取扣除自身给予后的正部至少为 d。若 T 步内流入≤I 且 I+e≤d·成员数，则期末存量加 T·e 不超过期初存量。若来源也平衡，两份期末存量加历步最低耗用之和，至多为两份期初存量、保留重数的两表拼接流入、以及逐人逐步向来源净给予的正部之和。",
+      "declarations": [
+        "Becoming.Flow.stock_drawn_on",
+        "Becoming.LineageInflow.outnumbering_within_stock",
+        "Becoming.LineageInflow.returns_with_union_inflow"
+      ]
+    },
+    {
+      "en": "Read offspring number from generation S. Exact transmission at all offsets j with j+1<T gives size at S+T as the sum of the founders' offspring numbers to power T. Zero lowering there gives the same lower bound. If the first birth strictly increases size, under the deadline hypotheses below some j with j+1<H has positive lowering.",
+      "zh": "从 S 代起以后代数为读数。若在所有 j+1<T 的步精确传递，则 S+T 代规模等于各创始成员后代数的 T 次幂之和。这些步没有降低时，幂和是下界。若首步规模严格增加，在下述期限前提下，必有 j+1<H 的一步出现降低。",
+      "declarations": [
+        "Becoming.LineageInflow.size_eq_founder_powers",
+        "Becoming.LineageInflow.founder_powers_le_size",
+        "Becoming.LineageInflow.growth_forces_lowering_within"
+      ]
+    },
+    {
+      "en": "Under whole-generation exactness, let joint carrier lineages balance, carrier offspring newly stand at ≥m, carriers initially stand at ≤m and parent amounts be ≤A. Then m·next total ≤ m·current total + joint inflows summed over layers 1…A. With the individual carrier caps below on each of T steps the final total is at most k^T times the first.",
+      "zh": "若全代精确传递，携带者的联合世系平衡，其后代新立时水平≥m，亲代携带者水平≤m，且全部亲代读数≤A，则 m 乘下代总量至多为 m 乘本代总量加第 1 至 A 层的联合流入之和。若 T 步中逐步满足下述各携带者条件，末代总量至多为首代的 k^T 倍。",
+      "declarations": [
+        "Becoming.SelectionPace.total_within_power_of_carriers",
+        "Becoming.SelectionPace.total_within_layers"
+      ]
+    },
+    {
+      "en": "For the descended, gated course below, exact offspring-number inheritance at met steps propagates the drawing founders' offspring floor, giving a drawing course. In the mixed doubling example drawing is favoured at the start and its kind certifies a drain. The founder's own condition is below gate one from step one onward.",
+      "zh": "在下述有世系、有门槛的历程中，每逢达到门槛全代精确传递后代数，取用类创始成员的繁殖下限因而延续，构成取用历程。在混合倍增例中，起初的选择偏向取用者，取用类造成耗尽；自第一步起，创始成员自身的条件低于门槛一。",
+      "declarations": [
+        "Becoming.LineageInflow.drawingCourse_of_exact_kind",
+        "Becoming.LineageInflowCases.Doubling.selected_and_drained"
+      ]
+    },
+    {
+      "en": "For any S the pool has stock and inflow two and the selection pair is (concordance 4, discordance 0) throughout. Its source falls from 2S to zero by S. The two lists balance before S and fail joint balance at transfer S. A separate course has positive returns to its source and no timed feeding loop on any member list.",
+      "zh": "对任意 S，池的存量与流入始终各为二，选择的一致项为四、不一致项为零。来源从 2S 到第 S 步降为零；两者在此之前共同平衡，在第 S 次转移时失去平衡。另有历程向来源有正回流，但任一成员表都没有时间供给环。",
+      "declarations": [
+        "Becoming.LineageInflowCases.Pool.selection_on_draining_source",
+        "Becoming.LineageInflowCases.Recycling.returns_without_loop"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "For the deadline H=2·(opening stock+I)+4, the measured amount is offspring number, size rises strictly at the first birth, conditions balance and inflow is at most I at every step before H. Final members are distinct, listed in the condition family and each stands at a common positive floor. For the power bound at each step use m>0, individual carrier-lineage balance, each carrier initially ≤m, each carrier child newly standing at ≥m, and inflow+m≤k·m for each carrier's lineage.",
+      "zh": "期限取 H=2·(期初存量+I)+4。读数为后代数，首步规模严格增加，期限内各步条件平衡且流入≤I。末代成员互异，均列在条件族内且水平不低于同一正下限。幂次界逐步要求 m>0，各携带者世系分别平衡，携带者初始水平≤m，其后代新立且水平≥m，各自世系流入加 m 不超过 k·m。"
+    },
+    {
+      "en": "For the drawing course assume actual descent, offspring-number readings, global balance, active givers and support for every active formation. Every present giver to the gated condition requires it at the gate or higher. The type is inherited, drawing founders are nonempty and each leaves at least two young. At met steps the whole generation transmits exactly, drawers are distinct and take at least d>0 each, and total giving is capped.",
+      "zh": "取用历程要求实际亲子关系、后代数读数、全局平衡、只有活跃者给予，且一切活动均得到支持。给门槛条件的在场者自身也需要它达到该门槛。类型可遗传，初始取用者非空且各至少有两个后代。达到门槛时全代精确传递，取用者互异、各至少汲取 d>0，给予总量有上限。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. The draining-source witness isolates the next transfer that fails joint balance. Later population size requires a rule for what happens when the transfer fails.",
+      "zh": "解读。来源耗尽的实例指出哪次转移不能再共同平衡。要判断此后种群规模，还须说明转移失败后会发生什么。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. The least deadline, the least standing tied to need beyond the existing lemma, and the frozen whole-level test. Construct the matched second course at the selection horizon.",
+    "zh": "待求。找出最早的必然期限，更一般地把最低水平与需求联系起来，完成预先冻结的整体层面检验，并构造在选择视域上相匹配的第二条历程。"
+  },
+  "correspondence": {
+    "en": "Wanted. Measure both stocks and outside inflows, each member's own giving and its positive residue. A return to the source counts in the ledger even without a feeding relation.",
+    "zh": "待核实。测量两份存量及外部流入，逐一核算成员自身给予与取用后的正余量。即使没有供给关系，向来源的净归还也进入收支式。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "what-bounds-offspring-numbers",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Read the carried amount as offspring number in the founder-power bound.",
+        "zh": "在创始成员的幂和计算中将读数取作后代数。"
+      }
+    },
+    {
+      "id": "pace-of-selection-within-what-flows-in",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Restrict the standing and inflow premises to carriers and sum joint-lineage inflows by layer.",
+        "zh": "把水平与流入前提限制到携带者，并分层合计联合世系的流入。"
+      }
+    },
+    {
+      "id": "a-rise-past-the-inflow-is-drawn-from-beyond",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the positive net inflow of each formation at the family boundary.",
+        "zh": "在条件族边界上逐一核算各形成的正净流入。"
+      }
+    },
+    {
+      "id": "what-a-rise-draws-from-beyond",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Compare the lineage's gain with depletion of the source when their union has no net gain per participant.",
+        "zh": "在合并后每个参与者均无净给予时，将世系的所得与来源的消耗相比较。"
+      }
+    },
+    {
+      "id": "conveyance-crosses-the-boundary",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use conveyance to identify an outside source under dissipation and enclosure.",
+        "zh": "在耗散与封闭前提下，以跨界输送辨认外部来源。"
+      }
+    },
+    {
+      "id": "ending-laws-as-regimes-on-a-lineage",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The lineage stock inequalities specialize the excess-uptake and dissipation regimes.",
+        "zh": "世系存量的不等式接续过量汲取及耗散的情形。"
+      }
+    },
+    {
+      "id": "continuing-self-fed-from-beyond",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Compare recurring outside feeding with the stock bound across a finite prefix.",
+        "zh": "将反复的外来供给与有限前缀上的存量界联系起来。"
+      }
+    },
+    {
+      "id": "the-verdict-on-a-kind-at-the-horizon-and-in-the-system",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The drawing course feeds the mixed group's selection test up to its first gate crossing.",
+        "zh": "以取用历程为依据，在门槛首次跌破前对混合组作选择检验。"
+      }
+    },
+    {
+      "id": "a-certified-drain-lets-nothing-outlast-its-stock",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Apply the certificate to the identified drawing kind on its descended course.",
+        "zh": "对有世系历程中已辨认的取用类应用耗尽凭证。"
+      }
+    },
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use dated feeding predecessors and the return through a finite list.",
+        "zh": "沿有日期的供给前驱回溯，在有限列表中得到回返。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean",
+      "role": "proof",
+      "sha256": "3b7bc104a8a9c8435deac0a638baaf94df02aa0be3781fc2299e4c6bad62c529",
+      "declarations": [
+        "Becoming.Flow.stock_drawn_on",
+        "Becoming.LineageInflow.outnumbering_within_stock",
+        "Becoming.LineageInflow.returns_with_union_inflow",
+        "Becoming.LineageInflow.size_eq_founder_powers",
+        "Becoming.LineageInflow.founder_powers_le_size",
+        "Becoming.LineageInflow.growth_forces_lowering_within",
+        "Becoming.LineageInflow.drawingCourse_of_exact_kind"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPaceCarriers.lean",
+      "role": "proof",
+      "sha256": "573782252d4616bcdaa82f79918af221dc17621335efd8881f6dc04d738a7d00",
+      "declarations": [
+        "Becoming.SelectionPace.total_within_power_of_carriers",
+        "Becoming.SelectionPace.total_within_layers"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflowCases.lean",
+      "role": "proof",
+      "sha256": "3f7253185015ee463a4d7c99de9cc07204cd6e3c79e473214cf63eafbf4c2930",
+      "declarations": [
+        "Becoming.LineageInflowCases.Doubling.selected_and_drained",
+        "Becoming.LineageInflowCases.Pool.selection_on_draining_source",
+        "Becoming.LineageInflowCases.Recycling.returns_without_loop"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LineageInflow",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPaceCarriers.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SelectionPaceCarriers",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflowCases.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LineageInflowCases",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

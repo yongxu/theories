@@ -1,0 +1,43 @@
+{"name": "Becoming.WebEnsembles.KeptReach.brecOn", "uses": []}
+{"name": "Becoming.WebEnsembles.Witness.cascade_manufactures_correlation", "uses": ["Becoming.WebEnsembles.toleratingB_course"]}
+{"name": "Becoming.WebEnsembles.Witness.shared_link_correlates", "uses": []}
+{"name": "Becoming.WebEnsembles.countTrue_le_cons", "uses": []}
+{"name": "Becoming.WebEnsembles.countTrue_mono", "uses": []}
+{"name": "Becoming.WebEnsembles.count_upto_succ", "uses": []}
+{"name": "Becoming.WebEnsembles.count_zeros", "uses": ["Becoming.WebEnsembles.count_upto_succ"]}
+{"name": "Becoming.WebEnsembles.ensemble_correlate", "uses": ["Becoming.Correlation.ProductWeighting.harris", "Becoming.Correlation.ProductWeighting.harris_falling", "Becoming.Correlation.Rising.not", "Becoming.WebEnsembles.orbit_event_rising"]}
+{"name": "Becoming.WebEnsembles.ensemble_share_mono", "uses": ["Becoming.ConditionalWeights.whole_typical", "Becoming.Correlation.rising_share_mono", "Becoming.WebEnsembles.orbit_event_rising"]}
+{"name": "Becoming.WebEnsembles.exists_of_countTrue", "uses": []}
+{"name": "Becoming.WebEnsembles.falls_arith", "uses": ["Becoming.add_mul_split", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.WebEnsembles.fixed_web_event_rising", "uses": ["Becoming.Lasting.orbit_mono"]}
+{"name": "Becoming.WebEnsembles.gives_atLeast", "uses": ["Becoming.Typicality.ones_add_zeros", "Becoming.WebEnsembles.hubGives_eq", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.WebEnsembles.gives_tail", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.Typicality.concentrated", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_le_mem", "Becoming.WebEnsembles.gives_atLeast"]}
+{"name": "Becoming.WebEnsembles.hubGives_eq", "uses": ["Becoming.WebEnsembles.hub_count"]}
+{"name": "Becoming.WebEnsembles.hub_count", "uses": ["Becoming.WebEnsembles.count_zeros"]}
+{"name": "Becoming.WebEnsembles.iter_keptReach", "uses": []}
+{"name": "Becoming.WebEnsembles.keptReach_iter", "uses": []}
+{"name": "Becoming.WebEnsembles.keptThreshold_mono", "uses": ["Becoming.ListTests.or_cases", "Becoming.ListTests.or_left", "Becoming.ListTests.or_right", "Becoming.WebEnsembles.countTrue_mono", "Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebEnsembles.keptThreshold_more", "uses": ["Becoming.Correlation.entry_rises", "Becoming.ListTests.or_cases", "Becoming.ListTests.or_left", "Becoming.ListTests.or_right", "Becoming.WebEnsembles.countTrue_mono", "Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebEnsembles.kept_connected", "uses": ["Becoming.WebEnsembles.kept_reach", "Becoming.WebEnsembles.kept_reach_within"]}
+{"name": "Becoming.WebEnsembles.kept_correlate", "uses": ["Becoming.WebEnsembles.ensemble_correlate", "Becoming.WebEnsembles.keptThreshold_mono", "Becoming.WebEnsembles.keptThreshold_more"]}
+{"name": "Becoming.WebEnsembles.kept_reach", "uses": ["Becoming.ListTests.or_cases", "Becoming.WebEnsembles.exists_of_countTrue", "Becoming.WebEnsembles.reach_gives", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebEnsembles.kept_reach_within", "uses": ["Becoming.Iteration.commutes_false", "Becoming.Iteration.iter_within_length", "Becoming.WebEnsembles.iter_keptReach", "Becoming.WebEnsembles.keptReach_iter", "Becoming.WebEnsembles.kept_reach"]}
+{"name": "Becoming.WebEnsembles.kept_share_mono", "uses": ["Becoming.WebEnsembles.ensemble_share_mono", "Becoming.WebEnsembles.keptThreshold_mono", "Becoming.WebEnsembles.keptThreshold_more"]}
+{"name": "Becoming.WebEnsembles.length_flip", "uses": []}
+{"name": "Becoming.WebEnsembles.mass_flip", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.Typicality.total_congr", "Becoming.WebEnsembles.total_flip", "Becoming.WebEnsembles.weight_flip"]}
+{"name": "Becoming.WebEnsembles.one_le_countTrue", "uses": ["Becoming.WebEnsembles.countTrue_le_cons"]}
+{"name": "Becoming.WebEnsembles.orbit_event_rising", "uses": ["Becoming.Lasting.below_orbit"]}
+{"name": "Becoming.WebEnsembles.reach_gives", "uses": ["Becoming.ListTests.or_left", "Becoming.ListTests.or_right", "Becoming.WebEnsembles.one_le_countTrue", "Becoming.bool_and_true"]}
+{"name": "Becoming.WebEnsembles.rises_arith", "uses": ["Becoming.add_mul_split", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.WebEnsembles.threshold_above", "uses": ["Becoming.ConditionalWeights.fallsTo_bound", "Becoming.ListTests.false_of_not", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.ones_add_zeros", "Becoming.WebEnsembles.falls_arith", "Becoming.WebEnsembles.hubGives_eq", "Becoming.mass_mono"]}
+{"name": "Becoming.WebEnsembles.threshold_below", "uses": ["Becoming.ConditionalWeights.deviates_bound", "Becoming.ListTests.or_right", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.ones_add_zeros", "Becoming.WebEnsembles.hubGives_eq", "Becoming.WebEnsembles.rises_arith", "Becoming.mass_mono"]}
+{"name": "Becoming.WebEnsembles.toleratingB_course", "uses": ["Becoming.Tolerance.AllBut.mono_set", "Becoming.WebEnsembles.toleratingB_iff"]}
+{"name": "Becoming.WebEnsembles.toleratingB_iff", "uses": ["Becoming.Tolerance.allBut_iff_count"]}
+{"name": "Becoming.WebEnsembles.toleratingB_mono", "uses": ["Becoming.Tolerance.tolerating_keeps", "Becoming.WebEnsembles.toleratingB_iff"]}
+{"name": "Becoming.WebEnsembles.total_flip", "uses": ["Becoming.Typicality.total_congr", "Becoming.Typicality.total_extend"]}
+{"name": "Becoming.WebEnsembles.triadGives_rising", "uses": ["Becoming.WebEnsembles.fixed_web_event_rising", "Becoming.WebEnsembles.toleratingB_mono", "Becoming.WebEnsembles.triadStart_rises"]}
+{"name": "Becoming.WebEnsembles.triadStart_rises", "uses": ["Becoming.Correlation.entry_rises"]}
+{"name": "Becoming.WebEnsembles.weight_flip", "uses": []}
+{"name": "Becoming.WebEnsembles.withholds_atLeast", "uses": ["Becoming.WebEnsembles.hubGives_eq", "Becoming.WebEnsembles.length_flip", "Becoming.WebEnsembles.zeros_flip"]}
+{"name": "Becoming.WebEnsembles.withholds_tail", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.Typicality.concentrated", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_le_mem", "Becoming.WebEnsembles.mass_flip", "Becoming.WebEnsembles.withholds_atLeast"]}
+{"name": "Becoming.WebEnsembles.zeros_flip", "uses": []}

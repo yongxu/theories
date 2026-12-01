@@ -1144,8 +1144,9 @@ theorem widens_iff_every_positive {items : List X} {a b : X → Bool} :
 of amounts assigned to what is admitted): on the listed items, with Boolean admission and additive
 natural-number weights positive on every listed item, the grammar's `«广»` of what `a` admits over what
 `b` admits holds exactly when every such weighting weighs `a` above `b`. The left side is the root's
-order (`widensOn_iff`); the weights are a second sort the grammar has none of, and nothing here derives
-them. Mixed comparisons have no unanimous ranking: some positive weighting ranks each direction
+order (`widensOn_iff`); `«广»` uses no weights, the theorem ranges over every such weighting, and
+nothing here derives them. Mixed comparisons have no unanimous ranking: some positive
+weighting ranks each direction
 (`mixed_either_way`). -/
 theorem grammar_widens_iff_every_positive {items : List X} {a b : X → Bool} :
     «广» (admittedOn items a) (admittedOn items b) ↔
@@ -4908,9 +4909,7 @@ theorem active_of_withinFeedingUpTo {L : Flow F C} {W : Web F C} (acting : L.Act
 theorem withinFeeding_of_upTo {L : Flow F C} {W : Web F C} {f : F} {T : Nat} {g : F}
     (within : L.WithinFeedingUpTo W f T g) : L.WithinFeeding W f g :=
   match within with
-  | ⟨_, reached⟩ => fun region closed holds =>
-    reached (fun e => region e.1) (fun e e' inside ⟨_, fed⟩ => closed e.1 e'.1 inside ⟨e'.2, fed⟩)
-      holds
+  | ⟨_, reached⟩ => «保之所闭» Prod.fst (fun _ e' ⟨_, fed⟩ => «缘在所闭» ⟨e'.2, fed⟩) reached
 
 end Flow
 

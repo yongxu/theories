@@ -1,0 +1,43 @@
+{
+ "row": "MP4",
+ "lane": "conley2",
+ "made": "30 November 2026",
+ "what": "Extend the attractor reading and append a target for strict chains on listed spaces under the stated cutoff and order premises.",
+ "apply_after": "the installation of this lane's records and home paragraphs. Row MP2's crosswalk edits, which add mutual-reach-told-apart-at-a-resolution, are on main since train TR-30E; the old values below are the values at 68013e5032.",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-attractor",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. It is not Conley's theorem: chains use ≤ ε, not < ε, and there is no compact space and no passage ε → 0.",
+   "new": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. Counting on draws 0 and merges nothing, so a course escaping to infinity can be drawn in this sense. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations with equality and steps decided, a process has a nonincreasing reading that falls exactly at steps that cannot be undone and is zero exactly at returning configurations iff no returning configuration takes a step that cannot be undone. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. For a law on a covering list, assume a decided total scale preorder with a positive value, d(x,x) = 0 and d(x,y) ≤ 0 → x = y. One positive resolution isolates the points. Its strict code agrees with the law’s code on that list, falls along the law exactly off the returning set, and is equal at two points exactly when they reach one another by strict chains at every positive resolution (strict-chain-recurrence-is-return-on-listed-configurations). Return by strict chains at every positive resolution is law return. MP2’s three-point line shows the failure of the corresponding assertion for closed chains. The continuous Lyapunov function on a compact metric space remains outside these results.",
+   "why": "Distinguish the closed code at zero from the positive strict cutoff and its all-resolutions reading. Restore the zero clause in the process split."
+  },
+  {
+   "n": 2,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-attractor",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 4,
+   "items": [
+    {
+     "record": "strict-chain-recurrence-is-return-on-listed-configurations",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-strict-chain-recurrence-is-return-on-listed-configurations",
+     "says": {
+      "en": "For a law on a covering list with a decided total scale preorder having a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, 'the chain-recurrent set is the returning set'. The code at a positive isolating resolution falls along the law exactly off this set and separates mutual strict reach at every positive resolution."
+     },
+     "role": "carries"
+    }
+   ],
+   "why": "Points the changed reading at the record that carries the passage."
+  }
+ ]
+}

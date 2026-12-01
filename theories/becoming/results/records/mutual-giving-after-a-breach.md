@@ -14,11 +14,19 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. With H(true)=g+h and H(false)=g, the one-round weight reaching mutual giving from (a,b) is q²H(a)H(b). Two pardons and two clean deliveries restore mutual giving from any start and are the only route from mutual withholding, of weight U = (qg)². (`Becoming.PairForgiveness.one_round`, `Becoming.PairForgiveness.dd_return_iff`, `Becoming.PairForgiveness.clean_pardons_restore`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. From any start at least U·Bⁿ ends in mutual giving at round n+1, and at most (B−U)ⁿ misses it throughout rounds one to n. For B > 0 the endpoint share floor U/B is positive exactly when q > 0 and g > 0. (`Becoming.PairForgiveness.endpoint_floor`, `Becoming.PairForgiveness.miss_return`)
+3. From any start at least U·Bⁿ ends in mutual giving at round n+1, and at most (B−U)ⁿ misses it throughout rounds one to n. U is positive exactly when q and g are both positive. At every n the same equivalence holds for U·Bⁿ, so for B > 0 the endpoint share floor U/B is positive exactly when q > 0 and g > 0. (`Becoming.PairForgiveness.endpoint_floor`, `Becoming.PairForgiveness.miss_return`, `Becoming.PairForgiveness.restoring_weight_pos`, `Becoming.PairForgiveness.endpoint_floor_pos`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. At g=0 every supported round agrees with strict answering on the last actions, so mutual giving requires previous mutual giving and two clean deliveries. Its n-round endpoint weight is (qh)^(2n) from mutual giving and zero from every other start. (`Becoming.PairForgiveness.zero_pardon_answering`, `Becoming.PairForgiveness.strict_step`, `Becoming.PairForgiveness.strict_joint`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 5. With all four weights one, from mutual withholding 25 of 256 courses end in mutual giving after two rounds and 219 miss it at both rounds. (`Becoming.PairForgiveness.frozen_counts`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+6. At zero pardon weight, every supported round from mutual withholding preserves it. (`Becoming.PairForgiveness.zero_pardon_trap`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+7. At zero clean-delivery weight, every supported round suppresses both gifts, even with pardons. (`Becoming.PairForgiveness.zero_clean`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+8. With each pardon equal to its own error, both bits have positive marginals at unit weights and mutual withholding persists along every course. (`Becoming.PairForgiveness.coupled_trap`, `Becoming.PairForgiveness.coupled_marginals`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+9. From mutual withholding, the all-error, all-pardon course misses mutual giving throughout any finite horizon. (`Becoming.PairForgiveness.all_error_misses`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
@@ -30,17 +38,14 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- At zero pardon weight, every supported round from mutual withholding preserves it. Witness: `Becoming.PairForgiveness.zero_pardon_trap`.
-- At zero clean-delivery weight, every supported round suppresses both gifts, even with pardons. Witness: `Becoming.PairForgiveness.zero_clean`.
-- With each pardon equal to its own error, both bits have positive marginals at unit weights and mutual withholding persists along every course. Witness: `Becoming.PairForgiveness.coupled_trap`.
-- An all-error course misses mutual giving for every finite horizon, even when both players always pardon on that course. Witness: `Becoming.PairForgiveness.all_error_misses`.
+- The endpoint and avoidance counts measure mutual giving. They provide no payoff comparison for choosing the pardon rule.
 
 **Standard boundaries:** Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation.
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-The focused scratch build checked 21 theorems in 44 declarations with an empty axiom report. Direct enumeration checked four starts, weights from zero through two and horizons one and two. The unit-weight counts from mutual withholding agree with the Lean witness. The core receipt and proof bindings await landing. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report.
+The focused scratch build checked 21 theorems in 44 declarations with an empty axiom report. Direct enumeration checked four starts, weights from zero through two and horizons one and two. The unit-weight counts from mutual withholding agree with the Lean witness. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports.
 
 Canonical source: [PairForgiveness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean)
 
@@ -66,12 +71,14 @@ Read as 宽恕 (forgiving a breach), the unconditional pardon allows giving to r
 - related, not a proved adapter: [errors-by-chance-in-a-pair-keeping-mutual-withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md). PairChance.burst_absorbs and PairChance.absorbed_share describe trapping under laws that keep mutual withholding. The comparison with the zero-pardon trap is a reading across models.
 - related, not a proved adapter: [a-pair-tolerates-only-within-a-window](a-pair-tolerates-only-within-a-window.md). The deterministic window absorbs a single error from giving history. Pardons allow return even after both withhold.
 
+**Used by:** [an-answered-breach-does-not-end](an-answered-breach-does-not-end.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [PairForgiveness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean) | `Becoming.PairForgiveness.all_error_misses`, `Becoming.PairForgiveness.clean_pardons_restore`, `Becoming.PairForgiveness.coupled_marginals`, `Becoming.PairForgiveness.coupled_trap`, `Becoming.PairForgiveness.dd_return_iff`, `Becoming.PairForgiveness.endpoint_floor`, `Becoming.PairForgiveness.frozen_counts`, `Becoming.PairForgiveness.miss_return`, `Becoming.PairForgiveness.one_round`, `Becoming.PairForgiveness.strict_joint`, `Becoming.PairForgiveness.strict_step`, `Becoming.PairForgiveness.whole`, `Becoming.PairForgiveness.zero_clean`, `Becoming.PairForgiveness.zero_pardon_answering`, `Becoming.PairForgiveness.zero_pardon_trap` |
+| proof | [PairForgiveness.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean) | `Becoming.PairForgiveness.all_error_misses`, `Becoming.PairForgiveness.clean_pardons_restore`, `Becoming.PairForgiveness.coupled_marginals`, `Becoming.PairForgiveness.coupled_trap`, `Becoming.PairForgiveness.dd_return_iff`, `Becoming.PairForgiveness.endpoint_floor`, `Becoming.PairForgiveness.frozen_counts`, `Becoming.PairForgiveness.miss_return`, `Becoming.PairForgiveness.one_round`, `Becoming.PairForgiveness.strict_joint`, `Becoming.PairForgiveness.strict_step`, `Becoming.PairForgiveness.whole`, `Becoming.PairForgiveness.zero_clean`, `Becoming.PairForgiveness.zero_pardon_answering`, `Becoming.PairForgiveness.zero_pardon_trap`, `Becoming.PairForgiveness.restoring_weight_pos`, `Becoming.PairForgiveness.endpoint_floor_pos` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.PairForgiveness.endpoint_floor`, `Becoming.PairForgiveness.miss_return`
@@ -83,7 +90,9 @@ Aliases: `Becoming.PairForgiveness.endpoint_floor`, `Becoming.PairForgiveness.mi
 - The WD5 fix proved which round restores giving from mutual withholding and that it works from every start. The avoidance proof now calls both lemmas. The revision states when the floor is positive and distinguishes the recognition with answering from the reading alongside PairChance.
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD5/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written.
+- 1 December 2026, row WDL. Added the two positivity equivalences and moved four proved course and support statements into the laws.
+- 1 December 2026, WDL reader revision. The mass-floor equivalence holds for all weights. The share floor uses a positive denominator and is positive exactly when clean delivery and pardon both have positive weight.
 
 </details>
 
-Documentary review UTC: `2026-11-29T19:25:39+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T20:46:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

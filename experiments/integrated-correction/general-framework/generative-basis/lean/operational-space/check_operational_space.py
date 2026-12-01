@@ -11,9 +11,8 @@ alongside continuous Donsker-Varadhan risk-sensitive variational duality
 (`OperationalSpace.DonskerVaradhan`), Willems dissipative cyclic feedback networks
 (`OperationalSpace.WillemsDissipative`), arbitrary-dimension pure-marginal factorization
 and a faithful mixed-pair obstruction (`OperationalSpace.PureMarginalFactorization`),
-commuting mixed-state broadcasting (`OperationalSpace.CommutingBroadcast`), and the unified periodic table
-(`OperationalSpace.PeriodicTable`, root `OperationalSpace`) under `leanprover/lean4:v4.30.0-rc2`
-and pinned Mathlib.
+commuting mixed-state broadcasting (`OperationalSpace.CommutingBroadcast`), and the import-only root
+`OperationalSpace` under `leanprover/lean4:v4.30.0-rc2` and pinned Mathlib.
 
 This checker is strictly `-O`-safe (zero bare `assert` statements; every verification invariant
 uses explicit runtime `require(...)`). It resolves `OperationalSpace.*`, `QuantumOperatorLayer.*`,
@@ -62,7 +61,6 @@ OPERATIONAL_MODULES = [
     "OperationalSpace.CommutingBroadcast",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "OperationalSpace.PeriodicTable",
     "OperationalSpace.DPIAsDissipation",
     "OperationalSpace.RelativeEntropyDPI",
     "OperationalSpace",
@@ -110,7 +108,7 @@ SCOPE = (
     "networks & quadratic small-gain theorem with sharp gamma1*gamma2 > 1 escape counterexample, "
     "arbitrary-dimension quantum pure-marginal factorization, commuting density broadcasting "
     "and a faithful noncommuting qubit-pair obstruction, and sister L2 (ClassicalL2) & L3 "
-    "(QuantumL3) models unified in OperationalSpace.PeriodicTable."
+    "(QuantumL3) models of the one base-norm space."
 )
 
 

@@ -127,8 +127,8 @@ What this saves:
 
 `GATE_SLOTS` slots (two by default) are lock files under the common git directory, shared by this repository's worktrees; other repositories' runs take none, so the machine's load is still looked at before a heavy run. The kernel frees a slot's lock when its holder ends, so a dead process never blocks one. These take a slot:
 
-- **the gate's heavy checks**, the strict check and the tests;
-- **any heavy command run through `gate.py hold -- …`**, the core run and the render included.
+- **any heavy command run through `gate.py hold -- …`**, the core run and the render included;
+- **the gate's heavy checks**, the strict check and the tests, which since 30 November 2026 take slots of a second kind (§3.8).
 
 Checking for a twin and taking a slot are one step, under a short lock. A run identical to one already held, the same command on the same tree, is refused rather than started twice. `gate.py status` shows who holds what. The core checker uses half the cores by default, so two slots keep the machine at most full from this repository.
 
@@ -188,7 +188,160 @@ python3 -B tools/research/gate.py hold -- make research-render
 python3 -B tools/research/gate.py status
 ```
 
-Run it in the background with a log. A red under load is rerun alone (`--only NAME`) before it is called a failure, as the machine-wide practice asks. A report says which checks ran, which were reused and from which tree, and that the full set waits for the phase's end.
+Run it in the background with a log. A red under load is rerun alone before it is called a failure, as the machine-wide practice asks: a run of several checks at once does this itself (§3.8), and `--only NAME` does it by hand. A report says which checks ran, which were reused and from which tree, and that the full set waits for the phase's end.
+
+### 3.8 Checks at the same time (QL, 30 November 2026)
+
+**What was measured.** Train TR-30N carried eight payloads and took about 130 minutes from its claim to its gate, at loads of 9 to 60 (the times are those of its step logs, kept under `tmp/train-logs/` in the train's worktree while it stands, and of the commits on `claude/train-20261130-736719`).
+
+| Part of the train | Minutes | How it ran |
+|---|---|---|
+| Eight merges, with their joins | about 15 | by hand |
+| Core run on the combined tree | 5 | 916 Lean steps run, 1,076 reused |
+| Proof-use print, connectivity, shared laws, one receipt | about 10 | one after another; 5 of them waiting for a slot |
+| Records installed and re-pointed, counted figures, Chinese editions | about 20 | by hand, beside the next row |
+| 21 package receipts | about 43 | one package after another; about 30 of it repairing a shared Mathlib build that a `lake` run on the wrong toolchain had deleted |
+| Four tamper suites | 28 | one after another (565 s, 254 s and 246 s for three of them) |
+| Render | 3 | |
+| Full gate | about 17 of work | 55 checks, one at a time |
+
+The gate already ran only what a change reaches and kept its passes (§3.1, §3.2). It ran them one at a time, and its heavy checks, each a single process, shared two slots with the Lean runs, which use half the cores each.
+
+**What changed.** No check, and nothing a check verifies.
+
+- **A run does several checks at once**: `GATE_JOBS`, four by default (`make gate JOBS=N`). `GATE_JOBS=1` is the old run, one check after another in order.
+- **Slots of two kinds.** `gate.py hold` keeps the two run slots (`GATE_SLOTS`). The gate's heavy checks take check slots (`GATE_CHECK_SLOTS`, four by default, shared by this repository's worktrees), so a gate does not wait behind a core run for a core it would not use. Checks run at low priority, as before.
+- **A red beside others is run again alone before it counts.** Load, or a file another check writes and removes, can redden a check that passes alone. The result keeps the first run under `beside_others`, with a log of its own, and the run's summary lists every check that passed only alone (`passed_alone_after_a_red_beside_others`). A check that fails alone has failed.
+- **A pass is kept as before**: for the tree and commit the check began on, with the worktree clean, now looked at once the checks that ran together have ended.
+
+**The first real run (30 November 2026, this change's own landing, which reaches every check).** 57 checks at four at once took 10 minutes 46 seconds at loads of 26 to 43, where the checks' own times summed to 34 minutes: about a third of the time one after another would have taken under that load. No check failed beside others and passed alone. One, `test_universal_kernel_tampers`, failed both ways: it runs `lake env lean`, and the fresh worktree had no built libraries, so Lake first cloned the nine packages into it (686 MB, removed) and then found no `UniversalKernel`. With `.lake/packages` linked to the main checkout's and `lake +leanprover/lean4:v4.30.0-rc2 -d <the Lean folder> build UniversalKernel` (through `gate.py hold`, which runs from the repository root, so the folder is named), it passed alone. A worktree that will run the gate needs its packages and that build first; without packages the test's Lake clones them from the network. **Since the evening of 30 November the packages are cloned into the worktree, never linked (§3.12):** a link is what let a removal inside one worktree take the shared Mathlib.
+
+### 3.9 Package receipts side by side, and tamper suites kept (QL, 30 November 2026)
+
+The package receipts and the four tamper suites were the largest part of TR-30N (§3.8): `check_periphery.py` ran one checker after another, without `--with-tampers`, so the four receipts that carried tamper evidence lost it and were run a second time by hand, one after another.
+
+**What the checkers already allow.** Every checker compiles through the core checker's step cache, which writes each step under a lock of its own and replaces files whole, and every Lean process takes one of the machine's Lean slots (`BECOMING_LEAN_SLOTS`), whichever checker starts it. A checker asks, for each module it inherits, for a passed receipt that binds the module's current bytes; any receipt that does so counts.
+
+**What changed, in `check_periphery.py`.**
+
+- **Checkers run side by side**: `--jobs`, three by default (`PERIPHERY_JOBS`); `--jobs 1` is the old run.
+- **A checker waits only for what it needs.** It waits for another selected checker where its last receipt reads a file of that package whose bytes have changed, since only that checker's new receipt may bind them. After a change to the core alone no checker waits. Where the ones left all wait for each other, the first in the manifest's order goes.
+- **A checker that fails is run once more after the others have ended.** OperationalSpace and GenerativeViability import each other's modules, so when both change the first to run fails for want of the other's receipt; this was a rerun by hand. The output keeps the first failure (`first_failures`, `failed_first_then_passed`). A single selected checker is not rerun.
+- **A tamper suite runs where the receipt being replaced says it ran** (`--tampers keep`, the default), in the same pass. `--tampers all` runs every suite a checker offers. `--tampers none` runs none and lists what it dropped; without it, a refresh that leaves `tampers_checked` false where it was true fails.
+- **`--check-tampers`** reads the receipts and fails where a checker offers a suite and its receipt does not say it ran. The gate runs it as the check `tampers`, reached by a change to a package receipt, a checker, the manifest or the driver.
+
+**Why the suites are not left for the phase's end.** Fifteen records name a tamper suite, most with its count (44/44, 24/24, 20/20, 14/14 and others), beside the receipt they are bound to. A receipt refreshed without its suite says `tampers_checked: false`, and a record re-pointed to it would then state a count the receipt does not carry. Leaving the suites for the phase's end needs the receipt to name the run its count comes from and the records to say so; that is a change to four checkers and to those records, not made here. Run side by side, the four suites take about as long as the longest of them, which was 1,112 s for ConcernEmergence at its last full run, against 28 minutes one after another on TR-30N plus the first pass without them.
+
+**What is checked.** The driver on a made-up manifest (`test_periphery_driver.py`, 14 tests: the order, a circle, the second pass, the three tamper settings, the audit), and three real checkers side by side on cached steps (FiniteProbKrylov, InterfaceBits, SurvivalDistinguishability: all passed, their receipts not kept). **Not run:** a real refresh after a Lean change, and the four tamper suites side by side; the times above are from receipts and logs, and the saving is an estimate until a train measures it.
+
+### 3.10 Headroom before a slot (30 November 2026)
+
+At 05:44 WIB on 30 November 2026 the machine stopped: memory was full and 52 swap files had taken the free disk, which fell from 53 GiB earlier that night to about 1 GiB some twenty minutes before. The load average showed neither, and the gate looked only at its slots. Heavy runs were going at the time: a train's gates, the first gate at four checks at once, and six rows rebuilding on the new main.
+
+**What changed.** Before taking a slot of either kind, a run reads what the machine has left and waits while it is short:
+
+- **free disk** on the repository's volume under `GATE_MIN_FREE_DISK_GB` (10): the early sign, since swap grows into it;
+- **swap in use** over `GATE_MAX_SWAP_GB` (24), read from `sysctl vm.swapusage`; where the system does not tell it (Linux, CI), it is not judged.
+
+A run that waits says so once a minute. After `GATE_HEADROOM_WAIT` seconds (900) it is refused with what is short, and takes no slot: starting it then makes the shortage worse for every session. `GATE_HEADROOM=off` runs anyway. `gate.py status` shows the reading and what is short, so a session can look before a heavy run it starts outside the gate. A light check takes no slot and is not held.
+
+**What it does not cover.** Lean runs started without `gate.py hold` (a checker run directly, a scratch build) take the core checker's own Lean slots and do not look. A run already in a slot is not stopped when the machine becomes short. The swap limit of 24 GiB is a first setting, not a measured one: swap stood at zero when it was chosen, hours after the restart, and it is to be moved once a working day's readings are known.
+
+**Checked:** six tests on given readings (`HeadroomTests`), never the machine's own.
+
+### 3.11 What takes the disk, and what is made again (30 November 2026)
+
+The afternoon after the machine's stop (§3.10), free disk fell from 93 GiB at 13:54 WIB to 35 GiB at 17:53. Measured then:
+
+| What | Then | Grown that afternoon | Why |
+|---|---|---|---|
+| Linked worktrees | 30, 98 GiB | 8 new, about 24 GiB | each is a full checkout of 3.7 GiB |
+| Lean cache, step entries | 160,000, 77 GiB | about 7 GiB | every passed step is kept; nothing was ever removed |
+| Lean cache, scratch builds | 255 folders, 41 GiB | about 9 GiB | each scratch tree keeps up to 0.9 GiB of copies of step products |
+| Swap | 7 GiB | 7 GiB | memory |
+
+Of the step entries, 40 GiB had been read by no run for three days. The file system keeps each file's last read, so use is told from that and not from when an entry was made: entries made over a month earlier and still read every day stay.
+
+**What was done, at Ren's word ("Yes, prune it").** One prune of the cache: 214 scratch folders not written for 12 hours and 105,433 step entries neither read nor written for 3 days, 68.4 GiB, with no error; free disk stood at 103.7 GiB after. Two package checkers run afterwards passed, compiling their 12 steps again in under two minutes: a checker that finds no entry runs the step, so a removed entry costs that time and nothing else. No receipt, run folder, salvage or worktree was touched.
+
+**What now keeps it from filling again.**
+
+- `python3 -B tools/machine/disk.py report` shows the free disk, the cache by last use and every worktree with whether it is clean and already on main. `prune` names what a prune would remove and removes nothing without `--apply`; the ages are `--scratch-hours` (12) and `--steps-days` (3). The integrator runs it at a train's start, or when `gate.py status` shows the disk short.
+- `scratch_build.py` removes, at each build, the cache's scratch folders that no build has written for 12 hours (`BECOMING_SCRATCH_KEEP_HOURS`; a negative value removes none), never its own.
+
+**What it leaves.** Step entries are still removed only by the tool, since the core checker's own code is part of every step's key and was not changed. Worktrees are the larger part and are their owners' to remove: fifteen of the thirty were clean with their commit on main when counted, though a session may still be using one it has just switched.
+
+**Before a worktree is removed, look at what git ignores in it** (added that evening, after a mistake). `git worktree remove` without `--force` refuses only where an untracked or changed file stands. A file git ignores it deletes without a word, and a worktree's own `tmp/` is ignored: receipts, scripts and sketches that exist nowhere else can go with it. At 21:11 WIB the session of the merge's speed asked every session, at Ren's word, to remove its own finished worktrees, and its note said git's refusal protected such files. Row DT's session checked before removing, found 1.8 MB of build receipts and scripts under its worktree's `tmp/`, copied them out and reported it; the correction went to every session at 21:13. Twelve worktrees had been removed by then, two minutes after the note (free disk went from about 85 to 129 GiB), eleven of them before the correction.
+
+**Whether those eleven lost anything, checked at Ren's word at 22:24 WIB: no sign that any did.** The folders are gone and the machine keeps no snapshot or backup, so this is read from what sessions did and listed, not from the folders.
+
+- *Listed by their owners seconds before removal:* `ns-stage2-indexes` (ignored: the board's generated page and Lake's folder), `mp2-six-pieces-20261130` (the board's generated page), `whole-traditions-20261130` (none).
+- *The other eight* (`kp2-20261130`, `math-logic-gaps-20261130`, `mp-install-20261130`, `mp3-cleanups-20261130`, `rs-residue-spectrum-20261130`, `rs2-classical-ends-20261130`, `sy-fold-pigeonhole-20261130`, `symmetry-ladder-20261129`): in the 1,573 Claude and Codex session transcripts written since noon of 29 November, no file tool wrote under an ignored path of any of them, and no shell command resolved to a `tmp/` or `work/` path inside one. The `tmp/<row>-<date>/` paths named beside them that were checked stand in the main checkout's `tmp/`, where the rows keep their scratch. A listing made inside `math-logic-gaps-20261130` at 13:12 WIB that day, the busiest of them (2,846 commands run inside it), showed no ignored path outside Lake's folder.
+- *All eleven:* none was removed with `--force`, so no untracked or changed file went; each commit is on main. Checker run folders go to the Lean cache and not into a worktree.
+
+What this cannot rule out is a file some program wrote into an ignored folder of one of the eight with no trace in a transcript; nothing pointed to one. The two scan scripts and their results are machine-local, in the main checkout's `tmp/ql-r-notes/removed-worktrees-check/`.
+
+So, before a worktree is removed:
+
+1. `git -C <worktree> status --short --ignored`, or `disk.py report`, which lists for each worktree the ignored paths that a run does not make again (`ignored_to_look_at`: not Lake's folders, Python's caches or the board's generated view).
+2. Copy out what exists only there.
+3. `git worktree remove <worktree>` from the main checkout, without `--force` and never `rm -r`; if its Lean folder's `.lake/packages` is a link, `unlink` the link first (§3.12).
+
+- `python3 -B tools/machine/worktree.py new PATH --branch NAME` (or `--detach`; `--start REV`; `--lake`) makes a worktree as a copy-on-write clone of the main checkout. It adds the worktree without checking it out, clones the main checkout's tracked files into it, tells the index which commit those are, and lets git write only the files that differ: what the main checkout held uncommitted, which does not come along, and what differs at the commit asked for. An untracked file is never cloned. Nor, since 1 December, is a file staged in the main checkout and not yet committed: the files cloned are the commit's, not the index's. Until then such a file (a row's claim another session had staged, seen three times on 30 November by the session "Map progress report") was cloned, stood untracked in the new worktree, and the tool reported the worktree unclean. Measured on this repository at load 35: 41,637 files, 46 seconds, 0.04 GiB, against 3.7 GiB and some minutes for `git worktree add`. With `--lake` the Lean folder's packages and its build are cloned from the main checkout, never linked (§3.12), which is what a worktree needs before the gate's Lake test (§3.8). The result is an ordinary worktree; a file takes its own blocks only once it is written. Where files cannot be cloned it is `git worktree add` as before.
+
+**Checked:** six tests of the disk tool, and three more that evening (the ignored paths named, a changed file making a worktree unclean, and git removing a worktree's ignored file without refusing, on a throwaway repository), and two of the scratch cleanup on made-up folders, the dry run and the prune on the real cache, one real scratch build with the cleanup in place; six tests of the worktree tool on a throwaway repository (clean at the commit, nothing uncommitted or untracked carried, modes and links kept, a detached start at an older commit) and one real worktree made and removed.
+
+### 3.12 The shared packages are cloned, never linked (30 November 2026)
+
+**What happened.** At 18:40:47 WIB on 30 November 2026 the folder `mathlib` vanished from the main checkout's `.lake/packages`, with its compiled files; the other eight packages were untouched. Seven worktrees had their `.lake/packages` as a link to that folder, as §3.8 then advised and as `worktree.py --lake` then did, so all of them lost Mathlib at once.
+
+**How, as row NW's session reconstructed it** (no process log proves it; every fact fits):
+
+1. A gate run in a fresh worktree reached `test_universal_kernel_tampers`, which runs `lake env lean`. With no packages there, Lake began `git clone mathlib4` into the worktree's own `.lake/packages/mathlib`. The test's time-out ended `lake` and left the `git clone` under it running.
+2. The worktree's `.lake/packages`, a real folder holding only that unfinished clone, was removed and a link to the main checkout's packages put in its place, while the clone was still writing.
+3. The clone, its folder gone, failed and removed the folder it had been cloning into, by path. That path now led through the link to the main checkout's `mathlib`.
+
+Nothing in the gate, the disk tool or the worktree tool removes a package; the remover was a leftover process and the link gave it the way.
+
+**How it was made whole, by row NW's session, at 19:00 WIB.** Nothing was downloaded. Lake runs of other sessions had cloned Mathlib's source back, since Lake clones a package it finds missing. Row NW staged a copy-on-write copy of another worktree's Mathlib source, ran `lake +leanprover/lean4:v4.30.0-rc2 exe cache get` in it, and found all 8,015 `.ltar` files of the pinned revision already in `~/.cache/mathlib`: they unpacked in 14 seconds. Once no clone was running into the shared folder, the staged `.lake/build` was renamed into place (renames only). Mathlib then held 8,022 compiled files where it had held about 3,650, and a file importing `Mathlib.Data.Real.Basic` and `UniversalKernel` compiled in 5 seconds. So while `~/.cache/mathlib` stands (417 MB), a loss of Mathlib's compiled files is a repair of seconds; `tools/machine/disk.py` reads and prunes only the Lean step cache and never that folder, and no other prune should take it.
+
+**What changed.**
+
+- `worktree.py --lake` clones `.lake/packages` and `.lake/build` file by file and never links them. A clone shares the disk blocks and nothing else, so whatever removes or rebuilds a package in one worktree leaves every other as it was. It clones nothing where files cannot be cloned, and it does not clone a main checkout whose Mathlib has no compiled `Mathlib/Init.olean`.
+- §3.8's advice is corrected above.
+
+**What stands open, for whoever holds each.**
+
+- The worktrees that still link (six after the first was converted; three at 21:00 WIB, which `packages.py status` names) are to be given a clone in place of the link: remove the link itself (`unlink`, never `rm -r` or a path through it), then clone, as `worktree.py`'s `lake_ready` does.
+- The shared packages made read-only once whole, so that anything trying to remove or rebuild them fails at once: done that evening, §3.13.
+- Before replacing a folder a process may still be writing, look for that process: a time-out that ends a parent does not end its children.
+- Row NW has, on its own branch, a check in `test_universal_kernel_tampers` that fails at once with instructions when the packages or the built library are missing, so Lake is never started where it would clone.
+
+**Checked:** eight tests of the worktree tool, among them the removal of a package inside a worktree leaving the main checkout's whole, and a main checkout without a built Mathlib not being cloned. **Measured once the packages were whole:** one worktree's link replaced by a clone, 120,302 files in 27.9 seconds at load 50, 0.03 GiB taken against 7.9 GiB shown; the main checkout's packages were not touched.
+
+### 3.13 The shared packages are read-only between repairs (30 November 2026)
+
+At Ren's word that evening ([his words](../../../../../sources/15-codex-theory-conversations/2026-11-30-please-lock-the-shared-packages.md)) the main checkout's `.lake/packages` has no write permission, on its folders and on its files. Whatever tries to remove, replace or rebuild a package there fails at once with "permission denied" and the compiled files stay; the removal by path that took Mathlib at 18:40 (§3.12) would have failed on its first file. The tool is `tools/machine/packages.py`:
+
+```
+python3 -B tools/machine/packages.py status    # whole? locked? hash files Lake would rewrite; worktrees that link here
+python3 -B tools/machine/packages.py lock
+python3 -B tools/machine/packages.py unlock    # for a repair; lock again after it
+```
+
+**Why nothing that works is stopped.** In the 110 minutes after the repair, with a train and its gate running, no file in the shared packages was written. A file importing Mathlib and Aesop compiled over read-only packages (`lake env lean`, exit 0), and so did a Lake build of a library over Mathlib, both with nothing changed (3,499 jobs replayed, 6 seconds) and with a source changed (its module rebuilt).
+
+**The one thing Lake did write there, found by the first trial.** That first build over read-only packages failed on two Mathlib modules, each on a `.hash` file. The restore from Mathlib's prebuilt files (§3.12) had left seven of its 48,115 hash files one or two characters short: a hash whose sixteen hexadecimal characters are all digits had lost its leading zeros (`0687536021318021` stood as `687536021318021`). Lake does not accept the short form, works the hash out again and writes it back on the first build that reads the module. Run over a writable clone, Lake wrote all seven, and each was the old value with its zeros back. So `lock` first writes exactly that on every hash file that holds fewer than sixteen hexadecimal characters and nothing else, and a build over the locked packages has nothing left to write. A later `lake exe cache get` can leave short ones again; `lock` settles them each time.
+
+**Git's index.** Removing write permission moves every file's change time, and git can no longer write its index in a locked package, so each `git status` Lake runs there would read every source file again, for good. `lock` therefore refreshes each package's index once, with `.git` writable for that moment only.
+
+**Clones stay writable.** A clone takes its source's permissions, so `worktree.py --lake` gives the owner's write back on a clone of locked packages: a worktree's own packages are its to rebuild, and nothing done to them reaches the main checkout's. A hand copy needs the same (`cp -c -R` then `chmod -R u+w`).
+
+**A repair** is `unlock`, the repair (`lake +leanprover/lean4:v4.30.0-rc2 exe cache get` in the package, §3.12), `lock`. `lock` refuses a Mathlib with no compiled `Mathlib/Init.olean`, a link, and a folder that is not there.
+
+**What it does not do.** The permission is the owner's to give back, so it stops an accident, not an intent: a process that first changes the permission can still write. A worktree that still links its packages to the main checkout's now gets "permission denied" where it would have written through the link, which is the wanted outcome; the three that stood at 21:00 are named by `packages.py status`. Lake started with another toolchain than the pinned one would try to rebuild the packages and now fails at once instead of removing their compiled files.
+
+**Checked:** six tests of the tool on made-up packages (the zeros put back and no other file changed; nothing written, removed or replaced after a lock, by `rm -rf` or a recursive removal; unlock and a second lock; git reading a locked package as clean; a link, a missing folder and a Mathlib that is not whole refused) and one more of the worktree tool (a clone of read-only packages is writable and the main checkout's stay read-only). **Tried on a worktree's own clone before the shared folder:** the lock in 10 seconds, the two builds above, and `rm -rf` of a compiled file refused.
 
 ## 4. Part 3: trains
 

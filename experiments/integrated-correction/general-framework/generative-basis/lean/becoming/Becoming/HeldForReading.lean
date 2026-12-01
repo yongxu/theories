@@ -152,10 +152,10 @@ of Blackwell's (1953) comparison of experiments, from finer to worth at least as
 decision); `pair_gains_iff` (two instances of `below_iff`). Witness: `SignLoop`, a case of an
 existing law, not a new persistence theorem, its choice shown to be the worth law's
 (`SignLoop.choose_hold_iff`, `SignLoop.choose_go_ties`, `SignLoop.choose_off_ties`). The condition
-of a common act for each cell, unweighted, is already the inquiry laws'
-(`GuardHorizon.uniform_policy_iff_fiber_feasible`, an application of the ring, and
-`ReadingLoop.keeping_policy_iff`); `cell_policy_iff` states it weighted, and what this module adds
-is the weighted comparison, its identities, boundaries and thresholds.
+of a common act for each cell appears in `Becoming.Keeping`
+(`GuardHorizon.uniform_policy_iff_fiber_feasible`) and in `ReadingLoop.keeping_policy_iff`.
+Here `cell_policy_iff` gives a weighted case by recognition. Its proof uses `after_eq_after_iff`
+and choice over the cells. Even an empty cell must receive an open act.
 
 **Readings** [AI reading]. To a model giving no positive weight to one strict sign, that sign's
 excess is nothing (`excess_pos_iff`), so holding for any rule stands at least as high as the move

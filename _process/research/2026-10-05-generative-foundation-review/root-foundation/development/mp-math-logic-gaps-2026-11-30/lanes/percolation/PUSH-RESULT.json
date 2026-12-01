@@ -1,0 +1,240 @@
+{
+ "lane": "percolation",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/overlay/Becoming/Correlation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/overlay/Becoming/WebEnsembles.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/build-Correlation.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/build-WebEnsembles.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/run7.log",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/run8.log",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/run9.log",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/run10.log",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/lister/ListCalls2.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/lister/calls2.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/first-implementer-run6/Correlation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/first-implementer-run6/WebEnsembles.lean"
+ ],
+ "modules": [
+  "Becoming.Correlation",
+  "Becoming.WebEnsembles"
+ ],
+ "theorems": [
+  {
+   "name": "Correlation.weight_product / steps_product",
+   "module": "Becoming.Correlation",
+   "statement": "weight p q is a ProductWeighting with P=fun _=>p, Q=fun _=>q, T n=(p+q)^n; stepWeights P Q (own weight per step) is one with T=stepsWhole P Q",
+   "calls": "rfl fields only"
+  },
+  {
+   "name": "Correlation.ProductWeighting.mass_step",
+   "module": "Becoming.Correlation",
+   "statement": "h : ProductWeighting W P Q T → mass (courses (n+1)) W e = P n * mass (courses n) W (e(true::·)) + Q n * mass (courses n) W (e(false::·))",
+   "calls": "ConditionalWeights.mass_eq_total, Typicality.total_extend, total_congr_mem, mem_courses_iff, total_add, total_mul, ConditionalWeights.entry_mul_left"
+  },
+  {
+   "name": "Correlation.mass_succ",
+   "module": "Becoming.Correlation",
+   "statement": "the one-weight case of mass_step, as frozen",
+   "calls": "ProductWeighting.mass_step, weight_product"
+  },
+  {
+   "name": "Correlation.ProductWeighting.whole",
+   "module": "Becoming.Correlation",
+   "statement": "∀ n, mass (courses n) W (fun _ => true) = T n (its one-weight case is stock ConditionalWeights.whole_typical)",
+   "calls": "ProductWeighting.mass_step"
+  },
+  {
+   "name": "Correlation.ProductWeighting.cross",
+   "module": "Becoming.Correlation",
+   "statement": "W [t,t] * W [f,f] = W [t,f] * W [f,t] for every product weighting",
+   "calls": "Naturals.mul_mul_mul_comm"
+  },
+  {
+   "name": "Correlation.ProductWeighting.harris",
+   "module": "Becoming.Correlation",
+   "statement": "every product weighting, Rising A, Rising B: ∀ n, mass A * mass B ≤ mass (A && B) * T n (Harris's inequality, product weights, step-dependent)",
+   "calls": "FreeEnergyCounting.rearrange (in its induction), mass_step (-> Typicality.total_extend), harris_step, Rising.slice_le"
+  },
+  {
+   "name": "Correlation.harris",
+   "module": "Becoming.Correlation",
+   "statement": "as frozen: ∀ p q, Rising A, Rising B, ∀ n, mass_{p,q} A * mass_{p,q} B ≤ mass_{p,q} (A && B) * (p+q)^n",
+   "calls": "ProductWeighting.harris at weight_product p q"
+  },
+  {
+   "name": "Correlation.ProductWeighting.rising_falling_anticorrelate / harris_falling",
+   "module": "Becoming.Correlation",
+   "statement": "every product weighting: Rising A, Falling B gives mass (A&&B) * T n ≤ mass A * mass B; Falling A, Falling B gives mass A * mass B ≤ mass (A&&B) * T n",
+   "calls": "ProductWeighting.harris, ProductWeighting.whole, ConditionalWeights.mass_split, mass_and_comm, cancel_cross"
+  },
+  {
+   "name": "Correlation.rising_falling_anticorrelate / harris_falling",
+   "module": "Becoming.Correlation",
+   "statement": "the frozen one-weight statements, with (p+q)^n",
+   "calls": "the ProductWeighting forms at weight_product p q"
+  },
+  {
+   "name": "Correlation.record_never_lowers",
+   "module": "Becoming.Correlation",
+   "statement": "Rising A, Rising B: (share_{p,q} A).le (share_{restrict B} A); harris read as conditioning, no new law",
+   "calls": "harris, ConditionalWeights.mass_restrict, whole_restrict, whole_typical"
+  },
+  {
+   "name": "Correlation.joint_of_pairwise / joint_at_least_product / joint_failure_at_least_product",
+   "module": "Becoming.Correlation",
+   "statement": "a pairwise bound iterates over lists; for rising (resp. falling) lists: (∏ mass A_i) * (p+q)^n ≤ mass (all A_i) * ((p+q)^n)^k",
+   "calls": "mul_assoc_nat; harris / harris_falling, whole_typical"
+  },
+  {
+   "name": "Correlation.rising_share_mono",
+   "module": "Becoming.Correlation",
+   "statement": "p*q' ≤ p'*q, Rising A: ∀ n, mass_{p,q} A * (p'+q')^n ≤ mass_{p',q'} A * (p+q)^n",
+   "calls": "FreeEnergyCounting.rearrange (in its induction), mass_succ, mono_step, Rising.slice_le"
+  },
+  {
+   "name": "Correlation.rising_share_mono_iff",
+   "module": "Becoming.Correlation",
+   "statement": "(∀ A, Rising A → ∀ n, mass_{p,q} A * (p'+q')^n ≤ mass_{p',q'} A * (p+q)^n) ↔ p*q' ≤ p'*q",
+   "calls": "rising_share_mono, mass_entry_zero, entry_rising, Naturals.le_of_add_le_add_left"
+  },
+  {
+   "name": "Correlation.Witness.premises_needed",
+   "module": "Becoming.Correlation",
+   "statement": "(i) under anti two rising readings give 0·2 < 1·1; (ii) ¬(1·1 ≤ 0·2) for an event and its complement",
+   "calls": "entry_rising; values by decide"
+  },
+  {
+   "name": "Correlation.Witness.product_not_needed",
+   "module": "Becoming.Correlation",
+   "statement": "(¬ ∃ P Q T, ProductWeighting agree P Q T) ∧ ∀ A B rising, mass_agree A * mass_agree B ≤ mass_agree (A&&B) * mass_agree true over courses 2",
+   "calls": "ProductWeighting.cross, agree_table (decide over all 256 value pairs)"
+  },
+  {
+   "name": "WebEnsembles.orbit_event_rising / fixed_web_event_rising",
+   "module": "Becoming.WebEnsembles",
+   "statement": "transitive order, monotone laws g w rising with the course, rising starts, upward read: Rising (read (orbit (g w) (start w) t)); constant-law case without transitivity",
+   "calls": "Lasting.below_orbit; Lasting.orbit_mono"
+  },
+  {
+   "name": "WebEnsembles.ensemble_correlate",
+   "module": "Becoming.WebEnsembles",
+   "statement": "under orbit_event_rising's premises and every product weighting: two upward readings at any steps correlate, and so do their withholdings, with whole T n",
+   "calls": "ProductWeighting.harris, ProductWeighting.harris_falling, orbit_event_rising, Rising.not"
+  },
+  {
+   "name": "WebEnsembles.ensemble_share_mono",
+   "module": "Becoming.WebEnsembles",
+   "statement": "same premises, p*q' ≤ p'*q: (share_{p,q} E).le (share_{p',q'} E)",
+   "calls": "rising_share_mono, orbit_event_rising, whole_typical"
+  },
+  {
+   "name": "WebEnsembles.reach_gives / kept_reach",
+   "module": "Becoming.WebEnsembles",
+   "statement": "∀ t b, orbit (keptThreshold (fun _ => 1) ups w) s₀ t b = true ↔ KeptReach ups w s₀ t b (b reached from the start by a chain of at most t kept links)",
+   "calls": "one_le_countTrue, exists_of_countTrue, ListTests.or_cases/or_left/or_right, KeptReach.rec"
+  },
+  {
+   "name": "WebEnsembles.kept_correlate",
+   "module": "Becoming.WebEnsembles",
+   "statement": "every finite web, thresholds k, fixed start, every product weighting (links of different reliabilities): mass (b gives at t1) * mass (c gives at t2) ≤ mass (both) * T n",
+   "calls": "ensemble_correlate, keptThreshold_mono, keptThreshold_more"
+  },
+  {
+   "name": "WebEnsembles.kept_share_mono",
+   "module": "Becoming.WebEnsembles",
+   "statement": "p*q' ≤ p'*q: share of courses on which b gives at t is ≤ under p':q'",
+   "calls": "ensemble_share_mono, keptThreshold_mono, keptThreshold_more"
+  },
+  {
+   "name": "WebEnsembles.toleratingB_iff / toleratingB_course / toleratingB_mono",
+   "module": "Becoming.WebEnsembles",
+   "statement": "Bool form of Tolerance.tolerating: iff, same course at every step, keeps inclusion (plumbing)",
+   "calls": "Tolerance.allBut_iff_count; AllBut.mono_set; Tolerance.tolerating_keeps"
+  },
+  {
+   "name": "WebEnsembles.threshold_above / threshold_below",
+   "module": "Becoming.WebEnsembles",
+   "statement": "q*n + m ≤ (p+q)*(f+1): mass (!hubGives f n) * m² ≤ n*p*q*(p+q)^n; (p+q)*f + m ≤ q*n: mass (hubGives f n) * m² ≤ n*p*q*(p+q)^n (hubGives now reads formation n, outside its waits)",
+   "calls": "ConditionalWeights.fallsTo_bound / deviates_bound, hubGives_eq, falls_arith / rises_arith, mass_mono"
+  },
+  {
+   "name": "WebEnsembles.gives_tail",
+   "module": "Becoming.WebEnsembles",
+   "statement": "v ≤ u, k + f ≤ n: mass (hubGives f n) * (u^k * v^n) ≤ (p*u + q*v)^n * v^k (was threshold_below_exponential)",
+   "calls": "Typicality.concentrated, total_le_mem, gives_atLeast"
+  },
+  {
+   "name": "WebEnsembles.total_flip / mass_flip",
+   "module": "Becoming.WebEnsembles",
+   "statement": "total (courses n) f = total (courses n) (f ∘ map not); mass_{p,q} e = mass_{q,p} (e ∘ map not)",
+   "calls": "Typicality.total_extend, total_congr, weight_flip, mass_eq_total"
+  },
+  {
+   "name": "WebEnsembles.withholds_tail",
+   "module": "Becoming.WebEnsembles",
+   "statement": "v ≤ u: mass (!hubGives f n) * (u^(f+1) * v^n) ≤ (q*u + p*v)^n * v^(f+1)",
+   "calls": "mass_flip, Typicality.concentrated (at q:p), withholds_atLeast"
+  },
+  {
+   "name": "WebEnsembles.Witness.shared_link_correlates",
+   "module": "Becoming.WebEnsembles",
+   "statement": "star source–hub–{left,right}, links kept at p=q=1, reach by step 2: 2·2 = 4 < 1·8",
+   "calls": "values by decide"
+  },
+  {
+   "name": "WebEnsembles.Witness.cascade_manufactures_correlation",
+   "module": "Becoming.WebEnsembles",
+   "statement": "triad, p=q=1, courses 3: step 0 16 = 16; step 1 4 < 8; Bool course = Tolerance.tolerating's Law.run state at step 1; at step 2 the two events are one event on every course",
+   "calls": "toleratingB_course; values by decide"
+  }
+ ],
+ "build": {
+  "runs": 11,
+  "unclean": "[] (run10, both modules; Correlation compiled in run9 and reused in run10 at the same sha256 3d208112…)",
+  "with_axioms": "{} for both modules (run9 caught propext in kept_reach from matching on the indexed KeptReach; fixed by proving the backward direction by induction, reach_gives)",
+  "theorem_count": 82,
+  "mathlib_clean": "n/a: this lane has no Mathlib-side file"
+ },
+ "tests": [
+  {
+   "test": "(1) both modules build through the queue, unclean [], with_axioms {}, no sorry, no warnings",
+   "result": "passed",
+   "why": "run10: unclean [], with_axioms {} for both, no warning lines in the log; source sha256 equals the scratch copies"
+  },
+  {
+   "test": "(2)/(a)/(c) kernel evaluates each witness",
+   "result": "passed",
+   "why": "anti 0·2<1·1, ¬(1·1≤0·2), star 4<8, triad 16=16 and 4<8 by decide; added: the step-2 coincidence of the triad events, ProductWeighting.cross failing for agree (4≠1), and the agree table over all 256 Bool value pairs"
+  },
+  {
+   "test": "(3)/(e) harris, rising_share_mono, joint_at_least_product carry no premise beyond those frozen",
+   "result": "passed",
+   "why": "statements unchanged; harris is now the case weight_product p q of ProductWeighting.harris, which needs no positivity either"
+  },
+  {
+   "test": "(4)/(b) lister shows the frozen calls",
+   "result": "narrowed",
+   "why": "calls2.txt: ProductWeighting.harris and rising_share_mono call FreeEnergyCounting.rearrange in their inductions; harris now calls ProductWeighting.harris, which reaches total_extend through mass_step (still indirect); orbit_event_rising calls below_orbit; toleratingB_mono calls tolerating_keeps; the windows call fallsTo_bound/deviates_bound but not allBut_iff_count (the Tolerance join is by definition)"
+  },
+  {
+   "test": "F1 end form: the order premise is necessary",
+   "result": "passed",
+   "why": "rising_share_mono_iff is kernel-checked; the forward direction calls rising_share_mono's converse instance entry·0 at n = 1"
+  },
+  {
+   "test": "(d) independent reader check of names and docstrings",
+   "result": "narrowed",
+   "why": "the reader passed it on the run6 text; my own grep of the new text finds none of the four phrases and no kleitman or _share duplicate, but no second reader has read the new text"
+  },
+  {
+   "test": "(5) scout's Python pre-check",
+   "result": "not-run",
+   "why": "a pre-check, not a test; I checked only the agree all-pairs claim in Python before writing it, and Lean now decides it"
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "F1 taken: rising_share_mono_iff. Witness (iii) (6 ≤ 3) is removed, since the iff's forward direction covers it. F2 taken, checking every pair: Witness.product_not_needed proves that agree is no product weighting (ProductWeighting.cross fails) and that every pair of rising events is positively correlated under it. Conjunct (iv) is removed from premises_needed. F3 taken: KeptReach, reach_gives and kept_reach, an iff at every step; the docstrings cite it. F4 taken: a ProductWeighting structure (step i weighs P i : Q i, whole T) and stepWeights. harris, harris_falling and rising_falling_anticorrelate are proved for every product weighting, and the frozen one-weight statements are now one-line cases. ensemble_correlate and kept_correlate are generalized to every product weighting. Left: rising_share_mono and kept_share_mono stay one-weight; a per-step order version was not attempted. F5 taken: weight_flip, zeros_flip, total_flip, mass_flip and withholds_tail. threshold_below_exponential is renamed gives_tail. Both tails' docstrings say they are Typicality.concentrated read through one inclusion, with no window premise. F6 taken: hubGives reads formation n. F7 taken: the 1/√n line is labelled a reading that varies n; the triad's step-2 coincidence is now a decided conjunct; the module opening names two kinds of ensemble. F8 taken as docstrings: the windows are the stock fallsTo_bound and deviates_bound read on the event, and reach Tolerance by definition. No proof-term join was forced. Earlier cuts stand (kleitman, falling_record_never_raises, rising_share_mono_share), as do the critic-missed items the first implementer took.",
+ "stacked_on": "",
+ "doubts": "- ProductWeighting counts steps from the earliest, while entry counts positions from the latest. On courses of n steps, position i is therefore step n−1−i; kept_correlate's docstring says so.\n- The one-weight harris, harris_falling and rising_falling_anticorrelate are kept as named cases because they are the frozen statements. They add no law.\n- ProductWeighting.whole generalizes the stock whole_typical.\n- gives_tail and withholds_tail say something only for well-chosen natural u and v. The real-valued Chernoff tuning is not here.\n- The independent reader read the run6 text, not this one.\n- Builds took 1–3 s at load averages of 50–220. The earlier logs show real compilation, and the cache supplies the unchanged imports.\n- My 5 runs were 4 builds and 1 lister run. The lane total is about 11, under the cap of 25.\n- The run6 files are kept in first-implementer-run6/.",
+ "report": "I worked through all eight findings and rebuilt both modules clean (run10): unclean [] and with_axioms {} for each. That took 5 Lean runs (4 builds and 1 lister run), about 11 for the lane, under the cap of 25. No frozen statement failed. The full suite, core run and gate were not run, as the brief says.\n\nCorrelation:\n- **Product weightings (F4).** A product weighting gives each step its own weight P i : Q i, with whole T n. ProductWeighting.harris proves Harris's inequality for every such weighting, with no positivity premise. Each induction step calls FreeEnergyCounting.rearrange. The frozen one-weight harris, harris_falling and rising_falling_anticorrelate are now one-line cases at weight_product p q, as the lister shows.\n- **The order premise is exact (F1).** rising_share_mono_iff: every rising event's share is nondecreasing from p:q to p':q' exactly when p·q' ≤ p'·q. The forward direction reads one step at n = 1, so witness (iii) is gone.\n- **Product weights are not needed (F2).** Witness.product_not_needed proves two things. The weighting agree is no product weighting, because ProductWeighting.cross fails for it. Yet every pair of rising events is positively correlated under it: the kernel decides all 256 pairs of values, with Rising as the premises.\n\nWebEnsembles:\n- **Connection events (F3).** kept_reach is proved: with every threshold 1, giving at step t is reach from the start by a chain of at most t kept links. So the \"connection events\" reading is a theorem now, not a telling.\n- **Links of different reliabilities.** kept_correlate and ensemble_correlate hold under every product weighting.\n- **Both tails (F5).** Flipping every step swaps p and q (mass_flip). That gives withholds_tail, the exponential tail on the withholding side. threshold_below_exponential is renamed gives_tail, and both tails' docstrings say they are Typicality.concentrated read through one inclusion.\n- **Fixes F6 to F8.**\n  - hubGives reads formation n, which is not one of the formations it waits on.\n  - 1/√n is labelled a reading that varies n.\n  - The triad witness now has a conjunct that decides its step-2 coincidence.\n  - The module opening names its two kinds of ensemble: of webs, and of starts on one web.\n  - The window docstrings say they are the stock Chebyshev bounds read on the formation's event.\n\nLister (calls2.txt): every claimed call holds. harris reaches Typicality.total_extend only through mass_step, and the windows reach Tolerance only by definition.\n\nLeft: rising_share_mono stays one-weight. No second reader has read the new text.\n\nThe crosswalk entry cx-dpc-percolation can move to carried in part: positive association of connection events, and monotonicity in the kept share, for every finite web. A giant component, a critical probability and size scaling are still not carried."
+}

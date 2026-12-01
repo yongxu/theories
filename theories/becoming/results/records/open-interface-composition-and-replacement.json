@@ -280,7 +280,7 @@
         "Becoming.OpenComposition.ComposedNonLumpingWitness.no_reduced_law_prod",
         "Becoming.OpenComposition.ComposedNonLumpingWitness.prod_viability_kernel"
       ],
-      "sha256": "97c9a567b2db8092a13513cc42604a9755cfc4680e3fd16dba9036baa5399a71"
+      "sha256": "567fda0e078d2e973993f7cdb22c118f1151041f0d2336e597ca5b0cf0427132"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/l0-open-composition-2026-11-23/NOTE.md",
@@ -290,7 +290,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     }
   ],

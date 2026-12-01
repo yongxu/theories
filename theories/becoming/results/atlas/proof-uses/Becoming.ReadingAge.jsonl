@@ -1,0 +1,17 @@
+{"name": "Becoming.ReadingAge.newest_and_weighted_margins", "uses": ["Becoming.ReadingAge.newest_error_le", "Becoming.ReadingAge.some_course_error_ge_on_constant_history", "Becoming.ReadingWeight.tracks_with_excess_iff", "Becoming.map_eq_of"]}
+{"name": "Becoming.ReadingAge.newest_error_le", "uses": ["Becoming.gap_self", "Becoming.gap_triangle"]}
+{"name": "Becoming.ReadingAge.some_course_error_ge", "uses": ["Becoming.ReadingAge.some_course_error_ge_on_constant_history"]}
+{"name": "Becoming.ReadingAge.some_course_error_ge_on_constant_history", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_antitone", "Becoming.Naturals.sub_sub", "Becoming.gap_add_self", "Becoming.gap_comm", "Becoming.gap_le_of", "Becoming.gap_zero", "Becoming.le_add_gap", "Becoming.sub_eq_zero_of_le", "_private.Becoming.ReadingAge.0.Becoming.ReadingAge.delayed_moves"]}
+{"name": "Becoming.ReadingLag.whole_mean_eventually_exceeds", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.ReadingLag.window_mean_lag", "Becoming.mul_turn"]}
+{"name": "Becoming.ReadingLag.window_mean_lag", "uses": ["Becoming.add_mul_split", "Becoming.mul_turn", "Becoming.steps_last"]}
+{"name": "Becoming.ReadingWeight.lag_eq_weighted_age", "uses": ["Becoming.add_mul_split", "Becoming.add_sub_of_le", "Becoming.mul_assoc_nat", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_mul"]}
+{"name": "Becoming.ReadingWeight.ramp_gap_eq_weighted_age", "uses": ["Becoming.ReadingWeight.lag_eq_weighted_age", "Becoming.gap_add_self", "Becoming.gap_comm", "Becoming.total_congr"]}
+{"name": "Becoming.ReadingWeight.tracks_all_courses_iff", "uses": ["Becoming.ReadingAge.newest_error_le", "Becoming.ReadingWeight.ramp_gap_eq_weighted_age", "Becoming.add_sub_of_le", "Becoming.gap_add_self", "Becoming.gap_comm", "Becoming.gap_mul_le", "Becoming.gap_total", "Becoming.mul_assoc_nat", "Becoming.total_le", "Becoming.total_mul"]}
+{"name": "Becoming.ReadingWeight.tracks_with_excess_iff", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.ReadingWeight.ramp_gap_eq_weighted_age", "Becoming.ReadingWeight.tracks_all_courses_iff", "Becoming.ReadingWeight.weighted_age_split", "Becoming.gap_add_self", "Becoming.gap_comm", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ReadingWeight.vanishing_newest_share_with_bounded_lag", "uses": ["Becoming.ReadingWeight.lag_eq_weighted_age", "Becoming.ReadingWeight.tracks_all_courses_iff", "Becoming.succ_sub_self"]}
+{"name": "Becoming.ReadingWeight.weighted_age_split", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.add_mul_split", "Becoming.le_dest", "Becoming.total_add", "Becoming.total_congr_on", "Becoming.total_mul"]}
+{"name": "Becoming.TimedReadingFit.changing_with_fixed_margin", "uses": []}
+{"name": "Becoming.TimedReadingFit.fixed_margin_iff_bounded", "uses": ["Becoming.gap_le_iff", "Becoming.gap_le_of"]}
+{"name": "Becoming.TimedReadingFit.initial_reading_margin_iff", "uses": ["Becoming.TimedReadingFit.late_reading_margin_iff", "Becoming.gap_eq_zero_iff"]}
+{"name": "Becoming.TimedReadingFit.late_reading_margin_iff", "uses": ["Becoming.ReadingAge.newest_error_le", "Becoming.ReadingAge.some_course_error_ge"]}
+{"name": "_private.Becoming.ReadingAge.0.Becoming.ReadingAge.delayed_moves", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.gap_self", "Becoming.le_dest", "Becoming.sub_eq_zero_of_le"]}

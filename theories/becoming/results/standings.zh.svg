@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 964" width="900" height="964" role="img" aria-labelledby="standings-title standings-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 964" width="960" height="964" role="img" aria-labelledby="standings-title standings-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="standings-title">117 项核心声明与文法之律</title>
 <desc id="standings-desc">每个方块是一项核心声明，即覆盖文件的某一行列为核心的一个 Lean 陈述（其 17 行，即阶段、分化、领域，共列 126 个核心行，其中九项声明列了两次，故为 117 项不同的声明），按其相对于根之边（单一之根所达到之处）的位置排列（08 §7）。11 项被读作文法之律的情形，1 项被读作一个根形式的一步，在一个所述的假设之下；其余或为计数，位于文法以下，或处于一个指明的距离，各有其理由。</desc>
-<rect x="0.5" y="0.5" width="899" height="963" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
+<rect x="0.5" y="0.5" width="959" height="963" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
 <text x="24" y="40" font-size="22" font-weight="bold" text-anchor="start" fill="#1c1917">117 项核心声明与文法之律</text>
 <text x="24" y="64" font-size="14" text-anchor="start" fill="#57534e">每个方块是一项核心声明，即覆盖文件的某一行列为核心的一个 Lean 陈述（其 17 行，即阶段、分化、领域，</text>
 <text x="24" y="82" font-size="14" text-anchor="start" fill="#57534e">共列 126 个核心行，其中九项声明列了两次，故为 117 项不同的声明），按其相对于根之边（单一之根所达</text>
@@ -38,7 +38,7 @@
 <text x="286" y="377" font-size="14" text-anchor="start" fill="#57534e">位于文法以下</text>
 <text x="286" y="395" font-size="14" text-anchor="start" fill="#1c1917">例如 RelativePosition.rise_needs_fall，其记录中律的话：没有一个变化使每个部分</text>
 <text x="286" y="413" font-size="14" text-anchor="start" fill="#1c1917">的位置都升；一个部分升需要另一部分降</text>
-<line x1="24" y1="430" x2="876" y2="430" stroke="#e7e5e4"/>
+<line x1="24" y1="430" x2="936" y2="430" stroke="#e7e5e4"/>
 <text x="24" y="450" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">99 项处于一个指明的距离，各有其理由</text>
 <rect x="24" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>

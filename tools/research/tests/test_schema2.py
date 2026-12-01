@@ -215,7 +215,7 @@ class Schema1StatementTests(unittest.TestCase):
             r['statement'] = pair('P92: ' + 'x' * 300, '陈述')
             r['does_not_show'] = []
             errors = '\n'.join(registry.validate([r])[0])
-        self.assertIn('statement: length', errors)
+        self.assertNotIn('statement: length', errors)  # no limit on length (row NW)
         self.assertIn('statement: process-marker:round-number', errors)
         self.assertIn('schema-2 fields need schema_version 2: does_not_show', errors)
 

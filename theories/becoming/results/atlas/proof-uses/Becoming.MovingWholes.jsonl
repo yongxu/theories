@@ -1,0 +1,70 @@
+{"name": "Becoming.Flow.More.movingWholes_arise_unless_split", "uses": ["Becoming.Flow.More.movingWholes_more", "Becoming.Flow.More.unceasingFrom", "Becoming.Flow.movingWholes_taking", "Becoming.MovingWholes.noSplit_of_together"]}
+{"name": "Becoming.Flow.More.movingWholes_more", "uses": ["Becoming.Flow.More.of_takers_le", "Becoming.Flow.takers_le_mul_wholesAlong"]}
+{"name": "Becoming.Flow.More.of_takers_le", "uses": []}
+{"name": "Becoming.Flow.More.wholesAlong_more_as_case", "uses": ["Becoming.Flow.More.movingWholes_more"]}
+{"name": "Becoming.Flow.movingWholes_acting", "uses": ["Becoming.Flow.wholes_acting"]}
+{"name": "Becoming.Flow.movingWholes_balancesOn_iff", "uses": ["Becoming.Flow.wholesAlong_balancesOn_iff"]}
+{"name": "Becoming.Flow.movingWholes_balances_iff", "uses": ["Becoming.Flow.movingWholes_balancesOn_iff"]}
+{"name": "Becoming.Flow.movingWholes_const", "uses": []}
+{"name": "Becoming.Flow.movingWholes_fedBy_iff", "uses": ["Becoming.Flow.wholesAlong_fedBy_iff"]}
+{"name": "Becoming.Flow.movingWholes_fedBy_members", "uses": ["Becoming.Flow.wholes_fedBy_members"]}
+{"name": "Becoming.Flow.movingWholes_given", "uses": ["Becoming.Flow.wholesAlong_given"]}
+{"name": "Becoming.Flow.movingWholes_taken", "uses": ["Becoming.Flow.wholesAlong_taken"]}
+{"name": "Becoming.Flow.movingWholes_taking", "uses": ["Becoming.Flow.wholes_taking"]}
+{"name": "Becoming.Flow.takers_le_mul_wholesAlong", "uses": ["Becoming.Flow.wholes_takers_regroup", "Becoming.sign_eq_of_pos_iff", "Becoming.total_congr", "Becoming.total_grouped_swap", "Becoming.total_le_count", "Becoming.total_pos_iff_count_pos"]}
+{"name": "Becoming.MovingWholes.LabelsFeedBefore.coarsen", "uses": ["Becoming.FiniteCycles.within_end", "Becoming.MovingWholes.LabelsFeedBefore.rises", "Becoming.MovingWholes.image_reach_along", "Becoming.«及之单调»"]}
+{"name": "Becoming.MovingWholes.LabelsFeedBefore.later", "uses": ["Becoming.FiniteCycles.within_end", "Becoming.MovingWholes.LabelsFeedBefore.rises"]}
+{"name": "Becoming.MovingWholes.LabelsFeedBefore.of_through", "uses": ["Becoming.Flow.movingWholes_fedBy_members", "Becoming.MovingWholes.linked_eq_of_together"]}
+{"name": "Becoming.MovingWholes.LabelsFeedBefore.rises", "uses": []}
+{"name": "Becoming.MovingWholes.LabelsFeedBefore.through", "uses": ["Becoming.Flow.movingWholes_fedBy_iff"]}
+{"name": "Becoming.MovingWholes.LoopAlong.coarsen", "uses": ["Becoming.MovingWholes.LabelsFeedBefore.coarsen", "Becoming.MovingWholes.linked_coarsen", "Becoming.Web.Linked.steps_le"]}
+{"name": "Becoming.MovingWholes.LoopAlong.of_label", "uses": ["Becoming.MovingWholes.LabelsFeedBefore.later", "Becoming.MovingWholes.linked_kept", "Becoming.le_dest"]}
+{"name": "Becoming.MovingWholes.arisesFrom_iff", "uses": []}
+{"name": "Becoming.MovingWholes.finer_of_together", "uses": ["Becoming.kept_onward"]}
+{"name": "Becoming.MovingWholes.image_reach_along", "uses": ["Becoming.«及».brecOn"]}
+{"name": "Becoming.MovingWholes.kept_whole_without_label_loop", "uses": ["Becoming.ListTests.mem_bools", "Becoming.MovingWholes.LabelsFeedBefore.later", "Becoming.MovingWholes.stamped_link", "Becoming.MovingWholes.steady_feeds", "Becoming.«及之末步»", "Becoming.«及之首步»"]}
+{"name": "Becoming.MovingWholes.label_loop_on_no_continuing_whole", "uses": ["Becoming.ListTests.mem_bools", "Becoming.ListTests.ne_not", "Becoming.MovingWholes.LabelsFeedBefore.rises", "Becoming.MovingWholes.reach_one_step", "Becoming.MovingWholes.steady_feeds", "Becoming.MovingWholes.steady_feeds_other", "Becoming.Web.Linked.one_step"]}
+{"name": "Becoming.MovingWholes.label_loops_in_time", "uses": ["Becoming.MovingWholes.returns_to_label", "Becoming.«保之及»", "Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.MovingWholes.label_names_one_whole", "uses": ["Becoming.MovingWholes.linked_kept", "Becoming.MovingWholes.linked_unique"]}
+{"name": "Becoming.MovingWholes.label_names_one_whole_of_noSplit", "uses": ["Becoming.MovingWholes.linked_iff_lineage", "Becoming.MovingWholes.linked_kept", "Becoming.Web.Lineage.unique"]}
+{"name": "Becoming.MovingWholes.labelsFeedBefore_const", "uses": []}
+{"name": "Becoming.MovingWholes.labelsFeedBefore_iff_through", "uses": ["Becoming.MovingWholes.LabelsFeedBefore.of_through", "Becoming.MovingWholes.LabelsFeedBefore.through", "Becoming.MovingWholes.linked_member", "Becoming.le_dest"]}
+{"name": "Becoming.MovingWholes.linked_coarsen", "uses": ["Becoming.Web.Linked.brecOn", "Becoming.Web.Linked.steps_le"]}
+{"name": "Becoming.MovingWholes.linked_const", "uses": ["Becoming.MovingWholes.memberCarried_const_iff", "Becoming.Web.Linked.itself_same", "Becoming.Web.Linked.mono"]}
+{"name": "Becoming.MovingWholes.linked_eq_of_together", "uses": ["Becoming.MovingWholes.linked_member", "Becoming.MovingWholes.linked_unique", "Becoming.Web.Linked.steps_le", "Becoming.le_dest"]}
+{"name": "Becoming.MovingWholes.linked_iff_lineage", "uses": ["Becoming.Web.Linked.last", "Becoming.Web.Linked.same_of_at", "Becoming.Web.Linked.snoc"]}
+{"name": "Becoming.MovingWholes.linked_kept", "uses": ["Becoming.MovingWholes.linked_of_steps"]}
+{"name": "Becoming.MovingWholes.linked_member", "uses": ["Becoming.MovingWholes.linked_of_steps"]}
+{"name": "Becoming.MovingWholes.linked_of_steps", "uses": ["Becoming.Web.Linked.snoc"]}
+{"name": "Becoming.MovingWholes.linked_origin_of_noMerge", "uses": ["Becoming.MovingWholes.linked_iff_lineage", "Becoming.Web.Lineage.origin"]}
+{"name": "Becoming.MovingWholes.linked_unique", "uses": ["Becoming.Web.Linked.unique"]}
+{"name": "Becoming.MovingWholes.loopAlong_const_iff", "uses": ["Becoming.MovingWholes.LabelsFeedBefore.later", "Becoming.MovingWholes.linked_const", "Becoming.MovingWholes.linked_kept", "Becoming.le_dest", "Becoming.«及之首步»"]}
+{"name": "Becoming.MovingWholes.loops_along_in_time", "uses": ["Becoming.MovingWholes.linked_member", "Becoming.MovingWholes.member_line_in_time", "Becoming.le_dest", "Becoming.«保之及»", "Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.MovingWholes.loops_along_in_time_members", "uses": ["Becoming.MovingWholes.loops_along_in_time"]}
+{"name": "Becoming.MovingWholes.loops_along_in_time_unsplit", "uses": ["Becoming.MovingWholes.finer_of_together", "Becoming.MovingWholes.loops_along_in_time"]}
+{"name": "Becoming.MovingWholes.memberCarried_const_iff", "uses": []}
+{"name": "Becoming.MovingWholes.member_line_in_time", "uses": ["Becoming.MovingWholes.returns_to_label"]}
+{"name": "Becoming.MovingWholes.noMerge_iff_apart", "uses": ["Becoming.MovingWholes.noMerge_of_apart"]}
+{"name": "Becoming.MovingWholes.noMerge_of_apart", "uses": []}
+{"name": "Becoming.MovingWholes.noSplit_iff_together", "uses": ["Becoming.MovingWholes.noSplit_of_together"]}
+{"name": "Becoming.MovingWholes.noSplit_of_together", "uses": []}
+{"name": "Becoming.MovingWholes.plural_through_split_merge", "uses": ["Becoming.ListTests.ne_not", "Becoming.MovingWholes.predecessorsWithin_between", "Becoming.WhatLasts.two_pairs_last_apart"]}
+{"name": "Becoming.MovingWholes.predecessorsWithin_between", "uses": ["Becoming.WhatLasts.fed_within_window"]}
+{"name": "Becoming.MovingWholes.predecessorsWithin_moving", "uses": ["Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.MovingWholes.reach_one_step", "uses": ["Becoming.FiniteCycles.within_end", "Becoming.«及当且仅当一步而所闭»", "Becoming.«所闭当且仅当同一或及»"]}
+{"name": "Becoming.MovingWholes.regroup_as_case", "uses": ["Becoming.MovingWholes.predecessorsWithin_moving"]}
+{"name": "Becoming.MovingWholes.returns_in_time_as_case", "uses": ["Becoming.MovingWholes.returns_to_label"]}
+{"name": "Becoming.MovingWholes.returns_to_label", "uses": ["Becoming.FiniteCycles.trace_back", "Becoming.gap_of_lt", "Becoming.le_of_add_le_add_right", "Becoming.revisits_within", "Becoming.«及之单调»", "Becoming.«及即迭»", "Becoming.«及当且仅当一步而所闭»", "Becoming.«所闭之单调»", "Becoming.«所闭之逆»", "Becoming.«线则及»", "Becoming.«线则所闭»", "Becoming.«迭之逆»"]}
+{"name": "Becoming.MovingWholes.split_breaks_converse_bridge", "uses": ["Becoming.Flow.movingWholes_fedBy_iff", "Becoming.WhatLasts.TwoPairs.listed"]}
+{"name": "Becoming.MovingWholes.split_loses_the_wholes_bound", "uses": ["Becoming.ListTests.mem_bools", "Becoming.MovingWholes.split_no_step_loop", "Becoming.MovingWholes.steady_feeds"]}
+{"name": "Becoming.MovingWholes.split_no_step_loop", "uses": ["Becoming.ListTests.ne_not", "Becoming.MovingWholes.LabelsFeedBefore.rises", "Becoming.MovingWholes.reach_one_step", "Becoming.MovingWholes.steady_feeds_other"]}
+{"name": "Becoming.MovingWholes.stamped_link", "uses": []}
+{"name": "Becoming.MovingWholes.steady_feeds", "uses": ["Becoming.ListTests.mem_bools"]}
+{"name": "Becoming.MovingWholes.steady_feeds_other", "uses": []}
+{"name": "Becoming.MovingWholes.wholeLoopInTime_lift_as_case", "uses": ["Becoming.MovingWholes.image_reach_along", "Becoming.«及之单调»"]}
+{"name": "Becoming.MovingWholes.wholes_loops_in_time_as_case", "uses": ["Becoming.MovingWholes.label_loops_in_time", "Becoming.WhatLasts.predecessorsWithin_feedsBefore"]}
+{"name": "Becoming.MovingWholes.wholes_plural_loops_in_time_as_case", "uses": ["Becoming.MovingWholes.predecessorsWithin_between", "Becoming.MovingWholes.returns_to_label", "Becoming.«保之及»", "Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.Web.Linked.unique", "uses": ["Becoming.Web.Linked.brecOn", "Becoming.Web.Linked.same_of_at", "Becoming.Web.Linked.steps_le"]}
+{"name": "Becoming.Web.movingWholesWith_const", "uses": []}
+{"name": "Becoming.Web.movingWholesWith_dependent", "uses": ["Becoming.Web.supported_of_bound"]}
+{"name": "Becoming.WhatLasts.LoopInTime.along", "uses": ["Becoming.MovingWholes.linked_member", "Becoming.WhatLasts.feedsBefore_reach", "Becoming.le_dest", "Becoming.«保之及»", "Becoming.«及之首步»"]}

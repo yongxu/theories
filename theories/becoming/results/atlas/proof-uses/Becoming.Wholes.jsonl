@@ -25,11 +25,14 @@
 {"name": "Becoming.Rafters.decided", "uses": []}
 {"name": "Becoming.Rafters.grade_two", "uses": []}
 {"name": "Becoming.Rafters.house", "uses": []}
+{"name": "Becoming.Rafters.more_parts", "uses": ["Becoming.Rafters.house", "Becoming.Web.AllWhole.active_of_more_parts", "Becoming.Web.allWhole_self"]}
 {"name": "Becoming.Rafters.remains", "uses": []}
 {"name": "Becoming.Rafters.taken", "uses": ["Becoming.Rafters.decided", "Becoming.Rafters.grade_two", "Becoming.Rafters.house", "Becoming.Rafters.remains", "Becoming.Web.diminished_iff"]}
+{"name": "Becoming.Rafters.tolerance", "uses": ["Becoming.Rafters.decided", "Becoming.Rafters.house", "Becoming.Rafters.remains", "Becoming.Web.AllWhole.atLeastWhole", "Becoming.Web.AtLeastWhole.active_iff_inactive", "Becoming.Web.Whole.atLeastWhole"]}
 {"name": "Becoming.Shifts.half_even", "uses": ["Becoming.Shifts.odd_two"]}
 {"name": "Becoming.Shifts.odd_two", "uses": []}
 {"name": "Becoming.Shifts.shifts", "uses": ["Becoming.Shifts.half_even"]}
+{"name": "Becoming.Web.AllWhole.active_of_more_parts", "uses": []}
 {"name": "Becoming.Web.AllWhole.active_of_none", "uses": []}
 {"name": "Becoming.Web.AllWhole.active_whole", "uses": []}
 {"name": "Becoming.Web.AllWhole.arises_part", "uses": ["Becoming.Web.AllWhole.atLeastWhole", "Becoming.Web.AtLeastWhole.arises_part"]}
@@ -39,6 +42,8 @@
 {"name": "Becoming.Web.AllWhole.ends_of_part", "uses": ["Becoming.Web.AllWhole.inactive_of_part"]}
 {"name": "Becoming.Web.AllWhole.inactive_of_part", "uses": []}
 {"name": "Becoming.Web.AllWhole.persists_iff", "uses": []}
+{"name": "Becoming.Web.AtLeastWhole.active_iff_inactive", "uses": ["Becoming.Web.counts_add_not", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Web.AtLeastWhole.active_of_sublist", "uses": ["Becoming.Web.counts_le_of_sublist"]}
 {"name": "Becoming.Web.AtLeastWhole.allWhole", "uses": ["Becoming.Counts.le_length", "Becoming.Web.Grade.eq_length_iff"]}
 {"name": "Becoming.Web.AtLeastWhole.arises_part", "uses": ["Becoming.Web.Grade.arises_of_lt"]}
 {"name": "Becoming.Web.AtLeastWhole.ceases_part", "uses": ["Becoming.Web.Grade.ceases_of_lt"]}
@@ -71,6 +76,8 @@
 {"name": "Becoming.Web.Whole.same_iff_inStep", "uses": ["Becoming.Web.AllWhole.active_whole"]}
 {"name": "Becoming.Web.active_back", "uses": ["Becoming.kept_onward"]}
 {"name": "Becoming.Web.allWhole_self", "uses": []}
+{"name": "Becoming.Web.counts_add_not", "uses": ["Becoming.Indicates.eq_one", "Becoming.Indicates.eq_zero"]}
+{"name": "Becoming.Web.counts_le_of_sublist", "uses": ["Becoming.Indicates.unique"]}
 {"name": "Becoming.Web.diminished_iff", "uses": ["Becoming.Web.Grade.diminished_iff", "Becoming.counts_iff_decided"]}
 {"name": "Becoming.Web.whole_self", "uses": []}
 {"name": "Becoming.WholeExceeding.acting", "uses": []}

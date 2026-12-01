@@ -70,6 +70,8 @@ relatum within the step. Every declaration has an empty axiom report.
 
 namespace Becoming
 
+universe u
+
 namespace Continuity
 
 variable {R : Type}
@@ -153,24 +155,37 @@ theorem cond_le_cond : ∀ {b c : Bool}, (b = true → c = true) → cond b 1 0 
   | true, true, _ => Nat.le_refl 1
   | true, false, le => Bool.noConfusion (le rfl)
 
-/-- A test that holds wherever another does counts at least as many of a list. -/
-theorem count_le_count {p q : R → Bool} (le : ∀ x, p x = true → q x = true) :
-    ∀ l : List R, «计» p l ≤ «计» q l
+/-- A test that holds wherever another does counts at least as many of a list, over a type of any
+universe. -/
+theorem count_le_of_imp {α : Type u} {p q : α → Bool} (le : ∀ x, p x = true → q x = true) :
+    ∀ l : List α, «计» p l ≤ «计» q l
   | [] => Nat.le_refl 0
-  | x :: l => Nat.add_le_add (cond_le_cond (le x)) (count_le_count le l)
+  | x :: l => Nat.add_le_add (cond_le_cond (le x)) (count_le_of_imp le l)
 
 /-- A test that holds wherever another does, and also at a member where the other does not, counts
-more of the list. -/
-theorem count_lt_count {p q : R → Bool} (le : ∀ x, p x = true → q x = true) {a : R}
-    (missing : p a = false) (counted : q a = true) : ∀ {l : List R}, a ∈ l → «计» p l < «计» q l
+more of the list, over a type of any universe. -/
+theorem count_lt_of_imp {α : Type u} {p q : α → Bool} (le : ∀ x, p x = true → q x = true) {a : α}
+    (missing : p a = false) (counted : q a = true) : ∀ {l : List α}, a ∈ l → «计» p l < «计» q l
   | _ :: l, .head _ => by
     show cond (p a) 1 0 + «计» p l < cond (q a) 1 0 + «计» q l
     rw [missing, counted]
-    exact Nat.lt_of_le_of_lt (Nat.le_trans (Nat.le_of_eq (Nat.zero_add _)) (count_le_count le l))
+    exact Nat.lt_of_le_of_lt (Nat.le_trans (Nat.le_of_eq (Nat.zero_add _)) (count_le_of_imp le l))
       (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_of_eq (Nat.add_comm _ 1)))
   | x :: _, .tail _ m =>
     Nat.lt_of_le_of_lt (Nat.add_le_add_right (cond_le_cond (le x)) _)
-      (Nat.add_lt_add_left (count_lt_count le missing counted m) _)
+      (Nat.add_lt_add_left (count_lt_of_imp le missing counted m) _)
+
+/-- A test that holds wherever another does counts at least as many of a list (`count_le_of_imp`
+on a type of the first universe). -/
+theorem count_le_count {p q : R → Bool} (le : ∀ x, p x = true → q x = true) :
+    ∀ l : List R, «计» p l ≤ «计» q l :=
+  count_le_of_imp le
+
+/-- A test that holds wherever another does, and also at a member where the other does not, counts
+more of the list (`count_lt_of_imp` on a type of the first universe). -/
+theorem count_lt_count {p q : R → Bool} (le : ∀ x, p x = true → q x = true) {a : R}
+    (missing : p a = false) (counted : q a = true) : ∀ {l : List R}, a ∈ l → «计» p l < «计» q l :=
+  fun m => count_lt_of_imp le missing counted m
 
 /-- The test that always holds counts the length. -/
 theorem count_true : ∀ l : List R, «计» (fun _ => true) l = l.length

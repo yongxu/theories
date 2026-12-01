@@ -1,0 +1,20 @@
+{"name": "Becoming.ConleyListed.TotalOrder.antisymm", "uses": []}
+{"name": "Becoming.ConleyListed.TotalOrder.total", "uses": []}
+{"name": "Becoming.ConleyListed.chain_recurrent_iff_returns", "uses": ["Becoming.ConleyListed.law_step_strict", "Becoming.ConleyListed.strict_reach_iff_law", "Becoming.Reach.map"]}
+{"name": "Becoming.ConleyListed.choice_of_separation", "uses": []}
+{"name": "Becoming.ConleyListed.closed_line_wall", "uses": ["Becoming.ConleyListed.chain_recurrent_iff_returns", "Becoming.ConleyResolution.Witness.coarse_returns", "Becoming.ConleyResolution.Witness.law_not_returns", "Becoming.ConleyResolution.Witness.line_exact", "Becoming.ConleyResolution.chain_returns_mono", "Becoming.ConleySplit.Merge3.every", "Becoming.Kernel.Enriched.QuasiDist.refl"]}
+{"name": "Becoming.ConleyListed.closed_step_strict", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans", "Becoming.StrictTransport.strict_below_trans"]}
+{"name": "Becoming.ConleyListed.isolating_iff_positive", "uses": ["Becoming.ConleyListed.listed_resolution_preorder"]}
+{"name": "Becoming.ConleyListed.law_step_strict", "uses": []}
+{"name": "Becoming.ConleyListed.least_weight", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans", "Becoming.ListTests.mem_cons_iff"]}
+{"name": "Becoming.ConleyListed.listed_complete", "uses": ["Becoming.ConleyListed.chain_recurrent_iff_returns", "Becoming.ConleyListed.isolating_iff_positive", "Becoming.ConleyListed.reach_iff_every_positive", "Becoming.ConleyListed.strictEdge_decides", "Becoming.ConleyListed.strict_code_eq_law", "Becoming.ConleyListed.strict_reach_iff_law", "Becoming.ConleyResolution.bits_congr", "Becoming.ConleyResolution.chainEdge_decides", "Becoming.ConleyResolution.chain_reach_iff_law", "Becoming.ConleyResolution.exact_law_separate", "Becoming.ConleyResolution.reachB_eq", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.ListTests.decide_true_iff"]}
+{"name": "Becoming.ConleyListed.listed_resolution", "uses": ["Becoming.ConleyListed.TotalOrder.antisymm", "Becoming.ConleyListed.TotalOrder.total", "Becoming.ConleyListed.listed_resolution_preorder"]}
+{"name": "Becoming.ConleyListed.listed_resolution_preorder", "uses": ["Becoming.ConleyListed.least_weight", "Becoming.ListTests.decide_true_iff", "Becoming.ListTests.false_iff_not", "Becoming.ListTests.mem_filter_iff", "Becoming.ListTests.not_true_iff", "Becoming.mem_pairsOf"]}
+{"name": "Becoming.ConleyListed.nat_strict_succ_iff_closed", "uses": []}
+{"name": "Becoming.ConleyListed.reach_iff_every_positive", "uses": ["Becoming.ConleyListed.law_step_strict", "Becoming.ConleyListed.strict_reach_iff_law", "Becoming.Reach.map"]}
+{"name": "Becoming.ConleyListed.separation_iff_bool_choice", "uses": ["Becoming.ConleyListed.choice_of_separation", "Becoming.ConleyListed.separation_of_choice"]}
+{"name": "Becoming.ConleyListed.separation_of_choice", "uses": ["Becoming.ConleyResolution.separating_iff_decided", "Becoming.bool_eq_of_iff", "Becoming.mem_pairsOf"]}
+{"name": "Becoming.ConleyListed.strictEdge_decides", "uses": ["Becoming.ListTests.decide_true_iff"]}
+{"name": "Becoming.ConleyListed.strict_code_eq_law", "uses": ["Becoming.ConleyListed.strictEdge_decides", "Becoming.ConleyListed.strict_reach_iff_law", "Becoming.ConleyResolution.bits_congr", "Becoming.ConleyResolution.reachB_eq", "Becoming.ConleySplit.lawEdge_decides"]}
+{"name": "Becoming.ConleyListed.strict_reach_iff_law", "uses": ["Becoming.ConleyListed.law_step_strict", "Becoming.Reach.map"]}
+{"name": "Becoming.ConleyListed.strict_step_closed", "uses": []}

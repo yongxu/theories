@@ -1,0 +1,37 @@
+package constants in the closures of 4 or more of the 13 laws:
+   6  Becoming.«闭»
+   6  Becoming.«际»
+   4  Becoming.«所闭之自反»
+   4  Becoming.«缘在所闭»
+   4  Becoming.«所闭之传递»
+   4  Becoming.«所闭»
+   4  Becoming.ClosedUnder
+
+Becoming.«际»                     ['kept-along-reach', 'greatest-kept-region', 'descent', 'alike-off-closure', 'lock', 'composition(lax)']
+Becoming.«闭»                     ['kept-along-reach', 'greatest-kept-region', 'descent', 'alike-off-closure', 'lock', 'composition(lax)']
+Becoming.«所闭»                    ['greatest-kept-region', 'descent', 'lock', 'composition(lax)']
+Becoming.Kernel.Modal.Closed     ['judge(agree-refutes)', 'firewall']
+Becoming.«闭之及»                   ['kept-along-reach']
+Becoming.Invariant.reach         ['lock', 'composition(lax)']
+
+pairs of laws: 78; sharing no package constant: 58
+  share: kept-along-reach | greatest-kept-region | 2
+  share: kept-along-reach | descent | 2
+  share: kept-along-reach | alike-off-closure | 2
+  share: kept-along-reach | lock | 2
+  share: kept-along-reach | composition(lax) | 2
+  share: greatest-kept-region | descent | 6
+  share: greatest-kept-region | alike-off-closure | 3
+  share: greatest-kept-region | lock | 40
+  share: greatest-kept-region | composition(lax) | 44
+  share: balance-over-stretch | drawdown-of-a-family | 3
+  share: balance-over-stretch | alike-off-closure | 3
+  share: descent | alike-off-closure | 2
+  share: descent | lock | 6
+  share: descent | composition(lax) | 8
+  share: drawdown-of-a-family | alike-off-closure | 17
+  share: drawdown-of-a-family | composition(lax) | 3
+  share: judge(agree-refutes) | firewall | 2
+  share: alike-off-closure | lock | 3
+  share: alike-off-closure | composition(lax) | 6
+  share: lock | composition(lax) | 41

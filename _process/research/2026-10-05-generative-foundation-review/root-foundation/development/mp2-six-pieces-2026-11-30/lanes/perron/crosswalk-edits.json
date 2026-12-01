@@ -1,0 +1,36 @@
+{
+  "row": "MP2",
+  "lane": "perron",
+  "file_note": "Both edits are on top of row MP's merged crosswalk edits 80 and 82 (n), whose new strings are the old strings here.",
+  "edits": [
+    {
+      "file": "theories/becoming/results/atlas/entries/correspondences.json",
+      "id": "cx-asc-compounding-channels",
+      "path": [
+        "targets",
+        5,
+        "says",
+        "en"
+      ],
+      "op": "replace",
+      "old": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus'; 'a primitive one's root is simple and strictly dominates its other eigenvalues' is listed as not yet stated.",
+      "new": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus' and 'every other eigenvalue of a primitive web is strictly smaller'; 'a primitive one's root is a simple root of its characteristic polynomial' is listed as not yet stated.",
+      "after_mp": true,
+      "requires": "HOME-draft.txt B2 (08's Loops row as this lane leaves it), applied in the same batch; apply both or neither",
+      "why": "The row's cell no longer lists strict dominance of a primitive root as not yet stated; the quotes are from the new cell."
+    },
+    {
+      "file": "theories/becoming/results/atlas/entries/correspondences.json",
+      "id": "cx-dpc-transcritical",
+      "path": [
+        "source_adds",
+        "en"
+      ],
+      "op": "replace",
+      "old": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them; the Perron root's dominance is not stated.",
+      "new": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them.",
+      "after_mp": true,
+      "why": "The Perron root's strict dominance over the other eigenvalues of a primitive web is now stated (primitive_dominance), so the source no longer adds it."
+    }
+  ]
+}

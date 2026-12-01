@@ -1,0 +1,73 @@
+{"name": "Becoming.ConleySplit.Chain4.C.ofNat_ctorIdx", "uses": []}
+{"name": "Becoming.ConleySplit.Chain4.bound_attained", "uses": ["Becoming.ConleySplit.Chain4.every"]}
+{"name": "Becoming.ConleySplit.Chain4.counts", "uses": []}
+{"name": "Becoming.ConleySplit.Chain4.every", "uses": []}
+{"name": "Becoming.ConleySplit.Chain4.falls_off_two", "uses": ["Becoming.ConleySplit.Chain4.every"]}
+{"name": "Becoming.ConleySplit.Chain4.ranks", "uses": ["Becoming.ConleySplit.Chain4.every"]}
+{"name": "Becoming.ConleySplit.Chain4.strays", "uses": []}
+{"name": "Becoming.ConleySplit.Cycle3.ranks", "uses": ["Becoming.ConleySplit.Merge3.every"]}
+{"name": "Becoming.ConleySplit.Fork3.away", "uses": ["Becoming.ConleySplit.Fork3.decides", "Becoming.ConleySplit.Merge3.every", "Becoming.ConleySplit.reachB_iff"]}
+{"name": "Becoming.ConleySplit.Fork3.counts", "uses": []}
+{"name": "Becoming.ConleySplit.Fork3.decides", "uses": []}
+{"name": "Becoming.ConleySplit.Fork3.falls_from_returning", "uses": ["Becoming.ConleySplit.Fork3.away", "Becoming.ConleySplit.Fork3.decides", "Becoming.ConleySplit.Fork3.returns_q", "Becoming.ConleySplit.Merge3.every", "Becoming.ConleySplit.reach_split"]}
+{"name": "Becoming.ConleySplit.Fork3.no_zero_split", "uses": ["Becoming.ConleySplit.Fork3.away", "Becoming.ConleySplit.Fork3.returns_q", "Becoming.ConleySplit.no_zero_split_of_lost"]}
+{"name": "Becoming.ConleySplit.Fork3.returns_q", "uses": ["Becoming.Reach.of_step"]}
+{"name": "Becoming.ConleySplit.Join3.decides", "uses": []}
+{"name": "Becoming.ConleySplit.Join3.no_juncture", "uses": ["Becoming.ConleySplit.Join3.decides", "Becoming.ConleySplit.Merge3.every", "Becoming.ConleySplit.reachB_iff", "Becoming.Reach.of_step"]}
+{"name": "Becoming.ConleySplit.Join3.strays", "uses": []}
+{"name": "Becoming.ConleySplit.Join3.zero_split", "uses": ["Becoming.ConleySplit.Join3.decides", "Becoming.ConleySplit.Join3.no_juncture", "Becoming.ConleySplit.Merge3.every", "Becoming.ConleySplit.zero_split_iff_no_juncture"]}
+{"name": "Becoming.ConleySplit.Merge3.C.ofNat_ctorIdx", "uses": []}
+{"name": "Becoming.ConleySplit.Merge3.every", "uses": []}
+{"name": "Becoming.ConleySplit.Merge3.falls_only_at_b", "uses": ["Becoming.ConleySplit.Merge3.every"]}
+{"name": "Becoming.ConleySplit.Merge3.ranks", "uses": ["Becoming.ConleySplit.Merge3.every"]}
+{"name": "Becoming.ConleySplit.Pred.meets", "uses": ["Becoming.ConleySplit.Pred.orbit_pred", "Becoming.ConleySplit.Pred.returns_iff"]}
+{"name": "Becoming.ConleySplit.Pred.orbit_pred", "uses": []}
+{"name": "Becoming.ConleySplit.Pred.returns_iff", "uses": ["Becoming.ConleySplit.level_where_returns", "Becoming.Law.returns_iff"]}
+{"name": "Becoming.ConleySplit.Pred.split", "uses": ["Becoming.ConleySplit.Pred.meets", "Becoming.ConleySplit.split_iff_enters"]}
+{"name": "Becoming.ConleySplit.branchReturnsB_iff", "uses": ["Becoming.ConleySplit.reachB_iff", "Becoming.ListTests.and_left", "Becoming.ListTests.and_right", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.any_true_iff"]}
+{"name": "Becoming.ConleySplit.closed_along", "uses": ["Becoming.ConleySplit.returns_of_mutual", "Becoming.Reach.of_step", "Becoming.Reach.trans", "Generative.Trace.brecOn"]}
+{"name": "Becoming.ConleySplit.const_returns_iff", "uses": ["Becoming.Law.returns_iff"]}
+{"name": "Becoming.ConleySplit.entryAt_first", "uses": ["Becoming.ConleySplit.entry_accessible", "Becoming.ListTests.decide_true_iff", "Becoming.Onward.searchFrom_first"]}
+{"name": "Becoming.ConleySplit.entryAt_off", "uses": ["Becoming.ConleySplit.entryAt_first", "Becoming.ConleySplit.first_unique", "Becoming.Law.orbit_shift"]}
+{"name": "Becoming.ConleySplit.entryAt_zero_iff", "uses": ["Becoming.ConleySplit.entryAt_first", "Becoming.ConleySplit.first_unique"]}
+{"name": "Becoming.ConleySplit.entry_accessible", "uses": ["Becoming.ListTests.decide_true_iff", "Becoming.Onward.acc_below"]}
+{"name": "Becoming.ConleySplit.entry_at_target", "uses": ["Becoming.Lasting.hitTime_succ"]}
+{"name": "Becoming.ConleySplit.entry_descends", "uses": ["Becoming.ConleySplit.entry_off_target", "Becoming.Lasting.hitTime_stable"]}
+{"name": "Becoming.ConleySplit.entry_off_target", "uses": ["Becoming.Lasting.hitTime_succ"]}
+{"name": "Becoming.ConleySplit.entry_split", "uses": ["Becoming.ConleySplit.entry_at_target", "Becoming.ConleySplit.entry_zero_iff", "Becoming.Lasting.hitTime_lowers", "Becoming.Lasting.hitTime_of_reaches", "Becoming.Lasting.reaches_iff_orbit"]}
+{"name": "Becoming.ConleySplit.entry_split_iff", "uses": ["Becoming.ConleySplit.entry_split", "Becoming.Lasting.orbit_reaches_iff_variant"]}
+{"name": "Becoming.ConleySplit.entry_split_iff_eventually", "uses": ["Becoming.ConleySplit.first_entry_split", "Becoming.ConleySplit.meets_iff_falls"]}
+{"name": "Becoming.ConleySplit.entry_time", "uses": ["Becoming.ConleySplit.entry_at_target", "Becoming.ConleySplit.entry_descends", "Becoming.ConleySplit.entry_zero_iff", "Becoming.Law.orbit_shift"]}
+{"name": "Becoming.ConleySplit.entry_zero_iff", "uses": ["Becoming.ConleySplit.entry_at_target", "Becoming.ConleySplit.entry_off_target"]}
+{"name": "Becoming.ConleySplit.first_entry_split", "uses": ["Becoming.ConleySplit.entryAt_off", "Becoming.ConleySplit.entryAt_zero_iff"]}
+{"name": "Becoming.ConleySplit.first_unique", "uses": []}
+{"name": "Becoming.ConleySplit.lawEdge_decides", "uses": ["Becoming.ListTests.decide_true_iff"]}
+{"name": "Becoming.ConleySplit.law_no_juncture", "uses": ["Becoming.Branching.Juncture.outcomes_differ"]}
+{"name": "Becoming.ConleySplit.law_returns_iff_reach", "uses": []}
+{"name": "Becoming.ConleySplit.law_split", "uses": ["Becoming.ConleySplit.lawEdge_decides", "Becoming.ConleySplit.law_returns_iff_reach", "Becoming.ConleySplit.reach_split"]}
+{"name": "Becoming.ConleySplit.law_zero_split", "uses": ["Becoming.ConleySplit.lawEdge_decides", "Becoming.ConleySplit.law_no_juncture", "Becoming.ConleySplit.law_returns_iff_reach", "Becoming.ConleySplit.zero_split_iff_no_juncture"]}
+{"name": "Becoming.ConleySplit.level_where_returns", "uses": ["Becoming.ConleySplit.law_returns_iff_reach", "Becoming.ConleySplit.level_where_undone", "Becoming.Reach.of_step"]}
+{"name": "Becoming.ConleySplit.level_where_undone", "uses": ["Becoming.Invariant.reach"]}
+{"name": "Becoming.ConleySplit.meets_iff_falls", "uses": ["Becoming.ConleySplit.entryAt_off", "Becoming.Lasting.orbit_reaches_iff_variant"]}
+{"name": "Becoming.ConleySplit.no_fall_off_return", "uses": ["Becoming.falls_not_recurring"]}
+{"name": "Becoming.ConleySplit.no_zero_split_of_lost", "uses": []}
+{"name": "Becoming.ConleySplit.rank_le_unreturned", "uses": ["Becoming.ConleySplit.entry_descends", "Becoming.ConleySplit.lawEdge_decides", "Becoming.ConleySplit.law_returns_iff_reach", "Becoming.ConleySplit.reachB_iff", "Becoming.ConleySplit.returning_split", "Becoming.ConleySplit.returnsB_iff", "Becoming.Continuity.count_lt_of_imp", "Becoming.ListTests.and_left", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.false_of_not_true", "Becoming.ListTests.not_true_iff", "Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
+{"name": "Becoming.ConleySplit.reachB_iff", "uses": ["Becoming.Branching.leadsWithin_complete", "Becoming.Branching.leadsWithin_sound", "Becoming.Branching.leads_bound", "Becoming.ListTests.decide_true_iff", "Becoming.ListTests.or_true_iff", "Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Generative.trace_nil_iff"]}
+{"name": "Becoming.ConleySplit.reachCount_component", "uses": ["Becoming.ConleySplit.level_where_undone", "Becoming.ConleySplit.reachCount_le", "Becoming.Reach.of_step"]}
+{"name": "Becoming.ConleySplit.reachCount_le", "uses": ["Becoming.ConleySplit.reachB_iff", "Becoming.Continuity.count_le_of_imp", "Becoming.Reach.trans"]}
+{"name": "Becoming.ConleySplit.reach_along", "uses": ["Becoming.ConleySplit.level_where_undone", "Becoming.ConleySplit.reachB_iff", "Becoming.ConleySplit.reachCount_le", "Becoming.Continuity.count_lt_of_imp", "Becoming.ListTests.false_of_not_true", "Becoming.Reach.of_step", "Becoming.Reach.trans", "Becoming.not_returns_iff_loses"]}
+{"name": "Becoming.ConleySplit.reach_decided", "uses": ["Becoming.ConleySplit.reachB_iff"]}
+{"name": "Becoming.ConleySplit.reach_split", "uses": ["Becoming.ConleySplit.reach_along", "Becoming.GrammarLaws.count_add_not", "Becoming.Reach.of_step"]}
+{"name": "Becoming.ConleySplit.returnRank_bound", "uses": ["Becoming.ConleySplit.rank_le_unreturned", "Becoming.ConleySplit.returnsB_iff", "Becoming.Continuity.count_le_of_imp", "Becoming.GrammarLaws.count_add_not", "Becoming.GrammarLaws.count_pos_of_mem", "Becoming.Law.enters_returning_within", "Becoming.ListTests.and_right"]}
+{"name": "Becoming.ConleySplit.returnRank_entry", "uses": ["Becoming.ConleySplit.entry_time", "Becoming.ConleySplit.returning_split"]}
+{"name": "Becoming.ConleySplit.returning_split", "uses": ["Becoming.ConleySplit.entry_split", "Becoming.Law.enters_returning_within", "Becoming.Law.returning_absorbing"]}
+{"name": "Becoming.ConleySplit.returnsB_iff", "uses": ["Becoming.ListTests.decide_true_iff"]}
+{"name": "Becoming.ConleySplit.returns_of_mutual", "uses": ["Becoming.Branching.step_back", "Becoming.Reach.trans"]}
+{"name": "Becoming.ConleySplit.self_stray", "uses": ["Becoming.ConleySplit.branchReturnsB_iff", "Becoming.ConleySplit.reachB_iff", "Becoming.ListTests.and_right", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.false_of_not_true", "Becoming.ListTests.not_true_iff", "Becoming.Reach.refl"]}
+{"name": "Becoming.ConleySplit.split_iff_enters", "uses": ["Becoming.ConleySplit.entry_split_iff_eventually", "Becoming.Law.returning_absorbing"]}
+{"name": "Becoming.ConleySplit.split_needs_wem", "uses": ["Becoming.ConleySplit.const_returns_iff"]}
+{"name": "Becoming.ConleySplit.split_of_apartness", "uses": ["Becoming.ConleySplit.entry_split", "Becoming.Law.enters_returning_within", "Becoming.Law.returning_absorbing"]}
+{"name": "Becoming.ConleySplit.stray_mono", "uses": ["Becoming.ConleySplit.reachB_iff", "Becoming.ListTests.and_left", "Becoming.ListTests.and_right", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.false_of_not_true", "Becoming.ListTests.not_true_iff", "Becoming.Reach.trans"]}
+{"name": "Becoming.ConleySplit.succ_no_split", "uses": ["Becoming.ConleySplit.no_fall_off_return", "Becoming.Law.succ_open"]}
+{"name": "Becoming.ConleySplit.zero_level_decides", "uses": ["Becoming.ConleySplit.const_returns_iff"]}
+{"name": "Becoming.ConleySplit.zero_split_iff_no_juncture", "uses": ["Becoming.ConleySplit.branchReturnsB_iff", "Becoming.ConleySplit.closed_along", "Becoming.ConleySplit.level_where_undone", "Becoming.ConleySplit.no_zero_split_of_lost", "Becoming.ConleySplit.reachB_iff", "Becoming.ConleySplit.reach_decided", "Becoming.ConleySplit.self_stray", "Becoming.ConleySplit.stray_mono", "Becoming.Continuity.count_le_of_imp", "Becoming.Continuity.count_lt_of_imp", "Becoming.GrammarLaws.count_pos_of_mem", "Becoming.GrammarLaws.split_of_count_pos", "Becoming.ListTests.and_left", "Becoming.ListTests.and_right", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.false_of_not_true", "Becoming.ListTests.not_true_iff", "Becoming.Reach.of_step", "Becoming.Reach.refl"]}

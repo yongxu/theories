@@ -1,0 +1,498 @@
+{
+  "errors": [
+    "a-response-common-over-a-reading: invalid proof receipt binding: receipt does not bind the reviewed proof source",
+    "a-response-common-over-a-reading: invalid proof receipt binding: receipt does not bind the reviewed proof source",
+    "a-response-common-over-a-reading: invalid proof receipt binding: receipt does not bind the reviewed proof source",
+    "when-to-inquire-and-when-to-respond: invalid proof receipt binding: receipt does not bind the reviewed proof source",
+    "when-to-inquire-and-when-to-respond: invalid proof receipt binding: receipt does not bind the reviewed proof source"
+  ],
+  "source_drift": [
+    {
+      "id": "a-reading-informed-and-revalued",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
+      "reviewed_sha256": "2c674aaee37a557c8e1ae1ec1757cd5624e436f4148455050c41eff74cd39bc6",
+      "current_sha256": "edfbaeb95b61d480cc844066735654eebeed97b34d3c0c3dd1b94135f3846d78",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "a-reading-kept-by-its-update",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "reviewed_sha256": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7",
+      "current_sha256": "62821a81833401180ce3f32f1f13b481b4c636066aa3fd119441214a6eee801a",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "a-revision-that-opens-a-correction",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "reviewed_sha256": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7",
+      "current_sha256": "62821a81833401180ce3f32f1f13b481b4c636066aa3fd119441214a6eee801a",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "capture-by-counted-choices",
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "reviewed_sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76",
+      "current_sha256": "c145eb49d64fea5d3916f1e8092425d82d281479b617dbfdc9e2d08773cbbf9f",
+      "changed_sections": [
+        "## 12. The reading loop"
+      ]
+    },
+    {
+      "id": "closure-verdict-meets-continuation-condition",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "comparing-two-courses-on-what-they-admit",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ComparingCourses.lean",
+      "reviewed_sha256": "0ef6fd05cba1db51ee6250f6f70aeb041ae41c138406a836b9e4cdfba3867a9d",
+      "current_sha256": "deaff078f2a98a17f27ef56db1a9f0a58ecf4e0cb44f0462536a7ec8bcace44d",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "comparing-two-courses-on-what-they-admit",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWideningInstances.lean",
+      "reviewed_sha256": "fa4c95fd910cff1300cf53d44182a7f472935d53c93d7b3eca4393af0e31df09",
+      "current_sha256": "54ff76acfa95437d4e3f0d8542ed6fdb8ec339df9c8ff91f2eb4b5fa724c491f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "comparison-where-the-rest-responds",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "comparison-within-reach",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "comparison-within-reach",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "continuation-condition-decomposition",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "continuation-condition-decomposition",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "continuation-condition-yields-living-significance",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "degeneration-from-a-horizon",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepingWidening.lean",
+      "reviewed_sha256": "590a35e49029e7a714eb0c0733bd299a707fa81074939f029943646c29b5985e",
+      "current_sha256": "505da707b73b22de02a06e8a1e3c3d3edbb0f06742d184ec30fae0991f6ff585",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "differences-below-threshold",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "eventual-widening",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWideningInstances.lean",
+      "reviewed_sha256": "fa4c95fd910cff1300cf53d44182a7f472935d53c93d7b3eca4393af0e31df09",
+      "current_sha256": "54ff76acfa95437d4e3f0d8542ed6fdb8ec339df9c8ff91f2eb4b5fa724c491f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "exit-from-a-margin",
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "reviewed_sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76",
+      "current_sha256": "c145eb49d64fea5d3916f1e8092425d82d281479b617dbfdc9e2d08773cbbf9f",
+      "changed_sections": [
+        "## 12. The reading loop"
+      ]
+    },
+    {
+      "id": "feedback-and-reach",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "finite-continuation-plans",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "reviewed_sha256": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec",
+      "current_sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "four-cases-of-a-part",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "growth-constrained-fragmentation",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "joint-plan-composition",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "reviewed_sha256": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec",
+      "current_sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "kept-at-the-length-of-a-list",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+      "reviewed_sha256": "988b1918d0261e3cb589cb7ccd1fa5592e16a8d2b589313fbc97667c95e13f16",
+      "current_sha256": "e940eb0bd11f5d96ca2aab372b547cf280e6df61ae2559ea83b342f547ffdb5e",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "kept-at-the-length-of-a-list",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "reviewed_sha256": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7",
+      "current_sha256": "62821a81833401180ce3f32f1f13b481b4c636066aa3fd119441214a6eee801a",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "kept-at-the-length-of-a-list",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "reviewed_sha256": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec",
+      "current_sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "levels-of-closure",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "levels-of-closure",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "loops-within-what-a-law-reads",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "mutual-dependence-and-its-pace",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "one-reader-several-conditions",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "own-widening-within-the-margin",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "presupposition-scopes",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "presupposition-scopes",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "ranking-under-readings",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "returning-novelty-forgetting-on-levels",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Novelty.lean",
+      "reviewed_sha256": "f0280c2c349b50c28715511f260d291c75b3715b72d4a79bd8446cbfc127775b",
+      "current_sha256": "7353e24fd77ac49c11d5a88fa1dbbfc4579aeeabbb2db49ede252e4a740a21ef",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "selection-through-couplings",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "shared-laws-on-the-grammar",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "significance-retained-within-margin",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "testing-within-couplings",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "the-run-classes-and-widening",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "unity-of-readings",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-a-pools-acts-respond-to",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-dependence-alone-carries-of-a-level",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-holding-for-a-reading-is-worth",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
+      "reviewed_sha256": "2c674aaee37a557c8e1ae1ec1757cd5624e436f4148455050c41eff74cd39bc6",
+      "current_sha256": "edfbaeb95b61d480cc844066735654eebeed97b34d3c0c3dd1b94135f3846d78",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-holding-for-a-reading-is-worth",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "reviewed_sha256": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec",
+      "current_sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-keeping-widening-needs",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepingWidening.lean",
+      "reviewed_sha256": "590a35e49029e7a714eb0c0733bd299a707fa81074939f029943646c29b5985e",
+      "current_sha256": "505da707b73b22de02a06e8a1e3c3d3edbb0f06742d184ec30fae0991f6ff585",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-keeping-widening-needs",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Novelty.lean",
+      "reviewed_sha256": "f0280c2c349b50c28715511f260d291c75b3715b72d4a79bd8446cbfc127775b",
+      "current_sha256": "7353e24fd77ac49c11d5a88fa1dbbfc4579aeeabbb2db49ede252e4a740a21ef",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-keeping-widening-needs",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWideningInstances.lean",
+      "reviewed_sha256": "fa4c95fd910cff1300cf53d44182a7f472935d53c93d7b3eca4393af0e31df09",
+      "current_sha256": "54ff76acfa95437d4e3f0d8542ed6fdb8ec339df9c8ff91f2eb4b5fa724c491f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-pooled-coupling-reaches",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "what-would-give-c",
+      "path": "theories/becoming/chapters/08-METHOD.md",
+      "reviewed_sha256": "83483ce99a568f447d262e80c8c1cdaad1d0d347dad9703785614d255e522125",
+      "current_sha256": "c0dd246dd443c134dfcaa6360843240c895ea6a4db15ee0b7dd1abe96df85ff1",
+      "changed_sections": [
+        "## 7. Shared laws and connectivity",
+        "## 8. Known results"
+      ]
+    },
+    {
+      "id": "when-holding-for-a-reading-stands-above-a-route",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
+      "reviewed_sha256": "2c674aaee37a557c8e1ae1ec1757cd5624e436f4148455050c41eff74cd39bc6",
+      "current_sha256": "edfbaeb95b61d480cc844066735654eebeed97b34d3c0c3dd1b94135f3846d78",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "where-novelty-gain-comes-from",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Novelty.lean",
+      "reviewed_sha256": "f0280c2c349b50c28715511f260d291c75b3715b72d4a79bd8446cbfc127775b",
+      "current_sha256": "7353e24fd77ac49c11d5a88fa1dbbfc4579aeeabbb2db49ede252e4a740a21ef",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "which-links-a-closure-needs",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
+      "reviewed_sha256": "ddc680f4502c31fbd08f675edf87f279a72b91905f27603d804606f66c7df479",
+      "current_sha256": "4708dc79e3f847435b9c98ff6ac4f37c27a825b7ca6634619c50e902fd8d44c0",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    },
+    {
+      "id": "whole-and-regions-and-bounded-centers",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
+      "reviewed_sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "current_sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
+      "changed_sections": [
+        "(not Markdown: exact bytes required)"
+      ]
+    }
+  ]
+}

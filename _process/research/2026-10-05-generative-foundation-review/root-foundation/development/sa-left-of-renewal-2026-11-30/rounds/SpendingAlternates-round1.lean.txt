@@ -1,0 +1,362 @@
+import Becoming.RunTurns
+
+/-!
+# Success that spends what sustains it: rest where demand meets renewal, or alternation
+
+A level (success) at each step gets a renewal `R x` and has a demand `d x`; the next level is what
+the demand leaves of the renewal, `R x - d x` in natural subtraction (`spend`), and nothing but the
+level is carried to the next step. Demand rises with the level, weakly (`Rises`); renewal is no
+larger at a higher level (`Renews`).
+
+* **The order reversal is derived.** Under `Rises d` and `Renews R`, a higher level is followed by
+  a level no higher (`reverses`), and every next level is within `R 0` (`within`). `RunTurns`
+  assumes both of these (`anti`, `keeps`); here they follow from the coupling.
+* **Rest or period two.** So `RunTurns.reversing_period_two`, which applies `RunTurns.orbit_twice`,
+  applies: from a start up to `R 0`, from step `R 0 + R 0` on the run is had again two steps later
+  (`period_two`); from any start, one step later (`period_two_any`).
+* **Where it rests.** A rest is exactly a level whose demand plus itself is its renewal, or zero where
+  demand takes all the renewal (`rest_iff`); there is at most one (`rest_unique`). From step
+  `R 0 + R 0` the run either stands at a rest for ever or moves at every step between the same two
+  levels for ever (`rests_or_alternates`), and those two levels lie one below and one above any rest
+  (`straddles`).
+* **When it never settles.** With a renewal fixed at `c` and a demand rising strictly, a run that is
+  ever at a positive rest started there (`reached_only_from`), so from every other start up to `c` it
+  alternates without end (`never_settles`). Renewal four against demand equal to the level
+  swings between one and three and is never at its rest two (`Swing`). A renewal falling with the level lets a
+  run turn and then rest (`Settles`).
+* **Walls.** Where the level adds what it takes from the renewal instead of reading what is left
+  (`fund`), both premises hold and the run from nothing climbs to the top of its band, rests there and
+  never falls (`Climb`). Where up to `C` of what is left is also carried as reserve (`carry`; with
+  `C = 0` it is `spend`, `carry_zero`), one unit carried gives a run of period three (`Carried`).
+
+The mathematics is elementary: a non-decreasing demand subtracted from a non-increasing renewal is
+order-reversing, and an order-reversing step taken twice keeps the order. No ethical premise, ranking
+or axiom occurs.
+-/
+
+namespace Becoming
+
+namespace SpendingAlternates
+
+/-- Demand rises with the level: a higher level demands no less. -/
+def Rises (d : Nat → Nat) : Prop := ∀ a b, a ≤ b → d a ≤ d b
+
+/-- Renewal does not rise with the level: a higher level is renewed no more. -/
+def Renews (R : Nat → Nat) : Prop := ∀ a b, a ≤ b → R b ≤ R a
+
+/-- One step: the next level is what the demand `d x` leaves of the renewal `R x` at level `x`, in
+natural subtraction. -/
+def spend (R d : Nat → Nat) (x : Nat) : Nat := R x - d x
+
+/-- A rest: a level the step keeps. -/
+def Rest (R d : Nat → Nat) (p : Nat) : Prop := spend R d p = p
+
+variable {R d : Nat → Nat}
+
+/-! ## The order reversal, derived -/
+
+/-- **A higher level is followed by a level no higher.** Where demand rises with the level and
+renewal does not, `a ≤ b` gives `R b - d b ≤ R a - d a`. -/
+theorem reverses (rises : Rises d) (renews : Renews R) :
+    ∀ a b, a ≤ b → spend R d b ≤ spend R d a := fun a b le =>
+  Nat.le_trans (Nat.sub_le_sub_right (renews a b le) (d b))
+    (Naturals.sub_antitone (R a) (rises a b le))
+
+/-- Where renewal does not rise with the level, every next level is at most the renewal at
+nothing, `R 0`. -/
+theorem within (renews : Renews R) (y : Nat) : spend R d y ≤ R 0 :=
+  Nat.le_trans (Nat.sub_le (R y) (d y)) (renews 0 y (Nat.zero_le y))
+
+/-! ## Rest or period two -/
+
+/-- **Rest or period two**, by `RunTurns.reversing_period_two` on the band up to `R 0`. Where demand
+rises with the level and renewal does not, from a start up to `R 0`, from step `R 0 + R 0` on the
+run is had again two steps later. -/
+theorem period_two (rises : Rises d) (renews : Renews R) {x : Nat} (high : x ≤ R 0) :
+    ∀ n, R 0 + R 0 ≤ n → Law.orbit (spend R d) x (n + 1 + 1) = Law.orbit (spend R d) x n :=
+  RunTurns.reversing_period_two (g := spend R d) (hi := R 0)
+    (fun a b le _ => reverses rises renews a b le) (fun y _ => within renews y) high
+
+/-- From any start, under the same premises, from step `R 0 + R 0 + 1` on the run is had again two
+steps later: after one step the level is within `R 0`. -/
+theorem period_two_any (rises : Rises d) (renews : Renews R) (x : Nat) :
+    ∀ m, R 0 + R 0 ≤ m →
+      Law.orbit (spend R d) x (m + 1 + 1 + 1) = Law.orbit (spend R d) x (m + 1) := fun m late =>
+  (Law.orbit_shift (spend R d) x (m + 1 + 1)).trans
+    ((period_two rises renews (within renews x) m late).trans
+      (Law.orbit_shift (spend R d) x m).symm)
+
+/-! ## Where it rests, and the dichotomy -/
+
+/-- **A rest is where demand meets renewal.** A level `p` is a rest exactly where its demand and
+itself together are its renewal, or where it is zero and demand takes all of the renewal. -/
+theorem rest_iff (p : Nat) : Rest R d p ↔ d p + p = R p ∨ (p = 0 ∧ R p ≤ d p) :=
+  ⟨fun rest =>
+    have e : R p - d p = p := rest
+    match Nat.decLe (d p) (R p) with
+    | .isTrue le => Or.inl ((Nat.add_comm (d p) p).trans
+        (Eq.subst (motive := fun v => v + d p = R p) e (Naturals.sub_add_cancel le)))
+    | .isFalse more =>
+      have over : R p ≤ d p := Nat.le_of_lt (Nat.lt_of_not_le more)
+      Or.inr ⟨e.symm.trans (sub_eq_zero_of_le over), over⟩,
+   fun either => either.elim
+     (fun sum => (congrArg (· - d p) sum.symm).trans (Naturals.add_sub_cancel_left (d p) p))
+     (fun collapse => (sub_eq_zero_of_le collapse.2).trans collapse.1.symm)⟩
+
+/-- **There is at most one rest.** Where demand rises with the level and renewal does not, two rests
+are one level. -/
+theorem rest_unique (rises : Rises d) (renews : Renews R) {p q : Nat}
+    (restP : Rest R d p) (restQ : Rest R d q) : p = q :=
+  have back : ∀ {a b : Nat}, Rest R d a → Rest R d b → a ≤ b → b ≤ a := fun {a b} ra rb le =>
+    Nat.le_trans (Nat.le_of_eq (rb : spend R d b = b).symm)
+      (Nat.le_trans (reverses rises renews a b le) (Nat.le_of_eq (ra : spend R d a = a)))
+  (Nat.le_total p q).elim (fun le => Nat.le_antisymm le (back restP restQ le))
+    (fun le => Nat.le_antisymm (back restQ restP le) le)
+
+/-- **An alternation straddles every rest.** Where demand rises with the level and renewal does
+not, two levels `a < b` that the step carries each to the other lie one below and one above any
+rest `p`: `a < p < b`. -/
+theorem straddles (rises : Rises d) (renews : Renews R) {a b p : Nat} (rest : Rest R d p)
+    (ab : spend R d a = b) (ba : spend R d b = a) (lt : a < b) : a < p ∧ p < b :=
+  ⟨Nat.lt_of_not_le fun pa : p ≤ a =>
+    Nat.lt_irrefl a (Nat.lt_of_lt_of_le lt
+      (Nat.le_trans (Nat.le_of_eq ab.symm) (Nat.le_trans (reverses rises renews p a pa)
+        (Nat.le_trans (Nat.le_of_eq (rest : spend R d p = p)) pa)))),
+   Nat.lt_of_not_le fun bp : b ≤ p =>
+    Nat.lt_irrefl p (Nat.lt_of_le_of_lt
+      (Nat.le_trans (Nat.le_of_eq (rest : spend R d p = p).symm)
+        (Nat.le_trans (reverses rises renews b p bp) (Nat.le_of_eq ba)))
+      (Nat.lt_of_lt_of_le lt bp))⟩
+
+/-- A run that is had again two steps later from step `N` on is, at every step `N + k` and the next,
+at its levels at `N` and `N + 1`, in this order or swapped. -/
+theorem swaps {g : Nat → Nat} {x N : Nat}
+    (per : ∀ n, N ≤ n → Law.orbit g x (n + 1 + 1) = Law.orbit g x n) :
+    ∀ k, (Law.orbit g x (N + k) = Law.orbit g x N ∧
+        Law.orbit g x (N + k + 1) = Law.orbit g x (N + 1)) ∨
+      (Law.orbit g x (N + k) = Law.orbit g x (N + 1) ∧
+        Law.orbit g x (N + k + 1) = Law.orbit g x N)
+  | 0 => Or.inl ⟨rfl, rfl⟩
+  | k + 1 =>
+    have two : Law.orbit g x (N + k + 1 + 1) = Law.orbit g x (N + k) :=
+      per (N + k) (Nat.le_add_right N k)
+    (swaps per k).elim (fun ⟨even, odd⟩ => Or.inr ⟨odd, two.trans even⟩)
+      (fun ⟨even, odd⟩ => Or.inl ⟨odd, two.trans even⟩)
+
+/-- **Rest at the balance, or alternation without end.** Where demand rises with the level and
+renewal does not, from a start up to `R 0`, either the level at step `R 0 + R 0` is a rest and the
+run stands there at every later step, or at every later step the run moves and is had again two
+steps later. -/
+theorem rests_or_alternates (rises : Rises d) (renews : Renews R) {x : Nat} (high : x ≤ R 0) :
+    (Rest R d (Law.orbit (spend R d) x (R 0 + R 0)) ∧
+      ∀ k, Law.orbit (spend R d) x (R 0 + R 0 + k) = Law.orbit (spend R d) x (R 0 + R 0)) ∨
+    (∀ k, Law.orbit (spend R d) x (R 0 + R 0 + k + 1) ≠ Law.orbit (spend R d) x (R 0 + R 0 + k) ∧
+      Law.orbit (spend R d) x (R 0 + R 0 + k + 1 + 1) = Law.orbit (spend R d) x (R 0 + R 0 + k)) :=
+  have per := period_two rises renews high
+  match Nat.decEq (Law.orbit (spend R d) x (R 0 + R 0 + 1)) (Law.orbit (spend R d) x (R 0 + R 0)) with
+  | .isTrue still => Or.inl ⟨still, fun k => (swaps per k).elim (fun ⟨even, _⟩ => even)
+      (fun ⟨odd, _⟩ => odd.trans still)⟩
+  | .isFalse moves => Or.inr fun k =>
+    ⟨fun same => (swaps per k).elim
+        (fun ⟨even, odd⟩ => moves (odd.symm.trans (same.trans even)))
+        (fun ⟨odd, even⟩ => moves (odd.symm.trans (same.symm.trans even))),
+     per (R 0 + R 0 + k) (Nat.le_add_right _ k)⟩
+
+/-! ## A fixed renewal against a strictly rising demand never settles -/
+
+/-- Two amounts taken from `c` that leave the same positive amount are one amount. -/
+theorem cancel_from {c u v : Nat} (same : c - u = c - v) (pos : 0 < c - v) : u = v :=
+  have below : ∀ {w : Nat}, 0 < c - w → w ≤ c := fun {_} p =>
+    Nat.ge_of_not_lt fun lt => Nat.lt_irrefl 0
+      (Eq.subst (motive := fun v => 0 < v) (sub_eq_zero_of_le (Nat.le_of_lt lt)) p)
+  add_right_cancel (c - v)
+    ((Eq.subst (motive := fun w => u + w = c) same
+      (add_sub_of_le (below (Eq.subst (motive := fun w => 0 < w) same.symm pos)))).trans
+      (add_sub_of_le (below pos)).symm)
+
+/-- A demand rising strictly takes the same amount at one level only. -/
+theorem injective_of_rising (rising : ∀ a b, a < b → d a < d b) {a b : Nat} (same : d a = d b) :
+    a = b :=
+  match Nat.lt_or_ge a b with
+  | .inl lt => absurd same (Nat.ne_of_lt (rising a b lt))
+  | .inr ge => match Nat.eq_or_lt_of_le ge with
+    | .inl eq => eq.symm
+    | .inr lt => absurd same (Nat.ne_of_gt (rising b a lt))
+
+/-- **A run reaches a positive rest only by starting there.** With renewal fixed at `c` and demand
+rising strictly, where `p` is a positive rest, a run that is at `p` at any step started at `p`. -/
+theorem reached_only_from (rising : ∀ a b, a < b → d a < d b) {c p x : Nat}
+    (rest : Rest (fun _ => c) d p) (pos : 0 < p) :
+    ∀ n, Law.orbit (spend (fun _ => c) d) x n = p → x = p
+  | 0, at0 => at0
+  | n + 1, atN =>
+    have e : c - d p = p := rest
+    reached_only_from rising rest pos n
+      (injective_of_rising rising (cancel_from
+        ((atN : c - d (Law.orbit (spend (fun _ => c) d) x n) = p).trans e.symm)
+        (Eq.subst (motive := fun v => 0 < v) e.symm pos)))
+
+/-- **A fixed renewal against a strictly rising demand alternates without end.** With renewal fixed
+at `c`, demand rising strictly and a positive rest `p`, from every start up to `c` other than `p`, at
+every step from `c + c` on the run moves and is had again two steps later. -/
+theorem never_settles (rising : ∀ a b, a < b → d a < d b) {c p x : Nat}
+    (rest : Rest (fun _ => c) d p) (pos : 0 < p) (high : x ≤ c) (away : x ≠ p) :
+    ∀ k, Law.orbit (spend (fun _ => c) d) x (c + c + k + 1) ≠
+        Law.orbit (spend (fun _ => c) d) x (c + c + k) ∧
+      Law.orbit (spend (fun _ => c) d) x (c + c + k + 1 + 1) =
+        Law.orbit (spend (fun _ => c) d) x (c + c + k) :=
+  have rises : Rises d := fun a b le => match Nat.eq_or_lt_of_le le with
+    | .inl eq => Nat.le_of_eq (congrArg d eq)
+    | .inr lt => Nat.le_of_lt (rising a b lt)
+  have renews : Renews (fun _ => c) := fun _ _ _ => Nat.le_refl c
+  (rests_or_alternates (R := fun _ => c) rises renews high).elim
+    (fun ⟨still, _⟩ => absurd (reached_only_from rising rest pos _
+      (rest_unique rises renews still rest)) away)
+    id
+
+/-! Renewal four at every level, demand the level itself: the rest is two, and the run from one is
+three, one, three, ... and never at two. -/
+
+namespace Swing
+
+/-- The step: four less the level. -/
+def step : Nat → Nat := spend (fun _ => 4) (fun x => x)
+
+/-- Two is the rest. -/
+theorem rest : Rest (fun _ => 4) (fun x => x) 2 := rfl
+
+/-- **The run from one goes to three and back to one, and is never at the rest two.** -/
+theorem swings : Law.orbit step 1 1 = 3 ∧ Law.orbit step 1 2 = 1 ∧ ∀ n, Law.orbit step 1 n ≠ 2 :=
+  ⟨rfl, rfl, fun n at2 =>
+    absurd (reached_only_from (d := fun x => x) (fun _ _ lt => lt) rest (by decide) n at2)
+      (by decide)⟩
+
+end Swing
+
+/-! Renewal three at nothing and two at any level, demand `x - 2`: the run from nothing turns
+twice and then rests at the balance two. -/
+
+namespace Settles
+
+/-- Three at nothing, two at any level. -/
+def renewal (x : Nat) : Nat := 2 + (1 - x)
+
+/-- Nothing up to two, then one more for each level. -/
+def demand (x : Nat) : Nat := x - 2
+
+theorem rises : Rises demand := fun _ _ le => Nat.sub_le_sub_right le 2
+
+theorem renews : Renews renewal := fun _ _ le => Nat.add_le_add_left (Naturals.sub_antitone 1 le) 2
+
+/-- Two is the rest: its demand, nothing, and itself make its renewal. -/
+theorem rest : Rest renewal demand 2 := rfl
+
+/-- **The run from nothing rises to three, falls to one, rises to two, and stays at two.** -/
+theorem turns_then_rests :
+    Law.orbit (spend renewal demand) 0 1 = 3 ∧ Law.orbit (spend renewal demand) 0 2 = 1 ∧
+      ∀ k, Law.orbit (spend renewal demand) 0 (k + 3) = 2 :=
+  ⟨rfl, rfl, stays⟩
+where
+  stays : ∀ k, Law.orbit (spend renewal demand) 0 (k + 3) = 2
+    | 0 => rfl
+    | k + 1 => (congrArg (spend renewal demand) (stays k)).trans (rest : spend renewal demand 2 = 2)
+
+end Settles
+
+/-! ## Walls -/
+
+/-- The other reading of the level: it adds what it takes, the lesser of its demand and the renewal,
+up to the top `hi` of its band. -/
+def fund (R d : Nat → Nat) (hi x : Nat) : Nat := min (x + min (d x) (R x)) hi
+
+/-! **A run that moves, reaches the top of its band and rests there without turning.** Renewal two,
+demand one more than the level, the level adding what it takes, up to three. -/
+
+namespace Climb
+
+/-- The step. -/
+def step : Nat → Nat := fund (fun _ => 2) Nat.succ 3
+
+/-- Both premises of the reversal hold: demand rises strictly, renewal is fixed. -/
+theorem premises : Rises Nat.succ ∧ Renews (fun _ => 2) :=
+  ⟨fun _ _ le => Nat.succ_le_succ le, fun _ _ _ => Nat.le_refl 2⟩
+
+/-- From nothing the run is one at step one and three, the top of its band, from step two on. -/
+theorem holds : Law.orbit step 0 1 = 1 ∧ ∀ k, Law.orbit step 0 (k + 2) = 3 :=
+  ⟨rfl, top⟩
+where
+  top : ∀ k, Law.orbit step 0 (k + 2) = 3
+    | 0 => rfl
+    | k + 1 => (congrArg step (top k)).trans (rfl : step 3 = 3)
+
+/-- **The run never falls.** -/
+theorem never_falls : ∀ n, Law.orbit step 0 n ≤ Law.orbit step 0 (n + 1)
+  | 0 => by decide
+  | 1 => by decide
+  | n + 2 => Nat.le_of_eq ((holds.2 n).trans (holds.2 (n + 1)).symm)
+
+/-- **Its step does not reverse the order of the band:** nothing goes to one and one to three. -/
+theorem not_reversing : ¬ ∀ a b, a ≤ b → b ≤ 3 → step b ≤ step a :=
+  fun anti => absurd (anti 0 1 (by decide) (by decide)) (by decide)
+
+end Climb
+
+/-- The model with a carried reserve: at level `s.1` with reserve `s.2`, what is left is the reserve
+and the renewal less the demand; it is the next level, and up to `C` of it is the next reserve. -/
+def carry (R d : Nat → Nat) (C : Nat) (s : Nat × Nat) : Nat × Nat :=
+  (s.2 + R s.1 - d s.1, min (s.2 + R s.1 - d s.1) C)
+
+/-- The lesser of an amount and nothing is nothing. -/
+theorem min_zero_right : ∀ v : Nat, min v 0 = 0
+  | 0 => rfl
+  | _ + 1 => rfl
+
+/-- **Carrying nothing is `spend`.** From a level with no reserve, the carried model with `C = 0`
+has at every step the level of `spend`'s run and no reserve. -/
+theorem carry_zero (R d : Nat → Nat) (x : Nat) :
+    ∀ n, Law.orbit (carry R d 0) (x, 0) n = (Law.orbit (spend R d) x n, 0)
+  | 0 => rfl
+  | n + 1 =>
+    (congrArg (carry R d 0) (carry_zero R d x n)).trans
+      ((congrArg (fun v => (v, min v 0))
+          (congrArg (· - d (Law.orbit (spend R d) x n)) (Nat.zero_add (R (Law.orbit (spend R d) x n))))).trans
+        (congrArg (fun w => (R (Law.orbit (spend R d) x n) - d (Law.orbit (spend R d) x n), w))
+          (min_zero_right _)))
+
+/-! **One unit carried gives period three.** Renewal one up to level one and nothing above, demand
+`x - 1`, one unit of reserve kept. -/
+
+namespace Carried
+
+/-- One up to level one, nothing above. -/
+def renewal (x : Nat) : Nat := 1 - (x - 1)
+
+/-- Nothing up to level one, then one more for each level. -/
+def demand (x : Nat) : Nat := x - 1
+
+theorem rises : Rises demand := fun _ _ le => Nat.sub_le_sub_right le 1
+
+theorem renews : Renews renewal := fun _ _ le => Naturals.sub_antitone 1 (Nat.sub_le_sub_right le 1)
+
+/-- The step, keeping up to one unit. -/
+def step : Nat × Nat → Nat × Nat := carry renewal demand 1
+
+/-- From level nothing and no reserve the run goes to level one with one kept, level two with one
+kept, and back. -/
+theorem cycle :
+    Law.orbit step (0, 0) 1 = (1, 1) ∧ Law.orbit step (0, 0) 2 = (2, 1) ∧
+      Law.orbit step (0, 0) 3 = (0, 0) :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- **The run returns every third step and at no earlier one.** -/
+theorem returns : (∀ k, Law.orbit step (0, 0) (3 * k) = (0, 0)) ∧
+    Law.orbit step (0, 0) 1 ≠ (0, 0) ∧ Law.orbit step (0, 0) 2 ≠ (0, 0) :=
+  ⟨Law.orbit_mul (next := step) (s := (0, 0)) (p := 3) cycle.2.2,
+   fun e => absurd (congrArg Prod.fst e) (by decide),
+   fun e => absurd (congrArg Prod.fst e) (by decide)⟩
+
+end Carried
+
+end SpendingAlternates
+
+end Becoming

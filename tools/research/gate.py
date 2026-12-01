@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The landing gate: the checks a change can reach, each run once per tree, heavy runs a few at a time.
+"""The landing gate: the checks a change can reach, each run once per tree and several at a time, heavy runs a few
+at a time.
 
 A check's result is a function of what it reads. So a landing runs only the checks whose inputs its changed
 paths touch (CHECKS), and a pass is kept with the tree it passed on: it holds again on the same tree, and on a
@@ -8,17 +9,25 @@ is still found) and the diff between them touches nothing the check reads. A cha
 the rules know selects every check, and a rule naming a path the tree lacks fails: a missing rule costs time,
 a stale one stops the gate, and neither lets a change past a check that reads it. Heavy runs, the core run and
 the render included (`gate.py hold`), take one of a few slots shared by every worktree of the repository; a slot
-is a lock the kernel frees when its holder dies.
+is a lock the kernel frees when its holder dies. The gate's own heavy checks are single processes, so they take
+slots of a second kind and do not queue behind a Lean run; a run does GATE_JOBS checks at once, and a check that
+fails beside others is run again alone before it counts. Before taking a slot a run looks at what the machine
+has left, its free disk and the swap in use, and waits where that is short (GATE_HEADROOM=off runs anyway).
 
 What writes (the core run, the render) runs before the gate and is committed; the strict check then fails on a
 page a render would change or a record bound to Lean bytes no receipt covers, and no cache here or in the
-checks lets a stale page or a changed hash pass. The design: _process/research/2026-10-05-repository-
+checks lets a stale page or a changed hash pass. The six directory indexes are the exception: they count files,
+only the integrator's batch writes them (`research.py render --indexes`, seconds), and the `indexes` check, which
+only a full run selects, fails on them. The design: _process/research/2026-10-05-repository-
 reconciliation/architecture/gt/GATE.md.
 
 usage (from a clean worktree of the merged commit, never the shared checkout):
   python3 -B tools/research/gate.py plan [--base main] [--train BRANCH ...]
   python3 -B tools/research/gate.py run [--base main] [--full [--fresh]] [--only NAME ...] [--train BRANCH ...]
   python3 -B tools/research/gate.py hold -- COMMAND ...   run a heavy command in a slot (the core run, the render)
+settings: GATE_JOBS (checks one run does at once, 4), GATE_CHECK_SLOTS (heavy checks at once across worktrees, 4),
+GATE_SLOTS (runs held by `hold` at once, 2); GATE_MIN_FREE_DISK_GB (10), GATE_MAX_SWAP_GB (24), GATE_HEADROOM_WAIT
+(seconds a run waits for headroom before it is refused, 900), GATE_HEADROOM=off (no look at headroom).
   python3 -B tools/research/gate.py restated [--base main]
   python3 -B tools/research/gate.py status
 """
@@ -26,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from functools import lru_cache
 from dataclasses import dataclass
@@ -38,6 +48,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -46,6 +57,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from tools.research import paths  # noqa: E402
+from tools.research import stores  # noqa: E402  (the record stores and which of them strict skips)
 
 LEAN = 'experiments/integrated-correction/general-framework/generative-basis/lean'
 BECOMING = LEAN + '/becoming'
@@ -78,7 +90,10 @@ class Check:
     derived: str = ''        # name of a function in this module returning extra paths
     unread: tuple = ()       # globs whose modification (not addition or deletion) it never reads
     unread_when: tuple = ()  # (path, name of a predicate (before, path) -> bool): a modification it reads only when false
+    unread_added: tuple = ()  # globs whose additions it does not read (an `added` check is otherwise reached by any)
+    unread_deleted: tuple = ()  # globs whose deletions it does not read (a board row moved to closed/ is one and one)
     env: tuple = ()          # commands whose output (a version) is part of the pass's key
+    full_only: bool = False  # selected only by a full run (`--full`: the batch's, and before a push), never by a path
     note: str = ''
 
 
@@ -199,6 +214,12 @@ TESTS = {
     'test_spine': (),
     # lineage.json's evidence is checked by every render; the test reads fixtures and the live data's shape
     'test_lineage': (),
+    # the three diagrams built from their own SPECs with labels lengthened; architecture_map reads the live counts
+    'test_diagram_fit': (BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json',
+                         'theories/becoming/results/atlas/entries/*.json', 'experiments/guarded-alignment-runtime/**',
+                         DATA + 'tests.json', RECORDS),
+    # the Chiang Mai canvas built into a temporary folder from its draft; skipped where reportlab is not installed
+    'test_chiang_mai_canvas': ('output/pdf/generative-chiang-mai-2045.md', 'tools/publishing/build_chiang_mai_canvas.py'),
     'test_architecture': ('tools/research/boundary_check.lean', RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
     'test_boundary': ('tools/research/boundary_check.lean', RECORDS, DATA + 'law-families.json',
                       DATA + 'shared-laws.json', DATA + 'standard-boundaries.json', ROOTF + '/THEOREM-CONNECTIVITY-DUMP.lean',
@@ -235,6 +256,8 @@ TESTS = {
                        LEAN + '/**/*.lean', 'tools/publishing/build_site.py'),
     'test_moves': (),
     'test_navigation_pages': (RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
+    # the periphery driver on a made-up manifest in a temporary folder; it runs no Lean and reads no live receipt
+    'test_periphery_driver': (LEAN + '/check_periphery.py',),
     # the tool's pure parts on made-up receipts and rows in temporary folders; it reads no live file
     'test_proof_uses': (),
     'test_registry': (RECORDS,),
@@ -373,13 +396,29 @@ CHECKS: tuple[Check, ...] = (
     Check('secrets', (*PY, 'tools/research/research.py', 'secrets'), ('**',),
           note='every tracked file, for credential patterns'),
     Check('strict', (*PY, 'tools/research/research.py', 'check', '--strict-fresh'), ('**',), added=True, heavy=True,
-          env=(('rg', '--version'),), unread=('tools/research/tests/**', '.github/**'),
+          env=(('rg', '--version'),), unread=('tools/research/tests/**', '.github/**', *stores.strict_unread()),
+          unread_added=stores.strict_unread_added(), unread_deleted=stores.strict_unread(),
           unread_when=((BOARD, 'same_headings'),),
-          note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue'),
+          note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue; '
+               'not the record stores it builds nothing from (tools/research/stores.py), whose own checks read them'),
     Check('links', (*PY, 'tools/research/research.py', 'links'), ('**/*.md', '**/.gitignore', '.gitattributes', *RESEARCH_TOOLS), added=True,
           note='relative links and anchors in Markdown: a target vanishes only by a deletion or a change to Markdown'),
-    Check('board', (*PY, 'tools/research/gate.py', 'board'), (BOARD,),
-          note='the board parses, its Queue line loses nothing but the head clause, it does not shrink sharply'),
+    # Only the integrator's batch writes the six directory indexes (row NS, at Ren's word of 30 November 2026), so a
+    # feature branch or a filing is never failed by indexes main has not yet caught up with; the batch's full run
+    # fails on them until `research.py render --indexes` (seconds) has run after its last merge of main.
+    Check('indexes', (*PY, 'tools/research/research.py', 'check', '--indexes'), ('**',), added=True, full_only=True,
+          note='the six directory indexes against what `research.py render --indexes` would write; a full run only'),
+    Check('wisdom', (*PY, 'tools/research/wisdom.py', 'check', '--quiet'),
+          ('theories/becoming/results/wisdom/**', 'theories/becoming/results/records/*.json', 'sources/**',
+           'tools/research/wisdom.py', 'tools/research/stores.py'), added=True,
+          note="row WS's wisdom store: passes, ids unique across passes, links resolving, stored texts verbatim by their "
+               'named decoder, languages and scripts against the ISO tables; seconds'),
+    # Before row NS's cut-over the board is one tracked page; after it, files under _process/board/ and an untracked
+    # view (tools/research/board.py). Both reads are optional, so neither state is a stale rule.
+    Check('board', (*PY, 'tools/research/gate.py', 'board'), ('?' + BOARD, '?_process/board/**'),
+          note='the board: its files parse and assemble into the page; a row leaves only to closed/, a clause is never '
+               'deleted and a landed one never changes; each commit changes only its own row; before the cut-over, '
+               'the one page and its Queue line'),
     Check('frozen', (*PY, 'tools/research/gate.py', 'frozen'), (), derived='frozen_paths',
           note='every frozen file is the bytes its manifest names; nothing a pin froze has changed'),
     Check('receipt', (*PY, 'tools/research/gate.py', 'receipt'), (LEAN + '/**',),
@@ -399,6 +438,13 @@ CHECKS: tuple[Check, ...] = (
            '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/one-unfolding-root/review-scripts/**',
            PACKET + '/check_dossiers.py'), derived='quoted_paths',
           note="quotations, Lean names and Lean blocks in the review packet's dossiers"),
+    # A refresh of a package receipt without its tamper suite rewrites `tampers_checked` to false, and records state
+    # tamper counts for those receipts. The check reads the manifest, the checkers (one that takes --with-tampers
+    # offers a suite) and their receipts; it runs no checker and no Lean.
+    Check('tampers', (*PY, LEAN + '/check_periphery.py', '--check-tampers'),
+          (LEAN + '/check_periphery.py', LEAN + '/periphery-manifest.json', LEAN + '/**/check_*.py', LEAN + '/**/*verification.json'),
+          note='every package checker that offers a tamper suite has a receipt saying the suite ran, so a refresh '
+               'that dropped the suite does not land unseen'),
 )
 CHECKS = CHECKS[:3] + test_checks() + CHECKS[3:]
 BY_NAME = {c.name: c for c in CHECKS}
@@ -527,6 +573,10 @@ def same_headings(before: str, path: str) -> bool:
 
 
 def unread(check: Check, status: str, path: str, before) -> bool:
+    if status == 'A':
+        return matches(path, check.unread_added)
+    if status == 'D':
+        return matches(path, check.unread_deleted)
     if status != 'M':
         return False
     if matches(path, check.unread):
@@ -547,7 +597,7 @@ def reached(check: Check, changed: list[tuple[str, str]], patterns=None, before=
     # Discovery adds the tests directory to sys.path. A fixture there can shadow imports within production code.
     return [p for s, p in changed if ((matches(p, patterns) or research_suite and shared_test_fixture(p))
                                      and not unread(check, s, p, before))
-            or (check.added and s in ('A', 'D')) or not placed(p)]
+            or (check.added and s in ('A', 'D') and not unread(check, s, p, before)) or not placed(p)]
 
 
 def script_of(check: Check) -> str | None:
@@ -586,17 +636,18 @@ def plan(base='main', checks=CHECKS, train=()) -> dict:
     for c in checks:
         patterns = reads(c)
         hits = reached(c, changed, patterns, start)
-        if hits:
+        if hits and not c.full_only:
             selected[c.name] = {'paths': hits[:8], 'count': len(hits), 'heavy': c.heavy}
             if train:  # which landing's own change reaches it, so a red names the landing to take off
                 selected[c.name]['landings'] = [b for b in train if reached(c, changes(git('merge-base', base, b).strip(), b), patterns)]
     before = [{'step': s.name, 'command': s.command, 'note': s.note} for s in STEPS
               if ((s.follows in selected) if s.follows else any(matches(p, s.reads) or not placed(p) for _, p in changed))
               or (s.when and globals()[s.when](start, changed))]
-    board_only = bool(changed) and all(p == BOARD for _, p in changed)
+    board_only = bool(changed) and all(p == BOARD or p.startswith('_process/board/') for _, p in changed)
     return {'base': base, 'changed': len(changed), 'unplaced': [p for _, p in changed if not placed(p)][:20],
             'board_only': board_only, 'stale_rules': stale_rules(checks), 'before_the_gate': before,
-            'selected': selected, 'skipped': [c.name for c in checks if c.name not in selected]}
+            'selected': selected, 'skipped': [c.name for c in checks if c.name not in selected],
+            'full_only': [c.name for c in checks if c.full_only]}
 
 
 # --- passes kept -----------------------------------------------------------------------------------------------
@@ -676,18 +727,99 @@ def keep(check: Check, env: dict, seconds: float, ran_on: tuple):
 
 # --- slots -----------------------------------------------------------------------------------------------------
 
-def slot_count() -> int:
+# Two kinds of slot. A run slot is for what uses many cores, a Lean run or a render (`gate.py hold`): two keep the
+# machine at most full from this repository. A check slot is for one of the gate's heavy checks, each a single
+# process run at low priority: they are counted apart, so a gate does not wait behind a core run for a core it would
+# not have used. The settings: GATE_SLOTS, GATE_CHECK_SLOTS.
+SLOTS = {'run': ('slot', 'GATE_SLOTS', 2), 'check': ('check', 'GATE_CHECK_SLOTS', 4)}
+
+
+def _count(variable: str, default: int) -> int:
     try:
-        return max(1, int(os.environ.get('GATE_SLOTS', '2')))
+        return max(1, int(os.environ.get(variable, default)))
     except ValueError:
-        return 2
+        return default
+
+
+def slot_count(kind='run') -> int:
+    return _count(*SLOTS[kind][1:])
+
+
+def jobs_count() -> int:
+    """How many checks one gate run does at once; GATE_JOBS=1 runs them one after another, in order."""
+    return _count('GATE_JOBS', 4)
+
+
+# --- headroom ---------------------------------------------------------------------------------------------------
+# On 30 November 2026 the machine stopped while heavy runs went on: its memory was full, the swap files had taken
+# the free disk, and the load average showed neither. So a run looks at both before it takes a slot. Free disk is
+# the early sign (swap grows into it); swap in use is read where the system tells it (`sysctl vm.swapusage`, macOS)
+# and is not judged where it does not.
+
+def _number(variable: str, default: float) -> float:
+    try:
+        return float(os.environ.get(variable, default))
+    except ValueError:
+        return default
+
+
+def headroom() -> dict:
+    """What the machine has left, read now: free disk on the repository's volume and swap in use, in GiB; None for
+    one that cannot be read."""
+    try:
+        free = round(shutil.disk_usage(ROOT).free / 2**30, 1)
+    except OSError:
+        free = None
+    swap = None
+    try:
+        said = subprocess.run(['sysctl', '-n', 'vm.swapusage'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              text=True, timeout=10).stdout
+        found = re.search(r'used = ([0-9.]+)([MG])', said)
+        if found:
+            swap = round(float(found.group(1)) / (1024 if found.group(2) == 'M' else 1), 1)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return {'free_disk_gb': free, 'swap_used_gb': swap}
+
+
+def short_of(room: dict | None = None) -> list[str]:
+    """Why a heavy run should not start now, or [] where it may."""
+    if os.environ.get('GATE_HEADROOM', '').strip().lower() == 'off':
+        return []
+    room = headroom() if room is None else room
+    out = []
+    least, most = _number('GATE_MIN_FREE_DISK_GB', 10.0), _number('GATE_MAX_SWAP_GB', 24.0)
+    if room.get('free_disk_gb') is not None and room['free_disk_gb'] < least:
+        out.append(f'free disk {room["free_disk_gb"]} GiB is under {least:g}')
+    if room.get('swap_used_gb') is not None and room['swap_used_gb'] > most:
+        out.append(f'swap in use {room["swap_used_gb"]} GiB is over {most:g}')
+    return out
+
+
+def await_headroom(label: str, wait: float):
+    """Wait while the machine is short of headroom, saying so once a minute, and refuse the run if it still is after
+    GATE_HEADROOM_WAIT seconds: a heavy run started then makes the shortage worse for every session."""
+    limit = _number('GATE_HEADROOM_WAIT', 900.0)
+    start, said = time.monotonic(), None
+    while True:
+        short = short_of()
+        if not short:
+            return
+        waited = time.monotonic() - start
+        if waited >= limit:
+            raise ValueError(f'no headroom for {label}: {"; ".join(short)}. Stop heavy runs and free memory or disk '
+                             '(memory_pressure, sysctl vm.swapusage, df -h), or set GATE_HEADROOM=off to run anyway')
+        if said is None or waited - said >= 60:
+            print(f'gate: waiting for headroom for {label}: {"; ".join(short)} (gate.py status)', file=sys.stderr, flush=True)
+            said = waited
+        time.sleep(min(max(wait, 0.01), max(limit - waited, 0.01)))
 
 
 def holders() -> list[dict]:
-    """What holds each slot now. A lock whose holder died is free: the kernel releases it."""
+    """What holds each slot now, of either kind. A lock whose holder died is free: the kernel releases it."""
     d = state_dir() / 'slots'
     out = []
-    for p in sorted(d.glob('slot-*.lock')) if d.is_dir() else []:
+    for p in sorted(q for prefix, _, _ in SLOTS.values() for q in d.glob(f'{prefix}-*.lock')) if d.is_dir() else []:
         with p.open('a+') as stream:
             try:
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -702,12 +834,16 @@ def holders() -> list[dict]:
 
 
 @contextmanager
-def slot(label: str, wait=10.0):
-    """One of the slots, held while the body runs; a run identical to one held now (same tree, same command) is
-    refused rather than started twice."""
+def slot(label: str, wait=None, kind='run'):
+    """One of the slots of a kind, held while the body runs; a run identical to one held now (same tree, same
+    command) is refused rather than started twice. A taker that finds none free looks again every `wait` seconds:
+    ten for a run, two for a check, which ends sooner. It first waits for the machine's headroom (`await_headroom`)."""
     d = state_dir() / 'slots'
     d.mkdir(exist_ok=True)
-    me = {'pid': os.getpid(), 'run': label, 'root': str(ROOT), 'tree': tree()}
+    wait = (10.0 if kind == 'run' else 2.0) if wait is None else wait
+    await_headroom(label, wait)
+    prefix, count = SLOTS[kind][0], slot_count(kind)
+    me = {'pid': os.getpid(), 'run': label, 'kind': kind, 'root': str(ROOT), 'tree': tree()}
     waited, said = 0.0, -60.0
     while True:
         meta = (d / 'claim.lock').open('a+')
@@ -718,8 +854,8 @@ def slot(label: str, wait=10.0):
             raise ValueError(f'the same run is already in a slot (pid {twin.get("pid")}, {twin.get("root")}); '
                              'wait for it rather than starting a second copy')
         taken = None
-        for i in range(slot_count()):
-            stream = (d / f'slot-{i}.lock').open('a+')
+        for i in range(count):
+            stream = (d / f'{prefix}-{i}.lock').open('a+')
             try:
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
@@ -743,7 +879,7 @@ def slot(label: str, wait=10.0):
                 stream.close()
             return
         if waited - said >= 60:
-            print(f'gate: waiting for a slot for {label} ({slot_count()} held: gate.py status)', file=sys.stderr, flush=True)
+            print(f'gate: waiting for a slot for {label} ({count} held: gate.py status)', file=sys.stderr, flush=True)
             said = waited
         time.sleep(wait)
         waited += wait
@@ -1207,7 +1343,7 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
     chosen = planned['selected'] if not full else {c.name: {'paths': ['(full)']} for c in checks}
     if only:
         chosen = {n: v for n, v in chosen.items() if n in only}
-    results, failed = {}, []
+    results, failed, todo = {}, [], []
     logs = state_dir() / 'logs'
     logs.mkdir(exist_ok=True)
     for c in checks:
@@ -1219,21 +1355,59 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
         if prior:
             results[c.name] = {'status': 'reused', 'from': prior.get('reused_across') or prior['tree'][:12], 'utc': prior['utc']}
             continue
-        log = logs / f'{c.name}-{tree()[:12]}.log'
+        results[c.name] = None  # its place, in the checks' order
+        todo.append((c, command, env))
+    began = tree()
+
+    def once(c: Check, command: list, log: Path) -> dict:
+        """One run of a check, its output in its log: the exit, the seconds it ran (a wait for a slot aside) and the
+        tree and commit it began on."""
         ran_on = (tree(), git('rev-parse', 'HEAD').strip())
-        start = time.monotonic()
 
         def execute():
+            start = time.monotonic()
             with log.open('w') as out:
-                return subprocess.run(['nice', '-n', '10', *command], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT).returncode
+                code = subprocess.run(['nice', '-n', '10', *command], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT).returncode
+            return code, time.monotonic() - start
         if c.heavy:
-            with slot(c.name):
-                code = execute()
+            with slot(c.name, kind='check'):
+                code, seconds = execute()
         else:
-            code = execute()
-        seconds = time.monotonic() - start
-        results[c.name] = {'status': 'passed' if code == 0 else 'failed', 'exit': code, 'seconds': round(seconds, 1),
+            code, seconds = execute()
+        return {'exit': code, 'seconds': round(seconds, 1), 'ran_on': ran_on}
+
+    def log_of(c: Check) -> Path:
+        return logs / f'{c.name}-{began[:12]}.log'
+
+    # Independent checks run at the same time: each reads the tree and writes only its own log. One that fails
+    # beside others is run again alone before it counts, since load or another check's passing files can redden it;
+    # what it did the first time stays in the result and in a log of its own.
+    jobs = min(jobs_count(), len(todo))
+    ran, refused = {}, None
+    if jobs > 1:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            futures = {c.name: pool.submit(once, c, command, log_of(c)) for c, command, _ in todo}
+        for name, future in futures.items():
+            try:
+                ran[name] = future.result()
+            except ValueError as exc:  # a twin of a held run: said once the others have ended
+                refused = refused or exc
+        if refused:
+            raise refused
+    for c, command, env in todo:
+        log = log_of(c)
+        first = None
+        if jobs > 1 and ran[c.name]['exit'] != 0:
+            first = {'exit': ran[c.name]['exit'], 'seconds': ran[c.name]['seconds'], 'log': str(log.with_suffix('.first.log'))}
+            os.replace(log, first['log'])
+            ran[c.name] = once(c, command, log)
+        elif jobs <= 1:
+            ran[c.name] = once(c, command, log)
+        code, seconds, ran_on = ran[c.name]['exit'], ran[c.name]['seconds'], ran[c.name]['ran_on']
+        results[c.name] = {'status': 'passed' if code == 0 else 'failed', 'exit': code, 'seconds': seconds,
                            'log': str(log), 'reached_by': chosen[c.name].get('paths'), 'landings': chosen[c.name].get('landings')}
+        if first:
+            results[c.name]['beside_others'] = first
         if c.name == 'proof-uses' and code == 0:
             # A pass by the escape says its reason in the run's summary, beside the check's log, and is not kept: each
             # run of a landing let through runs the check and says so itself.
@@ -1245,9 +1419,11 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
             keep(c, env, seconds, ran_on)
         if code != 0:
             failed.append(c.name)
+    alone = [name for name, r in results.items() if r.get('beside_others') and r['status'] == 'passed']
     note = ('A red under load: rerun that check alone (--only NAME) before calling it a failure. '
             'In a train, the landings listed under a failing check are the ones whose change reaches it.')
-    return (1 if failed else 0), {'tree': tree()[:12], 'base': base, 'full': full, 'results': results, 'failed': failed,
+    return (1 if failed else 0), {'tree': tree()[:12], 'base': base, 'full': full, 'jobs': jobs, 'results': results, 'failed': failed,
+                                  'passed_alone_after_a_red_beside_others': alone,
                                   'before_the_gate': planned['before_the_gate'], 'note': note if failed else None}
 
 
@@ -1426,7 +1602,9 @@ def push(tip='HEAD', base=None) -> tuple[int, dict]:
 def status() -> dict:
     d = state_dir()
     kept = {p.name: len(list(p.glob('*.json'))) for p in sorted((d / 'passes').glob('*'))} if (d / 'passes').is_dir() else {}
-    return {'slots': slot_count(), 'held': holders(), 'passes_kept': kept, 'dir': str(d)}
+    room = headroom()
+    return {'slots': slot_count(), 'check_slots': slot_count('check'), 'jobs': jobs_count(), 'held': holders(),
+            'headroom': {**room, 'short': short_of(room)}, 'passes_kept': kept, 'dir': str(d)}
 
 
 def main(argv=None):
@@ -1466,7 +1644,8 @@ def main(argv=None):
     elif args.command == 'restated':
         result, code = restated(args.base), 0
     elif args.command == 'board':
-        result = board_check(args.base)
+        from tools.research import board
+        result = board.check(args.base) if board.Files(ROOT, 'HEAD').exists() else board_check(args.base)
         code = 1 if result['errors'] else 0
     elif args.command == 'frozen':
         result = frozen_check(args.base, args.all)

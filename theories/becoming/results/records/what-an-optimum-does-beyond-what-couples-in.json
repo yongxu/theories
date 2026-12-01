@@ -332,7 +332,7 @@
         "Becoming.Web.optimum_broken_iff",
         "Becoming.Web.optimum_ends_beyond"
       ],
-      "sha256": "3a4917cc1dc7ac5b0a2787083f7dcd408fb48f722b97c19305ae70d45d0ece34"
+      "sha256": "801d29736a67670f98698675593f2d8f702e007da7c64a0db50aadd987a24aed"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnBeyond.lean",
@@ -350,7 +350,7 @@
         "Becoming.Web.MetOn.stock_eq",
         "Becoming.Web.slack"
       ],
-      "sha256": "b860505f3e185e477d6a01e8f0deaa75393c6ff8c91060606e61a0d84e6386d3"
+      "sha256": "d5b54808e028116c0181ba26056b383ad011a8b6f927b6dbc3e7d7d57fff5112"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frontier.lean",
@@ -386,7 +386,7 @@
         "Becoming.ModelStatements.rising_iff",
         "Becoming.ModelStatements.room_iff"
       ],
-      "sha256": "33088444032f3660972fbc92a8575eec4dc5a4efa846011b15a9301c6d2bc021"
+      "sha256": "37ff4108bfd09af7ef68ba39033e7ec7e2315f646a0d701d895c476c624b7668"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u2-rows-on-the-root/RECHECK-U2.md",
@@ -406,7 +406,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     }
   ],

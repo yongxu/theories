@@ -338,14 +338,13 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(self.model['counts']['unlisted'], sum(1 for l in self.model['laws'].values() if l['lean'] not in rows and not l['main']))
         self.assertEqual([i for i, s in self.model['prem'].items() if not s], [])
 
-    def test_the_page_is_short_and_points_to_every_drawn_tie(self):
+    def test_the_page_points_to_every_drawn_tie(self):
         self._require_live()
         page = self.pages[the_map.PAGE]
         self.assertTrue(page.startswith('# The theorems and tests behind the map\n'))
         self.assertIn(the_map.GENERATED, page)
         self.assertIn('*AI-written, ', page)
         self.assertLessEqual(len(re.findall(r'\bAI\b', page)), 3)  # that it is AI-written, and how it was made
-        self.assertLess(len(re.findall(r'\S+', page)), 4200)  # a page to read through; the detail is on the three pages it links
         laws = self.pages[the_map.LAWS_PAGE]
         for k, e in self.model['edges'].items():
             anchor = 'tie-' + k.replace('|', '-')

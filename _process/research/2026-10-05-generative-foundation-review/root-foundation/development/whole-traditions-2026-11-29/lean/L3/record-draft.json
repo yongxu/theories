@@ -1,0 +1,325 @@
+{
+  "schema_version": 2,
+  "id": "one-end-when-forks-rejoin",
+  "title": {
+    "en": "One end when forks rejoin"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "statement": {
+    "en": "In a well-founded step relation, if every one-step fork can rejoin, any two finite paths from a common start can rejoin. Adding decidable steps and a finite list covering each state’s successors, every start reaches a unique irreducible state."
+  },
+  "laws": [
+    {
+      "en": "In a well-founded step relation, if the two branches of every one-step fork can reach a common state, then the ends of any two finite paths from one start can reach a common state.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.paths_join_of_joinable_forks"
+      ]
+    },
+    {
+      "en": "Under well-founded descent, decidable steps and finite successor search, every state has a finite path to a state with no outgoing step.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.reaches_irreducible"
+      ]
+    },
+    {
+      "en": "Under the same descent and search assumptions, two states can reach a common state exactly when they can reach a common irreducible state. This equivalence also holds when other forks diverge.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.joinable_iff_common_end"
+      ]
+    },
+    {
+      "en": "With well-founded steps, finite successor search and joinable one-step forks, every start reaches an irreducible state, and every reachable irreducible state from that start equals it.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks"
+      ]
+    },
+    {
+      "en": "If each step strictly lowers a natural-number rank, one-step forks rejoin and successors are searchable, every schedule that takes a step whenever possible and stays at a stopped state occupies the common end at every time at least the initial rank.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.schedules_agree_by_rank"
+      ]
+    },
+    {
+      "en": "In a finite indexed catalogue of arrangements, allow any block of independent exchanges that leads to an earlier entry. With joining symmetric and apartness decided, the unique terminal index from each start is the least index in its exchange class.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.one_end_of_earlier_rearrangements"
+      ]
+    },
+    {
+      "en": "For the six words on events 0, 1 and 2 with 0 joined to 2, every directed move in the specified table consists of permitted adjacent swaps, including the block from 201 through 210 to 120.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges"
+      ]
+    },
+    {
+      "en": "For those six words, two arrangements that give the joined pair the same order have equal lexicographic normal forms at all three positions.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients"
+      ]
+    },
+    {
+      "en": "For the six words, independent adjacent exchanges connect two arrangements exactly when their lexicographic normal forms agree at all three positions.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form"
+      ]
+    },
+    {
+      "en": "In the four-form system, 3 may go to 2 or directly to 0. Every maximal derivation from 3 ends at 0.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero"
+      ]
+    },
+    {
+      "en": "Each legal firing of the sink triangle reduces the total number of chips at its two live vertices by exactly one.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.triangle_firing_loses_one"
+      ]
+    },
+    {
+      "en": "If the two live vertices have l and r chips with both counts at least two, firing either vertex and then the other leaves (l−1, r−1).",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.triangle_opposite_firings"
+      ]
+    },
+    {
+      "en": "At every marking of the sink triangle, the two branches of any one-firing fork can rejoin.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.triangle_forks_join"
+      ]
+    },
+    {
+      "en": "From every initial marking of the sink triangle a stable marking is reachable, and every reachable stable marking from that start equals it.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.triangle_has_one_end"
+      ]
+    },
+    {
+      "en": "From (2,2) the legal successors are (0,3) and (3,0). Each has the sole successor (1,1), which has none.",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.triangle_firings_from_two_two"
+      ]
+    },
+    {
+      "en": "A marking is reachable from (2,2) and stable exactly when it is (1,1).",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.triangle_irreducible_end_iff"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "For path confluence the states may have any type. The reverse of the step relation is well founded, so every successor is smaller for induction. Each pair of immediate successors of one state has paths, possibly empty, to a common state."
+    },
+    {
+      "en": "For existence of an end and the common-end criterion, steps are decidable for every pair of states and each state has a finite list covering all actual successors. The list may contain other states. Uniqueness from each start also assumes joinable one-step forks."
+    },
+    {
+      "en": "For the schedule bound, each legal step strictly lowers a natural-number rank. A schedule starts at the specified state, and at each tick it takes a legal step or stays at an irreducible state."
+    },
+    {
+      "en": "Each catalogue index is listed and names an arrangement and its inverse on the same finite stretch. Joining is symmetric, and apartness of distinct events on the stretch is decided. A move may use any block of independent exchanges ending at a strictly earlier index."
+    },
+    {
+      "en": "The three-event example uses the six permutations of 0, 1 and 2. Among distinct events, only 0 and 2 are joined. The directed moves are 021 to 012, 102 to 012, 201 to 120, and 210 to either 120 or 201."
+    },
+    {
+      "en": "The four-form example allows a step from a positive form to its predecessor and an additional step from 3 to 0."
+    },
+    {
+      "en": "A marking of the triangle consists of two natural chip counts. A live vertex holding at least two chips can fire, sending one chip to its live neighbour and one to the sink. One vertex fires at a time and the sink never fires."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A strictly decreasing natural rank does not give one end: without joinable forks, one fork can lead directly to two distinct irreducible states.",
+      "kind": "non-implication",
+      "witness": "Becoming.OneEndWhateverOrder.Walls.decreasing_fork_has_two_ends"
+    },
+    {
+      "en": "In a four-state system every one-step fork rejoins, yet a two-state cycle rules out a strictly decreasing natural rank and its two exits reach distinct irreducible states.",
+      "kind": "non-implication",
+      "witness": "Becoming.OneEndWhateverOrder.Walls.locally_joinable_cycle_has_two_ends"
+    },
+    {
+      "en": "Orienting each independent adjacent swap toward the smaller word lets 210 reach both 120 and 201, each irreducible under that rule.",
+      "kind": "non-implication",
+      "witness": "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [],
+  "validation_scope": {
+    "en": "The signed module passed a focused Lean scratch build and axiom audit for 19 theorems and 35 declarations. The six exchange words and the four markings reachable from (2,2) are checked concretely. The triangle endpoint theorem quantifies over every initial marking."
+  },
+  "next_delta": {
+    "en": "Find a terminating orientation of independent exchange blocks for arbitrary finite stretches, prove that its forks rejoin and identify its irreducible arrangements with their lexicographic normal forms."
+  },
+  "correspondence": {
+    "en": "Reading. Pāṇini prescribes precedence in a conflict. Jayāditya and Vāmana describe equally strong operations competing at one place. The fork with two distinct irreducible outcomes illustrates where prescribing one outcome calls for a choice. In the constructed four-form system both choices end at zero, so precedence leaves the final form unchanged. Applying either model to a grammatical fragment requires identifying its allowed steps and which final forms count as equal. [Aṣṭādhyāyī 1.4.2, Sharma edition](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_pANini-aSTAdhyAyI.htm) · [Kāśikāvṛtti on 1.4.2](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/1_gram/jvkasipu.htm)"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean",
+  "aliases": [
+    "Becoming.OneEndWhateverOrder.paths_join_of_joinable_forks",
+    "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks",
+    "Becoming.OneEndWhateverOrder.schedules_agree_by_rank"
+  ],
+  "dependencies": [
+    {
+      "id": "shared-laws-on-the-grammar",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The induction splits a path into equality or a first step with a remaining path, and concatenates paths through a common descendant."
+      },
+      "interface": {
+        "output": {
+          "en": "Reflexive closure consists of the starting state and the states accessible by positive paths. Each positive path has a first step and a reachable remainder."
+        },
+        "input": {
+          "en": "Expose the two immediate branches to which local joining applies."
+        },
+        "conditions": {
+          "en": "The steps form a binary relation on the state type."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean"
+      }
+    },
+    {
+      "id": "normal-forms-need-decided-apartness",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Equality of normal forms decides exchange equivalence in the catalogue. For the six words, endpoint uniqueness gives the forward implication and witnessed paths compose and reverse for the converse."
+      },
+      "interface": {
+        "output": {
+          "en": "The lexicographic normal form decides equivalence on the stretch. Independent exchange paths preserve the order of joined pairs, compose and reverse."
+        },
+        "input": {
+          "en": "Decide moves between catalogue entries and connect words to a common representative in the three-event case."
+        },
+        "conditions": {
+          "en": "The joining relation is symmetric, the arrangements reindex the same stretch and the catalogue has a decision of apartness."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "order-of-exchanges-is-the-invariant",
+      "detail": {
+        "en": "The six words use the forward and inverse position maps for adjacent swaps to encode their arrangements and to check the two irreducible words under adjacent descent."
+      }
+    },
+    {
+      "id": "place-transition-nets-on-the-spine",
+      "detail": {
+        "en": "The triangle uses the net’s consumption and firing definitions to compute its legal singleton firings. Its unique stable outcome follows from well-founded confluence."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean",
+      "role": "proof",
+      "sha256": "45cfbabe80a8130ea9f857434458e0d212e22bb557007a313ac2409ec7317ef5",
+      "declarations": [
+        "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
+        "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges",
+        "Becoming.OneEndWhateverOrder.Walls.decreasing_fork_has_two_ends",
+        "Becoming.OneEndWhateverOrder.Walls.locally_joinable_cycle_has_two_ends",
+        "Becoming.OneEndWhateverOrder.joinable_iff_common_end",
+        "Becoming.OneEndWhateverOrder.one_end_of_earlier_rearrangements",
+        "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks",
+        "Becoming.OneEndWhateverOrder.paths_join_of_joinable_forks",
+        "Becoming.OneEndWhateverOrder.reaches_irreducible",
+        "Becoming.OneEndWhateverOrder.schedules_agree_by_rank",
+        "Becoming.OneEndWhateverOrder.triangle_firing_loses_one",
+        "Becoming.OneEndWhateverOrder.triangle_firings_from_two_two",
+        "Becoming.OneEndWhateverOrder.triangle_forks_join",
+        "Becoming.OneEndWhateverOrder.triangle_has_one_end",
+        "Becoming.OneEndWhateverOrder.triangle_irreducible_end_iff",
+        "Becoming.OneEndWhateverOrder.triangle_opposite_firings"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OrderNormal.lean",
+      "role": "proof",
+      "sha256": "1a6b75237782cf9eeb7522a4064f48bee38fae2c4c97cd5b536c6a3eedcc727b",
+      "declarations": [
+        "Becoming.normalForm_iff",
+        "Becoming.agreeFrom_iff",
+        "Becoming.normalForm",
+        "Becoming.rearranges_iff",
+        "Becoming.Rearranges.orients",
+        "Becoming.Rearranges.trans",
+        "Becoming.Rearranges.symm",
+        "Becoming.reindexes_of_within",
+        "Becoming.Orients.refl",
+        "Becoming.Triple.symm",
+        "Becoming.Triple.joined",
+        "Becoming.Triple.apart"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "role": "proof",
+      "sha256": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4",
+      "declarations": [
+        "Becoming.«所闭当且仅当同一或及»",
+        "Becoming.«及当且仅当一步而所闭»"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
+      "role": "proof",
+      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f",
+      "declarations": [
+        "Becoming.WithinClosure.refl",
+        "Becoming.WithinClosure.of_rel",
+        "Becoming.WithinClosure.trans"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reordering.lean",
+      "role": "proof",
+      "sha256": "cf8c20c4f4f8c9f38c095495c6423238270a428f38a42dd9c98e189275afb193",
+      "declarations": [
+        "Becoming.place",
+        "Becoming.origin",
+        "Becoming.swapAt"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PlaceTransitionNets.lean",
+      "role": "proof",
+      "sha256": "e966e63f45e6c16213581f19607557a274051648c4f6afa816f66e9eaa6e71b0",
+      "declarations": [
+        "Becoming.Net.consumes",
+        "Becoming.Net.fire"
+      ]
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/indian.md",
+      "role": "provenance",
+      "sha256": "c807f94643873818f7612ed519e1b793f0fe85301594047898fac4e37986db8a"
+    }
+  ],
+  "history": [
+    {
+      "en": "Row WT, Lean lane L3. Ren’s instructions are filed at sources/15-codex-theory-conversations/2026-11-29-whole-traditions-onto-the-map.md and sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md. The two reads and the signed lane note precede the landing draft."
+    },
+    {
+      "en": "Proof-term joins: shared-laws-on-the-grammar supplies Becoming.«所闭当且仅当同一或及» and Becoming.«及当且仅当一步而所闭» for the path induction. The catalogue uses Becoming.normalForm_iff and Becoming.agreeFrom_iff. The six-word forward implication uses Becoming.Rearranges.orients and endpoint uniqueness. The converse uses swap witnesses with Becoming.Rearranges.symm and Becoming.Rearranges.trans. The six-word proof is independent of the catalogue’s call to Becoming.normalForm_iff."
+    },
+    {
+      "en": "Definition reuse: order-of-exchanges-is-the-invariant supplies Becoming.place and Becoming.origin for the six-word encoding. place-transition-nets-on-the-spine supplies Becoming.Net.consumes and Becoming.Net.fire for the triangle. The general normal-form fold remains for arbitrary stretches."
+    }
+  ]
+}

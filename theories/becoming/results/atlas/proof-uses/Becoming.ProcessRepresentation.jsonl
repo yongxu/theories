@@ -37,7 +37,7 @@
 {"name": "Becoming.renaming_yan", "uses": ["Becoming.renaming_steps", "Becoming.«一之像»", "Becoming.«延之对应»"]}
 {"name": "Becoming.run_iff_image", "uses": ["Becoming.Run.step", "Becoming.«保之像»"]}
 {"name": "Becoming.run_image", "uses": ["Becoming.Run.step", "Becoming.«保之像»"]}
-{"name": "Becoming.run_yan", "uses": ["Becoming.Run.step"]}
+{"name": "Becoming.run_yan", "uses": ["Becoming.Run.step", "Becoming.yan_of_line"]}
 {"name": "Becoming.step_iff_withMove", "uses": []}
 {"name": "Becoming.steps_edgeProcess", "uses": ["Becoming.steps_one_move"]}
 {"name": "Becoming.steps_iff_moveRel", "uses": []}

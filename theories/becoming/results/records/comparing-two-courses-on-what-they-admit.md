@@ -111,7 +111,7 @@ Infinite ethics and social choice: law 1's one-pair form has the shape of Askell
 - related, not a proved adapter: [widening-as-what-every-positive-weighting-ranks](widening-as-what-every-positive-weighting-ranks.md). Widening, on a finite listing what every additive weighting counting each listed item above zero ranks higher; no order here is the ranking by widening, and choosing one is a further premise.
 - related, not a proved adapter: [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md). What a course keeps reachable: same-offset covering implies inclusion now, and the lagged order built on families of courses decides one witness's pair, not every such pair.
 
-**Used by:** [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md) (interpretive)
+**Used by:** [comparing-courses-by-keeping-widening](comparing-courses-by-keeping-widening.md) · [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources

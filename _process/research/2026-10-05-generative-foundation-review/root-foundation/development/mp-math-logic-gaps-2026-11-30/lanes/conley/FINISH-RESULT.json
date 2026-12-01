@@ -1,0 +1,49 @@
+{
+ "lane": "conley",
+ "handled": [
+  {
+   "finding": "Section heading 'On a branching process the zero clause needs determinism' overclaims",
+   "action": "fixed",
+   "note": "Retitled 'The zero clause: exactly where no configuration is a juncture for itself'. The no_zero_split_of_lost docstring now says its premises make x a juncture for itself (Branching.Juncture P x x)."
+  },
+  {
+   "finding": "no_zero_split_of_lost stops short of the exact condition",
+   "action": "pushed",
+   "note": "zero_split_iff_no_juncture: on listed configurations with DecidableEq and decided steps, a reading that never rises, falls exactly on the steps that cannot be undone and is 0 exactly on Branching.Returns exists iff ∀ x, ¬ Branching.Juncture P x x. Forward is no_zero_split_of_lost. Backward uses the witness strayCount (reached configurations that do not both lead back and return), with closed_along, returns_of_mutual (by Branching.step_back), stray_mono, self_stray, reach_decided, level_where_undone and count_lt. law_no_juncture (by Juncture.outcomes_differ) gives law_zero_split, so returning_split's ∃-form is a case of the relational split. Tests: Join3.zero_split (branching, no juncture), Join3.strays (0,0,3), Chain4.strays (3,2,0,4). law_split now names its reading, reachCount, rather than giving an ∃ that law_zero_split would cover; the name is kept."
+  },
+  {
+   "finding": "reachB_iff docstring says 'generalizes' reach_iff_leads, leaving out the DecidableEq trade",
+   "action": "fixed",
+   "note": "Its docstring and the module bullet now say that it drops the return premise in exchange for decided equality, as reach_decided's does."
+  },
+  {
+   "finding": "firstFrom / firstFrom_first repeat Onward.searchFrom's search",
+   "action": "removed",
+   "note": "firstFrom and firstFrom_first are gone. entryAt is now (Onward.searchFrom _ _).1. The first-place property is searchFrom_first (dsimp + split, 0 axioms). Moving it into Onward.lean is registered."
+  },
+  {
+   "finding": "count_mono / count_lt are universe-lifted copies of Continuity lemmas; returnRank_bound cites the stock lemma but calls the copy",
+   "action": "registered",
+   "note": "returnRank_bound's docstring now names the local count_lt. The fold is registered: BalanceRegions.lean line 75, {R : Type} becomes {R : Type u}, then delete the copies and repoint 5 callers."
+  },
+  {
+   "finding": "split_iff_enters docstring and module bullet say 'every course comes back'",
+   "action": "fixed",
+   "note": "Lead, bounded-form clause and module bullet now say 'meets a returning configuration (within n steps)'."
+  },
+  {
+   "finding": "zero_split_decides name does not match its premise (zero clause only)",
+   "action": "fixed",
+   "note": "Renamed to zero_level_decides in the module and its docstring. No other lane or file cites the old name (grep of tmp/)."
+  }
+ ],
+ "build": "Core Becoming.ConleySplit, run 13 through leanq: 74 theorems, 98 declarations, unclean [], with_axioms {}, no warnings, empty stderr. sha256 568cc798048b4e6a3ba97d4d895c80a8f16a19396b669692ff883cb8ab81f278. The call lister was rerun (run 14, calls.out). Lane total 14 runs, 3 of them this fixer's. Mathlib: n/a (no Mathlib-side file). The full suite was deliberately not run.",
+ "register": "# Lane conley (row MP): register, 30 November 2026\n\n## What the lane proves\n\n`Becoming.ConleySplit` proves a finite split with no topology. Under any process, a reading into `Nat` that never rises has the same value at configurations that reach each other (`level_where_undone`). Let a determined law have returning decided. It has a reading that never rises, is `0` exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration (`split_iff_enters`, through `Lasting.orbit_reaches_iff_variant`).\n\n- On listed configurations with decided equality, that reading is `returnRank`, bounded by the reached configurations that do not return (`returning_split`, `returnRank_bound`).\n- Counting on (`Nat.succ`) has no such reading (`succ_no_split`, by `falls_not_recurring`).\n- A split of every law gives weak excluded middle on equality (`split_needs_wem`).\n\nNow take a branching process on listed configurations, with decided equality and decided steps. The count of configurations reached never rises, and it falls exactly on the steps that cannot be undone (`reach_split`). A reading that is also `0` exactly on the returning configurations exists exactly when no configuration is a juncture for itself (`zero_split_iff_no_juncture`, on `Branching.Juncture`). A determined law has no juncture (`law_no_juncture`, by `Juncture.outcomes_differ`), so the deterministic split is a case of the relational one (`law_zero_split`). This is not Conley's theorem: there is no topology and no chain recurrence, and components are not separated.\n\n## Module and count\n\n- One core module: `overlay/Becoming/ConleySplit.lean`, sha256 `568cc798048b4e6a3ba97d4d895c80a8f16a19396b669692ff883cb8ab81f278`.\n- Run 13 (`run13.out`, copied to `build-ConleySplit.json`) is clean: 74 theorems, 98 declarations, `unclean: []`, `with_axioms: {}`, no warnings.\n- The lister was rerun on that file (`calls.out`, run 14). Every call that a docstring names matches it.\n- Lane runs: 14 (runs 12–14 by this fixer). The full suite was deliberately not run.\n\n## Second read: what was done\n\nAll of F1 to F11 had already been resolved. The new findings were handled as follows:\n\n1. **Heading.** Retitled \"The zero clause: exactly where no configuration is a juncture for itself\".\n2. **Stops short.** Pushed to its end. `zero_split_iff_no_juncture` is the iff; the condition is stated through the landed `Branching.Juncture P x x`. Its witness is `strayCount`, proved with `closed_along` and `returns_of_mutual` (the latter by `Branching.step_back`). Added `law_no_juncture` and `law_zero_split`, and tests `Join3.zero_split`, `Join3.strays` and `Chain4.strays`.\n   - `law_split` now names its reading, `reachCount`, instead of an ∃ that `law_zero_split` would cover. The name is kept.\n3. **`reachB_iff`.** The docstring now says that it trades the return premise for decided equality.\n4. **`firstFrom`.** Removed. `entryAt` is now `Onward.searchFrom`'s own search. Its first-place property is `searchFrom_first`, proved here.\n5. **`count_mono` / `count_lt`.** Kept as universe-lifted copies (see owed item 1). `returnRank_bound`'s docstring now names the local `count_lt`.\n6. **`split_iff_enters` and the module bullet.** Both now say \"meets a returning configuration\".\n7. **Rename.** `zero_split_decides` became `zero_level_decides`. No other lane or file cites the old name.\n\n## Owed\n\n1. **Universe lift in BalanceRegions** (owner: row MP's landing edit; check the board for a claim on BalanceRegions first).\n   - In `L/becoming/Becoming/BalanceRegions.lean`, line 75, `variable {R : Type}` (namespace `Continuity`) becomes `variable {R : Type u}`, with `universe u`, if the namespace still compiles.\n   - Then delete `ConleySplit.count_mono` and `ConleySplit.count_lt`. Call `Continuity.count_le_count` and `Continuity.count_lt_count` in `reachCount_le`, `reach_along`, `rank_le_unreturned`, `returnRank_bound` and `zero_split_iff_no_juncture`.\n2. **Move `searchFrom_first` into Onward** (owner: row MP's landing edit).\n   - Move it to `L/becoming/Becoming/Onward.lean`, right after `searchFrom`, as `Onward.searchFrom_first`, with the statement and proof unchanged.\n   - Repoint `ConleySplit.entryAt_first` to it.\n3. **Crosswalk `cx-dpc-attractor`** (owner: row MP's landing, through the crosswalk source `theories/becoming/results/atlas/entries/correspondences.json` and its render; never the generated `.md`).\n   - Replace \"A topology-free shadow of Conley's split seems near; that is my reading.\" with: \"A finite split with no topology is proved (`Becoming.ConleySplit`): under a law with returning decided, a reading that never rises, is 0 exactly on the returning configurations and falls exactly off them exists exactly when every course meets a returning configuration; it is not Conley's theorem (no chain recurrence, no separation of components).\"\n4. **Result record and home** (owner: row MP's landing): one record for `ConleySplit`, with its home in `02-MAP.md` beside `r-attraction-is-not-returning`, following `_process/RESULT-WORKFLOW.md`.\n5. **Kernel page line for row KP** (owner: MP sends it; owed in `OWED.md`): \"ConleySplit: cases of `Lasting.orbit_reaches_iff_variant` (`meets_iff_falls`, `entry_split_iff`) and `falls_not_recurring` (`no_fall_off_return`); its zero clause is exactly the absence of `Branching.Juncture P x x`, which adds a case to Junctures.\"\n6. **Row SY** (owner: MP tells SY's session; SY's tree cites this leaf when it lands): the names to cite are `returning_split`, `split_iff_enters` and `zero_split_iff_no_juncture`.\n\nLeft open, with no edit owed:\n\n- whether the `Prop` forms of the decisions suffice;\n- separating chain components;\n- the `RecurrentCore` restatement, which would stack on SY's unlanded branch.\n",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/overlay/Becoming/ConleySplit.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/REGISTER.md",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/build-ConleySplit.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/run13.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/calls.out"
+ ]
+}

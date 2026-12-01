@@ -1,0 +1,30 @@
+{"name": "Becoming.World.UnderExchange.alive_distinct", "uses": ["Becoming.World.UnderExchange.distinct_false", "Becoming.World.UnderExchange.true_not_in_false"]}
+{"name": "Becoming.World.UnderExchange.alive_iff", "uses": ["Becoming.World.UnderExchange.true_not_in_false"]}
+{"name": "Becoming.World.UnderExchange.apart", "uses": []}
+{"name": "Becoming.World.UnderExchange.conserves_alike", "uses": ["Becoming.World.UnderExchange.apart"]}
+{"name": "Becoming.World.UnderExchange.distinct_false", "uses": []}
+{"name": "Becoming.World.UnderExchange.drained_acting", "uses": []}
+{"name": "Becoming.World.UnderExchange.drained_counted", "uses": ["Becoming.World.UnderExchange.alive_distinct", "Becoming.World.UnderExchange.alive_iff"]}
+{"name": "Becoming.World.UnderExchange.drained_dependent", "uses": []}
+{"name": "Becoming.World.UnderExchange.drained_dissipative", "uses": ["Becoming.gives_nothing", "Becoming.total_zero"]}
+{"name": "Becoming.World.UnderExchange.drained_taking", "uses": ["Becoming.World.UnderExchange.take_pos"]}
+{"name": "Becoming.World.UnderExchange.drained_transmitting", "uses": []}
+{"name": "Becoming.World.UnderExchange.linear_balanced", "uses": ["Becoming.World.UnderExchange.linear_conserves_self", "Becoming.World.balanced_iff_conserves"]}
+{"name": "Becoming.World.UnderExchange.linear_conserves_self", "uses": []}
+{"name": "Becoming.World.UnderExchange.linear_embodied", "uses": []}
+{"name": "Becoming.World.UnderExchange.linear_equal_takes", "uses": []}
+{"name": "Becoming.World.UnderExchange.linear_premised", "uses": ["Becoming.World.Premised.of", "Becoming.World.UnderExchange.drained_acting", "Becoming.World.UnderExchange.drained_counted", "Becoming.World.UnderExchange.drained_dependent", "Becoming.World.UnderExchange.drained_dissipative", "Becoming.World.UnderExchange.drained_taking", "Becoming.World.UnderExchange.drained_transmitting", "Becoming.World.UnderExchange.linear_balanced", "Becoming.World.UnderExchange.linear_embodied"]}
+{"name": "Becoming.World.UnderExchange.linear_takes", "uses": []}
+{"name": "Becoming.World.UnderExchange.not_read_on_premised_worlds", "uses": ["Becoming.World.UnderExchange.linear_premised", "Becoming.World.UnderExchange.squared_premised", "Becoming.World.UnderExchange.standing_not_read_up_to_unit_under_exchange"]}
+{"name": "Becoming.World.UnderExchange.not_read_on_premised_worlds_with_taking", "uses": ["Becoming.World.UnderExchange.linear_premised", "Becoming.World.UnderExchange.linear_takes", "Becoming.World.UnderExchange.squared_premised", "Becoming.World.UnderExchange.squared_takes", "Becoming.World.UnderExchange.standing_not_read_up_to_unit_under_exchange"]}
+{"name": "Becoming.World.UnderExchange.not_scaled", "uses": ["Becoming.World.UnderExchange.apart"]}
+{"name": "Becoming.World.UnderExchange.squared_agree", "uses": ["Becoming.UnreadStandings.le_squared", "Becoming.UnreadStandings.lt_relabelled", "Becoming.UnreadStandings.pos_squared", "Becoming.World.UnderExchange.conserves_alike", "Becoming.World.UnderExchange.takes_iff"]}
+{"name": "Becoming.World.UnderExchange.squared_balanced", "uses": ["Becoming.World.UnderExchange.conserves_alike", "Becoming.World.UnderExchange.linear_conserves_self", "Becoming.World.balanced_iff_conserves"]}
+{"name": "Becoming.World.UnderExchange.squared_embodied", "uses": ["Becoming.UnreadStandings.pos_squared"]}
+{"name": "Becoming.World.UnderExchange.squared_premised", "uses": ["Becoming.World.Premised.of", "Becoming.World.UnderExchange.drained_acting", "Becoming.World.UnderExchange.drained_counted", "Becoming.World.UnderExchange.drained_dependent", "Becoming.World.UnderExchange.drained_dissipative", "Becoming.World.UnderExchange.drained_taking", "Becoming.World.UnderExchange.drained_transmitting", "Becoming.World.UnderExchange.squared_balanced", "Becoming.World.UnderExchange.squared_embodied"]}
+{"name": "Becoming.World.UnderExchange.squared_takes", "uses": []}
+{"name": "Becoming.World.UnderExchange.squared_unequal_takes", "uses": ["Becoming.World.UnderExchange.apart"]}
+{"name": "Becoming.World.UnderExchange.standing_not_read_up_to_unit_under_exchange", "uses": ["Becoming.World.UnderExchange.squared_agree", "Becoming.World.not_read_up_to_unit_of_pair"]}
+{"name": "Becoming.World.UnderExchange.take_pos", "uses": []}
+{"name": "Becoming.World.UnderExchange.takes_iff", "uses": []}
+{"name": "Becoming.World.UnderExchange.true_not_in_false", "uses": []}

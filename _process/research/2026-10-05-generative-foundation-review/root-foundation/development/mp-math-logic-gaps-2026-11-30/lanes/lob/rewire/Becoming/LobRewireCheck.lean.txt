@@ -1,0 +1,39 @@
+import Becoming.LobFrame
+import Becoming.ProcessRepresentation
+import Becoming.CommonResponse
+
+/-!
+Receipt for the rewiring owed by lane lob (not a lane module; not for landing). It checks that
+`Becoming.run_yan`'s body can be replaced by a call of `yan_of_line`, and that `Below` is the
+ranked frame at `rank := id` for the two ranked laws, as stated.
+-/
+
+namespace Becoming.LobRewireCheck
+
+open Generative
+open Becoming
+open Becoming.LobFrame
+
+universe u v
+
+/-- The body owed for `Becoming.run_yan`: a call of `yan_of_line` at the run's states. -/
+theorem run_yan_by_line {S : Type u} {A : Type v} {P : Process S A} (r : Run P) :
+    «延» (Steps P) «一» (r.state 0) :=
+  yan_of_line r.state rfl fun n => ⟨⟨r.act n, r.step n⟩, trivial⟩
+
+/-- `Below` is the ranked frame at `rank := id`: uniqueness and existence apply as stated. -/
+theorem below_fixed_iff_approx {F : (Nat → Prop) → Nat → Prop} (mod : Modalized Below F)
+    {K : Nat → Prop} : (∀ n, K n ↔ F K n) ↔ ∀ n, K n ↔ approx F (n + 1) n :=
+  modalized_fixed_iff_approx (rank := id) mod
+
+theorem below_fixed_exists {F : (Nat → Prop) → Nat → Prop} (mod : Modalized Below F) :
+    ∀ n, approx F (n + 1) n ↔ F (fun m => approx F (m + 1) m) n :=
+  modalized_fixed_exists (rank := id) mod
+
+/-- The global form of `lob_excludes_reflexive` through the stock T-correspondence, offered only if
+the integrator wants frozen test (6)'s named call: Löb and T everywhere leave no point. A seating. -/
+theorem lob_and_inside_empty {S : Type u} {R : S → S → Prop} (lob : ∀ P x, LobAt R P x)
+    (inside : ∀ (P : S → Prop) x, Kernel.Modal.Box R P x → P x) (x : S) : False :=
+  lobAt_irrefl (fun P => lob P x) ((«诸承在内当且仅当自反» R).mp inside x)
+
+end Becoming.LobRewireCheck

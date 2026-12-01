@@ -33,7 +33,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Returns with synergy (depending on the product of own and groupmates' amounts) are not stated, nor which sharing actual groups have: a member gaining for every unit its group holds, or a share of what is given divided, is a premise, and other readings of the group are stated only through the general law.
+- The additive rule takes the sharing rule as a premise. `GroupReturns.rises_iff_synergy` treats equal sizes, a quadratic shared base and a private rate linear in the whole group's holding, including the keeper.
 - How the groups are founded, and how the share of the spread among them changes over generations, enter as given: the rule reads them at the step.
 - That keeping is better where it is selected for: the rule reads the counts; a result that ranks courses states the order its theorem takes.
 - **Counterexample:** Returns that meet the rule at assortment one need not win: with two thirds of the spread among pairs, b = 3 and c = 2 the whole selects against keeping (Partly.below_one), and with the keepers apart the same returns that select for keeping with them together select against it (Founding.either_verdict). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean)
@@ -51,7 +51,7 @@ Canonical source: [SelectionLevels.lean](../../../../experiments/integrated-corr
 <a id="next--下一步"></a>
 ## Next
 
-Returns with synergy; how assortment changes over generations; an independent review.
+Wanted. Synergy from other members alone at general amounts, assortment as group sizes diverge, and an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -80,8 +80,9 @@ Hamilton (1964) for kin and Hamilton (1975) reading the Price equation's among-g
 - related, not a proved adapter: [selection-term-over-generations](selection-term-over-generations.md). The step law read through raises_exact_iff.
 - related, not a proved adapter: [shaping-selected-among-groups](shaping-selected-among-groups.md). The capacity to shape a rule, a group's shared part what its shapers give, is a case of returns kept.
 - related, not a proved adapter: [unequal-groups-not-decided-by-the-spread-among-groups](unequal-groups-not-decided-by-the-spread-among-groups.md). The form the verdict at unequal sizes does not go through, beside the form it goes through.
+- related, not a proved adapter: [group-selection-under-synergy-mixing-and-inexact-transmission](group-selection-under-synergy-mixing-and-inexact-transmission.md). Group selection under mixing, synergy and inexact transmission
 
-**Used by:** [derived-evolutionary-drawdown-and-transitions](derived-evolutionary-drawdown-and-transitions.md) · [endogenous-order-scope-coevolution-and-nash](endogenous-order-scope-coevolution-and-nash.md) · [shaping-selected-among-groups](shaping-selected-among-groups.md) · [unequal-groups-not-decided-by-the-spread-among-groups](unequal-groups-not-decided-by-the-spread-among-groups.md)
+**Used by:** [derived-evolutionary-drawdown-and-transitions](derived-evolutionary-drawdown-and-transitions.md) · [endogenous-order-scope-coevolution-and-nash](endogenous-order-scope-coevolution-and-nash.md) · [group-selection-under-synergy-mixing-and-inexact-transmission](group-selection-under-synergy-mixing-and-inexact-transmission.md) · [shaping-selected-among-groups](shaping-selected-among-groups.md) · [unequal-groups-not-decided-by-the-spread-among-groups](unequal-groups-not-decided-by-the-spread-among-groups.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -113,7 +114,8 @@ Aliases: `returns to groupmates`, `Hamilton's rule`, `assortment below one`, `gr
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 7 November 2026, CX: this said ranking goes through the comparison C, where a ranking of courses needs C or a premise in its place (07 §4), the correction LM1 made in other records; corrected. No law, premise or proof changed.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

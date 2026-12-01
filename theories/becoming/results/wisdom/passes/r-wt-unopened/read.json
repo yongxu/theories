@@ -1,0 +1,35 @@
+{
+ "id": "r-wt-unopened",
+ "reader": "Codex astra (ultra effort), one reading team per tradition, for row WT; checked by the row's session and by row WS's validator",
+ "date": "2026-11-29",
+ "scope": "Traditions the crosswalk had not opened: Japan (Shinto, Nishida, Watsuji, Ninomiya, Ishida Baigan), Korea (T'oegye, Yulgok, Donghak), island Southeast Asia (gotong royong, musyawarah, the Balinese subak, kapwa), Persia (the Gāthās, Saʿdī), the ancient Near East (Gilgamesh, Hammurabi, Ptahhotep) and Mesoamerica (Nahua, Maya).",
+ "method": "Each teaching's passage read online in its original, with edition, locator and URL; recognized by meaning in the theorem stock before a law was called missing. Basis as it stands: stored where the text is verbatim in a hashed file in sources/ (path and sha256, with a named decoder where needed, including the tier A import of 30 November), cited with edition and URL otherwise, recalled where unchecked; modern copyrighted originals withheld with work, locator and URL.",
+ "absent": [
+  "a law on the map for: Engishiki, book VIII, Great Purification on the Last Day of the Sixth  (Sixth-month purification, §7, removal of)",
+  "a law on the map for: Choe Je-u, Donggyeong Daejeon (Nonhakmun §6, reply of the voice to Choe)",
+  "a law on the map for: Choe Je-u, Donggyeong Daejeon (Nonhakmun §§13–14, gloss on serving Heav)",
+  "a law on the map for: Son Byeong-hui, Daejong jeonguiseol (Statement of the definition 人乃天)",
+  "a law on the map for: Sukarno, Lahirnya Panca Sila (Closing paragraphs on five principles co)",
+  "a law on the map for: Engishiki, book VIII, Great Purification on the Last Day of the Sixth  (Sixth-month purification, §7, the kami i)",
+  "an open stored edition of Engishiki, book VIII, Great Purification on the Last Day of the Sixth  (licence not stated by norito.sumeragi-iyasaka.com; to be confirmed, or an open edition fou)",
+  "an open stored edition of Ishida Baigan, Tohi mondō (licence not stated by ir.kagoshima-u.ac.jp; to be confirmed, or an open edition found)",
+  "an open stored edition of Choe Je-u, Donggyeong Daejeon (licence not stated by www.hanfuture.pe.kr; to be confirmed, or an open edition found)",
+  "an open stored edition of Hōtokukun (報徳訓), teaching of Ninomiya Sontoku (licence not stated by www.nishogakusha-kanbun.net; to be confirmed, or an open edition fou)",
+  "an open stored edition of Iryeon, Samguk yusa (licence not stated by db.history.go.kr; to be confirmed, or an open edition found)",
+  "an open stored edition of Son Byeong-hui, Daejong jeonguiseol (licence not stated by dic.newreligions.org; to be confirmed, or an open edition found)",
+  "an open stored edition of Alonso de Molina, Vocabulario en lengua castellana y mexicana y mexica (licence not stated by nahuatl.wired-humanities.org; to be confirmed, or an open edition fo)",
+  "an open stored edition of Florentine Codex, Nahua contributors with Bernardino de Sahagún (licence not stated by florentinecodex.getty.edu; to be confirmed, or an open edition found)",
+  "a stored text of The Instruction of Ptahhotep (no licence stated by the site)"
+ ],
+ "summary": {
+  "en": "48 sayings in 11 languages and 7 system roots (4 stored, 44 cited, 0 recalled; 16 withheld for copyright), 31 links (9 agreement, 9 scope, 2 divergence, 5 contrary, 6 with no counterpart), 32 terms.",
+  "zh": "交汇图未曾打开的传统：说法48条，11种语言、7个体系根（存档4、引据44、凭记忆0；因版权未录原文16）；链接31条（相合9、定域9、相分2、反读5、无对应6）；术语32条。"
+ },
+ "recheck": [
+  "s-japanese-baigan-better-cloth",
+  "s-japanese-baigan-merchant-and-stipend",
+  "s-japanese-hotoku-land-and-labor",
+  "s-japanese-hotoku-last-years-work",
+  "s-japanese-hotoku-next-years-provisions"
+ ]
+}

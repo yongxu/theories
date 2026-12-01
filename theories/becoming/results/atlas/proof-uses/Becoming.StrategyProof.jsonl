@@ -1,0 +1,87 @@
+{"name": "Becoming.StrategyProof.Ballot.eq_of_view_eq", "uses": ["Becoming.ArrowAggregation.view_gt", "Becoming.ArrowAggregation.view_lt", "Becoming.StrategyProof.Ballot.tieless", "Becoming.StrategyProof.ge_of_not_strict"]}
+{"name": "Becoming.StrategyProof.Ballot.strict_of_not_strict", "uses": ["Becoming.StrategyProof.Ballot.tieless", "Becoming.StrategyProof.ge_of_not_strict"]}
+{"name": "Becoming.StrategyProof.Ballot.tieless", "uses": []}
+{"name": "Becoming.StrategyProof.TopBallot.is_top", "uses": []}
+{"name": "Becoming.StrategyProof.bool_ne", "uses": []}
+{"name": "Becoming.StrategyProof.choice_congr_views", "uses": ["Becoming.ArrowAggregation.view_gt", "Becoming.StrategyProof.monotone_of_strategyProof"]}
+{"name": "Becoming.StrategyProof.clamp_between", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.le_natMin", "Becoming.CoreHelpers.natMax_le", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.CoreHelpers.natMin_le_left", "Becoming.CoreHelpers.natMin_le_right"]}
+{"name": "Becoming.StrategyProof.extend_restrict_choice", "uses": ["Becoming.StrategyProof.extend_strict", "Becoming.StrategyProof.lift_keeps_choice", "Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.lift_top", "Becoming.StrategyProof.monotone_of_strategyProof"]}
+{"name": "Becoming.StrategyProof.extend_strict", "uses": ["Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.retract_of"]}
+{"name": "Becoming.StrategyProof.extensional_of_strategyProof", "uses": ["Becoming.StrategyProof.Ballot.tieless", "Becoming.StrategyProof.ge_of_not_strict"]}
+{"name": "Becoming.StrategyProof.fin3_ne", "uses": []}
+{"name": "Becoming.StrategyProof.ge_of_not_strict", "uses": []}
+{"name": "Becoming.StrategyProof.gibbard_satterthwaite", "uses": ["Becoming.ArrowAggregation.arrow", "Becoming.StrategyProof.lift_keeps_choice", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pair_choice_iia", "Becoming.StrategyProof.refine_views", "Becoming.StrategyProof.welfare_iia", "Becoming.StrategyProof.welfare_pareto"]}
+{"name": "Becoming.StrategyProof.gibbard_satterthwaite_range", "uses": ["Becoming.StrategyProof.gibbard_satterthwaite", "Becoming.StrategyProof.onRange_onto", "Becoming.StrategyProof.onRange_restrict", "Becoming.StrategyProof.onRange_strategyProof"]}
+{"name": "Becoming.StrategyProof.indicator_eq_one", "uses": []}
+{"name": "Becoming.StrategyProof.indicator_le_one", "uses": []}
+{"name": "Becoming.StrategyProof.induced_total", "uses": ["Becoming.StrategyProof.lands_in", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pairSet_mem", "Becoming.StrategyProof.pairSet_swap", "Becoming.StrategyProof.restrict"]}
+{"name": "Becoming.StrategyProof.induced_trans", "uses": ["Becoming.StrategyProof.lands_in", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pairSet_right", "Becoming.StrategyProof.pair_sub_triple_ab", "Becoming.StrategyProof.pair_sub_triple_ac", "Becoming.StrategyProof.pair_sub_triple_bc", "Becoming.StrategyProof.restrict", "Becoming.StrategyProof.tripleSet_first", "Becoming.StrategyProof.tripleSet_mem"]}
+{"name": "Becoming.StrategyProof.lands_in", "uses": ["Becoming.StrategyProof.lift_top", "Becoming.StrategyProof.pareto_of_onto"]}
+{"name": "Becoming.StrategyProof.liftGe_total", "uses": ["Becoming.ArrowAggregation.WO.total"]}
+{"name": "Becoming.StrategyProof.liftGe_trans", "uses": ["Becoming.ArrowAggregation.WO.trans", "Becoming.StrategyProof.bool_ne"]}
+{"name": "Becoming.StrategyProof.lift_ge_inside", "uses": ["Becoming.StrategyProof.bool_ne"]}
+{"name": "Becoming.StrategyProof.lift_keeps_choice", "uses": ["Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.lift_top", "Becoming.StrategyProof.monotone_of_strategyProof"]}
+{"name": "Becoming.StrategyProof.lift_strict_inside", "uses": ["Becoming.StrategyProof.lift_ge_inside"]}
+{"name": "Becoming.StrategyProof.lift_tieless", "uses": ["Becoming.StrategyProof.Ballot.tieless", "Becoming.StrategyProof.bool_ne"]}
+{"name": "Becoming.StrategyProof.lift_top", "uses": ["Becoming.StrategyProof.bool_ne"]}
+{"name": "Becoming.StrategyProof.med3_mid", "uses": ["Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.StrategyProof.natMax_of_ge", "Becoming.StrategyProof.natMax_of_le"]}
+{"name": "Becoming.StrategyProof.med3_swap12", "uses": ["Becoming.CoreHelpers.natMax_comm", "Becoming.StrategyProof.natMin_swap"]}
+{"name": "Becoming.StrategyProof.med3_swap23", "uses": ["Becoming.StrategyProof.med3_mid"]}
+{"name": "Becoming.StrategyProof.median_between", "uses": ["Becoming.StrategyProof.clamp_between", "Becoming.StrategyProof.fin3_ne", "Becoming.StrategyProof.med3_swap12", "Becoming.StrategyProof.med3_swap23", "Becoming.StrategyProof.min_le_max"]}
+{"name": "Becoming.StrategyProof.median_nearer", "uses": ["Becoming.Decided.exists_mem", "Becoming.Regulation.Between.gap_falls", "Becoming.Regulation.Between.stays", "Becoming.StrategyProof.median_between"]}
+{"name": "Becoming.StrategyProof.median_outvoted", "uses": []}
+{"name": "Becoming.StrategyProof.median_strategyProof", "uses": ["Becoming.StrategyProof.median_nearer"]}
+{"name": "Becoming.StrategyProof.median_strategyProofOn", "uses": ["Becoming.Regulation.Between.gap_le", "Becoming.StrategyProof.median_between"]}
+{"name": "Becoming.StrategyProof.median_unanimous", "uses": ["Becoming.StrategyProof.med3_mid"]}
+{"name": "Becoming.StrategyProof.min_le_max", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.natMin_le_left"]}
+{"name": "Becoming.StrategyProof.monotone_of_strategyProof", "uses": ["Becoming.StrategyProof.extensional_of_strategyProof", "Becoming.StrategyProof.one_voter_monotone"]}
+{"name": "Becoming.StrategyProof.natMax_of_ge", "uses": []}
+{"name": "Becoming.StrategyProof.natMax_of_le", "uses": []}
+{"name": "Becoming.StrategyProof.natMin_swap", "uses": ["Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right"]}
+{"name": "Becoming.StrategyProof.onRange_onto", "uses": ["Becoming.StrategyProof.onRange_restrict"]}
+{"name": "Becoming.StrategyProof.onRange_restrict", "uses": ["Becoming.StrategyProof.extend_restrict_choice"]}
+{"name": "Becoming.StrategyProof.onRange_strategyProof", "uses": ["Becoming.StrategyProof.extend_strict"]}
+{"name": "Becoming.StrategyProof.oneA_outcome", "uses": []}
+{"name": "Becoming.StrategyProof.oneTrue_outcome", "uses": []}
+{"name": "Becoming.StrategyProof.one_voter_monotone", "uses": ["Becoming.StrategyProof.Ballot.strict_of_not_strict"]}
+{"name": "Becoming.StrategyProof.pairChoice_cases", "uses": []}
+{"name": "Becoming.StrategyProof.pairChoice_strategyProof", "uses": ["Becoming.StrategyProof.pair_step", "Becoming.StrategyProof.tallies_le", "Becoming.StrategyProof.tally_le_one"]}
+{"name": "Becoming.StrategyProof.pairSet_left", "uses": []}
+{"name": "Becoming.StrategyProof.pairSet_mem", "uses": []}
+{"name": "Becoming.StrategyProof.pairSet_out", "uses": []}
+{"name": "Becoming.StrategyProof.pairSet_right", "uses": []}
+{"name": "Becoming.StrategyProof.pairSet_swap", "uses": []}
+{"name": "Becoming.StrategyProof.pair_choice_iia", "uses": ["Becoming.StrategyProof.lands_in", "Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.lift_top", "Becoming.StrategyProof.monotone_of_strategyProof", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pairSet_mem", "Becoming.StrategyProof.pair_strict_transfer"]}
+{"name": "Becoming.StrategyProof.pair_step", "uses": ["Becoming.StrategyProof.wo_asymm", "Becoming.StrategyProof.wo_irrefl"]}
+{"name": "Becoming.StrategyProof.pair_strict_transfer", "uses": ["Becoming.ArrowAggregation.view_gt", "Becoming.ArrowAggregation.view_lt", "Becoming.StrategyProof.wo_irrefl"]}
+{"name": "Becoming.StrategyProof.pair_sub_triple_ab", "uses": []}
+{"name": "Becoming.StrategyProof.pair_sub_triple_ac", "uses": []}
+{"name": "Becoming.StrategyProof.pair_sub_triple_bc", "uses": []}
+{"name": "Becoming.StrategyProof.pareto_of_onto", "uses": ["Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.lift_top", "Becoming.StrategyProof.monotone_of_strategyProof", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pairSet_out", "Becoming.StrategyProof.pairSet_right", "Becoming.StrategyProof.unanimous_top", "Becoming.StrategyProof.wo_asymm", "Becoming.StrategyProof.wo_irrefl"]}
+{"name": "Becoming.StrategyProof.randomDictatorship_sd_strategyProof", "uses": ["Becoming.StrategyProof.TopBallot.is_top", "Becoming.StrategyProof.indicator_eq_one", "Becoming.StrategyProof.indicator_le_one", "Becoming.total_le"]}
+{"name": "Becoming.StrategyProof.randomDictatorship_shared", "uses": ["Becoming.StrategyProof.indicator_le_one", "Becoming.length_finBelow", "Becoming.mem_finBelow", "Becoming.total_lt_of_mem", "Becoming.total_ones"]}
+{"name": "Becoming.StrategyProof.randomDictatorship_unanimous", "uses": ["Becoming.StrategyProof.indicator_eq_one", "Becoming.length_finBelow", "Becoming.total_congr", "Becoming.total_ones"]}
+{"name": "Becoming.StrategyProof.randomDictatorship_wall", "uses": ["Becoming.StrategyProof.randomDictatorship_sd_strategyProof", "Becoming.StrategyProof.randomDictatorship_shared", "Becoming.StrategyProof.randomDictatorship_unanimous", "Becoming.StrategyProof.topAt_top"]}
+{"name": "Becoming.StrategyProof.range_two_wall", "uses": ["Becoming.StrategyProof.oneA_outcome", "Becoming.StrategyProof.pairChoice_cases", "Becoming.StrategyProof.pairChoice_strategyProof", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pairSet_mem", "Becoming.StrategyProof.pairSet_right"]}
+{"name": "Becoming.StrategyProof.refine_view", "uses": ["Becoming.ArrowAggregation.lex_view"]}
+{"name": "Becoming.StrategyProof.refine_views", "uses": ["Becoming.ArrowAggregation.view_self", "Becoming.StrategyProof.Ballot.eq_of_view_eq", "Becoming.StrategyProof.refine_view"]}
+{"name": "Becoming.StrategyProof.restrict", "uses": ["Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.lift_top", "Becoming.StrategyProof.monotone_of_strategyProof"]}
+{"name": "Becoming.StrategyProof.retract_of", "uses": []}
+{"name": "Becoming.StrategyProof.strategyProof_iff_byUpdate", "uses": ["Becoming.StrategyProof.extensional_of_strategyProof", "Becoming.StrategyProof.update_other", "Becoming.StrategyProof.update_self"]}
+{"name": "Becoming.StrategyProof.strategyProof_iff_monotone", "uses": ["Becoming.StrategyProof.monotone_of_strategyProof", "Becoming.StrategyProof.strategyProof_of_monotone"]}
+{"name": "Becoming.StrategyProof.strategyProof_of_monotone", "uses": ["Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.lift_top", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pairSet_out", "Becoming.StrategyProof.pairSet_right", "Becoming.StrategyProof.update_other", "Becoming.StrategyProof.update_self", "Becoming.StrategyProof.wo_asymm", "Becoming.StrategyProof.wo_irrefl"]}
+{"name": "Becoming.StrategyProof.tallies_le", "uses": ["Becoming.total_le"]}
+{"name": "Becoming.StrategyProof.tally_le_one", "uses": []}
+{"name": "Becoming.StrategyProof.topAt_top", "uses": []}
+{"name": "Becoming.StrategyProof.tripleSet_first", "uses": []}
+{"name": "Becoming.StrategyProof.tripleSet_mem", "uses": []}
+{"name": "Becoming.StrategyProof.two_outcomes_wall", "uses": ["Becoming.StrategyProof.oneTrue_outcome", "Becoming.StrategyProof.pairChoice_strategyProof"]}
+{"name": "Becoming.StrategyProof.unanimous_top", "uses": ["Becoming.StrategyProof.monotone_of_strategyProof", "Becoming.StrategyProof.wo_irrefl"]}
+{"name": "Becoming.StrategyProof.update_other", "uses": []}
+{"name": "Becoming.StrategyProof.update_self", "uses": []}
+{"name": "Becoming.StrategyProof.view_congr", "uses": []}
+{"name": "Becoming.StrategyProof.welfare_iia", "uses": ["Becoming.ArrowAggregation.view_swap", "Becoming.StrategyProof.pair_choice_iia", "Becoming.StrategyProof.refine_view", "Becoming.StrategyProof.view_congr"]}
+{"name": "Becoming.StrategyProof.welfare_pareto", "uses": ["Becoming.StrategyProof.lift_strict_inside", "Becoming.StrategyProof.pairSet_left", "Becoming.StrategyProof.pairSet_right", "Becoming.StrategyProof.pareto_of_onto", "Becoming.StrategyProof.wo_irrefl"]}
+{"name": "Becoming.StrategyProof.wo_asymm", "uses": ["Becoming.ArrowAggregation.WO.total"]}
+{"name": "Becoming.StrategyProof.wo_irrefl", "uses": ["Becoming.StrategyProof.wo_refl"]}
+{"name": "Becoming.StrategyProof.wo_refl", "uses": ["Becoming.ArrowAggregation.WO.total"]}

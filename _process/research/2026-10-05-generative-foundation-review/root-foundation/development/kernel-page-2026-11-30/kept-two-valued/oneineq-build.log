@@ -1,0 +1,22 @@
+{
+  "tree": "/private/tmp/claude-501/-Users-ren--claude-spares-spare-KfmaeW/94997dac-ed6f-4423-9522-9fbf50718353/scratchpad/fitcheck",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/fitcheck-9ecd15b4eab62d70",
+  "modules": 15,
+  "ran": [
+    "Becoming.FitCheck.OneInequality",
+    "BecomingFitCheckOneInequalityAxiomAudit"
+  ],
+  "reused": 14,
+  "unclean": [],
+  "audits": {
+    "Becoming.FitCheck.OneInequality": {
+      "theorems": 11,
+      "declarations": 14,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.FitCheck.OneInequality": 3.058,
+    "BecomingFitCheckOneInequalityAxiomAudit": 0.436
+  }
+}

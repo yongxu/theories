@@ -11,9 +11,9 @@
 ## Laws
 
 1. With finitely many formations listed and reach decided, every formation lies within the influence closure of one whose acts return. So every significance making each such formation's presupposition sub-true at its influence closure and standpoint-invariant is the continuation condition: covering is met by the flow. (`Becoming.Flow.covered_by_returning`, `Becoming.Flow.unrestricted_of_returning_standpointInvariant`)
-   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 2. Held de se along being affected at the formations whose acts return, with no step, the condition holds exactly where they lie in one loop, which is exactly where, held de se along affecting, it is standpoint-invariant at them. One formation every other can affect at some remove, affecting nothing beyond itself, is enough. (`Becoming.Flow.returning_influence_unrestricted_iff`, `Becoming.Flow.returning_influence_unrestricted_iff_invariant`)
-   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 3. Covering from activity, read with every formation that exchanges with some condition a standpoint, covers each such formation by reflexivity alone, and says nothing of one that exchanges with nothing. Along feeding, by the formations whose acts return, it fails: in Clearing the clearer takes from its resource and lies within no returning formation's feeding closure. (`Becoming.Flow.covering_of_acting`, `Becoming.Clearing.dweller_feeding_closed`, `Becoming.Clearing.clearer_beyond_returning_feeding`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
@@ -62,6 +62,8 @@ In a finite digraph every vertex reaches a sink strongly connected component, on
 - **formal-reuse**: [standpoints-read-off-a-flow](standpoints-read-off-a-flow.md). Flow.Returning and ownClosure_standpointInvariant_atReturning_iff.
 - **formal-reuse**: [what-the-step-across-standpoints-reaches](what-the-step-across-standpoints-reaches.md). ownClosure_unrestricted_iff.
 - related, not a proved adapter: [self-concern-through-dependence](self-concern-through-dependence.md). Where the centers lie within one another's closures, the de se readings are one; here along affecting at the returning formations, and along being affected it is the condition.
+
+**Used by:** [what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md)
 
 <a id="sources--来源"></a>
 ### Sources

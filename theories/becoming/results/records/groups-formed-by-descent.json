@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "With exact transmission, groups formed by descent from groups uniform in an amount keep their values: nothing is selected within them and selection is among the lineages alone; where the lower lineages end, the mean never falls below where it started.",
     "zh": "传递精确时，由在某量上均匀之组的世系形成的组保持其值：组内无选择，选择只在世系之间；较低世系终止时，均值从不低于起点。"
@@ -74,8 +74,8 @@
   ],
   "does_not_show": [
     {
-      "en": "Migration between lineages and inexact transmission are not stated, nor how assortment changes over generations; groups founded mixed, with additive returns to groupmates, are stated in record selection-with-returns-to-groupmates.",
-      "zh": "世系间迁移与不精确的传递未陈述，聚合在世代中如何变化亦未陈述；混合建立的组在可加的组员间回报下见记录 selection-with-returns-to-groupmates。",
+      "en": "Uniform-founder descent here uses exact inheritance. The adjacent group-return result treats prescribed changes of assortment and inexact transmission pooled by parent group.",
+      "zh": "本条的创始组内部一致，世系精确传递。相邻的群组回报结果处理指定混合下的聚集变化，以及按亲代组汇总的非精确传递。",
       "kind": "scope"
     },
     {
@@ -111,8 +111,8 @@
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261020T181337.294917Z）：Becoming.SelectionLevels 与 Becoming.GroupEnding 的每项声明公理报告为空；检查器并核对核心纯净。在一个会话中构建并审查，没有另设审查者；作者审查见研究第 281 节；未经人的独立审查。"
   },
   "next_delta": {
-    "en": "How assortment changes over generations; migration between lineages; inexact transmission; an independent review.",
-    "zh": "聚合在世代中如何变化；世系间迁移；不精确的传递；独立审查。"
+    "en": "Wanted. Size-weighted assortment in mixed-founded lineages whose sizes diverge, migration beyond prescribed mixing, partial observation and an independent review.",
+    "zh": "待求。混合创始的世系大小分化时按大小加权的聚集程度，超出指定混合方式的迁移，只观察部分成员的情形，以及独立审读。"
   },
   "correspondence": {
     "en": "Hamilton 1975 read the Price equation's among-group share through assortment (relatedness within groups): with groups formed by descent from uniform founders (clonal groups, the haystack limit) the within-group part vanishes and selection is among groups alone. Readings: whether selection among groups accumulates or falls back is fixed by how the next groups are formed.",
@@ -212,6 +212,20 @@
         "en": "Within one whole founded by one part, a lineage confined to its conditions in excess has no member once they end, and where next founders carry their founder's value the mean founding value rises exactly where selection among wholes goes for it.",
         "zh": "在由一个部分奠基的整体内，局限于过度之条件的世系在其终结后不再有成员；下一批奠基者携带原奠基者之值时，平均奠基值恰在整体间选择为它时上升。"
       }
+    },
+    {
+      "id": "group-selection-under-synergy-mixing-and-inexact-transmission",
+      "detail": {
+        "en": "Group selection under mixing, synergy and inexact transmission",
+        "zh": "混合、协同及传递有偏差时的群组选择"
+      }
+    },
+    {
+      "id": "wholes-as-units-of-selection",
+      "detail": {
+        "en": "When an offspring-whole list determines the change in member mean",
+        "zh": "何时可由子代整体名单判定成员均值的变化"
+      }
     }
   ],
   "references": [
@@ -294,7 +308,7 @@
         "Becoming.SelectionLevels.within_for_of_rises",
         "Becoming.SelectionLevels.within_none_of_uniform"
       ],
-      "sha256": "ea9d8944a79dbde1b94b75921b88716f0a39c5f181af873617a7d4b9e3a57fb8"
+      "sha256": "2e473ccf1d4a4317e1748b691a28b0653f5948c3f85541b5eace46fc81b4eb55"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupEnding.lean",
@@ -387,18 +401,18 @@
     {
       "path": "theories/becoming/history/THE-THEORY-OF-EVOLUTION.md",
       "role": "statement",
-      "sha256": "952109cef534744b1d75f28e85eb30e5632f3a380ea3b051874aea2767735708"
+      "sha256": "85c34547ff3e822bb1bd7a098e98bd73d42db50b658e8a42439314e7e5c64004"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
       "declarations": [
         "Becoming.nil_of_length_zero"
       ]
@@ -473,6 +487,10 @@
     {
       "en": "9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.",
       "zh": "2026年11月9日，工作板条目 WB：据 Ren 11 月 8–9 日之言重述伦理之框架：两个前提称为排序之果所用之两种读法，排序为排序者所持，不求外来之根据；主张、假设与 Lean 皆不变。"
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }

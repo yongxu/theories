@@ -1,0 +1,10 @@
+<!-- 04-LIFE.md#passing-and-transmission -->
+See [the best learner](#r-best-skill-under-independent-copying).
+
+<!-- 04-LIFE.md#drift -->
+| <a id="r-best-skill-under-independent-copying"></a>**Best skill under independent copying** ([record](../results/records/best-skill-under-independent-copying.md)) | *N*>0 learners copy the preceding best by one-level gains or losses, independently within and across cohorts. For gain weight *a*>0 and loss weight *b*, the expected best first exceeds its teacher after one handoff at size ≤*b*+1 (`Becoming.PassingOn.first_rising_size`). From there (`PassingOn.handoff_bias`) the share ending at or below its start vanishes along odd horizons (`PassingOn.kept_across_generations`). | Equal rise/fall weights split odd horizons evenly; one draw shared across generations keeps the disfavoured side at 1/3 (`PassingOn.copied_luck_wall`). |
+
+**Reading.** With Henrich (2004): below that size the best tends to finish below its start along odd horizons except at a tie (`PassingOn.lost_across_generations`), although his Gumbel gains grow with ln *N*. The [Bhagavad Gītā 4.1–3](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ext/bhagvg_u.htm) recounts a teaching lost over a long succession.
+
+<!-- 04-LIFE.md#r-fixation-by-drift -->
+**Reading.** Self-refitting matches `Drift.sampled_succ` by `rfl` when each round fully replaces a two-kind pool of size *N* with *N* independent uniform draws with replacement. From 0<*h*<*N* copies, loss weighs (*N*−*h*)ᴺ of *N*ᴺ (`Drift.lost_weight`) and absence persists (`Drift.sampled_none`). `Drift.varied_vanishes` and `Drift.fixation` bound mixed and fixed histories. Recovery by mutation is unmodeled.

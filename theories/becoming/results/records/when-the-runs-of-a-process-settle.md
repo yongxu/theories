@@ -59,7 +59,7 @@ Enough.assured_iff splits assured enough into a part about the target and every 
 - related, not a proved adapter: [the-boundary-of-enough-under-undetermined-laws](the-boundary-of-enough-under-undetermined-laws.md). There assured enough is every reachable stay meeting the target and every run settling; here when the runs keep changing, and that where assured enough holds no reachable change can be undone.
 - related, not a proved adapter: [continued-change-needs-openness](continued-change-needs-openness.md). There, under enclosure, a world cannot be refuted to come to rest, a negative form; here the negative form for the runs of a process is exact on the process, and the positive form is calibrated at LPO.
 
-**Used by:** [what-a-method-comes-to-say-in-the-limit](what-a-method-comes-to-say-in-the-limit.md)
+**Used by:** [what-a-method-comes-to-say-in-the-limit](what-a-method-comes-to-say-in-the-limit.md) · [where-unilateral-improvement-comes-to-rest](where-unilateral-improvement-comes-to-rest.md)
 
 **Law family:** Settling (lead: this record). Whether a run settles is whether it is decided that it changes again. The members calibrate settling three ways, and the three differ: that no run keeps changing does not give settling, already LPO for two configurations (the lead); in a world a list holds, settling wherever no reachable change can be undone is exactly LPO (the-last-change-of-a-run); every schedule settling is exactly Σ⁰₂ excluded middle (how-often-couplings-act). Members: [the-last-change-of-a-run](the-last-change-of-a-run.md) · [how-often-couplings-act](how-often-couplings-act.md).
 

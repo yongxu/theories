@@ -1,0 +1,50 @@
+{"name": "Becoming.ConleyResolution.Witness.coarse_returns", "uses": ["Becoming.Reach.refl"]}
+{"name": "Becoming.ConleyResolution.Witness.codes", "uses": []}
+{"name": "Becoming.ConleyResolution.Witness.count_merges", "uses": []}
+{"name": "Becoming.ConleyResolution.Witness.decidesLe", "uses": []}
+{"name": "Becoming.ConleyResolution.Witness.exact_at_zero", "uses": ["Becoming.ConleyResolution.Witness.decidesLe", "Becoming.ConleyResolution.Witness.law_not_returns", "Becoming.ConleyResolution.Witness.line_exact", "Becoming.ConleyResolution.exact_law_split", "Becoming.ConleyResolution.quasi_exact_law_separate", "Becoming.ConleySplit.Merge3.every", "Becoming.Kernel.Enriched.QuasiDist.refl"]}
+{"name": "Becoming.ConleyResolution.Witness.fine_not_returns", "uses": ["Becoming.ConleyResolution.Witness.decidesLe", "Becoming.ConleyResolution.chainEdge_decides", "Becoming.ConleySplit.Merge3.every", "Becoming.ConleySplit.branchReturnsB_iff"]}
+{"name": "Becoming.ConleyResolution.Witness.law_not_returns", "uses": ["Becoming.ConleyResolution.Witness.fine_not_returns", "Becoming.ConleyResolution.quasi_returns_chain_returns"]}
+{"name": "Becoming.ConleyResolution.Witness.line_exact", "uses": []}
+{"name": "Becoming.ConleyResolution.Witness.merge_at_coarse", "uses": ["Becoming.ConleyResolution.Witness.codes", "Becoming.ConleyResolution.Witness.decidesLe", "Becoming.ConleyResolution.chain_separate", "Becoming.ConleySplit.Merge3.every"]}
+{"name": "Becoming.ConleyResolution.Witness.zero_le_needed", "uses": ["Becoming.Kernel.Enriched.QuasiDist.refl"]}
+{"name": "Becoming.ConleyResolution.bit_lt", "uses": []}
+{"name": "Becoming.ConleyResolution.bit_split", "uses": ["Becoming.ConleyResolution.double_ne_odd", "Becoming.ConleyResolution.half_eq"]}
+{"name": "Becoming.ConleyResolution.bits_agree", "uses": ["Becoming.ConleyResolution.bit_split"]}
+{"name": "Becoming.ConleyResolution.bits_congr", "uses": ["Becoming.ConleyResolution.bits_le"]}
+{"name": "Becoming.ConleyResolution.bits_le", "uses": ["Becoming.Continuity.cond_le_cond"]}
+{"name": "Becoming.ConleyResolution.bits_lt", "uses": ["Becoming.ConleyResolution.bit_lt", "Becoming.ConleyResolution.bits_le", "Becoming.Continuity.cond_le_cond"]}
+{"name": "Becoming.ConleyResolution.bits_lt_pow", "uses": ["Becoming.ConleyResolution.cond_le_one", "Becoming.ConleyResolution.succ_add_eq"]}
+{"name": "Becoming.ConleyResolution.chainEdge_decides", "uses": []}
+{"name": "Becoming.ConleyResolution.chain_reach_iff_law", "uses": ["Becoming.ConleyResolution.chain_step_iff_law", "Becoming.ConleyResolution.law_reach_chain", "Becoming.Reach.map"]}
+{"name": "Becoming.ConleyResolution.chain_reach_mono", "uses": ["Becoming.ConleyResolution.chain_step_mono", "Becoming.Reach.map"]}
+{"name": "Becoming.ConleyResolution.chain_returns_mono", "uses": ["Becoming.ConleyResolution.chain_reach_mono", "Becoming.ConleyResolution.chain_step_mono"]}
+{"name": "Becoming.ConleyResolution.chain_separate", "uses": ["Becoming.ConleyResolution.chainEdge_decides", "Becoming.ConleyResolution.reach_separate"]}
+{"name": "Becoming.ConleyResolution.chain_step_iff_law", "uses": ["Becoming.ConleyResolution.law_step_chain"]}
+{"name": "Becoming.ConleyResolution.chain_step_mono", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans"]}
+{"name": "Becoming.ConleyResolution.classCode_separates", "uses": ["Becoming.ConleyResolution.bits_agree", "Becoming.ConleyResolution.bits_congr", "Becoming.ConleyResolution.decide_congr'", "Becoming.ListTests.decide_true_iff"]}
+{"name": "Becoming.ConleyResolution.code_falls_iff_count_falls", "uses": ["Becoming.ConleyResolution.reachCode_along", "Becoming.ConleySplit.reach_split", "Becoming.Reach.of_step"]}
+{"name": "Becoming.ConleyResolution.cond_le_one", "uses": []}
+{"name": "Becoming.ConleyResolution.count_congr", "uses": ["Becoming.Continuity.count_le_of_imp"]}
+{"name": "Becoming.ConleyResolution.decide_congr'", "uses": []}
+{"name": "Becoming.ConleyResolution.double_ne_odd", "uses": ["Becoming.ConleyResolution.succ_add_eq", "Becoming.ConleyResolution.succ_ne_zero'"]}
+{"name": "Becoming.ConleyResolution.exact_law_separate", "uses": ["Becoming.ConleyResolution.bits_congr", "Becoming.ConleyResolution.chainEdge_decides", "Becoming.ConleyResolution.chain_reach_iff_law", "Becoming.ConleyResolution.reachB_eq", "Becoming.ConleyResolution.reach_separate", "Becoming.ConleySplit.lawEdge_decides", "Becoming.ConleySplit.law_returns_iff_reach"]}
+{"name": "Becoming.ConleyResolution.exact_law_split", "uses": ["Becoming.ConleyResolution.chainEdge_decides", "Becoming.ConleyResolution.chain_reach_iff_law", "Becoming.ConleyResolution.count_congr", "Becoming.ConleyResolution.reachB_eq", "Becoming.ConleySplit.lawEdge_decides", "Becoming.ConleySplit.law_split"]}
+{"name": "Becoming.ConleyResolution.half_eq", "uses": []}
+{"name": "Becoming.ConleyResolution.law_reach_chain", "uses": ["Becoming.ConleyResolution.law_step_chain", "Becoming.Reach.map"]}
+{"name": "Becoming.ConleyResolution.law_step_chain", "uses": []}
+{"name": "Becoming.ConleyResolution.quasi_exact_law_separate", "uses": ["Becoming.ConleyResolution.exact_law_separate", "Becoming.Kernel.Enriched.QuasiDist.refl"]}
+{"name": "Becoming.ConleyResolution.quasi_returns_chain_returns", "uses": ["Becoming.ConleyResolution.returns_chain_returns", "Becoming.Kernel.Enriched.QuasiDist.refl"]}
+{"name": "Becoming.ConleyResolution.reachB_eq", "uses": ["Becoming.ConleySplit.reachB_iff"]}
+{"name": "Becoming.ConleyResolution.reachCode_along", "uses": ["Becoming.ConleyResolution.bits_lt", "Becoming.ConleyResolution.reachCode_le", "Becoming.ConleySplit.level_where_undone", "Becoming.ConleySplit.reachB_iff", "Becoming.ListTests.false_of_not_true", "Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
+{"name": "Becoming.ConleyResolution.reachCode_eq_iff", "uses": ["Becoming.ConleyResolution.bits_agree", "Becoming.ConleyResolution.reachCode_le", "Becoming.ConleySplit.level_where_undone", "Becoming.ConleySplit.reachB_iff", "Becoming.Reach.of_step", "Becoming.Reach.refl"]}
+{"name": "Becoming.ConleyResolution.reachCode_le", "uses": ["Becoming.ConleyResolution.bits_le", "Becoming.ConleySplit.reachB_iff", "Becoming.Reach.trans"]}
+{"name": "Becoming.ConleyResolution.reachCode_lt_pow", "uses": ["Becoming.ConleyResolution.bits_lt_pow"]}
+{"name": "Becoming.ConleyResolution.reach_separate", "uses": ["Becoming.ConleyResolution.reachCode_along", "Becoming.ConleyResolution.reachCode_eq_iff", "Becoming.ConleyResolution.reachCode_le", "Becoming.Reach.of_step"]}
+{"name": "Becoming.ConleyResolution.returns_chain_returns", "uses": ["Becoming.ConleyResolution.law_reach_chain", "Becoming.ConleyResolution.law_step_chain", "Becoming.ConleySplit.law_returns_iff_reach"]}
+{"name": "Becoming.ConleyResolution.separating_decides", "uses": []}
+{"name": "Becoming.ConleyResolution.separating_decides_mutual", "uses": ["Becoming.ConleyResolution.separating_decides"]}
+{"name": "Becoming.ConleyResolution.separating_iff_decided", "uses": ["Becoming.ConleyResolution.classCode_separates"]}
+{"name": "Becoming.ConleyResolution.separating_iff_decided_mutual", "uses": ["Becoming.ConleyResolution.separating_iff_decided", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
+{"name": "Becoming.ConleyResolution.succ_add_eq", "uses": []}
+{"name": "Becoming.ConleyResolution.succ_ne_zero'", "uses": []}

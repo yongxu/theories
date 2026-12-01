@@ -18,6 +18,7 @@
 {"name": "Becoming.Map.step_reaches", "uses": ["Becoming.«所及之传递»"]}
 {"name": "Becoming.Map.step_reaches_of_le", "uses": ["Becoming.«所及之传递»"]}
 {"name": "Becoming.Map.«生守相杂»", "uses": ["Becoming.Map.fork_chain_begins"]}
+{"name": "Becoming.yan_of_line", "uses": []}
 {"name": "Becoming.«不穷则延»", "uses": ["Becoming.«相续之续»"]}
 {"name": "Becoming.«不穷有终之定当且仅当排中»", "uses": []}
 {"name": "Becoming.«传则异»", "uses": []}

@@ -879,10 +879,8 @@ theorem metAboveAlong_iff_line {t : Nat} {g : F} {c : C} {m : Nat} :
 /-- The image of a line under a map carrying each continuation to a continuation is a line. -/
 theorem line_image {α β : Type} {R₁ E₁ : «际» α} {R₂ E₂ : «际» β} (φ : α → β)
     (step : ∀ x y, «续» R₁ E₁ x y → «续» R₂ E₂ (φ x) (φ y)) {x y : α}
-    (line : «相续» R₁ E₁ x y) : «相续» R₂ E₂ (φ x) (φ y) := by
-  induction line with
-  | one k => exact .one (step _ _ k)
-  | more k _ ih => exact .more (step _ _ k) ih
+    (line : «相续» R₁ E₁ x y) : «相续» R₂ E₂ (φ x) (φ y) :=
+  «保之及» φ step line
 
 /-- **A carried step is a step between the formations named.** Through a re-identification, a
 continuation (续) under activity of the carried continuation is one of the original between the

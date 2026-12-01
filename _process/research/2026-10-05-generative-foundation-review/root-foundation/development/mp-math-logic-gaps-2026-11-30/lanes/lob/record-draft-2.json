@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "id": "self-trust-only-for-what-is-proved",
+  "title": {
+    "en": "Löb’s theorem from the derivability conditions"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-29T21:24:14+00:00",
+  "statement": {
+    "en": "Where provability meets six derivability conditions and some sentence is provably equivalent to its own provability implying P, that P’s provability implies P is proved exactly where P is: self-trust holds only for what is already proved."
+  },
+  "laws": [
+    {
+      "en": "For sentences with an implication, a box and a set of proved sentences meeting modus ponens, weakening, distribution of a premise, necessitation, distribution of the box over implication and the 4-condition: if ψ is provably equivalent to box ψ ⇒ P and box P ⇒ P is proved, then P is proved.",
+      "declarations": [
+        "Becoming.LobDerivability.Derivability",
+        "Becoming.LobDerivability.syl",
+        "Becoming.LobDerivability.lob_of_fixed"
+      ]
+    },
+    {
+      "en": "Where P has such a sentence, box P ⇒ P is proved exactly where P is.",
+      "declarations": [
+        "Becoming.LobDerivability.trust_iff_proved"
+      ]
+    },
+    {
+      "en": "A theory proving box P ⇒ P without proving P has no fixed point of s ↦ box s ⇒ P up to provable equivalence, so no substitution family says its diagonal formula x ↦ box (sub x x) ⇒ P: the Löb formula is a case of the kernel’s diagonal gap.",
+      "declarations": [
+        "Becoming.LobDerivability.ProvEq",
+        "Becoming.LobDerivability.lob_moves",
+        "Becoming.LobDerivability.diagonal_unrepresentable"
+      ]
+    },
+    {
+      "en": "Propositions, with implication, the identity box and truth as provability, meet the conditions, and Curry’s (C ↔ (C → Q)) → Q is the instance with C as the Löb sentence.",
+      "declarations": [
+        "Becoming.LobDerivability.prop_derivability",
+        "Becoming.LobDerivability.curry_of_lob"
+      ]
+    },
+    {
+      "en": "The kernel box over a relation, with pointwise implication and holding at every point as provability, meets the six conditions exactly where the relation is transitive.",
+      "declarations": [
+        "Becoming.LobDerivability.frame_derivability_iff"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Sentences, implication, the box and the set of proved sentences are supplied, and the six conditions are premises, distribution of a premise taken as a rule."
+    },
+    {
+      "en": "The Löb sentence for P, provably equivalent to its own box implying P, is supplied as a hypothesis; no arithmetic, coding or diagonal lemma is stated."
+    },
+    {
+      "en": "The obstacle to trusting a successor reads the law with the successor’s provability as the box. It needs that box to meet all six conditions relative to one’s own proved sentences, necessitation and the 4-condition among them, and P to have a Löb sentence relative to it."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That the obstruction holds without the 4-condition: on the successor frame of the naturals every other condition holds and falsity has a Löb sentence, its box implying falsity is valid, and falsity is not.",
+      "kind": "non-implication",
+      "witness": "Becoming.LobDerivability.lob_needs_four"
+    },
+    {
+      "en": "That it holds without necessitation: with the box constantly false, every other condition holds, every proposition has a Löb sentence and is trusted, and falsity is not proved.",
+      "kind": "non-implication",
+      "witness": "Becoming.LobDerivability.trust_without_necessitation"
+    },
+    {
+      "en": "That arithmetic, or any given theory, meets the derivability conditions or has a Löb sentence for P: both are hypotheses.",
+      "kind": "scope"
+    },
+    {
+      "en": "That a given successor’s provability meets the conditions relative to one’s own proofs: the obstacle to trusting it is the law read under that premise, a recognition.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Pure core, Init-only: the joint scratch build of row MP’s modules over the core reports no unclean module and an empty axiom list for LobDerivability (12 theorems, 16 declarations), and a lister run on the final bytes shows the stock laws each proof calls. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the source at landing."
+  },
+  "next_delta": {
+    "en": "Construct the Löb sentence from a substitution family meeting a representability premise, so that the diagonal lemma’s part becomes a theorem beside the kernel’s diagonal gap and the supplied fixed point a built one."
+  },
+  "correspondence": {
+    "en": "Löb (1955) answered Henkin’s question with the derivability conditions of Hilbert and Bernays (1939), in Löb’s form: necessitation, distribution and the 4-condition (locators unverified). Here they are taken over any sentences, in rule form, with the Löb sentence supplied in place of the diagonal lemma. Read at P := falsity, with box falsity ⇒ falsity as consistency, the first law is the derivability-condition form of Gödel’s second incompleteness theorem (1931). The obstacle for a self-modifying agent trusting a successor is the Löbian obstacle of tiling agents (Yudkowsky and Herreshoff 2013); Curry’s paradox (Curry 1942) as the identity-box case is a known remark; with the identity box, the step of the first law’s proof through distribution of a premise and the 4-condition is the contraction by which Curry’s argument uses its hypothesis twice."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LobDerivability.lean",
+  "aliases": [
+    "Becoming.LobDerivability.lob_of_fixed"
+  ],
+  "dependencies": [
+    {
+      "id": "readings-within-what-they-read",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "diagonal_unrepresentable applies the kernel’s gap_unsaid, which that record’s Diagonal.gap_unsaid restates, with likeness as provable equivalence, the map s ↦ box s ⇒ P, and lob_moves as the premise that the map moves every value."
+      }
+    },
+    {
+      "id": "a-response-common-over-a-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "frame_derivability_iff reads the 4-condition as the closure under the relation of every boxed region: forward through «诸承闭当且仅当传递», backward through «传递则承闭», the 4-correspondence of that record’s third law."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "lob-axiom-where-every-branch-ends",
+      "detail": {
+        "en": "The frame side: where the kernel box obeys Löb’s axiom, pointwise, with modalized fixed points and FairBot and PrudentBot on the frame of finite depths."
+      }
+    },
+    {
+      "id": "self-reference-does-not-certify-itself",
+      "detail": {
+        "en": "curry_of_lob states the statement of Curry’s theorem there as lob_of_fixed’s identity-box case; a recognition, not a call, since the module holding it imports only Std and the core cannot import it."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LobDerivability.lean",
+      "role": "proof",
+      "sha256": "4c49e1540f79465ca867ce1c4d1e338e02378444ff7cbd108534a2910a1ea037",
+      "declarations": [
+        "Becoming.LobDerivability.Derivability",
+        "Becoming.LobDerivability.ProvEq",
+        "Becoming.LobDerivability.syl",
+        "Becoming.LobDerivability.lob_of_fixed",
+        "Becoming.LobDerivability.trust_iff_proved",
+        "Becoming.LobDerivability.lob_moves",
+        "Becoming.LobDerivability.diagonal_unrepresentable",
+        "Becoming.LobDerivability.prop_derivability",
+        "Becoming.LobDerivability.curry_of_lob",
+        "Becoming.LobDerivability.frame_derivability_iff",
+        "Becoming.LobDerivability.lob_needs_four",
+        "Becoming.LobDerivability.trust_without_necessitation"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md",
+      "role": "provenance",
+      "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane lob, on Ren’s “let’s add them all” (the provenance source): added beside lob-axiom-where-every-branch-ends. A first reader’s findings were taken: frame_derivability became an iff with transitivity, calling the stock 4-correspondence both ways; lob_needs_four gained the failure of the 4-condition, through lob_of_fixed; a theorem that only renamed lob_of_fixed at falsity was removed, its reading kept in the docstring. A second reader asked that the successor reading name its premises and that the proof’s use of transitivity be worded as such; both done, the code unchanged."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

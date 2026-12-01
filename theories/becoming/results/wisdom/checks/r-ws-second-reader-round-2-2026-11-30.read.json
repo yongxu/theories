@@ -1,0 +1,50 @@
+{
+ "id": "r-ws-second-reader-round-2-2026-11-30",
+ "owner": "WS",
+ "reader": "a fresh Opus agent session started by row WS for round 2; it wrote none of the links and saw neither round 1's packets and verdicts nor the owners' revisions",
+ "date": "2026-11-30",
+ "scope": "the samples of the round-2 rule frozen in row WS's PLAN.md (sha256 08a5641912630cab3ed8e988ee1058cea34bee93848b47a5d42efb3f3d5525cc, committed at 28563a4cf before any read): row DT's pass at c8e924912, 22 of its 22 links; row WD's pass at 9b715e1a7, 29 of its 199, each drawn by its own seeded generator (second_reader_round2.py)",
+ "method": [
+  "Blind packets: the saying, and the law the link names, without the link's relation, part or note; the definitions in registry.json as at 2fabada68 (relation_meanings, relation_tests); the reader names the step that decided each link.",
+  "Row DT's theme links carried the theme's law paragraph from row DT's page without its closing sentence about a saying; row WD's links carried the records under cases.",
+  "For row WD, where step 1 found the named law does not speak to the saying, the reader searched the 646 records by meaning and gave other_law: a record that does, or null.",
+  "Verdicts computed afterwards by the rule's definitions. Where a no-counterpart link meets a no-counterpart reading that names another law (s-chinese-shu: what-the-step-across-standpoints-reaches), the verdict is agree by the rule's letter, and the reader holds that a law does speak to the saying."
+ ],
+ "absent": [],
+ "results": {
+  "DT": {
+   "sample": 22,
+   "agree": 11,
+   "near": 1,
+   "disagree": 10,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.545,
+   "agree_of_judged": 0.5,
+   "cannot_judge_of_sample": 0.0,
+   "pass": false
+  },
+  "WD": {
+   "sample": 29,
+   "agree": 13,
+   "near": 2,
+   "disagree": 13,
+   "cannot_judge": 1,
+   "agree_or_near_of_judged": 0.536,
+   "agree_of_judged": 0.464,
+   "cannot_judge_of_sample": 0.034,
+   "pass": false
+  }
+ },
+ "definition_points": [
+  "step 1: the reader took 'the matter the law is about' as what the law's statement is about, not the name of the theme or wisdom it is grouped under; read by the theme's name, several of row DT's no-counterparts would be divergence",
+  "step 2: whether an evaluative naming (盛德, 大业; 执中为近之) counts as a remainder",
+  "divergence's example 'that a turn must come' against contrary-reading's 'shows not to follow', where where-a-run-turns shows a turn need not come (物極必反, read contrary-reading)",
+  "a dictionary gloss (Molina's nepantla) asserts no claim, and no step fits it",
+  "agreement's 'the law's whole point': whether a record's side clauses count"
+ ],
+ "summary": {
+  "en": "Neither re-read pass passes round 2: row DT agree or near 54.5% of judged, agree 50.0%, cannot judge 0%; row WD 53.6%, 46.4%, 3.4%. 15 of the 23 disagreements are decided at step 1: the saying does not speak to the matter of the law its link names, most where a saying was linked by a theme's or wisdom's name to that theme's law. For several the reader names a law that does speak to them (row WD: relative-position-is-zero-sum twice, what-the-step-across-standpoints-reaches for 恕, re-optimizing-above-a-renewal-ends-it for 知足知止, a-need-with-a-cap twice); for others it finds none (Qur'an 55:9's just weight; Ghazālī's renunciation; reverence as the beginning of knowledge). The rest split between scope and divergence over whether a value word in the saying is a remainder. Nothing is deleted or rewritten; each owner decides.",
+  "zh": "两个重读后的批次在第二轮均未通过：DT 已判断者中同意或相近 54.5%，同意 50.0%，无法判断 0%；WD 为 53.6%、46.4%、3.4%。23 条不同中有 15 条在第一步判定：说法并不谈及其链接所指定律所关涉之事，多因说法是按主题或智慧之名、链到该主题的定律上。对其中若干条，读者指出了确实谈及它的定律（WD：relative-position-is-zero-sum 两条；恕 对 what-the-step-across-standpoints-reaches；知足知止 对 re-optimizing-above-a-renewal-ends-it；a-need-with-a-cap 两条）；另一些则无（古兰经 55:9 的公平称量；安萨里的弃世；敬畏为知识之始）。其余不同落在范围与分歧之间：说法中的价值词是否算作剩余。链接不删不改，由各行自行决定。"
+ },
+ "recheck": []
+}

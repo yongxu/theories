@@ -54,7 +54,7 @@
 {"name": "Becoming.Web.includesAcross_reidentify", "uses": ["Becoming.Reidentify.new_old", "Becoming.Reidentify.old_new", "Becoming.Web.Linked.of_carry", "Becoming.Web.Linked.to_carry"]}
 {"name": "Becoming.Web.line_continuing", "uses": []}
 {"name": "Becoming.Web.line_held", "uses": []}
-{"name": "Becoming.Web.line_image", "uses": []}
+{"name": "Becoming.Web.line_image", "uses": ["Becoming.«保之及»"]}
 {"name": "Becoming.Web.line_linked", "uses": []}
 {"name": "Becoming.Web.line_reidentify", "uses": ["Becoming.Reidentify.new_old", "Becoming.Reidentify.old_new", "Becoming.Web.carry_step_iff", "Becoming.Web.line_image", "Becoming.Web.occurrence_eq"]}
 {"name": "Becoming.Web.linked_iff_line", "uses": ["Becoming.Web.Linked.line", "Becoming.Web.line_linked"]}

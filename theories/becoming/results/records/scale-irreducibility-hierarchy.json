@@ -37,8 +37,7 @@
       "declarations": [
         "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
         "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
-        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
-        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues"
       ]
     },
     {
@@ -55,15 +54,14 @@
       ]
     },
     {
-      "en": "In L3, incompatible (Z, X) breaks joint POVMs; Bell states match under local+Z-basis summaries yet break epsilon < 1 X-X summaries and bellPhiPlus reaches CHSH 2*sqrt(2); Type I center scales from Fin ((m+1)^k) to Fin ((m+1)^(k+1)) and local widening restores alarm contrast, unified across 4 regimes.",
+      "en": "In L3, incompatible (Z, X) breaks joint POVMs; Bell states match under local+Z-basis summaries yet break epsilon < 1 X-X summaries and bellPhiPlus reaches CHSH 2*sqrt(2); Type I center scales from Fin ((m+1)^k) to Fin ((m+1)^(k+1)) and local widening restores alarm contrast.",
       "declarations": [
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
-        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
       ]
     },
     {
@@ -113,7 +111,7 @@
     },
     {
       "kind": "non-implication",
-      "en": "ScaleIrreducibility never derives Unrestricted concern or normativity from dynamics (scaleIrreducibility_not_entails); actual-world matching stays fallible under Rule 2."
+      "en": "ScaleIrreducibility never derives Unrestricted concern or normativity from dynamics: AlikeWithinDepthSeparatedAtNext holds at every depth (alikeWithinDepthSeparatedAtNext_holds), and the core schemas Becoming.dynamicsLaw_admits_rival and dynamicsLaw_cannot_entail_unrestricted apply to it; actual-world matching stays fallible under Rule 2."
     }
   ],
   "standard_boundaries": [
@@ -150,8 +148,7 @@
     "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
     "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
     "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-    "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump"
   ],
   "dependencies": [
     {
@@ -162,10 +159,10 @@
       }
     },
     {
-      "id": "universal-process-kernel-and-periodic-table",
+      "id": "universal-process-kernel-and-classicality-separations",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Shares Tier 0a quotient-blindness framing (Becoming.Frame) and 4-regime Periodic Table architecture across L1, L2, and L3."
+        "en": "Shares Tier 0a quotient-blindness framing (Becoming.Frame) and four-quadrant conjunction architecture across L1, L2, and L3."
       }
     },
     {
@@ -203,13 +200,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "be1c72fafecc359b9115dfe1909fdc291ea8f840e1eebf34f5836a5f7fefb294"
+      "sha256": "69d20674548e587270ab6e1635c69542e3e24cb4ed0540fdb4b6578098a7fa80"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "ef03ae375913cbf9b5169f748642727e6a4b64fc8ced10336704350bda0c0562"
+      "sha256": "5f19f929d8aeae156e6598be796029d9fc06fc3352d73f15693b4e01fa4b79a3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
@@ -228,11 +225,10 @@
         "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
         "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited",
         "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds",
-        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
       ],
-      "sha256": "69a58cc2bb9b444e568dcb183bb0a28bc4baae6e12946dadf3eb2062abd6656d"
+      "sha256": "6935087abc4b28ce803f7378d01479f3132b171ba09999d7094eb6042811dc48"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
@@ -260,15 +256,7 @@
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
       ],
-      "sha256": "de63195581ee53182f97a2a60335a1037a6294e1ce5bd988ea54db156b552197"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
-      "role": "proof",
-      "declarations": [
-        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
-      ],
-      "sha256": "ba9cdca4a1a3427be8c139c0229696a2cdd9f57446aae5e1e9a681a4044bf0b5"
+      "sha256": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
@@ -286,13 +274,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2495303f597ccedea3f0dc1859eefb517b8f53989d0675c37395179f9372ed22"
+      "sha256": "cf1ac7b726129b589b578b58a3a2b8c2851d1d5b5d0dbc7d9ea66150cf342e51"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "1318a02243541ab10c10528653d2089e0e8abe394e47fda02f38abb5a2a59462"
+      "sha256": "547c7f9d83aeb85b4f735123058ba23913e42ad2981159043af4462ed095045e"
     },
     {
       "path": "experiments/scale-irreducibility-lab/RESULTS.md",
@@ -304,7 +292,7 @@
       "path": "experiments/scale-irreducibility-lab/README.md",
       "role": "review",
       "declarations": [],
-      "sha256": "5baca4d0935f7761db2a192f6ed0ebe11add55b1e67abc1c449242c5910ff796"
+      "sha256": "973006ffea87e180cf1df41d2a6aa1f0c544f6c5571047f17d51e96e45d3e9ff"
     }
   ],
   "proof_bindings": [
@@ -338,6 +326,15 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `scaleLiftHierarchyLaw_holds` → `alikeWithinDepthSeparatedAtNext_holds`. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NP stage B): ScaleIrreducibility.PeriodicTable → ScaleIrreducibility.FourQuadrants and scale_irreducibility_periodic_table → scaleIrreducibility_four_quadrants_hold (one four-part conjunction; nothing periodic is proved). Statements and proofs unchanged. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): scaleIrreducibility_four_quadrants_hold, which only gathered the Core, ContinuousMargin, OperatorBoundary and UniversalKernel theorems recorded in the laws above, is retired with its module ScaleIrreducibility.FourQuadrants. Law 5 no longer claims a four-regime union; the theorem is removed from the declarations and aliases, and the module from the references. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): scaleIrreducibility_not_entails, which only applied Becoming.CausalConeDownstream.causal_cone_metaethical_firewall and dynamicsLaw_admits_rival to alikeWithinDepthSeparatedAtNext_holds, is retired; law 3 no longer lists it, and the non-implication names the witness and the core schemas. AI-written."
     }
   ]
 }

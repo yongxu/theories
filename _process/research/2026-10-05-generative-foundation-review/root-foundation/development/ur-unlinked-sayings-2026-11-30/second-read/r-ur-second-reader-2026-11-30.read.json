@@ -1,0 +1,47 @@
+{
+ "id": "r-ur-second-reader-2026-11-30",
+ "owner": "UR",
+ "reader": "two fresh Claude Opus agent sessions (A and B), started by row UR's session; neither wrote a link nor saw a lane's report, the pass, or the other's packet; each given the rule, version 5 of the definitions as kept in the row's study, and its packet",
+ "date": "2026-11-30",
+ "scope": "the sample of row UR's rule in its second form (PLAN.md in the row's study, sha256 0a30f7800d357257b14869d900cc50da70866010168cb1fb2727a132f52a15e8, committed at 1a2c2cf857 before any link was drawn): 43 of the pass's 342 links as merged at 7d33c89f3f, every lane at least three; odd numbers to reader A (22), even to reader B (21)",
+ "method": [
+  "Blind packets under version 5 of the relation definitions: the saying as its pass holds it and the law's record whole through the store's packet_record; never the link's relation, part, note, reader or lane. Each verdict names what decided it.",
+  "Twelve entries had no text in the packet though the first readers had found the passages in stored editions; the packet builder did not carry them. Reader A first read several of these from its own knowledge or a summary, reader B two. Each was then given the stored passage (the source's words only) and re-read it there: no relation changed, and reader A's entry for Thucydides V.105 became cannot-judge, the stored OCR being unreadable at the clause that carries the claim. Three of reader A's entries stay read otherwise and say so (al-Ghazālī from its own knowledge; Lyons and Whyte from the cited PDFs).",
+  "A blind packet shows a saying's whole text and not which clause a link reads. One disagreement (司馬法) is of that kind: the link reads the first clause, the pass links the second clause separately, and the reader's reason gives the link's relation for the first clause read alone. It is scored as a disagreement, as the rule says.",
+  "Verdicts are scored against the links as merged before the draw; the row's session revised links afterwards (revisions.jsonl in its study), and a revised link counts as unread for a later round."
+ ],
+ "absent": [],
+ "results": {
+  "UR": {
+   "sample": 43,
+   "agree": 35,
+   "near": 1,
+   "disagree": 5,
+   "cannot_judge": 2,
+   "agree_or_near_of_judged": 0.878,
+   "agree_of_judged": 0.854,
+   "cannot_judge_of_sample": 0.047,
+   "pass": true,
+   "by_link_relation": {
+    "scope": "6 read: 2 agree, 4 disagree (3 read as divergence, 1 as contrary-reading)",
+    "contrary-reading": "2 read: 1 near (divergence), 1 cannot judge",
+    "no-counterpart": "11 read: 10 agree, 1 disagree (a law found)",
+    "divergence": "24 read: 23 agree, 1 cannot judge"
+   }
+  }
+ },
+ "definition_points": [
+  "a quoted text with two clauses the law decides differently (司馬法: 好戰必亡 and 忘戰必危): judged clause by clause, or split into two sayings",
+  "whether a subject word narrows the claim (kāma in the Yayāti verse and Manu 2.94): desire as seeking more than now, which the law proves never rests, or seeking with any target, against which the law proves a seeking that rests",
+  "a reason-clause joined by iti (Abhidharmakośa III.19): part of the saying, or another claim of the sentence",
+  "a saying one half of which the record proves and the other half of which the record lists as not represented (Ibn Khaldūn on taxation): divergence for the whole, or a split",
+  "a saying that, restricted to the record, restates the record's own definition (Anselm; Vātsyāyana): divergence under step 3, though it sits closer to the record than any other divergence; version 5 has no relation for it",
+  "step 1 gives no test for whether a cognitive act (establishing a means of knowledge) falls under a statement about performing a task (Nyāyasūtra 2.1.19)",
+  "whether 'to want nothing' (Politics VII.5) says 'fed from nothing beyond'"
+ ],
+ "summary": {
+  "en": "Row UR's pass qualifies under version 5: of 41 links judged, 36 agree or near (87.8%) and 35 agree (85.4%); 2 of 43 could not be judged. Scope is its weakest relation: of six scope links read, two were agreed. The row's session then revised nine links and reviewed every scope link.",
+  "zh": "UR 行批次在第五版下合格：已判断的41条中，同意或相近36条（87.8%），同意35条（85.4%）；43条中有2条无法判断。定域是其最弱的关系：所读六条定域链接中，同意者两条。其后该行会话修订九条链接，并复核了全部定域链接。"
+ },
+ "recheck": []
+}

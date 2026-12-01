@@ -22,7 +22,8 @@ Formalizes the L1 constructive variational cone:
 across receipt-driven online refinement (`R`), endogenous boundary interior & optimality,
 compositional witness pooling & shared-reserve gates (`⊗`), Board Rule 9 bridges
 (`OpenComposition`, `HandoffOptionEntry`, `PulseSiteCapDiscovery`, `DynamicSiteCapDiscovery`,
-`ProjectedLaws`, `HeldForReading`), the `not_entails` firewall from an inhabited statement (`Significance`),
+`ProjectedLaws`, `HeldForReading`), an inhabited statement (`closedLoopKeepsFloorAndSplits_phaseSys`) for the
+core `not_entails` schemas of `Significance`,
 and concrete `C1–C3` falsifier witnesses.
 -/
 
@@ -1923,7 +1924,7 @@ theorem strictNonDrainGate_rejects_net_drain (sp : SharedPoolParams)
       exact ⟨hNext, Nat.le_trans hInit hNext⟩
   exact ⟨hIff, hRej, hCert.kernel ⟨Nat.le_refl _, hInit⟩, hOrb⟩
 
-/-! ## 6. `not_entails` Firewall from an Inhabited Statement -/
+/-! ## 6. An Inhabited Statement for the Core `not_entails` Schemas -/
 
 
 structure GenViabilitySystem (X Act : Type) where
@@ -1953,7 +1954,7 @@ def ClosedLoopKeepsFloorAndSplits {X Act : Type} (sys : GenViabilitySystem X Act
   (∃ t : Nat,
     1 ≤ (closedLoopTrace sys.P sys.xs sys.acts sys.ifaceDraw sys.probes sys.fallback sys.O₀ sys.x₀ sys.res₀ t).splitsTaken)
 
-section FirewallWitness
+section PhaseSysWitness
 
 def f3_0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
 def f3_1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
@@ -2146,17 +2147,7 @@ theorem closedLoopKeepsFloorAndSplits_phaseSys :
      hRes.2.2, ⟨2, by decide⟩⟩
   exact ⟨hLaw, by decide⟩
 
-theorem generative_viability_not_entails {F Pos : Type}
-    (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') :
-    (ClosedLoopKeepsFloorAndSplits phaseSys ∧
-      Rival (Pos := Pos) (F := F) (bounded region) ∧
-      ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    ¬ (∀ sys' : GenViabilitySystem (Fin 3) Bool,
-        ClosedLoopKeepsFloorAndSplits sys' → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) :=
-  ⟨Becoming.dynamicsLaw_admits_rival closedLoopKeepsFloorAndSplits_phaseSys.1 outside,
-   Becoming.dynamicsLaw_cannot_entail_unrestricted closedLoopKeepsFloorAndSplits_phaseSys.1 p f⟩
-
-end FirewallWitness
+end PhaseSysWitness
 
 /-! ## 7. Concrete Falsifier Witnesses (`C1–C3`) -/
 

@@ -137,7 +137,7 @@ The corrections are in each reading's section G.
 
 - **The texts.** The crosswalk checks a quote verbatim only against a file stored in the repository, and a source not stored may carry no quote (`tools/research/atlas.py`, lines 948–962). So the 119 teachings and the 62 corrections can join the crosswalk as text-checked entries only once their texts are in `sources/` with provenance, as the Chinese texts were on 19 October. That import is a download, and it waits on Ren's word.
 - **The sayings.** The readings are also emitted as one wisdom with many sayings, for row WS:
-  - [`sayings/`](sayings/), [`links/`](links/) and [`terms/`](terms/): 814 sayings, 399 links and 254 terms, in 33 languages and 16 system roots;
+  - the eight reading passes, 814 sayings, 399 links and 254 terms in 33 languages and 16 system roots: moved byte for byte on 30 November into row WS's store, [`theories/becoming/results/wisdom/passes/`](../../../../../../theories/becoming/results/wisdom/passes/), one folder `r-wt-<slug>` per tradition with its `read.json`;
   - 43 sayings stored, 770 cited by edition and URL, 104 withheld for copyright, and 35 teachings kept as gaps with no counterpart;
   - row WS's validator reports no errors.
 
@@ -192,4 +192,23 @@ Ren approved tier A of the [import list](import/IMPORT-MANIFEST.md) in this sess
 - `owed_text_source_stored`, 208 sayings whose text was owed and whose source is now stored, so their text can be filled from the stored edition at its locator.
 
 The tools are [`tools/fetch_tier_a.py`](tools/fetch_tier_a.py) and [`tools/verify_wt.py`](tools/verify_wt.py), which reports the four levels of match. The earlier `tools/check_sayings.py` is superseded by row WS's validator.
+
+## 9. The payload
+
+Ren on 30 November: "long horizon, elegant outcome, please, finish". In the reading filed at [`2026-11-30-long-horizon-elegant-outcome-finish.md`](../../../../../../sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md), finishing row WT means a payload branch for the integrator's next train. The branch is `claude/whole-traditions-20261130`.
+
+**What landed.** Train TR-30B (main `93b628111`) carried five core leaves, six records and six home paragraphs. It also carried `OneEndWhateverOrder`, registered as an instance, because its sink-triangle witness imported `PlaceTransitionNets`, a module of the instance ring, and a core module may not import one.
+
+**The second payload** (branch `claude/wt-split-renames-20261130`) puts each part where it belongs:
+- Newman's lemma returns to the core.
+- The triangle becomes the instance `SinkTriangleFirings`, which reads the lemma on a net.
+- `NamesLostInATotal`'s three names with a word of exchange are renamed at what they state: `addedRate`, `cleared_adds_per_period`, `retained_adds_once`. "Charge" stays where it belongs, in the reading of Huang's levies.
+
+**How each lands under board rule 9.** Each lands as a leaf, its reason given on its README row:
+- `StandpointReports` derives the Boolean instance of `Contextual.glues_iff_agree`, but the general gluing law is not its case.
+- `DivisionAcrossConditions`, `DeliveryThroughBranches` and `NamesLostInATotal` use the laws they join (`Exclusion.withinJoint_of_plan`, `Continuity.balancing_iff`, `Kernel.Modal.exactSummary_iff_fibers`); none generalizes them.
+- `OneEndWhateverOrder` makes `normalForm_iff`'s uniqueness half a case only at the six words of `Triple`; the fold for arbitrary stretches is not proved.
+- `TwoCycles` derives the kernel's `coprime_phase_hits_overlap_from`. Folding it into `Kernel/FiniteCounting` would change the closed sixteen-module kernel that AGENTS.md names, so it waits on Ren's word.
+
+The general network theorem (Gale's), of which Hall's condition and the tree are cases, is also owed.
 

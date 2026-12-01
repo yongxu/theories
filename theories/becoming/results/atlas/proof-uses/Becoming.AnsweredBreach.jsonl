@@ -1,0 +1,44 @@
+{"name": "Becoming.AnsweredBreach.AnswersWithin.eventually", "uses": []}
+{"name": "Becoming.AnsweredBreach.FamilyAnswers.of_answerer", "uses": []}
+{"name": "Becoming.AnsweredBreach.OneSided.first_answers", "uses": []}
+{"name": "Becoming.AnsweredBreach.OneSided.returns", "uses": []}
+{"name": "Becoming.AnsweredBreach.OneSided.second_never_answers", "uses": ["Becoming.AnsweredBreach.AnswersWithin.eventually", "Becoming.AnsweredBreach.OneSided.first_answers", "Becoming.AnsweredBreach.OneSided.returns", "Becoming.AnsweredBreach.return_breaks_answering"]}
+{"name": "Becoming.AnsweredBreach.RecursWithin.eventually", "uses": []}
+{"name": "Becoming.AnsweredBreach.answers_along", "uses": []}
+{"name": "Becoming.AnsweredBreach.bool_pair", "uses": ["Becoming.AnsweredBreach.pair_every_window", "Becoming.AnsweredBreach.pair_never_returns"]}
+{"name": "Becoming.AnsweredBreach.bothGave_never_restores_of_answering", "uses": ["Becoming.AnsweredBreach.never_restores_of_answering"]}
+{"name": "Becoming.AnsweredBreach.carried_along", "uses": ["Becoming.Withholding.Chain.brecOn"]}
+{"name": "Becoming.AnsweredBreach.carried_exactly", "uses": ["Becoming.AnsweredBreach.carried_along"]}
+{"name": "Becoming.AnsweredBreach.eventually_no_window", "uses": ["Becoming.AnsweredBreach.RecursWithin.eventually", "Becoming.AnsweredBreach.window_not_shorter"]}
+{"name": "Becoming.AnsweredBreach.every_step_of_one", "uses": ["Becoming.AnsweredBreach.next_of_one"]}
+{"name": "Becoming.AnsweredBreach.every_window", "uses": ["Becoming.AnsweredBreach.witness_behind"]}
+{"name": "Becoming.AnsweredBreach.family_every_window", "uses": ["Becoming.AnsweredBreach.every_window"]}
+{"name": "Becoming.AnsweredBreach.family_never_returns", "uses": ["Becoming.AnsweredBreach.family_every_window"]}
+{"name": "Becoming.AnsweredBreach.keeps_never_restores", "uses": ["Becoming.AnsweredBreach.never_restores_of_answering"]}
+{"name": "Becoming.AnsweredBreach.last_occurrence", "uses": []}
+{"name": "Becoming.AnsweredBreach.loop_every_window", "uses": ["Becoming.AnsweredBreach.RecursWithin.eventually", "Becoming.AnsweredBreach.carried_along", "Becoming.AnsweredBreach.every_window", "Becoming.AnsweredBreach.never_settles"]}
+{"name": "Becoming.AnsweredBreach.multiples_wall", "uses": []}
+{"name": "Becoming.AnsweredBreach.never_restores_of_answering", "uses": ["Becoming.AnsweredBreach.run_never_together"]}
+{"name": "Becoming.AnsweredBreach.never_settles", "uses": ["Becoming.AnsweredBreach.occurs_beyond"]}
+{"name": "Becoming.AnsweredBreach.never_together_of_answered", "uses": ["Becoming.AnsweredBreach.every_step_of_one", "Becoming.AnsweredBreach.pair_answers", "Becoming.AnsweredBreach.pair_recurs"]}
+{"name": "Becoming.AnsweredBreach.next_of_one", "uses": []}
+{"name": "Becoming.AnsweredBreach.occurs_beyond", "uses": []}
+{"name": "Becoming.AnsweredBreach.pair_answers", "uses": ["Becoming.AnsweredBreach.answers_along"]}
+{"name": "Becoming.AnsweredBreach.pair_every_window", "uses": ["Becoming.AnsweredBreach.every_window", "Becoming.AnsweredBreach.pair_recurs"]}
+{"name": "Becoming.AnsweredBreach.pair_never_returns", "uses": ["Becoming.AnsweredBreach.AnswersWithin.eventually", "Becoming.AnsweredBreach.pair_never_returns_of_eventually"]}
+{"name": "Becoming.AnsweredBreach.pair_never_returns_of_eventually", "uses": ["Becoming.AnsweredBreach.never_settles", "Becoming.AnsweredBreach.pair_recurs_eventually"]}
+{"name": "Becoming.AnsweredBreach.pair_recurs", "uses": []}
+{"name": "Becoming.AnsweredBreach.pair_recurs_eventually", "uses": []}
+{"name": "Becoming.AnsweredBreach.partnerGave_never_restores_of_answering", "uses": ["Becoming.AnsweredBreach.never_restores_of_answering"]}
+{"name": "Becoming.AnsweredBreach.return_breaks_answering", "uses": ["Becoming.AnsweredBreach.pair_never_returns_of_eventually"]}
+{"name": "Becoming.AnsweredBreach.return_leaves_unanswered", "uses": ["Becoming.AnsweredBreach.last_occurrence"]}
+{"name": "Becoming.AnsweredBreach.returns_every_turn", "uses": ["Becoming.AnsweredBreach.carried_exactly"]}
+{"name": "Becoming.AnsweredBreach.run_answers", "uses": []}
+{"name": "Becoming.AnsweredBreach.run_never_together", "uses": ["Becoming.AnsweredBreach.every_step_of_one", "Becoming.AnsweredBreach.pair_recurs", "Becoming.AnsweredBreach.run_answers"]}
+{"name": "Becoming.AnsweredBreach.strict_answers", "uses": ["Becoming.AnsweredBreach.run_answers", "Becoming.AnsweredBreach.strict_first", "Becoming.AnsweredBreach.strict_second"]}
+{"name": "Becoming.AnsweredBreach.strict_first", "uses": []}
+{"name": "Becoming.AnsweredBreach.strict_never_together", "uses": ["Becoming.AnsweredBreach.run_never_together", "Becoming.AnsweredBreach.strict_first", "Becoming.AnsweredBreach.strict_second"]}
+{"name": "Becoming.AnsweredBreach.strict_second", "uses": []}
+{"name": "Becoming.AnsweredBreach.window_not_shorter", "uses": ["Becoming.AnsweredBreach.multiples_wall"]}
+{"name": "Becoming.AnsweredBreach.withholding_returns_of_answered", "uses": ["Becoming.AnsweredBreach.answers_along", "Becoming.AnsweredBreach.returns_every_turn"]}
+{"name": "Becoming.AnsweredBreach.witness_behind", "uses": []}

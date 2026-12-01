@@ -1,3 +1,4 @@
+{"name": "Becoming.ConditionalWeights.Share.Same.trans", "uses": ["Becoming.Naturals.mul_right_comm"]}
 {"name": "Becoming.ConditionalWeights.Share.le_iff_reciprocal", "uses": []}
 {"name": "Becoming.ConditionalWeights.Share.le_refl", "uses": []}
 {"name": "Becoming.ConditionalWeights.Share.le_trans", "uses": ["Becoming.Naturals.mul_right_comm"]}

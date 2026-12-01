@@ -1,0 +1,438 @@
+{
+  "schema_version": 2,
+  "id": "requisite-variety-and-the-held-regulator",
+  "title": {
+    "en": "Requisite variety, and the model a held regulator carries"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
+  "statement": {
+    "en": "Take a table that gives an outcome at each disturbance under each response, and say that its columns tell a list of disturbances (or all disturbances) apart when any two of them at which one response gives the same outcome are the same. Ashby's count: where the columns tell apart a list of disturbances without repetition, and a regulator reads each disturbance and responds by a rule from its reading, the list of disturbances is no longer than p·q, for any list of length p holding the outcomes the regulator gives at them and any list of length q holding its readings of them; the same holds with the response itself as the reading, the second list then holding the responses; and where the regulator gives one outcome at every listed disturbance, the list of disturbances is no longer than any list holding their readings. The count is attained at any list of blocks and any list of residues, each without repetition, with decidable equality on residues: take as disturbances the list of the pairs of a block and a residue; as the outcome of a disturbance under a response, its block together with what the response leaves of its residue (nothing where the response is the residue, the residue itself otherwise); and as the response to a disturbance, its residue. Then the columns tell all disturbances apart, the list of disturbances has no repetition, their outcomes lie in the list of the blocks each paired with nothing, their responses lie in the list of residues, and their number is the length of that list of outcomes times the number of residues. Given a requirement that names, for each act, the situations at which it is acceptable, a reading of the situations supports a common response within it when each act can be given a region of situations, inside those at which the act is acceptable, so that every situation lies in some region and two situations the reading reads alike lie in the same regions. Where every situation has an acceptable act and each act is acceptable at one situation at most, a reading supports a common response if and only if any two situations it reads alike are the same. Hence, where the columns tell all disturbances apart, a regulator that reads each disturbance, responds by a rule from its reading and gives one outcome at every disturbance gives two disturbances one response only where they are the same, and reads two disturbances alike only where they are the same. On a blanketed law four parts move at once at each discrete step: an internal part and an active part, each from the internal, sensory and active parts, and a sensory part and an external part, the world, each from the sensory, active and external parts. A course is the run of this step from a start, the start being step 0; a course holds a sensed value o when its sensory part is o at every step after the start, and then the course from its configuration at any step holds o too; and the blanket detects the world when any two starts whose courses agree on the sensory and active parts at every step have the same world part. Read the sensory step at a sensed value as a table whose disturbance is the world part, whose response is the active part and whose outcome is the next sensed value. Where, at every sensed value, the columns of that table tell all world parts apart, the blanket detects the world. Where the columns of the table at the sensed value o tell all world parts apart: at step t + 1 of a course holding o and step t' + 1 of a course holding o (the same course or another), for any t and t', equal active parts give equal world parts; and for any course and any list of steps without repetition such that, at each step t of the list, the course senses o at steps t + 1 and t + 2, if its world parts at those steps t + 1 are pairwise different, any list holding its active parts at those steps t + 1 is at least as long as the list of steps. Where the blanket detects the world: two courses that hold one sensed value o, from starts with equal internal, sensory and active parts, start from the same world part; and at steps t + 1 and t' + 1 of courses holding o, taken as above, equal internal parts and equal active parts give equal world parts, and then at steps t + 2 and t' + 2 their internal parts are equal, their active parts are equal, and the first course's world part is the world's step from the sensed value o, the second course's active part at step t' + 1 and its world part there. Where the blanket detects the world, a course holds o and its world parts at any two different steps differ (the world never returns), its pairs of internal and active parts at any two different steps after the start differ, and no two lists, one of internal parts and one of active parts, hold its internal and active parts at every step. Where the blanket detects the world and a course holds o (at every step after the start, not only on the window), for any list of p internal parts, any list of q active parts and any step N, if the course's world parts at the p·q + 1 steps from N + 1 to N + p·q + 1 are pairwise different, it is not the case that at each of those steps its internal part lies in the first list and its active part in the second. A world whose part is a natural number counting up by one at every step, whatever the sensed and active parts, is at each step its start plus the step's number, so it never returns. Beside such a world the counter regulator meets at once every premise of the law that no two lists hold the regulator's parts: its internal and active parts both step to one more than the internal part, its next sensed value is nothing where the active part equals the world part and the world part otherwise, and from the start with internal, active and world parts 0 and nothing sensed its configuration at each step has internal, active and world parts equal to the step's number and nothing sensed; the blanket detects the world, the course holds nothing sensed, the world never returns, the internal part equals the world part at every step, and no two lists hold the regulator's internal and active parts. Every type above is any type in Lean's lowest universe, except for the counting world, whose part is a natural number, and the counter, whose internal, active and world parts are natural numbers and whose sensed value is a natural number or nothing."
+  },
+  "laws": [
+    {
+      "en": "Ashby's count. Where no response gives one outcome at two different members of a list of disturbances without repetition, and a regulator reads each disturbance and responds by a rule from its reading, with the outcomes it gives there in a list os and its readings (or, with the response as the reading, its responses) in a list ys, the list is no longer than os.length times ys.length; with the outcome held at one value at every listed disturbance, it is no longer than ys. A case of the kernel's law that no map one-to-one on a list goes into a shorter list.",
+      "declarations": [
+        "Becoming.RequisiteVariety.ColumnsApart",
+        "Becoming.RequisiteVariety.ColumnsApartOn",
+        "Becoming.RequisiteVariety.outcomes_times_readings",
+        "Becoming.RequisiteVariety.outcomes_times_responses",
+        "Becoming.RequisiteVariety.held_needs_readings"
+      ]
+    },
+    {
+      "en": "The count is attained at every pair of sizes: for lists of blocks and of residues without repetition, with decidable equality on residues, disturbances pairing a block with a residue, the outcome the block with what the response leaves of the residue, and the residue as the response meet every premise with the product as their number. One table whose one response gives one outcome at two disturbances meets every other premise and breaks the count, the held count and the one-to-one response.",
+      "declarations": [
+        "Becoming.RequisiteVariety.mark",
+        "Becoming.RequisiteVariety.mark_apart",
+        "Becoming.RequisiteVariety.mark_self",
+        "Becoming.RequisiteVariety.attain",
+        "Becoming.RequisiteVariety.attain_apart",
+        "Becoming.RequisiteVariety.distinct_pairsOf",
+        "Becoming.RequisiteVariety.mem_pairsOf_cases",
+        "Becoming.RequisiteVariety.attained",
+        "Becoming.RequisiteVariety.columns_needed"
+      ]
+    },
+    {
+      "en": "Where each act is acceptable at one situation at most and every situation has one, a reading supports a common response exactly where it tells every two situations apart. So, where no response gives one outcome at two disturbances, a regulator giving one outcome at every disturbance responds one-to-one, and its reading tells every two disturbances apart.",
+      "declarations": [
+        "Becoming.RequisiteVariety.common_response_iff_apart",
+        "Becoming.RequisiteVariety.held_responds_apart",
+        "Becoming.RequisiteVariety.held_reads_apart"
+      ]
+    },
+    {
+      "en": "On a blanketed law, the sensory step at a held value is a table from world and active parts to the next sensed value. Where no column repeats, equal active parts at held steps give equal world parts, and over a list of steps t without repetition, with that value sensed at t + 1 and t + 2 and pairwise different world parts at t + 1, the active parts need as many values as the steps; with none at any value, the blanket detects the world.",
+      "declarations": [
+        "Becoming.RequisiteVariety.active_is_model",
+        "Becoming.RequisiteVariety.held_needs_actives",
+        "Becoming.RequisiteVariety.detects_of_apart"
+      ]
+    },
+    {
+      "en": "Where the blanket detects the world, two courses holding one sensed value from one internal, sensory and active state start from one world part; at any held steps of two holding courses, equal internal and active parts give equal world parts, and one step on the parts are again equal and the first course's world part is the world's step, at the held value, from the second's active and world parts.",
+      "declarations": [
+        "Becoming.RequisiteVariety.Detects",
+        "Becoming.RequisiteVariety.HeldAt",
+        "Becoming.RequisiteVariety.held_world_through_agent",
+        "Becoming.RequisiteVariety.held_from",
+        "Becoming.RequisiteVariety.model_of_held",
+        "Becoming.RequisiteVariety.model_steps"
+      ]
+    },
+    {
+      "en": "Hence, where the blanket detects the world and a course holds its sensed value: if the world's part never returns, neither does the pair of internal and active parts after the start; for lists is and as and any step N, if the world's parts at the is.length times as.length plus one steps from N + 1 on are pairwise different, it is not the case that at each of those steps the internal part lies in is and the active part in as; and against a world that never returns no lists hold both parts at every step.",
+      "declarations": [
+        "Becoming.RequisiteVariety.agent_new",
+        "Becoming.RequisiteVariety.held_leaves_list_within",
+        "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent"
+      ]
+    },
+    {
+      "en": "Witnesses beside a world counting up by one: a counter regulator sensing what its active part leaves of the world meets every premise, its internal part equal to the world's at every step, and no lists hold it; a one-state regulator sensing a constant holds in one list where the blanket does not detect the world; one sensing the world itself, detected, holds no value and stays in one list.",
+      "declarations": [
+        "Becoming.RequisiteVariety.counting_external",
+        "Becoming.RequisiteVariety.counting_unreturning",
+        "Becoming.RequisiteVariety.drift",
+        "Becoming.RequisiteVariety.copy",
+        "Becoming.RequisiteVariety.detects_needed",
+        "Becoming.RequisiteVariety.held_needed",
+        "Becoming.RequisiteVariety.Ramp.law",
+        "Becoming.RequisiteVariety.Ramp.start",
+        "Becoming.RequisiteVariety.Ramp.course_eq",
+        "Becoming.RequisiteVariety.Ramp.detects",
+        "Becoming.RequisiteVariety.Ramp.held",
+        "Becoming.RequisiteVariety.Ramp.unreturning",
+        "Becoming.RequisiteVariety.Ramp.internal_is_external",
+        "Becoming.RequisiteVariety.Ramp.unlisted"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom; the laws use no choice, decision or probability, and the witness tables use decidable equality. A table of outcomes from disturbances and responses, every type any type in Lean's lowest universe unless a witness fixes it; finite variety as lists: the list of disturbances or of steps, and the attaining lists of blocks and of residues, without repetition; the lists holding outcomes, readings, responses or the regulator's parts any lists."
+    },
+    {
+      "en": "The column premise: no response gives one outcome at two different listed disturbances, or at any two different disturbances for the one-to-one response; on a blanketed law, the same premise of the sensory step's table at the held value, or at every sensed value for detection."
+    },
+    {
+      "en": "A blanketed law of internal, sensory, active and external parts, the regulator's whole sensory part the held quantity. Holding is the sensed value equal to one value at every step after the start; the active count asks it only at the two steps after each listed step."
+    },
+    {
+      "en": "For the model laws, the blanket detects the world, its course fixing the world's start: two courses alike on the sensory and active parts at every step start from one world part. It reads whole courses, so the window law asks holding at every step after the start, not only on the window."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Without the column premise a regulator can hold the outcome with fewer reading values than disturbances and give two disturbances one response.",
+      "kind": "non-implication",
+      "witness": "Becoming.RequisiteVariety.columns_needed"
+    },
+    {
+      "en": "Without detection, holding fixes no world: two held courses from one regulator state start from different worlds, and a one-state regulator holds in one list against a world that never returns.",
+      "kind": "non-implication",
+      "witness": "Becoming.RequisiteVariety.detects_needed"
+    },
+    {
+      "en": "Without holding, a one-state regulator whose blanket detects the world stays in one list beside a world that never returns.",
+      "kind": "non-implication",
+      "witness": "Becoming.RequisiteVariety.held_needed"
+    },
+    {
+      "en": "That a regulator meeting every premise uses what it senses: the counter that meets them ignores it and holds because its start is aligned with the world's.",
+      "kind": "non-implication",
+      "witness": "Becoming.RequisiteVariety.Ramp.law"
+    },
+    {
+      "en": "Conant and Ashby's good regulator theorem: neither optimality nor simplicity of a regulator is stated.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "The internal model principle with an autonomous exosystem: here the world's step takes the regulator's active part, with no linear systems and no robustness. In part in the record a-held-regulator-runs-by-itself-and-the-world-is-read-off-it: where the sensed value stays fixed the regulator's parts run by one map of their own, and, where the blanket also detects the world, for a world that steps by itself, with the regulator's parts listed and with decidable equality on them, the regulator's step on the states it reaches factors through a constructed reading into the world's step. Sufficiency, robustness and linear systems are not shown there either.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "Ashby's entropy form, probability, or variety engineering by amplifying and attenuating.",
+      "kind": "scope"
+    },
+    {
+      "en": "A function from the regulator's parts to the world's part: only the relation on held configurations is proved here, and none is constructed. In part in the same record: where the blanket detects the world, the sensed value is held, and the regulator's parts are listed, with decidable equality on them, a function built by search gives the world's part at each held step from the regulator's state at that step; for a regulator that is not listed none is constructed.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Pure core, compiling from Lean's prelude alone (the foundation's import Std removed), with no axiom: every cited theorem is in its module's passed core receipt (RequisiteVariety, and Kernel/FiniteCounting, CommonResponse, Blanket, Prelude, Recurrence and Likeness for the laws its proofs call), bound by source hash, and that run's environment audit lists no axiom for any of RequisiteVariety's 81 constants; the module holds 37 theorems among 48 declarations. Before landing, focused scratch builds reported no unclean declaration and an empty axiom report for each of the 48, alone and in the joint and payload overlays of the row's modules, and a proof-use listing showed the calls the laws name; the module's later changes were to its header text only. Read in the lane by AI readers who did not write it: a statement reader (six findings), a second reader (six findings) and a light confirming read (three wording points), which did not list what it read; an AI records check then checked the lane's draft of this record against the files. In row MP7 this record's text, rewritten to carry the whole claim, was read against the Lean by an independent AI reader and then by a final AI reader, whose findings were checked against the Lean. No person has reviewed it."
+  },
+  "next_delta": {
+    "en": "Prove the count as a case of a kernel product law over pairs of lists, of which Landauer's count is also a case; state a count across courses and over listed steps under detection; give the one-to-one response a form that asks the column premise only of listed disturbances; and re-prove the unlisted regulator through the open-course blindness of readings, now in the core (Law.blind_from_every_step from step 1 on, record recurrence-without-premise), read at the regulator's internal and active parts. The window law, which asks the lists and the world's non-return only on its window, already calls the stock window pigeonhole revisits_within and is not a case of that law, which asks both at every step. The unlisted regulator is already checked, by an example at its stated type, as the case of a world that never returns of InternalModel.listed_world_eventually_periodic (record a-held-regulator-runs-by-itself-and-the-world-is-read-off-it). At the next Lean pass, bring the module header's pointer to row SY's unlanded ReturnInReadings and to a not_injective_on_open_course that does not exist to Law.blind_from_every_step and Law.blind_on_open_course."
+  },
+  "correspondence": {
+    "en": "Ashby's law of requisite variety (Ashby 1956, An Introduction to Cybernetics, chapter 11; locator unverified) in counting form, under his premise that no column of the table repeats an outcome; the entropy form is not reproduced. The one-to-one response is the deterministic content of a regulator modelling what it regulates (Conant and Ashby 1970); the good regulator theorem (Conant and Ashby 1970, International Journal of Systems Science 1(2); locator unverified) concerns the simplest optimal regulator and is not reproduced. The model laws are a deterministic, possibilistic form of the necessity half of the internal model principle (Francis and Wonham 1976, Automatica 12; locator unverified) for a regulator whose whole sensory part is the held quantity: the regulator's parts at held steps determine the world's part, and the step carries that relation onto the world's step; in the principle the exosystem runs on its own, here the world's step takes the active part. A feedforward regulator, sensing the disturbance, falls under the count and the faithful reading instead. Reading [AI]: the unlisted regulator is the discrete counterpart of needing an unbounded integrator against an unbounded drift."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+  "aliases": [
+    "Requisite variety, and the model a held regulator carries",
+    "Ashby's count",
+    "law of requisite variety",
+    "Becoming.RequisiteVariety.outcomes_times_readings",
+    "Becoming.RequisiteVariety.model_of_held",
+    "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent"
+  ],
+  "dependencies": [
+    {
+      "id": "a-response-common-over-a-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "common_response_iff_apart is proved from «静之共应当且仅当遍» and «共应之细», and held_responds_apart reads a held regulator as a common response by «依读而应则共应»."
+      },
+      "interface": {
+        "output": {
+          "en": "Under staying the same, a common response exists exactly where the requirement covers every situation; one common over a reading is common over every reading inside it; a rule from what a map reads gives one."
+        },
+        "input": {
+          "en": "A regulator giving one outcome at every disturbance, as a common response over its reading's sameness for the requirement that the outcome be that value."
+        },
+        "conditions": {
+          "en": "Each response meets the requirement at one disturbance at most, which the column premise gives."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean"
+      }
+    },
+    {
+      "id": "the-markov-blanket-as-a-coupling-structure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "held_world_through_agent applies Blanket.Blanketed.agent_through_sensory to two held courses; the module's laws are stated on Blanket.Blanketed and its course, with Blanket.congr3 for the step."
+      },
+      "interface": {
+        "output": {
+          "en": "From one internal and one active state, courses alike on the sensory part have one internal and one active course."
+        },
+        "input": {
+          "en": "Two courses from one internal, sensory and active state, each holding the sensed value at one value, so alike on the sensory part at every step."
+        },
+        "conditions": {
+          "en": "Holding at every step after the start; the blanket's course fixes the world's start."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean"
+      }
+    },
+    {
+      "id": "recurrence-without-premise",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "held_leaves_list_within applies revisits_within to the pairs of the regulator's internal and active parts over a window, held by pairsOf is as; held_from uses Law.orbit_add."
+      },
+      "interface": {
+        "output": {
+          "en": "A list holding the first l.length + 1 values of a sequence holds two of them at one place, with no decision."
+        },
+        "input": {
+          "en": "The pairs of internal and active parts at the window's steps, all in pairsOf is as, whose length is is.length times as.length."
+        },
+        "conditions": {
+          "en": "None beyond the lists holding the parts on the window."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "merge-of-a-part-kept-by-the-rest",
+      "detail": {
+        "en": "Law.distinct_within has the shape of the count over a sequence of configurations, and Landauer's count is its case; the two counts are not joined by proof term."
+      }
+    },
+    {
+      "id": "a-reading-kept-by-its-update",
+      "detail": {
+        "en": "The reading loop verifies a given policy's safety and proves no model necessity; here a deterministic model necessity is proved for a regulator holding what it senses."
+      }
+    },
+    {
+      "id": "readings-a-response-needs",
+      "detail": {
+        "en": "There requisite variety is read as telling apart the disturbances that need different responses; here the count of it is proved."
+      }
+    },
+    {
+      "id": "readings-within-what-they-read",
+      "detail": {
+        "en": "Its finite-stock law and the unlisted regulator both call the kernel's stock exhaustion."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "role": "proof",
+      "sha256": "d7e1bbd5cf21f63f17b6eac1d69c72e8d1bd7a725609a0b2b93df8ba13499e90",
+      "declarations": [
+        "Becoming.RequisiteVariety.ColumnsApart",
+        "Becoming.RequisiteVariety.ColumnsApartOn",
+        "Becoming.RequisiteVariety.outcomes_times_readings",
+        "Becoming.RequisiteVariety.outcomes_times_responses",
+        "Becoming.RequisiteVariety.held_needs_readings",
+        "Becoming.RequisiteVariety.mark",
+        "Becoming.RequisiteVariety.mark_apart",
+        "Becoming.RequisiteVariety.mark_self",
+        "Becoming.RequisiteVariety.attain",
+        "Becoming.RequisiteVariety.attain_apart",
+        "Becoming.RequisiteVariety.distinct_pairsOf",
+        "Becoming.RequisiteVariety.mem_pairsOf_cases",
+        "Becoming.RequisiteVariety.attained",
+        "Becoming.RequisiteVariety.columns_needed",
+        "Becoming.RequisiteVariety.common_response_iff_apart",
+        "Becoming.RequisiteVariety.held_responds_apart",
+        "Becoming.RequisiteVariety.held_reads_apart",
+        "Becoming.RequisiteVariety.active_is_model",
+        "Becoming.RequisiteVariety.held_needs_actives",
+        "Becoming.RequisiteVariety.detects_of_apart",
+        "Becoming.RequisiteVariety.Detects",
+        "Becoming.RequisiteVariety.HeldAt",
+        "Becoming.RequisiteVariety.held_world_through_agent",
+        "Becoming.RequisiteVariety.held_from",
+        "Becoming.RequisiteVariety.model_of_held",
+        "Becoming.RequisiteVariety.model_steps",
+        "Becoming.RequisiteVariety.agent_new",
+        "Becoming.RequisiteVariety.held_leaves_list_within",
+        "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent",
+        "Becoming.RequisiteVariety.counting_external",
+        "Becoming.RequisiteVariety.counting_unreturning",
+        "Becoming.RequisiteVariety.drift",
+        "Becoming.RequisiteVariety.copy",
+        "Becoming.RequisiteVariety.detects_needed",
+        "Becoming.RequisiteVariety.held_needed",
+        "Becoming.RequisiteVariety.Ramp.law",
+        "Becoming.RequisiteVariety.Ramp.start",
+        "Becoming.RequisiteVariety.Ramp.course_eq",
+        "Becoming.RequisiteVariety.Ramp.detects",
+        "Becoming.RequisiteVariety.Ramp.held",
+        "Becoming.RequisiteVariety.Ramp.unreturning",
+        "Becoming.RequisiteVariety.Ramp.internal_is_external",
+        "Becoming.RequisiteVariety.Ramp.unlisted"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+      "role": "proof",
+      "sha256": "7e07831d13a1b7cfc9a9558abd36f1477c111b3625cd0f86546be1c52043dcc5",
+      "declarations": [
+        "Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list",
+        "Becoming.Kernel.FiniteCounting.stock_unheld"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+      "role": "proof",
+      "sha256": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9",
+      "declarations": [
+        "Becoming.«依读而应则共应»",
+        "Becoming.«静之共应当且仅当遍»",
+        "Becoming.«共应之细»"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "role": "proof",
+      "sha256": "772cdae63f20f6ec5c42f84f090ebc4978083d4e00159e6aa9421d7b8a335458",
+      "declarations": [
+        "Becoming.Blanket.Blanketed",
+        "Becoming.Blanket.Blanketed.agent_through_sensory",
+        "Becoming.Blanket.congr3"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
+      "declarations": [
+        "Becoming.revisits_within"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "role": "proof",
+      "sha256": "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501",
+      "declarations": [
+        "Becoming.Law.orbit_add"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "role": "proof",
+      "sha256": "bcd46cbecbd4173232cba5ba15f11f9b22acebb44f65561e459955e5f7f5129f",
+      "declarations": [
+        "Becoming.pairsOf",
+        "Becoming.mem_pairsOf",
+        "Becoming.length_pairsOf"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RequisiteVariety",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.FiniteCounting",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.CommonResponse",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Blanket",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Recurrence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Likeness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP, lane variety, at Ren's word on the mathematics and logic gaps ('let's add them all'): a scout checked Kernel/FiniteCounting and ReadingLoop first; an implementer built the module; a critic's six findings (F1 to F6) and a second reader's six (N1 to N6) were each pushed to the end or fixed, and a confirming read's three wording points were taken; nothing was found false. The kernel product law joining the count with Landauer's by proof term is registered, not written (lane REGISTER item 2)."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/variety/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown items on the internal model principle with a world that steps by itself, and on a function from the regulator's parts to the world's part, now say that row MP2's InternalModel answers them in part (record a-held-regulator-runs-by-itself-and-the-world-is-read-off-it). Nothing else in the record changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement brought to the whole claim. Beside the count, its attainment and the model a held regulator carries, which it kept, it now states every positive law with its premises (the witnesses that each premise is needed stay in laws 2 and 7 and in does_not_show): the disturbances listed without repetition and the column premise asked only among them; the regulator reading each disturbance and responding by a rule from its reading; any lists holding the outcomes and the readings; the count at the responses and the held count; the attaining table glossed, at any lists of blocks and of residues without repetition, with decidable equality on residues; the common response glossed and the covering law's if-and-only-if, stated once, with both its premises; the one-to-one response and the faithful reading under the column premise among all disturbances; the blanketed law, course, holding and detection glossed; detection from the sensory step's table, the active part as the model, and the active count with holding asked only at the listed steps; holding again from every later step; the two held courses, the model at held steps and its step, the quantifier over held steps stated once; the pair that never returns, the window law with holding at every step after the start, and the unlisted regulator; the counting world and the counter that meets every premise; any types in Lean's lowest universe. Law 1 names the regulator's reading and rule, law 2 decidable equality on residues, law 4 the list of steps without repetition, law 5 detection by the name the statement uses, and law 6 states the window law as its Lean does, as the negation of every step lying in the lists, in place of a part that leaves its list; hypothesis 1 says which lists need no repetition (the attaining lists of blocks and residues among them) and the universe, hypothesis 2 the column premise at every sensed value for detection, and hypothesis 4 names detection as the statement does; the two not-shown items on row MP2's InternalModel say decidable equality, the record's one word for it. Scope and next step brought to what is true after trains TR-30C to TR-30J, the scope naming the lane's reads and row MP7's and ending that no person has reviewed it: the core receipt binds the seven modules by source hash, the core is said to compile from Lean's prelude alone with the foundation's import Std removed, and the counts were rechecked against the current module; next step: a form of the one-to-one response that asks the column premise only of listed disturbances added; the item on the unlisted regulator now names the open-course blindness in the core through which to re-prove it (Law.blind_from_every_step), says the window law is not a case of it, points to the unlisted regulator's existing check as a case of row MP2's listed_world_eventually_periodic, and leaves the module header's stale pointer to row SY's unlanded ReturnInReadings to the next Lean pass. AI-written."
+    }
+  ],
+  "text_versions": []
+}

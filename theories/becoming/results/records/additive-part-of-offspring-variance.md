@@ -30,7 +30,7 @@
 ## Does not show
 
 - Several carried amounts at once (the breeding value, a multiple regression) and Fisher's identity itself (the predicted mean rising by the additive variance over the mean offspring number) are not stated here: record the-breeding-value states both, cross-multiplied, with a breeding value meeting the normal equations given and, for the mean's rise, exact transmission; one carried amount is the case of a single pair.
-- The equality case beyond the top: that the bound is attained exactly where offspring number is affine in the amount pair by pair (Lagrange's identity) is not stated.
+- For the directional squared-covariance bound, `NormalEquations.covariance_sq_eq_iff` characterizes equality on every listed pair. The equality question for the sum form is separate.
 - Offspring number is a weight and a reading, not a measure of worth: that an amount is carried with more offspring says nothing about what ought to be.
 - **Counterexample:** Variation in offspring number need not be carried by a varying amount: in Unrelated both vary while the covariance is nothing (Unrelated.unrelated), so the additive part through that amount is nothing. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reproduction.lean)
 
@@ -46,7 +46,7 @@ Canonical source: [Reproduction.lean](../../../../experiments/integrated-correct
 <a id="next--下一步"></a>
 ## Next
 
-The equality case; Fisher's identity with rational amounts; an independent review.
+Wanted. Equality in the sum-form bound, general ratio-valued dynamics and an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -70,8 +70,9 @@ Fisher 1930's fundamental theorem in its general form, read by Price 1972: the c
 - related, not a proved adapter: [selection-term-over-generations](selection-term-over-generations.md). The selection term proper, bounded here by the spreads.
 - related, not a proved adapter: [mutation-and-the-balance-it-sets](mutation-and-the-balance-it-sets.md). Mutation, the transmission side of the same step.
 - related, not a proved adapter: [the-breeding-value](the-breeding-value.md). Several carried amounts at once: the breeding value.
+- related, not a proved adapter: [the-normal-equations-solved](the-normal-equations-solved.md). The directional equality criterion and Fisher's identity for the specified positive affine recounting of a spanned solution of all the normal equations at its scaled denominator (`NormalEquations.covariance_sq_eq_iff`, `CovariationUnits.balance_recounted`).
 
-**Used by:** [pace-of-selection-within-what-flows-in](pace-of-selection-within-what-flows-in.md) · [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md) · [the-breeding-value](the-breeding-value.md)
+**Used by:** [pace-of-selection-within-what-flows-in](pace-of-selection-within-what-flows-in.md) · [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md) · [the-breeding-value](the-breeding-value.md) · [the-normal-equations-solved](the-normal-equations-solved.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -96,7 +97,8 @@ Aliases: `additive part of Fisher's theorem`, `additive genetic variance`, `Cauc
 - 22 October 2026, EV13-EV16: related record the-breeding-value added (study section 368); its laws and their statements are unchanged.
 - 3 November 2026, board item KS (found by KD's readers): the does-not-show said Fisher's identity needs a ratio and is not stated, and the next delta asked for several carried amounts; record the-breeding-value (EV15) states both, cross-multiplied, and is now named in both places; its laws and their statements are unchanged.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

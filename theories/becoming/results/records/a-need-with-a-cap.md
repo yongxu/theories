@@ -52,6 +52,8 @@ Tolerance ranges: too much harms as too little does (an optimal band).
 - **formal-reuse**: [closing-needs-net-draw](closing-needs-net-draw.md). Its margin below is the lower side of the band.
 - related, not a proved adapter: [civilization-thought-on-the-spine](civilization-thought-on-the-spine.md). States a gap its map found (entries mojing-sun-er-bu-hai).
 
+**Used by:** [going-past-brings-a-shortfall-elsewhere](going-past-brings-a-shortfall-elsewhere.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

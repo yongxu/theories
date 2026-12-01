@@ -1,0 +1,28 @@
+{"name": "Becoming.Optimum.InTurn.bestUpTo_congr", "uses": ["Becoming.Optimum.InTurn.bestUpTo_le"]}
+{"name": "Becoming.Optimum.InTurn.bestUpTo_first", "uses": []}
+{"name": "Becoming.Optimum.InTurn.drawn_congr", "uses": ["Becoming.Optimum.InTurn.pass_congr"]}
+{"name": "Becoming.Optimum.InTurn.drawn_leave_all", "uses": []}
+{"name": "Becoming.Optimum.InTurn.forgets_from_end", "uses": ["Becoming.Optimum.InTurn.forgets_step"]}
+{"name": "Becoming.Optimum.InTurn.forgets_step", "uses": ["Becoming.Optimum.InTurn.revise_congr"]}
+{"name": "Becoming.Optimum.InTurn.later_changed_differs", "uses": ["Becoming.Optimum.InTurn.drawn_leave_all", "Becoming.Optimum.InTurn.pass_congr", "Becoming.Optimum.InTurn.pass_leave_all"]}
+{"name": "Becoming.Optimum.InTurn.later_congr", "uses": ["Becoming.Optimum.InTurn.drawn_congr", "Becoming.Optimum.InTurn.pass_congr", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Optimum.InTurn.later_congr_iff", "uses": ["Becoming.Optimum.InTurn.later_changed_differs", "Becoming.Optimum.InTurn.later_congr"]}
+{"name": "Becoming.Optimum.InTurn.later_congr_needs_drawer", "uses": ["Becoming.Optimum.InTurn.later_congr_iff"]}
+{"name": "Becoming.Optimum.InTurn.later_resists_rule_change", "uses": ["Becoming.Optimum.InTurn.pass_congr", "Becoming.Optimum.InTurn.perfect_resists_rule_change"]}
+{"name": "Becoming.Optimum.InTurn.pass_add", "uses": []}
+{"name": "Becoming.Optimum.InTurn.pass_congr", "uses": []}
+{"name": "Becoming.Optimum.InTurn.pass_leave_all", "uses": []}
+{"name": "Becoming.Optimum.InTurn.pass_split", "uses": ["Becoming.Optimum.InTurn.pass_add", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Optimum.InTurn.perfect_exists_iff", "uses": ["Becoming.Optimum.InTurn.revised_perfect"]}
+{"name": "Becoming.Optimum.InTurn.perfect_iff_no_rule_change", "uses": ["Becoming.Optimum.InTurn.later_congr", "Becoming.Optimum.InTurn.later_resists_rule_change"]}
+{"name": "Becoming.Optimum.InTurn.perfect_resists_rule_change", "uses": ["Becoming.Optimum.InTurn.pass_congr", "Becoming.Optimum.InTurn.pass_split"]}
+{"name": "Becoming.Optimum.InTurn.revise_at_perfect_floor", "uses": ["Becoming.Naturals.sub_sub", "Becoming.Optimum.InTurn.bestUpTo_first", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Optimum.InTurn.revise_congr", "uses": ["Becoming.Naturals.sub_sub", "Becoming.Optimum.InTurn.bestUpTo_congr", "Becoming.Optimum.InTurn.later_congr", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Optimum.InTurn.revised_forgets_start", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.Naturals.sub_sub", "Becoming.Optimum.InTurn.forgets_from_end", "Becoming.Optimum.InTurn.forgets_step", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Optimum.InTurn.revised_one_profile", "uses": ["Becoming.Optimum.InTurn.forgets_from_end"]}
+{"name": "Becoming.Optimum.InTurn.revised_perfect", "uses": ["Becoming.Optimum.InTurn.revise_revises", "Becoming.Optimum.InTurn.revised_one_profile", "Becoming.Optimum.InTurn.revised_shift", "Becoming.Optimum.InTurn.revised_within"]}
+{"name": "Becoming.Optimum.InTurn.revised_reaches_perfect_floor", "uses": ["Becoming.Optimum.InTurn.revised_one_profile", "Becoming.Optimum.InTurn.revised_stays_at_floor"]}
+{"name": "Becoming.Optimum.InTurn.revised_settles", "uses": ["Becoming.Optimum.InTurn.revised_forgets_start", "Becoming.Optimum.InTurn.revised_shift"]}
+{"name": "Becoming.Optimum.InTurn.revised_shift", "uses": []}
+{"name": "Becoming.Optimum.InTurn.revised_stays_at_floor", "uses": ["Becoming.Optimum.InTurn.revise_at_perfect_floor", "Becoming.Optimum.InTurn.revise_congr"]}
+{"name": "Becoming.Optimum.InTurn.revised_within", "uses": ["Becoming.Optimum.InTurn.revise_revises"]}

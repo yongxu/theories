@@ -1,0 +1,289 @@
+{
+ "lane": "measurement",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/overlay/Becoming/ScaleTypes.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/overlay/Becoming/LevelComparability.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/build-ScaleTypes.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/build-LevelComparability.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/lister.txt"
+ ],
+ "modules": [
+  "Becoming.ScaleTypes",
+  "Becoming.LevelComparability"
+ ],
+ "theorems": [
+  {
+   "name": "leximin_or_leximax",
+   "module": "Becoming.LevelComparability",
+   "statement": "R : TotalPreorder TwoOutcomePair, SwapInvariant R.le, StrongPareto R, InvariantUnder OrdinalMove R.le ⊢ (∀ a b, Better R a b ↔ LexiMinBetter a b) ∨ (∀ a b, Better R a b ↔ LexiMaxBetter a b)",
+   "calls": "Kernel.Enriched.TotalPreorder fields (refl, trans, total); lane-internal embed4/classify lemmas"
+  },
+  {
+   "name": "only_permutations_indifferent",
+   "module": "Becoming.LevelComparability",
+   "statement": "same premises ⊢ ∀ a b, R.le a b → R.le b a → pairMin a = pairMin b ∧ pairMax a = pairMax b",
+   "calls": "Kernel.Enriched.TotalPreorder.trans"
+  },
+  {
+   "name": "leximin_meets / leximax_meets",
+   "module": "Becoming.LevelComparability",
+   "statement": "SwapInvariant leximin.le ∧ StrongPareto leximin ∧ InvariantUnder OrdinalMove leximin.le (same for leximax)",
+   "calls": "EvaluativeIndependence.componentMonotone_of_sortedMonotone, lexiMinBetter_sortedMonotone, pairMin_swap, pairMax_swap"
+  },
+  {
+   "name": "lexiMinBetter_ordinal / lexiMaxBetter_ordinal",
+   "module": "Becoming.LevelComparability",
+   "statement": "InvariantUnder OrdinalMove LexiMinBetter (resp. LexiMaxBetter)",
+   "calls": "UnreadStandings.lt_relabelled, UnreadStandings.eq_relabelled"
+  },
+  {
+   "name": "sumBetter_reversed",
+   "module": "Becoming.LevelComparability",
+   "statement": "∃ g, OrdinalMove g ∧ SumBetter courseA courseB ∧ SumBetter (mapBoth g courseB) (mapBoth g courseA)",
+   "calls": "ScaleTypes.lift_ordinal"
+  },
+  {
+   "name": "sumBetter_interval",
+   "module": "Becoming.LevelComparability",
+   "statement": "InvariantUnder IntervalMove SumBetter",
+   "calls": "EvaluativeIndependence.pairMin_add_pairMax, UnreadStandings.lt_scaled"
+  },
+  {
+   "name": "totality_needed",
+   "module": "Becoming.LevelComparability",
+   "statement": "weak sorted dominance (a Preorder) is swap-invariant, Paretian, ordinally invariant, not total, and its strict part equals neither LexiMinBetter nor LexiMaxBetter",
+   "calls": "EvaluativeIndependence.componentMonotone_of_sortedMonotone (via sortedDom_of_dominates)"
+  },
+  {
+   "name": "transitivity_needed",
+   "module": "Becoming.LevelComparability",
+   "statement": "pattern-split splitLe is reflexive, total, swap-invariant, Paretian, ordinally invariant; splitLe (1,2)(2,2) ∧ splitLe (2,2)(0,3) ∧ ¬ splitLe (1,2)(0,3); strict part is neither rule",
+   "calls": "UnreadStandings.lt_relabelled, eq_relabelled"
+  },
+  {
+   "name": "pareto_needed",
+   "module": "Becoming.LevelComparability",
+   "statement": "reversePre leximin is swap-invariant, ordinally invariant, ¬ StrongPareto, and its Better is neither rule",
+   "calls": ""
+  },
+  {
+   "name": "anonymity_needed",
+   "module": "Becoming.LevelComparability",
+   "statement": "leximin refined by first coordinate is StrongPareto, ordinally invariant, ¬ SwapInvariant, Better is neither rule",
+   "calls": "EvaluativeIndependence.lexiMinBetter_sortedMonotone, componentMonotone_of_sortedMonotone"
+  },
+  {
+   "name": "invariance_needed",
+   "module": "Becoming.LevelComparability",
+   "statement": "sum with min tie-break is swap-invariant, StrongPareto, ¬ InvariantUnder OrdinalMove, differs from leximin at courseA/courseB and leximax at (2,2)/(0,3)",
+   "calls": "EvaluativeIndependence.sumBetter_sortedMonotone, componentMonotone_of_sortedMonotone"
+  },
+  {
+   "name": "ordinal_level_not_entails_either",
+   "module": "Becoming.LevelComparability",
+   "statement": "law d ⊢ ¬(∀ d' R, law d' → SwapInvariant R.le → StrongPareto R → InvariantUnder OrdinalMove R.le → Better R courseA courseB) ∧ ¬(… → Better R courseB courseA)",
+   "calls": "EvaluativeIndependence.Independent.cannot_entail, independent_of_dynamics"
+  },
+  {
+   "name": "sum_of_unit_comparability",
+   "module": "Becoming.LevelComparability",
+   "statement": "R : TotalPreorder, SwapInvariant R.le, StrongPareto R, TranslationInvariant R.le ⊢ Represents R.le pairSum",
+   "calls": "Becoming.le_dest, Naturals.add_left_cancel"
+  },
+  {
+   "name": "sum_meets_unit",
+   "module": "Becoming.LevelComparability",
+   "statement": "SwapInvariant sumOrder.le ∧ StrongPareto sumOrder ∧ TranslationInvariant sumOrder.le",
+   "calls": "Naturals.le_of_add_le_add_left"
+  },
+  {
+   "name": "unit_anonymity_needed / unit_pareto_needed / unit_invariance_needed",
+   "module": "Becoming.LevelComparability",
+   "statement": "2·first+second, total indifference, leximin: each meets the other two unit premises, fails one, and ¬ Represents _ pairSum",
+   "calls": ""
+  },
+  {
+   "name": "comparability_fixes_verdict",
+   "module": "Becoming.LevelComparability",
+   "statement": "law d ⊢ (ordinal rung entails neither verdict) ∧ ∀ R, SwapInvariant → StrongPareto → TranslationInvariant → Better R courseA courseB",
+   "calls": "lane-internal ordinal_level_not_entails_either, sum_of_unit_comparability"
+  },
+  {
+   "name": "leximin_no_whole_score / leximax_whole_score",
+   "module": "Becoming.LevelComparability",
+   "statement": "¬ ∃ φ, Represents leximin.le φ; Represents leximax.le (fun a => tri (pairMax a) + pairMin a)",
+   "calls": "ScaleTypes.no_representation_above_ascent"
+  },
+  {
+   "name": "ordinalMove_of_step / OrdinalMove.step",
+   "module": "Becoming.ScaleTypes",
+   "statement": "(∀ n, g n < g (n+1)) → OrdinalMove g; OrdinalMove g → g n < g (n+1)",
+   "calls": "Becoming.le_dest; UnreadStandings.lt_relabelled"
+  },
+  {
+   "name": "OrdinalMove.sign_iff_zero",
+   "module": "Becoming.ScaleTypes",
+   "statement": "OrdinalMove g → (g 0 = 0 ↔ ∀ a, 0 < g a ↔ 0 < a)",
+   "calls": "UnreadStandings.lt_relabelled"
+  },
+  {
+   "name": "RatioMove.interval / IntervalMove.ordinal",
+   "module": "Becoming.ScaleTypes",
+   "statement": "RatioMove g → IntervalMove g; IntervalMove g → OrdinalMove g",
+   "calls": "UnreadStandings.le_scaled, Becoming.le_of_add_le_add_right"
+  },
+  {
+   "name": "successor_not_undone",
+   "module": "Becoming.ScaleTypes",
+   "statement": "OrdinalMove (· + 1) ∧ ¬ ∃ h, OrdinalMove h ∧ h (0 + 1) = 0",
+   "calls": ""
+  },
+  {
+   "name": "ladder_strict",
+   "module": "Becoming.ScaleTypes",
+   "statement": "(Meaningful IntervalMove diffT ∧ ¬ Meaningful OrdinalMove diffT) ∧ (Meaningful RatioMove ratioT ∧ ¬ Meaningful IntervalMove ratioT) ∧ ¬ Meaningful RatioMove valueT",
+   "calls": "UnreadStandings.le_scaled"
+  },
+  {
+   "name": "represents_rescale",
+   "module": "Becoming.ScaleTypes",
+   "statement": "Kernel.Modal.Closed (Rescaled OrdinalMove) (Represents le)",
+   "calls": ""
+  },
+  {
+   "name": "rescaled_not_entails",
+   "module": "Becoming.ScaleTypes",
+   "statement": "Represents le φ → OrdinalMove g → ¬ T (rescale g φ) → ¬ ∀ ψ, Represents le ψ → T ψ",
+   "calls": "Kernel.Modal.Closed.cannot_entail"
+  },
+  {
+   "name": "rescaled_not_entails_dep",
+   "module": "Becoming.ScaleTypes",
+   "statement": "law s → Represents (le s) φ → OrdinalMove g → ¬ T (rescale g φ) → ¬ ∀ s' ψ, law s' → Represents (le s') ψ → T ψ",
+   "calls": "Kernel.Modal.ParamIndep.cannot_entail_dep, Kernel.Modal.paramIndep_of_dynamics"
+  },
+  {
+   "name": "meaningful_iff_order_closed",
+   "module": "Becoming.ScaleTypes",
+   "statement": "(∀ a, a ∈ l) → Extensional T → (Meaningful OrdinalMove T ↔ Kernel.Modal.Closed SameOrder T)",
+   "calls": "CoreHelpers.natMax lemmas"
+  },
+  {
+   "name": "meaningful_fixed_by_order",
+   "module": "Becoming.ScaleTypes",
+   "statement": "listed, Extensional T, Meaningful OrdinalMove T, Represents le φ, Represents le ψ → (T φ ↔ T ψ)",
+   "calls": ""
+  },
+  {
+   "name": "listed_represented",
+   "module": "Becoming.ScaleTypes",
+   "statement": "P : Kernel.Enriched.TotalPreorder A, decidable P.le, ∀ a, a ∈ l ⊢ Represents P.le (below P.le l)",
+   "calls": "Becoming.mem_cons_cases"
+  },
+  {
+   "name": "represented_iff_total_preorder",
+   "module": "Becoming.ScaleTypes",
+   "statement": "decidable le, ∀ a, a ∈ l ⊢ (∃ φ, Represents le φ) ↔ refl ∧ trans ∧ total",
+   "calls": ""
+  },
+  {
+   "name": "nat_score_safe_iff_nested",
+   "module": "Becoming.ScaleTypes",
+   "statement": "listed S, decidable ContextDominates ⊢ (∃ φ : S → Nat, SafeOrder live (fun x y => φ x ≤ φ y)) ↔ NestedProfiles live",
+   "calls": "Kernel.Enriched.total_safe_iff_nested"
+  },
+  {
+   "name": "no_representation_above_ascent",
+   "module": "Becoming.ScaleTypes",
+   "statement": "Represents le φ → (∀ n, ¬ le (f (n+1)) (f n)) → (∀ n, le (f n) x) → False",
+   "calls": "Kernel.Enriched.BoundedRankChain.strict_ascent_length_le"
+  },
+  {
+   "name": "listing_needed",
+   "module": "Becoming.ScaleTypes",
+   "statement": "¬Above protect gain on Nat is reflexive, total, transitive, and ¬ ∃ φ : Nat → Nat, Represents (fun a b => ¬ Above protect gain a b) φ",
+   "calls": "ScoreRepresentation.no_nat_score_represents, above_satisfies_comparison, never_outranked, above_iff, Lexical.Above.irrefl"
+  },
+  {
+   "name": "finite_difference_not_interval_unique",
+   "module": "Becoming.ScaleTypes",
+   "statement": "DiffAgree low high ∧ (∀ p q, low p ≤ low q ↔ high p ≤ high q) ∧ ¬ ∃ g, IntervalMove g ∧ ∀ p, high p = g (low p) ∧ ¬ ∃ g, IntervalMove g ∧ ∀ p, low p = g (high p)",
+   "calls": ""
+  }
+ ],
+ "build": {
+  "runs": 7,
+  "unclean": "[] for Becoming.ScaleTypes and Becoming.LevelComparability (stderr empty: no errors, no warnings)",
+  "with_axioms": "{} for both (ScaleTypes 67 declarations, LevelComparability 117)",
+  "theorem_count": 126,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "leximin_or_leximax in the critic's weak-order form, RanksDistinct derived (only_permutations_indifferent)",
+   "result": "passed",
+   "why": "Compiles at the frozen statement with only anonymity, strong Pareto, ordinal invariance and TotalPreorder."
+  },
+  {
+   "test": "Five walls, one per premise, each meeting the other four and equal to neither rule",
+   "result": "passed",
+   "why": "totality_needed, transitivity_needed, pareto_needed, anonymity_needed, invariance_needed, at the critic's witnesses."
+  },
+  {
+   "test": "Both rules meet every premise (the disjunction is not vacuous)",
+   "result": "passed",
+   "why": "leximin_meets, leximax_meets."
+  },
+  {
+   "test": "sumBetter_reversed at g 0 = 0, g (n+1) = n+5",
+   "result": "passed",
+   "why": "(4,0)->(8,0), (2,1)->(6,5); proved by decide."
+  },
+  {
+   "test": "Unit rung: sum forced, three walls, courseA ranked above courseB",
+   "result": "passed",
+   "why": "sum_of_unit_comparability, unit_*_needed, sum_meets_unit, comparability_fixes_verdict."
+  },
+  {
+   "test": "meaningful_iff_order_closed as frozen",
+   "result": "passed",
+   "why": "Hard direction by the move x + max{ψ b : φ b ≤ x}. Listing and Extensional are bookkeeping, not walls; no wall is claimed for them."
+  },
+  {
+   "test": "listing_needed proved by calling ScoreRepresentation.no_nat_score_represents",
+   "result": "passed",
+   "why": "The lister shows the call."
+  },
+  {
+   "test": "ladder_strict witnesses (lift at id; x+1 at the zero score; 2x at the constant 1)",
+   "result": "passed",
+   "why": "Ratio witness φ 0 = φ 1 = 0, as the critic required."
+  },
+  {
+   "test": "finite_difference_not_interval_unique, both directions",
+   "result": "passed",
+   "why": "81 difference cases closed by decide; the affine fit is forced to the identity."
+  },
+  {
+   "test": "Joins by proof term",
+   "result": "passed",
+   "why": "lister.txt: Closed.cannot_entail, ParamIndep.cannot_entail_dep, total_safe_iff_nested, BoundedRankChain.strict_ascent_length_le, Independent.cannot_entail, lt/eq_relabelled, le/lt_scaled."
+  },
+  {
+   "test": "Hygiene: unclean [], with_axioms {}, no funext, no Nat.mul_assoc or mul_left_comm, no simp or omega, no rw with an iff",
+   "result": "passed",
+   "why": "Final per-module builds."
+  },
+  {
+   "test": "Scout test (4): lexical order generalized past C",
+   "result": "narrowed",
+   "why": "Misdescribed, as the critic says: the stock theorem is the stronger one. Built only as its corollary, the listing wall."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken from the critic's missed list: (1) the unit-comparability rung, the sum forced, with three walls and the verdict corollary; (2) the meaningfulness theorem; (3) the stock obstructions, with no_representation_of_descent cut (pointing to Amounts.no_whole_reading), the ascent lemma kept only with its new case leximin_no_whole_score, plus leximax_whole_score (tri M + m), which turns the critic's asymmetry telling into a theorem; (4) the smaller points: the FINDINGS answer (both firewalls are cases of Closed.cannot_entail, neither of the other) in the docstring, successor_not_undone stated pointwise as the slot of SY's reaches_symm_iff, OrdinalMove.id and comp for SY's MapFamily fields, and the Init mul lemmas avoided. Optional items taken: OrdinalMove.sign_iff_zero and rescaled_not_entails_dep. Cut as the critic said: meaningful_iff_closed, comparisons_fixed, represents_rescale_iff, totality_needed on Bool, the World adapters, and the reversed ScoreRepresentation claim. Left: the scout's strict-order corollary (not needed); additive and difference representation existence (needs LP or Farkas duality); which balance laws assume commensurable units (a follow-up question); the SY adapter (waits for SY to land).",
+ "stacked_on": "",
+ "doubts": "(1) I kept the module name Becoming.LevelComparability because LANES.md freezes it. The critic suggested WelfareComparability, since 'level' collides in sense with LevelAlone and LevelCoupling, and the module also holds the unit rung. (2) shift c a := ⟨c.first + a.first, c.second + a.second⟩ adds in the opposite order to the critic's draft. The two are equivalent by commutativity (TranslationInvariant quantifies over every c), but not definitionally equal. (3) TwoOutcomePair.map is named mapBoth: a dot-name would have to be declared inside EvaluativeIndependence's namespace. (4) Global Decidable instances are added for the stock defs LexiMinBetter and SumBetter. Several TotalPreorder builders are reducible so that decide works. The integrator should check these for clashes at landing. (5) ScaleTypes imports UnreadStandings, which ends that module's 'leaf nothing imports' status; its record says so. (6) The d'Aspremont–Gevers and Deschamps–Gevers attribution is unchecked, and the docstrings say so.",
+ "report": "Both modules compile clean (unclean [], with_axioms {}; 126 theorems). Seven queued Lean runs, one of them a lister run; the full suite was not run, as the brief says. No frozen statement turned out false.\n\nBecoming.LevelComparability leads. A weak order on two-person pairs that is anonymous, strongly Paretian and invariant under common ordinal moves has exactly leximin's or exactly leximax's strict ranking (leximin_or_leximax). Indifference between a pair and its swap is derived (only_permutations_indifferent), not assumed. The proof carries every nested configuration to (0,3)/(1,2) or (0,2)/(1,1) by an explicit order embedding. Totality decides each case, and two cycles refute the mixed choices.\n\nEach of the five premises has a wall that meets the other four and coincides with neither rule. Under unit comparability the sum is forced (sum_of_unit_comparability), with three walls. Leximin and the sum are each other's invariance wall.\n\ncomparability_fixes_verdict joins the two rungs to Firewall 2. At the ordinal rung no dynamics-only law entails either verdict between courseA and courseB (through Independent.cannot_entail). At the unit rung every admissible order ranks courseA first. So the verdict is fixed by what the reference's values admit, not by the dynamics. Leximin has no whole-number representation; leximax has one.\n\nBecoming.ScaleTypes builds the ladder ratio ⊂ interval ⊂ ordinal, strict at each rung. On ℕ the ordinal moves form a monoid, not a group (successor_not_undone). The measurement firewall is a case of Kernel.Modal.Closed.cannot_entail; a dynamics-indexed form goes through ParamIndep.cannot_entail_dep. On a listed carrier, a statement is ordinal-meaningful exactly when the induced order fixes its truth (meaningful_iff_order_closed). A finite decidable total preorder has a representation by counting what lies at or below (listed_represented). A whole-number score safe in every context exists exactly where the liveness profiles are nested: the first user of total_safe_iff_nested. The listing premise is needed: ScoreRepresentation's ω+1 order has no whole-number representation, proved by calling no_nat_score_represents. Finite difference data do not fix an interval scale.\n\nThe lister (lister.txt) confirms every claimed join by proof term.\n\nFor other rows: tell the social-choice lane and row WD that Arrow (no comparability) is the rung below, and that listed_represented is the converse of ArrowAggregation.ranked. Row SY's MapFamily adapter is a one-liner once SY lands (OrdinalMove.id and comp give its fields; successor_not_undone refutes the right side of reaches_symm_iff)."
+}

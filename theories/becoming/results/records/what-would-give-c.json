@@ -543,17 +543,17 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "0b8dcc7ea41f496f05626e87d9978e622f06f26fdfab111c4227bf64e9f948dd"
+      "sha256": "bb7c9b995d4c1d6cf6572b3a8ec02ab51e1c01d0a6e20312e044898e97819384"
     },
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "c856918211ec720c65c8d08915cb21345a3fa8c6c9eaedfe4b8c196af777a837"
+      "sha256": "4f2529beec2958b802e8517d8a8deb81f690c92ba2c2547660ea5d69d461e5b3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     }
   ],

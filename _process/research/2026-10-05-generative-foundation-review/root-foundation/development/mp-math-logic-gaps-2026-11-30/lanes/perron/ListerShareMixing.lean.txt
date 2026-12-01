@@ -1,0 +1,85 @@
+import Lean
+import Becoming.ShareMixing
+
+/-! Lister: for each theorem, the package theorems its proof term uses, following the auxiliary
+declarations made under the theorem's own name (matchers, `proof_` lemmas). Read-only. -/
+
+open Lean Meta
+
+partial def aaAuxUses (env : Environment) (root : Name) (fuel : Nat) (e : Expr) : Array Name := Id.run do
+  let mut out : Array Name := #[]
+  for c in e.getUsedConstants do
+    if root.isPrefixOf c && c != root then
+      if fuel > 0 then
+        match env.find? c with
+        | some (.thmInfo t) => out := out ++ aaAuxUses env root (fuel - 1) t.value
+        | some (.defnInfo d) => out := out ++ aaAuxUses env root (fuel - 1) d.value
+        | some _ => pure ()
+        | none => pure ()
+    else if (`Becoming).isPrefixOf c then
+      match env.find? c with
+      | some (.thmInfo _) => out := out.push c
+      | _ => pure ()
+  return out
+
+def aaRow (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some ci =>
+    let uses := match ci with
+      | .thmInfo t => (aaAuxUses env n 4 t.value).toList.eraseDups
+      | _ => []
+    return "{\"law\": " ++ (toString n).quote ++ ", \"uses\": [" ++
+      ", ".intercalate (uses.map (fun c => (toString c).quote)) ++ "]}"
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.pool_gap))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.pool_cross_left))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.pool_cross_right))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.pool_kept))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.cross_kept))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.gap_mul))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.pool_spread_eq))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.course_gap))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.gap_along))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.course_kept))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.course_spread))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.factor_lt_one_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.one_step_factor_sharp))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.bernoulli_floor))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.forgets_of_factor))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.two_step_factor))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.uniform_forgetting))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.forgets_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.no_return_keeps_gap))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.bracketed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.bracket_width))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.bracket_factor_lt_one_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.course_mono))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mediant_between))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.run_eq_course))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.run_parts))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.balance_course))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.balance_eigen))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_below_step))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_above_step))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_below_run))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_above_run))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_below))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_above))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_deviation))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_deviation_through_pool))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_below_through_pool))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.below_always_through_pool))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.deviation_floor))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_converges))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mutation_not_uniform))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.select_keeps_gap))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.selectThenMix_up))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.selectThenMix_down))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.selectThenMix_keeps_apart))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.selectThenMix_cross))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.mixing_alone_forgets))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.fixed_symmetric_keeps_side_and_forgets))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.no_share_kept_golden))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.golden_descent))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ShareMixing.pool_pool))

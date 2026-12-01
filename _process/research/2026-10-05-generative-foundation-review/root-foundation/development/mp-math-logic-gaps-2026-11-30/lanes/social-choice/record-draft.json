@@ -1,0 +1,349 @@
+{
+ "schema_version": 2,
+ "id": "strategy-proof-choice-has-a-dictator",
+ "title": {
+  "en": "Gibbard–Satterthwaite on strict ballots"
+ },
+ "kind": "theorem",
+ "status": "open",
+ "family": "F01",
+ "reviewed_at_utc": "2026-11-29T21:40:00+00:00",
+ "statement": {
+  "en": "Every onto choice rule on all strict ballots of a finite nonempty electorate, with three distinct alternatives and decidable equality, that is strategy-proof has a dictator: one voter on whose ballot nothing stands strictly above the choice. There strategy-proofness is exactly Maskin monotonicity."
+ },
+ "laws": [
+  {
+   "en": "With decidable equality and three distinct alternatives, every onto choice rule on all strict ballots of Fin (m+1) voters that is strategy-proof has a dictator, a voter on whose ballot nothing stands strictly above the choice at any profile. Strategy-proof: at two profiles agreeing off one voter, the choice at the second never stands strictly above the choice at the first on that voter's ballot at the first.",
+   "declarations": [
+    "Becoming.StrategyProof.gibbard_satterthwaite",
+    "Becoming.StrategyProof.StrategyProof",
+    "Becoming.StrategyProof.StrategyProofOn",
+    "Becoming.StrategyProof.Onto",
+    "Becoming.StrategyProof.Dictator",
+    "Becoming.StrategyProof.Ballot",
+    "Becoming.StrategyProof.Choice"
+   ]
+  },
+  {
+   "en": "The proof calls Arrow's theorem on the social weak order the rule induces: a stands at least as high as b where a = b or the rule chooses a once a and b are lifted to the top of every ballot, weak ballots first made strict by the lexicographic rule with one fixed strict ballot. The induced rule meets Pareto and pairwise independence, and the voter dictating it dictates the choice rule.",
+   "declarations": [
+    "Becoming.StrategyProof.InducedGe",
+    "Becoming.StrategyProof.induced",
+    "Becoming.StrategyProof.induced_total",
+    "Becoming.StrategyProof.induced_trans",
+    "Becoming.StrategyProof.refine",
+    "Becoming.StrategyProof.refine_view",
+    "Becoming.StrategyProof.refine_views",
+    "Becoming.StrategyProof.welfare",
+    "Becoming.StrategyProof.welfare_pareto",
+    "Becoming.StrategyProof.welfare_iia",
+    "Becoming.StrategyProof.lift",
+    "Becoming.StrategyProof.lift_keeps_choice",
+    "Becoming.StrategyProof.pair_choice_iia"
+   ]
+  },
+  {
+   "en": "With decidable equality of alternatives, on all strict ballots of Fin (m+1) voters a rule is strategy-proof exactly where it is Maskin-monotone: what is chosen at one profile stays chosen at every profile where, for every voter, whatever stood strictly below it still does. A strategy-proof rule reads ballots only through their pairwise comparisons; an onto one chooses what every ballot puts on top, and never what every ballot ranks strictly below one other.",
+   "declarations": [
+    "Becoming.StrategyProof.strategyProof_iff_monotone",
+    "Becoming.StrategyProof.Monotone",
+    "Becoming.StrategyProof.monotone_of_strategyProof",
+    "Becoming.StrategyProof.strategyProof_of_monotone",
+    "Becoming.StrategyProof.one_voter_monotone",
+    "Becoming.StrategyProof.choice_congr_views",
+    "Becoming.StrategyProof.unanimous_top",
+    "Becoming.StrategyProof.pareto_of_onto"
+   ]
+  },
+  {
+   "en": "With one voter given and decidable equality of voters, the agree-off-one-voter form is the single-update form together with extensionality, one choice at profiles agreeing voter by voter; strategy-proofness gives that extensionality from two comparisons on one strict ballot, without function extensionality.",
+   "declarations": [
+    "Becoming.StrategyProof.strategyProof_iff_byUpdate",
+    "Becoming.StrategyProof.StrategyProofByUpdate",
+    "Becoming.StrategyProof.Extensional",
+    "Becoming.StrategyProof.extensional_of_strategyProof",
+    "Becoming.StrategyProof.update"
+   ]
+  },
+  {
+   "en": "A strategy-proof rule whose range is exactly a decidable set holding three distinct alternatives has a dictator on that range: at every profile no member of the set stands strictly above the choice on one voter's ballot. It is the theorem applied to the rule read on ballots of the range, those ballots extended to all alternatives with the range on top.",
+   "declarations": [
+    "Becoming.StrategyProof.gibbard_satterthwaite_range",
+    "Becoming.StrategyProof.onRange",
+    "Becoming.StrategyProof.onRange_strategyProof",
+    "Becoming.StrategyProof.onRange_onto",
+    "Becoming.StrategyProof.onRange_restrict",
+    "Becoming.StrategyProof.extendBallot",
+    "Becoming.StrategyProof.restrictBallot",
+    "Becoming.StrategyProof.extend_restrict_choice",
+    "Becoming.StrategyProof.Members"
+   ]
+  },
+  {
+   "en": "Majority between two fixed alternatives over three voters is strategy-proof. On two alternatives it is onto and no voter is a dictator; on three, its range is exactly the two it is between, and for each voter some profile has a member of that range strictly above the choice on that voter's ballot.",
+   "declarations": [
+    "Becoming.StrategyProof.pairChoice",
+    "Becoming.StrategyProof.pairChoice_strategyProof",
+    "Becoming.StrategyProof.two_outcomes_wall",
+    "Becoming.StrategyProof.range_two_wall"
+   ]
+  },
+  {
+   "en": "Choosing one voter uniformly and taking their top: on every upper set of a voter's sincere ballot, the mass after another report by that voter is at most the mass before. Unanimous tops get the whole mass and two different tops leave no alternative the whole mass; at three voters and three alternatives every alternative gets the whole mass at some profile.",
+   "declarations": [
+    "Becoming.StrategyProof.TopBallot",
+    "Becoming.StrategyProof.rdMass",
+    "Becoming.StrategyProof.upper",
+    "Becoming.StrategyProof.randomDictatorship_sd_strategyProof",
+    "Becoming.StrategyProof.randomDictatorship_unanimous",
+    "Becoming.StrategyProof.randomDictatorship_shared",
+    "Becoming.StrategyProof.randomDictatorship_wall"
+   ]
+  },
+  {
+   "en": "For three voters reporting set points on a family of conditions, the median at each condition lies between a voter's set point and the median after that voter's other report; where it changes the median on the family, every order nearing the voter's set point ranks the sincere median above. Three equal reports give that report; for each voter some profile has that voter's report differ from the median at every condition.",
+   "declarations": [
+    "Becoming.StrategyProof.medianAt",
+    "Becoming.StrategyProof.median_between",
+    "Becoming.StrategyProof.median_nearer",
+    "Becoming.StrategyProof.median_strategyProof",
+    "Becoming.StrategyProof.median_unanimous",
+    "Becoming.StrategyProof.median_outvoted"
+   ]
+  },
+  {
+   "en": "On one condition, with outcomes on a line ranked by their distance from a voter's point, the median of three reported points is strategy-proof in the same ballot-reading definition: no report brings it strictly nearer the reporter's point.",
+   "declarations": [
+    "Becoming.StrategyProof.nearOrder",
+    "Becoming.StrategyProof.median3",
+    "Becoming.StrategyProof.median_strategyProofOn"
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "en": "The voters are Fin (m+1), a finite nonempty electorate. Equality of alternatives is decidable, and three pairwise distinct alternatives are given; the alternatives may be of any type."
+  },
+  {
+   "en": "Every profile of strict ballots is admitted. A strict ballot is a decidable complete transitive weak order with no tie between distinct alternatives. The rule returns one alternative at every profile and is onto, or, in the range form, has exactly the given decidable set as its range."
+  },
+  {
+   "en": "Strategy-proofness is the agree-off-one-voter form, judged on the voter's ballot at the first of the two profiles."
+  },
+  {
+   "en": "Arrow's theorem for decidable weak orders is used as proved, at the welfare rule the choice rule induces, whose premises (a finite nonempty electorate, three distinct alternatives, every weak-order profile) are met there."
+  },
+  {
+   "en": "The walls fix their own carriers: three voters; Bool or three places for majority; ballots with a named top, and masses counted in voters, for the lottery; natural-number set points and orders nearing a set point for the median."
+  }
+ ],
+ "does_not_show": [
+  {
+   "en": "On two alternatives, majority over three voters is onto and strategy-proof and has no dictator.",
+   "kind": "non-implication",
+   "witness": "Becoming.StrategyProof.two_outcomes_wall"
+  },
+  {
+   "en": "On three alternatives a range of two escapes the range form: majority between two of them is strategy-proof, its range is exactly those two, and no voter dictates on it.",
+   "kind": "non-implication",
+   "witness": "Becoming.StrategyProof.range_two_wall"
+  },
+  {
+   "en": "Without determinism the theorem stops: at three voters and alternatives the random dictatorship gives each alternative the whole mass somewhere, none at one profile, and no report raises the mass on an upper set of the reporter's ballot.",
+   "kind": "non-implication",
+   "witness": "Becoming.StrategyProof.randomDictatorship_wall"
+  },
+  {
+   "en": "On reported set points the theorem stops: the median of three is unanimous and follows no single voter, and a report that moves it leaves an outcome every order nearing the reporter's set point ranks below the sincere one.",
+   "kind": "non-implication",
+   "witness": "Becoming.StrategyProof.median_strategyProof"
+  },
+  {
+   "en": "For a rule with no dictator the theorem refutes strategy-proofness and exhibits no manipulating profile; finding one is a search the core does not assume.",
+   "kind": "scope"
+  },
+  {
+   "en": "Gibbard's characterization of all strategy-proof random rules is not stated; only the random dictatorship is treated.",
+   "kind": "scope"
+  },
+  {
+   "en": "The median is for three voters; the generalized median for any number of voters is not treated.",
+   "kind": "scope"
+  },
+  {
+   "en": "An infinite electorate is outside the theorem: there Arrow's escape needs a free ultrafilter, beyond the zero-axiom core.",
+   "kind": "scope"
+  }
+ ],
+ "counterexamples": [],
+ "standard_boundaries": [
+  "no-ethical-premise",
+  "formal-not-empirical",
+  "decidability"
+ ],
+ "validation_scope": {
+  "en": "A focused scratch build of row MP's joint overlay against main audits StrategyProof, stacked unedited on ArrowAggregation: unclean empty, every axiom report empty, 85 theorems and 136 declarations. The lister, on the lane's earlier build, shows gibbard_satterthwaite calling ArrowAggregation.arrow and reaching lexRule and lex_view, and the range form calling it. A Python enumeration checks the definitions at two voters by three and four alternatives, the walls, the lottery and the median; its later checks were written after the build. No core run or full suite."
+ },
+ "next_delta": {
+  "en": "Bind the integrated core receipt to the checked source, landed with or after ArrowAggregation. Then Gibbard's characterization of the strategy-proof random rules on the lottery form, and the generalized median for any number of voters."
+ },
+ "correspondence": {
+  "en": "Gibbard (1973) and Satterthwaite (1975): a social choice function onto at least three outcomes that no voter can manipulate is dictatorial. Here on strict ballots and a finite nonempty electorate, derived from Arrow's theorem through the social welfare function a strategy-proof rule induces, the route of Gibbard (1973), of Satterthwaite's correspondence theorem (1975) and of Schmeidler and Sonnenschein (1978). Strategy-proofness as Maskin monotonicity on strict ballots is Muller and Satterthwaite (1977). The random dictatorship is the elementary rule of Gibbard (1977), whose characterization of strategy-proof random rules as mixtures of unilateral and duple rules is not stated. The median of reported set points with orders nearing a set point is Black's (1948) median in Moulin's (1980) strategy-proof form, for three voters. Sources from the AI's knowledge; locators unverified. Read in the account, a reading and not a theorem: where a rule reads only reports and no voter alone decides, the rule is not strategy-proof, so shaping a report becomes part of what a member selects for; shared structure in the ballots, as on a line, removes that."
+ },
+ "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrategyProof.lean",
+ "aliases": [
+  "Gibbard–Satterthwaite",
+  "Becoming.StrategyProof.gibbard_satterthwaite"
+ ],
+ "dependencies": [
+  {
+   "id": "arrow-aggregation",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "gibbard_satterthwaite calls ArrowAggregation.arrow on welfare, the weak-order rule on Fin (m+1) voters that the choice rule induces, with its Pareto (welfare_pareto) and pairwise independence (welfare_iia); arrow's voter dictating it on strict pairs is read back as the choice rule's dictator. Weak ballots are made strict by ArrowAggregation.lexRule, its comparisons read by lex_view. Decidable equality and the three distinct alternatives pass through unchanged."
+   }
+  },
+  {
+   "id": "what-a-set-point-optimum-does-beyond",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "median_nearer concludes Optimum.Nearer at the reporter's set point, and median_strategyProof quantifies over the orders meeting Optimum.Nearing, those nearing a set point."
+   }
+  },
+  {
+   "id": "two-sided-regulation-and-late-reading",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "median_between states Regulation.Between at each condition; median_nearer uses Between.gap_falls and Between.stays, and median_strategyProofOn uses Between.gap_le, among this record's proof declarations."
+   }
+  }
+ ],
+ "related": [
+  {
+   "id": "pareto-and-two-spheres-cycle",
+   "detail": {
+    "en": "Sen's Paretian liberal on the same reading of voters and ballots: weak Pareto with two decisive voters cycles. Neither proof calls the other."
+   }
+  },
+  {
+   "id": "a-pool-read-by-its-majority",
+   "detail": {
+    "en": "A pool taking what more than half its members read selects through its pooled coupling; here majority between two alternatives over three voters is the strategy-proof wall, on ballots rather than couplings."
+   }
+  }
+ ],
+ "references": [
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrategyProof.lean",
+   "role": "proof",
+   "sha256": "dde14d93d098a877093bb6f3ef0c8393e72a69ea0acd550d5a06f2fdd1e0ad1b",
+   "declarations": [
+    "Becoming.StrategyProof.Ballot",
+    "Becoming.StrategyProof.Choice",
+    "Becoming.StrategyProof.Dictator",
+    "Becoming.StrategyProof.Extensional",
+    "Becoming.StrategyProof.InducedGe",
+    "Becoming.StrategyProof.Members",
+    "Becoming.StrategyProof.Monotone",
+    "Becoming.StrategyProof.Onto",
+    "Becoming.StrategyProof.StrategyProof",
+    "Becoming.StrategyProof.StrategyProofByUpdate",
+    "Becoming.StrategyProof.StrategyProofOn",
+    "Becoming.StrategyProof.TopBallot",
+    "Becoming.StrategyProof.choice_congr_views",
+    "Becoming.StrategyProof.extendBallot",
+    "Becoming.StrategyProof.extend_restrict_choice",
+    "Becoming.StrategyProof.extensional_of_strategyProof",
+    "Becoming.StrategyProof.gibbard_satterthwaite",
+    "Becoming.StrategyProof.gibbard_satterthwaite_range",
+    "Becoming.StrategyProof.induced",
+    "Becoming.StrategyProof.induced_total",
+    "Becoming.StrategyProof.induced_trans",
+    "Becoming.StrategyProof.lift",
+    "Becoming.StrategyProof.lift_keeps_choice",
+    "Becoming.StrategyProof.median3",
+    "Becoming.StrategyProof.medianAt",
+    "Becoming.StrategyProof.median_between",
+    "Becoming.StrategyProof.median_nearer",
+    "Becoming.StrategyProof.median_outvoted",
+    "Becoming.StrategyProof.median_strategyProof",
+    "Becoming.StrategyProof.median_strategyProofOn",
+    "Becoming.StrategyProof.median_unanimous",
+    "Becoming.StrategyProof.monotone_of_strategyProof",
+    "Becoming.StrategyProof.nearOrder",
+    "Becoming.StrategyProof.onRange",
+    "Becoming.StrategyProof.onRange_onto",
+    "Becoming.StrategyProof.onRange_restrict",
+    "Becoming.StrategyProof.onRange_strategyProof",
+    "Becoming.StrategyProof.one_voter_monotone",
+    "Becoming.StrategyProof.pairChoice",
+    "Becoming.StrategyProof.pairChoice_strategyProof",
+    "Becoming.StrategyProof.pair_choice_iia",
+    "Becoming.StrategyProof.pareto_of_onto",
+    "Becoming.StrategyProof.randomDictatorship_sd_strategyProof",
+    "Becoming.StrategyProof.randomDictatorship_shared",
+    "Becoming.StrategyProof.randomDictatorship_unanimous",
+    "Becoming.StrategyProof.randomDictatorship_wall",
+    "Becoming.StrategyProof.range_two_wall",
+    "Becoming.StrategyProof.rdMass",
+    "Becoming.StrategyProof.refine",
+    "Becoming.StrategyProof.refine_view",
+    "Becoming.StrategyProof.refine_views",
+    "Becoming.StrategyProof.restrictBallot",
+    "Becoming.StrategyProof.strategyProof_iff_byUpdate",
+    "Becoming.StrategyProof.strategyProof_iff_monotone",
+    "Becoming.StrategyProof.strategyProof_of_monotone",
+    "Becoming.StrategyProof.two_outcomes_wall",
+    "Becoming.StrategyProof.unanimous_top",
+    "Becoming.StrategyProof.update",
+    "Becoming.StrategyProof.upper",
+    "Becoming.StrategyProof.welfare",
+    "Becoming.StrategyProof.welfare_iia",
+    "Becoming.StrategyProof.welfare_pareto"
+   ]
+  },
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ArrowAggregation.lean",
+   "role": "proof",
+   "sha256": "c923f9aad0a38d5c233bcc3fa54d41f583bb1fe6c7cb3be38a3467650247571c",
+   "declarations": [
+    "Becoming.ArrowAggregation.arrow",
+    "Becoming.ArrowAggregation.lexRule",
+    "Becoming.ArrowAggregation.lex_view",
+    "Becoming.ArrowAggregation.WO",
+    "Becoming.ArrowAggregation.Strict",
+    "Becoming.ArrowAggregation.PairwiseDistinct"
+   ]
+  },
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean",
+   "role": "proof",
+   "sha256": "22b6140d3a4cc2631a1f125b3a39395f8140d264431ed0ef3d145864a204253a",
+   "declarations": [
+    "Becoming.Optimum.Nearer",
+    "Becoming.Optimum.Nearing"
+   ]
+  },
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
+   "role": "proof",
+   "sha256": "50b891a9e3918e9b54f15144d01c9cd16aca4d7688abe93423f855e466cd0d1c",
+   "declarations": [
+    "Becoming.Regulation.Between",
+    "Becoming.Regulation.Between.gap_le",
+    "Becoming.Regulation.Between.gap_falls",
+    "Becoming.Regulation.Between.stays"
+   ]
+  }
+ ],
+ "proof_bindings": [],
+ "history": [
+  {
+   "en": "30 November 2026. Row MP's social-choice lane built the module after a scout's sweep and an independent critic's amendments: derived from Arrow by proof term, strategy-proofness through a ballot reading, the Maskin iff added, and the median restated on the set-point optimum's nearing orders. It is stacked unedited on row WD's ArrowAggregation at commit 521e0815b (sha256 c923f9aa…). Two independent reads followed; the second closed or registered every finding (the range wall states the range exactly; 'Hence', not 'Equivalently', for the contrapositive). The joint build of row MP's lanes replaced the local lemma bool_cases by the core's Bool.eq_false_or_eq_true (85 theorems, from 86). The enumeration's second-round checks were written after the build, their counts derived by hand from the range form, so they are checks after the build, not a test frozen before it."
+  },
+  {
+   "en": "draft; status set to recorded-checked with the core receipt at landing"
+  }
+ ],
+ "text_versions": []
+}

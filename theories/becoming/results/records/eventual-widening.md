@@ -5,7 +5,7 @@
 
 `eventual-widening` · **recorded-checked** · theorem · F07 · [record](eventual-widening.json) · [register](../../../../RESULTS.md)
 
-> Eventual widening is first-order widening on late tails: with widening a strict partial order, never reversing it, reading only tails, dense both ways and insulable against every record. Widening sees neither keeping widening nor what carries a range. Near-definitional; 生生's second order stays open.
+> Widening on late tails joins widening in a strict partial order. If some course eventually widens a fixed one, either verdict fits any prefix. Widening can miss continued opening and its carrier. Comparing courses by keeping widening gives a second order; when its priority is warranted stays open.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -45,7 +45,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- The second-order direction of widening, a range whose widening keeps widening compared with one merely wider now: eventual widening needs no growth (a steady course eventually widens one that collapses) and is silent on a lag. It stays open, and the study names what a next attempt needs.
+- The second-order direction of widening, a range whose widening keeps widening compared with one merely wider now: eventual widening needs no growth (a steady course eventually widens one that collapses) and is silent on a lag. Comparing courses by keeping widening gives one; when its priority is warranted stays open.
 - That eventual widening is better: ranking it higher is a requirement beyond C (C∞ in the study), named, and no result here takes it. It would discount every loss confined to a finite stretch, its verdicts can be insulated against every record, and it is the unlimited continuation priority the priority of basic conditions rejects.
 - That keeping widening or being opened by the opened is 生生, a direction or a ranking: ranking by either runs against widening (OwnCondition.not_monotone, Saturated.reverses).
 - A law relating 生成 to widening (02 stays open), or any gain, renewal or giver law; comparisons over branching courses; novelty; and that eventual widening entails overtaking as a theorem, which is an argument under finitely many admissions at each step.
@@ -59,7 +59,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.
 
 Canonical source: [EventualWidening.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWidening.lean)
 
@@ -91,8 +91,9 @@ A tail criterion in inclusion form: a criterion reading only tails is a dictator
 - related, not a proved adapter: [what-keeping-widening-needs](what-keeping-widening-needs.md). What keeping widening needs: the gain bridge, renewers multiplying, the recency form of opened by the opened with this record's witnesses restated, the map law and the exclusion along passing of support.
 - related, not a proved adapter: [comparing-two-courses-on-what-they-admit](comparing-two-courses-on-what-they-admit.md). Comparing two courses on what they admit: widening with a lag decides the lag, as does a tail order, and widening with a lag and eventual widening hold of a pair in opposite directions.
 - related, not a proved adapter: [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md). What a course keeps reachable: covering implies inclusion now, so it puts a range that keeps widening above one wider now that starts a course only read with a lag, and not every such pair.
+- related, not a proved adapter: [comparing-courses-by-keeping-widening](comparing-courses-by-keeping-widening.md). The keeper-first order ranks every course that keeps widening above every course that does not and agrees with eventual widening within each status.
 
-**Used by:** [comparing-two-courses-on-what-they-admit](comparing-two-courses-on-what-they-admit.md) · [self-concern-and-c-under-the-condition](self-concern-and-c-under-the-condition.md) · [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md) · [what-keeping-widening-needs](what-keeping-widening-needs.md)
+**Used by:** [comparing-courses-by-keeping-widening](comparing-courses-by-keeping-widening.md) · [comparing-two-courses-on-what-they-admit](comparing-two-courses-on-what-they-admit.md) · [self-concern-and-c-under-the-condition](self-concern-and-c-under-the-condition.md) · [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md) · [what-keeping-widening-needs](what-keeping-widening-needs.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -128,7 +129,9 @@ Aliases: `Widening on late tails, and what carries a widening`, `在晚期尾段
 - 9 November 2026, board item WB: 'the second-order direction of 生生' re-said as the second-order direction of widening, since 生生 is read as the continuation of life and widening is not its measure; no change to the claim, its hypotheses or its Lean.
 - 10 November 2026, AG review, seventh pass (on Ren's messages 9 to 12 of 9 November 2026, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md, and the sixth pass's two cold readings): ranking eventual widening higher is called a requirement beyond C, C being the requirement that an order rank each course above every course it widens, not an order. No law changed.
 - 10 November 2026, AG eighth pass: the fifth law says "the characterization of widening by weightings" for "the weighting characterization of C": the weightings characterize widening, and C is a requirement on an order. No law changed (on the seventh pass's two cold readings and Ren's messages 9 to 12, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).
+- Row DT updates the scope in English and Chinese. The cited validation describes the earlier core run. The changed proof sources await rebinding after the combined core run. All existing laws retain both language versions.
+- 30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T06:37:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

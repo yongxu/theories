@@ -88,8 +88,9 @@ def changed_paths(base):
 
 
 def ratchet(records, base, changed=None):
-    """Growth findings for changed records against their bytes at `base` (errors), and
-    a warning for a record created in schema 1 rather than schema 2."""
+    """For records changed since `base`: an error for a schema-2 record that returned to schema 1 (style.downgrade), and
+    a warning for a record created in schema 1 rather than schema 2. How much a record's text grew is never a finding
+    (row NW, 30 November 2026)."""
     rev = revision(base)
     changed = changed_paths(base) if changed is None else changed
     findings = []
@@ -107,19 +108,19 @@ def ratchet(records, base, changed=None):
         except ValueError:
             continue  # The earlier bytes were not a record; nothing to compare.
         if isinstance(old, dict):
-            findings += style.growth(old, r)
+            findings += style.downgrade(old, r)
     return findings
 
 
 def lint(ids=None, base=None):
-    """Every readability finding, with the growth ratchet when a base commit is given."""
+    """Every readability finding, with the schema checks of changed records (ratchet) when a base commit is given."""
     records, errors = registry.load_records()
     selected = set(ids) if ids else registry.affected_ids(records, changed_paths(base)) if base else {r['id'] for r in records}
     findings = [f for r in records if r['id'] in selected for f in style.lint(r)]
     if base:
         findings += [f for f in ratchet(records, base) if f['id'] in selected]
     return {'records': len(selected), 'summary': style.summary(findings), 'findings': findings, 'errors': errors,
-            'scope': 'Form only: length, process narration, shared boundaries written out. Whether a boundary is substantive is the author\'s reading.'}
+            'scope': 'Form only: process narration, shared boundaries written out, rounds accreted; never length. Whether a boundary is substantive is the author\'s reading.'}
 
 
 def inventory():
@@ -485,14 +486,17 @@ def check_or_render(render=False, base=None, ids=None, strict_fresh=False):
                 else:
                     errors.append('generated view differs; reconcile and run make research-render: ' + path)
         if strict_fresh:
+            # The six directory indexes count files, so every filing or new study changes them. Only the integrator's
+            # batch writes them (row NS, at Ren's word of 30 November 2026), and `check --indexes`, run in the gate's full
+            # run and by CI, compares them. Strict reports them and fails on every other stale page.
             errors += ['generated index differs from what render would write (--strict-fresh); run make research-render: ' + path
-                       for path in stale_indexes]
+                       for path in stale_indexes if path not in indexes.PAGES]
     # Readability: schema-2 errors are already among the validation errors; the rest warn.
-    # The growth ratchet applies to records changed since the base commit.
+    # Records changed since the base commit: a return to schema 1 fails, a new schema-1 record warns.
     warnings = [f for r in records for f in style.lint(r) if f['severity'] == 'warning']
-    grown = ratchet(records, base, changed) if base and not render else []
-    errors += [f'{f["id"]}: {f["field"]}: {f["rule"]}: {f["detail"]}' for f in grown if f['severity'] == 'error']
-    warnings += [f for f in grown if f['severity'] == 'warning']
+    changed_schema = ratchet(records, base, changed) if base and not render else []
+    errors += [f'{f["id"]}: {f["field"]}: {f["rule"]}: {f["detail"]}' for f in changed_schema if f['severity'] == 'error']
+    warnings += [f for f in changed_schema if f['severity'] == 'warning']
     if not unchanged_inputs(before):
         errors.append('Research inputs changed during this operation; rerun against the latest source versions.')
     scoped = [d for d in drift if d['id'] in selected]
@@ -507,6 +511,9 @@ def check_or_render(render=False, base=None, ids=None, strict_fresh=False):
               # Directory indexes and catalogues that differ from what render would write; they
               # follow chapters, studies and sources and are refreshed by make research-render.
               'stale_indexes': stale_indexes,
+              # Of those, the six directory indexes: the batch writes them (`render --indexes`), so even --strict-fresh
+              # only reports them; `check --indexes` fails on them.
+              'stale_directory_indexes': [p for p in stale_indexes if p in indexes.PAGES],
               # RW: translated Chinese fronts whose 落后于英文版 banner this render wrote or removed.
               'zh_banners_written': written,
               # MV: how far the computed view of shared laws still matches the records and the core receipt.
@@ -515,6 +522,44 @@ def check_or_render(render=False, base=None, ids=None, strict_fresh=False):
         result['selected_style_warnings'] = [f for f in warnings if f['id'] in selected]
     result['scope'] = 'Metadata, navigation, preserved history and proof-receipt bindings only. No new Lean or empirical validation.'
     return (1 if errors else 2 if scoped else 0), result
+
+
+def index_inventory():
+    """The files the directory indexes count (tracked and untracked, not ignored), to bind a run to what it read."""
+    return moves.inventory(ROOT)
+
+
+def check_or_render_indexes(write=False):
+    """The six directory indexes alone (`indexes.PAGES`): compare each with the page on disk, or with `write` write the
+    ones that differ through the guarded writer, until a second reading writes nothing (the studies index counts files,
+    so a page this run added is counted only then). Reads the file inventory, titles and the directive register, and no
+    record, view or Lean catalogue, so it takes seconds where the full render takes many minutes. The integrator's batch
+    runs it after its last merge of main (row NS, at Ren's word of 30 November 2026); a filing or a claim does not."""
+    before = index_inventory()
+    pages = indexes.render()
+    errors = check_links(pages, set(pages))
+    differ = [p for p, body in pages.items() if not (ROOT / p).is_file() or (ROOT / p).read_text() != body]
+    written = []
+    if write and not errors and differ:
+        initial = dict(indexes.adopted())
+        for _ in range(2):
+            changed = {p: body for p, body in pages.items() if not (ROOT / p).is_file() or (ROOT / p).read_text() != body}
+            if not changed:
+                break
+            errors += navigation.write_views(changed, initial)
+            if errors:
+                break
+            written += [p for p in changed if p not in written]
+            pages = indexes.render()
+        differ = [p for p, body in pages.items() if not (ROOT / p).is_file() or (ROOT / p).read_text() != body]
+    if differ and (not write or not errors):
+        errors += [('directory index still differs after writing: ' if write else
+                    'directory index differs from what render would write; run python3 -B tools/research/research.py render --indexes: ') + p
+                   for p in differ]
+    if index_inventory() != before:
+        errors.append('Files were added or removed during this run; rerun against the current tree.')
+    return (1 if errors else 0), {'pages': list(indexes.PAGES), 'differ': differ, 'written': written, 'errors': errors,
+                                  'scope': 'The six directory indexes only: files counted, titles, the directive register.'}
 
 
 def compact_history(ids=None, apply=False):
@@ -550,13 +595,18 @@ def main():
         p.add_argument('--changed-since')
         p.add_argument('--ids', nargs='+')
     sub.choices['check'].add_argument('--strict-fresh', action='store_true',
-                                      help='fail when a render would change any generated page, directory indexes and the Lean catalogue included (CI)')
+                                      help='fail when a render would change any generated page, the Lean catalogue included; '
+                                           'the six directory indexes are reported, and --indexes fails on them (CI runs both)')
+    for cmd in ('check', 'render'):
+        sub.choices[cmd].add_argument('--indexes', action='store_true',
+                                      help='the six directory indexes alone, in seconds: compare them (check) or write them (render); '
+                                           "the integrator's batch runs it after its last merge of main")
     p = sub.add_parser('find')
     p.add_argument('query', nargs='?', default=os.environ.get('QUERY', ''))
     p.add_argument('--archives', action='store_true')
     p.add_argument('--limit', type=int, default=30)
     sub.add_parser('imports')
-    p = sub.add_parser('lint', help='List readability findings (form only); with --changed-since, also the growth ratchet')
+    p = sub.add_parser('lint', help='List readability findings (form only, never length); with --changed-since, also the schema checks of changed records')
     p.add_argument('--changed-since')
     p.add_argument('--ids', nargs='+')
     p = sub.add_parser('snapshot', help='Before migrating a record, store its exact bytes and print the text_versions entry')
@@ -644,6 +694,14 @@ def main():
     elif args.command == 'preserve-view':
         with render_lock():
             result, code = navigation.preserve_view(args.path, args.note), 0
+    elif args.command in ('check', 'render') and args.indexes:
+        if (args.command == 'check' and args.strict_fresh) or args.changed_since or args.ids:
+            parser.error('--indexes takes no other option')
+        if args.command == 'render':
+            with render_lock():
+                code, result = check_or_render_indexes(write=True)
+        else:
+            code, result = check_or_render_indexes()
     elif args.command == 'render':
         with render_lock():
             code, result = check_or_render(True, args.changed_since, args.ids)

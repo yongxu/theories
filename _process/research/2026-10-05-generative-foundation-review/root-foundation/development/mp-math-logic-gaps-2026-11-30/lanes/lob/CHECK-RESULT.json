@@ -1,0 +1,119 @@
+{
+ "lane": "lob",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "fixed_unique_iff_ends and lob_rule_iff are now stated pointwise at x. The proof terms are the same, and the global forms follow as ∀-lifts. lob_rule_without_axiom uses the pointwise rule at each point of Chain."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "The header now says PrudentBot does not reward unconditional cooperation. fairBot_vs_cooperateBot (∀ n, a n) is added, and the docstring of prudentBot_vs_cooperateBot points to it as the contrast."
+  },
+  {
+   "id": "F3",
+   "status": "pushed-to-end",
+   "note": "frame_derivability_iff: Derivability of the kernel box with validity as provability ↔ transitivity. The lister shows the → direction calls «诸承闭当且仅当传递» and the four field calls «传递则承闭»."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "Existence and uniqueness now hold on every ranked frame. The FairBot pair sits on Bool × Nat ranked by Prod.snd (pairStep_modalized). So 'every modalized pair has one joint outcome' is an instance of modalized_fixed_iff_approx at rank := Prod.snd, though it is not written as its own theorem. The docstring of fairPair_unique says it also follows from fairPair_cooperates. Test (11) is honestly reported as met by construction. The PrudentBot values are still proved by hand, not as instances."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "lob_excludes_reflexive is now the pointwise end form, word for word: Löb at s and T at s give False, through lobAt_irrefl. The stock T-correspondence call was dropped as a seating. The frozen test (6) half and the critic's named call are therefore unmet by choice (see the register finding)."
+  },
+  {
+   "id": "F6",
+   "status": "pushed-to-end",
+   "note": "prudentBot_pair_cooperates and prudentBot_fairBot_cooperate are now iffs: the equations hold exactly where both cooperate at every depth. So a solution exists and it is the only one up to ↔. The frozen forms are their → halves. Decidable evaluation is left, and the module docstring says the values are proved by hand, not by a decision procedure."
+  },
+  {
+   "id": "F7",
+   "status": "pushed-to-end",
+   "note": "modalized_fixed_iff_approx is now an iff on any ranked frame. The ← direction goes through mod and modalized_fixed_exists."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "yan_of_line is extracted, and ends_no_line calls it. I checked that run_yan is its case at R := Steps P, s := r.state (a recognition). The rewiring is owed in GrammarMap/ProcessRepresentation, outside the lane. xi_no_line, through «生生不息» and «生生即延», fills the 息 half of L-09 as L-09 words it. Docstrings point to «尽则不屡»."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "(a) lob_rule_without_axiom on Chain. (b) A third conjunct, ¬ ∀ P, LobAt Fan P Four.b, is added to lob_at_without_global_trans."
+  },
+  {
+   "id": "F10",
+   "status": "resolved",
+   "note": "lob_needs_four has the conjunct ¬ ∀ a, Prov (imp (bx a) (bx (bx a))), proved by lob_of_fixed (lister confirms)."
+  },
+  {
+   "id": "F11",
+   "status": "resolved",
+   "note": "proves_consistency_proves_bot is removed. Its reading, P := bot as the derivability-condition form of the second incompleteness theorem, now sits in the docstring of lob_of_fixed. curry_of_lob, diagonal_unrepresentable and lob_or_goes_on_iff_em are kept as the critic decided, and their docstrings call them a recognition, a seating and a corollary."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Becoming.LobFrame (module docstring, 'Joined to the grammar by proof term' list)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "Three items are listed under the heading 'Joined to the grammar by proof term', but none joins the grammar by proof term. lob_excludes_reflexive now calls only lobAt_irrefl. yan_of_line calls nothing; its link to run_yan is a recognition. lob_rule_iff is the «尽» recursor. The lob_excludes_reflexive bullet says 'Its global form, through the stock's T-correspondence «诸承在内当且仅当自反»'. Under that heading this reads as a call. Move these three to a 'helpers and recognitions' line. If the join to the T-correspondence is wanted, state the global form and have it call «诸承在内当且仅当自反»."
+  },
+  {
+   "theorem": "Becoming.LobFrame (module docstring on «尽»)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring calls «尽» 'constructively stronger than \"no infinite chain\"'. Only one direction is proved: ends_no_line, «尽» → no line. The module does not show that the converse fails constructively. LOGIC.md L-09/Q23 says the converse depends on branching, decidability and bar induction or the fan theorem, and is not stated. Say 'implies no infinite chain (ends_no_line); the converse is not stated (L-09, Q23)'."
+  },
+  {
+   "theorem": "Becoming.LobFrame (ranked section docstring); modalized_fixed_exists; modalized_fixed_iff_approx",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says the fixed point is 'computed by finite iteration' and that there is 'exactly one fixed point'. But approx is a Prop-valued unfolding: no decision procedure is stated, and uniqueness holds only up to pointwise ↔ (no propext or funext). ModalAgents correctly says the values are 'proved by hand, not computed by a decision procedure'. Align LobFrame: 'given by the finite iterate' and 'unique up to pointwise equivalence'."
+  },
+  {
+   "theorem": "Becoming.LobDerivability (module docstring, trust_iff_proved bullet)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says 'The box is a parameter, so this is also the obstacle to trusting a successor that reasons as one does', as if it followed. It is an application (Rule 2) whose premises are not named. The successor's provability must meet all six conditions relative to one's own Prov, including nec (what one proves, one proves the successor proves) and four, and there must be a Löb sentence for P relative to that box. Mark it as a reading and name these premises."
+  },
+  {
+   "theorem": "Becoming.LobDerivability.frame_derivability_iff (docstring)",
+   "kind": "other",
+   "severity": "low",
+   "detail": "The docstring says modus ponens, weakening, share, necessitation and distribution 'hold on every frame'. This is true by the ← construction, where transitivity is used only in four, but it is not stated. A reader of the statement cannot check it. Either state it (the five fields with no premise), or word it as 'the proof uses transitivity only for four'."
+  },
+  {
+   "theorem": "Becoming.LobFrame.yan_of_line (docstring)",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The converse join is not told. Becoming.yan_line_iff_dependentChoice (ProcessRepresentation) calibrates the converse, '«延» gives a line', as exactly dependent choice. Becoming.yan_line_of_list gives it with nothing chosen on finite carriers. With yan_of_line, a line gives «延» outright. The record can then say: going on along some branch is having a line, choice-free in one direction and exactly dependent choice in the other. One docstring sentence; no new Lean."
+  },
+  {
+   "theorem": "Becoming.LobFrame.lob_excludes_reflexive; lob_iff_frame (frozen test 6, FREEZE rule 1)",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "For lob_excludes_reflexive, the critic named «诸承在内当且仅当自反» as a call the proof must make, and frozen test (6) checks for it. The call is now absent, dropped on the earlier reader's F5 because it was a one-line seating. Under FREEZE rule 3 such a call would not have counted anyway, and the report calls it 'narrowed'. Still, the integrator should register two things. The T-correspondence join is told, not proved. The only remaining stock call for (6), «诸承闭当且仅当传递» in lob_iff_frame, is a seating, as its docstring says. The real proof-term join to the 4-correspondence is frame_derivability_iff, which the frozen tests did not name. Separately, test (9)'s 'exactly as written' is met only in stronger forms: iffs, and one extra conjunct in lob_needs_four."
+  },
+  {
+   "theorem": "Becoming.ModalAgents (module title; pairStep docstring)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The title says 'Agents that read each other one level down' and the docstring of pairStep says 'each sees the other one level down'. Box Below b n means b at every smaller depth, not at n − 1. The module body says so ('every smaller depth'). 'Under one box' or 'at every smaller depth' would not mislead."
+  },
+  {
+   "theorem": "lister/BelowCheck.lean (receipt for rank := id)",
+   "kind": "other",
+   "severity": "low",
+   "detail": "The Below instance of the generalized existence and uniqueness laws is checked only by lister/BelowCheck.lean. Its output file is empty, and no exit status is recorded. An empty file does not tell a clean compile from a run whose stderr was not captured. The instance is definitional (Ranked id n m unfolds to m < n), so it very likely holds. If the integrator wants Below named in the module, a one-line theorem inside LobFrame would make it part of the audited build."
+  }
+ ],
+ "telling": "For the kernel box (Box R P x := every R-successor of x satisfies P), Löb's axiom holds at a point x for every predicate exactly when two conditions hold: R is transitive on the triangles starting at x, and x ends on every branch («尽», inductive accessibility). Both directions are proved with no classical principle. Finite frames show each condition is needed and that Löb at a point is not inherited by its successors. Read through the grammar, Löb's axiom for the box over a pattern's lines holds exactly where the pattern ends on every branch, and for the box over renewing-into exactly where the course ceases («息»). What ends, or ceases, has no infinite line of continuations, or renewals. A self-reading that looks only at successors (modalized) has at most one fixed-point value at x exactly where x ends on every branch. On any frame ranked into Nat it has exactly one fixed point up to pointwise ↔, the finite iterate. Separately, take any sentences with an implication, a box and a set of proved sentences meeting six derivability conditions, together with a supplied Löb sentence ψ ↔ (□ψ → P). Then a proof of □P → P gives a proof of P. Necessitation and four are each shown needed by a witness, Curry's paradox is the identity-box case, and the kernel box meets the conditions exactly on transitive frames. On the frame of finite depths these are proved:\n- two FairBots, PrudentBot with itself, and PrudentBot with FairBot each have mutual cooperation as their only solution;\n- FairBot and PrudentBot defect against DefectBot from depth 1;\n- PrudentBot defects against CooperateBot from depth 2, where FairBot cooperates.\nReading these as the outcomes of proof-searching programs in arithmetic rests on cited completeness theorems that are not proved here.",
+ "verdict": "ready-with-register",
+ "summary": "The push round took all 11 findings. All 60 theorems are true as stated. In the files as they now stand, every premise is visible in the statement. I re-checked each proof by hand.\n\nReceipts:\n- The sha256 of each overlay file equals its copy in the scratch build directory, and the build ran after the last edit.\n- build-r2.json shows unclean [] and with_axioms {} for LobFrame (36 theorems), LobDerivability (12) and ModalAgents (12).\n- Every call claimed in the report appears in lister-out.txt.\n\nFindings:\n- F1, F3, F6 and F7 are pushed to their end forms: pointwise iffs, an iff with transitivity that calls both stock 4-correspondence laws, iffs for the PrudentBot fixed points, and an iff for the iterate.\n- F2, F4, F5 and F8 to F11 are resolved.\n- run_yan is a case of the new yan_of_line, by recognition; the rewiring is owed outside the lane.\n- xi_no_line fills the 息 half of LOGIC.md L-09 as L-09 words it.\n- Generalizing existence and uniqueness to every ranked frame makes 'every modalized pair has one joint outcome' an instance of modalized_fixed_iff_approx at rank := Prod.snd. It is not written as its own theorem.\n\nNew issues, all low or nit:\n- The LobFrame header lists three items under 'joined by proof term' that do not join by proof term: lob_excludes_reflexive, yan_of_line and lob_rule_iff.\n- '«尽» is constructively stronger than no infinite chain': only one direction is proved.\n- 'Computed by' and 'exactly one' in the ranked section need 'given by' and 'up to pointwise ↔'.\n- The successor-trust reading in LobDerivability is told as a consequence, without naming its premises.\n- The docstring of frame_derivability_iff claims the five other conditions hold on every frame, which is not stated as a theorem.\n- yan_of_line could name its converse's calibration as dependent choice (yan_line_iff_dependentChoice, yan_line_of_list).\n- Register: frozen test (6)'s lob_excludes_reflexive call, and FREEZE rule 1 for it, are unmet by choice. The call was dropped as a seating, so the T-correspondence join is told only, and test (9) is met only in stronger forms.\n- The ModalAgents title says 'one level down', but the box means every smaller depth.\n- BelowCheck-out.txt is empty, with no exit-status receipt.\n\nNothing was built or run by this reader. Files read: /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/overlay/Becoming/{LobFrame,LobDerivability,ModalAgents}.lean, lanes/lob/build-r2.json, and lanes/lob/lister/{lister-out.txt,BelowCheck.lean}. Stock checked: ProcessRepresentation run_yan and yan_line_*, GrammarTransport «尽之拉回», GrammarLaws «尽则不屡», and LOGIC.md L-09."
+}

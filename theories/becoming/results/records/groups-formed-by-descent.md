@@ -29,7 +29,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Migration between lineages and inexact transmission are not stated, nor how assortment changes over generations; groups founded mixed, with additive returns to groupmates, are stated in record selection-with-returns-to-groupmates.
+- Uniform-founder descent here uses exact inheritance. The adjacent group-return result treats prescribed changes of assortment and inexact transmission pooled by parent group.
 - Why the lower lineages end: their members not being active is a hypothesis wherever it enters.
 - That keeping what ending selected is better: the mean is read in the counts; a result that ranks courses states the order its theorem takes.
 - **Counterexample:** Groups formed across lineages need not keep their differences: in Exhausted the next groups are alike in holding back and the mean falls below where it started (Exhausted.next_step), while with the groups formed by descent it stays (Assorted.kept). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupEnding.lean)
@@ -46,7 +46,7 @@ Canonical source: [SelectionLevels.lean](../../../../experiments/integrated-corr
 <a id="next--下一步"></a>
 ## Next
 
-How assortment changes over generations; migration between lineages; inexact transmission; an independent review.
+Wanted. Size-weighted assortment in mixed-founded lineages whose sizes diverge, migration beyond prescribed mixing, partial observation and an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -71,8 +71,10 @@ Hamilton 1975 read the Price equation's among-group share through assortment (re
 - related, not a proved adapter: [selection-term-over-generations](selection-term-over-generations.md). The mean's course over generations, chained here over lineages.
 - related, not a proved adapter: [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md). Every assortment between none and one: Hamilton's rule for returns to groupmates, of which this record is the assortment-one end.
 - related, not a proved adapter: [confined-rise-within-a-whole](confined-rise-within-a-whole.md). Within one whole founded by one part, a lineage confined to its conditions in excess has no member once they end, and where next founders carry their founder's value the mean founding value rises exactly where selection among wholes goes for it.
+- related, not a proved adapter: [group-selection-under-synergy-mixing-and-inexact-transmission](group-selection-under-synergy-mixing-and-inexact-transmission.md). Group selection under mixing, synergy and inexact transmission
+- related, not a proved adapter: [wholes-as-units-of-selection](wholes-as-units-of-selection.md). When an offspring-whole list determines the change in member mean
 
-**Used by:** [a-line-alive-after-a-window](a-line-alive-after-a-window.md) · [confined-rise-within-a-whole](confined-rise-within-a-whole.md) · [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md)
+**Used by:** [a-line-alive-after-a-window](a-line-alive-after-a-window.md) · [confined-rise-within-a-whole](confined-rise-within-a-whole.md) · [group-selection-under-synergy-mixing-and-inexact-transmission](group-selection-under-synergy-mixing-and-inexact-transmission.md) · [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md) · [wholes-as-units-of-selection](wholes-as-units-of-selection.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -100,7 +102,8 @@ Aliases: `groups formed by descent`, `lineages`, `assortment`, `complete assortm
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 7 November 2026, CX: this said ranking goes through the comparison C, where a ranking of courses needs C or a premise in its place (07 §4), the correction LM1 made in other records; corrected. No law, premise or proof changed.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -143,9 +143,143 @@ What the fork found (AI-written; a reading of pages and Lean statements already 
 
 The fork's reading (its own): the night's results are the same seam seen from the amounts' side (keeping against cancelling; 58 of 78 pairs of laws sharing nothing by proof), and add nothing at the root. What stays unknown, in the home's words or the fork's: whether amounts can be derived from relations (conceded open in 08 §9); what would break the tie with the rival; where the November kernel files and the 29 November laws stand against the root's edge, which nobody has counted; and, unchecked, whether the kernel's `VSimulation`, which has no instance, has `«有常»` as its two-valued case.
 
+## "Yes, count them"
+
+To the fork's question "Should I count where the November kernel laws stand against the root's edge?" Ren answered:
+
+> Yes, count them
+
+What the fork counted (AI-written; scratch, a lister and two prints, nothing built into the package, no board claim). It applied the rules of the 1 November record (`u4-one-root-to-its-edge/DESIGN-BOUNDARY.md` §2) to the thirteen laws of the 29 November proposal, ten named relatives, and the five kernel files. An independent reader (Opus, read-only) read the first draft and found three faults, all taken: reach had been counted to any grammar constant where the record's rule asks for a grammar law; "nothing uses the bridges" was false outside the kernel files; and the prints predated train TR-30N. The rerun, on main `e4b8fa24aa`, and the rewrite have had no second read.
+
+- **The thirteen laws, by first-named theorem:** one is a grammar law itself (`«闭之及»`); four are connected (the greatest kept region, descent, the lock, composition across scales); two have balance in their statements (the drawdown, alike off the closure of a difference); six are unplaced by rule, two of them read as counting (balance over a stretch, in the record's own word, and the pigeonhole) and four left without a standing (the judge, the firewall, the diagonal, turning too late). None is derived. Of the relatives, `Learning.goAlike_iff_lumped` is derived on the 1 November record.
+- **The five kernel files:** of 139 theorems, 2 reach a grammar law and 5 any grammar constant, and those five are the bridge theorems of `Modal`. No other theorem of the five files reaches a grammar constant or a bridge. The bridges are used outside those files (`Frame`, `Soundness`, `CommonResponse`, and three periphery packages).
+- **The root's own notions:** of the 47 theorems placed, continuation is reached by two and going alike by two; constancy, the core and the root theorem by none.
+
+What the count does not show, by the reader's finding and the record's own warning: for `Modal` the absence of reach is packaging, since `Box` is the grammar's "held of the converse" by `Iff.rfl` and `Closed` is `«闭»` with its arguments reordered. Whether a `Modal` law is a case of a grammar law, which is the record's *derived*, was not examined. No comparison with the record's 45 of 117 is made. The count is in `edge-count/EDGE-COUNT.md` in the tmp folder named below.
+
+## "Continue, please."
+
+After the machine's restart of that morning (a kernel panic at 05:44), at about 12:54, Ren wrote to the fork:
+
+> Continue, please.
+
+What the fork did (AI-written; scratch, one file, nothing built into the package, no board claim; read by an independent reader, Opus, read-only, before it was told, and the file's head rewritten to that read). It took up the two items its count had left: the unchecked lead on `VSimulation`, and whether a kernel law is a case of a law of the root. `RootJoins.lean` has 5 theorems and no axioms. **Both are unfoldings that need no new idea and save no proof, and the second was already in the home.**
+
+- **Constancy is plain self-simulation, the case of the kernel's `VSimulation` in which the radius is ignored** (`constancy_iff_self_simulation`). The right side is `«有常之逐点»` with the structure's other fields unused, so what the scale carries is thrown away: the kernel's notion is the more general one and the root has its degenerate case. On main `VSimulation` is named in no file but `Kernel/Enriched.lean`; landed, this would be its first instance. One call of the kernel's `VSimulation.trace_sim` then lifts constancy along a path (`constancy_along_traces`), a routine lifting.
+- **The kernel's judge law in its closed-fibre form against the common-response law** (`closed_fibres_iff_common_response`). The reader found this is the home's own lumping-law case, `«映应共应当且仅当同读同应»` in `Becoming.CommonResponse`, with `↔` in place of `=` on the acts; chapter 08's "Sameness" row already ties that theorem to `Learning.goAlike_iff_lumped`. So it is not a new join. The fork had again not looked in the home for it first.
+
+Neither makes a kernel law *derived* in the 1 November record's sense. The fork's first wording, "the same notion had been written twice", was wrong for the first (a generalization and its degenerate case) and not new for the second.
+
+## Amount
+
+In the first session, after its report that the home already names where the root stops (amounts represented, not derived), Ren wrote (dictated):
+
+> Not sure if amount is uh or your understanding or our understanding is right at the point, because when we think amount, there is a recognition of the existence of thing, and there is his structure, his modeling, his understanding with like a quantity of these things within is reality. So that's the cognitive system that itself creating a signal for the system to adjust. So that is amount. But in physics, there could be some other amount. But generally speaking, I think there should be a unified way of looking at this. Please dig into it.
+
+What the session did (AI-written; reading only, nothing built, no board claim). It read the home first: `chapters/01-ROOT.md` §7 (balance in the grammar), §8.4 to §8.6 (balance from physics, amounts by unit matchings, standings not read off the occurrence model) and §9.5 (counting), the October design `u1-balance-under-units/DESIGN.md`, and the register of row MP's measurement lane; and it opened the Lean those name.
+
+What the home already has, in four places not told as one:
+
+- A count exists exactly where membership is decided (`counts_iff_decided`), and counting a region's units reads the region as a test (`«计»`).
+- Counting tallies beginnings and endings: the list at the end with what ceased is the list at the start with what came (`Listed.over_stretch`), and that tally is the whole law of counting (`counting_laws`). `Listed.over_stretch_on` is a call of the prelude's `balance_over_stretch_on`, the same law the amounts' balance uses.
+- A flow balances exactly where its units pair one to one (`Flow.balances_iff_units`); read along a continuation, the census balance is exact where nothing splits and nothing merges (`Web.Census.balanceFrom_eq`); from physics, a quantity carried only by the exchanges balances exactly where no condition produces it (`balances_iff_unproduced`).
+- The World's selected relations read amounts only through sign, comparison and conservation's equation, so they agree at a finer unit and no reading of them gives the count (`World.standing_not_read`); in still worlds only sign and order are kept.
+
+The session's reading (its own, not his sentences, and not proved): an amount is a count of occurrences taken as alike under a class whose membership is decided, in a region, at a grain; its one law is the tally; a reader can count under any class, and a count is conserved where its units continue one to one along the relation; what the relations fix of an amount is its scale type, and the unit is the reader's. On this reading "amounts cannot be derived from relations" is shown only of the World's relations at the World's grain, where a level is a number and not a list of unit occurrences.
+
+What is not shown, by the home's own words: a root in which unit occurrences and their residence are fixed by relations independent of the counts; and "the World's amount laws are exactly the re-pairing invariants of unit lines", which the October design leaves a proposal, with a witness in which renaming, re-pairing and forgetting do not relate two matchings. Not read by the session: whether any statement joins a World level to an effect of the operational kernel, where an amount is the outcome of a reading that can disturb.
+
+To "Should I check whether flow balance follows from the census law when the occurrences are units?" Ren answered:
+
+> Yes, check it
+
+What the check shows (AI-written; scratch, no board claim, nothing landed; read by an independent reader, Opus, read-only, before it was told to him, and the file's head rewritten to that read). **A translation, not a derivation.** `UnitsCensus.lean` (9 theorems, no axioms) reads a flow's level, taken and given at one condition through two theorems already in the stock, `tally_iff_counted` and `tally_iff`:
+
+- They admit some listing of occurrences whose listed count, ceasings and comings they are, exactly where the flow balances there and takes at each step no more than stood before it (`census_of_units_iff`). The listing the stock builds is its first-in, first-out queue of number labels.
+- One flow balances and admits none: nothing stands, one is given and one taken at every step (`pass_through_not_census`, the stock's `balance_not_tally` as a flow).
+- Counted at half steps with giving first, a choice, every flow balancing at a condition admits one (`balanced_is_census_at_half_steps`).
+
+The reader's corrections, all taken: "balance is then not an extra premise" was circular, since the listing is not a datum of a flow and supposing it is supposing balance with the bound; "a flow that passes a unit through is not such a count" was wrong as said, the failing condition being `taken ≤ level`; "is a count" should be "admits a listing"; and "they differ only by the grain of time" left out the order within a step. It found most of the content in the home already (`Listed.over_stretch`; the record `whole-law-of-counting`; the census pairing of 01 §7; the October design's `Tokens.counts`), and two things not found there: the reading at a flow's three sequences, and the half-step statement.
+
+So the home's sentence stands as it is: amounts are represented, not derived. The session's reading of why, its own and not proved: the World takes the number as given and has no things to count, and a description that takes the things as given has the tally for nothing and must instead suppose that nothing comes or ceases except through an exchange. The two descriptions translate into each other; neither derives the other.
+
+To "Should I draft a design for a World whose levels are lists of things, not numbers?" Ren answered:
+
+> Yes, draft it
+
+What came of it (AI-written; no Lean built, no board claim). The session read the October design on balance under units in full, the root chapter on grains, the World, counting and the modelling commitments, and the board's rules, then drafted a design: a thing as a relatum whose level is nothing or one, an amount as the stock of a family of things, and a World of numbers as a World of things read at a coarser grain, with seven tests stated before any build. One independent reviewer (Opus, read-only) read it before it was told to him.
+
+**The draft is withdrawn.** The reviewer found that it restates "represented, not derived" one grain down; that its main test is false as stated (one condition falling from two to nothing with one formation listed twice balances, and no World of things reads to it); that the fine structure was not a World, the listing was ill-posed, and "it is three relations" was false; that the tie to the root's grains was a loose analogy; and that what is sound in it is already in the home or in the October design, uncited: Worlds whose members stand at nothing or one (`OpenQueue.web`), pairing by position (`KUnits.canonical`), the open proposal of a labelled exchange matching (that design's §3.2), and the home's own parenthetical in 01 §8.6, "on a carrier whose occurrences are the units, counts are lengths of supplied lists, and balance is a bijection of supplied units". The note and the withdrawn draft are in `_process/research/2026-10-05-generative-foundation-review/root-foundation/development/amounts-as-a-grain-2026-11-30/`.
+
+The session's reading of what remains, not proved and changing no page: his doubt and the home's sentence do not differ on a fact. Both say an amount needs something supplied, what counts as one, as continuation needs its relation and class supplied. What differs is the telling: the home concedes the unit as not yet derived, and takes the class as given. Whether that sentence should be told otherwise is his to decide; no build settles it.
+
+## "let's explore whether amounts can be derived from relations"
+
+To the fork, after the section "Amount" above had been worked in the first session and the telling of amounts brought to "counted in a supplied unit", Ren wrote (before 16:30):
+
+> let's explore whether amounts can be derived from relations
+
+What the fork did (AI-written; scratch, one file, nothing built into the package, no board claim; read by an independent reader, Opus, read-only, before it was told to him, and the file's head rewritten to that read). It read the home first: chapter 01 §8.4 to §8.6, 08 §9 and the October design on balance under units. It did not read the first session's work of the same day on amounts until the reader pointed to it, and its first telling quoted "the root's second sort", which that work had retired at his word hours earlier.
+
+It then worked on the edge the record of `World.standing_not_read_up_to_unit` leaves open, "what conservation's equation fixes of the standings in worlds with exchange", on bare courses of numbers. `StepsLeft.lean` has 7 theorems and no axioms: a level that falls by equal takes to zero, with nothing given, stands with `k` steps left at `k` times the take (`steps_left`).
+
+**The reader's verdict, taken: the file adds little to the home, and its by-product, argued and not built, answers that open edge in the negative.**
+
+- `steps_left` is the equality case of the spine's stretch balance (`Prelude.balance_over_stretch_on` with `Regulation.total_steps_const`) and the zero-anchored ratio analogue of `ScaleTypes.equally_spaced_interval_unique`. Its count comes from the step index and the step at which zero is reached; its unit is the take. "Counting units" and "counting equal steps" are one way, not two.
+- `World.modelRelations` reads a take only by its sign within a step, and its order compares standings only, so it cannot say that two takes are equal. The file's first pair of courses (levels 3, 2, 0 with takes 1, 2; levels 4, 3, 0 with takes 1, 3), made into two Worlds in which one formation drains one condition and gives nothing, would be two balanced Worlds with exchange that agree on every selected relation and whose standings have no common factor. So on that selection a reading up to a unit fails on worlds with exchange too, and would still fail with every pairwise comparison of levels and takes added. This is argued by the reader from `UnreadStandings.lean`; no such Worlds are built.
+- What the steps reading needs, that two takes are equal, is a comparison of differences. It is kept at a finer unit and is not among the selected relations.
+
+So the home's sentence stands: amounts are counted in a supplied unit, represented and not derived. 08 §9's condition, counts fixed by relations independent of them, is not met by anything here.
+
+## "Yes, build it"
+
+To the fork's question "Should I build that pair of Worlds in Lean, claimed on the board first?" Ren answered:
+
+> Yes, build it
+
+What the fork did (AI-written). It claimed row UX on main (`61133ab270`) once the queue's head was free, before any build; its filing of the section above had gone onto main under row SY's head, which it told that lander. It then built one leaf, `Becoming.UnreadUnderExchange`, alone in scratch (30 theorems, 38 declarations, no axioms), and had it read twice by independent readers (Opus, read-only) before telling him.
+
+**The claim held.** Two worlds on two relata, a condition and a formation that takes from it, each meet all eight premises of the World and have something taken: standings 2, 1, 0 with takes 1, 1, and standings 4, 1, 0 with takes 3, 1. They agree on every relation of `World.ModelRelations` and their standings have no common factor. So no reading of the selected relations that keeps agreement gives the standings up to a unit on any class of worlds holding both: not on the worlds meeting every premise, nor on those of them in which something is taken. The proof is the home's own, through `World.ratio_apart`, with the new pair in place of the still one.
+
+What the reads changed. The first found the main claim established and the head's count of premises wrong (the first version's worlds met seven, not four), and proposed the change that meets embodiment; the module was rebuilt so that both worlds meet all eight, proved with `World.Premised.of`. The second found that the result on the premised class does not need exchange (a still pair active exactly while it stands would do), so the part that needs exchange is the class with taking; that there is one pair, the squares, and not a family of relabellings; and that three premises hold only because nothing is required or given. All taken into the head.
+
+Not shown: what conservation's equation does fix in worlds with exchange; a class on which a reading up to a unit exists; that a comparison of two takes, added to the selection, would give one. The payload is the branch `claude/ux-unread-under-exchange-20261130` at `b3be6d00a9`; its registration and the home's sentences are owed and listed there, and nothing of it is on main but the row.
+
+## "Yes, register it"
+
+To the fork's question "Should I do the registration and home edits on the branch now?" Ren answered:
+
+> Yes, register it
+
+and, when the fork reported the branch committed and two steps on main waiting on another row's landing:
+
+> continue, and finish elegantly
+
+What the fork did (AI-written; in a worktree on the payload branch, nothing on main but the row and this filing). It folded the proof into the existing module, as rule 4 asks: `Becoming.UnreadStandings` gains one pair law, `World.not_read_up_to_unit_of_pair`, and both `World.standing_not_read_up_to_unit`, its statement unchanged, and the new leaf's main theorem are calls of it. It registered the leaf in the package's lists, corrected the existing module's sentences that said a reading on worlds with exchange was not ruled out, and wrote drafts of the record amendment and of the sentences for chapters 01 and 08, since a record is bound only after the batch's core run. A third independent reader (Opus, read-only) read the fold, the registration and the drafts; its findings were taken, among them one the first two readers had missed: dissipation, like three other premises, holds in these two worlds only because nothing is given. The first session, whose row AM added the neighbouring paragraphs of 01 §8.6, took the reader's words for its sentence pointing to the scale-type theorem and left that edit to this row's batch.
+
+Checked: the three touched modules built from the worktree with no axioms; four focused tests, each alone, 50 tests in all. No gate, full suite or render was run. A whole-package check ran once by mistake (the checker takes no `--help`), passed, and its receipt was discarded. The payload is `claude/ux-unread-under-exchange-20261130` at `d66319fdd1`, handed to the integrator for the next train.
+
+At his word "continue, and finish elegantly", said a second time, the edits made after the third read were given a fourth independent read (Opus, read-only), since nobody had read them. It confirmed that no statement or proof had changed, and that every sentence the home draft replaces is on main once. It corrected the sentence above about the premises: the home has its own definition of a premise binding (`World.Premise.Binds`, 01 §8.2: something meets its condition), and by it three premises bind in the two worlds (balance; only active relata taking; and dissipation, which holds whatever is taken since nothing is given), three hold vacuously because nothing is required or given (activity needing support, only active relata giving, bounded transmission), and embodiment and the census are met without binding (nothing arises; the world is finite). It also found that "a still pair active exactly while it stands" contradicts what a still world is, that one sentence about what "needs exchange" had no theorem behind it, and that two sentences of the record draft had lost "keeping agreement". All were taken. The first session then opened the scale-type theorem and added its second premise to the sentence pointing to it. After these edits the three modules were rebuilt with no axioms and three focused tests passed (22 tests); the payload is at `c9034dae5e`. These last edits, comments and drafts only, have had no read of their own.
+
+Train TR-30I then took the payload. After its core run the integrator asked the fork to apply its own drafted text, and the fork wrote the record's amendment, Chinese fields included, in one pass; the train landed with it (main `d9a712330a`). Ren:
+
+> get the Chinese sentences a second read
+
+An independent reader (Opus, read-only) read the record's Chinese against its English and the house's terms, and the three English sentences reworded at the install against the Lean. It found the Chinese wrong in meaning twice. The fifth law ended 于满足每一前提之世界不然, which after a negative clause reads as denying the theorem on the worlds meeting every premise; and a "does not show" item said 无重标之族, that there is no family of relabellings, where the field says only that none is shown. It found smaller points in both languages: neither said whose standings 2, 1, 0 and 4, 1, 0 are (the condition's; the formation stands at 1); 无公因子 reads as "coprime" where the theorem proves the standings are not in proportion; one limit said less than the pair law proves; the history note called the fourth law "the last" after a fifth was added; one sentence still said the multiplication lemmas are proved in the module, when they are in `Prelude`. It confirmed the count, 52 declarations of which 44 are theorems, and that the fourth law's English matches the pair law's premises. The reader's warning reached the integrator after the train had landed, so for about twenty minutes main carried the fifth law's Chinese in the form that denies the theorem. The fork landed the correction itself in a gap (branch `claude/ux-record-fix-20261130`): the record and its page, no `.lean`, no chapter. The corrected sentences are the reader's proposals, entered almost as given, with no further read. Three of the English points apply to chapter 01 §8.6 as well and are not yet changed there. What the fork takes from it: Chinese record fields written in one pass are not handed to a train before a second reader has read them.
+
+The fork asked whether to land the three chapter points. Ren, in the first thread, which passed it on:
+
+> tell the fork to land the three fixes
+
+and in the fork:
+
+> Yes, land them
+
+The three sentences of 01 §8.6 were written and then read by an independent reader (Opus, read-only) before landing. It found the first and third true to the Lean. Of the second it found that, without "here", "a reading up to a unit is not ruled out" on a class holding no such pair reads as a claim about the mathematics, which is not shown (the same arithmetic would refute a reading on a class holding agreeing worlds at 1, 3 and 1, 9), and that the chapter had never called the law "the pair law"; the sentence now names the law by its declaration and says "not ruled out here". The same slip stood in the record's first limit ("no reading up to a unit is ruled out", false as a universal), which now spells out the pair as the fourth law has it. The reader read the corrected sentences a second time and gave two last wordings, entered as given. The fork landed them in a gap (branch `claude/ux-chapter-fix-20261130`) with the twelve records that cite chapter 01 re-pointed; no `.lean`. Coarser forms of the first point remain, true but less exact, in two docstrings, the package README row and the index in `Becoming.lean`, left for a landing that runs the core check.
+
 ## Where the checks are
 
-The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and `Counted.lean` (16), each with its own build log, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
+The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. `UnitsCensus.lean` (9), with its build log, is there too and has no owner. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
 
 ## Reading (AI-written; this session's, not his sentences)
 

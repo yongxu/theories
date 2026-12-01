@@ -71,11 +71,11 @@
 {"name": "Becoming.Saturated.reverses", "uses": ["Becoming.OpeningChain.level_rising", "Becoming.OpeningChain.relay_opened", "Becoming.OwnCondition.full_widens_rising", "Becoming.Saturated.level_full", "Becoming.Saturated.still_not_opened"]}
 {"name": "Becoming.Saturated.still_balances", "uses": []}
 {"name": "Becoming.Saturated.still_not_opened", "uses": []}
-{"name": "Becoming.Web.eventually_dense", "uses": ["Becoming.Sequences.agree_iff", "Becoming.Web.EventuallyWidens.of_agree_left", "Becoming.Web.splice_before", "Becoming.Web.splice_from"]}
+{"name": "Becoming.Web.eventually_dense", "uses": ["Becoming.Sequences.dense_of_tail", "Becoming.Web.EventuallyWidens.of_agree_left"]}
 {"name": "Becoming.Web.eventually_insulated", "uses": ["Becoming.Web.eventually_dense", "Becoming.insulates_iff_dense"]}
-{"name": "Becoming.Web.eventually_neither", "uses": ["Becoming.Web.EventuallyWidens.irrefl", "Becoming.Web.eventually_dense", "Becoming.Web.not_eventually_dense", "Becoming.not_refutable_of_adheres", "Becoming.not_verifiable_of_adheres"]}
+{"name": "Becoming.Web.eventually_neither", "uses": ["Becoming.Sequences.neither_of_tail", "Becoming.Web.EventuallyWidens.irrefl", "Becoming.Web.EventuallyWidens.of_agree_left"]}
 {"name": "Becoming.Web.lt_stepBound", "uses": []}
-{"name": "Becoming.Web.not_eventually_dense", "uses": ["Becoming.Sequences.agree_iff", "Becoming.Web.EventuallyWidens.irrefl", "Becoming.Web.EventuallyWidens.of_agree_left", "Becoming.Web.splice_before", "Becoming.Web.splice_from"]}
+{"name": "Becoming.Web.not_eventually_dense", "uses": ["Becoming.Sequences.dense_of_tail", "Becoming.Web.EventuallyWidens.irrefl", "Becoming.Web.EventuallyWidens.of_agree_left"]}
 {"name": "Becoming.Web.not_eventually_of_listed", "uses": ["Becoming.Web.eventuallyWidens_iff", "Becoming.Web.lt_stepBound"]}
 {"name": "Becoming.Web.splice_before", "uses": []}
 {"name": "Becoming.Web.splice_from", "uses": []}

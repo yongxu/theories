@@ -1,0 +1,27 @@
+{"name": "Becoming.InternalModelSufficiency.Hit.counter_spec", "uses": []}
+{"name": "Becoming.InternalModelSufficiency.Hit.stopped_label", "uses": ["Becoming.InternalModelSufficiency.Hit.visits_none_iff"]}
+{"name": "Becoming.InternalModelSufficiency.Hit.visits_none_iff", "uses": ["Becoming.InternalModelSufficiency.Hit.counter_spec"]}
+{"name": "Becoming.InternalModelSufficiency.OrbitBlanket.course_at", "uses": ["Becoming.RequisiteVariety.mark_self"]}
+{"name": "Becoming.InternalModelSufficiency.OrbitBlanket.detects", "uses": ["Becoming.RequisiteVariety.detects_of_apart", "Becoming.RequisiteVariety.mark_apart"]}
+{"name": "Becoming.InternalModelSufficiency.OrbitBlanket.frozen_reading_iff", "uses": ["Becoming.InternalModel.held_runs_frozen", "Becoming.InternalModelSufficiency.OrbitBlanket.course_at", "Becoming.InternalModelSufficiency.OrbitBlanket.held"]}
+{"name": "Becoming.InternalModelSufficiency.OrbitBlanket.held", "uses": ["Becoming.InternalModel.course_one_add", "Becoming.InternalModelSufficiency.OrbitBlanket.course_at"]}
+{"name": "Becoming.InternalModelSufficiency.Walls.initial_matches_needed", "uses": []}
+{"name": "Becoming.InternalModelSufficiency.Walls.sensor_equation_needed", "uses": []}
+{"name": "Becoming.InternalModelSufficiency.Walls.world_equation_needed", "uses": []}
+{"name": "Becoming.InternalModelSufficiency.both_worlds_return", "uses": ["Becoming.InternalModel.world_returns", "Becoming.InternalModelSufficiency.frozen_eq_of_regulator_steps"]}
+{"name": "Becoming.InternalModelSufficiency.both_worlds_return_from_common_start", "uses": ["Becoming.InternalModelSufficiency.both_worlds_return", "Becoming.InternalModelSufficiency.same_parts_at_one"]}
+{"name": "Becoming.InternalModelSufficiency.follower_holds_and_decodes", "uses": ["Becoming.InternalModel.Follower.xorB_self", "Becoming.InternalModelSufficiency.holds_of_model"]}
+{"name": "Becoming.InternalModelSufficiency.frozen_eq_of_regulator_steps", "uses": []}
+{"name": "Becoming.InternalModelSufficiency.held_extension_iff_orbit_extension", "uses": ["Becoming.InternalModel.world_of_frozen", "Becoming.InternalModelSufficiency.OrbitBlanket.detects", "Becoming.InternalModelSufficiency.OrbitBlanket.frozen_reading_iff", "Becoming.InternalModelSufficiency.OrbitBlanket.held", "Becoming.InternalModelSufficiency.orbitDecoder_reads"]}
+{"name": "Becoming.InternalModelSufficiency.held_iff_model_from_one", "uses": ["Becoming.Blanket.congr3", "Becoming.InternalModel.course_one_add", "Becoming.InternalModel.held_runs_frozen", "Becoming.InternalModel.listed_model_decodes", "Becoming.InternalModelSufficiency.holds_of_model_from_one"]}
+{"name": "Becoming.InternalModelSufficiency.holds_of_model", "uses": ["Becoming.InternalModelSufficiency.holds_of_model_along"]}
+{"name": "Becoming.InternalModelSufficiency.holds_of_model_along", "uses": ["Becoming.Blanket.congr3", "Becoming.InternalModel.step_agentParts"]}
+{"name": "Becoming.InternalModelSufficiency.holds_of_model_from_one", "uses": ["Becoming.InternalModel.course_one_add", "Becoming.InternalModelSufficiency.holds_of_model_along", "Becoming.Law.orbit_add"]}
+{"name": "Becoming.InternalModelSufficiency.llpo_of_bool_orbit_extension", "uses": ["Becoming.Clear.false_of_not", "Becoming.InternalModelSufficiency.Hit.stopped_label", "Becoming.Pulse.even_even", "Becoming.Pulse.even_odd"]}
+{"name": "Becoming.InternalModelSufficiency.llpo_of_held_extension", "uses": ["Becoming.InternalModelSufficiency.lpo_of_held_extension", "Becoming.LLPO.of_lpo"]}
+{"name": "Becoming.InternalModelSufficiency.llpo_of_orbit_extension", "uses": ["Becoming.InternalModelSufficiency.lpo_of_orbit_extension", "Becoming.LLPO.of_lpo"]}
+{"name": "Becoming.InternalModelSufficiency.lpo_of_held_extension", "uses": ["Becoming.InternalModelSufficiency.held_extension_iff_orbit_extension", "Becoming.InternalModelSufficiency.lpo_of_orbit_extension"]}
+{"name": "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension", "uses": ["Becoming.Clear.cases", "Becoming.Clear.false_of_not", "Becoming.Clear.not_both", "Becoming.InternalModelSufficiency.Hit.stopped_label"]}
+{"name": "Becoming.InternalModelSufficiency.lpo_of_orbit_extension", "uses": ["Becoming.Clear.false_of_not", "Becoming.InternalModelSufficiency.Hit.visits_none_iff"]}
+{"name": "Becoming.InternalModelSufficiency.orbitDecoder_reads", "uses": ["Becoming.InternalModelSufficiency.orbitDecoder._proof_1"]}
+{"name": "Becoming.InternalModelSufficiency.same_parts_at_one", "uses": ["Becoming.InternalModel.step_agentParts", "Becoming.InternalModelSufficiency.frozen_eq_of_regulator_steps"]}

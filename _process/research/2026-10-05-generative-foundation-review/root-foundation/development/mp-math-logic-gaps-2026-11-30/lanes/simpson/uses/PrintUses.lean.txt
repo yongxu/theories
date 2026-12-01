@@ -1,0 +1,149 @@
+import Lean
+import Becoming.PooledShares
+import Becoming.PooledSelection
+
+/-! Receipts for lane simpson (row MP), not a module of the core.
+
+1. `StockCase.among_for_of_rises_is_case` states `SelectionLevels.among_for_of_rises` word for word
+   and proves it from `PooledSelection.among_for_of_rises_sized` at factor one, with
+   `SelectionLevels.within_by_one` and `PooledSelection.means_lt_iff_among` (size zero: the family
+   is empty, by `SelectionLevels.whole_nil`). It lives here so that the stock statement is not
+   stated twice in the core; its axioms are printed below.
+2. `USES` lines: for each named theorem, the `Becoming.*` constants its proof term uses directly,
+   following auxiliary declarations under the theorem's own name (matchers, `proof_` lemmas).
+3. `AAROW` lines: the atlas kit's own `aaRow` (copied from `/Users/ren/tmp/dj/batch28/AARowAtlas22.lean`),
+   which lists the `Becoming.*` theorems the term uses directly, without following auxiliaries. -/
+
+open Lean Meta
+
+namespace StockCase
+
+open Becoming SelectionTerm SelectionLevels PooledSelection
+
+theorem among_for_of_rises_is_case {α : Type} (gs : List (List α)) (w a : α → Nat) {m : Nat}
+    (equal : ∀ g, g ∈ gs → g.length = m)
+    (against : concordWithin gs w a ≤ discordWithin gs w a)
+    (rises : discord (whole gs) w a < concord (whole gs) w a) :
+    discordAmong gs w a < concordAmong gs w a :=
+  match m, equal with
+  | 0, equal => absurd
+      (Eq.subst (motive := fun l => discord l w a < concord l w a) (whole_nil equal) rises)
+      (Nat.lt_irrefl 0)
+  | m + 1, equal => (means_lt_iff_among equal (Nat.succ_pos m) w a).mp
+      (among_for_of_rises_sized gs w a (fun _ => 1)
+        (fun g mg => (Nat.mul_one _).trans (equal g mg)) (Nat.succ_pos m)
+        (Eq.subst (motive := fun x => x ≤ discordWithinBy gs (fun _ => 1) w a)
+          (within_by_one gs w a).1.symm
+          (Eq.subst (motive := fun y => concordWithin gs w a ≤ y) (within_by_one gs w a).2.symm
+            against))
+        rises)
+
+end StockCase
+
+#print axioms StockCase.among_for_of_rises_is_case
+
+partial def usesOf (env : Environment) (root n : Name) (seen : NameSet) : NameSet × List Name :=
+  match env.find? n with
+  | none => (seen, [`missing])
+  | some ci =>
+    match ci.value? (allowOpaque := true) with
+    | none => (seen, [])
+    | some v =>
+      v.getUsedConstants.foldl (init := (seen, [])) fun (seen, acc) c =>
+        if seen.contains c then (seen, acc)
+        else
+          let seen := seen.insert c
+          if root.isPrefixOf c && c != root then
+            let (seen, more) := usesOf env root c seen
+            (seen, acc ++ more)
+          else if (`Becoming).isPrefixOf c then (seen, acc ++ [c])
+          else (seen, acc)
+
+partial def aaStrip : Expr → Expr
+  | .lam _ _ b _ => aaStrip b
+  | .mdata _ e => aaStrip e
+  | e => e
+
+def aaRow (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some ci =>
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .inductInfo _ => "inductive" | .ctorInfo _ => "ctor"
+      | .axiomInfo _ => "axiom" | .opaqueInfo _ => "opaque" | .recInfo _ => "recursor" | _ => "other"
+    let val : Option Expr := match ci with
+      | .thmInfo t => some t.value | _ => none
+    let hd := match val with
+      | some v => match (aaStrip v).getAppFn.constName? with | some c => (toString c).quote | none => "null"
+      | none => "null"
+    let uses := match val with
+      | some v => v.getUsedConstants.filter (fun c => (`Becoming).isPrefixOf c && match env.find? c with
+          | some (.thmInfo _) => c != n | _ => false)
+      | none => #[]
+    forallTelescope ci.type fun xs _ => do
+      let mut parts : Array String := #[]
+      let mut i := 0
+      for x in xs do
+        i := i + 1
+        let t ← inferType x
+        if ← isProp t then
+          let d ← x.fvarId!.getDecl
+          let s := toString (← ppExpr t)
+          let bi := match d.binderInfo with
+            | .default => "explicit" | .implicit => "implicit" | .strictImplicit => "strict" | .instImplicit => "instance"
+          parts := parts.push ("{\"name\": " ++ (toString d.userName).quote ++ ", \"position\": " ++ toString i
+            ++ ", \"info\": " ++ bi.quote ++ ", \"type\": " ++ s.quote ++ "}")
+      return "{\"law\": " ++ (toString n).quote ++ ", \"kind\": " ++ kind.quote ++ ", \"arity\": " ++ toString xs.size
+        ++ ", \"head\": " ++ hd ++ ", \"uses\": [" ++ ", ".intercalate (uses.toList.map (fun c => (toString c).quote))
+        ++ "], \"binders\": [" ++ ", ".intercalate parts.toList ++ "]}"
+
+def names : List Name := [
+  `Becoming.ConditionalWeights.Share.Same.trans,
+  `Becoming.PooledShares.share_split,
+  `Becoming.PooledShares.kept_under_every_weighting,
+  `Becoming.PooledShares.heavy_weight_at_least_decides,
+  `Becoming.PooledShares.heavy_weight_decides,
+  `Becoming.PooledShares.heavy_pair_decides,
+  `Becoming.PooledShares.total_bump,
+  `Becoming.PooledShares.listed_pos,
+  `Becoming.PooledShares.total_extra,
+  `Becoming.PooledShares.pool_bumped,
+  `Becoming.PooledShares.turned_with,
+  `Becoming.PooledShares.kept_every_positive_weighting_list_iff,
+  `Becoming.PooledShares.kept_every_positive_weighting_iff,
+  `Becoming.PooledShares.own_mix_above,
+  `Becoming.PooledShares.own_mix_beats_list_iff,
+  `Becoming.PooledShares.own_mix_beats_iff,
+  `Becoming.PooledShares.poolAll_le_of_alike,
+  `Becoming.PooledShares.pooled_le_of_alike_record,
+  `Becoming.PooledShares.pooled_le_of_independent_arm,
+  `Becoming.PooledShares.Witness.reversal_on_records,
+  `Becoming.PooledShares.Witness.alike_needed,
+  `Becoming.PooledShares.Witness.alike_keeps,
+  `Becoming.PooledShares.Witness.grounded_needed,
+  `Becoming.PooledSelection.meanShare_balance,
+  `Becoming.PooledSelection.selects_for_iff_above,
+  `Becoming.PooledSelection.not_for_iff_not_above,
+  `Becoming.PooledSelection.meanShare_whole,
+  `Becoming.PooledSelection.of_mem_whole,
+  `Becoming.PooledSelection.weighted_zero,
+  `Becoming.PooledSelection.among_for_of_rises_sized,
+  `Becoming.PooledSelection.means_by_one,
+  `Becoming.PooledSelection.means_lt_iff_among,
+  `Becoming.PooledSelection.reversal_forces_among_means,
+  `Becoming.PooledSelection.alike_weights,
+  `Becoming.PooledSelection.pooled_not_above_of_alike,
+  `Becoming.PooledSelection.EveryGroupAgainst.every_group_against_whole_for,
+  `Becoming.PooledSelection.EveryGroupAgainst.alike_needed,
+  `Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed,
+  `Becoming.PooledSelection.AmongWinsCase.among_forced,
+  `StockCase.among_for_of_rises_is_case]
+
+#eval show MetaM Unit from do
+  let env ← getEnv
+  for n in names do
+    let (_, us) := usesOf env n n {}
+    IO.println s!"USES {n} :: {us}"
+  for n in names do
+    IO.println ("AAROW " ++ (← aaRow n))

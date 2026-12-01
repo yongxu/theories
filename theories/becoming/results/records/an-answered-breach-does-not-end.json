@@ -1,0 +1,334 @@
+{
+  "schema_version": 2,
+  "id": "an-answered-breach-does-not-end",
+  "title": {
+    "en": "An answered breach does not end",
+    "zh": "受回应之破裂不终"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:08:14+00:00",
+  "statement": {
+    "en": "On any course of all-or-nothing giving, of any laws, memory, reading of the history and errors: where each of two formations withholds within d steps after every withholding of the other, one withholding puts a withholding of one of them in every window of d steps after it, and the pair never gives together at every step from any step on; answering eventually, with no bound, already prevents that return. Where the giving is decided, a pair that returns to giving after a breach has a last withholding that is never answered, so the two did not both answer, though one side may have. Along a chain of waits in which each formation answers within d what it waits on, a withholding reaches the chain's end within p to d·p steps, and around a loop of p waits it recurs in every window of d·p steps.",
+    "zh": "在全给或全不给之任一历程上，无论其律、记忆、对历史之读法与差错如何：两个形成各在对方每次扣留后 d 步之内扣留时，一次扣留使其后每个 d 步之窗内皆有二者之一之扣留，且此对自任何一步起都不会每一步共同给予；无界之终将回应已足以阻止此种恢复。给予可判定时，破裂之后恢复共同给予之一对，有一个最后之扣留永未被回应，故二者并未皆回应，虽然一方可能回应过。在等待之链上，每个形成在 d 步内回应其所等待者时，一次扣留在 p 至 d·p 步之内到达链之末端；绕 p 个等待之回路，它在每个 d·p 步之窗内复现。"
+  },
+  "laws": [
+    {
+      "en": "An event on the steps whose every occurrence is followed by another within d steps, occurring at t₀, occurs in every window (n, n + d] with t₀ ≤ n, with no premise on d; where every occurrence is followed by another at some later step, with no bound, it never stops for good; at d = 1 it occurs at every step from t₀; and where it is decided, occurs, and stops for good, it has a last occurrence.",
+      "zh": "步上之一事件，其每次出现之后 d 步内皆有另一次出现，且于 t₀ 出现，则在每个 t₀ ≤ n 之窗 (n, n + d] 中出现，对 d 无前提；其每次出现之后某一较晚之步皆有另一次（无界）时，它永不终止；d = 1 时，它自 t₀ 起每一步皆出现；它可判定、出现过、且终止时，有一个最后之出现。",
+      "declarations": [
+        "Becoming.AnsweredBreach.RecursWithin",
+        "Becoming.AnsweredBreach.RecursEventually",
+        "Becoming.AnsweredBreach.every_window",
+        "Becoming.AnsweredBreach.never_settles",
+        "Becoming.AnsweredBreach.next_of_one",
+        "Becoming.AnsweredBreach.every_step_of_one",
+        "Becoming.AnsweredBreach.last_occurrence"
+      ]
+    },
+    {
+      "en": "x answers y within d where after every step at which y withholds, x withholds at some step of the next d. If a and b each answer the other within d and one of them withholds at t₀, every window of d steps after t₀ holds a withholding of one of them, and the pair never gives together at every step from any step on; for the second, each answering the other eventually suffices. On decided courses of Bool giving both read in the candidate's own form.",
+      "zh": "x 在 d 内回应 y，即 y 每次扣留之后，x 在其后 d 步之某一步扣留。a 与 b 各在 d 内回应对方、且其一于 t₀ 扣留，则 t₀ 之后每个 d 步之窗皆有二者之一之扣留，且此对自任何一步起都不会每一步共同给予；就后者而言，各自终将回应对方即足。在取 Bool 之可判定之给予历程上，二者皆以候选之原形式陈述。",
+      "declarations": [
+        "Becoming.AnsweredBreach.AnswersWithin",
+        "Becoming.AnsweredBreach.AnswersEventually",
+        "Becoming.AnsweredBreach.PairWithholds",
+        "Becoming.AnsweredBreach.pair_recurs",
+        "Becoming.AnsweredBreach.pair_every_window",
+        "Becoming.AnsweredBreach.pair_never_returns",
+        "Becoming.AnsweredBreach.pair_never_returns_of_eventually",
+        "Becoming.AnsweredBreach.bool_pair"
+      ]
+    },
+    {
+      "en": "Where the giving is decided, a pair that withholds once and gives together at every step from some step on has a withholding after which both give at every step: that withholding is never answered. A return to giving after a breach breaks answering on at least one side: the two cannot each have answered the other, even eventually.",
+      "zh": "给予可判定时，扣留过一次、而自某步起每一步共同给予之一对，有一次扣留，其后二者每一步皆给予：此扣留永未被回应。破裂之后恢复给予，至少在一方破坏了回应：二者不能各自回应了对方，即便是终将回应。",
+      "declarations": [
+        "Becoming.AnsweredBreach.return_leaves_unanswered",
+        "Becoming.AnsweredBreach.return_breaks_answering"
+      ]
+    },
+    {
+      "en": "In a family of formations in which every withholding of a member is answered within d by some member, one withholding of a member puts a withholding of a member in every window of d steps after it, and the members never all give from any step on; a fixed answerer for each member is a case.",
+      "zh": "在一族形成中，成员之每次扣留皆在 d 内被某成员回应，则一个成员之一次扣留，使其后每个 d 步之窗皆有成员之扣留，且成员自任何一步起都不会皆给予；每个成员有一个固定之回应者，是其一例。",
+      "declarations": [
+        "Becoming.AnsweredBreach.FamilyWithholds",
+        "Becoming.AnsweredBreach.FamilyAnswers",
+        "Becoming.AnsweredBreach.FamilyAnswers.of_answerer",
+        "Becoming.AnsweredBreach.family_every_window",
+        "Becoming.AnsweredBreach.family_never_returns"
+      ]
+    },
+    {
+      "en": "Where every formation answers within d each formation it waits on, a withholding of b at step t passes along a chain of p waits to its end at some step of [t + p, t + d·p]; around a loop of p ≥ 1 waits b withholds in every window of d·p steps after its withholding and never gives for good; at d = 1 the end withholds exactly at t + p and around a loop b withholds at every step t + k·p.",
+      "zh": "每个形成皆在 d 内回应其所等待之每个形成时，b 于第 t 步之扣留，沿 p 个等待之链传至其末端，于 [t + p, t + d·p] 之某步；绕 p ≥ 1 个等待之回路，b 在其扣留之后每个 d·p 步之窗内皆扣留，永不长久给予；d = 1 时末端恰于 t + p 扣留，回路上 b 于每个 t + k·p 步扣留。",
+      "declarations": [
+        "Becoming.AnsweredBreach.AnswersAlong",
+        "Becoming.AnsweredBreach.carried_along",
+        "Becoming.AnsweredBreach.loop_every_window",
+        "Becoming.AnsweredBreach.carried_exactly",
+        "Becoming.AnsweredBreach.returns_every_turn"
+      ]
+    },
+    {
+      "en": "Landed laws as its cases, proved beside the landed proofs: Withholding.withholding_returns is the case d = 1 on a loop under answers; WindowedWaiting.Pair.never_together follows from the pair's answering at d = 1; in a pair run in which each withholds the step after the other withheld, mutual giving never comes back, so every one-step pair law with f a false = false never restores, with bothGave_never_restores, partnerGave_never_restores and the NeverRestores branch of keeps_split its cases; PairForgiveness.strict_step, one step of the strict pair, extends to every step under every course of errors.",
+      "zh": "既有之律作为其情形，证于既有之证明之旁：Withholding.withholding_returns 是 answers 下回路上 d = 1 之情形；WindowedWaiting.Pair.never_together 由此对在 d = 1 时之回应得出；在每方于对方扣留后之下一步扣留之成对运行中，共同给予永不复归，故每个满足 f a false = false 之单步成对之律皆不恢复，bothGave_never_restores、partnerGave_never_restores 与 keeps_split 之 NeverRestores 分支为其情形；PairForgiveness.strict_step（严格之对之一步）推广至任一差错历程之每一步。",
+      "declarations": [
+        "Becoming.AnsweredBreach.answers_along",
+        "Becoming.AnsweredBreach.withholding_returns_of_answered",
+        "Becoming.AnsweredBreach.pair_answers",
+        "Becoming.AnsweredBreach.never_together_of_answered",
+        "Becoming.AnsweredBreach.runCourse",
+        "Becoming.AnsweredBreach.run_answers",
+        "Becoming.AnsweredBreach.run_never_together",
+        "Becoming.AnsweredBreach.never_restores_of_answering",
+        "Becoming.AnsweredBreach.bothGave_never_restores_of_answering",
+        "Becoming.AnsweredBreach.partnerGave_never_restores_of_answering",
+        "Becoming.AnsweredBreach.keeps_never_restores",
+        "Becoming.AnsweredBreach.strict_first",
+        "Becoming.AnsweredBreach.strict_second",
+        "Becoming.AnsweredBreach.strict_answers",
+        "Becoming.AnsweredBreach.strict_never_together"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. Formations and a course g : F → Nat → Prop of all-or-nothing giving, of any laws, memory, reading of the history and errors; the theorems on courses name no law. Answering is any withholding of x in the window after a withholding of y, whether or not it was provoked.",
+      "zh": "不加公理。诸形成与全给或全不给之历程 g : F → Nat → Prop，其律、记忆、对历史之读法与差错不限；关于历程之定理不指名任何律。回应即 y 扣留之后窗内 x 之任一扣留，不论是否为所激。"
+    },
+    {
+      "en": "For the reading of a return, the giving is decided (Bool courses or a decidable predicate); for the windows, a bound d on answering; for the landed cases, the laws named.",
+      "zh": "就恢复之读法而言，给予可判定（取 Bool 之历程或可判定之谓词）；就窗而言，回应有界 d；就已落地之情形而言，用所指名之律。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That neither formation answers where the pair returns to giving: the two do not both answer, and in OneSided the first answers within one step while the pair returns.",
+      "zh": "此对恢复给予之处，二者皆未回应：只示二者并未皆回应；在 OneSided 中，第一方在一步内回应，而此对恢复了给予。",
+      "kind": "non-implication",
+      "witness": "Becoming.AnsweredBreach.OneSided.first_answers"
+    },
+    {
+      "en": "Windows under answering without a bound: persistence needs no bound, but on the multiples of d + 1 the event recurs within d + 1, so eventually, while the window (0, d] holds none; no bound gives windows shorter than itself.",
+      "zh": "无界之回应下之窗：持续不需界，但在 d + 1 之倍数上，事件在 d + 1 内复现、故终将复现，而窗 (0, d] 中无之；任何界皆不给出短于其自身之窗。",
+      "kind": "non-implication",
+      "witness": "Becoming.AnsweredBreach.eventually_no_window"
+    },
+    {
+      "en": "That PairForgiveness.strict_joint and zero_pardon_trap are cases: the else-0 branch of strict_joint is read as the weighted counterpart of strict_never_together, with no join through the weights; zero_pardon_trap, that mutual withholding persists, says more than this law gives.",
+      "zh": "PairForgiveness.strict_joint 与 zero_pardon_trap 为其情形：strict_joint 之 else 0 分支读作 strict_never_together 之加权对应，未经由权重相连；zero_pardon_trap（相互扣留持续）所言多于此律所给。",
+      "kind": "scope"
+    },
+    {
+      "en": "WindowedWaiting.Pair.exactly_one or the echo: particular to the answers law, not given by this law.",
+      "zh": "WindowedWaiting.Pair.exactly_one 或回声：为 answers 之律所特有，此律不给出。",
+      "kind": "scope"
+    },
+    {
+      "en": "That every formation on a loop withholds in every window of d·p steps: proved for the loop's base after its own withholding; this form and the family form, some member in every window of d steps, imply neither the other.",
+      "zh": "回路上每个形成皆在每个 d·p 步之窗内扣留：只就回路之基点、在其自身扣留之后证出；此形式与族之形式（每个 d 步之窗内有某成员）互不蕴涵。",
+      "kind": "scope"
+    },
+    {
+      "en": "The pair as the family {a, b}, and a loop of waits as the family of its formations: readings; the pair and family theorems are proved side by side from the same core.",
+      "zh": "此对作为族 {a, b}，等待之回路作为其诸形成之族：皆为读法；对之定理与族之定理由同一核心并列证出。",
+      "kind": "scope"
+    },
+    {
+      "en": "Amounts of giving: an answer withholding a fraction of the injury, where a damped echo could end with every injury answered in part; argued, not stated.",
+      "zh": "给予之数量：回应扣留伤害之一部分，此时衰减之回声可以在每次伤害皆被部分回应之下终结；只有论证，未陈述。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AnsweredBreach.lean",
+      "detail": {
+        "en": "OneSided: answering on one side is not enough. The first withholds only at step 1 and answers the second within one step; the second withholds only at step 0 and never answers the first, even eventually; the pair gives together from step 2 on.",
+        "zh": "OneSided：单方回应不够。第一方只在第 1 步扣留，并在一步内回应第二方；第二方只在第 0 步扣留，永不回应第一方，即便终将亦否；此对自第 2 步起共同给予。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AnsweredBreach.lean",
+      "detail": {
+        "en": "multiples_wall, window_not_shorter and eventually_no_window: for every d, the event on the multiples of d + 1 recurs within d + 1, occurs at 0, and has no occurrence in (0, d], so the windows need the bound and are no shorter than it.",
+        "zh": "multiples_wall、window_not_shorter 与 eventually_no_window：对每个 d，d + 1 之倍数上之事件在 d + 1 内复现、于 0 出现，而在 (0, d] 中不出现，故窗需要界，且不短于界。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "A new core leaf importing Becoming.WindowedWaiting and Becoming.PairForgiveness, neither an instances nor an applications module. The focused scratch build after the fixes reported 44 theorems with an empty axiom report and nothing unclean; no omega, Classical, sorry or native_decide. One independent AI second read checked the Lean against its docstrings, the report, the row and the landed Withholding, WindowedWaiting and PairForgiveness: one must-fix sentence (\"neither answers\") and four should-fix items, all taken, the family premise weakened in Lean and the bound's walls added. The core receipt and its hash are bound by the train after its core run.",
+    "zh": "一个新的核心叶模块，引入 Becoming.WindowedWaiting 与 Becoming.PairForgiveness，二者皆非实例或应用模块。修正后之聚焦临时构建报告 44 个定理，公理报告为空，无不洁；无 omega、Classical、sorry 或 native_decide。一次独立之 AI 复读对照文档注释、报告、行与已落地之 Withholding、WindowedWaiting、PairForgiveness 检查了 Lean：一句须改（「二者皆未回应」），四项宜改，皆已采纳；族之前提在 Lean 中放宽，界之墙已加入。核心回执及其哈希由列车于核心运行之后绑定。"
+  },
+  "next_delta": {
+    "en": "Amounts of giving: an answer that withholds a fraction λ of the injury received, with the echo damped exactly where λ < 1, so that some damping, not a whole withholding left unanswered, is what a return needs; and the weighted join making strict_joint's else-0 branch a case of strict_never_together.",
+    "zh": "给予之数量：回应扣留所受伤害之一部分 λ，回声恰在 λ < 1 处衰减，使恢复所需者为某种衰减，而非整个扣留不被回应；以及加权之连接，使 strict_joint 之 else 0 分支成为 strict_never_together 之情形。"
+  },
+  "correspondence": {
+    "en": "Readings, each a recognition (rule 2). The forgiveness sayings, Matthew 18:21–22, Qur'an 42:40's second side, Seneca's remissio in De clementia and Kural 314, demand or praise leaving an injury unanswered; the law states the dynamic content they presuppose, that a return to giving needs some withholding left unanswered, not that pardon is commanded or better. Exodus 21:23–25, read as dynamics on both sides, is the law's premise. \"Time heals a quarrel\" stays contrary on every answering law: answering eventually, without a bound, already prevents the return. Dhammapada 5, hatred appeased by non-hatred, would be an agreement case; it was quoted from memory and is not yet stored or checked. Win-stay lose-shift's return at two steps is consistent: each leaves the other's simultaneous withholding at step 1 unanswered. Against a recognition would count a pair that returns to giving while every withholding is answered: the theorems say some answer was then never given, or giving was not all-or-nothing.",
+    "zh": "诸读法，每一个皆为辨认（规则二）。宽恕之言，《马太福音》18:21–22、《古兰经》42:40 之第二面、塞涅卡《论仁慈》之 remissio、《古拉尔》第 314 首，要求或称许不回应伤害；此律陈述其所预设之动态内容，即恢复给予需要某次扣留不被回应，而不是说宽恕是被命令的或更好的。《出埃及记》21:23–25 读作双方之动态，正是此律之前提。「时间治愈争执」在每个回应之律上皆仍为相反之读：无界之终将回应已足以阻止恢复。《法句经》第五偈（以无怨止怨）将是相合之例；它是凭记忆引用的，尚未存储或核对。赢留输变在两步后之恢复与此相合：每方都让对方在第 1 步之同时扣留不被回应。反对某一辨认的，是一对在每次扣留皆被回应之下恢复给予：定理表明此时某个回应从未给出，或给予并非全有全无。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AnsweredBreach.lean",
+  "aliases": [
+    "an answered breach does not end",
+    "a breach ends only through a withholding left unanswered",
+    "受回应之破裂不终",
+    "Becoming.AnsweredBreach.pair_every_window",
+    "Becoming.AnsweredBreach.pair_never_returns",
+    "Becoming.AnsweredBreach.return_leaves_unanswered",
+    "Becoming.AnsweredBreach.return_breaks_answering"
+  ],
+  "dependencies": [
+    {
+      "id": "a-pair-tolerates-only-within-a-window",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Pair.oneWithheld and answers give never_together_of_answered, its Pair.never_together reproved at d = 1; bothGave_never_restores, partnerGave_never_restores and the NeverRestores branch of keeps_split are reproved as cases of never_restores_of_answering, beside the landed proofs.",
+        "zh": "Pair.oneWithheld 与 answers 给出 never_together_of_answered，在 d = 1 重证其 Pair.never_together；bothGave_never_restores、partnerGave_never_restores 与 keeps_split 之 NeverRestores 分支作为 never_restores_of_answering 之情形重证，与已落地之证明并存。"
+      }
+    },
+    {
+      "id": "giving-that-waits-on-giving",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Chain, answers and Law.run give withholding_returns_of_answered, which restates Withholding.withholding_returns as the case d = 1 of carried_along on a loop.",
+        "zh": "Chain、answers 与 Law.run 给出 withholding_returns_of_answered，把 Withholding.withholding_returns 重述为回路上 carried_along 之 d = 1 情形。"
+      }
+    },
+    {
+      "id": "mutual-giving-after-a-breach",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "PairForgiveness.step with no pardon answers within one step (strict_first, strict_second), extending strict_step to every step under every course of errors (strict_never_together).",
+        "zh": "无宽恕之 PairForgiveness.step 在一步内回应（strict_first、strict_second），把 strict_step 推广至任一差错历程之每一步（strict_never_together）。"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "restoring-giving-from-the-worst-start",
+      "detail": {
+        "en": "Restoring giving from total withholding under laws keeping inclusion needs a source; here a single answered withholding already never ends.",
+        "zh": "在保持包含之律下自全然扣留恢复给予需要一个来源；此处一次被回应之扣留已然永不终结。"
+      }
+    },
+    {
+      "id": "errors-by-chance-in-a-pair-keeping-mutual-withholding",
+      "detail": {
+        "en": "Errors by chance under laws keeping mutual withholding trap the pair; this law needs no error model.",
+        "zh": "在保持相互扣留之律下，偶然之差错使此对陷入；此律不需差错模型。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AnsweredBreach.lean",
+      "role": "proof",
+      "sha256": "6be0c46eca4ef428d1b18bd6db60919332ffb3edff3b0085992a3335e630d87c",
+      "declarations": [
+        "Becoming.AnsweredBreach.AnswersAlong",
+        "Becoming.AnsweredBreach.AnswersEventually",
+        "Becoming.AnsweredBreach.AnswersWithin",
+        "Becoming.AnsweredBreach.FamilyAnswers",
+        "Becoming.AnsweredBreach.FamilyAnswers.of_answerer",
+        "Becoming.AnsweredBreach.FamilyWithholds",
+        "Becoming.AnsweredBreach.OneSided.first_answers",
+        "Becoming.AnsweredBreach.OneSided.returns",
+        "Becoming.AnsweredBreach.OneSided.second_never_answers",
+        "Becoming.AnsweredBreach.PairWithholds",
+        "Becoming.AnsweredBreach.RecursEventually",
+        "Becoming.AnsweredBreach.RecursWithin",
+        "Becoming.AnsweredBreach.answers_along",
+        "Becoming.AnsweredBreach.bool_pair",
+        "Becoming.AnsweredBreach.bothGave_never_restores_of_answering",
+        "Becoming.AnsweredBreach.carried_along",
+        "Becoming.AnsweredBreach.carried_exactly",
+        "Becoming.AnsweredBreach.eventually_no_window",
+        "Becoming.AnsweredBreach.every_step_of_one",
+        "Becoming.AnsweredBreach.every_window",
+        "Becoming.AnsweredBreach.family_every_window",
+        "Becoming.AnsweredBreach.family_never_returns",
+        "Becoming.AnsweredBreach.keeps_never_restores",
+        "Becoming.AnsweredBreach.last_occurrence",
+        "Becoming.AnsweredBreach.loop_every_window",
+        "Becoming.AnsweredBreach.multiples_wall",
+        "Becoming.AnsweredBreach.never_restores_of_answering",
+        "Becoming.AnsweredBreach.never_settles",
+        "Becoming.AnsweredBreach.never_together_of_answered",
+        "Becoming.AnsweredBreach.next_of_one",
+        "Becoming.AnsweredBreach.pair_answers",
+        "Becoming.AnsweredBreach.pair_every_window",
+        "Becoming.AnsweredBreach.pair_never_returns",
+        "Becoming.AnsweredBreach.pair_never_returns_of_eventually",
+        "Becoming.AnsweredBreach.pair_recurs",
+        "Becoming.AnsweredBreach.partnerGave_never_restores_of_answering",
+        "Becoming.AnsweredBreach.return_breaks_answering",
+        "Becoming.AnsweredBreach.return_leaves_unanswered",
+        "Becoming.AnsweredBreach.returns_every_turn",
+        "Becoming.AnsweredBreach.runCourse",
+        "Becoming.AnsweredBreach.run_answers",
+        "Becoming.AnsweredBreach.run_never_together",
+        "Becoming.AnsweredBreach.strict_answers",
+        "Becoming.AnsweredBreach.strict_first",
+        "Becoming.AnsweredBreach.strict_never_together",
+        "Becoming.AnsweredBreach.strict_second",
+        "Becoming.AnsweredBreach.window_not_shorter",
+        "Becoming.AnsweredBreach.withholding_returns_of_answered"
+      ]
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fw-wave1-2026-12-01/FW3/REPORT.md",
+      "role": "provenance",
+      "sha256": "93bf69c0921003213e9334f1937afe80e20827faa8ff9808096fee62e2ab2a73"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fw-wave1-2026-12-01/FW3/SECOND-READ.md",
+      "role": "review",
+      "sha256": "0ea95b90bdbb5bb7f1dd0183833ea0d49e3ba0fbc66c7243ef50b9ce8bf3a6a2"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fw-wave1-2026-12-01/FW3/FIXES.md",
+      "role": "review",
+      "sha256": "ce3f8263b2dc3b34fc6c45efa927eb7f8e022f8f9ab1693a2e1558202b1721a8"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fw-wave1-2026-12-01/frontier/w-repair.md",
+      "role": "provenance",
+      "sha256": "42308ac7ae035dc41066d3002591092a1b1d36bfa686a91bc005621a77676597"
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-12-01-start-wave-one.md",
+      "role": "provenance",
+      "sha256": "28fab173d5d84717619508f66b8b831e0e8c4dffacb3281c3e9d88c105107a41"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AnsweredBreach.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.AnsweredBreach",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026 (row FW3, wave one of the frontier of wisdom, claimed at Ren's word \"Yes, start wave one\"): drafted from the module, its implementer's report, an independent second read and the fixes made after it; the record uses the corrected statements. Corrections taken: a return means the two did not both answer (not that neither answers); on decided courses the last withholding is never answered at all (not only for d steps); strict_joint and zero_pardon_trap are not cases. Draft; status set to recorded-checked, and the receipt hash and proof bindings confirmed, with the core receipt at landing. AI-written.",
+      "zh": "2026年12月1日（行 FW3，智慧前沿之第一波，依 Ren 之言「Yes, start wave one」认领）：据模块、实现者之报告、一次独立之复读及其后所作之修正起草；本记录用修正后之陈述。所采之修正：恢复意味着二者并未皆回应（而非二者皆未回应）；在可判定之历程上，最后之扣留永未被回应（不只是 d 步之内）；strict_joint 与 zero_pardon_trap 不是其情形。草稿；落地时以核心回执将状态设为 recorded-checked，并确认回执之哈希与证明之绑定。AI 所写。"
+    }
+  ]
+}

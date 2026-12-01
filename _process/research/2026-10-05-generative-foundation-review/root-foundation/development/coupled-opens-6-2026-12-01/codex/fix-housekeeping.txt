@@ -1,0 +1,67 @@
+**Done.** All ten review findings were applied. The four housekeeping modules rebuilt cleanly, and all 636 audited source declarations had empty axiom reports. The fix pass changed documentation only. A before-and-after comparison of both Lean files with block comments removed found identical bytes.
+
+### Review findings
+
+| # | Disposition |
+|---|---|
+| 1 | **Applied.** The design now says `HeldStep.compose` requires witnesses for both factors. `HeldStep.hideEnv` requires witnesses for the cluster and hidden substrate together with the `hideEnv` premises. The four methods expose existing path constructions and comparisons through those witnesses. |
+| 2 | **Applied.** The `close_coarsen_absorb_iff` docstring now distinguishes agreement of existing transitions with the chosen steps, preservation of each macro epoch by its step, and time independence of the three named epochs. |
+| 3 | **Applied.** Both headings now say “every positive constant block length.” The constructors return the clock `fun k => (n + 1) * k`. |
+| 4 | **Applied.** Both passages now explain how `epochX_free` moves a letter’s fine substrate epoch witness to the current step time and `epochQX_free` moves the held macro epoch witness between times. |
+| 5 | **Applied.** The substrate constructor’s docstring identifies what `path_step` bounds at offset `i + 1`. It points to `closed_margin_drawn_step` for the separate block-start margin result at `2 ≤ Mstride`. |
+| 6 | **Applied.** The closing proof documentation now cites `held.coarsenPath` and `held.coarseLe`. The `simX240Path` docstring identifies `simX240Held` as its witness. |
+| 7 | **Applied.** Both passages now give the counterexample to unrestricted positive-drift equivalence. At `Δ = 7`, `three_part_close_coarsen_seven` gives the closed-first bound. At the same radius and `δ = 120`, `three_part_routes_absorb_iff` and `uniform_drift_absorb_fails` imply failure of the parts-first bound for `tripleCoarse`. |
+| 8 | **Applied.** The `closed_excursion_bound` docstring covers every letter, including the last. The substrate draw bound is `simC.drawMod rPrev`, and the component letter’s projected substrate value is within `rPrev` of `q.1`. |
+| 9 | **Applied.** The `PolyComposition` module header distinguishes its 225 empty source axiom reports from its nine generated `.injEq` constants that use `propext`. The rerun confirmed both counts. |
+| 10 | **Applied in this report.** All four methods are defined in **module `Becoming.StridedLaxComposition`**, under **namespace `Becoming.PolyComposition`**. The earlier report is outside the writable overlay. |
+
+### Declaration changes
+
+The housekeeping lane added `SubstrateLaxSim.HeldStep.coarsenPath`, `OpenSubLaxSim.HeldStep.coarsenPath`, `OpenSubLaxSim.HeldStep.coarseGe`, and `OpenSubLaxSim.HeldStep.coarseLe`. It retired `laxSim_trace_epoch`, a direct call to `LaxSim.epoch_trace`. A fresh search of all 11,970 Lean files under `experiments` found only its definition.
+
+| Existing declarations | Change relative to the package source |
+|---|---|
+| `SubstrateLaxSim.HeldStep`, `OpenSubLaxSim.HeldStep` | Moved verbatim before the constructors. |
+| `SubstrateLaxSim.coarsenPath`, `OpenSubLaxSim.coarsenPath` | Bundle their existing premises and call the corresponding held-step constructor. |
+| `OpenSubLaxSim.coarsenPath_coarseGe`, `OpenSubLaxSim.coarsenPath_coarseLe` | Call the corresponding held-step comparison. |
+| `coarsened_closed_absorb_unit_of_reflect`, `coarsened_closing_of_coarseLe` | Construct the local substrate path through its held-step witness. |
+| `coarsened_closed_absorb_unit_drift`, `coarsened_closing_of_unit` | Use one component witness for both the path and its comparison. |
+| `close_coarsen_absorb_iff` | Names both bundled paths and obtains the forward closing conjunction from `coarsened_closing_of_unit`. |
+| `SealedStrideWitness.simX240Path`, `SealedStrideWitness.sealedRootPath`, `NestedStrideWitness.nestTopPath`, `SealedStrideWitness.envRootPath` | Call the constructor on their existing witnesses at the same simulation, step and block length. |
+
+Byte comparison against the package source confirmed identical headers for all 15 surviving declarations edited or moved, including both complete structure field lists. All four new signatures matched `DESIGN.md` byte for byte.
+
+**Only the F2 falsifier fired.** Both qualified identity-helper names occur in the result record and in the statement of `close_coarsen_absorb_iff`, so `ThreePartWitness.strict_id` and `ThreePartWitness.stride_id_le_one` stayed in place. I followed the final housekeeping assignment for the overlay and build targets. There were no other deviations. [Record anchors](/Users/ren/theories/.claude/worktrees/full-review-20261129/theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.json:762)
+
+### Build and environment audit
+
+The last build reported **98 modules, 16 steps run, 188 reused, and `"unclean": []`**. All four prelude-only compiles passed. [Build JSON](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/build-2.log)
+
+| Module | Source declarations | Theorems | `with_axioms` | Environment constants |
+|---|---:|---:|---|---:|
+| `Becoming.PolyComposition` | 225 | 75 | `{}` | 615 |
+| `Becoming.OpenLaxComposition` | 55 | 28 | `{}` | 133 |
+| `Becoming.SealedLaxComposition` | 177 | 80 | `{}` | 342 |
+| `Becoming.StridedLaxComposition` | 179 | 127 | `{}` | 263 |
+
+The environment audit emitted these ten `AXIOMS` lines. The first nine belong to `PolyComposition`. The last belongs to module `SealedLaxComposition` under the shared namespace. [Environment audit log](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/envaudit.log)
+
+```text
+AXIOMS Becoming.PolyComposition.SubstrateLaxSim.mk.injEq [propext]
+AXIOMS Becoming.PolyComposition.SerialCoordAct.stepBoth.injEq [propext]
+AXIOMS Becoming.PolyComposition.SubstratePathSim.mk.injEq [propext]
+AXIOMS Becoming.PolyComposition.OpenSubLaxSim.mk.injEq [propext]
+AXIOMS Becoming.PolyComposition.PolyReconfigProposal.mk.injEq [propext]
+AXIOMS Becoming.PolyComposition.SerialCoordAct.reconfigA.injEq [propext]
+AXIOMS Becoming.PolyComposition.SerialCoordState.mk.injEq [propext]
+AXIOMS Becoming.PolyComposition.OpenSubPathSim.mk.injEq [propext]
+AXIOMS Becoming.PolyComposition.SerialCoordAct.reconfigB.injEq [propext]
+AXIOMS Becoming.PolyComposition.NestedCellsWitness.NestOuter.mk.injEq [propext]
+```
+
+**Files written in this pass** were the two logs linked above, [DESIGN.md](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/DESIGN.md), [PolyComposition.lean](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/becoming/Becoming/PolyComposition.lean), and [StridedLaxComposition.lean](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/becoming/Becoming/StridedLaxComposition.lean). The rerun used the existing four-module [EnvAudit.lean](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/EnvAudit.lean).
+
+── cx · ok · session 01a22e46-023a-72c2-8dc0-25f42b975e6c · gpt-6.2-astra/high · bypass (mirrors Claude) · 224s · 1345.0k tokens · 35 cmds
+changed: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/DESIGN.md, /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/becoming/Becoming/StridedLaxComposition.lean, /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/housekeeping/becoming/Becoming/PolyComposition.lean
+continue: cx -r 01a22e46-023a-72c2-8dc0-25f42b975e6c "…"
+log: /Users/ren/.cache/cx/runs/20261201-040429-19608

@@ -1,0 +1,347 @@
+{
+  "schema_version": 2,
+  "id": "comparing-courses-by-keeping-widening",
+  "title": {
+    "en": "Comparing courses by keeping widening"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F07",
+  "reviewed_at_utc": "2026-11-29T20:16:55+00:00",
+  "statement": {
+    "en": "On a fixed web, a strict partial order ranks each course that keeps widening on a tail above every course that fails to. A family admits such an order preserving every eventual widening exactly when no course that fails to keep widening eventually widens one that keeps widening."
+  },
+  "laws": [
+    {
+      "en": "Fix a web and continuation. The order by keeping widening is irreflexive and transitive on all level paths. It ranks each course that keeps widening on a tail above every course that fails to. On a pair for which failure on either implies failure on the other, it agrees with eventual widening. Near-definitional: keeping status first, then eventual widening.",
+      "declarations": [
+        "Becoming.Web.widensByKeeping_order",
+        "Becoming.Web.widensByKeeping_of_keeps",
+        "Becoming.Web.widensByKeeping_iff_of_same"
+      ]
+    },
+    {
+      "en": "On a specified family, a strict partial order extending every eventual widening and giving priority to every course that keeps widening on a tail over every one that fails to exists exactly when failure of the wider course to keep widening implies failure of the narrower course for every eventual widening.",
+      "declarations": [
+        "Becoming.Web.ranksWideningOnTail_iff"
+      ]
+    },
+    {
+      "en": "For continuation by name, a course that returns arbitrarily late within one bound on the number of distinct formations admitted together cannot include a course that keeps widening on any tail from any step onward. Such an order exists if each course failing to keep widening has a bound of its own.",
+      "declarations": [
+        "Becoming.Web.not_includesFrom_of_admission_bound",
+        "Becoming.Web.ranksWideningOnTail_of_admission_bounds"
+      ]
+    },
+    {
+      "en": "On the process of all sequences, if eventual agreement preserves a reading and one sequence satisfies it and another fails it, every finite prefix extends to both verdicts. The reading is neither verifiable nor refutable.",
+      "declarations": [
+        "Becoming.Sequences.neither_of_tail"
+      ]
+    },
+    {
+      "en": "Given a course that keeps widening on a tail and one that fails to, the property is neither verifiable nor refutable on all level sequences. For any comparison ranking every such pair strictly in that direction, every finite paired record extends to strict verdicts both ways, and the comparison is neither verifiable nor refutable.",
+      "declarations": [
+        "Becoming.Web.widening_neither",
+        "Becoming.Web.widening_comparison_record"
+      ]
+    },
+    {
+      "en": "For time-indexed sets on the same names, inclusion of the classes within which a course keeps widening is a preorder. Q includes all such classes of R if Q retains everything, each Q snapshot fits within some R snapshot, and every R admission occurs somewhere in Q.",
+      "declarations": [
+        "Becoming.Reaching.wideningClasses_preorder",
+        "Becoming.Reaching.includesWideningClasses_of_snapshots"
+      ]
+    },
+    {
+      "en": "If Q keeps widening and some R snapshot includes everything R holds thereafter, Q strictly includes R in the preorder of widening classes. On the climb and the stationary course admitting every number, this strict inclusion goes from the climb to the stationary course while strict range widening at matching offsets goes the other way.",
+      "declarations": [
+        "Becoming.Reaching.includesWideningClasses_over_stopped",
+        "Becoming.WiderNow.Full.wideningClasses_reverse_range"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The web and the continuation across steps are fixed. A course keeps widening on a tail when, from some step, all admissions continue and after every step a later admission continues none of the admissions at that step. Failure means there is no such starting step."
+    },
+    {
+      "en": "Eventual widening compares the two paths at matching steps on all sufficiently late tails. The order construction uses implications between failures and requires no decision procedure for whether a course keeps widening."
+    },
+    {
+      "en": "The finite-record results allow every sequence of levels, or of pairs of levels. For a paired comparison, ranking strictly requires the forward verdict and excludes the reverse verdict for each pair with the two different statuses."
+    },
+    {
+      "en": "In the preorder of classes, each class is a fixed predicate on names. Within it the course must retain every admission from step zero and strictly exceed each snapshot later."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "On the own-condition web the saturated course admits an extra name at every step over the rising course. The order by keeping widening ranks rising above saturated.",
+      "kind": "non-implication",
+      "witness": "Becoming.OwnCondition.rising_above_full"
+    },
+    {
+      "en": "On all courses of that web, every strict order giving priority to courses that keep widening by name must forgo some eventual widening.",
+      "kind": "non-implication",
+      "witness": "Becoming.OwnCondition.no_order_on_all_courses"
+    },
+    {
+      "en": "The finite-record obstruction requires unrestricted sequences and witnesses of both statuses. On all level sequences a prefix can certify one status on a run exactly when every path has that status.",
+      "kind": "scope",
+      "witness": "Becoming.Web.widening_record_iff"
+    },
+    {
+      "en": "A widening-class comparison can reverse range widening at matching offsets.",
+      "kind": "non-implication",
+      "witness": "Becoming.WiderNow.Full.wideningClasses_reverse_range"
+    },
+    {
+      "en": "The ordering leaves open when continued widening deserves priority and which restricted observation processes allow that status to be recognized.",
+      "kind": "scope"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WideningOrder.lean",
+      "detail": {
+        "en": "On the own-condition web, rising keeps widening by name and full admits every name already. Full eventually widens rising, yet rising stands above full in the order by keeping widening (rising_above_full, no_order_on_all_courses)."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "detail": {
+        "en": "In WiderNow.Full the stationary course admits every number, and the climb admits names only up to its current height. The stationary course strictly widens the climb at matching offsets. Only the climb keeps widening within the class of all names (wideningClasses_reverse_range)."
+      }
+    }
+  ],
+  "validation_scope": {
+    "en": "The order, its family criterion and the paired-record obstruction are proved for arbitrary webs and continuations. The admission bound is for continuation by name. The unrestricted sequence theorem supplies the finite-record cases by proof term."
+  },
+  "next_delta": {
+    "en": "Characterize restricted observation processes on which a finite record can distinguish courses that keep widening."
+  },
+  "correspondence": {
+    "en": "Keeper priority is a stipulated comparison. Applying it requires a common web, a continuation and a choice to give tail widening this priority."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WideningOrder.lean",
+  "aliases": [
+    "Becoming.Web.WidensByKeeping",
+    "Becoming.Web.ranksWideningOnTail_iff",
+    "Becoming.Sequences.neither_of_tail"
+  ],
+  "dependencies": [
+    {
+      "id": "eventual-widening",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The order within a status and the obstruction on all courses use the existing tail comparison."
+      },
+      "interface": {
+        "output": {
+          "en": "Eventual widening is irreflexive and transitive. On the own-condition web full eventually widens rising, while only rising keeps widening by name."
+        },
+        "input": {
+          "en": "The two order laws give the within-status comparison. The witness supplies an eventual widening that cannot be preserved under keeper priority."
+        },
+        "conditions": {
+          "en": "Take paths of the same web. In the witness take continuation by name."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WideningOrder.lean"
+      }
+    },
+    {
+      "id": "comparing-two-courses-on-what-they-admit",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The two strict-join lemmas used by the earlier comparisons also prove the new order laws."
+      },
+      "interface": {
+        "output": {
+          "en": "A compatible strict relation can be joined to the strict part of a preorder while retaining irreflexivity and transitivity."
+        },
+        "input": {
+          "en": "Use downward transfer of failure for the preorder and eventual widening with that transfer for the strict relation."
+        },
+        "conditions": {
+          "en": "Transfer composes and eventual widening is irreflexive and transitive on the same paths."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WideningOrder.lean"
+      }
+    },
+    {
+      "id": "what-a-finite-stretch-verifies",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Finite verification uses a stretch excluding every contrary continuation."
+      },
+      "interface": {
+        "output": {
+          "en": "A verifiable reading supplies such a stretch at each run satisfying it."
+        },
+        "input": {
+          "en": "A run in the reading adheres to its complement because every prefix extends to a sequence outside."
+        },
+        "conditions": {
+          "en": "The sequence process allows splicing and two supplied witnesses have different verdicts."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecordExtension.lean"
+      }
+    },
+    {
+      "id": "what-a-finite-history-refutes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Prefix agreement on sequences and the adherence obstruction give the refutation half."
+      },
+      "interface": {
+        "output": {
+          "en": "Agreement through a horizon is equality before it. An outside run adhering to the reading precludes refutability."
+        },
+        "input": {
+          "en": "Splice a witness tail after each prefix of the outside run to obtain adherence."
+        },
+        "conditions": {
+          "en": "All sequences are allowed, and eventual agreement with the inside witness preserves its reading."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecordExtension.lean"
+      }
+    },
+    {
+      "id": "what-a-course-keeps-reachable",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The climb and stationary course reuse the full-admission instance of the reachable-range comparison."
+      },
+      "interface": {
+        "output": {
+          "en": "The climb keeps widening from zero and the stationary course admits all numbers."
+        },
+        "input": {
+          "en": "This gives reversed strict comparisons by range and by inclusion of widening classes."
+        },
+        "conditions": {
+          "en": "Use the same determined process and admissions at matching offsets."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WideningOrder.lean",
+      "sha256": "1ec93b8866d10c9bcb9c798c1fa4ec60902c910ac97b5b2cdf071d2435f4c2b1",
+      "declarations": [
+        "Becoming.Web.KeepsWideningOnTail",
+        "Becoming.Web.WidensByKeeping",
+        "Becoming.Web.widensByKeeping_order",
+        "Becoming.Web.widensByKeeping_of_keeps",
+        "Becoming.Web.widensByKeeping_iff_of_same",
+        "Becoming.Web.ranksWideningOnTail_iff",
+        "Becoming.Web.ranksWideningOnTail_of_admission_bounds",
+        "Becoming.Web.widening_neither",
+        "Becoming.Web.widening_comparison_record",
+        "Becoming.Web.widening_record_iff",
+        "Becoming.OwnCondition.rising_above_full",
+        "Becoming.OwnCondition.no_order_on_all_courses"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecordExtension.lean",
+      "sha256": "455e050bd83fe305ef2e6b41d775bf99879a95635bd4b0bc0cd63d9d2f9a445f",
+      "declarations": [
+        "Becoming.Sequences.dense_of_tail",
+        "Becoming.Sequences.neither_of_tail"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "sha256": "1a28d3dd21dbd9e87498f550f00591a37ae18320182bb5a166dc3e9e464b7533",
+      "declarations": [
+        "Becoming.Reaching.wideningClasses_preorder",
+        "Becoming.Reaching.includesWideningClasses_of_snapshots",
+        "Becoming.Reaching.includesWideningClasses_over_stopped",
+        "Becoming.WiderNow.Full.wideningClasses_reverse_range"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ComparingCourses.lean",
+      "sha256": "deaff078f2a98a17f27ef56db1a9f0a58ecf4e0cb44f0462536a7ec8bcace44d",
+      "declarations": [
+        "Becoming.Web.not_includesFrom_of_admission_bound",
+        "Becoming.Web.not_listed_includes_keeping"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWideningInstances.lean",
+      "sha256": "54ff76acfa95437d4e3f0d8542ed6fdb8ec339df9c8ff91f2eb4b5fa724c491f",
+      "declarations": [
+        "Becoming.Web.eventually_neither",
+        "Becoming.OwnCondition.not_monotone",
+        "Becoming.OwnCondition.full_eventually_widens_rising"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWidening.lean",
+      "sha256": "2d045f686742f6e11b0e6bf37fbfa4fb652eb1f34ea71ebccb79734fbf25ebd8",
+      "declarations": [
+        "Becoming.Web.EventuallyWidens.irrefl",
+        "Becoming.Web.EventuallyWidens.trans"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "sha256": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4",
+      "declarations": [
+        "Becoming.strictJoin_irrefl",
+        "Becoming.strictJoin_trans"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean",
+      "sha256": "cab47ad5e7f430ba120bb22eb345cd3b0e0c519dea025ab050356865801277c2",
+      "declarations": [
+        "Becoming.verifiable_iff_verified"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Horizon.lean",
+      "sha256": "12a357aa3b8ea6aad625f599fabf7dc64a4fc4b0058173747488e916e9f17f0b",
+      "declarations": [
+        "Becoming.Sequences.agree_iff",
+        "Becoming.not_refutable_of_adheres"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean",
+      "sha256": "31b6bd683dcc9158c977a0cd7741c30f09e93691e50b60535be09d92958bac71",
+      "declarations": [
+        "Becoming.WiderNow.Full.not_silent"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "Row DT. The existing eventually_neither now calls the general theorem on tail readings. The listed static-course obstruction now calls the recurring admission-bound theorem. The existing records retain these cases. Draft awaiting the combined core receipt."
+    },
+    {
+      "en": "zh owed — title, statement, laws[0–6], hypotheses[0–3], does_not_show[0–4], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–4].detail, dependencies[0–4].interface.output, dependencies[0–4].interface.input, dependencies[0–4].interface.conditions, history[0]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：title, statement, laws[0–6], hypotheses[0–3], does_not_show[0–4], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–4].detail, dependencies[0–4].interface.output, dependencies[0–4].interface.input, dependencies[0–4].interface.conditions, history[0]。"
+    }
+  ]
+}

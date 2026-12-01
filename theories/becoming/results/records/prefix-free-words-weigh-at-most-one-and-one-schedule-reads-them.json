@@ -1,0 +1,237 @@
+{
+  "schema_version": 2,
+  "id": "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them",
+  "title": {
+    "en": "Kraft's inequality for prefix-free words, and one schedule reading them"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
+  "statement": {
+    "en": "Kraft's inequality, finite and in whole numbers: for every natural number L and every finite list of binary words (finite sequences of bits) that is prefix-free and whose words each have length at most L, the weights 2^(L − length) of the listed words total at most 2^L (in rates, Σ 2^(−length) ≤ 1). A list is prefix-free when no word at one position is a prefix of the word at any other position, a word p being a prefix of q when q is p followed by some word; every word is a prefix of itself, so no word repeats in a prefix-free list. The count is made by extensions, for any finite list of binary words and any L: extending each listed word p by every word of length L − length p, the subtraction truncated at zero, gives as many words, counted with repetition, as the weights total; each word so made is a listed word followed by a word of length L less that listed word's length; and when the list is prefix-free none of them appears twice. When, further, every listed word has length at most L, each extension has length L, so the extensions are matched one to one into the 2^L words of length L, which gives the inequality. Under the same two premises, prefix-free and every length at most L, one schedule reads every listed word p within every window of 2^(length p) steps: every run of 2^(length p) consecutive steps, from any starting step, includes a step at which it reads p. The schedule is that of one binary reading tree, built at depth bound L from the listed words, each tagged with its length as its depth, by placing the items from the deepest level up and pairing trees as the two branches of a node; each node gives its two branches alternate steps, each leaf reads its word at every step it is given and an idle branch reads nothing, so at each step the schedule reads one word or nothing. The bound on the lengths is needed: at L = 0 the two one-bit words form a prefix-free list, each word longer than L, whose weights, 2^0 = 1 each under truncated subtraction, total 2, more than 2^0 = 1."
+  },
+  "laws": [
+    {
+      "en": "In a prefix-free list no word at one position is a prefix of the word at another. For any finite list of binary words, extending each p by every word of length L − length p, the subtraction truncated at zero, gives Σ 2^(L − length p) extensions, counted with repetition. The extensions are distinct if the list is prefix-free. All have length L if every listed word has length at most L.",
+      "declarations": [
+        "Becoming.DescriptionPairing.PrefixFree",
+        "Becoming.DescriptionPairing.completions",
+        "Becoming.DescriptionPairing.completions_length",
+        "Becoming.DescriptionPairing.completion_parts",
+        "Becoming.DescriptionPairing.completions_distinct"
+      ]
+    },
+    {
+      "en": "For a prefix-free list of binary words each of length at most L, Σ 2^(L − length) ≤ 2^L: the extensions, without repetition, are matched to the 2^L words of length L.",
+      "declarations": [
+        "Becoming.DescriptionPairing.kraft_of_prefix_free"
+      ]
+    },
+    {
+      "en": "For a prefix-free list of binary words of length at most L, the schedule of the one reading tree built from the items (p, length p) at depth L reads each listed p within every window of 2^(length p) steps.",
+      "declarations": [
+        "Becoming.DescriptionPairing.prefix_free_reads"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Finite lists of binary words; prefix-freeness between distinct positions of the list; every listed word of length at most L, with the weight 2^(L − length) taken with the subtraction truncated at zero."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Prefix-freeness alone does not bound the weights' total by 2^L: at L = 0 the two one-bit words weigh 2^0 = 1 each under truncated subtraction, so their total is 2, more than 2^0 = 1.",
+      "kind": "non-implication",
+      "witness": "Becoming.DescriptionPairing.kraft_depth_needed"
+    },
+    {
+      "en": "Realizing a prescribed list of lengths as a prefix-free list of binary words is a separate converse. The stock constructs a reading schedule for items of depth at most L whose weights 2^(L − depth) total at most 2^L.",
+      "kind": "converse"
+    },
+    {
+      "en": "Infinite prefix-free sets, codes over larger alphabets and McMillan's inequality for uniquely decodable codes are not stated.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Pure core, Init-only: every cited theorem is in its module's passed core receipt (becoming-verification.json), bound by source hash at the current bytes of DescriptionPairing, ReadingSchedule, Typicality, TypicalRuns and Prelude; the receipt holds DescriptionPairing at 20 theorems and 26 declarations and gives every cited declaration, in all five modules, an empty axiom list. Before the core run, the row's joint scratch build (payload-scratch-build.json) reported the same counts for the module, no unclean module and an empty axiom list, and the lane's build.json the same over the earlier core. Read against the Lean in the lane by an independent AI statement reader, whose findings on these laws (the length wall and the join to the schedule) were taken, and again on the revised bytes. In row MP7 the whole statement was read against the Lean of every theorem it states by the AI that wrote it and then by independent AI readers, whose findings were checked against the Lean and answered. No person has reviewed it."
+  },
+  "next_delta": {
+    "en": "The converse: for prescribed lengths at most L whose weights 2^(L − length) total at most 2^L, a prefix-free list of binary words with those lengths. One route reads the words off the paths of the reading tree the schedule construction builds, which holds each item at a depth at most its own, extended to the prescribed lengths. Then the inequality for uniquely decodable binary codes (McMillan's inequality)."
+  },
+  "correspondence": {
+    "en": "Kraft's inequality for prefix codes (Kraft 1949, A device for quantizing, grouping, and coding amplitude-modulated pulses, MIT master's thesis; McMillan 1956 for uniquely decodable codes; Cover and Thomas, Elements of Information Theory, chapter 5). All locators unverified. Here it is stated for a finite list of binary words with lengths at most L, in whole numbers, Σ 2^(L − length) ≤ 2^L in place of Σ 2^(−length) ≤ 1, and proved by counting extensions, not by the binary tree or a probability measure."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "one-reader-several-conditions",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "prefix_free_reads calls ReadingSchedule.kraft_reads with the items (p, length p) at depth L, its weight premise supplied by kraft_of_prefix_free through total_map."
+      },
+      "interface": {
+        "output": {
+          "en": "Items of depth at most D whose weights 2^(D − depth) total at most 2^D are each read by one code within every 2^depth steps."
+        },
+        "input": {
+          "en": "The listed words tagged with their lengths, at depth L."
+        },
+        "conditions": {
+          "en": "The list is prefix-free and every listed word has length at most L."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean"
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The words of length L are Typicality.courses L, of length 2^L (courses_length), with membership by length (mem_courses_iff), among that record's references; that they do not repeat is TypicalRuns.distinct_courses, referenced here."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+      "detail": {
+        "en": "For a jointly injective pairing of natural indices and inputs with overhead o, summing 2^(N − o(e)) over distinct listed indices with o(e) ≤ N gives at most 2^N. This rules out a uniform allowance size e + c."
+      }
+    },
+    {
+      "id": "short-descriptions-by-counting",
+      "detail": {
+        "en": "Both counts use length_le_of_matched. The other record counts words shorter than k. Here each listed prefix accounts for its own length-L extensions when all the listed lengths fit at depth L."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "role": "proof",
+      "sha256": "bcaa6639b0351139e2197b0edbed2d1a049a8c4257972b3e7fa8615f6a9d1d11",
+      "declarations": [
+        "Becoming.DescriptionPairing.PrefixFree",
+        "Becoming.DescriptionPairing.completions",
+        "Becoming.DescriptionPairing.completions_length",
+        "Becoming.DescriptionPairing.completion_parts",
+        "Becoming.DescriptionPairing.completions_distinct",
+        "Becoming.DescriptionPairing.kraft_of_prefix_free",
+        "Becoming.DescriptionPairing.prefix_free_reads",
+        "Becoming.DescriptionPairing.kraft_depth_needed"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean",
+      "role": "proof",
+      "sha256": "6e17f500af7d98540fd5a3afb6bd934cebb95e6441c58eab9350b5daf573ca3c",
+      "declarations": [
+        "Becoming.ReadingSchedule.kraft_reads",
+        "Becoming.ReadingSchedule.ofItems",
+        "Becoming.ReadingSchedule.Within"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "role": "proof",
+      "sha256": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
+      "declarations": [
+        "Becoming.Typicality.courses",
+        "Becoming.Typicality.courses_length",
+        "Becoming.Typicality.mem_courses_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TypicalRuns.lean",
+      "role": "proof",
+      "sha256": "6275413d0a64c1c9455ca41bee62a42db5397e1bd7d5dd6987ccfe4ff2ee6905",
+      "declarations": [
+        "Becoming.TypicalRuns.distinct_courses"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
+      "declarations": [
+        "Becoming.length_le_of_matched"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ReadingSchedule",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Typicality",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TypicalRuns.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.TypicalRuns",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP4, lane pair, at Ren's word to go on to what row MP2 left unproved (the provenance source). The frozen target asked for the direction of Kraft's inequality that ReadingSchedule assumes, if the stock lacked it; a sweep found only kraft_reads, which takes the bound as a premise. Written by a GPT Astra implementer by proof term from the stock counting law; read by an independent Opus statement reader, whose findings were taken: the join to kraft_reads and the wall for the length premise were added. A confirm read of the revised bytes found them sound."
+    },
+    {
+      "en": "Independent draft check against the confirmed Lean sources. Separated the unconditional completion count from the depth premise for length L, corrected the witness arithmetic and scoped the schedule and related pairing claims."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/pair/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement now carries the whole claim: every natural number L and every finite list of binary words; what a prefix and a prefix-free list are (between any two positions, so no word repeats); the weights 2^(L − length) summed over the list, with Kraft's form in rates; the count by extensions for any list and any L, with the subtraction truncated at zero, each extension a listed word followed by a word of the remaining length, and none repeated when the list is prefix-free, and under the length bound their matching one to one into the 2^L words of length L, which gives the inequality; the schedule law under both premises, with what reading within every window of 2^(length p) steps means and which reading tree the schedule is that of; and the length wall with its premises (at L = 0, both one-bit words longer than L, prefix-free). The laws, the hypothesis and the three walls were read against the Lean and found true; their wording now uses one word for each notion (binary words, the subtraction truncated at zero, the schedule of the one reading tree, within every window, the weights 2^(L − depth)); every named declaration exists. Scope and next step brought to what is true after the trains: the core receipt binds every cited theorem by source hash (DescriptionPairing at 20 theorems and 26 declarations, an empty axiom list for every cited declaration) in place of the binding at landing, and the reads of row MP7, all by AI, are named; the next step keeps the converse and McMillan's inequality and names one route to the converse through the schedule's reading tree. AI-written."
+    }
+  ],
+  "text_versions": []
+}

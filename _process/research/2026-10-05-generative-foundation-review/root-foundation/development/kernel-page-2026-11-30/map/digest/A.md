@@ -1,0 +1,1438 @@
+# Digest A: 353 cards, one entry each (full cards in ../cards/<packet>.jsonl; grep by card id)
+
+
+## balance-conservation
+- **P1-055** [balance-conservation] a balanced Nat stock drawn only from what is held covers every course; cycles repeat only if renewal covers draw; draws recur iff renewals recur under… | n=9 | iff | law | opened
+  - carrier: any process with a Nat stock, draw and replenishment per move · concl: trace totals balance; every course covered from the start; repeatable cycles need D <= R; repeat covered iff first pass covered and R >= D; bounded stock: positive draws recur iff replenishments do
+  - modules: Stock, ReferencePlan, ContinuingRevision · lean: Becoming.Stock.trace_balance, Becoming.Stock.covered_of_trace, Becoming.Stock.cycles_need
+  - general: Becoming.Stock.trace_balance (some) · union: Stock.Balanced as DissipativeOpen's discrete dissipativity with equality, trace_balance and cycles_need from storage_trace_le / nat_stretch_balance · kernel: the kernel's storage law is an inequality; Stock needs its equality form (balance) and the covering corollary (each step's draw within the standing st…
+- **P10-006** [balance-conservation] under balance a rise (coming to stand, arising of an embodied relatum) is given to and so replenishes every family containing it | n=10 | sufficient | law | words
+  - carrier: a flow on a web, levels in Nat · concl: the rise is given at least the new standing; a family whose members rise at arbitrarily late steps is replenished at arbitrarily late steps; an embodied arising descends from an active giver
+  - modules: Flow, Roles, Reserve, Locality, Transmission · lean: Becoming.Flow.Balances.rise_given, Becoming.Flow.Balances.rise_replenishes, Becoming.Flow.BalancesOn.standing_given
+  - general: Becoming.Flow.Balances (Flow) (all) · union: already one local law (BalancesOn at the step) with global corollaries; the remaining duplication is the Roles/Locality restatement for embodied relata · kernel: the per-step ledger is DissipativeOpen's storage inequality with storage = level of one condition; see card on the ledger
+- **P10-012** [balance-conservation] across a step or stretch, those holding at the end with those ceasing equal those at the start with those coming to be, wherever the counts exist | n=4 | iff | law | words
+  - carrier: a list and a property at each step · concl: count conservation across a step and over a stretch; comings and ceasings keep pace within the list's length
+  - modules: Change, Decidedness · lean: Becoming.Counts.across_step, Becoming.Counts.over_stretch, Becoming.CountsAcross.keep_pace
+  - general:  () · union: a single conservation ledger 'end + out = start + in, summed over steps' (equality form of the storage law) would cover this and the Flow balance identities · kernel: the equality (lossless) case of DissipativeOpen's stretch balance
+- **P10-020** [balance-conservation] across one balanced step, m times the offspring that come to stand, with what the rest stands at after, is within what stood before and the step's inf… | n=10 | sufficient | law | opened
+  - carrier: a flow; a list balanced on (parents, rest, offspring) · concl: m·born + after ≤ before + inflow; born + takers ≤ stock; per parent, per generation, per carriers' joint lineage
+  - modules: SelectionPace, Reproduction, Dissipation · lean: Becoming.SelectionPace.born_within_inflow, Becoming.SelectionPace.parent_within_inflow, Becoming.Reproduction.Flow.born_within_stock
+  - general: Becoming.Flow.BalancesOn.over (some) · union: one law: under BalancesOn on a list L across a step, m·#(new standings at ≥ m) + stock_after(L∖new) ≤ stock_before(L) + inflow(L); born_within_stock is the case inflow ≤ 0 with dissipation contributin… · kernel: the step case of DissipativeOpen storage_trace_le with supply = inflow; same instance as card 17
+- **P10-034** [balance-conservation] transmission within δ (inheritance with need within δ) bounds a descendant's need by the condition's level at the giving step plus δ, and across a bal… | n=11 | sufficient | law | opened
+  - carrier: a flow with descent; one condition c · concl: need ≤ level(t)+δ; need + taken since ≤ level(S) + given since + δ; δ = 0 met at the giving step; without transmission a supported descendant's own bound
+  - modules: Evolution, Transmission · lean: Becoming.Flow.transmitted_supported, Becoming.Flow.inherited_supported, Becoming.Flow.transmitted_within
+  - general: Becoming.Flow.DescendsAt.supported (all) · union: state the bound once for InheritsAt ∧ NeedsWithinAt at one descent (inherited_supported_at) and derive Evolution's TransmitsWithin forms through transmitsWithin_iff · kernel: none; the stretch form is the per-condition ledger (card 17's instance)
+- **P10-048** [balance-conservation] every step keeps material and support totals, so every finite history does | n=6 | iff | restatement | opened
+  - carrier: periphery machines (organized scale loop, generated selection recurrence, updater, developed response, learned… · concl: every admitted history conserves them; histories no longer than the support
+  - modules: TransmissionCorrespondence, GeneratedSelectionRecurrence, OrganizedScaleLoop, UpdaterConsequences, DevelopedResponse, LearnedProcedureTransmission (periphery) · lean: Becoming.TransmissionCorrespondence.course_conserves, GeneratedSelectionRecurrence.run_accounts, OrganizedScaleLoop.finite_history_accounts
+  - general: Becoming.Stock.trace_balance (some) · union: every periphery 'history accounts' theorem as Stock.trace_balance (TransmissionCorrespondence shows the two-line form); standing in the way: several machines are partial functions run on event lists, … · kernel: none; Stock.trace_balance is itself the equality case of DissipativeOpen.storage_trace_le (INFERRED)
+- **P2-019** [balance-conservation] a natural-number stock balances along every course exactly where it balances at every step, and its own process executes exactly the covered courses | n=3 | iff | law | opened
+  - carrier: a process with sigma : S -> Nat and per-act draw and replenish in Nat · concl: balanced iff end + total drawn = start + total replenished along every trace; the stock process executes a course from n iff n covers it; jointly with any R iff covered and R executes it
+  - modules: Stock · lean: Becoming.Stock.balanced_iff, Becoming.Stock.feasible_iff_covered, Becoming.Stock.covered_of_trace
+  - general: Becoming.Kernel.DissipativeOpen.nat_stretch_balance (none) · union: Stock.Balanced is DiscreteDissipative at Nat with storage sigma, draw and supply per act and the inequality tight; balanced_iff would be nat_stretch_balance's equality case (both directions) along tra… · kernel: DissipativeOpen: the equality (lossless) corollary of storage_trace_le on Nat along a word trace, both directions
+- **P2-046** [balance-conservation] residual exchange counted as one more relatum restores balance; a common residual keeps answers alike beyond reach | n=8 | sufficient | mixed | words
+  - carrier: two courses of a flow, not taken as balanced; a residual relatum into which nothing couples · concl: regions closed under the coupling stay closed with the relatum; beyond reach readers answer alike; Witness: an omitted exchange puts the reader beyond reach and breaks balance, the coverage bound with zero reach fails; a common re…
+  - modules: outside core: FallibleInquiry · lean: Becoming.FallibleInquiry.answer_alike_beyond_response, Becoming.FallibleInquiry.answer_alike_with_common_imbalance, Becoming.FallibleInquiry.Witness.common_nonzero_imbala…
+  - general: Becoming.TimedResponse.answer_alike_before (some) · union: A third copy of P2-043's law (structural reach, with a residual relatum); joins under the same union. · kernel: as P2-043
+- **P3-020** [balance-conservation] balance over a stretch: stock after plus uptake equals stock before plus replenishment, summed over any stretch | n=8 | iff | law | opened
+  - carrier: Nat sequences q, x, y (Prelude); a flow's family stock; Amounts (<= form) · concl: q (S+n) + sum x = q S + sum y; losing >= 1 more than gaining gives q (S+n) + n <= q S; two balanced counts with crossed exchange keep their order; a record of exchanges keeps balance; dissipation iff conservation with a unit recor…
+  - modules: Flow, Amounts, Entropy, Prelude, Kernel.DissipativeOpen · lean: Becoming.balance_over_stretch_on, Becoming.le_over_stretch, Becoming.Flow.accumulates_on
+  - general: Becoming.balance_over_stretch_on (some) · union: one stretch law over an ordered additive scale: DissipativeOpen storage_trace_le (generic OrderedScale) with balance_over_stretch_on (=), le_over_stretch (Nat <=) and Amounts.losses_within (Amounts <=… · kernel: the kernel's OrderedScale and Becoming.Amounts would need one common carrier (or Amounts an OrderedScale instance) so that Amounts.losses_within becom…
+- **P3-039** [balance-conservation] what is given is carried while the condition stands | n=3 | iff | law | words
+  - carrier: flow with balance on c across a stretch · concl: some following of what h gives is positive at t iff given > 0 and c stands; a depleted step keeps nothing; an amount exceeding all taking across n steps is carried
+  - modules: Feeding · lean: Becoming.Flow.carriedTo_iff_stands, Becoming.Flow.depleted_keeps_nothing, Becoming.Flow.carried_of_given_exceeds
+  - general:  () · union:  · kernel: none
+- **P3-054** [balance-conservation] a rise is given by someone: with the rest counted, every rise of a family has a net giver | n=4 | sufficient | law | words
+  - carrier: flow with imbalance counted as the rest (Gain) · concl: some participant (or the rest) gives net; under balance the rest gives nothing; under the first law a rise is from the rest or across the boundary; the whole has no boundary; counting witness
+  - modules: Gain · lean: Becoming.Flow.rise_netGiver, Becoming.Flow.rest_netGiver_iff, Becoming.Flow.rise_from_rest_or_open
+  - general:  () · union:  · kernel: none
+- **P4-017** [balance-conservation] storage falls by at least each step's draw, so storage at the end plus all drawn ≤ storage at the start: on Stock traces, reserves while unsupported, … | n=8 | sufficient | mixed | opened
+  - carrier: Nat storage along a trace/run: Stock σ on Process; Web reserve r; Web stock with Changes marks; refined unit q… · concl: storage(T+N) + Σ draw ≤ storage T; hence events at most storage; exhausted once length ≥ storage
+  - modules: Stock, Reserve, Novelty, Resolution, Kernel.DissipativeOpen · lean: Becoming.Stock.trace_falls, Becoming.Stock.exhausted_within, Becoming.Web.lasts_on
+  - general: Becoming.Kernel.DissipativeOpen.nat_stretch_balance (none) · union: One statement: for q : Nat → Nat with q(t+1) + x t ≤ q t + y t on [S,S+n), q(S+n) + Σx ≤ q S + Σy (le_over_stretch, which nat_stretch_balance already calls). Stock.trace_falls (trace form), Reserve.la… · kernel: the kernel would need le_over_stretch exposed as the anchor (it is a Prelude/CoreHelpers lemma under nat_stretch_balance) and a trace form for Process…
+- **P4-018** [balance-conservation] balanced and gainless on a family from T, its stock never rises above its value at T; with that bound the pigeonhole laws give Entropy's returning, re… | n=1 | sufficient | law | opened
+  - carrier: Flow on a Web, family cs · concl: stock t ≤ stock T
+  - modules: Novelty · lean: Becoming.Flow.Balances.bounded, Becoming.first_law_cases, Becoming.Flow.bounded_counting_rest
+  - general: Becoming.Flow.Balances.nonrising (all) · union:  · kernel: none
+- **P4-024** [balance-conservation] rest at every resolution: balanced at a refining unit and dissipative in proportion q, everything taken from a closed family is ≤ (q+1)·stock and give… | n=10 | sufficient | law | opened
+  - carrier: Flow/World balanced at a refining unit (BalancesAt r, R) · concl: refinedSum bounds; counts at each size bounded; not_recurring at each resolution
+  - modules: Resolution · lean: Becoming.Flow.uptake_bound, Becoming.refinedSum_invariant, Becoming.Flow.exchange_bound
+  - general: Becoming.refinedSum_invariant (some) · union: the refined-unit stretch inequality (P4-017's general statement with weights R) would carry refinedSum_invariant and losses_invariant together · kernel: see P4-017
+- **P4-035** [balance-conservation] where two courses rejoin: across a step at which balanced flows exchange alike with a condition, its levels are alike after exactly when before; a dif… | n=4 | iff | law | words
+  - carrier: two Flows balanced at a condition · concl: level_alike_succ_iff; exchange_apart_of_change; gap_made_up
+  - modules: Rejoining · lean: Becoming.Flow.level_alike_succ_iff, Becoming.Flow.exchange_apart_of_change, Becoming.exists_apart_of_total_ne
+  - general:  () · union:  · kernel: none
+- **P4-096** [balance-conservation] least loss from entropy production (outside core, Mathlib): exergy balance and the second law give the first law and the residue; second law alone not… | n=10 | sufficient | law | words
+  - carrier: EntropyProduction over measures · concl: gainless_of_secondLaw; dissipative_of_floor; taking_not_recurring_ae; gain_probability_le
+  - modules: outside core · lean: Becoming.EntropyProduction.gainless_of_secondLaw, Becoming.EntropyProduction.dissipativeBy_of_efficiency, Becoming.EntropyProduction.taking_not_recurring_ae
+  - general:  () · union:  · kernel: none
+- **P5-001** [balance-conservation] the margin boundary: admission with a part iff its cumulative net draw stays within the margin of the levels without it | n=10 | iff | law | opened
+  - carrier: a balanced flow on a web, levels in Nat, a decided part withheld · concl: need + part taken so far <= level without + part given so far, on every required condition; read for support, retaining, losing, adding and widening
+  - modules: Admission, Flow, Retaining · lean: Becoming.Flow.supported_iff_within_margin_at, Becoming.Flow.Balances.supported_iff_within_margin, Becoming.Flow.retains_iff_within_margin_at
+  - general: Becoming.Flow.supported_iff_within_margin_at (all) · union:  · kernel: none; the law rests on Flow.withheld_at (an equality form of stretch balance), see P5-002
+- **P5-002** [balance-conservation] a balanced flow's levels are fixed by its start and cumulative exchange (withheld levels, split of a step, differing levels trace to an earlier differ… | n=4 | iff | law | opened
+  - carrier: flows on a web with levels in Nat · concl: level t + sum of part taken = withheld level t + sum of part given; withheld levels unique; levels differ at t only if taking or giving differed before t; a part with no balancing levels has no comparison
+  - modules: Admission, Flow, Feedback · lean: Becoming.Flow.withheld_at, Becoming.Flow.WithheldLevels.unique, Becoming.Flow.split_at
+  - general: Becoming.Flow.withheld_at (some) · union: One statement: for an equality-balanced Nat stock, level t = level 0 + sum given - sum taken (in additive cancelled form), so two balanced courses from one start agree at t iff their cumulative exchan… · kernel: DissipativeOpen.nat_stretch_balance is an inequality (storage + supply <= storage + draw). The kernel would need its lossless (equality) twin on a rig…
+- **P5-003** [balance-conservation] admission at a lower level path iff the gap on each required condition fits the member's margin | n=1 | iff | law | opened
+  - carrier: two level paths on a web, one pointwise below the other on the required conditions · concl: l admits g at t iff gap(l,l') <= l' - need on every required condition
+  - modules: ReadOffInTime · lean: Becoming.Web.admits_iff_gap_within_margin, Becoming.Web.admits_of_gap_within_margin
+  - general:  () · union: Pointwise core of P5-001: both say admission survives a shortfall iff it fits level-minus-need. One pointwise lemma on Nat (need <= a and b + d = a: need <= b iff d <= a - need) would be the reason fo… · kernel: none (Nat arithmetic library)
+- **P6-028** [balance-conservation] restraint over any number of drawers extends overdraw under each reading | n=3 | iff | law | opened
+  - carrier: two balanced flows from levels at least as high · concl: restrained course extends the other iff it includes an event/relation the other withholds; every comparison meeting C ranks it higher
+  - modules: JointDraw, Ranking · lean: Becoming.Ranking.restraint_extends_iff, Becoming.Ranking.restraint_extends_iff_stepwise, Becoming.Ranking.restraint_extends_iff_relational
+  - general: Becoming.Flow.Balances.eases_of_restrained (all) · union:  · kernel: none
+- **P6-043** [balance-conservation] what a supply or a hierarchy passes on is at most what it holds and is given; each step's demand must be given | n=4 | sufficient | law | opened
+  - carrier: flows with supplies and tiers; demand · concl: replenishment ≤ uptake; passed ≤ supply drop; uptake from the bottom ≤ what the hierarchy held and was given to its top; every balanced flow gives at least the demand
+  - modules: Weightings · lean: Becoming.Flow.replenishment_le_uptake, Becoming.Flow.passed_le_drop, Becoming.Flow.uptake_le_tiers
+  - general: Becoming.Amounts.total_steps_le (some) · union: Flow.uptake_le_tiers and the supply bounds as cases of DissipativeOpen.nat_stretch_balance (storage across a stretch) · kernel: the anchor exists (nat_stretch_balance); needs a re-basing of Flow balance sums onto it
+- **P6-045** [balance-conservation] a part's levels include those without it exactly when its net draw stays within the margin of what the others admit | n=9 | iff | law | opened
+  - carrier: balanced flows; levels with and without a part (WithheldLevels) · concl: Includes ↔ ∀ admitted outside formation f, ∀ required c, need + partTaken ≤ level + partGiven summed to t; widens/mixed likewise; zero margin makes any draw mixed; renewed draws include; consumed dependence narrows; a part never a…
+  - modules: OwnWidening, Retaining · lean: Becoming.Flow.Balances.includes_iff_beyond_within, Becoming.Flow.Balances.widens_iff_others_within, Becoming.Flow.Balances.mixed_of_tight
+  - general: Becoming.Flow.Balances.includes_iff_beyond_within (some) · union: Retaining's includes_of_renewed and keeps_of_inactive as cases of OwnWidening's margin iff with the empty own region (INFERRED: the region premise is vacuous when region is false everywhere) · kernel: none
+- **P6-046** [balance-conservation] witnesses: the run classes do not decide narrowing; own drawing widens with slack and is mixed without | n=4 | witness | witness | words
+  - carrier: Preemption, Untaken, ArisingDrawer/Giver, OwnDrawing · concl: within-renewal step event yet narrows; consuming yet keeps; arising narrows or widens; one unit of slack widens, none mixed
+  - modules: Retaining, OwnWidening · lean: Becoming.Preemption.within_renewal_yet_loses, Becoming.Untaken.consuming_keeps, Becoming.ArisingDrawer.arises_narrows
+  - general:  (none) · union:  · kernel: none
+- **P6-069** [balance-conservation] Price's equation for readings: a region's count moves by selection proper and revision | n=3 | iff | law | opened
+  - carrier: generations with readings; regions; flows with activity · concl: count change = selection term + revisions in − out; inheritance revises nothing; all or none carrying gives no selection proper; supported carriers not selected against; drawn-down carriers next = revisions in
+  - modules: ReadingsSpread · lean: Becoming.SelectionTerm.Generations.carrying_family, Becoming.SelectionTerm.Generations.revised_none_of_inherits, Becoming.SelectionTerm.Generations.total_congr_mem
+  - general: Becoming.SelectionTerm (some) · union: Generations.total_congr_mem replaced by Population.total_congr_on · kernel: none
+- **P6-076** [balance-conservation] an additive conservation pattern: single raises and lowers impossible, transfers possible; the invariant read as performer is never consumed | n=3 | witness | witness | words
+  - carrier: two substrates passing one unit (Conserved) · concl: constructor theory's additive pattern; holdsOne (xor) kept by every move performs the four single tasks
+  - modules: Tasks · lean: Becoming.Tasks.Conserved.additive_pattern, Becoming.Tasks.Conserved.holdsOne_kept, Becoming.Tasks.Conserved.performs_with_one
+  - general:  (none) · union: a general law 'a quantity kept by every move cannot be raised alone' (Flow.Balances-type) is not stated; candidate · kernel: none
+- **P7-007** [balance-conservation] transfers along a relation balance a step exactly where the total is conserved on every closed family | n=7 | iff | law | opened
+  - carrier: relata listed without repetition, levels in Nat, a decidable adjacency relation · concl: exists move along adjacency balancing prev to next iff the total is conserved on every family the relation closes (equivalently on each relatum's listed closure, equivalently unit pairing under the closure); closed families = regi…
+  - modules: Continuity, BalanceRegions · lean: Becoming.Continuity.conserved_of_balancing, Becoming.Continuity.balancing_iff_closures, Becoming.Continuity.closes_iff_notGoingOut
+  - general: Becoming.Continuity.balancing_iff_closures (some) · union: one law on the grammar: a pairing of units under the closure of R exists iff the count is conserved on every R-closed region; Continuity's routed transfers and the grammar's «对» count law would both b… · kernel: none from the anchors; the natural home is the grammar (GrammarLaws «对», «不出»)
+- **P7-009** [balance-conservation] balance is one equation read four ways: law-of-exchange step, glue of change readings, unit pairing, a run | n=5 | iff | restatement | opened
+  - carrier: flows and webs (levels in Nat); worlds · concl: a world balances iff its levels step by the law of exchange with its exchanges as moves (balances_iff_exchange), iff its web run is a run of exchangeAt (balanced_iff_run), iff the standing and exchange readings of change glue at e…
+  - modules: Readings, Unfolding, Runs, Flow · lean: Becoming.World.balances_iff_exchange, Becoming.World.balanced_iff_run, Becoming.Flow.changeReadings_glue_iff
+  - general:  () · union: state the balance equation once (Flow.BalancesOn) and derive exchange-step, web-run and glue forms as one-line rewrites of it; they nearly are already · kernel: none
+- **P7-024** [balance-conservation] stretch balance: a count at the end with its losses is the count at the start with its gains | n=11 | iff | law | opened
+  - carrier: Nat-valued counts or amounts along steps: one amount, a finite family, a census list, a standing census, a dep… · concl: q(S+n) + sum of losses = q S + sum of gains over the stretch; losses at most the start plus gains; comings and ceasings differ by at most the family size (keep_pace)
+  - modules: Population, Change, Decidedness, Prelude, Openness · lean: Becoming.balance_over_stretch, Becoming.balance_over_stretch_on, Becoming.Listed.over_stretch_on
+  - general: Becoming.balance_over_stretch_on (some) · union: one stretch law q(S+n)+Σx = q S+Σy from the per-step equation (balance_over_stretch_on, with <= / >= twins) of which family_over_stretch, Counts.over_stretch and nat_stretch_balance (<= case) are inst… · kernel: DissipativeOpen should carry the equality and both inequality stretch forms on an ordered additive scale (it now has only <= on Nat via the Prelude); …
+- **P7-031** [balance-conservation] the census balance across a step under a continuation: without splits at most, without merges at least | n=2 | iff | law | opened
+  - carrier: webs with a census and a continuation R · concl: active after + ceasing-from <= active before + arising-from without splits; >= without merges; = with neither; local form uses only the two listings
+  - modules: Identity · lean: Becoming.Web.Census.balanceFrom, Becoming.Web.Census.balanceFrom_at
+  - general: Becoming.«定后则后并亡不过前并生» (some) · union:  · kernel: none
+- **P7-057** [balance-conservation] one step at a condition: comes to stand iff stood at nothing and was given more than taken | n=2 | iff | library | words
+  - carrier: flows at one step, one condition · concl: comesToStand iff level 0 and taken < given; ceasesToStand likewise; nothing taken from a balanced family: a member rises iff something gives to it (dissipation excludes)
+  - modules: Locality, Flow · lean: Becoming.Flow.BalancesOn.comesToStand_iff, Becoming.Flow.BalancesOn.rises_iff_gives
+  - general:  () · union:  · kernel: none
+- **P7-082** [balance-conservation] pairing of units conserves count on every region the relation does not cross | n=2 | iff | law | opened
+  - carrier: finite unit lists paired under a relation («对») · concl: a perfect pairing conserves count (after+taken = before+given); under the one exactly equal count; a pairing keeps the count on every region not gone out of either way (closed under R and converse); under a test-decided class equa…
+  - modules: GrammarLaws · lean: Becoming.«对则守数», Becoming.«守数当且仅当可对», Becoming.«对之传»
+  - general: Becoming.«守数当且仅当可对» (some) · union: see the Continuity card: the two conservation-on-closed-regions laws, one with routed Nat transfers and one with unit pairings, should be one · kernel: none
+- **P8-016** [balance-conservation] totals over a stretch are kept by re-timing and reordering | n=5 | iff | library | opened
+  - carrier: Nat-valued quantities over a stretch; stuttering ρ; commuted or reordered worlds; idle-removed worlds · concl: the total over m steps from N equals the total over d read steps where ρ N + d = ρ (N+m); likewise rises, falls and their counts, taken/given, comings and ceasings
+  - modules: Stuttering, Reordering, IdleRemoval · lean: Becoming.stutter_total, Becoming.Reorders.totals, Becoming.World.commute_counts
+  - general: Becoming.stutter_total (some) · union: one finite-sum reindexing lemma: a total over a stretch is invariant under a bijection of its non-zero terms (stuttering: monotone surjection with zero idle terms; commutation: adjacent transposition)… · kernel: none (arithmetic library); DissipativeOpen.nat_stretch_balance is a sum over a stretch but of a different law
+- **P8-019** [balance-conservation] counting the imbalance (or the rest) as one more relatum makes every flow balance | n=9 | iff | law | words
+  - carrier: a flow and web; the flow with an added inert relatum giving each condition's excess rise and taking its excess… · concl: the extended flow balances everywhere; the flow balances exactly where the added relatum is idle; activity premises hold in the extension iff they hold and no level rises/falls beyond the net exchange; every central law needing on…
+  - modules: Imbalance, Reading, OverExchange · lean: Becoming.Flow.withImbalance_balances, Becoming.Flow.balances_iff_idle, Becoming.World.withRest_balanced
+  - general: Becoming.Flow.withImbalance (some) · union:  · kernel: none
+- **P8-037** [balance-conservation] one-step laws that every step satisfies | n=5 | sufficient | law | words
+  - carrier: flows and families of conditions at one step · concl: the sign of what is taken ≤ takers; something taken or given has an exchanger; closed families exchange only through themselves; under balance taken ≤ stood + given; givers ≥1 where given, ≤ given, ≤ takers where dissipated
+  - modules: OneStep · lean: Becoming.Flow.sign_uptake_le_takers, Becoming.Flow.BalancesOn.taken_le, Becoming.Flow.DissipatesOn.renewers_le_takers
+  - general: Becoming.Flow.sign_uptake_le_takers (some) · union:  · kernel: none
+- **P8-041** [balance-conservation] under balance a member comes to stand iff it stood at nothing and was given more than taken; a running-down family changes iff its total falls – at th… | n=5 | iff | restatement | opened
+  - carrier: a flow balancing on a family at one step; at resolution r (BalancesAtOn); over a sampled span · concl: ComesToStand ↔ level = 0 ∧ taken < given; some member rises or falls ↔ stock after < r · stock before (r = 1: stock falls; sampled: over the span); something taken ↔ total falls
+  - modules: Locality, Units, Sampling, OneStep · lean: Becoming.Flow.BalancesOn.comesToStand_iff, Becoming.Flow.BalancesAtOn.comesToStand_iff, Becoming.Flow.sample_comesToStand_iff
+  - general: Becoming.Flow.BalancesAtOn.comesToStand_iff (some) · union: make the resolution-r laws (Units) the general ones and derive the spine's BalancesOn.comesToStand_iff/ceasesToStand_iff and RunsDownOn.changes_iff by balancesAtOn_one / runsDownOnAt_one ('generalize … · kernel: none
+- **P8-042** [balance-conservation] laws of one step at a finer unit | n=7 | sufficient | law | words
+  - carrier: flows balancing at resolution r t across a step; webs whose needs scale · concl: rises in the unit are given and falls taken; dissipation forbids rising; arising needs an active giver; support unchanged by an even split; continuing restores in the unit; inactive below in unit
+  - modules: Units · lean: Becoming.Flow.balancesAtOn_one, Becoming.Flow.BalancesAtOn.rise_given_by_supported
+  - general: Becoming.Flow.BalancesAtOn (some) · union: the spine's one-step laws of OneStep/Locality as the r = 1 case of these (same plan as P8-041) · kernel: none
+- **P8-065** [balance-conservation] balance represented by selected unit matchings (claimed) | n=4 | iff | law | words | CLAIMED
+  - carrier: frames with in- and out-positions; flows over webs · concl: matchings at every step ↔ balance; crossing edges; endings count; dissipation forces positive residual
+  - modules: UnitMatchings · lean: Becoming.UnitMatchings.frameMatchings_iff_balances
+  - general:  () · union:  · kernel: claimed by kernel sessions
+- **P8-066** [balance-conservation] balance from the first law of thermodynamics (periphery) | n=7 | iff | mixed | words
+  - carrier: a quantity with local balance; stores and exchanges with entropy · concl: levels balance ↔ no production; conservation of the total does not give balance (Teleport); exergy balance; Burning and Leaking witnesses
+  - modules: outside core · lean: Becoming.EntropyProduction.balances_iff_unproduced
+  - general:  () · union:  · kernel: none
+- **P9-004** [balance-conservation] joint taking within what is given keeps the level | n=3 | sufficient | law | words
+  - carrier: a Flow on a Web, one condition · concl: the level never falls below its start; dependents at needs met at start stay supported
+  - modules: Exclusion · lean: Becoming.Flow.withinJoint_of_plan, Becoming.Flow.level_kept_of_plans, Becoming.Flow.level_kept
+  - general: Becoming.Flow.joint_keeps (some) · union:  · kernel: DissipativeOpen.storage_trace_le is the dual (storage does not rise when draw <= supply); a 'supply >= draw keeps a Nat storage from falling' sibling …
+- **P9-007** [balance-conservation] a balanced rise of a family is paid from beyond, by at most what the beyond lost and the inflow | n=17 | sufficient | law | opened
+  - carrier: a Flow on a Web; a family ds and its beyond (rest or containing family es) · concl: beyond falls by >= rise - inflow (+ one per dissipating taker); a riser takes from beyond; rise above slack + inflow breaks a dependence beyond; over a stretch rise <= beyond loss + inflow
+  - modules: DrawnBeyond, Entropy, SelectionReach, SetPointOptimum, PairSelection, Optimum · lean: Becoming.Flow.Balances.beyond_falls_inflow, Becoming.Flow.Balances.beyond_falls_exactly, Becoming.Flow.Balances.rise_draws_beyond_inflow
+  - general: Becoming.Flow.Balances.stock_inflow (some) · union: Already one law with inflow and gainless forms; remaining union: Flow.held_draws and Flow.Balances.gives_more_of_rise as cases of rise_draws_beyond_inflow / rise_le_inflow_beyond (zero rise, one forma… · kernel: DissipativeOpen.nat_stretch_balance with storage = stock of family ++ beyond, supply = inflow; the 'split of storage into family and beyond' and 'some…
+- **P9-056** [balance-conservation] what passes through changes no level: two balanced flows whose net exchanges cancel keep the same levels, so a reading through levels gives the same o… | n=8 | iff | law | opened
+  - carrier: two balanced Flows on Webs from equal levels (PairFlow) · concl: levels agree at every step; factors read through levels are equal; needs met on own conditions total at most their stock; renewal while standing; a fallen formation never stands again; giving beats keeping iff giving loses less th…
+  - modules: PairFlow · lean: Becoming.PairFlow.levels_agree, Becoming.PairFlow.factors_equal, Becoming.PairFlow.met_needs_le_stock
+  - general:  () · union: levels_agree is a congruence of balanced flows: one lemma 'two Flows with equal starts and equal net exchange have equal levels' in Continuation would serve PairFlow and the many 'runs agree until' la… · kernel: none
+- **P9-057** [balance-conservation] need asymmetry and renewal from outside within a pair | n=2 | witness | witness | words
+  - carrier: built two-member balanced pairs (Needs, Renewed) · concl: a gift from level two to one leaves both supported only under needs one and two; under two and two the giver has no descendant; an outside renewer lets the giver give every step, inflow N over N steps
+  - modules: PairSelection · lean: Becoming.PairSelection.Needs.symmetric_breaks, Becoming.PairSelection.Renewed.balances
+  - general:  () · union:  · kernel: none
+
+## bounded-descent-stops
+- **P1-024** [bounded-descent-stops] Moore's bound: likeness to depth is a refining chain of equivalences that stops within N - c steps | n=5 | iff | law | opened | CLAIMED
+  - carrier: determined laws on a list of N; finite decided frames · concl: same future iff agreement for N - 1 steps; alike iff alike to depth N - 1 (N + N' - 1 across two frames)
+  - modules: Identification, Likeness, Refinement · lean: Becoming.Law.sameFuture_iff_classes, Becoming.Law.sameFuture_iff_within, Becoming.alike_iff_alikeTo_classes
+  - general: Becoming.Refining.steady_within (some) · union:  · kernel: already claimed: Refinement re-proved through the anchors
+- **P1-058** [bounded-descent-stops] counted work: remaining work plus one ticks finish exactly when fuel covers them; retargeting a pending head keeps progress | n=8 | iff | mixed | opened
+  - carrier: partial laws with counted work and fuel; the versioned task protocol (periphery) · concl: finishes iff work + 1 <= fuel; no run of at most the remaining work finishes; rewritten head pending with same work
+  - modules: Countdown, VersionedTaskInstances (periphery), CommonTaskRevision (periphery) · lean: Becoming.Countdown.completes_iff, Becoming.Countdown.not_done_before, Becoming.Countdown.Advances.completes
+  - general: Becoming.Countdown.completes_iff (some) · union:  · kernel: none
+- **P10-007** [bounded-descent-stops] under dissipation what rises, comes to stand or arises lowers a family's stock, so it does not recur; a family where it recurs is open and draws in | n=8 | impossibility | law | opened
+  - carrier: a flow on a web; finite families without repetition · concl: rising/standing/embodied arising does not recur at arbitrarily late steps; a family in which it recurs is closed from no step on, inward from no step on, fed from beyond; its region is not a cut
+  - modules: Dissipation, Arising, Roles, Standpoints, ConveyanceBoundaries · lean: Becoming.Flow.rising_not_recurring_on, Becoming.Web.dissipation_arising_not_recurring, Becoming.Flow.rising_opens
+  - general: Becoming.falls_not_recurring / Amounts.rests (some) · union: all are 'a Nat quantity that never rises and falls at each event bounds the events' (falls_not_recurring) with the quantity = stock of the family; most already route through rising_not_recurring_on; t… · kernel: the descent law stated once on a preordered scale (Enriched BoundedRankChain / a well-founded descent) with falls_not_recurring its Nat case; the refu…
+- **P10-022** [bounded-descent-stops] in a family balanced and dissipated on, the steps at which a lineage reproduces number at most the stock, so its generation after them is empty | n=3 | sufficient | law | opened
+  - carrier: generations of descent within one family · concl: #reproducing steps ≤ stock(0); empty generation after; by offspring number some step lowers it by more than the concordance (not exactly transmitted)
+  - modules: Reproduction · lean: Becoming.Reproduction.Flow.reproducing_within, Becoming.Reproduction.Flow.lineage_ends, Becoming.Reproduction.Flow.closed_not_exact
+  - general: Becoming.Flow.BalancesOn.runs_down (some) · union: with card 17: 'n steps each lowering the stock by ≥ 1 need stock ≥ n' stated once (Amounts.rests / nat_stretch_balance) and instantiated by excess steps and by reproducing steps · kernel: same instance as card 17
+- **P10-046** [bounded-descent-stops] inspecting a site never raises the defects exactly where the reference is faithful there; a scan of faithful sites never raises them | n=6 | iff | law | words
+  - carrier: copying products against a template · concl: inspect_le_iff; scan_le; defects zero iff equals template; exchange keeps token counts
+  - modules: Copying, Courses, CopyingCorrection (periphery) · lean: Becoming.Copying.inspect_le_iff, Becoming.Copying.scan_le, Becoming.Courses.inspection_course_le
+  - general: Becoming.Copying.inspect_le_iff (some) · union: a 'monotone along every course iff monotone at every step' law would cover Courses.inspection_course_le and Gated.kept_along_iff (equality) together · kernel: none
+- **P10-068** [bounded-descent-stops] the nuclear law and the cast settle: two nuclear steps leave lines 3–4, every run is in 乾, 坤, 既濟/未濟 from the second step; the cast settles in one step | n=4 | iff | law | words
+  - carrier: nuclear law, marked lines · concl: basins 16/16/32; settling idempotent; returns iff no line turns
+  - modules: HexagramLaws · lean: Becoming.Hexagram.nuclear_two_attractor, Becoming.Hexagram.basin_iff, Becoming.Hexagram.MarkedLines.run_settled
+  - general: Becoming.Law.merges_iff (some) · union:  · kernel: none
+- **P2-057** [bounded-descent-stops] finite Krylov rank stabilization: two states agree on all mode words iff they agree through length card - 1; lumpable to card O - 1 | n=6 | iff | law | words
+  - carrier: real matrices Mode -> S -> S -> R on finite S; FiberLumpable observations · concl: nested Krylov subspaces stabilize by finrank W - 1; survival indistinguishability iff agreement through card S - 1, attained by the countdown matrix; under exact lumpability card O - 1; mode switching separates where constant sequ…
+  - modules: outside core: SurvivalDistinguishability, FiniteKrylov · lean: SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred, FiniteKrylov.krylovSub_stabilizes_before_rank, FiniteKrylov.survival_indistinguishable_iff_le_obs_…
+  - general: Becoming.Kernel.Enriched.BoundedRankChain.stabilizes (none) · union: Krylov stabilization is BoundedRankChain.stabilizes applied to finrank of nested subspaces; Identification.bounded_agree is the same horizon law on finite-state sequences. A union would state 'a monot… · kernel: none: Enriched already has it; the periphery should cite it
+- **P3-013** [bounded-descent-stops] least-loss descent in any amounts: a nonrising amount losing at least eps at P-steps, bounded by m copies of eps, has P-steps not recurring | n=8 | sufficient | law | opened
+  - carrier: Amounts (ordered cancellative monoid, preorder, possibly dense), Nat as instance · concl: not (forall N, exists t >= N, P t), also in double-negation form; Archimedean gives m for every eps > 0; counts of eps-losses bounded; whole numbers: approach is rest
+  - modules: Amounts, InAmounts, Renewal, Space · lean: Becoming.Amounts.rests, Becoming.Amounts.rests_unrefuted, Becoming.Amounts.rests_of_archimedean
+  - general: Becoming.Amounts.rests_unrefuted (all) · union:  · kernel: Amounts.rests_unrefuted uses grammar «尽则不或屡»; if the kernel's Enriched OrderedScale is to carry descent, the Amounts monoid would have to be (or map i…
+- **P3-014** [bounded-descent-stops] depletion, dissipation and enclosed change do not recur (instances of descent on webs and flows) | n=11 | sufficient | law | opened
+  - carrier: web of dependence / balanced flow / world with a standing census · concl: events depleting the family, arising under dissipation, taking from a dissipated family, descent, change of standing, exchange around what stands do not recur (or not refutably)
+  - modules: Arising, Dissipation, Capture, Locality, Openness, Amounts · lean: Becoming.Web.depletion_not_recurring, Becoming.Web.substitution_defers, Becoming.Web.dissipation_arising_not_recurring
+  - general: Becoming.Amounts.rests / falls_not_recurring (all) · union:  · kernel: none
+- **P3-015** [bounded-descent-stops] without a least loss, or without Archimedes, a stock falls forever and a world never rests | n=6 | witness | witness | words
+  - carrier: dyadic amounts, layered amounts, halving takes, passing worlds · concl: a stock falls strictly at every step and never rests; takes halve and more without end is balanced by one whole a step; no list holds its values; some world in those amounts never rests
+  - modules: LeastLoss, InAmounts · lean: Becoming.Halving.stock_unlisted, Becoming.Halving.worlds_need_not_rest, Becoming.Layered.worlds_need_not_rest
+  - general:  () · union:  · kernel: none
+- **P3-016** [bounded-descent-stops] recurring uptake needs recurring replenishment; unceasing depleting arising needs net rise and recurring renewers | n=5 | necessary | law | opened
+  - carrier: balanced flow on a finite family (Nat); web with arising · concl: not (replenishment = 0 from T on); after any step some condition rises (unrefuted); renewers recur
+  - modules: Arising, Flow · lean: Becoming.Flow.uptake_needs_replenishment_from, Becoming.Flow.replenishment_recurs_from, Becoming.Web.Unceasing.rises
+  - general: Becoming.falls_not_recurring (all) · union:  · kernel: none
+- **P3-017** [bounded-descent-stops] more without end needs replenishment and renewers with no eventual bound (least take, Archimedean) | n=5 | necessary | law | opened
+  - carrier: Archimedean amounts with least take eps; balanced Nat flows (each taker takes >= 1) · concl: replenishment bounded by no b * eps; renewers unbounded when each gives at most a fixed amount; strict hierarchy over recurring uptake
+  - modules: LeastLoss, Amounts, Flow · lean: Becoming.Amounts.replenishment_unbounded, Becoming.Flow.More.replenishment_unbounded_from, Becoming.Flow.More.renewers_unbounded_from
+  - general: Becoming.Amounts.replenishment_unbounded (all) · union:  · kernel: none
+- **P3-050** [bounded-descent-stops] the rest theorem: a counted, embodied, balanced, dissipative world enclosed from T rests from some step, unrefuted, in any amounts with no endless fal… | n=16 | sufficient | law | opened
+  - carrier: World and World.InAmounts over any Amounts; Nat as instance · concl: not not exists N, RestsFrom N; change stops iff the family's total's strict falls stop; neither arising nor ceasing recurs; not unboundedly many relata ever act or stand
+  - modules: Openness, InAmounts, Space, Locality · lean: Becoming.World.InAmounts.rests_unrefuted_enclosed_of_stops, Becoming.World.InAmounts.change_stops_iff, Becoming.World.InAmounts.change_lowers
+  - general: Becoming.World.InAmounts.rests_unrefuted_of_stops (some) · union: Openness's standing-census form (comes_to_rest_unrefuted, rests_unrefuted_around) as a case of InAmounts.rests_unrefuted_enclosed_of_stops at whole numbers, with 'around what stands' giving the enclos… · kernel: none beyond the descent card's
+- **P4-001** [bounded-descent-stops] a natural-number rank that never rises does not fall at arbitrarily late steps; so no run under strict depletion, and renewal recurs where non-renewal… | n=4 | impossibility | law | opened
+  - carrier: a run of a Process, or any Nat-valued sequence · concl: not (falls at arbitrarily late steps); hence no Run; no renewal-free tail
+  - modules: Renewal, Labelled, RelationalRenewal · lean: Becoming.falls_not_recurring, Becoming.Run.not_of_depletion, Becoming.Run.renewal_recurs
+  - general: Becoming.falls_not_recurring (all) · union:  · kernel: falls_not_recurring is the stated form of Kernel.Enriched.monotone_chain_stabilizes_within read negatively (no infinitely many strict falls); kernel c…
+- **P4-005** [bounded-descent-stops] a deterministic run whose Nat measure is bounded, never falls and rises at every change is still within the measure's room; band-kept monotone regimes… | n=10 | sufficient | law | opened
+  - carrier: Law.run of a deterministic step on a state with a bounded Nat potential (level, (level,recent), pair, indexed … · concl: ∃ N ≤ d, StillFrom run N (and the rest is of a named kind)
+  - modules: LastChange, BandRest, RegimeMargin, Kernel.Enriched · lean: Becoming.LastChange.still_within, Becoming.BandRest.rests_on_band, Becoming.RegimeMargin.rests_within
+  - general: Becoming.LastChange.still_within (some) · union: One kernel law: for next : S → S and a Nat potential q bounded by B, monotone along the orbit and strict at each change, the run is still from some N ≤ B − q s. Indexed.rests_by, Adjusted.comes_to_res… · kernel: Kernel.Enriched has the plateau law on f : Nat → Nat; it would need the corollary 'plateau of a strictly-marked potential on a deterministic orbit is …
+- **P4-020** [bounded-descent-stops] a reserve defers the end and does not escape it: unsupported from T, a formation is not active at arbitrarily late steps; dormant, it does not arise l… | n=3 | impossibility | law | opened
+  - carrier: Web with Carries r (and Decays) · concl: ¬ active arbitrarily late; ends_within; ended_for_good
+  - modules: Reserve · lean: Becoming.Web.Carries.active_not_recurring, Becoming.Web.active_not_recurring_from, Becoming.Web.Carries.ends_within
+  - general: Becoming.falls_not_recurring (some) · union:  · kernel: see P4-001
+- **P4-036** [bounded-descent-stops] two-sided regulation: with balance, the joint exchange departs from evenness by at most the gap to m exactly where the next level lies between m and t… | n=4 | iff | law | words
+  - carrier: Flow on a Web, one condition, set point m · concl: withinGap_iff_between; gap_falls; settles; crosses_of_above
+  - modules: Regulation · lean: Becoming.Flow.withinGap_iff_between, Becoming.Flow.gap_falls, Becoming.Flow.settles
+  - general:  () · union:  · kernel: none
+- **P4-079** [bounded-descent-stops] whether a loop closes a difference: a return map giving back what it receives keeps it; links giving at least what they receive never close it; f 0 = … | n=5 | iff | law | opened | CLAIMED
+  - carrier: return map f : Nat → Nat iterated · concl: closes_within; settles_within; whole_factors; nothing_between
+  - modules: LoopReturn · lean: Becoming.LoopReturn.closes_within, Becoming.Lasting.Variant.reaches, Becoming.LoopReturn.whole_factors
+  - general: Becoming.Lasting.Variant.reaches (some) · union:  · kernel: claimed by a kernel session
+- **P5-013** [bounded-descent-stops] counted work: from a pending configuration, work + 1 ticks finish exactly when the fuel covers work + 1; fewer ticks leave it pending with work lowere… | n=9 | iff | law | opened
+  - carrier: a partial tick on any configuration type with Nat work and fuel · concl: finish in work+1 ticks iff work+1 <= fuel; pending before; not done before work+1 when pending and done exclude
+  - modules: Countdown, Courses · lean: Becoming.Countdown.completes_iff, Becoming.Countdown.pending_before, Becoming.Countdown.not_done_before
+  - general: Becoming.Countdown.completes_iff (some) · union:  · kernel: none; a decrement-by-one count is a special BoundedRankChain / antitone_chain_stabilizes shape in Kernel.Enriched, but the iff with fuel is exact arit…
+- **P5-014** [bounded-descent-stops] reserved exit: a margin that falls by one at every non-exit move forces the exit within margin + 1 moves, valid throughout; the bound is attained | n=6 | sufficient | law | opened
+  - carrier: a partial law with admitted moves, valid and exit predicates, a Nat margin · concl: every admitted course runs and stays valid; every course longer than the margin ends at the exit
+  - modules: Countdown, Courses · lean: Becoming.Countdown.exits, Becoming.Countdown.runs_valid, Becoming.Countdown.stays_exit
+  - general: Becoming.Countdown.exits (some) · union: Countdown.exits and Countdown.completes_iff (P5-013) are two forms of one descent law: a Nat measure lowered by one per move until a target; completes_iff adds the fuel. One "measure-decreasing-until-… · kernel: a descent lemma in the kernel: a Nat margin lowered by one each step reaches 0 within its value (Kernel.Enriched has antitone_chain_stabilizes, which …
+- **P5-046** [bounded-descent-stops] no configuration renews without end: a relation raising a label and bounded by n ceases; on every causal set of the growth «生生» holds nowhere | n=1 | impossibility | law | opened
+  - carrier: relations on Nat labels; causal sets · concl: every element ceases under every class after at most n steps; ordered_not_renews
+  - modules: CausalGrowth · lean: Becoming.CausalGrowth.ceases_of_bounded, Becoming.CausalGrowth.ordered_ceases, Becoming.CausalGrowth.ordered_not_renews
+  - general:  () · union: ceases_of_bounded is a strictly increasing Nat label bounded by n, the shape of Kernel.Enriched.BoundedRankChain.strict_ascent_length_le (L <= N). Re-basing it would put CausalGrowth on the kernel; to… · kernel: a kernel lemma from a relation strictly raising a bounded Nat label to "every chain has length <= bound" (BoundedRankChain gives it for a chain given …
+- **P6-013** [bounded-descent-stops] a rank that falls at every step without the event gives the event within the bound | n=5 | sufficient | law | opened
+  - carrier: Nat-valued ranks on states or on candidates · concl: event at some step in [start, start+B]; an improving search under a reward ≤ B is fixed by step B+1
+  - modules: RenewalBound, Handoff, Training · lean: Becoming.RenewalBound.renewal_within_rank_bound, Becoming.Handoff.handed_off_progress, Becoming.Handoff.newContent_by_bound
+  - general: Becoming.RenewalBound.renewal_within_rank_bound (some) · union: one bounded-descent law (a Nat rank falling strictly at every non-event step reaches the event within rank steps) from which Handoff, Training.comes_to_rest (reward as B − rank) and RenewalBound follo… · kernel: kernel: a strict-descent-with-escape law on Nat (∀ n, ¬E n → r(n+1) < r n) ⇒ ∃ n ≤ start + r start, E n, with E decided; check whether BoundedRankChai…
+- **P7-038** [bounded-descent-stops] an amount never rising from some step does not fall at arbitrarily late steps; its stop cannot be refuted | n=4 | impossibility | law | opened
+  - carrier: Nat amounts; amounts on an ordered scale with a least fall; grammar courses · concl: falls do not recur (falls_not_recurring); their stopping from some step is not refuted (falls_stop_unrefuted); on the grammar, rest from the ending of courses («尽则不屡»); amounts falls end within fewer than m least losses
+  - modules: Renewal, Space, InAmounts, GrammarLaws · lean: Becoming.falls_not_recurring, Becoming.falls_stop_unrefuted, Becoming.Amounts.falls_end
+  - general: Becoming.Amounts.rests (all) · union:  · kernel: Enriched.BoundedRankChain.stabilizes is the anchor-level relative; whether Amounts.rests reaches it was not checked
+- **P7-039** [bounded-descent-stops] in a finite, balanced, dissipative, embodied world rest from some step cannot be refuted | n=3 | impossibility | law | opened
+  - carrier: worlds; families covering the active relata from some step · concl: not not exists N, the world rests from N; so neither arising nor ceasing recurs; no decision procedure; embodied arising stopping is not refuted
+  - modules: Space, InAmounts · lean: Becoming.World.rests_unrefuted_covering, Becoming.World.rests_unrefuted, Becoming.Web.embodiedArising_stops_unrefuted
+  - general: Becoming.Amounts.whole_noEndlessFall (some) · union:  · kernel: none
+- **P7-052** [bounded-descent-stops] a change bound: occurrences plus count within B; change within a bound does not recur but need not end (LPO) | n=5 | definition | law | opened
+  - carrier: tallies (n, c, a) · concl: change does not recur; a bound from T is one from 0 larger by T and the counts before; the step is not given by the bound
+  - modules: Population, Counting, Standing · lean: Becoming.ChangeBound, Becoming.ChangeBound.not_recurring, Becoming.ChangeBound.from_zero
+  - general:  () · union: ChangeBound.not_recurring is a bounded-descent: B - (occurrences) is a rank that falls at each change; could be a case of Enriched.BoundedRankChain.stabilizes (INFERRED) · kernel: possibly BoundedRankChain in its non-recurrence (not end-step) form
+- **P8-002** [bounded-descent-stops] ending pulled back along a continuation-preserving map; falls end on worlds | n=2 | sufficient | law | opened
+  - carrier: two models' continuation «续» R L, «续» R' L', a map φ from a closed region · concl: «尽» (ending on every branch) at φ x gives «尽» at x; so a line of falls of a world ends (from Amounts.falls_end through «尽之拉回»)
+  - modules: GrammarTransport, WorldRepresentation · lean: Becoming.«尽之拉回», Becoming.World.falls_exhaust
+  - general: Becoming.«尽之拉回» (all) · union:  · kernel: a well-foundedness pull-back (a simulation into a well-founded relation makes the source well-founded) would sit in Enriched next to BoundedRankChain;…
+- **P8-028** [bounded-descent-stops] a balanced dissipative world's total stands no higher than at its start; nets and towers bound change by it | n=2 | sufficient | law | opened
+  - carrier: worlds with all relata listed once; place/transition nets; tower levels · concl: stock at t ≤ stock at 0; consuming firings ≤ initial weighted tokens and do not recur; the fine steps at which the total falls are at most the coarsest total
+  - modules: Transmission, Tower, PlaceTransitionNets · lean: Becoming.World.stock_le_start, Becoming.Tower.changes_within, Becoming.Net.takers_within
+  - general: Becoming.Flow.Balances.runs_down (some) · union: Flow.Balances.runs_down and Flow.runsDown_bounds_change as cases of DissipativeOpen.storage_trace_le with storage = total stock · kernel: storage_trace_le on a Nat-valued storage with zero supply – present; the bridge is defining a world's stock as a DiscreteDissipative storage
+- **P9-038** [bounded-descent-stops] from below a drained level no admissible history stays within the guard; exhaustion by bounded growth | n=5 | sufficient | law | opened
+  - carrier: a law with admissible disturbances, a guard, a drained family of levels; a quantity bounded by a monotone map'… · concl: not level n s => no admissible history stays in the guard through n; level n not sufficient (Collapse); a sequence bounded by g stays below the orbit; exhausts
+  - modules: Lasting, Courses · lean: Becoming.Lasting.Drains.leaves, Becoming.Lasting.Drains.along, Becoming.Lasting.Collapse.level_not_lasting
+  - general: Becoming.Lasting.Drains.along (some) · union: below_orbit / stays_below_iff could be the kernel's iterMap_mono applied to a preorder; exhausts is a composition of below_orbit and Drains.leaves. · kernel: Enriched.iterMap_mono is stated on an OrderedScale; Lasting's needs only a transitive relation (and reflexive for the iff). Generalizing iterMap_mono …
+
+## composition-of-parts
+- **P1-032** [composition-of-parts] open maps of joinings: span of alike pairs, common refinement and universal factor | n=12 | iff | law | opened
+  - carrier: joinings read through role frames; frames · concl: a map is open iff its graph is a bisimulation; open maps keep and reflect likeness; the joining of alike pairs has open projections, covers both, and is the universal factor of any two open maps
+  - modules: Joining, JoiningRoles · lean: Becoming.openMap_iff, Becoming.Joining.openMap_iff, Becoming.Joining.span_first_open
+  - general: Becoming.Joining.universal_factor (none) · union:  · kernel: none
+- **P1-043** [composition-of-parts] open composition realizes blanketed coupling laws; blanket screening composes; determined parts need isolation | n=2 | mixed | mixed | words
+  - carrier: OpenComposition systems, OpenComponent contracts · concl: closed/hidden systems realize a BlanketDetermined lifted process; identical blanket histories can crash or survive (lumped blindness); blanket contracts compose closed-viable
+  - modules: BlanketCouplings, ActiveInquiryLoop, OpenComposition · lean: Becoming.BlanketCouplings.closedProcess_blanketDetermined, Becoming.BlanketCouplings.hiddenCoupling_blanket_vs_widened, Becoming.ActiveInquiryLoop.blanket_compose_closed_…
+  - general:  () · union:  · kernel: none
+- **P1-050** [composition-of-parts] readings in context glue exactly where they agree; local possibilities with no global reading do not glue and are parts of no whole | n=8 | iff | law | opened
+  - carrier: contextual systems of claims; frames of context-free claims on any process; runs · concl: glues iff agree; not glues; no whole; a context-free frame fits iff glues at every configuration; glues at a step iff the world of readings is free there
+  - modules: Context, ContextArrivalTraces, ParityReadings · lean: Becoming.Contextual.glues_iff_agree, Becoming.Contextual.fitsFree_iff, Becoming.Contextual.no_free_frame
+  - general: Becoming.Contextual.glues_iff_freeAt (some) · union:  · kernel: none; a matcher may relate NoGlobal to Enriched's 'no single ranking across crossed contexts' (no proof term found)
+- **P10-043** [composition-of-parts] a resource-limited construction completes exactly where the pool supplies its tokens and the support covers its draws (copy, batch, lineage, routing, … | n=30 | iff | mixed | words
+  - carrier: the core copying machine (alphabet with decidable equality, law of draws) and periphery machines read as insta… · concl: completes ↔ supplies ∧ covers; batches in any order; a lineage of n ↔ n-fold supply and support; empty residual ↔ exact counts; machine instances
+  - modules: Copying, Courses, CopyingInstances, PreparationCorrespondence, MaterialMaturation, StructuralCopying, RecurrentAssembly, LearnedProcedureTransmission, GeneratedSelectionRecurrence (periphery) · lean: Becoming.Copying.completes_iff, Becoming.Copying.built_iff, Becoming.Copying.batch_all_iff
+  - general: Becoming.Copying.completes_iff (some) · union: already one core law with periphery instances; the open unions are the periphery machines whose enabledness laws are still proved on their own (LearnedProcedureTransmission.expose_isSome_iff, Generate… · kernel: none
+- **P2-054** [composition-of-parts] span functors' history comparison chi: endpoints, naturality, and bijective exactly where the composition pullback is preserved (Beck-Chevalley) | n=4 | iff | law | words
+  - carrier: RelSpan of relations; SpanFunctor F; finite FinPres types · concl: chi preserves endpoints, natural, unit/assoc laws; chi bijective iff F maps the composition pullback to a pullback iff every bcMap is bijective; sum-preserving functors are (- x F Unit) on finite types, so chi is bijective there; …
+  - modules: RelSpan, OplaxHistory · lean: Becoming.OplaxHistory.chi_bijective_iff_pullback, Becoming.OplaxHistory.chi_bijective_iff_bc_all, Becoming.OplaxHistory.prodUnitToF_isBijective
+  - general: Becoming.OplaxHistory.chi_bijective_iff_pullback (some) · union:  · kernel: none
+- **P2-060** [composition-of-parts] adaptive viability, concern emergence, open ontology, scale condensation, cognitive flow and quantum layers: periphery syntheses across L1-L3 | n=38 | witness | mixed | words
+  - carrier: periphery carriers: concern stages, ontology stages, Moore refinement, replicator ODEs, operator algebras, cog… · concl: handoffs preserve obligations and kernels and reject overdrafts and wireheading; refinement partitions stabilize to the coarsest lumpable congruence (unique viable among 15 partitions of dom4); towers exceed every fixed carrier (d…
+  - modules: outside core: ConcernEmergence, OpenOntology, GenerativeViability, QuantumOperatorLayer, ScaleIrreducibility · lean: OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class, ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable, OpenOntology.diagona…
+  - general: Becoming.Kernel.Enriched (anti-ranking), Kernel.Diagonal, Viability.Kernel (some) · union: These records bundle many laws each; the plain duplications visible from the words are (a) ConcernEmergence vs OpenOntology: the same unindexed stage/pullback/handoff machinery, coarsest-lumpable theo… · kernel: none until they are read at their statements; candidates point at Enriched anti-ranking and Diagonal
+- **P3-062** [composition-of-parts] sums over histories: transfer splits over n + m steps, vanishes off support, groups by exact order where alternatives commute | n=7 | iff | law | opened
+  - carrier: weightings on a process into a semiring-like structure (HistorySums, Routes) · concl: transfer (n+m) = m steps of transfer n; zero where no trace reaches; exact order i = sum over courses with i responses; self-loop order i = binom n i M^i; grouping fails without commuting; two weightings agreeing on steps between …
+  - modules: HistorySums · lean: Becoming.Weights.transfer_split, Becoming.HistorySums.trace_split_iff, Becoming.Weights.transfer_zero_of_impossible
+  - general: Becoming.Weights.transfer_split (some) · union:  · kernel: none
+- **P3-072** [composition-of-parts] open adaptive loops: assume-guarantee joint viability, the coupled race, unread adapting loops collapse jointly | n=4 | mixed | mixed | opened
+  - carrier: OpenLoop processes with LoopCertificates over listed agents and sites (AdaptiveLoops) · concl: joint Viability.Certificate and Kernel without unfolding the loops; race witnesses (good, no discovery, silenced, uncoordinated, too slow); unread local shares with joint draw over H collapse jointly while each survives solo
+  - modules: AdaptiveLoops · lean: Becoming.AdaptiveLoops.assume_guarantee_joint_viable, Becoming.AdaptiveLoops.unread_adaptive_joint_collapse, Becoming.AdaptiveLoops.race_pool_silenced_via_majority_outvot…
+  - general:  () · union:  · kernel: none
+- **P3-073** [composition-of-parts] master alignment spine: composition, hiding, sharpness counter-models, and a not-entails boundary | n=3 | mixed | mixed | words
+  - carrier: ComposedSpine contracts over Ext := Unit with hidden Int (AlignmentSpine) · concl: composed spine viable, associative/commutative up to contract equivalence, hide and multiscale transfer; eleven counter-models each break one safeguard; spine cannot entail an unrestricted target (ReadsOnlyDynamics.not_entails); s…
+  - modules: AlignmentSpine · lean: Becoming.AlignmentSpine.ComposedSpine.composeAssocContractEquiv, Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete, Becoming.AlignmentSpine.Sharpness…
+  - general:  () · union:  · kernel: none
+- **P3-075** [composition-of-parts] guarded double-category certificate kernel: unique frames, sound equational certificates, conservative 3D extension, guarded oplax syntax | n=3 | mixed | library | words
+  - carrier: SqTerm / EqCert / Cell3Term / GuardedExpr (DoubleKernel) · concl: frames unique; EqCert sound in any strict double category; free evaluation unique; 3D conservative over 2D; guarded proofs evaluate to span homs; chiStep separated from chiInv
+  - modules: DoubleKernel · lean: Becoming.DoubleKernel.hasFrame_unique, Becoming.DoubleKernel.eqCert_sound, Becoming.DoubleKernel.conservative_over_base_2d
+  - general:  () · union:  · kernel: none
+- **P3-076** [composition-of-parts] dynamic site and cap discovery: lease windows, joint probing, minimax switchover | n=3 | mixed | mixed | opened
+  - carrier: EpochFamily of sites and caps (DynamicSiteCapDiscovery) · concl: pre-commit reprobe catches alias drift, post-commit rewiring defeats any pre-commit verifier; joint load probing exact and finds 3-way shared caps invisible to pairwise probing; minimax certificate iff uniform switchover gate; com…
+  - modules: DynamicSiteCapDiscovery · lean: Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate, Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap, Becoming.DynamicSiteCapD…
+  - general:  () · union:  · kernel: none
+- **P3-077** [composition-of-parts] endogenous turning: selection overdraw, task bottleneck, epistemic silence, open-composition bridge | n=4 | mixed | mixed | words
+  - carrier: proxy and task loops (EndogenousTurning) · concl: optimum forces overdraw and finite-time collapse; viability kernel under the bottleneck margin; silence late, masked unread or cascading collapses; pooled clearing composes through OpenComposition; widening heals blindness
+  - modules: EndogenousTurning · lean: Becoming.EndogenousTurning.optimum_forces_overdraw, Becoming.EndogenousTurning.endogenous_turning_kernel, Becoming.EndogenousTurning.epistemic_silence_masked_unread
+  - general:  () · union:  · kernel: none
+- **P3-079** [composition-of-parts] regulation: local opposition to departure makes the joint exchange oppose, and the stock settles at the total of set levels | n=2 | sufficient | law | opened
+  - carrier: balanced flow with set levels m c (Regulation) · concl: joint exchange opposes and stays within the gap; family stock is the total of the levels from the settling step; no formation reads the stock
+  - modules: Regulation · lean: Becoming.Flow.opposes_of_each, Becoming.Flow.withinGap_of_shares, Becoming.Flow.stock_settles
+  - general:  () · union:  · kernel: none
+- **P4-076** [composition-of-parts] a whole persists through the arising of its parts: a whole arises only as a part arises; covered by parts none active at two steps d apart, no d steps… | n=6 | sufficient | law | opened
+  - carrier: Web: Whole parts w (active iff some part active) · concl: arises_part; arises_within; needs_arising (¬∀ t ≥ N, no arising); persists_of_arising
+  - modules: Wholes · lean: Becoming.Web.Whole.arises_part, Becoming.Web.Covered.needs_arising, Becoming.Web.Whole.persists_of_arising
+  - general:  () · union: needs_arising is a pigeonhole on a finite list of parts each ending; if end_without_arising is a separate finite argument it may be a case of FiniteCounting (not opened) · kernel: none
+- **P4-077** [composition-of-parts] being a whole is coincidence of activity, not constitution; the whole of every part ends with any part; a graded whole counts listed active parts, ris… | n=6 | iff | law | words
+  - carrier: Web: Whole, AllWhole, Grade, AtLeastWhole · concl: whole_self; AllWhole.ends_of_part; Grade.across_step; AtLeastWhole.arises_part; diminished_iff
+  - modules: Wholes · lean: Becoming.Web.AllWhole.ends_of_part, Becoming.Web.Grade.across_step, Becoming.Web.AtLeastWhole.arises_part
+  - general:  () · union: AtLeastWhole at j = 1 and at j = length gives Whole and AllWhole (record): already one law with two cases · kernel: none
+- **P4-084** [composition-of-parts] open-interface composition: components with internal/exposed ports and assume-guarantee contracts compose along shared ports (assoc, comm up to equiva… | n=9 | sufficient | law | opened
+  - carrier: OpenComponent / InterfaceContract; PolyComponent with modes; fleets of RestraintAgentSpec; scope gates · concl: close_contract_kernel; compose_close_interchange; replace_contract_viable; fleet_restraint_open_viable; poly_close_kernel
+  - modules: OpenComposition, PolyCompositionCore, UnifiedDrawdown, ScopeDynamics, MasterSpine · lean: Becoming.OpenComposition.close_contract_kernel, Becoming.OpenComposition.compose_close_interchange, Becoming.PolyComposition.poly_close_kernel
+  - general: Becoming.Viability.Certificate.kernel (all) · union: PolyComponent embeds OpenComponent (ofOpenComponent_kernel_iff, record words); poly_close_viable and close_contract_viable are two certificate constructions; one would cover the other if OpenComponent… · kernel: DissipativeOpen's cyclic_pair_dissipative_invariant is the kernel's composition law for storages; whether compose_close_interchange's aggregate margin…
+- **P6-074** [composition-of-parts] tasks and their composition: what performs a task, serial composition of a regular pair, parallel composition by held moves and interleaving | n=13 | sufficient | law | opened
+  - carrier: processes with a performing part and a substrate; tasks as relations on the substrate · concl: Delivers ↔ an output possible with the part in K; one region delivering both of a regular pair delivers «而»; two regions in series/parallel by held moves; interleavings compose; zero moves perform identity; deliveries are invariab…
+  - modules: Tasks · lean: Becoming.Tasks.Delivers.serial, Becoming.Tasks.Performs.serial, Becoming.Tasks.delivers_iff_possible
+  - general:  (none) · union:  · kernel: none
+- **P6-075** [composition-of-parts] task witnesses: catalysis restores but does not hold; resetting and unregular pairs block composition; climbing performs what halting excludes; wideni… | n=13 | witness | witness | words
+  - carrier: Catalysis, Resetting, Unregular, ResettingInterleaved, ClimbTask, Unmade, RiseTask, FallTask · concl: as in the record
+  - modules: Tasks · lean: Becoming.Tasks.Catalysis.not_held, Becoming.Tasks.Resetting.listed_not_regular, Becoming.Tasks.Unregular.composite_not_possible
+  - general:  (none) · union:  · kernel: none
+- **P7-065** [composition-of-parts] exclusive nested footprints: a plan realized with each leaf supported has all leaf draws supported at the root | n=6 | sufficient | law | opened
+  - carrier: finite binary joint plans over a ternary joint relation; footprints; descriptions and codes · concl: everything the leaves draw on lies within the root footprint and repeats nothing, so the root supports it; read through a description or code, a plan realized at the description has its draws supported by the configuration's footp…
+  - modules: JointPlans, Composition · lean: Becoming.JointPlan.supports_of_realizes, Becoming.JointPlan.within_of_realizes, Becoming.JointPlan.supports_of_image
+  - general: Becoming.JointPlan.supports_of_realizes (some) · union:  · kernel: a separation-logic frame rule; DissipativeOpen's composition of components is the nearest anchor but carries no footprints (INFERRED)
+- **P7-069** [composition-of-parts] laws moving parts separately keep rectangularity; coupling creates and undoes relation; along courses | n=6 | sufficient | law | opened | CLAIMED
+  - carrier: laws on A x B; courses of n moves of a determined law · concl: rectangular stays rectangular; a non-rectangular whole stays non-rectangular under injective separate moves; forgetting the first part makes every whole rectangular; copying relates; the coupling relates and undoes itself; the sam…
+  - modules: Description, Courses · lean: Becoming.Rectangular.image_of_separate, Becoming.relation_persists, Becoming.Courses.courses_keep_unrelated
+  - general: Becoming.Rectangular.image_of_separate (some) · union: Courses' laws are the n-fold iterates of the one-move Description laws; if proved by induction from them, nothing separate is needed (proof uses not checked) · kernel: none
+- **P7-070** [composition-of-parts] the pooled law runs exactly single-context courses iff those courses compose; the retained law runs exactly them | n=4 | iff | law | opened
+  - carrier: families of processes on common configurations; context-evolving relations · concl: pooled courses = InOne courses iff JoinClosed; the retained law runs a course iff one context does; the erased law runs exactly the evolving law's courses iff steps lift; CrossingContexts: pooled runs 0 to 2 that no single context…
+  - modules: ContextArrivalTraces · lean: Becoming.pooledLaw_exact_iff_joinClosed, Becoming.retainedLaw_trace_iff, Becoming.erasedLaw_exact_iff_lifts
+  - general:  () · union: pooledLaw and erasedLaw exactness are both "forgetting the context is exact iff a closure condition"; one statement for a projection of a context-indexed process would cover both · kernel: none
+- **P9-003** [composition-of-parts] each part within what is given does not make the parts together within it | n=8 | witness | witness | words
+  - carrier: shared stocks, guards, plans and deadlines (several carriers) · concl: the joint requirement can fail; the joint holds only if a sum (or a joint certificate) holds
+  - modules: Continuation, Weighted, Courses, JointKeeping, outside core · lean: Becoming.Pair.own_not_joint, Becoming.every_event_within_iff, Becoming.entries_within_not_together
+  - general: Becoming.every_event_within_iff (none) · union: Common statement: for a monotone joint requirement J and local requirements P_i with J => AND P_i, the converse fails whenever the parts draw on one resource; the positive side is every_event_within_i… · kernel: none
+- **P9-014** [composition-of-parts] several optimizers at mutual best responses act as one optimizer with their joint capacity / joint set point | n=6 | sufficient | law | opened
+  - carrier: a Flow; optimizers with families and orders · concl: the level beyond falls to what the rest leaves less the joint capacity (or nothing), as for one part of all of them; nearing optimizers stand at the joint set point and break beyond where the joint shortfall exceeds slack; restrai…
+  - modules: Optimum, SetPointOptimum · lean: Becoming.Optimum.MutualBest.full, Becoming.Optimum.mutual_beyond, Becoming.Optimum.mutual_as_one
+  - general: Becoming.Optimum.optimum_beyond (some) · union:  · kernel: none
+- **P9-052** [composition-of-parts] fault envelopes: a certificate over independent-cause envelopes is sound, available exactly where separated, and unchanged by copied witnesses | n=8 | iff | law | opened
+  - carrier: rosters of domains with fault formulas over root causes; envelopes; certificate · concl: certificate sound for every covered cause set; ready iff nonempty bounds with separated induced envelope; copies change nothing (also for inspection steps); stale envelope accepts a merged roster, recomputed rejects; as a law of g…
+  - modules: Reconfiguration, FaultEnvelopes, WitnessRefinementRuns, Tolerance · lean: Becoming.Reconfiguration.ready_iff_nonempty_separated, Becoming.Reconfiguration.induced_certificate_available, Becoming.FaultEnvelopes.copied_roster_same
+  - general: Becoming.FaultEnvelopes.availability_iff_separated (some) · union: Already joined. Library: skeleton cluster FaultEnvelopes.all_congr = WitnessRefinementRuns.any_congr_on shape; Hexagram.all_congr = WitnessRefinementRuns.filter_congr: List.all congruence proved three… · kernel: none
+- **P9-058** [composition-of-parts] difference-making in joint activity: a part makes the difference exactly where withholding it stops the same move from breaking; only-together iff all… | n=7 | iff | law | opened
+  - carrier: a process with withholding maps, a dependence, a move · concl: makesDifference iff the same move no longer breaks; determined dichotomy; overdetermined => no single part, only together; differenceOnlyTogether iff together and each single withholding still breaks; needs >= 2 parts; keeping and…
+  - modules: Joint · lean: Becoming.Dependence.makesDifference_iff, Becoming.Dependence.determined_dichotomy, Becoming.Dependence.Overdetermined.only_together
+  - general:  () · union:  · kernel: none
+- **P9-059** [composition-of-parts] Pool, Shock and Renewable witnesses of joint difference-making | n=4 | witness | witness | words
+  - carrier: built Pool/Shock/Renewable processes · concl: with one other drawer the first's part makes the difference; with two the loss is overdetermined; run-level and step-level tests come apart: the tail fixes depletion, the breaking event makes the step difference
+  - modules: Joint · lean: Becoming.Pool.first_two_only_together, Becoming.Pool.all_overdetermined, Becoming.Renewable.no_finite_segment_makes_difference
+  - general:  () · union:  · kernel: none
+- **P9-061** [composition-of-parts] two local plans run together keep both guards where every joint step projects onto each part and the plans are compatible | n=7 | iff | law | words
+  - carrier: plans of n moves branching on kept values; joint process projecting onto parts · concl: zip keeps both guards at every stage; every joint plan keeping a guard is compatible; periphery observation plans are the core's plans; seeded: compatible from a seed
+  - modules: Keeping, outside core · lean: Becoming.Viability.Plan.zip_keeps, Becoming.Viability.Plan.compatible_of_zip_keeps, Becoming.ContinuationCorrespondence.joint_plan_composition_by_core
+  - general: Becoming.Viability.Plan.zip_keeps (some) · union:  · kernel: none
+
+## diagonal
+- **P1-057** [diagonal] a revision rule that does not read the failure misses some failed address where no list holds every address; encodings by two reference responses | n=2 | impossibility | law | opened
+  - carrier: contact plans over addresses; two-valued channels · concl: a blind rule leaves at every plan a failed address unselected; with two addresses a blind rule can answer; two responses drive both targets iff they differ; an installed encoding stays right iff the new channel agrees at encoded i…
+  - modules: Contacts, References · lean: Becoming.Contacts.blind_misses, Becoming.Contacts.finite_blind_answers, Becoming.References.drives_iff
+  - general:  () · union:  · kernel: none
+- **P1-063** [diagonal] Lawvere's diagonal: a family of readings indexed by what it reads misses the gap of any map moving every value; an unfolding never returns and no fini… | n=9 | impossibility | restatement | opened | CLAIMED
+  - carrier: families psi : A -> A -> B, likeness on B · concl: no member says the gap; completeness forces a fixed point; unfoldings miss their own gap, never return; no stock of L readings holds every gap
+  - modules: Diagonal, Kernel.Diagonal, Frame · lean: Becoming.Diagonal.gap_unsaid, Becoming.Diagonal.stock_unheld, Becoming.Diagonal.Unfolds.never_returns
+  - general: Becoming.Kernel.Diagonal.gap_unsaid (some) · union: the Diagonal twins (claimed) · kernel: none (in the kernel)
+- **P10-053** [diagonal] Curry: C ↔ (C → Q) yields Q, so no proposition is equivalent to its own refutation | n=1 | impossibility | law | words
+  - carrier: propositions · concl: Q; no C with C ↔ (C → False)
+  - modules: Generative.ReflectiveIdentity (periphery) · lean: Generative.ReflectiveIdentity.curry_fixed_point, Generative.ReflectiveIdentity.no_false_curry_fixed_point
+  - general: Becoming.Kernel.Diagonal (none) · union: no_false_curry_fixed_point as the Prop/¬ instance of Diagonal's fixed-point-free map law · kernel: none
+- **P2-011** [diagonal] the diagonal: a reader or predictor whose answer is acted against by a map that moves every value is never right | n=9 | impossibility | mixed | opened | CLAIMED
+  - carrier: extrapolations against their diagonal course; a published prediction read by a response r : V -> V; three-valu… · concl: no step from which the extrapolation is right at every step; no published prediction is right; no predictor is right on every admitted response; a monotone map in information moves no value, so the three-valued liar has a fixed po…
+  - modules: Learning, ReflexivePrediction, Undecided · lean: Becoming.Learning.diagonal_unrested, Becoming.Learning.diagonal_open, Becoming.ReflexivePrediction.none_right_of_moves
+  - general: Becoming.Kernel.Diagonal.gap_unsaid (none) · union: ReflexivePrediction.none_right_of_moves and no_predictor_right are gap_unsaid with A = Unit (a one-member family); Learning.diagonal_unrested is gap_unsaid with the family indexed by prefixes. Undecid… · kernel: none: Kernel.Diagonal's Moves/Says already have the generality
+- **P4-092** [diagonal] three-phase cadence hold widens the kernel iff floor + dFast + (lag−1)dHold + dGate ≤ res0; Lawvere-style diagonal unfolding gives covering-stock and … | n=2 | iff | mixed | opened
+  - carrier: PacedStock three-phase state; Diagonal.Unfolds; SeamLoop MonitorControlledPlant · concl: threePhase_hold_widens_viability; diagonal_covering_stock_le; monitorPlant_specializes_threePhase
+  - modules: PacedStock, SeamLoop, Diagonal · lean: Becoming.PacedStock.threePhase_hold_widens_viability, Becoming.PacedStock.diagonal_covering_stock_le, Becoming.Diagonal.Unfolds.gaps_differ
+  - general: Becoming.Diagonal.Unfolds.gaps_differ (some) · union:  · kernel: the older Becoming.Diagonal (claimed as 'the Diagonal twins') should be the kernel's; then this card reaches the anchor
+- **P8-005** [diagonal] identity is not conservation on predicates of Nat (diagonal) | n=1 | impossibility | law | opened
+  - carrier: worlds whose relata are predicates on Nat · concl: then the standings after the step inject the predicates of Nat into Nat, which Lawvere's diagonal forbids
+  - modules: WorldRepresentation, Diagonal · lean: Becoming.World.not_conserves_identity, Becoming.Diagonal.no_injection_of_predicates
+  - general: Becoming.Diagonal.no_injection_of_predicates (all) · union:  · kernel: none if Diagonal.no_injection_of_predicates is (or is re-based on) Kernel.Diagonal.gap_unsaid; check which (not opened)
+
+## drawdown-ends
+- **P10-017** [drawdown-ends] n steps of a family's excess from a stock below n + m end what depends on the family at a need of m or more (drawdown law and its readings) | n=14 | sufficient | law | opened
+  - carrier: a flow on a web, levels in Nat; a family of conditions · concl: stock at T+n below m; every formation so depending inactive; members childless; groups depending on one family end together; a confined rise ends; the line from an active occurrence degenerates at the kind grain
+  - modules: Continuation, GroupEnding, Founding, LineageDrawdown, LineageRegimes · lean: Becoming.Flow.family_excess_ends, Becoming.Flow.family_excess_bounded, Becoming.Flow.below_of_excess
+  - general: Becoming.Flow.family_excess_ends (most) · union: already one law (23 Nov note theme 1). Remaining: (a) LineageDrawdown.below_iff should be the reason for below_of_excess and family_excess_bounded; (b) the whole ledger is DissipativeOpen.nat_stretch_… · kernel: Flow.Balances (on a list) presented as a DiscreteDissipative instance at natOrderedScale, so stock laws reach the anchor; statement already exists (na…
+- **P10-018** [drawdown-ends] witnesses of the drawdown law's premises | n=7 | witness | witness | words
+  - carrier: small flows: a patch and neighbour, a handover relay, a run-down, renewal from outside, multiplying takers, a … · concl: read alone the patch shows no excess; read with the neighbour both end; same stock, relay generates and run-down degenerates; renewal from outside binds no regime; takers stop at log2(level+1)
+  - modules: Continuation, LineageRegimes, LineageDrawdown, Founding · lean: Becoming.Coupled.flow, Becoming.LineageRegimes.Handover.both_fates, Becoming.LineageRegimes.FromOutside.not_gated
+  - general:  () · union:  · kernel: none
+- **P10-019** [drawdown-ends] a draw that doubles from a stock given nothing runs at most about log2 of the stock; copying b-fold runs n rounds exactly when the stock covers d·k·(b… | n=9 | iff | mixed | opened
+  - carrier: (i) a flow under balance; (ii) the copying machine on (units, stock) in Nat×Nat · concl: (i) 2^n ≤ level+1; takers cohorts last at most log2(level+1); (ii) Trace(copying b d) ↔ d·requiredBy b n k ≤ m, ending at k·b^n
+  - modules: LineageRegimes, MutualDependence, Copying, RecurrentAssembly/CopyingInstances (periphery) · lean: Becoming.LineageRegimes.draw_doubling_needs, Becoming.Flow.Balances.doubling_needs, Becoming.LineageRegimes.multiplying_takers_stop
+  - general: Becoming.Copying.copying_iff (some) · union: a common statement: a stock with no renewal that pays at step j at least d·k·b^j survives n steps only if it holds d·k·(b^n−1)/(b−1) (≤ form), with Copying's iff the deterministic case where the draw … · kernel: none beyond the stock ledger instance (card 17); the geometric-sum arithmetic is library
+- **P10-021** [drawdown-ends] over T steps of capped parents and bounded lineage inflow, an exactly transmitted total multiplies by at most k^T, so one substitution from c of N tak… | n=5 | sufficient | law | opened
+  - carrier: generations of descent in a balanced flow · concl: total(T) ≤ k^T total(0); share ≤ k^T share; m·Δmean ≤ size·Σinflow; an unfed rise shrinks the population
+  - modules: SelectionPace · lean: Becoming.SelectionPace.total_within_power, Becoming.SelectionPace.share_within_power, Becoming.SelectionPace.steps_to_move
+  - general: Becoming.SelectionPace.parent_within_inflow (some) · union:  · kernel: none
+- **P10-040** [drawdown-ends] an embodied relatum ends every formation whose dependence chain reaches it; drawing on a self-bearing relatum as it ends breaks its own dependence | n=4 | sufficient | law | words
+  - carrier: webs under Dependent · concl: coextinction along chains; ending breaks dependence; fox ends with hare
+  - modules: Roles, LabelledRoles · lean: Becoming.Web.coextinct, Becoming.Web.active_along, Becoming.Web.Embodied.ending_breaks
+  - general:  () · union:  · kernel: none
+- **P2-020** [drawdown-ends] what stands runs down: under a census, change recurs exactly where it recurs across steps at which what stands does not run down | n=2 | iff | law | opened
+  - carrier: a flow on a web with a census listing what stands at each step once · concl: change recurs iff change recurs across non-running-down steps; a level rising at arbitrarily late steps needs non-running-down steps at arbitrarily late steps; running down from some step on, nothing rises late
+  - modules: Locality, Seeking · lean: Becoming.Flow.change_recurs_iff, Becoming.Flow.more_needs_unrun, Becoming.Flow.more_exhausted
+  - general: Becoming.Flow.change_recurs_iff (some) · union:  · kernel: none
+- **P3-022** [drawdown-ends] a finite family taken from without end is closed from no step on: recurring taking draws in from beyond | n=11 | impossibility | law | opened
+  - carrier: balanced dissipative flow; finite family without repetition, enclosed around · concl: not (closed from T on); not inward from T on; fed from beyond (not from nothing beyond); giving needs uptake on closed families; with finitely many conditions taking does not recur
+  - modules: Dissipation, Continuation, Flow, Roles, Openness · lean: Becoming.Flow.Dissipative.opens, Becoming.Flow.taking_draws_in_from, Becoming.Flow.fed_from_beyond_from
+  - general: Becoming.Flow.taking_not_recurring_from (all) · union:  · kernel: none
+- **P3-024** [drawdown-ends] gated renewal below a need: a level below the bound stays below and what depends on it at that need ends | n=7 | sufficient | mixed | opened
+  - carrier: balanced flow on one condition (Continuation), support-gated law (RenewalFlow, RelationalRenewal) · concl: level below m at T stays <= that level and < m forever; a joint exchange beyond the gap keeps it off m; dependents at need >= m inactive from then; overdraw (alone or joint) ends the renewer and a dependent focal formation
+  - modules: Continuation, Regulation, RenewalFlow, RelationalRenewal, Substitution · lean: Becoming.Flow.held_below, Becoming.Flow.never_returns_below, Becoming.Flow.stays_below_at
+  - general: Becoming.Flow.family_stays_below_at (some) · union: one statement: under balance, a level below m at which the joint exchange never gives more than it takes stays below m (held_below); gated renewal is the case 'nothing given below m' (given_zero_below… · kernel: none (a Nat level law)
+- **P3-025** [drawdown-ends] unfed consumption ends with its feeders: a taker with nothing supported giving lasts at most the level's steps | n=7 | sufficient | law | opened
+  - carrier: balanced flow, one condition c; feeding closure · concl: g active for at most level c T consecutive steps; meeting a need after a step iff m + taken <= level + given; with no supported giver, meeting at the end iff initial stock covers taking plus need; N steps of conveying lower the st…
+  - modules: Flow, Interdependence, Feeding, Continuation · lean: Becoming.Flow.excess_bounded, Becoming.Flow.excess_bounded_at, Becoming.Flow.unfed_consumption_ends_at
+  - general: Becoming.Flow.family_excess_bounded_at (all) · union:  · kernel: none
+- **P3-026** [drawdown-ends] a rising take ends: a take more than now from a condition given at most B exceeds what is given and the seeker stops | n=4 | sufficient | law | opened
+  - carrier: balanced flow, one condition, Nat · concl: inactive at some step of B + 1 + (level + 1); inactive from then if activity does not resume; with renewal depending on what it renews the level falls below m and every dependent at need >= m ends
+  - modules: Exhaustion · lean: Becoming.more_accumulates, Becoming.Flow.beyond_given_bounded, Becoming.Flow.seeking_ends
+  - general: Becoming.Flow.stays_below / ends_below (some) · union:  · kernel: none
+- **P3-027** [drawdown-ends] a scalar course drawn above its renewal falls below every positive need within its starting excess | n=2 | sufficient | mixed | opened
+  - carrier: Nat course x (t+1) = x t + g t - d t (Optimum); regimes and runs with a mark (RegimeMargin, LastChange) · concl: x 0 < m + t -> x t < m; a run with a bounded mark rests within the bound; below a point of no return the level falls by >= 1 a step; a coupled web within a band rests
+  - modules: Optimum, RegimeMargin · lean: Becoming.Optimum.ends_within, Becoming.LastChange.still_within, Becoming.RegimeMargin.Adjusted.orbit_bound
+  - general: Becoming.Amounts.falls_by_stretch (some) · union: Optimum.ends_within as below_of_excess on a one-condition web whose flow is the scalar course (one giver r, one taker d); or both from Amounts.falls_by_stretch, which both already nearly use · kernel: none
+- **P3-078** [drawdown-ends] derived evolutionary drawdown: selection surplus to drawdown collapse, multi-site exchange bridges, transitions | n=3 | mixed | mixed | opened
+  - carrier: flows on X with selection generations (EvolutionaryDrawdown) · concl: rising uptake floors, regime exhaustion, finite drawdown collapse; MultiSiteRelatum builds balanced flows and ReadOffExchange bridges; confined takeover ends, hiding seals; selection shifts across levels
+  - modules: EvolutionaryDrawdown · lean: Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse, Becoming.EvolutionaryDrawdown.multiSite_run_readOffExchange, Becoming.EvolutionaryDrawdown.unintegrated_c…
+  - general: Becoming.Flow.below_of_excess_within (some) · union:  · kernel: none
+- **P4-009** [drawdown-ends] the regime's point of no return: with giving short of the draw H below y and nothing from nothing, a level below H+y falls to nothing within its own s… | n=8 | iff | law | opened
+  - carrier: RegimeMargin.step g H on Nat, or Adjusted.step on (level, recent giving) · concl: (∃ n, run x n = 0) ↔ x < H+y; held_above: c ≤ step U c ∧ H ≤ U ⇒ H+y ≤ c; step_lowers: z < H+y ⇒ step = 0 ∨ step < z
+  - modules: RegimeMargin, TurningInTime, WayStepCore, LineOnAStock, WayOfUnits · lean: Becoming.RegimeMargin.ends_iff_below, Becoming.RegimeMargin.Adjusted.ends_iff_below, Becoming.RegimeMargin.Adjusted.ends_below
+  - general: Becoming.RegimeMargin.Adjusted.step_below (some) · union: one one-step lemma 'Short g H y, FromNothing g, H ≤ U, 0 < z < H+y ⇒ step g U z < z' with held_above and both step_lowers as its contrapositive/cases, and the multi-step ends_below its iteration · kernel: none: Nat arithmetic; belongs in RegimeMargin as the base lemma
+- **P4-014** [drawdown-ends] dependence drains: where i gives nothing whenever nothing is left of j, once j's level stays within its draw i falls by its positive draw and ends wit… | n=3 | sufficient | law | words
+  - carrier: indexed coupled web on Nat (and pair) · concl: i ends; downstream ends; mutual ⇒ end together or not at all
+  - modules: RegimeMargin · lean: Becoming.RegimeMargin.Coupled.Indexed.ends_downstream, Becoming.RegimeMargin.Coupled.Indexed.ends_together, Becoming.RegimeMargin.Coupled.ends_together
+  - general:  () · union: a 'chain-ends' law parametrized by a per-link delay bound would cover Reserve.Web.Carries.chain_ends, RegimeMargin ends_downstream, and (by the note) GroupEnding.coupled_end_together · kernel: none (finite induction along a chain)
+- **P4-021** [drawdown-ends] coextinction runs down a chain of dependence link by link, each delayed by its reserve; with zero reserve all at once; climbing a bounded rank no chai… | n=3 | sufficient | law | opened
+  - carrier: Web with Carries and Decays; chain : Nat → X · concl: each link inactive after the reserves before it (chainEnd)
+  - modules: Reserve · lean: Becoming.Web.Carries.chain_ends, Becoming.Web.chainEnd, Becoming.Web.no_unending_chain
+  - general:  () · union: see P4-014 · kernel: none
+- **P4-051** [drawdown-ends] the line ends with the net: with AloneOutside, a positive need no marked level meets, and the level as it was given ≤ r and taking > r a step (or the … | n=10 | sufficient | law | opened
+  - carrier: TurningInTime.pair/net; with the lock's windowAlone for locked forms · concl: ∃ n ≤ x (or hi+1), net's configuration has no next
+  - modules: TurningInTime · lean: Becoming.TurningInTime.ends_with_net, Becoming.TurningInTime.ends_with_net_regime, Becoming.TurningInTime.ends_with_net_rising
+  - general: Becoming.TurningInTime.ends_with_net (some) · union: see P4-062 · kernel: see P4-062
+- **P4-062** [drawdown-ends] a line on a stock ends: with nothing from nothing, levels kept within hi, each unit's kids together taking more than it (grows), needs positive and ki… | n=7 | sufficient | law | opened
+  - carrier: LineOnAStock courses (List U × Nat) · concl: ∃ n, ¬Goes; ¬«不穷» net; line S gone from some step (no bound); taken_below
+  - modules: LineOnAStock, WayStepCore, WayUnderARule, UnifiedDrawdown, Continuation · lean: Becoming.LineOnAStock.way_ends, Becoming.LineOnAStock.need_unmet, Becoming.LineOnAStock.line_ends
+  - general: Becoming.WayUnderARule.tested_or_ends (some) · union: The candidate of 23 Nov, now with half its road built: a line on a stock, while it goes, is a balanced one-condition Flow (StockFlowBridge.line_balancesOn_of_goes); with a per-step excess, Flow.below_… · kernel: none from the kernel; the obstacle is carriers: Flow's levels are clamped Nat while the line's step is (x − taken) + giving; StockFlowBridge works onl…
+- **P4-073** [drawdown-ends] one of two outcomes: under a favouring rule kids take more, otherwise the same; kids need no more; the course comes to a step with the test or to a fi… | n=3 | iff | law | opened
+  - carrier: WayUnderARule courses · concl: tested_or_ends; tested_lasts; unending_iff_tested; ends_iff_unmet
+  - modules: WayUnderARule · lean: Becoming.WayUnderARule.tested_or_ends, Becoming.WayUnderARule.tested_lasts, Becoming.WayUnderARule.unending_iff_tested
+  - general: Becoming.WayUnderARule.tested_or_ends (all) · union: see P4-062 for the join to Flow.family_excess_ends · kernel: see P4-062
+- **P4-095** [drawdown-ends] renewing and consuming formation (outside core): a wear law keeps the rate within renewal and lowers it beyond; beyond the current rate the total form… | n=8 | sufficient | mixed | words
+  - carrier: RenewingFormation WearLaw (outside core); RenewingCorrespondence as a Stock process · concl: beyond_current_bounded; joint_excess_ends_shared_formation; beyond_current_bounded_by_core
+  - modules: outside core, RenewingCorrespondence, Stock · lean: RenewingFormation.beyond_current_bounded, RenewingFormation.joint_excess_ends_shared_formation, Becoming.RenewingCorrespondence.remaining_falls
+  - general: Becoming.Stock.trace_falls (some) · union:  · kernel: see P4-017
+- **P5-011** [drawdown-ends] continuation worlds: one-way dependence, no recurring source, the horizon of a want | n=3 | witness | witness | words
+  - carrier: small balanced flows (Downstream, Lone, Mortal) · concl: what lives on a self's giving ends when it stops; being fed is needed but no source condition need recur; a formation whose dependences are all met while it lives ends a successor after its own end
+  - modules: Continuation, Dependence · lean: Becoming.Downstream.one_way, Becoming.Lone.fed_not_recurring, Becoming.Mortal.after_its_end
+  - general:  () · union:  · kernel: none
+- **P6-029** [drawdown-ends] the course without an overdrawing formation ranks higher under the whole-run, possibility, stepwise-basic and lexical readings | n=10 | sufficient | law | opened
+  - carrier: support-gated two-part family laws L (needs, renew, draw, start) · concl: absence extends presence (whole-run, possibility), so every comparison satisfying C ranks absence higher; basic-first lexical order ranks it higher stepwise; malignant growth, contest, immediate crossing as instances
+  - modules: Ranking, Relevance · lean: Becoming.Ranking.whole_run_extends, Becoming.Ranking.whole_run_ranks, Becoming.Ranking.possible_extends
+  - general: RelationalRenewal.Law.overdraw_consuming (some) · union: one 'ranks' lemma: from ExtendsUnder r absent present, every comparison satisfying C ranks absent higher, applied to each reading; the two skeleton twins then go · kernel: none
+- **P6-042** [drawdown-ends] degree of need: a feeder is needed by what the others' capacity falls short of each step's demand | n=8 | iff | law | opened
+  - carrier: flows read off a web with capacities, own stores, or two tiers · concl: needs g iff at some step capacityWithout g < demand; every such flow has g give at least the sum of shortfalls and some gives exactly that; the same with capacities read off stores' falls and across two tiers
+  - modules: Weightings · lean: Becoming.Flow.needs_giver_iff_short, Becoming.Flow.needs_giver_of_short, Becoming.Flow.needs_iff_through_short
+  - general: Becoming.Flow.needs_giver_iff_short (some) · union: one shortfall law over an abstract capacity function, with store falls and tier routing as capacity instances · kernel: none
+- **P6-047** [drawdown-ends] a line alive late never overdrew its family: contrapositive of coupled ending | n=4 | sufficient | law | opened
+  - carrier: World flows with generations descended; family gated at need m · concl: a member after T+n (or members in arbitrarily late cohorts) ⇒ the family's uptake did not exceed replenishment for n steps from a stock below n+m; ending ranked below by every self-concerned order
+  - modules: PersistingChoices, ReadingsPersist, Weightings · lean: Becoming.Flow.member_after_never_overdrew, Becoming.Flow.persists_never_overdraws, Becoming.Flow.lineOf_persists_never_overdraws
+  - general: Becoming.GroupEnding.Flow.coupled_generation_childless (all) · union:  · kernel: none here; whether coupled_generation_childless reaches Flow.family_excess_ends is for the matcher (23 Nov note theme 1)
+- **P6-072** [drawdown-ends] a stock course is executable exactly when each step's draw is covered by the stock then standing | n=1 | iff | law | words
+  - carrier: Stock.process (draw then replenish) · concl: feasible ↔ covered
+  - modules: Stock · lean: Becoming.Stock.feasible_iff_covered, Becoming.Stock.process, Becoming.Stock.Covered
+  - general:  (none) · union:  · kernel: none
+- **P7-051** [drawdown-ends] enclosure (running down) bounds change: total standing at T bounds the census change from T | n=7 | sufficient | law | opened
+  - carrier: worlds with a census; standing censuses; flows that run down · concl: ChangeBound T (stock at T) for the census counts; across an enclosed step standing never rises and falls by at least one where something arises or ceases; standing: change from T within total standing; running down: what stands at…
+  - modules: Counting, Standing, Locality, Openness · lean: Becoming.World.enclosure_bounds_change, Becoming.Flow.standing_bounds_change, Becoming.Flow.runsDown_change_bound
+  - general: Becoming.Flow.runsDown_change_bound (some) · union: the enclosure bound is DissipativeOpen.nat_stretch_balance on the world with storage = W.stock of the standing family, supply = its rises, draw = one per step of change; proving runsDown_change_bound … · kernel: DiscreteDissipative would need a reading of a flow-on-a-web as a dissipative system with per-step draw >= indicator of change; that is a definition pl…
+- **P7-056** [drawdown-ends] one step: under balance and dissipation a family falls by at least what rises plus one per taker | n=7 | sufficient | law | opened
+  - carrier: flows on webs, one step, one family · concl: risen + takers <= fallen; a taker makes some member fall; a rising member comes with another falling; a family where a member rises and none falls is open; every fall is taken from, every rise given to; read with one kind, embodie…
+  - modules: Dissipation, Flow, Roles · lean: Becoming.Flow.BalancesOn.falls_cover, Becoming.Flow.BalancesOn.rise_with_fall, Becoming.Flow.Balances.rise_given
+  - general: Becoming.Flow.BalancesOn.falls_cover (some) · union: falls_cover as storage_step_le of a DiscreteDissipative reading of a flow on a family (same reading as the enclosure card) · kernel: the same flow-as-dissipative-system definition
+- **P9-001** [drawdown-ends] n steps of joint excess on a gated, balanced condition end every dependent at the gate's need | n=10 | sufficient | law | opened
+  - carrier: a Flow on a Web, levels in Nat, one condition c · concl: from T + n on, every formation requiring c at need >= m is inactive
+  - modules: Continuation, Exclusion, RelativePosition, FreeEnergyGuarantees, SetPointOptimum · lean: Becoming.Flow.joint_excess_ends, Becoming.Flow.joint_excess_ends_at, Becoming.Flow.excess_bounded
+  - general: Becoming.Flow.joint_excess_ends_at (some) · union: outrun_ends (Exclusion) and RiskAndNeeds.need_ends become one-line corollaries of joint_excess_ends via Flow.rest_le_taken (rest distinct and present => rest total <= taken); ends_at_race_end and join… · kernel: DissipativeOpen.nat_stretch_balance gives storage(S+n)+sum supply <= storage(S)+sum draw; the kernel lacks the corollary 'strict excess at each of n s…
+- **P9-002** [drawdown-ends] a level renewed at most r and drawn above r falls one a step and stays below any need it drops under | n=6 | iff | law | opened
+  - carrier: a bare Nat sequence x with x(t+1) = x t + g t - d t (truncated) · concl: x never rises; x t < m once t > x0 - m; kept at m iff k <= r; m <= x T iff m + T(k-r) <= x 0; bounded total draw iff r < k (gated)
+  - modules: Optimum · lean: Becoming.Optimum.ends_within, Becoming.Optimum.never_rises, Becoming.Optimum.kept_iff_within
+  - general: Becoming.Amounts.falls_by_stretch (some) · union: One bare-sequence drawdown law (step equation with truncated subtraction, renewal <= r, draw > r) of which Flow.excess_bounded / stays_below (Continuation) and RuleRebuilding's constant-take laws are … · kernel: the same strict-excess descent corollary of DissipativeOpen.nat_stretch_balance as card 001; reread_deadline_iff is the exact deadline form, worth car…
+- **P9-005** [drawdown-ends] a full taker beside another taker excludes it | n=5 | sufficient | law | opened
+  - carrier: a Flow on a Web, one condition · concl: every dependent at need >= m ends, the full taker included; a continuing full taker excludes every other from being present-and-taking for level+1 steps
+  - modules: Exclusion · lean: Becoming.Flow.excess_of_takesAll, Becoming.Flow.outrun_excess, Becoming.Flow.full_taking_ends
+  - general: Becoming.Flow.joint_excess_ends (all) · union:  · kernel: none
+- **P9-015** [drawdown-ends] re-optimizing steps above a renewal lose the dependence exactly where capacity exceeds renewal | n=5 | iff | law | opened
+  - carrier: a course of re-optimizing (or mutual-best) steps on a Flow/Web · concl: dependence met at start is lost iff r < k; stays at need iff k <= r; several optimizers lose it at joint capacity however small each; drawn bounded if gated, unbounded if ungated
+  - modules: Optimum · lean: Becoming.Optimum.Reoptimizes, Becoming.Optimum.course_beyond, Becoming.Optimum.mutual_course_beyond
+  - general: Becoming.Optimum.ends_within (all) · union:  · kernel: none
+- **P9-016** [drawdown-ends] each holder's account right, the shared pool run down: joint-excess witnesses | n=8 | witness | witness | words
+  - carrier: built Flow/Web cases (Exceeding, HeldPair, SharedModels, OneGoal.Three, RaceWithin) · concl: each member takes within what the step gives / at no predicted risk / at its set point, the joint take exceeds renewal and the pool's dependents end; with one taker, or regulators reading the shared level, all continue
+  - modules: Continuation, SetPointOptimum, FreeEnergyGuarantees, RelativePosition · lean: Becoming.Exceeding.all_end, Becoming.Optimum.HeldPair.holders, Becoming.FreeEnergyGuarantees.SharedModels.held_not_one
+  - general: Becoming.Flow.joint_excess_ends (some) · union: Skeleton cluster: the gate premise of Exceeding, Excluding, Race, OneGoal.Three and two unnamed Continuation/FreeEnergyGuarantees lines is the identical statement; one shared built web (renewer gives … · kernel: none
+- **P9-017** [drawdown-ends] a whole whose parts end and arise only on a drawn, gated condition ends under excess | n=4 | sufficient | law | opened
+  - carrier: a Web with a whole of listed parts and a Flow · concl: no part arises after T+n and the whole ends; each premise needed (WholeWithin, WholeUnending, WholeUngated)
+  - modules: Wholes · lean: Becoming.Web.Whole.ends_without_arising, Becoming.Web.Whole.family_excess_ends, Becoming.Web.Whole.joint_excess_ends
+  - general: Becoming.Flow.family_excess_ends (all) · union:  · kernel: none
+- **P9-065** [drawdown-ends] a family with a constant take above renewal falls by the excess a step and ends; at or below renewal it is kept | n=4 | iff | law | opened
+  - carrier: RuleRebuilding states (level, cohorts, quota) closed under steps that do not end · concl: level falls by d a step and the family reaches Gone; kept where take <= renewal; no holder stays no holder; the end is closed; open entry ends iff g < f s
+  - modules: RuleRebuilding · lean: Becoming.RuleRebuilding.«恒取逾生则减», Becoming.RuleRebuilding.«恒取逾生则尽», Becoming.RuleRebuilding.«恒取不逾生则存»
+  - general:  () · union: Real union candidate: RuleRebuilding's level component satisfies x(t+1) = x t + renewal - take; with take = renewal + d the Optimum bare-sequence law (or the kernel's strict-excess corollary, card 001… · kernel: the strict-excess descent corollary of card 001 at the generality of a Nat storage map on any state (DiscreteDissipative.storage), so RuleRebuilding, …
+
+## factor-through-what-couples
+- **P1-019** [factor-through-what-couples] the rest makes no difference: a part alone carries a law exactly where the other coordinate never changes its next value | n=7 | iff | restatement | opened
+  - carrier: laws on pairs (x, c); the standard model F x u e with noise forgotten; adaptive processes F g x u · concl: first part identifies alike / goes alike / forgetting is determined iff F c x = F c' x (resp. F x u e = F x u e') for all c, c'
+  - modules: IdentificationRuns, Mechanism, Description, BlanketCouplings, Joint · lean: Becoming.Law.part_identifiesAlike_iff, Becoming.Law.adaptive_identifiesAlike_iff, Becoming.adaptive_state_law_iff
+  - general: Becoming.adaptive_state_law_iff (none) · union: one statement: for next : X x C -> X x C (or a relation with moves), Prod.fst carries a law iff (next (x,c)).1 does not depend on c; the three iff's and the record's 'condition of adaptive_state_law_i… · kernel: none beyond P1-020's descent law
+- **P1-020** [factor-through-what-couples] a map carries a law (a step or a relation descends to codes) exactly where it is fibre-consistent with the step | n=12 | iff | mixed | opened
+  - carrier: determined laws, processes, open-loop families of courses, joinings (a ternary relation), presentations, causa… · concl: exists reduced law on codes commuting with pi iff configurations pi merges step to configurations pi merges (GoAlike / Lumped / FibreConsistent / PartConsistentFamily / kernel a bisimulation / Saturated)
+  - modules: LumpingCore, Mechanism, Laws, BlanketCouplings, Joining, Presentations · lean: Becoming.Learning.goAlike_iff_lumped, Becoming.carries_law_iff, Becoming.ProjectedLaws.reduced_law_exists_iff
+  - general: Becoming.Learning.goAlike_iff_lumped (some) · union: one descent law: for pi : S -> K and an n-ary relation (or step function) J on S, there is J' on codes with J' (pi ..) <-> J .. iff J is invariant under pi-sameness in every place (Presentations.Satur… · kernel: the kernel holds only the unary case (factorizing_cert_iff_closed, exactSummary_iff_fibers); it would carry a relational descent law (n-ary saturation…
+- **P1-033** [factor-through-what-couples] descriptions whose kernel is a bisimulation (or exact and reduced) lift a joining and align one to one on used codes | n=9 | iff | mixed | opened | CLAIMED
+  - carrier: joinings (functional or multivalued), presentations of configurations by codes · concl: each lifts the joining, used codes align one to one, readings carry over; exact reduced presentations correspond one to one; every exact presentation factors through the canonical one
+  - modules: Joining, Presentations, JoiningContexts, PresentationFrames · lean: Becoming.Joining.common_operation, Becoming.aligned_one_to_one, Becoming.Presentations.reduced_exact_kernel
+  - general: Becoming.aligned_one_to_one (some) · union: Presentations.relative_unique_correspondence as aligned_one_to_one applied to two encodings whose kernels both equal SameAnswers (reduced_exact_kernel) · kernel: none (a lemma about maps with equal kernels; could sit beside Modal's ContextEq)
+- **P1-034** [factor-through-what-couples] selected alike by every selection through a reading exactly where alike through it; selections survive a change of reading exactly where the new readi… | n=17 | iff | mixed | opened
+  - carrier: level histories through a formation's couplings (or a group's pooled couplings); contact plans; own courses · concl: (forall E-invariant select, select l <-> select l') iff E l l'; the class is itself a selection; selections through E survive to E' iff E' refines E (contacts retained)
+  - modules: Selection, IdentificationRuns, Contacts, Testing, LabelledRoles, Inquiry · lean: Becoming.Web.selects_alike_iff, Becoming.Web.selects_alike_all_iff, Becoming.Web.selects_alike_iff_prefix
+  - general: Becoming.Web.selects_alike_iff (some) · union: one kernel-level lemma: for an equivalence E, (forall P Closed under E, P x <-> P y) <-> E x y, and Closed-under-E predicates are Closed-under-E' iff E' <= E; the single, group and contact-plan versio… · kernel: Modal: the Leibniz characterization of an equivalence by its closed predicates, and monotonicity of Closed in the relation (widening_refines_separates…
+- **P1-035** [factor-through-what-couples] what lies beyond the closure under affecting shows nowhere within it (blindness beyond reach / influence / coupling) | n=13 | sufficient | law | opened
+  - carrier: balanced flows on a web with a part withheld; regions closed under affecting / coupled-from · concl: levels with and without the part agree within the closure at every step; every selection and score through a member's couplings treats them alike; two flows alike on a closed region stay alike
+  - modules: Testing, Selection, Feedback, Admission · lean: Becoming.Flow.uncoupled_beyond_coupling, Becoming.Flow.alike_within_closed, Becoming.Flow.alike_within_coupling
+  - general: Becoming.Flow.alike_within_closed (some) · union: Feedback's agrees_of_quiet / uncoupled_beyond_influence as Testing.alike_within_closed at obs = thresholdOnly, the influence closure being the coupling closure there; Balances gives BalancesOn · kernel: Modal.Closed is the right shape for the region (ClosedUnder); nothing more
+- **P1-036** [factor-through-what-couples] named webs where blindness or pooling shows: Clearing, Diversion, Late, Prey, Runaway | n=11 | witness | witness | words
+  - carrier: named flows on small webs · concl: the clearer's selections cannot tell the worlds apart while the dweller ends; pooled couplings select what neither does; a diverter raises what couples in and is favoured; late exchange affects without reaching before
+  - modules: Feedback, Selection, Testing, Runaway · lean: Becoming.Clearing.unselected, Becoming.Clearing.selected_pooled, Becoming.Clearing.tested_by_dweller
+  - general:  () · union:  · kernel: none
+- **P1-039** [factor-through-what-couples] a blanketed law: the agent is driven through the sensory course, the world through the active one; readings of the internal course select through the … | n=5 | sufficient | law | opened
+  - carrier: blanketed laws on four parts (internal, sensory, active, external) · concl: courses alike on the blanket from one internal/active start have one internal course; every reading of the internal course depends only on the blanket course; a lumping of the external part generalizes
+  - modules: Blanket · lean: Becoming.Blanket.Blanketed.agent_through_sensory, Becoming.Blanket.Blanketed.internal_through_blanket, Becoming.Blanket.Blanketed.reads_through_blanket
+  - general: Becoming.Blanket.Blanketed.internal_through_blanket (some) · union:  · kernel: none
+- **P1-040** [factor-through-what-couples] a formation's couplings are its blanket: blanket-alike before n + 2 exactly where alike through the couplings up to n | n=6 | iff | law | opened
+  - carrier: coupling laws built from a web, any model, policy and environment · concl: BlanketAlike (n+2) iff AlikeThroughUpTo n; internal courses then agree; in the open loop every internal reading selects through the couplings
+  - modules: BlanketCouplings, Blanket, Selection · lean: Becoming.BlanketCouplings.blanket_iff_through, Becoming.BlanketCouplings.internal_through_couplings, Becoming.BlanketCouplings.internal_selectsThrough
+  - general: Becoming.BlanketCouplings.blanket_iff_through (some) · union:  · kernel: none
+- **P10-003** [factor-through-what-couples] a choice is safe on an observation cell exactly where it is a common response of the judgment on that cell; common responses survive narrowing | n=4 | iff | law | opened
+  - carrier: a one-step judging process over beliefs/observation cells · concl: response is common over a set iff admissible at every member; antitone in the belief; a policy implements correction iff each cell has a common response
+  - modules: Inquiry, CorrectionBoundary (periphery) · lean: Becoming.commonResponse_judge_iff, Becoming.commonResponse_antitone, Becoming.safeOn_iff_commonResponse
+  - general: Becoming.commonResponse_antitone (some) · union: a policy on observations exists iff the target is constant on fibres of the observation in the guarantee sense: the same shape as Modal.exactSummary_iff_fibers, with 'common response' as the fibrewise… · kernel: possibly: state commonResponse_judge_iff as a case of Modal factorizing_cert_iff_closed (INFERRED, not checked)
+- **P10-028** [factor-through-what-couples] an inactive or unsupported formation leaves no descendant; a listing wholly outside the giving region leaves no offspring; every member inactive empti… | n=5 | sufficient | law | opened
+  - carrier: flows with descent; RootForms' relational form · concl: childless; group childless; next generation empty
+  - modules: Evolution, GroupEnding, RootForms · lean: Becoming.Flow.unsupported_childless, Becoming.Flow.DescendsAt.supported, Becoming.GroupEnding.Flow.all_end
+  - general: Becoming.RootForms.outside_leaves_no_offspring (none) · union: re-prove GroupEnding.Flow.all_end and Flow.unsupported_childless from RootForms.outside_leaves_no_offspring (relational: giving within giving-from-a-region, descent within giving), so the amount-free … · kernel: none: a relational closure fact ('nothing outside the region's giving is reached'), near Modal.Closed
+- **P10-037** [factor-through-what-couples] descent forms no new dependence: inheritance, the reading of drawing, and no descendant depending on what its giver did not draw on are one (with stab… | n=11 | iff | law | words
+  - carrier: webs and flows with descent; RootForms relational form · concl: nothing depending before ⇒ nothing depending after; forms anew iff the giver drew on what it did not hold; four cases
+  - modules: Transmission, RootForms · lean: Becoming.Flow.no_new_dependence, Becoming.RootForms.descent_forms_no_dependence, Becoming.Web.inheritsAt_iff_not_formsAnew
+  - general: Becoming.RootForms.descent_forms_no_dependence (none) · union: re-prove Flow.no_new_dependence from RootForms.descent_forms_no_dependence plus 'coming to stand under balance is given to' (card 6) · kernel: none
+- **P10-050** [factor-through-what-couples] a summary is exact (its traces are the images of traces) iff projected one-step possibilities agree; every prefix-closed language is a process's histo… | n=3 | iff | law | words
+  - carrier: processes and maps; history languages · concl: local exact iff trace exact; feasible words preserved; language realized by histories with no finite-memory premise
+  - modules: GenerativeCore, HistoryLanguages · lean: Generative.local_exact_iff_trace_exact, Generative.projected_trace_iff, Becoming.HistoryLanguages.realizes_feasible
+  - general: Generative.local_exact_iff_trace_exact (some) · union:  · kernel: a VSimulation/bisimulation reading in Enriched may cover 'local exact ⇔ trace exact' (INFERRED)
+- **P10-056** [factor-through-what-couples] propext is the lumping of every reading by interderivability; formula readings respect iff with no axiom; what is lost is the course of transport | n=5 | iff | law | opened
+  - carrier: Prop; readings into any type · concl: lumped_iff; extensional_iff_lumped; formula read_congr; iff witnesses unique; transport along rfl is identity
+  - modules: PropositionIdentity · lean: Becoming.PropositionIdentity.lumped_iff, Becoming.PropositionIdentity.extensional_iff_lumped, Becoming.PropositionIdentity.Formula.read_congr
+  - general: Becoming.Learning.goAlike_iff_lumped (none) · union:  · kernel: none
+- **P10-067** [factor-through-what-couples] which readings of a hexagram the laws go alike across (lumpings): inner lines, lines 3–4, classes, oppositions, parity of the count, complement pairs;… | n=10 | iff | law | opened
+  - carrier: laws on Hexagram; readings into finite types · concl: Lumped q (q ∘ law) holds or fails at named pairs
+  - modules: HexagramLaws, HexagramPlaces, HexagramSequences, Hexagrams, HexagramSites · lean: Becoming.Hexagram.opposition_lumped, Becoming.Hexagram.MarkedLines.shown_not_lumped, Becoming.Hexagram.nuclear_two_lumped
+  - general: Becoming.Learning.goAlike_iff_lumped (some) · union:  · kernel: Learning.Lumped is the 'summary carries its own law' test = ProjectedLaws.reduced_law_exists_iff; the kernel's Modal exactSummary is its relational fo…
+- **P2-001** [factor-through-what-couples] a projection carries a determined law exactly where configurations alike under it go alike | n=9 | iff | law | opened
+  - carrier: a relational process P : S -> A -> S -> Prop and a description pi : S -> K · concl: some determined process on K that P's step factors through exists iff GoAlike P pi (pi-equal configurations go by one move to pi-equal ones); with matching, the image represents every finite path
+  - modules: Mechanism, Laws, LumpingCore, LearningRuns, LawAlongRun · lean: Becoming.carries_law_iff, Becoming.image_determined_iff, Becoming.Learning.goAlike_iff_lumped
+  - general: Becoming.image_determined_iff (some) · union: One statement: for a step relation and a description, a determined image exists iff the description's kernel is Modal.Closed under the step (GoAlike). reduced_law_exists_iff, goAlike_iff_lumped, carri… · kernel: Modal would carry: Closed (fun s s' => pi s = pi s') along a relation family -> factorization iff (a relational exactSummary_iff_fibers with a step); …
+- **P2-002** [factor-through-what-couples] a law along one run under a relation: some process going alike admits the run's steps exactly where the run is consistent | n=8 | iff | law | opened
+  - carrier: one run r of a process P, a relation E (equivalence for the reverse direction) or a projection, steps before t · concl: exists Q going alike under E admitting r's steps before t iff any two of those steps from E-related configurations by one move reach E-related ones; the record read under E is the least witness; consistency is downward closed in t
+  - modules: LawAlongRun · lean: Becoming.Run.law_under_iff, Becoming.Run.law_through_iff, Becoming.Run.law_through_dependence_iff
+  - general: Becoming.Run.law_under_iff (all) · union:  · kernel: none: already one law and its cases inside the module
+- **P2-003** [factor-through-what-couples] built cases where a description has no law of its own, or has one though the whole is not determined | n=5 | witness | witness | words
+  - carrier: small Boolean and Nat processes (Coarse, Switching, Stuck, Unseen, Changing, Constant) · concl: a coarse projection goes alike though P is not determined; a state whose rule flips has no state law from step 2; going alike does not give matching; a coupling fixed at the start and the changing coupling disagree on consistency
+  - modules: Mechanism, LawAlongRun · lean: Becoming.Switching.no_state_law, Becoming.Coarse.carries, Becoming.Stuck.goAlike_not_matches
+  - general: Becoming.carries_law_iff (some) · union:  · kernel: none
+- **P2-004** [factor-through-what-couples] a system changing its own rule: the state has a law of its own exactly where the rule makes no difference to the state's step | n=4 | iff | restatement | opened
+  - carrier: pairs (rule, state) with F : R -> X -> U -> X and G : R -> X -> R; periphery: Hebbian networks, update routes · concl: GoAlike (adaptive F G) fst iff F g x u = F g' x u for all g g' x u; on a stretch where the rule stays g the state's steps are those of g's law
+  - modules: Mechanism, outside core: LearningCorrespondence · lean: Becoming.adaptive_state_law_iff, Becoming.Run.steps_by_rule, Becoming.LearningCorrespondence.hebbian_activity_law_iff
+  - general: Becoming.carries_law_iff (none) · union: adaptive_state_law_iff is carries_law_iff at pi = fst plus a lemma 'GoAlike on a product through fst iff the first component's next ignores the second'; the periphery's hebbian/updating laws re-prove … · kernel: none beyond P2-001
+- **P2-018** [factor-through-what-couples] a selection through an old relation stays through a new one exactly where the new relation makes alike only what the old does | n=6 | iff | law | opened
+  - carrier: relations old,new : X -> X -> Prop (old an equivalence); readings; webs with couplings up to steps; runs' lump… · concl: every selection Through old is Through new iff new ⊆ old; a pair merged by new and told apart by old loses a selection (constructive); adding a fresh reading gains one; along a run whose steps keep distinctions every trace keeps t…
+  - modules: Revision · lean: Becoming.Learning.Training.keeps_through_iff, Becoming.Learning.Training.lost_choice, Becoming.Registration.retained_gains
+  - general: Becoming.Learning.Training.keeps_through_iff (some) · union: Training.Through, Web.SelectsThrough (sampled or not) and Relabel.Equivariant are three names for 'closed under a symmetric indistinguishability'. One kernel statement 'for E an equivalence, (forall P… · kernel: Modal: Closed antitone in the relation, and its converse for an equivalence (keeps_through_iff at generality of Modal.Closed)
+- **P2-032** [factor-through-what-couples] a selection through a map is right about what matters exactly where what matters is read off the map | n=5 | iff | restatement | opened | CLAIMED
+  - carrier: maps r : K -> V, predicates p : K -> Prop or values f · concl: p is Through equality of r iff p = q o r for some q; some equivariant selection selects exactly p iff p is read off r; a tie of r separating p makes every such selection wrong; acts apart come from states apart and states apart fr…
+  - modules: Learning, Unread · lean: Becoming.Learning.through_iff_reads, Becoming.Learning.selects_right_iff, Becoming.Learning.selects_not_right_of_parted
+  - general: Becoming.Kernel.Modal.exactSummary_iff_fibers (none) · union: through_iff_reads should be stated as the kernel's factorization law with Agree := equality of r (a 3-line proof that would go). selects_right_iff then follows from it and Relabel's witness. · kernel: Modal: a form of exactSummary_iff_fibers for a function-valued summary without the live relation, '(Closed (fun i j => r i = r j) p) <-> exists q, p =…
+- **P2-047** [factor-through-what-couples] sensitivity is the least coupling: a law reading finitely many conditions reads through every coupling by which what it is sensitive to couples in | n=3 | iff | law | opened
+  - carrier: exchange laws on webs with conditions possibly infinite · concl: a law of what has stood gives alike on histories agreeing on what it is sensitive to; it reads through the sensitivity coupling, and every coupling it reads through contains it up to double negation; insensitive to all, it gives a…
+  - modules: Sensitivity · lean: Becoming.ExchangeLaw.ReadsFinitely.least_coupling, Becoming.ExchangeLaw.ReadsFinitely.alike_of_insensitive, Becoming.alike_of_sensitive_agree_within
+  - general: Becoming.ExchangeLaw.ReadsFinitely.least_coupling (none) · union:  · kernel: none
+- **P2-048** [factor-through-what-couples] binding-preserving substitution: readings through parts agree exactly where the parts agree | n=7 | iff | law | opened | CLAIMED
+  - carrier: a family of readings reading only through parts, each part read directly; periphery: a typed term language · concl: two configurations agree under every reading iff they agree at every part; a replacement agrees iff its supplied configuration agrees at every part; in the term language substitution evaluates as supplying grounds, re-proved by th…
+  - modules: Readout, outside core: InferentialSubstitution, SubstitutionCorrespondence · lean: Becoming.Readout.agree_iff_parts, Becoming.Readout.supplied_agree_iff_parts, Generative.InferentialSubstitution.all_terms_agree_iff_positions
+  - general: Becoming.Readout.agree_iff_parts (some) · union: The periphery's direct proof of all_terms_agree_iff_positions could go, leaving the core law as its reason (record #4 says both exist). · kernel: none
+- **P2-059** [factor-through-what-couples] common responses across question languages: a common response exists exactly where some one act meets the requirement at every endpoint of every finit… | n=12 | iff | mixed | words
+  - carrier: situations with readings (relations) and response requirements; grids, rafters, two-round responses · concl: exact reduced encodings support one response relation; a finer reading preserves every distinction iff it preserves every common response; shared through both readings iff through their union, iff an act meets every path endpoint;…
+  - modules: outside core: PresentationResponse, OverlappingReadings, TwoRoundResponse, WholeReading, ReachableReadings, TwoRoundGrid · lean: Becoming.OverlappingReadings.shared_response_iff_paths, Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses, Becoming.WholeReading.common_answer_iff
+  - general: Becoming.Learning.Training.keeps_through_iff (none) · union: shared_response_iff_paths is 'Through R1 and Through R2 iff Through (equivalence closure of R1 ∪ R2)' plus the factor law; with the kernel Closed this is Closed (R1 ∪ R2)* — a one-statement union with… · kernel: Modal: Closed under a union of relations iff Closed under each; Closed under R iff under its reflexive-transitive closure
+- **P3-010** [factor-through-what-couples] a next step that reads only one coordinate re-absorbs a perturbation of the other; unread coordinate leaves courses alike | n=9 | iff | mixed | opened
+  - carrier: laws on S x R (state, rule) or A x B x R (share, beyond, rule) under Pace's two-level step; process with adapt… · concl: from configurations alike on the read part, orbits agree from the next step (Pace) or at every step on the read part; iff Unread; the class of share, rule, count is constant under every schedule exactly where Unread; the state's c…
+  - modules: PaceCore, Branching, Capture, ClosedCapture, GrammarRegularity · lean: Becoming.Law.perturbation_reabsorbed, Becoming.Law.reabsorbed, Becoming.Law.perturbation_drawnInto
+  - general: Becoming.Learning.goAlike_iff_lumped (some) · union: one law: a step factors through a projection exactly where courses from projection-alike starts stay projection-alike (goAlike_iff_lumped); perturbation_reabsorbed, Captured, unread_course, adaptive_c… · kernel: Modal exactSummary_iff_fibers stated for the step map (a dynamic exact summary), so that goAlike_iff_lumped is its iterate
+- **P3-043** [factor-through-what-couples] a law of what has stood reads through couplings; with finitely many conditions the coupling is its sensitivity | n=8 | iff | law | words
+  - carrier: exchange laws on level histories · concl: two histories alike through the couplings give alike, so the rest responds through its couplings; every nonanticipating law reads through the coupling of everything; through its sensitivity; conversely no sensitive condition left …
+  - modules: Counterfactual · lean: Becoming.ExchangeLaw.Through.responds, Becoming.ExchangeLaw.Nonanticipating.through_all, Becoming.ExchangeLaw.Nonanticipating.through_sensitive
+  - general:  () · union: Through.responds as the fibre law: an exchange law factoring through the coupling-restricted history is constant on its fibres · kernel: Modal exactSummary_iff_fibers applied to histories up to t
+- **P3-059** [factor-through-what-couples] choosing through a fold of what couples in is selection through the couplings; a part beyond the coupling (or pool) closure does not change the choice | n=2 | sufficient | library | words
+  - carrier: choosers over folds of prefixes (ChoiceCountCapture) · concl: histories alike through couplings chosen alike; withholding a part acting beyond the closure keeps the choice; pooled folds select through pooled couplings
+  - modules: ChoiceCountCapture · lean: Becoming.ChoiceCountCapture.chosen_alike, Becoming.ChoiceCountCapture.unchosen_beyond_coupling, Becoming.ChoiceCountCapture.pooled_unchosen_beyond
+  - general:  () · union:  · kernel: none
+- **P4-028** [factor-through-what-couples] the carried amount is the most difference that can arrive: for every law of what has stood with given strengths and every two balanced flows, every ga… | n=5 | iff | law | opened
+  - carrier: two balanced Flows following a nonanticipating ExchangeLaw with strengths k; conditions listed once · concl: gap ≤ a for all such ⇔ carried ≤ a; gap_within_order_iff
+  - modules: Propagation, Loops, Remainder · lean: Becoming.most_difference_arrives, Becoming.carried_attained, Becoming.gap_le_polynomial
+  - general: Becoming.most_difference_arrives (all) · union:  · kernel: Enriched's IsScaleDPI (non-expansion) is the abstract form of 'gap ≤ carried'; whether carried is a VSimulation bound was not checked
+- **P4-031** [factor-through-what-couples] gap arithmetic of two balanced flows: a level's difference changes by the difference given less taken; strength is a Lipschitz bound of an exchange in… | n=4 | sufficient | law | opened
+  - carrier: two Flows on Webs; ExchangeLaw · concl: gap(t+1) ≤ gap + exchange gaps; strengths add; carried_pos_iff; levels alike where nothing conveyed
+  - modules: Propagation · lean: Becoming.gap, Becoming.ExchangeLaw.RespondsWithin, Becoming.carried_pos_iff
+  - general:  () · union:  · kernel: Enriched quasi-distance: gap is distNat; strengths are scale-DPI constants. A kernel statement 'a map with Lipschitz constants k is non-expanding for …
+- **P4-032** [factor-through-what-couples] what nothing reads is carried nowhere: two balanced courses under a law that reads a schedule, apart at the start only in a stock no formation outside… | n=5 | sufficient | law | opened
+  - carrier: two balanced Flows following an ExchangeLaw with ReadsAt / ReadsBelow · concl: ∀ t ≤ T, others alike and stock gap = d
+  - modules: Thresholds · lean: Becoming.unread_carried_nowhere, Becoming.break_carried_nowhere, Becoming.held_while
+  - general: Becoming.held_while (some) · union: One statement: two balanced courses whose exchanges agree whenever their histories agree on what is read, apart only in an unread stock, stay alike elsewhere with the gap held until it is read. Thresh… · kernel: Modal's 'ParamIndep / factorization through a fibre' is the abstract shape (a law constant on fibres of a reading); stating held_while as 'a run of a …
+- **P4-033** [factor-through-what-couples] differences below the threshold: for flows whose exchange follows a formation's couplings, a difference on a stock coupled in by threshold only stays … | n=15 | sufficient | law | opened
+  - carrier: two Flows with ExchangeFollows W L' W' obs g; Web.raise · concl: difference_kept; subthreshold_alike(_always); policy_keeps_difference; break_not_bounded; difference_changes_after_divergence
+  - modules: Testing, Runaway, Rejoining · lean: Becoming.Flow.difference_kept, Becoming.Flow.subthreshold_alike_always, Becoming.Web.break_not_bounded
+  - general: Becoming.Flow.difference_kept (some) · union: see P4-032 · kernel: see P4-032
+- **P4-058** [factor-through-what-couples] a way of units on a stock: units with need, use and kids; after w x keeps the kids of met units; taken is total use; left is RegimeMargin.step; genera… | n=7 | definition | mixed | words
+  - carrier: LineOnAStock / WayStepCore: List U × Nat · concl: after_alike; left_of_taken; after_append; alike_iff (every unit has a kid); needs_after_iff; mem_generation; Holds/Regime defs
+  - modules: WayStepCore, LineOnAStock · lean: Becoming.LineOnAStock.after_alike, Becoming.LineOnAStock.alike_iff, Becoming.LineOnAStock.mem_generation
+  - general:  () · union:  · kernel: none
+- **P4-060** [factor-through-what-couples] ways_alike: two courses of one way under two givings, uses and starts have the same way up to n wherever their levels meet the same needs at each step… | n=1 | sufficient | law | words
+  - carrier: LineOnAStock courses · concl: same way up to n; born_alike
+  - modules: LineOnAStock, SelectionTerm · lean: Becoming.LineOnAStock.ways_alike, Becoming.LineOnAStock.born_alike, Becoming.LineOnAStock.family_eq
+  - general:  () · union:  · kernel: none
+- **P4-061** [factor-through-what-couples] takes_nothing: units of a decidable Z taking nothing whose kids stay in Z leave level and the rest of the way unchanged at every step, yet whether the… | n=1 | sufficient | law | words
+  - carrier: LineOnAStock with strip Z · concl: same level and same way without Z; ending can differ
+  - modules: LineOnAStock · lean: Becoming.LineOnAStock.takes_nothing, Becoming.LineOnAStock.strip
+  - general:  () · union:  · kernel: none
+- **P5-007** [factor-through-what-couples] a comparison read only on what a part has reached gives the same verdict as the continuation condition | n=8 | iff | law | opened
+  - carrier: a balanced flow, levels with and without a part, significances · concl: retaining, not adding, inclusion and exceeding come out the same as under the continuation condition; two significances agreeing there give the same four comparisons
+  - modules: Feedback, Retaining, Admission, Significance, Frame, Boundaries · lean: Becoming.Flow.Balances.comparison_local, Becoming.Flow.Balances.retains_transfer, Becoming.Flow.Balances.comparison_within_reach
+  - general: Becoming.Flow.Balances.comparison_local (some) · union: Already one chain: comparison_local <- retains_transfer/not_adds_transfer; comparison_within_reach <- comparison_local; closed_comparison and presupposed_comparison <- comparison_within_reach. A singl… · kernel: none beyond P5-006
+- **P5-035** [factor-through-what-couples] regrouping claims: a regrouped frame recovers each claim exactly where a realized group has all members realized; fidelity on a web iff equal least re… | n=4 | iff | law | opened | CLAIMED
+  - carrier: frames regrouped by a map on claims; webs with decided requirements · concl: RespectsAt q s iff forall c, group realized iff claim realized; inclusion passes to groups always, back with fidelity; admission iff the profile meets the least levels; faithful on every path iff least levels equal in a group
+  - modules: Regrouping · lean: Becoming.Frame.respectsAt_iff, Becoming.Frame.regroup_retains_iff, Becoming.Web.admits_iff_requiredLevel
+  - general: Becoming.Kernel.Modal.exactSummary_iff_fibers (none) · union:  · kernel: none; claimed by a kernel session (Regrouping)
+- **P6-061** [factor-through-what-couples] a selection through couplings is blind to an act that differs only beyond the closure: selection, training, readers' standing and counts alike | n=9 | sufficient | law | opened
+  - carrier: two balanced flows or two generated courses; a group's coupling closure; exchange laws reading through couplin… · concl: every selection through any member of the closure selects the two flows alike at every step; readers stand alike; standing counts equal; trainings through r's couplings train candidates alike; approaches blind beyond the pool's un…
+  - modules: SelectionGap, ReadingsPersist, ReadingsSpread, Training, SelectionPool · lean: Becoming.Flow.act_unselected, Becoming.act_courses_unselected, Becoming.reader_kept_alike
+  - general: Becoming.Flow.alike_within_coupling (some) · union: the two chains (alike_within_coupling for acts; uncoupled_beyond_coupling for pools) as cases of Flow.alike_within_closed (Testing.lean:531, region closed under CoupledFrom) if both regions are such c… · kernel: Kernel Modal: exactSummary_iff_fibers / factorization would be the reason (a selection factoring through what couples is constant on fibres); not reac…
+- **P6-062** [factor-through-what-couples] confinement: beyond the responsive reach the two flows are alike, and comparison within it is exact | n=9 | sufficient | law | opened
+  - carrier: two flows, two webs, a part; responsive reach = closure under 'a exchanges with a condition coupled into b' in… · concl: alike through every formation beyond the reach at every step; totals alike; difference reaches it before no step; retaining ↔ including within the reach (double negated; decidable gives the plain cover)
+  - modules: Response, Testing · lean: Becoming.Flow.alike_beyond_response, Becoming.Flow.alike_within_closed, Becoming.Flow.withinResponse_iff_coupling
+  - general: Becoming.Flow.alike_within_closed (some) · union:  · kernel: see P6-061
+- **P6-063** [factor-through-what-couples] response witnesses: trophic cascade and escalation loop | n=4 | witness | witness | words
+  - carrier: Trophic and Loop flows · concl: the forest lies within the wolves' responsive reach their part does not reach; with the act the first is unsupported at step 2 though its own exchange is the same
+  - modules: Response · lean: Becoming.Trophic.forest_within_response, Becoming.Trophic.responsive_comparison, Becoming.Loop.returns
+  - general:  (none) · union:  · kernel: none
+- **P6-077** [factor-through-what-couples] training installs only what the selection reads through the selector's couplings | n=9 | iff | law | opened | CLAIMED
+  - carrier: learners' candidate act laws; situations; trainings, rewards, local searches · concl: candidates giving alike along their courses are trained alike; nothing off the courses beyond what the lumping lumps is installed; trained alike by every training through r's couplings ↔ levels alike through them (Web.selects_alik…
+  - modules: Training · lean: Becoming.Training.trained_alike_iff, Becoming.Training.trained_alike_of_along, Becoming.Training.free_where_unlumped
+  - general: Becoming.Web.selects_alike_iff (some) · union: trained_alike_iff as selects_alike_iff composed with the training's levels map, if not already so · kernel: Kernel Modal factorizing_cert_iff_closed would be the reason (a selection factors through a summary iff constant on fibres)
+- **P6-078** [factor-through-what-couples] computed commons: restraint settled at weight ≥ 1 when the rest draws within renewal, at no weight when it outruns it | n=2 | witness | witness | words | CLAIMED
+  - carrier: Training.Commons · concl: as in the record; search start decides
+  - modules: Training · lean: Becoming.Training.Commons.renewed_both_settle, Becoming.Training.Commons.outrun_neighbourhood_decides
+  - general:  (none) · union:  · kernel: none
+- **P7-016** [factor-through-what-couples] determinacy is determinacy up to likeness with the claims naming configurations | n=4 | iff | law | opened
+  - carrier: frames (processes with claims) · concl: each determinacy theorem is the named instance of one up to likeness; going alike through likeness iff determined at every configuration; runs alike stay alike; noise forgotten: determined up to likeness iff noise makes no differe…
+  - modules: Branching, Likeness · lean: Becoming.goesAlike_iff, Becoming.forget_inputs_determinedAt_iff, Becoming.determined_iff_named
+  - general:  () · union:  · kernel: none
+- **P7-017** [factor-through-what-couples] a coarse description carries a law exactly where an equivalence on it goes alike (fibre consistency) | n=3 | iff | law | opened
+  - carrier: a process P on S, a projection pi to K; for Laws.lean a deterministic next with a section · concl: exists a determined Q on K that P factors through iff exists an equivalence E respecting claims under which P goes alike (carries_law_alike_iff); image determined iff alike-in-image go alike; the image is no longer the least carri…
+  - modules: Likeness, Laws · lean: Becoming.carries_law_alike_iff, Becoming.image_determinedAt_iff, Becoming.goAlikeUnder_iff_alike
+  - general: Becoming.ProjectedLaws.reduced_law_exists_iff (none) · union: one fibre law: a step relation P factors through pi into a relation Q with property X iff the kernel of pi (or an equivalence above it) goes alike under P; equality/section gives reduced_law_exists_if… · kernel: Modal would need exactSummary lifted from an answer to a step: "a summary carries a step law iff it goes alike on fibres", relational, at an arbitrary…
+- **P7-067** [factor-through-what-couples] joint plans lift through a description exactly where it matches parts | n=9 | iff | law | opened | CLAIMED
+  - carrier: ternary joint relations J, descriptions pi, codes · concl: every plan is realized at pi s under jointImage iff at s; parts lift from each iff having one description matches parts; through the jointly-alike description they lift with no premise; through same-joint-tests under compactness a…
+  - modules: Composition, JointPlans, JointCorrespondence, Likeness · lean: Becoming.JointPlan.realizes_image_iff, Becoming.liftsFromEach_iff, Becoming.JointPlan.realizes_code_iff
+  - general: Becoming.liftsFromEach_iff (some) · union: matching parts is going alike for a ternary relation; one fibre law for n-ary relations would cover carries_law_alike_iff (binary step) and liftsFromEach_iff (ternary joint) · kernel: the relational fibre law of the likeness card, stated for relations of any arity
+- **P7-085** [factor-through-what-couples] going alike («同行») is constancy with a fixed successor; lumping read on models | n=1 | iff | law | opened
+  - carrier: relations R and E on a type; maps · concl: constancy iff going alike with a successor available; with a successor everywhere a class going alike lies in the core; with a fixed successor the core goes alike (coarsest class inside that does); going alike keeps lines alike; a…
+  - modules: GrammarLaws · lean: Becoming.«局定后则有常当且仅当同行可续», Becoming.«同行»
+  - general: Becoming.«同行» (some) · union:  · kernel: see the fibre-law card
+- **P8-008** [factor-through-what-couples] a law is carried through a summary exactly where the summary's fibres go alike (fibre consistency) | n=10 | iff | mixed | opened | CLAIMED
+  - carrier: a process or law next : S → A → S, a map π : S → K; nondeterministic variant with futures · concl: ∃ determined Q factoring through π ↔ π s = π s' → π (next s a) = π (next s' a); read law exact on futures ↔ π-merged configurations have the same futures; commuting with each move commutes with every word
+  - modules: Mechanism, Readout, Unfolding, JointPhase, Weighted, Laws · lean: Becoming.carries_law_iff, Becoming.Readout.law_through_iff, Becoming.Readout.futures_through_iff
+  - general: Becoming.carries_law_iff (some) · union: one law: for a step relation and a map π, a law on K factors the step through π ↔ the kernel of π is a congruence (determined: GoAlike) / a bisimulation (feasible words) / one-step lumpable (weighted)… · kernel: Modal.exactSummary_iff_fibers is the closest anchor but is about ContextEq of live predicates; the kernel would need the congruence form 'Closed (ker …
+- **P8-009** [factor-through-what-couples] summaries that carry futures but not endpoints, or merge what differs | n=3 | witness | witness | words
+  - carrier: built cases: extend-by-one process with a one-bit code; a control/register pair with integer amplitudes · concl: futures carried while one step moves an endpoint's code; the local pair carries no law while a cross-term summary does; that summary still merges different register densities
+  - modules: SummaryFutures, JointPhase · lean: Becoming.SummaryFutures.endpoint_moved, Becoming.JointPhase.no_local_pair_update, Becoming.JointPhase.summary_omits_other_relations
+  - general:  () · union:  · kernel: none
+- **P8-012** [factor-through-what-couples] a description lifts a joining exactly where sharing a code is a bisimulation of the joining's frame; trees of joinings then lift | n=5 | iff | law | opened
+  - carrier: a joining on fragments F, a description π : F → K · concl: J.Lifts π ↔ Bisimulation J.frame J.frame (π x = π y); every finite binary tree then lifts; with branching-test codes, iff tests-equivalence is a bisimulation
+  - modules: Joining, Labelled · lean: Becoming.Joining.lifts_iff, Becoming.Joining.lifts_iff_sameBranchingTests
+  - general: Becoming.Joining.lifts_iff (some) · union: with P8-008 and P8-013: one 'exact image' law for a step relation of any arity (unary move, binary joining) through a map: image exact ↔ kernel of π is a bisimulation · kernel: a kernel statement of the bisimulation form of factorization, generic in arity, would serve P8-008, P8-012, P8-013
+- **P8-021** [factor-through-what-couples] requirement read off exchange as necessary response, the weakest sound local reading | n=6 | iff | law | opened
+  - carrier: laws or relations of exchange; webs read off a course · concl: a formation that exchanges is supported; the read web meets activity needing support for every need; necessary response is sound, local and implied by every sound local reading; worlds read off a relation of exchange carry the cen…
+  - modules: Reading, OverExchange · lean: Becoming.ExchangeRelation.respondsBelow_weakest, Becoming.ExchangeLaw.supported_of_responds, Becoming.World.ReadOffExchange
+  - general: Becoming.ExchangeRelation.respondsBelow_weakest (some) · union:  · kernel: none
+- **P8-046** [factor-through-what-couples] where a move is formed: part, rest, reading (claimed) | n=9 | iff | law | words | CLAIMED
+  - carrier: synchronized product of a part and a rest; readings of the configuration · concl: the move is formed by the part iff a policy of the part; through a reading iff lumped; moves formed by a list-held former repeat as a lasso; never-cycling moves need an unheld former
+  - modules: MoveFormation · lean: Becoming.Run.moves_lasso_of_rest_held, Becoming.lumped_iff_singleValued
+  - general: Becoming.Learning.goAlike_iff_lumped (some) · union:  · kernel: claimed by kernel sessions
+- **P8-047** [factor-through-what-couples] what couples into a formation is what it can respond to | n=6 | iff | law | opened
+  - carrier: laws of exchange reading through couplings; histories differing at one level at one step · concl: strength zero ↔ no response; a level not coupled in responds with strength zero; by threshold only a crossing passes, through the conjunction of requirements; by level the level passes; coupling by level not refuted ↔ some law res…
+  - modules: LevelCoupling, Loops · lean: Becoming.ExchangeLaw.respondsWithin_zero_iff, Becoming.ExchangeLaw.Through.respondsWithin_uncoupled
+  - general: Becoming.ExchangeLaw.respondsWithin_zero_iff (some) · union: the 'not read ⇒ no response' half as Modal.Closed under 'histories differing only at an unread level' · kernel: Modal.Closed suffices for the forward half; the converse (a response forces coupling) is a witness construction, not kernel
+- **P9-008** [factor-through-what-couples] a selection rewarding a rise of what a group couples into holds only where something outside the group's coupling is drawn or broken | n=2 | sufficient | law | opened
+  - carrier: a Flow on a Web with couplings obs and a group · concl: some formation takes from (or some dependence breaks on) a condition no member couples into
+  - modules: DrawnBeyond, SelectionReach · lean: Becoming.Flow.favours_breaking_beyond, Becoming.Flow.favours_reaching_beyond, Becoming.Flow.favours_reaching_beyond_inflow
+  - general: Becoming.Flow.Balances.rise_takes_beyond_inflow (all) · union:  · kernel: none
+- **P9-031** [factor-through-what-couples] a pool selects exactly what some member separates; reading another's couplings is pooling with it | n=9 | iff | law | opened
+  - carrier: a Web with couplings obs; selections through a formation's / pool's coupling up to t · concl: some pooled selection separates l, l' iff the pool does not couple them alike; pooled selections are a member's iff what it couples alike all do; selections through o's couplings are a's iff a's alike implies o's alike; majority r…
+  - modules: SelectionPool, Frame · lean: Becoming.Web.separates_all_iff, Becoming.Web.pooled_iff_member, Becoming.Web.anticipates_iff
+  - general: Becoming.Kernel.Modal.closed_antitone_rel (none) · union: One kernel law would make these cases: for a relation R whose classes are R-closed (reflexive-transitive), (forall P, Closed R P -> Closed R' P) iff (forall x y, R' x y -> R x y), and some closed P se… · kernel: the converse of Modal.closed_antitone_rel (refinement of agreements is exactly inclusion of closed predicates), at the generality of any relation with…
+- **P9-032** [factor-through-what-couples] an act differing only beyond a pool's coupling closure is selected alike by every pool within the closure; its admission change is selected by every p… | n=12 | iff | law | opened
+  - carrier: two balanced Flows from a common start, the rest following a law reading through coupling · concl: every pooled selection of a group within the closure selects the two flows alike at every step; a formation coupling them apart lies beyond the closure; its changed admission separates through every pool holding it and through non…
+  - modules: Selection, SelectionPool, PoolResponse, PoolCourse · lean: Becoming.Flow.unselected_beyond_pool, Becoming.Flow.act_alike_pool, Becoming.Flow.act_unselected_pool
+  - general: Becoming.Flow.act_alike_pool (some) · union: The 'selected alike' conclusions are all 'select factors through AlikeThroughAll and the two flows are AlikeThroughAll' - a two-step pattern; with card 031's kernel law each would read 'the flows are … · kernel: as card 031.
+- **P9-033** [factor-through-what-couples] coupling bounds what a group's acts respond to and does not fix it | n=5 | iff | law | opened
+  - carrier: an ExchangeLaw reading through coupling of formations outside a part · concl: selections through acts are selections through pooled coupling; members exchange alike by every through-law iff all couple alike (exact); the zero law reads through every coupling, and some through-law responds differently
+  - modules: PoolResponse · lean: Becoming.ExchangeLaw.Through.selectsThroughAll, Becoming.ExchangeLaw.Through.acts_separate_member, Becoming.ExchangeLaw.ofClass_through
+  - general:  () · union:  · kernel: none (the 'not fixed' half is a witness pair: zero law vs ofClass law)
+- **P9-034** [factor-through-what-couples] Clearing and Loop witnesses: separated without response; response returns through the closure | n=6 | witness | witness | words
+  - carrier: Clearing and Loop built flows · concl: the clearer's pool selects the cleared and spared worlds alike, every pool holding the dweller separates them at step three; within a closure is not separated; the second's response returns to the first
+  - modules: SelectionPool, PoolResponse, PoolCourse · lean: Becoming.Clearing.acts_alike, Becoming.Clearing.within_closure_unseparated, Becoming.Clearing.separated_unresponded
+  - general:  () · union: Clearing is one carrier for SelectionPool, PoolResponse and (unrecorded) RelativePosition Clearing.* theorems. · kernel: none
+- **P9-035** [factor-through-what-couples] a cascade: once members read only earlier acts, worlds alike before k give the same acts forever | n=9 | sufficient | law | opened
+  - carrier: members acting in turn on own coupling and the list of earlier acts (Turns) · concl: two worlds alike through couplings before k give the same act list at every length; every selection reading the first N acts selects them alike; copying is a cascade from member two
+  - modules: Cascade, ReachedCascade · lean: Becoming.Turns.acts_alike_of_cascade, Becoming.Turns.cascade_through, Becoming.Turns.acts_alike_along
+  - general: Becoming.Turns.cascade_through_along (none) · union: Real union: Cascade.cascade_through and acts_alike_of_cascade become corollaries of the ReachedCascade forms via readsOnlyActsAlong_of_from; the step lemmas are already identical skeletons. · kernel: none; Training.Through is the 'factor through' that card 031's kernel law would cover.
+
+## gfp-kept-region
+- **P1-004** [gfp-kept-region] a class is kept n steps exactly where a branching plan keeps it; assembling plans is choice over the observed values | n=9 | iff | law | opened
+  - carrier: process with a map of steps to kept values, guard, allowed moves · concl: KeptFor n B iff exists Plan n keeping the guard from B; over every process of a universe, this iff ChoiceOver O alpha for every alpha
+  - modules: Keeping, Viability, ContinuationCorrespondence (periphery) · lean: Becoming.Viability.keptFor_iff_plan_of_choice, Becoming.Viability.plans_iff_choice, Becoming.Viability.choiceOver_fin
+  - general: Becoming.Viability.keptFor_iff_plan_of_choice (some) · union: the one-step uniform-policy law (P1-001) and the n-step plan law are one induction on n with ChoiceOver at each layer; GuardHorizon.uniform_iff could be stated as KeptFor 1 of a seen class · kernel: none (ChoiceOver is a hypothesis, not a kernel axiom)
+- **P1-005** [gfp-kept-region] the largest region closed under a relation inside a requirement (所闭之承) and response common over a reading | n=5 | iff | law | opened | CLAIMED
+  - carrier: any carrier, a relation E, a region P · concl: box of P along the reflexive-transitive closure of E is inside P, closed under E, and holds every E-closed subregion of P; a common response exists iff every situation has an act whose requirement holds throughout its closure
+  - modules: CommonResponse, Viability · lean: Becoming.«所闭之承最大», Becoming.Viability.kernel_iff_held, Becoming.«共应当且仅当所闭之承遍»
+  - general: Becoming.«所闭之承最大» (some) · union:  · kernel: the kernel has Box and Gfp; it would need the lemma that Box along the reflexive-transitive closure is the gfp of P and Box E (the Viability twin is c…
+- **P1-021** [gfp-kept-region] the coarsest description that makes sense is the same future through the map (a core / coarsest bisimulation) | n=12 | iff | mixed | opened
+  - carrier: determined law read through a map o; 文 (value sequences) with the successor law; frames by maps · concl: SameFuture keeps the values, carries the law and contains every such relation; a class keeping values and carrying the law is coarsest iff it merges exactly SameFuture; SameFuture is the core of the value class under the step
+  - modules: IdentificationRuns, GrammarCourse, Labelled, Description · lean: Becoming.Law.sameFuture_coarsest, Becoming.Law.coarsest_iff, Becoming.Law.coarsest_iff_core
+  - general: Becoming.Law.sameFuture_coarsest (some) · union: retire SameAhead.next_by_root for SameAhead.next and state Law.coarsest_iff_core as Law.coarsest_iff read through core_is_sameFuture; the core as Gfp of the bisimulation operator would make both cases… · kernel: Gfp on relations (S -> S -> Prop) or the remark that a relation is a predicate on pairs, so Modal.gfp_greatest applies to the bisimulation operator
+- **P1-064** [gfp-kept-region] the core of a class is approximated by stages from above; what a finite stage tells apart is not in the core | n=3 | iff | law | opened
+  - carrier: relations R, E (grammar) · concl: core lies in every stage; stages are the stages of inquiry; under the premise the core is exactly what no stage tells apart; Room witness
+  - modules: GrammarTesting, GrammarCandidates · lean: Becoming.«核在每层之内», Becoming.«层即诘», Becoming.«每层不分而有常则核当且仅当每层不分»
+  - general: Becoming.«核在每层之内» (some) · union: AlikeTo F F k as «层» of the frame's step relation, so Likeness's depth laws and GrammarTesting's stage laws are one · kernel: Gfp iteration from above (Kleene-style approximants of a gfp) is not in Modal; with it, both the stage law and AlikeTo would be its cases
+- **P10-045** [gfp-kept-region] a quantity kept by every ungated step is kept along every course of ungated moves; a change is located at a gated step (copy moves, rule adoption) | n=9 | iff | law | opened
+  - carrier: any process with a gate on moves · concl: kept along ungated courses ↔ KeptBy; a changing course contains a gated move and splits prefix/gated step/rest; RuleHandoff: only adoption changes the rule
+  - modules: Gated, RuleHandoff, Copying, CopyingInstances (periphery) · lean: Becoming.Gated.kept_along_iff, Becoming.Gated.change_passes_gate, Becoming.RuleHandoff.rule_kept
+  - general: Becoming.Gated.kept_along_iff (some) · union: Gated.KeptBy as Invariant (or a Modal.Closed set) of the gate-restricted process; then kept_along_iff is Invariant-along-trace and Copying.extends_along_iff is the same with a prefix order in place of… · kernel: Modal's Closed/Box for 'closed under every step' at process level (Box over traces); no new kernel statement
+- **P10-061** [gfp-kept-region] the stock buys time exactly where the rebuild draws on the level | n=4 | iff | law | words
+  - carrier: the reader-rebuilding net (four members) · concl: reader present after k+1 steps from level ≥ 2(k+1) iff rebuilt from the level; region where present is closed under supplied steps; empty-level state closed
+  - modules: ReaderRebuilding · lean: Becoming.ReaderRebuilding.«以储买时当且仅当取于储», Becoming.ReaderRebuilding.«供则读者之域闭»
+  - general:  () · union:  · kernel: none
+- **P10-077** [gfp-kept-region] periphery transmission machines: division/reconstruction inherits record and state; lineage consistency is kept along traces with no aggregation, so b… | n=7 | sufficient | law | words
+  - carrier: periphery event machines · concl: inheritance per step; invariant along every trace ⇒ connected positions share a founder; returns after two
+  - modules: DevelopmentalAssociation, LearnedProcedureTransmission, GenerativeBoundary (periphery) · lean: DevelopmentalAssociation.trace_preserves_lineage, LearnedProcedureTransmission.cycle_transmits, GenerativeBoundary.FixedSelector.selector_preserved_by_step
+  - general: Becoming.Invariant (Frame) (none) · union: route the per-machine trace induction through Frame Invariant / Gated.kept_along · kernel: none
+- **P2-014** [gfp-kept-region] a reading kept by its update is a closed region of the policy loop, and keeping a task is leading into it from every state's reading | n=7 | iff | law | opened
+  - carrier: a joint world/state loop: world relation, sense, update; a reading B : M -> W -> Prop · concl: kept along every finite reach iff closed; with B kept, a policy keeps task K iff each state's act leads into K from its reading; the reading of every world and of none are kept (kept is not informative); pairwise shared safe acts …
+  - modules: ReadingLoop · lean: Becoming.ReadingLoop.kept_iff_closed, Becoming.ReadingLoop.closed_of_keptBy, Becoming.ReadingLoop.keeps_iff_leadsInto
+  - general: Becoming.«闭之及» (some) · union:  · kernel: none: the grammar already carries it
+- **P2-034** [gfp-kept-region] a reading is verifiable exactly where each point inside has a stretch through which only points inside pass: verifiable is open, refutable is compleme… | n=7 | iff | law | opened
+  - carrier: points read as ideals of a preorder of stretches; runs with finite stretches; Boolean sequences · concl: VerifiableBy K iff K ⊆ InteriorBy K; the interior is verifiable and largest; open classes are those meeting an upper set; verifiable readings hold unions and finite meets; on runs, Horizon's Verifiable is this; some move true is v…
+  - modules: Verification, ModelStatements · lean: Becoming.Ideals.verifiableBy_iff_interior, Becoming.Ideals.interiorBy_largest, Becoming.verified_largest
+  - general: Becoming.Ideals.interiorBy_largest (some) · union: Verification states each law twice, on ideals (Ideals.*) and on runs; the run forms already pass through verified_iff_interiorBy. Kernel join: InteriorBy = exists-indexed Box; a kernel statement 'the … · kernel: Modal: an interior operator from a family of relations (a union of Boxes) with largest/idempotent laws; optional
+- **P3-004** [gfp-kept-region] the future narrows: what can be had n steps on is kept, what cannot is drawn into it | n=4 | sufficient | restatement | opened
+  - carrier: determined law and any process · concl: Reachable n is absorbing/invariant; not Reachable n s -> s (necessarily) drawn into Reachable n at step n; not reachable at n -> not at any later step; returning gives reachable at every step
+  - modules: Attraction, Branching, Recurrence · lean: Becoming.Law.reachable_absorbing, Becoming.Branching.reachable_invariant, Becoming.Law.lost_drawn
+  - general: Becoming.Branching.reachable_invariant (none) · union: Law.* versions as Branching.* at Law.process with absorbing_iff_invariant · kernel: none
+- **P3-005** [gfp-kept-region] an invariant (absorbing) region is kept along every run and locks out its outside | n=3 | sufficient | mixed | opened
+  - carrier: process P / determined law / orbit of a step keeping a relation · concl: once inside, inside at every later step; outside cannot be reached; leaving needs a move that does not keep the region
+  - modules: Attraction, BandRest · lean: Becoming.Law.absorbing_iff_invariant, Becoming.Invariant.locks_out, Becoming.Run.stays
+  - general: Becoming.kept_onward / Invariant.reach (some) · union: one law: a predicate postfixed under each step taken is held along the trace (Modal.postFixed_trace_preserved); Run.stays, Absorbing.orbit, keeps_one_way (with R := rel on consecutive pairs) its cases · kernel: Modal.postFixed_trace_preserved at runs indexed by Nat with a per-step relation
+- **P3-011** [gfp-kept-region] kept for as many steps as a list is long is kept for good: the iterate at the list's length is the largest kept class | n=11 | iff | law | opened | CLAIMED
+  - carrier: monotone step on classes over a carrier with a list holding the start (PredicateIteration), instantiated at re… · concl: iter at |all| = iter at |all|+1 = every iterate = largest postfixed class inside the start; held/kernel/lasting/inquiry/continues iff in that iterate; reach within any n -> within |all|-1
+  - modules: PredicateIteration, CommonResponse, GuardHorizon, Keeping, Parting, GrammarCandidates · lean: Becoming.Iteration.iter_persists, Becoming.Iteration.iter_largest, Becoming.held_iff_iter
+  - general: Becoming.Iteration.iter_largest / iter_iff_stages (some) · union: already one law with many instances; the open union is below it: iter_persists as BoundedRankChain.stabilizes applied to the count of listed members in the iterate, and iter_largest as the finite case… · kernel: a counted (listed) form of Gfp: on a listed carrier the Gfp is reached at |all| iterates, from BoundedRankChain.stabilizes with rank = number of liste…
+- **P4-063** [gfp-kept-region] the line never ends exactly where it comes to a configuration that holds (even kids, every unit has kids, down, Regime along); a configuration the ste… | n=7 | iff | law | opened
+  - carrier: LineOnAStock; WayOfUnits (kids u = [u]); WayUnderARule at R := PUnit · concl: «不穷» net ↔ ∃ k, Goes before k ∧ Holds y at k; unending_of_fixed
+  - modules: LineOnAStock, WayOfUnits, WayUnderARule · lean: Becoming.LineOnAStock.unending_iff_holds, Becoming.WayUnderARule.unending_iff_tested, Becoming.WayUnderARule.tested_one_rule
+  - general: Becoming.WayUnderARule.unending_iff_tested (all) · union:  · kernel: «不穷» (never ends) is a coinductive/Gfp notion; whether unending_iff_holds reaches Kernel.Modal.Gfp was not checked
+- **P5-071** [gfp-kept-region] timely switch of scope mode keeps the viability kernel; without switching, a myopic trap collapses | n=1 | sufficient | mixed | opened
+  - carrier: ScopeMode dynamics · concl: timely_modeSwitch_viability_kernel; wide refines narrow; assorted wide scope emerges; unswitched collapse
+  - modules: EndogenousOrder · lean: Becoming.EndogenousOrder.timely_modeSwitch_viability_kernel, Becoming.EndogenousOrder.timely_modeRefines_viability_kernel, Becoming.EndogenousOrder.unassorted_myopic_trap
+  - general:  () · union:  · kernel: if "viability kernel" here is the Gfp of a guard box, Modal.gfp_step_viability_iff_cert would be its reason; the statement (a concrete Nat parameter l…
+- **P6-067** [gfp-kept-region] a reading locks: a region holding every member at a step and closed under revision holds at every later step | n=4 | iff | law | opened
+  - carrier: generations of descent; RevisesBy read/sense/update; standing read off a web · concl: ∀ n x ∈ family (T+n), P (read x); kept ↔ «闭» of dated descent; standing gives closedFrom; a carrier revised out with a kid puts a non-carrier next
+  - modules: ReadingsPersist, ReadingsSpread · lean: Becoming.SelectionTerm.Generations.kept_iff, Becoming.SelectionTerm.Generations.fixed_of_closedFrom, Becoming.SelectionTerm.Generations.fixed_of_present
+  - general: Becoming.«闭之及» (some) · union: fixed_of_present through fixed_of_closedFrom (present sensing + region-keeping update ⇒ ClosedFrom), so all lock laws rest on «闭之及» · kernel: Kernel Modal Closed/postFixed_trace_preserved is the anchor form (an invariant region is kept along traces); not reached
+- **P6-068** [gfp-kept-region] lock witnesses: a narrow reading carried for good; a share rising by selection then lowered by revision | n=2 | witness | witness | words
+  - carrier: Contact and Revised witnesses · concl: wide carrier leaving no kid locks the narrow reading; copying revision puts a wide kid next; share 1/2 → 2/2 by selection, fixed, then 1/2 by one revision out
+  - modules: ReadingsSpread · lean: Becoming.ReadingsSpread.Contact.removed_locked, Becoming.ReadingsSpread.Revised.rises_then_revised
+  - general:  (none) · union:  · kernel: none
+- **P7-075** [gfp-kept-region] the core of a class: greatest constant symmetric relation inside it; a class is constant iff it lies in its core | n=7 | iff | law | opened
+  - carrier: relations R and classes E · concl: constancy (E˘;R ⊆ R;E˘) never lets a continuation end; the core lies inside, is constant, symmetric, the greatest such; constant iff E ⊆ core; constant iff the coarse net closes (E;R;E ⊆ R;E); ending is kept along the core; throug…
+  - modules: Grammar, GrammarRegularity · lean: Becoming.«类有常当且仅当含于核», Becoming.«闭合当且仅当有常», Becoming.«有常则续不尽»
+  - general:  () · union: «核» as Modal.Gfp on relations (the greatest bisimulation-like relation inside E); then «核» laws are gfp_greatest/gfp_postfixed cases · kernel: Gfp over relations (predicates on α×α), which the kernel's Gfp on predicates already covers if α×α is the carrier
+- **P7-077** [gfp-kept-region] renewal without end (生生) is the greatest family renewing into itself; it does not cease | n=2 | iff | law | opened
+  - carrier: relations and classes · concl: «生生» is the greatest family each member of which renews into a line reaching the family; it renews; under the one there is neither; ceasing is the least property closed along renewing into; 生生 does not cease
+  - modules: Grammar · lean: Becoming.«生生最大», Becoming.«生生不息», Becoming.«息»
+  - general: Becoming.Kernel.Modal.gfp_greatest (none) · union: «生生最大» and «生生不息» as gfp_greatest and a gfp-versus-lfp disjointness; «息» (ceasing) is a least fixed point · kernel: an Lfp beside Gfp in Modal, with the duality "gfp of F is disjoint from lfp of the dual" to give «生生不息»
+- **P9-023** [gfp-kept-region] over a horizon, every optimum of every order rising with the draw (or draw and what is left) holds a level of greatest renewal | n=11 | iff | law | opened
+  - carrier: open courses from s (each step leaves at most level + R(level), draws at most k) · concl: the course holding y and leaving nothing (or regrowing to y + r) is an optimum; every rising optimum holds where R gives r to the horizon; a dependence above every such level breaks at step one, one met by them stands
+  - modules: Optimum · lean: Becoming.Optimum.holding_frontier, Becoming.Optimum.frontier_holds, Becoming.Web.frontier_broken
+  - general: Becoming.Optimum.Next.frontier_of_gainsMost (none) · union: Candidate union: the three worths (draw; draw + left; draw + v*left) as cases of the Next weighted law at constant weight with a terminal value, so that frontier_holds, frontier_holds_left and frontie… · kernel: none
+- **P9-037** [gfp-kept-region] lasting n steps is held by some ladder and by every necessary family; reaching within n by some funnel and by every basin | n=10 | iff | law | opened
+  - carrier: a law of change f with admissible disturbances, a guard or target (Lasting; Courses on traces) · concl: Lasts n s iff exists ladder C with C n s iff every necessary L has L n s; Reaches n s iff exists funnel iff every basin; on courses (Trace) of at most n moves the same; reaching composes; Kernel iff lasts every n
+  - modules: Lasting, Courses · lean: Becoming.Lasting.lasts_iff_ladder, Becoming.Lasting.lasts_iff_necessary, Becoming.Lasting.reaches_iff_funnel
+  - general: Becoming.Iteration.iter_iff_stages (none) · union: Union: define Lasts n := iter (guardBox f adm guard) guard n and Reaches n := iter (dual step) target n; then lasts_iff_ladder / lasts_iff_necessary / reaches_iff_funnel / reaches_iff_basin are two in… · kernel: the kernel has Gfp but no finite stages and no least fixed point. Needed: for a monotone operator on predicates, the n-th iterate from a start and its…
+- **P9-040** [gfp-kept-region] a determined law's orbit avoids a target exactly where a closed set containing the start avoids it (invariance kernel of the complement) | n=7 | iff | law | opened | CLAIMED
+  - carrier: a determined law / process; guard, certificate · concl: kernel iff some certificate; kernel is the largest certificate; never leaves iff a closed set within the guard contains the start; guard alone need not be a certificate; the admissible disturbance is needed
+  - modules: Lasting, Courses, Viability · lean: Becoming.Lasting.avoids_iff_kernel, Becoming.Lasting.avoids_iff_closed, Becoming.Courses.avoids_iff_closed_reach
+  - general: Becoming.Kernel.Modal.gfp_step_viability_iff_cert (some) · union:  · kernel: none (claimed)
+- **P9-060** [gfp-kept-region] no course leaves a meet of guards exactly where none leaves either; keepable is a step law | n=3 | iff | law | opened
+  - carrier: a process, guards, kernels · concl: Kernel of g1 and g2 iff both kernels; for a list iff each; keepable_step_iff; not-keepable invariant iff no step from outside the guard leads to a keepable; keeping a part decides neither renewal nor others' fate
+  - modules: JointKeeping, KeepableStep, Joint · lean: Becoming.Viability.kernel_and_iff, Becoming.Viability.kernel_allOf_iff, Becoming.Viability.keepable_step_iff
+  - general: Becoming.Viability.Kernel.mono (some) · union: keepable_step_iff is the one-step unfolding of an existential (least) fixed point - the 'possibly' dual of kernel_step_iff (claimed). Both would be cases of a kernel lfp/gfp pair. · kernel: a least fixed point (diamond) alongside Gfp: Keepable is 'some run stays in the guard' = Gfp of the diamond-guard operator, an existential gfp; its st…
+- **P9-066** [gfp-kept-region] a rule taught by its members is held exactly within a band of quotas; regions of the band are closed | n=7 | iff | law | words
+  - carrier: RuleRebuilding states with quota q, cohorts s, leak, entrants · concl: held at every step iff l < s, 1 <= q and (q + e q) s <= g; band is one quota, a range or empty; a region in [P,Q] is closed and the level does not fall; all four combinations of steady/open tests occur; taught from outside the sam…
+  - modules: RuleRebuilding · lean: Becoming.RuleRebuilding.«稳者恒持当且仅当在带», Becoming.RuleRebuilding.«带之二式», Becoming.RuleRebuilding.«域闭»
+  - general:  () · union:  · kernel: none
+
+## independence-not-entails
+- **P1-016** [independence-not-entails] what a record does not read it cannot fix: an untaken move, an unseen input, a next value after a prefix | n=11 | impossibility | mixed | opened
+  - carrier: runs of a determined process (retarget), functions I -> V with seen domain D, sequences and prefixes, level hi… · concl: no outcome is fixed / determined / excluded at that point
+  - modules: Experiment, Mechanism, ModelStatements, Learning, Testing · lean: Becoming.Run.not_fixes_of_untaken, Becoming.inputs_intervention_unfixed, Becoming.ModelStatements.not_fixes_reading
+  - general: Becoming.Kernel.Modal.ParamIndep.not_entails (none) · union: Run.not_fixes_of_untaken, Learning.every_determines_nothing, Learning.no_prefix_fixes_next and Web.tail_unexcluded as cases of ParamIndep.not_entails / Closed.not_entails, the re-targeting map being t… · kernel: none: ParamIndep.not_entails and Closed.not_entails are general enough; each member needs its re-targeting shown to preserve the record (retarget_step…
+- **P10-062** [independence-not-entails] premises named in the theory hold together in small models, each failing in another; a law reading no order entails no comparison | n=3 | witness | mixed | opened
+  - carrier: small webs; laws parametrized by an order · concl: ¬ law d better; thirteen premises jointly satisfiable
+  - modules: PremiseWitnesses, PremisesTogether · lean: Becoming.ReadsNoOrder.not_entails, Becoming.ListedPaths.premises_hold, Becoming.TwoFeeding.mutuallyFed
+  - general: Becoming.EvaluativeIndependence.Independent.not_entails (some) · union: route Independent.not_entails (and so ReadsNoOrder) through Kernel.Modal.ParamIndep.not_entails · kernel: EvaluativeIndependence.Independent as ParamIndep (already the kernel's statement)
+- **P3-074** [independence-not-entails] the spine cannot entail an unrestricted target (independence) | n=1 | impossibility | restatement | opened
+  - carrier: a spine law on dynamics D and a signal over positions · concl: not SpineLaw d under the entailment premise; failure atlas re-exports L0-L3 boundaries
+  - modules: AlignmentSpine · lean: Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_not_entails, Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted
+  - general: Becoming.dynamicsLaw_not_entails (all) · union:  · kernel: whether dynamicsLaw_not_entails reaches Modal.ParamIndep.not_entails was not checked
+- **P4-082** [independence-not-entails] no dynamical law entails an Unrestricted significance predicate: MasterSpine, ScopeDynamics and UnifiedDrawdown each restate Significance.dynamicsLaw_… | n=4 | impossibility | restatement | opened
+  - carrier: a law D → Prop on dynamics; sig : Pos → Nat → F → Prop · concl: ¬ law d / ¬(law ⇒ Unrestricted)
+  - modules: MasterSpine, ScopeDynamics, UnifiedDrawdown, SeamLoop, Significance · lean: Becoming.dynamicsLaw_not_entails, Becoming.ScopeDynamics.scopeLaw_not_entails, Becoming.UnifiedDrawdown.unifiedDrawdown_not_entails
+  - general: Becoming.dynamicsLaw_not_entails (all) · union: these restatements can go; any module needing the firewall calls dynamicsLaw_not_entails; and dynamicsLaw_not_entails / Independent.not_entails should be re-based on Kernel.Modal.ParamIndep.not_entail… · kernel: none new: ParamIndep.not_entails exists; the EvaluativeIndependence family must be shown a case of it (claimed? not in the claimed list)
+- **P5-027** [independence-not-entails] what lies beyond a center's coupling closure has no significance from it, and that significance is a rival (the condition fails) | n=2 | impossibility | law | opened
+  - carrier: flows with a coupling by level; own closures along a relation within coupling in, or along affecting at a retu… · concl: for h beyond the coupling closure: no significance at any step, not Unrestricted, Rival
+  - modules: BeyondCoupling · lean: Becoming.Flow.ownClosure_rival_of_within, Becoming.Flow.couplingIn_ownClosure_rival, Becoming.Flow.reachReturns_ownClosure_rival
+  - general: Becoming.Flow.ownClosure_rival_of_within (some) · union:  · kernel: none
+- **P5-030** [independence-not-entails] each ground of living significance is needed: witnesses with no seed, own standpoint only, an isolated life, an unheld life, a relayed life, endorsers… | n=4 | witness | witness | words
+  - carrier: finite valuation models (Model, Apart, Unclaimed, Relayed) and Clearing · concl: dropping the seed, either neutrality, connection, holding or transmission into unheld claims leaves some living claim without significance
+  - modules: Standpoints, ValuationFrames, Metaethics · lean: Becoming.Model.seed_is_needed, Becoming.Model.standpoint_neutrality_is_needed, Becoming.Model.connection_is_needed
+  - general:  () · union:  · kernel: none
+- **P5-067** [independence-not-entails] parameter independence: a law that does not read a parameter, satisfied somewhere, entails a target on the parameter only if the target holds universa… | n=4 | impossibility | law | opened | CLAIMED
+  - carrier: laws D -> V -> Prop; scope ladders; endogenous order systems; chain templates · concl: not (forall d v, law d v -> Target v); entails iff universal; Unrestricted not entailed without an explicit bridge (StandpointInvariant, BoundaryInvariant, coupled feedback)
+  - modules: EvaluativeIndependence, EvaluativeBridge, EndogenousOrder, DownstreamConcernAndMediatedReturn · lean: Becoming.EvaluativeIndependence.Independent.not_entails, Becoming.EvaluativeIndependence.Independent.entails_iff_universal, Becoming.Kernel.Modal.ParamIndep.not_entails
+  - general: Becoming.Kernel.Modal.ParamIndep.not_entails (some) · union:  · kernel: none
+- **P5-068** [independence-not-entails] positive weights can still be arbitrarily myopic over a window; contextual (Specker) families have local but no global realization | n=1 | impossibility | mixed | words
+  - carrier: Nat and real weight schedules; two-outcome pairs; Specker contexts · concl: each positive Nat weight fails window domination at some N; nonMyopic and nonWindowMyopic do not entail; locally valid families lack a global realization
+  - modules: EvaluativeIndependence · lean: Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated, Becoming.EvaluativeIndependence.positive_everywhere_yet_arbitrarily_myopic, Becoming.E…
+  - general:  () · union:  · kernel: none
+- **P6-010** [independence-not-entails] a law that reads only the dynamics admits a bounded rival and so never entails the continuation condition | n=5 | impossibility | law | opened
+  - carrier: significances Pos → Nat → F → Prop; any dynamics D · concl: bounded significance holds inside the region and is not Unrestricted; such a law entailing Unrestricted holds of nothing
+  - modules: Significance, Retaining · lean: Becoming.rival_of_outside, Becoming.bounded_rival, Becoming.bounded_in_time_rival
+  - general: Becoming.EvaluativeIndependence.Independent.not_entails (some) · union: already derived: rivals from rival_of_outside, not_entails from Independent.not_entails; could re-base on Kernel ParamIndep.not_entails · kernel: Kernel Modal ParamIndep.not_entails would be the reason if Independent.not_entails is itself re-proved through it (claimed area: check)
+- **P6-053** [independence-not-entails] no premise strictly weaker than C at a datum gives C there with help that reads no order | n=2 | impossibility | mixed | words
+  - carrier: premises on orders; data · concl: premise giving C with such help implies C, so it is not strictly weaker; a transitive order is increasing iff every one-item widening gets one verdict and one is ranked; five witnesses each part does work
+  - modules: RoutesToC · lean: Becoming.ReadsNoOrder.implies_comparison, Becoming.ReadsNoOrder.not_strictly_weaker, Becoming.ReadsNoOrder.iff_of_weaker
+  - general:  (none) · union:  · kernel: none
+- **P8-022** [independence-not-entails] requirement is not in the course; possible response is not sound | n=2 | witness | witness | words
+  - carrier: two one-condition laws with one course; the free relation · concl: one course, two requirement readings (need one / none); possible response fails soundness
+  - modules: Reading, OverExchange · lean: Becoming.ExchangeLaw.responsive_requires, Becoming.ExchangeRelation.mayRespond_not_supports
+  - general:  () · union:  · kernel: none
+- **P8-024** [independence-not-entails] each premise is independent of the others; no law kept by the breaking move derives it where it binds | n=9 | impossibility | witness | opened
+  - carrier: worlds and the eight premises; the move dropping one dependence · concl: for each premise P some world meets the other seven and not P; a condition kept by every drop and implying transmission holds only where transmission does not bind; reading of drawing, or the link, alone does not give inheritance
+  - modules: Premises, Transmission, Kernel.Modal · lean: Becoming.World.independent, Becoming.World.none_follows, Becoming.World.vacuous_of_drop_invariant
+  - general: Becoming.Kernel.Modal.Closed.not_entails (none) · union: vacuous_of_drop_invariant re-proved as Closed.not_entails at R := drop; none_follows as eight instances of 'a witness meeting the rest refutes entailment' · kernel: Closed.not_entails already suffices; it is stated for a relation on one type, worlds are a sigma over relatum types – may need a version over a depend…
+
+## lfp-reach-closure
+- **P1-038** [lfp-reach-closure] formations in one loop partition; acts return exactly where the loop is closed under affecting; with finitely many formations every reach holds a retu… | n=5 | iff | law | opened
+  - carrier: formations of a web under affecting · concl: InOneLoop is an equivalence; ReachReturns iff loop closed; exists a returning formation within every reach
+  - modules: Centers · lean: Becoming.Flow.InOneLoop.trans, Becoming.Flow.reachReturns_iff_closed, Becoming.Flow.exists_reachReturns
+  - general: Becoming.WithinClosure (some) · union:  · kernel: a finite-descent lemma on counted predicates (holdsCount strictly falls) in FiniteCounting or Enriched would carry the search
+- **P1-053** [lfp-reach-closure] a history read off its finite stretches: ideals, closed classes, hull, refutable and adherent readings; runs as their case | n=23 | iff | law | opened
+  - carrier: preorders of stretches and their ideals; runs of a process with horizons; words with prefix order · concl: refutable readings hold up to double negation at adherent points; closed classes are exactly classes within a lower set (unique content); hull is the least closed superclass; compact ideals = finite histories; runs' ideals are not…
+  - modules: Ideals, Horizon, HistoryIdeals, HistoryIdealsTraces, IdealsCorrespondence (periphery), PrefixSafetyCorrespondence (periphery) · lean: Becoming.Ideals.RefutableBy.not_not, Becoming.Refutable.not_not, Becoming.refutable_iff_refutableBy
+  - general: Becoming.Ideals.RefutableBy.not_not (some) · union: Ideals.ScottClosed and Verification.Open share their invariance lemmas (one 'class respects Ideal.Same' lemma) · kernel: the hull is a least closure (a least fixed point); the kernel has Gfp only. If the kernel takes an Lfp or closure-operator law, hull_least is its case…
+- **P1-062** [lfp-reach-closure] enough: some run rests with its target met iff a reachable configuration meets it and can stay; under a determined law possible = assured = the orbit … | n=5 | iff | mixed | opened
+  - carrier: processes (relational) and determined laws · concl: possibly rests iff reachable staying target; assured iff every reachable staying configuration meets it and every run settles; determined: iff orbit reaches a fixed point meeting it
+  - modules: Enough, Seeking · lean: Becoming.Enough.law_possibly_iff, Becoming.Enough.law_possibly_iff_assured, Becoming.Law.rests_iff
+  - general: Becoming.Law.rests_iff (none) · union: Enough.law_possibly_iff as Law.rests_iff transported along the runs of Law.process (runs of a determined process are its orbit) · kernel: none
+- **P10-001** [lfp-reach-closure] reachability is the least closure under the steps; maps preserving or lifting steps carry it | n=4 | iff | mixed | opened
+  - carrier: a process/relation on any type · concl: the seed-edge closure equals reachability, is least among closed properties; Reach maps forward along a step-preserving map and lifts back along a step-lifting one
+  - modules: EdgeClosure, Frame, Generative.Deeper (periphery) · lean: Becoming.withinClosure_iff_closure, Becoming.Closure.induction, Becoming.Reach.map
+  - general: Becoming.Reach / WithinClosure (Frame) (all) · union: Generative.Deeper.Reach (periphery) re-proves 'reachability is the least reflexive-transitive relation containing the steps'; one core statement (least closure) would cover EdgeClosure.Closure, Within… · kernel: a least-fixed-point/least-closure law: the kernel has Gfp only; an Lfp (least closed predicate containing seeds) at the generality of Modal.Gfp would …
+- **P10-041** [lfp-reach-closure] under relational neutrality valuing an event reaches the living events it is connected to by conveyance, living on or descent | n=4 | sufficient | law | words
+  - carrier: webs/flows with valuations · concl: significance reaches the source / the lived-on / the ancestry
+  - modules: Descent, Standpoints · lean: Becoming.Flow.valuing_reaches_source, Becoming.Web.living_on_reaches, Becoming.Flow.descent_reaches
+  - general:  () · union: one closure statement (significance closed under a relation reaches everything related) with conveyance, living on, descent as its relations · kernel: Modal.Closed suffices (INFERRED)
+- **P10-052** [lfp-reach-closure] under StepFrame derivability is reachability, and contraction is admissible exactly where duplication is reachable | n=5 | iff | law | words
+  - carrier: a monoidal-style step system with left contexts (periphery) · concl: derivation_iff_reach; contraction_iff_duplicate; finite multiplicity; witnesses that StepFrame cannot be dropped and that duplication is paid
+  - modules: Generative.Logic (periphery) · lean: Generative.Logic.derivation_iff_reach, Generative.Logic.contraction_iff_duplicate, Generative.Logic.Mechanisms.no_free_duplication
+  - general:  () · union:  · kernel: none
+- **P10-083** [lfp-reach-closure] descent within a kind is the lineage continuation; generation follows from carrying renewals into the family; an empty cohort ends the line under the … | n=9 | iff | law | words
+  - carrier: flows with lineages read at a kind grain · concl: descent = carrying renewal (revival is a birth); generation_of_reproducing; degeneration_of_empty; members degenerate iff no listed descendant; at own-kind grain the impossibility fails
+  - modules: LineageRegions · lean: Becoming.LineageRegions.carries_iff, Becoming.LineageRegions.generation_of_reproducing, Becoming.LineageRegions.degeneration_of_empty
+  - general: Becoming.Web.carries_iff (some) · union:  · kernel: none
+- **P2-012** [lfp-reach-closure] iteration from the bottom of a bounded chain rises and reaches the least fixed point within the chain's length | n=5 | sufficient | law | opened | CLAIMED
+  - carrier: Nat 0..n with an order-keeping response; three-valued revision on N closed sentences; readings on a list that … · concl: repeated application rises, stays at or below every fixed point, and is a fixed point by step n (the least); revision settles within N steps, exactly (a chain of N+1 sentences needs N+1)
+  - modules: ReflexivePrediction, Undecided · lean: Becoming.ReflexivePrediction.bottom_rests, Becoming.ReflexivePrediction.rests_iff_right, Becoming.Undecided.settles_within
+  - general: Becoming.Kernel.Enriched.monotone_chain_stabilizes_within (none) · union: One statement: on a finite chain (or a list of Bool marks that only rise) a monotone map iterated from the bottom reaches its least fixed point within the chain's length. Kleene lfp is absent from the… · kernel: Modal (or Enriched): a least fixed point Lfp of a monotone operator with lfp_least, and a finite-height Kleene theorem 'iterate from bottom reaches Lf…
+- **P2-013** [lfp-reach-closure] the least region or relation closed under a step: the record, the image, the possible worlds, the shown reach | n=2 | iff | law | opened
+  - carrier: relations on a carrier; a policy loop with histories · concl: the worlds possible after a history are kept by recording and are the least reading so kept holding at every start; what a policy reaches equals what is possible after its histories; the image is the least process P's step factors…
+  - modules: ReadingLoop · lean: Becoming.ReadingLoop.possible_least, Becoming.ReadingLoop.possible_kept, Becoming.ReadingLoop.reached_of_possible
+  - general: Becoming.«及» (some) · union: A grammar least closure («及» reach of a relation) covers possible_least if Possible is defined as reach of the joint step from the starts. · kernel: the Lfp of P2-012
+- **P3-001** [lfp-reach-closure] reachability keeps or loses what can be had: t keeps s's reach exactly where t leads back to s | n=4 | iff | library | opened
+  - carrier: any process (Labelled Reach / WithinMoves) · concl: (forall u, Reach s u -> Reach t u) <-> Reach t s; within-n bounds compose along a course; a bundle no longer realizable marks no way back
+  - modules: Labelled · lean: Becoming.keeps_reach_iff_returns, Becoming.same_reach_iff_returns, Becoming.not_returns_iff_loses
+  - general: Becoming.Reach (refl/trans) (all) · union:  · kernel: none
+- **P3-038** [lfp-reach-closure] the feeding closure is the least region closed under feeding: a beyond-closure formation gives nothing a member requires | n=10 | iff | law | opened
+  - carrier: flow on a web; closure across steps; grown links (Frame/Cuts); bonds of a grown body · concl: WithinFeeding (and WithinFeedingAcross) is reflexive, transitive, closed, least; beyond it gives nothing required; same-step feeding = delay-zero; inclusion can be strict (Provision); a region is a closure iff it holds f, is close…
+  - modules: Interdependence, Feeding, Frame, Cuts, PreparationCorrespondence · lean: Becoming.Flow.fedClosed_within, Becoming.Flow.closedAcross_within, Becoming.Flow.beyond_gives_nothing
+  - general: Becoming.WithinClosure (all) · union:  · kernel: Modal has the box/closure; Frame.WithinClosure is the least closed region (an lfp). The kernel states no least fixed point; it would need Lfp (dual of…
+- **P3-040** [lfp-reach-closure] Clearing: the region along dependence is each feeding closure; the dweller beyond it ends | n=2 | witness | witness | words
+  - carrier: the Clearing witness · concl: closure computed exactly; within it all supported; dweller unsupported from step 2
+  - modules: Interdependence · lean: Becoming.Clearing.dependenceRegion_iff, Becoming.Clearing.dweller_beyond
+  - general:  () · union:  · kernel: none
+- **P4-059** [lfp-reach-closure] a line's closure: with no unit outside S leaving a unit of S, a unit of S after a step is a kid of a met unit of S; none at the start ⇒ none ever; gon… | n=2 | sufficient | law | words
+  - carrier: LineOnAStock with a decidable line S · concl: line_from_line; never_in (via SelectionTerm.Generations.kept_of_descent); rise; draw_holds
+  - modules: LineOnAStock, SelectionTerm · lean: Becoming.LineOnAStock.never_in, Becoming.LineOnAStock.rise, Becoming.LineOnAStock.gone_from
+  - general: Becoming.SelectionTerm.Generations.kept_of_descent (some) · union:  · kernel: none
+- **P5-015** [lfp-reach-closure] a property holds after every admitted course iff every admitted step keeps it (invariance iff closure under reach), transported to mediated and recove… | n=7 | iff | mixed | opened
+  - carrier: a process or a partial law with an admission on any configuration type · concl: Invariant P I iff forall s t, Reach P s t -> I s -> I t; for admitted partial steps likewise; machine histories are reach of admitted steps, so coverage/safety holds along every history
+  - modules: Countdown · lean: Becoming.Countdown.invariant_iff_reach, Becoming.Countdown.admitted_invariant_iff, Becoming.Kernel.Modal.closed_iff_process_invariant
+  - general: Becoming.Invariant.reach (some) · union: Countdown.invariant_iff_reach is Kernel.Modal.closed_iff_process_invariant composed with Frame Invariant.reach (closure under reach). The union: state it once in the kernel as Closed (procStepRel P) I… · kernel: a kernel statement Closed R P iff P closed along the reflexive-transitive closure of R (Modal.closed_closure gives one direction for «所闭»)
+- **P5-023** [lfp-reach-closure] a boundary of a self along a relation is a region holding it and closed under the relation: the closure is the least boundary, the whole the greatest | n=1 | iff | library | opened
+  - carrier: regions F -> Prop, a relation on formations · concl: Boundary rel f region; WithinClosure is a boundary and in every boundary; a smaller relation has more boundaries; where everything lies within the closure the whole is the only boundary
+  - modules: Boundaries, Frame · lean: Becoming.Boundary.closure, Becoming.Boundary.holds, Becoming.Boundary.of_larger
+  - general:  () · union:  · kernel: Modal has Closed and closed_antitone_rel; the least-closed-superset statement ("closure is the least closed region containing x") is not in Modal (no …
+- **P5-026** [lfp-reach-closure] held de se at each center's own closure, the continuation condition holds iff every center's closure is the whole; read on flows: iff mutually depende… | n=18 | iff | law | opened
+  - carrier: a relation on formations; flows with Affects, AffectedBy, FedFrom, StepInTime · concl: Unrestricted (selfAscribed (ownClosure rel) center) iff forall p g, WithinClosure rel (center p) g, and its readings
+  - modules: BeyondCoupling, OwnClass, FromTheDynamics, Weightings, Frame, GrammarScope · lean: Becoming.ownClosure_unrestricted_iff, Becoming.ownClosure_unrestricted_iff_of_onto, Becoming.ownClosure_unrestricted_iff_noOutside
+  - general: Becoming.ownClosure_unrestricted_iff (some) · union: Most members already call ownClosure_unrestricted_iff (Weightings.lean:1556, 14 users) or its _of_onto / _noOutside forms. The exceptions are ConditionInTime's dated forms (not_unrestricted_inTime, un… · kernel: the law is "Box over the closure is everything iff the closure is everything"; with a least-closure (lfp) in Modal it would be a two-line case of Gfp/…
+- **P5-029** [lfp-reach-closure] living significance is grounded by a seed and two neutralities: on a connected whole iff seed + relational + standpoint neutrality; where every life i… | n=17 | iff | law | opened
+  - carrier: valuations (living, related, own regions, significance) on claims; read on webs stepwise, interaction valuatio… · concl: Significant iff Grounds (connected); iff self-significance and Neutral shares (held); significance transmitted along relations reaches every linked living claim
+  - modules: Standpoints, Metaethics, ValuationFrames, Boundaries, ModelStatements, Extension · lean: Becoming.Valuation.significant_iff, Becoming.Valuation.significant_iff_held, Becoming.Valuation.significant_iff_reached
+  - general: Becoming.Invariant.reach (some) · union: Valuation.reaches and significant_iff_reached already rest on Invariant.reach: significance under relational neutrality is an invariant of the relation, so it spreads to the reach closure. The webs' f… · kernel: none
+- **P5-059** [lfp-reach-closure] the scope of a policy from a belief: a sound policy secures its goal on its whole scope; narrowing belief narrows the scope | n=1 | sufficient | law | words
+  - carrier: processes with beliefs and policies (Inquiry) · concl: secures on the scope; scope reached by actual paths; nonempty; antitone in belief
+  - modules: Inquiry · lean: Becoming.Scope.secures, Becoming.Scope.reached, Becoming.Scope.antitone
+  - general:  () · union:  · kernel: none
+- **P6-004** [lfp-reach-closure] the continuation condition along a net: what a line reaches lies in its family; coarser classes keep it; lying within a closure is being reached under… | n=3 | iff | law | opened
+  - carrier: grammar nets; WithinClosure · concl: «续无外» gives «族无外»; both pass to every coarser class; WithinClosure rel f g iff «所及» rel «一» f g; de se condition along a relation = root condition at the one
+  - modules: GrammarScope · lean: Becoming.«续无外则族无外», Becoming.«续无外之粗化», Becoming.withinClosure_iff_reached
+  - general: Becoming.withinClosure_iff_reached (some) · union:  · kernel: none; this is already the bridge between WithinClosure and the grammar line
+- **P6-016** [lfp-reach-closure] nothing is added to the possible along reach | n=5 | sufficient | law | opened
+  - carrier: processes P with admission adm; runs; task deliveries · concl: Possible P adm s' x → Possible P adm s x; so a growth of the possible refutes reach/step; along a stretch of Q-moves the end's Q-possible is the start's; a delivery adds nothing
+  - modules: ReachableRanges, HeldPossible, Tasks · lean: Becoming.Reaching.Possible.of_reach, Becoming.Reaching.not_reach_of_grows, Becoming.Run.possible_of_next
+  - general: Becoming.Reaching.Possible.of_reach (all) · union:  · kernel: none; transitivity of Reach, already general
+- **P6-017** [lfp-reach-closure] the held possible: reach by the moves holding a relation, and where it grows | n=9 | sufficient | law | opened
+  - carrier: processes; a relation Same read as a part held; tasks with the part as Same · concl: held moves' reach = the start's line «相续» under Same; held possible ⊆ whole; weaker Same reaches more; grows only across a step changing the part; nothing added once the part stays; task forms are instances
+  - modules: HeldPossible, Tasks · lean: Becoming.Reaching.reach_heldMoves_iff, Becoming.Reach.heldMoves_mono, Becoming.Run.changes_of_heldGrows
+  - general: Becoming.Reaching.reach_heldMoves_iff (all) · union:  · kernel: none
+- **P6-023** [lfp-reach-closure] every possibility on a tower of rules with no top is had with the rules from some height up held | n=6 | iff | law | opened
+  - carrier: rule towers (state plus Nat-indexed rules); tasks on the tower · concl: Possible ↔ ∃ n, PossibleHeld (SameFrom n); deliveries likewise; synchronous change of every rule breaks it (witness, also as a task)
+  - modules: HeldPossible, Tasks · lean: Becoming.RuleTower.possible_iff_held, Becoming.Reaching.reach_held_of_sequence, Becoming.«及在渐粗列之相续»
+  - general: Becoming.«及在渐粗列之相续» (all) · union:  · kernel: none
+- **P6-037** [lfp-reach-closure] a common condition connects the whole; living significance there is a seed with both neutralities; transmission runs along co-participation | n=3 | iff | law | words
+  - carrier: run conditions valuations · concl: Connected; Significant ↔ seed ∧ neutralities; consumption relates consumer and drawn dependent, so valuing the consumer reaches the dependent; separate formations are unconnected (witness)
+  - modules: ValuationFrames, Metaethics · lean: Becoming.Conditions.connected_of_common, Becoming.Conditions.significant_iff_of_common, Becoming.Conditions.valuing_consumption_reaches
+  - general:  (none) · union:  · kernel: none
+- **P6-038** [lfp-reach-closure] what the presupposition and neutralities force is exactly the closure of the seed | n=8 | iff | law | opened
+  - carrier: significances over standpoints; relations; Needs; valuations; profile chains · concl: (∀ sig, premises → sig p t g) ↔ WithinClosure rel f g; for Needs, ↔ Needs (its own closure); de dicto over centers ↔ union of closures; on valuations ↔ Reach V.relations; tolerance along profile chains reaches every reachable livi…
+  - modules: Weightings, ValuationFrames, ProfileReach · lean: Becoming.forced_iff_within, Becoming.forced_needs_iff, Becoming.forced_iff_within_some
+  - general: Becoming.forced_iff_within (some) · union: one law: for a relation R and a seed, (∀ predicates P closed under R-steps with P seed, P x) ↔ Reach R seed x (the least closed set is reach); forced_iff_within, forced_iff_within_some, Valuation.forc… · kernel: the kernel has Gfp but no least fixed point: an Lfp (or least R-closed predicate = reach) in Modal would be the reason for this whole kind and for P6-…
+- **P6-039** [lfp-reach-closure] de se and de dicto readings of self-concern agree exactly where the centers' closures agree | n=8 | iff | law | words
+  - carrier: standpoints with centers; closures along a relation; flows' feeding and influence closures · concl: shared content = standpoint invariance; own-closure presupposition invariant iff centers within each other's closures; is the condition iff every closure is the whole; centers on a common condition lie in each other's feeding/infl…
+  - modules: Weightings · lean: Becoming.standpointInvariant_iff_shared, Becoming.ownClosure_standpointInvariant_iff_centersWithin, Becoming.selfAscribed_iff_withinSome_iff_centersWithin
+  - general:  (none) · union:  · kernel: none
+- **P6-040** [lfp-reach-closure] a standpoint's own good reaches living occurrences at least as connected, and with tolerance every reachable one | n=6 | sufficient | mixed | words
+  - carrier: profiles of formed relations; ProfileReach standpoints · concl: monotone self-significance reaches every living occurrence at least as connected; tolerance is relational neutrality on the profile valuation; finite five-occurrence witnesses for each premise
+  - modules: ProfileReach · lean: Becoming.ProfileReach.selfSignificance_reaches_at_least_as_connected, Becoming.ProfileReach.tolerant_iff_neutral, Becoming.ProfileReach.threshold_rival_is_consistent_with…
+  - general: Becoming.Valuation.reaches (some) · union:  · kernel: none
+- **P6-044** [lfp-reach-closure] need ends at the end: a formation inactive through the stretch is needed exactly where no flow lets the consumer draw past; feeding closure read with … | n=3 | iff | law | words
+  - carrier: flows read off a web; feeding closure with time stamps · concl: inactive formation needed iff no flow of the class draws past the stock; time-ordered feeding closure holds only what gives by then and lies within the timeless one; Overlapping witness
+  - modules: Weightings · lean: Becoming.Flow.needs_iff_none_of_inactive, Becoming.Flow.withinFeeding_of_upTo, Becoming.Overlapping.web
+  - general:  (none) · union:  · kernel: none
+- **P6-060** [lfp-reach-closure] the potential route is the relation in time: what a route has carried was carried within the source's closure in time | n=4 | iff | law | opened
+  - carrier: two flows with the same formations present before a step; couplings by level · concl: ReachedBy ↔ ReachedInTime; affecting before by level equals the condition in time's by threshold in one course; forgetting steps, the closure in time lies within the coupling closure through both courses
+  - modules: ReadOffInTime · lean: Becoming.TimedResponse.reachedBy_iff_reachedInTime, Becoming.TimedResponse.Spread.withinTime, Becoming.Flow.affectsBeforeBy_thresholdOnly
+  - general:  (none) · union:  · kernel: an Lfp/least-closed-set law in Modal (see P6-038)
+- **P7-012** [lfp-reach-closure] the closure under a relation: least closed region holding the seed, = reflexive-transitive reach | n=4 | iff | law | opened
+  - carrier: any relation on any type · concl: WithinClosure rel f g (every closed region holding f holds g) is reflexive, transitive, monotone, symmetric for symmetric rel, closed, least; it is «所闭» by definition, EdgeClosure from one seed, and f = g or reached
+  - modules: Frame, EdgeClosure, GrammarLaws · lean: Becoming.withinClosure_iff_within, Becoming.withinClosure_iff_closure, Becoming.closedUnder_withinClosure
+  - general: Becoming.«所闭» (some) · union: Frame.WithinClosure, EdgeClosure.Closure and «所闭» are three names of one least-fixed-point; keep «所闭» and let the other two be abbreviations · kernel: the kernel has no least fixed point (Modal has only Gfp); if the closure is to be an anchor, Modal needs Lfp with lfp_least and the impredicative form…
+- **P7-013** [lfp-reach-closure] four closures of a flow: feeding within influence, influence and reach within system | n=5 | sufficient | law | opened
+  - carrier: flows on webs · concl: feeding closure within influence closure; influence and reach within the system; the system is closed under affecting; where every formation takes part in one condition every system (reach, feeding) is the whole
+  - modules: Feedback, Interdependence · lean: Becoming.Flow.withinInfluence_of_withinFeeding, Becoming.Flow.withinSystem_of_withinReach, Becoming.Flow.system_whole_of_common
+  - general: Becoming.WithinClosure.mono (some) · union:  · kernel: none
+- **P7-014** [lfp-reach-closure] each closure inclusion can be strict (Trophic, Clearing, Static) | n=3 | witness | witness | words
+  - carrier: built flows · concl: a formation beyond the feeding closure and within influence; influence and reach pointing opposite ways; two formations sharing a system with neither affecting
+  - modules: Feedback · lean: Becoming.Trophic.mediates, Becoming.Clearing.levels, Becoming.Static.shares_unaffected
+  - general:  () · union:  · kernel: none
+- **P7-015** [lfp-reach-closure] cutting a link leaves every closure as it was exactly where the link is bypassed | n=9 | iff | law | opened
+  - carrier: relations with a link joined or removed; flows grown by attachment (systems) · concl: g within f's closure after joining a-b iff it was, or f reaches a and b reaches g, or f reaches b and a reaches g; removal leaves closures iff each removed link is bypassed; in a grown world every grown condition is needed; system…
+  - modules: Cuts · lean: Becoming.Cuts.within_link_iff, Becoming.Cuts.closure_unchanged_iff_bypassed, Becoming.Flow.withinSystem_two_takers_iff
+  - general: Becoming.Cuts.within_link_iff (some) · union:  · kernel: none
+- **P7-022** [lfp-reach-closure] a transitive precedence is the reach of its links where what lies between is decided | n=6 | iff | law | words
+  - carrier: relations on Nat labelled so each element is preceded only by smaller labels; labelled finite causal sets · concl: every pair is reached by links (no finiteness needed); with transitivity precedence = reach of links and links are the least net; without transitivity only one inclusion (path 0-1-2); causal sets are acyclic and the reach of their…
+  - modules: CausalGrowth · lean: Becoming.CausalGrowth.reach_links_iff, Becoming.CausalGrowth.reach_links, Becoming.CausalGrowth.OmegaPlusOne.not_reach_top
+  - general:  () · union: reach_links is a bounded descent on the label gap; could be a case of a well-founded-descent law (INFERRED) · kernel: none
+- **P8-035** [lfp-reach-closure] reach from seeds is the least invariant containing the seeds; separation by an invariant | n=3 | iff | law | opened
+  - carrier: processes and seed predicates · concl: FromSeed ↔ every invariant containing the seeds holds ↔ Closure seed (Moves P); unreached ↔ separated by an invariant
+  - modules: SeedReach · lean: Becoming.SeedReachProcesses.fromSeed_iff_invariant, Becoming.SeedReachProcesses.fromSeed_iff_closure
+  - general: Becoming.Invariant.reach (all) · union: Closure / FromSeed / Reach / «及» are least fixed points of the same monotone operator on predicates; one Lfp with lfp_least would make them cases · kernel: an Lfp beside Gfp in Modal: lfp of a monotone predicate operator as the intersection of prefixed points, with lfp_least and induction – constructive, …
+- **P9-043** [lfp-reach-closure] a stretch of hearings agrees from every start exactly where all formations have one origin; agreement is kept under closed hearings | n=6 | iff | law | opened
+  - carrier: SharedCodes: forms per sense per formation, a run of hearings · concl: a group agreeing keeps agreeing unless a member hears an outside form; each holds its origin's start form; runs agree from every start iff one origin; shared forms are forms in use; pointer paths must meet; majority keeps forms wh…
+  - modules: SharedCodes · lean: Becoming.SharedCodes.agreement_kept, Becoming.SharedCodes.run_origin, Becoming.SharedCodes.agrees_every_start_iff
+  - general:  () · union: origin is what passes along copying relations: reached_iff in ModelStatements already gives it as a closure; agrees_every_start_iff could be proved from it. · kernel: none
+- **P9-050** [lfp-reach-closure] giving at step n is a box over n-step chains of waits: withholding spreads downstream and passes out where no chain is that long | n=7 | iff | law | opened
+  - carrier: giving laws on a wait relation up (waitsAll with memory; answers without; givesFirst with sources) · concl: with memory: gives at n iff every formation within n waits gave at the start, so one withholding absorbs all within d; without memory: iff every chain of exactly n; no chain of L => all give from L; loops return withholding every …
+  - modules: Withholding, Tolerance · lean: Becoming.Withholding.waitsAll_closed, Becoming.Withholding.withholding_absorbs, Becoming.Withholding.answers_closed
+  - general: Becoming.Withholding.waitsAll_closed (some) · union: Common statement: the n-th iterate of 'box over R' from s is 'box over R^(<=n)' (with memory) or 'box over R^n' (without); Modal's Box with «所闭» is the n -> infinity form. waitsAll_closed / answers_cl… · kernel: a finite-stage Box lemma: iter (Box R) s n x iff forall y, R-path of length <= n from x to y -> s y. Sits beside gfp_guardBoxOp_iff_within_closure.
+- **P9-062** [lfp-reach-closure] three readings of a web whose closures are the whole; influence and reach are converse | n=5 | iff | law | words
+  - carrier: a Flow's systems, influence closures, feeding closures, reach closures · concl: mutually fed => mutually dependent => sharing throughout; one common condition gives dependence (and feeding); g in f's influence closure iff f in g's reach closure; significance bounded by closures is the continuation condition
+  - modules: MutualDependence, Response, Interdependence · lean: Becoming.Flow.MutuallyFed.mutuallyDependent, Becoming.Flow.mutuallyDependent_of_common, Becoming.WithinClosure.converse
+  - general: Becoming.WithinClosure.converse (some) · union:  · kernel: converse of a reflexive-transitive closure of R is the closure of R's converse: a grammar-level lemma («所闭» of «逆»); Modal has box_iff_grammar_held wi…
+
+## no-judge-from-summary
+- **P1-001** [no-judge-from-summary] a function of a reading gives the target exactly where the target is constant on the reading's fibres | n=9 | iff | law | opened
+  - carrier: a family (list, run prefix, or type) of situations, a reduction pi to codes, an observable or requirement · concl: exists judge/policy : codes -> values with judge (pi s) = f s on the family iff pi s = pi s' -> f s = f s' (resp. a common good act per fibre)
+  - modules: Readout, Courses, CommonResponse, GuardHorizon, HeldForReading, JudgingCorrespondence (periphery) · lean: Becoming.Readout.judges_iff_lumpedOn, Becoming.Courses.run_judges_iff, Becoming.«遍定应共应当且仅当同读同应»
+  - general: Becoming.Readout.judges_iff_lumpedOn (some) · union: one law: for a family with a representative selector (list order, ChoiceOver, or decidable fibres) a value-valued decoder through pi exists iff f is fibre-constant; Readout, GuardHorizon.fiber_feasibl… · kernel: a value-valued companion of Modal.exactSummary_iff_fibers, parametrized by a fibre-representative selector (Readout's first-listed member gives it cho…
+- **P1-002** [no-judge-from-summary] merged readings defeat every judge: built cases where a reading merges situations that need different acts | n=10 | witness | witness | opened
+  - carrier: named small models (three-route modes, regulation band, dosing, codes with switched order) · concl: no judge/move/policy through the reading is right at both; a finer reading has one
+  - modules: Readout, Courses, GuardHorizon, CodeAcquisition, AssurancePlans, Generative.WisdomFallibleJudgment (periphery) · lean: Becoming.Readout.no_judge_of_merged, Becoming.Courses.no_run_judge_of_merged, Becoming.GuardHorizon.statewise_not_uniform
+  - general: Becoming.Readout.no_judge_of_merged (some) · union: the general negative half is Modal.agree_refutes_factorizing_cert / Closed.not_entails; the named models stay as witnesses · kernel: none beyond P1-001
+- **P1-003** [no-judge-from-summary] no coarsest adequate reading: two adequate binary readings whose common coarsening is constant | n=2 | impossibility | witness | opened
+  - carrier: three-route process · concl: no reading adequate for a response factors through every adequate binary reading
+  - modules: AssurancePlans · lean: Becoming.AssurancePlans.Routes.no_coarsest_adequate, Becoming.AssurancePlans.Routes.common_coarsening_constant
+  - general:  () · union:  · kernel: none
+- **P1-006** [no-judge-from-summary] no report explained by opposite answers exactly where every pair of fault sets leaves a common witness (cross-separation) | n=9 | iff | law | opened
+  - carrier: a listed roster, two envelopes of fault sets, two-valued answers; also dated runs and inspection processes · concl: (forall report, explained by (a,x) -> not explained by (b,y)) iff CommonWitness roster a b, envelope-wise: CrossSeparated
+  - modules: Readout, Courses, WitnessRefinement, WitnessRefinementRuns, FaultEnvelopes · lean: Becoming.Readout.no_common_report_iff, Becoming.Readout.no_common_report_envelopes_iff, Becoming.Courses.run_reports_apart
+  - general: Becoming.Readout.no_common_report_envelopes_iff (some) · union: FaultEnvelopes.separated := CrossSeparated roster faults faults; availability_iff_separated then from Readout's law on the diagonal pair; one cross-separation predicate for the three modules · kernel: none: list-level combinatorics, a FiniteCounting-like law (a common element outside two sublists)
+- **P1-031** [no-judge-from-summary] role-only incidence collapses: where every fragment holds every role (local units), all fragments look like the one self-joining fragment | n=8 | witness | mixed | opened
+  - carrier: joinings read through roles; traced fragments of any process · concl: every fragment alike in roles to the one fragment; the map onto it is open and does not lift pairs; self-joining tests (retained references) tell them apart
+  - modules: Joining, JoiningRoles, LocalUnits · lean: Becoming.Joining.RoleTotal.alike, Becoming.Joining.HasUnits.collapse, Becoming.Fragment.traces_collapse
+  - general: Becoming.Joining.OpenMap.alike (some) · union:  · kernel: none
+- **P1-042** [no-judge-from-summary] when a run or family is the course of a law determined part by part: tests on recurring triples; drains that fail and alternations that pass | n=7 | iff | mixed | words
+  - carrier: single runs and families of courses read with chosen parts (constant, injective, clocked, level) · concl: admitted by a part-determined law iff consistent at recurring readings; three-phase drains fail every value, two-phase alternation passes; a clock alone refutes; a sparse fixed partition is refuted by one run
+  - modules: BlanketCouplings · lean: Becoming.BlanketCouplings.stepExternal_admitted_iff, Becoming.BlanketCouplings.levelParts_admitted_iff, Becoming.BlanketCouplings.clock_only_fails
+  - general: Becoming.BlanketCouplings.admitted_iff (some) · union:  · kernel: none
+- **P1-061** [no-judge-from-summary] complementary entry screening and handoff loss: greedy marginal screens gain nothing on XOR splits; an M-code pre-proposal handoff breaches safety or … | n=2 | mixed | mixed | words
+  - carrier: XOR split-evidence tables; encoder-decoder handoffs over reserves 0..B · concl: greedy marginal zero gain while the complementary pair gains; handoff safety or loss >= B/M, tight at B = 30; encoder FiberViabilitySplit
+  - modules: HandoffOptionEntry, RecognitionRaceBridges · lean: Becoming.HandoffOptionEntry.greedy_marginal_screen_zero_gain_of_cond_ratio, Becoming.HandoffOptionEntry.handoff_safety_or_loss_constructive, Becoming.HandoffOptionEntry.h…
+  - general:  () · union:  · kernel: none
+- **P10-049** [no-judge-from-summary] no function of a summary gives what a process does next: two states equal in the summary differ in the target | n=9 | impossibility | witness | opened
+  - carrier: periphery machines and RuleHandoff; GenerativeCore feasibility · concl: ¬∃ f, f ∘ summary = target; conversely a summary keeping feasibility separates states that differ in some feasible word
+  - modules: RuleHandoff, CopyingRegistration, OrganizedScaleLoop, DevelopmentalAssociation, DevelopedResponse (periphery), GenerativeCore, Kernel.Modal · lean: Becoming.RuleHandoff.no_count_only_decision, CopyingRegistration.no_census_only_copy, OrganizedScaleLoop.no_memoryless_choice_readout
+  - general: Becoming.Kernel.Modal.exactSummary_iff_fibers (none) · union: one kernel corollary 'q s = q t ∧ g s ≠ g t → ¬∃ f, f ∘ q = g' and each witness becomes its instance at a named pair; it joins five periphery modules and RuleHandoff to the Modal anchor · kernel: Modal should export the plain-function form of the fibre test (factor-through-q iff constant on fibres), not only the live/ContextEq form
+- **P10-070** [no-judge-from-summary] relations read at their sites glue to a reading of the whole exactly where every site shows the same, so no context-free frame fits phases, opposition… | n=3 | iff | law | opened
+  - carrier: Contextual readings of Hexagram (Context.Contextual) · concl: Glues ↔ constant over sites; no free frame
+  - modules: HexagramPlaces, HexagramSites, Context · lean: Becoming.Hexagram.atSites_glues_iff, Becoming.Hexagram.halves_glues_iff, Becoming.Hexagram.between_glues_iff
+  - general: Becoming.Contextual.glues_iff_agree (none) · union: prove atSites_glues_iff (and the halves/phases/between forms) from Contextual.glues_iff_agree · kernel: none; Context's gluing may itself sit under Modal's contextual factorization (INFERRED)
+- **P10-082** [no-judge-from-summary] selection terms leave a lineage's fate open: positive terms at unboundedly many steps keep cohorts nonempty, but for every horizon two courses share t… | n=9 | witness | witness | opened
+  - carrier: courses of cohorts; flows with lineages (one kind, embodied) · concl: never_empties_of_unbounded; same_terms_two_fates on two carriers; zero term decides nothing; stock_forces_neither
+  - modules: SelectionShift, LineageRegions, LineageRegimes · lean: Becoming.SelectionShift.Horizon.same_terms_two_fates, Becoming.LineageRegions.Courses.same_terms_two_fates, Becoming.SelectionShift.Generations.never_empties_of_unbounded
+  - general: Becoming.SelectionShift.Horizon.same_terms_two_fates (none) · union: one statement: any reading that agrees on two courses through H (terms, cohorts, stock) cannot decide a fate that differs after H -- the Modal no-judge-from-summary law (ParamIndep/Closed.not_entails)… · kernel: Closed.not_entails / ParamIndep.not_entails already carry the schema; needed is the realization map from cohort courses to flows
+- **P2-006** [no-judge-from-summary] a shared input fixes one answer: whatever reads only a shared prefix, view or summary cannot be right on two cases whose targets differ | n=13 | impossibility | law | opened
+  - carrier: extrapolations List R -> Option V on courses through a map, monitors on observation prefixes, readers of a vie… · concl: no value proposed is right on both; with decided values it misses on one; a sound monitor passes the failing trace as undecided
+  - modules: Learnable, Learning, Parting, Mechanism, PremiseRecognition, outside core: NormativeActivity, ReconfigurableSupportLogic · lean: Becoming.Learnable.claim_not_right_on_both, Becoming.Learning.no_prefix_fixes_next, Becoming.Parting.not_right_on_both
+  - general: Becoming.Kernel.Modal.agree_refutes_closed_cert (none) · union: One statement: if two cases share the input of a reader (input map equal on them) and their targets differ, no reader output equals both targets. Each member instantiates the input map (prefixOf, obsP… · kernel: none: Modal.agree_refutes_closed_cert already has the generality; members should call it
+- **P2-022** [no-judge-from-summary] hypotheses a likelihood ties keep their prior ratio and order under every record and every policy of seeking | n=13 | impossibility | law | opened
+  - carrier: Nat weights: prior on listed hypotheses, likelihood per experiment; reals in the periphery (expected free ener… · concl: posterior shares of a tied pair stand as their priors; a false hypothesis weighed above the true one stays above whatever is chosen; the same through expected-free-energy choice and softmax
+  - modules: LumpedSeeking, outside core: ExpectedFreeEnergy · lean: Becoming.LumpedSeeking.posterior_ratio_kept, Becoming.LumpedSeeking.seeking_keeps_order, Becoming.ExpectedFreeEnergy.efe_seeking_keeps_order
+  - general: Becoming.LumpedSeeking.seeking_keeps_order (some) · union: The real-number laws (coursePosterior_order_kept etc.) could be the cast of the Nat law through givenCourse_eq_coursePosterior (efe#9), rather than proved again; the periphery shows part of this alrea… · kernel: none
+- **P2-028** [no-judge-from-summary] the joint law of a reading formation and a holding formation: timing, and courses that rest alike while a valuation changed | n=7 | witness | witness | words
+  - carrier: one blanketed joint law; TwoWorlds witnesses · concl: an act is sensed next step and acted on the step after; updates commute while courses in different orders do not; whether the valuation changed is not Lumped through the record of answers and final state, and is with the start add…
+  - modules: ListingValuation · lean: Becoming.ListingValuation.timing, Becoming.ListingValuation.TwoWorlds.orders_apart, Becoming.ListingValuation.TwoWorlds.lumped_with_start
+  - general: Becoming.Learning.Lumped (some) · union:  · kernel: none
+- **P2-031** [no-judge-from-summary] what a selection through the data leaves free: for every selected member and every value at an unread input, a selected twin agreeing on the data take… | n=7 | impossibility | law | opened | CLAIMED
+  - carrier: classes of functions, selections Through (AgreeOn D); lumpings; act laws; Rule-free classes · concl: exists a selected member agreeing with the chosen one on D and taking any member's value at x; for act laws reading through a lumping, a selected twin for every value
+  - modules: Learning, Unread, ModelStatements, ReadStages · lean: Becoming.Learning.Training.unselected_beyond_data, Becoming.Learning.twin_selected, Becoming.Learning.free_lumped
+  - general: Becoming.Learning.Training.unselected_beyond_data (some) · union: Flow.unselected_beyond_coupling (a selection through couplings cannot separate what lies beyond the coupling closure) and Training.unselected_beyond_data (a selection through agreement on data cannot … · kernel: Modal: 'a Closed predicate under a symmetric R takes R-related points alike' is trivial; the substantive part, that the two points are related (freene…
+- **P2-040** [no-judge-from-summary] a formation keeping candidate laws: what it keeps is what fits, and a course chosen through its model need not test it | n=11 | witness | witness | words
+  - carrier: ReadingLoop.Loop: candidate laws predicting the next value; witnesses on low/middle/high worlds with a known a… · concl: kept candidates at n+1 are those fitting the answers before n; a faithful candidate is never dropped; where every listed candidate predicts the chosen act's answer the formation rests at once; worst-case choice rests on the known …
+  - modules: ReadingLoop · lean: Becoming.ReadingLoop.Loop.kept_iff, Becoming.ReadingLoop.Loop.rests_of_unrefuted, Becoming.ReadingLoop.Untested.floor_forgoes
+  - general: Becoming.ReadingLoop.sensed_alike_iff (some) · union:  · kernel: none
+- **P2-053** [no-judge-from-summary] a fibre split refutes any sound and complete macro predicate: two micro states with one macro image, one viable and one not | n=4 | impossibility | restatement | opened
+  - carrier: a map chi : U -> V and a viability predicate K on U (finite plants, C2 coupled witness, Krylov slices, facades… · concl: no Kq on V is both sound and complete for K; a facade mirroring observations to horizon T is accepted by any deterministic finite auditor accepting honest runs; zero query TV coexists with the split
+  - modules: OplaxHistory, PerformativeRecognition, outside core: ObservationalFidelity, SurvivalDistinguishability · lean: Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness, Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility, ObservationalFidelity.…
+  - general: Becoming.Kernel.Modal.agree_refutes_closed_cert (some) · union: OplaxHistory.fiberSplit_refutes_macro_viability_soundness and SeamLoop.fiberSplit_via_agree_bus are one statement (skeleton-identical); both should be the kernel's agree_refutes_closed_cert at Agree u… · kernel: none: agree_refutes_closed_cert has the generality
+- **P2-055** [no-judge-from-summary] probe schedules can be gamed; an unannounced private challenge catches a challenge-blind facade; port thresholds | n=3 | witness | witness | words
+  - carrier: two-channel plants with substrate, probe schedules, binary pair witnesses · concl: a schedule-aware facade passes every probed step while draining substrate; one unannounced bit catches a blind facade before collapse; single and redundant auditors see 50/50 marginals while joint cross-checking separates; effortK…
+  - modules: PerformativeRecognition, RecognitionRaceBridges · lean: Becoming.PerformativeRecognition.static_probe_schedule_gamed, Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse, Becoming.PerformativeReco…
+  - general: Becoming.Kernel.Modal.agree_refutes_closed_cert (none) · union:  · kernel: none
+- **P2-061** [no-judge-from-summary] a calibrated estimate, a total and a channel: what references and totals fix and what later change defeats | n=33 | witness | mixed | words
+  - carrier: affine channels gx+b, totals of coordinates, readings with error bounds, temporal inspection over worlds, goal… · concl: two references fix an affine channel and one is blind; signs transfer iff bias unchanged and gain product positive; a total kept exactly can hide a coordinate's loss; an estimate plus error below a threshold certifies, at the thre…
+  - modules: outside core: CalibrationRenewal, CalibratedUpdater, RelationsAcrossScales, TemporalInspection, ChangingDependency, GoalFormationRevision, MachineInstances, MovingFeatureCone, InterfaceBits, SlowingDown · lean: CalibrationRenewal.two_references_complete, RelationsAcrossScales.exact_total_can_hide_loss, RelationsAcrossScales.violation_certificate
+  - general: Becoming.Kernel.Modal.agree_refutes_closed_cert (none) · union: No union proposed: separate periphery records; the shared reading (a summary blind to what it does not read) is P2-006/P2-053's law; need_not_read and exact_total_can_hide_loss could cite agree_refute… · kernel: none
+- **P3-041** [no-judge-from-summary] growth-constrained fragmentation (outside core): chain and tree with one parent summary, different cut returns | n=4 | witness | witness | words
+  - carrier: GrownFragmentation finite models · concl: same summaries, different returns; no function of the parent summary predicts both; reinforcement defeats a cut
+  - modules: outside core · lean: GrownFragmentation.no_parent_summary_predictor, GrownFragmentation.certificate_exact_split
+  - general:  () · union:  · kernel: none
+- **P3-064** [no-judge-from-summary] no finite prefix decides renewing against consuming: a reading closed under h-step agreement is not exact | n=8 | impossibility | mixed | opened
+  - carrier: renewable process runs (Horizon), support-gated feedback law (HorizonWebs), occurrence model (ModelStatements) · concl: for every h two runs agree before h, one renews, one consumes; such a reading including every renewing run includes a consuming one; no exact finite reading; amount reading withholds both; cycle reading fixed by no prefix
+  - modules: Horizon, HorizonWebs, LabelledRoles, ModelStatements · lean: Becoming.Renewable.prefix_does_not_decide, Becoming.Renewable.finite_reading_includes_consumption, Becoming.Renewable.no_exact_finite_reading
+  - general: Becoming.Renewable.prefix_does_not_decide (some) · union: finite_reading_not_exact as Modal.Closed.not_entails (a closed reading cannot entail a non-closed target) applied to h-agreement, with prefix_does_not_decide supplying the separating pair · kernel: Modal.Closed.not_entails at a relation on runs; no new kernel statement
+- **P3-065** [no-judge-from-summary] a reduction merging two configurations has no inverse there; no decoder reads what goes apart across its fibres (dephasing case) | n=5 | iff | mixed | opened | CLAIMED
+  - carrier: reductions and observables (Readout); integer real-amplitude control fragment (Dephasing) · concl: single-valued iff the observable goes alike across what the reduction merges; no decoder of the plus response from the diagonal; dephasing merges prepared and coherent, so nothing restores both; recording reduces to dephasing; rev…
+  - modules: Readout, Dephasing, Courses · lean: Becoming.Readout.reading_single_iff, Becoming.Readout.decoder_pair_iff, Becoming.Dephasing.no_diagonal_response_decoder
+  - general: Becoming.Readout.reading_single_iff (some) · union:  · kernel: Readout is claimed by the kernel sessions (re-proof through Modal exactSummary_iff_fibers)
+- **P3-066** [no-judge-from-summary] a reading that omits the configuration reached hides an irreversible loss | n=2 | witness | witness | opened
+  - carrier: two-configuration dead end and flip (Irreversibility) · concl: both take false to true in one step; flip returns, dead end does not; through the constant summary every reach question has the same answer from both
+  - modules: Irreversibility · lean: Becoming.Irreversibility.constant_reading_hides_loss, Becoming.Irreversibility.same_change_different_return
+  - general:  () · union:  · kernel: none
+- **P4-083** [no-judge-from-summary] two elements agreeing under a respected relation while differing on a target refute any certificate both sound and complete; SeamLoop re-proves Frame'… | n=2 | impossibility | restatement | opened
+  - carrier: any U with Agree, a target PropU, a certificate respecting Agree · concl: ¬(sound ∧ complete)
+  - modules: SeamLoop, Frame · lean: Becoming.SeamLoop.agree_refutes_factorizing_cert, Becoming.agree_refutes_factorizing_cert, Becoming.SeamLoop.causalCone_blocks_upstream_monitor
+  - general: Becoming.agree_refutes_factorizing_cert (all) · union: SeamLoop's copy goes; Frame's becomes a corollary of Kernel.Modal.factorizing_cert_iff_closed / exactSummary_iff_fibers · kernel: none: Modal has the iff; one corollary 'respecting cert on a split fibre is not sound and complete'
+- **P4-097** [no-judge-from-summary] four guarded-runtime failure regimes over the reals (outside core): pool disagreement ceilings and shared-bias floors, aliased readings separable iff … | n=7 | iff | law | words
+  - carrier: ℝ, finite laws, Gaussian measures · concl: separable iff; floors and ceilings attained
+  - modules: outside core · lean: QuantitativeTransfer.aliased_separable_iff, QuantitativeTransfer.youdenJ_le_tvDist, QuantitativeTransfer.lag_horizon_wall
+  - general:  () · union:  · kernel: none
+- **P5-019** [no-judge-from-summary] a selection that reads only a summary (continuations, couplings, couplings up to a step) selects alike any two courses alike in that summary, so it tr… | n=7 | iff | law | opened
+  - carrier: level histories on a web; selections X -> Prop through a reading · concl: all such selections select l, l' alike iff l, l' agree in the summary; before the first step apart none separates; under deadline premises with no source reaching a member none does; no such selection tracks an act or a significan…
+  - modules: BeyondCoupling, DeadlineCore, ReadOffInTime · lean: Becoming.not_tracks_of_alike, Becoming.Web.readOffContinuations_alike_iff, Becoming.Web.readOffCouplings_alike_iff
+  - general: Becoming.Kernel.Modal.agree_refutes_closed_cert (none) · union: Kernel.Modal already carries the law: a predicate closed under agreement of a summary cannot coincide with a target that differs between two agreeing points (agree_refutes_closed_cert, factorizing_cer… · kernel: none new: Modal has the law; the union is re-basing not_tracks_of_alike and the alike_iff pair on it
+- **P5-020** [no-judge-from-summary] witnesses of blindness beyond the coupling and where it lifts (Clearing counting, Diversion, the habitat gauge) | n=3 | witness | witness | words
+  - carrier: Clearing and Diversion worlds · concl: a selection read off what couples into the clearer selects sparing and clearing alike while the dweller ends; gauging the habitat, or reading the dweller's continuation, separates them; read off the same continuations, that the dw…
+  - modules: BeyondCoupling · lean: Becoming.Clearing.counting_dweller_unselected, Becoming.Diversion.counting_selected_against, Becoming.Clearing.turned_by_habitat_gauge
+  - general:  () · union:  · kernel: none
+- **P5-036** [no-judge-from-summary] a grouping can hide a transfer: under the merged reading two mixed courses realize the same groups | n=2 | witness | witness | words | CLAIMED
+  - carrier: the conveyor (Transfer) witness · concl: moving and withholding laws are nonanticipating, feasible, balanced, follow the same rest; merging the first two formations is not faithful on the moving path and hides the mixed pair
+  - modules: Regrouping, Admission · lean: Becoming.Transfer.generated_mixed_hidden, Becoming.Transfer.merged_not_respects, Becoming.Transfer.courses_feasible
+  - general:  () · union:  · kernel: none
+- **P5-037** [no-judge-from-summary] joint possibility is relational information: regimes alike in every marginal differ in a joint bundle, so no comparison through marginal summaries mee… | n=9 | impossibility | law | opened
+  - carrier: frames whose claims are bundles; activation regimes; transports between frames · concl: carries profiles iff preserves bundles; retaining extends releasing with the same marginals; comparing regimes through marginals does not satisfy C; a transport keeping realizations preserves bundles
+  - modules: Bundles, Extension, SecuredContent, Inquiry · lean: Becoming.Comparison.separates, Becoming.Regimes.no_comparison_through_marginals, Becoming.carries_iff_preserves
+  - general: Becoming.Comparison.separates (some) · union: Comparison.separates (an irreflexive comparison read through pi with C forces pi s != pi t on every extension) is the no-judge-from-summary law; no_comparison_through_marginals is its case. Both are M… · kernel: Modal.agree_refutes_closed_cert covers it if a comparison is read as a predicate on pairs; a two-place (relation) form of the kernel law would make Co…
+- **P5-069** [no-judge-from-summary] an observation-factored policy cannot tell apart states alike in what it observes: coupled orbits are invariant beyond observation, so blindness acros… | n=1 | impossibility | law | opened
+  - carrier: CoupledValueSystem with policy : Obs -> V -> Act · concl: orbits stay related; no observation-only policy saves both worlds; one shared v0 protects both under wider observation
+  - modules: EvaluativeIndependence · lean: Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs, Becoming.EvaluativeIndependence.coupled_obs_only_cannot_save_both_worlds, Becoming.EvaluativeIndepende…
+  - general:  () · union:  · kernel: Kernel.Enriched.VSimulation.trace_sim (a step-preserved relation is preserved along traces) would carry coupled_orbit_invariant_beyond_obs as a case a…
+- **P7-018** [no-judge-from-summary] a move untaken at any alike configuration is not fixed up to likeness | n=4 | impossibility | law | words
+  - carrier: runs of a frame determined up to likeness; descriptions through a projection · concl: a move taken is fixed up to likeness and one occasion stands for its class; a move taken at no alike configuration is not fixed (intervention on a whole likeness class); along a run with no configuration alike to an earlier one, n…
+  - modules: Branching, Likeness · lean: Becoming.Run.not_fixesAlike_of_untaken, Becoming.Run.not_fixesAlike_other_of_new, Becoming.keepHistory_new_named
+  - general:  () · union: reads as a case of a "record that does not register a difference cannot settle it" law (Modal ParamIndep.not_entails shape: the record is independent of the untaken move's outcome) · kernel: possibly ParamIndep.not_entails with the parameter = the outcome of the untaken move (INFERRED, not checked)
+- **P7-068** [no-judge-from-summary] separation keeps only rectangular wholes; a relation held by the whole and by no pair | n=4 | iff | law | opened
+  - carrier: wholes on A x B (and triples); Specker's boxes · concl: the separated description admits only what occurs iff the whole is rectangular; equal parts separated admit (true,false); even-parity triples: every pair completes, the whole is not determined by its pairs; Specker's three boxes l…
+  - modules: Description, Context · lean: Becoming.separation_faithful_iff, Becoming.separation_admits_extra, Becoming.whole_not_in_pairs
+  - general:  () · union: the marginals-do-not-determine-the-joint law; a case of "a summary is exact iff fibres agree" (Modal exactSummary_iff_fibers) with the summary = the pair of marginals (INFERRED) · kernel: possibly Modal.exactSummary_iff_fibers read with q = marginals
+- **P8-004** [no-judge-from-summary] a property not closed under the agreement a reading keeps is not a function of that reading | n=4 | impossibility | witness | opened
+  - carrier: worlds and a reading (exchange signs; model relations; fields the selection reads) with an Agree relation · concl: no Agree-invariant Φ equals balance / returns the standing at both units / determines standings
+  - modules: WorldRepresentation, UnreadStandings, Kernel.Modal · lean: Becoming.World.balance_needs_conservation, Becoming.World.standing_not_read, Becoming.World.standingAt_alike
+  - general: Becoming.Kernel.Modal.factorizing_cert_iff_closed (none) · union: each member = a witness pair (u ~ u', P u, ¬P u') plus factorizing_cert_iff_closed (right-to-left contrapositive); the special proofs would shrink to the pair · kernel: a value-valued form of factorizing_cert_iff_closed: ∃ Ψ Agree-invariant with Ψ = f ↔ f constant on Agree-related pairs (Modal, any codomain); also a '…
+- **P9-030** [no-judge-from-summary] positions certify joint excess only through the spread | n=1 | iff | law | opened
+  - carrier: a Flow step: takers' takes as a profile · concl: every profile with the step's positions takes more than given iff given + n * least take < taken; some profile with them always does
+  - modules: RelativePosition · lean: Becoming.Flow.excess_iff_spread
+  - general:  () · union:  · kernel: a summary (positions) fixes a target (joint excess) exactly where the target is closed under the summary's fibres: Kernel.Modal.exactSummary_iff_fiber…
+- **P9-045** [no-judge-from-summary] a resolution written back into records rests, merges histories, and cannot be recovered | n=1 | impossibility | law | words
+  - carrier: SharedCodes records read by later cohorts · concl: written rests from the next generation; histories resolving alike are merged; no later reading recovers them; added-only records lose but never replace
+  - modules: SharedCodes · lean: Becoming.SharedCodes.written_rests, Becoming.SharedCodes.resolved_alike_merged, Becoming.SharedCodes.no_reading_recovers
+  - general:  () · union:  · kernel: none
+
+## pigeonhole-recurrence
+- **P1-017** [pigeonhole-recurrence] read through a projection a run's record generalizes across the class; in finitely many projected states the projection returns | n=2 | sufficient | law | opened
+  - carrier: runs read through pi; a list holding every projected configuration · concl: the fixed outcome holds at every configuration projecting alike; the projection returns from every step on
+  - modules: Experiment, Prelude · lean: Becoming.Run.generalizes, Becoming.Run.projection_returns, Becoming.revisits_from
+  - general: Becoming.revisits_from (all) · union:  · kernel: none
+- **P1-022** [pigeonhole-recurrence] two courses of at most N and N' states that agree before N + N' - 1 agree everywhere (Fine-Wilf/bounded agreement), on every carrier | n=10 | sufficient | law | opened | CLAIMED
+  - carrier: value sequences with StatesBelow; determined laws on a list; a formation's own course through its couplings; t… · concl: agreement before N + N' - 1 gives agreement at every step; likeness, same tests, same core and selection-alike follow
+  - modules: Identification, IdentificationRuns, Distinguishing, GrammarCourse, Description · lean: Becoming.Identification.bounded_agree, Becoming.Identification.sameAhead_iff_below, Becoming.Law.sameFuture_iff_below
+  - general: Becoming.Identification.bounded_agree (all) · union:  · kernel: a relation-valued pigeonhole (no decision) in FiniteCounting would let Description.split_top / statesBelow_iff_lasso rest on the kernel
+- **P10-016** [pigeonhole-recurrence] a run held by a finite list revisits within the list's length, so a run that never comes back changes fewer times than the list is long | n=6 | sufficient | law | opened
+  - carrier: a process or line on any type whose states lie in a list · concl: ∃ i<j≤|l| with g i = g j; with no change inside a loop, fewer than |l| changes; a line none of whose places returns is shorter than the list
+  - modules: Prelude, Hexagrams, LastChange, Settling, GrammarConditionals, Kernel.FiniteCounting · lean: Becoming.revisits_within, Becoming.Hexagram.revisits_within_order, Becoming.LastChange.changes_lt
+  - general: Becoming.revisits_within (all) · union: make revisits_within (the list form) the kernel's pigeonhole and derive nat_pigeonhole_bounded from it; every recurrence law of this card then reaches the anchor by proof term · kernel: FiniteCounting should carry the list-valued pigeonhole 'g : Nat → α with g n ∈ l for n ≤ |l| has a repeat' (Prelude already imported by the kernel fil…
+- **P10-060** [pigeonhole-recurrence] a pattern outlasting carriers brief for d is passed across one of every d steps, and ends within d steps of the last passing | n=5 | sufficient | law | opened
+  - carrier: webs with carriers of a pattern · concl: no d steps without a carrier beginning (¬¬ form); passed within d; ends within d with no passing; passing premise is 有前 in the grammar
+  - modules: PatternPassing · lean: Becoming.Web.begins_within, Becoming.Web.ByPassing.passes_within, Becoming.Web.ByPassing.ends_within
+  - general: Becoming.Web.Covered.arises_within (some) · union:  · kernel: none
+- **P10-066** [pigeonhole-recurrence] on a finite world every configuration returns exactly where the law merges nothing; orbits of waxing/waning, the counter (one orbit of 64), the order'… | n=9 | iff | law | opened
+  - carrier: laws on Hexagram · concl: returns ↔ merges nothing; orbit sizes and first returns; the merging wane loses possibilities
+  - modules: Hexagrams, HexagramLaws, HexagramSequences · lean: Becoming.Hexagram.waxWane_returns, Becoming.Law.lossless_iff_returns, Becoming.Branching.law_returns_iff
+  - general: Becoming.Law.lossless_iff_returns (all) · union:  · kernel: Law.lossless_iff_returns is itself a pigeonhole consequence on a listed world (INFERRED); see card 16
+- **P2-056** [pigeonhole-recurrence] premise recognition: misspecification envelopes, graded-slack handoffs and three classes of refutability | n=3 | sufficient | mixed | opened
+  - carrier: finite weighted tables with distNat; M-code handoffs over 0..B; decidable trace monitors · concl: cell-clipped option value is Lipschitz in mass discrepancies, coarsening contracts L1 sums; an M-code handoff violates safety or drops at least B/M - sigma proposals (via revisits_within), tight; monitors never output true; three …
+  - modules: PremiseRecognition · lean: Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive, Becoming.PremiseRecognition.coarsened_distNat_sum_le, Becoming.PremiseRecognition.monitorVerdict_ne…
+  - general: Becoming.revisits_within (some) · union:  · kernel: none
+- **P3-006** [pigeonhole-recurrence] merging and returning: a merge-free law on a listed carrier returns; loss needs a merge | n=12 | iff | mixed | opened
+  - carrier: determined law next, any process P, a balanced gainless family's configuration law · concl: two configs taken to one do not both return; listed + lossless -> every config returns, nothing drawn; a nonfalling quantity along a lossless listed run keeps its value; drawn/necessarily drawn refutes lossless; never revisiting, …
+  - modules: Attraction, Branching, Recurrence, LeastLoss, Entropy · lean: Becoming.Law.Merges.not_both_return, Becoming.Law.lossless_iff_none_drawn, Becoming.Law.Drawn.not_lossless
+  - general: Becoming.Branching.Lossless.returns / Law.Lossless.returns (some) · union: Branching.Lossless.returns (listed, merge-free -> returns) with Law.* at Law.process and Entropy's returns_of_conserving at the configuration law; Lossless.no_rise, Law.Lossless.regains (any amounts) … · kernel: possibly FiniteCounting: a merge-free (injective) step on a listed carrier is a permutation, which returns; the kernel has no_injective_into_shorter_l…
+- **P3-007** [pigeonhole-recurrence] on a listed carrier every course enters what returns, within the list's length; returning is being had at the list's length | n=4 | sufficient | mixed | opened
+  - carrier: determined law / process, a list holding every configuration · concl: exists n < |all|, Returns (orbit s n); every run enters a returning config; each basin holds one cycle; Returns <-> Reachable |all|
+  - modules: Attraction, Branching, KeepableStep · lean: Becoming.Law.enters_returning_within, Becoming.Run.enters_returning, Becoming.Law.basin_one_cycle
+  - general: Becoming.revisits_within (some) · union: Law.enters_returning_within as Run.enters_returning at the law's run (bridge law_returns_iff) · kernel: FiniteCounting.nat_pigeonhole_bounded already calls revisits_within; nothing new
+- **P3-051** [pigeonhole-recurrence] rest from a finite reading: falls of an amount read off listed configurations come to rest, over any amounts | n=2 | sufficient | law | opened
+  - carrier: Amounts read off configurations g t in a list l from T; runs of any process with listed configurations · concl: of any |l| + 1 increasing steps not all strict falls; strict falls do not recur; falls along a listed run rest whether or not the process merges
+  - modules: InAmounts · lean: Becoming.Amounts.rising_apart, Becoming.Amounts.falls_within_reading, Becoming.Amounts.rests_of_finite_reading
+  - general: Becoming.Amounts.rests_unrefuted_of_finite_reading (some) · union: falls_within_reading as a case of revisits_within / FiniteCounting.no_injective_into_shorter_list (a strictly falling list of readings is injective) · kernel: FiniteCounting.no_injective_into_shorter_list applied to readings
+- **P3-053** [pigeonhole-recurrence] configurations within a stock: a balanced gainless family changes at most as many times as there are configurations; never revisiting it rests; novelt… | n=10 | sufficient | mixed | opened
+  - carrier: Entropy/Gain: a family's configuration (List Nat) under the first law; configurationsWithin n K · concl: configuration stays among configurationsWithin; changes <= that count; unending change revisits; dissipation never revisits; an arrow stops change; a run of N+1 distinct configurations rises somewhere; endless novelty or first sup…
+  - modules: Entropy, Gain · lean: Becoming.Web.config_within, Becoming.Flow.Balances.changes_within, Becoming.Flow.Balances.never_revisits
+  - general: Becoming.revisits_within (some) · union: changes_within and rises_within_of_new as revisits_within (or FiniteCounting.nat_pigeonhole_bounded) applied to configurations listed by configurations_exact · kernel: FiniteCounting phase packing / pigeonhole with the configuration list as the bound
+- **P4-015** [pigeonhole-recurrence] pigeonhole recurrence in a bounded state: a run within B over n listed conditions repeats within (B+1)^n; a family with bounded stock revisits a confi… | n=9 | impossibility | law | opened
+  - carrier: Law.run on ι → Nat with covering list; Web configurations with bounded stock; part/rest readings · concl: ∃ i<j ≤ bound, state i = state j (and its consequences)
+  - modules: Prelude, RegimeMargin, Novelty, LeastLoss, Kernel.FiniteCounting · lean: Becoming.Prelude.revisits_within, Becoming.RegimeMargin.Coupled.Indexed.returns_within, Becoming.Web.revisits_of_bounded
+  - general: Becoming.Prelude.revisits_within (some) · union: Already one law (Prelude.revisits_within); the kernel's nat_pigeonhole_bounded wraps it. Union step: re-base revisits_within (or its list form) as the FiniteCounting anchor and point Novelty.revisits_… · kernel: FiniteCounting should own revisits_within (list form: a map from 0..|l| into l repeats) rather than wrap it; no new generality
+- **P5-051** [pigeonhole-recurrence] a listed range cannot keep widening, a listed course eventually widens nothing, and a listed static course includes no course that keeps widening (pig… | n=3 | impossibility | law | opened
+  - carrier: level paths whose admissions a list holds · concl: no range keeps widening by name over a listed type; a listed path eventually widens nothing; a listed static course includes no keeping course; where a line persists no finite listing holds the web's levels
+  - modules: EventualWideningInstances, EventualWidening, FromTheDynamics, PersistingChoices · lean: Becoming.Web.KeepsWidening.not_listed, Becoming.Web.not_listed_includes_keeping, Becoming.Web.not_eventually_of_listed
+  - general: Becoming.Population.length_le_of_sub (some) · union: KeepsWidening.not_listed and not_listed_includes_keeping both go through KeepsWidening.gathers and Population.length_le_of_sub; not_eventually_of_listed and Flow.persists_not_listsAdmitted through Web… · kernel: FiniteCounting already has the law; needed is the bridge from Population.length_le_of_sub (a sublist of distinct items is no longer than the list) to …
+- **P6-018** [pigeonhole-recurrence] a chain keeps widening only if it changes without end and no list holds it | n=6 | impossibility | law | opened
+  - carrier: Reaching.KeepsWidening on Nat → X → Prop; runs; rule towers · concl: no list holds it (gathers n distinct for every n, then length_le_of_sub); not along a returning course; not where every step from some point is a Q-move or holds the part; tower moves above n recur
+  - modules: ReachableRanges, HeldPossible · lean: Becoming.Reaching.KeepsWidening.gathers, Becoming.Reaching.KeepsWidening.not_listed, Becoming.Run.not_keepsWidening_of_returns
+  - general: Becoming.Reaching.KeepsWidening.not_listed (some) · union: route length_le_of_sub (used_by 15) through Kernel.FiniteCounting.no_injective_into_shorter_list, so every 'no list holds a widening chain' law reaches the anchor · kernel: none new: the anchor exists; only the re-basing of Population.length_le_of_sub
+- **P6-022** [pigeonhole-recurrence] held-possible witnesses: endless change does not suffice, returning does not widen, generation without renewal | n=7 | witness | witness | words
+  - carrier: small processes (rule and position; towers copying down) · concl: raised rule keeps widening with the rule changing every step; oscillating changes every step and does not keep widening; copy-down tower keeps widening for every n; every moment ceases (息) or renews (生生) as built
+  - modules: HeldPossible · lean: Becoming.RaisedRule.held_keeps_widening, Becoming.Oscillating.generation_without_widening, Becoming.CopyDown.ceases
+  - general:  (none) · union:  · kernel: none
+- **P7-004** [pigeonhole-recurrence] more after a step than before forces something new under every continuation without splits | n=8 | iff | law | opened
+  - carrier: lists of formations before and after a step; webs with a census; over a run · concl: not every formation after the step continues one before it, exactly when more are listed after than before; no split is exactly the condition on S for this to hold for all lists; over a run, arising at arbitrarily late steps under…
+  - modules: Identity, ListedWebs · lean: Becoming.forces_iff_noSplit, Becoming.forced_iff_more, Becoming.ListedWebs.forcedAlong_iff_more
+  - general: Becoming.length_le_of_matched (some) · union: route forced_iff_more through Kernel.FiniteCounting.no_injective_into_shorter_list (a relation-matching form of it) so the anchor, not the Prelude lemma, is the reason · kernel: the kernel would need the matching-relation form (S with functional-at-target) of no_injective_into_shorter_list, not only the function form; the Prel…
+- **P7-025** [pigeonhole-recurrence] count gain-loss arithmetic: losses recurring need gains recurring under a stretch inequality | n=1 | sufficient | library | opened
+  - carrier: Nat counts q with per-step loss x and gain y · concl: stretch inequalities add up; losses at arbitrarily late steps force gains at arbitrarily late steps; reversed and bounded, conversely
+  - modules: Prelude · lean: Becoming.le_over_stretch, Becoming.ge_over_stretch, Becoming.gaining_of_losing
+  - general: Becoming.gaining_of_losing (none) · union: gaining_of_losing as the one arithmetic law under every "ceasing recurring needs coming recurring" and "falls recurring need rises recurring" on a fixed list; used_by: gaining_of_losing 1, losing_of_g… · kernel: a recurrence corollary beside nat_stretch_balance in DissipativeOpen: storage bounded below and supply recurring-free forces draw recurring-free (cont…
+- **P7-026** [pigeonhole-recurrence] on a fixed finite list, coming to be recurs exactly when ceasing to be does | n=9 | iff | law | opened
+  - carrier: a fixed finite list of members with a decided determination; readings: activity, standing, claims of a frame, … · concl: Recurs (comes to be) iff Recurs (ceases to be); read of activity: arising recurs iff ceasing recurs; of standing (no premise); of claims; finite worlds with decided activity: arising recurs iff ceasing recurs
+  - modules: Change, Flow, Unfolding, Decidedness, Space · lean: Becoming.coming_recurs_iff, Becoming.Web.arising_recurs_iff, Becoming.Web.standing_recurs_iff
+  - general: Becoming.coming_recurs_iff (some) · union: already joined at coming_recurs_iff for decided readings; the decided-from-some-step form (Decidedness) is a second proof; coming_recurs_iff itself is two cases of the gain-loss law (rising_recurs, fa… · kernel: none beyond the gain-loss corollary above
+- **P7-027** [pigeonhole-recurrence] falls recurring in a finite family need rises recurring (and, bounded, conversely) | n=2 | sufficient | law | opened
+  - carrier: finite families of Nat amounts · concl: over a stretch a family falls at most its start total more than it rises; members falling at arbitrarily late steps rise at arbitrarily late steps; bounded, rising recurring needs falling recurring
+  - modules: Change · lean: Becoming.fallen_within, Becoming.risen_within, Becoming.rising_recurs
+  - general: Becoming.rising_recurs (some) · union: rising_recurs = gaining_of_losing with q = family total, x = fallen, y = risen (the per-step equation from family_over_stretch at n = 1) · kernel: none
+- **P7-028** [pigeonhole-recurrence] ceasing recurring needs coming recurring wherever lists cover what holds at arbitrarily late steps | n=17 | sufficient | law | opened
+  - carrier: determinations listed at each step (census), or covered by lists at arbitrarily late steps; readings of activi… · concl: members ceasing at arbitrarily late steps need members coming at arbitrarily late steps; with no decision, coming to be is not refuted; under a continuation, ceasing-from recurring needs arising-from recurring, and with bounded li…
+  - modules: Population, Locality, Identity, Decidedness, Openness, GrammarLaws · lean: Becoming.Listed.coming_of_ceasing, Becoming.coming_of_ceasing_covered, Becoming.Web.StandingCensus.coming_of_ceasing
+  - general: Becoming.«所覆后亡屡则有生» (some) · union: two grammar roots meet here (census of a run, covering law) and the record says they meet in «间无生则间亡不过所覆»; a third route (count arithmetic) is available and unused. Choosing one reason: the covering l… · kernel: none from the anchors; FiniteCounting phase-packing is not used; the root laws are in GrammarLaws
+- **P7-030** [pigeonhole-recurrence] a ceasing count is the shortfall: ceasing recurs exactly when some later list is shorter than the start with what came | n=2 | iff | law | opened
+  - carrier: listed determinations · concl: ceasing recurs iff from each N some later list is shorter than list N plus comings between; coming recurs iff the start is longer than some later list plus ceasings
+  - modules: Population · lean: Becoming.Listed.ceasing_iff_shortfall, Becoming.Listed.coming_iff_excess, Becoming.Listed.ceasing_iff_shortfall_from
+  - general:  () · union:  · kernel: none
+- **P7-034** [pigeonhole-recurrence] with infinitely many members either of coming and ceasing can recur without the other (Accretion, Attrition) | n=3 | witness | witness | words
+  - carrier: infinite webs and worlds · concl: ever new formations arise with none ceasing (Accretion: has a census); all cease one by one with nothing arising (Attrition: by the law has no census); that these worlds are infinite follows
+  - modules: Change, Space · lean: Becoming.Accretion.unceasing, Becoming.Attrition.nothing_arises, Becoming.World.census_one_way
+  - general:  () · union:  · kernel: none
+- **P7-058** [pigeonhole-recurrence] an event lowering a never-rising amount recurs exactly where it recurs without the condition | n=3 | iff | law | opened
+  - carrier: Nat amounts r with an event E and condition Q; standing censuses; running down · concl: E recurs iff E recurs at steps where Q fails; so standing changes recur iff they recur across steps that do not run down (continued change needs openness); with closure, the exchange likewise; running down: change iff the family t…
+  - modules: Locality · lean: Becoming.recurs_iff_unmet, Becoming.Flow.change_recurs_iff, Becoming.Flow.RunsDownOn.changes_iff
+  - general: Becoming.recurs_iff_unmet (some) · union: recurs_iff_unmet (via unmet_from) and Renewal.falls_not_recurring are two descent laws on Nat amounts; recurs_iff_unmet could be proved from falls_not_recurring · kernel: none
+- **P7-084** [pigeonhole-recurrence] return by pigeonhole on a listed line; being drawn iff reaching what does not reach back | n=3 | sufficient | law | opened
+  - carrier: relations on a listed carrier; lines (sequences along R); processes and laws · concl: a line merging nothing returns to its start within the list's length (no decidability); with a successor everywhere every place reaches itself; x drawn iff it reaches something not reaching back; return and being drawn read on pro…
+  - modules: GrammarLaws, Recurrence · lean: Becoming.«线有限不并则回», Becoming.«入当且仅当有不返», Becoming.Branching.Lossless.returns_of_total
+  - general: Becoming.revisits_within (some) · union: revisits_within (used_by 21) is the list form of FiniteCounting.nat_pigeonhole_bounded; one of them should be the other's case and the anchor the reason · kernel: FiniteCounting should carry the list-membership form (g n in l for n <= |l| gives i < j with g i = g j), i.e. revisits_within itself
+- **P8-030** [pigeonhole-recurrence] under a census bounded from some step on (or returning within K), coming recurs exactly where ceasing recurs | n=12 | iff | law | opened
+  - carrier: a determination listed at each step, each once (Listed); worlds' activity, standing, dependences · concl: coming to hold recurs ↔ ceasing recurs; exact criterion: ceasing recurs ↔ shortfall of census balance; slow, procession, accretion witnesses
+  - modules: Population, Openness, Space · lean: Becoming.Listed.coming_iff_ceasing, Becoming.Listed.ceasing_of_returning, Becoming.World.CountedWithin.arising_iff_ceasing
+  - general: Becoming.Listed.ceasing_of_returning (all) · union: already one law; World.arising_iff_ceasing (Space, finite worlds) should be checked to be a case of CountedWithin (not opened) · kernel: none
+- **P8-031** [pigeonhole-recurrence] pigeonhole revisits; never revisiting needs openness; marked change does not recur | n=3 | impossibility | law | opened
+  - carrier: sequences and runs whose values a list holds · concl: some i<j ≤ |l| with g i = g j, from every step on; a never-repeating sequence is held by no list; marked change does not recur
+  - modules: Recurrence, Prelude, Labelled, Kernel.FiniteCounting · lean: Becoming.revisits_within, Becoming.Run.revisits_from, Becoming.Marks.change_not_recurring
+  - general: Becoming.revisits_within (some) · union: nat_pigeonhole_bounded as a case of revisits_within (list = range M) or the reverse via indexOf; Marks.change_not_recurring via monotone_chain_stabilizes_within on q ∘ g · kernel: FiniteCounting would need the list-membership form of pigeonhole (no decidable equality) – revisits_within itself belongs in the kernel
+- **P8-032** [pigeonhole-recurrence] for a law that merges nothing, returning, reachability at every step and no rise coincide (within a list) | n=6 | iff | restatement | opened
+  - carrier: determined laws next : S → S and branching processes; a list holding every configuration · concl: lossless ↔ every configuration returns ↔ every configuration reachable at every step; a never-falling quantity is constant; a rise needs a merge; lossless with a non-returning configuration has no list
+  - modules: Recurrence, Onward · lean: Becoming.Law.lossless_iff_returns, Becoming.Onward.lossless_returns_iff, Becoming.Onward.lossless_no_rise
+  - general: Becoming.Branching.Lossless.returns (all) · union: already derived from Branching; Onward.lossless_no_rise/rise_needs_merge are thin restatements of Branching.Lossless.no_rise restricted to a moving family · kernel: none
+- **P8-033** [pigeonhole-recurrence] kept history: every law with its past merges nothing and never returns; reachability losses stay | n=5 | witness | mixed | words
+  - carrier: a law with history; the naturals under successor and predecessor; determined laws as processes · concl: the history law is lossless, never returns, is held by no list; lost reachability stays lost; merged stays merged; on Nat the three notions come apart
+  - modules: Recurrence · lean: Becoming.Law.withHistory_unlisted, Becoming.Law.succ_open
+  - general: Becoming.revisits_of_held (some) · union:  · kernel: none
+- **P8-034** [pigeonhole-recurrence] a run starts exactly where courses of every length start, within finitely many configurations | n=5 | iff | law | opened
+  - carrier: processes with configurations held by a list; families that keep moving · concl: run from s ↔ courses of every length ↔ a course to a return, with no choice; a keeping-moving family has a run staying in it; with decided steps and enumerated moves a run is built by search
+  - modules: Onward · lean: Becoming.Onward.run_iff_returning, Becoming.Onward.returning_of_continues
+  - general: Becoming.«线有限则入返» (some) · union:  · kernel: none
+- **P9-064** [pigeonhole-recurrence] a draw exceeding all earlier draws: lasting n steps unfed needs a stock of at least 2^n - 1 | n=2 | necessary | law | opened
+  - carrier: a balanced Flow at one condition, nothing given · concl: 2^n <= level T + 1; more than half the start stands at every such step; DoublingDraw attains the bound
+  - modules: MutualDependence · lean: Becoming.Flow.Balances.doubling_needs, Becoming.Flow.Balances.half_stands, Becoming.pow_le_drawnBefore
+  - general: Becoming.Flow.Balances.doubling_needs (none) · union: Real duplicate: LineageRegimes.doubling_needs_of_draw and Flow.Balances.doubling_needs are the same statement; keep one. · kernel: none
+
+## simulation-refinement
+- **P1-026** [simulation-refinement] likeness is passing the same tests, with the premises that make the converse constructive (decided finite frames, EM, listed outcomes) | n=16 | iff | law | opened
+  - carrier: frames (relational processes with claims); joinings read as frames; role frames; recipe frames · concl: alike configurations pass the same tests; conversely, under the premise, same tests give a bisimulation; each premise is shown needed (EM / EitherNever exactly)
+  - modules: Histories, Likeness, BranchingCorrespondence, Joining, JoiningCodes, Granularity · lean: Becoming.Determined.alike_iff_sameTests, Becoming.alike_iff_sameBranchingTests_of_em, Becoming.OutcomesListed.alike_iff_sameBranchingTests
+  - general: Becoming.alike_of_sameBranchingTests_of_em (some) · union:  · kernel: none: a Hennessy-Milner law on frames is not in the kernel and need not be; but its classical premise must stay a named hypothesis
+- **P1-027** [simulation-refinement] linear tests miss exactly where the unfolding branches: postponement | n=1 | iff | law | words
+  - carrier: frames and their postponed frames · concl: same linear tests iff alike after postponement; a frame is alike to its postponement iff determined up to likeness
+  - modules: Postponement · lean: Becoming.sameTests_iff_postponed_alike, Becoming.alike_postponed_iff_determined
+  - general:  () · union:  · kernel: none
+- **P1-029** [simulation-refinement] alike (or same-tests, under EM and listed outcomes) configurations match every finite course of a derived frame | n=14 | sufficient | mixed | opened | CLAIMED
+  - carrier: derived frames: blocks, recipes, recipe unfoldings with residuals, retained-reference joinings · concl: every course from s is matched from s' by the same moves, ending alike (same tests), extending the start
+  - modules: Granularity, Joining, JoiningRoles, Labelled · lean: Becoming.Alike.trace, Becoming.Recipe.trace_alike, Becoming.Recipe.Leaves.alike
+  - general: Becoming.Alike.trace (some) · union: Recipe.trace_alike as Alike.trace on the frame Recipe.unfolding once Advance.alike is shown to make (recipe, s) ~ (recipe, s') a bisimulation of the unfoldings · kernel: none
+- **P1-065** [simulation-refinement] causal abstraction: exact and lax interventional abstractions compose vertically and horizontally, lift strategies across sampling, and can hide a mic… | n=4 | mixed | mixed | words
+  - carrier: CausalSystem (intervention-indexed transitions) · concl: exact abstraction exists iff causal go-alike; composition laws; strategy transfer; witness: passive commuting everywhere while micro boost collapses
+  - modules: CausalAbstraction · lean: Becoming.exactCausal_exists_iff_causalGoAlike, Becoming.ExactCausalAbs.comp, Becoming.LaxCausalAbs.toLaxSim
+  - general:  () · union:  · kernel: none
+- **P1-071** [simulation-refinement] two-tier universal kernel and periodic table: DPI and contractive tubes downward onto Becoming.Viability; four classicality separations; no faithful q… | n=5 | mixed | mixed | opened
+  - carrier: UniversalKernel (L0-universal), OperationalSpace quantum layer; Becoming.Frame relational seam · concl: dpi_id/comp/iter as corollaries; contractive tubes give viability certificates; Bell/CHSH, POVM, non-disturbance and broadcast separations; Frame: guard split across agreement defeats every respecting monitor
+  - modules: Frame, UniversalKernel (outside core), OperationalSpace (outside core) · lean: Becoming.factorizing_cert_iff_respects, Becoming.agree_refutes_factorizing_cert, UniversalKernel.ContractiveTube.toViabilityCertificate
+  - general: Becoming.Kernel.Modal.factorizing_cert_iff_closed (some) · union: Frame's factorizing_cert_iff_respects, widening and exactSummary twins replaced by the kernel's · kernel: none (in the kernel)
+- **P10-002** [simulation-refinement] maps preserving steps and claims preserve jointly realizable bundles | n=3 | sufficient | mixed | words
+  - carrier: a frame with claims realized at configurations · concl: bundles jointly realizable in one region are so in the image
+  - modules: Bundles · lean: Becoming.Frame.map_preserves, Becoming.Frame.lift_reflects, Becoming.preserves_of_transport
+  - general: Becoming.Reach.map (some) · union:  · kernel: none
+- **P10-073** [simulation-refinement] covering of moves: Q at t covers P at s iff every goal P ensures from s Q ensures from t; covering is a preorder carried across revisions; a failed co… | n=6 | iff | law | opened
+  - carrier: processes with move outcomes · concl: covers_iff; refl, trans, along revisions; summary pullback; witnesses of loss, gain, opening
+  - modules: MoveOutcomeProcesses · lean: Becoming.MoveOutcomeProcesses.covers_iff, Becoming.MoveOutcomeProcesses.covers_trans, Becoming.MoveOutcomeProcesses.lost_goal_of_not_covers_of_dne
+  - general:  () · union: covering as a one-step VSimulation instance · kernel: possibly Enriched's simulation at the Prop scale (INFERRED)
+- **P2-005** [simulation-refinement] courses alike where what is sensed and done is alike: a relation kept by both steps and respecting observations gives the same observations at every s… | n=8 | sufficient | mixed | opened
+  - carrier: two step rules (blanketed laws, input-driven automata, Euler / Euler-Maruyama linear runs) on possibly differe… · concl: from related starts the observed parts agree at every step (hence no selection through them tells the two apart)
+  - modules: ReadingLoop, ListingValuation, outside core: ScientificInquiryNecessity, LinearBlankets · lean: Becoming.ReadingLoop.observed_alike, Becoming.ReadingLoop.sensed_alike_iff, Becoming.ReadingLoop.alike_of_kept
+  - general: Becoming.Kernel.Enriched.VSimulation (none) · union: One statement: for two transition systems and a relation R preserved by their steps (under a common input) with an observation map constant on R, observations agree along all courses. ReadingLoop.obse… · kernel: Enriched: the Eq-valued (Prop) corner of VSimulation stated with an observation, plus its iteration lemma 'related starts give related courses'
+- **P2-016** [simulation-refinement] opening a correction: a revision opens one only where the reading or what is executable gains, acceptability fixed | n=3 | sufficient | law | words
+  - carrier: a configuration's reading x -> S -> O, acceptability, executability; a supplied map between readings · concl: a finer reading with executability kept keeps correctability; a coarser one with no new executable act opens nothing; counting every act acceptable makes any configuration with an executable act correctable
+  - modules: OpenedCorrection · lean: Becoming.OpenedCorrection.OpensAlong, Becoming.OpenedCorrection.finer_keeps, Becoming.OpenedCorrection.coarser_opens_nothing
+  - general: Becoming.Learning.Training.keeps_through_iff (none) · union:  · kernel: none
+- **P2-025** [simulation-refinement] refinement by a finer map never lowers the worth of holding for the reading formation's answer, exactly where splits keep the worth | n=13 | iff | law | words
+  - carrier: ListingValuation: listed candidates with Nat weights, a reference valuation, cells of a map · concl: holding through the coarser rule <= through the finer plus residual; least shortfall never rises; never lowers iff for any two disjoint sets one released and one stopped, deciding apart is worth at least deciding together; showing…
+  - modules: ListingValuation · lean: Becoming.ListingValuation.informed_le, Becoming.ListingValuation.least_falls, Becoming.ListingValuation.refining_never_lowers_iff
+  - general: Becoming.ListingValuation.refining_never_lowers_iff (none) · union: ListingValuation has no unrecorded theorems and no external callers seen; it stands alone. A union with PremiseRecognition.coarsened_distNat_sum_le (coarsening contracts L1 discrepancy) and Observatio… · kernel: possibly: a value-of-refinement law in Enriched ('a finer partition's cellwise optimum is at least the coarser's') at Nat weights
+- **P2-038** [simulation-refinement] one test of branching: alike configurations pass the same branching tests, and test-equivalence determines the target where tests separate it | n=7 | sufficient | mixed | opened
+  - carrier: two frames (configurations, moves, claims); branching tests (Hennessy-Milner); tests with parts on joint frame… · concl: alike (bisimilar) configurations pass the same branching tests with no premise; a source configuration is test-equivalent (or alike) to at most one target configuration; joint tests are the case of one relation
+  - modules: Likeness · lean: Becoming.Alike.sameBranchingTests, Becoming.SameBranchingTests.functional, Becoming.Alike.functional
+  - general: Becoming.SameTestsWith.functional (none) · union: One lemma: for a relation R with R s t, R s t' -> R_G t t' (via symmetry and transitivity) and R_G separating, R is functional; the three functional theorems are its cases. Small saving (1-line proofs… · kernel: none
+- **P2-058** [simulation-refinement] finite distributions: total variation obeys data processing, and query-image TV floors, kernel error accumulation, Dobrushin contraction, cemetery con… | n=8 | sufficient | mixed | words
+  - carrier: FinDist over finite types; Markov kernels; pushforwards · concl: tvDist pushforward <= tvDist; the optimal query floor is attained; coarsening and macro refinement weakly lower massOutside; per-query zero TV does not give a joint marginal; open-loop error accumulates linearly; contraction gives…
+  - modules: outside core: ObservationalFidelity, FiniteProb · lean: ObservationalFidelity.tvDist_pushforward_le, FiniteProb.tvDist_pushforward_le, ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect
+  - general: Becoming.Kernel.Enriched.IsScaleDPI (none) · union: FiniteProb and ObservationalFidelity appear to carry the same FinDist/TV layer; one should go. The TV DPI is IsScaleDPI's real instance. · kernel: Core Kernel II (OperationalSpace) already has base-norm DPI per AGENTS.md; the periphery should be stated as its case
+- **P4-008** [simulation-refinement] the pair is the indexed web at Bool; the plain regime is the adjusted one with A e r = g e; one condition of a web with recent giving is the adjusted … | n=5 | iff | restatement | opened
+  - carrier: RegimeMargin carriers · concl: levels, ending, thresholds and rest coincide step by step
+  - modules: RegimeMargin · lean: Becoming.RegimeMargin.Coupled.threshold_pair, Becoming.RegimeMargin.Coupled.Indexed.threshold_falls, Becoming.RegimeMargin.ends_iff_below
+  - general: Becoming.RegimeMargin.Coupled.Indexed (all) · union:  · kernel: none
+- **P4-065** [simulation-refinement] on ι = Unit with all needs met and constant total draw H₀, LineOnAStock and WayUnderARule levels coincide with the orbit of RegimeMargin.Coupled.Index… | n=1 | iff | restatement | words
+  - carrier: LineOnAStock.left vs RegimeMargin.Coupled.Indexed.step Drawn.whole at Unit · concl: levels equal Law.orbit of the indexed step
+  - modules: StockFlowBridge, RegimeMargin, LineOnAStock, WayUnderARule · lean: Becoming.StockFlowBridge.line_coupled_indexed_correspondence, Becoming.StockFlowBridge.way_coupled_indexed_correspondence
+  - general:  () · union:  · kernel: none
+- **P4-085** [simulation-refinement] lax multi-scale simulation: a strict schedule σ, gains α, β and slacks ε, η with α Δ + ε ≤ Δ transport a macro Viability certificate to a micro Kernel… | n=9 | sufficient | law | opened
+  - carrier: LaxSim P R π σ M on Processes with SlackDist; prodProcess; MetricLaxSim (ℝ) · concl: lax_kernel_of_certificate; LaxSim.comp(Additive); compose_laxSim_max/sum; blocksLaxSim; metric_to_discrete_kernel
+  - modules: MultiScaleViability, MultiScaleTowerBridge, OpenComposition, PolyComposition, PacedStock, outside core · lean: Becoming.lax_kernel_of_certificate, Becoming.LaxSim.comp, Becoming.OpenComposition.compose_laxSim_sum
+  - general: Becoming.lax_kernel_of_certificate (some) · union: LaxSim as a case of Kernel.Enriched.VSimulation with slack: then lax_kernel_of_certificate would be 'a VSimulation into a viable region pulls the kernel back', one kernel law · kernel: Enriched would need a lax (slack-carrying, block-scheduled) simulation and the pullback of a Viability.Kernel along it; today Enriched has VSimulation…
+- **P5-034** [simulation-refinement] on a web's level paths, an extension with every claim counted is exactly widening; the widening order meets C; the continuation condition is living si… | n=11 | iff | law | opened | CLAIMED
+  - carrier: the frame of a web's level paths (and its regrouped and move-outcome frames, and the grammar's «广» on the root… · concl: Extension W.paths True l' l iff W.Widens l l'; widening is a Comparison for every reading of living; Unrestricted iff LivingSignificance on paths
+  - modules: Admission, Extension, Regions, ValuationFrames, Relevance, SignificanceStatements · lean: Becoming.Web.paths_extension_iff_widens, Becoming.Web.paths_comparison_widens, Becoming.Web.unrestricted_iff_paths_livingSignificance
+  - general: Becoming.Web.paths_extension_iff_widens (some) · union:  · kernel: none
+- **P5-054** [simulation-refinement] widening along a reading between webs, across a stretch along a continuation, and over a grown web | n=4 | iff | law | opened
+  - carrier: two webs and a reading of formations; one web and a continuation relation; a growth adding formations and cond… · concl: IncludesAlong composes; along the identity it is inclusion; a grown web widens along the inclusion iff the old levels include and exceed or a new formation is admitted; widening across a stretch is unchanged by re-identification; …
+  - modules: Growth, ContinuedClasses · lean: Becoming.Web.IncludesAlong.comp, Becoming.Web.widensAlong_id_iff, Becoming.Web.grow_widensAlong_iff
+  - general:  () · union: IncludesAlong (Growth), IncludesAcross (ContinuedClasses), IncludesLaterAlong (ComparingCourses) are three inclusions "along a relation of formations"; one inclusion along a relation R between (step, … · kernel: none in the kernel; a local Web lemma
+- **P6-057** [simulation-refinement] covering is the lower (Hoare) preorder of course ranges, and widening what can be reached is extension on the reach frame | n=8 | iff | law | opened
+  - carrier: processes with admission; courses (runs) and their ranges · concl: Covers is a preorder, Widens irreflexive transitive composing with covering; covers ↔ inclusion of upward-closed range families ↔ every upward criterion; Widens ↔ Extension (reachFrame) with every claim living; with greatest cours…
+  - modules: ReachableRanges · lean: Becoming.Reaching.covers_iff_included, Becoming.Reaching.widens_iff_extension, Becoming.Reaching.Covers.trans
+  - general: Becoming.Reaching.covers_iff_included (some) · union: covering as the Hoare lift of range inclusion could be stated once for any preorder; relation to Enriched VSimulation (simulation implies covering) unproved · kernel: kernel Enriched: simulation ⇒ Hoare-lifted inclusion of traces, if wanted as the join
+- **P6-058** [simulation-refinement] covering with a lag: a configuration covers what a trace from it reaches with the trace's length as lag | n=4 | sufficient | law | opened
+  - carrier: processes; runs; traces; task deliveries · concl: Trace P s as t ⇒ CoversLater (as.length) s t; each configuration covers its successor with lag 1; lags add; widening with a lag never puts a successor or reached configuration above
+  - modules: ReachableRanges, Tasks · lean: Becoming.Reaching.coversLater_of_trace, Becoming.Run.coversLater_next, Becoming.Reaching.CoversLater.trans
+  - general: Becoming.Reaching.coversLater_of_trace (some) · union: move Reaching.coversLater_of_trace into ReachableRanges and derive Run.coversLater_next and Run.not_widensWithLag_next from it · kernel: none
+- **P6-059** [simulation-refinement] reachable-range witnesses: covering cannot see when a commitment is made, needs courses, and differs from realized widening | n=9 | witness | witness | words
+  - carrier: small processes (NoCourse, EndsNow, WiderNow, Rise, Climb, AllAtOnce, KeptAlternative, DeferredBranching, Kept… · concl: covering carrying the possible needs courses; realized and reachable widening disagree, so no order contains both; late and early cover each other while one widens the other a step on; same bundles yet one widens
+  - modules: ReachableRanges · lean: Becoming.NoCourse.widens_reversed, Becoming.KeptAlternative.no_order_contains_both, Becoming.DeferredBranching.process
+  - general:  (none) · union:  · kernel: none
+- **P7-002** [simulation-refinement] a re-identification keeping active names (or tenure names) one way preserves arising and undermining one way | n=5 | sufficient | law | opened
+  - carrier: webs under a re-identification sigma and its back map · concl: arising under the new naming is arising under the old; with both directions arising, unceasing arising and undermining are preserved exactly; one-way keeping never removes a continuity
+  - modules: Identity · lean: Becoming.Web.arises_of_keepsActive, Becoming.Web.unceasing_iff_of_keepsActive_both, Becoming.Reidentify.KeepsTenure
+  - general:  () · union: reads as a one-way simulation (refinement) between two namings; could be stated as VSimulation-style preservation of the arising predicate · kernel: none required; a possible case of Kernel.Enriched VSimulation if arising were a relation the simulation carries (INFERRED)
+- **P8-010** [simulation-refinement] bisimulation and likeness of configurations | n=8 | iff | law | opened
+  - carrier: frames on S, S' with the same moves and claims · concl: equality, converse, composite are bisimulations; likeness is an equivalence; alike configurations pass the same tests and match every course; descriptions identifying exactly the alike ones are unique and carry a law where determi…
+  - modules: Labelled, Unfolding · lean: Becoming.Bisimulation.comp, Becoming.IdentifiesAlike.unique, Becoming.Law.alike_future
+  - general: Becoming.Bisimulation (some) · union:  · kernel: if Enriched.VSimulation is to be the kernel's one notion, a 'bisimulation = VSimulation both ways at the discrete scale' bridge
+- **P8-011** [simulation-refinement] twins: one move to two alike successors | n=1 | witness | witness | words
+  - carrier: a three-configuration frame · concl: not determined, yet determined up to likeness; naming does not identify alike configurations
+  - modules: Unfolding · lean: Becoming.Twins.not_determined, Becoming.Twins.naming_not_identifiesAlike
+  - general:  () · union:  · kernel: none
+- **P8-015** [simulation-refinement] a re-timing or reordering of a world keeps each premise exactly | n=10 | iff | law | opened
+  - carrier: worlds and a transform T: stuttering, idle removal, commutation of two exchanges, Reorders, footprinted reorde… · concl: T w meets balance, dissipation, only active giving, only active taking, activity needing support, embodiment and bounded transmission exactly where w does (census both ways where sides split)
+  - modules: Stuttering, IdleRemoval, Reordering, OrderNormal · lean: Becoming.World.stutter_premises_iff, Becoming.World.withoutIdle_premises, Becoming.Footprinted.reorder_premises
+  - general: Becoming.Footprinted.reorder_premises (some) · union: one statement: each premise is a conjunction over steps of a property of a step window (web at t, flow at t, web at t+1, and for transmission the descents); a transform that matches every non-idle win… · kernel: a 'window-local property' notion and a transfer lemma; at kernel level this is Modal.Closed under a relation of worlds (a premise is Closed under the …
+- **P8-043** [simulation-refinement] a world counted at a k-times finer unit keeps every relation but standings | n=2 | iff | law | opened
+  - carrier: worlds and atFinerUnit k · concl: standings, needs, takes, gives scale by k; conservation, balance and nine model relations agree pointwise
+  - modules: UnreadStandings · lean: Becoming.World.atFinerUnit_balanced_iff
+  - general:  () · union: atFinerUnit as Units' resolution k applied at every step from step 0 · kernel: none
+- **P8-051** [simulation-refinement] a world that takes the exchanges in a kept order agrees with a reordering (converse) | n=3 | sufficient | law | opened
+  - carrier: two footprinted worlds and a renumbering keeping the first's order · concl: some reordering of the first by unjoined commutations takes the second's exchanges with all relata alike over the stretch; a course of growth gives such a world; interleavings of the same courses meet these premises except contain…
+  - modules: Reordering, ReorderingGrowth, Interleavings · lean: Becoming.Footprinted.converse, Becoming.ReorderingGrowth.course_converse, Becoming.Interleavings.LocalLaw.world_renumber_correspondence
+  - general: Becoming.Footprinted.converse (some) · union: Interleavings ↔ Reordering meet here in part: where the touchAt footprint contains (no relatum touched after a step not touching it), world_renumber_correspondence + Footprinted.converse would make 't… · kernel: none

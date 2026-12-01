@@ -11,7 +11,7 @@ unified `leanprover/lean4:v4.30.0-rc2` and pinned Mathlib.
 This checker is strictly `-O`-safe (zero `assert` statements for verification checks;
 every invariant uses explicit runtime `require(...)`). Every transitive inherited module
 must match a passed receipt, every declaration across `UniversalKernel.{Base,UniversalLaws,
-PeriodicTable,Instances}` and root `UniversalKernel` must have `#print axioms` inside
+ClassicalitySeparations,Instances}` and root `UniversalKernel` must have `#print axioms` inside
 `{"propext", "Classical.choice", "Quot.sound"}`, every theorem must pass `#check @<decl>`,
 and source files must contain zero `sorry`/`admit`/`axiom`/`unsafe`/`native_decide`/
 `implemented_by`/`debug.skipKernelTC`/`private`/`lemma`/`class`/unnamed `instance`/forbidden
@@ -42,7 +42,7 @@ TARGET = "UniversalKernel"
 UNIVERSAL_MODULES = [
     "UniversalKernel.Base",
     "UniversalKernel.UniversalLaws",
-    "UniversalKernel.PeriodicTable",
+    "UniversalKernel.ClassicalitySeparations",
     "UniversalKernel.Instances",
     "UniversalKernel",
 ]
@@ -67,7 +67,6 @@ OPERATIONAL_SPACE_MODULES = [
     "OperationalSpace.PureMarginalFactorization",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "OperationalSpace.PeriodicTable",
     "OperationalSpace",
 ]
 RECEIPT = HERE / "universal-kernel-verification.json"
@@ -87,12 +86,17 @@ SCOPE = (
     "Becoming.Viability.ScaleTube -> Becoming.Viability.Certificate derivation, L3 SubalgebraBoundary "
     "commutant-drain viability split & widening calling Tier 0a Becoming.agree_refutes_factorizing_cert "
     "and Becoming.widening_heals_pair_breaks_agree, standalone MetaethicalFirewallWitness grounded in "
-    "Becoming.dynamicsLaw_cannot_entail_unrestricted, four separated Tier +1 predicates "
-    "(JointPOVMCompatiblePair, ProjectiveNonDisturbing, UniversalBellLocality, UniversalBroadcastable "
-    "with l3_no_universal_quantum_cloning derived downward from OperationalSpace.no_broadcasting_of_dist_expansion), "
+    "Becoming.dynamicsLaw_cannot_entail_unrestricted, four separated Tier +1 predicates joined to "
+    "OperationalSpace's matrix-free four (JointPOVMCompatiblePair iff JointEffectCompatible on effect "
+    "matrices through QuantumL3.jointEffectCompatible_iff_psd_table; ProjectiveNonDisturbing gives "
+    "InstrumentNonDisturbing of QuantumL3.ludersInstrument, with l3_pauliZ_not_nondisturbing the "
+    "contrapositive of l3_pauliZ_instrument_disturbs; CHSHBounded gives UniversalBellLocality, with "
+    "l3_separable_bell_local a call of l3_chsh_separable_vs_entangled; UniversalBroadcastable iff "
+    "StateBroadcastable on every state, with l3_no_universal_quantum_cloning a call of "
+    "QuantumL3.l3_no_cloning_zeroQubit_plusState from OperationalSpace.no_cloning_of_product_dist_expansion), "
     "and L1/L2/L3 instances backed directly by OperationalSpace.Models.{ClassicalL2,QuantumL3} "
     "(l2_kernel_tv_dpi_via_operational_space, compatibility wrapper l2_kernel_tv_dpi_from_quantum, "
-    "and l3_kraus_obeys_dpi)."
+    "l3_kraus_obeys_dpi, and l3_mixDensity_contractive a case of OperationalSpace.baseDist_mixState_le)."
 )
 
 SCOPE_OPEN = re.compile(r"^\s*(namespace|section)\s+([^\s]+)")
@@ -244,7 +248,10 @@ def scan_module(name: str, data: bytes) -> dict:
 
     unclosed = [s for s in scopes if s[0] != "section"]
     require(not unclosed, (name, "Unclosed namespace/mutual scope", unclosed))
-    require(bool(named), (name, "No public declarations found"))
+    # The root `UniversalKernel` is an import-only umbrella since row NPC retired its conjunction:
+    # it may hold no declaration only if every line of its code (comments stripped) is an import.
+    import_only = all(line.strip().startswith("import ") for line in code.splitlines() if line.strip())
+    require(bool(named) or (name == TARGET and import_only), (name, "No public declarations found"))
     require(len({item["name"] for item in named}) == len(named), (name, "Duplicate declaration name"))
     require(not private, (name, "Private declarations are forbidden", private))
     require(not unnamed, (name, "Unnamed instances are forbidden", unnamed))

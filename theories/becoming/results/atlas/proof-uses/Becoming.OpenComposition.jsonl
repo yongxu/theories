@@ -50,6 +50,7 @@
 {"name": "Becoming.OpenComposition.LoopCertificate.eta_alarm_zero", "uses": []}
 {"name": "Becoming.OpenComposition.LoopCertificate.eta_bound", "uses": []}
 {"name": "Becoming.OpenComposition.LoopCertificate.init_in", "uses": []}
+{"name": "Becoming.OpenComposition.OpenComponent.hide_eq_hideEnv_zero", "uses": []}
 {"name": "Becoming.OpenComposition.PortContract.cert", "uses": []}
 {"name": "Becoming.OpenComposition.PortContract.emits_on_warn", "uses": []}
 {"name": "Becoming.OpenComposition.PortContract.eta_bound", "uses": []}
@@ -93,7 +94,7 @@
 {"name": "Becoming.OpenComposition.replace_left_viable", "uses": ["Becoming.OpenComposition.contractRefines_compose_left", "Becoming.OpenComposition.replace_contract_viable"]}
 {"name": "Becoming.OpenComposition.replace_right_viable", "uses": ["Becoming.OpenComposition.contractRefines_compose_right", "Becoming.OpenComposition.replace_contract_viable"]}
 {"name": "Becoming.OpenComposition.rewrite_step_viable", "uses": ["Becoming.OpenComposition.close_contract_viable", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.Certificate.within"]}
-{"name": "Becoming.OpenComposition.scoped_substrate_margin_step", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_antitone", "Becoming.OpenComposition.effFloor_le_of_margin", "Becoming.OpenComposition.effFloor_of_true", "Becoming.OpenComposition.indexedStep_antitone_H", "Becoming.OpenComposition.indexedStep_ge_sub", "Becoming.OpenComposition.indexedStep_mono", "Becoming.add_mul_split"]}
+{"name": "Becoming.OpenComposition.scoped_substrate_margin_step", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_antitone", "Becoming.OpenComposition.effFloor_le_of_margin", "Becoming.OpenComposition.effFloor_of_true", "Becoming.OpenComposition.indexedStep_antitone_H", "Becoming.OpenComposition.indexedStep_ge_sub", "Becoming.OpenComposition.indexedStep_mono", "Becoming.Viability.below_closed", "Becoming.add_mul_split"]}
 {"name": "Becoming.OpenComposition.substrate_margin_step", "uses": ["Becoming.OpenComposition.scoped_substrate_margin_step"]}
 {"name": "Becoming.OpenComposition.sumDraws_le", "uses": []}
 {"name": "Becoming.OpenComposition.widen_interface_heals_blindness", "uses": ["Becoming.OpenComposition.WideningWitness.narrow_blind_crashes", "Becoming.OpenComposition.WideningWitness.widened_heals_kernel"]}

@@ -1,0 +1,21 @@
+'Becoming.Representation.PerronPrimitive.range_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.Representation.PerronPrimitive.spread_nonincreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Becoming.Representation.PerronPrimitive.primitive_left_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Becoming.Representation.PerronPrimitive.primitive_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.Representation.PerronPrimitive.exists_primitive_settling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Becoming.Representation.PerronPrimitive.primitive_generalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Becoming.Representation.PerronPrimitive.swap_settling_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.Representation.PerronPrimitive.identity_generalized_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Becoming.Representation.PerronPrimitive.triangular_left_eigen_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

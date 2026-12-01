@@ -1,0 +1,213 @@
+{
+ "lane": "percolation",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/overlay/Becoming/Correlation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/overlay/Becoming/WebEnsembles.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/build-Correlation.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/build-WebEnsembles.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/lister/ListCalls.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/lister/calls.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/lister/ListCallsDeep.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/lister/calls-deep.txt"
+ ],
+ "modules": [
+  "Becoming.Correlation",
+  "Becoming.WebEnsembles"
+ ],
+ "theorems": [
+  {
+   "name": "Correlation.mass_succ",
+   "module": "Becoming.Correlation",
+   "statement": "mass (courses (n+1)) (weight p q) e = p * mass (courses n) (weight p q) (fun w => e (true::w)) + q * mass (courses n) (weight p q) (fun w => e (false::w))",
+   "calls": "ConditionalWeights.mass_eq_total, Typicality.total_extend, Typicality.total_congr, Typicality.total_add, Typicality.total_mul, ConditionalWeights.entry_mul_left"
+  },
+  {
+   "name": "Correlation.harris",
+   "module": "Becoming.Correlation",
+   "statement": "For all naturals p q, Rising A, Rising B: ∀ n, mass A * mass B ≤ mass (A && B) * (p+q)^n over courses n weighted p:q (Harris's inequality, product weights; Kleitman at p=q=1)",
+   "calls": "FreeEnergyCounting.rearrange (direct), mass_succ (-> Typicality.total_extend), harris_step, Rising.slice_le"
+  },
+  {
+   "name": "Correlation.rising_falling_anticorrelate",
+   "module": "Becoming.Correlation",
+   "statement": "Rising A, Falling B: ∀ n, mass (A && B) * (p+q)^n ≤ mass A * mass B",
+   "calls": "Correlation.harris, ConditionalWeights.mass_split, ConditionalWeights.whole_typical, cancel_cross"
+  },
+  {
+   "name": "Correlation.harris_falling",
+   "module": "Becoming.Correlation",
+   "statement": "Falling A, Falling B: ∀ n, mass A * mass B ≤ mass (A && B) * (p+q)^n",
+   "calls": "rising_falling_anticorrelate, ConditionalWeights.mass_split, ConditionalWeights.mass_and_comm, ConditionalWeights.whole_typical"
+  },
+  {
+   "name": "Correlation.record_never_lowers",
+   "module": "Becoming.Correlation",
+   "statement": "Rising A, Rising B: (share (courses n) (weight p q) A).le (share (courses n) (restrict B (weight p q)) A) — harris read as conditioning",
+   "calls": "Correlation.harris, ConditionalWeights.mass_restrict, ConditionalWeights.whole_restrict, ConditionalWeights.whole_typical"
+  },
+  {
+   "name": "Correlation.joint_of_pairwise",
+   "module": "Becoming.Correlation",
+   "statement": "On any listed domain with whole T, a class with the always-event, closed under &&, obeying mass A * mass B ≤ mass (A&&B) * T, has (∏ mass A_i) * T ≤ mass (all A_i) * T^k for every list of k members",
+   "calls": "mul_assoc_nat"
+  },
+  {
+   "name": "Correlation.joint_at_least_product",
+   "module": "Becoming.Correlation",
+   "statement": "For every list As of rising events: (As.map mass).foldr (·*·) 1 * (p+q)^n ≤ mass (all As) * ((p+q)^n)^As.length",
+   "calls": "joint_of_pairwise, Correlation.harris, Rising.and, ConditionalWeights.whole_typical"
+  },
+  {
+   "name": "Correlation.joint_failure_at_least_product",
+   "module": "Becoming.Correlation",
+   "statement": "The same lower bound for every list of falling events (failures)",
+   "calls": "joint_of_pairwise, Correlation.harris_falling, Falling.and, ConditionalWeights.whole_typical"
+  },
+  {
+   "name": "Correlation.rising_share_mono",
+   "module": "Becoming.Correlation",
+   "statement": "p*q' ≤ p'*q, Rising A: ∀ n, mass_{p,q} A * (p'+q')^n ≤ mass_{p',q'} A * (p+q)^n (no positivity)",
+   "calls": "FreeEnergyCounting.rearrange (direct), mass_succ, mono_step, Rising.slice_le"
+  },
+  {
+   "name": "Correlation.Witness.premises_needed",
+   "module": "Becoming.Correlation",
+   "statement": "(i) under anti (weight only on disagreeing courses) two rising readings give 0·2 < 1·1; (ii) ¬(1·1 ≤ 0·2) for an event and its complement; (iii) ¬(6 ≤ 3) with weight order reversed; (iv) under non-product agree weights 9 ≤ 12",
+   "calls": "entry_rising; values by kernel decide"
+  },
+  {
+   "name": "WebEnsembles.orbit_event_rising",
+   "module": "Becoming.WebEnsembles",
+   "statement": "transitive rel, each law g w monotone, g w ≤ g w' pointwise for Below w w', rising starts, upward read: Rising (fun w => read (Law.orbit (g w) (start w) t))",
+   "calls": "Lasting.below_orbit"
+  },
+  {
+   "name": "WebEnsembles.fixed_web_event_rising",
+   "module": "Becoming.WebEnsembles",
+   "statement": "constant monotone law g, rising starts, upward read: Rising (fun w => read (Law.orbit g (start w) t)); no transitivity",
+   "calls": "Lasting.orbit_mono"
+  },
+  {
+   "name": "WebEnsembles.ensemble_correlate",
+   "module": "Becoming.WebEnsembles",
+   "statement": "under orbit_event_rising's premises, two upward readings at any steps t1 t2 are positively correlated, and so are their withholdings",
+   "calls": "Correlation.harris, Correlation.harris_falling, orbit_event_rising, Rising.not"
+  },
+  {
+   "name": "WebEnsembles.ensemble_share_mono",
+   "module": "Becoming.WebEnsembles",
+   "statement": "under the same premises and p*q' ≤ p'*q, (share_{p,q} E).le (share_{p',q'} E) for the reading E at step t",
+   "calls": "Correlation.rising_share_mono, orbit_event_rising, ConditionalWeights.whole_typical"
+  },
+  {
+   "name": "WebEnsembles.kept_correlate",
+   "module": "Becoming.WebEnsembles",
+   "statement": "for every finite web under keptThreshold k ups w (links kept by steps), fixed start s0: mass (b gives at t1) * mass (c gives at t2) ≤ mass (both) * (p+q)^n",
+   "calls": "ensemble_correlate, keptThreshold_mono, keptThreshold_more"
+  },
+  {
+   "name": "WebEnsembles.kept_share_mono",
+   "module": "Becoming.WebEnsembles",
+   "statement": "p*q' ≤ p'*q: share of courses on which b gives at step t under keptThreshold is ≤ under p':q'",
+   "calls": "ensemble_share_mono, keptThreshold_mono, keptThreshold_more"
+  },
+  {
+   "name": "WebEnsembles.toleratingB_iff",
+   "module": "Becoming.WebEnsembles",
+   "statement": "toleratingB tol ups s a = true ↔ Tolerance.tolerating tol ups (fun b => s b = true) a",
+   "calls": "Tolerance.allBut_iff_count"
+  },
+  {
+   "name": "WebEnsembles.toleratingB_course",
+   "module": "Becoming.WebEnsembles",
+   "statement": "∀ t a, (Law.run (Tolerance.tolerating tol ups) (fun b => s b = true)).state t a ↔ Law.orbit (toleratingB tol ups) s t a = true",
+   "calls": "toleratingB_iff, Tolerance.AllBut.mono_set"
+  },
+  {
+   "name": "WebEnsembles.toleratingB_mono",
+   "module": "Becoming.WebEnsembles",
+   "statement": "toleratingB keeps inclusion of Boolean configurations",
+   "calls": "Tolerance.tolerating_keeps, toleratingB_iff"
+  },
+  {
+   "name": "WebEnsembles.threshold_above",
+   "module": "Becoming.WebEnsembles",
+   "statement": "q*n + m ≤ (p+q)*(f+1): mass (courses n) (weight p q) (fun w => !hubGives f n w) * (m*m) ≤ n*(p*q*(p+q)^n)",
+   "calls": "ConditionalWeights.fallsTo_bound, hubGives_eq, falls_arith, Typicality.ones_add_zeros, mass_mono"
+  },
+  {
+   "name": "WebEnsembles.threshold_below",
+   "module": "Becoming.WebEnsembles",
+   "statement": "(p+q)*f + m ≤ q*n: mass (courses n) (weight p q) (hubGives f n) * (m*m) ≤ n*(p*q*(p+q)^n)",
+   "calls": "ConditionalWeights.deviates_bound, hubGives_eq, rises_arith, Typicality.ones_add_zeros, mass_mono"
+  },
+  {
+   "name": "WebEnsembles.threshold_below_exponential",
+   "module": "Becoming.WebEnsembles",
+   "statement": "v ≤ u, k + f ≤ n: mass (hubGives f n) * (u^k * v^n) ≤ (p*u + q*v)^n * v^k",
+   "calls": "Typicality.concentrated, Typicality.total_le_mem, gives_atLeast, ConditionalWeights.mass_eq_total"
+  },
+  {
+   "name": "WebEnsembles.triadGives_rising",
+   "module": "Becoming.WebEnsembles",
+   "statement": "the triad's events (tolerance 0, starts read off the course) are Rising at every step and formation",
+   "calls": "fixed_web_event_rising, toleratingB_mono, triadStart_rises"
+  },
+  {
+   "name": "WebEnsembles.Witness.cascade_manufactures_correlation",
+   "module": "Becoming.WebEnsembles",
+   "statement": "triad, p=q=1, courses 3: step 0 joint·8 = 16 = 4·4; step 1: 2·2 = 4 < 1·8; and the Bool course equals Tolerance.tolerating's Law.run state at step 1",
+   "calls": "toleratingB_course; values by kernel decide"
+  },
+  {
+   "name": "WebEnsembles.Witness.shared_link_correlates",
+   "module": "Becoming.WebEnsembles",
+   "statement": "star source–hub–{left,right}, links kept at p=q=1, reach by step 2: 2·2 = 4 < 1·8 = 8",
+   "calls": "values by kernel decide"
+  }
+ ],
+ "build": {
+  "runs": 6,
+  "unclean": "[] (final run6 for Becoming.Correlation and Becoming.WebEnsembles)",
+  "with_axioms": "{} for both modules",
+  "theorem_count": 54,
+  "mathlib_clean": "n/a: this lane has no Mathlib-side file"
+ },
+ "tests": [
+  {
+   "test": "(1) both modules build through the queue, unclean [], with_axioms {}, no sorry, no warnings",
+   "result": "passed",
+   "why": "run6: unclean [], with_axioms {} for both; run1 caught propext in Witness.anti (overlapping literal patterns), run2 caught two unused-variable warnings; both fixed"
+  },
+  {
+   "test": "(2)/(a)/(c) kernel evaluates each witness: triad 16=16 at step 0 and 4<8 at step 1 with the Law.run conjunct; anti 0·2<1·1; ¬(1·1≤0·2); ¬(6≤3); star 4<8",
+   "result": "passed",
+   "why": "all by decide inside the build; a wrong value would fail it. Added (iv) agree 9≤12, also kernel-checked"
+  },
+  {
+   "test": "(3)/(e) harris, rising_share_mono, joint_at_least_product carry no premise on p, q, n beyond those frozen",
+   "result": "passed",
+   "why": "statements as frozen: harris (p q) {A B} (Rising A) (Rising B) ∀ n; rising_share_mono needs only order and Rising A"
+  },
+  {
+   "test": "(4)/(b) lister shows the frozen calls",
+   "result": "narrowed",
+   "why": "Two lister runs (aaRow direct; a deep one following auxiliary declarations). Confirmed: harris and rising_share_mono call FreeEnergyCounting.rearrange directly; record_never_lowers calls mass_restrict and whole_restrict; orbit_event_rising calls Lasting.below_orbit; toleratingB_iff calls allBut_iff_count; toleratingB_mono calls tolerating_keeps; thresholds call fallsTo_bound / deviates_bound; exponential calls concentrated. Narrowed: harris reaches Typicality.total_extend only through mass_succ; threshold_above/below do not call allBut_iff_count (they count zeros directly via hub_count; the Tolerance tie is toleratingB's definition and toleratingB_iff)"
+  },
+  {
+   "test": "(d) independent reader check that no name or docstring says 'sharp threshold', 'monotone coupling', 'product weights needed', or 'ensemble of webs' where the law does not vary, and that kleitman and _share duplicates are absent",
+   "result": "not-run",
+   "why": "needs a reader who did not write the modules; my own grep finds none of the four phrases (the word 'coupling' appears only as 'not a coupling construction'), and kleitman, falling_record_never_raises and rising_share_mono_share are not written"
+  },
+  {
+   "test": "(5) scout's Python brute-force pre-check",
+   "result": "not-run",
+   "why": "a pre-check, not a test; superseded by the kernel-evaluated witnesses and the proofs"
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken from the critic's missed list: (1) Typicality.concentrated as threshold_below_exponential; (2) Lasting.below_orbit, so the law itself varies with the course, plus the keptThreshold random-web instance with its two monotonicity lemmas, kept_correlate, kept_share_mono and the star witness; (4) the non-product log-supermodular weighting, now kernel-checked as conjunct (iv) (9 ≤ 12); (5) the non-degenerate step-1 triad witness with the Law.run tie; (6) rearrange named and lister-checked in rising_share_mono; (7) Correlation.Rising qualified in prose; (8) WD's copy_share/mixture_wall, CorrectionPopulation.common_mode_floor, FaultEnvelopes/Reconfiguration as recognition-only pointers. Left: (3) applying harris_falling to PairChance's still-giving events, because their falling premise has not been checked; the optional coupled-webs case via RegimeMargin, which the critic allowed to drop. Cut as the critic decided: kleitman (it is harris 1 1, noted in the docstring with Mathlib's IsUpperSet.le_card_inter_finset), falling_record_never_raises, and the duplicate rising_share_mono_share. Not written: a hubGives-to-tolerating iff, which would only restate toleratingB_iff.",
+ "stacked_on": "",
+ "doubts": "The threshold windows reach Tolerance only through toleratingB's definition, not by calling allBut_iff_count, so that join is narrower than the critic's lister line asks. harris calls total_extend only through mass_succ. Below relates only courses of the same length, so Rising means monotone at each length (the docstring says so). In hubGives the formation reads its state at index 0, which is also one of its waits. The waits list is constant, so the statement is unaffected, but a reader may find the indexing odd. record_never_lowers is a re-packing of harris, kept by the critic's decision and labelled as such. Builds took only 1 to 3 s under load averages of 45 to 80. The 'ran' lists and run2's warnings show real compilation, and the shared cache supplied the unchanged imports. Each build-<Module>.json holds the same joint output of run6, because one run named both modules. Test (d), the reader check, has not been done.",
+ "report": "I built both core modules and they are clean: unclean [] and with_axioms {}. This took 6 Lean runs through the queue, under the cap of 25. No frozen statement turned out false. The full suite, core run and gate were not run, as the brief says.\n\nBecoming.Correlation gives the core its first positive-association laws. harris says that over courses of n independent steps weighted p:q, two rising events satisfy mass A·mass B ≤ mass(A∧B)·(p+q)^n, for every natural p, q and n. This is Harris's inequality for product weights; at p=q=1 it is Kleitman's, whose Finset form in Mathlib is cited. Each induction step is FreeEnergyCounting.rearrange, which harris calls directly, so the rearrangement already in stock is Harris at one coordinate. From harris by complements (mass_split, no subtraction): falling events cluster (harris_falling), and a rising and a falling event are negatively correlated. joint_of_pairwise iterates any pairwise bound. Its two cases give joint holding, and joint failure, at least the independence product: on independent steps, independent-fault estimates under-count shared dependency. rising_share_mono says that where p:q ≤ p':q', a rising event's share does not fall; it too calls rearrange. Witness.premises_needed is checked by the kernel:\n- a negatively dependent weighting reverses the inequality (0·2 < 1·1);\n- an event and its complement fail it;\n- reversing the order breaks monotonicity (6 ≤ 3 is false);\n- a non-product FKG weighting still correlates (9 ≤ 12), so product weights suffice but are not necessary.\n\nBecoming.WebEnsembles reads ensembles of webs. orbit_event_rising goes through Lasting.below_orbit: any upward reading of an orbit is rising when the law itself rises with the course. keptThreshold is a web whose links are kept by the steps; with every threshold 1 it is reach along kept links. kept_correlate and kept_share_mono give positive association and monotonicity in the kept share for every finite web, and the star witness gives 4 < 8. toleratingB ties Tolerance.tolerating to truth values, by toleratingB_iff and toleratingB_course; toleratingB_mono goes through tolerating_keeps. The triad witness gives 16 = 16 at step 0 and 4 < 8 at step 1. threshold_above and threshold_below give a 1/√n window for one tolerating formation, through fallsTo_bound and deviates_bound; threshold_below_exponential uses Typicality.concentrated. WD's jury is cited, not reproved.\n\nThe honest crosswalk change is to move cx-dpc-percolation to carried in part: positive association and monotonicity in the kept share. Still out of reach: a giant component, a critical probability, size scaling.\n\nTwo lister runs confirmed every frozen call except two narrowings: harris reaches total_extend only through mass_succ, and the windows do not call allBut_iff_count. The independent reader check, test (d), is still to do."
+}

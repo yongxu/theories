@@ -60,7 +60,7 @@ Reading: formalizes selective survival of wider scopes under mutual fate and why
 - **formal-reuse**: [transformative-viability-order](transformative-viability-order.md). Reuses TransformativeViable and TransformsViably to certify non-stasis wide-scope and reciprocal continuation.
 - **formal-reuse**: [widening-as-what-every-positive-weighting-ranks](widening-as-what-every-positive-weighting-ranks.md). Reuses Weighting and Web widening characterizations for preCollapse_mixed_weighting and horizon bridges.
 
-**Used by:** [causal-cone-downstream-impossibility](causal-cone-downstream-impossibility.md) · [endogenous-order-scope-coevolution-and-nash](endogenous-order-scope-coevolution-and-nash.md) · [master-alignment-spine-and-sharpness](master-alignment-spine-and-sharpness.md) · [performative-and-goodharted-recognition](performative-and-goodharted-recognition.md)
+**Used by:** [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md) · [causal-cone-downstream-impossibility](causal-cone-downstream-impossibility.md) · [endogenous-order-scope-coevolution-and-nash](endogenous-order-scope-coevolution-and-nash.md) · [master-alignment-spine-and-sharpness](master-alignment-spine-and-sharpness.md) · [performative-and-goodharted-recognition](performative-and-goodharted-recognition.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -1,0 +1,124 @@
+{
+ "lane": "social-choice",
+ "read": "I read the frozen brief: BRIEF.md (all), FREEZE.md, the social-choice line of LANES.md, SCOUT.json and CRITIC.json (all).\n\nLane files, all of them:\n- overlay/Becoming/StrategyProof.lean (919 lines) and overlay/Becoming/RightsAndUnanimity.lean (505 lines).\n- overlay/Becoming/ArrowAggregation.lean: lines 1-140 (WO, view, Strict, ParetoOn/IIAOn/DictatesOn, Pareto, IIA, Dictates, Place, scores), 270-360 (arrow, strictDec, view_self, view_swap) and 450-490 (lexRule, lex_view, lex_laws), plus the declaration list. Its sha256 is c923f9aa…, the same as git show 521e0815b of the same path.\n- build-StrategyProof.json and build-RightsAndUnanimity.json, run1-7 .out/.err (file times put the final builds after the final edits: StrategyProof in run5, RightsAndUnanimity in run7, with empty stderr), proof-uses.txt, ProofUses.lean, t4_enumeration.py and t4_enumeration.log.\n\nStock opened:\n- Decidedness.lean 95-150 (Decided, Decided.exists_mem) and 900-1030 (WeaklyDecided, Undominated, exists_undominated, exists_undominated_iff_weakly, undominated_has_iff).\n- Grammar.lean: «及» and «无环». It has no imports.\n- Prelude: revisits_within and le_dest.\n- Regulation.lean: Between, Between.stays and Between.gap_falls.\n- SetPointOptimum.lean 170-240: Nearer and Nearing.\n- ShownOrder.reach_within, and Courses.extension_frontier_exists.\n\nstmts.jsonl was grepped for «无环», Undominated, dictat|strategyproof|manipul|maskin|median|liberal|DecisiveOver|WeakPareto, and for transitive-reach-collapse shapes. Main L and every .claude/worktrees Lean file were grepped for Gibbard|StrategyProof|Paretian|DecisiveOver|med3: 0 hits. The other lanes were grepped for overlapping names: none defined.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "Becoming.RightsAndUnanimity.exists_undominated_of_acyclic (with cycle2/cycle3/cycle4, pareto_and_two_spheres_no_choice)",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The acyclic-menu law is proved in one direction only. Its converse is proved only for cycles of length 2, 3 and 4 (cycle2/3/4 via no_undominated_of_cover): where the members of a menu cycle, the listed cycle members form a nonempty menu with no undominated member. The converse needs no decidedness. By induction on the «及» witness, the list of nodes after the start has each member bettered by its predecessor, and the start is bettered by the last. So pareto_and_two_spheres_no_choice is not a case of a general law: it is built from the explicit 2/3/4 menus, and its link to exists_undominated_of_acyclic is stated only in the docstring. The iff is Sen's own 1970 lemma (a strict relation chooses from every finite menu exactly when it is acyclic). Proved, it would make the no-choice form of the Paretian liberal a proof-term corollary of pareto_and_two_spheres_cycle.",
+   "end_form": "For a listed menu M with better weakly decided on M: «无环» (Among M better) ↔ ∀ menu : List β, menu ≠ [] → (∀ a, a ∈ menu → a ∈ M) → ∃ a, Undominated menu better a. The ← direction holds with no decidedness, from any cycle «及» (Among M better) a a. pareto_and_two_spheres_no_choice is then derived from pareto_and_two_spheres_cycle through it."
+  },
+  {
+   "id": "F2",
+   "theorem": "Becoming.StrategyProof.range_two_wall (and T4's 'SP non-dictatorial rules of range 2: 12')",
+   "kind": "test-met-by-construction",
+   "severity": "medium",
+   "detail": "The conjunct ∀ v, ¬ Dictator (pairChoice Place.a Place.b) v follows from ¬ Onto alone. A rule that never chooses c leaves every voter whose ballot tops c unsatisfied, and the proof is exactly that: the all-cab profile. A constant rule would witness the same wall, so it shows only that a non-onto rule escapes, which is trivial. The informative boundary is that a range of two escapes: majority between a and b dictates on no voter even among the two alternatives it can choose. The T4 count is met by construction for the same reason: is_dictator compares with the voter's top over all of A, so every SP rule of range 2 counts as non-dictatorial. The pairChoice a b check 'dictatorial False' is met the same way. Minor: the module docstring says pairChoice_strategyProof shows the rule 'has no dictator', but that theorem states SP only.",
+   "end_form": "range_two_wall : StrategyProof (pairChoice a b) ∧ ¬ Onto (pairChoice a b) ∧ ∀ v, ∃ P u, (u = Place.a ∨ u = Place.b) ∧ Strict (P v).order u (pairChoice a b P). That is non-dictatorship on the range (the oneTrue construction of two_outcomes_wall gives it). The T4 dictator test should be redone relative to the range."
+  },
+  {
+   "id": "F3",
+   "theorem": "Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring reads: 'By exists_undominated_of_acyclic, the social relation there has a cycle among the menu's members or is not weakly decided on it.' The proof does not call that law. Its contrapositive gives only ¬(weakly decided ∧ acyclic), which does not split constructively into the stated disjunction. The first disjunct does hold outright from the explicit cycle (sen_profile's SenCycle), but the theorem's conclusion drops the cycle, and it never states that the cycle lies among the menu's members. The module docstring's 'what fails there is exactly that law's acyclicity' is likewise a telling.",
+   "end_form": "Conclude ∃ P menu, menu ≠ [] ∧ (∃ a, «及» (Among menu (F P)) a a) ∧ ∀ a, ¬ Undominated menu (F P) a. The second conjunct can then be derived from the first (F1). Reword the docstring to cite the law as the reason for the third conjunct, not as a disjunction."
+  },
+  {
+   "id": "F4",
+   "theorem": "Becoming.RightsAndUnanimity.exists_undominated_of_acyclic vs Becoming.exists_undominated",
+   "kind": "join-not-by-proof-term",
+   "severity": "low",
+   "detail": "That the stock exists_undominated is a case is shown only by an unnamed example, through acyclic_of_transitive. No lister sees it, and Decidedness.exists_undominated keeps its own independent one-pass proof, so two proofs of the transitive case stand side by side. Decidedness imports only Becoming.Space, and Grammar has no imports. Moving the law beside exists_undominated is therefore import-feasible, and exists_undominated (and through it Courses.extension_frontier_exists) would call it. Doing so is a landing decision for the owner.",
+   "end_form": "At landing: exists_undominated_of_acyclic in Decidedness (importing Grammar), with exists_undominated's proof replaced by exists_undominated_of_acyclic x rest weakly (acyclic_of_transitive irreflexive transitive)."
+  },
+  {
+   "id": "F5",
+   "theorem": "Becoming.StrategyProof.randomDictatorship_sd_strategyProof / _unanimous / _shared",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The SD bound is exactly one call of total_le. The critic accepted it as a cheap wall. As a wall, though, it is never instantiated. 'Onto' (each alternative gets the whole mass at some profile) and 'no dictator' (some profile splits the tops) are conditional on profiles whose existence is not shown: for an arbitrary A there may be no TopBallot with a given top. So the docstring's 'dropping determinism lets an onto rule without a dictator escape the theorem' is not proved at any concrete A, unlike two_outcomes_wall at Bool.",
+   "end_form": "At A = Place and Fin 3 voters: (∀ a, ∃ P, rdMass 2 P (· = a) = 3) ∧ (∃ P, ∀ a, rdMass 2 P (· = a) < 3) ∧ the SD bound. That is, onto, no dictator and SD-strategy-proof together."
+  },
+  {
+   "id": "F6",
+   "theorem": "Becoming.StrategyProof.gibbard_satterthwaite",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The statement is the textbook onto form and is sound. The sharper classical form is a strategy-proof rule whose range holds three distinct alternatives, dictatorial on its range. That form is what range_two_wall (amended per F2) would make exact. Constructively it needs the range given as a decidable predicate, to lift the range to the top of ballots. It is noted as a possible end, not a defect.",
+   "end_form": "[DecidableEq A] (S : A → Bool) (range : ∀ a, S a = true ↔ ∃ P, f P = a), three distinct alternatives in S, StrategyProof f → ∃ v, ∀ P a, S a = true → ¬ Strict (P v).order a (f P)"
+  },
+  {
+   "id": "F7",
+   "theorem": "Becoming.RightsAndUnanimity.one_sphere_wall",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "Its F is voter i's dictatorship, which is decisive over every pair. So it in fact witnesses that the premise i ≠ j is needed: one voter decisive over both pairs, with Pareto, gives no cycle. The statement gives DecisiveOver for one pair only, and the docstring says 'one protected sphere'. The stronger reading has to be assembled by the reader, from F not depending on x and y.",
+   "end_form": "WeakPareto byScore F ∧ (∀ x y, DecisiveOver byScore F i x y) ∧ ∀ P, «无环» (F P): the premise of distinct voters is needed."
+  },
+  {
+   "id": "F8",
+   "theorem": "Becoming.StrategyProof.StrategyProofOn",
+   "kind": "other",
+   "severity": "low",
+   "detail": "The critic's amendment 2 asked for StrategyProofOn (read : B → WO A) so that the median and random-dictatorship walls share one definition. Neither uses it: the median uses Optimum.Nearer/Nearing on reports in C → Nat, and the lottery uses its own SD inequality. The generality has one user, its own abbreviation StrategyProof. Either state a restricted-domain wall through it, or drop the parameter (each thing said once).",
+   "end_form": ""
+  },
+  {
+   "id": "F9",
+   "theorem": "Becoming.RightsAndUnanimity.sen_premises_met (T5)",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "T5 is met by construction: the rule is Pareto ∪ sphere ∪ sphere, each conjunct is an Or.inl/Or.inr, and the Fin 4 example applies the theorem to it. The implementer reports this honestly. It is hygiene, not a test that could fail.",
+   "end_form": ""
+  }
+ ],
+ "sound": [
+  "Becoming.StrategyProof.gibbard_satterthwaite (calls ArrowAggregation.arrow in its own term; lexRule via refine, lex_view via refine_view/refine_views, checked in the text)",
+  "Becoming.StrategyProof.strategyProof_iff_byUpdate",
+  "Becoming.StrategyProof.extensional_of_strategyProof",
+  "Becoming.StrategyProof.one_voter_monotone",
+  "Becoming.StrategyProof.monotone_of_strategyProof",
+  "Becoming.StrategyProof.strategyProof_of_monotone (holds for any V with DecidableEq V)",
+  "Becoming.StrategyProof.strategyProof_iff_monotone",
+  "Becoming.StrategyProof.choice_congr_views",
+  "Becoming.StrategyProof.unanimous_top",
+  "Becoming.StrategyProof.pareto_of_onto",
+  "Becoming.StrategyProof.lands_in",
+  "Becoming.StrategyProof.lift_keeps_choice",
+  "Becoming.StrategyProof.restrict",
+  "Becoming.StrategyProof.pair_choice_iia",
+  "Becoming.StrategyProof.induced_total",
+  "Becoming.StrategyProof.induced_trans",
+  "Becoming.StrategyProof.refine_view",
+  "Becoming.StrategyProof.refine_views",
+  "Becoming.StrategyProof.welfare_pareto",
+  "Becoming.StrategyProof.welfare_iia",
+  "Becoming.StrategyProof.pairChoice_strategyProof",
+  "Becoming.StrategyProof.two_outcomes_wall",
+  "Becoming.StrategyProof.range_two_wall (true; see F2 on its third conjunct)",
+  "Becoming.StrategyProof.randomDictatorship_sd_strategyProof",
+  "Becoming.StrategyProof.randomDictatorship_unanimous",
+  "Becoming.StrategyProof.randomDictatorship_shared",
+  "Becoming.StrategyProof.clamp_between",
+  "Becoming.StrategyProof.median_between",
+  "Becoming.StrategyProof.median_nearer (calls Regulation.Between.gap_falls, Between.stays, Decided.exists_mem)",
+  "Becoming.StrategyProof.median_strategyProof",
+  "Becoming.StrategyProof.median_unanimous",
+  "Becoming.StrategyProof.median_outvoted",
+  "Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle (all five overlap cases of sen_profile checked by hand: same pair, the four shared-element orientations, disjoint)",
+  "Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice (statement; see F3 on the docstring)",
+  "Becoming.RightsAndUnanimity.exists_undominated_of_acyclic",
+  "Becoming.RightsAndUnanimity.undominated_or_chain",
+  "Becoming.RightsAndUnanimity.reach_of_chain",
+  "Becoming.RightsAndUnanimity.acyclic_of_transitive",
+  "Becoming.RightsAndUnanimity.scores_chains",
+  "Becoming.RightsAndUnanimity.one_sphere_wall",
+  "Becoming.RightsAndUnanimity.no_pareto_wall",
+  "Becoming.RightsAndUnanimity.acyclic_two_edges",
+  "Becoming.RightsAndUnanimity.sen_premises_met"
+ ],
+ "summary": "No statement is false or trivially re-packed. The two flagships say what their names claim, with every premise visible.\n\n**Gibbard–Satterthwaite:**\n- The statement is the textbook one: onto, three distinct alternatives in A, strict ballots on Fin (m+1) voters, agree-off strategy-proofness, giving a dictator who always gets their top.\n- It is derived from row WD's `arrow`, called in the proof's own term. The induced welfare rule's Pareto and IIA are honest: weak ballots are tie-broken with `lexRule` (`tiePair` puts the weak order first), and the dictator is transferred back through `pair_choice_iia` and `lift_keeps_choice`.\n- `strategyProof_iff_monotone` (Muller–Satterthwaite) and `strategyProof_iff_byUpdate` are proved both ways.\n- The overlay ArrowAggregation matches 521e0815b byte for byte.\n\n**Sen:**\n- `pareto_and_two_spheres_cycle` is right in every overlap case, using only direct chain links. It needs neither transitivity nor IIA.\n- `exists_undominated_of_acyclic` is a genuine generalization of the stock `exists_undominated`. Nothing like it was found in the stock.\n\n**Findings:**\n- F1 (medium, stops short): the acyclic-menu law has only one direction. Its constructive converse, Sen's 1970 lemma, is proved only for 2-, 3- and 4-cycles, so the no-choice theorem is not derived from the cycle theorem by proof term.\n- F2 (medium): `range_two_wall`'s no-dictator conjunct follows from not-onto alone (a constant rule gives the same wall). T4's count of 12 range-2 rules is met by construction for the same reason. The sharp end is no dictator on the range.\n\n**Low:**\n- F3: the no-choice docstring cites the acyclic law for a disjunction that the law's contrapositive does not give constructively.\n- F4: exists_undominated is shown a case only in an unnamed example. At landing, its proof could call the new law.\n- F5: the random-dictatorship wall is never instantiated, so onto and no dictator are conditional.\n- F6: the range form of GS is a possible end.\n- F7: one_sphere_wall actually witnesses that i ≠ j is needed.\n- F8: the generality of `StrategyProofOn` is unused, against the critic's stated reason for it.\n- F9: T5 is met by construction, as reported.\n\n**Tests:**\n- T1 and T3 hold. File times show the final builds came after the final edits, with empty stderr.\n- T2 holds for GS directly for `arrow`. For Sen it holds as amended.\n- T4 is genuine except the range-2 dictator test.\n\nNo Lean was run. The implementer's focused builds and lister are the evidence; the full suite was deliberately not run."
+}

@@ -352,7 +352,11 @@ it). The family `ds` is what couples in, `rest` the conditions beyond, listed ap
   A perfect profile is its own sequence of revisions, so every perfect profile is the floor profile
   (`Optimum.InTurn.perfect_at_floors`), which is perfect (`Optimum.InTurn.floors_perfect`); with no floor
   anywhere that is drawing everything. One drawer with no floor is not enough
-  (`Holding.doubling_capacity`). Where a drawer leaves nothing the base stands from the first step at
+  (`Holding.doubling_capacity`). Not assuming that two drawers have no floor, for every law a perfect
+  profile exists exactly where every floor is at most what is given, and there, from any start, every
+  round `m ≥ N * k` of revision with `m > 0` is one (`Optimum.InTurn.perfect_exists_iff`,
+  `Optimum.InTurn.revised_perfect` in `Becoming.PerfectInTurn`).
+  Where a drawer leaves nothing the base stands from the first step at
   what stands at nothing (`Optimum.InTurn.levels_through`), and on a web every dependence above it is
   broken at the first step (`Web.drained_broken`). `Holding.gated_in_turn` is the gate witness: alone a drawer's optimum
   may keep the dweller, drawers in turn who all leave everything keep it, and every perfect profile and

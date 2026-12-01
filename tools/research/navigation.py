@@ -205,9 +205,10 @@ def readme_opening(config=None, root=ROOT):
     return endnotes(opening) if opening else opening
 
 
-# Reading time, as the release gate's budgets count it (WHAT-REMAINS, item 6; AJ4's measure_layers.py counts the same
+# Reading time, as the release gate's budgets counted it (WHAT-REMAINS, item 6; AJ4's measure_layers.py counts the same
 # way): visible prose only, English in words and Chinese in characters, read at 100 to 130 words, or 200 to 260
-# characters, a minute.
+# characters, a minute. It is shown to readers as information; since row NW (Ren's word of 30 November 2026, no hard
+# limit on how many words a thing needs) no check or test fails on how long a page takes.
 def visible_prose(text):
     text = re.sub(r'```.*?```', '', text, flags=re.S)
     text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
@@ -584,7 +585,8 @@ def start_here_lines(records, path, homes):
     # AG review, fifth pass: 07's Bases, not "two readings"; the ethics emerges from continuation (07 §4). Sixth pass
     # (messages 10 and 11 of 9 November: C as a second premise giving order was the mistake): 07's Bases as it now says it.
     # Seventh pass: 07 §4's own sentence, "takes" once (the sixth pass's verifier).
-    return lines + ['', 'No theorem here evaluates, and the ethics emerges from continuation; each ranking result names the hypotheses its theorem takes: '
+    return lines + ['', 'Every evaluation is with respect to something that formed, and no theorem here picks it ('
+                    + link(CHAPTERS + '/07-SIGNIFICANCE.md#with-respect-to', path, '07 §1') + '); the ethics emerges from continuation; each ranking result names the hypotheses its theorem takes: '
                     + link(CHAPTERS + '/07-SIGNIFICANCE.md#scope-and-order', path, 'the continuation condition, self-concern or `Comparison` (C)') + ', and any further premise it uses.', '']
 
 

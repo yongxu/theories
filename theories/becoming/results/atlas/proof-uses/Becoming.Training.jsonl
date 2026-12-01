@@ -22,8 +22,9 @@
 {"name": "Becoming.Training.Commons.renewed_restraint_store", "uses": []}
 {"name": "Becoming.Training.Commons.reward_through", "uses": ["Becoming.Training.score_rewards"]}
 {"name": "Becoming.Training.Commons.start_decides", "uses": ["Becoming.Training.Commons.renewed_both_settle", "Becoming.Training.settled_stays"]}
+{"name": "Becoming.Training.LocalSearch.betterResponse", "uses": []}
 {"name": "Becoming.Training.LocalSearch.improving", "uses": []}
-{"name": "Becoming.Training.LocalSearch.rests_iff", "uses": []}
+{"name": "Becoming.Training.LocalSearch.rests_iff", "uses": ["Becoming.Equilibria.rests_iff_equilibrium", "Becoming.Training.LocalSearch.betterResponse"]}
 {"name": "Becoming.Training.LocalSearch.rests_iff_settles", "uses": ["Becoming.Training.LocalSearch.rests_iff"]}
 {"name": "Becoming.Training.Lumping.of_agree", "uses": []}
 {"name": "Becoming.Training.Lumping.refl", "uses": []}

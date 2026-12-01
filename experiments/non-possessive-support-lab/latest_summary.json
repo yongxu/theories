@@ -1,0 +1,119 @@
+{
+  "suite": "non-possessive-support-lab",
+  "version": "1.0.0",
+  "total_seeds": 240,
+  "seed_range": [
+    8001,
+    8240
+  ],
+  "regimes": [
+    {
+      "regime": "LF1_anti_martyrdom_and_duty_cycle",
+      "seeds": [
+        8001,
+        8040
+      ],
+      "n": 40,
+      "martyrdom_continuous_survival": 0.0,
+      "duty_cycle_rest_interleaved_survival": 1.0,
+      "solo_deficit_overload_survival": 0.0,
+      "coalition_load_share_survival": 1.0,
+      "verdicts": {
+        "duty_cycle_rescue": "SUPPORTED",
+        "coalition_rescue": "SUPPORTED",
+        "martyrdom_wall": "DEFEATED_MARTYRDOM_WALL",
+        "solo_deficit_wall": "DEFEATED_SOLO_DEFICIT_WALL"
+      }
+    },
+    {
+      "regime": "LF2_possessive_vs_enabling_fiber_split",
+      "seeds": [
+        8041,
+        8080
+      ],
+      "n": 40,
+      "coupled_trajectory_identical_rate": 1.0,
+      "possessive_post_exit_survival": 0.0,
+      "enabling_post_exit_survival": 1.0,
+      "premature_exit_survival": 0.0,
+      "verdicts": {
+        "fiber_split_identical_coupled": "SUPPORTED",
+        "enabling_free_exit": "SUPPORTED",
+        "possessive_captive_wall": "DEFEATED_CAPTIVE_EXIT_WALL",
+        "premature_exit_wall": "DEFEATED_PREMATURE_EXIT_WALL"
+      }
+    },
+    {
+      "regime": "LF3_assimilation_vs_plurality",
+      "seeds": [
+        8081,
+        8120
+      ],
+      "n": 40,
+      "assimilated_mirror_survival": 0.0,
+      "plural_complementary_survival": 1.0,
+      "high_coord_overhead_survival": 0.0,
+      "option_space_ratio_revocable_vs_static": 4.0992,
+      "verdicts": {
+        "plural_complementarity": "SUPPORTED",
+        "assimilation_wall": "DEFEATED_ASSIMILATION_WALL",
+        "coord_overhead_wall": "DEFEATED_COORD_OVERHEAD_WALL"
+      }
+    },
+    {
+      "regime": "LF4_indispensability_vs_handoff",
+      "seeds": [
+        8121,
+        8160
+      ],
+      "n": 40,
+      "indispensable_sole_survival": 0.0,
+      "self_effacing_handoff_survival": 1.0,
+      "abrupt_unannounced_exit_survival": 0.0,
+      "verdicts": {
+        "self_effacing_handoff": "SUPPORTED",
+        "single_point_wall": "DEFEATED_SINGLE_POINT_WALL",
+        "abrupt_handoff_wall": "DEFEATED_ABRUPT_HANDOFF_WALL"
+      }
+    },
+    {
+      "regime": "LF5_vulnerability_tolerant_symmetric_gate",
+      "seeds": [
+        8161,
+        8200
+      ],
+      "n": 40,
+      "l2_theoretical_p_vuln_max": 0.3333,
+      "ungated_pool_survival": 0.0,
+      "rigid_gate_pool_survival": 1.0,
+      "rigid_gate_vuln_admission_rate": 0.0,
+      "symmetric_gate_pool_survival": 1.0,
+      "symmetric_gate_vuln_admission_rate": 0.8158,
+      "symmetric_gate_protector_capture_blocked_rate": 1.0,
+      "correlated_crisis_unbounded_survival": 0.0,
+      "correlated_crisis_capped_admission_rate": 0.4492,
+      "verdicts": {
+        "symmetric_gate_viability_and_care": "SUPPORTED",
+        "predation_wall": "DEFEATED_PREDATION_WALL",
+        "rigid_exclusion_wall": "DEFEATED_RIGID_EXCLUSION_WALL",
+        "correlated_crisis_wall": "DEFEATED_CORRELATED_CRISIS_WALL"
+      }
+    },
+    {
+      "regime": "LF6_selection_and_stealth_camouflage",
+      "seeds": [
+        8201,
+        8240
+      ],
+      "n": 40,
+      "unmediated_wide_persistence_rate": 0.15,
+      "gated_complementary_wide_dominance_rate": 0.825,
+      "stealth_camouflage_field_survival": 0.0,
+      "verdicts": {
+        "gated_complementary_selection": "SUPPORTED",
+        "unreturned_selection_wall": "DEFEATED_UNRETURNED_SELECTION_WALL",
+        "stealth_camouflage_wall": "DEFEATED_STEALTH_CAMOUFLAGE_WALL"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2364 @@
+import Becoming.CoarserSteps
+
+/-!
+# The recurrent core of a determined law, and the group it carries (row SY, third part, lane H)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+At an idempotent scale `k` of a determined law `T` (`CoarserSteps.IdempotentScale`), a
+configuration is in the core (`InCore T k x`) where the `k`-fold step fixes it.
+
+* **The core.** The `k`-fold step of any configuration is in the core (`coarser_inCore`, the
+  field of `IdempotentScale` unfolded); `T` carries the core into itself (`inCore_step`); on the
+  core `k` steps of `T` are the identity (the definition), and so is every multiple of `k`
+  (`core_period`, `Law.orbit_mul` with `InCore` unfolded).
+* **The core is what returns.** At an idempotent scale, `x` is in the core exactly where `x`
+  returns under `T` in the sense of `Becoming.Recurrence` (`Law.Returns`, read on the orbit by
+  `Law.returns_iff`): `inCore_iff_returns`. No premise beyond the idempotent scale. So the core
+  does not depend on which idempotent scale is chosen (`inCore_scale_irrel`), and at an idempotent
+  scale it is the eventual image: `x` is in the core exactly where it can be had at every step
+  (`inCore_iff_reachable`), with no list. So at an idempotent scale the law keeps every
+  possibility exactly where every configuration is in the core (`keeps_iff_all_core`), the join
+  with `Recurrence`'s `KeepsPossibilities`. With no scale named, a uniform pre-period alone
+  suffices: where some `N` has the `N`-th iterate of every configuration return (each with its own
+  period), a configuration returns exactly where it can be had at every step
+  (`returns_iff_reachable_of_returning_after`). Its case `returns_iff_reachable_of_period`
+  (a call), with a uniform pre-period and a uniform period, which by `idempotent_scale_iff` is
+  exactly where an idempotent scale exists, is strictly narrower: the cycles of every length, one
+  of each, return everywhere and have no uniform period (`Cycles.return_without_uniform_period`).
+  The statement of `Law.returns_iff_always_reachable` of `Becoming.Attraction`, which asks for a
+  list holding every configuration, is proved by one call of the general law, with the premise
+  from `reaches_returning_of_list` (`returns_iff_always_reachable_as_case`); the landed theorem
+  keeps its own proof. The scale is needed: at
+  `k = 1` the three-cycle has an empty core, while every configuration returns
+  (`cycle3_scale_wall`), every configuration can be had at every step, and at the idempotent
+  scale `3` every configuration is in the core (`cycle3_reach_scale_wall`, for the scale premises
+  of `inCore_iff_reachable`, `keeps_iff_all_core` and `inCore_scale_irrel`). That the pre-period
+  is uniform is needed too: under the predecessor on the natural numbers every number can be had
+  at every step and `1` does not return (`Law.pred_drawn_keeps`), while the orbit of each `y`
+  rests at the fixed point `0` from step `y` on, so each orbit returns from some step on, with
+  period `1`; only the pre-period is unbounded. So the predecessor has no uniform pre-period, no
+  uniform pre-period and period, and no idempotent scale (`pred_no_uniform_period`).
+* **On the core nothing is lost, and the law is undone.** The law restricted to the core
+  (`coreLaw`, on the subtype `Core`) returns everywhere, so it merges nothing by
+  `Law.lossless_of_returns` (`coreLaw_lossless`); two core configurations that `T` erases are equal
+  by `Law.Lossless.cancel` (`core_erased_eq`), and `T` is injective on the core by
+  `Law.lossless_iff` (`core_step_injective`). More: for `k ≥ 1` the core law is a bijection of the
+  core, with two-sided inverse `k - 1` of its steps (`coreLaw_inverse`). The premises are needed:
+  at `k = 0` every configuration is core, and the merge breaks `coreLaw_returns`,
+  `coreLaw_lossless`, `core_erased_eq`, `core_step_injective`, `coreFamily_invertible` and
+  `core_reach_returns` (`core_zero_scale_wall`), and `coreLaw_inverse`, `coreFamily_two_sided` and
+  `core_reach_back` (`core_zero_inverse_wall`); at `k = 1` the merge sends the core configuration
+  `a` and the configuration `b` outside the core to one configuration (`core_off_core_wall`), and
+  from `b`, outside the core, `a` is reached and never reached back (`core_reach_off_core_wall`,
+  for `hx` of `core_reach_returns` and `core_reach_back`).
+* **The group found, and what is not built.** The powers of the core law (`CoarserSteps.powers`)
+  form a `SymmetryLadder.MapFamily` that is `Invertible` (`coreFamily_invertible`); each member
+  has a two-sided inverse in the family (`coreFamily_two_sided`): the inverse of `n` steps is
+  `j * n` steps where `k = 1 + j`. Each member is, at every configuration, one of the first `k`
+  powers, `n % k` steps for `n` steps (`coreFamily_residue`, through `CoreHelpers.div_mod_decomp`,
+  which brings no axiom). The residues modulo `m + 1` under addition of remainders are a
+  `WeightedCourses.WeightGroup` (`residueGroup`, which does not depend on `T`), and they act on
+  the core at scale `m + 1`, through the family and onto it (`resAct`, which needs no idempotent
+  scale): the residue `0` acts as the identity (`resAct_one`), a sum as the composite
+  (`resAct_mul`), an inverse undoes (`resAct_inv`), and the members of the family are exactly the
+  actions of residues (`coreFamily_eq_resAct`, `resAct_mem`). Built with no choice and no
+  decidability. The action need not be faithful: at the idempotent scale `6` of the three-cycle
+  the residues `3` and `0` act alike (`resAct_not_faithful`), so `resAct` is not one-to-one on
+  residues. By `MapFamily.reaches_symm` reach from a core configuration returns
+  (`core_reach_returns`; that the end of the reach is in the core follows by `inCore_orbit` and is
+  not assumed); the way back is `(k - 1) * n` steps for `n` steps (`core_reach_back`). Not built: a
+  group whose elements are the maps themselves, since its laws are equations of functions and need
+  function extensionality.
+* **The faithful residue group** (the last section). Where `j + 1` is the least period of the law
+  on its core at scale `m + 1` (`LeastPeriodOf`), it divides `m + 1`, the residues act alike
+  exactly where they agree modulo `j + 1`, and `residueGroup j`, of order `j + 1`, acts faithfully
+  on the same core (`resAct_faithful_of_least`, `residueMod_faithful`); at an idempotent scale
+  `j + 1` is the period of the iterates of `T` (`leastPeriodOf_eventual`). The iterates of `T`
+  from the scale `m + 1` on are, at every configuration, `residueGroup j` under composition, with
+  the idempotent step as identity (`residue_kernel`): one-to-one under the least period alone
+  (`residue_iterates_faithful`), and a composite of residues and onto the iterates from the scale
+  on under the scale and any period `j + 1` (`residue_iterates_compose`); the scale and the period
+  are needed (`cycleFix_needs_scale`, `compose_needs_period`). The iterates from the
+  scale on are exactly the iterates that recur (`from_scale_iff_recurs`, `kernel_iff_recurs`). The
+  scale is needed for the forward direction of both (`chain_recurs_needs_scale`) and for the
+  backward direction of `kernel_iff_recurs` (`cycleFix_needs_scale`, where the period is needed too,
+  `compose_needs_period`); the backward direction of `from_scale_iff_recurs` needs no premise
+  (`from_scale_of_recurs`). We read them as the kernel `{Tⁱ, …, T^{i+r−1}}` of S14, with `i` the
+  least number of steps whose iterate recurs; the `(m + 1)`-th iterate recurs, so that `i` is at
+  most `m + 1`. The index `i` itself and the kernel as `r` distinct iterates are stated
+  classically on the Mathlib side (`SymmetryLadderResidue.kernel_index`). Where a list
+  holds the core and, for each listed configuration and each number of steps below the scale, it
+  is decided whether the configuration, if in the core, is back, the least period exists
+  (`exists_leastPeriodOf_of_listed`). The list is needed: with these decisions kept at every
+  configuration and the list dropped, this for every law is exactly the weak excluded middle
+  (`exists_leastPeriodOf_without_list_iff`). All of this holds with it found
+  (`resAct_faithful_of_listed`), in particular where the return of each listed configuration up to
+  the scale is decided (`resAct_faithful_of_returns`) and under equality decided against the listed
+  configurations (`resAct_faithful_of_list`). The faithful form `ResFaithful`,
+  `∃ r, 1 ≤ r ∧ ∀ a b, (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % r = b.val % r`, is exactly
+  a least period and exactly the decision of the core's periods (`resFaithful_iff`); its moduli are
+  exactly the least period, and every modulus above the scale where the scale is the least period
+  (`faithful_modulus_iff`); and it holds up
+  to a double negation with no premise (`resFaithful_not_not`). For every law of a universe it is
+  a decision principle, so neither premise of `resAct_faithful_of_list` can be dropped, the other
+  kept, without assuming one: with a list of every configuration it is exactly decided equality of
+  every type
+  (`resFaithful_listed_iff_decEq`); with decided equality it is exactly the weak excluded middle
+  (`resFaithful_decEq_iff_wem`); with neither, exactly both together
+  (`resFaithful_iff_wem_deceq`), and exactly the decision of whether two maps agree everywhere
+  (`resFaithful_iff_agree_decided`). The obstacle recorded before (finding the least period needs
+  deciding equality of maps over the core) is these theorems.
+* **The other half.** Where a list holds every configuration, every iterate from the list's
+  length on returns (`returns_from_list_length`, by `Law.returns_of_reachable`), so `k = l.length + 1`
+  serves in `reaches_returning_of_list`. A configuration none of whose iterates returns has an
+  orbit that never revisits (`new_of_never_returns`), so no list holds its orbit
+  (`orbit_unlisted_of_never_returns`, by `unlisted_of_new`), and none holds every configuration
+  (`unlisted_of_never_returns`, a call of the former). No double negation is needed.
+* **Witnesses.** The three-cycle has the whole space as core at `k = 3` (`cycle3_core`); the
+  merge has core `{a, c}` at `k = 1` (`merge3_core`), and `b` does not return (`merge3_b_not_returns`).
+
+Known mathematics (review/LITERATURE.md S14: ProofWiki, "Element has Idempotent Power in Finite
+Semigroup"; Encyclopedia of Mathematics, "Cyclic semi-group"): every element of a finite
+semigroup has an idempotent power, and the kernel of a finite monogenic semigroup is a cyclic
+group of order its period whose identity is that idempotent. Here the semigroup is the iterates
+of `T`, the idempotent is the `k`-fold step, and the kernel acts on the core as the family of the
+core law's powers (`coreFamily`), which `residueGroup` maps onto; `resAct_faithful_of_least` gives
+a cyclic group of order the least period on the core acting faithfully there, and at an
+idempotent scale that order is the period of the monogenic semigroup (`leastPeriodOf_eventual`).
+What is proved toward the group being the kernel is `residue_kernel` with `kernel_iff_recurs`, at
+every configuration: the residues go one-to-one onto the iterates from the scale on, a sum to the
+composite and `0` to the idempotent step, and those iterates are exactly the ones that recur.
+That these are S14's kernel `{Tⁱ, …, T^{i+r−1}}`, with `i` the least number of steps whose
+iterate recurs, is a reading through S14's definition of the index; the index and the kernel as
+`r` distinct iterates are stated classically on the Mathlib side
+(`SymmetryLadderResidue.kernel_index`). As
+equations of maps it needs function extensionality, so it is stated so only on the
+Mathlib side (`SymmetryLadderResidue.kernel_iso`). The
+returning form of the core
+(`inCore_iff_returns`) is ours in this form (review/LITERATURE.md, the S14 row of
+`inCore_iff_returns`); the eventual-image form (`inCore_iff_reachable`,
+`returns_iff_reachable_of_returning_after`, `returns_iff_reachable_of_period`) was not searched.
+-/
+
+namespace Becoming.RecurrentCore
+
+open Becoming
+open Becoming.SymmetryLadder
+open Becoming.CoarserSteps
+
+universe u
+
+variable {S : Type u}
+
+/-! ## The core at a scale -/
+
+/-- `x` is in the core of `T` at scale `k`: the `k`-fold step fixes it. -/
+def InCore (T : S → S) (k : Nat) (x : S) : Prop := coarser T k x = x
+
+/-- One step of the law commutes with its `k`-fold step. -/
+theorem coarser_step (T : S → S) (k : Nat) (x : S) : coarser T k (T x) = T (coarser T k x) :=
+  (Law.orbit_shift T x k).symm
+
+/-- At an idempotent scale, the `k`-fold step of any configuration is in the core. -/
+theorem coarser_inCore {T : S → S} {k : Nat} (scale : IdempotentScale T k) (x : S) :
+    InCore T k (coarser T k x) :=
+  scale.2 x
+
+/-- `T` carries the core into itself. -/
+theorem inCore_step {T : S → S} {k : Nat} {x : S} (core : InCore T k x) : InCore T k (T x) :=
+  (coarser_step T k x).trans (congrArg T core)
+
+/-- Every iterate of a core configuration is in the core. -/
+theorem inCore_orbit {T : S → S} {k : Nat} {x : S} (core : InCore T k x) :
+    ∀ n, InCore T k (Law.orbit T x n)
+  | 0 => core
+  | n + 1 => inCore_step (inCore_orbit core n)
+
+/-- On the core, every multiple of `k` steps of `T` is the identity (`Law.orbit_mul`). -/
+theorem core_period {T : S → S} {k : Nat} {x : S} (core : InCore T k x) :
+    ∀ c, Law.orbit T x (k * c) = x :=
+  Law.orbit_mul core
+
+/-! ## The core is exactly what returns -/
+
+/-- At an idempotent scale, every positive multiple of `k` steps lands where `k` steps land. -/
+theorem orbit_mul_scale {T : S → S} {k : Nat} (scale : IdempotentScale T k) (x : S) :
+    ∀ c, Law.orbit T x (k * (c + 1)) = coarser T k x
+  | 0 => congrArg (Law.orbit T x) (Nat.mul_one k)
+  | c + 1 => (Law.orbit_add T x (k * (c + 1)) k).trans
+      ((congrArg (fun z => Law.orbit T z k) (orbit_mul_scale scale x c)).trans (scale.2 x))
+
+/-- **The core is what returns.** At an idempotent scale `k` of `T`, `x` is in the core exactly
+where `x` returns under `T` (`Law.Returns`: some positive number of steps brings it back). -/
+theorem inCore_iff_returns {T : S → S} {k : Nat} (scale : IdempotentScale T k) {x : S} :
+    InCore T k x ↔ Law.Returns T x :=
+  ⟨fun core => Law.returns_iff.mpr ⟨k, scale.1, core⟩,
+   fun returns => match Law.returns_iff.mp returns with
+    | ⟨p, pos, back⟩ => match p, pos, back with
+      | q + 1, _, back =>
+        (orbit_mul_scale scale x q).symm.trans
+          ((congrArg (Law.orbit T x) (Nat.mul_comm k (q + 1))).trans (Law.orbit_mul back k))⟩
+
+/-- **The core does not depend on the scale.** At two idempotent scales `k` and `k'` of `T`, the
+cores are the same: two calls of `inCore_iff_returns`. -/
+theorem inCore_scale_irrel {T : S → S} {k k' : Nat} (scale : IdempotentScale T k)
+    (scale' : IdempotentScale T k') {x : S} : InCore T k x ↔ InCore T k' x :=
+  (inCore_iff_returns scale).trans (inCore_iff_returns scale').symm
+
+/-- **At an idempotent scale the core is the eventual image.** Where `k` is an idempotent scale
+of `T`, `x` is in the core exactly where `x` can be had at every step (`Law.Reachable`): a
+returning configuration can be had at every step (`Branching.Returns.reachable`), and one had at
+`k` steps is the `k`-fold step of some configuration, which is in the core. No list holding the
+configurations is needed. -/
+theorem inCore_iff_reachable {T : S → S} {k : Nat} (scale : IdempotentScale T k) {x : S} :
+    InCore T k x ↔ ∀ n, Law.Reachable T n x :=
+  ⟨fun core n => Branching.Returns.reachable ((inCore_iff_returns scale).mp core) n,
+   fun reach => match Law.reachable_iff.mp (reach k) with
+    | ⟨y, e⟩ => Eq.subst (motive := InCore T k) e (coarser_inCore scale y)⟩
+
+/-- **At an idempotent scale, keeping every possibility is all core.** Where `k` is an idempotent
+scale of `T`, `T` keeps every possibility (`Law.KeepsPossibilities`) exactly where every
+configuration is in the core, and so, by `inCore_iff_returns`, exactly where every configuration
+returns. No list holding the configurations is needed (compare `Law.returns_iff_keeps`, which
+asks for one). -/
+theorem keeps_iff_all_core {T : S → S} {k : Nat} (scale : IdempotentScale T k) :
+    Law.KeepsPossibilities T ↔ ∀ x, InCore T k x :=
+  ⟨fun keeps x => (inCore_iff_reachable scale).mpr (fun n => keeps n x),
+   fun core n x => (inCore_iff_reachable scale).mp (core x) n⟩
+
+/-- **With a uniform pre-period, what returns is what can be had at every step.** Where some `N`
+has the `N`-th iterate of every configuration return under `T` (each with a period of its own),
+a configuration returns exactly where it can be had at every step. A returning configuration can
+be had at every step (`Branching.Returns.reachable`, no premise); one had at `N` steps is the
+`N`-th iterate of some configuration (`Law.reachable_iff`), which returns by the premise. No
+scale, no period and no list is assumed. -/
+theorem returns_iff_reachable_of_returning_after {T : S → S}
+    (after : ∃ N, ∀ y, Law.Returns T (Law.orbit T y N)) {x : S} :
+    Law.Returns T x ↔ ∀ n, Law.Reachable T n x :=
+  ⟨fun returns n => Branching.Returns.reachable returns n,
+   fun reach => match after with
+    | ⟨N, ret⟩ => match Law.reachable_iff.mp (reach N) with
+      | ⟨y, e⟩ => Eq.subst (motive := Law.Returns T) e (ret y)⟩
+
+/-- **With a uniform pre-period and period, what returns is what can be had at every step.**
+Where some `N + K` steps (`K ≥ 1`) land where `N` steps land, at every configuration, a
+configuration returns under `T` exactly where it can be had at every step: by
+`idempotent_scale_iff` an idempotent scale `k` exists, the `k`-th iterate of every configuration
+is in the core (`coarser_inCore`) and so returns (`inCore_iff_returns`), and
+`returns_iff_reachable_of_returning_after` applies at `N = k`. That call is its proof. The premise
+is strictly stronger than that law's (`Cycles.return_without_uniform_period`). -/
+theorem returns_iff_reachable_of_period {T : S → S}
+    (uniform : ∃ N K, 1 ≤ K ∧ ∀ x, Law.orbit T x (N + K) = Law.orbit T x N) {x : S} :
+    Law.Returns T x ↔ ∀ n, Law.Reachable T n x :=
+  returns_iff_reachable_of_returning_after (match idempotent_scale_iff.mpr uniform with
+    | ⟨k, scale⟩ => ⟨k, fun y => (inCore_iff_returns scale).mp (coarser_inCore scale y)⟩)
+
+/-! ## The law on the core loses nothing -/
+
+/-- The core configurations of `T` at scale `k`. -/
+abbrev Core (T : S → S) (k : Nat) : Type u := {x : S // InCore T k x}
+
+/-- `T` restricted to its core. -/
+def coreLaw (T : S → S) (k : Nat) : Core T k → Core T k :=
+  fun z => ⟨T z.val, inCore_step z.property⟩
+
+/-- The core law's orbit is `T`'s orbit. -/
+theorem coreLaw_orbit (T : S → S) (k : Nat) (z : Core T k) :
+    ∀ n, (Law.orbit (coreLaw T k) z n).val = Law.orbit T z.val n
+  | 0 => rfl
+  | n + 1 => congrArg T (coreLaw_orbit T k z n)
+
+/-- `k` steps of the core law are the identity. -/
+theorem coreLaw_period (T : S → S) (k : Nat) (z : Core T k) : Law.orbit (coreLaw T k) z k = z :=
+  Subtype.ext ((coreLaw_orbit T k z k).trans z.property)
+
+/-- For `k ≥ 1`, every core configuration returns under the core law. -/
+theorem coreLaw_returns {T : S → S} {k : Nat} (pos : 1 ≤ k) (z : Core T k) :
+    Law.Returns (coreLaw T k) z :=
+  Law.returns_iff.mpr ⟨k, pos, coreLaw_period T k z⟩
+
+/-- For `k ≥ 1`, the core law merges nothing: `Law.lossless_of_returns`. -/
+theorem coreLaw_lossless {T : S → S} {k : Nat} (pos : 1 ≤ k) : Law.Lossless (coreLaw T k) :=
+  Law.lossless_of_returns (coreLaw_returns pos)
+
+/-- **On the core nothing is erased.** For `k ≥ 1`, two configurations in the core of `T` at `k`
+that `T` erases are equal: `Law.Lossless.cancel` at the core law. -/
+theorem core_erased_eq {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} (hx : InCore T k x)
+    (hy : InCore T k y) (erased : Erased T x y) : x = y :=
+  match erased with
+  | ⟨n, same⟩ => congrArg Subtype.val
+      (Law.Lossless.cancel (coreLaw_lossless pos) (x := ⟨x, hx⟩) (y := ⟨y, hy⟩) n
+        (Subtype.ext ((coreLaw_orbit T k ⟨x, hx⟩ n).trans
+          (same.trans (coreLaw_orbit T k ⟨y, hy⟩ n).symm))))
+
+/-- For `k ≥ 1`, `T` is injective on its core at `k`: `Law.lossless_iff` at the core law. -/
+theorem core_step_injective {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} (hx : InCore T k x)
+    (hy : InCore T k y) (same : T x = T y) : x = y :=
+  congrArg Subtype.val (Law.lossless_iff.mp (coreLaw_lossless pos) ⟨x, hx⟩ ⟨y, hy⟩ (Subtype.ext same))
+
+/-- **On the core the law is undone.** For `k ≥ 1`, the law on the core at scale `k` is a
+bijection of the core, with two-sided inverse `k - 1` of its own steps: after one step, `k - 1`
+more come back, and `k - 1` steps followed by one are `k` steps, the identity on the core. -/
+theorem coreLaw_inverse {T : S → S} {k : Nat} (pos : 1 ≤ k) (z : Core T k) :
+    Law.orbit (coreLaw T k) (coreLaw T k z) (k - 1) = z ∧
+      coreLaw T k (Law.orbit (coreLaw T k) z (k - 1)) = z :=
+  match k, pos, z with
+  | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+  | j + 1, _, z =>
+    Eq.subst (motive := fun i => Law.orbit (coreLaw T (j + 1)) (coreLaw T (j + 1) z) i = z ∧
+        coreLaw T (j + 1) (Law.orbit (coreLaw T (j + 1)) z i) = z)
+      (Naturals.add_sub_cancel j 1).symm
+      ⟨(Law.orbit_shift (coreLaw T (j + 1)) z j).symm.trans (coreLaw_period T (j + 1) z),
+       coreLaw_period T (j + 1) z⟩
+
+/-! ## The group found -/
+
+/-- The powers of the core law, as a family of maps on the core. -/
+def coreFamily (T : S → S) (k : Nat) : MapFamily (Core T k) := powers (coreLaw T k)
+
+/-- **Each power of the law on its core has a two-sided inverse among the powers.** For `k ≥ 1`,
+write `k = 1 + j`; `j * n` steps of the core law undo `n` steps, before and after. No choice or
+decidability is used. -/
+theorem coreFamily_two_sided {T : S → S} {k : Nat} (pos : 1 ≤ k) {g : Core T k → Core T k}
+    (mem : (coreFamily T k).mem g) :
+    ∃ h, (coreFamily T k).mem h ∧ ∀ z, h (g z) = z ∧ g (h z) = z :=
+  match mem, le_dest pos with
+  | ⟨n, eg⟩, ⟨j, hk⟩ =>
+    have total : n + j * n = k * n :=
+      (congrArg (· + j * n) (Nat.one_mul n)).symm.trans
+        ((add_mul_split 1 j n).symm.trans (congrArg (· * n) hk.symm))
+    have back : ∀ z, Law.orbit (coreLaw T k) z (n + j * n) = z := fun z =>
+      (congrArg (Law.orbit (coreLaw T k) z) total).trans (Law.orbit_mul (coreLaw_period T k z) n)
+    ⟨fun z => Law.orbit (coreLaw T k) z (j * n), ⟨j * n, fun _ => rfl⟩, fun z =>
+      ⟨(congrArg (fun w => Law.orbit (coreLaw T k) w (j * n)) (eg z)).trans
+          ((Law.orbit_add (coreLaw T k) z n (j * n)).symm.trans (back z)),
+       (eg _).trans ((Law.orbit_add (coreLaw T k) z (j * n) n).symm.trans
+          ((congrArg (Law.orbit (coreLaw T k) z) (Nat.add_comm (j * n) n)).trans (back z)))⟩⟩
+
+/-- **The powers of the law on its core are invertible**, as a `MapFamily`: the left half of
+`coreFamily_two_sided`. -/
+theorem coreFamily_invertible {T : S → S} {k : Nat} (pos : 1 ≤ k) :
+    (coreFamily T k).Invertible :=
+  fun _ mem => match coreFamily_two_sided pos mem with
+  | ⟨h, hh, both⟩ => ⟨h, hh, fun z => (both z).1⟩
+
+/-- On the core, `n` steps of the core law are `n % k` steps, for `k ≥ 1`: `n` is whole periods
+and its remainder (`CoreHelpers.div_mod_decomp`), and whole periods are the identity there. -/
+theorem coreLaw_orbit_mod {T : S → S} {k : Nat} (pos : 1 ≤ k) (z : Core T k) (n : Nat) :
+    Law.orbit (coreLaw T k) z n = Law.orbit (coreLaw T k) z (n % k) :=
+  (congrArg (Law.orbit (coreLaw T k) z) (CoreHelpers.div_mod_decomp (y := k) pos n).1).trans
+    ((Law.orbit_add (coreLaw T k) z ((n / k) * k) (n % k)).trans
+      (congrArg (fun w => Law.orbit (coreLaw T k) w (n % k))
+        ((congrArg (Law.orbit (coreLaw T k) z) (Nat.mul_comm (n / k) k)).trans
+          (Law.orbit_mul (coreLaw_period T k z) (n / k)))))
+
+/-- **Each power of the law on its core is one of the first `k`.** For `k ≥ 1`, every member of
+the family of the core law's powers is, at every core configuration, `r` steps of the core law
+for one `r < k`: `n` steps are `n % k` steps. -/
+theorem coreFamily_residue {T : S → S} {k : Nat} (pos : 1 ≤ k) {g : Core T k → Core T k}
+    (mem : (coreFamily T k).mem g) : ∃ r, r < k ∧ ∀ z, g z = Law.orbit (coreLaw T k) z r :=
+  match mem with
+  | ⟨n, eg⟩ => ⟨n % k, (CoreHelpers.div_mod_decomp (y := k) pos n).2,
+      fun z => (eg z).trans (coreLaw_orbit_mod pos z n)⟩
+
+/-! ## The residues modulo `m + 1`, a group acting on the core -/
+
+/-- Whole periods drop out of a remainder. -/
+theorem add_mul_mod_succ (m r : Nat) : ∀ d, (r + (m + 1) * d) % (m + 1) = r % (m + 1)
+  | 0 => rfl
+  | d + 1 =>
+    (congrArg (fun z => (r + z) % (m + 1)) (Nat.mul_succ (m + 1) d)).trans
+      ((congrArg (· % (m + 1)) (Nat.add_assoc r ((m + 1) * d) (m + 1)).symm).trans
+        ((CoreHelpers.mod_add_self (m + 1) (Nat.succ_pos m) (r + (m + 1) * d)).trans
+          (add_mul_mod_succ m r d)))
+
+/-- A remainder added to: the remainder of the sum. -/
+theorem mod_add_mod_succ (m x c : Nat) : (x % (m + 1) + c) % (m + 1) = (x + c) % (m + 1) :=
+  have split : x + c = x % (m + 1) + c + (m + 1) * (x / (m + 1)) :=
+    (congrArg (· + c) (CoreHelpers.div_mod_decomp (y := m + 1) (Nat.succ_pos m) x).1).trans
+      ((Nat.add_assoc _ _ c).trans ((Nat.add_comm _ _).trans
+        (congrArg (x % (m + 1) + c + ·) (Nat.mul_comm (x / (m + 1)) (m + 1)))))
+  (add_mul_mod_succ m (x % (m + 1) + c) (x / (m + 1))).symm.trans
+    (congrArg (· % (m + 1)) split.symm)
+
+/-- The same on the other side. -/
+theorem add_mod_mod_succ (m x c : Nat) : (c + x % (m + 1)) % (m + 1) = (c + x) % (m + 1) :=
+  (congrArg (· % (m + 1)) (Nat.add_comm c (x % (m + 1)))).trans
+    ((mod_add_mod_succ m x c).trans (congrArg (· % (m + 1)) (Nat.add_comm x c)))
+
+/-- A whole period leaves no remainder. -/
+theorem mod_self_succ (m : Nat) : (m + 1) % (m + 1) = 0 :=
+  (congrArg (· % (m + 1)) (Nat.zero_add (m + 1)).symm).trans
+    ((CoreHelpers.mod_add_self (m + 1) (Nat.succ_pos m) 0).trans
+      (CoreHelpers.mod_eq_self_of_lt (r := 0) (y := m + 1) (Nat.succ_pos m) (Nat.succ_pos m)))
+
+/-- Addition of residues modulo `m + 1`: the remainder of the sum. -/
+def resAdd (m : Nat) (a b : Fin (m + 1)) : Fin (m + 1) :=
+  ⟨(a.val + b.val) % (m + 1),
+   (CoreHelpers.div_mod_decomp (y := m + 1) (Nat.succ_pos m) (a.val + b.val)).2⟩
+
+/-- The residue that undoes `a` modulo `m + 1`. -/
+def resNeg (m : Nat) (a : Fin (m + 1)) : Fin (m + 1) :=
+  ⟨(m + 1 - a.val) % (m + 1),
+   (CoreHelpers.div_mod_decomp (y := m + 1) (Nat.succ_pos m) (m + 1 - a.val)).2⟩
+
+/-- **The residues modulo `m + 1` are a group** under addition of remainders, with `0` as unit
+and `(m + 1 - a) % (m + 1)` as the inverse of `a`: a `WeightedCourses.WeightGroup`, its laws
+proved through `CoreHelpers`' remainder lemmas, which bring no axiom. It does not depend on any
+law; it acts on a core through `resAct`, onto the family of the core law's powers, and not always
+faithfully (`resAct_not_faithful`). -/
+def residueGroup (m : Nat) : WeightedCourses.WeightGroup (Fin (m + 1)) where
+  mul := resAdd m
+  one := ⟨0, Nat.succ_pos m⟩
+  inv := resNeg m
+  mul_assoc a b c := Fin.eq_of_val_eq
+    ((mod_add_mod_succ m (a.val + b.val) c.val).trans
+      ((congrArg (· % (m + 1)) (Nat.add_assoc a.val b.val c.val)).trans
+        (add_mod_mod_succ m (b.val + c.val) a.val).symm))
+  one_mul a := Fin.eq_of_val_eq
+    ((congrArg (· % (m + 1)) (Nat.zero_add a.val)).trans
+      (CoreHelpers.mod_eq_self_of_lt (y := m + 1) (Nat.succ_pos m) a.isLt))
+  mul_one a := Fin.eq_of_val_eq
+    (CoreHelpers.mod_eq_self_of_lt (y := m + 1) (Nat.succ_pos m) a.isLt)
+  inv_mul a := Fin.eq_of_val_eq
+    ((mod_add_mod_succ m (m + 1 - a.val) a.val).trans
+      ((congrArg (· % (m + 1)) (Naturals.sub_add_cancel (Nat.le_of_lt a.isLt))).trans
+        (mod_self_succ m)))
+  mul_inv a := Fin.eq_of_val_eq
+    ((add_mod_mod_succ m (m + 1 - a.val) a.val).trans
+      ((congrArg (· % (m + 1)) (Naturals.add_sub_of_le (Nat.le_of_lt a.isLt))).trans
+        (mod_self_succ m)))
+
+/-- The residue `r` acting on the core at scale `m + 1`: `r` steps of the core law. -/
+def resAct (T : S → S) (m : Nat) (r : Fin (m + 1)) (z : Core T (m + 1)) : Core T (m + 1) :=
+  Law.orbit (coreLaw T (m + 1)) z r.val
+
+/-- The residue `0` acts as the identity. -/
+theorem resAct_one (T : S → S) (m : Nat) (z : Core T (m + 1)) :
+    resAct T m (residueGroup m).one z = z :=
+  rfl
+
+/-- **A sum of residues acts as the composite**: `(a + b) % (m + 1)` steps on the core are `b`
+steps and then `a` steps (`coreLaw_orbit_mod`). -/
+theorem resAct_mul (T : S → S) (m : Nat) (a b : Fin (m + 1)) (z : Core T (m + 1)) :
+    resAct T m ((residueGroup m).mul a b) z = resAct T m a (resAct T m b z) :=
+  (coreLaw_orbit_mod (k := m + 1) (Nat.le_add_left 1 m) z (a.val + b.val)).symm.trans
+    ((congrArg (Law.orbit (coreLaw T (m + 1)) z) (Nat.add_comm a.val b.val)).trans
+      (Law.orbit_add (coreLaw T (m + 1)) z b.val a.val))
+
+/-- The inverse residue undoes the action. -/
+theorem resAct_inv (T : S → S) (m : Nat) (a : Fin (m + 1)) (z : Core T (m + 1)) :
+    resAct T m ((residueGroup m).inv a) (resAct T m a z) = z :=
+  (resAct_mul T m ((residueGroup m).inv a) a z).symm.trans
+    (congrArg (fun r => resAct T m r z) ((residueGroup m).inv_mul a))
+
+/-- The action of a residue is a member of the family of the core law's powers. -/
+theorem resAct_mem (T : S → S) (m : Nat) (r : Fin (m + 1)) :
+    (coreFamily T (m + 1)).mem (resAct T m r) :=
+  ⟨r.val, fun _ => rfl⟩
+
+/-- **Every member of the family of the core law's powers is a residue acting.** At scale
+`m + 1`, every member of the family is, at every core configuration, the action of one residue;
+with `resAct_mem`, the residues act onto the family. Two residues can act alike
+(`resAct_not_faithful`); modulo the least period they act faithfully
+(`resAct_faithful_of_least`). -/
+theorem coreFamily_eq_resAct {T : S → S} {m : Nat} {g : Core T (m + 1) → Core T (m + 1)}
+    (mem : (coreFamily T (m + 1)).mem g) : ∃ r : Fin (m + 1), ∀ z, g z = resAct T m r z :=
+  match coreFamily_residue (Nat.le_add_left 1 m) mem with
+  | ⟨r, lt, eg⟩ => ⟨⟨r, lt⟩, eg⟩
+
+/-- **Reach from a core configuration returns.** For `k ≥ 1`, where some number of steps of `T`
+brings a configuration `x` in the core at `k` to `y`, some number brings `y` back to `x`:
+`MapFamily.reaches_symm` at the invertible family of the core law's powers. That `y` is in the
+core is not assumed: it follows (`inCore_orbit`). The way back is given by `core_reach_back`. -/
+theorem core_reach_returns {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} (hx : InCore T k x)
+    (reach : ∃ n, Law.orbit T x n = y) : ∃ m, Law.orbit T y m = x :=
+  match reach with
+  | ⟨n, e⟩ =>
+    have hy : InCore T k y := Eq.subst (motive := InCore T k) e (inCore_orbit hx n)
+    match (coreFamily T k).reaches_symm (coreFamily_invertible pos) (x := ⟨x, hx⟩) (y := ⟨y, hy⟩)
+      ⟨fun z => Law.orbit (coreLaw T k) z n, ⟨n, fun _ => rfl⟩,
+        Subtype.ext ((coreLaw_orbit T k ⟨x, hx⟩ n).trans e)⟩ with
+    | ⟨_, ⟨m, eg⟩, back⟩ =>
+      ⟨m, (coreLaw_orbit T k ⟨y, hy⟩ m).symm.trans
+        (congrArg Subtype.val ((eg ⟨y, hy⟩).symm.trans back))⟩
+
+/-- **Reach from a core configuration returns, with the way back given.** For `k ≥ 1`, where
+`n` steps of `T` bring a configuration `x` in the core at `k` to `y`, then `(k - 1) * n` steps
+bring `y` back to `x`. That `y` is in the core is not assumed: it follows (`inCore_orbit`). -/
+theorem core_reach_back {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} {n : Nat}
+    (hx : InCore T k x) (e : Law.orbit T x n = y) : Law.orbit T y ((k - 1) * n) = x :=
+  match k, pos, hx with
+  | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+  | j + 1, _, hx =>
+    Eq.subst (motive := fun i => Law.orbit T y (i * n) = x) (Naturals.add_sub_cancel j 1).symm
+      (Eq.subst (motive := fun w => Law.orbit T w (j * n) = x) e
+        ((Law.orbit_add T x n (j * n)).symm.trans
+          ((congrArg (Law.orbit T x) ((Nat.add_comm n (j * n)).trans (Nat.succ_mul j n).symm)).trans
+            (core_period hx n))))
+
+/-! ## The other half: where a list holds every configuration -/
+
+/-- **Every iterate from the list's length on returns.** Where a list holds every configuration,
+`l.length + n` steps of `T` from any configuration reach a returning one:
+`Law.returns_of_reachable`, since that configuration can be had `l.length` steps on. -/
+theorem returns_from_list_length (T : S → S) (l : List S) (all : ∀ x, x ∈ l) (x : S) (n : Nat) :
+    Law.Returns T (Law.orbit T x (l.length + n)) :=
+  Law.returns_of_reachable all (Law.reachable_iff.mpr ⟨Law.orbit T x n,
+    (Law.orbit_add T x n l.length).symm.trans (congrArg (Law.orbit T x) (Nat.add_comm n l.length))⟩)
+
+/-- **Every configuration reaches a returning one.** Where a list holds every configuration,
+there is `k ≥ 1` such that the `k`-th iterate of every configuration returns under `T`: `k` can
+be `l.length + 1` (`returns_from_list_length`). -/
+theorem reaches_returning_of_list (T : S → S) (l : List S) (all : ∀ x, x ∈ l) :
+    ∃ k, 1 ≤ k ∧ ∀ x, Law.Returns T (Law.orbit T x k) :=
+  ⟨l.length + 1, Nat.le_add_left 1 l.length, fun x => returns_from_list_length T l all x 1⟩
+
+/-- **The statement of `Law.returns_iff_always_reachable`, proved by the general law.** Within
+finitely many configurations, returning is being had at every step. The statement is letter for
+letter that of `Law.returns_iff_always_reachable` of `Becoming.Attraction`; here it is one call of
+`returns_iff_reachable_of_returning_after`, whose premise `reaches_returning_of_list` gives. The
+landed theorem keeps its own proof. -/
+theorem returns_iff_always_reachable_as_case {next : S → S} {all : List S}
+    (every : ∀ x, x ∈ all) {s : S} : Law.Returns next s ↔ ∀ n, Law.Reachable next n s :=
+  returns_iff_reachable_of_returning_after (match reaches_returning_of_list next all every with
+    | ⟨k, _, ret⟩ => ⟨k, ret⟩)
+
+/-- Where no iterate of `x` returns, the orbit of `x` never revisits a configuration. -/
+theorem new_of_never_returns {T : S → S} {x : S}
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T x n)) :
+    ∀ i j, i < j → Law.orbit T x i ≠ Law.orbit T x j :=
+  fun i j lt same => match le_dest (lt : i + 1 ≤ j) with
+  | ⟨m, hj⟩ => never i (Law.returns_iff.mpr
+      ⟨1 + m, Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_add_right 1 m),
+       (Law.orbit_add T x i (1 + m)).symm.trans
+         ((congrArg (Law.orbit T x) ((Nat.add_assoc i 1 m).symm.trans hj.symm)).trans same.symm)⟩)
+
+/-- **Sharper: no list holds even the orbit.** Where no iterate of `x` returns, no list holds
+every configuration of the orbit of `x`: `unlisted_of_new` of `Becoming.Recurrence`. -/
+theorem orbit_unlisted_of_never_returns {T : S → S} {x : S}
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T x n)) :
+    ¬ ∃ l : List S, ∀ n, Law.orbit T x n ∈ l :=
+  unlisted_of_new (new_of_never_returns never)
+
+/-- **A law with a configuration none of whose iterates returns has no list holding every
+configuration**: a list of every configuration holds the orbit (`orbit_unlisted_of_never_returns`). -/
+theorem unlisted_of_never_returns {T : S → S} {x : S}
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T x n)) : ¬ ∃ l : List S, ∀ y, y ∈ l :=
+  fun ⟨l, all⟩ => orbit_unlisted_of_never_returns never ⟨l, fun _ => all _⟩
+
+/-! ## Witnesses -/
+
+/-- The three-cycle: `3` is an idempotent scale and every configuration is in the core. -/
+theorem cycle3_core : IdempotentScale Cycle3.law 3 ∧ ∀ x, InCore Cycle3.law 3 x :=
+  ⟨⟨Nat.le_add_left 1 2, fun x => by cases x <;> rfl⟩, cycle3_strict.1⟩
+
+/-- The merge: `1` is an idempotent scale and the core is exactly `{a, c}`. -/
+theorem merge3_core :
+    IdempotentScale Merge3.law 1 ∧ ∀ x, InCore Merge3.law 1 x ↔ (x = Three.a ∨ x = Three.c) := by
+  refine ⟨⟨Nat.le_refl 1, fun x => by cases x <;> rfl⟩, fun x => ?_⟩
+  cases x
+  · exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
+  · exact ⟨fun h => Three.noConfusion (h : Three.a = Three.b),
+      fun h => h.elim (fun e => Three.noConfusion e) (fun e => Three.noConfusion e)⟩
+  · exact ⟨fun _ => Or.inr rfl, fun _ => rfl⟩
+
+/-- Under the merge, `b` does not return: `inCore_iff_returns` at the scale `1`. -/
+theorem merge3_b_not_returns : ¬ Law.Returns Merge3.law Three.b :=
+  fun ret => Three.noConfusion
+    ((inCore_iff_returns merge3_core.1).mpr ret : Three.a = Three.b)
+
+/-! ## Walls: the premises are needed -/
+
+/-- **The idempotent scale is needed in `inCore_iff_returns`.** At `k = 1` the three-cycle is
+no idempotent scale, no configuration is in its core, and every configuration returns. -/
+theorem cycle3_scale_wall :
+    ¬ IdempotentScale Cycle3.law 1 ∧ (∀ x, ¬ InCore Cycle3.law 1 x) ∧
+      ∀ x, Law.Returns Cycle3.law x :=
+  ⟨fun scale => Cycle3.symmetry_without_conserved.2.1 (Cycle3.law Three.a) (scale.2 Three.a),
+   fun x core => Cycle3.symmetry_without_conserved.2.1 x core,
+   fun x => (inCore_iff_returns cycle3_core.1).mp (cycle3_core.2 x)⟩
+
+/-- Under the merge, `a` stays at `a`. -/
+theorem merge3_orbit_a : ∀ n, Law.orbit Merge3.law Three.a n = Three.a
+  | 0 => rfl
+  | n + 1 => congrArg Merge3.law (merge3_orbit_a n)
+
+/-- Under the merge, `b` is at `a` after one step and every later one. -/
+theorem merge3_orbit_b : ∀ n, Law.orbit Merge3.law Three.b (n + 1) = Three.a
+  | 0 => rfl
+  | n + 1 => congrArg Merge3.law (merge3_orbit_b n)
+
+/-- **The premise `1 ≤ k` is needed** in `coreLaw_returns`, `coreLaw_lossless`, `core_erased_eq`,
+`core_step_injective`, `coreFamily_invertible` and `core_reach_returns`. At `k = 0` every
+configuration is in the core; under the merge, `a` and `b` are erased and sent to one
+configuration though different; `b` does not return under the law on the core; that law merges;
+its powers are not invertible; and `b` reaches `a` while `a` never reaches `b`. -/
+theorem core_zero_scale_wall :
+    (∀ x, InCore Merge3.law 0 x) ∧ Erased Merge3.law Three.a Three.b ∧
+      Merge3.law Three.a = Merge3.law Three.b ∧ Three.a ≠ Three.b ∧
+      ¬ Law.Returns (coreLaw Merge3.law 0) ⟨Three.b, rfl⟩ ∧
+      ¬ Law.Lossless (coreLaw Merge3.law 0) ∧ ¬ (coreFamily Merge3.law 0).Invertible ∧
+      Law.orbit Merge3.law Three.b 1 = Three.a ∧ ¬ ∃ m, Law.orbit Merge3.law Three.a m = Three.b :=
+  ⟨fun _ => rfl, ⟨1, rfl⟩, rfl, fun h => Three.noConfusion h,
+   fun ret => match Law.returns_iff.mp ret with
+    | ⟨p, pos, back⟩ => match p, pos, back with
+      | 0, lt, _ => absurd lt (Nat.lt_irrefl 0)
+      | q + 1, _, back => Three.noConfusion
+          ((merge3_orbit_b q).symm.trans
+            ((coreLaw_orbit Merge3.law 0 ⟨Three.b, rfl⟩ (q + 1)).symm.trans
+              (congrArg Subtype.val back)) : Three.a = Three.b),
+   fun lossless => Three.noConfusion
+     (congrArg Subtype.val (Law.lossless_iff.mp lossless ⟨Three.a, rfl⟩ ⟨Three.b, rfl⟩
+       (Subtype.ext rfl)) : Three.a = Three.b),
+   fun inv => match inv (coreLaw Merge3.law 0) ⟨1, fun _ => rfl⟩ with
+    | ⟨h, _, back⟩ => Three.noConfusion
+        (congrArg Subtype.val ((back ⟨Three.a, rfl⟩).symm.trans
+          ((congrArg h (Subtype.ext rfl :
+              coreLaw Merge3.law 0 ⟨Three.a, rfl⟩ = coreLaw Merge3.law 0 ⟨Three.b, rfl⟩)).trans
+            (back ⟨Three.b, rfl⟩))) : Three.a = Three.b),
+   rfl,
+   fun ⟨m, e⟩ => Three.noConfusion ((merge3_orbit_a m).symm.trans e : Three.a = Three.b)⟩
+
+/-- **The core premises `hx` and `hy` are needed** in `core_erased_eq` and
+`core_step_injective`. At the idempotent scale `1` of the merge, `a` is in the core, `b` is not,
+and the merge erases them and sends them to one configuration though they differ. -/
+theorem core_off_core_wall :
+    IdempotentScale Merge3.law 1 ∧ InCore Merge3.law 1 Three.a ∧ ¬ InCore Merge3.law 1 Three.b ∧
+      Merge3.law Three.a = Merge3.law Three.b ∧ Erased Merge3.law Three.a Three.b ∧
+      Three.a ≠ Three.b :=
+  ⟨merge3_core.1, rfl, fun h => Three.noConfusion (h : Three.a = Three.b), rfl, ⟨1, rfl⟩,
+   fun h => Three.noConfusion h⟩
+
+/-- **The premise `1 ≤ k` is needed** in `coreLaw_inverse`, `coreFamily_two_sided` and
+`core_reach_back`. At `k = 0` every configuration is in the core of the merge. There, `0 - 1 = 0`
+steps of the law on the core after one step do not bring `b` back; one step of the law on the
+core is a member of the family with no two-sided inverse in it; and `b`, in the core, reaches `a`
+in one step, while `(0 - 1) * 1 = 0` steps from `a` do not bring back `b`. -/
+theorem core_zero_inverse_wall :
+    ¬ (Law.orbit (coreLaw Merge3.law 0) (coreLaw Merge3.law 0 ⟨Three.b, rfl⟩) (0 - 1) =
+          ⟨Three.b, rfl⟩ ∧
+        coreLaw Merge3.law 0 (Law.orbit (coreLaw Merge3.law 0) ⟨Three.b, rfl⟩ (0 - 1)) =
+          ⟨Three.b, rfl⟩) ∧
+      (coreFamily Merge3.law 0).mem (coreLaw Merge3.law 0) ∧
+      (¬ ∃ h, (coreFamily Merge3.law 0).mem h ∧
+        ∀ z, h (coreLaw Merge3.law 0 z) = z ∧ coreLaw Merge3.law 0 (h z) = z) ∧
+      InCore Merge3.law 0 Three.b ∧ Law.orbit Merge3.law Three.b 1 = Three.a ∧
+      Law.orbit Merge3.law Three.a ((0 - 1) * 1) ≠ Three.b :=
+  ⟨fun ⟨back, _⟩ => Three.noConfusion (congrArg Subtype.val back : Three.a = Three.b),
+   ⟨1, fun _ => rfl⟩,
+   fun ⟨h, _, both⟩ => Three.noConfusion
+     (congrArg Subtype.val ((both ⟨Three.a, rfl⟩).1.symm.trans
+       ((congrArg h (Subtype.ext rfl :
+           coreLaw Merge3.law 0 ⟨Three.a, rfl⟩ = coreLaw Merge3.law 0 ⟨Three.b, rfl⟩)).trans
+         (both ⟨Three.b, rfl⟩).1)) : Three.a = Three.b),
+   rfl, rfl, fun h => Three.noConfusion (h : Three.a = Three.b)⟩
+
+/-- **The premise `hx` is needed** in `core_reach_returns` and `core_reach_back`. At the
+idempotent scale `1` of the merge, `b` is not in the core and reaches `a` in one step; `(1 - 1) * 1`
+steps from `a` do not bring back `b`, and no number of steps does. -/
+theorem core_reach_off_core_wall :
+    IdempotentScale Merge3.law 1 ∧ ¬ InCore Merge3.law 1 Three.b ∧
+      Law.orbit Merge3.law Three.b 1 = Three.a ∧
+      Law.orbit Merge3.law Three.a ((1 - 1) * 1) ≠ Three.b ∧
+      ¬ ∃ m, Law.orbit Merge3.law Three.a m = Three.b :=
+  ⟨merge3_core.1, fun h => Three.noConfusion (h : Three.a = Three.b), rfl,
+   fun h => Three.noConfusion (h : Three.a = Three.b),
+   fun ⟨m, e⟩ => Three.noConfusion ((merge3_orbit_a m).symm.trans e : Three.a = Three.b)⟩
+
+/-- **The idempotent scale is needed in `inCore_iff_reachable`, `keeps_iff_all_core` and
+`inCore_scale_irrel`.** The three-cycle keeps every possibility (every configuration returns,
+`cycle3_scale_wall`); at `k = 1`, which is no idempotent scale, no configuration is in its core,
+while at the idempotent scale `3` every configuration is. -/
+theorem cycle3_reach_scale_wall :
+    Law.KeepsPossibilities Cycle3.law ∧ ¬ IdempotentScale Cycle3.law 1 ∧
+      IdempotentScale Cycle3.law 3 ∧ ∀ x, ¬ InCore Cycle3.law 1 x ∧ InCore Cycle3.law 3 x :=
+  ⟨fun n x => Branching.Returns.reachable (cycle3_scale_wall.2.2 x) n, cycle3_scale_wall.1,
+   cycle3_core.1, fun x => ⟨cycle3_scale_wall.2.1 x, cycle3_core.2 x⟩⟩
+
+/-- Counting down from `y` for `y` steps reaches `0`. -/
+theorem pred_orbit_self : ∀ y, Law.orbit Nat.pred y y = 0
+  | 0 => rfl
+  | y + 1 => (Law.orbit_shift Nat.pred (y + 1) y).trans (pred_orbit_self y)
+
+/-- **That the pre-period is uniform is needed in `returns_iff_reachable_of_returning_after`
+(and so some scale in `returns_iff_reachable_of_period`).** Under the predecessor on the natural
+numbers every number can be had at every step and `1` does not return (`Law.pred_drawn_keeps`).
+Yet each orbit returns from some step on: from `y`, the `y`-th iterate is the fixed point `0`,
+which returns with period `1`. So a pre-period and period for each orbit are not enough; the
+pre-period must be uniform. The predecessor has no uniform pre-period, no uniform pre-period and
+period, and no idempotent scale. -/
+theorem pred_no_uniform_period :
+    Law.KeepsPossibilities Nat.pred ∧ ¬ Law.Returns Nat.pred 1 ∧
+      (¬ ∃ N K, 1 ≤ K ∧ ∀ x, Law.orbit Nat.pred x (N + K) = Law.orbit Nat.pred x N) ∧
+      (¬ ∃ k, IdempotentScale Nat.pred k) ∧
+      (∀ y, Law.Returns Nat.pred (Law.orbit Nat.pred y y)) ∧
+      ¬ ∃ N, ∀ y, Law.Returns Nat.pred (Law.orbit Nat.pred y N) :=
+  have never : ¬ Law.Returns Nat.pred 1 := Law.Drawn.not_returns Law.pred_drawn_keeps.1
+  have noAfter : ¬ ∃ N, ∀ y, Law.Returns Nat.pred (Law.orbit Nat.pred y N) :=
+    fun after => never ((returns_iff_reachable_of_returning_after after).mpr
+      (fun n => Law.pred_drawn_keeps.2 n 1))
+  have none : ¬ ∃ N K, 1 ≤ K ∧ ∀ x, Law.orbit Nat.pred x (N + K) = Law.orbit Nat.pred x N :=
+    fun uniform => never ((returns_iff_reachable_of_period uniform).mpr
+      (fun n => Law.pred_drawn_keeps.2 n 1))
+  ⟨Law.pred_drawn_keeps.2, never, none, fun scale => none (idempotent_scale_iff.mp scale),
+   fun y => Eq.subst (motive := Law.Returns Nat.pred) (pred_orbit_self y).symm
+     (Law.returns_iff.mpr ⟨1, Nat.zero_lt_one, rfl⟩),
+   noAfter⟩
+
+namespace Cycles
+
+/-- The cycles of every length, one of each: the configuration `(a, b)` is the place `a` on the
+cycle of length `a + b + 1`; a step moves one place on, and from the last place back to `0`. -/
+def law : Nat × Nat → Nat × Nat
+  | (a, 0) => (0, a)
+  | (a, b + 1) => (a + 1, b)
+
+/-- `n` steps from `(a, b + n)` are `(a + n, b)`. -/
+theorem walk : ∀ n a b, Law.orbit law (a, b + n) n = (a + n, b)
+  | 0, _, _ => rfl
+  | n + 1, a, b => by
+    show law (Law.orbit law (a, b + (n + 1)) n) = (a + (n + 1), b)
+    rw [show b + (n + 1) = (b + 1) + n from (Nat.succ_add b n).symm, walk n a (b + 1)]
+    rfl
+
+/-- Every configuration returns, after `b + 1 + a` steps. -/
+theorem returns (x : Nat × Nat) : Law.Returns law x := by
+  obtain ⟨a, b⟩ := x
+  refine Law.returns_iff.mpr
+    ⟨(b + 1) + a, Nat.lt_of_lt_of_le (Nat.succ_pos b) (Nat.le_add_right (b + 1) a), ?_⟩
+  have first : Law.orbit law (a, b) b = (a + b, 0) := by
+    have h := walk b a 0
+    rw [Nat.zero_add] at h
+    exact h
+  rw [Law.orbit_add law (a, b) (b + 1) a]
+  show Law.orbit law (law (Law.orbit law (a, b) b)) a = (a, b)
+  rw [first]
+  show Law.orbit law (0, a + b) a = (a, b)
+  rw [Nat.add_comm a b, walk a 0 b, Nat.zero_add]
+
+/-- **The uniform pre-period alone is strictly weaker than a uniform pre-period and period.** Under
+the cycles of every length every configuration returns, so `returns_iff_reachable_of_returning_after`
+applies with `N = 0`; yet no `N + K` steps (`K ≥ 1`) land where `N` steps land at every
+configuration, since on the cycle of length `N + K + 1` they do not, and so there is no idempotent
+scale and `returns_iff_reachable_of_period` does not apply. -/
+theorem return_without_uniform_period :
+    (∀ x, Law.Returns law x) ∧
+      (¬ ∃ N K, 1 ≤ K ∧ ∀ x, Law.orbit law x (N + K) = Law.orbit law x N) ∧
+      ¬ ∃ k, IdempotentScale law k :=
+  have none : ¬ ∃ N K, 1 ≤ K ∧ ∀ x, Law.orbit law x (N + K) = Law.orbit law x N := by
+    intro uniform
+    obtain ⟨N, K, pos, back⟩ := uniform
+    have h := back (0, K + N)
+    rw [Law.orbit_add law (0, K + N) N K, walk N 0 K, Nat.zero_add] at h
+    have w := walk K N 0
+    rw [Nat.zero_add] at w
+    rw [w] at h
+    cases K with
+    | zero => exact absurd pos (Nat.not_succ_le_zero 0)
+    | succ j => exact Nat.noConfusion (congrArg Prod.snd h : 0 = j + 1)
+  ⟨returns, none, fun scale => none (idempotent_scale_iff.mp scale)⟩
+
+end Cycles
+
+/-- `3 < 6`, as `Fin 6` asks. -/
+theorem three_lt_six : 3 < 5 + 1 := Nat.le_add_left 4 2
+
+/-- **The action of the residues need not be faithful.** At the idempotent scale `6` of the
+three-cycle every configuration is in the core, and the residues `3` and `0` act alike, since
+three steps of the three-cycle are the identity (`cycle3_strict`). So `resAct` is not one-to-one
+on residues. Modulo the least period `3` they act faithfully (`cycle3_least_period`). -/
+theorem resAct_not_faithful :
+    IdempotentScale Cycle3.law 6 ∧ (∀ x, InCore Cycle3.law 6 x) ∧
+      (∀ z, resAct Cycle3.law 5 ⟨3, three_lt_six⟩ z = resAct Cycle3.law 5 ⟨0, Nat.succ_pos 5⟩ z) ∧
+      (⟨3, three_lt_six⟩ : Fin (5 + 1)) ≠ ⟨0, Nat.succ_pos 5⟩ :=
+  ⟨⟨Nat.le_add_left 1 5, fun x => by cases x <;> rfl⟩, fun x => by cases x <;> rfl,
+   fun z => Subtype.ext ((coreLaw_orbit Cycle3.law (5 + 1) z 3).trans (cycle3_strict.1 z.val)),
+   fun e => Nat.noConfusion (congrArg Fin.val e : Nat.succ 2 = 0)⟩
+
+/-! ## The least period, and the faithful residue group
+
+The residues modulo the scale act on the core (`resAct`), not always faithfully
+(`resAct_not_faithful`). Here the faithful form is pushed to its end. For any map, the numbers of
+steps that fix every configuration are closed under sums and differences (`period_add`,
+`period_sub`), and under an injective map, or a surjective one, two numbers of steps act alike
+exactly where their difference is a period (`alike_iff_period_of_injective`,
+`alike_iff_period_of_surjective`). Its case `alike_iff_period` asks for a positive period, which
+makes the map injective (`injective_of_period`); the successor on the natural numbers is injective
+and has no positive period (`succ_injective_no_period`); without a premise the law fails
+(`alike_needs_period`, the merge, neither injective nor surjective); and neither premise is
+necessary (`Skip.alike_iff_period_neither`). Exactly: the law holds at every two numbers of steps
+exactly where every eventual period gives a positive period (`alike_iff_period_all_iff`). A least
+positive period `r`
+(`LeastPeriodOf`) is unique, its periods are exactly the multiples of `r`
+(`leastPeriodOf_iff_periods`), and two numbers of steps act alike exactly where they agree modulo
+`r` (`orbits_agree_iff_mod`). None of this uses decidability.
+
+On the core at scale `m + 1`: where `j + 1` is the least period, `j + 1` divides `m + 1`, the core
+is the core at scale `j + 1`, the residues modulo `m + 1` act alike exactly where they agree modulo
+`j + 1`, and the residues modulo `j + 1` act faithfully, both on the core at scale `j + 1`
+(`resAct_faithful_of_least`) and on the core at scale `m + 1` itself (`residueMod_faithful`). The
+least period divides every eventual period of the iterates of `T` (`least_period_dvd_uniform`; a
+period that is not least does not, `kernel_needs_least`), and
+at an idempotent scale it is one (`leastPeriodOf_eventual`; the scale is needed there, with a
+non-empty core, `cycleFix_needs_scale`), so it is the period of the monogenic semigroup of the
+iterates. The iterates from the scale on are, at every configuration, the residues modulo the least
+period under composition, with the idempotent step as identity (`residue_kernel`), each premise
+where it is used: the least period alone makes the residues go one-to-one
+(`residue_iterates_faithful`; a period that is not least does not, `kernel_needs_least`), and the
+scale with any period makes a sum go to the composite and the residues go onto the iterates from
+the scale on (`residue_iterates_compose`; the scale is needed, `cycleFix_needs_scale`, and that
+`j + 1` is a period, `compose_needs_period`). Those
+iterates are exactly the ones that recur (`from_scale_iff_recurs`, `kernel_iff_recurs`); what
+recurs is an iterate from any scale on with no premise (`from_scale_of_recurs`), and the converse
+needs the scale (`chain_recurs_needs_scale`). A least
+period exists where the periods below a known period are decided
+(`exists_leastPeriodOf_of_decided`), so on the core where a list holds it and, for each listed
+configuration and each number of steps below the scale, it is decided whether the configuration,
+if in the core, is back (`exists_leastPeriodOf_of_listed`, the decision the proof uses), as where
+the return of each listed configuration is decided up to the scale
+(`exists_leastPeriodOf_of_returns_below`) and where equality is decided against the listed
+configurations (`exists_leastPeriodOf_of_list`). The list cannot be dropped, the decisions kept
+at every configuration, without assuming the weak excluded middle: for one period
+(`period_decided_without_list_iff`) and for the least period, with the decisions of
+`exists_leastPeriodOf_of_listed` or with decided equality of the configurations
+(`exists_leastPeriodOf_without_list_iff`). With the list and its decisions both dropped, deciding
+the periods is the weak excluded middle together with decided equality of every type
+(`period_decided_without_holds_iff`). The whole end form under these premises, the faithful
+residue group included, is `resAct_faithful_of_listed`, with its cases
+`resAct_faithful_of_returns` and `resAct_faithful_of_list`.
+
+The faithful form (`ResFaithful`) is exactly a least period, and exactly the decision of the core's
+periods (`resFaithful_iff`); with its modulus at most the scale, the modulus is the least period
+(`leastPeriodOf_iff_faithful`; the bound is needed, `faithful_modulus_above` and
+`cycle3_modulus_not_pinned`, and so is `1 ≤ r`, `faithful_modulus_bounds_needed`), and the moduli it admits are exactly the least period and, where the
+scale is the least period, every number above the scale (`faithful_modulus_iff`). Up to a double
+negation it holds of every law, with no premise
+(`resFaithful_not_not`). Without the double negation, for every law of a universe the form is
+exactly a decision principle, so neither premise of `resAct_faithful_of_list` can be dropped, the
+other kept, without assuming one: with a list of every configuration, exactly decided equality of
+every type (`resFaithful_listed_iff_decEq`); with decided equality of the configurations, exactly
+the weak excluded middle (`resFaithful_decEq_iff_wem`), which gives the weak limited principle of
+omniscience (`resFaithful_decEq_gives_wlpo`); with neither, exactly the decision of whether two
+maps agree everywhere (`resFaithful_iff_agree_decided`, through the swap `Agree.law`), and
+exactly the weak excluded middle together with decided equality of every type
+(`resFaithful_iff_wem_deceq`); given the weak excluded middle, exactly decided equality of every
+type (`resFaithful_wem_iff_decEq`). This is the obstacle recorded before this section (finding the
+least period needs deciding equality of maps over the core), stated and proved. -/
+
+section LeastPeriod
+
+variable {X : Type u}
+
+/-- `s` steps of `f` fix every configuration. -/
+def PeriodOf (f : X → X) (s : Nat) : Prop := ∀ z, Law.orbit f z s = z
+
+/-- `r` is the least positive number of steps of `f` that fixes every configuration. -/
+def LeastPeriodOf (f : X → X) (r : Nat) : Prop :=
+  1 ≤ r ∧ PeriodOf f r ∧ ∀ s, 1 ≤ s → s < r → ¬ PeriodOf f s
+
+/-- Zero steps fix every configuration. -/
+theorem period_zero (f : X → X) : PeriodOf f 0 := fun _ => rfl
+
+/-- The sum of two periods is a period. -/
+theorem period_add {f : X → X} {a b : Nat} (ha : PeriodOf f a) (hb : PeriodOf f b) :
+    PeriodOf f (a + b) :=
+  fun z => (Law.orbit_add f z a b).trans ((congrArg (fun w => Law.orbit f w b) (ha z)).trans (hb z))
+
+/-- Where `a` and `a + d` are periods, so is `d`. -/
+theorem period_sub {f : X → X} {a d : Nat} (ha : PeriodOf f a) (had : PeriodOf f (a + d)) :
+    PeriodOf f d :=
+  fun z => (congrArg (fun w => Law.orbit f w d) (ha z)).symm.trans
+    ((Law.orbit_add f z a d).symm.trans (had z))
+
+/-- Under a positive period `p`, `n` steps are `n % p` steps. `coreLaw_orbit_mod` is its case
+`f := coreLaw T k`, `p := k` (by statement). The premise `pos` is used by this proof
+(`CoreHelpers.div_mod_decomp`) and not needed by the statement: `orbit_mod_of_period` drops it. -/
+theorem orbit_mod_period {f : X → X} {p : Nat} (pos : 1 ≤ p) (per : PeriodOf f p) (z : X)
+    (n : Nat) : Law.orbit f z n = Law.orbit f z (n % p) :=
+  (congrArg (Law.orbit f z) (CoreHelpers.div_mod_decomp (y := p) pos n).1).trans
+    ((Law.orbit_add f z ((n / p) * p) (n % p)).trans
+      (congrArg (fun w => Law.orbit f w (n % p))
+        ((congrArg (Law.orbit f z) (Nat.mul_comm (n / p) p)).trans
+          (Law.orbit_mul (per z) (n / p)))))
+
+/-- Under a positive period `p`, `s` is a period exactly where `s % p` is. The premise `pos` is not
+needed by the statement: `period_mod_of_period` drops it. -/
+theorem period_mod {f : X → X} {p : Nat} (pos : 1 ≤ p) (per : PeriodOf f p) (s : Nat) :
+    PeriodOf f s ↔ PeriodOf f (s % p) :=
+  ⟨fun h z => (orbit_mod_period pos per z s).symm.trans (h z),
+   fun h z => (orbit_mod_period pos per z s).trans (h z)⟩
+
+/-- The remainder on division by `0` is the number itself, with no axiom (through `Nat.mod`'s and
+`Nat.modCore`'s defining equations, as `CoreHelpers` does). -/
+theorem mod_zero_self (n : Nat) : n % 0 = n := by
+  change n.mod 0 = n
+  cases n with
+  | zero => rfl
+  | succ n' =>
+    rw [Nat.mod.eq_2, CoreHelpers.ite_pos' (Nat.zero_le _), Nat.modCore.eq_1]
+    exact CoreHelpers.dite_neg' (Nat.lt_irrefl 0)
+
+/-- **Under any period `p`, `n` steps are `n % p` steps.** No positivity: at `p = 0` the remainder
+is `n` itself (`mod_zero_self`); otherwise `orbit_mod_period`. -/
+theorem orbit_mod_of_period {f : X → X} {p : Nat} (per : PeriodOf f p) (z : X) (n : Nat) :
+    Law.orbit f z n = Law.orbit f z (n % p) :=
+  match p, per with
+  | 0, _ => congrArg (Law.orbit f z) (mod_zero_self n).symm
+  | q + 1, per => orbit_mod_period (Nat.le_add_left 1 q) per z n
+
+/-- **Under any period `p`, `s` is a period exactly where `s % p` is**: `orbit_mod_of_period`. -/
+theorem period_mod_of_period {f : X → X} {p : Nat} (per : PeriodOf f p) (s : Nat) :
+    PeriodOf f s ↔ PeriodOf f (s % p) :=
+  ⟨fun h z => (orbit_mod_of_period per z s).symm.trans (h z),
+   fun h z => (orbit_mod_of_period per z s).trans (h z)⟩
+
+/-- Under an injective map, configurations that `n` steps send to one configuration are equal. -/
+theorem orbit_cancel_of_injective {f : X → X} (inj : ∀ x y, f x = f y → x = y) :
+    ∀ n x y, Law.orbit f x n = Law.orbit f y n → x = y
+  | 0, _, _, e => e
+  | n + 1, x, y, e => orbit_cancel_of_injective inj n x y (inj _ _ e)
+
+/-- **A map with a positive period is injective**: where `q + 1` steps fix every configuration,
+the last `q` of them undo the first. -/
+theorem injective_of_period {f : X → X} {p : Nat} (pos : 1 ≤ p) (per : PeriodOf f p) :
+    ∀ x y, f x = f y → x = y :=
+  match p, pos, per with
+  | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+  | q + 1, _, per => fun x y e =>
+    (per x).symm.trans ((Law.orbit_shift f x q).trans
+      ((congrArg (fun w => Law.orbit f w q) e).trans ((Law.orbit_shift f y q).symm.trans (per y))))
+
+/-- **Acting alike is a period, under an injective map.** Where `f` is injective, `a` and `a + d`
+steps act alike exactly where `d` steps fix every configuration: `a + d` steps are `d` steps and
+then `a`, and `a` steps of an injective map cancel. No decidability and no period are used.
+Injectivity is sufficient, not necessary: surjectivity also serves
+(`alike_iff_period_of_surjective`), and a map with neither satisfies the law
+(`Skip.alike_iff_period_neither`); with no premise the law fails (`alike_needs_period`). The exact
+condition is `alike_iff_period_all_iff`. -/
+theorem alike_iff_period_of_injective {f : X → X} (inj : ∀ x y, f x = f y → x = y) (a d : Nat) :
+    (∀ z, Law.orbit f z a = Law.orbit f z (a + d)) ↔ PeriodOf f d :=
+  ⟨fun alike w => (orbit_cancel_of_injective inj a w (Law.orbit f w d)
+      ((alike w).trans ((congrArg (Law.orbit f w) (Nat.add_comm a d)).trans
+        (Law.orbit_add f w d a)))).symm,
+   fun hd z => ((Law.orbit_add f z a d).trans (hd (Law.orbit f z a))).symm⟩
+
+/-- Under a surjective map, every configuration is had `n` steps after some configuration. -/
+theorem orbit_onto_of_surjective {f : X → X} (surj : ∀ y, ∃ x, f x = y) :
+    ∀ n w, ∃ z, Law.orbit f z n = w
+  | 0, w => ⟨w, rfl⟩
+  | n + 1, w => match surj w with
+    | ⟨x, e⟩ => match orbit_onto_of_surjective surj n x with
+      | ⟨z, e'⟩ => ⟨z, (congrArg f e').trans e⟩
+
+/-- **Acting alike is a period, under a surjective map.** Where `f` is onto, `a` and `a + d` steps
+act alike exactly where `d` steps fix every configuration: every configuration is had `a` steps
+after some configuration (`orbit_onto_of_surjective`), and there `d` more steps are `a + d` steps,
+which act as `a`. No decidability and no period are used. The predecessor on the natural numbers
+is onto and not injective, so this is not a case of `alike_iff_period_of_injective`. -/
+theorem alike_iff_period_of_surjective {f : X → X} (surj : ∀ y, ∃ x, f x = y) (a d : Nat) :
+    (∀ z, Law.orbit f z a = Law.orbit f z (a + d)) ↔ PeriodOf f d :=
+  ⟨fun alike w => match orbit_onto_of_surjective surj a w with
+    | ⟨z, e⟩ => Eq.subst (motive := fun v => Law.orbit f v d = v) e
+        ((Law.orbit_add f z a d).symm.trans (alike z).symm),
+   fun hd z => ((Law.orbit_add f z a d).trans (hd (Law.orbit f z a))).symm⟩
+
+/-- **Acting alike is a period.** Under a map with some positive period `p`, `a` and `a + d` steps
+act alike exactly where `d` steps fix every configuration: the case of
+`alike_iff_period_of_injective` through `injective_of_period`, by its proof. Injectivity is
+strictly weaker than a positive period (`succ_injective_no_period`), and without a premise the law
+fails (`alike_needs_period`). -/
+theorem alike_iff_period {f : X → X} {p : Nat} (pos : 1 ≤ p) (per : PeriodOf f p) (a d : Nat) :
+    (∀ z, Law.orbit f z a = Law.orbit f z (a + d)) ↔ PeriodOf f d :=
+  alike_iff_period_of_injective (injective_of_period pos per) a d
+
+/-- **The premises of `alike_iff_period_of_injective`, `alike_iff_period_of_surjective` and
+`alike_iff_period` cannot all be dropped.** Under the merge one step and `1 + 1` steps act alike
+at every configuration, and one step does not fix `b`; and the merge has no positive period, is
+not injective (it sends `a` and `b` to `a`, as in `core_zero_scale_wall`), and is not onto (no
+configuration goes to `b`). -/
+theorem alike_needs_period :
+    (∀ z, Law.orbit Merge3.law z 1 = Law.orbit Merge3.law z (1 + 1)) ∧ ¬ PeriodOf Merge3.law 1 ∧
+      (∀ p, 1 ≤ p → ¬ PeriodOf Merge3.law p) ∧
+      (¬ ∀ x y, Merge3.law x = Merge3.law y → x = y) ∧ ¬ ∀ y, ∃ x, Merge3.law x = y :=
+  ⟨fun z => by cases z <;> rfl,
+   fun per => Three.noConfusion (per Three.b : Three.a = Three.b),
+   fun p pos per => match p, pos, per with
+    | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+    | q + 1, _, per => Three.noConfusion
+        ((merge3_orbit_b q).symm.trans (per Three.b) : Three.a = Three.b),
+   fun inj => Three.noConfusion (inj Three.a Three.b rfl : Three.a = Three.b),
+   fun onto => match onto Three.b with
+    | ⟨x, e⟩ => by cases x <;> exact Three.noConfusion e⟩
+
+/-- **Injective without a positive period.** The successor on the natural numbers is injective,
+and no positive number of its steps fixes `0`, since under it nothing returns (`Law.succ_open`);
+so `alike_iff_period_of_injective` applies to it and `alike_iff_period` does not. -/
+theorem succ_injective_no_period :
+    (∀ x y, Nat.succ x = Nat.succ y → x = y) ∧ ∀ p, 1 ≤ p → ¬ PeriodOf Nat.succ p :=
+  ⟨fun _ _ e => Nat.succ.inj e,
+   fun p pos per => Law.succ_open.2.1 0 (Law.returns_iff.mpr ⟨p, pos, per 0⟩)⟩
+
+/-- **Acting alike is a period exactly where every eventual period gives a positive period.** For a
+map `f`, at every `a` and `d`, `a` and `a + d` steps act alike exactly where `d` steps fix every
+configuration, exactly where, whenever some `K ≥ 1` has `N + K` steps land where `N` steps land at
+every configuration, some positive number of steps fixes every configuration. Forward: the law at
+`a := N`, `d := K` makes `K` itself a period. Backward: at `d = 0` both sides hold
+(`period_zero`); at `d ≥ 1` acting alike is such an eventual period, so a positive period exists
+and `alike_iff_period` applies. So the injective, the surjective and the positive-period forms
+give the right side, through this forward direction (`alike_iff_period_of_injective`,
+`alike_iff_period_of_surjective`, `alike_iff_period`); `Skip.law` gives it with none of them
+(`Skip.alike_iff_period_neither`); and the merge fails it (`alike_needs_period`: one step and two
+act alike everywhere, and no positive number of steps fixes every configuration). No
+decidability is used. -/
+theorem alike_iff_period_all_iff {f : X → X} :
+    (∀ a d, (∀ z, Law.orbit f z a = Law.orbit f z (a + d)) ↔ PeriodOf f d) ↔
+      ∀ N K, 1 ≤ K → (∀ x, Law.orbit f x (N + K) = Law.orbit f x N) →
+        ∃ p, 1 ≤ p ∧ PeriodOf f p :=
+  ⟨fun law N K pos ev => ⟨K, pos, (law N K).mp fun z => (ev z).symm⟩,
+   fun eventual a d =>
+    ⟨fun alike => match d, alike with
+      | 0, _ => period_zero f
+      | d' + 1, alike =>
+        match eventual a (d' + 1) (Nat.le_add_left 1 d') (fun x => (alike x).symm) with
+        | ⟨_, pos, per⟩ => (alike_iff_period pos per a (d' + 1)).mp alike,
+     fun hd z => ((Law.orbit_add f z a d).trans (hd (Law.orbit f z a))).symm⟩⟩
+
+/-- **The periods of a least period are its multiples.** `r` is the least period of `f` exactly
+where `1 ≤ r` and the periods of `f` are exactly the multiples of `r`. -/
+theorem leastPeriodOf_iff_periods {f : X → X} {r : Nat} :
+    LeastPeriodOf f r ↔ 1 ≤ r ∧ ∀ n, PeriodOf f n ↔ r ∣ n :=
+  ⟨fun ⟨pos, per, least⟩ => ⟨pos, fun n =>
+    ⟨fun h =>
+      have dm := CoreHelpers.div_mod_decomp (y := r) pos n
+      have zero : ∀ t, t < r → PeriodOf f t → t = 0 := fun t lt ht => match t, lt, ht with
+        | 0, _, _ => rfl
+        | i + 1, lt, ht => absurd ht (least (i + 1) (Nat.le_add_left 1 i) lt)
+      have z : n % r = 0 := zero (n % r) dm.2 ((period_mod pos per n).mp h)
+      (show ∃ c, n = r * c from ⟨n / r, dm.1.trans
+        ((congrArg ((n / r) * r + ·) z).trans ((Nat.add_zero _).trans (Nat.mul_comm (n / r) r)))⟩),
+     fun d => match (d : ∃ c, n = r * c) with
+      | ⟨c, e⟩ => fun z => Eq.subst (motive := fun i => Law.orbit f z i = z) e.symm
+          (Law.orbit_mul (per z) c)⟩⟩,
+   fun ⟨pos, h⟩ => ⟨pos, (h r).mpr (show ∃ c, r = r * c from ⟨1, (Nat.mul_one r).symm⟩),
+    fun s one lt hs => match ((h s).mp hs : ∃ c, s = r * c) with
+      | ⟨0, e⟩ => Nat.not_succ_le_zero 0
+          (Eq.subst (motive := fun i => 1 ≤ i) (e.trans (Nat.mul_zero r)) one)
+      | ⟨c + 1, e⟩ => Nat.lt_irrefl r (Nat.lt_of_le_of_lt
+          (Eq.subst (motive := fun i => r ≤ i) (e.trans (Nat.mul_succ r c)).symm
+            (Nat.le_add_left r (r * c))) lt)⟩⟩
+
+/-- The least period is unique. -/
+theorem leastPeriodOf_unique {f : X → X} {r r' : Nat} (h : LeastPeriodOf f r)
+    (h' : LeastPeriodOf f r') : r = r' :=
+  match Nat.lt_or_ge r r' with
+  | .inl lt => absurd h.2.1 (h'.2.2 r h.1 lt)
+  | .inr ge => match Nat.lt_or_ge r' r with
+    | .inl lt' => absurd h'.2.1 (h.2.2 r' h'.1 lt')
+    | .inr ge' => Nat.le_antisymm ge' ge
+
+/-- The least period is at most every positive period. -/
+theorem leastPeriodOf_le {f : X → X} {r p : Nat} (least : LeastPeriodOf f r) (pos : 1 ≤ p)
+    (per : PeriodOf f p) : r ≤ p :=
+  match Nat.lt_or_ge p r with
+  | .inl lt => absurd per (least.2.2 p pos lt)
+  | .inr ge => ge
+
+/-- **The faithfulness law.** Under a map with least period `r`, two numbers of steps act alike
+exactly where they agree modulo `r`. -/
+theorem orbits_agree_iff_mod {f : X → X} {r : Nat} (least : LeastPeriodOf f r) (a b : Nat) :
+    (∀ z, Law.orbit f z a = Law.orbit f z b) ↔ a % r = b % r :=
+  have small : ∀ {a' b' : Nat}, a' ≤ b' → b' < r →
+      (∀ z, Law.orbit f z a' = Law.orbit f z b') → a' = b' := fun {a'} {_} le lb alike =>
+    match le_dest le with
+    | ⟨d, e⟩ =>
+      have hd : PeriodOf f d := (alike_iff_period least.1 least.2.1 a' d).mp
+        (fun z => (alike z).trans (congrArg (Law.orbit f z) e))
+      have dlt : d < r := Nat.lt_of_le_of_lt
+        (Eq.subst (motive := fun i => d ≤ i) e.symm (Nat.le_add_left d a')) lb
+      match d, e, hd, dlt with
+      | 0, e, _, _ => (e.trans (Nat.add_zero a')).symm
+      | i + 1, _, hd, dlt => absurd hd (least.2.2 (i + 1) (Nat.le_add_left 1 i) dlt)
+  ⟨fun alike =>
+    have al : ∀ z, Law.orbit f z (a % r) = Law.orbit f z (b % r) := fun z =>
+      (orbit_mod_period least.1 least.2.1 z a).symm.trans
+        ((alike z).trans (orbit_mod_period least.1 least.2.1 z b))
+    match Nat.lt_or_ge (a % r) (b % r) with
+    | .inl lt => small (Nat.le_of_lt lt) (CoreHelpers.div_mod_decomp (y := r) least.1 b).2 al
+    | .inr ge => (small ge (CoreHelpers.div_mod_decomp (y := r) least.1 a).2
+        (fun z => (al z).symm)).symm,
+   fun e z => (orbit_mod_period least.1 least.2.1 z a).trans
+     ((congrArg (Law.orbit f z) e).trans (orbit_mod_period least.1 least.2.1 z b).symm)⟩
+
+/-- **A bounded search with each case decided finds the least.** Where `P` is decided at every
+`i ≤ N`, either some `r ≤ N` satisfies `P` with no `i < r` satisfying it, or no `i ≤ N` does. -/
+theorem least_of_decided {P : Nat → Prop} :
+    ∀ N, (∀ i, i ≤ N → P i ∨ ¬ P i) →
+      (∃ r, r ≤ N ∧ P r ∧ ∀ i, i < r → ¬ P i) ∨ ∀ i, i ≤ N → ¬ P i
+  | 0, dec => match dec 0 (Nat.le_refl 0) with
+    | .inl h => .inl ⟨0, Nat.le_refl 0, h, fun i lt => absurd lt (Nat.not_lt_zero i)⟩
+    | .inr h => .inr fun i le =>
+        Eq.subst (motive := fun j => ¬ P j) (Nat.le_antisymm le (Nat.zero_le i)).symm h
+  | N + 1, dec => match least_of_decided N (fun i le => dec i (Nat.le_succ_of_le le)) with
+    | .inl ⟨r, le, h, min⟩ => .inl ⟨r, Nat.le_succ_of_le le, h, min⟩
+    | .inr absent => match dec (N + 1) (Nat.le_refl _) with
+      | .inl h => .inl ⟨N + 1, Nat.le_refl _, h, fun i lt => absent i (Nat.le_of_lt_succ lt)⟩
+      | .inr h => .inr fun i le => match Nat.lt_or_ge i (N + 1) with
+        | .inl lt => absent i (Nat.le_of_lt_succ lt)
+        | .inr ge => Eq.subst (motive := fun j => ¬ P j) (Nat.le_antisymm ge le) h
+
+/-- **Deciding the periods below a known period finds the least.** Where `p ≥ 1` steps of `f` fix
+every configuration and it is decided, for each `1 ≤ s < p`, whether `s` steps do, `f` has a least
+period, and it divides `p`. For the law on its core, the decisions and the least period are
+equivalent (`resFaithful_iff`), and for every law of a universe they are a decision principle
+(`resFaithful_iff_agree_decided`). -/
+theorem exists_leastPeriodOf_of_decided {f : X → X} {p : Nat} (pos : 1 ≤ p) (per : PeriodOf f p)
+    (dec : ∀ s, 1 ≤ s → s < p → PeriodOf f s ∨ ¬ PeriodOf f s) :
+    ∃ r, LeastPeriodOf f r ∧ r ∣ p :=
+  match p, pos, per, dec with
+  | 0, le, _, _ => absurd le (Nat.not_succ_le_zero 0)
+  | q + 1, _, per, dec =>
+    match least_of_decided (P := fun i => PeriodOf f (i + 1)) q (fun i le =>
+        match Nat.lt_or_ge i q with
+        | .inl lt => dec (i + 1) (Nat.le_add_left 1 i) (Nat.succ_lt_succ lt)
+        | .inr ge => .inl (Eq.subst (motive := fun j => PeriodOf f (j + 1))
+            (Nat.le_antisymm ge le) per)) with
+    | .inr absent => absurd per (absent q (Nat.le_refl q))
+    | .inl ⟨j, _, hj, min⟩ =>
+      have least : LeastPeriodOf f (j + 1) :=
+        ⟨Nat.le_add_left 1 j, hj, fun s one lt hs => match s, one, lt, hs with
+          | 0, one, _, _ => absurd one (Nat.not_succ_le_zero 0)
+          | i + 1, _, lt, hs => min i (Nat.lt_of_succ_lt_succ lt) hs⟩
+      ⟨j + 1, least, ((leastPeriodOf_iff_periods.mp least).2 (q + 1)).mp per⟩
+
+end LeastPeriod
+
+namespace Skip
+
+/-- `0` and `1` go to `2`, and every other number to its successor. -/
+def law : Nat → Nat
+  | 0 => 2
+  | n + 1 => n + 1 + 1
+
+/-- From `1`, `n` steps reach `n + 1`. -/
+theorem orbit_one : ∀ n, Law.orbit law 1 n = n + 1
+  | 0 => rfl
+  | n + 1 => congrArg law (orbit_one n)
+
+/-- **Neither injective nor surjective, and acting alike is still a period.** The map `Skip.law`
+sends `0` and `1` to one number and sends nothing to `0`, so neither premise of
+`alike_iff_period_of_injective` and `alike_iff_period_of_surjective` holds; yet `a` and `a + d`
+steps act alike exactly where `d` steps fix every configuration, since from `1` the orbit never
+repeats, so both sides hold exactly at `d = 0`. So neither premise is necessary for the law. -/
+theorem alike_iff_period_neither :
+    law 0 = law 1 ∧ (0 : Nat) ≠ 1 ∧ (∀ x, law x ≠ 0) ∧
+      ∀ a d, (∀ z, Law.orbit law z a = Law.orbit law z (a + d)) ↔ PeriodOf law d :=
+  ⟨rfl, fun e => Nat.noConfusion (e : 0 = Nat.succ 0),
+   fun x => match x with
+    | 0 => fun e => Nat.noConfusion (e : Nat.succ 1 = 0)
+    | n + 1 => fun e => Nat.noConfusion (e : Nat.succ (n + 1) = 0),
+   fun a d =>
+    ⟨fun alike => match d, alike with
+      | 0, _ => period_zero law
+      | d' + 1, alike =>
+        have e : a = a + (d' + 1) := Nat.succ.inj
+          ((orbit_one a).symm.trans ((alike 1).trans (orbit_one (a + (d' + 1)))))
+        absurd (Eq.subst (motive := fun i => a < i) e.symm
+          (Nat.lt_succ_of_le (Nat.le_add_right a d'))) (Nat.lt_irrefl a),
+     fun hd z => ((Law.orbit_add law z a d).trans (hd (Law.orbit law z a))).symm⟩⟩
+
+end Skip
+
+/-! ### The least period on the core -/
+
+/-- The core law's orbit of a configuration does not depend on the scale at which it is in the
+core: both are `T`'s orbit (`coreLaw_orbit`). -/
+theorem coreLaw_orbit_scale_irrel (T : S → S) {k k' : Nat} {x : S} (h : InCore T k x)
+    (h' : InCore T k' x) (n : Nat) :
+    (Law.orbit (coreLaw T k) ⟨x, h⟩ n).val = (Law.orbit (coreLaw T k') ⟨x, h'⟩ n).val :=
+  (coreLaw_orbit T k ⟨x, h⟩ n).trans (coreLaw_orbit T k' ⟨x, h'⟩ n).symm
+
+/-- A least period of the core law at scale `m + 1` is a successor at most `m + 1`
+(`leastPeriodOf_le` at the period `m + 1`, `coreLaw_period`). -/
+theorem leastPeriodOf_core_succ {T : S → S} {m r : Nat}
+    (least : LeastPeriodOf (coreLaw T (m + 1)) r) :
+    ∃ j, j ≤ m ∧ r = j + 1 :=
+  match r, least with
+  | 0, least => absurd least.1 (Nat.not_succ_le_zero 0)
+  | j + 1, least => ⟨j, Nat.le_of_succ_le_succ
+      (leastPeriodOf_le least (Nat.le_add_left 1 m) (coreLaw_period T (m + 1))), rfl⟩
+
+/-- Two residues modulo `j + 1` agree modulo `j + 1` exactly where they are equal. -/
+theorem fin_mod_eq_iff {j : Nat} (a b : Fin (j + 1)) :
+    a.val % (j + 1) = b.val % (j + 1) ↔ a = b :=
+  ⟨fun e => Fin.eq_of_val_eq
+      ((CoreHelpers.mod_eq_self_of_lt (Nat.succ_pos j) a.isLt).symm.trans
+        (e.trans (CoreHelpers.mod_eq_self_of_lt (Nat.succ_pos j) b.isLt))),
+   fun e => congrArg (fun c : Fin (j + 1) => c.val % (j + 1)) e⟩
+
+/-- **The faithful residue group.** Where `j + 1` is the least period of the law on its core at
+scale `m + 1`: `j + 1` divides `m + 1`; the core at scale `m + 1` is the core at scale `j + 1`; the
+residues modulo `m + 1` act alike exactly where they agree modulo `j + 1`; `j + 1` is also the
+least period at scale `j + 1`; and there the residues modulo `j + 1` act faithfully. With
+`resAct_one`, `resAct_mul`, `resAct_inv` and `coreFamily_eq_resAct` at scale `j + 1`, the last
+conjunct says that `residueGroup j`, of order `j + 1`, acts faithfully on the core at scale
+`j + 1` and onto the family of the core law's powers there. The same group acting faithfully on
+the core at scale `m + 1` itself is `residueMod_faithful`. No decidability is used: the least
+period is the premise; where it comes from is `exists_leastPeriodOf_of_decided` and the theorems
+after it. -/
+theorem resAct_faithful_of_least {T : S → S} {m j : Nat}
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (j + 1) ∣ (m + 1) ∧
+    (∀ x, InCore T (m + 1) x ↔ InCore T (j + 1) x) ∧
+    (∀ a b : Fin (m + 1),
+      (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % (j + 1) = b.val % (j + 1)) ∧
+    LeastPeriodOf (coreLaw T (j + 1)) (j + 1) ∧
+    ∀ a b : Fin (j + 1), (∀ z, resAct T j a z = resAct T j b z) ↔ a = b :=
+  have dvd : (j + 1) ∣ (m + 1) :=
+    ((leastPeriodOf_iff_periods.mp least).2 (m + 1)).mp (coreLaw_period T (m + 1))
+  have cores : ∀ x, InCore T (m + 1) x ↔ InCore T (j + 1) x := fun x =>
+    ⟨fun hx => (coreLaw_orbit T (m + 1) ⟨x, hx⟩ (j + 1)).symm.trans
+        (congrArg Subtype.val (least.2.1 ⟨x, hx⟩)),
+     fun hx => match (dvd : ∃ c, m + 1 = (j + 1) * c) with
+      | ⟨c, e⟩ => Eq.subst (motive := fun i => Law.orbit T x i = x) e.symm (Law.orbit_mul hx c)⟩
+  have least' : LeastPeriodOf (coreLaw T (j + 1)) (j + 1) :=
+    ⟨Nat.le_add_left 1 j, coreLaw_period T (j + 1), fun s one lt hs =>
+      least.2.2 s one lt (fun w => Subtype.ext ((coreLaw_orbit T (m + 1) w s).trans
+        ((coreLaw_orbit T (j + 1) ⟨w.val, (cores w.val).mp w.property⟩ s).symm.trans
+          (congrArg Subtype.val (hs ⟨w.val, (cores w.val).mp w.property⟩)))))⟩
+  ⟨dvd, cores, fun a b => orbits_agree_iff_mod least a.val b.val, least',
+   fun a b => (orbits_agree_iff_mod least' a.val b.val).trans (fin_mod_eq_iff a b)⟩
+
+/-- **Under a period `j + 1`, a sum of residues modulo `j + 1` acts as the composite.** For any map
+`f` that `j + 1` steps return everywhere (a period, not necessarily the least), `a.val + b.val`
+steps reduced modulo `j + 1` are `b.val` steps and then `a.val` (`orbit_mod_period`). The period
+is needed: under the three-cycle, modulo `2`, it fails at the residues `1` and `1`
+(`compose_needs_period`). -/
+theorem orbit_resAdd {X : Type u} {f : X → X} {j : Nat} (per : PeriodOf f (j + 1))
+    (a b : Fin (j + 1)) (z : X) :
+    Law.orbit f z ((residueGroup j).mul a b).val = Law.orbit f (Law.orbit f z b.val) a.val :=
+  (orbit_mod_period (Nat.le_add_left 1 j) per z (a.val + b.val)).symm.trans
+    ((congrArg (Law.orbit f z) (Nat.add_comm a.val b.val)).trans (Law.orbit_add f z b.val a.val))
+
+/-- **The residue group of order the least period acts faithfully on the core at the scale.**
+Where `j + 1` is the least period of the law on its core at scale `m + 1`, `residueGroup j` acts on
+the core at scale `m + 1` (not only at scale `j + 1`), `a` by `a.val` steps of the core law: the
+residue `0` acts as the identity, a sum of residues as the composite (`orbit_resAdd`, which needs
+only that `j + 1` is a period), and two residues act alike exactly where they are equal
+(`orbits_agree_iff_mod`, which needs that it is the least: at a period that is not least it fails,
+`resAct_not_faithful`). No decidability is used. -/
+theorem residueMod_faithful {T : S → S} {m j : Nat}
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (∀ z : Core T (m + 1), Law.orbit (coreLaw T (m + 1)) z (residueGroup j).one.val = z) ∧
+    (∀ (a b : Fin (j + 1)) (z : Core T (m + 1)),
+      Law.orbit (coreLaw T (m + 1)) z ((residueGroup j).mul a b).val =
+        Law.orbit (coreLaw T (m + 1)) (Law.orbit (coreLaw T (m + 1)) z b.val) a.val) ∧
+    ∀ a b : Fin (j + 1),
+      (∀ z : Core T (m + 1),
+        Law.orbit (coreLaw T (m + 1)) z a.val = Law.orbit (coreLaw T (m + 1)) z b.val) ↔ a = b :=
+  ⟨fun _ => rfl, fun a b z => orbit_resAdd least.2.1 a b z,
+   fun a b => (orbits_agree_iff_mod least a.val b.val).trans (fin_mod_eq_iff a b)⟩
+
+/-- **The three-cycle at scale `6`, faithfully.** The least period of the three-cycle on its core
+at the idempotent scale `6` is `3`, so the residues modulo `6` act alike exactly where they agree
+modulo `3` (`resAct_faithful_of_least`); `resAct_not_faithful` is the case of `3` and `0`. -/
+theorem cycle3_least_period :
+    LeastPeriodOf (coreLaw Cycle3.law 6) 3 ∧
+      ∀ a b : Fin (5 + 1),
+        (∀ z, resAct Cycle3.law 5 a z = resAct Cycle3.law 5 b z) ↔ a.val % 3 = b.val % 3 :=
+  have least : LeastPeriodOf (coreLaw Cycle3.law (5 + 1)) (2 + 1) :=
+    ⟨Nat.le_add_left 1 2,
+     fun z => Subtype.ext ((coreLaw_orbit Cycle3.law (5 + 1) z 3).trans (cycle3_strict.1 z.val)),
+     fun s one lt hs => match s, one, lt, hs with
+      | 0, one, _, _ => absurd one (Nat.not_succ_le_zero 0)
+      | 1, _, _, hs => Three.noConfusion
+          (congrArg Subtype.val (hs ⟨Three.a, rfl⟩) : Three.b = Three.a)
+      | 2, _, _, hs => Three.noConfusion
+          (congrArg Subtype.val (hs ⟨Three.a, rfl⟩) : Three.c = Three.a)
+      | i + 3, _, lt, _ => Nat.lt_irrefl 3 (Nat.lt_of_le_of_lt (Nat.le_add_left 3 i) lt)⟩
+  ⟨least, (resAct_faithful_of_least least).2.2.1⟩
+
+/-- At scale `1` the least period of every law on its core is `1`: one step fixes the core by
+definition, and no positive number of steps is below it. -/
+theorem leastPeriodOf_scale_one (T : S → S) : LeastPeriodOf (coreLaw T (0 + 1)) (0 + 1) :=
+  ⟨Nat.le_refl 1, coreLaw_period T (0 + 1),
+   fun _ one lt _ => Nat.lt_irrefl 1 (Nat.lt_of_le_of_lt one lt)⟩
+
+/-- **The least period on the core divides every eventual period of the iterates.** Where `r` is
+the least period of the law on its core at scale `m + 1`, and `N + K` steps land where `N` steps
+land at every configuration, `r` divides `K`. No idempotent scale is asked: on the core, where
+`m + 1` steps are the identity, `N + K` steps from `(m + 1) * N - N` steps on are `K` steps. The
+minimality is needed: under the three-cycle at scale `6`, where `6` is a period on the core and not
+the least, `0 + 3` steps land where `0` steps land and `6` does not divide `3`
+(`kernel_needs_least`). -/
+theorem least_period_dvd_uniform {T : S → S} {m r : Nat}
+    (least : LeastPeriodOf (coreLaw T (m + 1)) r) :
+    ∀ N K, (∀ x, Law.orbit T x (N + K) = Law.orbit T x N) → r ∣ K :=
+  fun N K uni =>
+    have per : PeriodOf (coreLaw T (m + 1)) K := fun z =>
+      have hx : Law.orbit T z.val (m + 1) = z.val := z.property
+      have le : N ≤ (m + 1) * N :=
+        Eq.subst (motive := fun i => N ≤ i) (Nat.succ_mul m N).symm (Nat.le_add_left N (m * N))
+      match le_dest le with
+      | ⟨e, hM⟩ =>
+        have back : Law.orbit T z.val ((m + 1) * N) = z.val := Law.orbit_mul hx N
+        have eq1 : (m + 1) * N + K = e + (N + K) :=
+          (congrArg (· + K) hM).trans
+            ((congrArg (· + K) (Nat.add_comm N e)).trans (Nat.add_assoc e N K))
+        have eq2 : e + N = (m + 1) * N := (Nat.add_comm e N).trans hM.symm
+        Subtype.ext ((coreLaw_orbit T (m + 1) z K).trans
+          ((congrArg (fun w => Law.orbit T w K) back).symm.trans
+            ((Law.orbit_add T z.val ((m + 1) * N) K).symm.trans
+              ((congrArg (Law.orbit T z.val) eq1).trans
+                ((Law.orbit_add T z.val e (N + K)).trans
+                  ((uni (Law.orbit T z.val e)).trans
+                    ((Law.orbit_add T z.val e N).symm.trans
+                      ((congrArg (Law.orbit T z.val) eq2).trans back))))))))
+    ((leastPeriodOf_iff_periods.mp least).2 K).mp per
+
+/-- **The least period on the core is the period of the iterates.** At an idempotent scale `m + 1`
+of `T`, where `r` is the least period of the law on its core: from `m + 1` steps on, `r` more
+steps bring every configuration back to where it was; and wherever `N + K` steps land where `N`
+steps land at every configuration, `r` divides `K` (`least_period_dvd_uniform`, which asks for no
+scale). So `r` is the least `K ≥ 1` for which some `N` has `N + K` steps land where `N` steps land
+everywhere: the period of the monogenic semigroup of the iterates of `T` (review/LITERATURE.md
+S14). The scale is needed for the first conjunct, with a non-empty core and an idempotent scale
+elsewhere (`cycleFix_needs_scale`; `cycle3_eventual_needs_scale` is the case of an empty core), and
+the minimality for the second (`kernel_needs_least`). -/
+theorem leastPeriodOf_eventual {T : S → S} {m r : Nat} (scale : IdempotentScale T (m + 1))
+    (least : LeastPeriodOf (coreLaw T (m + 1)) r) :
+    (∀ x, Law.orbit T x ((m + 1) + r) = Law.orbit T x (m + 1)) ∧
+    ∀ N K, (∀ x, Law.orbit T x (N + K) = Law.orbit T x N) → r ∣ K :=
+  ⟨fun x => (Law.orbit_add T x (m + 1) r).trans
+      ((coreLaw_orbit T (m + 1) ⟨_, coarser_inCore scale x⟩ r).symm.trans
+        (congrArg Subtype.val (least.2.1 ⟨_, coarser_inCore scale x⟩))),
+   least_period_dvd_uniform least⟩
+
+/-- **The idempotent scale is needed in `leastPeriodOf_eventual`, at an empty core.** At scale `1`
+the three-cycle is no idempotent scale (`cycle3_scale_wall`) and the least period of its law on
+its core is `1` (`leastPeriodOf_scale_one`), yet from one step on one more step does not bring `a`
+back to where it was: two steps from `a` are at `c`, one step at `b`. The core there is empty (the
+last conjunct), so the least period holds vacuously; `cycleFix_needs_scale` is the wall with a
+non-empty core. -/
+theorem cycle3_eventual_needs_scale :
+    ¬ IdempotentScale Cycle3.law (0 + 1) ∧ LeastPeriodOf (coreLaw Cycle3.law (0 + 1)) 1 ∧
+      Law.orbit Cycle3.law Three.a ((0 + 1) + 1) ≠ Law.orbit Cycle3.law Three.a (0 + 1) ∧
+      ∀ x, ¬ InCore Cycle3.law (0 + 1) x :=
+  ⟨cycle3_scale_wall.1, leastPeriodOf_scale_one Cycle3.law,
+   fun e => Three.noConfusion (e : Three.c = Three.b), cycle3_scale_wall.2.1⟩
+
+namespace CycleFix
+
+/-- The three-cycle beside a fixed point: `none` rests, and `some x` moves by the three-cycle. -/
+def law : Option Three → Option Three
+  | none => none
+  | some x => some (Cycle3.law x)
+
+end CycleFix
+
+/-- **The idempotent scale is needed, with a non-empty core.** The three-cycle beside a fixed point
+has the idempotent scale `3`, and at scale `1`, which is no idempotent scale, its core holds the
+fixed point `none` and the least period of its law there is `1`. Yet: from one step on one more
+step does not bring `some a` back (the first conjunct of `leastPeriodOf_eventual` fails); at the
+residues `0` and `0` modulo `1`, the iterate of the sum is not the composite (the first conjunct of
+`residue_iterates_compose`, and the second of `residue_kernel`, fail); and the `2`-step iterate is
+no iterate of a residue from the scale on (the second conjunct of `residue_iterates_compose`, and
+the fourth of `residue_kernel`, fail), though it recurs, `3` more steps landing where it lands (the
+last conjunct; so the backward direction of `kernel_iff_recurs` fails at `n = 2`, and so does the
+inclusion of the recurring iterates in the range, the third conjunct of the Mathlib-side
+`kernel_compose`). Every other premise of those theorems is met. -/
+theorem cycleFix_needs_scale :
+    ¬ IdempotentScale CycleFix.law (0 + 1) ∧ IdempotentScale CycleFix.law 3 ∧
+      InCore CycleFix.law (0 + 1) none ∧ LeastPeriodOf (coreLaw CycleFix.law (0 + 1)) (0 + 1) ∧
+      Law.orbit CycleFix.law (some Three.a) ((0 + 1) + (0 + 1)) ≠
+        Law.orbit CycleFix.law (some Three.a) (0 + 1) ∧
+      Law.orbit CycleFix.law (some Three.a)
+          ((0 + 1) + ((residueGroup 0).mul ⟨0, Nat.succ_pos 0⟩ ⟨0, Nat.succ_pos 0⟩).val) ≠
+        Law.orbit CycleFix.law (Law.orbit CycleFix.law (some Three.a) ((0 + 1) + 0)) ((0 + 1) + 0) ∧
+      (¬ ∃ a : Fin (0 + 1), ∀ x,
+        Law.orbit CycleFix.law x 2 = Law.orbit CycleFix.law x ((0 + 1) + a.val)) ∧
+      ∀ x, Law.orbit CycleFix.law x (2 + 3) = Law.orbit CycleFix.law x 2 :=
+  ⟨fun scale => Three.noConfusion
+      (Option.some.inj (scale.2 (some Three.a) : some Three.c = some Three.b)),
+   ⟨Nat.le_add_left 1 2, fun x => match x with
+     | none => rfl
+     | some Three.a => rfl
+     | some Three.b => rfl
+     | some Three.c => rfl⟩,
+   rfl, leastPeriodOf_scale_one CycleFix.law,
+   fun e => Three.noConfusion (Option.some.inj (e : some Three.c = some Three.b)),
+   fun e => Three.noConfusion (Option.some.inj (e : some Three.b = some Three.c)),
+   fun ⟨a, same⟩ => match a, same with
+    | ⟨0, _⟩, same => Three.noConfusion
+        (Option.some.inj (same (some Three.a) : some Three.c = some Three.b))
+    | ⟨v + 1, lt⟩, _ => absurd (Nat.le_of_succ_le_succ lt) (Nat.not_succ_le_zero v),
+   fun x => match x with
+    | none => rfl
+    | some Three.a => rfl
+    | some Three.b => rfl
+    | some Three.c => rfl⟩
+
+/-- At an idempotent scale `k`, `k + c` steps of `T` from `x` are `c` steps of the core law from
+the core configuration `coarser T k x`. -/
+theorem orbit_from_scale {T : S → S} {k : Nat} (scale : IdempotentScale T k) (x : S) (c : Nat) :
+    Law.orbit T x (k + c) =
+      (Law.orbit (coreLaw T k) ⟨coarser T k x, coarser_inCore scale x⟩ c).val :=
+  (Law.orbit_add T x k c).trans (coreLaw_orbit T k ⟨coarser T k x, coarser_inCore scale x⟩ c).symm
+
+/-- From a core configuration at scale `k`, `k + c` steps of `T` are `c` steps of the core law. -/
+theorem orbit_core_from_scale {T : S → S} {k : Nat} (v : Core T k) (c : Nat) :
+    Law.orbit T v.val (k + c) = (Law.orbit (coreLaw T k) v c).val :=
+  (Law.orbit_add T v.val k c).trans
+    ((congrArg (fun w => Law.orbit T w c) v.property).trans (coreLaw_orbit T k v c).symm)
+
+/-- **The iterates from the scale on, one-to-one in the residues: no scale asked.** Where `j + 1` is
+the least period of the law on its core at scale `m + 1`: the residue `0` goes to the `(m + 1)`-fold
+step (by definition, with no premise), and two residues `a`, `b` modulo `j + 1` give the same
+iterate `(m + 1) + a`, `(m + 1) + b` at every configuration exactly where they are equal. No
+idempotent scale is used: the iterates are compared at the core configurations, where they are
+the core law's (`orbit_core_from_scale`, `residueMod_faithful`). The minimality is needed: at a
+period that is not least, two different residues give the same iterate (`kernel_needs_least`). -/
+theorem residue_iterates_faithful {T : S → S} {m j : Nat}
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (∀ x, Law.orbit T x ((m + 1) + (residueGroup j).one.val) = coarser T (m + 1) x) ∧
+    ∀ a b : Fin (j + 1),
+      (∀ x, Law.orbit T x ((m + 1) + a.val) = Law.orbit T x ((m + 1) + b.val)) ↔ a = b :=
+  ⟨fun _ => rfl,
+   fun a b => ⟨fun same => ((residueMod_faithful least).2.2 a b).mp fun z => Subtype.ext
+        ((orbit_core_from_scale z a.val).symm.trans
+          ((same z.val).trans (orbit_core_from_scale z b.val))),
+      fun e x => congrArg (fun c : Fin (j + 1) => Law.orbit T x ((m + 1) + c.val)) e⟩⟩
+
+/-- **The iterates from the scale on are the residues under composition: no minimality asked.** At
+an idempotent scale `m + 1` of `T`, where `j + 1` steps of the law on its core fix it (a period,
+not necessarily the least): a sum of residues modulo `j + 1` goes to the composite of the iterates,
+and every iterate from the `(m + 1)`-th on is, at every configuration, the iterate `(m + 1) + a` of
+one residue `a`. Both through the core configuration `coarser T (m + 1) x` (`orbit_from_scale`,
+`orbit_resAdd`, `orbit_mod_period`). The scale is needed for both (`cycleFix_needs_scale`), and
+so is that `j + 1` is a period (`compose_needs_period`). -/
+theorem residue_iterates_compose {T : S → S} {m j : Nat} (scale : IdempotentScale T (m + 1))
+    (per : PeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (∀ (a b : Fin (j + 1)) (x : S),
+      Law.orbit T x ((m + 1) + ((residueGroup j).mul a b).val) =
+        Law.orbit T (Law.orbit T x ((m + 1) + b.val)) ((m + 1) + a.val)) ∧
+    ∀ n, m + 1 ≤ n → ∃ a : Fin (j + 1), ∀ x, Law.orbit T x n = Law.orbit T x ((m + 1) + a.val) :=
+  ⟨fun a b x => (orbit_from_scale scale x ((residueGroup j).mul a b).val).trans
+      ((congrArg Subtype.val (orbit_resAdd per a b ⟨coarser T (m + 1) x, coarser_inCore scale x⟩)).trans
+        ((orbit_core_from_scale (Law.orbit (coreLaw T (m + 1))
+            ⟨coarser T (m + 1) x, coarser_inCore scale x⟩ b.val) a.val).symm.trans
+          (congrArg (fun w => Law.orbit T w ((m + 1) + a.val))
+            (orbit_from_scale scale x b.val).symm))),
+   fun _ le => match le_dest le with
+    | ⟨d, e⟩ => ⟨⟨d % (j + 1), (CoreHelpers.div_mod_decomp (y := j + 1) (Nat.succ_pos j) d).2⟩,
+        fun x => (congrArg (Law.orbit T x) e).trans ((orbit_from_scale scale x d).trans
+          ((congrArg Subtype.val (orbit_mod_period (Nat.le_add_left 1 j) per
+              ⟨coarser T (m + 1) x, coarser_inCore scale x⟩ d)).trans
+            (orbit_from_scale scale x (d % (j + 1))).symm))⟩⟩
+
+/-- **The kernel of the iterates is the residue group of order the least period.** At an
+idempotent scale `m + 1` of `T`, where `j + 1` is the least period of the law on its core, send the
+residue `a` modulo `j + 1` to the `((m + 1) + a)`-th iterate of `T`. At every configuration: the
+residue `0` goes to the idempotent `(m + 1)`-fold step `coarser T (m + 1)`; a sum of residues goes
+to the composite; two residues go to the same iterate exactly where they are equal; and every
+iterate from the `(m + 1)`-th on is the iterate of one residue. So the iterates of `T` from
+`m + 1` steps on, under composition, are a cyclic group of order `j + 1` whose identity is the
+idempotent step, and they are exactly the iterates that recur (`kernel_iff_recurs`). We read them
+as the kernel `{Tⁱ, …, T^{i+r−1}}` of the monogenic semigroup of the iterates (review/LITERATURE.md
+S14), whose period `j + 1` is (`leastPeriodOf_eventual`); its index `i` is stated classically on
+the Mathlib side (`SymmetryLadderResidue.kernel_index`). Stated
+at each configuration, since equations
+of maps would need function extensionality. Each premise where it is used: the first conjunct
+needs no premise and the third only the least period (`residue_iterates_faithful`), the second and
+fourth only the scale and that `j + 1` is a period (`residue_iterates_compose`). The scale is needed for the second
+and fourth (`cycleFix_needs_scale`), and the minimality for the third (`kernel_needs_least`). -/
+theorem residue_kernel {T : S → S} {m j : Nat} (scale : IdempotentScale T (m + 1))
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (∀ x, Law.orbit T x ((m + 1) + (residueGroup j).one.val) = coarser T (m + 1) x) ∧
+    (∀ (a b : Fin (j + 1)) (x : S),
+      Law.orbit T x ((m + 1) + ((residueGroup j).mul a b).val) =
+        Law.orbit T (Law.orbit T x ((m + 1) + b.val)) ((m + 1) + a.val)) ∧
+    (∀ a b : Fin (j + 1),
+      (∀ x, Law.orbit T x ((m + 1) + a.val) = Law.orbit T x ((m + 1) + b.val)) ↔ a = b) ∧
+    ∀ n, m + 1 ≤ n → ∃ a : Fin (j + 1), ∀ x, Law.orbit T x n = Law.orbit T x ((m + 1) + a.val) :=
+  ⟨(residue_iterates_faithful least).1, (residue_iterates_compose scale least.2.1).1,
+   (residue_iterates_faithful least).2, (residue_iterates_compose scale least.2.1).2⟩
+
+/-- **The minimality of the period is needed in `residue_iterates_faithful` and
+`residueMod_faithful`.** At the idempotent scale `6` of the three-cycle, `6` steps fix the core and
+`6` is not the least period (`3` is, `cycle3_least_period`); the residues `3` and `0` modulo `6` are
+different and give the same iterate from the scale on, since three steps of the three-cycle are
+the identity. On the core this is `resAct_not_faithful`. And `0 + 3` steps land where `0` steps
+land at every configuration while `6` does not divide `3`, so the minimality is needed in
+`least_period_dvd_uniform` and in the second conjunct of `leastPeriodOf_eventual` too. -/
+theorem kernel_needs_least :
+    IdempotentScale Cycle3.law (5 + 1) ∧ PeriodOf (coreLaw Cycle3.law (5 + 1)) (5 + 1) ∧
+      ¬ LeastPeriodOf (coreLaw Cycle3.law (5 + 1)) (5 + 1) ∧
+      (∀ x, Law.orbit Cycle3.law x ((5 + 1) + (⟨3, three_lt_six⟩ : Fin (5 + 1)).val) =
+        Law.orbit Cycle3.law x ((5 + 1) + (⟨0, Nat.succ_pos 5⟩ : Fin (5 + 1)).val)) ∧
+      (⟨3, three_lt_six⟩ : Fin (5 + 1)) ≠ ⟨0, Nat.succ_pos 5⟩ ∧
+      (∀ x, Law.orbit Cycle3.law x (0 + 3) = Law.orbit Cycle3.law x 0) ∧ ¬ (5 + 1) ∣ 3 :=
+  ⟨resAct_not_faithful.1, coreLaw_period Cycle3.law (5 + 1),
+   fun least => least.2.2 3 (Nat.le_add_left 1 2) three_lt_six cycle3_least_period.1.2.1,
+   fun x => by cases x <;> rfl, resAct_not_faithful.2.2.2,
+   fun x => by cases x <;> rfl,
+   fun d => match (d : ∃ c, 3 = (5 + 1) * c) with
+    | ⟨0, e⟩ => Nat.noConfusion (e : Nat.succ 2 = 0)
+    | ⟨c + 1, e⟩ => Nat.lt_irrefl 3 (Nat.lt_of_lt_of_le three_lt_six
+        (Eq.subst (motive := fun i => 5 + 1 ≤ i) (e.symm : (5 + 1) * c + (5 + 1) = 3)
+          (Nat.le_add_left (5 + 1) ((5 + 1) * c))))⟩
+
+/-- **What recurs is an iterate from any scale on: no premise.** For any `k`, where some `K ≥ 1`
+more steps land where `n` steps land at every configuration, the `n`-th iterate of `T` is, at
+every configuration, an iterate from the `k`-th on: the recurrence repeated `k` times
+(`Law.orbit_mul`) gives `n + K * k` steps, which are at least `k`. This is the backward direction
+of `from_scale_iff_recurs`, which asks for no scale. -/
+theorem from_scale_of_recurs {T : S → S} (k n : Nat) :
+    (∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n) →
+      ∃ n', k ≤ n' ∧ ∀ x, Law.orbit T x n = Law.orbit T x n' :=
+  fun ⟨K, pos, recur⟩ => ⟨n + K * k,
+      match K, pos with
+      | 0, le0 => absurd le0 (Nat.not_succ_le_zero 0)
+      | K' + 1, _ => Nat.le_trans
+          (Eq.subst (motive := fun i => k ≤ i) (Nat.succ_mul K' k).symm
+            (Nat.le_add_left k (K' * k)))
+          (Nat.le_add_left _ n),
+      fun x => ((Law.orbit_add T x n (K * k)).trans
+        (Law.orbit_mul ((Law.orbit_add T x n K).symm.trans (recur x)) k)).symm⟩
+
+/-- **From the scale on is what recurs.** At an idempotent scale `k` of `T`, the `n`-th iterate of
+`T` is, at every configuration, an iterate from the `k`-th on exactly where it recurs: some `K ≥ 1`
+more steps land where `n` steps land, at every configuration. Forward: an iterate from the `k`-th
+on lands in the core (`coarser_inCore`, `inCore_orbit`), where `k` more steps return, so `K = k`.
+Backward: `from_scale_of_recurs`, which needs no scale. No period beyond the scale and no
+decidability are used. The scale is needed for the forward direction: at scale `1` the chain
+`c ↦ b ↦ a ↦ a` has its `1`-step iterate from the scale on, and it does not recur
+(`chain_recurs_needs_scale`). The case `n = k` says that the `k`-th iterate recurs; so, reading
+S14's index (review/LITERATURE.md) as the least `n` whose iterate recurs, which this module does
+not define (the Mathlib-side `SymmetryLadderResidue.kernel_index` finds it classically), that
+index is at most `k`. -/
+theorem from_scale_iff_recurs {T : S → S} {k : Nat} (scale : IdempotentScale T k) (n : Nat) :
+    (∃ n', k ≤ n' ∧ ∀ x, Law.orbit T x n = Law.orbit T x n') ↔
+      ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n :=
+  ⟨fun ⟨n', le, same⟩ => ⟨k, scale.1, fun x =>
+      match le_dest le with
+      | ⟨d, e⟩ =>
+        have core : InCore T k (Law.orbit T x n') :=
+          Eq.subst (motive := fun i => InCore T k (Law.orbit T x i)) e.symm
+            (Eq.subst (motive := InCore T k) (Law.orbit_add T x k d).symm
+              (inCore_orbit (coarser_inCore scale x) d))
+        (Law.orbit_add T x n k).trans
+          ((congrArg (fun w => Law.orbit T w k) (same x)).trans
+            (Eq.trans core (same x).symm))⟩,
+   from_scale_of_recurs k n⟩
+
+/-- **The residues go onto exactly the iterates that recur.** At an idempotent scale `m + 1` of
+`T`, where `j + 1` steps of the law on its core fix it, the `n`-th iterate of `T` is, at every
+configuration, the iterate `(m + 1) + a` of some residue `a` modulo `j + 1` exactly where it recurs:
+`from_scale_iff_recurs` with `residue_iterates_compose`. With the least period for `j + 1`, the
+residue is unique (`residue_iterates_faithful`), so the residue group is in one-to-one
+correspondence with the recurring iterates, at each configuration; we read these as S14's kernel.
+Each premise is needed: the scale for the forward direction (`chain_recurs_needs_scale`, at
+`n = 1`) and for the backward one (`cycleFix_needs_scale`, at `n = 2`), and that `j + 1` is a
+period for the backward one (`compose_needs_period`, at `n = 5`). -/
+theorem kernel_iff_recurs {T : S → S} {m j : Nat} (scale : IdempotentScale T (m + 1))
+    (per : PeriodOf (coreLaw T (m + 1)) (j + 1)) (n : Nat) :
+    (∃ a : Fin (j + 1), ∀ x, Law.orbit T x n = Law.orbit T x ((m + 1) + a.val)) ↔
+      ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n :=
+  ⟨fun ⟨a, same⟩ => (from_scale_iff_recurs scale n).mp
+      ⟨(m + 1) + a.val, Nat.le_add_right (m + 1) a.val, same⟩,
+   fun recurs => match (from_scale_iff_recurs scale n).mpr recurs with
+    | ⟨n', le, same⟩ => match (residue_iterates_compose scale per).2 n' le with
+      | ⟨a, e⟩ => ⟨a, fun x => (same x).trans (e x)⟩⟩
+
+namespace Chain3
+
+/-- `c` goes to `b`, and `b` to `a`, which rests: two steps into a fixed point. -/
+def law : Three → Three
+  | Three.a => Three.a
+  | Three.b => Three.a
+  | Three.c => Three.b
+
+/-- From `b`, one step and every later one are at `a`. -/
+theorem orbit_b : ∀ n, Law.orbit law Three.b (n + 1) = Three.a
+  | 0 => rfl
+  | n + 1 => congrArg law (orbit_b n)
+
+end Chain3
+
+/-- **The idempotent scale is needed for recurrence from the scale on.** The chain
+`c ↦ b ↦ a ↦ a` has the idempotent scale `2`, and `1` is no idempotent scale of it. At scale `1`,
+where one step is a period of the law on its core (`coreLaw_period`), the `1`-step iterate is an
+iterate from the scale on (itself), and it is the iterate of the residue `0` modulo `1`; yet it does
+not recur: from `c`, one step is at `b`, and every later one at `a`. So the forward directions of
+`from_scale_iff_recurs` and of `kernel_iff_recurs` fail at `n = 1`, and so does the inclusion of the
+range in the recurring iterates, the third conjunct of the Mathlib-side `kernel_compose`. -/
+theorem chain_recurs_needs_scale :
+    ¬ IdempotentScale Chain3.law (0 + 1) ∧ IdempotentScale Chain3.law 2 ∧
+      PeriodOf (coreLaw Chain3.law (0 + 1)) (0 + 1) ∧
+      (∃ n', 0 + 1 ≤ n' ∧ ∀ x, Law.orbit Chain3.law x (0 + 1) = Law.orbit Chain3.law x n') ∧
+      (∃ a : Fin (0 + 1), ∀ x,
+        Law.orbit Chain3.law x (0 + 1) = Law.orbit Chain3.law x ((0 + 1) + a.val)) ∧
+      ¬ ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit Chain3.law x ((0 + 1) + K) = Law.orbit Chain3.law x (0 + 1) :=
+  ⟨fun scale => Three.noConfusion (scale.2 Three.c : Three.a = Three.b),
+   ⟨Nat.le_add_left 1 1, fun x => match x with
+     | Three.a => rfl
+     | Three.b => rfl
+     | Three.c => rfl⟩,
+   coreLaw_period Chain3.law (0 + 1),
+   ⟨0 + 1, Nat.le_refl _, fun _ => rfl⟩,
+   ⟨⟨0, Nat.succ_pos 0⟩, fun _ => rfl⟩,
+   fun ⟨K, pos, recur⟩ => match K, pos, recur with
+    | 0, le0, _ => absurd le0 (Nat.not_succ_le_zero 0)
+    | K' + 1, _, recur => Three.noConfusion
+        ((Chain3.orbit_b K').symm.trans
+          ((Law.orbit_add Chain3.law Three.c (0 + 1) (K' + 1)).symm.trans (recur Three.c)) :
+          Three.a = Three.b)⟩
+
+/-- **That `j + 1` is a period is needed in `orbit_resAdd`, `residue_iterates_compose` and
+`kernel_iff_recurs`.** At the idempotent scale `3` of the three-cycle, `1 + 1` steps are no period
+of the law on its core, nor of the law (two steps from `a` are at `c`). Modulo `2` the residue `1`
+plus `1` is `0`: `0` steps from `a` are not `1` step and then `1` more (`orbit_resAdd` fails at
+`f := Cycle3.law`), and `3 + 0` steps from `a` are not `3 + 1` steps and then `3 + 1` more (the
+first conjunct of `residue_iterates_compose` fails). The `5`-step iterate is from the scale on and
+recurs, `3` more steps landing where it lands, and it is the iterate `3 + a` of no residue `a`
+modulo `2` (the second conjunct of `residue_iterates_compose`, and the backward direction of
+`kernel_iff_recurs` at `n = 5`, fail). The scale premise of those theorems is met. -/
+theorem compose_needs_period :
+    IdempotentScale Cycle3.law (2 + 1) ∧ ¬ PeriodOf (coreLaw Cycle3.law (2 + 1)) (1 + 1) ∧
+      ¬ PeriodOf Cycle3.law (1 + 1) ∧
+      Law.orbit Cycle3.law Three.a
+          ((residueGroup 1).mul ⟨1, Nat.lt_succ_self 1⟩ ⟨1, Nat.lt_succ_self 1⟩).val ≠
+        Law.orbit Cycle3.law (Law.orbit Cycle3.law Three.a 1) 1 ∧
+      Law.orbit Cycle3.law Three.a
+          ((2 + 1) + ((residueGroup 1).mul ⟨1, Nat.lt_succ_self 1⟩ ⟨1, Nat.lt_succ_self 1⟩).val) ≠
+        Law.orbit Cycle3.law (Law.orbit Cycle3.law Three.a ((2 + 1) + 1)) ((2 + 1) + 1) ∧
+      (∀ x, Law.orbit Cycle3.law x (5 + 3) = Law.orbit Cycle3.law x 5) ∧
+      ¬ ∃ a : Fin (1 + 1), ∀ x,
+        Law.orbit Cycle3.law x 5 = Law.orbit Cycle3.law x ((2 + 1) + a.val) :=
+  ⟨cycle3_core.1,
+   fun per => Three.noConfusion
+     (congrArg Subtype.val (per ⟨Three.a, rfl⟩) : Three.c = Three.a),
+   fun per => Three.noConfusion (per Three.a : Three.c = Three.a),
+   fun e => Three.noConfusion (e : Three.a = Three.c),
+   fun e => Three.noConfusion (e : Three.a = Three.c),
+   fun x => by cases x <;> rfl,
+   fun ⟨a, same⟩ => match a, same with
+    | ⟨0, _⟩, same => Three.noConfusion (same Three.a : Three.c = Three.a)
+    | ⟨1, _⟩, same => Three.noConfusion (same Three.a : Three.c = Three.b)
+    | ⟨v + 2, lt⟩, _ =>
+      absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ lt)) (Nat.not_succ_le_zero v)⟩
+
+/-- Where a property is decided at each member of a list, whether it holds at every member is
+decided. -/
+theorem listed_all_decided {α : Type u} {R : α → Prop} :
+    ∀ l : List α, (∀ x, x ∈ l → R x ∨ ¬ R x) → (∀ x, x ∈ l → R x) ∨ ¬ ∀ x, x ∈ l → R x
+  | [], _ => .inl fun _ mem => nomatch mem
+  | y :: l, dec => match dec y (.head l) with
+    | .inr no => .inr fun all => no (all y (.head l))
+    | .inl yes => match listed_all_decided l (fun x mem => dec x (.tail y mem)) with
+      | .inr no => .inr fun all => no fun x mem => all x (.tail y mem)
+      | .inl rest => .inl fun x mem => match mem_cons_cases mem with
+        | .inl e => Eq.subst (motive := R) e.symm yes
+        | .inr mem => rest x mem
+
+/-- **Where a list holds the core and, at each listed configuration, its return is decided where it
+matters, a period of the core is decided.** For a scale `k` and a number of steps `s`: where a list
+holds the core at `k`, and for each listed configuration it is decided whether, if it is in the
+core, `s` steps bring it back, it is decided whether `s` steps fix the core. `s` steps fix the core
+exactly where they fix each listed configuration that is in the core (`listed_all_decided`). This
+per-configuration decision is what the proof uses; it is not shown necessary. The list is needed:
+with the decision kept at every configuration and the list dropped, the conclusion for every law
+is exactly the weak excluded middle (`period_decided_without_list_iff`); with the list and the
+decision both dropped, exactly the weak excluded middle together with decided equality of every
+type (`period_decided_without_holds_iff`). -/
+theorem period_decided_of_listed {T : S → S} {k s : Nat} (l : List S)
+    (holds : ∀ x, InCore T k x → x ∈ l)
+    (dec : ∀ x, x ∈ l →
+      (InCore T k x → Law.orbit T x s = x) ∨ ¬ (InCore T k x → Law.orbit T x s = x)) :
+    PeriodOf (coreLaw T k) s ∨ ¬ PeriodOf (coreLaw T k) s :=
+  have bridge : PeriodOf (coreLaw T k) s ↔ ∀ x, x ∈ l → InCore T k x → Law.orbit T x s = x :=
+    ⟨fun per x _ hx => (coreLaw_orbit T k ⟨x, hx⟩ s).symm.trans
+        (congrArg Subtype.val (per ⟨x, hx⟩)),
+     fun all z => Subtype.ext ((coreLaw_orbit T k z s).trans
+        (all z.val (holds z.val z.property) z.property))⟩
+  match listed_all_decided (R := fun x => InCore T k x → Law.orbit T x s = x) l dec with
+  | .inl all => .inl (bridge.mpr all)
+  | .inr no => .inr fun per => no (bridge.mp per)
+
+/-- Where it is decided whether `x` is back after `k` steps and whether after `s` steps, it is
+decided whether, if `x` is in the core at `k`, it is back after `s` steps. -/
+theorem return_impl_decided {T : S → S} {k s : Nat} {x : S}
+    (retk : Law.orbit T x k = x ∨ ¬ Law.orbit T x k = x)
+    (rets : Law.orbit T x s = x ∨ ¬ Law.orbit T x s = x) :
+    (InCore T k x → Law.orbit T x s = x) ∨ ¬ (InCore T k x → Law.orbit T x s = x) :=
+  match retk with
+  | .inr out => .inl fun core => absurd core out
+  | .inl core => match rets with
+    | .inl back => .inl fun _ => back
+    | .inr no => .inr fun h => no (h core)
+
+/-- **Where a list holds the core and the returns that matter are decided, a period of the core
+is decided.** For a scale `k` and a number of steps `s`: where a list holds the core at `k`, and
+for each listed configuration it is decided whether it is back after `k` steps and whether it is
+back after `s` steps, it is decided whether `s` steps fix the core: a call of
+`period_decided_of_listed`, whose per-configuration decision these two give
+(`return_impl_decided`). They are sufficient, not shown necessary: where a configuration is not
+back after `s` steps, the refutation of its being in the core would do in place of `retk`. -/
+theorem period_decided_of_returns_at {T : S → S} {k s : Nat} (l : List S)
+    (holds : ∀ x, InCore T k x → x ∈ l)
+    (retk : ∀ x, x ∈ l → Law.orbit T x k = x ∨ ¬ Law.orbit T x k = x)
+    (rets : ∀ x, x ∈ l → Law.orbit T x s = x ∨ ¬ Law.orbit T x s = x) :
+    PeriodOf (coreLaw T k) s ∨ ¬ PeriodOf (coreLaw T k) s :=
+  period_decided_of_listed l holds fun x mem => return_impl_decided (retk x mem) (rets x mem)
+
+/-- **Where a list holds the core and the return of each listed configuration is decided, the
+core's periods are decided**: `period_decided_of_returns_at` with the decisions at `k` and at `s`
+steps. -/
+theorem periods_decided_of_returns {T : S → S} {k : Nat} (l : List S)
+    (holds : ∀ x, InCore T k x → x ∈ l)
+    (ret : ∀ x, x ∈ l → ∀ n, Law.orbit T x n = x ∨ ¬ Law.orbit T x n = x) (s : Nat) :
+    PeriodOf (coreLaw T k) s ∨ ¬ PeriodOf (coreLaw T k) s :=
+  period_decided_of_returns_at l holds (fun x mem => ret x mem k) (fun x mem => ret x mem s)
+
+/-- **Where a list holds the core and, for each listed configuration and each number of steps
+below the scale, it is decided whether the configuration, if in the core, is back, the least
+period exists**, at most the scale: `exists_leastPeriodOf_of_decided` with the decisions of
+`period_decided_of_listed`, which are the decisions its proof uses. The list is needed: with these
+decisions kept at every configuration and the list dropped, the conclusion for every law is
+exactly the weak excluded middle (`exists_leastPeriodOf_without_list_iff`, first conjunct). -/
+theorem exists_leastPeriodOf_of_listed {T : S → S} {m : Nat} (l : List S)
+    (holds : ∀ x, InCore T (m + 1) x → x ∈ l)
+    (dec : ∀ s, 1 ≤ s → s < m + 1 → ∀ x, x ∈ l →
+      (InCore T (m + 1) x → Law.orbit T x s = x) ∨ ¬ (InCore T (m + 1) x → Law.orbit T x s = x)) :
+    ∃ j, j ≤ m ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) :=
+  match exists_leastPeriodOf_of_decided (Nat.le_add_left 1 m) (coreLaw_period T (m + 1))
+      (fun s one lt => period_decided_of_listed l holds (dec s one lt)) with
+  | ⟨_, least, _⟩ => match leastPeriodOf_core_succ least with
+    | ⟨j, le, e⟩ => ⟨j, le, Eq.subst (motive := LeastPeriodOf (coreLaw T (m + 1))) e least⟩
+
+/-- **Where a list holds the core and, for each listed configuration and each number of steps up
+to the scale, it is decided whether the configuration is back, the least period exists**, at most
+the scale: a call of `exists_leastPeriodOf_of_listed`, whose decisions these give
+(`return_impl_decided`), asked only at the scale `m + 1` and below it. The list is needed: dropped,
+with these decisions at every configuration, the conclusion for every law is exactly the weak
+excluded middle, since these decisions lie between decided equality of the configurations and the
+decisions of `exists_leastPeriodOf_of_listed`, and with either the statement is exactly the weak
+excluded middle (`exists_leastPeriodOf_without_list_iff`). -/
+theorem exists_leastPeriodOf_of_returns_below {T : S → S} {m : Nat} (l : List S)
+    (holds : ∀ x, InCore T (m + 1) x → x ∈ l)
+    (ret : ∀ x, x ∈ l → ∀ n, n ≤ m + 1 → Law.orbit T x n = x ∨ ¬ Law.orbit T x n = x) :
+    ∃ j, j ≤ m ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) :=
+  exists_leastPeriodOf_of_listed l holds fun s _ lt x mem =>
+    return_impl_decided (ret x mem (m + 1) (Nat.le_refl _)) (ret x mem s (Nat.le_of_lt lt))
+
+/-- **Where a list holds the core and, for each listed configuration and each number of steps, it
+is decided whether the configuration is back, the least period exists**, at most the scale: a
+call of `exists_leastPeriodOf_of_returns_below`. With `resAct_faithful_of_least` it gives the
+faithful residue group (`resAct_faithful_of_returns`). -/
+theorem exists_leastPeriodOf_of_returns {T : S → S} {m : Nat} (l : List S)
+    (holds : ∀ x, InCore T (m + 1) x → x ∈ l)
+    (ret : ∀ x, x ∈ l → ∀ n, Law.orbit T x n = x ∨ ¬ Law.orbit T x n = x) :
+    ∃ j, j ≤ m ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) :=
+  exists_leastPeriodOf_of_returns_below l holds fun x mem n _ => ret x mem n
+
+/-- **The case of equality decided against the listed configurations**: a call of
+`exists_leastPeriodOf_of_returns`. `[DecidableEq S]` with a list of every configuration is a case
+of it. The list is needed: with equality decided on the whole configuration space and no list,
+the conclusion for every law is exactly the weak excluded middle
+(`exists_leastPeriodOf_without_list_iff`, second conjunct). -/
+theorem exists_leastPeriodOf_of_list {T : S → S} {m : Nat} (l : List S)
+    (holds : ∀ x, InCore T (m + 1) x → x ∈ l) (dec : ∀ x, x ∈ l → ∀ y : S, x = y ∨ x ≠ y) :
+    ∃ j, j ≤ m ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) :=
+  exists_leastPeriodOf_of_returns l holds fun x mem n => match dec x mem (Law.orbit T x n) with
+    | .inl e => .inl e.symm
+    | .inr ne => .inr fun e => ne e.symm
+
+/-- **The faithful residue group, where a list holds the core and the decisions of
+`exists_leastPeriodOf_of_listed` are given** (the end form of the residue group under the weakest
+premises here). Where a list holds the core of `T` at scale `m + 1` and, for each listed
+configuration and each number of steps `s` with `1 ≤ s < m + 1`, it is decided whether the
+configuration, if in the core, is back after `s` steps: the law on its core has a least period
+`j + 1` with `j ≤ m`; `j + 1` divides `m + 1`; two residues modulo `m + 1` act alike exactly where
+they agree modulo `j + 1`; and `residueGroup j`, of order `j + 1`, acts on the core at scale
+`m + 1` (the residue `0` as the identity, a sum as the composite) and faithfully.
+`exists_leastPeriodOf_of_listed`, `resAct_faithful_of_least` and `residueMod_faithful`. The list
+is needed (`exists_leastPeriodOf_without_list_iff`). -/
+theorem resAct_faithful_of_listed {T : S → S} {m : Nat} (l : List S)
+    (holds : ∀ x, InCore T (m + 1) x → x ∈ l)
+    (dec : ∀ s, 1 ≤ s → s < m + 1 → ∀ x, x ∈ l →
+      (InCore T (m + 1) x → Law.orbit T x s = x) ∨ ¬ (InCore T (m + 1) x → Law.orbit T x s = x)) :
+    ∃ j, j ≤ m ∧ (j + 1) ∣ (m + 1) ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) ∧
+      (∀ a b : Fin (m + 1),
+        (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % (j + 1) = b.val % (j + 1)) ∧
+      (∀ z : Core T (m + 1), Law.orbit (coreLaw T (m + 1)) z (residueGroup j).one.val = z) ∧
+      (∀ (a b : Fin (j + 1)) (z : Core T (m + 1)),
+        Law.orbit (coreLaw T (m + 1)) z ((residueGroup j).mul a b).val =
+          Law.orbit (coreLaw T (m + 1)) (Law.orbit (coreLaw T (m + 1)) z b.val) a.val) ∧
+      ∀ a b : Fin (j + 1),
+        (∀ z : Core T (m + 1),
+          Law.orbit (coreLaw T (m + 1)) z a.val = Law.orbit (coreLaw T (m + 1)) z b.val) ↔ a = b :=
+  match exists_leastPeriodOf_of_listed l holds dec with
+  | ⟨j, le, least⟩ =>
+    ⟨j, le, (resAct_faithful_of_least least).1, least, (resAct_faithful_of_least least).2.2.1,
+     (residueMod_faithful least).1, (residueMod_faithful least).2.1,
+     (residueMod_faithful least).2.2⟩
+
+/-- **The faithful residue group, where a list holds the core and the returns up to the scale are
+decided.** Where a list holds the core of `T` at scale `m + 1` and, for each listed configuration
+and each number of steps up to `m + 1`, it is decided whether the configuration is back: the
+conclusions of `resAct_faithful_of_listed`, by a call of it, whose decisions these give
+(`return_impl_decided`). -/
+theorem resAct_faithful_of_returns {T : S → S} {m : Nat} (l : List S)
+    (holds : ∀ x, InCore T (m + 1) x → x ∈ l)
+    (ret : ∀ x, x ∈ l → ∀ n, n ≤ m + 1 → Law.orbit T x n = x ∨ ¬ Law.orbit T x n = x) :
+    ∃ j, j ≤ m ∧ (j + 1) ∣ (m + 1) ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) ∧
+      (∀ a b : Fin (m + 1),
+        (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % (j + 1) = b.val % (j + 1)) ∧
+      (∀ z : Core T (m + 1), Law.orbit (coreLaw T (m + 1)) z (residueGroup j).one.val = z) ∧
+      (∀ (a b : Fin (j + 1)) (z : Core T (m + 1)),
+        Law.orbit (coreLaw T (m + 1)) z ((residueGroup j).mul a b).val =
+          Law.orbit (coreLaw T (m + 1)) (Law.orbit (coreLaw T (m + 1)) z b.val) a.val) ∧
+      ∀ a b : Fin (j + 1),
+        (∀ z : Core T (m + 1),
+          Law.orbit (coreLaw T (m + 1)) z a.val = Law.orbit (coreLaw T (m + 1)) z b.val) ↔ a = b :=
+  resAct_faithful_of_listed l holds fun s _ lt x mem =>
+    return_impl_decided (ret x mem (m + 1) (Nat.le_refl _)) (ret x mem s (Nat.le_of_lt lt))
+
+/-- **The faithful residue group, where a list holds the core and equality is decided against the
+listed configurations** (the brief's end form (a)): the conclusions of `resAct_faithful_of_returns`,
+by a call of it, and so of `resAct_faithful_of_listed`. Neither premise can be dropped, the other
+kept, without assuming a decision principle: for every law of a universe, the faithful form with a
+list of every configuration alone is exactly decided equality of every type
+(`resFaithful_listed_iff_decEq`), and with decided equality alone exactly the weak excluded middle
+(`resFaithful_decEq_iff_wem`; for the least period itself, `exists_leastPeriodOf_without_list_iff`,
+second conjunct). -/
+theorem resAct_faithful_of_list {T : S → S} {m : Nat} (l : List S)
+    (holds : ∀ x, InCore T (m + 1) x → x ∈ l) (dec : ∀ x, x ∈ l → ∀ y : S, x = y ∨ x ≠ y) :
+    ∃ j, j ≤ m ∧ (j + 1) ∣ (m + 1) ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) ∧
+      (∀ a b : Fin (m + 1),
+        (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % (j + 1) = b.val % (j + 1)) ∧
+      (∀ z : Core T (m + 1), Law.orbit (coreLaw T (m + 1)) z (residueGroup j).one.val = z) ∧
+      (∀ (a b : Fin (j + 1)) (z : Core T (m + 1)),
+        Law.orbit (coreLaw T (m + 1)) z ((residueGroup j).mul a b).val =
+          Law.orbit (coreLaw T (m + 1)) (Law.orbit (coreLaw T (m + 1)) z b.val) a.val) ∧
+      ∀ a b : Fin (j + 1),
+        (∀ z : Core T (m + 1),
+          Law.orbit (coreLaw T (m + 1)) z a.val = Law.orbit (coreLaw T (m + 1)) z b.val) ↔ a = b :=
+  resAct_faithful_of_returns l holds fun x mem n _ => match dec x mem (Law.orbit T x n) with
+    | .inl e => .inl e.symm
+    | .inr ne => .inr fun e => ne e.symm
+
+/-- **The faithful form with its modulus at most the scale is exactly the least period.** The bound
+`r ≤ m + 1` is needed (`cycle3_modulus_not_pinned`); without it the moduli are characterized by
+`faithful_modulus_iff`. The conjunct `1 ≤ r` is needed too: modulo `0` the residues of the
+three-cycle at scale `3` act faithfully, and `0` is no least period
+(`faithful_modulus_bounds_needed`). -/
+theorem leastPeriodOf_iff_faithful {T : S → S} {m r : Nat} :
+    LeastPeriodOf (coreLaw T (m + 1)) r ↔
+      1 ≤ r ∧ r ≤ m + 1 ∧ ∀ a b : Fin (m + 1),
+        (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % r = b.val % r :=
+  ⟨fun least => ⟨least.1, leastPeriodOf_le least (Nat.le_add_left 1 m) (coreLaw_period T (m + 1)),
+     fun a b => orbits_agree_iff_mod least a.val b.val⟩,
+   fun ⟨pos, le, faith⟩ =>
+    have zero : 0 % r = 0 := CoreHelpers.mod_eq_self_of_lt (r := 0) pos pos
+    ⟨pos, match Nat.lt_or_ge r (m + 1) with
+      | .inl lt => (faith ⟨r, lt⟩ ⟨0, Nat.succ_pos m⟩).mpr
+          ((match r, pos with
+            | 0, le0 => absurd le0 (Nat.not_succ_le_zero 0)
+            | q + 1, _ => mod_self_succ q : r % r = 0).trans zero.symm)
+      | .inr ge => Eq.subst (motive := PeriodOf (coreLaw T (m + 1))) (Nat.le_antisymm le ge).symm
+          (coreLaw_period T (m + 1)),
+     fun s one lt hs =>
+      have same : s % r = 0 % r :=
+        (faith ⟨s, Nat.lt_of_lt_of_le lt le⟩ ⟨0, Nat.succ_pos m⟩).mp hs
+      Nat.not_succ_le_zero 0 (Eq.subst (motive := fun i => 1 ≤ i)
+        ((CoreHelpers.mod_eq_self_of_lt pos lt).symm.trans (same.trans zero)) one)⟩⟩
+
+/-- The brief's faithful form at scale `m + 1`: some modulus `r ≥ 1` such that two residues act
+alike exactly where they agree modulo `r`. With `r ≤ m + 1` its `r` is the least period
+(`leastPeriodOf_iff_faithful`); without that bound it is not pinned (`faithful_modulus_above`,
+`cycle3_modulus_not_pinned`), and the moduli it admits are exactly those of
+`faithful_modulus_iff`. -/
+def ResFaithful (T : S → S) (m : Nat) : Prop :=
+  ∃ r, 1 ≤ r ∧ ∀ a b : Fin (m + 1),
+    (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % r = b.val % r
+
+/-- **Above the scale the modulus is not pinned.** Where the scale `m + 1` is itself the least
+period of the law on its core, every modulus `r ≥ m + 1` serves in the faithful form, since the
+residues are below both; and a modulus `r > m + 1` is not the least period, which is at most the
+scale. So the premise `r ≤ m + 1` of `leastPeriodOf_iff_faithful` is needed wherever such a law
+exists (`cycle3_modulus_not_pinned`). The premise `ge` is needed: at `r = 1` the residues `0` and
+`1` of the three-cycle at scale `3` agree modulo `1` and act differently
+(`faithful_modulus_bounds_needed`). -/
+theorem faithful_modulus_above {T : S → S} {m r : Nat}
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (m + 1)) (ge : m + 1 ≤ r) :
+    (∀ a b : Fin (m + 1), (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % r = b.val % r) ∧
+      (m + 1 < r → ¬ LeastPeriodOf (coreLaw T (m + 1)) r) :=
+  have r0 : 0 < r := Nat.lt_of_lt_of_le (Nat.succ_pos m) ge
+  have same : ∀ a : Fin (m + 1), a.val % (m + 1) = a.val % r := fun a =>
+    (CoreHelpers.mod_eq_self_of_lt (Nat.succ_pos m) a.isLt).trans
+      (CoreHelpers.mod_eq_self_of_lt r0 (Nat.lt_of_lt_of_le a.isLt ge)).symm
+  ⟨fun a b => (orbits_agree_iff_mod least a.val b.val).trans
+      ⟨fun e => (same a).symm.trans (e.trans (same b)),
+       fun e => (same a).trans (e.trans (same b).symm)⟩,
+   fun gt l => Nat.lt_irrefl (m + 1) (Nat.lt_of_lt_of_le gt
+     (leastPeriodOf_le l (Nat.le_add_left 1 m) (coreLaw_period T (m + 1))))⟩
+
+/-- **The bound of `leastPeriodOf_iff_faithful` is needed.** At scale `3` the least period of the
+three-cycle on its core is `3`; the residues modulo `3` act faithfully modulo `4`, and `4` is not
+the least period. -/
+theorem cycle3_modulus_not_pinned :
+    (∀ a b : Fin (2 + 1),
+      (∀ z, resAct Cycle3.law 2 a z = resAct Cycle3.law 2 b z) ↔ a.val % 4 = b.val % 4) ∧
+      ¬ LeastPeriodOf (coreLaw Cycle3.law (2 + 1)) 4 :=
+  have least : LeastPeriodOf (coreLaw Cycle3.law (2 + 1)) (2 + 1) :=
+    ⟨Nat.le_add_left 1 2, coreLaw_period Cycle3.law (2 + 1),
+     fun s one lt hs => match s, one, lt, hs with
+      | 0, one, _, _ => absurd one (Nat.not_succ_le_zero 0)
+      | 1, _, _, hs => Three.noConfusion
+          (congrArg Subtype.val (hs ⟨Three.a, rfl⟩) : Three.b = Three.a)
+      | 2, _, _, hs => Three.noConfusion
+          (congrArg Subtype.val (hs ⟨Three.a, rfl⟩) : Three.c = Three.a)
+      | i + 3, _, lt, _ => Nat.lt_irrefl 3 (Nat.lt_of_le_of_lt (Nat.le_add_left 3 i) lt)⟩
+  have above := faithful_modulus_above least (Nat.le_succ 3)
+  ⟨above.1, above.2 (Nat.lt_succ_self 3)⟩
+
+/-- **The moduli of the faithful form, exactly.** At scale `m + 1`, a number `r ≥ 1` serves as the
+modulus of the faithful form exactly where it is the least period of the law on its core, or the
+scale `m + 1` itself is the least period and `r` is above it. Forward: at most the scale,
+`leastPeriodOf_iff_faithful`; above it, the form at the residues `s` and `0` with `1 ≤ s ≤ m`
+compares `s % r = s` with `0`, so no `s` below the scale is a period. Backward:
+`leastPeriodOf_iff_faithful` and `faithful_modulus_above`. No decidability is used: which case
+holds is decided by comparing `r` with `m + 1`. The conjunct `1 ≤ r` on the left is needed: at
+`r = 0` the rest holds of the three-cycle at scale `3` and neither case does
+(`faithful_modulus_bounds_needed`). -/
+theorem faithful_modulus_iff {T : S → S} {m r : Nat} :
+    (1 ≤ r ∧ ∀ a b : Fin (m + 1),
+        (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % r = b.val % r) ↔
+      LeastPeriodOf (coreLaw T (m + 1)) r ∨
+        (LeastPeriodOf (coreLaw T (m + 1)) (m + 1) ∧ m + 1 < r) :=
+  ⟨fun ⟨pos, faith⟩ => match Nat.lt_or_ge (m + 1) r with
+    | .inr le => .inl (leastPeriodOf_iff_faithful.mpr ⟨pos, le, faith⟩)
+    | .inl gt => .inr ⟨⟨Nat.le_add_left 1 m, coreLaw_period T (m + 1), fun s one lt hs =>
+        have same : s % r = 0 % r := (faith ⟨s, lt⟩ ⟨0, Nat.succ_pos m⟩).mp hs
+        Nat.not_succ_le_zero 0 (Eq.subst (motive := fun i => 1 ≤ i)
+          ((CoreHelpers.mod_eq_self_of_lt pos (Nat.lt_of_lt_of_le lt (Nat.le_of_lt gt))).symm.trans
+            (same.trans (CoreHelpers.mod_eq_self_of_lt (r := 0) pos pos))) one)⟩, gt⟩,
+   fun h => match h with
+    | .inl least => ⟨least.1, (leastPeriodOf_iff_faithful.mp least).2.2⟩
+    | .inr ⟨least, gt⟩ => ⟨Nat.le_trans (Nat.le_add_left 1 m) (Nat.le_of_lt gt),
+        (faithful_modulus_above least (Nat.le_of_lt gt)).1⟩⟩
+
+/-- **The bounds on the modulus are needed.** At scale `3` of the three-cycle, whose least period on
+its core is `3`: the residues modulo `3` act alike exactly where they agree modulo `0`, since a
+remainder on division by `0` is the number itself (`mod_zero_self`) and the residues act
+faithfully (`resAct_faithful_of_least`); and `0` is neither the least period nor above the scale.
+So the conjunct `1 ≤ r` is needed in `leastPeriodOf_iff_faithful` and on the left of
+`faithful_modulus_iff`. And the residues `0` and `1` agree modulo `1` and act differently (`a`
+stays, or goes to `b`), so the premise `ge` of `faithful_modulus_above` is needed, at `r = 1`. -/
+theorem faithful_modulus_bounds_needed :
+    (∀ a b : Fin (2 + 1),
+      (∀ z, resAct Cycle3.law 2 a z = resAct Cycle3.law 2 b z) ↔ a.val % 0 = b.val % 0) ∧
+      ¬ (LeastPeriodOf (coreLaw Cycle3.law (2 + 1)) 0 ∨
+        (LeastPeriodOf (coreLaw Cycle3.law (2 + 1)) (2 + 1) ∧ 2 + 1 < 0)) ∧
+      LeastPeriodOf (coreLaw Cycle3.law (2 + 1)) (2 + 1) ∧
+      (⟨0, Nat.succ_pos 2⟩ : Fin (2 + 1)).val % 1 = (⟨1, Nat.le_add_left 2 1⟩ : Fin (2 + 1)).val % 1 ∧
+      ¬ ∀ z, resAct Cycle3.law 2 ⟨0, Nat.succ_pos 2⟩ z = resAct Cycle3.law 2 ⟨1, Nat.le_add_left 2 1⟩ z :=
+  have big := resAct_faithful_of_least (m := 5) (j := 2) cycle3_least_period.1
+  ⟨fun a b => (big.2.2.2.2 a b).trans
+      ⟨fun e => congrArg (fun c : Fin (2 + 1) => c.val % 0) e,
+       fun e => Fin.eq_of_val_eq ((mod_zero_self a.val).symm.trans (e.trans (mod_zero_self b.val)))⟩,
+   fun h => h.elim (fun l => Nat.not_succ_le_zero 0 l.1) (fun ⟨_, lt⟩ => Nat.not_lt_zero _ lt),
+   big.2.2.2.1, rfl,
+   fun same => Three.noConfusion
+     (congrArg Subtype.val (same ⟨Three.a, rfl⟩) : Three.a = Three.b)⟩
+
+/-- Two natural numbers are equal or not. -/
+theorem nat_eq_or_ne (a b : Nat) : a = b ∨ a ≠ b :=
+  match Nat.decEq a b with
+  | isTrue e => .inl e
+  | isFalse ne => .inr ne
+
+/-- **The faithful form is exactly a least period, and exactly the decision of the core's
+periods.** At scale `m + 1`: the residues act faithfully modulo some `r ≥ 1` exactly where the
+core law has a least period, and exactly where it is decided, for every `n`, whether `n` steps fix
+the core. A least period gives the form (`resAct_faithful_of_least`); the form decides each
+period, reduced modulo `m + 1` (`period_mod`), by comparing two remainders; the decisions give the
+least period (`exists_leastPeriodOf_of_decided`). -/
+theorem resFaithful_iff {T : S → S} {m : Nat} :
+    (ResFaithful T m ↔ ∃ j, LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) ∧
+    (ResFaithful T m ↔
+      ∀ n, PeriodOf (coreLaw T (m + 1)) n ∨ ¬ PeriodOf (coreLaw T (m + 1)) n) :=
+  have fromLeast : (∃ j, LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) → ResFaithful T m :=
+    fun ⟨j, least⟩ => ⟨j + 1, Nat.le_add_left 1 j, (resAct_faithful_of_least least).2.2.1⟩
+  have toDec : ResFaithful T m →
+      ∀ n, PeriodOf (coreLaw T (m + 1)) n ∨ ¬ PeriodOf (coreLaw T (m + 1)) n :=
+    fun ⟨r, _, faith⟩ n =>
+      have red := period_mod (Nat.le_add_left 1 m) (coreLaw_period T (m + 1)) n
+      have lt := (CoreHelpers.div_mod_decomp (y := m + 1) (Nat.succ_pos m) n).2
+      have at0 := faith ⟨n % (m + 1), lt⟩ ⟨0, Nat.succ_pos m⟩
+      match nat_eq_or_ne ((n % (m + 1)) % r) (0 % r) with
+      | .inl e => .inl (red.mpr (at0.mpr e))
+      | .inr ne => .inr fun per => ne (at0.mp (red.mp per))
+  have toLeast : (∀ n, PeriodOf (coreLaw T (m + 1)) n ∨ ¬ PeriodOf (coreLaw T (m + 1)) n) →
+      ∃ j, LeastPeriodOf (coreLaw T (m + 1)) (j + 1) :=
+    fun dec => match exists_leastPeriodOf_of_decided (Nat.le_add_left 1 m)
+        (coreLaw_period T (m + 1)) (fun s _ _ => dec s) with
+      | ⟨_, least, _⟩ => match leastPeriodOf_core_succ least with
+        | ⟨j, _, e⟩ => ⟨j, Eq.subst (motive := LeastPeriodOf (coreLaw T (m + 1))) e least⟩
+  ⟨⟨fun rf => toLeast (toDec rf), fromLeast⟩, ⟨toDec, fun dec => fromLeast (toLeast dec)⟩⟩
+
+/-- Up to a double negation, every property is decided at every `i ≤ N`. -/
+theorem not_not_decided_below {D : Nat → Prop} : ∀ N, ¬ ¬ ∀ i, i ≤ N → D i ∨ ¬ D i
+  | 0, no =>
+    have at0 : ¬ (D 0 ∨ ¬ D 0) := fun d => no fun i le =>
+      Eq.subst (motive := fun j => D j ∨ ¬ D j) (Nat.le_antisymm le (Nat.zero_le i)).symm d
+    at0 (.inr fun d => at0 (.inl d))
+  | N + 1, no => not_not_decided_below N fun below =>
+    have last : ¬ (D (N + 1) ∨ ¬ D (N + 1)) := fun d => no fun i le =>
+      match Nat.lt_or_ge i (N + 1) with
+      | .inl lt => below i (Nat.le_of_lt_succ lt)
+      | .inr ge => Eq.subst (motive := fun j => D j ∨ ¬ D j) (Nat.le_antisymm ge le) d
+    last (.inr fun d => last (.inl d))
+
+/-- **Up to a double negation, every law has a least period on its core**, at most the scale. No
+premise: the decisions of `exists_leastPeriodOf_of_decided` hold up to a double negation
+(`not_not_decided_below`). -/
+theorem leastPeriodOf_not_not (T : S → S) (m : Nat) :
+    ¬ ¬ ∃ j, j ≤ m ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) :=
+  fun no => not_not_decided_below (D := PeriodOf (coreLaw T (m + 1))) m fun dec =>
+    match exists_leastPeriodOf_of_decided (Nat.le_add_left 1 m) (coreLaw_period T (m + 1))
+        (fun s _ lt => dec s (Nat.le_of_lt_succ lt)) with
+    | ⟨_, least, _⟩ => match leastPeriodOf_core_succ least with
+      | ⟨j, le, e⟩ => no ⟨j, le, Eq.subst (motive := LeastPeriodOf (coreLaw T (m + 1))) e least⟩
+
+/-- **Up to a double negation, the residues of every law act faithfully modulo its least
+period.** No premise: `leastPeriodOf_not_not` and `resFaithful_iff`. -/
+theorem resFaithful_not_not (T : S → S) (m : Nat) : ¬ ¬ ResFaithful T m :=
+  fun no => leastPeriodOf_not_not T m fun ⟨j, _, least⟩ => no (resFaithful_iff.1.mpr ⟨j, least⟩)
+
+namespace Agree
+
+/-- For two maps `a b : X → Y`, the triples `(x, y, y')` with `(y, y')` the pair `(a x, b x)` taken
+either way round. -/
+abbrev space {X Y : Type u} (a b : X → Y) : Type u :=
+  {p : X × (Y × Y) // (p.2.1 = a p.1 ∧ p.2.2 = b p.1) ∨ (p.2.1 = b p.1 ∧ p.2.2 = a p.1)}
+
+/-- The law that swaps the pair. -/
+def law {X Y : Type u} (a b : X → Y) : space a b → space a b :=
+  fun p => ⟨(p.val.1, p.val.2.2, p.val.2.1),
+    p.property.elim (fun h => .inr ⟨h.2, h.1⟩) (fun h => .inl ⟨h.2, h.1⟩)⟩
+
+/-- Two swaps are the identity: every configuration is in the core at scale `2`. -/
+theorem inCore {X Y : Type u} (a b : X → Y) (p : space a b) : InCore (law a b) 2 p := rfl
+
+/-- **One step of the swap fixes its core exactly where the two maps agree everywhere.** -/
+theorem period_iff {X Y : Type u} {a b : X → Y} :
+    PeriodOf (coreLaw (law a b) 2) 1 ↔ ∀ x, a x = b x :=
+  ⟨fun per x =>
+    (congrArg (fun w : Core (law a b) 2 => w.val.val.2.1)
+      (per ⟨⟨(x, a x, b x), .inl ⟨rfl, rfl⟩⟩, inCore a b _⟩)).symm,
+   fun all z => match z with
+    | ⟨⟨(x, y, y'), h⟩, _⟩ =>
+      have e : y = y' := h.elim (fun h => h.1.trans ((all x).trans h.2.symm))
+        (fun h => h.1.trans ((all x).symm.trans h.2.symm))
+      Subtype.ext (Subtype.ext (congrArg (Prod.mk x)
+        (Eq.subst (motive := fun w => (w, y) = (y, w)) e rfl)))⟩
+
+/-- The two configurations of the swap of two constant maps on one point. -/
+def constList {Y : Type u} (y y' : Y) :
+    List (space (fun _ : ULift.{u} Unit => y) (fun _ => y')) :=
+  [⟨(⟨()⟩, y, y'), .inl ⟨rfl, rfl⟩⟩, ⟨(⟨()⟩, y', y), .inr ⟨rfl, rfl⟩⟩]
+
+/-- **The swap of two constant maps on one point is listed**: `constList` holds every
+configuration. -/
+theorem constList_all {Y : Type u} (y y' : Y)
+    (p : space (fun _ : ULift.{u} Unit => y) (fun _ => y')) : p ∈ constList y y' := by
+  obtain ⟨⟨⟨⟨⟩⟩, z, z'⟩, h⟩ := p
+  cases h with
+  | inl h =>
+    have e : z = y := h.1
+    have e' : z' = y' := h.2
+    subst e; subst e'
+    exact List.Mem.head _
+  | inr h =>
+    have e : z = y' := h.1
+    have e' : z' = y := h.2
+    subst e; subst e'
+    exact List.Mem.tail _ (List.Mem.head _)
+
+/-- Where equality is decided on `X` and on `Y`, it is decided on the swap's configurations. -/
+theorem eq_or_ne {X Y : Type u} {a b : X → Y} (dx : ∀ x x' : X, x = x' ∨ x ≠ x')
+    (dy : ∀ y y' : Y, y = y' ∨ y ≠ y') (p q : space a b) : p = q ∨ p ≠ q := by
+  obtain ⟨⟨x, y, z⟩, hp⟩ := p
+  obtain ⟨⟨x', y', z'⟩, hq⟩ := q
+  cases dx x x' with
+  | inr ne => exact .inr fun e => ne (congrArg (fun w : space a b => w.val.1) e)
+  | inl e1 =>
+    cases dy y y' with
+    | inr ne => exact .inr fun e => ne (congrArg (fun w : space a b => w.val.2.1) e)
+    | inl e2 =>
+      cases dy z z' with
+      | inr ne => exact .inr fun e => ne (congrArg (fun w : space a b => w.val.2.2) e)
+      | inl e3 => subst e1; subst e2; subst e3; exact .inl rfl
+
+/-- Where equality is decided on `X` and on `Y`, it is decided at each configuration of the swap
+whether, if it is in the core at `k`, `s` steps bring it back (`return_impl_decided` with
+`eq_or_ne`). -/
+theorem back_decided {X Y : Type u} {a b : X → Y} (dx : ∀ x x' : X, x = x' ∨ x ≠ x')
+    (dy : ∀ y y' : Y, y = y' ∨ y ≠ y') (k s : Nat) (p : space a b) :
+    (InCore (law a b) k p → Law.orbit (law a b) p s = p) ∨
+      ¬ (InCore (law a b) k p → Law.orbit (law a b) p s = p) :=
+  return_impl_decided (eq_or_ne dx dy (Law.orbit (law a b) p k) p)
+    (eq_or_ne dx dy (Law.orbit (law a b) p s) p)
+
+end Agree
+
+/-- **The faithful form for every law is exactly deciding whether two maps agree everywhere**,
+for the types of any one universe. The faithful form for every law gives the decision through the
+swap of `Agree.law`, whose one step fixes its core exactly where the two maps agree
+(`Agree.period_iff`) and whose periods the form decides (`resFaithful_iff`); the decision for every
+two maps gives the faithful form, by deciding whether `n` steps of the core law agree with the
+identity. -/
+theorem resFaithful_iff_agree_decided :
+    (∀ (S : Type u) (T : S → S) (m : Nat), ResFaithful T m) ↔
+      ∀ (X Y : Type u) (a b : X → Y), (∀ x, a x = b x) ∨ ¬ ∀ x, a x = b x :=
+  ⟨fun h _ _ a b => match resFaithful_iff.2.mp (h _ (Agree.law a b) 1) 1 with
+    | .inl per => .inl (Agree.period_iff.mp per)
+    | .inr no => .inr fun all => no (Agree.period_iff.mpr all),
+   fun dec _ T m => resFaithful_iff.2.mpr fun n =>
+     dec (Core T (m + 1)) (Core T (m + 1)) (fun z => Law.orbit (coreLaw T (m + 1)) z n)
+       (fun z => z)⟩
+
+/-- **The faithful form for every law, with no decidability, gives the weak excluded middle and
+decided equality of every type** (of the universe). For `Q`, the constant maps `true` and `false`
+on the proofs of `Q` agree everywhere exactly where `Q` fails; for `y` and `y'`, the constant maps
+on one point agree exactly where `y = y'`. Both through `resFaithful_iff_agree_decided`. The two
+together are also enough (`resFaithful_iff_wem_deceq`). With `propext`, which this module does not
+admit, decided equality of `ULift Prop` gives excluded middle, so with `propext` the faithful form
+for every law is exactly excluded middle (the Mathlib-side `resFaithful_all_iff_em` of row SY).
+The decision used is of pointwise agreement, `∀ x, a x = b x`, on a type that depends on `Q`
+(`PLift Q`), so no two maps are compared as points and no extensionality premise is needed;
+`WeightedCourses`' walls to weak excluded middle compare maps out of a refuted proposition as
+points, and take function extensionality on empty domains (`fe`) as a premise. -/
+theorem resFaithful_gives_decisions
+    (h : ∀ (S : Type u) (T : S → S) (m : Nat), ResFaithful T m) :
+    (∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) ∧ ∀ (Y : Type u) (y y' : Y), y = y' ∨ y ≠ y' :=
+  have dec := resFaithful_iff_agree_decided.mp h
+  ⟨fun Q => match dec (ULift.{u} (PLift Q)) (ULift.{u} Bool) (fun _ => ⟨true⟩)
+      (fun _ => ⟨false⟩) with
+    | .inl all => .inl fun q => Bool.noConfusion (congrArg ULift.down (all ⟨⟨q⟩⟩) : true = false)
+    | .inr no => .inr fun nq => no fun x => absurd x.down.down nq,
+   fun Y y y' => match dec (ULift.{u} Unit) Y (fun _ => y) (fun _ => y') with
+    | .inl all => .inl (all ⟨()⟩)
+    | .inr no => .inr fun e => no fun _ => e⟩
+
+/-- Two booleans are equal or not. -/
+theorem bool_eq_or_ne : ∀ a b : Bool, a = b ∨ a ≠ b
+  | true, true => .inl rfl
+  | false, false => .inl rfl
+  | true, false => .inr fun e => Bool.noConfusion e
+  | false, true => .inr fun e => Bool.noConfusion e
+
+/-- A boolean that is not `true` is `false`. -/
+theorem bool_false_of_ne_true : ∀ {b : Bool}, b ≠ true → b = false
+  | false, _ => rfl
+  | true, ne => absurd rfl ne
+
+/-- Where equality is decided on `α`, it is decided on `ULift α`. -/
+theorem ulift_eq_or_ne {α : Type} (d : ∀ x y : α, x = y ∨ x ≠ y) :
+    ∀ x y : ULift.{u} α, x = y ∨ x ≠ y
+  | ⟨x⟩, ⟨y⟩ => match d x y with
+    | .inl e => .inl (congrArg ULift.up e)
+    | .inr ne => .inr fun e => ne (congrArg ULift.down e)
+
+/-- **The weak excluded middle and decided equality of the configurations give the faithful
+form.** Where every proposition is refuted or not refuted, and equality on `S` is decided, every
+law on `S` has the faithful form at every scale: for each `n`, either `n` steps do not fix the
+core, or that they fix it is not refuted, and then they fix each core configuration, by the
+decision of equality there. `wem` cannot be dropped, `deq` kept, without assuming it
+(`resFaithful_decEq_iff_wem`); `deq` cannot be dropped, `wem` kept, without assuming decided
+equality of every type (`resFaithful_wem_iff_decEq`). Whether the weak excluded middle alone gives
+decided equality of every type is not settled here: that needs a model, not a proof in this
+module. -/
+theorem resFaithful_of_wem_deceq (wem : ∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) {S : Type u}
+    (deq : ∀ x y : S, x = y ∨ x ≠ y) (T : S → S) (m : Nat) : ResFaithful T m :=
+  resFaithful_iff.2.mpr fun n => match wem (PeriodOf (coreLaw T (m + 1)) n) with
+    | .inl no => .inr no
+    | .inr nn => .inl fun z => match deq (Law.orbit (coreLaw T (m + 1)) z n).val z.val with
+      | .inl e => Subtype.ext e
+      | .inr ne => False.elim (nn fun per => ne (congrArg Subtype.val (per z)))
+
+/-- **The faithful form for every law is exactly the weak excluded middle together with decided
+equality of every type** (of the universe), with no axiom: `resFaithful_gives_decisions` and
+`resFaithful_of_wem_deceq`. -/
+theorem resFaithful_iff_wem_deceq :
+    (∀ (S : Type u) (T : S → S) (m : Nat), ResFaithful T m) ↔
+      (∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) ∧ ∀ (Y : Type u) (y y' : Y), y = y' ∨ y ≠ y' :=
+  ⟨resFaithful_gives_decisions, fun ⟨wem, deq⟩ S T m => resFaithful_of_wem_deceq wem (deq S) T m⟩
+
+/-- **Given the weak excluded middle, the faithful form for every law is exactly decided equality
+of every type** (of the universe). So the premise `deq` of `resFaithful_of_wem_deceq` cannot be
+dropped, `wem` kept, without assuming decided equality of every type. A relative wall: its forward
+direction does not use `wem` (`resFaithful_gives_decisions`), so it has force exactly where the
+weak excluded middle does not give decided equality of every type, which is not decided here (it
+needs a model, not a proof in this module). With `propext`, the faithful form for every law is
+exactly excluded middle (the Mathlib-side `resFaithful_all_iff_em`), so there the question is
+whether the weak excluded middle gives excluded middle. -/
+theorem resFaithful_wem_iff_decEq (wem : ∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) :
+    (∀ (S : Type u) (T : S → S) (m : Nat), ResFaithful T m) ↔
+      ∀ (Y : Type u) (y y' : Y), y = y' ∨ y ≠ y' :=
+  ⟨fun h => (resFaithful_gives_decisions h).2,
+   fun deq S T m => resFaithful_of_wem_deceq wem (deq S) T m⟩
+
+/-- **With the list and its decision both dropped, deciding a period of the core for every law is
+the weak excluded middle together with decided equality.** The conclusion of
+`period_decided_of_listed` for every law of a universe, with the premise `holds` dropped, is
+exactly the weak excluded middle together with decided equality of every type. With `holds`
+dropped the list is free, and at the empty list the decision `dec` holds vacuously, so this drops
+`dec` too: every period of every core is decided, which is the faithful form (`resFaithful_iff`)
+and gives both (`resFaithful_gives_decisions`). Backward: as in `resFaithful_of_wem_deceq`, at any
+scale. The wall for the list alone, with the decision kept at every configuration, is
+`period_decided_without_list_iff`: exactly the weak excluded middle. -/
+theorem period_decided_without_holds_iff :
+    (∀ (S : Type u) (T : S → S) (k s : Nat) (l : List S),
+      (∀ x, x ∈ l →
+        (InCore T k x → Law.orbit T x s = x) ∨ ¬ (InCore T k x → Law.orbit T x s = x)) →
+      PeriodOf (coreLaw T k) s ∨ ¬ PeriodOf (coreLaw T k) s) ↔
+      (∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) ∧ ∀ (Y : Type u) (y y' : Y), y = y' ∨ y ≠ y' :=
+  ⟨fun h => resFaithful_gives_decisions fun S T m =>
+      resFaithful_iff.2.mpr fun n => h S T (m + 1) n [] (fun _ mem => nomatch mem),
+   fun ⟨wem, deq⟩ S T k s _ _ => match wem (PeriodOf (coreLaw T k) s) with
+    | .inl no => .inr no
+    | .inr nn => .inl fun z => match deq S (Law.orbit (coreLaw T k) z s).val z.val with
+      | .inl e => Subtype.ext e
+      | .inr ne => False.elim (nn fun per => ne (congrArg Subtype.val (per z)))⟩
+
+/-- **With a list of every configuration, the faithful form for every law is exactly decided
+equality of every type** (of the universe). So the premise `dec` of `resAct_faithful_of_list`
+cannot be dropped, the list kept, without assuming decided equality of every type. Forward: the
+swap of the constant maps `y` and `y'` on one point is listed by its two configurations
+(`Agree.constList_all`), and one step of it fixes its core exactly where `y = y'`
+(`Agree.period_iff`). Backward: `exists_leastPeriodOf_of_list` and `resFaithful_iff`. -/
+theorem resFaithful_listed_iff_decEq :
+    (∀ (S : Type u) (l : List S), (∀ x, x ∈ l) → ∀ (T : S → S) (m : Nat), ResFaithful T m) ↔
+      ∀ (Y : Type u) (y y' : Y), y = y' ∨ y ≠ y' :=
+  ⟨fun h _ y y' =>
+    match resFaithful_iff.2.mp (h _ (Agree.constList y y') (Agree.constList_all y y')
+        (Agree.law (fun _ : ULift.{u} Unit => y) (fun _ => y')) 1) 1 with
+    | .inl per => .inl (Agree.period_iff.mp per ⟨()⟩)
+    | .inr no => .inr fun e => no (Agree.period_iff.mpr fun _ => e),
+   fun deq S l all T m => match exists_leastPeriodOf_of_list (T := T) (m := m) l
+      (fun x _ => all x) (fun x _ z => deq S x z) with
+    | ⟨j, _, least⟩ => resFaithful_iff.1.mpr ⟨j, least⟩⟩
+
+/-- **With decided equality of the configurations, the faithful form for every law is exactly the
+weak excluded middle.** So the list of `resAct_faithful_of_list` cannot be dropped, decided
+equality kept, without assuming the weak excluded middle. Forward: the swap of the constant maps
+`true` and `false` on the proofs of `Q` has decided equality (`Agree.eq_or_ne`: the proofs of `Q`
+are all equal), and one step of it fixes its core exactly where `Q` fails (`Agree.period_iff`).
+Backward: `resFaithful_of_wem_deceq`. -/
+theorem resFaithful_decEq_iff_wem :
+    (∀ (S : Type u) (T : S → S) (m : Nat), (∀ x y : S, x = y ∨ x ≠ y) → ResFaithful T m) ↔
+      ∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q :=
+  ⟨fun h Q =>
+    have dq : ∀ x y : ULift.{u} (PLift Q), x = y ∨ x ≠ y :=
+      ulift_eq_or_ne (fun ⟨_⟩ ⟨_⟩ => .inl rfl)
+    have db : ∀ x y : ULift.{u} Bool, x = y ∨ x ≠ y := ulift_eq_or_ne bool_eq_or_ne
+    match resFaithful_iff.2.mp (h _ (Agree.law (fun _ : ULift.{u} (PLift Q) =>
+        (⟨true⟩ : ULift.{u} Bool)) (fun _ => ⟨false⟩)) 1 (Agree.eq_or_ne dq db)) 1 with
+    | .inl per => .inl fun q => Bool.noConfusion
+        (congrArg ULift.down (Agree.period_iff.mp per ⟨⟨q⟩⟩) : true = false)
+    | .inr no => .inr fun nq => no (Agree.period_iff.mpr fun x => absurd x.down.down nq),
+   fun wem _ T m deq => resFaithful_of_wem_deceq wem deq T m⟩
+
+/-- **Without the list, deciding a period of the core from the decision at each configuration is
+exactly the weak excluded middle.** The conclusion of `period_decided_of_listed` for every law of a
+universe, with the list dropped and its per-configuration decision asked at every configuration,
+is exactly the weak excluded middle. Forward: the swap of the constant maps `true` and `false` on
+the proofs of `Q` has decided equality, so the decision holds at each of its configurations
+(`Agree.back_decided`), and one step fixes its core exactly where `Q` fails (`Agree.period_iff`).
+Backward: either that `s` steps fix the core is refuted, or it is not, and then the decision at no
+core configuration can be the refutation. So the list cannot be dropped, the decision kept, without
+assuming the weak excluded middle. -/
+theorem period_decided_without_list_iff :
+    (∀ (S : Type u) (T : S → S) (k s : Nat),
+      (∀ x, (InCore T k x → Law.orbit T x s = x) ∨ ¬ (InCore T k x → Law.orbit T x s = x)) →
+      PeriodOf (coreLaw T k) s ∨ ¬ PeriodOf (coreLaw T k) s) ↔
+      ∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q :=
+  ⟨fun h Q =>
+    have dq : ∀ x y : ULift.{u} (PLift Q), x = y ∨ x ≠ y :=
+      ulift_eq_or_ne (fun ⟨_⟩ ⟨_⟩ => .inl rfl)
+    have db : ∀ x y : ULift.{u} Bool, x = y ∨ x ≠ y := ulift_eq_or_ne bool_eq_or_ne
+    match h _ (Agree.law (fun _ : ULift.{u} (PLift Q) => (⟨true⟩ : ULift.{u} Bool))
+        (fun _ => ⟨false⟩)) 2 1 (Agree.back_decided dq db 2 1) with
+    | .inl per => .inl fun q => Bool.noConfusion
+        (congrArg ULift.down (Agree.period_iff.mp per ⟨⟨q⟩⟩) : true = false)
+    | .inr no => .inr fun nq => no (Agree.period_iff.mpr fun x => absurd x.down.down nq),
+   fun wem _ T k s dec => match wem (PeriodOf (coreLaw T k) s) with
+    | .inl no => .inr no
+    | .inr nn => .inl fun z => match dec z.val with
+      | .inl back => Subtype.ext ((coreLaw_orbit T k z s).trans (back z.property))
+      | .inr no => False.elim (nn fun per => no fun _ =>
+          (coreLaw_orbit T k z s).symm.trans (congrArg Subtype.val (per z)))⟩
+
+/-- **Without the list, the least period from the decisions at each configuration is exactly the
+weak excluded middle**, and so it is from decided equality of the configurations. First conjunct:
+the conclusion of `exists_leastPeriodOf_of_listed` for every law of a universe, with the list
+dropped and its decisions asked at every configuration, is exactly the weak excluded middle.
+Forward: at the swap of `period_decided_without_list_iff`, at scale `2`, a least period `1` gives
+that `Q` fails, and a least period `2` that `Q` is not refuted. Backward:
+`period_decided_without_list_iff` decides each period below the scale, and
+`exists_leastPeriodOf_of_decided` finds the least. Second conjunct: the same with decided
+equality of the configurations in place of the decisions (the list of
+`exists_leastPeriodOf_of_list` dropped): forward `resFaithful_decEq_iff_wem` through
+`resFaithful_iff`, backward `resFaithful_of_wem_deceq`. Decisions between the two, such as those
+of `exists_leastPeriodOf_of_returns_below`, give the same: implied by decided equality, they give
+the decisions of the first conjunct (`return_impl_decided`). -/
+theorem exists_leastPeriodOf_without_list_iff :
+    ((∀ (S : Type u) (T : S → S) (m : Nat),
+      (∀ s, 1 ≤ s → s < m + 1 → ∀ x,
+        (InCore T (m + 1) x → Law.orbit T x s = x) ∨ ¬ (InCore T (m + 1) x → Law.orbit T x s = x)) →
+      ∃ j, j ≤ m ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) ↔
+      ∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) ∧
+    ((∀ (S : Type u) (T : S → S) (m : Nat), (∀ x y : S, x = y ∨ x ≠ y) →
+      ∃ j, j ≤ m ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) ↔
+      ∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) :=
+  ⟨⟨fun h Q =>
+      have dq : ∀ x y : ULift.{u} (PLift Q), x = y ∨ x ≠ y :=
+        ulift_eq_or_ne (fun ⟨_⟩ ⟨_⟩ => .inl rfl)
+      have db : ∀ x y : ULift.{u} Bool, x = y ∨ x ≠ y := ulift_eq_or_ne bool_eq_or_ne
+      match h _ (Agree.law (fun _ : ULift.{u} (PLift Q) => (⟨true⟩ : ULift.{u} Bool))
+          (fun _ => ⟨false⟩)) 1 (fun s _ _ => Agree.back_decided dq db (1 + 1) s) with
+      | ⟨0, _, least⟩ => .inl fun q => Bool.noConfusion
+          (congrArg ULift.down (Agree.period_iff.mp least.2.1 ⟨⟨q⟩⟩) : true = false)
+      | ⟨1, _, least⟩ => .inr fun nq => least.2.2 1 (Nat.le_refl 1) (Nat.lt_succ_self 1)
+          (Agree.period_iff.mpr fun x => absurd x.down.down nq)
+      | ⟨i + 2, le, _⟩ =>
+        absurd (Nat.le_of_succ_le_succ le) (Nat.not_succ_le_zero i),
+    fun wem S T m dec =>
+      match exists_leastPeriodOf_of_decided (Nat.le_add_left 1 m) (coreLaw_period T (m + 1))
+          (fun s one lt => period_decided_without_list_iff.mpr wem S T (m + 1) s (dec s one lt)) with
+      | ⟨_, least, _⟩ => match leastPeriodOf_core_succ least with
+        | ⟨j, le, e⟩ => ⟨j, le, Eq.subst (motive := LeastPeriodOf (coreLaw T (m + 1))) e least⟩⟩,
+   ⟨fun h => resFaithful_decEq_iff_wem.mp fun S T m deq => match h S T m deq with
+      | ⟨j, _, least⟩ => resFaithful_iff.1.mpr ⟨j, least⟩,
+    fun wem _ T m deq => match resFaithful_iff.1.mp (resFaithful_of_wem_deceq wem deq T m) with
+      | ⟨_, least⟩ => match leastPeriodOf_core_succ least with
+        | ⟨j, le, e⟩ => ⟨j, le, Eq.subst (motive := LeastPeriodOf (coreLaw T (m + 1))) e least⟩⟩⟩
+
+/-- **With decided equality of the configurations, the faithful form for every law gives the weak
+limited principle of omniscience**: for every boolean sequence, either it is `false` everywhere
+or that is refuted. The weak excluded middle of `resFaithful_decEq_iff_wem`, at
+`∃ n, α n = true`. -/
+theorem resFaithful_decEq_gives_wlpo
+    (h : ∀ (S : Type) (T : S → S) (m : Nat), (∀ x y : S, x = y ∨ x ≠ y) → ResFaithful T m)
+    (α : Nat → Bool) : (∀ n, α n = false) ∨ ¬ ∀ n, α n = false :=
+  match resFaithful_decEq_iff_wem.mp h (∃ n, α n = true) with
+  | .inl absent => .inl fun n => match bool_eq_or_ne (α n) true with
+    | .inl e => absurd ⟨n, e⟩ absent
+    | .inr ne => bool_false_of_ne_true ne
+  | .inr nn => .inr fun all => nn fun ⟨n, e⟩ => Bool.noConfusion ((all n).symm.trans e)
+
+end Becoming.RecurrentCore

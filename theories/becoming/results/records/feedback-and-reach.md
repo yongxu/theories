@@ -30,6 +30,8 @@
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 10. A formation's own part has its members within its reach closure and its system; the clearer's part is its own and reaches the dweller. (`Becoming.Flow.own_within_reach`, `Becoming.Flow.own_within_system`, `Becoming.Clearing.clearerPart`, `Becoming.Clearing.clearer_own`, `Becoming.Clearing.reaches_dweller`)
     - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
+11. Withhold a part’s exchanges from the same initial levels. If balance holds on a condition at every step before t and each present withheld member takes exactly as much from that condition as it gives there at each such step, its level at t agrees with and without the part. (`Becoming.Flow.level_eq_of_even_members`)
+    - *Shared laws, by Lean dependency:* balance; its declarations do not reach the grammar, which represents balance and cannot state it without amounts.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -40,6 +42,7 @@
 - Closures, influence, sharing and reach are at the level of formations: the exchange and the dependence each hold at some step, not necessarily the same one, in any temporal order; the comparison theorems use Flow.ReachesBefore, which is ordered in time.
 - For the Clearing and Late results: the witnesses' flows and webs (Clearing.flow, Clearing.web, Clearing.sparedFlow, Clearing.sparedWeb, Late.flow, Late.web).
 - Discrete steps, counted from step 0; natural-number levels, needs and amounts.
+- The per-member equality test needs balance only on the condition being read and only at the steps strictly before the reading.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -54,7 +57,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261013T094743.528770Z, the same bytes passing again in 20261013T221720.428753Z; current Becoming.Continuation bound to receipt 20261014T141427.442103Z): the theorems of Becoming.Feedback have empty axiom reports; core purity verified. Author counterreview in the integration note; the sixteenth independent review read it before integration, and the text after its treatment is not yet independently reviewed.
+The earlier consolidated receipt covered the Feedback results before the quiet-exchange proof was folded. The combined core run must bind the revised Feedback source and the shared theorem in Retaining. The source bindings retained for Admission, Flow, Clearing, Regions and Continuation refer to their previously checked versions. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.
 
 Canonical source: [Feedback.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean)
 
@@ -89,6 +92,7 @@ Ren's long-term objectives: “I want to push the frontier as strong as possible
 - related, not a proved adapter: [consumption-ends-with-feeders](consumption-ends-with-feeders.md). There a loss returns through a feeder; here feedback carries at most the influence closure, and an ending beyond it does not show.
 - related, not a proved adapter: [counterfactual-is-the-course](counterfactual-is-the-course.md). Answers this record's next_delta item of a comparison whose responses the dynamics give, where the rest follows a law of exchange reading what has stood.
 - related, not a proved adapter: [how-much-difference-arrives](how-much-difference-arrives.md). Answers the measure in its next step: where the rest follows a law with given coupling strengths, the difference that arrives is at most the carried amount, which is attained (most_difference_arrives).
+- related, not a proved adapter: [the-run-classes-and-widening](the-run-classes-and-widening.md). In a balanced flow satisfying Taking and Acting, a part that is always inactive has neither a take nor a gift at any condition. Applying the per-member test at each condition and step yields equal levels and hence equal admission.
 
 **Used by:** [comparison-where-the-rest-responds](comparison-where-the-rest-responds.md) · [comparison-within-reach](comparison-within-reach.md) · [selection-through-couplings](selection-through-couplings.md) · [testing-within-couplings](testing-within-couplings.md) · [the-condition-in-time](the-condition-in-time.md)
 
@@ -98,6 +102,7 @@ Ren's long-term objectives: “I want to push the frontier as strong as possible
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [Feedback.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean) | `Becoming.Flow.Balances.levels_agree`, `Becoming.Flow.Balances.support_agrees`, `Becoming.Flow.Balances.agrees_iff_even`, `Becoming.Flow.Balances.le_withheld`, `Becoming.Flow.Balances.admits_without_taker`, `Becoming.Flow.Balances.agrees_of_quiet`, `Becoming.Flow.Balances.exchanges_before_of_differs`, `Becoming.Flow.Balances.exchanges_of_differs`, `Becoming.Flow.beyond_influence`, `Becoming.Flow.unreached_within_influence`, `Becoming.Flow.Balances.uncoupled_beyond_influence`, `Becoming.Flow.Reaches`, `Becoming.Flow.ReachesBefore`, `Becoming.Flow.ReachesBefore.reaches`, `Becoming.Flow.Balances.agrees_or_reaches_before`, `Becoming.Flow.Balances.agrees_or_reaches`, `Becoming.Flow.Balances.admits_unreached_before`, `Becoming.Flow.Balances.admits_unreached`, `Becoming.Flow.reaches_within_closed`, `Becoming.Flow.reaches_withinReach`, `Becoming.Flow.reaches_withinSystem`, `Becoming.Flow.unreached_within_system`, `Becoming.Flow.own_within_reach`, `Becoming.Flow.own_within_system`, `Becoming.Clearing.uncoupled`, `Becoming.Clearing.resource_of_clearer`, `Becoming.Clearing.reaches_dweller`, `Becoming.Clearing.clearer_own`, `Becoming.Late.affected_without_effect`, `Becoming.Flow.ite_part_zero`, `Becoming.Flow.part_of_ite_pos`, `Becoming.Flow.AffectedBy`, `Becoming.Flow.WithinInfluence`, `Becoming.Flow.Affects`, `Becoming.Flow.WithinReach`, `Becoming.Flow.WithinSystem`, `Becoming.Clearing.sparedFlow`, `Becoming.Clearing.sparedWeb`, `Becoming.Late.flow`, `Becoming.Late.web`, `Becoming.Late.latePart` |
+| proof | [Retaining.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean) | `Becoming.Flow.level_eq_of_even_members` |
 | proof | [Admission.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Admission.lean) | `Becoming.Flow.WithheldLevels`, `Becoming.Flow.Balances.withheld`, `Becoming.Web.Admits` |
 | proof | [Flow.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean) | `Becoming.Flow.Balances` |
 | proof | [Regions.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regions.lean) | — |
@@ -131,6 +136,9 @@ Aliases: `Becoming.Flow.Balances.levels_agree`, `Becoming.Flow.Balances.support_
 - 22 October 2026, PL1 landing (with CK1, CR1, EM1): THE-THEORY-OF-BECOMING.md re-pointed. Since this record's reviewed hash, the cited text changed only by additions in sections 5, 7.4, 7.5, 7.7, 8.1 item 3 and 8.7 (pools along a run, what a center can know by a step, the deployed pipelines, learners that generalize). Read before re-pointing. The claim is unchanged.
 - 25 October 2026, board item DF (study section 418): 'the author's reading' in the correspondence reads 'a reading (the AI's argument)', the reading keeping its AI label, and the label no longer says 'adopted on Ren's delegation'. No law changed.
 - Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
+- Row DT, frozen payload 36cf73fab. The shared proof of the quiet-exchange and inactive-part cases now lives in Retaining. The Feedback source hash follows its shortened proof. Its former core binding and the new Retaining binding are due with the combined run. The added law and hypothesis await Chinese.
+- zh owed — laws[10], hypotheses[6], validation_scope, related[4].detail, history[24]. Every English sentence in these fields awaits Chinese.
+- 30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written.
 - 7 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](feedback-and-reach.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -142,4 +150,4 @@ Aliases: `Becoming.Flow.Balances.levels_agree`, `Becoming.Flow.Balances.support_
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T06:37:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

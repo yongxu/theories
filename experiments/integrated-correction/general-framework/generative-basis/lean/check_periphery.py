@@ -2,16 +2,30 @@
 """Unified manifest driver, layer auditor, and staleness checker for active Becoming modules.
 
 Reads `periphery-manifest.json` beside this script. Supports:
-  --all           Run every active module checker listed in the manifest sequentially.
+  --all           Run every active module checker listed in the manifest.
   --module NAME   Run only the named module(s) (repeatable).
   --layer LAYER   Run only modules in the named layer (L2-continuous, L3-operator, bridges-domain, bridges-legacy).
   --stale-only    Run only modules whose receipt is missing, non-passed, or stale on any source/dep.
   --check-stale   Read-only audit of all manifest receipts against live file SHA-256 digests and
                   unified workspace toolchain; exits 0 iff every active receipt is `passed` with 0 stale.
+  --check-tampers Read-only: exits 0 iff every checker that offers a tamper suite has a receipt saying it ran.
+
+A run takes the selected checkers side by side (`--jobs`, three by default; 1 is one after another). A checker
+waits for another selected checker only where its last receipt reads a file of that package whose bytes have
+changed, so a receipt is refreshed after the receipts whose changed modules it inherits; after a change to the
+core alone none waits. The Lean processes of all of them share the machine's Lean slots (`BECOMING_LEAN_SLOTS`,
+in check_becoming.py). A checker that fails is run once more after the others have ended,
+since a receipt it inherits may have been refreshed meanwhile (OperationalSpace and GenerativeViability import
+each other's modules); the first failure stays in the output.
+
+A checker that offers `--with-tampers` runs with it wherever the receipt it replaces says the suite ran
+(`--tampers keep`, the default), so a refresh does not drop tamper evidence; `--tampers all` runs every suite,
+and `--tampers none` runs none and lists what it dropped.
 """
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import json
 import os
@@ -80,6 +94,111 @@ def audit_entry(entry: dict, workspace_toolchain: str | None = None) -> dict:
     }
 
 
+def read_receipt(entry: dict) -> dict:
+    """The entry's receipt as it stands, or {} where there is none to read."""
+    path = LEAN_ROOT / entry["receipt"]
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def offers_tampers(entry: dict) -> bool:
+    """Whether the entry's checker takes `--with-tampers`."""
+    path = LEAN_ROOT / entry["checker"]
+    try:
+        return path.is_file() and "--with-tampers" in path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+
+
+def tampers_ran(entry: dict) -> bool:
+    return read_receipt(entry).get("tampers_checked") is True
+
+
+def tampers_owed(entries: list[dict]) -> list[str]:
+    """The modules whose checker offers a tamper suite and whose receipt does not say it ran."""
+    return [e["module"] for e in entries if offers_tampers(e) and not tampers_ran(e)]
+
+
+def with_tampers(entry: dict, mode: str) -> bool:
+    if mode == "none" or not offers_tampers(entry):
+        return False
+    return mode == "all" or tampers_ran(entry)
+
+
+def _top(rel: str) -> str:
+    return rel.split("/", 1)[0]
+
+
+def read_before(targets: list[dict]) -> dict[str, set[str]]:
+    """For each target, the other targets to end before it starts. A checker needs, for each module it inherits, a
+    passed receipt that binds the module's current bytes. So it waits for another target only where its last
+    receipt reads a file of that target's package (that target's own source, or a file in its top folder, which is
+    not its own) whose bytes have changed since: until that target ends, no receipt may bind them. Files that have
+    not changed are bound already, so after a change to the core alone no target waits and all run side by side.
+    A target with no receipt waits for none; what it then lacks, the second pass gives it."""
+    out: dict[str, set[str]] = {}
+    for a in targets:
+        receipt = read_receipt(a)
+        paths, hashes = receipt.get("source_paths"), receipt.get("source_sha256")
+        paths, hashes = (paths if isinstance(paths, dict) else {}), (hashes if isinstance(hashes, dict) else {})
+        changed = set()
+        for module, rel in paths.items():
+            if not isinstance(rel, str):
+                continue
+            f = LEAN_ROOT / rel
+            if not f.is_file() or sha256(f) != hashes.get(module):
+                changed.add(rel)
+        folders = {_top(p) for p in changed}
+        out[a["module"]] = {b["module"] for b in targets if b is not a and (
+            b["source"] in changed or (_top(b["source"]) in folders and _top(b["source"]) != _top(a["source"])))}
+    return out
+
+
+def run_checker(entry: dict, tampers: bool, env: dict) -> dict:
+    checker = LEAN_ROOT / entry["checker"]
+    command = [sys.executable, "-B", str(checker), *(["--with-tampers"] if tampers else [])]
+    proc = subprocess.run(command, cwd=str(LEAN_ROOT), env=env, text=True,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    last_line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
+    if proc.returncode != 0:
+        print(proc.stdout, file=sys.stderr, flush=True)
+    return {
+        "module": entry["module"],
+        "layer": entry.get("layer"),
+        "checker": entry["checker"],
+        "with_tampers": tampers,
+        "returncode": proc.returncode,
+        "output": last_line,
+    }
+
+
+def run_side_by_side(targets: list[dict], tampers: dict[str, bool], env: dict, jobs: int) -> dict[str, dict]:
+    """Run the targets' checkers, `jobs` at once, each after the targets it reads. Where the ones left all wait
+    for each other (a circle), the first in the manifest's order goes."""
+    before = read_before(targets)
+    by_name = {e["module"]: e for e in targets}
+    left, ended, running, results = [e["module"] for e in targets], set(), {}, {}
+    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+        while left or running:
+            ready = [m for m in left if before[m] <= ended]
+            if not ready and not running:
+                ready = left[:1]
+            for m in ready[:max(0, max(1, jobs) - len(running))]:
+                left.remove(m)
+                running[pool.submit(run_checker, by_name[m], tampers[m], env)] = m
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in done:
+                m = running.pop(future)
+                results[m] = future.result()
+                ended.add(m)
+    return results
+
+
 def layer_counts(entries: list[dict]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for e in entries:
@@ -96,6 +215,13 @@ def main() -> int:
     mode.add_argument("--layer", action="append", default=[], help="Run modules in named layer(s)")
     mode.add_argument("--stale-only", action="store_true", help="Run only stale/missing checkers")
     mode.add_argument("--check-stale", action="store_true", help="Read-only audit of all receipts")
+    mode.add_argument("--check-tampers", action="store_true",
+                      help="Read-only: fail where a checker offers a tamper suite and its receipt does not say it ran")
+    parser.add_argument("--jobs", type=int, default=int(os.environ.get("PERIPHERY_JOBS") or 3),
+                        help="Checkers run at once (default 3, or PERIPHERY_JOBS); 1 runs them one after another")
+    parser.add_argument("--tampers", choices=("keep", "all", "none"), default="keep",
+                        help="keep: run a tamper suite where the receipt being replaced says it ran (default); "
+                             "all: run every suite a checker offers; none: run none")
     args = parser.parse_args()
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -113,9 +239,21 @@ def main() -> int:
             "layers": layer_counts(entries),
             "stale_count": len(stale),
             "stale": stale,
+            "tampers_owed": tampers_owed(entries),
             "modules": audits,
         }, indent=2))
         return 0 if not stale else 1
+
+    if args.check_tampers:
+        owed = tampers_owed(entries)
+        print(json.dumps({
+            "offer_a_tamper_suite": [e["module"] for e in entries if offers_tampers(e)],
+            "tampers_owed": owed,
+            "errors": [f"{m}: its checker offers --with-tampers and its receipt does not say the suite ran; "
+                       "run the checker with --with-tampers (check_periphery.py --module NAME --tampers all)"
+                       for m in owed],
+        }, indent=2))
+        return 0 if not owed else 1
 
     if args.all:
         targets = entries
@@ -135,43 +273,47 @@ def main() -> int:
     else:
         targets = [e for e in entries if audit_entry(e, ws_tc)["stale"]]
 
-    results = []
-    failed = []
     env = os.environ.copy()
     selected_names = {e["module"] for e in targets}
-    for e in targets:
-        checker = LEAN_ROOT / e["checker"]
-        proc = subprocess.run([sys.executable, "-B", str(checker)], cwd=str(LEAN_ROOT), env=env, text=True,
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        last_line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
-        ok = proc.returncode == 0
-        results.append({
-            "module": e["module"],
-            "layer": e.get("layer"),
-            "checker": e["checker"],
-            "returncode": proc.returncode,
-            "output": last_line,
-        })
-        if not ok:
-            failed.append(e["module"])
-            print(proc.stdout, file=sys.stderr)
+    tampers = {e["module"]: with_tampers(e, args.tampers) for e in targets}
+    carried = [e["module"] for e in targets if offers_tampers(e) and tampers_ran(e)]
+    ran = run_side_by_side(targets, tampers, env, args.jobs)
+    # A checker that failed may have read a receipt another was still refreshing. Once the rest have ended it is
+    # run again, one at a time in the manifest's order; what it did the first time stays in the output.
+    first_failures = [ran[e["module"]] for e in targets if ran[e["module"]]["returncode"] != 0]
+    if first_failures and len(targets) > 1:
+        for e in targets:
+            if ran[e["module"]]["returncode"] != 0:
+                ran[e["module"]] = {**run_checker(e, tampers[e["module"]], env), "second_pass": True}
+    results = [ran[e["module"]] for e in targets]
+    failed = [r["module"] for r in results if r["returncode"] != 0]
+    by_target = {e["module"]: e for e in targets}
+    dropped = [m for m in carried if not tampers_ran(by_target[m])]
 
     post_audits = [audit_entry(e, ws_tc) for e in entries]
     stale_after = [a["module"] for a in post_audits if a["stale"]]
     selected_stale_after = [m for m in stale_after if m in selected_names]
     unrelated_stale_after = [m for m in stale_after if m not in selected_names]
     fail_on_stale = bool(stale_after) if (args.all or args.stale_only) else bool(selected_stale_after)
+    fail_on_dropped = bool(dropped) and args.tampers != "none"
     print(json.dumps({
         "toolchain": ws_tc,
+        "jobs": args.jobs,
         "ran": [r["module"] for r in results],
         "failed": failed,
+        "failed_first_then_passed": [r["module"] for r in first_failures if r["module"] not in failed],
+        "first_failures": first_failures,
+        "tampers": args.tampers,
+        "ran_with_tampers": [r["module"] for r in results if r["with_tampers"]],
+        "tamper_evidence_dropped": dropped,
+        "tampers_owed": tampers_owed(entries),
         "stale_after_count": len(stale_after),
         "stale_after": stale_after,
         "selected_stale_after": selected_stale_after,
         "unrelated_stale_after": unrelated_stale_after,
         "results": results,
     }, indent=2))
-    return 0 if (not failed and not fail_on_stale) else 1
+    return 0 if (not failed and not fail_on_stale and not fail_on_dropped) else 1
 
 
 if __name__ == "__main__":

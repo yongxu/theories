@@ -1,0 +1,62 @@
+{
+ "id": "r-ws-second-reader-round-7-2026-11-30",
+ "owner": "WS",
+ "reader": "a seventh fresh Opus agent session, started by row WD's session; new to the links, to rounds 1 to 6, to the owners' revisions and to the wording checks; given row WS's brief word for word (plus a fallback line on refused writes, not used). The packets, keys and verdicts are row WS's.",
+ "date": "2026-11-30",
+ "scope": "the samples of the round-7 rule frozen in row WS's PLAN.md (sha256 611c34adff323e8d186756f9e1a3b710377ae7963175c35af5a388a5dc40c5d8, committed at 14e1cdfbb before any read), at f8cb1b0c4c: row WD's main pass 28 of 207, its contrary sayings 14 of 14, and row DT's one link last read not blind; the rule's text names no relation",
+ "method": [
+  "Blind packets under version 5 of the definitions (registry.json at 55565f1e6); each verdict line names its cases.",
+  "Row WD revised some links after the freeze (7f6290105); verdicts are scored against the links as frozen, and a link drawn here and changed after counts as unread for a later round."
+ ],
+ "absent": [],
+ "results": {
+  "WD": {
+   "sample": 28,
+   "agree": 25,
+   "near": 0,
+   "disagree": 3,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.893,
+   "agree_of_judged": 0.893,
+   "cannot_judge_of_sample": 0.0,
+   "pass": true
+  },
+  "WD-contrary": {
+   "sample": 14,
+   "agree": 9,
+   "near": 5,
+   "disagree": 0,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 1.0,
+   "agree_of_judged": 0.643,
+   "cannot_judge_of_sample": 0.0,
+   "pass": true,
+   "note": "sample of 14, the whole unread population, smaller than 25"
+  },
+  "DT": {
+   "sample": 1,
+   "agree": 0,
+   "near": 1,
+   "disagree": 0,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 1.0,
+   "agree_of_judged": 0.0,
+   "cannot_judge_of_sample": 0.0,
+   "pass": false,
+   "note": "sample of 1, the whole unread population, smaller than 25"
+  }
+ },
+ "definition_points": [
+  "step 2's 'therefore': a therefore-clause still asserts its content, so whether it is pulled into the saying decides two links",
+  "step 3: a saying that states a premise and a consequence together",
+  "how a reported or denied claim is judged (infinite growth on a finite planet: the reported assumption, the author's denial, or the author's whole sentence)",
+  "value words that a law's own order measures (more is better against benefit net of injury); whether truth is a notion no law defines",
+  "whether a universally quantified law counts as proving a case against an always-claim, or an explicit witness is needed",
+  "packets show some of a record's laws; four decisions rested on laws found only in the full record"
+ ],
+ "summary": {
+  "en": "Row WD's main pass qualifies under version 5: agree or near 89.3% of judged, agree 89.3% (28 links), after 42.3%, 53.6%, 75.9%, 83.3%, 67.9% and 75.9% in rounds 1 to 6. Two of its three disagreements turn on whether a 'therefore' clause belongs to the saying. Row WD's contrary sayings qualify again (100%, 64.3%, all 14). Row DT's Mādhava link, read blind at last, is near: the writer's contrary-reading against the reader's divergence.",
+  "zh": "WD 主批次在第五版下合格：已判断者中同意或相近 89.3%，同意 89.3%（28 条），此前第一至六轮为 42.3%、53.6%、75.9%、83.3%、67.9%、75.9%。三条不同中有两条取决于“故”字分句是否属于该说法。WD 相反说法批次再次合格（100%、64.3%，全部 14 条）。DT 的摩陀婆一条终获盲读，为相近：撰写者为相反读法，读者为分歧。"
+ },
+ "recheck": []
+}

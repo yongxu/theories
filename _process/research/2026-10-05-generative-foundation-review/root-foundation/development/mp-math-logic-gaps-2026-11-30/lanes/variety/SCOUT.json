@@ -1,0 +1,133 @@
+{
+ "lane": "variety",
+ "read": "I read all of /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/BRIEF.md and all of L/becoming/Becoming/Kernel/FiniteCounting.lean. In Prelude.lean I read Distinct, DistinctUnder, length_le_of_matched, revisits_within and the declaration list. From LeastLoss.lean I read the header, Law.distinct_within, Lossless.keeps_apart and narrowing_spreads. From Likeness.lean, pairsOf, mem_pairsOf and length_pairsOf. From ReadingLoop.lean, the header and the \"Two worlds and one formation\" section (sensed_alike_iff, alike_within, alike_of_kept, observed_alike). From Blanket.lean, the header, Blanketed, Parts, step, course, agent_through_sensory and world_through_active. From CommonResponse.lean, «共应» and the rule and one-act laws (lines 90-375). I also read the Regulation.lean header, Recurrence.lean orbit and orbit_add, the PartialObsSynthesis header, InterfaceBits (lines 1-115) and the ControlKernel header on the round-a-joins branch (not merged into main).\nRecords and pages: the record a-response-common-over-a-reading. Grep hits in readings-a-response-needs, chapters 03 and 08, review/ALIGNMENT.md and review/SCIENCES.md. The crosswalk systems-cybernetics entries cx-syscyb-ashby-requisite-variety and cx-syscyb-good-regulator, which say \"No live statement has that count\" and that the good regulator is not proved. experiments/formations-that-read/REST-TR4-TR5.md, which says the internal model principle is \"not contained in RF3 and not tested\". tmp/math-philosophy-gaps-2026-11-30/FINDINGS.md item 6, and board row MP.\nSearches: stmts.jsonl searched by shape (statements with products of list lengths; every theorem over Blanketed; theorems ending in an external-part equality) and by name (regulat, disturb, variety, observab, internal_model). grep for Ashby, Conant, requisite, good regulator, internal model, Wonham and exosystem over all Lean under experiments, over every worktree in .claude/worktrees and over tmp. I listed the Lean diffs of the PL, WD, SY, round-a-joins and EV17 branches against main. Not found in what was read: any counting form of requisite variety, any model-necessity theorem, or any theorem deriving equal external parts from a held sensed value.",
+ "existing": [
+  {
+   "decl": "Becoming.Law.distinct_within",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean",
+   "what": "Product count: k configurations no two alike, told apart by a part and a rest held by ps and es, give ¬ ps.length * es.length < k. This is the counting core Ashby's law needs, with no regulator reading attached."
+  },
+  {
+   "decl": "Becoming.Law.Lossless.narrowing_spreads",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean",
+   "what": "Landauer's count with no energy. It is a direct case of distinct_within, so Ashby's law would be its sibling case."
+  },
+  {
+   "decl": "Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep / no_injective_into_shorter_list / nat_pigeonhole_bounded",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+   "what": "Pigeonhole atoms. None is a product or variety form; the lane was told to check here first."
+  },
+  {
+   "decl": "Becoming.revisits_within",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+   "what": "The pigeonhole under both distinct_within and nat_pigeonhole_bounded."
+  },
+  {
+   "decl": "Becoming.pairsOf / Becoming.mem_pairsOf / Becoming.length_pairsOf",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+   "what": "The list of all pairs, its membership, and its length as the product of the two lengths."
+  },
+  {
+   "decl": "Becoming.«共应», Becoming.«依读而应则共应», Becoming.«遍定应共应当且仅当同读同应», Becoming.«映应共应当且仅当同读同应»",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+   "what": "The qualitative covering law, which records read as requisite variety on relations. Its one-act law assumes one act per situation; the dual (one situation per act) is not stated."
+  },
+  {
+   "decl": "Becoming.ReadingLoop.alike_of_kept / Untested.floor_forgoes / keeps_continues_iff",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingLoop.lean",
+   "what": "Keeping a task means not telling worlds apart, plus the safety composition. The docstring says Conant–Ashby is cited and that no optimality or model necessity is proved."
+  },
+  {
+   "decl": "Becoming.Blanket.Blanketed.agent_through_sensory / world_through_active",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+   "what": "The agent's course is fixed by its start and its sensory course. This is the step the model-necessity theorem calls."
+  },
+  {
+   "decl": "Becoming.Law.orbit_add",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+   "what": "Orbit shift, needed to carry a held value to later steps."
+  },
+  {
+   "decl": "Becoming.Regulation.no_narrower_band / late_band",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
+   "what": "A band lower bound for a rule reading late. It concerns delay, not variety, so it is not the same law."
+  },
+  {
+   "decl": "Becoming.AssurancePlans.Regulation.no_merged_move; Becoming.ContextualWisdom.no_aliased_response",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AssurancePlans.lean; lean/deeper/ContextualWisdom.lean",
+   "what": "Two-situation witnesses that a merged reading cannot respond apart: qualitative variety, with no count."
+  },
+  {
+   "decl": "Becoming.InterfaceBits.card_le_mul_of_fiber and the confusability strong powers",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean",
+   "what": "Mathlib-side counting for zero-error capacity. Neighbouring (Shannon), not requisite variety."
+  }
+ ],
+ "held_by_other_row": "None. No other row holds requisite variety, the good regulator or model necessity. Row RF owns ReadingLoop, whose docstring sentence \"no optimality or model necessity is proved here\" would need a cross-reference at landing; that is a homes and records step, not this round's work. The round-a-joins branch's ControlKernel (not merged into main) covers qualitative control under a reading and contains no counting or model law.",
+ "proposals": [
+  {
+   "name": "RequisiteVariety.outcomes_times_readings (with def ColumnsApart and corollary outcomes_times_responses)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.RequisiteVariety at /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/overlay/Becoming/RequisiteVariety.lean, importing Becoming.LeastLoss, Becoming.Blanket and Becoming.CommonResponse",
+   "statement": "def ColumnsApart {D R O : Type} (outcome : D → R → O) : Prop := ∀ r d d', outcome d r = outcome d' r → d = d'\n\ntheorem outcomes_times_readings {D R O Y : Type} {outcome : D → R → O} (apart : ColumnsApart outcome) (read : D → Y) (respond : Y → R) {h : Nat → D} {k : Nat} (distinct : ∀ i j, i < j → j < k → h i ≠ h j) {os : List O} {ys : List Y} (inO : ∀ i, i < k → outcome (h i) (respond (read (h i))) ∈ os) (inY : ∀ i, i < k → read (h i) ∈ ys) : ¬ os.length * ys.length < k\n\ntheorem outcomes_times_responses (apart : ColumnsApart outcome) (ρ : D → R) {h k} (distinct) {os : List O} {rs : List R} (inO : ∀ i, i < k → outcome (h i) (ρ (h i)) ∈ os) (inR : ∀ i, i < k → ρ (h i) ∈ rs) : ¬ os.length * rs.length < k  -- the first theorem at read := ρ, respond := id",
+   "joins": "Proof term: Law.distinct_within (part := fun d => outcome d (respond (read d))) (rest := read). Its `tells` is apart (respond (read d)) d d' applied to same.trans (congrArg (fun y => outcome d' (respond y)) alike.symm). Through distinct_within it shares revisits_within with Kernel.FiniteCounting.nat_pigeonhole_bounded. Its sibling case is Law.Lossless.narrowing_spreads (Landauer).",
+   "advances": "A join and a quantitative law the map lacks. This is Ashby's law of requisite variety in its counting form: under Ashby's own table premise that no column repeats an outcome, outcomes reached × readings ≥ disturbances. The crosswalk entry cx-syscyb-ashby-requisite-variety says no live statement has this count. The proof makes Ashby's law and Landauer's count two cases of one counting law, distinct_within. Taking the rest to be the reading rather than the actuator gives the model-capacity form: what the regulator reads needs at least k / |outcomes| values. It also answers review/ALIGNMENT.md Q2, which asks whether the covering law adds anything to requisite variety.",
+   "classical_remainder": "None. The entropy form, H(outcome) ≥ H(disturbance) − H(response), needs real logarithms and a Shannon entropy that Mathlib does not provide ready-made. It would go on the Mathlib side and is not proposed now.",
+   "est_lines": 30
+  },
+  {
+   "name": "RequisiteVariety.common_response_iff_apart and RequisiteVariety.held_reads_apart",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "theorem common_response_iff_apart {S A O : Type} (read : S → O) (G : A → S → Prop) (covers : ∀ s, ∃ a, G a s) (once : ∀ a s s', G a s → G a s' → s = s') : (∃ J, «共应» (fun s s' => read s = read s') G J) ↔ ∀ s s', read s = read s' → s = s'\n\ntheorem held_reads_apart {D R O Y : Type} {outcome : D → R → O} (apart : ColumnsApart outcome) (read : D → Y) (respond : Y → R) {o : O} (held : ∀ d, outcome d (respond (read d)) = o) : ∀ d d', read d = read d' → d = d'",
+   "joins": "common_response_iff_apart unfolds «共应» (inside, covers, closed); its backward direction builds J := G. It is the dual of «遍定应共应当且仅当同读同应», whose premise is one act per situation; here the premise is one situation per act. held_reads_apart is (common_response_iff_apart read G covers once).mp ⟨_, «依读而应则共应» read G respond held⟩ with G r d := outcome d r = o, covers d := ⟨respond (read d), held d⟩, and once taken from apart. So it calls two CommonResponse theorems by proof term.",
+   "advances": "Joins the covering law to the count. Where each response does its work at one situation, a reading supports a common response exactly where it tells every two situations apart. A regulator that holds the outcome at one value must therefore read the disturbance faithfully: its reading is an injective copy, the static model necessity. Read with outcomes_times_readings at os := [o], this says the regulator needs at least k reading values.",
+   "classical_remainder": "None. A rule Y → R obtained from a common response would need a choice over the readings (Viability.ChoiceOver, as in law 7 of the record). No statement here uses it.",
+   "est_lines": 35
+  },
+  {
+   "name": "RequisiteVariety.mark, attain, attain_apart, attained, distinct_pairsOf, columns_needed",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "def mark {R : Type} [DecidableEq R] (s r : R) : Option R  -- none where r = s, else some s; defined by match on decEq s r\ndef attain {B R : Type} [DecidableEq R] (d : B × R) (r : R) : B × Option R := (d.1, mark d.2 r)\ntheorem attain_apart [DecidableEq R] : ColumnsApart (attain (B := B) (R := R))\ntheorem distinct_pairsOf {bs : List B} {rs : List R} : Distinct bs → Distinct rs → Distinct (pairsOf bs rs)\ntheorem attained [DecidableEq R] (bs : List B) (rs : List R) : (∀ d, d ∈ pairsOf bs rs → attain d d.2 ∈ bs.map (fun b => (b, (none : Option R))) ∧ d.2 ∈ rs) ∧ (pairsOf bs rs).length = (bs.map (fun b => (b, (none : Option R)))).length * rs.length\ntheorem columns_needed : ¬ ColumnsApart (fun (_ : Bool) (_ : Unit) => ()) ∧ (∀ i j, i < j → j < 2 → Nat.beq i 0 ≠ Nat.beq j 0) ∧ [()].length * [()].length < 2",
+   "joins": "Calls Becoming.length_pairsOf, Becoming.mem_pairsOf and Becoming.length_map. distinct_pairsOf is a new helper; it needs a converse membership lemma for pairsOf, about 10 lines, which was not found in the stock. The mark lemma is reused by the Ramp witness below.",
+   "advances": "Sharpness, a calibration: the product bound is met with equality for every list of blocks and every list of responses, so the bound cannot be improved in general. columns_needed shows the column premise does work: without it, two disturbances reach one outcome under one response.",
+   "classical_remainder": "None. If distinct_pairsOf resists, narrow to a concrete Bool × Bool instance (4 disturbances, 2 outcomes, 2 responses) and report the narrowing.",
+   "est_lines": 70
+  },
+  {
+   "name": "RequisiteVariety.held_world_through_agent (with def Detects, def HeldAt, detects_of_apart, held_from, model_of_held, detects_needed)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "variable {I S A E : Type}\ndef Detects (b : Blanket.Blanketed I S A E) : Prop := ∀ x y : Blanket.Parts I S A E, (∀ k, (b.course x k).sensory = (b.course y k).sensory ∧ (b.course x k).active = (b.course y k).active) → x.external = y.external\ndef HeldAt (b : Blanket.Blanketed I S A E) (o : S) (x : Blanket.Parts I S A E) : Prop := ∀ n, (b.course x (n + 1)).sensory = o\ntheorem detects_of_apart (b) (apart : ∀ s a e e', b.nextSensory s a e = b.nextSensory s a e' → e = e') : Detects b\ntheorem held_world_through_agent (b) (detects : Detects b) {o : S} {x y} (internal : x.internal = y.internal) (sensory : x.sensory = y.sensory) (active : x.active = y.active) (heldX : HeldAt b o x) (heldY : HeldAt b o y) : x.external = y.external\ntheorem held_from (b) {o x} (held : HeldAt b o x) (t : Nat) : HeldAt b o (b.course x t)\ntheorem model_of_held (b) (detects : Detects b) {o x y} (heldX : HeldAt b o x) (heldY : HeldAt b o y) (t t' : Nat) (internal : (b.course x t).internal = (b.course y t').internal) (sensory : (b.course x t).sensory = (b.course y t').sensory) (active : (b.course x t).active = (b.course y t').active) : (b.course x t).external = (b.course y t').external\ntheorem detects_needed : ∃ (b : Blanket.Blanketed Unit Unit Unit Bool) (x y : Blanket.Parts Unit Unit Unit Bool), x.internal = y.internal ∧ x.sensory = y.sensory ∧ x.active = y.active ∧ HeldAt b () x ∧ HeldAt b () y ∧ x.external ≠ y.external",
+   "joins": "held_world_through_agent: the sensory courses agree, at 0 by the start and at n + 1 because both equal o. Blanket.Blanketed.agent_through_sensory then gives agreement of the active courses at every step, and Detects gives the external parts. held_from calls Law.orbit_add (congrArg Parts.sensory (Law.orbit_add b.step x t (n+1))).symm.trans (held (t+n)). model_of_held is held_world_through_agent applied at held_from x t and held_from y t'. detects_of_apart uses Blanket.congr3 at step 1. This is the constructive dual of ReadingLoop.alike_of_kept and Untested.floor_forgoes: keeping the task tells the regulator nothing, so whatever separates the worlds must already be in its start.",
+   "advances": "A constructive theorem with a sharp necessity, the model necessity that ReadingLoop and REST-TR4-TR5 record as unproved. Take a regulator that senses only the quantity it holds, in a world observable through the blanket. If it holds that quantity at one value, its internal, sensory and active parts fix the world's part at every step of every held course. So the world's course is read off the regulator's by a functional relation that commutes with the steps: the regulator carries a model. If the regulator's own parts return, the world returns with them. The docstring must not call this the internal model principle. It is a deterministic, possibilistic form of that principle's necessity half (Francis and Wonham 1976), without linear systems or robustness.",
+   "classical_remainder": "None. The model is stated as a functional relation; a function from regulator states to world states would need a choice or decidable search, and none is used.",
+   "est_lines": 70
+  },
+  {
+   "name": "RequisiteVariety.unreturning_needs_unlisted_agent",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "theorem unreturning_needs_unlisted_agent (b : Blanket.Blanketed I S A E) (detects : Detects b) {o : S} {x : Blanket.Parts I S A E} (held : HeldAt b o x) (unreturning : ∀ t t', t < t' → (b.course x t).external ≠ (b.course x t').external) (is : List I) (as : List A) : ¬ ∀ t, (b.course x t).internal ∈ is ∧ (b.course x t).active ∈ as",
+   "joins": "Proof term: Law.distinct_within at S := I × A with part := Prod.fst, rest := Prod.snd and tells := Prod.ext, and h i := ((b.course x (i+1)).internal, (b.course x (i+1)).active). Distinctness of the h i comes from model_of_held at steps i+1 and j+1, whose sensory parts are both o, which contradicts unreturning. Take k := is.length * as.length + 1 and close with Nat.lt_succ_self. One counting law thus underlies Ashby's count, Landauer's count and this obstruction.",
+   "advances": "A sharp obstruction. No regulator whose internal and active states lie in finite lists can hold its sensed value against a world course that never returns. To hold against an unbounded drift, the regulator needs a part that no list holds. This is the discrete counterpart of needing an integrator for every mode of the disturbance. It also sits beside Law.Lossless.reset_unlisted, which likewise needs a whole that no list holds.",
+   "classical_remainder": "None.",
+   "est_lines": 35
+  },
+  {
+   "name": "RequisiteVariety.Ramp (law, held, unreturning, internal_is_external)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "def Ramp.law : Blanket.Blanketed Nat (Option Nat) Nat Nat := { nextInternal := fun i _ _ => i + 1, nextSensory := fun _ a e => mark e a, nextActive := fun i _ _ => i + 1, nextExternal := fun _ _ e => e + 1 }\ntheorem Ramp.detects : Detects Ramp.law  -- by detects_of_apart\ntheorem Ramp.held : HeldAt Ramp.law none ⟨0, none, 0, 0⟩\ntheorem Ramp.unreturning : ∀ t t', t < t' → (Ramp.law.course ⟨0, none, 0, 0⟩ t).external ≠ (Ramp.law.course ⟨0, none, 0, 0⟩ t').external\ntheorem Ramp.internal_is_external : ∀ t, (Ramp.law.course ⟨0, none, 0, 0⟩ t).internal = (Ramp.law.course ⟨0, none, 0, 0⟩ t).external",
+   "joins": "Calls detects_of_apart and mark's column lemma from attain_apart. Its courses are computed by Nat induction on Law.orbit.",
+   "advances": "A witness that unreturning_needs_unlisted_agent is not vacuous and that its finiteness premise is the one that fails. A counter regulator does hold the value against the never-returning counter world, and its internal part equals the world's part at every step: the model is a literal copy.",
+   "classical_remainder": "None.",
+   "est_lines": 45
+  }
+ ],
+ "test_that_could_fail": "Frozen 30 November 2026, before any build.\n(T1) The overlay /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/overlay/Becoming/RequisiteVariety.lean scratch-builds as Becoming.RequisiteVariety with unclean: [] and with_axioms: {}, with no sorry and no warnings. If mark's case proofs use simp or an if-lemma that brings in propext, this fails.\n(T2) Proof terms, checked with the lister (aaRow or tools/research/proof_uses.py). outcomes_times_readings must call Becoming.Law.distinct_within. held_reads_apart must call Becoming.«依读而应则共应» and common_response_iff_apart. held_world_through_agent must call Becoming.Blanket.Blanketed.agent_through_sensory. held_from must call Becoming.Law.orbit_add. unreturning_needs_unlisted_agent must call both Becoming.Law.distinct_within and model_of_held. If any of these is restated instead of called, the join claim fails.\n(T3) Each premise must do work, and the bound must be exact. attained must show equality, (pairsOf bs rs).length = (bs.map _).length * rs.length, with every listed disturbance reaching a listed outcome under a listed response. distinct_pairsOf must hold, or the narrowing to the Bool × Bool instance is reported. columns_needed must refute the count once ColumnsApart is dropped. detects_needed must give two held courses from one agent start with different worlds once Detects is dropped. Ramp.held, Ramp.detects and Ramp.unreturning must all hold together, so that the obstruction fails exactly when the regulator's states are not finitely listed. If any of these witnesses cannot be built, the corresponding statement is either trivially true or loose, and that must be reported.\n(T4) An independent reader checks the docstrings. outcomes_times_readings may be called Ashby's law of requisite variety in counting form, because the statement is that law under his no-repeat-in-a-column premise. None of the other statements may be called Conant–Ashby's theorem or the internal model principle; each docstring must say exactly what is proved, including the scope \"a regulator sensing only what it holds\".",
+ "verdict": "build",
+ "verdict_reason": "The stock has the counting core (Law.distinct_within, Landauer's count) and the qualitative covering law (CommonResponse), but neither the Ashby count nor a model-necessity theorem. The crosswalk, ReadingLoop and REST-TR4-TR5 each say these are absent, and nothing in the main stock or in other rows' branches holds them. Both are in reach in Init with 0 axioms as short proof-term joins of existing laws (distinct_within, «依读而应则共应», agent_through_sensory, orbit_add). The obstruction is sharp: a regulator with finitely listed states cannot hold against a world that never returns. It and the bound come with witnesses that make each premise do work and show the bound is attained. Kernel/FiniteCounting was checked first; its atoms carry no product or variety form.",
+ "risks": "1. A reader may judge held_world_through_agent near-definitional, since much of the work is in Detects, which assumes the world is observable through the blanket. Mitigation: prove detects_of_apart, so a natural one-step condition meets the premise; label it a short composition in its Standing; and let the obstruction and the Ramp witness carry the substance.\n2. Universes: Law.distinct_within works at Type 0 and Blanket at Type u, so the module should instantiate everything at Type.\n3. mark is defined on DecidableEq. Its proofs must use term-level match on decEq, Option.some.inj and Prod.mk.inj, not simp, split or if_pos rewriting under iff, or propext may appear.\n4. distinct_pairsOf needs a converse membership lemma for pairsOf that was not found in the stock (about 10 extra lines). Fallback: a concrete 2×2 instance, reported as a narrowing.\n5. Importing Becoming.LeastLoss pulls in Amounts, InAmounts and Branching, which raises compile time for the scratch build. Importing Blanket and CommonResponse is light.\n6. Scope must be stated in the docstrings. Model necessity covers only a regulator whose whole sensory part is the held quantity. A feedforward regulator, which senses the disturbance, falls under outcomes_times_readings and held_reads_apart instead: its reading must be faithful, but no internal model is needed.\n7. Landing owes edits to existing pages, deferred to the records and homes stage because this round edits no existing file: ReadingLoop's docstring sentence \"no ... model necessity is proved here\", chapter 03 and 08 readings, and the crosswalk entries cx-syscyb-ashby-requisite-variety, cx-syscyb-good-regulator and REST-TR4-TR5's line on Francis and Wonham.\n8. A later fold is open but not proposed now: moving the product count into Kernel/FiniteCounting, with distinct_within, Ashby and the obstruction as its cases, would mean moving pairsOf below Likeness.\n9. Conant–Ashby's optimality-and-simplicity claim, and the entropy form of Ashby's law, stay unproved. In a deterministic, possibilistic setting the simplicity clause has no content, and the entropy form belongs on the Mathlib side."
+}

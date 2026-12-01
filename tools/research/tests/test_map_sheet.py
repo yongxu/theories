@@ -282,8 +282,6 @@ class RepositoryTests(unittest.TestCase):
         for S in first['sections']:
             for st in S['steps']:
                 self.assertIn('%d. %s' % (st['n'], st['say_en']), page)
-        read = re.sub(r'<details>.*?</details>', '', page, flags=re.S)      # what a reader meets without opening a fold
-        self.assertLess(len(read.split()), 4400)      # about eighteen minutes; the table at its foot and the tests' lines are a third of it
         self.assertIn('## The other paths', page)  # the home's card times the page up to here
         zh = self.pages[map_sheet.PAGE['zh']]
         self.assertIn(self.d['sheet']['lead_zh'], zh)

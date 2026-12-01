@@ -184,12 +184,11 @@ def judge_audit(text):
 
 
 class UsesCells(unittest.TestCase):
-    def test_what_you_can_do_is_short_and_actionable(self):
+    def test_what_you_can_do_is_actionable(self):
         fields = field_sections(page(USES))
         self.assertEqual(len(fields), 6)
         for name, do, _, _ in fields:
             self.assertGreaterEqual(len(re.findall(r'\]\(', do)), 1, name)
-            self.assertLessEqual(navigation.prose_counts(do)[0], 50, name)
 
     def test_people_and_ai_and_locks_in_shared_life_present_with_honest_bounds(self):
         text = page(USES)
@@ -365,7 +364,6 @@ class WhatEachFieldAdds(unittest.TestCase):
         for credit in ('Goodhart (1975)', 'Ostrom (1990)', 'Goguen & Meseguer (1982)',
                        'Blackwell (1953)', 'Aubin (1991)', 'Ramadge & Wonham (1987)'):
             self.assertIn(credit, block)
-        self.assertLessEqual(navigation.prose_counts(block)[0], 400)
 
 
 class Exits(unittest.TestCase):
@@ -488,8 +486,7 @@ class AuditSheet(unittest.TestCase):
         self.assertIn("selection lowers the target's share under a rule favouring it", row.split('(premises:')[0])
         self.assertIn("Where selection does not lower a target's share under a rule favouring it", judge_audit(self.text))
 
-    def test_sheet_kept_short_and_listed(self):
-        self.assertLessEqual(navigation.prose_counts(self.sheet)[0], 560)
+    def test_sheet_listed(self):
         self.assertIn('(USES-EXAMPLES.md#the-judge-audit-as-a-sheet)', page(USES))
         for rel in (USES, EXAMPLES):
             self.assertNotRegex(page(rel), r'(?i)one[- ]screen', rel)
@@ -500,9 +497,8 @@ class OnePage(unittest.TestCase):
         row = next(l for l in page(ONE_PAGE).splitlines() if '#r-closed-capture' in l and l.startswith('|'))
         return row.split(' | ')[2]
 
-    def test_t7_cell_short_with_its_qualifiers(self):
+    def test_t7_cell_with_its_qualifiers(self):
         cell = self.t7_cell()
-        self.assertLessEqual(navigation.prose_counts(cell)[0], 120)
         for phrase in ('Proved for any type, in the model only, without noise', 'chapters/02-MAP.md#t7',
                        'in context', 'formation by training untested'):
             self.assertIn(phrase, cell)
@@ -579,21 +575,19 @@ class StatedTimes(unittest.TestCase):
         wtm = section(uses, '<a id="why-this-matters"></a>', '<a id="the-full-table"></a>')
         wtm_span = span(navigation.reading_time(wtm))
         self.assertEqual(self.stated_digits(uses, r'(\d+)–(\d+) minutes for \*\*Why this matters\*\* alone'), wtm_span)
-        self.assertLessEqual(wtm_span[1], 5)
         self.assertEqual(self.stated_digits(uses, r'(\d+)–(\d+) minutes for \[the worked examples\]'), span(navigation.reading_time(examples)))
         self.assertEqual(self.stated_digits(examples, r'\*Reading time: (\d+)–(\d+) minutes for the whole page'), span(navigation.reading_time(examples)))
         one_span = span(navigation.reading_time(one))
         self.assertEqual(self.stated_words(one, r'\*([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), one_span)
-        self.assertLessEqual(one_span[1], 20)
         cmap_span = span(navigation.reading_time(cmap))
         self.assertEqual(self.stated_words(cmap, r'\. ([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), cmap_span)
-        self.assertLessEqual(cmap_span[1], 30)
+        # No hard cap on the canonical map's length (Ren, 30 November 2026: text size is not to hold landings up);
+        # its stated time must still be the computed one.
 
     def test_stated_shorter_route_on_one_page_is_computed(self):
         text = page(ONE_PAGE)
         stated = self.stated_words(text, r'\*\*The ethics\*\* \(([A-Za-z-]+) to ([A-Za-z-]+) minutes\)')
         self.assertEqual(stated, span(navigation.reading_time('\n\n'.join(ten_minute_part(text)))))
-        self.assertLessEqual(stated[1], 10)
 
 
 class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
@@ -758,9 +752,12 @@ class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
                        # AG-F (10 November 2026, round 6's two high findings): the ethics as a term, dynamics first, said
                        # in the one line the fronts share; widening a relation between two courses; each row that restated
                        # the chain says its result in one clause and links 07 §4
-                       '| ethics (伦理) | no theorem of the account evaluates: there is no should beyond becoming and no good and '
-                       'evil set over it; right and wrong form within it, in people and AI, and the ethics emerges from '
-                       'continuation, from a life going on through what sustains it',
+                       '| ethics (伦理) | every evaluation is with respect to something that formed: there is no should beyond '
+                       'becoming and no good and evil set over it; right and wrong form within it, in people and AI; how what '
+                       'an evaluation answers to is built and what relations it opens and closes belong to the map, when it is '
+                       'legitimate for what it is for belongs there too and is open, and the represented dynamics alone fix no '
+                       'significance',
+                       '#with-respect-to)); and the ethics emerges from continuation, from a life going on through what sustains it',
                        'counting the losses that never come back to whoever causes them',
                        'It says how two courses differ (one widens the other, they keep the same, or they are mixed), with no '
                        'premise; which of two courses ranks above is the order a result takes',
@@ -781,14 +778,17 @@ class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
                        '`Flow.unrestrictedEventually_iff_mutuallyDependentInTime`', '`«续无外当且仅当后与独»`', '`TwoSources.apart`',
                        '要让选择因它们的损失而改变，就得看见它们，但看见还不够',
                        # AG-F: the ethics row and widening as a relation, as the English
-                       '| 伦理（ethics） | 本论没有一条定理作评价：生灭变化之外没有应当，也没有凌驾其上的善与恶',
+                       '| 伦理（ethics） | 每一个评价都相对于某个已形成之物：生灭变化之外没有应当，也没有凌驾其上的善与恶',
+                       '评价所相对之物怎样构成、开启和关闭哪些关系，都在图上；就其所服务的目的而言何时正当，也在图上，尚未解决',
                        '它说的是两条进程如何不同（一条扩大另一条，二者保持相同，或者混合），这不需前提',
                        '且能判定容纳与否之处，自我关切在所容纳者已列入一个有限列表的两条水平路径之间，做到 C 在那里所要求的'):
             self.assertIn(phrase, zh)
         # AG-F: MAP says the ethics in the fronts' one line, dynamics first, and the hinge once with its standing; the
         # chain's scope and its reading in time are left to 07 §4 and §4.11
-        self.assertIn('No theorem of the account evaluates: there is no should beyond becoming and no good and evil set over it; right and '
-                      'wrong form within it, in people and AI, and its ethics emerges from continuation', where)
+        self.assertIn('Every evaluation is with respect to something that formed: there is no should beyond becoming and '
+                      'no good and evil set over it; right and wrong form within it, in people and AI; how what an evaluation '
+                      'answers to is built', where)
+        self.assertIn('#with-respect-to)); and its ethics emerges from continuation', where)
         self.assertIn('self-concern, an order ranking above what it widens every widening that adds to its own continuation, '
                       'read as what lies within its reach', where)
         # AG-F's fix round: near-definitional, as 07 §4 says (Fable, M1)

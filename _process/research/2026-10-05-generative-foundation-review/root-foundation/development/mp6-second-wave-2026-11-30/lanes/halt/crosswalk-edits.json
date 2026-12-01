@@ -1,0 +1,52 @@
+{
+ "row": "MP6",
+ "lane": "halt",
+ "made": "30 November 2026",
+ "what": "Narrow three fields in two crosswalk entries that the lane's records make incomplete. Written by the lane's independent reader.",
+ "apply_after": "the installation of the lane's three records, and edits 1 and 3 only together with landed-record-edits.json edit 1 (offered to the owner of readings-within-what-they-read). The old values are those at 1f98e8cbd6. The group coverage item of cxg-dynamics-physics-complexity ('A universal machine in a dynamic, ...') stays true and is not edited.",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-oi-anekanta",
+   "path": [
+    "targets",
+    2,
+    "says",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Theorem (any type): where a map moves every value, no member of a family of readings indexed by what it reads says the diagonal gap, so no family of claims says every reading. Gödel and halting lie outside its laws.",
+   "new": "Theorem (any type): where a map moves every value, no member of a family of readings indexed by what it reads says the diagonal gap, so no family of claims says every reading. Gödel lies outside its laws; read at halting in a numbered family, the claims gap is the-unhalted-diagonal-is-the-halting-set-of-no-member.",
+   "why": "The record's scope item on halting is narrowed to Gödel (landed-record-edits.json, edit 1, offered to its owner); apply only with that edit."
+  },
+  {
+   "n": 2,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-long-run-undecidable",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Proposed here: the account has this question's logical form. Within a list a run makes fewer than N changes, yet whether it changes again is decided only as a premise, and every run settling is exactly LPO, which computable models refute by the halting problem. Within a bound the question is a finite check. But LPO measures constructive strength, not computability, and no law embeds a universal machine, so no undecidable dynamics is stated. The link is mine; no record draws it.",
+   "new": "Proposed here: the account has this question's logical form. Within a list a run makes fewer than N changes, yet whether it changes again is decided only as a premise, and every run settling is exactly LPO, which computable models refute by the halting problem. Within a bound the question is a finite check. But LPO measures constructive strength, not computability. A numbered family of the core has a member universal under word'' whose halting no member decides (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing), but no law embeds such a family in a dynamic of the account, so no undecidable dynamics is stated. The link is mine; no record draws it.",
+   "why": "'no law embeds a universal machine' is now incomplete: a core family carries a universal member built from its own indices; what stays absent is its embedding in a dynamic."
+  },
+  {
+   "n": 3,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-long-run-undecidable",
+   "path": [
+    "targets",
+    3,
+    "says",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Theorem (any type): where a map moves every value, no member of a family of readings indexed by what it reads says the diagonal gap. Record: 'Gödel's incompleteness and the halting problem lie outside its laws: arithmetic coding and provability are not stated.'",
+   "new": "Theorem (any type): where a map moves every value, no member of a family of readings indexed by what it reads says the diagonal gap. The record keeps Gödel's incompleteness outside its laws. Applied to halting in any numbered family, the claims gap rules out a member whose halting set is the complement of diagonal halting.",
+   "why": "This paraphrases the proposed scope change in landed-record-edits.json edit 1. Apply the two together with the owner's agreement."
+  }
+ ]
+}

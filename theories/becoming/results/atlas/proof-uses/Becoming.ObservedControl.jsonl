@@ -1,12 +1,26 @@
 {"name": "Becoming.ObservedControl.Fork.aim_cert", "uses": ["Becoming.ObservedControl.Fork.arrive"]}
 {"name": "Becoming.ObservedControl.Fork.arrive", "uses": []}
+{"name": "Becoming.ObservedControl.Fork.closure_of_start", "uses": ["Becoming.ObservedControl.Fork.seen_along"]}
+{"name": "Becoming.ObservedControl.Fork.closure_of_twin", "uses": ["Becoming.ObservedControl.Fork.seen_along"]}
 {"name": "Becoming.ObservedControl.Fork.gfp_not_postFixed", "uses": ["Becoming.ObservedControl.Fork.left_observed", "Becoming.ObservedControl.Fork.right_observed", "Becoming.ObservedControl.Fork.twins_apart", "Becoming.ObservedControl.obsCert_iff_postFixed", "Becoming.ObservedControl.obsKernel_iff_gfp"]}
+{"name": "Becoming.ObservedControl.Fork.iterate_at_all_states", "uses": ["Becoming.ObservedControl.Fork.closure_of_twin", "Becoming.ObservedControl.Fork.left_observed", "Becoming.ObservedControl.Fork.right_observed", "Becoming.ObservedControl.Fork.start_at_three", "Becoming.ObservedControl.Fork.start_not_observed", "Becoming.ObservedControl.Fork.twin_not_at_three", "Becoming.ObservedControl.obsKernel_iff_gfp", "Becoming.«所闭之自反»"]}
+{"name": "Becoming.ObservedControl.Fork.iterate_not_kernel", "uses": ["Becoming.ObservedControl.Fork.left_observed", "Becoming.ObservedControl.Fork.start_at_three", "Becoming.ObservedControl.Fork.start_not_observed", "Becoming.ObservedControl.Fork.twin_not_at_three", "Becoming.ObservedControl.obsKernel_iff_gfp"]}
+{"name": "Becoming.ObservedControl.Fork.iterate_premises", "uses": ["Becoming.ObservedControl.Fork.obsOp_not_monotone"]}
 {"name": "Becoming.ObservedControl.Fork.left_observed", "uses": ["Becoming.ObservedControl.obsKernel_of_rest"]}
 {"name": "Becoming.ObservedControl.Fork.obsOp_not_monotone", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.ObservedControl.Fork.gfp_not_postFixed"]}
 {"name": "Becoming.ObservedControl.Fork.right_observed", "uses": ["Becoming.ObservedControl.obsKernel_of_rest"]}
+{"name": "Becoming.ObservedControl.Fork.seen_along", "uses": ["Becoming.«闭含所闭»"]}
+{"name": "Becoming.ObservedControl.Fork.start_at_one", "uses": ["Becoming.ObservedControl.Fork.closure_of_start"]}
+{"name": "Becoming.ObservedControl.Fork.start_at_three", "uses": ["Becoming.ObservedControl.Fork.closure_of_start", "Becoming.ObservedControl.Fork.start_not_at_two"]}
 {"name": "Becoming.ObservedControl.Fork.start_ctrl", "uses": ["Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.ControlKernel.postFixed_of_policyCert", "Becoming.ObservedControl.Fork.aim_cert"]}
+{"name": "Becoming.ObservedControl.Fork.start_not_at_two", "uses": ["Becoming.ObservedControl.Fork.start_at_one", "Becoming.ObservedControl.Fork.twin_not_at_one", "Becoming.«所闭之自反»"]}
 {"name": "Becoming.ObservedControl.Fork.start_not_observed", "uses": ["Becoming.ObservedControl.Fork.twins_apart"]}
 {"name": "Becoming.ObservedControl.Fork.strict", "uses": ["Becoming.ObservedControl.Fork.start_ctrl", "Becoming.ObservedControl.Fork.start_not_observed"]}
+{"name": "Becoming.ObservedControl.Fork.twin_at_two", "uses": ["Becoming.ObservedControl.Fork.closure_of_twin", "Becoming.ObservedControl.Fork.twin_not_at_one"]}
+{"name": "Becoming.ObservedControl.Fork.twin_closure", "uses": ["Becoming.«缘在所闭»"]}
+{"name": "Becoming.ObservedControl.Fork.twin_fails", "uses": []}
+{"name": "Becoming.ObservedControl.Fork.twin_not_at_one", "uses": ["Becoming.ObservedControl.Fork.twin_closure", "Becoming.ObservedControl.Fork.twin_fails"]}
+{"name": "Becoming.ObservedControl.Fork.twin_not_at_three", "uses": ["Becoming.ObservedControl.Fork.twin_at_two", "Becoming.ObservedControl.Fork.twin_closure", "Becoming.ObservedControl.Fork.twin_fails"]}
 {"name": "Becoming.ObservedControl.Fork.twins_apart", "uses": ["Becoming.ObservedControl.Fork.twins_split"]}
 {"name": "Becoming.ObservedControl.Fork.twins_split", "uses": []}
 {"name": "Becoming.ObservedControl.Offer.not_enough", "uses": ["Becoming.ObservedControl.obsCert_whole_one_iff"]}

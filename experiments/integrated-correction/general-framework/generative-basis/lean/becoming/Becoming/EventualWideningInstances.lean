@@ -1,5 +1,5 @@
 import Becoming.EventualWidening
-import Becoming.Verification
+import Becoming.RecordExtension
 import Becoming.Weightings
 
 /-!
@@ -15,9 +15,9 @@ do not say. No ethical predicate, ranking or axiom occurs.
   `l'` and its complement are both dense: every finite stretch is a stretch of a path that does,
   and of one that does not (`Web.eventually_dense`, `Web.not_eventually_dense`, by
   `Web.EventuallyWidens.of_agree_left`). So the reading is neither verifiable nor refutable
-  (`Web.eventually_neither`), and a practice fixed by the record can keep the verdict "eventually
-  widens `l'`" against every record (`Web.eventually_insulated`, by `insulates_iff_dense`). The
-  frame varies the first course only; the second is fixed and known in full.
+  (`Web.eventually_neither`, by `Sequences.neither_of_tail`), and a practice fixed by the record
+  can keep the verdict "eventually widens `l'`" against every record (`Web.eventually_insulated`,
+  by `insulates_iff_dense`). The frame varies the first course only; the second is fixed and known in full.
 * **Where the weighting characterization is silent.** A level path whose admissions a list holds
   (`Web.ListsAdmitted`, the hypothesis of `Web.widens_iff_every_weighting`) eventually widens
   nothing (`Web.not_eventually_of_listed`).
@@ -108,25 +108,20 @@ theorem splice_from {h t : Nat} {l m : Nat → C → Nat} (from_ : h ≤ t) :
 stretch of a level path that eventually widens `l'`. -/
 theorem eventually_dense (widens : W.EventuallyWidens m l') :
     Dense (fun r : Run (Sequences.process (C → Nat)) => W.EventuallyWidens r.act l') :=
-  fun r h => ⟨Sequences.run (splice h r.act m),
-    EventuallyWidens.of_agree_left (T := h) (fun _ from_ => (splice_from from_).symm) widens,
-    Sequences.agree_iff.mpr fun _ before => (splice_before before).symm⟩
+  Sequences.dense_of_tail m (fun same => EventuallyWidens.of_agree_left same widens)
 
 /-- **Not eventually widening `l'` is dense.** -/
 theorem not_eventually_dense :
     Dense (fun r : Run (Sequences.process (C → Nat)) => ¬ W.EventuallyWidens r.act l') :=
-  fun r h => ⟨Sequences.run (splice h r.act l'),
-    fun widens => EventuallyWidens.irrefl
-      (EventuallyWidens.of_agree_left (T := h) (fun _ from_ => splice_from from_) widens),
-    Sequences.agree_iff.mpr fun _ before => (splice_before before).symm⟩
+  Sequences.dense_of_tail (P := fun s => ¬ W.EventuallyWidens s l') l' (fun same widens =>
+    EventuallyWidens.irrefl (EventuallyWidens.of_agree_left (fun t le => (same t le).symm) widens))
 
 /-- **Neither verifiable nor refutable**, where some level path eventually widens `l'`. -/
 theorem eventually_neither (widens : W.EventuallyWidens m l') :
     ¬ Verifiable (fun r : Run (Sequences.process (C → Nat)) => W.EventuallyWidens r.act l') ∧
     ¬ Refutable (fun r : Run (Sequences.process (C → Nat)) => W.EventuallyWidens r.act l') :=
-  ⟨not_verifiable_of_adheres (r := Sequences.run m) (not_eventually_dense _) widens,
-   not_refutable_of_adheres (r := Sequences.run l') (eventually_dense widens _)
-     EventuallyWidens.irrefl⟩
+  (Sequences.neither_of_tail (P := fun s => W.EventuallyWidens s l')
+    (fun same => EventuallyWidens.of_agree_left same) widens (EventuallyWidens.irrefl (l := l'))).2
 
 /-- **The verdict can be insulated**: a practice fixed by the record keeps "eventually widens `l'`"
 against every record, where some level path eventually widens `l'`. -/

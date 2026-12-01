@@ -7,7 +7,8 @@ or a law: the module imports only Init, and every module of the core reaches it 
 `Becoming.Frame`.
 
 * **Natural numbers.** Cancellation, subtraction and the order (`add_right_cancel`,
-  `add_sub_of_le`, `le_dest`, `exists_add_of_le`, `sub_eq_zero_of_le`, `add_sub_turn`), products
+  `add_sub_of_le`, `le_dest`, `exists_add_of_le`, `sub_eq_zero_of_le`, `add_sub_turn`; two bookings of
+  one change agreeing where their takes and gives differ alike, `book_iff`), products
   (`mul_assoc_nat`, `mul_turn`, `add_mul_split`) and equality tests (`beq_self`) in the root
   namespace, and the lemmas of `Naturals`.
 * **Truth values, lists and options** (`ListTests`): how `&&`, `||`, `!`, `==`, `all`, `any`,
@@ -81,6 +82,20 @@ theorem add_sub_turn : ∀ x y : Nat, y + (x - y) = x + (y - x)
 theorem add_sub_turn_add (x y u : Nat) : y + (x - y + u) = x + (y - x + u) :=
   (Nat.add_assoc y (x - y) u).symm.trans ((congrArg (· + u) (add_sub_turn x y)).trans
     (Nat.add_assoc x (y - x) u))
+
+/-- Two ways of booking one change agree where the takes and gives differ alike. -/
+theorem book_iff {after before taken given taken' given' : Nat}
+    (alike : taken + given' = given + taken') :
+    after + taken = before + given ↔ after + taken' = before + given' := by
+  constructor
+  · intro book
+    apply add_right_cancel given
+    rw [Nat.add_assoc, Nat.add_comm taken' given, ← alike, ← Nat.add_assoc, book, Nat.add_assoc,
+      Nat.add_comm given given', ← Nat.add_assoc]
+  · intro book
+    apply add_right_cancel given'
+    rw [Nat.add_assoc, alike, ← Nat.add_assoc, Nat.add_right_comm after given taken', book,
+      Nat.add_right_comm before given' given]
 
 /-- As `Nat.add_sub_of_le`, with an empty axiom report. -/
 theorem add_sub_of_le : ∀ {m k : Nat}, m ≤ k → m + (k - m) = k

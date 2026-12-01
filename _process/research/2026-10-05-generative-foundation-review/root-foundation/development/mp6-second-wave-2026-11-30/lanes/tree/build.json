@@ -1,0 +1,54 @@
+{
+  "tree": "tmp/mp-wave2-2026-11-30/lanes/tree/overlay",
+  "build_dir": "~/.cache/becoming-lean/scratch/overlay-def3986af1ff39c3",
+  "modules": 97,
+  "ran": [
+    "BecomingTreeThresholdAxiomAudit",
+    "BecomingTreeThresholdSignatures",
+    "Becoming.TreeWeb",
+    "BecomingTreeWebAxiomAudit",
+    "Becoming.TreeSubcritical",
+    "BecomingTreeSubcriticalAxiomAudit",
+    "BecomingTreeSubcriticalSignatures",
+    "Becoming.TreeThreshold.PreludeOnly",
+    "Becoming.TreeWeb.PreludeOnly",
+    "Becoming.TreeSubcritical.PreludeOnly"
+  ],
+  "reused": 190,
+  "unclean": [],
+  "audits": {
+    "Becoming.WebSubcritical": {
+      "theorems": 43,
+      "declarations": 57,
+      "with_axioms": {}
+    },
+    "Becoming.TreeThreshold": {
+      "theorems": 74,
+      "declarations": 92,
+      "with_axioms": {}
+    },
+    "Becoming.TreeWeb": {
+      "theorems": 38,
+      "declarations": 60,
+      "with_axioms": {}
+    },
+    "Becoming.TreeSubcritical": {
+      "theorems": 7,
+      "declarations": 7,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "BecomingTreeThresholdAxiomAudit": 1.157,
+    "BecomingTreeThresholdSignatures": 0.362,
+    "Becoming.TreeWeb": 1.761,
+    "BecomingTreeWebAxiomAudit": 0.343,
+    "Becoming.TreeSubcritical": 1.014,
+    "BecomingTreeSubcriticalAxiomAudit": 0.357,
+    "BecomingTreeSubcriticalSignatures": 0.454,
+    "Becoming.TreeThreshold.PreludeOnly": 0.848,
+    "Becoming.TreeWeb.PreludeOnly": 1.845,
+    "Becoming.TreeSubcritical.PreludeOnly": 0.411
+  },
+  "scratch_folders_removed": 0
+}

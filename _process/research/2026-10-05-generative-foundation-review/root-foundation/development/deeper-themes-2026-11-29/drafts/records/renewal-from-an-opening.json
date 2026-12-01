@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "id": "renewal-from-an-opening",
+  "title": {
+    "en": "Renewal from an opening"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T20:16:55+00:00",
+  "statement": {
+    "en": "With decidable activity and kind equality, finite covers of activity and possibility, every possible kind realized and every arising kind admitted somewhere, the possible keeps widening exactly when it retains admissions and formations of kinds outside every finite list arise arbitrarily late."
+  },
+  "laws": [
+    {
+      "en": "With finite covers of activity and possibility at each step, decidable activity and kind equality, every possible kind realized somewhere and every arising kind admitted somewhere, keeping widening is equivalent to retaining every admission and finding a formation of a kind outside any given finite list arising at or after any specified step.",
+      "declarations": [
+        "Becoming.Reaching.keepsWidening_iff_kindsAriseOutside"
+      ]
+    },
+    {
+      "en": "For the reverse implication, retention, finite covers of the possible and admission of every arising kind suffice if for every finite list a formation of a kind outside it arises somewhere.",
+      "declarations": [
+        "Becoming.Reaching.keepsWidening_of_arising_outside"
+      ]
+    },
+    {
+      "en": "In a run with decided activity and kind equality, a widening held possible, realization, and an exact duplicate-free census returning within one bound, at or after any cutoff a formation of a kind outside any given list arises. Its kind is impossible with the part held at the cutoff and possible at a later state unreachable by held moves from that cutoff. Ceasing recurs.",
+      "declarations": [
+        "Becoming.Run.renewal_of_held_opening"
+      ]
+    },
+    {
+      "en": "If equal presence bits of a fixed finite list of kinds carry every later admission back on a tail, the possible cannot keep widening. With decided activity and kind equality and exact finite active lists, if equal sets of active kinds carry admissions back and the possible keeps widening, kinds outside every finite list arise arbitrarily late.",
+      "declarations": [
+        "Becoming.KindProfiles.not_keepsWidening_of_kind_profile",
+        "Becoming.KindProfiles.arising_outside_of_kind_profile"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Realization requires each admitted kind to occur in some active formation somewhere on the course. Admission requires the kind of every arising formation to be possible at some step. Neither requirement synchronizes the two steps."
+    },
+    {
+      "en": "For the forward implication, activity and kind equality are decidable and each active population has a finite cover. For the reverse, each snapshot of the possible has a finite cover and admissions persist."
+    },
+    {
+      "en": "In the held run a possible kind can be admitted in a state reachable using only moves preserving the supplied part. The finite active cover locates the arising. Duplicate-free exact counting with returns within one fixed bound supplies recurring ceasing."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Even with recurring arising and ceasing and a census of one, the two alternating formations may exhaust all active names while the held possible keeps widening. Realization fails.",
+      "kind": "non-implication",
+      "witness": "Becoming.KindProfiles.Alternating.two_formations_miss_possible_kinds"
+    },
+    {
+      "en": "Fresh kinds can arise arbitrarily late while the possible does not keep widening: when admissions are lost, when every kind is possible from the start (no finite snapshot cover), or when only kind zero is admitted (arisings not admitted).",
+      "kind": "non-implication",
+      "witness": "Becoming.OpeningCases.five_cases"
+    },
+    {
+      "en": "An accumulating population realizes every possible kind and keeps widening without any formation ceasing.",
+      "kind": "non-implication",
+      "witness": "Becoming.OpeningCases.five_cases"
+    },
+    {
+      "en": "If all natural names are always active, every growing finite prefix is realized but no formation arises. No finite list covers activity even at one step.",
+      "kind": "non-implication",
+      "witness": "Becoming.OpeningCases.always_active"
+    },
+    {
+      "en": "The held-run theorem supplies separate steps for the arising, the later admission and the ceasing. The formation names and their kind map are given.",
+      "kind": "scope"
+    },
+    {
+      "en": "With one kind the possible keeps widening while no kind arises outside [0]; realization fails.",
+      "kind": "non-implication",
+      "witness": "Becoming.OpeningCases.five_cases"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "detail": {
+        "en": "OpeningCases.five_cases tests loss, an already full possible, silent admission, a single active kind and accretion. The first three have arbitrarily late fresh arisings without widening. The fourth widens without fresh kinds and the fifth widens without ceasing."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "detail": {
+        "en": "OpeningCases.always_active has every natural name active throughout and a growing finite possible. In KindProfiles.Alternating.two_formations_miss_possible_kinds, every naming of two alternating formations leaves some possible kinds unrealized."
+      }
+    }
+  ],
+  "validation_scope": {
+    "en": "The row DT payload at 36cf73fab supplies the Lean sources. The combined core receipt and its declaration bindings are due at installation."
+  },
+  "next_delta": {
+    "en": "What determines the configurations and the next couplings through which a population realizes its kinds?"
+  },
+  "correspondence": {
+    "en": "The active list and the kind map determine what counts as a new kind here. Reading arising with ceasing beside 方生方死 is an interpretation."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+  "aliases": [
+    "Becoming.Reaching.keepsWidening_iff_kindsAriseOutside",
+    "Becoming.Run.renewal_of_held_opening"
+  ],
+  "dependencies": [
+    {
+      "id": "bounded-census-keeps-pace",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Run.renewal_of_held_opening applies Listed.ceasing_of_returning to the recurring arisings."
+      },
+      "interface": {
+        "output": {
+          "en": "Under a returning bounded exact census, recurring arising entails recurring ceasing."
+        },
+        "input": {
+          "en": "Use arisings outside the empty list to supply the recurring arisings."
+        },
+        "conditions": {
+          "en": "Activity is decidable and the exact duplicate-free census returns below or at a fixed bound arbitrarily late."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean"
+      }
+    },
+    {
+      "id": "where-the-possible-grows",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Run.renewal_of_held_opening applies Reaching.not_reach_of_grows to the new admission."
+      },
+      "interface": {
+        "output": {
+          "en": "A kind newly possible with the part held excludes held reachability from the earlier state to the later state."
+        },
+        "input": {
+          "en": "Distinguish the state at the cutoff from the later state that admits the arising kind."
+        },
+        "conditions": {
+          "en": "The same process, held-move relation and admission predicate are used at both states."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "sha256": "1a28d3dd21dbd9e87498f550f00591a37ae18320182bb5a166dc3e9e464b7533",
+      "declarations": [
+        "Becoming.Reaching.keepsWidening_iff_kindsAriseOutside",
+        "Becoming.Reaching.keepsWidening_of_arising_outside",
+        "Becoming.Run.renewal_of_held_opening",
+        "Becoming.KindProfiles.not_keepsWidening_of_kind_profile",
+        "Becoming.KindProfiles.arising_outside_of_kind_profile",
+        "Becoming.OpeningCases.five_cases",
+        "Becoming.OpeningCases.always_active",
+        "Becoming.KindProfiles.Alternating.two_formations_miss_possible_kinds"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",
+      "sha256": "ff6f2ba5ddcb739270d987a8ddc145ff6075df55a987f7debddd75fe90796a2f",
+      "declarations": [
+        "Becoming.Listed.ceasing_of_returning"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean",
+      "sha256": "9efd2732d6aed37c9251b23d5928bd46e52742cd6e52bf1c04ec8b606b8d1f40",
+      "declarations": [
+        "Becoming.Reaching.not_reach_of_grows"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "English record drafted from row DT for installation with the combined core receipt. Chinese text is owed."
+    },
+    {
+      "en": "zh owed — title, statement, laws[0–3], hypotheses[0–2], does_not_show[0–5], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：title, statement, laws[0–3], hypotheses[0–2], does_not_show[0–5], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]。"
+    }
+  ]
+}

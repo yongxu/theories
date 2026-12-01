@@ -82,7 +82,7 @@ For order-preserving maps the boundary between basins of attraction is unordered
   - Preserved conditions: A run of any process. [LastChange.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LastChange.lean)
 - related, not a proved adapter: [coupled-regimes](coupled-regimes.md). Two conditions each giving from what is left of both: under mutual support within a band a condition's point of no return is a least level that does not rise as its partner rises; a dependent ends after its partner; the regime is the uncoupled case.
 
-**Used by:** [coupled-regimes](coupled-regimes.md) · [regime-in-any-amounts](regime-in-any-amounts.md) · [when-success-spends-its-reserve](when-success-spends-its-reserve.md)
+**Used by:** [coupled-regimes](coupled-regimes.md) · [regime-in-any-amounts](regime-in-any-amounts.md) · [two-thresholds-on-the-draw-axis](two-thresholds-on-the-draw-axis.md) · [when-success-spends-its-reserve](when-success-spends-its-reserve.md)
 
 <a id="sources--来源"></a>
 ### Sources

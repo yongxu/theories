@@ -1,0 +1,228 @@
+{
+  "tree": "74165889eada",
+  "base": "main",
+  "full": false,
+  "jobs": 4,
+  "results": {
+    "secrets": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 9.9,
+      "log": "/Users/ren/theories/.git/gate/logs/secrets-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "strict": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 123.1,
+      "log": "/Users/ren/theories/.git/gate/logs/strict-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "links": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 16.2,
+      "log": "/Users/ren/theories/.git/gate/logs/links-74165889eada.log",
+      "reached_by": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/packet.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_board": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 14.5,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_board-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_index_render": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 0.3,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_index_render-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_machine_disk": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 0.3,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_machine_disk-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_machine_packages": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 0.4,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_machine_packages-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_machine_worktree": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.6,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_machine_worktree-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_scratch_prune": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 0.1,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_scratch_prune-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_stores": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 2.0,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_stores-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "test:test_wisdom": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 0.2,
+      "log": "/Users/ren/theories/.git/gate/logs/test:test_wisdom-74165889eada.log",
+      "reached_by": [
+        "_process/architecture/generated-manifest.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/INDEX.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl"
+      ],
+      "landings": null
+    },
+    "wisdom": {
+      "status": "passed",
+      "exit": 0,
+      "seconds": 1.5,
+      "log": "/Users/ren/theories/.git/gate/logs/wisdom-74165889eada.log",
+      "reached_by": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/PLAN.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/SECOND-READER-BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/kept.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/absent.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/links.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/packet.jsonl",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ur-unlinked-sayings-2026-11-30/lanes/L01/report.md"
+      ],
+      "landings": null
+    }
+  },
+  "failed": [],
+  "passed_alone_after_a_red_beside_others": [],
+  "before_the_gate": [
+    {
+      "step": "render",
+      "command": "python3 -B tools/research/gate.py hold -- make research-render",
+      "note": "commit the pages it writes; the strict check fails on any page a render would change"
+    }
+  ],
+  "note": null,
+  "restated": {
+    "sections": [],
+    "restated_at": {},
+    "note": "Re-read each line against its home, by a reader other than the author (RESULT-WORKFLOW, Integration and concurrent sessions)."
+  }
+}
+exit 0

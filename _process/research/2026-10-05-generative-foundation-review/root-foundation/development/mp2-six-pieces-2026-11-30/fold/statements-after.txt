@@ -1,0 +1,619 @@
+### decidableSame
+local instance decidableSame (x y : Nat × Nat) : Decidable (Same x y)
+
+### next
+def next (n u : Nat) : Nat
+
+### Near
+def Near (n u v : Nat) : Prop
+
+### decidableNear
+instance decidableNear (n u v : Nat) : Decidable (Near n u v)
+
+### move
+def move (n u v : Nat) : Nat × Nat
+
+### turns
+def turns (n : Nat) (w : Nat → Nat) : Nat → Nat × Nat
+
+### next_last
+theorem next_last {n u : Nat} (last : u + 1 = n) : next n u = 0
+
+### next_succ
+theorem next_succ {n u : Nat} (notLast : ¬ u + 1 = n) : next n u = u + 1
+
+### move_self
+theorem move_self (n u : Nat) : move n u u = (0, 0)
+
+### move_forward
+theorem move_forward {n u v : Nat} (moved : ¬ v = u) (ahead : v = next n u) :
+    move n u v = (1, 0)
+
+### move_backward
+theorem move_backward {n u v : Nat} (moved : ¬ v = u) (notAhead : ¬ v = next n u) :
+    move n u v = (0, 1)
+
+### Near.symm
+theorem Near.symm {n u v : Nat} (near : Near n u v) : Near n v u
+
+### ne_add_two
+theorem ne_add_two (u : Nat) : ¬ u = u + 1 + 1
+
+### next_ne
+theorem next_ne {n : Nat} (two : 2 ≤ n) (u : Nat) : ¬ next n u = u
+
+### not_both_ahead
+theorem not_both_ahead {n u v : Nat} (three : 3 ≤ n) (ahead : v = next n u) :
+    ¬ u = next n v
+
+### move_reverse
+theorem move_reverse {n u v : Nat} (three : 3 ≤ n) (near : Near n u v) :
+    move n v u = swap (move n u v)
+
+### move_reverse_fails_two
+theorem move_reverse_fails_two : Near 2 0 1 ∧ ¬ move 2 1 0 = swap (move 2 0 1)
+
+### step_ahead
+theorem step_ahead {s U D u a b n : Nat} (h : s + U + n * b = u + D + n * a) :
+    s + (U + 1) + n * b = u + 1 + (D + 0) + n * a
+
+### wrap_ahead
+theorem wrap_ahead {s U D u a b n : Nat} (last : u + 1 = n)
+    (h : s + U + n * b = u + D + n * a) :
+    s + (U + 1) + n * b = 0 + (D + 0) + n * (a + 1)
+
+### step_behind
+theorem step_behind {s U D v a b n : Nat} (h : s + U + n * b = v + 1 + D + n * a) :
+    s + (U + 0) + n * b = v + (D + 1) + n * a
+
+### wrap_behind
+theorem wrap_behind {s U D v a b n : Nat} (last : v + 1 = n)
+    (h : s + U + n * b = 0 + D + n * a) :
+    s + (U + 0) + n * (b + 1) = v + (D + 1) + n * a
+
+### step_track
+theorem step_track {n u v s a b : Nat} {x : Nat × Nat} (near : Near n u v)
+    (h : s + x.1 + n * b = u + x.2 + n * a) :
+    ∃ a' b', s + (plus x (move n u v)).1 + n * b' = v + (plus x (move n u v)).2 + n * a'
+
+### turns_track
+theorem turns_track {n m : Nat} {w : Nat → Nat}
+    (near : ∀ t, t < m → Near n (w t) (w (t + 1))) :
+    ∀ t, t ≤ m → ∃ a b, w 0 + (turns n w t).1 + n * b = w t + (turns n w t).2 + n * a
+
+### closed_turns_whole
+theorem closed_turns_whole {n m : Nat} {w : Nat → Nat}
+    (near : ∀ t, t < m → Near n (w t) (w (t + 1))) (closed : w m = w 0) :
+    ∃ a b, Same (turns n w m) (n * a, n * b)
+
+### move_le
+theorem move_le (n u v : Nat) : (move n u v).1 + (move n u v).2 ≤ 1
+
+### turns_le
+theorem turns_le (n : Nat) (w : Nat → Nat) : ∀ t, (turns n w t).1 + (turns n w t).2 ≤ t
+
+### eq_of_wrap
+theorem eq_of_wrap {n U D : Nat} (hU : U < n) (hD : D < n) :
+    ∀ a b : Nat, U + n * b = D + n * a → U = D
+
+### short_closed_turns_zero
+theorem short_closed_turns_zero {n m : Nat} {w : Nat → Nat}
+    (near : ∀ t, t < m → Near n (w t) (w (t + 1))) (closed : w m = w 0) (short : m < n) :
+    Same (turns n w m) (0, 0)
+
+### closed_iff_turns_whole
+theorem closed_iff_turns_whole {n m : Nat} {w : Nat → Nat}
+    (first : w 0 < n) (last : w m < n) (near : ∀ t, t < m → Near n (w t) (w (t + 1))) :
+    w m = w 0 ↔ ∃ a b, Same (turns n w m) (n * a, n * b)
+
+### turns_congr
+theorem turns_congr {n : Nat} {w w' : Nat → Nat} :
+    ∀ {m : Nat}, (∀ t, t ≤ m → w t = w' t) → turns n w m = turns n w' m
+
+### plus_zero_left
+theorem plus_zero_left (x : Nat × Nat) : plus (0, 0) x = x
+
+### plus_zero_right
+theorem plus_zero_right : ∀ x : Nat × Nat, plus x (0, 0) = x
+
+### plus_assoc
+theorem plus_assoc (x y z : Nat × Nat) : plus (plus x y) z = plus x (plus y z)
+
+### plus_comm
+theorem plus_comm (x y : Nat × Nat) : plus x y = plus y x
+
+### swap_plus
+theorem swap_plus (x y : Nat × Nat) : plus (swap x) (swap y) = swap (plus x y)
+
+### same_of_loop
+theorem same_of_loop {x y : Nat × Nat} (loop : Same (plus x (swap y)) (0, 0)) : Same x y
+
+### same_cancel_left
+theorem same_cancel_left {p x y : Nat × Nat} (same : Same (plus p x) (plus p y)) : Same x y
+
+### rowSum
+def rowSum (h : Nat → Nat → Nat × Nat) (y : Nat) : Nat → Nat × Nat
+
+### colSum
+def colSum (v : Nat → Nat → Nat × Nat) (x : Nat) : Nat → Nat × Nat
+
+### stairSum
+def stairSum (h v : Nat → Nat → Nat × Nat) : Nat → Nat × Nat
+
+### Flat
+def Flat (N : Nat) (h v : Nat → Nat → Nat × Nat) : Prop
+
+### gridPotential
+def gridPotential (h v : Nat → Nat → Nat × Nat) (x y : Nat) : Nat × Nat
+
+### strip_same
+theorem strip_same {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) {x : Nat}
+    (hx : x < N) :
+    ∀ y, y ≤ N → Same (plus (colSum v x y) (h x y)) (plus (h x 0) (colSum v (x + 1) y))
+
+### potential_first
+theorem potential_first {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) {x y : Nat}
+    (hx : x < N) (hy : y ≤ N) :
+    Same (plus (gridPotential h v x y) (h x y)) (gridPotential h v (x + 1) y)
+
+### potential_second
+theorem potential_second (h v : Nat → Nat → Nat × Nat) (x y : Nat) :
+    gridPotential h v x (y + 1) = plus (gridPotential h v x y) (v x y)
+
+### flat_iff_potential
+theorem flat_iff_potential {N : Nat} {h v : Nat → Nat → Nat × Nat} :
+    Flat N h v ↔ ∃ P : Nat → Nat → Nat × Nat,
+      (∀ x y, x < N → y ≤ N → Same (plus (P x y) (h x y)) (P (x + 1) y)) ∧
+      (∀ x y, x ≤ N → y < N → Same (plus (P x y) (v x y)) (P x (y + 1)))
+
+### pathSum
+def pathSum (h v : Nat → Nat → Nat × Nat) : Nat → Nat → List Bool → Nat × Nat
+
+### pathEnd
+def pathEnd : Nat → Nat → List Bool → Nat × Nat
+
+### pathEnd_ge
+theorem pathEnd_ge : ∀ (p : List Bool) (x y : Nat), x ≤ (pathEnd x y p).1 ∧ y ≤ (pathEnd x y p).2
+
+### path_potential
+theorem path_potential {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
+    ∀ (p : List Bool) (x y x' y' : Nat), pathEnd x y p = (x', y') → x' ≤ N → y' ≤ N →
+      Same (plus (gridPotential h v x y) (pathSum h v x y p)) (gridPotential h v x' y')
+
+### path_independent
+theorem path_independent {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v)
+    {p q : List Bool} {x y x' y' : Nat} (ep : pathEnd x y p = (x', y'))
+    (eq' : pathEnd x y q = (x', y')) (hx : x' ≤ N) (hy : y' ≤ N) :
+    Same (pathSum h v x y p) (pathSum h v x y q)
+
+### rights
+def rights (k : Nat) : List Bool
+
+### ups
+def ups (k : Nat) : List Bool
+
+### stairs
+def stairs : Nat → List Bool
+
+### pathEnd_append
+theorem pathEnd_append : ∀ (p : List Bool) (x y : Nat) (q : List Bool),
+    pathEnd x y (p ++ q) = pathEnd (pathEnd x y p).1 (pathEnd x y p).2 q
+
+### pathSum_append
+theorem pathSum_append (h v : Nat → Nat → Nat × Nat) : ∀ (p : List Bool) (x y : Nat)
+    (q : List Bool), pathSum h v x y (p ++ q) =
+      plus (pathSum h v x y p) (pathSum h v (pathEnd x y p).1 (pathEnd x y p).2 q)
+
+### pathEnd_rights
+theorem pathEnd_rights : ∀ (k x y : Nat), pathEnd x y (rights k) = (x + k, y)
+
+### pathEnd_ups
+theorem pathEnd_ups : ∀ (k x y : Nat), pathEnd x y (ups k) = (x, y + k)
+
+### pathEnd_stairs
+theorem pathEnd_stairs : ∀ (k x : Nat), pathEnd x x (stairs k) = (x + k, x + k)
+
+### rights_sum
+theorem rights_sum (h v : Nat → Nat → Nat × Nat) (y : Nat) :
+    ∀ k x, plus (rowSum h y x) (pathSum h v x y (rights k)) = rowSum h y (x + k)
+
+### ups_sum
+theorem ups_sum (h v : Nat → Nat → Nat × Nat) (x : Nat) :
+    ∀ k y, plus (colSum v x y) (pathSum h v x y (ups k)) = colSum v x (y + k)
+
+### stairs_sum
+theorem stairs_sum (h v : Nat → Nat → Nat × Nat) :
+    ∀ k x, plus (stairSum h v x) (pathSum h v x x (stairs k)) = stairSum h v (x + k)
+
+### stair_same_upto
+theorem stair_same_upto {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
+    ∀ k, k ≤ N → Same (stairSum h v k) (gridPotential h v k k)
+
+### stair_same_row_then_column
+theorem stair_same_row_then_column {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
+    Same (stairSum h v N) (plus (rowSum h 0 N) (colSum v N N))
+
+### NearGrid
+structure NearGrid (N n : Nat)
+
+### NearRule
+structure NearRule (N n : Nat) extends NearGrid N n
+
+### hMove
+def hMove {N n : Nat} (F : NearGrid N n) (x y : Nat) : Nat × Nat
+
+### vMove
+def vMove {N n : Nat} (F : NearGrid N n) (x y : Nat) : Nat × Nat
+
+### rowTurns
+def rowTurns {N n : Nat} (F : NearGrid N n) : Nat × Nat
+
+### columnTurns
+def columnTurns {N n : Nat} (F : NearGrid N n) : Nat × Nat
+
+### stairTurns
+def stairTurns {N n : Nat} (F : NearGrid N n) : Nat → Nat × Nat
+
+### CellsFlat
+def CellsFlat {N n : Nat} (F : NearGrid N n) : Prop
+
+### StairFlat
+def StairFlat {N n : Nat} (F : NearGrid N n) : Prop
+
+### Anonymous
+def Anonymous {N n : Nat} (F : NearGrid N n) : Prop
+
+### Unanimous
+def Unanimous {n : Nat} (F : NearGrid n n) : Prop
+
+### stairTurns_eq
+theorem stairTurns_eq {N n : Nat} (F : NearGrid N n) :
+    ∀ k, stairTurns F k = stairSum (hMove F) (vMove F) k
+
+### rowSum_eq
+theorem rowSum_eq {N n : Nat} (F : NearGrid N n) :
+    ∀ m, rowSum (hMove F) 0 m = turns n (fun t => F.rule t 0) m
+
+### colSum_eq
+theorem colSum_eq {N n : Nat} (F : NearGrid N n) (x : Nat) :
+    ∀ m, colSum (vMove F) x m = turns n (fun t => F.rule x t) m
+
+### stair_turns_same_row_add_column_of_flat
+theorem stair_turns_same_row_add_column_of_flat {N n : Nat} (F : NearRule N n)
+    (flat : CellsFlat F.toNearGrid) :
+    Same (stairTurns F.toNearGrid N) (plus (rowTurns F.toNearGrid) (columnTurns F.toNearGrid))
+
+### loop4
+def loop4 (a b c d : Nat) : Nat → Nat
+
+### loop3
+def loop3 (a b c : Nat) : Nat → Nat
+
+### loop4_near
+theorem loop4_near {n a b c d : Nat} (ab : Near n a b) (bc : Near n b c) (cd : Near n c d)
+    (da : Near n d a) : ∀ t, t < 4 → Near n (loop4 a b c d t) (loop4 a b c d (t + 1))
+
+### loop3_near
+theorem loop3_near {n a b c : Nat} (ab : Near n a b) (bc : Near n b c) (ca : Near n c a) :
+    ∀ t, t < 3 → Near n (loop3 a b c t) (loop3 a b c (t + 1))
+
+### loop4_turns
+theorem loop4_turns (n a b c d : Nat) :
+    turns n (loop4 a b c d) 4 =
+      plus (plus (plus (plus (0, 0) (move n a b)) (move n b c)) (move n c d)) (move n d a)
+
+### loop3_turns
+theorem loop3_turns (n a b c : Nat) :
+    turns n (loop3 a b c) 3 = plus (plus (plus (0, 0) (move n a b)) (move n b c)) (move n c a)
+
+### cells_flat_of_five
+theorem cells_flat_of_five {N n : Nat} (five : 5 ≤ n) (F : NearGrid N n) : CellsFlat F
+
+### triangle_same
+theorem triangle_same {n a b c : Nat} (four : 4 ≤ n) (ab : Near n a b) (bc : Near n b c)
+    (ac : Near n a c) : Same (plus (move n a b) (move n b c)) (move n a c)
+
+### cells_flat_of_diagonal
+theorem cells_flat_of_diagonal {N n : Nat} (four : 4 ≤ n) (F : NearGrid N n)
+    (diag : ∀ x y, x < N → y < N → Near n (F.rule x y) (F.rule (x + 1) (y + 1))) :
+    CellsFlat F
+
+### stair_turns_same_row_add_column
+theorem stair_turns_same_row_add_column {N n : Nat} (five : 5 ≤ n) (F : NearRule N n) :
+    Same (stairTurns F.toNearGrid N) (plus (rowTurns F.toNearGrid) (columnTurns F.toNearGrid))
+
+### anonymous_stair_turns_even_of_flat
+theorem anonymous_stair_turns_even_of_flat {N n : Nat} (F : NearRule N n)
+    (flat : CellsFlat F.toNearGrid) (anon : Anonymous F.toNearGrid) :
+    ∃ a b, Same (stairTurns F.toNearGrid N) (n * (a + a), n * (b + b))
+
+### anonymous_stair_turns_even
+theorem anonymous_stair_turns_even {N n : Nat} (five : 5 ≤ n) (F : NearRule N n)
+    (anon : Anonymous F.toNearGrid) :
+    ∃ a b, Same (stairTurns F.toNearGrid N) (n * (a + a), n * (b + b))
+
+### stair_same_diagonal_upto
+theorem stair_same_diagonal_upto {N n : Nat} (F : NearGrid N n) (stair : StairFlat F) :
+    ∀ k, k ≤ N → Same (stairTurns F k) (turns n (fun k => F.rule k k) k)
+
+### stair_turns_same_diagonal_turns_of_stairFlat
+theorem stair_turns_same_diagonal_turns_of_stairFlat {N n : Nat} (F : NearGrid N n)
+    (stair : StairFlat F) : Same (stairTurns F N) (turns n (fun k => F.rule k k) N)
+
+### stairFlat_of_four
+theorem stairFlat_of_four {N n : Nat} (four : 4 ≤ n) (F : NearGrid N n)
+    (diag : ∀ k, k < N → Near n (F.rule k k) (F.rule (k + 1) (k + 1))) : StairFlat F
+
+### stair_turns_same_diagonal_turns
+theorem stair_turns_same_diagonal_turns {N n : Nat} (four : 4 ≤ n) (F : NearGrid N n)
+    (diag : ∀ k, k < N → Near n (F.rule k k) (F.rule (k + 1) (k + 1))) :
+    Same (stairTurns F N) (turns n (fun k => F.rule k k) N)
+
+### anonymous_diagonal_turns_even_of_flat
+theorem anonymous_diagonal_turns_even_of_flat {N n : Nat} (F : NearRule N n)
+    (flat : CellsFlat F.toNearGrid) (stair : StairFlat F.toNearGrid)
+    (anon : Anonymous F.toNearGrid) :
+    ∃ a b, Same (turns n (fun k => F.rule k k) N) (n * (a + a), n * (b + b))
+
+### unanimous_diagonal_next
+theorem unanimous_diagonal_next {n : Nat} (F : NearRule n n) (unan : Unanimous F.toNearGrid)
+    {t : Nat} (ht : t < n) : F.rule (t + 1) (t + 1) = next n t
+
+### unanimous_diagonal_upto
+theorem unanimous_diagonal_upto {n : Nat} (two : 2 ≤ n) (F : NearRule n n)
+    (unan : Unanimous F.toNearGrid) :
+    ∀ t, t ≤ n → turns n (fun k => F.rule k k) t = (t, 0)
+
+### unanimous_diagonal_turns_once
+theorem unanimous_diagonal_turns_once {n : Nat} (two : 2 ≤ n) (F : NearRule n n)
+    (unan : Unanimous F.toNearGrid) : Same (turns n (fun k => F.rule k k) n) (n, 0)
+
+### unanimous_diagonal_near
+theorem unanimous_diagonal_near {n : Nat} (F : NearRule n n) (unan : Unanimous F.toNearGrid) :
+    ∀ k, k < n → Near n (F.rule k k) (F.rule (k + 1) (k + 1))
+
+### anonymous_diagonal_not_odd_of_flat
+theorem anonymous_diagonal_not_odd_of_flat {N n : Nat} (F : NearRule N n)
+    (flat : CellsFlat F.toNearGrid) (stair : StairFlat F.toNearGrid)
+    (anon : Anonymous F.toNearGrid) {j l c : Nat}
+    (odd : j + l = c + c + 1) : ¬ Same (turns n (fun k => F.rule k k) N) (n * j, n * l)
+
+### no_anonymous_unanimous_of_flat_and_stair
+theorem no_anonymous_unanimous_of_flat_and_stair {n : Nat} (two : 2 ≤ n) (F : NearRule n n)
+    (flat : CellsFlat F.toNearGrid) (stair : StairFlat F.toNearGrid) :
+    ¬ (Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid)
+
+### no_anonymous_unanimous_of_flat
+theorem no_anonymous_unanimous_of_flat {n : Nat} (four : 4 ≤ n) (F : NearRule n n)
+    (flat : CellsFlat F.toNearGrid) : ¬ (Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid)
+
+### no_anonymous_unanimous_near_rule
+theorem no_anonymous_unanimous_near_rule {n : Nat} (five : 5 ≤ n) (F : NearRule n n) :
+    ¬ (Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid)
+
+### no_anonymous_unanimous_near_rule_of_diagonal
+theorem no_anonymous_unanimous_near_rule_of_diagonal {n : Nat} (four : 4 ≤ n) (F : NearRule n n)
+    (diag : ∀ x y, x < n → y < n → Near n (F.rule x y) (F.rule (x + 1) (y + 1))) :
+    ¬ (Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid)
+
+### fourTable
+def fourTable : Nat → Nat → Nat
+
+### upto_four
+theorem upto_four {P : Nat → Prop} (p0 : P 0) (p1 : P 1) (p2 : P 2) (p3 : P 3) (p4 : P 4) :
+    ∀ x, x ≤ 4 → P x
+
+### below_four
+theorem below_four {P : Nat → Prop} (p0 : P 0) (p1 : P 1) (p2 : P 2) (p3 : P 3) :
+    ∀ x, x < 4 → P x
+
+### four_within
+theorem four_within : ∀ x, x ≤ 4 → ∀ y, y ≤ 4 → fourTable x y < 4
+
+### four_nearFirst
+theorem four_nearFirst :
+    ∀ x, x < 4 → ∀ y, y ≤ 4 → Near 4 (fourTable x y) (fourTable (x + 1) y)
+
+### four_nearSecond
+theorem four_nearSecond :
+    ∀ x, x ≤ 4 → ∀ y, y < 4 → Near 4 (fourTable x y) (fourTable x (y + 1))
+
+### four_anon
+theorem four_anon : ∀ x, x ≤ 4 → ∀ y, y ≤ 4 → fourTable x y = fourTable y x
+
+### fourRule
+def fourRule : NearRule 4 4
+
+### not_same_of_ne
+theorem not_same_of_ne {x y : Nat × Nat} (apart : ¬ x.1 + y.2 = y.1 + x.2) : ¬ Same x y
+
+### four_places_admit
+theorem four_places_admit :
+    ∃ F : NearRule 4 4, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧ ¬ CellsFlat F.toNearGrid
+
+### threeTable
+def threeTable : Nat → Nat → Nat
+
+### upto_three
+theorem upto_three {P : Nat → Prop} (p0 : P 0) (p1 : P 1) (p2 : P 2) (p3 : P 3) :
+    ∀ x, x ≤ 3 → P x
+
+### below_three
+theorem below_three {P : Nat → Prop} (p0 : P 0) (p1 : P 1) (p2 : P 2) : ∀ x, x < 3 → P x
+
+### near_three
+theorem near_three : ∀ u, u < 3 → ∀ v, v < 3 → Near 3 u v
+
+### three_within
+theorem three_within : ∀ x, x ≤ 3 → ∀ y, y ≤ 3 → threeTable x y < 3
+
+### three_nearFirst
+theorem three_nearFirst :
+    ∀ x, x < 3 → ∀ y, y ≤ 3 → Near 3 (threeTable x y) (threeTable (x + 1) y)
+
+### three_nearSecond
+theorem three_nearSecond :
+    ∀ x, x ≤ 3 → ∀ y, y < 3 → Near 3 (threeTable x y) (threeTable x (y + 1))
+
+### three_nearBoth
+theorem three_nearBoth :
+    ∀ x, x < 3 → ∀ y, y < 3 → Near 3 (threeTable x y) (threeTable (x + 1) (y + 1))
+
+### three_anon
+theorem three_anon : ∀ x, x ≤ 3 → ∀ y, y ≤ 3 → threeTable x y = threeTable y x
+
+### threeRule
+def threeRule : NearRule 3 3
+
+### three_places_admit_diagonal
+theorem three_places_admit_diagonal :
+    ∃ F : NearRule 3 3, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧
+      (∀ x y, x < 3 → y < 3 → Near 3 (F.rule x y) (F.rule (x + 1) (y + 1))) ∧
+      ¬ CellsFlat F.toNearGrid
+
+### natMin_comm
+theorem natMin_comm (a b : Nat) : CoreHelpers.natMin a b = CoreHelpers.natMin b a
+
+### natMin_step
+theorem natMin_step (x y : Nat) :
+    CoreHelpers.natMin (x + 1) y = CoreHelpers.natMin x y ∨
+      CoreHelpers.natMin (x + 1) y = CoreHelpers.natMin x y + 1
+
+### natMin_step_right
+theorem natMin_step_right (x y : Nat) :
+    CoreHelpers.natMin x (y + 1) = CoreHelpers.natMin x y ∨
+      CoreHelpers.natMin x (y + 1) = CoreHelpers.natMin x y + 1
+
+### near_natMin
+theorem near_natMin {m t t' : Nat} (step : t' = t ∨ t' = t + 1) :
+    Near (m + 1) (CoreHelpers.natMin t m) (CoreHelpers.natMin t' m)
+
+### cutGrid
+def cutGrid (m : Nat) : NearGrid (m + 1) (m + 1)
+
+### cut_wall
+theorem cut_wall {m : Nat} (one : 1 ≤ m) :
+    ∃ G : NearGrid (m + 1) (m + 1), Anonymous G ∧ Unanimous G ∧
+      ¬ ∀ y, y ≤ m + 1 → G.rule (m + 1) y = G.rule 0 y
+
+### chairRule
+def chairRule {n : Nat} (pos : 0 < n) : NearRule n n
+
+### chair_wall
+theorem chair_wall {n : Nat} (one : 1 < n) :
+    ∃ F : NearRule n n, Unanimous F.toNearGrid ∧ ¬ Anonymous F.toNearGrid
+
+### fixedRule
+def fixedRule {n : Nat} (pos : 0 < n) : NearRule n n
+
+### fixed_wall
+theorem fixed_wall {n : Nat} (one : 1 < n) :
+    ∃ F : NearRule n n, Anonymous F.toNearGrid ∧ ¬ Unanimous F.toNearGrid
+
+### jumpRule
+def jumpRule (n x y : Nat) : Nat
+
+### not_near_two_zero
+theorem not_near_two_zero (k : Nat) : ¬ Near (k + 5) 2 0
+
+### jump_wall
+theorem jump_wall (k : Nat) :
+    ∃ rule : Nat → Nat → Nat, (∀ x y, rule x y = rule y x) ∧
+      (∀ x, x < k + 5 → rule x x = x) ∧
+      (∀ x y, x ≤ k + 5 → y ≤ k + 5 → rule x y < k + 5) ∧
+      (∀ y, rule (k + 5) y = rule 0 y) ∧ (∀ x, rule x (k + 5) = rule x 0) ∧
+      ¬ ∀ x y, x ≤ k + 5 → y < k + 5 → Near (k + 5) (rule x y) (rule x (y + 1))
+
+### each_condition_needed
+theorem each_condition_needed {n : Nat} (five : 5 ≤ n) :
+    (∃ F : NearRule n n, Unanimous F.toNearGrid ∧ ¬ Anonymous F.toNearGrid) ∧
+    (∃ F : NearRule n n, Anonymous F.toNearGrid ∧ ¬ Unanimous F.toNearGrid) ∧
+    (∃ G : NearGrid n n, Anonymous G ∧ Unanimous G ∧ ¬ ∀ y, y ≤ n → G.rule n y = G.rule 0 y) ∧
+    (∃ rule : Nat → Nat → Nat, (∀ x y, rule x y = rule y x) ∧ (∀ x, x < n → rule x x = x) ∧
+      (∀ x y, x ≤ n → y ≤ n → rule x y < n) ∧ (∀ y, rule n y = rule 0 y) ∧
+      (∀ x, rule x n = rule x 0) ∧
+      ¬ ∀ x y, x ≤ n → y < n → Near n (rule x y) (rule x (y + 1)))
+
+### flatThreeTable
+def flatThreeTable : Nat → Nat → Nat
+
+### flatThree_within
+theorem flatThree_within : ∀ x, x ≤ 3 → ∀ y, y ≤ 3 → flatThreeTable x y < 3
+
+### flatThreeRule
+def flatThreeRule : NearRule 3 3
+
+### flatThree_cells
+theorem flatThree_cells : ∀ x, x < 3 → ∀ y, y < 3 →
+    Same (plus (hMove flatThreeRule.toNearGrid x y) (vMove flatThreeRule.toNearGrid (x + 1) y))
+      (plus (vMove flatThreeRule.toNearGrid x y) (hMove flatThreeRule.toNearGrid x (y + 1)))
+
+### flatThree_anon
+theorem flatThree_anon : ∀ x, x ≤ 3 → ∀ y, y ≤ 3 → flatThreeTable x y = flatThreeTable y x
+
+### three_places_admit_flat
+theorem three_places_admit_flat :
+    ∃ F : NearRule 3 3, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧
+      CellsFlat F.toNearGrid ∧ ¬ StairFlat F.toNearGrid
+
+### oneRule
+def oneRule : NearRule 1 1
+
+### one_anon
+theorem one_anon : Anonymous oneRule.toNearGrid
+
+### one_unan
+theorem one_unan : Unanimous oneRule.toNearGrid
+
+### one_flat
+theorem one_flat : CellsFlat oneRule.toNearGrid
+
+### one_stair
+theorem one_stair : StairFlat oneRule.toNearGrid
+
+### flat_and_stair_each_needed
+theorem flat_and_stair_each_needed :
+    (∃ F : NearRule 4 4, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧
+      StairFlat F.toNearGrid ∧ ¬ CellsFlat F.toNearGrid) ∧
+    (∃ F : NearRule 3 3, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧
+      CellsFlat F.toNearGrid ∧ ¬ StairFlat F.toNearGrid) ∧
+    (∃ F : NearRule 1 1, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧
+      CellsFlat F.toNearGrid ∧ StairFlat F.toNearGrid)
+
+### four_stair_turns_once
+theorem four_stair_turns_once :
+    Anonymous fourRule.toNearGrid ∧ Same (stairTurns fourRule.toNearGrid 4) (4, 0)
+
+### twoTable
+def twoTable : Nat → Nat → Nat
+
+### upto_two
+theorem upto_two {P : Nat → Prop} (p0 : P 0) (p1 : P 1) (p2 : P 2) : ∀ x, x ≤ 2 → P x
+
+### below_two
+theorem below_two {P : Nat → Prop} (p0 : P 0) (p1 : P 1) : ∀ x, x < 2 → P x
+
+### near_two
+theorem near_two : ∀ u, u < 2 → ∀ v, v < 2 → Near 2 u v
+
+### two_within
+theorem two_within : ∀ x, x ≤ 2 → ∀ y, y ≤ 2 → twoTable x y < 2
+
+### two_anon
+theorem two_anon : ∀ x, x ≤ 2 → ∀ y, y ≤ 2 → twoTable x y = twoTable y x
+
+### twoRule
+def twoRule : NearRule 2 2
+
+### two_diag
+theorem two_diag :
+    ∀ x y, x < 2 → y < 2 → Near 2 (twoRule.rule x y) (twoRule.rule (x + 1) (y + 1))
+
+### anonymous_unanimous_near_exists_iff
+theorem anonymous_unanimous_near_exists_iff {n : Nat} :
+    (∃ F : NearRule n n, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid) ↔ 1 ≤ n ∧ n ≤ 4
+
+### anonymous_unanimous_diagonal_near_exists_iff
+theorem anonymous_unanimous_diagonal_near_exists_iff {n : Nat} :
+    (∃ F : NearRule n n, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧
+      ∀ x y, x < n → y < n → Near n (F.rule x y) (F.rule (x + 1) (y + 1))) ↔ 1 ≤ n ∧ n ≤ 3

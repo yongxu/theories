@@ -1,0 +1,63 @@
+{
+  "tree": "/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined-9/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-753e081392848ba3",
+  "modules": 101,
+  "ran": [
+    "Becoming.WeightedCourses",
+    "BecomingWeightedCoursesAxiomAudit",
+    "Becoming.SymmetryLadder",
+    "BecomingSymmetryLadderAxiomAudit",
+    "Becoming.CoarserSteps",
+    "BecomingCoarserStepsAxiomAudit",
+    "Becoming.RecurrentCore",
+    "BecomingRecurrentCoreAxiomAudit",
+    "Becoming.ReturnInReadings",
+    "BecomingReturnInReadingsAxiomAudit"
+  ],
+  "reused": 97,
+  "unclean": [],
+  "audits": {
+    "Becoming.ConjugatePairing": {
+      "theorems": 20,
+      "declarations": 26,
+      "with_axioms": {}
+    },
+    "Becoming.WeightedCourses": {
+      "theorems": 240,
+      "declarations": 305,
+      "with_axioms": {}
+    },
+    "Becoming.SymmetryLadder": {
+      "theorems": 56,
+      "declarations": 86,
+      "with_axioms": {}
+    },
+    "Becoming.CoarserSteps": {
+      "theorems": 30,
+      "declarations": 34,
+      "with_axioms": {}
+    },
+    "Becoming.RecurrentCore": {
+      "theorems": 148,
+      "declarations": 166,
+      "with_axioms": {}
+    },
+    "Becoming.ReturnInReadings": {
+      "theorems": 62,
+      "declarations": 76,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.WeightedCourses": 1.551,
+    "BecomingWeightedCoursesAxiomAudit": 0.394,
+    "Becoming.SymmetryLadder": 0.518,
+    "BecomingSymmetryLadderAxiomAudit": 0.369,
+    "Becoming.CoarserSteps": 0.464,
+    "BecomingCoarserStepsAxiomAudit": 0.347,
+    "Becoming.RecurrentCore": 1.081,
+    "BecomingRecurrentCoreAxiomAudit": 0.365,
+    "Becoming.ReturnInReadings": 0.619,
+    "BecomingReturnInReadingsAxiomAudit": 0.318
+  }
+}

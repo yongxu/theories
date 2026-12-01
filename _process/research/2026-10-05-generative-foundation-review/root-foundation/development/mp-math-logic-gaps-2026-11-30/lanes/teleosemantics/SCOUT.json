@@ -1,0 +1,88 @@
+{
+ "lane": "teleosemantics (row MP, lane 12): Millikan, a reading's content fixed by what its consumers were selected for",
+ "read": "I read all of BRIEF.md. I grepped the statement stock (tmp/theorem-stock-survey-2026-11-29/map/stmts.jsonl) by shape: supervene, factor, not_entails, ParamIndep, Determines, Equivariant. Opened the Lean of: Kernel/Modal.lean §1-3 (Box, Closed, factorizing_cert_iff_closed, agree_refutes_closed_cert, exactSummary_iff_fibers, the ParamIndep firewall); Learning.lean lines 800-1130 (Determines, Lumped, Free, determines_lumped_iff, lumped_right_iff, every_determines_nothing, Training.Through/AgreeOn/loss_through/unselected_beyond_data/fit_right_iff, selects_right_iff, the Shift witness); Unread.lean in full; Training.lean (header, trained_alike_beyond_closure); Retrodiction.lean (header, reading_right_iff); Frame.lean agree_refutes_factorizing_cert; EvaluativeIndependence context_indexed_not_entails; the headers of Selection*, BeyondCoupling, SelectionGap, Histories, Identification, Counterfactual, SecuredContent and ReadingLoop; ShownOrder.lean and ReadingLoop.lean readings, where Armstrong–Mindermann is named as lying outside; periphery universal-ethics/evolution-connectionism/LearningCorrespondence.lean (uniform_determines, nonuniform_not_determined). Records read: what-readings-fix-of-the-unread, generalization-through-lumping, selection-when-the-lumping-changes, a-commuting-learner-drives-no-unread-choice, standings-not-read-off-the-occurrence-model. Chapters: 03 §6, §11, §12 and the Open list; 05's code theorems (SharedCodes, CountedCodes). Crosswalk: every entry file grepped. There is no teleosemantics, Millikan, Dretske, misrepresentation or Swampman entry; systems-cybernetics has teleology as feedback. Earlier research: _process/.../history/root-foundation/KNOWLEDGE-CONTENT-AND-ERROR.md §6-7 and KNOWLEDGE-SOURCES.md (Millikan 1989, pp. 281-288, read on 8 Oct; Shea, Godfrey-Smith and Cao 2018). Other rows: row LG's Becoming.Soundness on branch claude/lg-stage3-20261129; row PL's worktree (FreeMass.lean, UnseenOnAverage.lean); row SY's THE-LADDER.md (its orbit law was withdrawn); tmp/math-philosophy-gaps-2026-11-30/FINDINGS.md item 7. A repo-wide git grep for Millikan, teleosem, swampman, proper function, selected for, Sober and Armstrong found only the research-history notes above and the ShownOrder/ReadingLoop readings. Nothing was built or run, and no file was written.",
+ "existing": [
+  {
+   "decl": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean:125",
+   "what": "Swampman, the brief's possible theorem, is this law. Take Agree to be 'same present dispositions', and two items that agree but differ in content. Then every disposition-closed certificate of content either misses a case (if sound) or certifies a false one (if complete), and none is both. Frame.agree_refutes_factorizing_cert (Frame.lean:334) is the same statement in Respects form."
+  },
+  {
+   "decl": "Becoming.Kernel.Modal.factorizing_cert_iff_closed; Becoming.Kernel.Modal.exactSummary_iff_fibers",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean:114, :196",
+   "what": "Exactly when content supervenes on dispositions. An exact disposition-closed certificate of content exists exactly where content is closed under 'same disposition'. A summary has an exact decoder exactly where its fibres keep contextual agreement."
+  },
+  {
+   "decl": "Becoming.Kernel.Modal.ParamIndep.not_entails_dep; ParamIndep.entails_iff_universal_at_dep",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean:268, :301",
+   "what": "The brief's 'evaluative-independence or not_entails case', with the parameter V taken as the selection history. A law of the present dynamics decides whether a reading is correct exactly where every history gives the same verdict. This is already Firewall 2."
+  },
+  {
+   "decl": "Becoming.Learning.determines_lumped_iff; Becoming.Learning.lumped_determines",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean:867, :858",
+   "what": "Derived content at a token never selected. The history fixes the consumer's response there exactly where the consumer's lumping ties the token to a selected one; this needs a listed history, a decided lumping and two values. With an empty history (data = []), nothing is fixed anywhere: Swampman as the empty case."
+  },
+  {
+   "decl": "Becoming.Learning.lumped_right_iff; Becoming.Learning.lumped_world_right",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean:884, :892",
+   "what": "Misrepresentation. When the response is fixed through a lump shared with a selected token, it is right exactly where the world takes one value at both. Example: a frog that cannot tell a BB from a fly is fixed to snap at the BB, and is wrong exactly because 'food' differs across that lump."
+  },
+  {
+   "decl": "Becoming.Learning.twin_selected; Becoming.Learning.free_lumped; Becoming.Learning.Training.unselected_beyond_data; Becoming.Learning.every_determines_nothing",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unread.lean:104, :87; Learning.lean:958, :913",
+   "what": "The disjunction problem. Where no selected token shares the novel token's lump, every selection through agreement on the history admits a selected twin with any response there. So 'fly' and 'fly-or-BB' are not told apart by any selection through the history. Learning.Cue.seen_twin (Unread.lean:168) is the witness."
+  },
+  {
+   "decl": "Becoming.Learning.Training.fit_right_iff; periphery LearningCorrespondence.uniform_determines / nonuniform_not_determined",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean:970; universal-ethics/evolution-connectionism/LearningCorrespondence.lean:91, :109",
+   "what": "Relational proper functions (Millikan's bee dance). A structured class, not only a lump, can fix novel tokens, exactly where the class determines them. The compositional case is checked."
+  },
+  {
+   "decl": "Becoming.Learning.selects_right_iff; Becoming.Learning.Training.loss_through",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean:1058, :947",
+   "what": "Sober's selection-for. A selection through a map selects exactly the p-alternatives exactly where p is read off the map. Every selection computed from payoffs on the history is through agreement on that history."
+  },
+  {
+   "decl": "Becoming.Training.trained_alike_beyond_closure",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Training.lean:718",
+   "what": "The content horizon, the alignment face. No training through a reward's couplings installs a difference beyond the reward's coupling closure, so a selected reading cannot have as its content a condition the selector does not couple into."
+  },
+  {
+   "decl": "Becoming.Retrodiction.reading_right_iff",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retrodiction.lean:115",
+   "what": "Reading a present item's content means naming its source history. Present records fix it exactly where every rival history that gives the same packet with another content is separated by some dated control."
+  },
+  {
+   "decl": "Becoming.SharedCodes.synonyms_read_iff; SharedCodes.impose_privileges_forms; Becoming.CountedCodes.never_shared",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SharedCodes.lean:1323, :1046; CountedCodes.lean:216",
+   "what": "The Lewis signalling face. In a symmetric code, conventional content needs something to break the symmetry (a start, an order, chance); no symmetric deterministic law supplies it."
+  },
+  {
+   "decl": "Becoming.FreeMass.errs_only_where_free; FreeMass.free_twin_error_eq (unlanded, row PL)",
+   "file": ".claude/worktrees/probabilistic-learning-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean:82, :151",
+   "what": "The weighted form of the indeterminacy: error only on unread lumps, and the twin's error equal to the free mass."
+  },
+  {
+   "decl": "Becoming.Soundness.SoundFor; Becoming.Soundness.BestSound (unlanded, row LG)",
+   "file": "branch claude/lg-stage3-20261129: experiments/.../becoming/Becoming/Soundness.lean",
+   "what": "'A standard and what it is for', with the target T supplied. Teleosemantics is an account of how such a T forms by selection; the laws above say how far a history fixes it."
+  }
+ ],
+ "held_by_other_row": "No row holds teleosemantics. Three rows are adjacent. Row PL holds the weighted form of the indeterminacy (Becoming.FreeMass, branch claude/probabilistic-learning-20261129). Row LG holds 'a standard and what it is for' with T supplied (Becoming.Soundness, branch claude/lg-stage3-20261129). Row SY holds groups and orbits (branch claude/symmetry-ladder-20261129), which the one deferred orbit law below would need.",
+ "proposals": [
+  {
+   "name": "Learning.carried_determines and Learning.carried_determines_iff (DEFERRED: not for this lane)",
+   "placement": "core (Init only, 0 axioms), deferred. Stack it on row SY's rung-2 group action once that lands. Owner: SY or the learning owner. Not to be built in row MP.",
+   "module": "Becoming.CarriedContent (proposed; or a section of SY's ladder module)",
+   "statement": "variable {I V T : Type}. def Carries (on : T → I → I) (onV : T → V → V) (g : I → V) : Prop := ∀ t i, g (on t i) = onV t (g i). (1) theorem carried_determines {on onV} {D : I → Prop} {x : I} (reach : ∃ d t, D d ∧ on t d = x) : Learning.Determines (Carries on onV) D x, for any family of maps. (2) theorem carried_determines_iff, for a group action G on I and on V from SY's rung 2, with the stabilizer of x acting trivially on V, orbit membership of x decided with a witness, and data : List I: Learning.Determines (Carries G.act G.actV) (· ∈ data) x ↔ ∃ d, d ∈ data ∧ ∃ t, G.act t d = x. Its free direction is closed by Learning.Training.unselected_beyond_data.",
+   "joins": "(2)'s free direction calls Learning.Training.unselected_beyond_data and Learning.free_determines_iff. The invariant case (onV = id) should reduce to Learning.determines_lumped_iff with π the orbit map, and that reduction must be stated by proof term for the item to count as a join.",
+   "advances": "This is the one teleosemantic theorem not found in what was read. It states exactly how far a selection fixes the content of tokens never selected when the consumer carries a relation (Millikan's relational proper functions, the bee dance). The orbits of selected tokens are fixed; everywhere else a selected twin takes any content. For alignment it gives a design principle for content off the training distribution: build the relation in. It would make the lumping law a case only through the orbit-map reduction, and is elementary in content (invariant learning).",
+   "classical_remainder": "None, if the group is listed and orbit membership is decided. Over an infinite group with undecided orbit membership, the exact form needs the same decidability that Learning.determines_lumped_iff takes; that is not a principle like LPO.",
+   "est_lines": 180
+  }
+ ],
+ "test_that_could_fail": "Frozen now. (T1) A compile check of the telling. One throwaway scratch file in the lane folder, never landed, holds five examples on Bool × Bool occasions (first bit: fly or BB; second bit: food), as in Learning.Cue. Each must close by one term application of the named theorem, plus rfl or nomatch witness facts and decidability instances only, with an empty axiom report. (a) Kernel.Modal.agree_refutes_closed_cert, third conjunct, refutes an exact certificate of 'content = food' over two histories with one present disposition. (b) (Learning.determines_lumped_iff two).mp at data := [] yields False (Swampman fixes nothing). (c) Learning.lumped_right_iff shows the snap response wrong at a BB occasion lumped with a fly occasion where food differs (misrepresentation). (d) Learning.twin_selected gives a selected twin that agrees on every fly occasion and responds otherwise at a BB occasion the lumping separates (disjunction problem). (e) Learning.Training.loss_through shows that a selection by summed historical payoff meets (d)'s Through (AgreeOn history) premise. If any face needs a further lemma, or a premise the telling does not state (decided lump membership, two distinct values, a listed history), that face's sentence is narrowed or withdrawn. (T2) A recognition test under Rule 2. The telling reads Millikan's derived and relational content at novel tokens as Training.fit_right_iff's class, with lumping as its simplest case. It counts against the telling if Biosemantics (1989) or her 1984 book calls content determinate at a novel token that no constraint on the consumer's possible responses ties to any historically selected token. The telling then claims too much and must say so.",
+ "verdict": "telling-only",
+ "verdict_reason": "The brief's possible theorem, that content does not supervene on present dispositions, is not a new theorem. It is Kernel I's indistinguishability law (agree_refutes_closed_cert, with Agree taken as 'same present dispositions') and the firewall ParamIndep.entails_iff_universal_at_dep (with V taken as the selection history). Any formal model in which content is a function of history that separates one disposition-fibre gives the witness by construction. The deeper teleosemantic claims are also in the stock, in the vocabulary of what readings fix: derived content at novel tokens (determines_lumped_iff, fit_right_iff), misrepresentation (lumped_right_iff), the disjunction problem (twin_selected, unselected_beyond_data), Swampman as the empty history (determines_lumped_iff at data = []), selection-for (selects_right_iff) and the content horizon (trained_alike_beyond_closure). A Teleosemantics module would re-package Learning and Unread, against rule 4. What is missing is the telling. No crosswalk entry or chapter reading names Millikan, misrepresentation or the disjunction problem; the only accounts are in the October research history. It belongs as a crosswalk entry (modern-philosophy or psychology-alignment-logic) read against 03 §6 and §11, and as one Reading paragraph in 03 §11, the T1 test checking each face. The one Lean item not found in what was read is the orbit law for consumers that carry a relation (the proposal). It is elementary, needs row SY's group object for its exact form, and SY already withdrew a nearby orbit law because it shortened nothing. So it is recorded as deferred, not as a build for this lane.",
+ "risks": "1. Overclaiming in the telling. Millikan's content rests on Normal explanations and Normal conditions, not on partitions. Reading the consumer's selection history as Learning's data, and its lumping as what couples into it, is a correspondence, not a theorem, and must be written as a reading. 2. Re-packaging. A new teleosemantics module of instances would duplicate Learning and Unread and add islands; the brief and rule 4 both say to point. 3. Scope creep into value learning. ShownOrder.lean and ReadingLoop.lean name Armstrong–Mindermann's planner–reward non-identifiability as lying outside. It is tempting to fold it in here, but it concerns value inference, not content, and needs its own owner and statement; it is not proposed here. 4. The deferred orbit law is invariant-learning folklore, and its exact form needs group laws. Built before SY's group object lands, it would duplicate SY. Its claim to make determines_lumped_iff a case holds only if the orbit-map reduction is proved by term, not by recognition. 5. Row LG's Soundness keeps 'what a standard is for' supplied. A join saying 'T is formed by selection' would re-prove Training's laws in LG's vocabulary, so wait for LG to land before any such join. 6. Premises the telling must carry: twin_selected needs lump membership decided; the empty-history Swampman form needs two distinct values and a listed history; trained_alike_beyond_closure carries its nonanticipation, feasibility and through-coupling premises. 7. No Lean was run in this scout. Statements and line numbers were read from source at the time of reading. A worktree or branch moving later can shift them, so pin any reader with git show."
+}

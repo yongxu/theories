@@ -1,0 +1,404 @@
+{
+  "schema_version": 2,
+  "id": "when-to-inquire-and-when-to-respond",
+  "title": {
+    "en": "When to inquire and when to respond",
+    "zh": "何时探究，何时回应"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F02",
+  "reviewed_at_utc": "2026-11-29T20:39:09+00:00",
+  "statement": {
+    "en": "Given a choice over the readings, good moves chosen from readings exist exactly where each reading has one move good at every configuration giving it. Inquiry can resolve a conflict within a reading but changes the history the response occurs in, as the checked dosing case shows.",
+    "zh": "在读数上有选择时，由读数选出的好动作存在，恰当每个读数都有一个在给出它的每个构形上都好的动作。探究能化解一个读数之内的冲突，却改变回应所在的历史，如所检查的给药例所示。"
+  },
+  "laws": [
+    {
+      "en": "A choice of good moves made from a reading of the configurations always gives each reading one move good at every configuration giving it, with no premise; given a choice over the readings, the converse holds, so the two are equivalent. Finitely many listed readings have that choice with no premise.",
+      "zh": "由构形之读数作出的好动作之选择，总给每个读数一个在给出它的每个构形上都好的动作，无需前提；在读数上有选择时逆命题成立，二者等价。有限多个列出的读数无需前提即有此选择。",
+      "declarations": [
+        "Becoming.GuardHorizon.UniformPolicy",
+        "Becoming.GuardHorizon.FiberFeasible",
+        "Becoming.GuardHorizon.fiber_of_uniform",
+        "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible",
+        "Becoming.Viability.ChoiceOver",
+        "Becoming.Viability.choiceOver_fin"
+      ]
+    },
+    {
+      "en": "Moves good configuration by configuration need not be such a choice: in the witness of two configurations under one reading, each good only with its own move, no choice from that reading is good at both, while the reading telling them apart has one; a choice from a reading gives one from every finer reading compatible with it.",
+      "zh": "逐构形都好的动作未必构成这样的选择：在两个构形共一个读数、各只以自己的动作为好的见证中，由该读数作出的选择不能两处都好，而分辨二者的读数有之；由某读数作出的选择，给出与之相容的每个更细读数上的选择。",
+      "declarations": [
+        "Becoming.GuardHorizon.statewise_not_uniform",
+        "Becoming.GuardHorizon.discriminating_reading_uniform",
+        "Becoming.GuardHorizon.uniform_finer"
+      ]
+    },
+    {
+      "en": "For keeping a guard n more steps, given a choice over the readings, a choice from readings of admissible moves exists exactly where each reading has one move admissible at every configuration giving it; such a choice keeps the guard n + 1 steps from every configuration within it.",
+      "zh": "就使守护条件再保持 n 步而言，在读数上有选择时，由读数作出的可容许动作之选择存在，恰当每个读数都有一个在给出它的每个构形上都可容许的动作；这样的选择从守护条件内的每个构形起使之保持 n + 1 步。",
+      "declarations": [
+        "Becoming.GuardHorizon.Admissible",
+        "Becoming.GuardHorizon.uniform_iff",
+        "Becoming.GuardHorizon.uniform_viable"
+      ]
+    },
+    {
+      "en": "Periphery, for any types and a nonempty type of actions: a policy reading an observation is allowed on every represented history exactly where every observation class admits a common allowed action; two histories alike under the observation with no common allowed action admit no such policy.",
+      "zh": "外围，对任意类型且动作类型非空：读取观察的策略在每个被表示的历史上都被允许，恰当每个观察类都允许一个共同的动作；在观察下相同而无共同被允许动作的两个历史，不容这样的策略。",
+      "declarations": [
+        "InquiryChoice.observed_class_policy_iff",
+        "InquiryChoice.indistinguishable_conflict"
+      ]
+    },
+    {
+      "en": "Dosing case (level 8, a loss of 1 or 3 a step over two steps, the end to lie between 7 and 8, at most 5 to give): no immediate dose is admissible for both losses, while inquiry, dosing from the recorded loss, ends at 7 for each. From level 2 with loss 3 and a target of 1, the reading step takes the level to −1 before any response, where an immediate dose of 5 ends at 1.",
+      "zh": "给药例（水平 8，每步损失 1 或 3，共两步，终值须在 7 与 8 之间，至多可给 5）：没有即时剂量对两种损失都可容许，而探究按所记录的损失给药，两种情形都终于 7。从水平 2、损失 3、目标 1 出发，读取一步在任何回应之前使水平降到 −1，而即时给 5 终于 1。",
+      "declarations": [
+        "InquiryChoice.two_losses_have_no_common_immediate_dose",
+        "InquiryChoice.low_loss_inquiry",
+        "InquiryChoice.high_loss_inquiry",
+        "InquiryChoice.inquiry_can_cross_floor_before_response",
+        "InquiryChoice.early_response_keeps_floor"
+      ]
+    },
+    {
+      "en": "The supplied route selector chooses inquiry in the dosing case and, with the lower end at 3, the immediate dose 1, admissible for both losses and with loss 3 using 1044 units of work, against the 2088 of each inquiry run above; with only 4 to give it still chooses inquiry, whose run with loss 3 stops at level 2.",
+      "zh": "所给的路线选择器在给药例中选择探究；下端为 3 时选择即时剂量 1，它对两种损失都可容许，在损失 3 下所用功为 1044 单位，上述每次探究运行为 2088；只有 4 可给时它仍选择探究，其在损失 3 下的运行停在水平 2。",
+      "declarations": [
+        "InquiryChoice.shared_evidence_selects_inquiry",
+        "InquiryChoice.wide_tolerance_selects_immediate",
+        "InquiryChoice.immediate_is_robust_with_wider_tolerance",
+        "InquiryChoice.immediate_uses_less_work",
+        "InquiryChoice.selected_inquiry_can_lack_support"
+      ]
+    },
+    {
+      "en": "A second guard, checking that the dose the largest loss needs can be given, keeps the useful inquiry and refuses the one that stops; an immediate dose it selects is admissible for every loss in the range, and where it selects inquiry every loss in the range has an admissible dose and the level stays nonnegative through the reading step.",
+      "zh": "第二道守护检查最大损失所需的剂量能否给出，它保留有用的探究而拒绝会停下的那次；它所选的即时剂量对范围内每个损失都可容许；它选择探究时，范围内每个损失都有可容许的剂量，且水平经读取一步仍不为负。",
+      "declarations": [
+        "InquiryChoice.guarded_inquiry_has_feasible_correction",
+        "InquiryChoice.guarded_immediate_is_robust",
+        "InquiryChoice.repaired_selection_retains_useful_inquiry",
+        "InquiryChoice.repaired_selection_rejects_insufficient_support"
+      ]
+    },
+    {
+      "en": "Suppose a policy is best among the open acts at each listed candidate. If the reading cells do not all admit an open act tying its value at every positive-weight listed candidate in the cell, its weighted total strictly exceeds that of every rule choosing an open act at each reading. Given choice from cells into acts, this condition is also necessary.",
+      "declarations": [
+        "Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match",
+        "Becoming.HoldingReadingFit.held_reading_gains_iff"
+      ]
+    },
+    {
+      "en": "Call a reply rule successful when the inquiry is enabled at every designated start and its reply is good at every successor reached from each. Given choice from reading pairs into acts, such a rule exists exactly when the inquiry is enabled at every designated start and each pair of initial reading and step observation admits an act good at all successors reached with it.",
+      "declarations": [
+        "Becoming.InquiryReadingFit.inquiry_reply_iff"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The process, the readings, the guard, the horizon and which moves are good are supplied; the core equivalence takes a choice over the readings as a named hypothesis (ChoiceOver).",
+      "zh": "过程、读数、守护条件、时域与哪些动作为好均为给定；核心的等价以读数上的选择为具名假设（ChoiceOver）。"
+    },
+    {
+      "en": "The dosing model is supplied: a constant loss per step, recorded exactly by the reading step, an additive dose bounded by what is left to give, a two-step horizon, the target and the work each step draws; the selectors are supplied rules, and selecting draws no work.",
+      "zh": "给药模型为给定：每步损失恒定且由读取一步精确记录，剂量相加且以剩余可给者为界，时域两步，目标与每步所用之功；选择器为给定规则，选择本身不用功。"
+    },
+    {
+      "en": "The holding comparison uses a list of candidates with natural weights, a list of open acts and natural values. The supplied policy chooses an open act of maximal value at every listed candidate. Even a reading cell with no positive-weight listed candidate requires an open act."
+    },
+    {
+      "en": "The inquiry, designated starts, step relation, initial reading, observation of the step and requirement on its successor are supplied. A reply rule is defined on every reading pair, including pairs that no such step produces."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "How to acquire the observation classes or a choice over infinitely many readings: the equivalence assumes the choice, and existence of a policy is not an algorithm for it.",
+      "zh": "如何取得观察类，或无穷多读数上的选择：等价以该选择为前提，策略之存在不是求得它的算法。",
+      "kind": "scope"
+    },
+    {
+      "en": "That inquiry is better than immediate response, or the reverse: each wins in one checked case, and the selector that picks between them can pick an inquiry that stops.",
+      "zh": "探究优于即时回应，或反之：各在一个所查例中胜出，在二者间挑选的选择器可能挑中会停下的探究。",
+      "kind": "non-implication",
+      "witness": "InquiryChoice.selected_inquiry_can_lack_support"
+    },
+    {
+      "en": "The numbered dosing examples use fixed parameter values. The guarded selector’s guarantee covers every loss in the supplied interval if it selects inquiry or an immediate dose under the given two-step dose law.",
+      "kind": "scope"
+    },
+    {
+      "en": "The new inquiry law concerns one supplied inquiry. Selecting among inquiries and pricing the wait lie outside the comparison.",
+      "kind": "scope"
+    },
+    {
+      "en": "The proposed union of the selection, move, own-act and holding proofs was withdrawn. The holding case uses its own weighted tie law. The inquiry case invokes the fibre theorem on pairs of readings.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean",
+      "detail": {
+        "en": "The first selector chooses inquiry with only 4 to give, and the run stops at level 2, below the target (selected_inquiry_can_lack_support); the second guard refuses it.",
+        "zh": "第一个选择器在只有 4 可给时选择探究，运行停在低于目标的水平 2（selected_inquiry_can_lack_support）；第二道守护拒绝它。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "detail": {
+        "en": "One reading of two configurations, each needing a different move: each has a good move and no choice from the reading is good at both (statewise_not_uniform).",
+        "zh": "两个构形共一个读数，各需不同动作：各有好动作，而由该读数作出的选择不能两处都好（statewise_not_uniform）。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "The previous core receipt covers the policy declarations before their move. The combined core run must bind Keeping, GuardHorizon and the new RuleAndWeighing source. The independent InquiryChoice package receipt still binds the dosing results."
+  },
+  "next_delta": {
+    "en": "Compare several available inquiries, including what each wait costs. The general one-step law can be specialized to the dosing process by identifying its step relation, observations and replies."
+  },
+  "correspondence": {
+    "en": "Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the proposed reading. The worker-handoff study checks the common-response question by exhaustive replay against individual client deadlines on a journal and SQLite queue.",
+    "zh": "由观察类作出选择，是部分可观系统中基于观察（无记忆）的策略；探测改变后来回应之所遇，是控制的对偶效应（Feldbaum 1960）。把探究读作同一展开中的一步，是此处的读法。 工作进程交接研究在日志队列与 SQLite 队列上穷举回放，把共同行动能否奏效核对到每项委托的期限。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean",
+  "aliases": [
+    "when to inquire and when to respond",
+    "何时探究，何时回应",
+    "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible",
+    "InquiryChoice.observed_class_policy_iff"
+  ],
+  "dependencies": [
+    {
+      "id": "finite-continuation-plans",
+      "detail": {
+        "en": "Viability for n steps is a plan branching on observations, and given a choice over observations the equivalence holds for any type; here the one-step choice from readings and its use for a guard.",
+        "zh": "保持 n 步即依观察分支之计划，在观察上有选择时等价对任意类型成立；此处为由读数作一步选择及其对守护条件之用。"
+      },
+      "relation": "formal-reuse",
+      "interface": {
+        "output": {
+          "en": "Viability.Seen gives the successors reached by an act from the designated starts at one supplied observation. Viability.ChoiceOver states choice from observations into acts."
+        },
+        "input": {
+          "en": "The cell of successors sharing the initial reading and observation of the inquiry step, and the choice hypothesis used to assemble its reply."
+        },
+        "conditions": {
+          "en": "Instantiate the observation at a step from s to t by the pair consisting of the initial reading at s and the observation of that step."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean"
+      }
+    },
+    {
+      "id": "what-holding-for-a-reading-is-worth",
+      "detail": {
+        "en": "HoldingReadingFit uses after_le_after and after_eq_after_iff to compare an open rule with the best policy, then cell_policy_iff for the converse. This weighted case meets the fibre description by recognition."
+      },
+      "relation": "formal-reuse",
+      "interface": {
+        "output": {
+          "en": "An open rule totals at most a policy best at each listed candidate, equal exactly when they tie on positive-weight candidates; with choice over cells, a tying cell rule exists where each cell admits one."
+        },
+        "input": {
+          "en": "The total bound and tie criterion give strict gain when the cells cannot all match the best policy. The tying cell rule proves the converse."
+        },
+        "conditions": {
+          "en": "Use the same candidate list, weights, values and open acts for both policies. A supplied policy is best at every listed candidate. The converse uses choice from cells into acts."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "testing-within-couplings",
+      "detail": {
+        "en": "The judgment that a distinction matters where histories compatible with the evidence need incompatible responses.",
+        "zh": "证据相容之诸历史需不相容之回应处，区分方为要紧，此判断在彼处。"
+      }
+    },
+    {
+      "id": "risk-certificate-outcome-distinction",
+      "detail": {
+        "en": "A judgment through a projection is right only where it does not merge what must be told apart; here the same limit for choosing moves.",
+        "zh": "经投影之判断，只在不合并须分辨者处为对；此处是选择动作的同一界限。"
+      }
+    },
+    {
+      "id": "a-response-common-over-a-reading",
+      "detail": {
+        "en": "Its seventh law reads law 1's equivalence, with every reading given by some configuration, with the condition as a response common over the reading's sameness.",
+        "zh": "其第七律在每一读数皆由某一配置给出时，把第 1 律之等价的条件读作对读之同的共应。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.GuardHorizon.statewise_not_uniform",
+        "Becoming.GuardHorizon.discriminating_reading_uniform",
+        "Becoming.GuardHorizon.uniform_finer",
+        "Becoming.GuardHorizon.Admissible",
+        "Becoming.GuardHorizon.uniform_iff",
+        "Becoming.GuardHorizon.uniform_viable"
+      ],
+      "sha256": "11160789c57f629b7004bd51e26e5c0cb48ff521c8610742bb83e596fd9be5d1"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.GuardHorizon.UniformPolicy",
+        "Becoming.GuardHorizon.FiberFeasible",
+        "Becoming.GuardHorizon.fiber_of_uniform",
+        "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible",
+        "Becoming.Viability.ChoiceOver",
+        "Becoming.Viability.choiceOver_fin",
+        "Becoming.Viability.Seen"
+      ],
+      "sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d"
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean",
+      "sha256": "05ce5fa733e9cca47f2de3fe29b85d9d7ea72a2b2c8d2f59a36d8a2ba93146aa",
+      "declarations": [
+        "Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match",
+        "Becoming.HoldingReadingFit.held_reading_gains_iff",
+        "Becoming.InquiryReadingFit.inquiry_reply_iff"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
+      "sha256": "edfbaeb95b61d480cc844066735654eebeed97b34d3c0c3dd1b94135f3846d78",
+      "declarations": [
+        "Becoming.HeldForReading.after_le_after",
+        "Becoming.HeldForReading.after_eq_after_iff",
+        "Becoming.HeldForReading.cell_policy_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean",
+      "role": "proof",
+      "declarations": [
+        "InquiryChoice.observed_class_policy_iff",
+        "InquiryChoice.indistinguishable_conflict",
+        "InquiryChoice.two_losses_have_no_common_immediate_dose",
+        "InquiryChoice.low_loss_inquiry",
+        "InquiryChoice.high_loss_inquiry",
+        "InquiryChoice.inquiry_can_cross_floor_before_response",
+        "InquiryChoice.early_response_keeps_floor",
+        "InquiryChoice.shared_evidence_selects_inquiry",
+        "InquiryChoice.wide_tolerance_selects_immediate",
+        "InquiryChoice.immediate_is_robust_with_wider_tolerance",
+        "InquiryChoice.immediate_uses_less_work",
+        "InquiryChoice.selected_inquiry_can_lack_support",
+        "InquiryChoice.guarded_inquiry_has_feasible_correction",
+        "InquiryChoice.guarded_immediate_is_robust",
+        "InquiryChoice.repaired_selection_retains_useful_inquiry",
+        "InquiryChoice.repaired_selection_rejects_insufficient_support"
+      ],
+      "sha256": "2a2c6571d43f13774a8d27ff473bda6f7c363cdb0e972ecb7ebff3a23a238707"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/inquiry-choice-verification.json",
+      "role": "receipt",
+      "sha256": "b1eababbdde2068494f202cc8ca12c44be95929c98a12355ef140255ee39a4f2"
+    },
+    {
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "role": "statement",
+      "sha256": "c145eb49d64fea5d3916f1e8092425d82d281479b617dbfdc9e2d08773cbbf9f"
+    },
+    {
+      "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",
+      "role": "integration",
+      "sha256": "803d652a75fbb960e4c46bd34732b68ea7ce2aaa3aa9a98ff9257bed266495bb"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/PROTOCOL.md",
+      "role": "integration",
+      "sha256": "803f3acba876ebcfdae255a453a031f3fa53d94fd471573aa3cc31984a6e054d"
+    },
+    {
+      "path": "experiments/continuation-after-handoff/evidence/verdicts.json",
+      "role": "integration",
+      "sha256": "db8e5f1cd61b08f2aeb048a43adfd9ad0f488d01fb32e10dcb676ff530a48a64"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GuardHorizon",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Keeping",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/inquiry-choice-verification.json",
+      "sha256_pointer": "/modules/5/source_sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "27 October 2026: added (DF2), choice of moves from readings in the core and the periphery, and the dosing witnesses on inquiry and immediate response; from DEFECTS-FOUND (triage row 94); study section 426.",
+      "zh": "2026年10月27日：新增（DF2），核心与外围中由读数选择动作，以及关于探究与即时回应的给药见证；出自 DEFECTS-FOUND（分诊第 94 行）；研究第 426 节。"
+    },
+    {
+      "en": "2 November 2026: statewise_not_uniform (law 2) re-proved from the core's witness «共应之例».EachNotCommon, its statement unchanged; GuardHorizon gains uniform_policy_iff_common: with every reading given by some configuration, law 1's equivalence with the condition read as a response common over the reading's sameness, recorded as the seventh law of a-response-common-over-a-reading.",
+      "zh": "2026年11月2日：statewise_not_uniform（第 2 律）由核心见证 «共应之例».EachNotCommon 重证，陈述不变；GuardHorizon 新增 uniform_policy_iff_common：每一读数皆由某一配置给出时，即第 1 律之等价，其条件读作对读之同的共应，记为 a-response-common-over-a-reading 之第七律。"
+    },
+    {
+      "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
+    },
+    {
+      "en": "26 November 2026 (AI-written): added the finite worker-handoff correspondence. The policy is exported from the separately checked EndogenousHeadroomDP prototype. The common-response law here supplies the comparison question."
+    },
+    {
+      "en": "Previous next step. State the dosing case on the core: inquiry as a move of a process whose readings are formed by its own steps, so that when inquiry serves the response is read from the reachable readings rather than from named numbers.",
+      "zh": "先前的下一步。在核心上陈述给药例：探究作为一个过程的动作，其读数由其自身之步形成，使探究何时有助于回应由可达读数读出，而非由具名数值。"
+    },
+    {
+      "en": "Row DT adds the holding and inquiry cases of the fibre law. The fibre theorem keeps its name in Becoming.Keeping. The Chinese for the additions, validation_scope and next_delta is owed. Bind the core proofs to the combined run at install."
+    },
+    {
+      "en": "Replaced the dosing scope sentence in English; its Chinese is owed. The earlier wording covered only the numbered examples. Earlier wording: Anything about other losses, horizons or dose laws: the dosing results are witnesses on named numbers.",
+      "zh": "给药例的范围说明已改写英文，修订后的中文待补。原说明只适用于取定数值的例子。原文为：关于其他损失、时域或剂量律的任何结论：给药结果是具名数值上的见证。"
+    },
+    {
+      "en": "zh owed — laws[7–8], hypotheses[2–3], does_not_show[2–4], validation_scope, next_delta, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, dependencies[1].detail, history[5]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：laws[7–8], hypotheses[2–3], does_not_show[2–4], validation_scope, next_delta, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, dependencies[1].detail, history[5]。"
+    }
+  ]
+}

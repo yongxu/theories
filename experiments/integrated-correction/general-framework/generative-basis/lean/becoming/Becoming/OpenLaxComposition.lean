@@ -17,8 +17,12 @@ open lax simulation:
   its moduli as sums and maxima of the parts' (`composeListSim_drawMod_eq_sum`,
   `composeListSim_gain_eq_max`, `composeListSim_ε_eq_max`, `composeListSim_excursion_eq_max`),
   `composeListSim_epoch_init`, `composeList_closed_absorb` and `composeList_closed_lax_kernel`.
+* **Parts with the excursion measured against macro paths:** `OpenSubPathSim.compose` and
+  `composeListPathSim`, the path forms of `OpenSubLaxSim.compose` and `composeListSim`, for
+  `closed_path_lax_kernel` (`Becoming.PolyComposition`).
 * **Witness `ThreePartWitness`:** three parts with different draw laws and a disturbance on every
-  part over one substrate (`three_part_lax_kernel`), a state at the floor showing the floor is not
+  part over one substrate (`three_part_lax_kernel`), its floor `188` as the floor of an explicit
+  fine certificate (`tripleClosedSim`, `three_part_fine_certificate`), a state at the floor showing the floor is not
   inductive under the contracts' caps (`floor_not_inductive_under_caps`), the head replaced
   (`replaced_head_lax_kernel`), a pair of one part kind through the binary theorem
   (`pair_lax_kernel`), a third identical part breaking that pair's floor
@@ -461,6 +465,111 @@ theorem composeList_closed_lax_kernel
     (fun q u hq hd => margin q u.1 (composeListProj π head tail u.2) hq (Nat.le_trans hd hab.2))
     epX₀ (composeListSim_epoch_init contract sim (σ 0) tail head ep₀) initQ
 
+/-! ## Parts with the excursion measured against macro paths -/
+
+/-- Product of two open path simulations over one shared, still-open substrate: the fields of
+`OpenSubLaxSim.compose`, with the path the pair of the parts' paths and the one-step path bound
+the max of the parts' `β r rX + η`, carried inside `β` with `η := 0`. -/
+def OpenSubPathSim.compose
+    {SA ObsA DistA IntA SB ObsB DistB IntB Ext QX QA BA QB BB : Type}
+    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext}
+    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext}
+    {tolA : ObsA × Bool → DistA → Prop} {tolB : ObsB × Bool → DistB → Prop}
+    {obsA : (Ext → Nat) → ObsA} {obsB : (Ext → Nat) → ObsB}
+    {RA : Process QA (QX × BA)} {RB : Process QB (QX × BB)}
+    {πA : SA → QA} {πB : SB → QB} {drawQA : QA → Ext → Nat} {drawQB : QB → Ext → Nat}
+    {σ : Nat → Nat} {MA : SlackDist QA} {MB : SlackDist QB} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (simA : OpenSubPathSim A tolA obsA RA πA drawQA σ MA MX πX EpochX EpochQX)
+    (simB : OpenSubPathSim B tolB obsB RB πB drawQB σ MB MX πX EpochX EpochQX) :
+    OpenSubPathSim (OpenComposition.OpenComponent.compose A B) (composeTol tolA tolB)
+      (fun x => (obsA x, obsB x)) (pairPortProcess RA RB)
+      (fun s => (πA s.1, πB s.2)) (fun q k => drawQA q.1 k + drawQB q.2 k)
+      σ (OpenComposition.SlackDist.max MA MB) MX πX EpochX EpochQX where
+  Epoch t s := simA.Epoch t s.1 ∧ simB.Epoch t s.2
+  EpochQ k q := simA.EpochQ k q.1 ∧ simB.EpochQ k q.2
+  epoch_step t s a s' ep epX hstep :=
+    ⟨simA.epoch_step t s.1 (a.1, a.2.1, a.2.2.1) s'.1 ep.1 epX
+      ⟨hstep.1.1, congrArg Prod.fst hstep.2⟩,
+     simB.epoch_step t s.2 (a.1, a.2.1, a.2.2.2) s'.2 ep.2 epX
+      ⟨hstep.1.2, congrArg Prod.snd hstep.2⟩⟩
+  epoch_proj k s ep := ⟨simA.epoch_proj k s.1 ep.1, simB.epoch_proj k s.2 ep.2⟩
+  gain r rX := CoreHelpers.natMax (simA.gain r rX) (simB.gain r rX)
+  gain_mono h₁ h₂ :=
+    CoreHelpers.natMax_le
+      (Nat.le_trans (simA.gain_mono h₁ h₂) (CoreHelpers.le_natMax_left _ _))
+      (Nat.le_trans (simB.gain_mono h₁ h₂) (CoreHelpers.le_natMax_right _ _))
+  ε := CoreHelpers.natMax simA.ε simB.ε
+  β r rX := CoreHelpers.natMax (simA.β r rX + simA.η) (simB.β r rX + simB.η)
+  β_mono h₁ h₂ :=
+    CoreHelpers.natMax_le
+      (Nat.le_trans (Nat.add_le_add_right (simA.β_mono h₁ h₂) simA.η)
+        (CoreHelpers.le_natMax_left _ _))
+      (Nat.le_trans (Nat.add_le_add_right (simB.β_mono h₁ h₂) simB.η)
+        (CoreHelpers.le_natMax_right _ _))
+  β_ge_left r rX :=
+    Nat.le_trans (simA.β_ge_left r rX)
+      (Nat.le_trans (Nat.le_add_right _ simA.η) (CoreHelpers.le_natMax_left _ _))
+  η := 0
+  drawMod r := simA.drawMod r + simB.drawMod r
+  drawMod_mono h := Nat.add_le_add (simA.drawMod_mono h) (simB.drawMod_mono h)
+  draw_lip t s q r k ep hd :=
+    Nat.le_trans (distNat_add_le (A.drawExt s.1 k) (drawQA q.1 k) (B.drawExt s.2 k) (drawQB q.2 k))
+      (Nat.add_le_add
+        (simA.draw_lip t s.1 q.1 r k ep.1 (Nat.le_trans (CoreHelpers.le_natMax_left _ _) hd))
+        (simB.draw_lip t s.2 q.2 r k ep.2 (Nat.le_trans (CoreHelpers.le_natMax_right _ _) hd)))
+  sim_block k s q qX r rX w s' ep epQ epQX d_le hw w_len tr := by
+    obtain ⟨wA, wB, lA, lB, trA, trB, hwA, hwB⟩ :=
+      openPort_compose_trace (fun x => (∃ t, EpochX t x) ∧ MX.d (πX x) qX ≤ rX) tr hw
+    obtain ⟨bA, qA', stepA, epA', dA'⟩ :=
+      simA.sim_block k s.1 q.1 qX r rX wA s'.1 ep.1 epQ.1 epQX
+        (Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le) hwA (lA.trans w_len) trA
+    obtain ⟨bB, qB', stepB, epB', dB'⟩ :=
+      simB.sim_block k s.2 q.2 qX r rX wB s'.2 ep.2 epQ.2 epQX
+        (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le) hwB (lB.trans w_len) trB
+    exact ⟨(bA, bB), (qA', qB'), ⟨stepA, stepB⟩, ⟨epA', epB'⟩,
+      CoreHelpers.natMax_le
+        (Nat.le_trans dA'
+          (Nat.add_le_add (CoreHelpers.le_natMax_left _ _) (CoreHelpers.le_natMax_left _ _)))
+        (Nat.le_trans dB'
+          (Nat.add_le_add (CoreHelpers.le_natMax_right _ _) (CoreHelpers.le_natMax_right _ _)))⟩
+  pathA q qX i := (simA.pathA q.1 qX i, simB.pathA q.2 qX i)
+  path_zero q qX := by
+    show (simA.pathA q.1 qX 0, simB.pathA q.2 qX 0) = q
+    rw [simA.path_zero, simB.path_zero]
+  path_step k s q qX r rX i t xSub al d s' ep epX epQ epQX d_le dX hstep :=
+    CoreHelpers.natMax_le
+      (Nat.le_trans
+        (simA.path_step k s.1 q.1 qX r rX i t xSub al d.1 s'.1 ep.1 epX epQ.1 epQX
+          (Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le) dX
+          ⟨hstep.1.1, congrArg Prod.fst hstep.2⟩)
+        (Nat.le_trans (CoreHelpers.le_natMax_left _ _) (Nat.le_add_right _ 0)))
+      (Nat.le_trans
+        (simB.path_step k s.2 q.2 qX r rX i t xSub al d.2 s'.2 ep.2 epX epQ.2 epQX
+          (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le) dX
+          ⟨hstep.1.2, congrArg Prod.snd hstep.2⟩)
+        (Nat.le_trans (CoreHelpers.le_natMax_right _ _) (Nat.le_add_right _ 0)))
+
+/-- Right-associated fold of `OpenSubPathSim.compose` over a non-empty list of parts on one
+substrate: an open path simulation of `composeListComponent comp head tail`. -/
+def composeListPathSim {α S Obs Dist Int Ext QX Q BQ : Type}
+    {comp : α → OpenComposition.OpenComponent S Obs Dist Int Ext} {init : α → S}
+    (contract : (i : α) → OpenComposition.InterfaceContract (comp i) (init i))
+    {obsFn : (Ext → Nat) → Obs}
+    {R : α → Process Q (QX × BQ)} {π : α → S → Q} {drawQ : α → Q → Ext → Nat}
+    {σ : Nat → Nat} {M : α → SlackDist Q} {MX : SlackDist QX} {πX : (Ext → Nat) → QX}
+    {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (sim : (i : α) → OpenSubPathSim (comp i) (contract i).tol obsFn (R i) (π i) (drawQ i)
+      σ (M i) MX πX EpochX EpochQX)
+    (head : α) : (tail : List α) →
+    OpenSubPathSim (OpenComposition.composeListComponent comp head tail)
+      (OpenComposition.composeListContract contract head tail).tol
+      (OpenComposition.composeListObs obsFn tail)
+      (listPortProcess R head tail) (composeListProj π head tail)
+      (composeListDrawQ drawQ head tail) σ (composeListMetric M head tail) MX πX EpochX EpochQX
+  | [] => sim head
+  | next :: rest => (sim head).compose (composeListPathSim contract sim next rest)
+
 /-! ## Witness `ThreePartWitness` -/
 
 namespace ThreePartWitness
@@ -767,6 +876,49 @@ theorem three_part_lax_kernel :
     sgChannel simX240 (partsSim 99 (by decide)) (4, true) [(10, false), (10, false)] tripleCert
     (fun _ => 188) 10 10 (Nat.le_refl 10) triple_absorb triple_margin
     (by decide : (198 : Nat) ≤ 240) (fun _ _ => (by decide : (99 : Nat) ≤ 121)) rfl
+
+/-- The closed three-part lax simulation of `three_part_lax_kernel`: `closed_laxSim` at stride one
+of `composeListSim` over the parts `(4, true)`, `(10, false)`, `(10, false)`. -/
+def tripleClosedSim := closed_laxSim strict_id 1 stride_id_le_one
+    (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+      [(10, false), (10, false)])
+    (OpenComposition.composeListObs sgObs [(10, false), (10, false)]) sgChannel simX240
+    (composeListSim (partsContract 99 (by decide)) (partsSim 99 (by decide)) (4, true)
+      [(10, false), (10, false)])
+
+/-- **The three-part floor 188 is the floor of a fine certificate** (`three_part_fine_certificate`):
+the fine closed states in the epoch of `closed_laxSim` (substrate epoch, part epochs and the
+contracts' invariant `u_i ≤ 121`) whose reading `(x, u₁, u₂, u₃)` is within `10` of
+`tripleFix = (198; 99, 99, 99)`, itself in its macro epoch, are closed under the fine step and keep the substrate at or above `188`, and
+the start `(198; (99, false)³)` is among them. `LaxSim.unit_stride_certificate` of
+`tripleClosedSim` with `tripleCert`. -/
+theorem three_part_fine_certificate :
+    Viability.Certificate
+      (OpenComposition.closedProcess
+        (OpenComposition.composeListComponent partsComp (4, true) [(10, false), (10, false)])
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+          [(10, false), (10, false)])
+        (OpenComposition.composeListObs sgObs [(10, false), (10, false)])
+        sgChannel G240 sgEnvDraw sgJointAdm)
+      (fun u => ∀ k, 188 ≤ u.1 k)
+      (tripleClosedSim.certifiedSet (fun q => q = tripleFix) 10) ∧
+    tripleClosedSim.certifiedSet (fun q => q = tripleFix) 10
+      (fun _ => 198, OpenComposition.composeListInit (fun _ => (99, false)) (4, true)
+        [(10, false), (10, false)]) :=
+  have hab := composeList_closed_absorb strict_id 1 stride_id_le_one
+    (partsContract 99 (by decide)) sgObs sgChannel simX240 (partsSim 99 (by decide))
+    (4, true) [(10, false), (10, false)] 10 10 (Nat.le_refl 10) triple_absorb
+  ⟨LaxSim.unit_stride_certificate tripleClosedSim (fun _ => rfl) tripleCert 10 hab.1
+      (fun q u hq hd => triple_margin q u.1
+        (composeListProj (fun _ : Nat × Bool => Prod.fst) (4, true) [(10, false), (10, false)] u.2)
+        hq (Nat.le_trans hd hab.2)),
+    LaxSim.certifiedSet_start tripleClosedSim 10
+      ⟨(by decide : (198 : Nat) ≤ 240),
+        composeListSim_epoch_init (partsContract 99 (by decide)) (partsSim 99 (by decide)) 0
+          [(10, false), (10, false)] (4, true) (fun _ _ => (by decide : (99 : Nat) ≤ 121)),
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+          [(10, false), (10, false)]).init_in⟩
+      rfl⟩
 
 /-- A state at the floor, inside the contracts' invariant and within their draw caps (total 55),
 whose successor under the disturbance-free step is below the floor (`186 < 188`): the floor is

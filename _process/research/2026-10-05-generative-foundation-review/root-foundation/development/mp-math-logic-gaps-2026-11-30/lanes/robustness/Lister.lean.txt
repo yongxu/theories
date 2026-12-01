@@ -1,0 +1,119 @@
+import Lean
+import Becoming.RobustReading
+
+/-! Checks for row MP, lane robustness (not declarations of the module):
+the tellings of `Becoming.RobustReading` that say "reduces to" or "follows". -/
+
+namespace Becoming
+
+open Generative
+
+/-- `refutable_passes_iff_markov.mp` reduces to the plain fixed-process calibration. -/
+example (law : ∀ (S A : Type) (P : Process S A) (fails : Nat → Run P → Bool),
+    ByPrefixes fails → Refutable (Passes fails)) : Markov :=
+  RobustReading.refutable_passes_at_sequences_iff_markov.mp
+    (law Unit Bool (Sequences.process Bool) (fun n r => r.act n)
+      fun n _ _ agree => agree.2 n (Nat.lt_succ_self n))
+
+/-- `verifiable_compl_refutable_markov` reduces to it along `¬ Eventually ↔ Passes`. -/
+example (law : ∀ (S A : Type) (P : Process S A) (K : Run P → Prop),
+    Verifiable K → Refutable (fun r => ¬ K r)) : Markov :=
+  RobustReading.refutable_passes_at_sequences_iff_markov.mp
+    (refutable_iff_refutableBy.mpr
+      ((Ideals.RefutableBy.congr (L := Passes (fun n (r : Run (Sequences.process Bool)) => r.act n))
+        fun r => ⟨fun never n => show r.act n = false from match e : r.act n with
+            | false => rfl
+            | true => absurd ⟨n, e⟩ never,
+          fun passes ⟨m, atTrue⟩ => (nomatch (passes m).symm.trans atTrue)⟩).mp
+        (refutable_iff_refutableBy.mp (law Unit Bool (Sequences.process Bool) Sequences.Eventually
+          fun _ ⟨m, hm⟩ => ⟨m + 1, fun _ agree => ⟨m, (agree.2 m (Nat.lt_succ_self m)).symm.trans hm⟩⟩))))
+
+/-- `coded_not_verifiable` follows from `adheres_not_coded_robust` through `not_verifiable_of_adheres`. -/
+example : ¬ Verifiable (fun r : Run (Sequences.process Bool) =>
+    RobustReading.RobustExact (RobustReading.coded r.act) RobustReading.IsTrue) :=
+  not_verifiable_of_adheres (RobustReading.adheres_not_coded_robust (Sequences.run fun _ => false))
+    ((RobustReading.robustExact_coded_iff _).mpr fun _ => rfl)
+
+/-- A family reads robustly exactly where each two of its models do. -/
+example {I W O : Type} (obs : I → W → O) (R : W → Prop) :
+    RobustReading.RobustExact obs R ↔
+      ∀ i j : I, RobustReading.RobustExact (fun b : Bool => obs (cond b i j)) R :=
+  ⟨fun robust i j => (RobustReading.robustExact_iff_cross_fibers _ R).mpr fun b b' w w' same =>
+      (RobustReading.robustExact_iff_cross_fibers obs R).mp robust (cond b i j) (cond b' i j) w w' same,
+   fun pairs => (RobustReading.robustExact_iff_cross_fibers obs R).mpr fun i j w w' same =>
+      (RobustReading.robustExact_iff_cross_fibers _ R).mp (pairs i j) true false w w' same⟩
+
+/-- At the coded family, exhibiting a confused pair is finding a negating model. -/
+example (s : Nat → Bool) :
+    (∃ i j w w', RobustReading.coded s i w = RobustReading.coded s j w' ∧
+      ¬ (RobustReading.IsTrue w ↔ RobustReading.IsTrue w')) ↔ ∃ n, s n = true :=
+  ⟨fun ⟨i, j, w, w', same, differ⟩ =>
+    have negOrReads : ∀ k v, (∃ n, s n = true) ∨ RobustReading.coded s k v = v := fun k v =>
+      match k with
+      | none => .inr rfl
+      | some n => match e : s n with
+        | true => .inl ⟨n, e⟩
+        | false => .inr (congrArg (fun b => cond b (!v) v) e)
+    match negOrReads i w, negOrReads j w' with
+    | .inl found, _ => found
+    | _, .inl found => found
+    | .inr ri, .inr rj => absurd (Eq.subst (motive := fun x => RobustReading.IsTrue w ↔ RobustReading.IsTrue x)
+        (ri.symm.trans (same.trans rj)) Iff.rfl) differ,
+   fun ⟨n, e⟩ => ⟨some n, none, true, false, congrArg (fun b => cond b (!true) true) e,
+      fun iff => (nomatch iff.mp rfl)⟩⟩
+
+end Becoming
+
+open Lean Meta
+
+partial def aaStrip : Expr → Expr
+  | .lam _ _ b _ => aaStrip b
+  | .mdata _ e => aaStrip e
+  | e => e
+
+def aaRow (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some ci =>
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .inductInfo _ => "inductive" | .ctorInfo _ => "ctor"
+      | .axiomInfo _ => "axiom" | .opaqueInfo _ => "opaque" | .recInfo _ => "recursor" | _ => "other"
+    let val : Option Expr := match ci with
+      | .thmInfo t => some t.value | _ => none
+    let hd := match val with
+      | some v => match (aaStrip v).getAppFn.constName? with | some c => (toString c).quote | none => "null"
+      | none => "null"
+    let uses := match val with
+      | some v => v.getUsedConstants.filter (fun c => (`Becoming).isPrefixOf c && match env.find? c with
+          | some (.thmInfo _) => c != n | _ => false)
+      | none => #[]
+    forallTelescope ci.type fun xs _ => do
+      let mut parts : Array String := #[]
+      let mut i := 0
+      for x in xs do
+        i := i + 1
+        let t ← inferType x
+        if ← isProp t then
+          let d ← x.fvarId!.getDecl
+          let s := toString (← ppExpr t)
+          let bi := match d.binderInfo with
+            | .default => "explicit" | .implicit => "implicit" | .strictImplicit => "strict" | .instImplicit => "instance"
+          parts := parts.push ("{\"name\": " ++ (toString d.userName).quote ++ ", \"position\": " ++ toString i
+            ++ ", \"info\": " ++ bi.quote ++ ", \"type\": " ++ s.quote ++ "}")
+      return "{\"law\": " ++ (toString n).quote ++ ", \"kind\": " ++ kind.quote ++ ", \"arity\": " ++ toString xs.size
+        ++ ", \"head\": " ++ hd ++ ", \"uses\": [" ++ ", ".intercalate (uses.toList.map (fun c => (toString c).quote))
+        ++ "], \"binders\": [" ++ ", ".intercalate parts.toList ++ "]}"
+
+
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.robustExact_iff_cross_fibers))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.sound_iff_below_fiberBox))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.sound_withholds_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.complete_grants_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.two_sided_erases))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.each_model_exact_pool_erases))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.robustExact_coded_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.refutable_passes_at_sequences_iff_markov))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.refutable_coded_iff_markov))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.adheres_not_coded_robust))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.RobustReading.coded_not_verifiable))

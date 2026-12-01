@@ -1,0 +1,48 @@
+{
+ "record": "a-whole-of-every-part",
+ "statement": "unchanged (at its cap)",
+ "append_laws": [
+  {
+   "en": "Where every part of one family is a part of a larger one, the whole of every part of the larger is active only where the whole of every part of the smaller is.",
+   "zh": "若一族的每个部分都是更大一族的部分，则更大一族的「每个部分之整体」只在较小一族的「每个部分之整体」活跃之处活跃。",
+   "declarations": [
+    "Becoming.Web.AllWhole.active_of_more_parts"
+   ]
+  },
+  {
+   "en": "A count over a sublist is at most the count over the list. So where one listing is a sublist of another and no more are required of the longer, the whole of at least that many of the longer is active wherever the whole of at least as many of the shorter is.",
+   "zh": "子列表上的计数不超过列表上的计数。故若一列举是另一列举的子列表，且对较长者所要求的数目不更多，则较长者的「至少若干个之整体」在较短者的相应整体活跃之处皆活跃。",
+   "declarations": [
+    "Becoming.Web.counts_le_of_sublist",
+    "Becoming.Web.AtLeastWhole.active_of_sublist"
+   ]
+  },
+  {
+   "en": "The listed members of which a test holds and those of which it fails together number the listing. So where k listed parts are inactive at a step, the whole of at least j of them is active there exactly where j + k is at most the number listed.",
+   "zh": "所列成员中合于某检验者与不合者，合计为所列之数。故在某一步有 k 个所列部分不活跃之处，「至少 j 个之整体」在那里活跃，当且仅当 j + k 不超过所列之数。",
+   "declarations": [
+    "Becoming.Web.counts_add_not",
+    "Becoming.Web.AtLeastWhole.active_iff_inactive"
+   ]
+  },
+  {
+   "en": "Witness (Rafters): from the second step exactly one of three listed rafters is inactive; what is left, read where activity is decided as the whole of at least one, is active, and the house, read as the whole of all three, is not. The house is active only where one rafter is, and that rafter is active at a step where the house is not.",
+   "zh": "见证（椽之例）：自第二步起，所列三椽恰有一椽不活跃；所余者，在活跃性可判定之处读作「至少一个之整体」，是活跃的；屋，读作「三者皆具之整体」，则不活跃。屋只在某一椽活跃之处活跃，而该椽在屋不活跃的一步上活跃。",
+   "declarations": [
+    "Becoming.Rafters.tolerance",
+    "Becoming.Rafters.more_parts"
+   ]
+  }
+ ],
+ "append_does_not_show": [
+  {
+   "en": "The new laws compare two wholes at one step in one web by the parts they require. Nothing is said of a whole growing over time, fragility is not defined, and the needs that added parts bring are not counted.",
+   "zh": "新增诸律在同一网的同一步上，按所要求的部分比较两个整体。未涉及整体随时间增长，未定义脆弱，也未计入新增部分所带来的需要。",
+   "kind": "scope"
+  }
+ ],
+ "history": {
+  "en": "30 November 2026, row WAY2. At Ren's word \"please address them elegantly\", three laws comparing wholes by the parts they require were added in Becoming.Wholes, with two counting lemmas beside their use and two witnesses in Rafters.",
+  "zh": "2026年11月30日，WAY2 行。依 Ren 之言 \"please address them elegantly\"，在 Becoming.Wholes 中加入三条按所要求之部分比较整体的律，并在其用处旁加入两条计数引理，在椽之例中加入两个见证。"
+ }
+}

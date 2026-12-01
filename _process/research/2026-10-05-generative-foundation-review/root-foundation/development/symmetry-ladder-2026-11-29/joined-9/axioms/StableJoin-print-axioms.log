@@ -1,0 +1,35 @@
+'SymmetryLadderI.StableJoin.stableStar_eq_stableMultDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultAdjoint_hasEigenvalue_iff_stableStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.spectrum_stableMultAdjoint_eq_stableStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_split_of_dualFaithful_of_mul_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.ampDamp_stableMultDomain_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_toSubalgebra_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.coe_stableZeroGap_eq_iInter_mulDomainOf_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.mem_stable_iff_iterate_gaps_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_eq_peripheral_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultAut_symm_apply_of_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_rahaman_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_rahaman_of_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stepBack_stableMultDomain_toSubalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

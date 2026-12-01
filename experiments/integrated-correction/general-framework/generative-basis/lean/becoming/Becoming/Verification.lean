@@ -506,26 +506,21 @@ theorem decided_at_stretch {K : Run P → Prop} (verifiable : Verifiable K) (ref
 
 /-- **Asked of every process, a verifiable reading has a refutable complement only under Markov's
 principle.** The witness: in the process of the Boolean sequences, some move being `true` is
-verifiable; a refuting horizon for its complement at a sequence not false throughout bounds a
-search for its `true`. -/
+verifiable, and its complement is the reading "every move is `false`" (`¬ Eventually ↔ Passes`,
+carried by `Ideals.RefutableBy.congr`), refutable only under Markov's principle there
+(`Sequences.refutable_passes_iff_markov`, in `Becoming.Horizon`). -/
 theorem verifiable_compl_refutable_markov
     (law : ∀ (S A : Type) (P : Process S A) (K : Run P → Prop),
       Verifiable K → Refutable (fun r => ¬ K r)) : Markov :=
-  fun s notFalse =>
-    match law Unit Bool (Sequences.process Bool) Sequences.Eventually
-        (fun _ ⟨m, hm⟩ => ⟨m + 1, fun _ agree => ⟨m, (agree.2 m (Nat.lt_succ_self m)).symm.trans hm⟩⟩)
-        (Sequences.run s)
-        (fun never => notFalse fun n => match e : s n with
-          | true => absurd ⟨n, e⟩ never
-          | false => rfl) with
-    | ⟨h, blocked⟩ =>
-      match false_below_or_true s h with
-      | .inr found => found
-      | .inl below => absurd (fun ⟨t, atTrue⟩ =>
-          match Nat.lt_or_ge t h with
-          | .inl before => nomatch ((if_pos before).symm.trans atTrue).symm.trans (below t before)
-          | .inr after => nomatch atTrue.symm.trans (Sequences.splice_after s false after))
-          (blocked (Sequences.splice s h false) (Sequences.splice_agree s h false))
+  Sequences.refutable_passes_iff_markov.mp
+    (refutable_iff_refutableBy.mpr
+      ((Ideals.RefutableBy.congr (L := Passes (fun n (r : Run (Sequences.process Bool)) => r.act n))
+        fun r => ⟨fun never n => show r.act n = false from match e : r.act n with
+            | false => rfl
+            | true => absurd ⟨n, e⟩ never,
+          fun passes ⟨m, atTrue⟩ => (nomatch (passes m).symm.trans atTrue)⟩).mp
+        (refutable_iff_refutableBy.mp (law Unit Bool (Sequences.process Bool) Sequences.Eventually
+          fun _ ⟨m, hm⟩ => ⟨m + 1, fun _ agree => ⟨m, (agree.2 m (Nat.lt_succ_self m)).symm.trans hm⟩⟩))))
 
 /-! ### The split on runs -/
 

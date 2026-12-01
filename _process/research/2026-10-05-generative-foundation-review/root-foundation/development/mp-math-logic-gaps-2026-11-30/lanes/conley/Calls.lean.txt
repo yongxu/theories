@@ -1,0 +1,50 @@
+import Lean
+import Becoming.ConleySplit
+
+/-! For each theorem and definition of `Becoming.ConleySplit`: the `Becoming.*` constants its term
+uses, following Lean's auxiliary declarations under its own name (after `AllProofHeads.lean`). -/
+
+open Lean
+
+def valueOf (ci : ConstantInfo) : Option Expr :=
+  match ci with
+  | .thmInfo t => some t.value
+  | .defnInfo d => some d.value
+  | _ => none
+
+partial def usedBy (env : Environment) (n : Name) : NameSet :=
+  let rec go (todo : List Name) (seen out : NameSet) : NameSet :=
+    match todo with
+    | [] => out
+    | c :: rest =>
+      if seen.contains c then go rest seen out else
+      let seen := seen.insert c
+      match (env.find? c).bind valueOf with
+      | none => go rest seen out
+      | some v =>
+        let (more, out) := v.getUsedConstants.foldl (init := (rest, out)) fun acc u =>
+          if u != n && n.isPrefixOf u then (u :: acc.1, acc.2) else (acc.1, acc.2.insert u)
+        go more seen out
+  go [n] {} {}
+
+def isAux (n : Name) : Bool :=
+  match n with
+  | .str _ s => s.startsWith "match_" || s.startsWith "proof_" || s.startsWith "eq_" ||
+      s == "eq_def" || s == "eq_unfold" || s.startsWith "_" || s == "below" || s == "brecOn" ||
+      s.startsWith "_private"
+  | _ => true
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let some idx := env.getModuleIdx? `Becoming.ConleySplit | IO.println "no module"
+  let mut rows : Array String := #[]
+  for (n, ci) in env.constants.toList do
+    if env.getModuleIdxFor? n == some idx && !isAux n && !n.isInternal then
+      match ci with
+      | .thmInfo _ | .defnInfo _ =>
+        let used := (usedBy env n).toList.filter fun u =>
+          (`Becoming).isPrefixOf u && !isAux u && !u.isInternal
+        let short := used.map fun u => (u.replacePrefix `Becoming.ConleySplit .anonymous).toString
+        rows := rows.push s!"{(n.replacePrefix `Becoming.ConleySplit .anonymous)}: {short}"
+      | _ => pure ()
+  for r in rows.qsort (· < ·) do IO.println r

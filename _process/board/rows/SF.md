@@ -1,0 +1,5 @@
+---
+item: SF
+order: 27
+---
+| **SF: Synergy Front, Real-Pipeline Audit & Flagship Spine Compression Spec** ([sign-off](../sources/15-codex-theory-conversations/2026-11-27-synergy-goals-and-map-v3-signoff.md), [audit](../experiments/real-pipeline-audit/RESULTS.md), [spine spec](research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json)) | Antigravity (`feat/synergy-front-20261127`, 27 Nov; AI-written) | Landed on `main` via 27-Nov unified train: promoted v3 `CANONICAL-MAP(.zh).md`, `15 -> 0` `unmarked` goals triage, [`real-pipeline-audit`](../experiments/real-pipeline-audit/RESULTS.md) Phase 1 & Phase 2 (`13/13` `-O` tests; honest `R3` `40/40` sub-cadence collapse), and [`flagship-spine-compression-2026-11-27`](research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md) (`12/12` `-O` tests). Wave 2 Rule 9 leaf folding queued next. | `.claude/worktrees/synergy-front-20261127` (`feat/synergy-front-20261127`) | → Obj #2/#3, `CANONICAL-MAP.md`, `GOALS.md` |

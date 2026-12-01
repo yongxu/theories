@@ -1,0 +1,2745 @@
+import SchwarzGap
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.Data.Matrix.Basis
+import Mathlib.Analysis.Matrix.Hermitian
+import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.Tactic.NoncommRing
+
+/-!
+# Mixing is necessary for covariance: unitary freedom of Kraus representations (row SY, KRA)
+
+Complex matrices on finite types. A Kraus family is `K : ι → Matrix n m ℂ`; its map is
+`X ↦ ∑ i, K i * X * (K i)ᴴ`. `KrausChannel ι m n` is the operator layer's trace-preserving
+family (`∑ i, (K i)ᴴ * K i = 1`), whose `apply` is that sum by definition. Trace preservation is
+used only in `covariant_conjTranspose_iff`, where it is needed (`conjTranspose_tp_wall`), in
+`exists_krausChannel_of_apply_eq`, which carries it from one family of a map to another, and in
+section 6. So the general theorems of sections 3, 4 and 7 are proved for every finite Kraus family
+(`kraus_unitary_freedom`, `kraus_intertwine_iff_mixing` and the other `kraus_` names,
+`exists_common_phase_family_iff` and the theorems after it). Their `KrausChannel` forms
+`apply_eq_iff_mixing`, `intertwine_iff_mixing`, `intertwine_iff_conj_mixing`,
+`intertwine_iff_heisenberg_mixing`, `exists_phase_family_of_covariant` and
+`covariant_iff_exists_phase_family`, kept to join the landed `SymmetryLadderD.covariant_of_mixing`
+and the operator layer, are one-line instances, and `covariant_iff_mixing`,
+`covariant_iff_conj_mixing` are their cases `B = A` and `V = U`.
+
+Proved:
+
+1. **The Gram step** (`exists_linearIsometry_iff_inner_eq_of_span`, with its cases
+   `exists_linearIsometry_iff_inner_eq` and `exists_linearIsometry_iff_inner_eq_of_finite`). In an
+   inner product space over `ℝ` or `ℂ`, two families of vectors `x r`, `y r` are carried one onto
+   the other by a linear isometry of the space exactly where their inner products agree,
+   `⟪x r, x s⟫ = ⟪y r, y s⟫` for all `r`, `s`, whenever the span of all `x r` and `y r` is
+   finite-dimensional: so whenever the space is finite-dimensional (any index type) or the index
+   type is finite (any space). In a finite-dimensional space the isometry can be taken onto, a
+   linear isometry equivalence (`exists_linearIsometryEquiv_iff_inner_eq`). The finite-dimensional
+   form builds the isometry on the span of the `x r` (through the kernel of `c ↦ ∑ r, c r • x r`
+   on finitely supported `c`) and extends it by Mathlib's `LinearIsometry.extend`; the span form
+   applies it inside the span of all `x r` and `y r` and extends by the identity on its orthogonal
+   complement. The premise on the span is needed: with an infinite-dimensional span the statement
+   can fail (it does not always: where `x = y` the identity carries one family onto the other).
+   In `ℓ²` the families `e (n + 1)` and `e n` have the same inner products and no isometry carries
+   the first onto the second (`linearIsometry_l2_wall`). The matrix of inner products is Mathlib's `Matrix.gram`; its module
+   is not built here, so the statements use its entries. The matrix form
+   (`gram_eq_iff_unitary_mix`): `Wᴴ * W = Vᴴ * V` exactly where `W = u * V` for some `u` with
+   `uᴴ * u = 1`. With rows on two index types `ι`, `κ`: where `card ι ≤ card κ`, the same with an
+   isometry `u : Matrix κ ι ℂ` (`gram_eq_iff_isometry_mix`, by padding with zero rows; the size
+   premise is needed, `isometry_mix_card_wall`); with no size premise, exactly where `W = u * V`
+   and `V = uᴴ * W` for some `u : Matrix κ ι ℂ` (`gram_eq_iff_two_way_mix`). No
+   Gram-equality-gives-isometry lemma was found in the pinned Mathlib.
+2. **The Choi identity** (`krausSum_apply`, `krausSum_eq_iff_gram`, `gram_eq_choiMatrix`,
+   `krausSum_eq_iff_choi`). Stack the Kraus operators as the rows of one matrix
+   `krausRows K : Matrix ι (n × m) ℂ`. Every entry of the map at `X` is a sum of entries of `X`
+   against the Gram matrix `(krausRows K)ᴴ * krausRows K`, so two families give the same map on
+   every `X` exactly where their Gram matrices are equal. This Gram matrix is the transpose, with
+   the two factors of each index swapped, of the Choi matrix
+   `choiMatrix K = ∑ b d, single b d 1 ⊗ Φ (single b d 1)` (`gram_eq_choiMatrix`), so two families
+   give the same map exactly where their Choi matrices are equal (`krausSum_eq_iff_choi`).
+3. **Unitary freedom** (`kraus_two_way_freedom`, `kraus_isometric_freedom`,
+   `kraus_unitary_freedom`, `apply_eq_iff_mixing`). Two Kraus families `K` on `ι` and `L` on `κ`,
+   rectangular, give the same map exactly where `L k = ∑ j, u k j • K j` and
+   `K i = ∑ k, star (u k i) • L k` for some `u : Matrix κ ι ℂ`, with no premise on the sizes;
+   where `card ι ≤ card κ`, exactly where `L k = ∑ j, u k j • K j` for some `u` with
+   `uᴴ * u = 1`; on one index type `u` is unitary. No trace preservation is used, and it belongs
+   to the map: two families with the same map have the same `∑ i, (K i)ᴴ * K i`
+   (`sum_conjTranspose_mul_eq_of_apply_eq`), so a family with a channel's map is again a channel's
+   family (`exists_krausChannel_of_apply_eq`). The size premise
+   is needed in the one-sided form: `(1, 0)` and `(1)` give the same map and no `1 × 2` matrix has
+   `uᴴ * u = 1` (`isometric_freedom_card_wall`). This is the unitary freedom of Kraus
+   representations, a known result; it is not verified against a source here (`review/REGISTER.md`
+   §4 lists it as not verified). Its sufficiency half on one index type at `m = n` is
+   `SymmetryLadderD.kraus_mixing_sum` (an `example` below checks the statement).
+4. **Covariance is mixing, for every pair of matrices** (`kraus_intertwine_iff_mixing`,
+   `intertwine_iff_mixing`): `∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = B * (∑ i, K i * X * (K i)ᴴ) * Bᴴ`
+   for every `X` exactly where `K i * A = B * ∑ j, u i j • K j` for some unitary `u`; no premise
+   on `A` or `B`. At `B = A` for a channel (`covariant_iff_mixing`) the reverse direction is a call
+   of the landed `SymmetryLadderD.covariant_of_mixing`, so the landed half and this converse are
+   one iff. With a unitary on one side the condition can be written as a conjugation of the Kraus
+   operators: `V * K i * Uᴴ = ∑ j, u i j • K j` where `Uᴴ * U = 1`
+   (`kraus_intertwine_iff_conj_mixing`, for every `V`), and `Vᴴ * K i * A = ∑ j, u i j • K j`
+   where `Vᴴ * V = 1` (`kraus_intertwine_iff_heisenberg_mixing`, for every `A`);
+   `covariant_iff_conj_mixing` is the brief's form `U * K i * Uᴴ = ∑ j, u i j • K j`. For a
+   unitary `V` and every `U`, covariance of a channel under the pair `U`, `V` is covariance under
+   `Uᴴ`, `Vᴴ` (`covariant_conjTranspose_iff`): either side forces `Uᴴ * U = 1`, by trace
+   preservation. Both premises are needed: on `V` (`conjTranspose_unitary_wall`) and trace
+   preservation (`conjTranspose_tp_wall`, the family `(|0⟩⟨0|)` under `!![1, 0; 1, 1]` and `1`).
+   The two phase forms are one under a unitary, for every scalar: `U * L * Uᴴ = c • L` exactly
+   where `L * U = star c • (U * L)` (`conj_phase_iff_phase`), since a conjugation eigenvalue of a
+   nonzero matrix has modulus one (`conj_phase_modulus`); the unitarity is needed in both
+   (`conj_phase_unitary_wall`).
+5. **Walls.** For one Kraus family, phases (`K i * A = c i • (A * K i)`, the case of
+   `SymmetryLadderF.covariant_of_phase`) are strictly narrower than mixing: dephasing with the
+   family `(|0⟩⟨0|, |1⟩⟨1|)` is covariant under `X = !![0, 1; 1, 0]` by the mixing `u = X` and by
+   no scalars at all; the same map has the family `(1/√2, Z/√2)`, for which `X`-covariance is a
+   phase relation (`mixing_not_phase_wall`). So that wall is about a family, not about a map. With
+   two symmetries a family carrying both by phases need not exist: for the flip channel
+   `X ↦ X₁₁ |0⟩⟨0| + X₀₀ |1⟩⟨1|`, covariant under `X` and under `D = diag(1, i)`, no Kraus family
+   of that map, on any finite index type in `Type`, carries both by scalars, in either phase form
+   (`two_symmetries_need_mixing`, `two_symmetries_no_conj_phase_family`). For two unitaries, which
+   channels have such a family is said exactly in section 7: on the channel's own index type by a
+   condition on its family, and a family on any finite index type gives one there; either phase
+   form, the two being one under a unitary (`conj_phase_iff_phase`; from the commutation form with
+   scalars of any modulus, `exists_common_phase_family_of_comm_phases`). For
+   other symmetries the commutation form is wider: on `1 × 1` matrices the identity channel's
+   family `(1)` carries the one symmetry `2 • 1` by the phase `1` in it (a one-line check, not
+   stated here), while no Kraus family of that channel, on any finite index type in `Type`, carries
+   `2 • 1` by phases of modulus one in the conjugation form (`phase_family_unitary_wall`, a
+   statement about that one channel and that one symmetry). The unitarity premises are needed:
+   mixing by `u = 2` multiplies the map by `4` (`mixing_unitary_wall`), and the identity channel on
+   `1 × 1` matrices is covariant under `2 • 1`, while neither conjugated form holds there
+   (`conj_mixing_unitary_wall`) and no Kraus family of it is carried by phases of modulus one
+   (`phase_family_unitary_wall`); conversely the flip channel's family is carried by the phase `1`
+   under the non-unitary `diag(2, 1/2)`, under which the channel is not covariant
+   (`phase_family_unitary_wall_converse`).
+6. **Every matrix has zero gap exactly where the channel is a unitary conjugation** (register item
+   G30, with no premise): the multiplicative domain is the commutant of the products
+   `K i * (K j)ᴴ` (`mem_multDomain_iff_commute`, which uses trace preservation); the zero-gap
+   algebra is everything exactly where the multiplicative domain is
+   (`zeroGap_eq_top_iff_multDomain_eq_top`); exactly where every Kraus operator is a multiple of
+   one unitary (`zeroGap_eq_top_iff_kraus_multiple`, by Mathlib's
+   `Matrix.mem_range_scalar_iff_commute_single'`: a matrix commuting with every matrix unit is a
+   scalar); and exactly where `Φ X = U * X * Uᴴ` for a unitary `U` (`zeroGap_eq_top_iff_conj`).
+   The landed `SymmetryLadderI.conj_zeroGap_top`, for the one-operator channel `conjChannel U hU`,
+   is a case of the reverse direction (an `example` below checks it). No Skolem–Noether theorem
+   is used. The gap and its sets belong to the map, not to its Kraus family: two channels with the
+   same map, on any index types, have the same dual map (`adjoint_eq_of_apply_eq`), and so the
+   same gap, zero-gap algebra, multiplicative domain and stable set (`gap_sets_eq_of_apply_eq`);
+   so does a bare family with a channel's map, packaged as a channel
+   (`exists_krausChannel_gap_sets_eq`).
+7. **Phase families.** For one unitary `U`, a family is covariant exactly where some Kraus family
+   on the same index type, with the same map, is carried by phases of modulus one,
+   `U * L i * Uᴴ = c i • L i` (`kraus_covariant_iff_exists_phase_family`): diagonalize the mixing
+   matrix and mix by its eigenbasis. For two matrices `U`, `V`, with no premise on them, a family
+   on the same index type with the same map carrying both by phases of modulus one exists exactly
+   where some commuting unitaries `u`, `v` mix the given family for `U` and for `V`
+   (`exists_common_phase_family_iff`). For two unitaries this is a condition on the family alone:
+   a common phase family exists exactly where the family is covariant under both and
+   `(U * V) * K i * (U * V)ᴴ = (V * U) * K i * (V * U)ᴴ` for every `i`
+   (`exists_common_phase_family_iff_covariant_comm`, through
+   `exists_common_phase_family_iff_conj_comm`). The proof: the mixings `u`, `v` commute with the
+   row Gram matrix `krausRows K * (krausRows K)ᴴ` (`mix_commute_rowGram`), so with the orthogonal
+   projection `P` on the column space of `krausRows K` (`exists_range_projection`, stated by its
+   properties) the matrices `u * P + (1 - P)`, `v * P + (1 - P)` are unitary mixings, and they
+   commute because the condition makes `u * v` and `v * u` agree on `krausRows K`
+   (`exists_commuting_mixings`). Cases: unitaries that commute up to a scalar,
+   `U * V = ω • (V * U)`, always have a common phase family for a family covariant under both
+   (`exists_common_phase_family_of_projective`); and for unitaries a common phase family on any
+   finite index type, by phases of any modulus, gives one on the family's own index type
+   (`exists_common_phase_family_of_any_index`, and from the commutation form
+   `L k * U = c k • (U * L k)` `exists_common_phase_family_of_comm_phases`). For the flip channel under `X` and `D` the
+   condition fails (`flip_conj_comm_wall`): unitary mixings exist and none commute
+   (`flip_mixings_wall`), and `X`, `D` do not commute up to a scalar (`flip_pair_not_projective`).
+   Two matrices are diagonalized by one unitary exactly where both are normal and they commute
+   (`exists_unitary_diagonalize_pair_iff`): through Mathlib's joint eigenspaces of four commuting
+   Hermitian matrices (`exists_unitary_diagonalize_pair`) and the fact that a matrix commuting with
+   a normal matrix commutes with its conjugate transpose (`conjTranspose_commute_of_normal`). One
+   matrix is diagonalized by a unitary exactly where it is normal
+   (`exists_unitary_diagonalize_iff_normal`), and in the converse the unitarity of the
+   diagonalizing matrix is needed, not only its invertibility (`normal_unitary_diagonalize_wall`).
+-/
+
+namespace SymmetryLadderKraus
+
+open Matrix QuantumOperatorLayer
+open scoped Matrix
+
+/-! ## 1. The Gram step -/
+
+/-- **Equal inner products are carried by an isometry (finite-dimensional space).** In a
+finite-dimensional inner product space `V` over `𝕜 = ℝ` or `ℂ`, for two families `x y : R → V` on
+any index type `R`: some linear isometry `W` of `V` has `W (x r) = y r` for every `r` exactly where
+`⟪x r, x s⟫ = ⟪y r, y s⟫` for all `r`, `s`. The proof defines the map on the span of the `x r`
+through finitely supported coefficients (`Finsupp.linearCombination`), and finite dimension is
+what Mathlib's `LinearIsometry.extend` uses to extend it to `V`. It is also a case of
+`exists_linearIsometry_iff_inner_eq_of_span` (an `example` below), whose proof calls it inside a
+finite-dimensional span; for a finite index type the finite dimension of `V` is not needed
+(`exists_linearIsometry_iff_inner_eq_of_finite`); with neither premise the statement can fail
+(`linearIsometry_l2_wall`). In this form the isometry can be taken onto
+(`exists_linearIsometryEquiv_iff_inner_eq`). -/
+theorem exists_linearIsometry_iff_inner_eq {𝕜 V R : Type*} [RCLike 𝕜] [NormedAddCommGroup V]
+    [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V] (x y : R → V) :
+    (∃ W : V →ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) := by
+  classical
+  constructor
+  · rintro ⟨W, hW⟩ r s
+    rw [← hW r, ← hW s, LinearIsometry.inner_map_map]
+  · intro h
+    let F : (R →₀ 𝕜) →ₗ[𝕜] V := Finsupp.linearCombination 𝕜 x
+    let G : (R →₀ 𝕜) →ₗ[𝕜] V := Finsupp.linearCombination 𝕜 y
+    have hFG : ∀ c d, inner 𝕜 (F c) (F d) = inner 𝕜 (G c) (G d) := by
+      intro c d
+      simp only [F, G, Finsupp.linearCombination_apply, Finsupp.sum, sum_inner, inner_sum,
+        inner_smul_left, inner_smul_right, h]
+    have hker : LinearMap.ker F ≤ LinearMap.ker G := by
+      intro c hc
+      rw [LinearMap.mem_ker] at hc ⊢
+      rw [← inner_self_eq_zero (𝕜 := 𝕜), ← hFG, hc, inner_zero_left]
+    obtain ⟨L₀, hL₀⟩ : ∃ L₀ : LinearMap.range F →ₗ[𝕜] V,
+        ∀ c (hc : F c ∈ LinearMap.range F), L₀ ⟨F c, hc⟩ = G c :=
+      ⟨(LinearMap.ker F).liftQ G hker ∘ₗ F.quotKerEquivRange.symm.toLinearMap, fun c hc => by
+        simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+          LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply,
+          Submodule.liftQ_apply]⟩
+    have hinner : ∀ s t : LinearMap.range F, inner 𝕜 (L₀ s) (L₀ t) = inner 𝕜 s t := by
+      rintro ⟨_, c, rfl⟩ ⟨_, d, rfl⟩
+      rw [hL₀, hL₀, Submodule.coe_inner, ← hFG]
+    refine ⟨(L₀.isometryOfInner hinner).extend, fun r => ?_⟩
+    have hx : F (Finsupp.single r 1) = x r := by
+      simp only [F, Finsupp.linearCombination_single, one_smul]
+    have hy : G (Finsupp.single r 1) = y r := by
+      simp only [G, Finsupp.linearCombination_single, one_smul]
+    have e := (L₀.isometryOfInner hinner).extend_apply
+      ⟨F (Finsupp.single r 1), LinearMap.mem_range_self F _⟩
+    rw [LinearMap.coe_isometryOfInner, hL₀] at e
+    rw [← hx, ← hy]
+    exact e
+
+/-- **Equal inner products are carried by an isometry (finite-dimensional span).** In any inner
+product space `V` over `𝕜 = ℝ` or `ℂ`, for two families `x y : R → V` on any index type `R` whose
+joint span `S`, the span of all `x r` and `y r`, is finite-dimensional: some linear isometry `W`
+of `V` has `W (x r) = y r` for every `r` exactly where `⟪x r, x s⟫ = ⟪y r, y s⟫` for all `r`,
+`s`. The proof applies `exists_linearIsometry_iff_inner_eq` inside `S` and extends the isometry
+`W'` of `S` by the identity on the orthogonal complement: `W v = W' (P v) + (v - P v)` with `P`
+the orthogonal projection on `S`. A finite-dimensional `V` and a finite `R` are its two cases
+(the `example` below and `exists_linearIsometry_iff_inner_eq_of_finite`). The premise on `S` is
+needed: where `S` is infinite-dimensional the statement can fail (`linearIsometry_l2_wall`, whose
+span is infinite-dimensional by the `example` after it), though not always (where `x = y` the
+identity carries one family onto the other). -/
+theorem exists_linearIsometry_iff_inner_eq_of_span {𝕜 V R : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] (x y : R → V)
+    (hS : FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range (Sum.elim x y)))) :
+    (∃ W : V →ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) := by
+  refine ⟨fun ⟨W, hW⟩ r s => by rw [← hW r, ← hW s, LinearIsometry.inner_map_map],
+    fun h => ?_⟩
+  let S : Submodule 𝕜 V := Submodule.span 𝕜 (Set.range (Sum.elim x y))
+  haveI : FiniteDimensional 𝕜 S := hS
+  haveI : CompleteSpace S := FiniteDimensional.complete 𝕜 S
+  have hxS : ∀ r, x r ∈ S := fun r => Submodule.subset_span ⟨Sum.inl r, rfl⟩
+  have hyS : ∀ r, y r ∈ S := fun r => Submodule.subset_span ⟨Sum.inr r, rfl⟩
+  obtain ⟨W', hW'⟩ := (exists_linearIsometry_iff_inner_eq (𝕜 := 𝕜) (V := S)
+    (fun r => ⟨x r, hxS r⟩) (fun r => ⟨y r, hyS r⟩)).mpr fun r s => by
+      rw [Submodule.coe_inner, Submodule.coe_inner]
+      exact h r s
+  let M : V →ₗ[𝕜] V := S.subtype ∘ₗ W'.toLinearMap ∘ₗ (S.orthogonalProjection : V →ₗ[𝕜] S) +
+    (LinearMap.id - (S.starProjection : V →ₗ[𝕜] V))
+  have hM : ∀ v, M v = (W' (S.orthogonalProjection v) : V) + (v - S.starProjection v) :=
+    fun v => rfl
+  have hnorm : ∀ v, ‖M v‖ = ‖v‖ := by
+    intro v
+    have hq : v - S.starProjection v ∈ Sᗮ := Submodule.sub_starProjection_mem_orthogonal v
+    have h1 : inner 𝕜 (W' (S.orthogonalProjection v) : V) (v - S.starProjection v) = 0 :=
+      Submodule.inner_right_of_mem_orthogonal (W' (S.orthogonalProjection v)).2 hq
+    have h2 : inner 𝕜 (S.starProjection v) (v - S.starProjection v) = 0 :=
+      Submodule.inner_right_of_mem_orthogonal (S.starProjection_apply_mem v) hq
+    have e1 := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h1
+    have e2 := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h2
+    rw [show S.starProjection v + (v - S.starProjection v) = v by abel] at e2
+    have hn : ‖(W' (S.orthogonalProjection v) : V)‖ = ‖S.starProjection v‖ := by
+      rw [← Submodule.coe_norm, LinearIsometry.norm_map, Submodule.coe_norm,
+        Submodule.coe_orthogonalProjection_apply]
+    rw [hM, ← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), sq, sq, e1, hn]
+    exact e2.symm
+  refine ⟨{ toLinearMap := M, norm_map' := hnorm }, fun r => ?_⟩
+  show M (x r) = y r
+  have hp : S.orthogonalProjection (x r) = ⟨x r, hxS r⟩ :=
+    Submodule.orthogonalProjection_mem_subspace_eq_self ⟨x r, hxS r⟩
+  have hs : S.starProjection (x r) = x r := Submodule.starProjection_eq_self_iff.mpr (hxS r)
+  rw [hM, hp, hs, sub_self, add_zero, hW' r]
+
+/-- **Equal inner products are carried by an isometry (finite index type).** In any inner product
+space `V` over `𝕜 = ℝ` or `ℂ`, finite-dimensional or not, for two families `x y : R → V` on a
+finite index type `R`: some linear isometry `W` of `V` has `W (x r) = y r` for every `r` exactly
+where `⟪x r, x s⟫ = ⟪y r, y s⟫` for all `r`, `s`. The case of
+`exists_linearIsometry_iff_inner_eq_of_span` where the span of finitely many vectors is
+finite-dimensional. -/
+theorem exists_linearIsometry_iff_inner_eq_of_finite {𝕜 V R : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [Finite R] (x y : R → V) :
+    (∃ W : V →ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) :=
+  exists_linearIsometry_iff_inner_eq_of_span x y
+    (FiniteDimensional.span_of_finite 𝕜 (Set.finite_range _))
+
+/-- `exists_linearIsometry_iff_inner_eq` is the case of `exists_linearIsometry_iff_inner_eq_of_span`
+where `V` is finite-dimensional, so that every subspace is. -/
+example {𝕜 V R : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
+    [FiniteDimensional 𝕜 V] (x y : R → V) :
+    (∃ W : V →ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) :=
+  exists_linearIsometry_iff_inner_eq_of_span x y inferInstance
+
+/-- **Equal inner products are carried by a linear isometry equivalence (finite-dimensional
+space).** In a finite-dimensional inner product space `V` over `𝕜 = ℝ` or `ℂ`, for `x y : R → V`
+on any index type: some `W : V ≃ₗᵢ[𝕜] V` has `W (x r) = y r` for every `r` exactly where
+`⟪x r, x s⟫ = ⟪y r, y s⟫` for all `r`, `s`. A linear isometry of a finite-dimensional space onto
+itself is onto (Mathlib's `LinearIsometry.toLinearIsometryEquiv`), so this is
+`exists_linearIsometry_iff_inner_eq`. -/
+theorem exists_linearIsometryEquiv_iff_inner_eq {𝕜 V R : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V] (x y : R → V) :
+    (∃ W : V ≃ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) :=
+  Iff.trans ⟨fun ⟨W, hW⟩ => ⟨W.toLinearIsometry, hW⟩,
+    fun ⟨W, hW⟩ => ⟨W.toLinearIsometryEquiv rfl, hW⟩⟩ (exists_linearIsometry_iff_inner_eq x y)
+
+/-- The unit vector `e n` of the sequence space `ℓ²` of complex sequences. -/
+noncomputable def ell2Single (n : ℕ) : lp (fun _ : ℕ => ℂ) 2 := lp.single 2 n 1
+
+/-- **Wall: the two finiteness premises cannot both be dropped.** In `ℓ²` (infinite-dimensional,
+on the infinite index type `ℕ`), the families `x n = e (n + 1)` and `y n = e n` have the same
+inner products, but no linear isometry carries every `e (n + 1)` to `e n`: the image `w` of
+`e 0` would be orthogonal to every `e n`, so `w = 0`, while `⟪w, w⟫ = ⟪e 0, e 0⟫ = 1`. So
+`exists_linearIsometry_iff_inner_eq` needs its finite dimension where the index type is
+infinite, `exists_linearIsometry_iff_inner_eq_of_finite` its finite index type where the space
+is infinite-dimensional, and `exists_linearIsometry_iff_inner_eq_of_span` its premise `hS` that
+the joint span is finite-dimensional (this joint span is not, by the `example` below, which
+derives that from this wall and that theorem). -/
+theorem linearIsometry_l2_wall :
+    (∀ r s : ℕ, inner ℂ (ell2Single (r + 1)) (ell2Single (s + 1)) =
+      inner ℂ (ell2Single r) (ell2Single s)) ∧
+    ¬ ∃ W : lp (fun _ : ℕ => ℂ) 2 →ₗᵢ[ℂ] lp (fun _ : ℕ => ℂ) 2,
+      ∀ r, W (ell2Single (r + 1)) = ell2Single r := by
+  have hinner : ∀ i j : ℕ, inner ℂ (ell2Single i) (ell2Single j) = if i = j then 1 else 0 := by
+    intro i j
+    unfold ell2Single
+    rw [lp.inner_single_left, lp.single_apply, Pi.single_apply]
+    split_ifs <;> simp [RCLike.inner_apply]
+  refine ⟨fun r s => by simp only [hinner, add_left_inj], ?_⟩
+  rintro ⟨W, hW⟩
+  have hzero : W (ell2Single 0) = 0 := by
+    ext n
+    have h1 := LinearIsometry.inner_map_map W (ell2Single (n + 1)) (ell2Single 0)
+    rw [hW n, hinner] at h1
+    unfold ell2Single at h1 ⊢
+    rw [lp.inner_single_left] at h1
+    simpa [RCLike.inner_apply] using h1
+  have h2 := LinearIsometry.inner_map_map W (ell2Single 0) (ell2Single 0)
+  rw [hzero, inner_zero_left, hinner] at h2
+  simp at h2
+
+/-- `linearIsometry_l2_wall` is a wall for the premise `hS` of
+`exists_linearIsometry_iff_inner_eq_of_span`, which has no other premise: the joint span of the
+two families `e (n + 1)` and `e n` is not finite-dimensional, since otherwise that theorem would
+give the isometry the wall excludes. -/
+example : ¬ FiniteDimensional ℂ (Submodule.span ℂ
+    (Set.range (Sum.elim (fun r : ℕ => ell2Single (r + 1)) ell2Single))) := fun hS =>
+  linearIsometry_l2_wall.2 ((exists_linearIsometry_iff_inner_eq_of_span (𝕜 := ℂ)
+    (fun r : ℕ => ell2Single (r + 1)) ell2Single hS).mpr linearIsometry_l2_wall.1)
+
+/-- **The Gram step, matrix form.** For `V W : Matrix ι N ℂ` with `ι`, `N` finite:
+`Wᴴ * W = Vᴴ * V` exactly where `W = u * V` for some `u : Matrix ι ι ℂ` with `uᴴ * u = 1`. The
+forward direction is `exists_linearIsometry_iff_inner_eq` on the columns of `V` and `W` in
+`EuclideanSpace ℂ ι`; `u` is the isometry's matrix in the standard basis. -/
+theorem gram_eq_iff_unitary_mix {ι N : Type*} [Fintype ι] [DecidableEq ι] [Fintype N]
+    (V W : Matrix ι N ℂ) :
+    Wᴴ * W = Vᴴ * V ↔ ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ W = u * V := by
+  constructor
+  · intro h
+    obtain ⟨T, hT⟩ := (exists_linearIsometry_iff_inner_eq (𝕜 := ℂ) (V := EuclideanSpace ℂ ι)
+      (fun r => WithLp.toLp 2 (Vᵀ r)) (fun r => WithLp.toLp 2 (Wᵀ r))).mpr fun r s => by
+        rw [inner_matrix_col_col, inner_matrix_col_col, h]
+    obtain ⟨b, hb⟩ : ∃ b : OrthonormalBasis ι ℂ (EuclideanSpace ℂ ι),
+        ∀ i, b i = EuclideanSpace.single i 1 :=
+      ⟨EuclideanSpace.basisFun ι ℂ, fun i => by rw [EuclideanSpace.basisFun_apply]⟩
+    have coord : ∀ (w : ι → ℂ) (i : ι), inner ℂ (b i) (WithLp.toLp 2 w) = w i := by
+      intro w i
+      rw [hb, EuclideanSpace.inner_single_left, map_one, one_mul, PiLp.toLp_apply]
+    refine ⟨Matrix.of fun i j => inner ℂ (b i) (T (b j)), ?_, ?_⟩
+    · ext j k
+      rw [Matrix.mul_apply, Matrix.one_apply]
+      simp only [conjTranspose_apply, Matrix.of_apply]
+      calc ∑ i, star (inner ℂ (b i) (T (b j))) * inner ℂ (b i) (T (b k))
+          = ∑ i, inner ℂ (T (b j)) (b i) * inner ℂ (b i) (T (b k)) := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [← starRingEnd_apply, inner_conj_symm]
+        _ = inner ℂ (T (b j)) (T (b k)) := b.sum_inner_mul_inner _ _
+        _ = inner ℂ (b j) (b k) := T.inner_map_map _ _
+        _ = if j = k then 1 else 0 := orthonormal_iff_ite.mp b.orthonormal j k
+    · ext i r
+      have hxr : WithLp.toLp 2 (Vᵀ r) = ∑ j, V j r • b j := by
+        rw [← b.sum_repr' (WithLp.toLp 2 (Vᵀ r))]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [coord, Matrix.transpose_apply]
+      calc W i r = inner ℂ (b i) (WithLp.toLp 2 (Wᵀ r)) := by
+            rw [coord, Matrix.transpose_apply]
+        _ = inner ℂ (b i) (T (WithLp.toLp 2 (Vᵀ r))) := by rw [hT r]
+        _ = ∑ j, V j r * inner ℂ (b i) (T (b j)) := by
+            rw [hxr, map_sum, inner_sum]
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rw [map_smul, inner_smul_right]
+        _ = (Matrix.of (fun i j => inner ℂ (b i) (T (b j))) * V) i r := by
+            rw [Matrix.mul_apply]
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rw [Matrix.of_apply, mul_comm]
+  · rintro ⟨u, hu, rfl⟩
+    rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc uᴴ, hu, Matrix.one_mul]
+
+/-- **The Gram step for rows on two index types.** For `V : Matrix ι N ℂ`, `W : Matrix κ N ℂ`
+with `ι`, `κ`, `N` finite and `card ι ≤ card κ`: `Wᴴ * W = Vᴴ * V` exactly where `W = u * V` for
+some `u : Matrix κ ι ℂ` with `uᴴ * u = 1` (an isometry from `ι` into `κ`). Forward: an embedding
+`e : ι ↪ κ` gives the isometry `P k i = 1 k (e i)`; `P * V` (the rows of `V` padded with zero
+rows) has the Gram matrix of `V`, so `gram_eq_iff_unitary_mix` on `κ` gives `W = u' * (P * V)`
+with `u'` unitary, and `u = u' * P`. -/
+theorem gram_eq_iff_isometry_mix {ι κ N : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [DecidableEq κ] [Fintype N] (hcard : Fintype.card ι ≤ Fintype.card κ)
+    (V : Matrix ι N ℂ) (W : Matrix κ N ℂ) :
+    Wᴴ * W = Vᴴ * V ↔ ∃ u : Matrix κ ι ℂ, uᴴ * u = 1 ∧ W = u * V := by
+  obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
+  obtain ⟨P, hPdef⟩ : ∃ P : Matrix κ ι ℂ, ∀ k i, P k i = (1 : Matrix κ κ ℂ) k (e i) :=
+    ⟨Matrix.of fun k i => (1 : Matrix κ κ ℂ) k (e i), fun _ _ => rfl⟩
+  have hP : Pᴴ * P = 1 := by
+    ext i j
+    have e1 : (Pᴴ * P) i j =
+        ((1 : Matrix κ κ ℂ)ᴴ * (1 : Matrix κ κ ℂ) : Matrix κ κ ℂ) (e i) (e j) := by
+      simp only [Matrix.mul_apply, conjTranspose_apply, hPdef]
+    rw [e1, conjTranspose_one, Matrix.one_mul]
+    by_cases hij : i = j
+    · subst hij
+      rw [Matrix.one_apply_eq, Matrix.one_apply_eq]
+    · rw [Matrix.one_apply_ne (e.injective.ne hij), Matrix.one_apply_ne hij]
+  constructor
+  · intro h
+    obtain ⟨u', hu', hW⟩ := (gram_eq_iff_unitary_mix (P * V) W).mp (by
+      rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Pᴴ, hP, Matrix.one_mul, h])
+    refine ⟨u' * P, ?_, by rw [hW, Matrix.mul_assoc]⟩
+    rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc u'ᴴ, hu', Matrix.one_mul, hP]
+  · rintro ⟨u, hu, rfl⟩
+    rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc uᴴ, hu, Matrix.one_mul]
+
+/-- **The Gram step for rows on two index types, with no size premise.** For
+`V : Matrix ι N ℂ`, `W : Matrix κ N ℂ` with `ι`, `κ`, `N` finite: `Wᴴ * W = Vᴴ * V` exactly where
+`W = u * V` and `V = uᴴ * W` for some `u : Matrix κ ι ℂ`. Forward: `gram_eq_iff_isometry_mix` in
+whichever orientation the sizes allow (with `card κ ≤ card ι` it gives `V = v * W` with
+`vᴴ * v = 1`, and `u = vᴴ`). Reverse: `Wᴴ * W = Vᴴ * (uᴴ * W) = Vᴴ * V`. -/
+theorem gram_eq_iff_two_way_mix {ι κ N : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [DecidableEq κ] [Fintype N] (V : Matrix ι N ℂ) (W : Matrix κ N ℂ) :
+    Wᴴ * W = Vᴴ * V ↔ ∃ u : Matrix κ ι ℂ, W = u * V ∧ V = uᴴ * W := by
+  constructor
+  · intro h
+    rcases le_total (Fintype.card ι) (Fintype.card κ) with hc | hc
+    · obtain ⟨u, hu, hW⟩ := (gram_eq_iff_isometry_mix hc V W).mp h
+      refine ⟨u, hW, ?_⟩
+      rw [hW, ← Matrix.mul_assoc, hu, Matrix.one_mul]
+    · obtain ⟨v, hv, hV⟩ := (gram_eq_iff_isometry_mix hc W V).mp h.symm
+      refine ⟨vᴴ, ?_, by rw [conjTranspose_conjTranspose]; exact hV⟩
+      rw [hV, ← Matrix.mul_assoc, hv, Matrix.one_mul]
+  · rintro ⟨u, hW, hV⟩
+    calc Wᴴ * W = (u * V)ᴴ * W := by rw [← hW]
+      _ = Vᴴ * (uᴴ * W) := by rw [conjTranspose_mul, Matrix.mul_assoc]
+      _ = Vᴴ * V := by rw [← hV]
+
+/-- No `1 × 2` complex matrix has `uᴴ * u = 1`: its two columns would be orthogonal unit vectors
+in `ℂ¹`. -/
+theorem not_isometry_fin2_fin1 : ¬ ∃ u : Matrix (Fin 1) (Fin 2) ℂ, uᴴ * u = 1 := by
+  rintro ⟨u, hu⟩
+  have h00 := congrFun (congrFun hu 0) 0
+  have h11 := congrFun (congrFun hu 1) 1
+  have h01 := congrFun (congrFun hu 0) 1
+  simp only [Matrix.mul_apply, conjTranspose_apply, Fin.sum_univ_one, Matrix.one_apply_eq,
+    Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1)] at h00 h11 h01
+  rcases mul_eq_zero.mp h01 with h | h
+  · rw [h, zero_mul] at h00
+    exact zero_ne_one h00
+  · rw [h, mul_zero] at h11
+    exact zero_ne_one h11
+
+/-- **Wall: the size premise of `gram_eq_iff_isometry_mix` is needed.** The `2 × 1` matrix
+`V = !![1; 0]` and the `1 × 1` matrix `W = !![1]` have the same Gram matrix `Wᴴ * W = Vᴴ * V`,
+but no `u : Matrix (Fin 1) (Fin 2) ℂ` with `uᴴ * u = 1` exists (`not_isometry_fin2_fin1`), so none
+gives `W = u * V`. -/
+theorem isometry_mix_card_wall :
+    (!![1] : Matrix (Fin 1) (Fin 1) ℂ)ᴴ * (!![1] : Matrix (Fin 1) (Fin 1) ℂ) =
+      (!![1; 0] : Matrix (Fin 2) (Fin 1) ℂ)ᴴ * (!![1; 0] : Matrix (Fin 2) (Fin 1) ℂ) ∧
+    ¬ ∃ u : Matrix (Fin 1) (Fin 2) ℂ, uᴴ * u = 1 ∧
+      (!![1] : Matrix (Fin 1) (Fin 1) ℂ) = u * (!![1; 0] : Matrix (Fin 2) (Fin 1) ℂ) := by
+  refine ⟨?_, fun ⟨u, hu, _⟩ => not_isometry_fin2_fin1 ⟨u, hu⟩⟩
+  ext i j
+  fin_cases i
+  fin_cases j
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
+
+/-! ## 2. The Choi identity -/
+
+/-- The Kraus operators of a family stacked as the rows of one matrix:
+`krausRows K i (a, b) = K i a b`. -/
+def krausRows {ι n m : Type*} (K : ι → Matrix n m ℂ) : Matrix ι (n × m) ℂ :=
+  Matrix.of fun i p => K i p.1 p.2
+
+/-- **Every entry of a Kraus map is read from the Gram matrix of the rows.** For any family
+`K : ι → Matrix n m ℂ` and any `X`:
+`(∑ i, K i * X * (K i)ᴴ) a c = ∑ b, ∑ d, X b d * ((krausRows K)ᴴ * krausRows K) (c, d) (a, b)`.
+Both sides are `∑ i b d, K i a b * X b d * star (K i c d)`. -/
+theorem krausSum_apply {ι n m : Type*} [Fintype ι] [Fintype n] [Fintype m]
+    (K : ι → Matrix n m ℂ) (X : Matrix m m ℂ) (a c : n) :
+    (∑ i, K i * X * (K i)ᴴ) a c =
+      ∑ b, ∑ d, X b d * ((krausRows K)ᴴ * krausRows K) (c, d) (a, b) := by
+  have lhs : (∑ i, K i * X * (K i)ᴴ) a c =
+      ∑ i, ∑ b, ∑ d, K i a b * X b d * star (K i c d) := by
+    rw [Matrix.sum_apply]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [Matrix.mul_apply, conjTranspose_apply, Finset.sum_mul]
+    exact Finset.sum_comm
+  have rhs : ∑ b, ∑ d, X b d * ((krausRows K)ᴴ * krausRows K) (c, d) (a, b) =
+      ∑ i, ∑ b, ∑ d, K i a b * X b d * star (K i c d) := by
+    simp only [Matrix.mul_apply, conjTranspose_apply, krausRows, Matrix.of_apply,
+      Finset.mul_sum]
+    calc ∑ b, ∑ d, ∑ i, X b d * (star (K i c d) * K i a b)
+        = ∑ b, ∑ i, ∑ d, X b d * (star (K i c d) * K i a b) :=
+          Finset.sum_congr rfl fun b _ => Finset.sum_comm
+      _ = ∑ i, ∑ b, ∑ d, X b d * (star (K i c d) * K i a b) := Finset.sum_comm
+      _ = ∑ i, ∑ b, ∑ d, K i a b * X b d * star (K i c d) := by
+          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun b _ =>
+            Finset.sum_congr rfl fun d _ => ?_
+          ring
+  rw [lhs, rhs]
+
+/-- Reading a double sum at a matrix unit: `∑ b', ∑ d', single b d 1 b' d' * f b' d' = f b d`. -/
+theorem sum_single_mul {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+    (b : n) (d : m) (f : n → m → ℂ) :
+    ∑ b', ∑ d', Matrix.single b d (1 : ℂ) b' d' * f b' d' = f b d := by
+  rw [Fintype.sum_eq_single b, Fintype.sum_eq_single d]
+  · rw [Matrix.single_apply, if_pos ⟨rfl, rfl⟩, one_mul]
+  · intro d' hd'
+    rw [Matrix.single_apply, if_neg fun h => hd' h.2.symm, zero_mul]
+  · intro b' hb'
+    refine Finset.sum_eq_zero fun d' _ => ?_
+    rw [Matrix.single_apply, if_neg fun h => hb' h.1.symm, zero_mul]
+
+/-- **Two Kraus families give the same map exactly where their row Gram matrices are equal.**
+For `K : ι → Matrix n m ℂ` and `L : κ → Matrix n m ℂ` on finite index types (one type is the
+case `κ = ι`): `∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ` for every `X` exactly where
+`(krausRows L)ᴴ * krausRows L = (krausRows K)ᴴ * krausRows K`. The forward direction reads the
+maps at the matrix units `single b d 1` (`krausSum_apply`, `sum_single_mul`). -/
+theorem krausSum_eq_iff_gram {ι κ n m : Type*} [Fintype ι] [Fintype κ] [Fintype n] [Fintype m]
+    (K : ι → Matrix n m ℂ) (L : κ → Matrix n m ℂ) :
+    (∀ X : Matrix m m ℂ, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) ↔
+      (krausRows L)ᴴ * krausRows L = (krausRows K)ᴴ * krausRows K := by
+  classical
+  constructor
+  · intro h
+    ext ⟨c, d⟩ ⟨a, b⟩
+    have e := congrFun (congrFun (h (Matrix.single b d 1)) a) c
+    rw [krausSum_apply, krausSum_apply, sum_single_mul, sum_single_mul] at e
+    exact e
+  · intro h X
+    ext a c
+    rw [krausSum_apply, krausSum_apply, h]
+
+/-- **The Choi matrix** of a Kraus family `K : ι → Matrix n m ℂ`:
+`∑ b d, single b d 1 ⊗ (∑ i, K i * single b d 1 * (K i)ᴴ)`, the Kronecker product taken with the
+input factor outside, so that `choiMatrix K (b, a) (d, c)` is the `(a, c)` entry of the map at the
+matrix unit `single b d 1` (`choiMatrix_apply`). -/
+noncomputable def choiMatrix {ι n m : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    (K : ι → Matrix n m ℂ) : Matrix (m × n) (m × n) ℂ :=
+  ∑ b, ∑ d, Matrix.kroneckerMap (· * ·) (Matrix.single b d (1 : ℂ))
+    (∑ i, K i * Matrix.single b d (1 : ℂ) * (K i)ᴴ)
+
+/-- The entries of the Choi matrix: `choiMatrix K (b, a) (d, c)` is the `(a, c)` entry of
+`∑ i, K i * single b d 1 * (K i)ᴴ`. -/
+theorem choiMatrix_apply {ι n m : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    (K : ι → Matrix n m ℂ) (b d : m) (a c : n) :
+    choiMatrix K (b, a) (d, c) = (∑ i, K i * Matrix.single b d (1 : ℂ) * (K i)ᴴ) a c := by
+  rw [choiMatrix, Matrix.sum_apply, Fintype.sum_eq_single b, Matrix.sum_apply,
+    Fintype.sum_eq_single d, Matrix.kroneckerMap_apply, Matrix.single_apply,
+    if_pos ⟨rfl, rfl⟩, one_mul]
+  · intro d' hd'
+    rw [Matrix.kroneckerMap_apply, Matrix.single_apply, if_neg fun h => hd' h.2, zero_mul]
+  · intro b' hb'
+    rw [Matrix.sum_apply]
+    refine Finset.sum_eq_zero fun d' _ => ?_
+    rw [Matrix.kroneckerMap_apply, Matrix.single_apply, if_neg fun h => hb' h.1, zero_mul]
+
+/-- **The row Gram matrix is the transposed Choi matrix.** For `K : ι → Matrix n m ℂ`:
+`(krausRows K)ᴴ * krausRows K` is the transpose of `choiMatrix K` with the two factors of each
+index swapped, entry by entry `((krausRows K)ᴴ * krausRows K) (c, d) (a, b) =
+choiMatrix K (b, a) (d, c)`. It is `krausSum_apply` at the matrix unit `single b d 1`. -/
+theorem gram_eq_choiMatrix {ι n m : Type*} [Fintype ι] [Fintype n] [Fintype m] [DecidableEq m]
+    (K : ι → Matrix n m ℂ) :
+    (krausRows K)ᴴ * krausRows K = ((choiMatrix K).submatrix Prod.swap Prod.swap)ᵀ := by
+  ext ⟨c, d⟩ ⟨a, b⟩
+  rw [transpose_apply, submatrix_apply, Prod.swap_prod_mk, Prod.swap_prod_mk, choiMatrix_apply,
+    krausSum_apply, sum_single_mul]
+
+/-- **Two Kraus families give the same map exactly where their Choi matrices are equal.** For
+`K : ι → Matrix n m ℂ` and `L : κ → Matrix n m ℂ` on finite index types:
+`∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ` for every `X` exactly where
+`choiMatrix L = choiMatrix K`. Forward: read the maps at the matrix units (`choiMatrix_apply`);
+reverse: `gram_eq_choiMatrix` and `krausSum_eq_iff_gram`. -/
+theorem krausSum_eq_iff_choi {ι κ n m : Type*} [Fintype ι] [Fintype κ] [Fintype n] [Fintype m]
+    [DecidableEq m] (K : ι → Matrix n m ℂ) (L : κ → Matrix n m ℂ) :
+    (∀ X : Matrix m m ℂ, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) ↔
+      choiMatrix L = choiMatrix K := by
+  constructor
+  · intro h
+    ext ⟨b, a⟩ ⟨d, c⟩
+    rw [choiMatrix_apply, choiMatrix_apply, h]
+  · intro h
+    exact (krausSum_eq_iff_gram K L).mpr (by rw [gram_eq_choiMatrix, gram_eq_choiMatrix, h])
+
+/-! ## 3. Unitary freedom -/
+
+/-- **Mixing a family is multiplying its row matrix.** For `K : ι → Matrix n m ℂ` on a finite
+index type, `L : κ → Matrix n m ℂ` and `u : Matrix κ ι ℂ`: `krausRows L = u * krausRows K` exactly
+where `L k = ∑ j, u k j • K j` for every `k`. Entry by entry. -/
+theorem krausRows_eq_mul_iff {ι κ n m : Type*} [Fintype ι] (K : ι → Matrix n m ℂ)
+    (L : κ → Matrix n m ℂ) (u : Matrix κ ι ℂ) :
+    krausRows L = u * krausRows K ↔ ∀ k, L k = ∑ j, u k j • K j := by
+  constructor
+  · intro h k
+    ext a b
+    have e := congrFun (congrFun h k) (a, b)
+    simp only [krausRows, Matrix.of_apply, Matrix.mul_apply] at e
+    rw [e, Matrix.sum_apply]
+    simp only [Matrix.smul_apply, smul_eq_mul]
+  · intro h
+    ext k ⟨a, b⟩
+    simp only [krausRows, Matrix.of_apply, Matrix.mul_apply, h k, Matrix.sum_apply,
+      Matrix.smul_apply, smul_eq_mul]
+
+/-- **The unitary freedom of Kraus representations, for families of different sizes.** For
+`K : ι → Matrix n m ℂ` and `L : κ → Matrix n m ℂ` on finite index types with
+`card ι ≤ card κ`: they give the same map, `∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ` for
+every `X`, exactly where `L k = ∑ j, u k j • K j` for some `u : Matrix κ ι ℂ` with
+`uᴴ * u = 1`. Rectangular operators are allowed and no trace preservation is used. The proof is
+`krausSum_eq_iff_gram` followed by `gram_eq_iff_isometry_mix` on the row matrices and
+`krausRows_eq_mul_iff`. The size premise is needed in this one-sided form
+(`isometric_freedom_card_wall`); `kraus_two_way_freedom` needs none. A known result (the unitary
+freedom of Kraus representations), not verified against a source here (`review/REGISTER.md`
+§4). -/
+theorem kraus_isometric_freedom {ι κ m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [DecidableEq κ] [Fintype m] [Fintype n] (hcard : Fintype.card ι ≤ Fintype.card κ)
+    (K : ι → Matrix n m ℂ) (L : κ → Matrix n m ℂ) :
+    (∀ X : Matrix m m ℂ, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) ↔
+      ∃ u : Matrix κ ι ℂ, uᴴ * u = 1 ∧ ∀ k, L k = ∑ j, u k j • K j :=
+  (krausSum_eq_iff_gram K L).trans
+    ((gram_eq_iff_isometry_mix hcard (krausRows K) (krausRows L)).trans
+      (exists_congr fun u => and_congr_right fun _ => krausRows_eq_mul_iff K L u))
+
+/-- **The unitary freedom of Kraus representations, with no size premise.** For
+`K : ι → Matrix n m ℂ` and `L : κ → Matrix n m ℂ` on finite index types of any sizes: they give
+the same map, `∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ` for every `X`, exactly where some
+`u : Matrix κ ι ℂ` mixes each family into the other, `L k = ∑ j, u k j • K j` and
+`K i = ∑ k, star (u k i) • L k`. No trace preservation is used. The proof is
+`krausSum_eq_iff_gram`, `gram_eq_iff_two_way_mix` and `krausRows_eq_mul_iff` twice (the second
+with `uᴴ`). -/
+theorem kraus_two_way_freedom {ι κ m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [DecidableEq κ] [Fintype m] [Fintype n] (K : ι → Matrix n m ℂ) (L : κ → Matrix n m ℂ) :
+    (∀ X : Matrix m m ℂ, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) ↔
+      ∃ u : Matrix κ ι ℂ, (∀ k, L k = ∑ j, u k j • K j) ∧
+        ∀ i, K i = ∑ k, star (u k i) • L k :=
+  (krausSum_eq_iff_gram K L).trans
+    ((gram_eq_iff_two_way_mix (krausRows K) (krausRows L)).trans
+      (exists_congr fun u => and_congr (krausRows_eq_mul_iff K L u)
+        (krausRows_eq_mul_iff L K uᴴ)))
+
+/-- **The unitary freedom of Kraus representations.** For two families
+`K L : ι → Matrix n m ℂ` on one finite index type: they give the same map,
+`∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ` for every `X`, exactly where
+`L i = ∑ j, u i j • K j` for some `u : Matrix ι ι ℂ` with `uᴴ * u = 1`. Rectangular operators are
+allowed and no trace preservation is used. The equal-size case of `kraus_isometric_freedom`. A
+known result, not verified against a source here (`review/REGISTER.md` §4). -/
+theorem kraus_unitary_freedom {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m] [Fintype n]
+    (K L : ι → Matrix n m ℂ) :
+    (∀ X : Matrix m m ℂ, ∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, L i = ∑ j, u i j • K j :=
+  kraus_isometric_freedom le_rfl K L
+
+/-- **Wall: the size premise of `kraus_isometric_freedom` is needed.** The families `(1, 0)` on
+`Fin 2` and `(1)` on `Fin 1` of `1 × 1` matrices give the same map, but no `u : Matrix (Fin 1)
+(Fin 2) ℂ` has `uᴴ * u = 1` (`not_isometry_fin2_fin1`), so none mixes the first family into the
+second. -/
+theorem isometric_freedom_card_wall :
+    (∀ X : Matrix (Fin 1) (Fin 1) ℂ,
+      ∑ k : Fin 1, (![1] : Fin 1 → Matrix (Fin 1) (Fin 1) ℂ) k * X *
+          ((![1] : Fin 1 → Matrix (Fin 1) (Fin 1) ℂ) k)ᴴ =
+        ∑ i : Fin 2, (![1, 0] : Fin 2 → Matrix (Fin 1) (Fin 1) ℂ) i * X *
+          ((![1, 0] : Fin 2 → Matrix (Fin 1) (Fin 1) ℂ) i)ᴴ) ∧
+    ¬ ∃ u : Matrix (Fin 1) (Fin 2) ℂ, uᴴ * u = 1 ∧
+      ∀ k, (![1] : Fin 1 → Matrix (Fin 1) (Fin 1) ℂ) k =
+        ∑ j, u k j • (![1, 0] : Fin 2 → Matrix (Fin 1) (Fin 1) ℂ) j :=
+  ⟨fun X => by simp [Fin.sum_univ_two], fun ⟨u, hu, _⟩ => not_isometry_fin2_fin1 ⟨u, hu⟩⟩
+
+/-- The landed sufficiency half `SymmetryLadderD.kraus_mixing_sum` is the reverse direction of
+`kraus_unitary_freedom` at `m = n`, with `L i = ∑ j, u i j • K j`. -/
+example {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    (K : ι → Matrix n n ℂ) {u : Matrix ι ι ℂ} (hu : uᴴ * u = 1) (X : Matrix n n ℂ) :
+    ∑ i, (∑ j, u i j • K j) * X * (∑ j, u i j • K j)ᴴ = ∑ j, K j * X * (K j)ᴴ :=
+  (kraus_unitary_freedom K fun i => ∑ j, u i j • K j).mpr ⟨u, hu, fun _ => rfl⟩ X
+
+/-- **Two channels on one index type are equal as maps exactly where a unitary mixes their
+Kraus operators.** For `Φ Ψ : KrausChannel ι m n`: `Ψ.apply X = Φ.apply X` for every `X` exactly
+where `Ψ.kraus i = ∑ j, u i j • Φ.kraus j` for some `u` with `uᴴ * u = 1`. The family form
+`kraus_unitary_freedom`; trace preservation is not used. -/
+theorem apply_eq_iff_mixing {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] (Φ Ψ : KrausChannel ι m n) :
+    (∀ X, Ψ.apply X = Φ.apply X) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, Ψ.kraus i = ∑ j, u i j • Φ.kraus j :=
+  kraus_unitary_freedom Φ.kraus Ψ.kraus
+
+/-- **The trace of the map.** For any finite Kraus family `K : ι → Matrix n m ℂ` and any `X`:
+`trace (∑ i, K i * X * (K i)ᴴ) = trace (X * ∑ i, (K i)ᴴ * K i)`, by moving each `K i` round the
+trace. No trace preservation is assumed. -/
+theorem trace_krausSum {ι m n : Type*} [Fintype ι] [Fintype m] [Fintype n]
+    (K : ι → Matrix n m ℂ) (X : Matrix m m ℂ) :
+    (∑ i, K i * X * (K i)ᴴ).trace = (X * ∑ i, (K i)ᴴ * K i).trace := by
+  rw [Matrix.trace_sum, Matrix.mul_sum, Matrix.trace_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Matrix.mul_assoc (K i) X (K i)ᴴ, Matrix.trace_mul_comm (K i) (X * (K i)ᴴ),
+    Matrix.mul_assoc X (K i)ᴴ (K i)]
+
+/-- **Trace preservation belongs to the map.** For finite Kraus families `K : ι → Matrix n m ℂ`
+and `L : κ → Matrix n m ℂ` on any index types with the same map,
+`∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ` for every `X`:
+`∑ k, (L k)ᴴ * L k = ∑ i, (K i)ᴴ * K i`. A matrix is fixed by its traces against every `X`, and
+those traces are the traces of the map (`trace_krausSum`). So a family is trace-preserving
+exactly where any other family of its map is. -/
+theorem sum_conjTranspose_mul_eq_of_apply_eq {ι κ m n : Type*} [Fintype ι] [Fintype κ]
+    [Fintype m] [Fintype n] (K : ι → Matrix n m ℂ) (L : κ → Matrix n m ℂ)
+    (h : ∀ X : Matrix m m ℂ, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) :
+    ∑ k, (L k)ᴴ * L k = ∑ i, (K i)ᴴ * K i :=
+  Matrix.ext_iff_trace_mul_left.mpr fun X => by
+    rw [← trace_krausSum L X, ← trace_krausSum K X, h X]
+
+/-- **Every family of a channel's map is a channel's family.** For `Φ : KrausChannel ι m n` and
+any finite family `L : κ → Matrix n m ℂ` with `∑ k, L k * X * (L k)ᴴ = Φ.apply X` for every
+`X`: some `Ψ : KrausChannel κ m n` has `Ψ.kraus = L` and `Ψ.apply X = Φ.apply X` for every `X`.
+Its trace preservation is `Φ.tp` carried by `sum_conjTranspose_mul_eq_of_apply_eq`. So every
+family that `kraus_two_way_freedom` or `kraus_isometric_freedom` gives from a channel's family
+is again a channel's family. -/
+theorem exists_krausChannel_of_apply_eq {ι κ m n : Type*} [Fintype ι] [Fintype κ] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n)
+    (L : κ → Matrix n m ℂ) (h : ∀ X, ∑ k, L k * X * (L k)ᴴ = Φ.apply X) :
+    ∃ Ψ : KrausChannel κ m n, Ψ.kraus = L ∧ ∀ X, Ψ.apply X = Φ.apply X :=
+  ⟨⟨L, (sum_conjTranspose_mul_eq_of_apply_eq Φ.kraus L h).trans Φ.tp⟩, rfl, h⟩
+
+/-! ## 4. Covariance is mixing -/
+
+/-- **Intertwining by a pair of matrices is a unitary mixing, for every Kraus family.** For
+`K : ι → Matrix n m ℂ` on a finite index type and any `A : Matrix m m ℂ`, `B : Matrix n n ℂ`:
+`∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = B * (∑ i, K i * X * (K i)ᴴ) * Bᴴ` for every `X` exactly where
+`K i * A = B * ∑ j, u i j • K j` for every `i`, for some `u` with `uᴴ * u = 1`. No premise on
+`A` or `B`, and no trace preservation: it is `kraus_unitary_freedom` on the families
+`(K i * A)ᵢ` and `(B * K i)ᵢ`, which give the two sides. -/
+theorem kraus_intertwine_iff_mixing {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m]
+    [Fintype n] (K : ι → Matrix n m ℂ) (A : Matrix m m ℂ) (B : Matrix n n ℂ) :
+    (∀ X, ∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = B * (∑ i, K i * X * (K i)ᴴ) * Bᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, K i * A = B * ∑ j, u i j • K j := by
+  have eL : ∀ X : Matrix m m ℂ,
+      ∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = ∑ i, (K i * A) * X * (K i * A)ᴴ := by
+    intro X
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+  have eK : ∀ X : Matrix m m ℂ,
+      B * (∑ i, K i * X * (K i)ᴴ) * Bᴴ = ∑ i, (B * K i) * X * (B * K i)ᴴ := by
+    intro X
+    rw [Matrix.mul_sum, Matrix.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+  have key : (∀ X, ∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = B * (∑ i, K i * X * (K i)ᴴ) * Bᴴ) ↔
+      ∀ X, ∑ i, (K i * A) * X * (K i * A)ᴴ = ∑ i, (B * K i) * X * (B * K i)ᴴ :=
+    forall_congr' fun X => by rw [eL X, eK X]
+  refine key.trans ((kraus_unitary_freedom (fun i => B * K i) (fun i => K i * A)).trans ?_)
+  refine exists_congr fun u => and_congr_right fun _ => forall_congr' fun i => ?_
+  rw [Matrix.mul_sum]
+  simp only [Matrix.mul_smul]
+
+/-- **Intertwining by a pair of matrices is a unitary mixing** (the channel form of
+`kraus_intertwine_iff_mixing`). For a Kraus channel `Φ : KrausChannel ι m n` and any `A`, `B`:
+`Φ.apply (A * X * Aᴴ) = B * Φ.apply X * Bᴴ` for every `X` exactly where
+`Φ.kraus i * A = B * ∑ j, u i j • Φ.kraus j` for some `u` with `uᴴ * u = 1`. Trace preservation
+is not used. -/
+theorem intertwine_iff_mixing {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) (A : Matrix m m ℂ)
+    (B : Matrix n n ℂ) :
+    (∀ X, Φ.apply (A * X * Aᴴ) = B * Φ.apply X * Bᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, Φ.kraus i * A = B * ∑ j, u i j • Φ.kraus j :=
+  kraus_intertwine_iff_mixing Φ.kraus A B
+
+/-- **A channel is covariant under `A` exactly where a unitary mixes its Kraus operators.** For
+`Φ : KrausChannel ι n n` and any `A`: `Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ` for every `X`
+exactly where `Φ.kraus i * A = A * ∑ j, u i j • Φ.kraus j` for some `u` with `uᴴ * u = 1`. The
+forward direction is `intertwine_iff_mixing` at `B = A`; the reverse direction is a call of the
+landed `SymmetryLadderD.covariant_of_mixing`. No premise on `A`. -/
+theorem covariant_iff_mixing {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    [DecidableEq n] (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    (∀ X, Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, Φ.kraus i * A = A * ∑ j, u i j • Φ.kraus j :=
+  ⟨(intertwine_iff_mixing Φ A A).mp,
+    fun ⟨_, hu, hK⟩ X => SymmetryLadderD.covariant_of_mixing Φ hu hK X⟩
+
+/-- **The conjugated form, with a unitary on the input side, for every Kraus family.** For
+`K : ι → Matrix n m ℂ`, `U` with `Uᴴ * U = 1` and any `V`:
+`∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = V * (∑ i, K i * X * (K i)ᴴ) * Vᴴ` for every `X` exactly where
+`V * K i * Uᴴ = ∑ j, u i j • K j` for some `u` with `uᴴ * u = 1`. This is `kraus_unitary_freedom`
+on the family `(V * K i * Uᴴ)ᵢ`, whose map is `X ↦ V * (∑ i, K i * (Uᴴ * X * U) * (K i)ᴴ) * Vᴴ`;
+only `Uᴴ * U = 1` and its consequence `U * Uᴴ = 1` are used. In this form `U ↦ u` reverses
+products (conjugating by `U * U'` gives `u' * u`); in the form of
+`kraus_intertwine_iff_heisenberg_mixing` it keeps them. -/
+theorem kraus_intertwine_iff_conj_mixing {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m]
+    [DecidableEq m] [Fintype n] (K : ι → Matrix n m ℂ) {U : Matrix m m ℂ}
+    (hU : Uᴴ * U = 1) (V : Matrix n n ℂ) :
+    (∀ X, ∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = V * (∑ i, K i * X * (K i)ᴴ) * Vᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, V * K i * Uᴴ = ∑ j, u i j • K j := by
+  have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+  have e : ∀ X, ∑ i, (V * K i * Uᴴ) * X * (V * K i * Uᴴ)ᴴ =
+      V * (∑ i, K i * (Uᴴ * X * U) * (K i)ᴴ) * Vᴴ := by
+    intro X
+    rw [Matrix.mul_sum, Matrix.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+    simp only [Matrix.mul_assoc]
+  refine Iff.trans ?_ (kraus_unitary_freedom K fun i => V * K i * Uᴴ)
+  constructor
+  · intro h X
+    have h1 := h (Uᴴ * X * U)
+    have h2 : U * (Uᴴ * X * U) * Uᴴ = X := by
+      simp only [← Matrix.mul_assoc, hU', Matrix.one_mul]
+      rw [Matrix.mul_assoc X, hU', Matrix.mul_one]
+    rw [h2] at h1
+    exact (e X).trans h1.symm
+  · intro h Y
+    have h1 := h (U * Y * Uᴴ)
+    rw [e] at h1
+    have h2 : Uᴴ * (U * Y * Uᴴ) * U = Y := by
+      simp only [← Matrix.mul_assoc, hU, Matrix.one_mul]
+      rw [Matrix.mul_assoc Y, hU, Matrix.mul_one]
+    rw [h2] at h1
+    exact h1.symm
+
+/-- **The conjugated form, with a unitary on the input side** (the channel form of
+`kraus_intertwine_iff_conj_mixing`). For `Φ : KrausChannel ι m n`, `U` with `Uᴴ * U = 1` and any
+`V`: `Φ.apply (U * X * Uᴴ) = V * Φ.apply X * Vᴴ` for every `X` exactly where
+`V * Φ.kraus i * Uᴴ = ∑ j, u i j • Φ.kraus j` for some `u` with `uᴴ * u = 1`. -/
+theorem intertwine_iff_conj_mixing {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) {U : Matrix m m ℂ}
+    (hU : Uᴴ * U = 1) (V : Matrix n n ℂ) :
+    (∀ X, Φ.apply (U * X * Uᴴ) = V * Φ.apply X * Vᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, V * Φ.kraus i * Uᴴ = ∑ j, u i j • Φ.kraus j :=
+  kraus_intertwine_iff_conj_mixing Φ.kraus hU V
+
+/-- **The Heisenberg form, with a unitary on the output side, for every Kraus family.** For
+`K : ι → Matrix n m ℂ`, any `A` and `V` with `Vᴴ * V = 1`:
+`∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = V * (∑ i, K i * X * (K i)ᴴ) * Vᴴ` for every `X` exactly where
+`Vᴴ * K i * A = ∑ j, u i j • K j` for some `u` with `uᴴ * u = 1`. From
+`kraus_intertwine_iff_mixing` by multiplying with `Vᴴ` on the left (`Vᴴ * V = 1`,
+`V * Vᴴ = 1`). In this form `V ↦ u` keeps products. -/
+theorem kraus_intertwine_iff_heisenberg_mixing {ι m n : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype m] [Fintype n] [DecidableEq n] (K : ι → Matrix n m ℂ) (A : Matrix m m ℂ)
+    {V : Matrix n n ℂ} (hV : Vᴴ * V = 1) :
+    (∀ X, ∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = V * (∑ i, K i * X * (K i)ᴴ) * Vᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, Vᴴ * K i * A = ∑ j, u i j • K j := by
+  have hV' : V * Vᴴ = 1 := mul_eq_one_comm.mp hV
+  refine (kraus_intertwine_iff_mixing K A V).trans ?_
+  refine exists_congr fun u => and_congr_right fun _ => forall_congr' fun i => ?_
+  constructor
+  · intro h
+    rw [Matrix.mul_assoc, h, ← Matrix.mul_assoc, hV, Matrix.one_mul]
+  · intro h
+    rw [← h, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hV', Matrix.one_mul]
+
+/-- **The Heisenberg form, with a unitary on the output side** (the channel form of
+`kraus_intertwine_iff_heisenberg_mixing`). For `Φ : KrausChannel ι m n`, any `A` and `V` with
+`Vᴴ * V = 1`: `Φ.apply (A * X * Aᴴ) = V * Φ.apply X * Vᴴ` for every `X` exactly where
+`Vᴴ * Φ.kraus i * A = ∑ j, u i j • Φ.kraus j` for some `u` with `uᴴ * u = 1`. -/
+theorem intertwine_iff_heisenberg_mixing {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) (A : Matrix m m ℂ)
+    {V : Matrix n n ℂ} (hV : Vᴴ * V = 1) :
+    (∀ X, Φ.apply (A * X * Aᴴ) = V * Φ.apply X * Vᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, Vᴴ * Φ.kraus i * A = ∑ j, u i j • Φ.kraus j :=
+  kraus_intertwine_iff_heisenberg_mixing Φ.kraus A hV
+
+/-- **Covariance under a unitary, conjugated form** (the brief's form). For
+`Φ : KrausChannel ι n n` and `U` with `Uᴴ * U = 1`: `Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ` for
+every `X` exactly where `U * Φ.kraus i * Uᴴ = ∑ j, u i j • Φ.kraus j` for some `u` with
+`uᴴ * u = 1`. The case `V = U` of `intertwine_iff_conj_mixing`. -/
+theorem covariant_iff_conj_mixing {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    [DecidableEq n] (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) :
+    (∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) ↔
+      ∃ u : Matrix ι ι ℂ, uᴴ * u = 1 ∧ ∀ i, U * Φ.kraus i * Uᴴ = ∑ j, u i j • Φ.kraus j :=
+  intertwine_iff_conj_mixing Φ hU U
+
+/-- **Covariance under a pair with a unitary output is covariance under the inverses.** For
+`Φ : KrausChannel ι m n`, any `U` and `V` with `Vᴴ * V = 1`:
+`Φ.apply (U * X * Uᴴ) = V * Φ.apply X * Vᴴ` for every `X` exactly where
+`Φ.apply (Uᴴ * X * U) = Vᴴ * Φ.apply X * V` for every `X`. No premise on `U`: either side forces
+`Uᴴ * U = 1`, by trace preservation (`KrausChannel.apply_trace`): taking traces of the left side
+gives `trace ((Uᴴ * U) * X) = trace X` for every `X`, and of the right side
+`trace ((U * Uᴴ) * X) = trace X`. The premise on `V` is needed (`conjTranspose_unitary_wall`), and
+so is trace preservation (`conjTranspose_tp_wall`: for a family that is not trace preserving the
+pair `!![1, 0; 1, 1]`, `1` is a symmetry and the pair of conjugate transposes is not). -/
+theorem covariant_conjTranspose_iff {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) {U : Matrix m m ℂ} {V : Matrix n n ℂ}
+    (hV : Vᴴ * V = 1) :
+    (∀ X, Φ.apply (U * X * Uᴴ) = V * Φ.apply X * Vᴴ) ↔
+      (∀ X, Φ.apply (Uᴴ * X * U) = Vᴴ * Φ.apply X * V) := by
+  have hV' : V * Vᴴ = 1 := mul_eq_one_comm.mp hV
+  have unitL : (∀ X, Φ.apply (U * X * Uᴴ) = V * Φ.apply X * Vᴴ) → Uᴴ * U = 1 := by
+    intro h
+    refine Matrix.ext_iff_trace_mul_left.mpr fun X => ?_
+    rw [Matrix.mul_one]
+    calc (X * (Uᴴ * U)).trace = (U * X * Uᴴ).trace := by
+          rw [Matrix.trace_mul_comm X, Matrix.mul_assoc, Matrix.trace_mul_comm Uᴴ]
+      _ = (Φ.apply (U * X * Uᴴ)).trace := (Φ.apply_trace _).symm
+      _ = (V * Φ.apply X * Vᴴ).trace := by rw [h X]
+      _ = (Φ.apply X).trace := by
+          rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hV, Matrix.one_mul]
+      _ = X.trace := Φ.apply_trace X
+  have unitR : (∀ X, Φ.apply (Uᴴ * X * U) = Vᴴ * Φ.apply X * V) → Uᴴ * U = 1 := by
+    intro h
+    refine mul_eq_one_comm.mp (Matrix.ext_iff_trace_mul_left.mpr fun X => ?_)
+    rw [Matrix.mul_one]
+    calc (X * (U * Uᴴ)).trace = (Uᴴ * X * U).trace := by
+          rw [Matrix.trace_mul_comm X, Matrix.mul_assoc, Matrix.trace_mul_comm U]
+      _ = (Φ.apply (Uᴴ * X * U)).trace := (Φ.apply_trace _).symm
+      _ = (Vᴴ * Φ.apply X * V).trace := by rw [h X]
+      _ = (Φ.apply X).trace := by
+          rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hV', Matrix.one_mul]
+      _ = X.trace := Φ.apply_trace X
+  constructor
+  · intro h Y
+    have hU : Uᴴ * U = 1 := unitL h
+    have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+    have h1 := h (Uᴴ * Y * U)
+    have h2 : U * (Uᴴ * Y * U) * Uᴴ = Y := by
+      simp only [← Matrix.mul_assoc, hU', Matrix.one_mul]
+      rw [Matrix.mul_assoc Y, hU', Matrix.mul_one]
+    rw [h2] at h1
+    rw [h1]
+    simp only [← Matrix.mul_assoc, hV, Matrix.one_mul]
+    rw [Matrix.mul_assoc (Φ.apply (Uᴴ * Y * U)), hV, Matrix.mul_one]
+  · intro h Y
+    have hU : Uᴴ * U = 1 := unitR h
+    have h1 := h (U * Y * Uᴴ)
+    have h2 : Uᴴ * (U * Y * Uᴴ) * U = Y := by
+      simp only [← Matrix.mul_assoc, hU, Matrix.one_mul]
+      rw [Matrix.mul_assoc Y, hU, Matrix.mul_one]
+    rw [h2] at h1
+    rw [h1]
+    simp only [← Matrix.mul_assoc, hV', Matrix.one_mul]
+    rw [Matrix.mul_assoc (Φ.apply (U * Y * Uᴴ)), hV', Matrix.mul_one]
+
+/-- A finite sum of `z k * star (z k)` vanishes only where every `z k` vanishes. -/
+theorem eq_zero_of_sum_mul_star {κ : Type*} [Fintype κ] (z : κ → ℂ)
+    (h : ∑ k, z k * star (z k) = 0) (k : κ) : z k = 0 := by
+  have h' : ∑ k, Complex.normSq (z k) = 0 := by
+    have e : ((∑ k, Complex.normSq (z k) : ℝ) : ℂ) = 0 := by
+      rw [Complex.ofReal_sum, ← h]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← starRingEnd_apply, Complex.mul_conj]
+    exact_mod_cast e
+  exact Complex.normSq_eq_zero.mp
+    ((Finset.sum_eq_zero_iff_of_nonneg fun k _ => Complex.normSq_nonneg (z k)).mp h' k
+      (Finset.mem_univ k))
+
+/-- **A conjugation eigenvalue of a nonzero matrix has modulus one.** For `U` with `Uᴴ * U = 1`:
+if `U * L * Uᴴ = c • L` then `star c * c = 1` or `L = 0`. Conjugation by a unitary keeps
+`trace (Lᴴ * L)`, which is `trace ((c • L)ᴴ * (c • L)) = star c * c * trace (Lᴴ * L)`, and
+`trace (Lᴴ * L) = 0` only for `L = 0`. The unitarity of `U` is needed
+(`conj_phase_unitary_wall`). -/
+theorem conj_phase_modulus {n : Type*} [Fintype n] [DecidableEq n] {U L : Matrix n n ℂ} {c : ℂ}
+    (hU : Uᴴ * U = 1) (h : U * L * Uᴴ = c • L) : star c * c = 1 ∨ L = 0 := by
+  have ht : (star c * c) * (Lᴴ * L).trace = (Lᴴ * L).trace := by
+    have e : (c • L)ᴴ * (c • L) = U * (Lᴴ * L) * Uᴴ := by
+      rw [← h, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+      simp only [Matrix.mul_assoc]
+      rw [← Matrix.mul_assoc Uᴴ U, hU, Matrix.one_mul]
+    have e2 : (c • L)ᴴ * (c • L) = (star c * c) • (Lᴴ * L) := by
+      rw [conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    calc (star c * c) * (Lᴴ * L).trace = ((star c * c) • (Lᴴ * L)).trace := by
+          rw [Matrix.trace_smul, smul_eq_mul]
+      _ = (U * (Lᴴ * L) * Uᴴ).trace := by rw [← e2, e]
+      _ = (Lᴴ * L).trace := by
+          rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU, Matrix.one_mul]
+  by_cases hL : L = 0
+  · exact Or.inr hL
+  · have htr : (Lᴴ * L).trace ≠ 0 := by
+      intro h0
+      apply hL
+      have hsum : ∑ p : n × n, L p.2 p.1 * star (L p.2 p.1) = 0 := by
+        rw [← h0]
+        simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, conjTranspose_apply,
+          Fintype.sum_prod_type]
+        exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => mul_comm _ _
+      ext i j
+      exact eq_zero_of_sum_mul_star (fun p : n × n => L p.2 p.1) hsum (j, i)
+    exact Or.inl (mul_right_cancel₀ htr (by rw [ht, one_mul]))
+
+/-- **The two phase forms are one under a unitary, for every scalar.** For `U` with
+`Uᴴ * U = 1` and any `c`: `U * L * Uᴴ = c • L` (the form of `kraus_exists_phase_family_of_covariant`)
+exactly where `L * U = star c • (U * L)` (the form of `SymmetryLadderF.covariant_of_phase`). Where
+`L ≠ 0`, either side forces `star c * c = 1` (`conj_phase_modulus`, for `U` and for `Uᴴ`); where
+`L = 0`, both hold. The unitarity of `U` is needed (`conj_phase_unitary_wall`). -/
+theorem conj_phase_iff_phase {n : Type*} [Fintype n] [DecidableEq n] {U L : Matrix n n ℂ}
+    {c : ℂ} (hU : Uᴴ * U = 1) :
+    U * L * Uᴴ = c • L ↔ L * U = star c • (U * L) := by
+  have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+  constructor
+  · intro h
+    rcases conj_phase_modulus hU h with hc | hL
+    · have h1 : U * L = c • (L * U) := by
+        calc U * L = U * L * (Uᴴ * U) := by rw [hU, Matrix.mul_one]
+          _ = U * L * Uᴴ * U := by simp only [Matrix.mul_assoc]
+          _ = c • (L * U) := by rw [h, Matrix.smul_mul]
+      rw [h1, smul_smul, hc, one_smul]
+    · rw [hL, Matrix.zero_mul, Matrix.mul_zero, smul_zero]
+  · intro h
+    have hc' : Uᴴ * L * Uᴴᴴ = star c • L := by
+      rw [conjTranspose_conjTranspose, Matrix.mul_assoc, h, Matrix.mul_smul, ← Matrix.mul_assoc,
+        hU, Matrix.one_mul]
+    rcases conj_phase_modulus (U := Uᴴ) (by rw [conjTranspose_conjTranspose]; exact hU') hc'
+      with hs | hL
+    · have hc : c * star c = 1 := by rw [star_star] at hs; exact hs
+      calc U * L * Uᴴ = (c • (L * U)) * Uᴴ := by rw [h, smul_smul, hc, one_smul]
+        _ = c • L := by rw [Matrix.smul_mul, Matrix.mul_assoc, hU', Matrix.mul_one]
+    · rw [hL, Matrix.mul_zero, Matrix.zero_mul, smul_zero]
+
+/-- **A conjugation phase gives a commutation phase.** For `U` with `Uᴴ * U = 1`: if
+`U * L * Uᴴ = c • L` then `L * U = c' • (U * L)` for some `c'`, namely `c' = star c`
+(`conj_phase_iff_phase`). The unitarity of `U` is needed (`conj_phase_unitary_wall`). -/
+theorem exists_phase_of_conj_phase {n : Type*} [Fintype n] [DecidableEq n] {U L : Matrix n n ℂ}
+    {c : ℂ} (hU : Uᴴ * U = 1) (h : U * L * Uᴴ = c • L) : ∃ c' : ℂ, L * U = c' • (U * L) :=
+  ⟨star c, (conj_phase_iff_phase hU).mp h⟩
+
+/-! ## 5. Walls -/
+
+/-- The channel `X ↦ trace X • |0⟩⟨0|` on qubits, with Kraus family `(|0⟩⟨0|, |0⟩⟨1|)`. -/
+noncomputable def prepZero : KrausChannel (Fin 2) (Fin 2) (Fin 2) where
+  kraus := ![Matrix.single 0 0 1, Matrix.single 0 1 1]
+  tp := by
+    rw [Fin.sum_univ_two]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+
+/-- The non-unitary `V = |0⟩⟨0| + |0⟩⟨1| = !![1, 1; 0, 0]`. -/
+noncomputable def Vm : Matrix (Fin 2) (Fin 2) ℂ := !![1, 1; 0, 0]
+
+/-- `prepZero` sends every qubit matrix `X` to `!![X 0 0 + X 1 1, 0; 0, 0]`. No premise. -/
+theorem prepZero_apply (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    prepZero.apply X = !![X 0 0 + X 1 1, 0; 0, 0] := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [prepZero, KrausChannel.apply, Fin.sum_univ_two]
+
+/-- **Wall: the unitarity of `V` in `covariant_conjTranspose_iff` is needed.** For the channel
+`X ↦ trace X • |0⟩⟨0|`, `U = 1` and the non-unitary `V = !![1, 1; 0, 0]`: the pair `U`, `V` is a
+symmetry (`V` keeps `|0⟩`), but the pair `Uᴴ`, `Vᴴ` is not (at `X = |0⟩⟨0|` the right side is
+`!![1, 1; 1, 1]`). -/
+theorem conjTranspose_unitary_wall :
+    Vmᴴ * Vm ≠ 1 ∧
+    (∀ X, prepZero.apply (1 * X * 1ᴴ) = Vm * prepZero.apply X * Vmᴴ) ∧
+    ¬ (∀ X, prepZero.apply (1ᴴ * X * 1) = Vmᴴ * prepZero.apply X * Vm) := by
+  refine ⟨fun h => ?_, fun X => ?_, fun h => ?_⟩
+  · have h01 := congrFun (congrFun h 0) 1
+    simp [Vm, Matrix.mul_apply, Fin.sum_univ_two] at h01
+  · rw [conjTranspose_one, Matrix.one_mul, Matrix.mul_one, prepZero_apply]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [Vm, Matrix.mul_apply, Fin.sum_univ_two]
+  · have h01 := congrFun (congrFun (h (Matrix.single 0 0 1)) 0) 1
+    rw [conjTranspose_one, Matrix.one_mul, Matrix.mul_one, prepZero_apply] at h01
+    simp [Vm, Matrix.mul_apply, Fin.sum_univ_two] at h01
+
+/-- The invertible, non-unitary `!![1, 0; 1, 1]`. -/
+noncomputable def Lm : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 1, 1]
+
+/-- The one-operator family `(|0⟩⟨0|)` on qubits, which is not trace preserving. -/
+noncomputable def projZero : Fin 1 → Matrix (Fin 2) (Fin 2) ℂ := ![Matrix.single 0 0 1]
+
+/-- **Wall: trace preservation in `covariant_conjTranspose_iff` is needed.** The family
+`(|0⟩⟨0|)` has `∑ i, (K i)ᴴ * K i = |0⟩⟨0| ≠ 1`. With `U = !![1, 0; 1, 1]` (invertible, not
+unitary) and the unitary `V = 1`: `|0⟩⟨0| * U = |0⟩⟨0|`, so the pair `U`, `V` is a symmetry of
+its map; but `|0⟩⟨0| * Uᴴ = |0⟩⟨0| + |0⟩⟨1|`, so at `X = |1⟩⟨1|`, entry `(0, 0)`, the pair `Uᴴ`,
+`Vᴴ` gives `1` against `0`. -/
+theorem conjTranspose_tp_wall :
+    (∑ i, (projZero i)ᴴ * projZero i ≠ 1) ∧ (1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * 1 = 1 ∧
+    (∀ X, ∑ i, projZero i * (Lm * X * Lmᴴ) * (projZero i)ᴴ =
+      1 * (∑ i, projZero i * X * (projZero i)ᴴ) * 1ᴴ) ∧
+    ¬ ∀ X, ∑ i, projZero i * (Lmᴴ * X * Lm) * (projZero i)ᴴ =
+      1ᴴ * (∑ i, projZero i * X * (projZero i)ᴴ) * 1 := by
+  have hPL : projZero 0 * Lm = projZero 0 := by
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [projZero, Lm, Matrix.mul_apply, Matrix.single_apply]
+  refine ⟨fun h => ?_, by rw [conjTranspose_one, Matrix.one_mul], fun X => ?_, fun h => ?_⟩
+  · have h11 := congrFun (congrFun h 1) 1
+    simp [projZero] at h11
+  · rw [conjTranspose_one, Matrix.one_mul, Matrix.mul_one, Fin.sum_univ_one, Fin.sum_univ_one]
+    calc projZero 0 * (Lm * X * Lmᴴ) * (projZero 0)ᴴ
+        = (projZero 0 * Lm) * X * (projZero 0 * Lm)ᴴ := by
+          rw [conjTranspose_mul]
+          simp only [Matrix.mul_assoc]
+      _ = projZero 0 * X * (projZero 0)ᴴ := by rw [hPL]
+  · have h00 := congrFun (congrFun (h (Matrix.single 1 1 1)) 0) 0
+    rw [conjTranspose_one, Matrix.one_mul, Matrix.mul_one, Fin.sum_univ_one,
+      Fin.sum_univ_one] at h00
+    simp [projZero, Lm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.single_apply] at h00
+
+/-- **Wall: the unitarity of `U` in `conj_phase_modulus`, `conj_phase_iff_phase` and
+`exists_phase_of_conj_phase` is needed.** For `U = |0⟩⟨1|`, which is not unitary, and
+`L = |0⟩⟨0|`: `U * L * Uᴴ = 0 = 0 • L`, so the conjugation form holds with `c = 0`, but
+`L * U = |0⟩⟨1|` while `U * L = 0`, so no scalar `c'` at all gives `L * U = c' • (U * L)` (in
+particular not `c' = star 0`); and `c = 0` has `star c * c ≠ 1` while `L ≠ 0` (last two
+clauses). -/
+theorem conj_phase_unitary_wall :
+    (Matrix.single 0 1 1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * Matrix.single 0 1 1 ≠ 1 ∧
+    (Matrix.single 0 1 1 : Matrix (Fin 2) (Fin 2) ℂ) * Matrix.single 0 0 1 *
+        (Matrix.single 0 1 1)ᴴ = (0 : ℂ) • Matrix.single 0 0 1 ∧
+    (¬ ∃ c' : ℂ, (Matrix.single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ) * Matrix.single 0 1 1 =
+      c' • (Matrix.single 0 1 1 * Matrix.single 0 0 1)) ∧
+    star (0 : ℂ) * 0 ≠ 1 ∧ (Matrix.single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 := by
+  refine ⟨fun h => ?_, ?_, ?_, by norm_num, fun h => ?_⟩
+  · have h00 := congrFun (congrFun h 0) 0
+    simp [Matrix.mul_apply] at h00
+  · ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [Matrix.mul_apply, Matrix.single_apply]
+  · rintro ⟨c', h⟩
+    have h01 := congrFun (congrFun h 0) 1
+    simp [Matrix.mul_apply, Matrix.single_apply] at h01
+  · have h00 := congrFun (congrFun h 0) 0
+    simp at h00
+
+/-- Dephasing of a qubit with the Kraus family `(|0⟩⟨0|, |1⟩⟨1|)`. -/
+noncomputable def dephase : KrausChannel (Fin 2) (Fin 2) (Fin 2) where
+  kraus := ![Matrix.single 0 0 1, Matrix.single 1 1 1]
+  tp := by
+    rw [Fin.sum_univ_two]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+
+/-- The bit flip `X = !![0, 1; 1, 0]`. -/
+noncomputable def Xm : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- A second Kraus family of dephasing: `(1/√2, Z/√2)`. -/
+noncomputable def dephaseAlt : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ :=
+  ![((Real.sqrt 2 : ℝ) : ℂ)⁻¹ • 1, ((Real.sqrt 2 : ℝ) : ℂ)⁻¹ • !![1, 0; 0, -1]]
+
+/-- The bit flip `Xm = !![0, 1; 1, 0]` is unitary: `Xmᴴ * Xm = 1`. No premise. -/
+theorem Xm_unitary : Xmᴴ * Xm = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Xm, Matrix.mul_apply, Fin.sum_univ_two, conjTranspose_apply]
+
+/-- Dephasing sends every qubit matrix `X` to its diagonal `!![X 0 0, 0; 0, X 1 1]`. No premise. -/
+theorem dephase_apply (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    dephase.apply X = !![X 0 0, 0; 0, X 1 1] := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [dephase, KrausChannel.apply, Fin.sum_univ_two]
+
+/-- `(√2)⁻¹ * (√2)⁻¹ = 1/2` and `(√2)⁻¹` is real. -/
+theorem inv_sqrt_two_sq :
+    ((Real.sqrt 2 : ℝ) : ℂ)⁻¹ * ((Real.sqrt 2 : ℝ) : ℂ)⁻¹ = 1 / 2 := by
+  rw [← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  norm_num
+
+/-- The complex number `1 / √2` is its own conjugate. No premise. -/
+theorem star_inv_sqrt_two : star (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) = ((Real.sqrt 2 : ℝ) : ℂ)⁻¹ := by
+  rw [← starRingEnd_apply, map_inv₀, Complex.conj_ofReal]
+
+/-- **Wall: for a fixed Kraus family, phases are strictly narrower than mixing; another family of
+the same map has them.** `X = !![0, 1; 1, 0]` is unitary; dephasing is covariant under `X` (by
+`SymmetryLadderD.covariant_of_mixing` at the mixing `u = X`, the third clause); no scalars `c` at
+all give `K i * X = c i • (X * K i)` for the family `(|0⟩⟨0|, |1⟩⟨1|)` (entry `(0, 1)` at `i = 0`:
+`1 = c 0 * 0`), so neither phases nor commuting hold for it. But the family `(1/√2, Z/√2)` gives the
+same map (fifth clause), and for it `X`-covariance is a phase relation with phases `(1, -1)` (sixth
+clause: `1 * X = X * 1`, `Z * X = -(X * Z)`). So the wall is about the family, not about the map:
+for one unitary symmetry some family of the same size always carries it by phases
+(`covariant_iff_exists_phase_family`). Beside this wall, and not a clause of it (section 7 states it
+with its premises): for any two matrices `U` and `V`, with no premise on them, a family of the same
+map as a family `K` carrying both by phases of modulus one in the conjugation form exists on the
+family's own index type exactly where `U` and `V` have commuting unitary mixings of that family `K`
+(`exists_common_phase_family_iff`). For unitary `U` and `V` only: the conjugation form and the
+commutation form of this wall are one (`conj_phase_iff_phase`), so commutation-form phases of any
+modulus give the conjugation form (`exists_common_phase_family_of_comm_phases`); for a family whose
+map is covariant under both, such a family exists exactly where
+`(U * V) * K i * (U * V)ᴴ = (V * U) * K i * (V * U)ᴴ` for every `i`
+(`exists_common_phase_family_iff_conj_comm`); and a family carrying both on any finite index type,
+by scalars of any modulus in either form, gives one on the family's own
+(`exists_common_phase_family_of_any_index`, `exists_common_phase_family_of_comm_phases`). For a matrix that is not unitary the two phase forms
+can differ (`conj_phase_unitary_wall`, at `|0⟩⟨1|`), and no family of the identity channel on
+`1 × 1` matrices, on any finite index type in `Type`, carries the symmetry `2 • 1` by phases of
+modulus one in the conjugation form (`phase_family_unitary_wall`). For the flip channel under the
+unitaries `X` and `diag(1, i)` no family, on any finite index type in `Type`, carries both by
+phases of any modulus in the commutation form (`two_symmetries_need_mixing`). -/
+theorem mixing_not_phase_wall :
+    Xmᴴ * Xm = 1 ∧
+    (∀ X, dephase.apply (Xm * X * Xmᴴ) = Xm * dephase.apply X * Xmᴴ) ∧
+    (∀ i, dephase.kraus i * Xm = Xm * ∑ j, Xm i j • dephase.kraus j) ∧
+    (¬ ∃ c : Fin 2 → ℂ, ∀ i, dephase.kraus i * Xm = c i • (Xm * dephase.kraus i)) ∧
+    (∀ X, ∑ i, dephaseAlt i * X * (dephaseAlt i)ᴴ = dephase.apply X) ∧
+    (∀ i, dephaseAlt i * Xm = (![1, -1] : Fin 2 → ℂ) i • (Xm * dephaseAlt i)) := by
+  have hmix : ∀ i, dephase.kraus i * Xm = Xm * ∑ j, Xm i j • dephase.kraus j := by
+    intro i
+    fin_cases i
+    all_goals
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        simp [dephase, Xm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.single_apply]
+  refine ⟨Xm_unitary, fun X => SymmetryLadderD.covariant_of_mixing dephase Xm_unitary hmix X,
+    hmix, ?_, ?_, ?_⟩
+  · rintro ⟨c, hc⟩
+    have h := congrFun (congrFun (hc 0) 0) 1
+    simp only [Matrix.mul_apply, Matrix.smul_apply, Fin.sum_univ_two, smul_eq_mul] at h
+    norm_num [dephase, Xm, Matrix.single_apply] at h
+  · intro X
+    rw [dephase_apply]
+    have hs := inv_sqrt_two_sq
+    have hst := star_inv_sqrt_two
+    have hZ : (!![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ = !![1, 0; 0, -1] := by
+      ext a b
+      fin_cases a <;> fin_cases b <;> simp
+    simp only [dephaseAlt, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      conjTranspose_smul, conjTranspose_one, hZ, hst]
+    generalize ((Real.sqrt 2 : ℝ) : ℂ)⁻¹ = s at hs ⊢
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply,
+        smul_eq_mul] <;>
+      norm_num [Matrix.one_apply] <;>
+      first
+        | linear_combination 2 * X 0 0 * hs
+        | linear_combination 2 * X 1 1 * hs
+  · intro i
+    fin_cases i
+    all_goals
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        simp [dephaseAlt, Xm, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Wall: the unitarity of the mixing matrix is needed** (in `kraus_unitary_freedom`'s reverse
+direction and in `SymmetryLadderD.kraus_mixing_sum`). On `1 × 1` matrices with the one Kraus
+operator `1`, mixing by `u = 2`, which is not unitary, multiplies the map by `4`. -/
+theorem mixing_unitary_wall :
+    ((2 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ))ᴴ * ((2 : ℂ) • 1) ≠ 1 ∧
+    (∑ i : Fin 1, (∑ j : Fin 1, ((2 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)) i j •
+        (1 : Matrix (Fin 1) (Fin 1) ℂ)) * 1 *
+        (∑ j : Fin 1, ((2 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)) i j •
+          (1 : Matrix (Fin 1) (Fin 1) ℂ))ᴴ) ≠
+      ∑ _j : Fin 1, (1 : Matrix (Fin 1) (Fin 1) ℂ) * 1 * 1ᴴ := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have h00 := congrFun (congrFun h 0) 0
+    norm_num [Matrix.mul_apply] at h00
+  · have h00 := congrFun (congrFun h 0) 0
+    norm_num [Matrix.mul_apply] at h00
+
+/-- **Wall: the unitarity premises of the conjugated forms are needed.** The identity channel on
+`1 × 1` matrices is covariant under `2 • 1`, which is not unitary; but no unitary `u` gives
+`(2 • 1) * K * (2 • 1)ᴴ = ∑ j, u i j • K j` (premise `hU` of `intertwine_iff_conj_mixing`), nor
+`(2 • 1)ᴴ * K * (2 • 1) = ∑ j, u i j • K j` (premise `hV` of
+`intertwine_iff_heisenberg_mixing`): either would force `u () () = 4`, and `star 4 * 4 ≠ 1`.
+`covariant_iff_mixing` has no such premise, and holds here with `u = 1`. -/
+theorem conj_mixing_unitary_wall :
+    (∀ X : Matrix (Fin 1) (Fin 1) ℂ,
+        (KrausChannel.id (Fin 1)).apply (((2:ℂ) • 1) * X * ((2:ℂ) • 1)ᴴ) =
+        ((2:ℂ) • 1) * (KrausChannel.id (Fin 1)).apply X * ((2:ℂ) • 1)ᴴ) ∧
+    (¬ ∃ u : Matrix Unit Unit ℂ, uᴴ * u = 1 ∧ ∀ i,
+        ((2:ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)) * (KrausChannel.id (Fin 1)).kraus i *
+            ((2:ℂ) • 1)ᴴ =
+          ∑ j, u i j • (KrausChannel.id (Fin 1)).kraus j) ∧
+    (¬ ∃ u : Matrix Unit Unit ℂ, uᴴ * u = 1 ∧ ∀ i,
+        ((2:ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ))ᴴ * (KrausChannel.id (Fin 1)).kraus i *
+            ((2:ℂ) • 1) =
+          ∑ j, u i j • (KrausChannel.id (Fin 1)).kraus j) := by
+  refine ⟨fun X => by rw [KrausChannel.id_apply, KrausChannel.id_apply], ?_, ?_⟩
+  all_goals
+    rintro ⟨u, hu, h⟩
+    have h1 := congrFun (congrFun (h ()) 0) 0
+    have h2 := congrFun (congrFun hu ()) ()
+    norm_num [KrausChannel.id, Matrix.mul_apply] at h1 h2
+    have h4 : u () () = 4 := by linear_combination -h1
+    rw [h4] at h2
+    have h5 := congrArg Complex.re h2
+    norm_num at h5
+
+/-- The flip channel `X ↦ X₁₁ |0⟩⟨0| + X₀₀ |1⟩⟨1|`, with Kraus family `(|0⟩⟨1|, |1⟩⟨0|)`. -/
+noncomputable def flip : KrausChannel (Fin 2) (Fin 2) (Fin 2) where
+  kraus := ![Matrix.single 0 1 1, Matrix.single 1 0 1]
+  tp := by
+    rw [Fin.sum_univ_two]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+
+/-- The phase gate `D = diag(1, i)`. -/
+noncomputable def Dm : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, Complex.I]
+
+/-- The conjugate of `Complex.I` is `-Complex.I`. No premise. -/
+theorem star_I : star Complex.I = -Complex.I := by
+  rw [← starRingEnd_apply, Complex.conj_I]
+
+/-- The phase gate `Dm = diag(1, i)` is unitary: `Dmᴴ * Dm = 1`. No premise. -/
+theorem Dm_unitary : Dmᴴ * Dm = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Dm, Matrix.mul_apply, Fin.sum_univ_two, conjTranspose_apply]
+
+/-- The flip channel sends every qubit matrix `X` to `!![X 1 1, 0; 0, X 0 0]`. No premise. -/
+theorem flip_apply (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    flip.apply X = !![X 1 1, 0; 0, X 0 0] := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [flip, KrausChannel.apply, Fin.sum_univ_two]
+
+/-- The scalar step of `two_symmetries_need_mixing`: from `a = c * b`, `b = c * a` (the
+`X`-relation) and `a * i = d * a`, `b = d * (i * b)` (the `D`-relation), `a = b = 0`. -/
+theorem flip_entries_zero {a b c d : ℂ} (h1 : a = c * b) (h2 : b = c * a)
+    (h3 : a * Complex.I = d * a) (h4 : b = d * (Complex.I * b)) : a = 0 ∧ b = 0 := by
+  by_cases ha : a = 0
+  · exact ⟨ha, by rw [h2, ha, mul_zero]⟩
+  · exfalso
+    have hd0 : (d - Complex.I) * a = 0 := by linear_combination (-1 : ℂ) * h3
+    have hd : d = Complex.I := sub_eq_zero.mp ((mul_eq_zero.mp hd0).resolve_right ha)
+    rw [hd] at h4
+    have hb2 : 2 * b = 0 := by linear_combination h4 + b * Complex.I_mul_I
+    have hb : b = 0 := (mul_eq_zero.mp hb2).resolve_left two_ne_zero
+    exact ha (by rw [h1, hb, mul_zero])
+
+/-- **Wall: for the flip channel and the pair `X`, `D`, no Kraus family of the map carries both
+symmetries by scalars.** One channel and one pair: for other channels and pairs a family can carry
+both (the identity channel's family `(1)` carries every pair of matrices by the phase `1` in this
+commutation form, and every pair of unitaries in the conjugation form; a one-line check not stated
+here). For a pair of unitaries, where this commutation form and the conjugation form are one
+(`conj_phase_iff_phase`), exactly when such a family exists on the channel's own index type is
+`exists_common_phase_family_iff_covariant_comm`, and a family on any finite index type gives one
+there (`exists_common_phase_family_of_any_index`; from this commutation form with scalars of any
+modulus, `exists_common_phase_family_of_comm_phases`). For other symmetries the commutation form is
+wider: on `1 × 1` matrices the identity channel's family `(1)` carries the one symmetry `2 • 1` by
+the phase `1` in this form (a one-line check, not stated here), while no Kraus family of that
+channel, on any finite index type in `Type`, carries `2 • 1` by phases of modulus one in the
+conjugation form (`phase_family_unitary_wall`, about that one channel and that one symmetry). `X`
+and `D = diag(1, i)` are unitary, and the flip channel is covariant under both (under `X` by
+`SymmetryLadderD.covariant_of_mixing` with `u = X`; under `D` by
+`SymmetryLadderF.covariant_of_phase` with phases `(i, -i)`). But for no finite index type `κ` in
+`Type`, no family `L` with the flip channel's map and no scalars `c`, `d` (of any modulus) is
+`L k * X = c k • (X * L k)` and `L k * D = d k • (D * L k)` for every `k`: reading the map at
+`|0⟩⟨0|` and `|1⟩⟨1|` makes every `L k` vanish on the diagonal, and the two relations on the
+off-diagonal entries then make every `L k` zero, while the map is not zero. In words (a reading of
+this computation, not a separate theorem): the conjugation action of the group generated by `X` and
+`D` on the span of `|0⟩⟨1|` and `|1⟩⟨0|` has no common eigenvector. Contrast
+`covariant_iff_exists_phase_family`: one unitary symmetry is always carried by phases in some
+family, as `mixing_not_phase_wall` shows for `X` alone. The same wall in the conjugation form of
+that theorem is `two_symmetries_no_conj_phase_family`, and its consequence for the mixings is
+`flip_mixings_not_commute`. -/
+theorem two_symmetries_need_mixing :
+    Xmᴴ * Xm = 1 ∧ Dmᴴ * Dm = 1 ∧
+    (∀ X, flip.apply (Xm * X * Xmᴴ) = Xm * flip.apply X * Xmᴴ) ∧
+    (∀ X, flip.apply (Dm * X * Dmᴴ) = Dm * flip.apply X * Dmᴴ) ∧
+    ¬ ∃ (κ : Type) (_ : Fintype κ) (L : κ → Matrix (Fin 2) (Fin 2) ℂ) (c d : κ → ℂ),
+        (∀ X, ∑ k, L k * X * (L k)ᴴ = flip.apply X) ∧
+        (∀ k, L k * Xm = c k • (Xm * L k)) ∧ (∀ k, L k * Dm = d k • (Dm * L k)) := by
+  have hmixX : ∀ i, flip.kraus i * Xm = Xm * ∑ j, Xm i j • flip.kraus j := by
+    intro i
+    fin_cases i
+    all_goals
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        simp [flip, Xm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.single_apply]
+  have hphD : ∀ i, flip.kraus i * Dm =
+      (![Complex.I, -Complex.I] : Fin 2 → ℂ) i • (Dm * flip.kraus i) := by
+    intro i
+    fin_cases i
+    all_goals
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        simp only [Matrix.mul_apply, Matrix.smul_apply, Fin.sum_univ_two, smul_eq_mul] <;>
+        norm_num [flip, Dm, Matrix.single_apply]
+  have hc : ∀ i, star ((![Complex.I, -Complex.I] : Fin 2 → ℂ) i) *
+      (![Complex.I, -Complex.I] : Fin 2 → ℂ) i = 1 := by
+    intro i
+    fin_cases i <;> simp [star_I]
+  refine ⟨Xm_unitary, Dm_unitary,
+    fun X => SymmetryLadderD.covariant_of_mixing flip Xm_unitary hmixX X,
+    fun X => SymmetryLadderF.covariant_of_phase flip hc hphD X, ?_⟩
+  rintro ⟨κ, _, L, c, d, hL, hX, hD⟩
+  have diag0 : ∀ k, L k 0 0 = 0 := by
+    refine eq_zero_of_sum_mul_star (fun k => L k 0 0) ?_
+    have h := congrFun (congrFun (hL (Matrix.single 0 0 1)) 0) 0
+    rw [flip_apply, Matrix.sum_apply] at h
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.single_apply] using h
+  have diag1 : ∀ k, L k 1 1 = 0 := by
+    refine eq_zero_of_sum_mul_star (fun k => L k 1 1) ?_
+    have h := congrFun (congrFun (hL (Matrix.single 1 1 1)) 1) 1
+    rw [flip_apply, Matrix.sum_apply] at h
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.single_apply] using h
+  have hzero : ∀ k, L k = 0 := by
+    intro k
+    have x00 := congrFun (congrFun (hX k) 0) 0
+    have x11 := congrFun (congrFun (hX k) 1) 1
+    have d01 := congrFun (congrFun (hD k) 0) 1
+    have d10 := congrFun (congrFun (hD k) 1) 0
+    simp only [Matrix.mul_apply, Matrix.smul_apply, Fin.sum_univ_two, smul_eq_mul] at *
+    norm_num [Xm, Dm, diag0 k, diag1 k] at x00 x11 d01 d10
+    obtain ⟨ha, hb⟩ := flip_entries_zero (c := c k) (d := d k) (a := L k 0 1) (b := L k 1 0)
+      (by linear_combination x00) (by linear_combination x11) (by linear_combination d01)
+      (by linear_combination d10)
+    ext a b
+    fin_cases a <;> fin_cases b
+    · exact diag0 k
+    · exact ha
+    · exact hb
+    · exact diag1 k
+  have h := congrFun (congrFun (hL (Matrix.single 0 0 1)) 1) 1
+  simp [hzero, flip_apply] at h
+
+/-- **The same wall in the conjugation form.** For no finite index type `κ` in `Type` (every
+finite type is equivalent to some `Fin k`), no family `L` with the flip channel's map and no scalars `c`, `d` (of any modulus) is `X * L k * Xᴴ = c k • L k` and
+`D * L k * Dᴴ = d k • L k` for every `k`. So the two-symmetry form of
+`covariant_iff_exists_phase_family`'s right side fails for this channel and pair, although each
+symmetry alone has such a family. By `exists_phase_of_conj_phase` each relation gives one in the
+form of `two_symmetries_need_mixing`, whose last clause then applies. The scalars may have any
+modulus; by `conj_phase_modulus` a nonzero `L k` forces modulus one anyway. -/
+theorem two_symmetries_no_conj_phase_family :
+    ¬ ∃ (κ : Type) (_ : Fintype κ) (L : κ → Matrix (Fin 2) (Fin 2) ℂ) (c d : κ → ℂ),
+        (∀ X, ∑ k, L k * X * (L k)ᴴ = flip.apply X) ∧
+        (∀ k, Xm * L k * Xmᴴ = c k • L k) ∧ (∀ k, Dm * L k * Dmᴴ = d k • L k) := by
+  rintro ⟨κ, _, L, c, d, hL, hX, hD⟩
+  choose c' hc' using fun k => exists_phase_of_conj_phase Xm_unitary (hX k)
+  choose d' hd' using fun k => exists_phase_of_conj_phase Dm_unitary (hD k)
+  exact two_symmetries_need_mixing.2.2.2.2 ⟨κ, inferInstance, L, c', d', hL, hc', hd'⟩
+
+/-! ## 6. Every matrix has zero gap exactly where the channel is a unitary conjugation -/
+
+section ZeroGap
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- A matrix that commutes with every product `K i * (K j)ᴴ` of Kraus operators has zero gap:
+`A * K i = K i * Φ.adjoint A`, since `K i * Φ.adjoint A = ∑ j, K i * (K j)ᴴ * A * K j` and
+`∑ j, (K j)ᴴ * K j = 1`. -/
+theorem gap_eq_zero_of_commute (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (h : ∀ i j, A * (Φ.kraus i * (Φ.kraus j)ᴴ) = Φ.kraus i * (Φ.kraus j)ᴴ * A) :
+    SymmetryLadderI.gap Φ A = 0 := by
+  refine (SymmetryLadderI.gap_eq_zero_iff Φ A).mpr fun i => ?_
+  calc A * Φ.kraus i = A * Φ.kraus i * ∑ j, (Φ.kraus j)ᴴ * Φ.kraus j := by
+        rw [Φ.tp, Matrix.mul_one]
+    _ = ∑ j, A * (Φ.kraus i * (Φ.kraus j)ᴴ) * Φ.kraus j := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        simp only [Matrix.mul_assoc]
+    _ = ∑ j, Φ.kraus i * (Φ.kraus j)ᴴ * A * Φ.kraus j :=
+        Finset.sum_congr rfl fun j _ => by rw [h i j]
+    _ = Φ.kraus i * Φ.adjoint A := by
+        rw [KrausChannel.adjoint, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        simp only [Matrix.mul_assoc]
+
+/-- **The multiplicative domain is the commutant of the products `K i * (K j)ᴴ`.** For a Kraus
+channel `Φ` (trace-preserving): `A` is in `SymmetryLadderI.multDomain Φ` (both gaps zero) exactly
+where `A * (K i * (K j)ᴴ) = K i * (K j)ᴴ * A` for all `i`, `j`. Proved here from
+`SymmetryLadderI.gap_eq_zero_iff`. It follows from Choi's multiplicative domain (S1) and the Kraus
+form; this form is not verified in a source. -/
+theorem mem_multDomain_iff_commute (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ SymmetryLadderI.multDomain Φ ↔
+      ∀ i j, A * (Φ.kraus i * (Φ.kraus j)ᴴ) = Φ.kraus i * (Φ.kraus j)ᴴ * A := by
+  constructor
+  · intro hA i j
+    have hA' := (SymmetryLadderI.mem_multDomain Φ A).mp hA
+    have h1 := (SymmetryLadderI.gap_eq_zero_iff Φ A).mp hA'.1
+    have h2 := (SymmetryLadderI.gap_eq_zero_iff Φ Aᴴ).mp hA'.2
+    have h3 : (Φ.kraus j)ᴴ * A = Φ.adjoint A * (Φ.kraus j)ᴴ := by
+      have e := congrArg conjTranspose (h2 j)
+      rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose,
+        SymmetryLadderF.adjoint_conjTranspose, conjTranspose_conjTranspose] at e
+      exact e
+    calc A * (Φ.kraus i * (Φ.kraus j)ᴴ) = A * Φ.kraus i * (Φ.kraus j)ᴴ :=
+          (Matrix.mul_assoc _ _ _).symm
+      _ = Φ.kraus i * Φ.adjoint A * (Φ.kraus j)ᴴ := by rw [h1 i]
+      _ = Φ.kraus i * ((Φ.kraus j)ᴴ * A) := by rw [h3, Matrix.mul_assoc]
+      _ = Φ.kraus i * (Φ.kraus j)ᴴ * A := (Matrix.mul_assoc _ _ _).symm
+  · intro h
+    refine (SymmetryLadderI.mem_multDomain Φ A).mpr
+      ⟨gap_eq_zero_of_commute Φ h, gap_eq_zero_of_commute Φ fun i j => ?_⟩
+    have e := congrArg conjTranspose (h j i)
+    simp only [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc] at e ⊢
+    exact e.symm
+
+/-- **Every matrix has zero gap exactly where every matrix is in the multiplicative domain.**
+`SymmetryLadderI.zeroGap Φ = ⊤ ↔ SymmetryLadderI.multDomain Φ = ⊤`, with no premise: the gap of
+`Aᴴ` is the gap of another matrix. -/
+theorem zeroGap_eq_top_iff_multDomain_eq_top (Φ : KrausChannel ι n n) :
+    SymmetryLadderI.zeroGap Φ = ⊤ ↔ SymmetryLadderI.multDomain Φ = ⊤ := by
+  constructor
+  · intro h
+    have hA : ∀ A, SymmetryLadderI.gap Φ A = 0 := fun A =>
+      (SymmetryLadderI.mem_zeroGap Φ A).mp (by rw [h]; exact Algebra.mem_top)
+    exact eq_top_iff.mpr fun A _ => (SymmetryLadderI.mem_multDomain Φ A).mpr ⟨hA A, hA Aᴴ⟩
+  · intro h
+    refine eq_top_iff.mpr fun A _ => (SymmetryLadderI.mem_zeroGap Φ A).mpr ?_
+    exact ((SymmetryLadderI.mem_multDomain Φ A).mp (by rw [h]; exact StarSubalgebra.mem_top)).1
+
+/-- **Every matrix has zero gap exactly where every Kraus operator is a multiple of one
+unitary.** For a Kraus channel `Φ : KrausChannel ι n n`: `SymmetryLadderI.zeroGap Φ = ⊤` exactly
+where `Φ.kraus i = c i • V` for every `i`, for some `V` with `Vᴴ * V = 1` and some scalars `c`. No
+premise. Forward: every matrix commutes with every `K i * (K j)ᴴ`
+(`mem_multDomain_iff_commute`), so each is a scalar `l i j • 1`
+(`Matrix.mem_range_scalar_iff_commute_single'`); some `K i₀` is not zero (trace preservation, for
+nonempty `n`), `l i₀ i₀` is the squared length of every row of `K i₀`, and `V = μ⁻¹ • K i₀` with
+`μ = √(l i₀ i₀)`. Reverse: `K i * (K j)ᴴ = (c i * star (c j)) • 1` commutes with everything
+(`gap_eq_zero_of_commute`). -/
+theorem zeroGap_eq_top_iff_kraus_multiple (Φ : KrausChannel ι n n) :
+    SymmetryLadderI.zeroGap Φ = ⊤ ↔
+      ∃ V : Matrix n n ℂ, Vᴴ * V = 1 ∧ ∃ c : ι → ℂ, ∀ i, Φ.kraus i = c i • V := by
+  constructor
+  · intro h
+    have hcomm : ∀ (A : Matrix n n ℂ) i j,
+        A * (Φ.kraus i * (Φ.kraus j)ᴴ) = Φ.kraus i * (Φ.kraus j)ᴴ * A := by
+      intro A
+      have hmd := (zeroGap_eq_top_iff_multDomain_eq_top Φ).mp h
+      exact (mem_multDomain_iff_commute Φ A).mp (by rw [hmd]; exact StarSubalgebra.mem_top)
+    have hscal : ∀ i j, ∃ l : ℂ, Φ.kraus i * (Φ.kraus j)ᴴ = l • (1 : Matrix n n ℂ) := by
+      intro i j
+      obtain ⟨l, hl⟩ := (Matrix.mem_range_scalar_iff_commute_single'
+        (M := Φ.kraus i * (Φ.kraus j)ᴴ)).mpr fun a b => hcomm (Matrix.single a b 1) i j
+      exact ⟨l, by rw [← hl, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]⟩
+    rcases isEmpty_or_nonempty n with hn | hn
+    · exact ⟨1, Subsingleton.elim _ _, fun _ => 0, fun _ => Subsingleton.elim _ _⟩
+    · obtain ⟨a⟩ := hn
+      have hex : ∃ i0, Φ.kraus i0 ≠ 0 := by
+        by_contra hnone
+        have hall : ∀ i, Φ.kraus i = 0 := fun i => not_not.mp fun hi => hnone ⟨i, hi⟩
+        have t := Φ.tp
+        simp only [hall, conjTranspose_zero, Matrix.zero_mul, Finset.sum_const_zero] at t
+        have t00 := congrFun (congrFun t a) a
+        simp at t00
+      obtain ⟨i0, hi0⟩ := hex
+      obtain ⟨l0, hl0⟩ := hscal i0 i0
+      have hrow : ∀ a', ∑ b, Φ.kraus i0 a' b * star (Φ.kraus i0 a' b) = l0 := by
+        intro a'
+        have e := congrFun (congrFun hl0 a') a'
+        simpa [Matrix.mul_apply, conjTranspose_apply] using e
+      have hl0ne : l0 ≠ 0 := by
+        intro hl
+        apply hi0
+        ext a' b
+        exact eq_zero_of_sum_mul_star (fun b => Φ.kraus i0 a' b) (by rw [hrow a', hl]) b
+      obtain ⟨μ, hμs, hμμ⟩ : ∃ μ : ℂ, star μ = μ ∧ μ * μ = l0 := by
+        refine ⟨((Real.sqrt (∑ b, Complex.normSq (Φ.kraus i0 a b)) : ℝ) : ℂ), ?_, ?_⟩
+        · rw [← starRingEnd_apply, Complex.conj_ofReal]
+        · rw [← Complex.ofReal_mul,
+            Real.mul_self_sqrt (Finset.sum_nonneg fun b _ => Complex.normSq_nonneg _),
+            ← hrow a, Complex.ofReal_sum]
+          refine Finset.sum_congr rfl fun b _ => ?_
+          rw [← starRingEnd_apply, Complex.mul_conj]
+      have hμne : μ ≠ 0 := fun h0 => hl0ne (by rw [← hμμ, h0, zero_mul])
+      have hs' : star μ⁻¹ = μ⁻¹ := by
+        rw [← starRingEnd_apply, map_inv₀, starRingEnd_apply, hμs]
+      have hVV : (μ⁻¹ • Φ.kraus i0) * (μ⁻¹ • Φ.kraus i0)ᴴ = 1 := by
+        rw [conjTranspose_smul, hs', Matrix.smul_mul, Matrix.mul_smul, smul_smul, hl0,
+          smul_smul, ← hμμ]
+        have e : μ⁻¹ * μ⁻¹ * (μ * μ) = 1 := by field_simp
+        rw [e, one_smul]
+      have hVV' : (μ⁻¹ • Φ.kraus i0)ᴴ * (μ⁻¹ • Φ.kraus i0) = 1 := mul_eq_one_comm.mp hVV
+      choose l hl using fun i => hscal i i0
+      refine ⟨μ⁻¹ • Φ.kraus i0, hVV', fun i => μ⁻¹ * l i, fun i => ?_⟩
+      calc Φ.kraus i = Φ.kraus i * ((μ⁻¹ • Φ.kraus i0)ᴴ * (μ⁻¹ • Φ.kraus i0)) := by
+            rw [hVV', Matrix.mul_one]
+        _ = Φ.kraus i * (μ⁻¹ • Φ.kraus i0)ᴴ * (μ⁻¹ • Φ.kraus i0) :=
+            (Matrix.mul_assoc _ _ _).symm
+        _ = (μ⁻¹ * l i) • (μ⁻¹ • Φ.kraus i0) := by
+            rw [conjTranspose_smul, hs', Matrix.mul_smul (Φ.kraus i), hl i, smul_smul,
+              Matrix.smul_mul, Matrix.one_mul]
+  · rintro ⟨V, hV, c, hc⟩
+    have hV' : V * Vᴴ = 1 := mul_eq_one_comm.mp hV
+    have hKK : ∀ i j, Φ.kraus i * (Φ.kraus j)ᴴ = (c i * star (c j)) • (1 : Matrix n n ℂ) := by
+      intro i j
+      rw [hc i, hc j, conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hV']
+    refine eq_top_iff.mpr fun A _ => (SymmetryLadderI.mem_zeroGap Φ A).mpr
+      (gap_eq_zero_of_commute Φ fun i j => ?_)
+    rw [hKK, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul]
+
+/-- **Every matrix has zero gap exactly where the channel is a unitary conjugation** (register
+item G30). For a Kraus channel `Φ : KrausChannel ι n n`: `SymmetryLadderI.zeroGap Φ = ⊤` exactly
+where `Φ.apply X = U * X * Uᴴ` for every `X`, for some `U` with `Uᴴ * U = 1`. No premise.
+Forward: `zeroGap_eq_top_iff_kraus_multiple` gives `K i = c i • V`, trace preservation gives
+`(∑ i, star (c i) * c i) • 1 = 1`, and the map is that multiple of `X ↦ V * X * Vᴴ`. Reverse: the
+dual map is then `A ↦ Uᴴ * A * U` (by `KrausChannel.trace_mul_adjoint_eq`), whose gap is zero,
+for every Kraus family with that map. -/
+theorem zeroGap_eq_top_iff_conj (Φ : KrausChannel ι n n) :
+    SymmetryLadderI.zeroGap Φ = ⊤ ↔
+      ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ := by
+  constructor
+  · intro h
+    obtain ⟨V, hV, c, hc⟩ := (zeroGap_eq_top_iff_kraus_multiple Φ).mp h
+    refine ⟨V, hV, fun X => ?_⟩
+    have hs : (∑ i, star (c i) * c i) • (1 : Matrix n n ℂ) = 1 := by
+      have t := Φ.tp
+      simp only [hc, conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hV] at t
+      rw [Finset.sum_smul]
+      refine (Finset.sum_congr rfl fun i _ => ?_).trans t
+      rw [mul_comm]
+    calc Φ.apply X = ∑ i, (star (c i) * c i) • (V * X * Vᴴ) := by
+          rw [KrausChannel.apply]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [hc i, conjTranspose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul,
+            smul_smul, mul_comm (c i)]
+      _ = ((∑ i, star (c i) * c i) • (1 : Matrix n n ℂ)) * (V * X * Vᴴ) := by
+          rw [Matrix.smul_mul, Matrix.one_mul, Finset.sum_smul]
+      _ = V * X * Vᴴ := by rw [hs, Matrix.one_mul]
+  · rintro ⟨U, hU, hconj⟩
+    have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+    have hadj : ∀ Y, Φ.adjoint Y = Uᴴ * Y * U := fun Y =>
+      Matrix.ext_iff_trace_mul_left.mpr fun X => by
+        rw [Φ.trace_mul_adjoint_eq, hconj X]
+        simp only [Matrix.mul_assoc]
+        rw [Matrix.trace_mul_comm U]
+        simp only [Matrix.mul_assoc]
+    refine eq_top_iff.mpr fun A _ => (SymmetryLadderI.mem_zeroGap Φ A).mpr ?_
+    rw [SymmetryLadderI.gap, SymmetryLadderI.gapOf, hadj, hadj, conjTranspose_mul,
+      conjTranspose_mul, conjTranspose_conjTranspose]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc U Uᴴ, hU', Matrix.one_mul, sub_self]
+
+/-- The landed `SymmetryLadderI.conj_zeroGap_top` is the reverse direction of
+`zeroGap_eq_top_iff_conj` at the one-operator channel `conjChannel U hU`. -/
+example (U : Matrix n n ℂ) (hU : Uᴴ * U = 1) :
+    SymmetryLadderI.zeroGap (SymmetryLadderI.conjChannel U hU) = ⊤ :=
+  (zeroGap_eq_top_iff_conj _).mpr ⟨U, hU, fun X => by
+    rw [KrausChannel.apply, Fintype.sum_unique]
+    rfl⟩
+
+end ZeroGap
+
+/-- **Two Kraus channels with one map have one dual map.** For `Φ : KrausChannel ι m n` and
+`Ψ : KrausChannel κ m n` on any finite index types: if `Φ.apply X = Ψ.apply X` for every `X`, then
+`Φ.adjoint = Ψ.adjoint`. A matrix is fixed by its traces against every `X`, and
+`trace (X * Φ.adjoint Y) = trace (Φ.apply X * Y)` (`KrausChannel.trace_mul_adjoint_eq`). Trace
+preservation is not used. -/
+theorem adjoint_eq_of_apply_eq {ι κ m n : Type*} [Fintype ι] [Fintype κ] [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] {Φ : KrausChannel ι m n}
+    {Ψ : KrausChannel κ m n} (h : ∀ X, Φ.apply X = Ψ.apply X) : Φ.adjoint = Ψ.adjoint :=
+  funext fun Y => Matrix.ext_iff_trace_mul_left.mpr fun X => by
+    rw [Φ.trace_mul_adjoint_eq, Ψ.trace_mul_adjoint_eq, h X]
+
+/-- **Two Kraus channels with one map have one gap and the same sets.** For
+`Φ : KrausChannel ι n n` and `Ψ : KrausChannel κ n n` on any finite index types with
+`Φ.apply X = Ψ.apply X` for every `X`: the gap `SymmetryLadderI.gap`, the zero-gap algebra
+`SymmetryLadderI.zeroGap`, the multiplicative domain `SymmetryLadderI.multDomain` and the stable
+set `SymmetryLadderI.stableZeroGap` of `Φ` and `Ψ` are equal. All four are defined from the dual
+map, which is the same (`adjoint_eq_of_apply_eq`). A bare family with a channel's map is again a
+channel's family, since trace preservation belongs to the map
+(`exists_krausChannel_of_apply_eq`), so a change of Kraus family (`kraus_two_way_freedom`)
+changes none of them (`exists_krausChannel_gap_sets_eq`). -/
+theorem gap_sets_eq_of_apply_eq {ι κ n : Type*} [Fintype ι] [Fintype κ] [Fintype n]
+    [DecidableEq n] {Φ : KrausChannel ι n n} {Ψ : KrausChannel κ n n}
+    (h : ∀ X, Φ.apply X = Ψ.apply X) :
+    SymmetryLadderI.gap Φ = SymmetryLadderI.gap Ψ ∧
+      SymmetryLadderI.zeroGap Φ = SymmetryLadderI.zeroGap Ψ ∧
+      SymmetryLadderI.multDomain Φ = SymmetryLadderI.multDomain Ψ ∧
+      SymmetryLadderI.stableZeroGap Φ = SymmetryLadderI.stableZeroGap Ψ := by
+  have hadj := adjoint_eq_of_apply_eq h
+  have hgap : SymmetryLadderI.gap Φ = SymmetryLadderI.gap Ψ := funext fun A => by
+    rw [SymmetryLadderI.gap, SymmetryLadderI.gap, hadj]
+  refine ⟨hgap, SetLike.ext fun A => ?_, SetLike.ext fun A => ?_, SetLike.ext fun A => ?_⟩
+  · rw [SymmetryLadderI.mem_zeroGap, SymmetryLadderI.mem_zeroGap, hgap]
+  · rw [SymmetryLadderI.mem_multDomain, SymmetryLadderI.mem_multDomain, hgap]
+  · rw [SymmetryLadderI.mem_stableZeroGap, SymmetryLadderI.mem_stableZeroGap, hgap, hadj]
+
+/-- **A change of Kraus family keeps the channel, its dual map, its gap and its sets.** For
+`Φ : KrausChannel ι n n` and any finite family `L : κ → Matrix n n ℂ` with
+`∑ k, L k * X * (L k)ᴴ = Φ.apply X` for every `X` (by `kraus_two_way_freedom`, exactly the
+families mixed two ways with `Φ.kraus`): some `Ψ : KrausChannel κ n n` with `Ψ.kraus = L` has the
+same map, the same dual map, and the same gap, zero-gap algebra, multiplicative domain and stable
+set as `Φ`. It is `exists_krausChannel_of_apply_eq`, `adjoint_eq_of_apply_eq` and
+`gap_sets_eq_of_apply_eq`. -/
+theorem exists_krausChannel_gap_sets_eq {ι κ n : Type*} [Fintype ι] [Fintype κ] [Fintype n]
+    [DecidableEq n] (Φ : KrausChannel ι n n) (L : κ → Matrix n n ℂ)
+    (h : ∀ X, ∑ k, L k * X * (L k)ᴴ = Φ.apply X) :
+    ∃ Ψ : KrausChannel κ n n, Ψ.kraus = L ∧ (∀ X, Ψ.apply X = Φ.apply X) ∧
+      Ψ.adjoint = Φ.adjoint ∧
+      SymmetryLadderI.gap Ψ = SymmetryLadderI.gap Φ ∧
+      SymmetryLadderI.zeroGap Ψ = SymmetryLadderI.zeroGap Φ ∧
+      SymmetryLadderI.multDomain Ψ = SymmetryLadderI.multDomain Φ ∧
+      SymmetryLadderI.stableZeroGap Ψ = SymmetryLadderI.stableZeroGap Φ := by
+  obtain ⟨Ψ, hk, hΨ⟩ := exists_krausChannel_of_apply_eq Φ L h
+  exact ⟨Ψ, hk, hΨ, adjoint_eq_of_apply_eq hΨ, gap_sets_eq_of_apply_eq hΨ⟩
+
+/-! ## 7. Phase families: one symmetry, and two -/
+
+/-- **Two commuting normal matrices are diagonalized by one unitary.** For `u v : Matrix ι ι ℂ`
+on a finite type with `uᴴ * u = u * uᴴ`, `vᴴ * v = v * vᴴ`, `u * v = v * u` and
+`u * vᴴ = vᴴ * u`: some `W` with `Wᴴ * W = 1` and some `d e : ι → ℂ` have
+`u * W = W * diagonal d` and `v * W = W * diagonal e`. The four Hermitian matrices `u + uᴴ`,
+`i • (uᴴ - u)`, `v + vᴴ`, `i • (vᴴ - v)` commute pairwise (this is where the four premises are
+used), and `2 • u`, `2 • v` are the first of each pair plus `i` times the second; Mathlib's joint
+eigenspaces of commuting symmetric operators
+(`LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute`) give an orthonormal basis of
+`EuclideanSpace ℂ ι` of common eigenvectors (`DirectSum.IsInternal.subordinateOrthonormalBasis`),
+which are eigenvectors of `u` and of `v`; `W` has them as columns. The fourth premise follows from
+the second and third (`conjTranspose_commute_of_normal`), so the form without it is
+`exists_unitary_diagonalize_pair_iff`. -/
+theorem exists_unitary_diagonalize_pair {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {u v : Matrix ι ι ℂ} (hu : uᴴ * u = u * uᴴ) (hv : vᴴ * v = v * vᴴ) (huv : u * v = v * u)
+    (huv' : u * vᴴ = vᴴ * u) :
+    ∃ W : Matrix ι ι ℂ, Wᴴ * W = 1 ∧ ∃ d e : ι → ℂ,
+      u * W = W * diagonal d ∧ v * W = W * diagonal e := by
+  classical
+  have hA : ∀ a : Matrix ι ι ℂ, (a + aᴴ).IsHermitian := fun a => by
+    rw [Matrix.IsHermitian, conjTranspose_add, conjTranspose_conjTranspose, add_comm]
+  have hB : ∀ a : Matrix ι ι ℂ, (Complex.I • (aᴴ - a)).IsHermitian := fun a => by
+    rw [Matrix.IsHermitian, conjTranspose_smul, conjTranspose_sub, conjTranspose_conjTranspose,
+      star_I, neg_smul, ← smul_neg, neg_sub]
+  have h2 : ∀ a : Matrix ι ι ℂ, (a + aᴴ) + Complex.I • (Complex.I • (aᴴ - a)) = (2 : ℂ) • a :=
+    fun a => by
+      rw [smul_smul, Complex.I_mul_I, neg_one_smul, two_smul]
+      abel
+  have cu'v : Commute uᴴ v := by
+    have e := congrArg conjTranspose huv'
+    rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose] at e
+    exact e.symm
+  have cu'v' : Commute uᴴ vᴴ := by
+    have e := congrArg conjTranspose huv
+    rw [conjTranspose_mul, conjTranspose_mul] at e
+    exact e.symm
+  have Pu : Commute u u ∧ Commute uᴴ u ∧ Commute v u ∧ Commute vᴴ u :=
+    ⟨Commute.refl u, hu, huv.symm, huv'.symm⟩
+  have Pu' : Commute u uᴴ ∧ Commute uᴴ uᴴ ∧ Commute v uᴴ ∧ Commute vᴴ uᴴ :=
+    ⟨hu.symm, Commute.refl _, cu'v.symm, cu'v'.symm⟩
+  have Pv : Commute u v ∧ Commute uᴴ v ∧ Commute v v ∧ Commute vᴴ v :=
+    ⟨huv, cu'v, Commute.refl v, hv⟩
+  have Pv' : Commute u vᴴ ∧ Commute uᴴ vᴴ ∧ Commute v vᴴ ∧ Commute vᴴ vᴴ :=
+    ⟨huv', cu'v', hv.symm, Commute.refl _⟩
+  let T : Fin 4 → Matrix ι ι ℂ :=
+    ![u + uᴴ, Complex.I • (uᴴ - u), v + vᴴ, Complex.I • (vᴴ - v)]
+  have L1 : ∀ X : Matrix ι ι ℂ, (Commute u X ∧ Commute uᴴ X ∧ Commute v X ∧ Commute vᴴ X) →
+      ∀ j, Commute (T j) X := by
+    rintro X ⟨h1, h2', h3, h4⟩ j
+    fin_cases j
+    · exact h1.add_left h2'
+    · exact (h2'.sub_left h1).smul_left _
+    · exact h3.add_left h4
+    · exact (h4.sub_left h3).smul_left _
+  have PT : ∀ k, Commute u (T k) ∧ Commute uᴴ (T k) ∧ Commute v (T k) ∧ Commute vᴴ (T k) :=
+    fun k => ⟨(L1 u Pu k).symm, (L1 uᴴ Pu' k).symm, (L1 v Pv k).symm, (L1 vᴴ Pv' k).symm⟩
+  have hH : ∀ j, (T j).IsHermitian := by
+    intro j
+    fin_cases j
+    · exact hA u
+    · exact hB u
+    · exact hA v
+    · exact hB v
+  let S : Fin 4 → Module.End ℂ (EuclideanSpace ℂ ι) := fun j => Matrix.toEuclideanLin (T j)
+  have hS : ∀ j, (S j).IsSymmetric := fun j => Matrix.isSymmetric_toEuclideanLin_iff.mpr (hH j)
+  have hSC : Pairwise (Function.onFun Commute S) := fun j k _ => by
+    show Matrix.toEuclideanLin (T j) * Matrix.toEuclideanLin (T k) =
+      Matrix.toEuclideanLin (T k) * Matrix.toEuclideanLin (T j)
+    rw [Module.End.mul_eq_comp, Module.End.mul_eq_comp, ← Matrix.toLpLin_mul_same,
+      ← Matrix.toLpLin_mul_same, (L1 (T k) (PT k) j).eq]
+  obtain ⟨V, hV⟩ : ∃ V : (Fin 4 → ℂ) → Submodule ℂ (EuclideanSpace ℂ ι),
+      V = fun α => ⨅ j, Module.End.eigenspace (S j) (α j) := ⟨_, rfl⟩
+  have hint : DirectSum.IsInternal V :=
+    hV ▸ LinearMap.IsSymmetric.LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute
+      hS hSC
+  have horth : OrthogonalFamily ℂ (fun α => V α) fun α => (V α).subtypeₗᵢ :=
+    hV ▸ LinearMap.IsSymmetric.orthogonalFamily_iInf_eigenspaces hS
+  letI : Fintype {α // V α ≠ ⊥} := hint.submodule_iSupIndep.fintypeNeBotOfFiniteDimensional
+  have hint' : DirectSum.IsInternal fun x : {α // V α ≠ ⊥} => V x.1 :=
+    DirectSum.isInternal_ne_bot_iff.mpr hint
+  have horth' : OrthogonalFamily ℂ (fun x : {α // V α ≠ ⊥} => V x.1)
+      fun x => (V x.1).subtypeₗᵢ := horth.comp Subtype.val_injective
+  have hn : Module.finrank ℂ (EuclideanSpace ℂ ι) = Fintype.card ι := finrank_euclideanSpace
+  have eig : ∀ (a : Matrix ι ι ℂ) (w : EuclideanSpace ℂ ι) (p q : ℂ),
+      Matrix.toEuclideanLin (a + aᴴ) w = p • w →
+      Matrix.toEuclideanLin (Complex.I • (aᴴ - a)) w = q • w →
+      Matrix.toEuclideanLin a w = ((1 / 2 : ℂ) * (p + Complex.I * q)) • w := by
+    intro a w p q e1 e2
+    have key : (2 : ℂ) • Matrix.toEuclideanLin a w = (p + Complex.I * q) • w := by
+      rw [← LinearMap.smul_apply, ← map_smul, ← h2 a, map_add, map_smul, LinearMap.add_apply,
+        LinearMap.smul_apply, e1, e2, smul_smul, ← add_smul]
+    rw [← smul_smul, ← key, smul_smul]
+    norm_num
+  obtain ⟨b, hb⟩ : ∃ b : OrthonormalBasis (Fin (Fintype.card ι)) ℂ (EuclideanSpace ℂ ι),
+      ∀ a, (∃ c : ℂ, Matrix.toEuclideanLin u (b a) = c • b a) ∧
+        ∃ c : ℂ, Matrix.toEuclideanLin v (b a) = c • b a := by
+    refine ⟨hint'.subordinateOrthonormalBasis hn horth', fun a => ?_⟩
+    have hm := hint'.subordinateOrthonormalBasis_subordinate hn a horth'
+    generalize hint'.subordinateOrthonormalBasisIndex hn a horth' = q at hm
+    generalize hint'.subordinateOrthonormalBasis hn horth' a = w at hm ⊢
+    subst hV
+    have hj : ∀ j, Matrix.toEuclideanLin (T j) w = q.1 j • w := fun j =>
+      Module.End.mem_eigenspace_iff.mp ((Submodule.mem_iInf _).mp hm j)
+    exact ⟨⟨_, eig u w _ _ (hj 0) (hj 1)⟩, ⟨_, eig v w _ _ (hj 2) (hj 3)⟩⟩
+  have hb1 := fun a => (hb a).1
+  have hb2 := fun a => (hb a).2
+  choose c hc using hb1
+  choose c' hc' using hb2
+  have diagEq : ∀ (M : Matrix ι ι ℂ) (f : Fin (Fintype.card ι) → ℂ),
+      (∀ a, Matrix.toEuclideanLin M (b a) = f a • b a) →
+      M * Matrix.of (fun k j => b (Fintype.equivFin ι j) k) =
+        Matrix.of (fun k j => b (Fintype.equivFin ι j) k) *
+          diagonal (fun j => f (Fintype.equivFin ι j)) := by
+    intro M f hf
+    ext k j
+    rw [Matrix.mul_diagonal]
+    simp only [Matrix.mul_apply, Matrix.of_apply]
+    have h := congrArg (fun x : EuclideanSpace ℂ ι => x k) (hf (Fintype.equivFin ι j))
+    simp only [Matrix.ofLp_toLpLin, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
+      WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul] at h
+    rw [h, mul_comm]
+  refine ⟨Matrix.of fun k j => b (Fintype.equivFin ι j) k, ?_,
+    fun j => c (Fintype.equivFin ι j), fun j => c' (Fintype.equivFin ι j),
+    diagEq u c hc, diagEq v c' hc'⟩
+  ext j l
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  simp only [conjTranspose_apply, Matrix.of_apply]
+  calc ∑ k, star (b (Fintype.equivFin ι j) k) * b (Fintype.equivFin ι l) k
+      = inner ℂ (b (Fintype.equivFin ι j)) (b (Fintype.equivFin ι l)) := by
+        rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+        exact Finset.sum_congr rfl fun k _ => mul_comm _ _
+    _ = if Fintype.equivFin ι j = Fintype.equivFin ι l then 1 else 0 :=
+        orthonormal_iff_ite.mp b.orthonormal _ _
+    _ = if j = l then 1 else 0 := by
+        by_cases hjl : j = l
+        · subst hjl
+          simp
+        · rw [if_neg hjl, if_neg fun h => hjl ((Fintype.equivFin ι).injective h)]
+
+/-- **A normal matrix is diagonalized by a unitary.** For `u : Matrix ι ι ℂ` with
+`uᴴ * u = u * uᴴ` on a finite type: some `W` with `Wᴴ * W = 1` and some `d : ι → ℂ` have
+`u * W = W * diagonal d`. The case `v = u` of `exists_unitary_diagonalize_pair`. Normality is
+needed: the converse is `normal_of_unitary_diagonalize`. -/
+theorem exists_unitary_diagonalize_of_normal {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {u : Matrix ι ι ℂ} (hu : uᴴ * u = u * uᴴ) :
+    ∃ W : Matrix ι ι ℂ, Wᴴ * W = 1 ∧ ∃ d : ι → ℂ, u * W = W * diagonal d := by
+  obtain ⟨W, hW, d, -, hd, -⟩ := exists_unitary_diagonalize_pair hu hu rfl hu.symm
+  exact ⟨W, hW, d, hd⟩
+
+/-- **A matrix diagonalized by a unitary is normal.** For `W` with `Wᴴ * W = 1` and
+`u * W = W * diagonal d`: `uᴴ * u = u * uᴴ`, since `u = W * diagonal d * Wᴴ` and diagonal
+matrices commute with their conjugate transposes. The premise `Wᴴ * W = 1` is needed, and an
+invertible `W` is not enough (`normal_unitary_diagonalize_wall`). -/
+theorem normal_of_unitary_diagonalize {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {u W : Matrix ι ι ℂ} {d : ι → ℂ} (hW : Wᴴ * W = 1) (h : u * W = W * diagonal d) :
+    uᴴ * u = u * uᴴ := by
+  have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+  have hu : u = W * diagonal d * Wᴴ := by
+    calc u = u * (W * Wᴴ) := by rw [hW', Matrix.mul_one]
+      _ = W * diagonal d * Wᴴ := by rw [← Matrix.mul_assoc, h]
+  have hD : (diagonal d)ᴴ * diagonal d = diagonal d * (diagonal d)ᴴ := by
+    rw [diagonal_conjTranspose, diagonal_mul_diagonal, diagonal_mul_diagonal]
+    congr 1
+    funext i
+    exact mul_comm _ _
+  have cancel : ∀ M : Matrix ι ι ℂ, Wᴴ * (W * M) = M := fun M => by
+    rw [← Matrix.mul_assoc, hW, Matrix.one_mul]
+  rw [hu, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+  simp only [Matrix.mul_assoc, cancel]
+  rw [← Matrix.mul_assoc (diagonal d)ᴴ, hD, Matrix.mul_assoc]
+
+/-- **A matrix is diagonalized by a unitary exactly where it is normal.** For
+`u : Matrix ι ι ℂ` on a finite type: some `W` with `Wᴴ * W = 1` and some `d` have
+`u * W = W * diagonal d` exactly where `uᴴ * u = u * uᴴ`. So the non-normal `!![1, 1; 0, 2]` has
+no such `W` (`normal_unitary_diagonalize_wall`, last clause). -/
+theorem exists_unitary_diagonalize_iff_normal {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (u : Matrix ι ι ℂ) :
+    (∃ W : Matrix ι ι ℂ, Wᴴ * W = 1 ∧ ∃ d : ι → ℂ, u * W = W * diagonal d) ↔
+      uᴴ * u = u * uᴴ :=
+  ⟨fun ⟨_, hW, _, h⟩ => normal_of_unitary_diagonalize hW h,
+    exists_unitary_diagonalize_of_normal⟩
+
+/-- **Wall: the unitarity of `W` in `normal_of_unitary_diagonalize` is needed, and invertibility
+is not enough.** `W = !![1, 1; 0, 1]` is not unitary but invertible (with inverse
+`!![1, -1; 0, 1]`), and with `d = (1, 2)` the non-normal `N = !![1, 1; 0, 2]` has
+`N * W = W * diagonal d`; yet `(Nᴴ * N) 0 0 = 1` and `(N * Nᴴ) 0 0 = 2`, so by
+`exists_unitary_diagonalize_iff_normal` no unitary diagonalizes `N`. -/
+theorem normal_unitary_diagonalize_wall :
+    (!![1, 1; 0, 1] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * !![1, 1; 0, 1] ≠ 1 ∧
+    (!![1, 1; 0, 1] : Matrix (Fin 2) (Fin 2) ℂ) * !![1, -1; 0, 1] = 1 ∧
+    (!![1, 1; 0, 2] : Matrix (Fin 2) (Fin 2) ℂ) * !![1, 1; 0, 1] =
+      !![1, 1; 0, 1] * diagonal ![1, 2] ∧
+    (!![1, 1; 0, 2] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * !![1, 1; 0, 2] ≠
+      !![1, 1; 0, 2] * (!![1, 1; 0, 2] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ ∧
+    ¬ ∃ W : Matrix (Fin 2) (Fin 2) ℂ, Wᴴ * W = 1 ∧ ∃ d : Fin 2 → ℂ,
+      (!![1, 1; 0, 2] : Matrix (Fin 2) (Fin 2) ℂ) * W = W * diagonal d := by
+  have hN : (!![1, 1; 0, 2] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * !![1, 1; 0, 2] ≠
+      !![1, 1; 0, 2] * (!![1, 1; 0, 2] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ := fun h => by
+    have h00 := congrFun (congrFun h 0) 0
+    norm_num [Matrix.mul_apply, Fin.sum_univ_two] at h00
+  refine ⟨fun h => ?_, ?_, ?_, hN, fun h => hN ((exists_unitary_diagonalize_iff_normal _).mp h)⟩
+  · have h01 := congrFun (congrFun h 0) 1
+    norm_num [Matrix.mul_apply, Fin.sum_univ_two] at h01
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **A matrix commuting with a unitarily diagonalized matrix commutes with every function of its
+eigenvalues.** For `W` with `Wᴴ * W = 1`, `A * W = W * diagonal g` and `M * A = A * M`: `M`
+commutes with `W * diagonal (fun i => f (g i)) * Wᴴ` for every `f : ℂ → ℂ`. In the basis `W`, `M`
+commutes with `diagonal g`, so its entry `(i, k)` vanishes unless `g i = g k`. -/
+theorem commute_diagonal_fun {ι : Type*} [Fintype ι] [DecidableEq ι] {A W M : Matrix ι ι ℂ}
+    {g : ι → ℂ} (hW : Wᴴ * W = 1) (hg : A * W = W * diagonal g) (hM : M * A = A * M)
+    (f : ℂ → ℂ) :
+    M * (W * diagonal (fun i => f (g i)) * Wᴴ) = W * diagonal (fun i => f (g i)) * Wᴴ * M := by
+  have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+  have hgW : Wᴴ * A = diagonal g * Wᴴ := by
+    calc Wᴴ * A = Wᴴ * A * (W * Wᴴ) := by rw [hW', Matrix.mul_one]
+      _ = Wᴴ * (A * W) * Wᴴ := by simp only [Matrix.mul_assoc]
+      _ = diagonal g * Wᴴ := by rw [hg, ← Matrix.mul_assoc Wᴴ W, hW, Matrix.one_mul]
+  have hD : Wᴴ * M * W * diagonal g = diagonal g * (Wᴴ * M * W) := by
+    calc Wᴴ * M * W * diagonal g = Wᴴ * (M * A) * W := by
+          rw [Matrix.mul_assoc (Wᴴ * M) W, ← hg]
+          simp only [Matrix.mul_assoc]
+      _ = Wᴴ * A * (M * W) := by
+          rw [hM]
+          simp only [Matrix.mul_assoc]
+      _ = diagonal g * (Wᴴ * M * W) := by
+          rw [hgW]
+          simp only [Matrix.mul_assoc]
+  have hF : Wᴴ * M * W * diagonal (fun i => f (g i)) =
+      diagonal (fun i => f (g i)) * (Wᴴ * M * W) := by
+    ext i k
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+    have e := congrFun (congrFun hD i) k
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul] at e
+    by_cases h0 : (Wᴴ * M * W) i k = 0
+    · rw [h0, zero_mul, mul_zero]
+    · have hgk : g k = g i := mul_left_cancel₀ h0 (by rw [e, mul_comm])
+      rw [hgk, mul_comm]
+  calc M * (W * diagonal (fun i => f (g i)) * Wᴴ)
+        = W * (Wᴴ * M * W * diagonal (fun i => f (g i))) * Wᴴ := by
+          simp only [Matrix.mul_assoc]
+          rw [← Matrix.mul_assoc W Wᴴ, hW', Matrix.one_mul]
+    _ = W * (diagonal (fun i => f (g i)) * (Wᴴ * M * W)) * Wᴴ := by rw [hF]
+    _ = W * diagonal (fun i => f (g i)) * Wᴴ * M := by
+          simp only [Matrix.mul_assoc]
+          rw [hW', Matrix.mul_one]
+
+/-- **A matrix commuting with a normal matrix commutes with its conjugate transpose.** For `u`
+with `uᴴ * u = u * uᴴ` and any `v` with `u * v = v * u`: `uᴴ * v = v * uᴴ` (the matrix case of
+what is known as Fuglede's theorem; not checked against a source here). Diagonalize
+`u = W * diagonal d * Wᴴ` (`exists_unitary_diagonalize_of_normal`); then
+`uᴴ = W * diagonal (star ∘ d) * Wᴴ`, which commutes with `v` (`commute_diagonal_fun`). -/
+theorem conjTranspose_commute_of_normal {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {u v : Matrix ι ι ℂ} (hu : uᴴ * u = u * uᴴ) (huv : u * v = v * u) : uᴴ * v = v * uᴴ := by
+  obtain ⟨W, hW, d, hd⟩ := exists_unitary_diagonalize_of_normal hu
+  have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+  have hu' : uᴴ = W * diagonal (fun i => star (d i)) * Wᴴ := by
+    have e : u = W * diagonal d * Wᴴ := by
+      calc u = u * (W * Wᴴ) := by rw [hW', Matrix.mul_one]
+        _ = W * diagonal d * Wᴴ := by rw [← Matrix.mul_assoc, hd]
+    rw [e, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose,
+      diagonal_conjTranspose, Matrix.mul_assoc]
+    rfl
+  rw [hu']
+  exact (commute_diagonal_fun hW hd huv.symm star).symm
+
+/-- **Two matrices are diagonalized by one unitary exactly where both are normal and they
+commute.** For `u v : Matrix ι ι ℂ` on a finite type: some `W` with `Wᴴ * W = 1` and some
+`d e : ι → ℂ` have `u * W = W * diagonal d` and `v * W = W * diagonal e` exactly where
+`uᴴ * u = u * uᴴ`, `vᴴ * v = v * vᴴ` and `u * v = v * u`. Forward: `normal_of_unitary_diagonalize`
+twice, and diagonal matrices commute. Reverse: `exists_unitary_diagonalize_pair`, its fourth
+premise given by `conjTranspose_commute_of_normal`. -/
+theorem exists_unitary_diagonalize_pair_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (u v : Matrix ι ι ℂ) :
+    (∃ W : Matrix ι ι ℂ, Wᴴ * W = 1 ∧ ∃ d e : ι → ℂ,
+      u * W = W * diagonal d ∧ v * W = W * diagonal e) ↔
+      uᴴ * u = u * uᴴ ∧ vᴴ * v = v * vᴴ ∧ u * v = v * u := by
+  constructor
+  · rintro ⟨W, hW, d, e, hd, he⟩
+    refine ⟨normal_of_unitary_diagonalize hW hd, normal_of_unitary_diagonalize hW he, ?_⟩
+    have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+    have eu : u = W * diagonal d * Wᴴ := by
+      calc u = u * (W * Wᴴ) := by rw [hW', Matrix.mul_one]
+        _ = W * diagonal d * Wᴴ := by rw [← Matrix.mul_assoc, hd]
+    have ev : v = W * diagonal e * Wᴴ := by
+      calc v = v * (W * Wᴴ) := by rw [hW', Matrix.mul_one]
+        _ = W * diagonal e * Wᴴ := by rw [← Matrix.mul_assoc, he]
+    have hde : diagonal d * diagonal e = diagonal e * diagonal d := by
+      rw [diagonal_mul_diagonal, diagonal_mul_diagonal]
+      congr 1
+      funext i
+      exact mul_comm _ _
+    rw [eu, ev]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc Wᴴ W, hW, Matrix.one_mul, ← Matrix.mul_assoc Wᴴ W, hW,
+      Matrix.one_mul, ← Matrix.mul_assoc (diagonal d), hde, Matrix.mul_assoc]
+  · rintro ⟨hu, hv, huv⟩
+    exact exists_unitary_diagonalize_pair hu hv huv
+      (conjTranspose_commute_of_normal hv huv.symm).symm
+
+/-- **A unitary matrix is diagonalized by a unitary.** For `u : Matrix ι ι ℂ` with
+`uᴴ * u = 1`: some `W` with `Wᴴ * W = 1` and some `d : ι → ℂ` have `u * W = W * diagonal d`. The
+case of `exists_unitary_diagonalize_of_normal`, since a unitary is normal. -/
+theorem exists_unitary_diagonalize {ι : Type*} [Fintype ι] [DecidableEq ι] {u : Matrix ι ι ℂ}
+    (hu : uᴴ * u = 1) :
+    ∃ W : Matrix ι ι ℂ, Wᴴ * W = 1 ∧ ∃ d : ι → ℂ, u * W = W * diagonal d :=
+  exists_unitary_diagonalize_of_normal (by rw [hu, mul_eq_one_comm.mp hu])
+
+/-- Mixing a mixed family: `∑ j, a i j • ∑ k, b j k • K k = ∑ k, (a * b) i k • K k`. -/
+theorem sum_smul_sum_smul {ι κ μ n m : Type*} [Fintype ι] [Fintype κ] (a : Matrix μ κ ℂ)
+    (b : Matrix κ ι ℂ) (K : ι → Matrix n m ℂ) (i : μ) :
+    ∑ j, a i j • ∑ k, b j k • K k = ∑ k, (a * b) i k • K k := by
+  simp only [Finset.smul_sum, smul_smul, Matrix.mul_apply, Finset.sum_smul]
+  exact Finset.sum_comm
+
+/-- **A diagonalized mixing carries the mixed family by its eigenvalues.** For
+`K : ι → Matrix n n ℂ`, any `U`, and `u`, `W` with `Wᴴ * W = 1` and `u * W = W * diagonal d`: if
+`U * K i * Uᴴ = ∑ j, u i j • K j` for every `i`, then the family `L i = ∑ j, Wᴴ i j • K j` has
+`U * L i * Uᴴ = d i • L i`, since `Wᴴ * u = diagonal d * Wᴴ`. No premise on `U`. A helper; no wall
+is stated for its premise `hW`. -/
+theorem conj_mix_eq_smul {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    (K : ι → Matrix n n ℂ) (U : Matrix n n ℂ) {u W : Matrix ι ι ℂ} {d : ι → ℂ}
+    (hW : Wᴴ * W = 1) (hd : u * W = W * diagonal d)
+    (hmix : ∀ i, U * K i * Uᴴ = ∑ j, u i j • K j) (i : ι) :
+    U * (∑ j, Wᴴ i j • K j) * Uᴴ = d i • ∑ j, Wᴴ i j • K j := by
+  have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+  have hdW : Wᴴ * u = diagonal d * Wᴴ := by
+    calc Wᴴ * u = Wᴴ * u * (W * Wᴴ) := by rw [hW', Matrix.mul_one]
+      _ = Wᴴ * (u * W) * Wᴴ := by simp only [Matrix.mul_assoc]
+      _ = Wᴴ * W * diagonal d * Wᴴ := by
+          rw [hd]
+          simp only [Matrix.mul_assoc]
+      _ = diagonal d * Wᴴ := by rw [hW, Matrix.one_mul]
+  calc U * (∑ j, Wᴴ i j • K j) * Uᴴ = ∑ j, Wᴴ i j • (U * K j * Uᴴ) := by
+        rw [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Matrix.mul_smul, Matrix.smul_mul]
+    _ = ∑ j, Wᴴ i j • ∑ k, u j k • K k := by simp only [hmix]
+    _ = ∑ k, (Wᴴ * u) i k • K k := sum_smul_sum_smul _ _ _ _
+    _ = ∑ k, (d i * Wᴴ i k) • K k := by
+        rw [hdW]
+        simp only [Matrix.diagonal_mul]
+    _ = d i • ∑ j, Wᴴ i j • K j := by
+        rw [Finset.smul_sum]
+        simp only [smul_smul]
+
+/-- **The eigenvalues of a unitary have modulus one.** For `u` with `uᴴ * u = 1` and `W` with
+`Wᴴ * W = 1` and `u * W = W * diagonal d`: `star (d i) * d i = 1` for every `i`, since
+`diagonal d = Wᴴ * u * W` is unitary. A helper; no wall is stated for its premises. -/
+theorem diagonal_unit_of_unitary {ι : Type*} [Fintype ι] [DecidableEq ι] {u W : Matrix ι ι ℂ}
+    {d : ι → ℂ} (hu : uᴴ * u = 1) (hW : Wᴴ * W = 1) (hd : u * W = W * diagonal d) (i : ι) :
+    star (d i) * d i = 1 := by
+  have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+  have hD : (diagonal d)ᴴ * diagonal d = 1 := by
+    have e : diagonal d = Wᴴ * u * W := by
+      rw [Matrix.mul_assoc, hd, ← Matrix.mul_assoc, hW, Matrix.one_mul]
+    rw [e, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc W Wᴴ, hW', Matrix.one_mul, ← Matrix.mul_assoc uᴴ u, hu,
+      Matrix.one_mul, hW]
+  have h := congrFun (congrFun hD i) i
+  rw [diagonal_conjTranspose, diagonal_mul_diagonal, diagonal_apply_eq,
+    Matrix.one_apply_eq] at h
+  exact h
+
+/-- **One unitary symmetry is always carried by phases in some Kraus family, for every family.** For
+`K : ι → Matrix n n ℂ` on a finite index type and `U` with `Uᴴ * U = 1`: if
+`∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = U * (∑ i, K i * X * (K i)ᴴ) * Uᴴ` for every `X`, then some
+family `L : ι → Matrix n n ℂ` on the same index type has the same map and phases `c` with
+`star (c i) * c i = 1` have `U * L i * Uᴴ = c i • L i` for every `i`. The proof:
+`kraus_intertwine_iff_conj_mixing` gives a unitary mixing `u`; `exists_unitary_diagonalize` gives
+`u * W = W * diagonal d` with `W` unitary; the family `L i = ∑ j, Wᴴ i j • K j` has the same map
+(`kraus_unitary_freedom`), the phases are `d` (`conj_mix_eq_smul`), of modulus one
+(`diagonal_unit_of_unitary`). -/
+theorem kraus_exists_phase_family_of_covariant {ι n : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    (hcov : ∀ X, ∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = U * (∑ i, K i * X * (K i)ᴴ) * Uᴴ) :
+    ∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+      ∃ c : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ ∀ i, U * L i * Uᴴ = c i • L i := by
+  obtain ⟨u, hu, hmix⟩ := (kraus_intertwine_iff_conj_mixing K hU U).mp hcov
+  obtain ⟨W, hW, d, hd⟩ := exists_unitary_diagonalize hu
+  have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+  exact ⟨fun i => ∑ j, Wᴴ i j • K j,
+    (kraus_unitary_freedom K fun i => ∑ j, Wᴴ i j • K j).mpr
+      ⟨Wᴴ, by rw [conjTranspose_conjTranspose]; exact hW', fun _ => rfl⟩,
+    d, diagonal_unit_of_unitary hu hW hd, conj_mix_eq_smul K U hW hd hmix⟩
+
+/-- **One unitary symmetry is always carried by phases in some Kraus family** (the channel form
+of `kraus_exists_phase_family_of_covariant`). For a Kraus channel `Φ : KrausChannel ι n n` and `U`
+with `Uᴴ * U = 1`: if `Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ` for every `X`, then some family
+`L : ι → Matrix n n ℂ` on the same index type has `∑ i, L i * X * (L i)ᴴ = Φ.apply X` and phases
+`c` with `star (c i) * c i = 1` have `U * L i * Uᴴ = c i • L i`. The converse holds too
+(`covariant_iff_exists_phase_family`), and the unitarity of `U` is needed
+(`phase_family_unitary_wall`, on `1 × 1` matrices with `U = 2 • 1`). With two symmetries such a
+family can fail to exist: for the flip
+channel under `X` and `diag(1, i)` it fails (`two_symmetries_no_conj_phase_family`); when it
+exists is `exists_common_phase_family_iff`, and for two unitaries
+`exists_common_phase_family_iff_covariant_comm`. -/
+theorem exists_phase_family_of_covariant {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    [DecidableEq n] (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) :
+    ∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = Φ.apply X) ∧
+      ∃ c : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ ∀ i, U * L i * Uᴴ = c i • L i :=
+  kraus_exists_phase_family_of_covariant Φ.kraus hU hcov
+
+/-- **Covariance under one unitary is being carried by phases in some Kraus family, for every
+family.** For `K : ι → Matrix n n ℂ` on a finite index type and `U` with `Uᴴ * U = 1`:
+`∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = U * (∑ i, K i * X * (K i)ᴴ) * Uᴴ` for every `X` exactly where
+some family `L : ι → Matrix n n ℂ` on the same index type has the same map and phases `c` with
+`star (c i) * c i = 1` have `U * L i * Uᴴ = c i • L i` for every `i`. Forward:
+`kraus_exists_phase_family_of_covariant`. Reverse: `conj_phase_iff_phase` gives
+`L i * U = star (c i) • (U * L i)`, so each term `L i * (U * X * Uᴴ) * (L i)ᴴ` is
+`U * (L i * X * (L i)ᴴ) * Uᴴ`. -/
+theorem kraus_covariant_iff_exists_phase_family {ι n : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) :
+    (∀ X, ∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = U * (∑ i, K i * X * (K i)ᴴ) * Uᴴ) ↔
+      ∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+        ∃ c : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ ∀ i, U * L i * Uᴴ = c i • L i := by
+  refine ⟨kraus_exists_phase_family_of_covariant K hU, ?_⟩
+  rintro ⟨L, hL, c, hc, hLc⟩ X
+  have hc' : ∀ i, c i * star (c i) = 1 := fun i => by rw [mul_comm]; exact hc i
+  have hph : ∀ i, L i * U = star (c i) • (U * L i) := fun i =>
+    (conj_phase_iff_phase hU).mp (hLc i)
+  rw [← hL, ← hL, Matrix.mul_sum, Matrix.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  calc L i * (U * X * Uᴴ) * (L i)ᴴ = (L i * U) * X * (L i * U)ᴴ := by
+        rw [conjTranspose_mul]
+        simp only [Matrix.mul_assoc]
+    _ = U * (L i * X * (L i)ᴴ) * Uᴴ := by
+        rw [hph i]
+        simp only [conjTranspose_smul, star_star, conjTranspose_mul, Matrix.smul_mul,
+          Matrix.mul_smul, smul_smul, hc' i, one_smul, Matrix.mul_assoc]
+
+/-- **Covariance under one unitary is being carried by phases in some Kraus family** (the channel
+form of `kraus_covariant_iff_exists_phase_family`). For a Kraus channel `Φ : KrausChannel ι n n`
+and `U` with `Uᴴ * U = 1`: `Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ` for every `X` exactly where
+some family `L : ι → Matrix n n ℂ` on the same index type has the same map and phases `c` with
+`star (c i) * c i = 1` have `U * L i * Uᴴ = c i • L i` for every `i`. The premise `Uᴴ * U = 1` is
+needed in both directions (`phase_family_unitary_wall`, `phase_family_unitary_wall_converse`). -/
+theorem covariant_iff_exists_phase_family {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    [DecidableEq n] (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) :
+    (∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) ↔
+      ∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = Φ.apply X) ∧
+        ∃ c : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ ∀ i, U * L i * Uᴴ = c i • L i :=
+  kraus_covariant_iff_exists_phase_family Φ.kraus hU
+
+/-- **A common phase family for two matrices exists exactly where they have commuting unitary
+mixings.** For `K : ι → Matrix n n ℂ` on a finite index type and any `U V : Matrix n n ℂ` (no
+premise on them): some family `L : ι → Matrix n n ℂ` on the same index type with the same map
+carries both by phases of modulus one, `U * L i * Uᴴ = c i • L i` and `V * L i * Vᴴ = d i • L i`,
+exactly where some unitaries `u`, `v` with `u * v = v * u` have
+`U * K i * Uᴴ = ∑ j, u i j • K j` and `V * K i * Vᴴ = ∑ j, v i j • K j`. Forward: `L = w K` for a
+unitary `w` (`kraus_unitary_freedom`), so `K = wᴴ L` and `u = wᴴ * diagonal c * w`,
+`v = wᴴ * diagonal d * w`, which commute. Reverse: `u` and `v` are diagonalized by one unitary
+`W` (`exists_unitary_diagonalize_pair`) and `L i = ∑ j, Wᴴ i j • K j`. With `U`, `V` unitary and
+`K` a channel's family, the right side says that the channel is covariant under both
+(`kraus_intertwine_iff_conj_mixing`) by mixings that can be chosen to commute; when they can is
+`exists_common_phase_family_iff_conj_comm`. -/
+theorem exists_common_phase_family_iff {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    (K : ι → Matrix n n ℂ) (U V : Matrix n n ℂ) :
+    (∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+      ∃ c d : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ (∀ i, star (d i) * d i = 1) ∧
+        (∀ i, U * L i * Uᴴ = c i • L i) ∧ ∀ i, V * L i * Vᴴ = d i • L i) ↔
+      ∃ u v : Matrix ι ι ℂ, uᴴ * u = 1 ∧ vᴴ * v = 1 ∧ u * v = v * u ∧
+        (∀ i, U * K i * Uᴴ = ∑ j, u i j • K j) ∧ ∀ i, V * K i * Vᴴ = ∑ j, v i j • K j := by
+  have one_mix : ∀ (M : ι → Matrix n n ℂ) (j : ι), ∑ k, (1 : Matrix ι ι ℂ) j k • M k = M j :=
+    fun M j => by
+      rw [Fintype.sum_eq_single j fun k hk => by rw [Matrix.one_apply_ne hk.symm, zero_smul],
+        Matrix.one_apply_eq, one_smul]
+  constructor
+  · rintro ⟨L, hL, c, d, hc, hd, hLc, hLd⟩
+    obtain ⟨w, hw, hLw⟩ := (kraus_unitary_freedom K L).mp hL
+    have hw' : w * wᴴ = 1 := mul_eq_one_comm.mp hw
+    have hK : ∀ j, K j = ∑ i, wᴴ j i • L i := by
+      intro j
+      simp only [hLw]
+      rw [sum_smul_sum_smul, hw]
+      exact (one_mix K j).symm
+    have conjK : ∀ (A : Matrix n n ℂ) (e : ι → ℂ), (∀ i, A * L i * Aᴴ = e i • L i) →
+        ∀ j, A * K j * Aᴴ = ∑ k, (wᴴ * diagonal e * w) j k • K k := by
+      intro A e hA j
+      rw [hK j]
+      calc A * (∑ i, wᴴ j i • L i) * Aᴴ = ∑ i, wᴴ j i • (A * L i * Aᴴ) := by
+            rw [Finset.mul_sum, Finset.sum_mul]
+            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [Matrix.mul_smul, Matrix.smul_mul]
+        _ = ∑ i, (wᴴ * diagonal e) j i • L i := by
+            simp only [hA, smul_smul, Matrix.mul_diagonal]
+        _ = ∑ i, (wᴴ * diagonal e) j i • ∑ k, w i k • K k := by simp only [hLw]
+        _ = ∑ k, (wᴴ * diagonal e * w) j k • K k := sum_smul_sum_smul _ _ _ _
+    have unitE : ∀ e : ι → ℂ, (∀ i, star (e i) * e i = 1) →
+        (wᴴ * diagonal e * w)ᴴ * (wᴴ * diagonal e * w) = 1 := by
+      intro e he
+      have hD : (diagonal e)ᴴ * diagonal e = 1 := by
+        rw [diagonal_conjTranspose, diagonal_mul_diagonal, ← diagonal_one]
+        congr 1
+        funext i
+        exact he i
+      rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+      simp only [Matrix.mul_assoc]
+      rw [← Matrix.mul_assoc w wᴴ, hw', Matrix.one_mul, ← Matrix.mul_assoc (diagonal e)ᴴ, hD,
+        Matrix.one_mul, hw]
+    have commE : ∀ e f : ι → ℂ, (wᴴ * diagonal e * w) * (wᴴ * diagonal f * w) =
+        (wᴴ * diagonal f * w) * (wᴴ * diagonal e * w) := by
+      intro e f
+      have hef : diagonal e * diagonal f = diagonal f * diagonal e := by
+        rw [diagonal_mul_diagonal, diagonal_mul_diagonal]
+        congr 1
+        funext i
+        exact mul_comm _ _
+      simp only [Matrix.mul_assoc]
+      rw [← Matrix.mul_assoc w wᴴ, hw', Matrix.one_mul, ← Matrix.mul_assoc w wᴴ, hw',
+        Matrix.one_mul, ← Matrix.mul_assoc (diagonal e), hef, Matrix.mul_assoc]
+    exact ⟨wᴴ * diagonal c * w, wᴴ * diagonal d * w, unitE c hc, unitE d hd, commE c d,
+      conjK U c hLc, conjK V d hLd⟩
+  · rintro ⟨u, v, hu, hv, huv, hmu, hmv⟩
+    have hu' : u * uᴴ = 1 := mul_eq_one_comm.mp hu
+    have hv' : v * vᴴ = 1 := mul_eq_one_comm.mp hv
+    have huv' : u * vᴴ = vᴴ * u := by
+      calc u * vᴴ = vᴴ * v * u * vᴴ := by rw [hv, Matrix.one_mul]
+        _ = vᴴ * (v * u) * vᴴ := by simp only [Matrix.mul_assoc]
+        _ = vᴴ * (u * v) * vᴴ := by rw [huv]
+        _ = vᴴ * u := by simp only [Matrix.mul_assoc, hv', Matrix.mul_one]
+    obtain ⟨W, hW, a, b, ha, hb⟩ :=
+      exists_unitary_diagonalize_pair (by rw [hu, hu']) (by rw [hv, hv']) huv huv'
+    have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+    exact ⟨fun i => ∑ j, Wᴴ i j • K j,
+      (kraus_unitary_freedom K fun i => ∑ j, Wᴴ i j • K j).mpr
+        ⟨Wᴴ, by rw [conjTranspose_conjTranspose]; exact hW', fun _ => rfl⟩,
+      a, b, diagonal_unit_of_unitary hu hW ha, diagonal_unit_of_unitary hv hW hb,
+      conj_mix_eq_smul K U hW ha hmu, conj_mix_eq_smul K V hW hb hmv⟩
+
+/-- **Patching a unitary on the range of a projection.** In a star ring, for `u` with
+`star u * u = 1` and a self-adjoint idempotent `P` with `u * P = P * u`: `u * P + (1 - P)` is
+again unitary. -/
+theorem star_patch_mul_self {R : Type*} [Ring R] [StarRing R] {u P : R} (hu : star u * u = 1)
+    (hP : star P = P) (hPP : P * P = P) (huP : u * P = P * u) :
+    star (u * P + (1 - P)) * (u * P + (1 - P)) = 1 := by
+  have hPu : P * star u = star u * P := by
+    have e := congrArg star huP
+    rw [star_mul, star_mul, hP] at e
+    exact e
+  have hP0 : P * (1 - P) = 0 := by rw [mul_sub, mul_one, hPP, sub_self]
+  have hP0' : (1 - P) * P = 0 := by rw [sub_mul, one_mul, hPP, sub_self]
+  have hP1 : (1 - P) * (1 - P) = 1 - P := by rw [sub_mul, one_mul, hP0, sub_zero]
+  have e1 : P * (star u * u) * P = P := by rw [hu, mul_one, hPP]
+  have e2 : P * star u * (1 - P) = 0 := by rw [hPu, mul_assoc, hP0, mul_zero]
+  have e3 : (1 - P) * (u * P) = 0 := by rw [huP, ← mul_assoc, hP0', zero_mul]
+  rw [star_add, star_mul, star_sub, star_one, hP]
+  calc (P * star u + (1 - P)) * (u * P + (1 - P))
+      = P * (star u * u) * P + P * star u * (1 - P) + (1 - P) * (u * P) +
+          (1 - P) * (1 - P) := by noncomm_ring
+    _ = 1 := by
+      rw [e1, e2, e3, hP1]
+      abel
+
+/-- **Products of patched elements.** In a ring, for an idempotent `P` and `v` with
+`v * P = P * v`: `(u * P + (1 - P)) * (v * P + (1 - P)) = u * v * P + (1 - P)`. -/
+theorem patch_mul_patch {R : Type*} [Ring R] {u v P : R} (hPP : P * P = P)
+    (hvP : v * P = P * v) :
+    (u * P + (1 - P)) * (v * P + (1 - P)) = u * v * P + (1 - P) := by
+  have hP0 : P * (1 - P) = 0 := by rw [mul_sub, mul_one, hPP, sub_self]
+  have hP0' : (1 - P) * P = 0 := by rw [sub_mul, one_mul, hPP, sub_self]
+  have hP1 : (1 - P) * (1 - P) = 1 - P := by rw [sub_mul, one_mul, hP0, sub_zero]
+  have e1 : u * (P * v) * P = u * v * P := by
+    rw [← hvP, ← mul_assoc, mul_assoc (u * v), hPP]
+  have e3 : (1 - P) * (v * P) = 0 := by rw [hvP, ← mul_assoc, hP0', zero_mul]
+  calc (u * P + (1 - P)) * (v * P + (1 - P))
+      = u * (P * v) * P + u * (P * (1 - P)) + (1 - P) * (v * P) + (1 - P) * (1 - P) := by
+        noncomm_ring
+    _ = u * v * P + (1 - P) := by rw [e1, hP0, e3, hP1, mul_zero, add_zero, add_zero]
+
+/-- A complex matrix `M` with `M * Mᴴ = 0` is zero: the diagonal entries of `M * Mᴴ` are the
+squared lengths of the rows. -/
+theorem eq_zero_of_mul_conjTranspose_self {ι p : Type*} [Fintype p] (M : Matrix ι p ℂ)
+    (h : M * Mᴴ = 0) : M = 0 := by
+  ext i j
+  have e := congrFun (congrFun h i) i
+  simp only [Matrix.mul_apply, conjTranspose_apply, Matrix.zero_apply] at e
+  exact eq_zero_of_sum_mul_star (fun j => M i j) e j
+
+/-- **The orthogonal projection on the column space of a matrix, stated by its properties.** For
+`R : Matrix ι p ℂ` with `ι`,
+`p` finite: some `P` has `Pᴴ = P`, `P * P = P` and `P * R = R`, commutes with every matrix that
+commutes with `R * Rᴴ`, and is killed by every matrix killing `R`. Diagonalize the Hermitian
+`R * Rᴴ = W * diagonal g * Wᴴ` (`exists_unitary_diagonalize_of_normal`) and take
+`P = W * diagonal (fun i => if g i = 0 then 0 else 1) * Wᴴ`, a function of the eigenvalues
+(`commute_diagonal_fun`) and a multiple `R * Rᴴ * Q` of the Gram matrix; `P * R = R` because
+`(1 - P) * R * ((1 - P) * R)ᴴ = (1 - P) * (R * Rᴴ) * (1 - P)ᴴ = 0`. -/
+theorem exists_range_projection {ι p : Type*} [Fintype ι] [DecidableEq ι] [Fintype p]
+    (R : Matrix ι p ℂ) :
+    ∃ P : Matrix ι ι ℂ, Pᴴ = P ∧ P * P = P ∧ P * R = R ∧
+      (∀ M : Matrix ι ι ℂ, M * (R * Rᴴ) = R * Rᴴ * M → M * P = P * M) ∧
+      ∀ N : Matrix ι ι ℂ, N * R = 0 → N * P = 0 := by
+  have hG : (R * Rᴴ)ᴴ * (R * Rᴴ) = (R * Rᴴ) * (R * Rᴴ)ᴴ := by
+    rw [conjTranspose_mul, conjTranspose_conjTranspose]
+  obtain ⟨W, hW, g, hg⟩ := exists_unitary_diagonalize_of_normal hG
+  have hW' : W * Wᴴ = 1 := mul_eq_one_comm.mp hW
+  have hGW : R * Rᴴ = W * diagonal g * Wᴴ := by
+    calc R * Rᴴ = R * Rᴴ * (W * Wᴴ) := by rw [hW', Matrix.mul_one]
+      _ = W * diagonal g * Wᴴ := by rw [← Matrix.mul_assoc, hg]
+  have hFg : (fun i => (if g i = 0 then (0 : ℂ) else 1) * g i) = g := by
+    funext i
+    split_ifs with h
+    · rw [zero_mul, h]
+    · rw [one_mul]
+  have hgH : (fun i => g i * (if g i = 0 then (0 : ℂ) else (g i)⁻¹)) =
+      fun i => if g i = 0 then (0 : ℂ) else 1 := by
+    funext i
+    split_ifs with h
+    · rw [mul_zero]
+    · exact mul_inv_cancel₀ h
+  have hPG : W * diagonal (fun i => if g i = 0 then (0 : ℂ) else 1) * Wᴴ * (R * Rᴴ) =
+      R * Rᴴ := by
+    rw [hGW]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc Wᴴ W, hW, Matrix.one_mul,
+      ← Matrix.mul_assoc (diagonal fun i => if g i = 0 then (0 : ℂ) else 1),
+      diagonal_mul_diagonal, hFg]
+  have hPGQ : W * diagonal (fun i => if g i = 0 then (0 : ℂ) else 1) * Wᴴ =
+      R * Rᴴ * (W * diagonal (fun i => if g i = 0 then (0 : ℂ) else (g i)⁻¹) * Wᴴ) := by
+    rw [hGW]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc Wᴴ W, hW, Matrix.one_mul, ← Matrix.mul_assoc (diagonal g),
+      diagonal_mul_diagonal, hgH]
+  refine ⟨W * diagonal (fun i => if g i = 0 then (0 : ℂ) else 1) * Wᴴ, ?_, ?_, ?_,
+    fun M hM => commute_diagonal_fun hW hg hM (fun x => if x = 0 then (0 : ℂ) else 1), ?_⟩
+  · have hs : (star fun i => if g i = 0 then (0 : ℂ) else 1) =
+        fun i => if g i = 0 then (0 : ℂ) else 1 := by
+      funext i
+      simp only [Pi.star_apply]
+      split_ifs <;> simp
+    rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, diagonal_conjTranspose,
+      hs, Matrix.mul_assoc]
+  · have hDD : (diagonal fun i => if g i = 0 then (0 : ℂ) else 1) *
+        (diagonal fun i => if g i = 0 then (0 : ℂ) else 1) =
+        diagonal fun i => if g i = 0 then (0 : ℂ) else 1 := by
+      rw [diagonal_mul_diagonal]
+      congr 1
+      funext i
+      split_ifs <;> simp
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc Wᴴ W, hW, Matrix.one_mul,
+      ← Matrix.mul_assoc (diagonal fun i => if g i = 0 then (0 : ℂ) else 1), hDD]
+  · have h1P : (1 - W * diagonal (fun i => if g i = 0 then (0 : ℂ) else 1) * Wᴴ) * R = 0 := by
+      apply eq_zero_of_mul_conjTranspose_self
+      rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc R, ← Matrix.mul_assoc,
+        Matrix.sub_mul, Matrix.one_mul, hPG, sub_self, Matrix.zero_mul]
+    rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_zero] at h1P
+    exact h1P.symm
+  · intro N hN
+    rw [hPGQ, ← Matrix.mul_assoc N, ← Matrix.mul_assoc N R, hN, Matrix.zero_mul, Matrix.zero_mul]
+
+/-- The entries of the row Gram matrix: `(krausRows K * (krausRows K)ᴴ) i j = trace (K i * (K j)ᴴ)`. -/
+theorem rowGram_apply {ι n m : Type*} [Fintype n] [Fintype m] (K : ι → Matrix n m ℂ)
+    (i j : ι) : (krausRows K * (krausRows K)ᴴ) i j = (K i * (K j)ᴴ).trace := by
+  simp only [Matrix.mul_apply, conjTranspose_apply, krausRows, Matrix.of_apply, Matrix.trace,
+    Matrix.diag_apply, Fintype.sum_prod_type]
+
+/-- Conjugating every Kraus operator by a unitary keeps the row Gram matrix:
+`trace ((U * K i * Uᴴ) * (U * K j * Uᴴ)ᴴ) = trace (K i * (K j)ᴴ)`. -/
+theorem rowGram_conj {ι n : Type*} [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ)
+    {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) :
+    krausRows (fun i => U * K i * Uᴴ) * (krausRows fun i => U * K i * Uᴴ)ᴴ =
+      krausRows K * (krausRows K)ᴴ := by
+  ext i j
+  rw [rowGram_apply, rowGram_apply, conjTranspose_mul, conjTranspose_mul,
+    conjTranspose_conjTranspose]
+  simp only [Matrix.mul_assoc]
+  rw [← Matrix.mul_assoc Uᴴ U, hU, Matrix.one_mul, Matrix.trace_mul_comm U]
+  simp only [Matrix.mul_assoc]
+  rw [hU, Matrix.mul_one]
+
+/-- **A unitary mixing commutes with the row Gram matrix.** For `U` and `u` with `Uᴴ * U = 1`,
+`uᴴ * u = 1` and `U * K i * Uᴴ = ∑ j, u i j • K j`: `u` commutes with
+`krausRows K * (krausRows K)ᴴ`. The rows of the conjugated family are `u * krausRows K`
+(`krausRows_eq_mul_iff`), and conjugation keeps the row Gram matrix (`rowGram_conj`), so
+`u * G * uᴴ = G`. -/
+theorem mix_commute_rowGram {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    [DecidableEq n] (K : ι → Matrix n n ℂ) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    {u : Matrix ι ι ℂ} (hu : uᴴ * u = 1) (hmix : ∀ i, U * K i * Uᴴ = ∑ j, u i j • K j) :
+    u * (krausRows K * (krausRows K)ᴴ) = krausRows K * (krausRows K)ᴴ * u := by
+  have hR : krausRows (fun i => U * K i * Uᴴ) = u * krausRows K :=
+    (krausRows_eq_mul_iff K _ u).mpr hmix
+  have e : u * (krausRows K * (krausRows K)ᴴ) * uᴴ = krausRows K * (krausRows K)ᴴ := by
+    calc u * (krausRows K * (krausRows K)ᴴ) * uᴴ = (u * krausRows K) * (u * krausRows K)ᴴ := by
+          rw [conjTranspose_mul]
+          simp only [Matrix.mul_assoc]
+      _ = krausRows K * (krausRows K)ᴴ := by
+          rw [← hR]
+          exact rowGram_conj K hU
+  calc u * (krausRows K * (krausRows K)ᴴ)
+      = u * (krausRows K * (krausRows K)ᴴ) * (uᴴ * u) := by rw [hu, Matrix.mul_one]
+    _ = u * (krausRows K * (krausRows K)ᴴ) * uᴴ * u := by simp only [Matrix.mul_assoc]
+    _ = krausRows K * (krausRows K)ᴴ * u := by rw [e]
+
+/-- **Two mixings compose.** If `U * K i * Uᴴ = ∑ j, u i j • K j` and
+`V * K i * Vᴴ = ∑ j, v i j • K j` for every `i`, then
+`(V * U) * K i * (V * U)ᴴ = ∑ k, (u * v) i k • K k`. No premise on `U`, `V`, `u`, `v`. -/
+theorem conj_conj_mix {ι n : Type*} [Fintype ι] [Fintype n] (K : ι → Matrix n n ℂ)
+    (U V : Matrix n n ℂ) {u v : Matrix ι ι ℂ} (hmu : ∀ i, U * K i * Uᴴ = ∑ j, u i j • K j)
+    (hmv : ∀ i, V * K i * Vᴴ = ∑ j, v i j • K j) (i : ι) :
+    V * U * K i * (V * U)ᴴ = ∑ k, (u * v) i k • K k := by
+  calc V * U * K i * (V * U)ᴴ = V * (U * K i * Uᴴ) * Vᴴ := by
+        rw [conjTranspose_mul]
+        simp only [Matrix.mul_assoc]
+    _ = ∑ j, u i j • (V * K j * Vᴴ) := by
+        rw [hmu i, Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Matrix.mul_smul, Matrix.smul_mul]
+    _ = ∑ j, u i j • ∑ k, v j k • K k := by simp only [hmv]
+    _ = ∑ k, (u * v) i k • K k := sum_smul_sum_smul _ _ _ _
+
+/-- **Mixings that agree on the family can be made to commute.** For unitaries `U`, `V`, unitary
+mixings `u`, `v` of `K` for them, and `u * v * krausRows K = v * u * krausRows K`: some commuting
+unitaries `u'`, `v'` mix `K` for `U` and for `V`. Take `u' = u * P + (1 - P)` and
+`v' = v * P + (1 - P)`, with `P` the projection of `exists_range_projection`: `u` and `v` commute
+with `P` (`mix_commute_rowGram`), `u'`, `v'` mix as `u`, `v` do since `P * krausRows K =
+krausRows K`, they are unitary (`star_patch_mul_self`), and
+`u' * v' = u * v * P + (1 - P) = v * u * P + (1 - P) = v' * u'` (`patch_mul_patch`). -/
+theorem exists_commuting_mixings {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n]
+    [DecidableEq n] (K : ι → Matrix n n ℂ) {U V : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    (hV : Vᴴ * V = 1) {u v : Matrix ι ι ℂ} (hu : uᴴ * u = 1) (hv : vᴴ * v = 1)
+    (hmu : ∀ i, U * K i * Uᴴ = ∑ j, u i j • K j) (hmv : ∀ i, V * K i * Vᴴ = ∑ j, v i j • K j)
+    (hc : u * v * krausRows K = v * u * krausRows K) :
+    ∃ u' v' : Matrix ι ι ℂ, u'ᴴ * u' = 1 ∧ v'ᴴ * v' = 1 ∧ u' * v' = v' * u' ∧
+      (∀ i, U * K i * Uᴴ = ∑ j, u' i j • K j) ∧ ∀ i, V * K i * Vᴴ = ∑ j, v' i j • K j := by
+  obtain ⟨P, hPs, hPP, hPR, hPc, hPk⟩ := exists_range_projection (krausRows K)
+  have huP : u * P = P * u := hPc u (mix_commute_rowGram K hU hu hmu)
+  have hvP : v * P = P * v := hPc v (mix_commute_rowGram K hV hv hmv)
+  have hPs' : star P = P := by rw [Matrix.star_eq_conjTranspose]; exact hPs
+  have mixR : ∀ w : Matrix ι ι ℂ, (w * P + (1 - P)) * krausRows K = w * krausRows K :=
+    fun w => by
+      rw [Matrix.add_mul, Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, hPR, sub_self,
+        add_zero]
+  have hcP : (u * v - v * u) * P = 0 := hPk _ (by rw [Matrix.sub_mul, hc, sub_self])
+  have unit : ∀ w : Matrix ι ι ℂ, wᴴ * w = 1 → w * P = P * w →
+      (w * P + (1 - P))ᴴ * (w * P + (1 - P)) = 1 := fun w hw hwP => by
+    have := star_patch_mul_self (u := w) (P := P)
+      (by rw [Matrix.star_eq_conjTranspose]; exact hw) hPs' hPP hwP
+    rwa [Matrix.star_eq_conjTranspose] at this
+  have mix : ∀ (A : Matrix n n ℂ) (w : Matrix ι ι ℂ), (∀ i, A * K i * Aᴴ = ∑ j, w i j • K j) →
+      ∀ i, A * K i * Aᴴ = ∑ j, (w * P + (1 - P)) i j • K j := fun A w hw => by
+    have h1 : krausRows (fun i => A * K i * Aᴴ) = w * krausRows K :=
+      (krausRows_eq_mul_iff K _ w).mpr hw
+    rw [← mixR w] at h1
+    exact (krausRows_eq_mul_iff K _ _).mp h1
+  refine ⟨u * P + (1 - P), v * P + (1 - P), unit u hu huP, unit v hv hvP, ?_, mix U u hmu,
+    mix V v hmv⟩
+  rw [patch_mul_patch hPP hvP, patch_mul_patch hPP huP]
+  have e : u * v * P = v * u * P := by rw [← sub_eq_zero, ← Matrix.sub_mul, hcP]
+  rw [e]
+
+/-- **For a family covariant under two unitaries, a common phase family exists exactly where the
+two conjugations agree on it.** For `K : ι → Matrix n n ℂ` on a finite index type, unitaries `U`,
+`V` and the map of `K` covariant under both: some family on the same index type with the same map
+carries both by phases of modulus one exactly where
+`(U * V) * K i * (U * V)ᴴ = (V * U) * K i * (V * U)ᴴ` for every `i`. Forward: the commuting
+mixings of `exists_common_phase_family_iff` give both sides as `∑ k, (v * u) i k • K k`
+(`conj_conj_mix`). Reverse: the mixings `u`, `v` of `kraus_intertwine_iff_conj_mixing` agree on
+`krausRows K` (`conj_conj_mix`, `krausRows_eq_mul_iff`), so commuting ones exist
+(`exists_commuting_mixings`). -/
+theorem exists_common_phase_family_iff_conj_comm {ι n : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ) {U V : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hV : Vᴴ * V = 1)
+    (hcU : ∀ X, ∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = U * (∑ i, K i * X * (K i)ᴴ) * Uᴴ)
+    (hcV : ∀ X, ∑ i, K i * (V * X * Vᴴ) * (K i)ᴴ = V * (∑ i, K i * X * (K i)ᴴ) * Vᴴ) :
+    (∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+      ∃ c d : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ (∀ i, star (d i) * d i = 1) ∧
+        (∀ i, U * L i * Uᴴ = c i • L i) ∧ ∀ i, V * L i * Vᴴ = d i • L i) ↔
+      ∀ i, U * V * K i * (U * V)ᴴ = V * U * K i * (V * U)ᴴ := by
+  refine (exists_common_phase_family_iff K U V).trans ⟨?_, fun h => ?_⟩
+  · rintro ⟨u, v, -, -, huv, hmu, hmv⟩ i
+    rw [conj_conj_mix K V U hmv hmu i, conj_conj_mix K U V hmu hmv i, huv]
+  · obtain ⟨u, hu, hmu⟩ := (kraus_intertwine_iff_conj_mixing K hU U).mp hcU
+    obtain ⟨v, hv, hmv⟩ := (kraus_intertwine_iff_conj_mixing K hV V).mp hcV
+    refine exists_commuting_mixings K hU hV hu hv hmu hmv ?_
+    have h1 := (krausRows_eq_mul_iff K _ (u * v)).mpr (conj_conj_mix K U V hmu hmv)
+    have h2 := (krausRows_eq_mul_iff K _ (v * u)).mpr (conj_conj_mix K V U hmv hmu)
+    rw [← h1, ← h2]
+    congr 1
+    funext i
+    exact (h i).symm
+
+/-- **Unitaries that commute up to a scalar have a common phase family.** For unitaries `U`, `V`
+with `U * V = ω • (V * U)` and a family `K` whose map is covariant under both: some family on the
+same index type with the same map carries both by phases of modulus one. `ω * star ω = 1` because
+`U * V` and `V * U` are unitary, so `(U * V) * K i * (U * V)ᴴ = (V * U) * K i * (V * U)ᴴ`, and
+`exists_common_phase_family_iff_conj_comm` applies. The flip pair `X`, `D` is not of this kind
+(`flip_pair_not_projective`). -/
+theorem exists_common_phase_family_of_projective {ι n : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ) {U V : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hV : Vᴴ * V = 1) {ω : ℂ} (hω : U * V = ω • (V * U))
+    (hcU : ∀ X, ∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = U * (∑ i, K i * X * (K i)ᴴ) * Uᴴ)
+    (hcV : ∀ X, ∑ i, K i * (V * X * Vᴴ) * (K i)ᴴ = V * (∑ i, K i * X * (K i)ᴴ) * Vᴴ) :
+    ∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+      ∃ c d : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ (∀ i, star (d i) * d i = 1) ∧
+        (∀ i, U * L i * Uᴴ = c i • L i) ∧ ∀ i, V * L i * Vᴴ = d i • L i := by
+  refine (exists_common_phase_family_iff_conj_comm K hU hV hcU hcV).mpr fun i => ?_
+  have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+  have hV' : V * Vᴴ = 1 := mul_eq_one_comm.mp hV
+  have h1 : (ω * star ω) • (1 : Matrix n n ℂ) = 1 := by
+    have e : U * V * (U * V)ᴴ = 1 := by
+      rw [conjTranspose_mul]
+      simp only [Matrix.mul_assoc]
+      rw [← Matrix.mul_assoc V Vᴴ, hV', Matrix.one_mul, hU']
+    have e' : V * U * (V * U)ᴴ = 1 := by
+      rw [conjTranspose_mul]
+      simp only [Matrix.mul_assoc]
+      rw [← Matrix.mul_assoc U Uᴴ, hU', Matrix.one_mul, hV']
+    rw [hω, conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, e'] at e
+    exact e
+  rw [hω, conjTranspose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  calc (ω * star ω) • (V * U * K i * (V * U)ᴴ)
+      = ((ω * star ω) • (1 : Matrix n n ℂ)) * (V * U * K i * (V * U)ᴴ) := by
+        rw [Matrix.smul_mul, Matrix.one_mul]
+    _ = V * U * K i * (V * U)ᴴ := by rw [h1, Matrix.one_mul]
+
+/-- **A family of the same map carried by phases gives covariance.** For `K : ι → Matrix n n ℂ`,
+`L : κ → Matrix n n ℂ` with the same map, on any finite index types, and `A` with `Aᴴ * A = 1`:
+if `A * L k * Aᴴ = e k • L k` for every `k`, with scalars `e` of any modulus, then the map of `K`
+is covariant under `A`. Each nonzero `L k` forces `star (e k) * e k = 1`
+(`conj_phase_modulus`), and then `L k * A = star (e k) • (A * L k)` (`conj_phase_iff_phase`). -/
+theorem kraus_covariant_of_phases {ι κ n : Type*} [Fintype ι] [Fintype κ] [Fintype n]
+    [DecidableEq n] (K : ι → Matrix n n ℂ) (L : κ → Matrix n n ℂ)
+    (hL : ∀ X, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) {A : Matrix n n ℂ}
+    (hA : Aᴴ * A = 1) {e : κ → ℂ} (he : ∀ k, A * L k * Aᴴ = e k • L k) :
+    ∀ X, ∑ i, K i * (A * X * Aᴴ) * (K i)ᴴ = A * (∑ i, K i * X * (K i)ᴴ) * Aᴴ := by
+  intro X
+  rw [← hL, ← hL, Matrix.mul_sum, Matrix.sum_mul]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rcases conj_phase_modulus hA (he k) with hm | h0
+  · have hph : L k * A = star (e k) • (A * L k) := (conj_phase_iff_phase hA).mp (he k)
+    have hm' : e k * star (e k) = 1 := by rw [mul_comm]; exact hm
+    calc L k * (A * X * Aᴴ) * (L k)ᴴ = (L k * A) * X * (L k * A)ᴴ := by
+          rw [conjTranspose_mul]
+          simp only [Matrix.mul_assoc]
+      _ = A * (L k * X * (L k)ᴴ) * Aᴴ := by
+          rw [hph]
+          simp only [conjTranspose_smul, star_star, conjTranspose_mul, Matrix.smul_mul,
+            Matrix.mul_smul, smul_smul, hm', one_smul, Matrix.mul_assoc]
+  · rw [h0]
+    simp
+
+/-- **For two unitaries, a common phase family exists exactly where the family is covariant
+under both and the two conjugations agree on it.** For `K : ι → Matrix n n ℂ` on a finite index
+type and unitaries `U`, `V`: some family on the same index type with the same map carries both by
+phases of modulus one exactly where the map of `K` is covariant under `U` and under `V` and
+`(U * V) * K i * (U * V)ᴴ = (V * U) * K i * (V * U)ᴴ` for every `i`. Covariance follows from the
+phases (`kraus_covariant_of_phases`); the rest is `exists_common_phase_family_iff_conj_comm`. -/
+theorem exists_common_phase_family_iff_covariant_comm {ι n : Type*} [Fintype ι]
+    [DecidableEq ι] [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ) {U V : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hV : Vᴴ * V = 1) :
+    (∃ L : ι → Matrix n n ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+      ∃ c d : ι → ℂ, (∀ i, star (c i) * c i = 1) ∧ (∀ i, star (d i) * d i = 1) ∧
+        (∀ i, U * L i * Uᴴ = c i • L i) ∧ ∀ i, V * L i * Vᴴ = d i • L i) ↔
+      (∀ X, ∑ i, K i * (U * X * Uᴴ) * (K i)ᴴ = U * (∑ i, K i * X * (K i)ᴴ) * Uᴴ) ∧
+      (∀ X, ∑ i, K i * (V * X * Vᴴ) * (K i)ᴴ = V * (∑ i, K i * X * (K i)ᴴ) * Vᴴ) ∧
+      ∀ i, U * V * K i * (U * V)ᴴ = V * U * K i * (V * U)ᴴ := by
+  constructor
+  · intro h
+    obtain ⟨L, hL, c, d, -, -, hc, hd⟩ := id h
+    have hcU := kraus_covariant_of_phases K L hL hU hc
+    have hcV := kraus_covariant_of_phases K L hL hV hd
+    exact ⟨hcU, hcV, (exists_common_phase_family_iff_conj_comm K hU hV hcU hcV).mp h⟩
+  · rintro ⟨hcU, hcV, hcomm⟩
+    exact (exists_common_phase_family_iff_conj_comm K hU hV hcU hcV).mpr hcomm
+
+/-- **For two unitaries, a common phase family on any index type gives one on the family's own.**
+For `K : ι → Matrix n n ℂ`, unitaries `U`, `V`, and a family `L : κ → Matrix n n ℂ` on any finite
+index type with the same map and `U * L k * Uᴴ = c k • L k`, `V * L k * Vᴴ = d k • L k` (scalars
+of any modulus): some family on `ι` with the same map carries both by phases of modulus one. The
+map is covariant under both (`kraus_covariant_of_phases`); each `L k` has
+`(U * V) * L k * (U * V)ᴴ = (d k * c k) • L k = (V * U) * L k * (V * U)ᴴ`, and each `K i` is a
+combination of the `L k` (`kraus_two_way_freedom`), so
+`exists_common_phase_family_iff_conj_comm` applies. -/
+theorem exists_common_phase_family_of_any_index {ι κ n : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ] [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ)
+    {U V : Matrix n n ℂ} (hU : Uᴴ * U = 1) (hV : Vᴴ * V = 1) (L : κ → Matrix n n ℂ)
+    (hL : ∀ X, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) {c d : κ → ℂ}
+    (hc : ∀ k, U * L k * Uᴴ = c k • L k) (hd : ∀ k, V * L k * Vᴴ = d k • L k) :
+    ∃ L' : ι → Matrix n n ℂ, (∀ X, ∑ i, L' i * X * (L' i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+      ∃ c' d' : ι → ℂ, (∀ i, star (c' i) * c' i = 1) ∧ (∀ i, star (d' i) * d' i = 1) ∧
+        (∀ i, U * L' i * Uᴴ = c' i • L' i) ∧ ∀ i, V * L' i * Vᴴ = d' i • L' i := by
+  refine (exists_common_phase_family_iff_conj_comm K hU hV (kraus_covariant_of_phases K L hL hU hc)
+    (kraus_covariant_of_phases K L hL hV hd)).mpr fun i => ?_
+  obtain ⟨w, -, hK⟩ := (kraus_two_way_freedom K L).mp hL
+  have hLk : ∀ k, U * V * L k * (U * V)ᴴ = V * U * L k * (V * U)ᴴ := by
+    intro k
+    calc U * V * L k * (U * V)ᴴ = U * (V * L k * Vᴴ) * Uᴴ := by
+          rw [conjTranspose_mul]
+          simp only [Matrix.mul_assoc]
+      _ = (d k * c k) • L k := by
+          rw [hd k, Matrix.mul_smul, Matrix.smul_mul, hc k, smul_smul]
+      _ = (c k * d k) • L k := by rw [mul_comm]
+      _ = V * (U * L k * Uᴴ) * Vᴴ := by
+          rw [hc k, Matrix.mul_smul, Matrix.smul_mul, hd k, smul_smul]
+      _ = V * U * L k * (V * U)ᴴ := by
+          rw [conjTranspose_mul]
+          simp only [Matrix.mul_assoc]
+  have dist : ∀ A : Matrix n n ℂ,
+      A * (∑ k, star (w k i) • L k) * Aᴴ = ∑ k, star (w k i) • (A * L k * Aᴴ) := by
+    intro A
+    rw [Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Matrix.mul_smul, Matrix.smul_mul]
+  rw [hK i, dist (U * V), dist (V * U)]
+  exact Finset.sum_congr rfl fun k _ => by rw [hLk k]
+
+/-- **The same from the commutation form.** For `K : ι → Matrix n n ℂ`, unitaries `U`, `V`, and a
+family `L : κ → Matrix n n ℂ` on any finite index type with the same map and
+`L k * U = c k • (U * L k)`, `L k * V = d k • (V * L k)` (the form of
+`SymmetryLadderF.covariant_of_phase` and `two_symmetries_need_mixing`, scalars of any modulus):
+some family on `ι` with the same map carries both by phases of modulus one in the conjugation
+form. Under a unitary each relation is `U * L k * Uᴴ = star (c k) • L k`
+(`conj_phase_iff_phase`), so this is `exists_common_phase_family_of_any_index`. -/
+theorem exists_common_phase_family_of_comm_phases {ι κ n : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ] [Fintype n] [DecidableEq n] (K : ι → Matrix n n ℂ)
+    {U V : Matrix n n ℂ} (hU : Uᴴ * U = 1) (hV : Vᴴ * V = 1) (L : κ → Matrix n n ℂ)
+    (hL : ∀ X, ∑ k, L k * X * (L k)ᴴ = ∑ i, K i * X * (K i)ᴴ) {c d : κ → ℂ}
+    (hc : ∀ k, L k * U = c k • (U * L k)) (hd : ∀ k, L k * V = d k • (V * L k)) :
+    ∃ L' : ι → Matrix n n ℂ, (∀ X, ∑ i, L' i * X * (L' i)ᴴ = ∑ i, K i * X * (K i)ᴴ) ∧
+      ∃ c' d' : ι → ℂ, (∀ i, star (c' i) * c' i = 1) ∧ (∀ i, star (d' i) * d' i = 1) ∧
+        (∀ i, U * L' i * Uᴴ = c' i • L' i) ∧ ∀ i, V * L' i * Vᴴ = d' i • L' i :=
+  exists_common_phase_family_of_any_index K hU hV L hL (c := fun k => star (c k))
+    (d := fun k => star (d k))
+    (fun k => (conj_phase_iff_phase (c := star (c k)) hU).mpr (by rw [star_star]; exact hc k))
+    (fun k => (conj_phase_iff_phase (c := star (d k)) hV).mpr (by rw [star_star]; exact hd k))
+
+/-- **The flip channel's mixings for `X` and `D` never commute.** No unitaries `u`, `v` with
+`u * v = v * u` have `X * K i * Xᴴ = ∑ j, u i j • K j` and `D * K i * Dᴴ = ∑ j, v i j • K j` for
+the flip channel's family `K = (|0⟩⟨1|, |1⟩⟨0|)`: by `exists_common_phase_family_iff` they would
+give a common phase family, which `two_symmetries_no_conj_phase_family` excludes. -/
+theorem flip_mixings_not_commute :
+    ¬ ∃ u v : Matrix (Fin 2) (Fin 2) ℂ, uᴴ * u = 1 ∧ vᴴ * v = 1 ∧ u * v = v * u ∧
+      (∀ i, Xm * flip.kraus i * Xmᴴ = ∑ j, u i j • flip.kraus j) ∧
+      ∀ i, Dm * flip.kraus i * Dmᴴ = ∑ j, v i j • flip.kraus j := by
+  intro h
+  obtain ⟨L, hL, c, d, -, -, hc, hd⟩ := (exists_common_phase_family_iff flip.kraus Xm Dm).mpr h
+  exact two_symmetries_no_conj_phase_family ⟨Fin 2, inferInstance, L, c, d, hL, hc, hd⟩
+
+/-- **Wall: the commutation of the mixings in `exists_common_phase_family_iff` is needed.** For
+the flip channel's family under `X` and `D` (both unitary, the channel covariant under both,
+`two_symmetries_need_mixing`), unitary mixings `u`, `v` exist (`covariant_iff_conj_mixing`), but
+no commuting pair does (`flip_mixings_not_commute`). -/
+theorem flip_mixings_wall :
+    (∃ u v : Matrix (Fin 2) (Fin 2) ℂ, uᴴ * u = 1 ∧ vᴴ * v = 1 ∧
+      (∀ i, Xm * flip.kraus i * Xmᴴ = ∑ j, u i j • flip.kraus j) ∧
+      ∀ i, Dm * flip.kraus i * Dmᴴ = ∑ j, v i j • flip.kraus j) ∧
+    ¬ ∃ u v : Matrix (Fin 2) (Fin 2) ℂ, uᴴ * u = 1 ∧ vᴴ * v = 1 ∧ u * v = v * u ∧
+      (∀ i, Xm * flip.kraus i * Xmᴴ = ∑ j, u i j • flip.kraus j) ∧
+      ∀ i, Dm * flip.kraus i * Dmᴴ = ∑ j, v i j • flip.kraus j := by
+  obtain ⟨hX, hD, cX, cD, -⟩ := two_symmetries_need_mixing
+  obtain ⟨u, hu, hmu⟩ := (covariant_iff_conj_mixing flip hX).mp cX
+  obtain ⟨v, hv, hmv⟩ := (covariant_iff_conj_mixing flip hD).mp cD
+  exact ⟨⟨u, v, hu, hv, hmu, hmv⟩, flip_mixings_not_commute⟩
+
+/-- **The flip channel's family fails the condition of
+`exists_common_phase_family_iff_conj_comm`.** `(X * D) * K i * (X * D)ᴴ = (D * X) * K i * (D * X)ᴴ`
+fails for some Kraus operator `K i` of the flip channel: otherwise, the channel being covariant
+under the unitaries `X` and `D`, a common phase family would exist, which
+`two_symmetries_no_conj_phase_family` excludes. -/
+theorem flip_conj_comm_wall :
+    ¬ ∀ i, Xm * Dm * flip.kraus i * (Xm * Dm)ᴴ = Dm * Xm * flip.kraus i * (Dm * Xm)ᴴ := by
+  intro h
+  obtain ⟨hX, hD, cX, cD, -⟩ := two_symmetries_need_mixing
+  obtain ⟨L, hL, c, d, -, -, hc, hd⟩ :=
+    (exists_common_phase_family_iff_conj_comm flip.kraus hX hD cX cD).mpr h
+  exact two_symmetries_no_conj_phase_family ⟨Fin 2, inferInstance, L, c, d, hL, hc, hd⟩
+
+/-- **`X` and `D` do not commute up to a scalar.** `X * D = !![0, i; 1, 0]` and
+`D * X = !![0, 1; i, 0]`, so `X * D = ω • (D * X)` would need `ω = i` (entry `(0, 1)`) and
+`1 = ω * i` (entry `(1, 0)`), hence `1 = -1`. So the flip wall is outside the case of unitaries
+that commute up to a scalar (`exists_common_phase_family_of_projective`). -/
+theorem flip_pair_not_projective : ¬ ∃ ω : ℂ, Xm * Dm = ω • (Dm * Xm) := by
+  rintro ⟨ω, h⟩
+  have a01 : (Xm * Dm) 0 1 = Complex.I := by simp [Xm, Dm, Matrix.mul_apply, Fin.sum_univ_two]
+  have b01 : (Dm * Xm) 0 1 = 1 := by simp [Xm, Dm, Matrix.mul_apply, Fin.sum_univ_two]
+  have a10 : (Xm * Dm) 1 0 = 1 := by simp [Xm, Dm, Matrix.mul_apply, Fin.sum_univ_two]
+  have b10 : (Dm * Xm) 1 0 = Complex.I := by simp [Xm, Dm, Matrix.mul_apply, Fin.sum_univ_two]
+  have h01 := congrFun (congrFun h 0) 1
+  have h10 := congrFun (congrFun h 1) 0
+  rw [Matrix.smul_apply, a01, b01, smul_eq_mul] at h01
+  rw [Matrix.smul_apply, a10, b10, smul_eq_mul] at h10
+  have h2 : (2 : ℂ) = 0 := by linear_combination h10 - Complex.I * h01 + Complex.I_mul_I
+  norm_num at h2
+
+/-- **Wall: the unitarity of `U` in `covariant_iff_exists_phase_family` is needed.** The
+identity channel on `1 × 1` matrices is covariant under `2 • 1`, which is not unitary, but no
+Kraus family of it, on any finite index type, is carried by phases of modulus one:
+`(2 • 1) * L k * (2 • 1)ᴴ = 4 • L k`, so `c k • L k = 4 • L k` with `c k ≠ 4` makes every `L k`
+zero, while the map is not zero. -/
+theorem phase_family_unitary_wall :
+    (∀ X : Matrix (Fin 1) (Fin 1) ℂ,
+        (KrausChannel.id (Fin 1)).apply (((2:ℂ) • 1) * X * ((2:ℂ) • 1)ᴴ) =
+        ((2:ℂ) • 1) * (KrausChannel.id (Fin 1)).apply X * ((2:ℂ) • 1)ᴴ) ∧
+    ¬ ∃ (κ : Type) (_ : Fintype κ) (L : κ → Matrix (Fin 1) (Fin 1) ℂ) (c : κ → ℂ),
+        (∀ X, ∑ k, L k * X * (L k)ᴴ = (KrausChannel.id (Fin 1)).apply X) ∧
+        (∀ k, star (c k) * c k = 1) ∧
+        ∀ k, ((2:ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)) * L k * ((2:ℂ) • 1)ᴴ = c k • L k := by
+  refine ⟨fun X => by rw [KrausChannel.id_apply, KrausChannel.id_apply], ?_⟩
+  rintro ⟨κ, _, L, c, hL, hc, h⟩
+  have e4 : ∀ M : Matrix (Fin 1) (Fin 1) ℂ,
+      ((2:ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)) * M * ((2:ℂ) • 1)ᴴ = (4:ℂ) • M := by
+    intro M
+    rw [conjTranspose_smul, conjTranspose_one, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul,
+      Matrix.mul_one, smul_smul]
+    norm_num
+  have hz : ∀ k, L k = 0 := by
+    intro k
+    have h1 : ((4:ℂ) - c k) • L k = 0 := by rw [sub_smul, ← e4, h k, sub_self]
+    have hne : (4:ℂ) - c k ≠ 0 := by
+      intro h0
+      have hc4 : c k = 4 := by linear_combination -h0
+      have h2 := hc k
+      rw [hc4] at h2
+      have h5 := congrArg Complex.re h2
+      norm_num at h5
+    exact (smul_eq_zero.mp h1).resolve_left hne
+  have e := congrFun (congrFun (hL 1) 0) 0
+  simp [hz, KrausChannel.id_apply] at e
+
+/-- The non-unitary `S = diag(2, 1/2)`. -/
+noncomputable def Sm : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![2, 2⁻¹]
+
+/-- `S` is Hermitian: `Sᴴ = S`. -/
+theorem Sm_conjTranspose : Smᴴ = Sm := by
+  rw [Sm, diagonal_conjTranspose]
+  congr 1
+  funext i
+  fin_cases i
+  · exact star_ofNat 2
+  · show star ((2 : ℂ)⁻¹) = 2⁻¹
+    rw [star_inv₀, star_ofNat]
+
+/-- **Wall: the unitarity of `U` is needed in the reverse direction of
+`covariant_iff_exists_phase_family` too.** For the flip channel and the non-unitary
+`S = diag(2, 1/2)`: the channel's own family `(|0⟩⟨1|, |1⟩⟨0|)` has `S * K i * Sᴴ = 1 • K i`
+(phases `1`), but the channel is not covariant under `S` (at `X = |1⟩⟨1|`, entry `(0, 0)`, the
+two sides are `1/4` and `4`). -/
+theorem phase_family_unitary_wall_converse :
+    Smᴴ * Sm ≠ 1 ∧
+    (∃ L : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ, (∀ X, ∑ i, L i * X * (L i)ᴴ = flip.apply X) ∧
+      ∃ c : Fin 2 → ℂ, (∀ i, star (c i) * c i = 1) ∧ ∀ i, Sm * L i * Smᴴ = c i • L i) ∧
+    ¬ ∀ X, flip.apply (Sm * X * Smᴴ) = Sm * flip.apply X * Smᴴ := by
+  rw [Sm_conjTranspose]
+  refine ⟨fun h => ?_, ⟨flip.kraus, fun X => rfl, fun _ => 1, fun _ => by simp, fun i => ?_⟩,
+    fun h => ?_⟩
+  · have h00 := congrFun (congrFun h 0) 0
+    norm_num [Sm] at h00
+  · fin_cases i
+    all_goals
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        norm_num [Sm, flip, Matrix.single_apply]
+  · have h00 := congrFun (congrFun (h (Matrix.single 1 1 1)) 0) 0
+    rw [flip_apply, flip_apply] at h00
+    norm_num [Sm, Matrix.single_apply] at h00
+
+end SymmetryLadderKraus

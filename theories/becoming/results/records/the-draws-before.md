@@ -65,6 +65,8 @@ Hysteresis in harvested and grazed systems: a larger draw causes collapse, and r
 - related, not a proved adapter: [where-a-run-turns](where-a-run-turns.md). On a regime a run under one draw turns only through overcompensation; here changing the draw changes the level the run comes to, and the change persists after the draw returns.
 - related, not a proved adapter: [two-sided-regulation-and-late-reading](two-sided-regulation-and-late-reading.md). Regulation from one side holds a level from that side only; here a level the draw takes whole goes to the inflow and stays there while every draw is at least it.
 
+**Used by:** [two-thresholds-on-the-draw-axis](two-thresholds-on-the-draw-axis.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

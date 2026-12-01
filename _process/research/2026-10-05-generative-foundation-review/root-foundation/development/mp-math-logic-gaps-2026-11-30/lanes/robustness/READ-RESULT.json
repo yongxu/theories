@@ -1,0 +1,62 @@
+{
+ "lane": "robustness",
+ "read": "The whole frozen brief: BRIEF.md, FREEZE.md, the robustness line of LANES.md, and all of SCOUT.json and CRITIC.json. The lane's files: overlay/Becoming/RobustReading.lean (all 212 lines, every docstring and proof), build-RobustReading.json, lister-RobustReading.txt and Lister.lean. Stock opened in L/becoming/Becoming:\n- Kernel/Modal.lean lines 40–215: Box, Closed, factorizing_cert_iff_closed, agree_refutes_closed_cert, widening_*, ContextEq, ExactSummary, exactSummary_iff_fibers.\n- Horizon.lean lines 84–102, 230–250 and 350–469: Refutable, Verifiable, Adheres, Passes, ByPrefixes, Markov, refutable_passes, false_below_or_true, Sequences.{process, run, agree_iff, splice, splice_agree, splice_after, Eventually, never_not_verifiable}, refutable_passes_iff_markov.\n- Verification.lean lines 495–535: verifiable_compl_refutable_markov.\n- Readout.lean lines 236–292: LumpedOn, Judges, firstJudge, judges_iff_lumpedOn, no_judge_of_merged.\n- MoveFormation.lean around Parity.neither_alone, and Learning.Lumped.\nLOGIC.md L-17 with Q47. stmts.jsonl searched for 'Markov' (5 rows) and for every name the module docstring points to; all exist, Learning.Lumped as a def. git grep for Markov over the landed core. bash grep for '↔ Markov' over every worktree's Becoming/ folder and over the MP lanes. That grep found EV17's SelectionHorizon.lean, which I opened (lines 40–60 and 670–760) in the train TR-30N worktree at 22d6f6fdb. Nothing was built or run.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "Becoming.RobustReading.refutable_robust_iff_markov",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The statement is true, and the proof checks: (←) is refutable_passes at fails n r := r.act n; (→) runs false_below_or_true and the splice. But by robustExact_coded_iff the run reading `fun r => RobustExact (coded r.act) IsTrue` is, pointwise, Horizon's reading of tests `Passes (fun n r => r.act n)`, that is `∀ n, r.act n = false`, i.e. ¬ Sequences.Eventually. So the theorem is the fixed-process calibration of Horizon's own reading, transported along coded_iff. Robustness contributes only coded_iff. The (→) half is the third copy in the core of one argument. It already sits inside refutable_passes_iff_markov.mp (at this very process and these tests) and inside verifiable_compl_refutable_markov (at Refutable (¬ Eventually)); neither states it, so neither can be called. The docstring never says that the reading coincides with Passes or ¬Eventually, so a reader of L-17 Q47 has to reconstruct that the answer concerns the reading of tests. The implementer's doubts note this, but the module tells it the other way round: it calls the plain form a 'second dress' when the plain form is the content.",
+   "end_form": "State the calibration once, in its own terms: `Refutable (Passes (fun n (r : Run (Sequences.process Bool)) => r.act n)) ↔ Markov` (equivalently `Refutable (fun r => ¬ Sequences.Eventually r) ↔ Markov`). Ideally Horizon's owner states it, so that refutable_passes_iff_markov.mp and verifiable_compl_refutable_markov call it. Within this lane, state the plain form here and obtain refutable_robust_iff_markov from it by a two-line transport of Refutable along robustExact_coded_iff. The docstring should then say that the strength is Horizon's at this process and that the robust cast adds the coding."
+  },
+  {
+   "id": "F2",
+   "theorem": "Becoming.RobustReading (module docstring, 'Rule 2's face'; report's 'first fixed-process Markov calibration')",
+   "kind": "docstring-overclaims",
+   "severity": "medium",
+   "detail": "Lines 39–42 say that the stock's other Markov calibrations are asked of every process or give Markov one way. Row EV17's SelectionHorizon has `threshold_locating_band_failure_iff_markov`: an iff with Markov at one fixed selection rule (threshold down up, fixed start, ∀ schedules reads). It is on branch claude/ev17-selection-horizon-20261129 at b5eb20825, and the train TR-30N worktree has already merged it (22d6f6fdb). The board's TR-30N claim lists EV17, so it will probably be on main before this leaf lands, and the sentence will then be false. The sweep for prediction (4) covered the SY, WD and PL worktrees but not EV17, although LANES.md names EV17 for the simpson lane. Also, the fixed-process (→) content is already inside two stock proofs (see F1), so 'first' holds only of exported statements.",
+   "end_form": "Scope the claim: 'the first, in Horizon's Refutable terms on landed main, stated at one fixed process'. Cite SelectionHorizon.threshold_locating_band_failure_iff_markov, a fixed-rule Markov calibration of a different kind (locating a band failure, not refutability of a run reading). Credit the instance proved inside refutable_passes_iff_markov and verifiable_compl_refutable_markov."
+  },
+  {
+   "id": "F3",
+   "theorem": "Becoming.RobustReading.robust_not_verifiable",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "It is correct. It is Sequences.never_not_verifiable transported along the pointwise iff of robustExact_coded_iff: the proof turns a verifier of K into a verifier of ¬Eventually. As a negated universal it is weaker, constructively, than the positive form, which is what not_verifiable_of_adheres consumes: every robust run is approached by non-robust runs. The splice gives this at once (splice r.act h true agrees with r up to h and has act h = true, so by coded_iff it does not read robustly). The implementer names this form and leaves it.",
+   "end_form": "∀ r : Run (Sequences.process Bool), RobustExact (coded r.act) IsTrue → Adheres (fun r' => ¬ RobustExact (coded r'.act) IsTrue) r, with ¬ Verifiable as its corollary through not_verifiable_of_adheres."
+  },
+  {
+   "id": "F4",
+   "theorem": "Becoming.RobustReading.two_sided_erases",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The statement is true, and the call to agree_refutes_closed_cert is genuine. Each clause, though, carries premises it does not use; the bus's packaging is inherited. Clause (1), 'sound ⇒ ¬ c o', needs only hj and no: from c o, hj gives c (obs j w'), and soundness gives R w'. Clause (2), 'complete ⇒ c o', needs only hi and yes. Only clause (3) needs the two-sided observation. each_model_exact_pool_erases uses only clause (1), so the yes-witness is carried for nothing. The exact erasure law is a constructive iff: the sound certificates are exactly those below the fiber box.",
+   "end_form": "(∀ c : O → Prop, (∀ i w, c (obs i w) → R w) → ¬ c o) ↔ ¬ ∀ j w', obs j w' = o → R w'. The greatest sound certificate is o ↦ ∀ j w', obs j w' = o → R w', the Box of 'same observation'. Dually for complete certificates. two_sided_erases is then its two-sided corollary."
+  },
+  {
+   "id": "F5",
+   "theorem": "Becoming.RobustReading (module docstring, 'In the stock' list, finite decision and model monotonicity)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "(a) Lines 55–57 say that with models and worlds listed and observations of decidable equality, robust reading 'is a finite decision' by Readout.judges_iff_lumpedOn, firstJudge_judges and no_judge_of_merged. Those give an existence iff, not a decision. They are stated for V-valued f with equality, so the target must be decided (Bool, with decidable equality on V); the sentence omits that premise. For the module's Prop-valued R with ↔, the bridge to Judges would need propext. Deciding LumpedOn over the lists is not a stock theorem. (b) Line 52, 'adding a model can only add them', sits in the 'pointed to' list with no pointer, and the module does not prove it, because robustExact_of_fewer was cut.",
+   "end_form": ""
+  },
+  {
+   "id": "F6",
+   "theorem": "Becoming.RobustReading (module docstring, 'A contrast, told')",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "'A robust reading ... fails only where two (model, world) pairs share an observation and differ on the target.' robustExact_iff_cross_fibers makes robust reading a ∀ over pairs, so its failure is the negation of that universal. Exhibiting a confusing pair from the failure is not given. At the module's own coded family it is exactly Markov's principle (by robustExact_coded_iff and the definition of Markov); this is the scout's cut extraction calibration. 'Settled pair by pair' is right if it means the condition is pairwise. 'Fails only where' reads as if a witness pair were given.",
+   "end_form": ""
+  }
+ ],
+ "sound": [
+  "Becoming.RobustReading.robustExact_iff_cross_fibers: true as stated, with all premises visible, and the proof calls exactSummary_iff_fibers. It is the stock fiber law at C := Unit, S := I × W, and the docstring tells it so. The test-(2) call is forced by RobustExact being an abbrev of ExactSummary; that is acceptable for the anchor the critic kept, and not a sharp result.",
+  "Becoming.RobustReading.two_sided_erases: true, and a genuine instance of agree_refutes_closed_cert (see F4 for unused premises per clause).",
+  "Becoming.RobustReading.each_model_exact_pool_erases: all four clauses check by hand (decoders o = true and o = false; the cross pair ((false,true),(true,false)); both orientations of two_sided_erases at each observation). It is a computed one-time-pad witness. Clause (2) is Learnable.Pair.not_lumped under the bijection (i,w) ↦ (xor i w, w), and the docstring cites that pattern.",
+  "Becoming.RobustReading.robustExact_coded_iff: true, and the proof calls cross_fibers. It is the only robustness content the Rule 2 face adds.",
+  "Becoming.RobustReading.robust_not_verifiable: true, and never_not_verifiable is called by proof term (see F3)."
+ ],
+ "summary": "I read every theorem and docstring of Becoming.RobustReading and checked each proof's logic by hand. I did not build. All six statements are true as stated, with their premises visible. Every proof-term call the frozen test names is really in the proof text, as the lister also shows. The names fit, and nothing was weakened (isTrue was only renamed IsTrue).\n\nWhat is new is modest, and the docstring mostly tells it honestly. The cross-fiber iff is exactSummary_iff_fibers on models × worlds. two_sided_erases is the kernel bus at one carrier. The pool witness is the one-time pad.\n\nThe main issue is the Rule 2 face (F1, medium). By robustExact_coded_iff the robust run reading is exactly Horizon's reading of tests `∀ n, r.act n = false`. So refutable_robust_iff_markov is the fixed-process calibration of that reading in a robustness dress, and its (→) is a third copy of an argument already inside refutable_passes_iff_markov.mp and verifiable_compl_refutable_markov. robust_not_verifiable is never_not_verifiable transported the same way (F3: it stops short of the positive adherence form). The end form is the plain calibration, stated once and called by all three, with the robust form obtained by transport.\n\nThe 'first fixed-process Markov calibration' claim (F2, medium) must be scoped and must cite EV17's SelectionHorizon.threshold_locating_band_failure_iff_markov. That theorem is a Markov iff at one fixed rule; it is already merged in the TR-30N train worktree, and the implementer's sweep missed it. As a result, prediction (4) survives only for landed main and for Horizon's Refutable terms.\n\nSmaller points:\n- two_sided_erases carries unused premises in each clause; its exact end is a constructive iff with the fiber box (F4).\n- Docstring nits: the 'finite decision' pointer needs a decided target, and 'adding a model only adds confusions' has no pointer (F5). 'Fails only where two pairs…' implies a witness pair, which needs Markov (F6).\n\nTests:\n- (1) is real.\n- (2) is met genuinely, but it cannot detect the duplicated (→) argument.\n- (3) holds.\n- (4) holds for landed core but missed EV17.\n- (5) passes on my independent read: robust reading is told as an instance of the lumping law, LumpedWithin.finer, diagnosis_not_identifying, judges_iff_lumpedOn and PairwiseShared are pointed to and not called new, and there is no Specker or Mermin–Peres seat."
+}

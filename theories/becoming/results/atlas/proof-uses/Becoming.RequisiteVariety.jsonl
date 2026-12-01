@@ -1,0 +1,37 @@
+{"name": "Becoming.RequisiteVariety.Ramp.course_eq", "uses": ["Becoming.RequisiteVariety.mark_self"]}
+{"name": "Becoming.RequisiteVariety.Ramp.detects", "uses": ["Becoming.RequisiteVariety.detects_of_apart", "Becoming.RequisiteVariety.mark_apart"]}
+{"name": "Becoming.RequisiteVariety.Ramp.held", "uses": ["Becoming.RequisiteVariety.Ramp.course_eq"]}
+{"name": "Becoming.RequisiteVariety.Ramp.internal_is_external", "uses": ["Becoming.RequisiteVariety.Ramp.course_eq"]}
+{"name": "Becoming.RequisiteVariety.Ramp.unlisted", "uses": ["Becoming.RequisiteVariety.Ramp.detects", "Becoming.RequisiteVariety.Ramp.held", "Becoming.RequisiteVariety.Ramp.unreturning", "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent"]}
+{"name": "Becoming.RequisiteVariety.Ramp.unreturning", "uses": ["Becoming.RequisiteVariety.counting_unreturning"]}
+{"name": "Becoming.RequisiteVariety.active_is_model", "uses": ["Becoming.Blanket.congr3"]}
+{"name": "Becoming.RequisiteVariety.agent_new", "uses": ["Becoming.RequisiteVariety.model_of_held"]}
+{"name": "Becoming.RequisiteVariety.attain_apart", "uses": ["Becoming.RequisiteVariety.mark_apart"]}
+{"name": "Becoming.RequisiteVariety.attained", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.RequisiteVariety.attain_apart", "Becoming.RequisiteVariety.distinct_pairsOf", "Becoming.RequisiteVariety.mark_self", "Becoming.RequisiteVariety.mem_pairsOf_cases", "Becoming.length_map", "Becoming.length_pairsOf"]}
+{"name": "Becoming.RequisiteVariety.columns_needed", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.RequisiteVariety.common_response_iff_apart", "uses": ["Becoming.«共应之细»", "Becoming.«静之共应当且仅当遍»"]}
+{"name": "Becoming.RequisiteVariety.counting_external", "uses": []}
+{"name": "Becoming.RequisiteVariety.counting_unreturning", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.Naturals.ne_of_lt", "Becoming.RequisiteVariety.counting_external"]}
+{"name": "Becoming.RequisiteVariety.detects_needed", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.Naturals.succ_ne_zero", "Becoming.RequisiteVariety.counting_external", "Becoming.RequisiteVariety.counting_unreturning", "Becoming.RequisiteVariety.held_needs_actives", "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.RequisiteVariety.detects_of_apart", "uses": ["Becoming.Blanket.congr3"]}
+{"name": "Becoming.RequisiteVariety.distinct_pairedWith", "uses": ["Becoming.RequisiteVariety.mem_pairedWith_cases"]}
+{"name": "Becoming.RequisiteVariety.distinct_pairsOf", "uses": ["Becoming.RequisiteVariety.distinct_pairedWith", "Becoming.RequisiteVariety.mem_pairsOf_cases"]}
+{"name": "Becoming.RequisiteVariety.held_from", "uses": ["Becoming.Law.orbit_add"]}
+{"name": "Becoming.RequisiteVariety.held_leaves_list_within", "uses": ["Becoming.RequisiteVariety.model_of_held", "Becoming.length_pairsOf", "Becoming.mem_pairsOf", "Becoming.revisits_within"]}
+{"name": "Becoming.RequisiteVariety.held_needed", "uses": ["Becoming.RequisiteVariety.counting_unreturning", "Becoming.RequisiteVariety.detects_of_apart", "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent"]}
+{"name": "Becoming.RequisiteVariety.held_needs_actives", "uses": ["Becoming.Blanket.congr3", "Becoming.RequisiteVariety.held_needs_readings"]}
+{"name": "Becoming.RequisiteVariety.held_needs_readings", "uses": ["Becoming.RequisiteVariety.outcomes_times_readings"]}
+{"name": "Becoming.RequisiteVariety.held_reads_apart", "uses": ["Becoming.RequisiteVariety.held_responds_apart"]}
+{"name": "Becoming.RequisiteVariety.held_responds_apart", "uses": ["Becoming.RequisiteVariety.common_response_iff_apart", "Becoming.«依读而应则共应»"]}
+{"name": "Becoming.RequisiteVariety.held_world_through_agent", "uses": ["Becoming.Blanket.Blanketed.agent_through_sensory"]}
+{"name": "Becoming.RequisiteVariety.markBy_apart", "uses": ["Becoming.ListTests.none_ne_some"]}
+{"name": "Becoming.RequisiteVariety.markBy_self", "uses": []}
+{"name": "Becoming.RequisiteVariety.mark_apart", "uses": ["Becoming.RequisiteVariety.markBy_apart"]}
+{"name": "Becoming.RequisiteVariety.mark_self", "uses": ["Becoming.RequisiteVariety.markBy_self"]}
+{"name": "Becoming.RequisiteVariety.mem_pairedWith_cases", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.RequisiteVariety.mem_pairsOf_cases", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.RequisiteVariety.mem_pairedWith_cases"]}
+{"name": "Becoming.RequisiteVariety.model_of_held", "uses": ["Becoming.RequisiteVariety.held_from", "Becoming.RequisiteVariety.held_world_through_agent"]}
+{"name": "Becoming.RequisiteVariety.model_steps", "uses": ["Becoming.Blanket.congr3", "Becoming.RequisiteVariety.model_of_held"]}
+{"name": "Becoming.RequisiteVariety.outcomes_times_readings", "uses": ["Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list", "Becoming.length_pairsOf", "Becoming.mem_pairsOf"]}
+{"name": "Becoming.RequisiteVariety.outcomes_times_responses", "uses": ["Becoming.RequisiteVariety.outcomes_times_readings"]}
+{"name": "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent", "uses": ["Becoming.Kernel.FiniteCounting.stock_unheld", "Becoming.RequisiteVariety.agent_new", "Becoming.mem_pairsOf"]}

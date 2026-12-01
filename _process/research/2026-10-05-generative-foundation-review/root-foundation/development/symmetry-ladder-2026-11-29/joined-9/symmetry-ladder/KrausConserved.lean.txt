@@ -1,0 +1,946 @@
+import GeneratorExchange
+import MarkovConserved
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+/-!
+# Conserved observables of a Kraus channel, by one sum of squares (row SY, third part, lane F)
+
+Complex matrices on a finite type `n`; a `KrausChannel ι n n` of the operator layer, with Kraus
+operators `K i` and `∑ i, (K i)ᴴ * K i = 1`. Its dual map is
+`Φ.adjoint A = ∑ i, (K i)ᴴ * A * K i` and the channel is `Φ.apply X = ∑ i, K i * X * (K i)ᴴ`.
+
+Proved:
+
+1. `SymmetryLadderI.intertwine_sum_sq` (stated here so that this file can call it; `SchwarzGap`
+   uses it under the same name): for every `A` and `B`,
+   `∑ i, (A * K i - K i * B)ᴴ * (A * K i - K i * B) =
+     Φ.adjoint (Aᴴ * A) - Φ.adjoint Aᴴ * B - Bᴴ * Φ.adjoint A + Bᴴ * B`.
+   `commutator_sum_sq` is its case `B = A`.
+2. `fixed_and_square_iff_commute`: for every matrix `A` (no premise on `A`, and no invariant
+   state), `Φ.adjoint A = A` and `Φ.adjoint (Aᴴ * A) = Aᴴ * A` hold together exactly where `A`
+   commutes with every Kraus operator. For Hermitian `A`: `A` and `A * A` are both fixed exactly
+   where `A` commutes with every Kraus operator. Known in another form: it follows from Choi's
+   characterization of the multiplicative domain (M.-D. Choi, Illinois J. Math. 18 (1974),
+   as stated in N. Johnston's note and in M. Rahaman, arXiv:1701.06205, §1) with the Kraus
+   form. A. Arias, A. Gheondea and S. Gudder (J. Math. Phys. 43 (2002); the source was not
+   opened) have, as stated in arXiv:0908.2475 and arXiv:1710.00427, the case of a unital
+   operation without the square clause; `review/LITERATURE.md` (S5) records only the word
+   "unital". Here the dual map is always a unital operation, and `wall_fixed_not_square` shows
+   that this alone is not enough, so the statement as recorded needs a further premise; the form
+   proved here also takes the channel unital (`Φ.apply 1 = 1`,
+   `SchwarzGap.fixed_iff_commute_of_unital`). Under a faithful invariant state the square clause
+   is not needed (`SchwarzGap.fixed_iff_commute_of_faithful_state`). For an isometry
+   (`Aᴴ * A = 1`) the square
+   clause holds by itself, so the dual map fixes `A` exactly where `A` commutes with every Kraus
+   operator (`fixed_iff_commute_of_isometry`), and a fixed isometry gives covariance
+   (`covariant_of_fixed_isometry`).
+3. `covariant_of_phase`: where each `K i * A = c i • (A * K i)` with `star (c i) * c i = 1`, the
+   channel is covariant: `Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ` for every `X`. It is the
+   diagonal case of `GeneratorExchange.covariant_of_mixing` and is proved as that call. No
+   unitarity of `A` is used. Commuting is the case `c i = 1` (`covariant_of_commute`). The
+   modulus-one premise is needed (`phase_modulus_wall`, phases `2`).
+4. Walls. (a) Amplitude damping is covariant under `Z` by 3 with phases `(1, -1)`, `Z` does not
+   commute with `K₁`, and so by 2 the dual map does not fix `Z` (a second proof of lane D's
+   `ampDamp_adjoint_Z_ne`). (b) A three-state channel with rational Kraus operators acting on
+   diagonal matrices as the three-state chain `gambler` of `MarkovConserved`: the observable
+   `A = diag(0, 1/2, 1)` is fixed and its square is not (`wall_fixed_not_square`); and the
+   channel is not covariant under `X ↦ A * X * Aᴴ` (`wall_fixed_not_covariant`, at
+   `X = |1⟩⟨1|`). The same holds for the invertible `1 + A = diag(1, 3/2, 2)`, which is fixed,
+   does not commute with every Kraus operator, and is not covariant
+   (`wall_fixed_invertible_not_covariant`). So a fixed isometry gives covariance (2) and a fixed
+   invertible matrix need not. These two walls concern conjugation by a matrix that is not
+   unitary. Under the unitary group `e^{itA}` of the conserved `A` this channel is covariant:
+   it is covariant under every diagonal unitary (`wallChannel_covariant_diagonal`), and so under
+   `exp ((t * I) • A)` for every real `t` (`wallChannel_covariant_exp_A3`). The channel has the
+   invariant state `|0⟩⟨0|`, which is not faithful (`wallChannel_apply_restState`).
+   (c) A conserved observable whose unitary group is not a symmetry. The three-state channel
+   `tiltChannel` with Kraus operators `|0⟩⟨0|`, `|2⟩⟨2|` and `ψ⟨1|`, `ψ = (3/5)|0⟩ + (4/5)|2⟩`:
+   its dual map fixes the Hermitian `H = diag(0, 16/25, 1)`, which does not commute with `ψ⟨1|`;
+   a diagonal unitary `diag u` gives covariance exactly where `u 2 = u 0`
+   (`tilt_covariant_diagonal_iff`); so `exp ((t * I) • H)` gives covariance exactly where
+   `e^{it} = 1` (`tilt_exp_covariant_iff`), and at `t = π` it does not
+   (`wall_conserved_not_symmetry`). So a conserved observable need not generate a symmetry. On
+   the positive side, an `A` that commutes with every Kraus operator gives covariance under
+   every `exp (c • A)` (`covariant_exp_of_commute`); under a faithful invariant state every
+   fixed `A` does (`SchwarzGap.covariant_exp_of_fixed_of_faithful_state`), and `tiltChannel` has
+   no faithful invariant state (`SchwarzGap.exp_symmetry_state_wall`).
+5. `conserved_and_square_iff_by_kraus`: the statement of `conserved_and_square_iff` (a finite
+   stochastic matrix; a reading and its square conserved on average exactly where the reading is
+   constant along every step) proved as the commutative case of 2, with Kraus operators
+   `√(P i j) · |j⟩⟨i|`. That statement is Baez and Fong's Theorem 3 (2013) at a finite state
+   space.
+-/
+
+namespace SymmetryLadderI
+
+open Matrix QuantumOperatorLayer
+open scoped Matrix
+
+/-- **The intertwining sum of squares.** For a trace-preserving Kraus channel and any matrices
+`A` and `B`: `∑ i, (A * K i - K i * B)ᴴ * (A * K i - K i * B) =
+Φ.adjoint (Aᴴ * A) - Φ.adjoint Aᴴ * B - Bᴴ * Φ.adjoint A + Bᴴ * B`. Only
+`∑ i, (K i)ᴴ * K i = 1` is used. -/
+theorem intertwine_sum_sq {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+    (Φ : KrausChannel ι n n) (A B : Matrix n n ℂ) :
+    ∑ i, (A * Φ.kraus i - Φ.kraus i * B)ᴴ * (A * Φ.kraus i - Φ.kraus i * B) =
+      Φ.adjoint (Aᴴ * A) - Φ.adjoint Aᴴ * B - Bᴴ * Φ.adjoint A + Bᴴ * B := by
+  have term : ∀ i, (A * Φ.kraus i - Φ.kraus i * B)ᴴ * (A * Φ.kraus i - Φ.kraus i * B) =
+      (Φ.kraus i)ᴴ * (Aᴴ * A) * Φ.kraus i - (Φ.kraus i)ᴴ * Aᴴ * Φ.kraus i * B
+        - Bᴴ * ((Φ.kraus i)ᴴ * A * Φ.kraus i) + Bᴴ * ((Φ.kraus i)ᴴ * Φ.kraus i) * B := by
+    intro i
+    simp only [conjTranspose_sub, conjTranspose_mul, Matrix.sub_mul, Matrix.mul_sub,
+      Matrix.mul_assoc]
+    abel
+  have h2 : ∑ i, (Φ.kraus i)ᴴ * Aᴴ * Φ.kraus i * B = Φ.adjoint Aᴴ * B := by
+    rw [KrausChannel.adjoint, Finset.sum_mul]
+  have h3 : ∑ i, Bᴴ * ((Φ.kraus i)ᴴ * A * Φ.kraus i) = Bᴴ * Φ.adjoint A := by
+    rw [KrausChannel.adjoint, Finset.mul_sum]
+  have h4 : ∑ i, Bᴴ * ((Φ.kraus i)ᴴ * Φ.kraus i) * B = Bᴴ * B := by
+    rw [← Finset.sum_mul, ← Finset.mul_sum, Φ.tp, Matrix.mul_one]
+  rw [Finset.sum_congr rfl (fun i _ => term i), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    Finset.sum_sub_distrib, h2, h3, h4]
+  rfl
+
+end SymmetryLadderI
+
+namespace SymmetryLadderF
+
+open Matrix QuantumOperatorLayer
+open scoped Matrix
+
+section General
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- The dual map commutes with the conjugate transpose: `Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ`. -/
+theorem adjoint_conjTranspose (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ := by
+  simp only [KrausChannel.adjoint, conjTranspose_sum, conjTranspose_mul,
+    conjTranspose_conjTranspose, Matrix.mul_assoc]
+
+/-- The dual map of a trace-preserving channel fixes the identity (the operator layer's
+`KrausChannel.adjoint_one`, under this file's name). -/
+theorem adjoint_one (Φ : KrausChannel ι n n) : Φ.adjoint 1 = 1 :=
+  Φ.adjoint_one
+
+/-- **The sum-of-squares identity.** For every matrix `A`,
+`∑ i, (A * K i - K i * A)ᴴ * (A * K i - K i * A) =
+  Φ.adjoint (Aᴴ * A) - Aᴴ * Φ.adjoint A - Φ.adjoint Aᴴ * A + Aᴴ * A`: the case `B = A` of
+`SymmetryLadderI.intertwine_sum_sq`. -/
+theorem commutator_sum_sq (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    ∑ i, (A * Φ.kraus i - Φ.kraus i * A)ᴴ * (A * Φ.kraus i - Φ.kraus i * A) =
+      Φ.adjoint (Aᴴ * A) - Aᴴ * Φ.adjoint A - Φ.adjoint Aᴴ * A + Aᴴ * A := by
+  rw [SymmetryLadderI.intertwine_sum_sq]
+  abel
+
+omit [DecidableEq n] in
+/-- A finite sum of matrices `(M i)ᴴ * M i` vanishes only where every `M i` vanishes. -/
+theorem eq_zero_of_sum_conjTranspose_mul_self {M : ι → Matrix n n ℂ}
+    (h : ∑ i, (M i)ᴴ * M i = 0) (i : ι) : M i = 0 := by
+  have hb : ∀ b, ∑ k, ∑ a, Complex.normSq (M k a b) = 0 := by
+    intro b
+    have e : (∑ k, (M k)ᴴ * M k) b b = ((∑ k, ∑ a, Complex.normSq (M k a b) : ℝ) : ℂ) := by
+      rw [Matrix.sum_apply]
+      push_cast
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [Matrix.mul_apply]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [conjTranspose_apply, Complex.normSq_eq_conj_mul_self]
+      rfl
+    have h0 : ((∑ k, ∑ a, Complex.normSq (M k a b) : ℝ) : ℂ) = 0 := by
+      rw [← e, h]
+      rfl
+    exact_mod_cast h0
+  ext a b
+  have hk := (Finset.sum_eq_zero_iff_of_nonneg (fun k _ =>
+    Finset.sum_nonneg fun a _ => Complex.normSq_nonneg (M k a b))).mp (hb b) i
+    (Finset.mem_univ i)
+  have ha := (Finset.sum_eq_zero_iff_of_nonneg (fun a _ =>
+    Complex.normSq_nonneg (M i a b))).mp hk a (Finset.mem_univ a)
+  exact Complex.normSq_eq_zero.mp ha
+
+/-- **Fixed with its square exactly where commuting.** For a trace-preserving Kraus channel and
+any matrix `A` (no premise on `A`, no invariant state): `Φ.adjoint A = A` and
+`Φ.adjoint (Aᴴ * A) = Aᴴ * A` hold together exactly where `A * K i = K i * A` for every Kraus
+operator `K i`. Known in another form (Choi 1974 with the Kraus form; a unital case without the
+square clause is Arias–Gheondea–Gudder 2002, as stated in arXiv:0908.2475, whose premise
+`review/LITERATURE.md` S5 records as "unital" only); see the module head. -/
+theorem fixed_and_square_iff_commute (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    (Φ.adjoint A = A ∧ Φ.adjoint (Aᴴ * A) = Aᴴ * A) ↔
+      ∀ i, A * Φ.kraus i = Φ.kraus i * A := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hd : Φ.adjoint Aᴴ = Aᴴ := by rw [adjoint_conjTranspose, h1]
+    have hz : ∑ i, (A * Φ.kraus i - Φ.kraus i * A)ᴴ * (A * Φ.kraus i - Φ.kraus i * A) = 0 := by
+      rw [commutator_sum_sq, h1, h2, hd]
+      abel
+    intro i
+    exact sub_eq_zero.mp (eq_zero_of_sum_conjTranspose_mul_self hz i)
+  · intro hc
+    have hcd : ∀ i, (Φ.kraus i)ᴴ * Aᴴ = Aᴴ * (Φ.kraus i)ᴴ := fun i => by
+      rw [← conjTranspose_mul, ← conjTranspose_mul, hc i]
+    refine ⟨?_, ?_⟩
+    · calc Φ.adjoint A = ∑ i, (Φ.kraus i)ᴴ * Φ.kraus i * A := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [Matrix.mul_assoc, hc i, Matrix.mul_assoc]
+        _ = A := by rw [← Finset.sum_mul, Φ.tp, Matrix.one_mul]
+    · calc Φ.adjoint (Aᴴ * A) = ∑ i, Aᴴ * ((Φ.kraus i)ᴴ * Φ.kraus i) * A := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            simp only [Matrix.mul_assoc]
+            rw [hc i, ← Matrix.mul_assoc (Φ.kraus i)ᴴ Aᴴ, hcd i, Matrix.mul_assoc]
+        _ = Aᴴ * A := by rw [← Finset.sum_mul, ← Finset.mul_sum, Φ.tp, Matrix.mul_one]
+
+/-- **The Hermitian reading.** For Hermitian `A`: `A` and `A * A` are both fixed by the dual map
+exactly where `A` commutes with every Kraus operator. -/
+theorem fixed_and_sq_iff_commute_of_hermitian (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : Aᴴ = A) :
+    (Φ.adjoint A = A ∧ Φ.adjoint (A * A) = A * A) ↔ ∀ i, A * Φ.kraus i = Φ.kraus i * A := by
+  have h := fixed_and_square_iff_commute Φ A
+  rwa [hA] at h
+
+/-- **Covariance from commuting up to phases.** Where `K i * A = c i • (A * K i)` with
+`star (c i) * c i = 1` for every `i`, the channel is covariant under `X ↦ A * X * Aᴴ`:
+`Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ` for every `X`. No unitarity of `A` is used. It is
+`SymmetryLadderD.covariant_of_mixing` at the diagonal mixing `diag c`. -/
+theorem covariant_of_phase (Φ : KrausChannel ι n n) {A : Matrix n n ℂ} {c : ι → ℂ}
+    (hc : ∀ i, star (c i) * c i = 1) (hK : ∀ i, Φ.kraus i * A = c i • (A * Φ.kraus i))
+    (X : Matrix n n ℂ) :
+    Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ := by
+  classical
+  exact SymmetryLadderD.covariant_of_mixing Φ (SymmetryLadderD.diagonal_unitary hc)
+    (fun i => by rw [SymmetryLadderD.sum_diagonal_smul, hK i, Matrix.mul_smul]) X
+
+/-- **Commuting gives covariance.** If `A` commutes with every Kraus operator then
+`Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ` for every `X`. -/
+theorem covariant_of_commute (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hc : ∀ i, A * Φ.kraus i = Φ.kraus i * A) (X : Matrix n n ℂ) :
+    Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ :=
+  covariant_of_phase Φ (c := fun _ => 1) (fun _ => by simp)
+    (fun i => by rw [one_smul, hc i]) X
+
+/-- **A fixed isometry commutes with every Kraus operator.** For `Aᴴ * A = 1` (for a square
+matrix, the same as unitary): the dual map fixes `A` exactly where `A * K i = K i * A` for every
+Kraus operator.
+The square `Aᴴ * A = 1` is fixed by `adjoint_one`, so this is `fixed_and_square_iff_commute`. A
+fixed invertible matrix need not commute, nor give covariance
+(`wall_fixed_invertible_not_covariant` states both). -/
+theorem fixed_iff_commute_of_isometry (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : Aᴴ * A = 1) : Φ.adjoint A = A ↔ ∀ i, A * Φ.kraus i = Φ.kraus i * A := by
+  have hsq : Φ.adjoint (Aᴴ * A) = Aᴴ * A := by rw [hA, adjoint_one]
+  rw [← fixed_and_square_iff_commute Φ A]
+  exact ⟨fun h => ⟨h, hsq⟩, fun h => h.1⟩
+
+/-- **A fixed isometry is a symmetry.** For `Aᴴ * A = 1` with `Φ.adjoint A = A`:
+`Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ` for every `X`, by `fixed_iff_commute_of_isometry`
+and `covariant_of_commute`. -/
+theorem covariant_of_fixed_isometry (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : Aᴴ * A = 1) (hfix : Φ.adjoint A = A) (X : Matrix n n ℂ) :
+    Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ :=
+  covariant_of_commute Φ ((fixed_iff_commute_of_isometry Φ hA).mp hfix) X
+
+/-- **Commuting gives covariance under every exponential.** If `A` commutes with every Kraus
+operator, then for every `c : ℂ` so does the matrix exponential `exp (c • A)`
+(`NormedSpace.exp`), and the channel is covariant under
+`X ↦ exp (c • A) * X * (exp (c • A))ᴴ`. For Hermitian `A` and `c = t * I` these are the
+unitaries `e^{itA}`. -/
+theorem covariant_exp_of_commute (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hc : ∀ i, A * Φ.kraus i = Φ.kraus i * A) (c : ℂ) (X : Matrix n n ℂ) :
+    Φ.apply (NormedSpace.exp (c • A) * X * (NormedSpace.exp (c • A))ᴴ) =
+      NormedSpace.exp (c • A) * Φ.apply X * (NormedSpace.exp (c • A))ᴴ :=
+  covariant_of_commute Φ
+    (fun i => (((show Commute A (Φ.kraus i) from hc i).smul_left c).exp_left).eq) X
+
+end General
+
+/-! ## Diagonal unitaries and the exponential of a real diagonal -/
+
+section Diagonal
+
+variable {m : Type*} [Fintype m] [DecidableEq m]
+
+/-- `diag u * |i⟩⟨j|·c = |i⟩⟨j|·(u i * c)`. -/
+theorem diag_mul_single (u : m → ℂ) (i j : m) (c : ℂ) :
+    diagonal u * single i j c = single i j (u i * c) := by
+  ext a b
+  rw [diagonal_mul, single_apply, single_apply]
+  split_ifs with h
+  · rw [h.1]
+  · rw [mul_zero]
+
+/-- `|i⟩⟨j|·c * diag u = |i⟩⟨j|·(c * u j)`. -/
+theorem single_mul_diag (u : m → ℂ) (i j : m) (c : ℂ) :
+    single i j c * diagonal u = single i j (c * u j) := by
+  ext a b
+  rw [mul_diagonal, single_apply, single_apply]
+  split_ifs with h
+  · rw [h.2]
+  · rw [zero_mul]
+
+/-- `diag u * |i⟩⟨i|·c * (diag u)ᴴ = |i⟩⟨i|·(u i * c * star (u i))`. -/
+theorem diagonal_conj_single (u : m → ℂ) (i : m) (c : ℂ) :
+    diagonal u * single i i c * (diagonal u)ᴴ = single i i (u i * c * star (u i)) := by
+  rw [diag_mul_single, diagonal_conjTranspose, single_mul_diag, Pi.star_apply]
+
+/-- The exponential of a diagonal matrix is the diagonal of the exponentials: Mathlib's
+`Matrix.exp_diagonal`, whose module is not built here, by the same proof. -/
+theorem exp_diagonal_eq {𝔸 : Type*} [Ring 𝔸] [TopologicalSpace 𝔸] [IsTopologicalRing 𝔸]
+    [T2Space 𝔸] [Algebra ℚ 𝔸] (v : m → 𝔸) :
+    NormedSpace.exp (diagonal v) = diagonal (NormedSpace.exp v) := by
+  simp_rw [NormedSpace.exp_eq_tsum_rat, diagonal_pow, ← diagonal_smul, ← Matrix.diagonal_tsum]
+
+/-- `exp ((t * I) • diag h) = diag (e^{i t h i})` for a real diagonal `h`. -/
+theorem exp_smul_real_diagonal (t : ℝ) (h : m → ℝ) :
+    NormedSpace.exp (((t : ℂ) * Complex.I) • diagonal fun i => (h i : ℂ)) =
+      diagonal fun i => Complex.exp (t * Complex.I * h i) := by
+  rw [← diagonal_smul, exp_diagonal_eq]
+  congr 1
+  funext i
+  rw [Pi.coe_exp, Complex.exp_eq_exp_ℂ]
+  try rfl
+
+/-- `|e^{i t x}| = 1`: `star (e^{i t x}) * e^{i t x} = 1` for real `t` and `x`. -/
+theorem star_exp_mul_I_mul_exp (t x : ℝ) :
+    star (Complex.exp (t * Complex.I * x)) * Complex.exp (t * Complex.I * x) = 1 := by
+  rw [Complex.star_def, ← Complex.exp_conj, ← Complex.exp_add, map_mul, map_mul,
+    Complex.conj_ofReal, Complex.conj_ofReal, Complex.conj_I,
+    show (t : ℂ) * -Complex.I * x + t * Complex.I * x = 0 by ring, Complex.exp_zero]
+
+end Diagonal
+
+/-! ## Wall: phases of modulus other than one -/
+
+section PhaseWall
+
+/-- `diag(1, 1/2)`. -/
+noncomputable def Kp0 : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, 1 / 2]
+
+/-- `(1/2)·|0⟩⟨1|`. -/
+noncomputable def Kp1 : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1 / 2; 0, 0]
+
+/-- `|0⟩⟨1|`. -/
+noncomputable def Eraise : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 0, 0]
+
+/-- A qubit channel with Kraus operators `diag(1, 1/2)` and three copies of `(1/2)·|0⟩⟨1|`. -/
+noncomputable def phaseWallChannel : KrausChannel (Fin 4) (Fin 2) (Fin 2) where
+  kraus := ![Kp0, Kp1, Kp1, Kp1]
+  tp := by
+    rw [Fin.sum_univ_four]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [Kp0, Kp1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, map_ofNat]
+    all_goals norm_num
+
+/-- The channel written out: `Φ X = K₀ X K₀ᴴ + 3 · K₁ X K₁ᴴ`, as four terms. -/
+theorem phaseWall_apply (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    phaseWallChannel.apply X =
+      Kp0 * X * Kp0ᴴ + Kp1 * X * Kp1ᴴ + Kp1 * X * Kp1ᴴ + Kp1 * X * Kp1ᴴ := by
+  rw [KrausChannel.apply, Fin.sum_univ_four]
+  rfl
+
+/-- **Wall for the modulus-one premise of `covariant_of_phase`.** For `phaseWallChannel` and
+`A = |0⟩⟨1|`, every Kraus operator satisfies `K i * A = 2 • (A * K i)`, the phase `2` has
+`star 2 * 2 ≠ 1`, and the channel is not covariant under `X ↦ A * X * Aᴴ`: at `X = |1⟩⟨1|` the
+`(0, 0)` entries are `1` and `1/4`. -/
+theorem phase_modulus_wall :
+    (∀ i, phaseWallChannel.kraus i * Eraise =
+      (fun _ => (2 : ℂ)) i • (Eraise * phaseWallChannel.kraus i)) ∧
+    star (2 : ℂ) * 2 ≠ 1 ∧
+    phaseWallChannel.apply (Eraise * single 1 1 1 * Eraiseᴴ) ≠
+      Eraise * phaseWallChannel.apply (single 1 1 1) * Eraiseᴴ := by
+  refine ⟨fun i => ?_, by norm_num, fun h => ?_⟩
+  · fin_cases i
+    all_goals
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        norm_num [phaseWallChannel, Kp0, Kp1, Eraise, Matrix.mul_apply, Fin.sum_univ_two]
+  · rw [phaseWall_apply, phaseWall_apply] at h
+    have h00 := congrFun (congrFun h 0) 0
+    simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
+      at h00
+    norm_num [Kp0, Kp1, Eraise, single_apply] at h00
+
+end PhaseWall
+
+/-! ## Wall (a): covariance without commuting (amplitude damping and `Z`) -/
+
+section AmpDamp
+
+open SymmetryLadderD
+
+/-- `Zᴴ = Z` (`SymmetryLadderD.Zm_conjTranspose`, under this file's name). -/
+theorem Zm_conjTranspose : Zmᴴ = Zm :=
+  SymmetryLadderD.Zm_conjTranspose
+
+/-- `K₀` commutes with `Z` and `K₁` anticommutes: `K i * Z = c i • (Z * K i)` with
+`c = (1, -1)` (`SymmetryLadderD.ampDamp_Z_phase`, under this file's name). -/
+theorem ampDamp_kraus_phase :
+    ∀ i, ampDamp.kraus i * Zm = (![1, -1] : Fin 2 → ℂ) i • (Zm * ampDamp.kraus i) :=
+  SymmetryLadderD.ampDamp_Z_phase
+
+/-- **Covariance by phases.** Amplitude damping is covariant under `Z`: the statement of
+`SymmetryLadderD.ampDamp_Z_covariant`, which is proved by the mixing law at the phases
+`(1, -1)`. -/
+theorem ampDamp_Z_covariant_by_phase (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    ampDamp.apply (Zm * X * Zmᴴ) = Zm * ampDamp.apply X * Zmᴴ := by
+  rw [Zm_conjTranspose]
+  exact (ampDamp_Z_covariant X).symm
+
+/-- `Z` does not commute with `K₁`. -/
+theorem Zm_not_commute_K1 : Zm * ampDamp.kraus 1 ≠ ampDamp.kraus 1 * Zm := by
+  intro h
+  have h01 := congrFun (congrFun h 0) 1
+  simp [ampDamp, krausAD, K1, Zm, Matrix.mul_apply, Fin.sum_univ_two] at h01
+  norm_num at h01
+
+/-- **Covariance without commuting, consistently with no conservation.** Amplitude damping is
+covariant under `Z`; `Z` does not commute with `K₁`; and since `Z * Z = 1` is fixed, the
+sum-of-squares law gives that the dual map does not fix `Z`. The last clause is a second proof
+of lane D's `ampDamp_adjoint_Z_ne`, by `fixed_and_sq_iff_commute_of_hermitian`. -/
+theorem ampDamp_covariant_not_commuting :
+    (∀ X, ampDamp.apply (Zm * X * Zmᴴ) = Zm * ampDamp.apply X * Zmᴴ) ∧
+    Zm * ampDamp.kraus 1 ≠ ampDamp.kraus 1 * Zm ∧
+    ampDamp.adjoint Zm ≠ Zm := by
+  refine ⟨ampDamp_Z_covariant_by_phase, Zm_not_commute_K1, fun hfix => ?_⟩
+  have hsq : ampDamp.adjoint (Zm * Zm) = Zm * Zm := by rw [Zm_mul_self, adjoint_one]
+  exact Zm_not_commute_K1
+    (((fixed_and_sq_iff_commute_of_hermitian ampDamp Zm_conjTranspose).mp ⟨hfix, hsq⟩) 1)
+
+end AmpDamp
+
+/-! ## Wall (b): fixed without its square, and fixed without covariance -/
+
+section Wall3
+
+/-- Resting at the two ends: `|0⟩⟨0| + |2⟩⟨2|`. -/
+noncomputable def E3 : Matrix (Fin 3) (Fin 3) ℂ := !![1, 0, 0; 0, 0, 0; 0, 0, 1]
+
+/-- `(1/2)(|0⟩ + |2⟩)⟨1|`. -/
+noncomputable def L3 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 1 / 2, 0; 0, 0, 0; 0, 1 / 2, 0]
+
+/-- `(1/2)(|0⟩ - |2⟩)⟨1|`. -/
+noncomputable def R3 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 1 / 2, 0; 0, 0, 0; 0, -1 / 2, 0]
+
+/-- The three Kraus operators. -/
+noncomputable def krausW : Fin 3 → Matrix (Fin 3) (Fin 3) ℂ := ![E3, L3, R3]
+
+/-- The three-state channel: the ends rest, the middle goes to either end. -/
+noncomputable def wallChannel : KrausChannel (Fin 3) (Fin 3) (Fin 3) where
+  kraus := krausW
+  tp := by
+    rw [Fin.sum_univ_three]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [krausW, E3, L3, R3, Matrix.mul_apply, Fin.sum_univ_three,
+        Matrix.conjTranspose_apply, map_ofNat]
+    all_goals norm_num
+
+/-- On diagonal matrices the dual map is the three-state chain `gambler` of `MarkovConserved`:
+`Φ.adjoint (diag f) = diag (gambler f)` for every real reading `f`. -/
+theorem wallChannel_adjoint_diagonal (f : Fin 3 → ℝ) :
+    wallChannel.adjoint (diagonal fun i => (f i : ℂ)) =
+      diagonal fun i => ((SymmetryLadderD.avg SymmetryLadderD.gambler f i : ℝ) : ℂ) := by
+  rw [KrausChannel.adjoint, Fin.sum_univ_three]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [wallChannel, krausW, E3, L3, R3, Matrix.mul_apply, Fin.sum_univ_three,
+      Matrix.conjTranspose_apply, SymmetryLadderD.avg, SymmetryLadderD.gambler, map_ofNat]
+  all_goals ring
+
+/-- The observable `diag(0, 1/2, 1)`. -/
+noncomputable def A3 : Matrix (Fin 3) (Fin 3) ℂ := diagonal fun i => ((SymmetryLadderD.position i : ℝ) : ℂ)
+
+theorem A3_conjTranspose : A3ᴴ = A3 := by
+  rw [A3, diagonal_conjTranspose]
+  congr 1
+  funext i
+  exact Complex.conj_ofReal _
+
+/-- **Wall.** The dual map fixes `A = diag(0, 1/2, 1)` and does not fix `A * A`; so by the
+sum-of-squares law `A` does not commute with every Kraus operator. -/
+theorem wall_fixed_not_square :
+    wallChannel.adjoint A3 = A3 ∧ wallChannel.adjoint (A3 * A3) ≠ A3 * A3 ∧
+    ¬ ∀ i, A3 * wallChannel.kraus i = wallChannel.kraus i * A3 := by
+  have hfix : wallChannel.adjoint A3 = A3 := by
+    rw [A3, wallChannel_adjoint_diagonal]
+    congr 1
+    funext i
+    rw [SymmetryLadderD.harmonic_not_constant_along_steps.1 i]
+  have hsq : wallChannel.adjoint (A3 * A3) ≠ A3 * A3 := by
+    intro h
+    rw [A3, diagonal_mul_diagonal] at h
+    have e : (diagonal fun i => ((SymmetryLadderD.position i : ℝ) : ℂ) *
+        ((SymmetryLadderD.position i : ℝ) : ℂ)) =
+        diagonal fun i => (((fun j => SymmetryLadderD.position j ^ 2) i : ℝ) : ℂ) := by
+      congr 1
+      funext i
+      push_cast
+      ring
+    rw [e, wallChannel_adjoint_diagonal] at h
+    have h11 := congrFun (congrFun h 1) 1
+    simp only [diagonal_apply_eq, Complex.ofReal_inj] at h11
+    exact SymmetryLadderD.harmonic_not_constant_along_steps.2.2 h11
+  refine ⟨hfix, hsq, fun hc => hsq ?_⟩
+  exact ((fixed_and_sq_iff_commute_of_hermitian wallChannel A3_conjTranspose).mpr hc).2
+
+/-- The channel written out: `Φ X = E X Eᴴ + L X Lᴴ + R X Rᴴ`. -/
+theorem wallChannel_apply_eq (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    wallChannel.apply X = E3 * X * E3ᴴ + L3 * X * L3ᴴ + R3 * X * R3ᴴ := by
+  rw [KrausChannel.apply, Fin.sum_univ_three]
+  rfl
+
+/-- The state resting at `0`: `|0⟩⟨0|`, as a real diagonal. -/
+noncomputable def restState : Matrix (Fin 3) (Fin 3) ℂ :=
+  diagonal fun i => (((![1, 0, 0] : Fin 3 → ℝ) i : ℝ) : ℂ)
+
+/-- **An invariant state that is not faithful.** `wallChannel` fixes `|0⟩⟨0|`. -/
+theorem wallChannel_apply_restState : wallChannel.apply restState = restState := by
+  rw [wallChannel_apply_eq]
+  ext a b
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_three, Matrix.conjTranspose_apply]
+  fin_cases a <;> fin_cases b <;>
+    simp [E3, L3, R3, restState]
+
+/-- `A3 * |1⟩⟨1| * A3ᴴ = (1/4)·|1⟩⟨1|`. -/
+theorem A3_single_A3 : A3 * single 1 1 1 * A3ᴴ = single 1 1 (1 / 4) := by
+  rw [A3_conjTranspose]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [A3, SymmetryLadderD.position, single_apply]
+
+/-- `wallChannel` sends `c·|1⟩⟨1|` to `(c/2)(|0⟩⟨0| + |2⟩⟨2|)`. -/
+theorem wallChannel_apply_single11 (c : ℂ) :
+    wallChannel.apply (single 1 1 c) = diagonal ![c / 2, 0, c / 2] := by
+  rw [wallChannel_apply_eq]
+  ext a b
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_three, Matrix.conjTranspose_apply]
+  fin_cases a <;> fin_cases b <;>
+    simp [E3, L3, R3] <;> ring
+
+/-- **Wall: conservation on average does not give covariance under conjugation by the observable
+itself.** The dual map of `wallChannel` fixes `A = diag(0, 1/2, 1)`, and the channel does not
+commute with `X ↦ A * X * Aᴴ`: at `X = |1⟩⟨1|`, `Φ (A X Aᴴ) = (1/8)(|0⟩⟨0| + |2⟩⟨2|)` while
+`A Φ(X) Aᴴ = (1/2)|2⟩⟨2|`; the `(0, 0)` entries differ. `A` is not invertible; the invertible
+`1 + A` fails in the same way (`wall_fixed_invertible_not_covariant`), while a fixed isometry is
+always covariant (`covariant_of_fixed_isometry`). This wall concerns conjugation by a matrix that
+is not unitary: under the unitary group `exp ((t * I) • A)` of the same `A` the channel is
+covariant (`wallChannel_covariant_exp_A3`). A conserved observable whose unitary group is not a
+symmetry is `wall_conserved_not_symmetry`. -/
+theorem wall_fixed_not_covariant :
+    wallChannel.adjoint A3 = A3 ∧
+    wallChannel.apply (A3 * single 1 1 1 * A3ᴴ) ≠ A3 * wallChannel.apply (single 1 1 1) * A3ᴴ := by
+  refine ⟨wall_fixed_not_square.1, fun h => ?_⟩
+  rw [A3_single_A3, wallChannel_apply_single11, wallChannel_apply_single11, A3_conjTranspose]
+    at h
+  have h00 := congrFun (congrFun h 0) 0
+  norm_num [A3, SymmetryLadderD.position] at h00
+
+/-- `1 + A3 = diag(1, 3/2, 2)`. -/
+theorem one_add_A3_eq : (1 : Matrix (Fin 3) (Fin 3) ℂ) + A3 = diagonal ![1, 3 / 2, 2] := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [A3, SymmetryLadderD.position, Matrix.one_apply]
+
+/-- **Wall: a fixed invertible matrix need not give covariance.** `B = 1 + A3 = diag(1, 3/2, 2)`
+has the two-sided inverse `diag(1, 2/3, 1/2)`, the dual map of `wallChannel` fixes it (it fixes
+`1` and `A3`), and the channel does not commute with `X ↦ B * X * Bᴴ`: at `X = |1⟩⟨1|`,
+`Φ (B X Bᴴ) = (9/8)(|0⟩⟨0| + |2⟩⟨2|)` while `B Φ(X) Bᴴ = diag(1/2, 0, 2)`; the `(0, 0)` entries
+differ. So `B` does not commute with every Kraus operator (by `covariant_of_commute`), and the
+isometry premise of `fixed_iff_commute_of_isometry` and of `covariant_of_fixed_isometry` cannot
+be weakened to invertibility. -/
+theorem wall_fixed_invertible_not_covariant :
+    ((1 : Matrix (Fin 3) (Fin 3) ℂ) + A3) * diagonal ![1, 2 / 3, 1 / 2] = 1 ∧
+    diagonal ![1, 2 / 3, 1 / 2] * ((1 : Matrix (Fin 3) (Fin 3) ℂ) + A3) = 1 ∧
+    wallChannel.adjoint (1 + A3) = 1 + A3 ∧
+    wallChannel.apply ((1 + A3) * single 1 1 1 * (1 + A3)ᴴ) ≠
+      (1 + A3) * wallChannel.apply (single 1 1 1) * (1 + A3)ᴴ ∧
+    ¬ ∀ i, (1 + A3) * wallChannel.kraus i = wallChannel.kraus i * (1 + A3) := by
+  have hadd : wallChannel.adjoint (1 + A3) = wallChannel.adjoint 1 + wallChannel.adjoint A3 := by
+    simp only [KrausChannel.adjoint, Matrix.mul_add, Matrix.add_mul, Finset.sum_add_distrib]
+  have hconj : ((1 : Matrix (Fin 3) (Fin 3) ℂ) + A3) * single 1 1 1 * (1 + A3)ᴴ =
+      single 1 1 (9 / 4) := by
+    rw [one_add_A3_eq]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      norm_num [single_apply, diagonal_conjTranspose]
+  have hcov : wallChannel.apply ((1 + A3) * single 1 1 1 * (1 + A3)ᴴ) ≠
+      (1 + A3) * wallChannel.apply (single 1 1 1) * (1 + A3)ᴴ := fun h => by
+    rw [hconj, wallChannel_apply_single11, wallChannel_apply_single11, one_add_A3_eq,
+      diagonal_conjTranspose, diagonal_mul_diagonal, diagonal_mul_diagonal] at h
+    have h00 := congrFun (congrFun h 0) 0
+    norm_num at h00
+  refine ⟨?_, ?_, ?_, hcov, fun hc => hcov (covariant_of_commute wallChannel hc _)⟩
+  · rw [one_add_A3_eq, diagonal_mul_diagonal, ← diagonal_one]
+    congr 1
+    funext i
+    fin_cases i <;> norm_num
+  · rw [one_add_A3_eq, diagonal_mul_diagonal, ← diagonal_one]
+    congr 1
+    funext i
+    fin_cases i <;> norm_num
+  · rw [hadd, adjoint_one, wall_fixed_not_square.1]
+
+/-- `E3 = diag(1, 0, 1)`. -/
+theorem E3_eq_diagonal : E3 = diagonal ![1, 0, 1] := by
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [E3]
+
+/-- **The channel in closed form.** `Φ X = E X E + (X₁₁ / 2) • E` with `E = |0⟩⟨0| + |2⟩⟨2|`. -/
+theorem wallChannel_apply_formula (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    wallChannel.apply X = E3 * X * E3 + (X 1 1 / 2) • E3 := by
+  rw [wallChannel_apply_eq]
+  ext a b
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_three, Matrix.conjTranspose_apply,
+    Matrix.smul_apply, smul_eq_mul]
+  fin_cases a <;> fin_cases b <;>
+    simp [E3, L3, R3] <;> ring
+
+/-- **`wallChannel` is covariant under every diagonal unitary.** For `u` with
+`star (u i) * u i = 1` at every `i`: `Φ (diag u * X * (diag u)ᴴ) = diag u * Φ X * (diag u)ᴴ`
+for every `X`. By the closed form `wallChannel_apply_formula`: `E` commutes with every diagonal
+matrix, the `(1, 1)` entry is kept, and `diag u * E * (diag u)ᴴ = E`. -/
+theorem wallChannel_covariant_diagonal (u : Fin 3 → ℂ) (hu : ∀ i, star (u i) * u i = 1)
+    (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    wallChannel.apply (diagonal u * X * (diagonal u)ᴴ) =
+      diagonal u * wallChannel.apply X * (diagonal u)ᴴ := by
+  have hE : ∀ v : Fin 3 → ℂ, E3 * diagonal v = diagonal v * E3 := by
+    intro v
+    rw [E3_eq_diagonal, diagonal_mul_diagonal, diagonal_mul_diagonal]
+    congr 1
+    funext i
+    ring
+  have hDD : diagonal u * (diagonal u)ᴴ = 1 := by
+    rw [diagonal_conjTranspose, diagonal_mul_diagonal, ← diagonal_one]
+    congr 1
+    funext i
+    rw [Pi.star_apply, mul_comm]
+    exact hu i
+  have h11 : (diagonal u * X * (diagonal u)ᴴ) 1 1 = X 1 1 := by
+    rw [diagonal_conjTranspose, mul_diagonal, diagonal_mul, Pi.star_apply]
+    linear_combination X 1 1 * hu 1
+  rw [wallChannel_apply_formula, wallChannel_apply_formula, h11, Matrix.mul_add, Matrix.add_mul,
+    Matrix.mul_smul, Matrix.smul_mul]
+  congr 1
+  · calc E3 * (diagonal u * X * (diagonal u)ᴴ) * E3 =
+          (E3 * diagonal u) * X * ((diagonal u)ᴴ * E3) := by simp only [Matrix.mul_assoc]
+      _ = (diagonal u * E3) * X * (E3 * (diagonal u)ᴴ) := by
+          rw [hE u, diagonal_conjTranspose, hE (star u)]
+      _ = diagonal u * (E3 * X * E3) * (diagonal u)ᴴ := by simp only [Matrix.mul_assoc]
+  · congr 1
+    rw [← hE u, Matrix.mul_assoc, hDD, Matrix.mul_one]
+
+/-- **Under the unitary group of `A3` the channel is covariant.** For every real `t`, with
+`U = exp ((t * I) • A3)` (the matrix exponential), `Φ (U X Uᴴ) = U Φ(X) Uᴴ` for every `X`: `U`
+is the diagonal unitary `diag (e^{i t a})` (`exp_smul_real_diagonal`), and
+`wallChannel_covariant_diagonal` applies. -/
+theorem wallChannel_covariant_exp_A3 (t : ℝ) (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    wallChannel.apply (NormedSpace.exp (((t : ℂ) * Complex.I) • A3) * X *
+        (NormedSpace.exp (((t : ℂ) * Complex.I) • A3))ᴴ) =
+      NormedSpace.exp (((t : ℂ) * Complex.I) • A3) * wallChannel.apply X *
+        (NormedSpace.exp (((t : ℂ) * Complex.I) • A3))ᴴ := by
+  rw [A3, exp_smul_real_diagonal]
+  exact wallChannel_covariant_diagonal _ (fun i => star_exp_mul_I_mul_exp t _) X
+
+end Wall3
+
+/-! ## Wall (c): a conserved observable whose unitary group is not a symmetry -/
+
+section TiltWall
+
+/-- `|0⟩⟨0|`. -/
+noncomputable def tiltK0 : Matrix (Fin 3) (Fin 3) ℂ := single 0 0 1
+
+/-- `|2⟩⟨2|`. -/
+noncomputable def tiltK1 : Matrix (Fin 3) (Fin 3) ℂ := single 2 2 1
+
+/-- `ψ⟨1|` with `ψ = (3/5)|0⟩ + (4/5)|2⟩`. -/
+noncomputable def tiltK2 : Matrix (Fin 3) (Fin 3) ℂ := single 0 1 (3 / 5) + single 2 1 (4 / 5)
+
+/-- The three-state channel with Kraus operators `|0⟩⟨0|`, `|2⟩⟨2|` and `ψ⟨1|`: the ends rest,
+the middle goes to the vector `ψ`. -/
+noncomputable def tiltChannel : KrausChannel (Fin 3) (Fin 3) (Fin 3) where
+  kraus := ![tiltK0, tiltK1, tiltK2]
+  tp := by
+    rw [Fin.sum_univ_three]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [tiltK0, tiltK1, tiltK2, Matrix.mul_apply, Fin.sum_univ_three, single_apply]
+    all_goals norm_num
+
+/-- The conserved reading `(0, 16/25, 1)`. -/
+noncomputable def tiltV : Fin 3 → ℝ := ![0, 16 / 25, 1]
+
+/-- The observable `H = diag(0, 16/25, 1)`. -/
+noncomputable def tiltH : Matrix (Fin 3) (Fin 3) ℂ := diagonal fun i => ((tiltV i : ℝ) : ℂ)
+
+theorem tiltH_conjTranspose : tiltHᴴ = tiltH := by
+  rw [tiltH, diagonal_conjTranspose]
+  congr 1
+  funext i
+  exact Complex.conj_ofReal _
+
+/-- The dual map fixes `H = diag(0, 16/25, 1)`: it is `Y ↦ Y₀₀|0⟩⟨0| + Y₂₂|2⟩⟨2| + ⟨ψ, Yψ⟩|1⟩⟨1|`,
+and `⟨ψ, Hψ⟩ = 16/25`. -/
+theorem tilt_adjoint_H : tiltChannel.adjoint tiltH = tiltH := by
+  rw [KrausChannel.adjoint, Fin.sum_univ_three]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [tiltChannel, tiltH, tiltV, tiltK0, tiltK1, tiltK2, Matrix.mul_apply, Fin.sum_univ_three,
+      single_apply, diagonal_apply]
+  all_goals norm_num
+
+/-- `H` does not commute with `ψ⟨1|`: the `(2, 1)` entries are `4/5` and `(4/5)(16/25)`. -/
+theorem tilt_not_commute : ¬ ∀ i, tiltH * tiltChannel.kraus i = tiltChannel.kraus i * tiltH := by
+  intro h
+  have h2 : tiltH * tiltK2 = tiltK2 * tiltH := h 2
+  have h21 := congrFun (congrFun h2 2) 1
+  have v1 : tiltV 1 = 16 / 25 := rfl
+  have v2 : tiltV 2 = 1 := rfl
+  rw [tiltH, diagonal_mul, mul_diagonal, v1, v2] at h21
+  norm_num [tiltK2, single_apply] at h21
+  rw [if_neg (by decide : ¬ ((0 : Fin 3) = 2))] at h21
+  norm_num at h21
+
+/-- The channel written out: `Φ X = K₀ X K₀ᴴ + K₁ X K₁ᴴ + K₂ X K₂ᴴ`. -/
+theorem tilt_apply_eq (X : Matrix (Fin 3) (Fin 3) ℂ) :
+    tiltChannel.apply X =
+      tiltK0 * X * tiltK0ᴴ + tiltK1 * X * tiltK1ᴴ + tiltK2 * X * tiltK2ᴴ := by
+  rw [KrausChannel.apply, Fin.sum_univ_three]
+  rfl
+
+/-- The `(0, 2)` entry of `Φ (c·|1⟩⟨1|) = c·|ψ⟩⟨ψ|` is `c * (12/25)`. -/
+theorem tilt_apply_single11_02 (c : ℂ) :
+    (tiltChannel.apply (single 1 1 c)) 0 2 = c * (12 / 25) := by
+  rw [tilt_apply_eq]
+  simp [tiltK0, tiltK1, tiltK2, Matrix.mul_apply, Fin.sum_univ_three, single_apply]
+  ring
+
+/-- **Which diagonal unitaries are symmetries of `tiltChannel`.** For `u` with
+`star (u i) * u i = 1` at every `i`: the channel is covariant under `X ↦ diag u * X * (diag u)ᴴ`
+exactly where `u 2 = u 0`. One way: the `(0, 2)` entries at `X = |1⟩⟨1|` are `12/25` and
+`u 0 * (12/25) * star (u 2)`. The other: `K₀` and `K₁` commute with `diag u`, and
+`K₂ * diag u = (u 1 * star (u 0)) • (diag u * K₂)`, so `covariant_of_phase` applies. -/
+theorem tilt_covariant_diagonal_iff (u : Fin 3 → ℂ) (hu : ∀ i, star (u i) * u i = 1) :
+    (∀ X, tiltChannel.apply (diagonal u * X * (diagonal u)ᴴ) =
+      diagonal u * tiltChannel.apply X * (diagonal u)ᴴ) ↔ u 2 = u 0 := by
+  constructor
+  · intro h
+    have h02 := congrFun (congrFun (h (single 1 1 1)) 0) 2
+    rw [diagonal_conj_single, tilt_apply_single11_02, diagonal_conjTranspose, mul_diagonal,
+      diagonal_mul, tilt_apply_single11_02, Pi.star_apply] at h02
+    linear_combination (25 / 12 : ℂ) * u 2 * h02 - u 2 * hu 1 + u 0 * hu 2
+  · intro h2 X
+    refine covariant_of_phase tiltChannel (c := ![1, 1, u 1 * star (u 0)]) (fun i => ?_)
+      (fun i => ?_) X
+    · fin_cases i
+      · simp
+      · simp
+      · show star (u 1 * star (u 0)) * (u 1 * star (u 0)) = 1
+        rw [star_mul', star_star]
+        linear_combination (u 0 * star (u 0)) * hu 1 + hu 0
+    · fin_cases i
+      · show tiltK0 * diagonal u = (1 : ℂ) • (diagonal u * tiltK0)
+        rw [tiltK0, single_mul_diag, diag_mul_single, one_smul, one_mul, mul_one]
+      · show tiltK1 * diagonal u = (1 : ℂ) • (diagonal u * tiltK1)
+        rw [tiltK1, single_mul_diag, diag_mul_single, one_smul, one_mul, mul_one]
+      · show tiltK2 * diagonal u = (u 1 * star (u 0)) • (diagonal u * tiltK2)
+        simp only [tiltK2, Matrix.add_mul, Matrix.mul_add, single_mul_diag, diag_mul_single,
+          smul_add, smul_single, smul_eq_mul, h2]
+        congr 2
+        all_goals first
+          | linear_combination (-(3 / 5 : ℂ) * u 1) * hu 0
+          | linear_combination (-(4 / 5 : ℂ) * u 1) * hu 0
+
+/-- The unitary group of `H`: `U t = exp ((t * I) • H)`, the matrix exponential. -/
+noncomputable def tiltGroup (t : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=
+  NormedSpace.exp (((t : ℂ) * Complex.I) • tiltH)
+
+/-- `U t = diag (e^{i t h})` with `h = (0, 16/25, 1)`. -/
+theorem tiltGroup_eq (t : ℝ) :
+    tiltGroup t = diagonal fun i => Complex.exp (t * Complex.I * tiltV i) :=
+  exp_smul_real_diagonal t tiltV
+
+/-- `U t` is unitary. -/
+theorem tiltGroup_unitary (t : ℝ) : (tiltGroup t)ᴴ * tiltGroup t = 1 := by
+  rw [tiltGroup_eq, diagonal_conjTranspose, diagonal_mul_diagonal, ← diagonal_one]
+  congr 1
+  funext i
+  exact star_exp_mul_I_mul_exp t (tiltV i)
+
+/-- **The unitary group of the conserved `H` is a symmetry exactly at `e^{it} = 1`.** For every
+real `t`: `tiltChannel` is covariant under `X ↦ U t * X * (U t)ᴴ` exactly where `e^{it} = 1`. -/
+theorem tilt_exp_covariant_iff (t : ℝ) :
+    (∀ X, tiltChannel.apply (tiltGroup t * X * (tiltGroup t)ᴴ) =
+      tiltGroup t * tiltChannel.apply X * (tiltGroup t)ᴴ) ↔ Complex.exp (t * Complex.I) = 1 := by
+  rw [tiltGroup_eq, tilt_covariant_diagonal_iff _ (fun i => star_exp_mul_I_mul_exp t (tiltV i))]
+  simp [tiltV]
+
+/-- **Wall: a conserved observable need not generate a symmetry.** The Hermitian
+`H = diag(0, 16/25, 1)` is fixed by the dual map of `tiltChannel` and does not commute with its
+Kraus operators; `U = exp ((π * I) • H)` is unitary; and the channel is not covariant under
+`X ↦ U * X * Uᴴ` (`tilt_exp_covariant_iff`, `e^{iπ} = -1`). Under a faithful invariant state a
+fixed observable does generate symmetries (`SchwarzGap.covariant_exp_of_fixed_of_faithful_state`);
+`SchwarzGap.exp_symmetry_state_wall` states this wall with the missing state. -/
+theorem wall_conserved_not_symmetry :
+    tiltHᴴ = tiltH ∧ tiltChannel.adjoint tiltH = tiltH ∧
+    ¬ (∀ i, tiltH * tiltChannel.kraus i = tiltChannel.kraus i * tiltH) ∧
+    (tiltGroup Real.pi)ᴴ * tiltGroup Real.pi = 1 ∧
+    ¬ ∀ X, tiltChannel.apply (tiltGroup Real.pi * X * (tiltGroup Real.pi)ᴴ) =
+      tiltGroup Real.pi * tiltChannel.apply X * (tiltGroup Real.pi)ᴴ := by
+  refine ⟨tiltH_conjTranspose, tilt_adjoint_H, tilt_not_commute, tiltGroup_unitary _,
+    fun h => ?_⟩
+  have e := (tilt_exp_covariant_iff Real.pi).mp h
+  rw [Complex.exp_pi_mul_I] at e
+  norm_num at e
+
+end TiltWall
+
+/-! ## The commutative case: a finite stochastic matrix -/
+
+section Classical
+
+open SymmetryLadderD
+
+variable {σ : Type*} [Fintype σ] [DecidableEq σ]
+
+/-- The Kraus operator `√(P i j) · |j⟩⟨i|` for the step from `i` to `j`. -/
+noncomputable def classicalKraus (P : σ → σ → ℝ) (k : σ × σ) : Matrix σ σ ℂ :=
+  single k.2 k.1 ((Real.sqrt (P k.1 k.2) : ℝ) : ℂ)
+
+theorem star_sqrt_mul_sqrt {x : ℝ} (hx : 0 ≤ x) :
+    star ((Real.sqrt x : ℝ) : ℂ) * ((Real.sqrt x : ℝ) : ℂ) = (x : ℂ) := by
+  rw [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, Real.mul_self_sqrt hx]
+
+omit [Fintype σ] in
+theorem sum_single_same {ι' : Type*} [Fintype ι'] (i : σ) (x : ι' → ℂ) :
+    ∑ j, single i i (x j) = single i i (∑ j, x j) := by
+  ext a b
+  simp only [Matrix.sum_apply, single_apply]
+  split_ifs <;> simp
+
+/-- A stochastic matrix as a Kraus channel. -/
+noncomputable def classicalChannel {P : σ → σ → ℝ} (hP : Stochastic P) :
+    KrausChannel (σ × σ) σ σ where
+  kraus := classicalKraus P
+  tp := by
+    simp only [classicalKraus, conjTranspose_single, single_mul_single_same]
+    rw [Fintype.sum_prod_type]
+    simp only [star_sqrt_mul_sqrt (hP.nonneg _ _), sum_single_same]
+    rw [← sum_single_one]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Complex.ofReal_sum, hP.rows i, Complex.ofReal_one]
+
+/-- On diagonal matrices the dual map is the averaging: `Φ.adjoint (diag d) = diag (P d)`. -/
+theorem classical_adjoint_diagonal {P : σ → σ → ℝ} (hP : Stochastic P) (d : σ → ℂ) :
+    (classicalChannel hP).adjoint (diagonal d) =
+      diagonal fun i => ∑ j, (P i j : ℂ) * d j := by
+  simp only [KrausChannel.adjoint, classicalChannel, classicalKraus, conjTranspose_single,
+    single_mul_mul_single, diagonal_apply_eq]
+  rw [Fintype.sum_prod_type]
+  simp only [sum_single_same]
+  rw [← sum_single_eq_diagonal]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  congr 1
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [mul_comm (star _) (d j), mul_assoc, star_sqrt_mul_sqrt (hP.nonneg i j), mul_comm]
+
+/-- A diagonal matrix commutes with `s · |j⟩⟨i|` exactly where `s = 0` or `d j = d i`. -/
+theorem diagonal_commute_single_iff (d : σ → ℂ) (i j : σ) (s : ℂ) :
+    diagonal d * single j i s = single j i s * diagonal d ↔ s = 0 ∨ d j = d i := by
+  constructor
+  · intro h
+    have hji := congrFun (congrFun h j) i
+    rw [diagonal_mul, mul_diagonal, single_apply_same] at hji
+    by_cases hs : s = 0
+    · exact Or.inl hs
+    · exact Or.inr (mul_right_cancel₀ hs (by rw [hji, mul_comm]))
+  · rintro (rfl | h)
+    · rw [single_zero, Matrix.mul_zero, Matrix.zero_mul]
+    · ext a b
+      rw [diagonal_mul, mul_diagonal, single_apply]
+      split_ifs with hab
+      · rcases hab with ⟨rfl, rfl⟩
+        rw [h, mul_comm]
+      · rw [mul_zero, zero_mul]
+
+/-- For a real reading `g`, the dual map fixes `diag g` exactly where `P g = g`. -/
+theorem classical_fixed_iff {P : σ → σ → ℝ} (hP : Stochastic P) (g : σ → ℝ) :
+    (classicalChannel hP).adjoint (diagonal fun i => (g i : ℂ)) = diagonal (fun i => (g i : ℂ))
+      ↔ ∀ i, avg P g i = g i := by
+  rw [classical_adjoint_diagonal, diagonal_injective.eq_iff, funext_iff]
+  refine forall_congr' fun i => ?_
+  rw [avg, ← Complex.ofReal_inj]
+  push_cast
+  rfl
+
+/-- **The finite-chain law as the commutative case.** For a stochastic matrix `P` and a real
+reading `f`: `P f = f` and `P (f^2) = f^2` exactly where `f j = f i` whenever `P i j > 0`. The
+statement of `SymmetryLadderD.conserved_and_square_iff`, proved here by
+`fixed_and_sq_iff_commute_of_hermitian` at the channel with Kraus operators `√(P i j)·|j⟩⟨i|`. -/
+theorem conserved_and_square_iff_by_kraus {P : σ → σ → ℝ} (hP : Stochastic P) (f : σ → ℝ) :
+    ((∀ i, avg P f i = f i) ∧ (∀ i, avg P (fun j => f j ^ 2) i = f i ^ 2)) ↔
+      ∀ i j, 0 < P i j → f j = f i := by
+  set A : Matrix σ σ ℂ := diagonal fun i => (f i : ℂ) with hAdef
+  have hA : Aᴴ = A := by
+    rw [hAdef, diagonal_conjTranspose]
+    congr 1
+    funext i
+    exact Complex.conj_ofReal _
+  have hAA : A * A = diagonal fun i => (((fun j => f j ^ 2) i : ℝ) : ℂ) := by
+    rw [hAdef, diagonal_mul_diagonal]
+    congr 1
+    funext i
+    push_cast
+    ring
+  rw [← classical_fixed_iff hP f, ← classical_fixed_iff hP (fun j => f j ^ 2), ← hAdef, ← hAA,
+    fixed_and_sq_iff_commute_of_hermitian (classicalChannel hP) hA]
+  constructor
+  · intro hc i j hij
+    have h := (diagonal_commute_single_iff _ i j _).mp (hc (i, j))
+    rcases h with h | h
+    · exfalso
+      have h0 : Real.sqrt (P i j) = 0 := by exact_mod_cast h
+      rw [Real.sqrt_eq_zero'] at h0
+      exact absurd hij (not_lt.mpr h0)
+    · exact_mod_cast h
+  · rintro hc ⟨i, j⟩
+    show diagonal _ * single j i _ = single j i _ * diagonal _
+    rw [diagonal_commute_single_iff]
+    rcases (hP.nonneg i j).lt_or_eq with h | h
+    · exact Or.inr (by rw [hc i j h])
+    · left
+      rw [← h, Real.sqrt_zero, Complex.ofReal_zero]
+
+end Classical
+
+end SymmetryLadderF
+
+open SymmetryLadderF in
+#print axioms covariant_of_phase
+open SymmetryLadderF in
+#print axioms phase_modulus_wall
+open SymmetryLadderF in
+#print axioms wall_fixed_not_covariant
+open SymmetryLadderF in
+#print axioms wallChannel_apply_restState
+open SymmetryLadderF in
+#print axioms fixed_iff_commute_of_isometry
+open SymmetryLadderF in
+#print axioms covariant_of_fixed_isometry
+open SymmetryLadderF in
+#print axioms wall_fixed_invertible_not_covariant
+open SymmetryLadderF in
+#print axioms covariant_exp_of_commute
+open SymmetryLadderF in
+#print axioms exp_smul_real_diagonal
+open SymmetryLadderF in
+#print axioms wallChannel_covariant_diagonal
+open SymmetryLadderF in
+#print axioms wallChannel_covariant_exp_A3
+open SymmetryLadderF in
+#print axioms tilt_covariant_diagonal_iff
+open SymmetryLadderF in
+#print axioms tilt_exp_covariant_iff
+open SymmetryLadderF in
+#print axioms wall_conserved_not_symmetry

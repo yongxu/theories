@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/mp-round3-2026-11-30/lanes/imp2/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-aa9b59d8ef286cba",
+  "modules": 116,
+  "ran": [
+    "Becoming.InternalModelSufficiency",
+    "BecomingInternalModelSufficiencyAxiomAudit"
+  ],
+  "reused": 115,
+  "unclean": [],
+  "audits": {
+    "Becoming.InternalModelSufficiency": {
+      "theorems": 27,
+      "declarations": 41,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.InternalModelSufficiency": 0.501,
+    "BecomingInternalModelSufficiencyAxiomAudit": 0.384
+  }
+}

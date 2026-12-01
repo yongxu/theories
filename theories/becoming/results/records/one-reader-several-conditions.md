@@ -70,6 +70,8 @@ Pinwheel scheduling (Holte, Mok, Rosier, Tulchinsky and Varvel 1989), motivated 
 - related, not a proved adapter: [two-sided-regulation-and-late-reading](two-sided-regulation-and-late-reading.md). Regulation reads one condition at a time; here one reader reads several, one a step.
 - related, not a proved adapter: [what-pooled-coupling-reaches](what-pooled-coupling-reaches.md). A pool reaches the union of its members' closures; here a pool naming k conditions a step carries k times what one reader carries.
 
+**Used by:** [prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them](prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

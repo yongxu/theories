@@ -1,0 +1,495 @@
+"""Row WS's wisdom store (tools/research/wisdom.py): the text rule, the decoders, the store-wide check, search and pages."""
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.research import wisdom  # noqa: E402
+
+REG = wisdom.load_registry()
+
+
+def jsonl(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+
+
+def saying(sid, text='道可道', lang='lzh', system='chinese/daoist/laozi', **kw):
+    d = {'id': sid, 'text': text, 'lang': lang, 'script': 'Hant', 'system': system, 'work': 'w', 'locator': 'l',
+         'period': 'p', 'basis': 'cited', 'edition': 'e', 'renderings': [], 'derives_from': []}
+    d.update(kw)
+    return d
+
+
+class Registry(unittest.TestCase):
+    def test_every_relation_is_defined_in_both_languages_and_decided_by_a_numbered_step(self):
+        self.assertEqual(set(REG['relation_meanings']), set(REG['relations']))
+        for rel, m in REG['relation_meanings'].items():
+            self.assertTrue(m.get('en') and m.get('zh'), rel)
+        steps = REG['relation_tests']
+        self.assertEqual([t['step'] for t in steps], list(range(1, len(steps) + 1)))
+        decided = {r for t in steps for r in t['decides']}
+        self.assertEqual(decided, set(REG['relations']))
+        for t in steps:
+            self.assertTrue(t.get('en') and t.get('zh'), t['step'])
+
+
+class TextRule(unittest.TestCase):
+    def test_canonical_equivalents_alike_compatibility_ideographs_distinct(self):
+        self.assertEqual(wisdom.canon('ά'), wisdom.canon('ά'))      # Greek oxia and tonos
+        self.assertNotEqual(wisdom.canon('欄'), wisdom.canon('欄'))   # 欄 compatibility against unified
+        self.assertEqual(wisdom.canon('欄'), '欄')
+
+    def test_fold_drops_semitic_marks_keeps_latin_diacritics(self):
+        self.assertEqual(wisdom.fold('ٱلْمِيزَانَ'), wisdom.fold('الميزان'))
+        self.assertEqual(wisdom.fold('Dharma'), 'dharma')
+        self.assertNotEqual(wisdom.fold('ātman'), wisdom.fold('atman'))
+
+
+class Decoders(unittest.TestCase):
+    def test_bilara_segments_in_order(self):
+        raw = json.dumps({'sn1:1.1': 'Evaṁ me sutaṁ— ', 'sn1:1.2': 'ekaṁ samayaṁ'}).encode()
+        self.assertTrue(wisdom.match_in('sutaṁ— ekaṁ', raw, 'bilara', 'exact'))
+
+    def test_tei_drops_notes_and_readings_and_joins_unbroken_lines(self):
+        raw = ('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><title>x</title></teiHeader><text><body><p>'
+               'αὐτὸ τὸ ἴ<lb break="no"/>σον<note>a note</note>, <app><lem>καλόν</lem><rdg>κακόν</rdg></app></p></body></text></TEI>')
+        self.assertTrue(wisdom.match_in('αὐτὸ τὸ ἴσον, καλόν', raw.encode(), 'tei', 'exact'))
+        self.assertFalse(wisdom.match_in('κακόν', raw.encode(), 'tei', 'exact'))
+
+    def test_mediawiki_converter_marks_templates_and_indent(self):
+        raw = json.dumps({'query': {'pages': [{'revisions': [{'slots': {'main': {
+            'content': ':侯服-{于}-周，{{註|x}}天命靡常。\n[[文王|文王]]'}}}]}]}}, ensure_ascii=False).encode()
+        self.assertTrue(wisdom.match_in('侯服于周，天命靡常。', raw, 'mediawiki', 'exact'))
+
+    def test_html_whitespace_even(self):
+        raw = '<p>quis custodiet ipsos<br>\ncustodes?</p>'.encode()
+        self.assertTrue(wisdom.match_in('quis custodiet ipsos custodes?', raw, 'html', 'ws-even'))
+        self.assertEqual(wisdom.find_match('quis custodiet ipsos custodes?', raw), ('html', 'ws-even'))
+
+
+class StoreCheck(unittest.TestCase):
+    def test_one_id_in_two_passes_is_one_error_at_the_later_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d, 'r-a'), Path(d, 'r-b')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-x')])
+            jsonl(b / 'sayings.jsonl', [saying('s-chinese-x')])
+            rep = wisdom.Report()
+            wisdom.check_folders([str(a), str(b)], [], REG, d, rep)
+            dup = [e for e in rep.errors if 'also held' in e]
+            self.assertEqual(len(dup), 1)
+            self.assertIn('r-b', dup[0])
+
+    def test_unknown_language_and_script_are_errors_against_the_standards(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-y', lang='qqq', script='Xyzw')])
+            rep = wisdom.Report()
+            wisdom.check_folders([str(a)], [], REG, d, rep)
+            self.assertTrue(any('not in ISO 639-3' in e for e in rep.errors))
+            self.assertTrue(any('not in ISO 15924' in e for e in rep.errors))
+
+    def test_a_stored_source_must_be_tracked(self):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(['git', 'init', '-q', d], check=True)
+            Path(d, 'src.txt').write_text('道可道', encoding='utf-8')
+            sha = wisdom.sha256_of(os.path.join(d, 'src.txt'))
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-z', basis='stored', path='src.txt', sha256=sha)])
+            wisdom.tracked.cache_clear()
+            rep = wisdom.Report()
+            wisdom.check_sayings(wisdom.gather(str(a), rep)['sayings'], REG, d, rep)
+            self.assertTrue(any('not tracked in git' in e for e in rep.errors))
+            subprocess.run(['git', '-C', d, 'add', 'src.txt'], check=True)
+            wisdom.tracked.cache_clear()
+            rep = wisdom.Report()
+            wisdom.check_sayings(wisdom.gather(str(a), rep)['sayings'], REG, d, rep)
+            self.assertEqual(rep.errors, [])
+            wisdom.tracked.cache_clear()
+
+    def test_a_case_naming_no_live_record_is_an_error_and_cases_are_indexed(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-w')])
+            link = {'saying': 's-chinese-w', 'wisdom': 'w-measure', 'cases': ['law-x', 'law-gone'], 'relation': 'scope',
+                    'part': 'p', 'note': 'n', 'read_by': 'r', 'checked': False}
+            jsonl(a / 'links.jsonl', [link])
+            rep = wisdom.Report()
+            rows_by = wisdom.gather(str(a), rep)
+            wisdom.check_links(rows_by['links'], REG, {'s-chinese-w': ''}, {'law-x'}, rep)
+            case_errors = [e for e in rep.errors if 'case ' in e]
+            self.assertEqual(len(case_errors), 1)
+            self.assertIn("case 'law-gone' is not a live result record", case_errors[0])
+            rep2 = wisdom.Report()      # a no-counterpart link may keep the wisdom node it was read against, not a law
+            where = str(a / 'links.jsonl')
+            nc = [(where, {**link, 'relation': 'no-counterpart', 'cases': ['law-x']}),
+                  (where, {**link, 'relation': 'no-counterpart', 'cases': []})]
+            wisdom.check_links(nc, REG, {'s-chinese-w': ''}, {'law-x'}, rep2)
+            self.assertEqual(rep2.warnings['no-counterpart names a law under cases'], 1)
+            self.assertEqual(rep2.warnings['no-counterpart names a law as its wisdom'], 0)
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, {str(a): rows_by}, REG, {'law-x'}, checks={})
+            self.assertEqual(conn.execute('SELECT wisdom, record FROM wisdom_link_case ORDER BY record').fetchall(),
+                             [('w-measure', 'law-gone'), ('w-measure', 'law-x')])
+
+
+class IndexAndPages(unittest.TestCase):
+    def build(self, d):
+        rec = Path(d, 'theories', 'becoming', 'results', 'records')
+        rec.mkdir(parents=True)
+        (rec / 'law-x.json').write_text(json.dumps({'id': 'law-x', 'title': {'en': 'Law X', 'zh': '律 X'},
+                                                    'statement': {'en': 'X holds.'}, 'status': 'recorded-checked'}), encoding='utf-8')
+        a = Path(d, 'r-a')
+        jsonl(a / 'sayings.jsonl', [saying('s-chinese-a', '天命靡常'), saying('s-chinese-b', '同則不繼'),
+                                    saying('s-chinese-c', '天命靡常', derives_from=[{'saying': 's-chinese-a', 'kind': 'quotation'}])])
+        jsonl(a / 'links.jsonl', [
+            {'saying': 's-chinese-a', 'wisdom': 'law-x', 'relation': 'agreement', 'part': 'p', 'note': 'n', 'read_by': 'r', 'checked': False},
+            {'saying': 's-chinese-b', 'wisdom': 'law-x', 'relation': 'contrary-reading', 'part': 'q', 'note': 'm', 'read_by': 'r', 'checked': False},
+            {'saying': 's-chinese-c', 'wisdom': 'law-x', 'relation': 'scope', 'part': '', 'note': '', 'read_by': 'r', 'checked': False}])
+        rep = wisdom.Report()
+        rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
+        conn = sqlite3.connect(':memory:')
+        wisdom.index_tables(conn, rows_by, REG, {'law-x'}, checks={('s-chinese-a', 'law-x'): {'verdict': 'agree'}})
+        return conn
+
+    def test_lines_count_a_quotation_once_and_search_short_han(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            lines, sayings = conn.execute("SELECT lines, sayings FROM wisdom_reach WHERE wisdom = 'law-x'").fetchone()
+            self.assertEqual((lines, sayings), (2, 3))
+            self.assertEqual(sorted(wisdom.search(conn, '天命')), ['s-chinese-a', 's-chinese-c'])
+
+    def test_page_puts_the_law_first_agreement_before_contrary_and_marks_second_reads(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            self.assertEqual(wisdom.write_pages(str(out), conn, d), 1)
+            text = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertLess(text.index('**The law**'), text.index('## Where the sayings meet it'))
+            self.assertLess(text.index('## Where the sayings meet it'), text.index('## Where they diverge'))
+            self.assertIn('**checked** by a second reader', text)
+            self.assertIn('not read by a second reader', text)
+            self.assertIn('<span lang="lzh-Hant">天命靡常</span>', text)
+
+    def test_a_saying_read_under_a_wisdom_node_shows_on_each_case_law_page_and_two_links_do_not_cross(self):
+        with tempfile.TemporaryDirectory() as d:
+            rec = Path(d, 'theories', 'becoming', 'results', 'records')
+            rec.mkdir(parents=True)
+            for law in ('law-x', 'law-y'):
+                (rec / f'{law}.json').write_text(json.dumps({'id': law, 'title': {'en': law.upper()}, 'statement': {'en': 's'}}),
+                                                 encoding='utf-8')
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-n', '知足不辱')])
+            jsonl(a / 'links.jsonl', [
+                {'saying': 's-chinese-n', 'wisdom': 'w-measure', 'cases': ['law-x'], 'relation': 'scope', 'part': 'p1', 'note': 'n',
+                 'read_by': 'r', 'checked': False},
+                {'saying': 's-chinese-n', 'wisdom': 'w-measure', 'cases': ['law-y'], 'relation': 'divergence', 'part': 'p2', 'note': 'n',
+                 'read_by': 'r', 'checked': False}])
+            rep = wisdom.Report()
+            rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x', 'law-y'}, checks={})
+            self.assertEqual(conn.execute("SELECT law, relation FROM wisdom_law_link ORDER BY law").fetchall(),
+                             [('law-x', 'scope'), ('law-y', 'divergence')])
+            out = Path(d, 'pages')
+            self.assertEqual(wisdom.write_pages(str(out), conn, d), 2)
+            x = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertIn('**scope** (read under the wisdom `w-measure`, of which this law is a case): p1', x)
+            self.assertNotIn('p2', x)
+
+    def test_pages_behind_the_store_are_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            self.assertEqual(wisdom.pages_behind(conn, str(out), d), [])
+            (out / 'law-x.md').write_text('edited by hand\n', encoding='utf-8')
+            (out / 'old-law.md').write_text('left over\n', encoding='utf-8')
+            self.assertEqual(wisdom.pages_behind(conn, str(out), d), ['law-x.md', 'old-law.md'])
+            wisdom.write_pages(str(out), conn, d)
+            self.assertEqual(wisdom.pages_behind(conn, str(out), d), [])
+            self.assertFalse((out / 'old-law.md').exists())
+
+    def test_contrary_page_lists_every_contrary_reading_by_its_law_with_where_it_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'contrary.md').read_text(encoding='utf-8')
+            self.assertIn('## Law X', text)
+            self.assertIn('<span lang="lzh-Hant">同則不繼</span>', text)
+            self.assertIn('**The part the law reads against:** q', text)
+            self.assertNotIn('天命靡常', text)                      # agreement and scope are not listed
+            self.assertIn('(contrary.md)', (out / 'README.md').read_text(encoding='utf-8'))
+
+    def test_frontier_page_counts_what_the_laws_prove_against_what_they_leave_beside(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'frontier.md').read_text(encoding='utf-8')
+            self.assertIn('| agreement | 1 | 33% |', text)
+            self.assertIn('| contrary-reading | 1 | 33% |', text)
+            self.assertIn('(frontier.md)', (out / 'README.md').read_text(encoding='utf-8'))
+
+
+CREDITS = {'en': 'reaching the extreme', 'zh': '到达极端'}
+
+
+class Situations(unittest.TestCase):
+    """Ren, 1 December 2026: where a saying holds and where it fails is mapped, each with its law and witness; version 7
+    reads the relation off the map (holds and fails: situational; holds only: scope or agreement; fails only:
+    contrary-reading)."""
+    HOLDS = {'holds': 'holds', 'where': {'en': 'the next level is what demand leaves', 'zh': '下一水平为需求所余'},
+             'law': 'law-x', 'declarations': ['A.turns'], 'extent': 'every', 'basis': 'class',
+             'witness': {'kind': 'lean', 'name': 'A.turns', 'existence': 'A.turns_exists'}}
+    FAILS = {'holds': 'fails', 'where': 'the step keeps order', 'law': 'law-x', 'declarations': ['A.rests'],
+             'extent': 'every', 'basis': 'class',
+             'witness': {'kind': 'argued', 'detail': 'x ↦ min(x+1, 2) from 0; each premise met because …'}}
+    DECIDES = {'holds': 'decides', 'where': 'a run turns only where the step breaks order', 'law': 'law-x',
+               'declarations': ['A.absent'], 'separates': [1, 2]}
+
+    def root(self, d):
+        Path(d, 'L').mkdir()
+        Path(d, 'L', 'A.lean').write_text('namespace A\ntheorem turns : True := trivial\ntheorem rests : True := trivial\nend A\n',
+                                          encoding='utf-8')
+        rec = Path(d, 'theories', 'becoming', 'results', 'records')
+        rec.mkdir(parents=True)
+        (rec / 'law-x.json').write_text(json.dumps({'id': 'law-x', 'title': {'en': 'Law X'}, 'statement': {'en': 'X holds.'},
+                                                    'status': 'recorded-checked', 'proof_bindings': [{'source': 'L/A.lean'}]}),
+                                        encoding='utf-8')
+
+    def check(self, d, link):
+        a = Path(d, 'r-a')
+        jsonl(a / 'sayings.jsonl', [saying('s-chinese-a', '否極泰來')])
+        jsonl(a / 'links.jsonl', [{'saying': 's-chinese-a', 'wisdom': 'law-x', 'read_by': 'r', 'checked': False, **link}])
+        rep = wisdom.Report()
+        rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
+        return rep, rows_by
+
+    def test_situational_is_a_relation_decided_by_a_step(self):
+        self.assertIn('situational', REG['relations'])
+        self.assertIn('situational', REG['relation_meanings'])
+        self.assertTrue(any('situational' in t['decides'] for t in REG['relation_tests']))
+
+    def test_the_relation_is_read_off_the_map(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            for rel in ('contrary-reading', 'situational'):
+                rep, _ = self.check(d, {'relation': rel})
+                self.assertIn('situations owed: where the saying holds and where it fails, each with its law and witness', rep.warnings)
+            for rel, sits, ok in (('situational', [self.HOLDS, self.FAILS, self.DECIDES], True),
+                                  ('contrary-reading', [self.HOLDS, self.FAILS], False),     # a proved side: situational
+                                  ('contrary-reading', [self.FAILS], True),
+                                  ('scope', [self.HOLDS], True), ('scope', [self.HOLDS, self.FAILS], False),
+                                  ('situational', [self.FAILS], False), ('divergence', [self.FAILS], False)):
+                rep, _ = self.check(d, {'relation': rel, 'situations': sits})
+                self.assertEqual(not any('read off the map' in e for e in rep.errors), ok, (rel, [x['holds'] for x in sits]))
+
+    def test_a_situational_link_holds_on_every_course_and_its_decides_separates(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            weak = {**self.HOLDS, 'extent': 'share-to-one'}
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [weak, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))   # a weak holding is no holds side
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [weak, self.FAILS]})
+            self.assertEqual(rep.errors, [])                                                  # the truthful map of "always"
+            weighted = {**self.HOLDS, 'extent': 'every-weighted'}        # every course that carries weight: a holds side
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [weighted, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS,
+                                    'situations': [{**self.HOLDS, 'extent': 'positive-share'}, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))
+            part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
+                    'clause': {'en': 'the return is proved; the fixed order of six forms is not', 'zh': '复归得证；六体之定序未证'}}
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [part, self.FAILS]})
+            self.assertEqual(rep.errors, [])                                                  # a part is never a holds side
+            rep, _ = self.check(d, {'relation': 'divergence', 'situations': [{k: v for k, v in part.items() if k != 'clause'}]})
+            self.assertTrue(any('a part names in its clause' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {**self.DECIDES, 'separates': [1, 1]}]})
+            self.assertTrue(any('separates names one holds entry and one fails entry' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {k: v for k, v in self.DECIDES.items() if k != 'separates'}]})
+            self.assertTrue(any('names the holds and fails entries it separates' in e for e in rep.errors))
+            outside = {'holds': 'outside', 'where': 'an inflow matching every request', 'law': 'law-x', 'declarations': ['A.turns']}
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.FAILS, outside]})
+            self.assertEqual(rep.errors, [])
+
+    def test_each_situation_has_a_live_law_declarations_extent_basis_and_a_witness(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [self.HOLDS, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            self.assertIn("a situation names a declaration not found in its law's Lean files", rep.warnings)   # A.absent
+            bad = [{**self.FAILS, 'witness': {'kind': 'argued'}}, {**self.HOLDS, 'law': 'law-gone'},
+                   {**self.HOLDS, 'holds': 'sometimes'}, {**self.FAILS, 'declarations': []},
+                   {**self.HOLDS, 'extent': 'mostly'}, {**self.FAILS, 'basis': 'hope'}]
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': bad})
+            for why in ('argued witness says', "'law-gone' is not a live", 'holds is one of', 'declarations names',
+                        'extent is one of', 'basis is class'):
+                self.assertTrue(any(why in e for e in rep.errors), why)
+
+    def test_a_map_with_a_boundary_owes_what_the_saying_credits(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('credits says what the saying itself says brings its outcome' in e for e in rep.errors))
+
+    def write_map(self, d, **over):
+        m = {'record': 'law-x', 'owner': 'WD', 'written_by': 'w', 'checked_by': 'c', 'entries': [
+            {'id': 'turns', 'kind': 'region', 'where': {'en': 'the step breaks order', 'zh': '步破序'},
+             'proves': {'en': 'every run turns'}, 'extent': 'every', 'basis': 'class', 'declarations': ['A.turns'],
+             'witness': {'kind': 'lean', 'name': 'A.turns'}},
+            {'id': 'rests', 'kind': 'region', 'where': 'the step keeps order', 'proves': 'a run rests at its extreme on a share tending to one',
+             'extent': 'share-to-one', 'basis': 'class', 'declarations': ['A.rests'], 'witness': {'kind': 'argued', 'detail': 'x ↦ min(x+1, 2)'}},
+            {'id': 'order', 'kind': 'decides', 'where': 'the step breaks order', 'form': 'necessary',
+             'separates': ['turns', 'rests'], 'declarations': ['A.turns']}]}
+        m.update(over)
+        Path(d, 'theories', 'becoming', 'results', 'wisdom', 'maps').mkdir(parents=True, exist_ok=True)
+        Path(d, 'theories', 'becoming', 'results', 'wisdom', 'maps', 'law-x.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf-8')
+
+    def test_outside_and_part_entries_index_and_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            outside = {'holds': 'outside', 'where': 'an inflow matching every request', 'law': 'law-x', 'declarations': ['A.turns']}
+            part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
+                    'clause': {'en': 'the return is proved; the order of six forms is not'}}
+            rep, rows_by = self.check(d, {'relation': 'contrary-reading', 'situations': [self.FAILS, outside, part]})
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})           # the table's constraint takes every kind
+            text = '\n'.join(wisdom._situations(conn, 1))
+            self.assertIn('**Outside what the saying says** where an inflow matching every request', text)
+            self.assertIn('**Proves only part of it** where the return alone: the return is proved', text)
+
+    def test_one_actual_bearer_is_decided_by_class_laws_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            example = {**self.HOLDS, 'basis': 'example'}
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])                              # a recorded example is a holds side for a kind
+            rep, rows_by = self.check(d, {'relation': 'situational', 'bearer': 'one', 'credits': CREDITS,
+                                          'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))   # not for one bearer
+            rep, rows_by = self.check(d, {'relation': 'contrary-reading', 'bearer': 'one', 'credits': CREDITS,
+                                          'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})
+            self.assertIn('About one actual bearer: only class laws decide', '\n'.join(wisdom._situations(conn, 1)))
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'bearer': 'many', 'situations': [self.FAILS]})
+            self.assertTrue(any('bearer, where given, is "one"' in e for e in rep.errors))
+
+    def test_a_laws_map_is_checked_once_and_sayings_are_placed_on_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            self.write_map(d)
+            placed = [{'at': 'law-x#turns', 'holds': 'holds', 'extent': 'every', 'clause': {'en': 'at its extreme', 'zh': '于其极'}},
+                      {'at': 'law-x#rests', 'holds': 'fails', 'extent': 'share-to-one'},
+                      {'at': 'law-x#order', 'holds': 'decides'}]
+            rep, rows_by = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': placed})
+            self.assertEqual(rep.errors, [])
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [{**placed[1], 'extent': 'every'}]})
+            self.assertTrue(any('exceeds what the map proves there (share-to-one)' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [{'at': 'law-x#nowhere', 'holds': 'fails', 'extent': 'some'}]})
+            self.assertTrue(any("names no entry of a law's map" in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'credits': CREDITS,
+                                    'situations': [placed[1] | {'extent': 'some'}, {'at': 'law-x#turns', 'holds': 'decides'}]})
+            self.assertTrue(any('a decides placement cites a boundary' in e for e in rep.errors))
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertLess(text.index("## The law's map"), text.index('## Where they hold in some situations'))
+            self.assertIn('- **`turns`** where the step breaks order (步破序). The laws prove: every run turns (on every course', text)
+            self.assertIn('  - holds for `s-chinese-a`', text)
+            self.assertIn('**`order`, what decides**: only where the step breaks order, between `turns | rests`', text)
+            self.assertIn('**The saying credits** reaching the extreme (到达极端).', text)
+            self.assertIn('**Holds** (on every course) where the step breaks order (步破序): at its extreme (于其极)', text)
+            front = (out / 'frontier.md').read_text(encoding='utf-8')
+            self.assertIn('Credited, not yet judged', front)
+            self.assertIn('`s-chinese-a` ([law-x](law-x.md)): reaching the extreme', front)
+
+    def test_a_map_names_its_record_owner_and_two_regions_a_boundary_separates(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            self.write_map(d, owner='', record='law-y', entries=[
+                {'id': 'a', 'kind': 'region', 'where': 'w', 'proves': 'p', 'extent': 'always', 'basis': 'class',
+                 'declarations': ['A.turns'], 'witness': {'kind': 'lean', 'name': 'A.turns'}},
+                {'id': 'a', 'kind': 'decides', 'where': 'w', 'form': 'iff', 'separates': ['a', 'law-z#b'], 'declarations': ['A.turns']}])
+            rep, _ = self.check(d, {'relation': 'divergence'})
+            for why in ("a map is named by its record", 'owner names the row', "entry id 'a' is used twice", 'extent is one of',
+                        'form is one of', 'separates names two regions'):
+                self.assertTrue(any(why in e for e in rep.errors), why)
+            unplaced = sqlite3.connect(':memory:')
+            self.write_map(d)
+            _, rows_by = self.check(d, {'relation': 'divergence'})
+            wisdom.index_tables(unplaced, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            front = wisdom.frontier_page(unplaced)
+            self.assertIn("## Regions of the laws' maps no saying is placed on", front)
+            self.assertIn('`rests`: the step keeps order', front)
+            self.write_map(d, partial={'en': 'law 3 is not yet mapped', 'zh': '第三律尚未映射'})
+            _, rows_by = self.check(d, {'relation': 'divergence'})
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            self.assertIn("## The laws' maps not yet whole", wisdom.frontier_page(conn))
+            self.assertIn('*This map is partial:* law 3 is not yet mapped (第三律尚未映射)', '\n'.join(wisdom._law_map(conn, 'law-x')))
+
+    def test_the_pages_show_the_map_first(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            _, rows_by = self.check(d, {'relation': 'situational', 'part': 'q', 'note': 'm', 'credits': CREDITS,
+                                        'situations': [self.DECIDES, self.FAILS, self.HOLDS]})
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertIn('## Where they hold in some situations and fail in others', text)
+            h = text.index('**Holds** (on every course) where the next level is what demand leaves (下一水平为需求所余)')
+            f = text.index('**Fails** (on every course) where the step keeps order')
+            w = text.index('**What decides** where a run turns only where the step breaks order')
+            self.assertLess(h, f)
+            self.assertLess(f, w)
+            self.assertLess(w, text.index('**situational**'))             # the map comes before the relation
+            self.assertIn('witness `A.turns` in Lean; that such a case exists: A.turns_exists', text)
+            self.assertIn('witness argued, not in Lean: x ↦ min(x+1, 2)', text)
+
+
+class PacketRecord(unittest.TestCase):
+    def test_a_packet_carries_the_record_whole_and_leaves_out_its_readings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'L').mkdir()
+            (root / 'L' / 'A.lean').write_text(
+                'namespace A\ndef giving (n : Nat) : Nat := n\n@[simp] theorem keeps : True := trivial\n'
+                'theorem twice : True := trivial\nlemma twice : True := trivial\nend A\n', encoding='utf-8')
+            rec = {'id': 'r1', 'title': {'en': 'T'}, 'statement': {'en': 'S'}, 'hypotheses': [{'en': 'H'}],
+                   'laws': [{'en': 'L1', 'declarations': ['A.giving', 'A.keeps', 'A.twice', 'A.absent']}],
+                   'does_not_show': [{'en': 'D', 'kind': 'converse'}],
+                   'counterexamples': [{'path': 'L/A.lean', 'detail': {'en': 'C'}}],
+                   'correspondence': {'en': 'a reading'}, 'history': ['h'], 'references': ['ref'],
+                   'proof_bindings': [{'source': 'L/A.lean', 'receipt': 'r.json'}]}
+            d = root / 'theories' / 'becoming' / 'results' / 'records'
+            d.mkdir(parents=True)
+            (d / 'r1.json').write_text(json.dumps(rec), encoding='utf-8')
+            got = wisdom.packet_record('r1', str(root))
+            self.assertEqual(set(got), {'id', 'title', 'statement', 'hypotheses', 'laws', 'does_not_show', 'counterexamples'})
+            self.assertEqual(got['hypotheses'], ['H'])
+            self.assertEqual(got['does_not_show'], [{'claim': 'D', 'kind': 'converse'}])
+            self.assertEqual(got['counterexamples'], [{'detail': 'C', 'file': 'L/A.lean'}])
+            decls = got['laws'][0]['declarations']
+            self.assertEqual(decls[0], {'name': 'A.giving', 'kind': 'def', 'file': 'L/A.lean'})
+            self.assertEqual(decls[1], {'name': 'A.keeps', 'kind': 'theorem', 'file': 'L/A.lean'})
+            self.assertEqual(decls[2], {'name': 'A.twice'}, 'two heads: the builder cannot tell, so it gives the name only')
+            self.assertEqual(decls[3], {'name': 'A.absent'})
+            self.assertIsNone(wisdom.packet_record('nothing', str(root)))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,140 @@
+{
+ "lane": "measurement",
+ "read": "Frozen brief: BRIEF.md (all), FREEZE.md, LANES.md (measurement line), lanes/measurement/SCOUT.json and CRITIC.json (all). Lane files: overlay/Becoming/ScaleTypes.lean (all 644 lines), overlay/Becoming/LevelComparability.lean (all 1043 lines), build-ScaleTypes.json, build-LevelComparability.json (unclean [], with_axioms {}, 44+82 theorems), Lister.lean, lister.txt (all 48 rows). Stock opened: UnreadStandings.lean 95-140 and 370-400 (le_scaled, lt_scaled, sum_eq_scaled, eq_relabelled, lt_relabelled, stillAt_relabel_agree); Kernel/Modal.lean 40-55 and 210-300 (Box, Closed, Closed.not_entails/cannot_entail, ParamIndep, paramIndep_iff_closed, paramIndep_of_dynamics, ParamIndep.not_entails/_dep/cannot_entail/_dep/entails_iff_universal); Kernel/Enriched.lean 296-460 (Preorder, TotalPreorder, SafeOrder, NestedProfiles, total_safe_iff_nested, BoundedRankChain, strict_ascent_lower_bound/length_le); EvaluativeIndependence.lean 95-145, 426-475, 600-660, 725-745 (Independent.*, TwoOutcomePair, pairMin/pairMax, SwapInvariant, SortedMonotone, SumBetter, LexiMinBetter, componentMonotone_of_sortedMonotone, pairOrder_not_entails_both, aggregation_rule_not_entails_both, courseA/B); ScoreRepresentation.lean declaration list and no_nat_score_represents/above_iff/above_satisfies_comparison/never_outranked; Extension.lean Comparison.climbs/outgrows; WholeAmounts.lean not_falls_ever, Amounts.no_whole_reading; Learning.lean 600-676 (pairAt, tri, tri_mono, place_lt, pairAt_place); scale-irreducibility/ScaleIrreducibility/Core.lean 1-40, 225-260 (total_safe_iff_nested_profiles calls the kernel law); row SY joined-6 SymmetryLadder.lean 345-405 (MapFamily, Reaches, Invertible, reaches_symm_iff); row WD branch ArrowAggregation.lean WO and ranked (git show). Grepped stmts.jsonl (22,957 rows) for relabel shapes, Represent*, tri, add_add_add_comm, TotalPreorder builders, leximax, translation/ordinal/interval names; grepped the core for other TotalPreorder users and Decidable instances of LexiMinBetter/SumBetter (none), and the other lanes of row MP for overlapping definitions (none). No Lean built or run.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "Becoming.LevelComparability.sum_of_unit_comparability",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The theorem takes R : TotalPreorder, but its proof never uses totality: R.total appears only at line 645, inside leximin_or_leximax. Transitivity is used (in larger_sum_better), but it can also be derived. Translation invariance with ↔ on Nat pairs makes R(a,b) depend only on the integer difference b − a: shift (a,b) by a′ and (a′,b′) by a. Anonymity then makes it depend only on the difference of the sums: the swap of a = (x,y) adds (x−y, y−x) to that difference. Reflexivity fixes difference 0, and strong Pareto at (k,0) over (0,0) fixes the signs. So only reflexivity, anonymity, strong Pareto and translation invariance are needed. Reflexivity has a wall: the strict sum order is irreflexive, anonymous, Paretian in the StrictAbove sense and translation invariant. This is a sharp contrast the lane does not state. At the ordinal rung totality and transitivity each have a wall (totality_needed, transitivity_needed); at the unit rung both are consequences. Smaller: only_permutations_indifferent also uses only R.trans, never totality or reflexivity. This is argued, not built.",
+   "end_form": "theorem sum_of_unit_comparability {le : TwoOutcomePair → TwoOutcomePair → Prop} (refl : ∀ a, le a a) (anon : SwapInvariant le) (pareto : ParetoFor le) (inv : TranslationInvariant le) : Represents le pairSum, with the wall unit_reflexivity_needed at fun a b => pairSum a < pairSum b. The minimal change with no new proof is to state it for Kernel.Enriched.Preorder."
+  },
+  {
+   "id": "F2",
+   "theorem": "Becoming.ScaleTypes (module docstring) / rescaled_not_entails",
+   "kind": "docstring-overclaims",
+   "severity": "medium",
+   "detail": "The module doc says of Firewall 2 (ParamIndep) and the measurement firewall: 'The relations differ, so neither is a case of the other.' This is unproved, and one direction appears to be false. rescaled_not_entails is a case of Kernel.Modal.ParamIndep.cannot_entail_dep at D := A → Nat, V := {g // OrdinalMove g}, law φ g := Represents le (rescale g φ) and Target φ g := T (rescale g φ). That law is parameter-independent, because an ordinal move both keeps and reflects representation. holds is law φ id, which is defeq to Represents le φ. The stock conclusion ¬ ∀ φ′ g′, Represents le (g′∘φ′) → T (g′∘φ′) gives ¬ ∀ ψ, Represents le ψ → T ψ at once. This is the FINDINGS item-3 question, so the sentence matters for the map's joins.",
+   "end_form": "Either prove rescaled_not_entails (or a sibling) through ParamIndep.cannot_entail_dep at that parameterization, or reword the docstring: both are cases of Closed.cannot_entail, and the measurement firewall is also a ParamIndep case with the move as the parameter."
+  },
+  {
+   "id": "F3",
+   "theorem": "Becoming.LevelComparability.ordinal_level_not_entails_either (and comparability_fixes_verdict)",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "Independent.cannot_entail is called with v := leximin, v₀ := leximin (and leximax, leximax). With v = v₀ the parameter-independence premise does no work: by Independent.entails_iff_universal the law is idle. The content is leximin_meets and leximax_meets plus two decided verdicts. The 'join to Firewall 2 by proof term' test is met by a call in the stock idiom, the same one pairOrder_not_entails_both uses. The clause 'never by the dynamics' in comparability_fixes_verdict holds only because law cannot mention R. The theorems are true and correctly described as siblings of pairOrder_not_entails_both, but they also stop short of what the rung actually fixes.",
+   "end_form": "Let adm R := SwapInvariant R.le ∧ StrongPareto R ∧ InvariantUnder OrdinalMove R.le. At the ordinal rung: (∀ R, adm R → Better R courseA courseB ∨ Better R courseB courseA). The pair is never tied, by only_permutations_indifferent; the verdict equals R's verdict at (0,3)/(1,2), and both directions are realized (leximin gives B, leximax gives A). At the unit rung every admissible R gives A. The law wrapper can stay as a corollary."
+  },
+  {
+   "id": "F4",
+   "theorem": "Becoming.LevelComparability.leximin_or_leximax / sum_of_unit_comparability",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "Each is one direction of a characterization. The converse is proved only at the canonical objects (leximin_meets, leximax_meets, sum_meets_unit), not for every R that agrees pointwise with them. Also, leximin_or_leximax concludes about strict parts only. Since R is total and only permutations are indifferent, the weak order itself equals leximin.le or leximax.le.",
+   "end_form": "adm R ↔ (∀ a b, R.le a b ↔ leximin.le a b) ∨ (∀ a b, R.le a b ↔ leximax.le a b), and admUnit R ↔ Represents R.le pairSum. Both need only routine transport of the premises along a pointwise iff of relations, with no funext."
+  },
+  {
+   "id": "F5",
+   "theorem": "Becoming.LevelComparability.pareto_needed",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The wall (reversed leximin) drops Pareto entirely. The proof uses Pareto in its strong form, on pairs with one coordinate equal: (1,3)/(1,2), (2,2)/(1,2), (1,2)/(1,1). A sharper and cheap wall shows that 'strong' is needed. The maximin weak order natPre pairMin is a TotalPreorder, anonymous (natPre_swap pairMin_swap), ordinally invariant (natPre_invariant pairMin_commutes) and weakly Paretian. It is not strongly Paretian, its strict part is the stock FloorBetter, and it is neither rule, for example at (0,3)/(0,2) and (1,2)/(0,3).",
+   "end_form": "weak_pareto_not_enough: natPre pairMin meets anonymity, ordinal invariance and weak Pareto, fails strong Pareto, and its Better is neither LexiMinBetter nor LexiMaxBetter."
+  },
+  {
+   "id": "F6",
+   "theorem": "Becoming.ScaleTypes.successor_not_undone",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "True, but it is one point of a one-line general fact. Every ordinal move on Nat satisfies x ≤ g x (strictly increasing). If an ordinal h has h (g x) = x, then g x ≤ h (g x) = x ≤ g x. So g is undone at x exactly where g fixes x, and the only ordinal move undone everywhere is the identity: the unit group of the monoid is trivial, not just 'not a group'. This fills the right side of SY's MapFamily.reaches_symm_iff exactly: reach returns from x to y only when y = x.",
+   "end_form": "theorem OrdinalMove.undone_iff (move : OrdinalMove g) (x : Nat) : (∃ h, OrdinalMove h ∧ h (g x) = x) ↔ g x = x, with corollary (∃ h, OrdinalMove h ∧ ∀ x, h (g x) = x) ↔ ∀ x, g x = x."
+  },
+  {
+   "id": "F7",
+   "theorem": "Becoming.ScaleTypes.finite_difference_not_interval_unique",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The wall is correct, but it stops at representations. It can be pushed to the meaningfulness level, where it is exactly the failure of the interval analogue of meaningful_iff_order_closed on a listed carrier. Closed DiffAgree T → Meaningful IntervalMove T holds (by affine_le). The converse fails. T φ := φ .a < φ .b ∧ φ .c + φ .a + φ .a = φ .b + φ .b + φ .b ('the ratio of differences is 3') is extensional and interval-meaningful: a positive affine map multiplies both sides by k. It holds at low = (0,1,3) and fails at high = (0,1,4), although DiffAgree low high.",
+   "end_form": "theorem interval_meaningful_not_difference_closed : Meaningful IntervalMove T ∧ Extensional T ∧ DiffAgree low high ∧ T low ∧ ¬ T high, beside the easy direction Closed DiffAgree T → Meaningful IntervalMove T."
+  },
+  {
+   "id": "F8",
+   "theorem": "Becoming.LevelComparability.tri / tri_mono / tri_cross (and iffOr, iffAnd, iffNot)",
+   "kind": "already-in-stock",
+   "severity": "low",
+   "detail": "tri and tri_mono repeat Becoming.Learning.tri (Learning.lean:625) and Becoming.Learning.tri_mono (Learning.lean:664) with the same definition and the same proof text. tri_cross is close to Learning.place_lt. The score of leximax_whole_score, tri (pairMax a) + pairMin a, is the index of Learning's Cantor walk (pairAt_place : pairAt (tri (i+q) + q) = (i, q)) at q = pairMin and i = pairMax − pairMin. That join is by recognition and is not told. iffOr, iffAnd and iffNot repeat Init's or_congr, and_congr and not_congr. Those are likely axiom-free; this was not checked.",
+   "end_form": "Import or cite Becoming.Learning.tri and tri_mono (or name the duplication in the docstring if the import is too heavy), point leximax_whole_score to Learning.pairAt_place, and use the Init congruence lemmas."
+  },
+  {
+   "id": "F9",
+   "theorem": "Becoming.ScaleTypes (module docstring)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The module doc says 'each family holds the identity and is closed under composition (OrdinalMove.id, OrdinalMove.comp): a monoid'. Only OrdinalMove has id and comp. Neither is proved for IntervalMove or RatioMove, and their composition needs a multiplication associativity that the UnreadStandings record says reports propext in Init. The module doc also says 'no positive affine map takes either to the other', while the Lean covers only interval moves with whole-number coefficients. The claim is true for rational maps as well, because 0↦0 and 1↦1 force the identity, but that is not proved.",
+   "end_form": "Either prove IntervalMove.id/comp and RatioMove.id/comp, or limit the sentence to the ordinal family; and say 'no interval move (whole-number slope and intercept)'."
+  },
+  {
+   "id": "F10",
+   "theorem": "Becoming.LevelComparability.sum_of_unit_comparability (name and module doc) / 'each is the other's invariance wall'",
+   "kind": "name-mismatch",
+   "severity": "low",
+   "detail": "TranslationInvariant is invariance under separate shifts with the unit fixed (b = 1). In the welfarist literature this is translation-scale measurability, not cardinal unit comparability, which allows u_i ↦ a_i + b·u_i with a common b > 0. The invariance class here is smaller, so the theorem is stronger than the CUC form, but the name and module doc call it unit comparability without saying so. Also, the module doc says 'each of sum and leximin is the other's invariance wall'. At the ordinal rung the wall built is sumThenLeximin, not the sum order natPre pairSum. In the weak-order form the plain sum order would itself serve as the wall, with no tie-break needed, but that is not proved.",
+   "end_form": "Docstring: 'invariant under separate shifts (translation scale), which the common-unit (CUC) invariance implies'. Either build invariance_needed at sumOrder or reword the 'each other's wall' sentence."
+  },
+  {
+   "id": "F11",
+   "theorem": "Becoming.ScaleTypes.nat_score_safe_iff_nested (report claim)",
+   "kind": "other",
+   "severity": "low",
+   "detail": "The implementer's report calls nat_score_safe_iff_nested 'the first user of total_safe_iff_nested'. The landed Mathlib-side ScaleIrreducibility.Core.total_safe_iff_nested_profiles (scale-irreducibility/ScaleIrreducibility/Core.lean:236, commit 576eca49c) already calls Kernel.Enriched.total_safe_iff_nested. stmts.jsonl's used_by 0 counts only the core. The Lean docstring does not make the claim, and the 'first user' claim for BoundedRankChain.strict_ascent_length_le is correct (no other caller found).",
+   "end_form": "In the record or report: 'the first core user of total_safe_iff_nested (ScaleIrreducibility re-wraps it Mathlib-side)'."
+  }
+ ],
+ "sound": [
+  "Becoming.ScaleTypes.OrdinalMove.id",
+  "Becoming.ScaleTypes.OrdinalMove.comp",
+  "Becoming.ScaleTypes.OrdinalMove.step",
+  "Becoming.ScaleTypes.ordinalMove_of_step",
+  "Becoming.ScaleTypes.OrdinalMove.sign_iff_zero",
+  "Becoming.ScaleTypes.RatioMove.interval",
+  "Becoming.ScaleTypes.IntervalMove.ordinal",
+  "Becoming.ScaleTypes.successor_not_undone (sound; stops short, F6)",
+  "Becoming.ScaleTypes.Meaningful.of_wider",
+  "Becoming.ScaleTypes.ladder_strict",
+  "Becoming.ScaleTypes.represents_rescale",
+  "Becoming.ScaleTypes.rescaled_not_entails",
+  "Becoming.ScaleTypes.rescaled_not_entails_dep",
+  "Becoming.ScaleTypes.meaningful_iff_order_closed",
+  "Becoming.ScaleTypes.meaningful_fixed_by_order",
+  "Becoming.ScaleTypes.listed_represented",
+  "Becoming.ScaleTypes.represented_iff_total_preorder",
+  "Becoming.ScaleTypes.nat_score_safe_iff_nested",
+  "Becoming.ScaleTypes.no_representation_above_ascent",
+  "Becoming.ScaleTypes.listing_needed",
+  "Becoming.ScaleTypes.finite_difference_not_interval_unique (sound; stops short, F7)",
+  "Becoming.LevelComparability.leximin_or_leximax",
+  "Becoming.LevelComparability.only_permutations_indifferent",
+  "Becoming.LevelComparability.leximin_meets",
+  "Becoming.LevelComparability.leximax_meets",
+  "Becoming.LevelComparability.lexiMinBetter_ordinal",
+  "Becoming.LevelComparability.lexiMaxBetter_ordinal",
+  "Becoming.LevelComparability.sumBetter_reversed",
+  "Becoming.LevelComparability.sumBetter_interval",
+  "Becoming.LevelComparability.totality_needed",
+  "Becoming.LevelComparability.transitivity_needed",
+  "Becoming.LevelComparability.pareto_needed",
+  "Becoming.LevelComparability.anonymity_needed",
+  "Becoming.LevelComparability.invariance_needed",
+  "Becoming.LevelComparability.leximin_no_whole_score",
+  "Becoming.LevelComparability.leximax_whole_score",
+  "Becoming.LevelComparability.sum_of_unit_comparability (sound; stops short, F1)",
+  "Becoming.LevelComparability.sum_meets_unit",
+  "Becoming.LevelComparability.unit_anonymity_needed",
+  "Becoming.LevelComparability.unit_pareto_needed",
+  "Becoming.LevelComparability.unit_invariance_needed",
+  "Becoming.LevelComparability.ordinal_level_not_entails_either (true; idle firewall call, F3)",
+  "Becoming.LevelComparability.comparability_fixes_verdict"
+ ],
+ "summary": "No statement in the lane is false. I checked the proof logic by hand, not only the build.\n\nleximin_or_leximax is the right two-person theorem, in the weak-order form the critic froze, and indifference is derived (only_permutations_indifferent). Its four canonical cases, the two no-tie lemmas and the two cycle refutations are each correct. Each of the five walls meets the other four premises and differs from both rules at the stated pairs. The unit rung (sum forced), meaningful_iff_order_closed (the x + max{ψ b : φ b ≤ x} move), listed_represented, listing_needed (it calls no_nat_score_represents) and the finite-difference wall are all correct. Every join the implementer claims as 'by proof term' appears as a call in lister.txt.\n\nThe main findings:\n- **F1 (medium).** sum_of_unit_comparability never uses totality, and by a difference-only argument transitivity can be derived too. Only reflexivity is needed, with the strict sum order as its wall. So at the unit rung the order axioms are consequences, while at the ordinal rung both totality and transitivity have walls.\n- **F2 (medium).** The module doc's claim that neither firewall is a case of the other is unproved. The measurement firewall goes through ParamIndep.cannot_entail_dep, with the ordinal move as the parameter.\n- **F3 (low).** ordinal_level_not_entails_either calls Independent.cannot_entail with v = v₀, so the firewall premise is idle. The join test is met by construction in the stock idiom, and the natural end, 'always strict, both verdicts realized', is not stated.\n- **Low stops-short items.** The characterization iffs (F4); a sharper Pareto wall, maximin (F5); the trivial unit group of the ordinal moves (F6); the interval-meaningfulness failure behind the finite-difference wall (F7).\n- **Duplications (F8).** tri and tri_mono repeat Becoming.Learning's, and the leximax score is Learning's Cantor walk, a join that is not told.\n- **Small overclaims (F9–F11).** Monoid laws stated for all three families; the 'unit comparability' name for what is translation-scale invariance; the report's 'first user' claim for total_safe_iff_nested.\n\nTests: all are genuine except the Firewall 2 join noted in F3."
+}

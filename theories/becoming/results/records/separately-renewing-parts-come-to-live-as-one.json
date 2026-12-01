@@ -1,0 +1,255 @@
+{
+  "schema_version": 2,
+  "id": "separately-renewing-parts-come-to-live-as-one",
+  "title": {
+    "en": "When separately renewing parts come to live as one",
+    "zh": "原本各自更新的部分何时共同生活"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "On an inhabited feeding-closed roster, let each part use a balanced family, take more than its residents return at each step, and lose less stock than the window length. Labels join exactly when every inhabited proper side receives a feeding from its listed complement during that window.",
+    "zh": "在非空且对供给闭合的名单中，若各部分使用的条件族平衡，每步居民所取多于所还，且存量降幅小于窗长，则各标签相连当且仅当每个非空真子集在窗内均受其余在列部分供给。"
+  },
+  "laws": [
+    {
+      "en": "On the earlier separate and later joined windows described below, each label loses resident cover across a transition before the later start. Positive outside giving begins across a transition before the later end. These dates may differ. On the deficit window, summed outside gifts to each family strictly exceed summed outside withdrawals.",
+      "zh": "在下述先分立、后相连的两个窗口中，各部分的居民自给在后窗开始前的一次过渡中失效，外来给予在后窗结束前的一次过渡中出现。两者日期可不同。后窗内逐个条件族合计，外来给予严格多于外方取走的量。",
+      "declarations": [
+        "Becoming.Flow.LastsApart.covers",
+        "Becoming.Flow.DependsAcross.net_import",
+        "Becoming.Flow.FoundedAcross.handover"
+      ]
+    },
+    {
+      "en": "Under the later use, balance, deficit, stock and roster hypotheses, every label reaches every other along the window's feeding edges iff every inhabited proper side receives a feeding from its listed complement. Four parts each renew themselves at step zero and meet this criterion on every positive window starting at or after step one.",
+      "zh": "在后窗的使用、平衡、赤字、存量及名单前提下，按窗内的供给边，任意两标签相互可达，恰在每个非空真子集均受在列补集供给时。有四个部分在第零步各自更新，自第一步起的每个正长度窗口都满足该判据。",
+      "declarations": [
+        "Becoming.FoundedWholes.liveAsOne_iff_crossings",
+        "Becoming.FoundedWholes.Founded.four_founders"
+      ]
+    },
+    {
+      "en": "If the roster stays feeding-closed and each label meets the later family hypotheses in every contained w-step window, from roster length times w steps in, each listed label is reached from a dated loop begun within that many steps, also in the summed part flow for any need reading. Consecutive links can use different members of the intermediate label.",
+      "zh": "若名单持续对供给闭合，且每个标签在每个所含 w 步窗口内都满足后窗的条件族前提，则经过「名单长度乘 w」步后，各在列标签均由此前这么多步内开始的时间环达及。任意需量读法下的汇总流亦如此。相邻两段在同一标签处可借不同成员衔接。",
+      "declarations": [
+        "Becoming.FoundedWholes.across_predecessorsWithin_wholes",
+        "Becoming.FiniteCycles.returns_in_time"
+      ]
+    },
+    {
+      "en": "Two courses agree at every date on presence, takes and gifts of a single permanently listed whole. With the same fine grouping, the pairs found on one course and never satisfy founding on any pair of windows on the other. Another pair founds while joint stock falls from 6 to 5 to 4, and only one part remains active from step three.",
+      "zh": "两条历程的整体始终只列一个；其在场、汲取、给予三项数据逐步相同。在同一细分下，一条历程中的两部分开始共同生活，另一条中任意一对前后窗都不满足形成条件。又有一例在共同存量由 6 降至 5 再降至 4 时形成整体，第三步起只有一方仍活跃。",
+      "declarations": [
+        "Becoming.FoundedWholes.Founded.unseen",
+        "Becoming.FoundedWholes.Shrinking.founded_while_losing_stock"
+      ]
+    },
+    {
+      "en": "In the post-switch pair example, on windows of at least two steps, cap the resident partner at zero and each outsider at one. Among admissible drawing flows the outside pair is indispensable for the designated consumer and family, while each outsider alone is dispensable.",
+      "zh": "在切换后的双对例中，取至少两步的窗口，将本方伙伴的供给上限设为零、两名外援各设为一。对指定的消费者与条件族，可行的取用流必须用到外援之一，但没有哪一名外援单独不可替代。",
+      "declarations": [
+        "Becoming.FoundedWholes.Founded.needs_capped_class"
+      ]
+    },
+    {
+      "en": "If a condition family balances from T, replenishment is strictly below uptake at every active step, and activity at t+1 implies activity at t from T on, then the designated activity ceases from T plus the family’s opening stock onward.",
+      "zh": "若某条件族从 T 起平衡，每个活跃步的补给严格少于汲取，且从 T 起下一步活跃必有当步活跃，则从 T 加上该族期初存量之时起，该活动不再发生。",
+      "declarations": [
+        "Becoming.Flow.ends_after_stock"
+      ]
+    },
+    {
+      "en": "Fix distinct condition and eligible feeder lists, a named family condition and a consumer outside the feeder list active throughout a window longer than opening stock. With decidable identity and activity, among admissible capped drawing flows a class must give iff removing its capacities leaves demand uncovered at some step.",
+      "zh": "固定无重复的条件表和候选供给者表，指定表内一项条件。消费者在供给者表外，且在长于期初存量的窗口中始终活跃。若身份与活动可判定，则在合乎限制的取用流中必须有该类成员给予，当且仅当将全类供给上限置零会使某一步的总能力不足以满足需求。",
+      "declarations": [
+        "Becoming.NeededParts.needs_part_iff_capacity_short"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Labels have decidable equality. Fix their finite roster and families. Each window balances each family and starts below ending stock plus its length. At each step every family condition has an active resident requirer, and some present active resident takes positively from the family. Each part is feeding-closed in the earlier window, which ends by the later start. In the later window the inhabited roster is feeding-closed and resident uptake exceeds resident giving for every part at every step. Founding also requires directed reach between every pair there.",
+      "zh": "标签相等可判定，名单有限，标签和条件族固定。两窗中各族逐步平衡，期初存量小于期末存量加窗长。每步每项条件都有活跃居民需要，且有在场的活跃居民从族内取正量。前窗内各部分对供给闭合，前窗最迟在后窗开始时结束。后窗名单非空且闭合，每部分逐步所取大于所给；成立整体另需窗内任意两标签有向可达。"
+    },
+    {
+      "en": "For the capped test, an admissible drawing flow balances on the family over the window, has global active giving and restricts family gifts to eligible donors. Presence is distinct during the window and every present donor obeys its family cap. The outside consumer is present and takes each step. Necessity quantifies over all such flows, including when there are none.",
+      "zh": "上限判据中，可行流须窗内条件族平衡，所有给予者活跃，向该族给予的只能是候选者。窗内在场名单无重复，每个在场者的给予总量不超过其上限。外部消费者逐步在场并取用。必要性量化所有这样的流，也容许可行流为空。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. The roster and its listing date are supplied. Inferring a permanent union from founding fails in the declining-stock example.",
+      "zh": "解读。名单及列入时刻由模型给定。存量下降的实例足以排除由共同生活直接推断永久联合。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. Build a descended course that derives the roster, reproduces its organization or removes a part by its own rule. For universal ordered reach, supply crossings on every window.",
+    "zh": "待求。在一条有世系的历程中导出分组，看它怎样重建自身组织或依自身规则移除成员。若要所有标签均能在时间中相互到达，还须逐窗建立跨边界供给。"
+  },
+  "correspondence": {
+    "en": "Wanted. Identify the actual parts before the proposed founding, their independent renewal and the later transfers. An inhabited proper side without incoming feeding defeats the proposed joining on that window.",
+    "zh": "待核实。先辨认形成前各部分及其独立更新，再查明后来发生的转移。若某非空真子集在窗内未得到外侧供给，就不能认定这段时间已连成整体。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "feeding-closure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Apply feeding closure first to each resident region and later to the union of listed parts.",
+        "zh": "先对各部分的居民区用供给闭合，再对名单中各部分的并集用闭合。"
+      }
+    },
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use dated feeding predecessors and the return through a finite list.",
+        "zh": "沿有日期的供给前驱回溯，在有限列表中得到回返。"
+      }
+    },
+    {
+      "id": "wholes-summed-into-a-flow-of-their-own",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the summed flow, its per-step totals and its member witnesses for feeding.",
+        "zh": "使用汇总流、逐步总量及成员间供给的见证。"
+      }
+    },
+    {
+      "id": "forming-anew-necessary-and-sufficient",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Express loss of resident cover and onset of outside gifts as changes across a step.",
+        "zh": "以跨步的消失和出现刻画居民自给中断与外来供给开始。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean",
+      "role": "proof",
+      "sha256": "fca491461f433e57f2a23cf2241c9cd873da3d22d337f5ed51746c4206a389b7",
+      "declarations": [
+        "Becoming.Flow.LastsApart.covers",
+        "Becoming.Flow.DependsAcross.net_import",
+        "Becoming.Flow.FoundedAcross.handover",
+        "Becoming.FoundedWholes.liveAsOne_iff_crossings",
+        "Becoming.FoundedWholes.across_predecessorsWithin_wholes"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesCases.lean",
+      "role": "proof",
+      "sha256": "f8bbe132b8f3145e04697e2ca214c2a2ff7638af04b0c089ed6986c4f64dbbf1",
+      "declarations": [
+        "Becoming.FoundedWholes.Founded.four_founders",
+        "Becoming.FoundedWholes.Founded.unseen",
+        "Becoming.FoundedWholes.Founded.needs_capped_class"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "role": "proof",
+      "sha256": "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479",
+      "declarations": [
+        "Becoming.FiniteCycles.returns_in_time"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesLimits.lean",
+      "role": "proof",
+      "sha256": "2515bb38a50b37a97a9e950297a57e2d077f2d8ea42445d6ee76e621dfd294e6",
+      "declarations": [
+        "Becoming.FoundedWholes.Shrinking.founded_while_losing_stock"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesEnding.lean",
+      "role": "proof",
+      "sha256": "1ffc1a21a3f35c3fc55205e26a13af2042f7827a644b149763479b229541ffb2",
+      "declarations": [
+        "Becoming.Flow.ends_after_stock"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NeededParts.lean",
+      "role": "proof",
+      "sha256": "22c111815dbfd05234f43f3c5ba971ac45f1cf32338d92ebc611743071651774",
+      "declarations": [
+        "Becoming.NeededParts.needs_part_iff_capacity_short"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FoundedWholes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesCases.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FoundedWholesCases",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FiniteCycles",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesLimits.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FoundedWholesLimits",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesEnding.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FoundedWholesEnding",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NeededParts.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.NeededParts",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

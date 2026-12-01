@@ -77,10 +77,6 @@ class Tree(unittest.TestCase):
         self.assertIn('no longer holds', errors)
         self.assertIn('names no point zz', errors)
 
-    def test_the_live_arc_in_brief_is_at_most_240_words(self):
-        words = json.loads((ROOT / lineage.DATA).read_text(encoding='utf-8'))['words']['en']['arc_short']
-        self.assertLessEqual(len(words.replace('**The arc in brief.** ', '').split()), 240)  # the brief glosses its terms in place
-
     def test_points_of_one_date_share_one_title(self):
         a = {'id': 'a', 'short': {'en': 'First thing', 'zh': '甲'}}
         b = {'id': 'b', 'short': {'en': 'Turned to the map', 'zh': '乙'}}

@@ -1,0 +1,216 @@
+RECOMMENDATION
+
+Stop expanding the quantum-foundations / GPT compatibility track (reject (c), (d), and the steering half of (b)). Instead, execute a short, tightly bounded "Seal-and-Pivot" closure — a direction not cleanly represented by any single option (a)–(e):
+
+1. Land the already-proved Row SX branches into main.
+2. Prove one small, sharp Lean bridge module in LayerJoins (without touching L0-kernel) that:
+   - adds a minimal finite probabilistic global-table layer (HasGlobalTable / NoGlobalTable) beside Becoming.Context.NoGlobal,
+   - proves the CORRECTED version of (a) — adding the missing sharpness (extreme-effect) premise, without which (a) as stated is mathematically false,
+   - includes two tiny companion counterexamples: a 1-point classical simplex counterexample showing that unsharp effects realize Specker's triangle (NoGlobal) even when all pairs are compatible, and an 80%-disagreement noisy Specker triangle separating probabilistic NoGlobalTable from both marginal signaling and possibilistic NoGlobal.
+3. Publish one concise public map page working from the proved laws outward (per Ren's 1 December standard) that cleanly separates the four distinct mechanisms commonly conflated under "no single picture holds all contexts", and explicitly closes the base-norm compatibility track as complete for Stratum 1.
+4. Immediately pivot effort back to the mission's true priorities in _process/DIRECTION.md: open-ended ontology discovery, Extended-Ledger compression, and prospective real-world AI oversight via tools/daoli.py.
+
+Why this beats every option on the menu: Row LJ and Row SX have already answered Ren's architectural question (L1/L2/L3 were build-order artifacts bundling library choice, carrier structure, and classicality = pairwise compatibility = simplex). Pushing further into GPT theory (infinite dimensions, noise robustness, steering) would follow the mathematics' own momentum into quantum foundations, away from mapping wisdom for complex adaptive systems and AI alignment. Yet stopping purely at (e) right now leaves a live mathematical misconception in the air (the false naive version of (a)), leaves the bridge between Core and OperationalSpace pinned only to the Mermin-Peres puzzle, and leaves out the probabilistic/signaling distinction where almost every real institutional and AI-evaluation problem actually lives.
+
+
+------------------------------------------------------------------------
+1. WHERE THE FRAMING NEEDS CORRECTION
+------------------------------------------------------------------------
+
+Before choosing a direction, four load-bearing assumptions in the prompt's framing should be challenged directly.
+
+First, direction (a) is mathematically FALSE as stated.
+The prompt states: "where all pairs are compatible, every finite family has a joint table, so no NoGlobal arises (contrapositive: any NoGlobal in a space witnesses an incompatible pair)." That conflates two different facts:
+  - True on a classical simplex: every finite family of effects admits SOME joint measurement (e.g., the pointwise product on extreme points).
+  - False on a classical simplex: an arbitrary choice of context-by-context joint measurements realizing fixed per-claim effects must glue into ONE global table.
+
+Explicit counterexample on the 1-point classical simplex (the most classical space possible, where every pair and every finite family of effects is compatible):
+  - Let Omega = Unit, state space R^1 with cone R_{>= 0}, unit u = 1, unique state omega = 1.
+  - Take three binary claims A, B, C, each assigned the same constant unsharp coin-flip measurement M_c(true) = 1/2, M_c(false) = 1/2.
+  - Take three pairwise contexts {A,B}, {B,C}, {C,A}. In each context, choose the valid joint effect table J_k that puts weight 1/2 on (true, false), 1/2 on (false, true), and 0 on (true, true) and (false, false).
+  - Check: each J_k is a valid effect table in the 1-point classical space, and its marginals on both claims are (1/2, 1/2) = M_c.
+  - Result: the empirical support requires v(A) != v(B) != v(C) != v(A) on Bool — Specker's triangle! NoGlobal holds on a 1-point classical simplex!
+
+Why did this happen? Because unsharp (fuzzy) effects do not have unique joint measurements: a classical system can hide context-dependent noise correlations inside J_k without changing any single-claim effect M_c. To make (a) true, the per-claim effects must be SHARP (extreme points of the effect interval [0, u] — which are {0,1}-valued on a simplex and orthogonal projections in quantum mechanics). On a simplex, sharp effects uniquely force every context's joint measurement to be their pointwise intersection, making a single global table inevitable.
+
+This is not a minor technicality; it is a genuine wisdom result. It shows that noisy, unsharp judges (like stochastic LLM evaluators or ambiguous institutional rubrics) can manufacture an apparent "no single global picture" impossibility purely through context-correlated error, even when the underlying reality is completely classical and trivial.
+
+Second, calling NoGlobal "the core's form of 'not classical'" muddies the map.
+NoGlobal in Becoming/Context.lean says: no single context-free assignment lies in every context's support. That happens constantly inside completely classical worlds — from standpoint disagreement (StandpointReports), Condorcet/Arrow preference cycles, inconsistent pairwise database/audit tables (Vorob'ev), evaluation-aware agents, and unsharp noise. Treating NoGlobal and Row SX's incompatible effects as two versions of the same "not classical" property erases the exact distinction that Ren's L1/L2/L3 investigation just won. NoGlobal is relational non-gluing; Row SX is non-simplex state geometry (non-unique mixture decomposition). They coincide only along one narrow seam: a single static state probed by fixed-per-claim, sharp measurements.
+
+Third, the menu (a)-(d) is organized around the momentum of LayerJoins rather than the mission.
+Every option in (a)-(d) asks "which GPT / quantum-foundations theorem follows Plavala 2016?" (finite families -> steering -> infinite dimension -> incompatibility robustness). From the mission — invariants of persistence, blindness, lock-in, turning, and coordination across scales, especially human-AI alignment — the question should be inverted: what does "no single picture holds all contexts" actually distinguish in real non-physics systems, and what is the minimum Lean needed to state that cleanly before returning to the main frontier?
+
+Fourth, the prompt omits the dynamical / performative axis altogether.
+Both NoGlobal and Row SX are static pictures (fixed supports, fixed affine effects on a static state). Yet in real adaptive systems — institutions, markets, ecosystems, AI training and auditing — the dominant reason two readings cannot be taken without mutual interference is dynamical: measuring or selecting alters the system (state-disturbing instruments, non-commuting transitions T_1 o T_2 != T_2 o T_1, Goodhart's Law, Campbell's Law, performativity). That happens freely on a classical simplex. If this part of the map does not draw a bright boundary between dynamical non-commutativity and static effect incompatibility, readers will constantly apply Row SX to the wrong phenomenon (violating Rule 2).
+
+
+------------------------------------------------------------------------
+2. WHAT THIS PART OF THE MAP IS FOR — REAL SITUATIONS VS FALSE ANALOGIES
+------------------------------------------------------------------------
+
+Working from the proved laws outward (Ren's 1 December standard), this part of the map is for two distinct jobs:
+
+Job 1 (Inside Stratum 1 — Kernel Architecture):
+Row LJ + Row SX finish answering why the kernel does not have three separate universes L1, L2, L3. Relations, classical probabilities, and general operational cones are nested carrier choices, and classicality inside base-norm spaces is not a separate ontological postulate — it is exactly pairwise compatibility (simplex geometry). This ensures the substrate-universal theorems in Core Kernel II (DPI, Willems dissipativity, Donsker-Varadhan, Evaluative Firewall) do not silently depend on classicality, while pinning down the exact threshold where classical-only reasoning begins.
+
+Job 2 (Across Stratum 1, Stratum 2, and the Orthogonal Plane — A Diagnostic Taxonomy for "No Single Picture"):
+Human traditions (Jain anekantavada / syadvada, Wonhyo's harmonization, Daoist perspectivalism, "blind men and the elephant") and modern alignment discourse ("no single reward function", "observer effect in evals") constantly invoke "no single picture holds all contexts". By working from the proved theorems outward, we can separate FOUR genuinely different real-world mechanisms — and expose which situations only look like they meet the premises:
+
+A. Standpoint / predicate under-specification (Meets Becoming.StandpointReports; does NOT meet Row SX).
+   - Real situations: two departments, traditions, or stakeholders giving opposite verdicts on an unqualified question ("is this system safe?", Samantabhadra's pot, Wonhyo's doctrinal disputes).
+   - What fails: a single unqualified global assignment (already fails on a single shared claim).
+   - Remedy: index the claim by the respect/context, or maintain k reports where k is the chromatic number of the conflict graph (StandpointReports). Calling this "incompatibility" or "non-classical" names the wrong condition.
+
+B. Dynamical disturbance, performativity, and marginal signaling (Meets dynamical non-commutativity and probabilistic NoGlobalTable via marginal mismatch; does NOT meet Row SX).
+   - Real situations: sequential AI evaluations that contaminate the context or update weights; announced audits inducing gaming / Goodharting; evaluation-aware or alignment-faking models behaving differently on task A when paired with safety probe B versus deployment cue C; survey question-order effects in human psychology.
+   - What fails: either transition order matters (T_1 T_2 != T_2 T_1 on a classical Markov chain), or the single-claim marginal distribution mu_{k1}|_c != mu_{k2}|_c shifts across contexts (signaling / context leakage).
+   - Crucial Rule 2 check: THIS ONLY LOOKS LIKE ROW SX. A completely classical simplex supports arbitrary state-disturbing instruments, non-commuting Markov channels, and context-dependent agents. The right alignment tools are Stratum 2's open interfaces, unannounced challenges, fresh post-commit rereads, and marginal-shift detection — not base-norm geometry.
+
+C. No-signaling global-table obstruction & combinatorial non-gluing (Genuinely meets Becoming.Context.NoGlobal at the hard-constraint extreme and probabilistic NoGlobalTable in general; does NOT require Row SX).
+   - Real situations beyond physics that GENUINELY meet these premises:
+     1. Cyclic preferences and multi-criteria AI reward modeling (Arrow/Condorcet cycles, Core's crossed-context anti-ranking): every pairwise preference context is locally coherent, yet no single global ranking or scalar reward function reproduces all pairs.
+     2. Multi-team safety contracts and federated databases (Vorob'ev's theorem): Team A audits (capability, sandbox), Team B audits (sandbox, deployment), Team C audits (capability, deployment); every pair passes and every single-variable marginal agrees across overlaps, yet no single global system table satisfies all three pairwise correlation specs.
+     3. Subtle/covert context-dependence in stochastic AI evaluations: an evaluation suite where every single-metric pass rate stays identical across test bundles (passing naive marginal drift checks!), yet pairwise pass/fail correlations across three overlapping bundles violate the joint-table polytope (e.g., three binary checks pairwise disagreeing 80% of the time: 0.8 + 0.8 + 0.8 = 2.4 > 2). Because real LLMs are noisy, possibilistic NoGlobal almost never triggers here — probabilistic NoGlobalTable is what actually catches it as a black-box witness!
+   - Crucial Rule 2 warning (from our 1-point counterexample): even here, before concluding the underlying system is context-dependent or non-classical, one must rule out context-correlated noise inside unsharp evaluators!
+
+D. Situations that ONLY LOOK LIKE they forbid a single picture:
+   - Mutually exclusive interventions / A-B tests / destructive testing (you cannot crash-test the same car into two different walls, or run two mutually exclusive policies on the same person at once). Operational exclusivity does NOT prevent a classical joint table (Rubin's potential outcomes live on a simplex, and every pair of effects on a simplex has a joint table). Calling A/B exclusivity "incompatibility" is a category error.
+   - Low-dimensional linear summaries of a classical system (e.g., an institution or dashboard recording only two marginal rates (x, y) in [-1, 1]^2 while discarding the interaction xy). Formally, the square [-1, 1]^2 is a non-simplex base-norm space whose coordinate effects are incompatible in the reduced dual cone — which usefully illuminates what non-simplex geometry means operationally (non-unique mixture decomposition: different microstate mixtures cast the same shadow). Operationally, however, the obstacle is a coarse interface, not a law of the substrate; adding a joint/complementary witness lifts the square into the 3-simplex and dissolves the incompatibility.
+
+E. Intrinsic substrate non-classicality (Genuinely meets Row SX + Row LJ's quantum bridge).
+   - Real situations: quantum physical systems (and quantum information/computation/cryptography), plus hypothetical post-quantum GPT substrates.
+   - Here non-simplex geometry is native to the substrate itself and cannot be lifted away by adding a classical coordinate without violating Bell/Kochen-Specker/Mermin-Peres bounds. This belongs in Stratum 1 as the substrate-universal floor — and nowhere should institutional or AI-alignment conflicts be metaphorically dressed up as quantum incompatibility.
+
+
+------------------------------------------------------------------------
+3. EVALUATION OF OPTIONS (a)–(e) AGAINST THE MISSION
+------------------------------------------------------------------------
+
+(a) General join from pairwise compatibility to ¬NoGlobal:
+    - As stated: WRONG (refuted by unsharp effects on the 1-point simplex).
+    - Corrected with the sharp (extreme-effect) premise and routed through probabilistic HasGlobalTable: HIGH VALUE FOR VERY LOW COST. It closes the only real architectural seam left between Becoming.Context and Row SX, absorbs Row LJ's Mermin-Peres no-classical-model proof as an instance (Rule 4 compression), and surfaces the unsharp-noise caveat (a real Rule 2 wisdom finding). Do ONLY this small corrected version.
+
+(b) The converse (steering / richer scenarios) + a probabilistic notion beside NoGlobal:
+    - SPLIT THIS IN TWO.
+    - Part (b-1) — Steering / bipartite GPT lifts from pairwise incompatibility to contextuality: PURE MATHEMATICAL MOMENTUM. Requires tensor products of base-norm spaces (which aren't even unique in GPTs — min vs max tensor product) and belongs strictly to quantum foundations. Zero gain for adaptive systems, alignment, or wisdom. Do NOT do it. (Note: observing that two single-test contexts on any space admit a product distribution is a 10-line triviality, not a program.)
+    - Part (b-2) — A minimal finite probabilistic global-table notion (HasGlobalTable / NoGlobalTable) beside NoGlobal, with marginal consistency separated from no-signaling contextuality: GENUINELY ADVANCES THE MAP OF WISDOM. Real systems (LLMs, human surveys, stochastic audits, ecosystems) are noisy, so possibilistic NoGlobal is almost always vacuous on real data. NoGlobalTable is the exact layer where empirical alignment diagnostics and multi-context evaluation tables actually live.
+
+(c) Infinite dimension (needs topology):
+    - PURE MATHEMATICAL MOMENTUM. Pulling topological vector spaces / weak-* compactness / Krein-Milman into a deliberately topology-free base-norm kernel violates Rule 4 (simplicity and compression), adds a heavy Mathlib burden, and changes zero wisdom invariants across scales. Do NOT do it.
+
+(d) Degree (how much white noise makes an incompatible pair compatible):
+    - PURE QUANTUM-INFORMATION MOMENTUM. Mixing conflicting measurements with isotropic white noise until they blur into a coin flip is a standard GPT quantity (incompatibility robustness), not a design principle for wisdom or alignment — in institutional or AI oversight, blurring tests with noise until contradictions disappear is anti-wisdom. (If Stratum 2 ever needs a quantitative measure of multi-context inconsistency on real evaluation tables, the right object is the empirical contextual fraction / l1 distance to the classical joint-table polytope — completely classical and usable on LLM data — and even that should wait until tools/daoli.py has a live use case for it.) Do NOT do GPT noise robustness.
+
+(e) Stop here, write public map pages, and pivot:
+    - RIGHT STRATEGIC INSTINCT, ONE STEP TOO EARLY. Stopping GPT expansion is 100% right. Stopping literally before closing the corrected (a) + minimal (b-2) seam leaves the map vulnerable to the unsharp-effect misconception, leaves Core and OperationalSpace joined only on one 3x3 matrix example, and skips the exact probabilistic/signaling distinction that makes this work meaningful outside physics.
+
+
+------------------------------------------------------------------------
+4. CONCRETE FIRST THEOREM AND FIRST PAGE
+------------------------------------------------------------------------
+
+Following Rule 1 ("The Lean first — constructive and sharp"), write the small Lean bridge first (kept strictly outside L0-kernel so the 16-module 0-axiom Init-only core stays untouched), and immediately follow it with one canonical public page.
+
+--- THE FIRST LEAN THEOREM ---
+
+File: one small new module in LayerJoins (after merging the Row SX branches), e.g.
+LayerJoins/GlobalTableBridge.lean, importing Becoming.Context and Row SX.
+
+Minimal supporting definitions (finite, topology-free, ~20 lines):
+  - For finite types C (claims, Fintype + DecidableEq) and V (outcomes, Fintype + DecidableEq), arbitrary context index K, decidable within : K -> C -> Prop, and restrict k (v : C -> V) : {c // within k c} -> V := fun c => v c.1:
+  - An EmpiricalModel within is a family mu : (k : K) -> ({c // within k c} -> V) -> R with nonnegativity and finite sum 1 for each k.
+  - HasGlobalTable within mu : Prop := exists nu : (C -> V) -> R, (forall v, 0 <= nu v) /\ (sum v, nu v = 1) /\ (forall k t, sum_{v | restrict k v = t} nu v = mu k t).
+  - NoGlobalTable within mu := not (HasGlobalTable within mu).
+  - empSupport within mu k v := 0 < mu k (restrict k v). (Automatically satisfies Becoming.Local within.)
+  - In a base-norm space (E, E_+, u), define an effect f in [0, u] to be Sharp (extreme in the effect interval) by:
+      Sharp f := (0 <= f <= u) /\ forall g h, 0 <= g <= u -> 0 <= h <= u -> (g + h)/2 = f -> g = f.
+    Notice how clean and substrate-universal this is: no matrices, no coordinates — on a classical simplex Sharp means {0,1}-valued indicator functions; on the quantum PSD cone Sharp means orthogonal projections (directly matching Row LJ!).
+
+Primary theorem: `sharp_pairwise_compatible_hasGlobalTable`
+
+Exact premises:
+  1. (E, E_+, u) satisfies Row SX's premises: finite-dimensional base-norm space over R, dual-closed cone, bounded states.
+  2. Pairwise compatibility: every pair of effects in [0, u] admits a joint effect table in [0, u].
+  3. Finite scenario: Fintype C, DecidableEq C, Fintype V, DecidableEq V, context index K with decidable within : K -> C -> Prop.
+  4. Sharp per-claim measurements: M : C -> V -> Effect such that for each c, sum_a M c a = u, and for each c, a, Sharp (M c a).
+  5. Context realizations: for each k : K, a valid joint effect table J k : ({c // within k c} -> V) -> Effect summing to u whose marginal on every c with hc : within k c equals M c.
+  6. State: omega in the state base (omega in E_+, u omega = 1), defining the empirical model mu k t := (J k t) omega.
+
+Exact conclusion:
+  HasGlobalTable within mu.
+
+Immediate corollary (`sharp_pairwise_compatible_not_noGlobal`):
+  Under the same premises, not (Becoming.NoGlobal (empSupport within mu)).
+  Contrapositively: any sharp realization of NoGlobalTable — and in particular any sharp realization of Core's NoGlobal — on a Row-SX space witnesses an incompatible pair of effects (and therefore non-classicality).
+
+Why the proof is tiny (~30–40 lines on top of Row SX):
+  1. Row SX gives a linear order-and-unit equivalence Phi : E ~= (Omega -> R) onto a finite classical model.
+  2. Transporting each sharp effect M c a gives a vector m c a : Omega -> R that is extreme in [0, 1], hence {0,1}-valued on every x : Omega.
+  3. Since sum_a m c a x = 1, each pure state x : Omega selects a unique global assignment phi(x) : C -> V with m c (phi x c) x = 1.
+  4. For every context k, local tuple t != restrict k (phi x), and pure state x, pick c in within k where t c != phi x c; marginalizing J k onto c traps 0 <= j k t x <= m c (t c) x = 0. Since sum_t j k t x = 1, the joint effect j k is uniquely forced to equal the indicator of t = restrict k (phi x).
+  5. Pushing the state weights p x := (Phi omega) x forward along phi : Omega -> (C -> V) yields nu(v) := sum_{x | phi x = v} p x, whose marginal on every k equals (J k t) omega = mu k t.
+  6. For the NoGlobal corollary, sum_v nu v = 1 > 0 yields some v_0 with nu v_0 > 0, hence mu k (restrict k v_0) >= nu v_0 > 0 for every k.
+
+Three mandatory ~15-line companion lemmas in the same file (each locking in a Rule 2 boundary):
+  1. `unsharp_unit_simplex_noGlobal`: on Omega = Unit (1-point classical simplex), three constant 1/2-coin effects with anti-correlated pairwise couplings realize Specker's triangle (NoGlobal) — proving the Sharp premise is indispensable and refuting naive (a).
+  2. `hasGlobalTable_marginal_eq`: HasGlobalTable forces equal single-claim marginals across overlapping contexts — separating marginal signaling / evaluation-awareness from no-signaling obstructions.
+  3. `noisy_specker_noGlobalTable_not_noGlobal`: the 3-context 80%-disagreement empirical model is marginal-consistent and satisfies not (NoGlobal (empSupport within mu)), yet satisfies NoGlobalTable — proving probabilistic non-extendability strictly catches noisy systems where NoGlobal goes blind.
+  (And if it folds cleanly in ~15 lines, derive Row LJ's Mermin-Peres no-classical-model theorem as a direct instance of `sharp_pairwise_compatible_not_noGlobal`, compressing the ledger per Rule 4.)
+
+Why this theorem beats all alternatives:
+  - It fixes a real mathematical bug in (a) before it gets written onto public pages.
+  - It delivers the exact mission-relevant part of (b) (probabilistic NoGlobalTable + signaling separation) without dragging the repo into GPT steering, tensor products, topology, or noise-robustness calculus.
+  - It unifies Becoming.Context, probabilistic empirical tables, Row LJ (Mermin-Peres), and Row SX (Plavala) in one small file with every premise proved sharp by a witness.
+  - It gives a clean, verifiable stopping point.
+
+--- THE FIRST PUBLIC PAGE ---
+
+Page: one compact canonical page — e.g. theories/becoming/ONE-PICTURE-AND-CONTEXTS.md (linked once from KERNEL.md and CANONICAL-MAP.md rather than repeated across multiple fronts, per Rule 4).
+
+Title / leading question:
+  "When Does No Single Picture Hold All Contexts? Four Mechanisms and One Exact Boundary"
+
+Structure (strictly working from the proved laws outward, per Rule 5 and Ren's 1 December word):
+  1. The question and the L1/L2/L3 answer: L1/L2/L3 were build order; the real axes are carrier structure (relations -> probabilities -> base-norm cones) and classicality (pairwise compatibility <-> simplex, Row SX).
+  2. The four-way classification table (every row anchored to a verified Lean theorem or explicit boundary):
+     - Mechanism 1: Standpoint under-specification -> Becoming.StandpointReports (fix: index the respect / k reports).
+     - Mechanism 2: Dynamical disturbance & marginal signaling -> hasGlobalTable_marginal_eq + Stratum 1 dynamics / Stratum 2 alignment (classical; fix: cadence, fresh rereads, unannounced probes, marginal-shift monitors).
+     - Mechanism 3: No-signaling non-extendability & combinatorial non-gluing -> NoGlobalTable, Becoming.Context.NoGlobal, noisy_specker_noGlobalTable_not_noGlobal (real non-physics scope: cyclic preferences/rewards, multi-team pairwise contracts, covert multi-context evaluation gaming), with the explicit unsharp-noise caveat (unsharp_unit_simplex_noGlobal).
+     - Mechanism 4: Substrate non-classicality -> Row SX + sharp_pairwise_compatible_hasGlobalTable + Row LJ (quantum/GPT substrates; sharp static measurements only).
+  3. False analogies explicitly flagged (Rule 2): A/B exclusivity, destructive tests, observer-effect dynamics, and low-dimensional linear summaries.
+  4. Traditional sayings placed on the law map (Ren's 1 Dec discipline): showing where "no single view holds all perspectives" is real, where it claims more than the premises support, and where it names the wrong condition.
+  5. Explicit boundary note: declaring the base-norm / GPT compatibility branch closed for Stratum 1 and pointing readers to the active frontiers (open-ended ontology, Extended-Ledger compression, prospective AI oversight in tools/daoli.py).
+
+
+------------------------------------------------------------------------
+5. WHAT WOULD COUNT AGAINST THIS RECOMMENDATION (RULE 2)
+------------------------------------------------------------------------
+
+Stated beforehand, five concrete findings that would refute parts of this strategy:
+
+1. Against stopping GPT / incompatibility work (rejecting (b-1), (c), (d)):
+   If a non-physics adaptive system in Stratum 2 (for instance, Track C continuous neural representation emergence or a bounded-memory multi-agent architecture) proves to have an IRREDUCIBLE non-simplex operational state space whose real alignment or coordination failure threshold is predicted by static effect incompatibility (or incompatibility robustness (d)) where classical partial-observation, DPI, and dynamical theorems fail — then closing the GPT track here was premature.
+
+2. Against rejecting infinite dimension (c):
+   If a flagship Stratum-1 theorem directly required by continuous-state adaptive systems or open-ended ontology discovery genuinely blocks on infinite-dimensional base-norm classicality (rather than just wanting quantum-foundations generality), then (c) earns priority back.
+
+3. Against doing even the small Lean bridge (where pure (e) would beat Seal-and-Pivot):
+   If the proposed GlobalTableBridge module bloats beyond ~150–250 lines of Lean, pulls heavy new Mathlib machinery (measure theory, polytope libraries), or fails to cleanly absorb Mermin-Peres as a corollary while also finding zero downstream use in Stratum 2's evaluation diagnostics — then pure (e) plus a prose correction of the sharpness caveat would have been the wiser, leaner move.
+
+4. Against the claim that real AI/institutional failures are mostly Mechanisms 1 and 2 (standpoint conflict, dynamical disturbance, marginal signaling) rather than Mechanism 3 (no-signaling contextuality):
+   If prospective runs of tools/daoli.py on a real multi-context ML oversight or evaluation pipeline routinely exhibit statistically significant NoGlobalTable violations whose single-metric marginals remain stable across contexts (and whose evaluator noise is controlled), then Mechanism 3 — along with a quantitative empirical contextual-fraction diagnostic in tools/daoli.py — should be promoted from a boundary distinction to an active Stratum-2 pillar.
+
+5. Against treating unsharp-effect noise merely as a caveat:
+   If empirical oversight systems cannot be made sharp in practice and distinguishing "genuinely context-dependent agent" from "context-correlated noise in unsharp LLM judges" turns out to be a central operational blocker in Stratum 2, then modeling noisy/unsharp measurement couplings explicitly (on classical simplices, not GPTs!) becomes a real alignment problem worth formalizing.
+
+
+------------------------------------------------------------------------
+6. WHAT TO NOT DO
+------------------------------------------------------------------------
+
+- Do NOT formalize naive (a) or state on any public page that "pairwise compatibility implies ¬NoGlobal" without the sharpness (extreme-effect) premise.
+- Do NOT open infinite-dimensional base-norm spaces / topological dual cones (c), GPT incompatibility noise-robustness (d), or bipartite GPT steering / tensor-product theories (b-1). None of them advances the map of wisdom or AI alignment right now.
+- Do NOT import Mathlib reals or Finset probability into the closed 16-module 0-axiom L0-kernel to define probabilistic contextuality; keep EmpiricalModel / HasGlobalTable in LayerJoins (importing Becoming.Context downward).
+- Do NOT equate human perspective conflict, Goodhart's Law, sequential AI evaluation disturbance, or A/B test exclusivity with quantum/GPT incompatibility — that would be "quantum-like" metaphorical drift, violating both Rule 2 and Ren's 1 December warning against sayings that name the wrong condition.
+- Do NOT turn this clarification into another multi-file periphery package or a defensive caveat essay; keep the Lean closure to one small bridge file and the public telling to one crisp page, then return directly to the high-leverage priorities in _process/DIRECTION.md.

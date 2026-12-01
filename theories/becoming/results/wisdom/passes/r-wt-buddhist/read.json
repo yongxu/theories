@@ -1,0 +1,31 @@
+{
+ "id": "r-wt-buddhist",
+ "reader": "Codex astra (ultra effort), one reading team per tradition, for row WT; checked by the row's session and by row WS's validator",
+ "date": "2026-11-29",
+ "scope": "Buddhist thought beyond the stored Chinese texts: the Pali canon on dependent arising, the truths and not-self; Vasubandhu; Nāgārjuna; Yogācāra; Dignāga and Dharmakīrti; Tsongkhapa; Dōgen and Shinran; Wŏnhyo and Chinul.",
+ "method": "Each teaching's passage read online in its original, with edition, locator and URL; recognized by meaning in the theorem stock before a law was called missing. Basis as it stands: stored where the text is verbatim in a hashed file in sources/ (path and sha256, with a named decoder where needed, including the tier A import of 30 November), cited with edition and URL otherwise, recalled where unchecked; modern copyrighted originals withheld with work, locator and URL.",
+ "absent": [
+  "a law on the map for: Nāgārjuna, Mūlamadhyamakakārikā (22.11–12, quoted 22.11)",
+  "a law on the map for: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文 (Notes on the Inscriptions §17, opening h)",
+  "a law on the map for: Shinran, 尊号真像銘文 (Notes on the Inscriptions) (§17, gloss on 至心信楽願為因, p. 671)",
+  "an open stored edition of Dōgen, Shōbōgenzō, “Uji” (licence not stated by www.sets.ne.jp; to be confirmed, or an open edition found)",
+  "an open stored edition of Shinran, 尊号真像銘文 (Notes on the Inscriptions) (licence not stated by www.j-soken.net; to be confirmed, or an open edition found)",
+  "an open stored edition of Chan saying attributed to an old Buddha, quoted by Dōgen in Shōbōgenzō (licence not stated by www.sets.ne.jp; to be confirmed, or an open edition found)",
+  "an open stored edition of Chinul, 修心訣 (Secrets on Cultivating the Mind) (licence not stated by 21dzk.l.u-tokyo.ac.jp; to be confirmed, or an open edition found)",
+  "an open stored edition of Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文 (licence not stated by www.j-soken.net; to be confirmed, or an open edition found)",
+  "an open stored edition of Wŏnhyo, 十門和諍論 (Ten Approaches to the Harmonization of Doctrinal Disput (licence not stated by www.buddhasutra.net; to be confirmed, or an open edition found)",
+  "an open stored edition of Dharmakīrti, Nyāyabindu (GRETIL older file: \"terms of usage as for source file\", so unclear; a Wikisource or SARIT )",
+  "an open stored edition of Dignāga, Pramāṇasamuccaya (licence not stated by www.jstor.org; to be confirmed, or an open edition found)",
+  "an open stored edition of Dignāga, Pramāṇasamuccayavṛtti, attributed Sanskrit quotation preserve (licence not stated by www.jstage.jst.go.jp; to be confirmed, or an open edition found)",
+  "an open stored edition of Nāgārjuna, Vigrahavyāvartanī (GRETIL older file: \"terms of usage as for source file\", so unclear; a Wikisource or SARIT )",
+  "an open stored edition of Vasubandhu, Triṃśikā (GRETIL older file: \"terms of usage as for source file\", so unclear; a Wikisource or SARIT )"
+ ],
+ "summary": {
+  "en": "73 sayings in 5 languages and 1 system roots (32 stored, 41 cited, 0 recalled; 0 withheld for copyright), 41 links (9 agreement, 12 scope, 12 divergence, 5 contrary, 3 with no counterpart), 35 terms.",
+  "zh": "佛教（已存汉文本之外）：说法73条，5种语言、1个体系根（存档32、引据41、凭记忆0；因版权未录原文0）；链接41条（相合9、定域12、相分12、反读5、无对应3）；术语35条。"
+ },
+ "recheck": [
+  "s-buddhist-shinran-gift-of-entrusting",
+  "s-buddhist-shinran-vow-verse"
+ ]
+}

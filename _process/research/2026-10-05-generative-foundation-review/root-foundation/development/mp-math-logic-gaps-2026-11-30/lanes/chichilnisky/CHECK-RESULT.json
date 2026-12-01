@@ -1,0 +1,85 @@
+{
+ "lane": "chichilnisky",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "The finding is pushed to its end form.\n- New predicate StairFlat (each stair is flat against its diagonal step) and the two-condition law no_anonymous_unanimous_of_flat_and_stair: on at least 2 places, CellsFlat and StairFlat together rule out an anonymous, unanimous rule.\n- three_places_admit_flat gives a 3-place rule with CellsFlat and ¬StairFlat.\n- flat_and_stair_each_needed has walls at n = 4, 3 and 1; the n = 1 wall shows the `two` premise is needed.\n- stairFlat_of_four makes the frozen no_anonymous_unanimous_of_flat a case.\nI re-checked in memory: of the near, anonymous, unanimous rules, none has both flat conditions at n = 2, 3 or 4. At n = 3, 10 have flat cells and unflat stairs. flatThreeRule's staircase turns (2,2) and its diagonal turns (3,0)."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "Both false sentences are gone. 'Wherever it is a near walk' now carries 'on at least four places', and the summary now states the two-condition law and its cases with their premises. One leftover sentence of the same kind is listed under new findings."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "- three_places_admit_diagonal now carries ¬CellsFlat.\n- near_three proves that every two of the 3 places are near.\n- The docstring says the wall rests on C_3 being complete, and that the conjunct also shows cells_flat_of_diagonal's `four` is needed.\n- The cell (1,2) values in the docstring, (2,0) against (0,1), check by hand."
+  },
+  {
+   "id": "F4",
+   "status": "pushed-to-end",
+   "note": "closed_iff_turns_whole is proved. I checked its converse by hand: turns_track, then Same.trans/swap, then mul_add_nat, then eq_of_wrap. turns_track now has a docstring as the lifting lemma, with no bound on the walk's values. A residual nit (the premise is stronger than the proof uses) is under new findings."
+  },
+  {
+   "id": "F5",
+   "status": "pushed-to-end",
+   "note": "Both exact iffs are proved.\n- anonymous_unanimous_near_exists_iff: such a rule exists iff 1 ≤ n ≤ 4.\n- anonymous_unanimous_diagonal_near_exists_iff: with diagonal nearness, iff 1 ≤ n ≤ 3.\n- n = 0 is refuted through NearGrid.within. n = 1 and n = 2 use oneRule and twoRule. n = 3 and n = 4 reuse the walls. From the threshold on, the main theorems apply.\n- The lister shows the main theorems used by proof term."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "mul_cancel_left is gone (grep confirms). The proof uses Init's Nat.eq_of_mul_eq_mul_left, which the core already uses in BlanketWeights and Drift, and the docstring cites Optimum.mul_left_cancel_of_pos (Optimum.lean:4696). The docstring calls Nat.eq_of_mul_eq_mul_left 'the prelude's', but it is in Init/Data/Nat/Basic.lean:781; that slip is under new findings."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "move_reverse_fails_two states Near 2 0 1 ∧ ¬ move 2 1 0 = swap (move 2 0 1), by decide. Checked by hand: both moves are (1,0), and swap (1,0) = (0,1)."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "Nothing needed fixing; the transitive reading is recorded. I re-traced the chain in the lister and in the source:\n- the headline calls no_anonymous_unanimous_of_flat;\n- that calls no_anonymous_unanimous_of_flat_and_stair;\n- that calls unanimous_diagonal_turns_once and anonymous_diagonal_not_odd_of_flat, which calls Kernel.FiniteCounting.two_ne_odd.\nNo case analysis bypasses the turns law. The two_ne_odd join is still thin, as the module docstring says."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "Two exact-integer variants were added, with a declared symmetric tie-break and an abstaining form, and the float noise is named in the script's docstring. I checked the output:\n- The exact total variants jump exactly 2n times at n ≥ 5 (720 at n = 360, against 1352 for the float version).\n- The abstaining variants escape at even n by abstaining on exactly n profiles. At odd n they cannot abstain, and they jump.\n- No variant met the failure condition.\nIt is still a textbook formula, not a deployed system, and the report says so."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "module docstring (lines 45-46, 57-58) and anonymous_diagonal_not_odd_of_flat docstring",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "Three small slips of the kind F2 caught.\n(1) The 'Obstruction' bullet reads 'Under anonymity the staircase goes round an even number of times (anonymous_stair_turns_even_of_flat)', which drops the flat-cells premise. fourRule is anonymous, and its staircase turns (4,0), once round. I checked this in memory; it also follows in Lean from flat_and_stair_each_needed's StairFlat with unanimous_diagonal_turns_once. Fix: 'With flat cells, under anonymity ...'.\n(2) 'five places, the perimeter of a cell': a cell's perimeter is four steps, so five is one more than it.\n(3) anonymous_diagonal_not_odd_of_flat cites 'the prelude's Nat.eq_of_mul_eq_mul_left'. It is in Lean core, Init/Data/Nat/Basic.lean:781, not in Becoming.Prelude; it should say 'Init's'."
+  },
+  {
+   "theorem": "stair_turns_same_diagonal_turns_of_stairFlat",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The docstring says 'No nearness is assumed', but F : NearGrid N n bundles nearFirst and nearSecond. The proof uses neither: it is a telescoping of StairFlat. Fix the docstring to 'the proof uses no nearness', or state the theorem over labels, as stair_same_row_then_column is."
+  },
+  {
+   "theorem": "instance Decidable (Same x y)",
+   "kind": "other",
+   "severity": "nit",
+   "detail": "A global (not scoped) Decidable instance for Becoming.Integers.Same is declared in this leaf module, so every importer acquires it; Integers.lean has none. On landing it belongs in Integers.lean, or should be a `local instance`.\nThe two anonymous instances (Same, Near) have no row of their own among the audit's 143 #print axioms lines (108 theorems, 33 defs, 2 structures). They are covered transitively, through theorems that `decide` with them: flatThree_cells and one_stair for Same, four_nearFirst and the others for Near. So 'every declaration has an empty axiom report' holds only transitively for these two."
+  },
+  {
+   "theorem": "closed_iff_turns_whole",
+   "kind": "stops-short",
+   "severity": "nit",
+   "detail": "The premise `within : ∀ t ≤ m, w t < n` is stronger than the proof uses: eq_of_wrap is applied only at w 0 and w m. The minimal form takes (h0 : w 0 < n) (hm : w m < n)."
+  },
+  {
+   "theorem": "lister evidence (tests 1b-1e)",
+   "kind": "other",
+   "severity": "nit",
+   "detail": "The lister ran at 03:01:28, and the overlay was edited again at 03:02:02 before the final clean build at 03:02:15. I checked that the overlay's sha256 (af980499…) equals the scratch build's copy, and that every use in all 40 lister rows still appears in the current proof texts. So the evidence holds textually, but no lister run was made on the final olean.\nThe report's remark that the n = 0 case is 'the first theorem' to use NearGrid.within is also inexact: anonymous_diagonal_not_odd_of_flat uses it too, for 0 < n (lister row)."
+  }
+ ],
+ "telling": "Becoming.CircleAggregation is a core module (Init only, empty axiom reports, 108 theorems), built in the lane overlay and not landed. Its setting: two parties each name a place on a cycle of n places, and a rule on the discrete torus moves the outcome at most one place when one party moves one place. On at least five places no such rule is both anonymous and unanimous. An anonymous, unanimous rule of this kind exists exactly when 1 ≤ n ≤ 4, and, if moving both parties at once must also move the outcome at most one place, exactly when 1 ≤ n ≤ 3. The proof goes through three laws:\n- a discrete lifting lemma: a closed near walk goes round a whole number of times, and zero times if it has fewer steps than the cycle has places;\n- a label-level grid law: cells are flat exactly when the labels are differences of a potential, so the staircase sum is the row sum plus the column sum;\n- a two-condition law: on at least two places, no rule whose cells are flat and whose stairs are flat against the diagonal is anonymous and unanimous. Anonymity makes the agreed outcomes go round an even number of times, unanimity makes them go round once, and the step ends in the kernel's parity atom two_ne_odd.\nProved walls show each premise is needed: an unflat cell at 4 places, an unflat stair at 3, and the case n = 1. At five places or more, a chair, a fixed place, a cut seam and a jump each give a rule that drops one condition. It is a finite two-party analogue of Chichilnisky (1980), not the continuous theorem. More than two parties, rotation and reflection as stated cases, and a check of prior discrete analogues in the literature are not done.",
+ "verdict": "ready-with-register",
+ "summary": "All nine first-reader findings are dealt with: F1, F4 and F5 are pushed to their end forms, and F2, F3, F6, F7, F8 and F9 are resolved. I found five new issues, all low or nit.\n\n**Checks run (read-only):**\n- Read the frozen brief: BRIEF.md, FREEZE.md, the LANES.md lines, SCOUT.json and CRITIC.json.\n- Read all 1360 lines of overlay/Becoming/CircleAggregation.lean, every statement, proof and docstring.\n- Read build-CircleAggregation.json and r2run1.out/r2run3.out: unclean [], with_axioms {}, 108 theorems.\n- The overlay's sha256 (af980499…) equals the copy in the scratch build directory, so the clean build is of this source.\n- The audit file has 143 #print axioms rows. The two anonymous instances have no row; they are covered through theorems that `decide` with them.\n- Read the 40 lister rows. A script found every listed use in the current proof texts, although the lister ran 34 s before the last edit.\n- In-memory Python, no files written: fourRule's staircase turns (4,0) with flat stairs and an unflat cell. flatThreeRule's staircase turns (2,2), its diagonal (3,0), with flat cells and an unflat stair. An exhaustive count at n = 2, 3, 4 finds no anonymous, unanimous near rule with both flat conditions.\n- Checked by hand: the converse of closed_iff_turns_whole, move_reverse_fails_two, the unchanged frozen 4-place table, and the recognition output (exact jumps 2n; abstention on exactly n profiles at even n).\n- No Lean was run and no file was written in the lane. The full suite was not run, by design.\n\n**New findings:**\n1. **Module docstring (low).** It still says 'Under anonymity the staircase goes round an even number of times' without flat cells, and fourRule is a counterexample. It calls five places 'the perimeter of a cell', which is four steps. The odd-law docstring cites 'the prelude's' Nat.eq_of_mul_eq_mul_left, which is in Init.\n2. **stair_turns_same_diagonal_turns_of_stairFlat (nit).** Its docstring says 'No nearness is assumed', but the theorem takes a NearGrid, which bundles nearness.\n3. **Decidable instance (nit).** The instance for Integers.Same is global and declared in a leaf module; it belongs in Integers.lean or should be `local instance`.\n4. **closed_iff_turns_whole (nit).** It asks for bounds at every step and uses only the two ends.\n5. **Lister timing (nit).** The lister output predates the final edit. It holds textually, but no lister run was made on the final olean.\n\n**Deviation, accepted.** Several frozen signatures were strengthened. `within`, `hu` and `hv` are dropped. cells_flat_of_five and stair_turns_same_diagonal_turns now take a NearGrid. anonymous_diagonal_turns_even_of_flat and _not_odd_of_flat now take StairFlat in place of (four, diag). Each frozen form is one application of a stated theorem, and no frozen statement was weakened.\n\n**Register:**\n- the rotation and reflection cases (immediate instances of the odd law, not stated);\n- more than two parties;\n- the literature check (Baigent, Baryshnikov);\n- the continuous Mathlib form (cut by the critic).\n\nFiles: /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/overlay/Becoming/CircleAggregation.lean, /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/build-CircleAggregation.json, /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/lister/lister-out.txt, /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/recognition_circmean.txt"
+}

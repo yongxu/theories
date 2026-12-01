@@ -1,0 +1,14 @@
+Row MP2, Mathlib side, on the payload's final bytes: compiled with lean (leanprover/lean4:v4.30.0-rc2) from the worktree's placed paths against the main checkout's Mathlib and library objects, private objects of Mathlib's six Computability files, and the joint scratch build's core objects. No output from a compile means no error and no warning. Theorem counts by declaration keyword in the sources: Representation.PerronGap 45, KolmogorovCodes 28; the audit's count below also counts generated theorems.
+
+== Representation.Perron (docstring pointer)
+exit 0
+== Representation.PerronGap
+exit 0
+== KolmogorovCodes
+exit 0
+== axioms, Representation.PerronGap
+MODULE Representation.PerronGap constants 83 theorems 46 axioms [Quot.sound, Classical.choice, propext]
+exit 0
+== axioms, KolmogorovCodes
+MODULE KolmogorovCodes constants 40 theorems 31 axioms [Quot.sound, Classical.choice, propext]
+exit 0

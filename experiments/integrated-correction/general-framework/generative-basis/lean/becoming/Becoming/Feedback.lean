@@ -367,15 +367,9 @@ theorem part_of_ite_pos {f : F} {q : Nat} (pos : 0 < if part f then q else 0) :
 theorem Balances.agrees_of_quiet (balances : L.Balances W) {l : Nat → C → Nat}
     (without : L.WithheldLevels part W l) {c : C}
     (quiet : ∀ h, part h = true → ¬ L.Exchanges h c) (t : Nat) : W.level t c = l t c :=
-  have taken : ∀ s, L.partTaken part s c = 0 := fun s =>
-    total_eq_zero fun h present => ite_part_zero fun member =>
-      eq_zero_of_not_pos fun takes => quiet h member ⟨s, present, .inl takes⟩
-  have given : ∀ s, L.partGiven part s c = 0 := fun s =>
-    total_eq_zero fun h present => ite_part_zero fun member =>
-      eq_zero_of_not_pos fun gives => quiet h member ⟨s, present, .inr gives⟩
-  (balances.agrees_iff_even without t c).mpr
-    (((total_congr taken (steps 0 t)).trans (total_zero (steps 0 t))).trans
-      ((total_congr given (steps 0 t)).trans (total_zero (steps 0 t))).symm)
+  level_eq_of_even_members without (fun s _ => balances.on [c] s) fun s _ f present member =>
+    (eq_zero_of_not_pos fun pos => quiet f member ⟨s, present, .inl pos⟩).trans
+      (eq_zero_of_not_pos fun pos => quiet f member ⟨s, present, .inr pos⟩).symm
 
 /-- Where the levels with and without a part differ on a condition at a step, some member of the
 part exchanged with the condition at an earlier step. -/

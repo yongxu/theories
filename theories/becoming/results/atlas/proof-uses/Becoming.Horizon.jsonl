@@ -18,6 +18,7 @@
 {"name": "Becoming.Sequences.eventually_not_refutable", "uses": ["Becoming.Sequences.splice_after", "Becoming.Sequences.splice_agree", "Becoming.not_refutable_of_adheres"]}
 {"name": "Becoming.Sequences.never_not_verifiable", "uses": ["Becoming.Sequences.splice_after", "Becoming.Sequences.splice_agree", "Becoming.not_verifiable_of_adheres"]}
 {"name": "Becoming.Sequences.recurs_not_refutable", "uses": ["Becoming.Sequences.splice_after", "Becoming.Sequences.splice_agree", "Becoming.not_refutable_of_adheres"]}
+{"name": "Becoming.Sequences.refutable_passes_iff_markov", "uses": ["Becoming.Sequences.splice_after", "Becoming.Sequences.splice_agree", "Becoming.false_below_or_true", "Becoming.refutable_passes"]}
 {"name": "Becoming.Sequences.splice_after", "uses": []}
 {"name": "Becoming.Sequences.splice_agree", "uses": ["Becoming.Sequences.agree_iff"]}
 {"name": "Becoming.adheres_iff_adheresBy", "uses": ["Becoming.Run.AgreeUpTo.refl", "Becoming.Run.AgreeUpTo.trans"]}
@@ -29,4 +30,4 @@
 {"name": "Becoming.refutable_adheres_of_em", "uses": ["Becoming.refutable_adheres_iff"]}
 {"name": "Becoming.refutable_iff_refutableBy", "uses": ["Becoming.Run.AgreeUpTo.refl", "Becoming.Run.AgreeUpTo.trans"]}
 {"name": "Becoming.refutable_passes", "uses": []}
-{"name": "Becoming.refutable_passes_iff_markov", "uses": ["Becoming.Sequences.splice_after", "Becoming.Sequences.splice_agree", "Becoming.false_below_or_true", "Becoming.refutable_passes"]}
+{"name": "Becoming.refutable_passes_iff_markov", "uses": ["Becoming.Sequences.refutable_passes_iff_markov", "Becoming.refutable_passes"]}

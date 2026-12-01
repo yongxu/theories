@@ -1,0 +1,57 @@
+{"name": "Becoming.Flow.BalancesOn.inflow_within_beyond", "uses": ["Becoming.Flow.BalancesOn.stock_drawn", "Becoming.Flow.inflow_le_drawn_beyond"]}
+{"name": "Becoming.Flow.BalancesOn.stock_drawn", "uses": ["Becoming.Flow.BalancesOn.over", "Becoming.Flow.replenishment_drawn", "Becoming.add_right_cancel"]}
+{"name": "Becoming.Flow.TakersDissipateOn.takers_le_drawn", "uses": ["Becoming.excess_pos", "Becoming.total_le"]}
+{"name": "Becoming.Flow.deficit_iff_drawn", "uses": ["Becoming.Flow.replenishment_drawn", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Flow.dissipatesOn_iff_takers", "uses": ["Becoming.Flow.DissipatesOn.gainlessOn", "Becoming.Flow.gainlessOn_iff_inflow", "Becoming.sign_eq_one"]}
+{"name": "Becoming.Flow.excess_le_beyond", "uses": ["Becoming.SelectionPace.excess_add_le", "Becoming.excess_add_right"]}
+{"name": "Becoming.Flow.fedFromBeyond_of_inflow", "uses": ["Becoming.Flow.Dissipative.giving_needs_uptake", "Becoming.excess_pos", "Becoming.total_pos", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.Flow.inflow_le_drawn_beyond", "uses": ["Becoming.Flow.excess_le_beyond", "Becoming.total_add", "Becoming.total_append", "Becoming.total_le"]}
+{"name": "Becoming.Flow.inflow_recurs_of_taking", "uses": ["Becoming.Flow.dissipatesOn_iff_takers", "Becoming.Flow.taking_not_recurring_from"]}
+{"name": "Becoming.Flow.inflow_within_beyond_on", "uses": ["Becoming.Flow.inflow_le_drawn_beyond", "Becoming.Flow.stock_drawn_on", "Becoming.total_add", "Becoming.total_le"]}
+{"name": "Becoming.Flow.lost_le_drawn", "uses": ["Becoming.Flow.replenishment_drawn", "Becoming.excess_le_of_le_add"]}
+{"name": "Becoming.Flow.replenishment_drawn", "uses": ["Becoming.excess_balance", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_swap"]}
+{"name": "Becoming.Flow.stock_drawn_on", "uses": ["Becoming.Flow.BalancesOn.stock_drawn", "Becoming.balance_over_stretch_on"]}
+{"name": "Becoming.Flow.stock_within_inflow_on", "uses": ["Becoming.Flow.stock_drawn_on"]}
+{"name": "Becoming.Flow.takers_within_inflow_on", "uses": ["Becoming.Flow.TakersDissipateOn.takers_le_drawn", "Becoming.Flow.stock_drawn_on", "Becoming.between_of_mem_steps", "Becoming.total_le"]}
+{"name": "Becoming.Flow.takers_within_on_of_open", "uses": ["Becoming.Flow.dissipatesOn_iff_takers", "Becoming.Flow.takers_within_inflow_on", "Becoming.between_of_mem_steps", "Becoming.total_eq_zero"]}
+{"name": "Becoming.LineageInflow.below_of_zero_add", "uses": []}
+{"name": "Becoming.LineageInflow.doubling_not_exact_within", "uses": ["Becoming.LineageInflow.growth_forces_lowering_within", "Becoming.Naturals.two_mul", "Becoming.SelectionTerm.lowered_exact"]}
+{"name": "Becoming.LineageInflow.drawingCourse_of_exact", "uses": ["Becoming.LineageInflow.drawingCourse_of_exact_kind", "Becoming.ListTests.filter_of_all", "Becoming.ListTests.mem_filter_iff"]}
+{"name": "Becoming.LineageInflow.drawingCourse_of_exact_kind", "uses": ["Becoming.LineageInflow.offspring_floor_kept", "Becoming.SelectionHorizon.met_before"]}
+{"name": "Becoming.LineageInflow.exact_growth_within_inflow", "uses": ["Becoming.LineageInflow.sizes_grow", "Becoming.LineageInflow.standing_within_inflow"]}
+{"name": "Becoming.LineageInflow.exact_number_not_kept_while_met", "uses": ["Becoming.LineageInflow.drawingCourse_of_exact", "Becoming.LineageInflow.two_kept", "Becoming.ListTests.mem_filter_iff", "Becoming.Reproduction.exists_mem_of_length_pos", "Becoming.SelectionHorizon.DrawingCourse.first_crossing", "Becoming.SelectionHorizon.DrawingCourse.seed"]}
+{"name": "Becoming.LineageInflow.founder_powers_le_size", "uses": ["Becoming.excess_pos", "Becoming.total_le", "Becoming.total_pos_of_mem", "_private.Becoming.LineageInflow.0.Becoming.LineageInflow.compare_founder_powers"]}
+{"name": "Becoming.LineageInflow.growth_forces_lowering_within", "uses": ["Becoming.LineageInflow.lowering_of_founder_budget", "Becoming.LineageInflow.past_linear", "Becoming.LineageInflow.two_pow_le_founder_powers", "Becoming.Regulation.total_steps_le"]}
+{"name": "Becoming.LineageInflow.growth_within_inflow", "uses": ["Becoming.LineageInflow.sizes_grow_ratio", "Becoming.LineageInflow.standing_within_inflow", "Becoming.mul_turn"]}
+{"name": "Becoming.LineageInflow.inflow_of_outlasting", "uses": ["Becoming.LineageInflow.members_within_inflow", "Becoming.Naturals.lt_of_add_lt_add_left"]}
+{"name": "Becoming.LineageInflow.lowering_of_founder_budget", "uses": ["Becoming.Flow.stock_within_inflow_on", "Becoming.LineageInflow.founder_powers_le_size", "Becoming.LineageInflow.standing_within_stock", "Becoming.Reproduction.search", "Becoming.eq_zero_of_not_pos"]}
+{"name": "Becoming.LineageInflow.members_within_inflow", "uses": ["Becoming.LineageInflow.returns_with_union_inflow", "Becoming.ListTests.append_nil", "Becoming.total_eq_zero", "Becoming.total_zero"]}
+{"name": "Becoming.LineageInflow.members_within_two_stocks", "uses": ["Becoming.Flow.excess_zero_of_le", "Becoming.LineageInflow.returns_cover_overrun", "Becoming.between_of_mem_steps", "Becoming.total_eq_zero"]}
+{"name": "Becoming.LineageInflow.offspring_floor_kept", "uses": ["Becoming.ListTests.mem_filter_iff", "Becoming.Reproduction.mem_flatMap_cases"]}
+{"name": "Becoming.LineageInflow.open_lineage_lowered", "uses": ["Becoming.LineageInflow.pow_ratio_of_steps", "Becoming.LineageInflow.standing_within_inflow", "Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.Reproduction.Generations.ByNumber.discord_none", "Becoming.Reproduction.Generations.ByNumber.sum_eq", "Becoming.Reproduction.Generations.falls_step_iff", "Becoming.Reproduction.Generations.fell_step", "Becoming.Reproduction.search", "Becoming.mul_turn"]}
+{"name": "Becoming.LineageInflow.open_lineage_lowered_bounded", "uses": ["Becoming.LineageInflow.open_lineage_lowered", "Becoming.LineageInflow.total_steps_le", "Becoming.Naturals.mul_lt_mul_of_pos", "Becoming.Naturals.mul_pow_eq", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.LineageInflow.open_not_exact", "uses": ["Becoming.LineageInflow.open_lineage_lowered", "Becoming.SelectionTerm.lowered_exact"]}
+{"name": "Becoming.LineageInflow.outnumbering_within_stock", "uses": ["Becoming.Flow.deficit_bounded_prefix", "Becoming.LineageInflow.upkeep_above_inflow_is_excess"]}
+{"name": "Becoming.LineageInflow.past_linear", "uses": ["Becoming.Naturals.lt_two_pow", "Becoming.Naturals.mul_lt_mul_of_pos", "Becoming.Naturals.pow_add", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.LineageInflow.pow_ratio_of_steps", "uses": ["Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.LineageInflow.ratio_kept", "uses": ["Becoming.SelectionTerm.Generations.not_lower", "Becoming.SelectionTerm.Generations.not_lower_step"]}
+{"name": "Becoming.LineageInflow.reproducing_le_takers_inflow", "uses": ["Becoming.Reproduction.born_flatMap", "Becoming.Reproduction.exists_mem_of_length_pos", "Becoming.Reproduction.mem_flatMap_cases", "Becoming.SelectionTerm.Generations.born_eq", "Becoming.excess_pos", "Becoming.sign_eq_one", "Becoming.sign_le_one", "Becoming.sign_pos", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.LineageInflow.reproducing_unfed_within_inflow", "uses": ["Becoming.Flow.takers_within_inflow_on", "Becoming.LineageInflow.below_of_zero_add", "Becoming.LineageInflow.reproducing_le_takers_inflow", "Becoming.excess_le_of_le_add", "Becoming.total_le"]}
+{"name": "Becoming.LineageInflow.reproducing_within_inflow", "uses": ["Becoming.LineageInflow.reproducing_unfed_within_inflow", "Becoming.le_add_excess", "Becoming.total_add", "Becoming.total_le"]}
+{"name": "Becoming.LineageInflow.reproducing_within_of_open", "uses": ["Becoming.Flow.dissipatesOn_iff_takers", "Becoming.LineageInflow.below_of_zero_add", "Becoming.LineageInflow.reproducing_within_inflow", "Becoming.between_of_mem_steps", "Becoming.total_eq_zero"]}
+{"name": "Becoming.LineageInflow.return_of_outlasting", "uses": ["Becoming.LineageInflow.returns_cover_overrun", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.between_of_mem_steps", "Becoming.excess_pos", "Becoming.total_pos"]}
+{"name": "Becoming.LineageInflow.returns_cover_overrun", "uses": ["Becoming.Flow.gainlessOn_iff_inflow", "Becoming.LineageInflow.returns_with_union_inflow", "Becoming.between_of_mem_steps", "Becoming.total_eq_zero"]}
+{"name": "Becoming.LineageInflow.returns_with_union_inflow", "uses": ["Becoming.Flow.excess_le_beyond", "Becoming.Flow.stock_drawn_on", "Becoming.PacedStock.total_ge_length_mul", "Becoming.between_of_mem_steps", "Becoming.mem_append_cases", "Becoming.total_add", "Becoming.total_append", "Becoming.total_le", "Becoming.total_le_of_support", "Becoming.total_mul"]}
+{"name": "Becoming.LineageInflow.size_eq_founder_powers", "uses": ["Becoming.total_congr_on", "_private.Becoming.LineageInflow.0.Becoming.LineageInflow.compare_founder_powers"]}
+{"name": "Becoming.LineageInflow.sizes_grow", "uses": ["Becoming.LineageInflow.sizes_grow_ratio", "Becoming.Naturals.mul_pow_eq", "Becoming.SelectionTerm.le_of_mul_le_mul", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.LineageInflow.sizes_grow_ratio", "uses": ["Becoming.LineageInflow.pow_ratio_of_steps", "Becoming.LineageInflow.ratio_kept", "Becoming.Reproduction.Generations.ByNumber.discord_none", "Becoming.Reproduction.Generations.ByNumber.sum_eq"]}
+{"name": "Becoming.LineageInflow.some_generation_within_inflow", "uses": ["Becoming.LineageInflow.outnumbering_within_stock", "Becoming.Reproduction.search"]}
+{"name": "Becoming.LineageInflow.standing_and_upkeep_within_inflow", "uses": ["Becoming.LineageInflow.members_within_inflow", "Becoming.LineageInflow.standing_within_stock"]}
+{"name": "Becoming.LineageInflow.standing_within_inflow", "uses": ["Becoming.Flow.stock_within_inflow_on", "Becoming.LineageInflow.below_of_zero_add", "Becoming.LineageInflow.standing_within_stock"]}
+{"name": "Becoming.LineageInflow.standing_within_stock", "uses": ["Becoming.PacedStock.total_ge_length_mul", "Becoming.total_le_of_support"]}
+{"name": "Becoming.LineageInflow.total_steps_le", "uses": ["Becoming.LineageInflow.below_of_zero_add", "Becoming.Regulation.total_steps_le"]}
+{"name": "Becoming.LineageInflow.two_kept", "uses": ["Becoming.LineageInflow.offspring_floor_kept", "Becoming.ListTests.mem_filter_iff"]}
+{"name": "Becoming.LineageInflow.two_pow_le_founder_powers", "uses": ["Becoming.SelectionTerm.Generations.born_eq", "Becoming.exists_lt_of_total_lt", "Becoming.le_total_of_mem", "Becoming.total_ones"]}
+{"name": "Becoming.LineageInflow.upkeep_above_inflow_is_excess", "uses": ["Becoming.Flow.deficit_iff_drawn", "Becoming.LineageInflow.upkeep_le_drawn"]}
+{"name": "Becoming.LineageInflow.upkeep_le_drawn", "uses": ["Becoming.PacedStock.total_ge_length_mul", "Becoming.total_le_of_support"]}
+{"name": "_private.Becoming.LineageInflow.0.Becoming.LineageInflow.compare_founder_powers", "uses": ["Becoming.SelectionTerm.Generations.total_flatMap", "Becoming.total_const", "Becoming.total_ones"]}

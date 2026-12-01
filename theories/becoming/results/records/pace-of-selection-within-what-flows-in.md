@@ -75,7 +75,7 @@
 
 - A pace bounded by what flows into the whole or into the population's own lineage: that is false (Displacement.natural_fails); the whole-level form is share_within_rest.
 - Haldane's limit from selective deaths, which the generations here do not list, and the spacing of successive substitutions: whole_within_power bounds one substitution, and steps_to_move is linear.
-- The carriers' joint law for an amount above one, how long exact transmission of offspring number with growth can last within a bounded inflow, drift and mutation.
+- The layered joint-inflow inequality, carrier caps and sufficient lowering deadline are in the lineage-and-source result. Applying the bounds to stochastic transmission requires additional premises.
 - A least standing from the dynamics: m is a supplied level, tied to the web's need only through stands_of_need.
 - A tightening by dissipation: on the lineage's own family it leaves no inflow, the case dissipated on that born_within_stock treats, and Displacement, dissipated on its whole family, attains the response and selection laws.
 - A balanced-on form of Entropy's stock law, which born_within_inflow re-derives on its list (the Entropy owner's decision); born_within_stock stays beside it, neither placement of the offspring deriving the other.
@@ -98,7 +98,7 @@ Canonical source: [SelectionPace.lean](../../../../experiments/integrated-correc
 <a id="next--下一步"></a>
 ## Next
 
-The carriers' joint law for an amount above one, in layers; the cap laws asked of the carriers alone; the least standing tied to need beyond one lemma; how long exact transmission of offspring number with growth can last within a bounded inflow; a balanced-on form of Entropy's stock law; a frozen test of the whole-level form; review by a person.
+Wanted. The least lowering deadline, least standing tied to need beyond the existing lemma, a frozen test of the whole-level form, and review by a person.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -118,8 +118,9 @@ Malthus (1798), the main neighbour: reproduction limited by what sustains it, re
 - **formal-reuse**: [laws-of-one-step](laws-of-one-step.md). Flow.BalancesOn, BalancesOn.over and Balances.on.
 - related, not a proved adapter: [what-a-rise-draws-from-beyond](what-a-rise-draws-from-beyond.md). The beyond falls by the rise and the loss; the carriers and the rest of a whole are a case.
 - related, not a proved adapter: [entropy-history-and-record](entropy-history-and-record.md). Entropy's module, whose stock law born_within_inflow re-derives on a list balanced on.
+- related, not a proved adapter: [a-lineage-open-to-inflow](a-lineage-open-to-inflow.md). What a lasting lineage draws and returns
 
-**Used by:** [what-giving-that-waits-draws-on](what-giving-that-waits-draws-on.md) (interpretive)
+**Used by:** [a-lineage-open-to-inflow](a-lineage-open-to-inflow.md) · [what-giving-that-waits-draws-on](what-giving-that-waits-draws-on.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -149,7 +150,8 @@ Aliases: `The pace of selection, within what flows into the lineages carrying an
 - 7 November 2026, board item LM1: this said ranking needs C, where a ranking of courses needs C or a premise in its place (07 §4); corrected. No law, premise or proof changed.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
 - Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

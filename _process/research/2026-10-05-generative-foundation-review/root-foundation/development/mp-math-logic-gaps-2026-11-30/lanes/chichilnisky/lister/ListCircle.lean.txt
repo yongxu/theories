@@ -1,0 +1,81 @@
+import Lean
+import Becoming.CircleAggregation
+
+open Lean Meta
+
+partial def lsStrip : Expr → Expr
+  | .lam _ _ b _ => lsStrip b
+  | .mdata _ e => lsStrip e
+  | e => e
+
+def lsRow (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some ci =>
+    let val : Option Expr := match ci with
+      | .thmInfo t => some t.value | _ => none
+    let hd := match val with
+      | some v => match (lsStrip v).getAppFn.constName? with | some c => (toString c).quote | none => "null"
+      | none => "null"
+    let consts := match val with | some v => v.getUsedConstants | none => #[]
+    -- follow auxiliary declarations under the theorem's own name (match_, proof_)
+    let mut all := consts
+    for c in consts do
+      if n.isPrefixOf c && c != n then
+        match env.find? c with
+        | some ci' => match ci'.value? with
+          | some v' => all := all ++ v'.getUsedConstants
+          | none => pure ()
+        | none => pure ()
+    let uses := all.filter (fun c => ((`Becoming).isPrefixOf c && !(n.isPrefixOf c)) && match env.find? c with
+          | some (.thmInfo _) => true | _ => false)
+    let recs := all.filter (fun c => match c with
+          | .str _ s => s == "rec" || s == "brecOn" || s == "recAux" || s == "strongRecOn" || s == "binductionOn"
+          | _ => false)
+    let dedup (a : Array Name) : List Name := a.toList.eraseDups
+    return "{\"law\": " ++ (toString n).quote ++ ", \"head\": " ++ hd ++ ", \"uses\": [" ++
+      ", ".intercalate ((dedup uses).map (fun c => (toString c).quote)) ++ "], \"recursors\": [" ++
+      ", ".intercalate ((dedup recs).map (fun c => (toString c).quote)) ++ "]}"
+
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.closed_turns_whole))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.short_closed_turns_zero))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.closed_iff_turns_whole))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.move_reverse))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.move_reverse_fails_two))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.turns_congr))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.turns_track))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.flat_iff_potential))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.stair_same_row_then_column))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.stair_turns_same_row_add_column_of_flat))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.stair_turns_same_row_add_column))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.cells_flat_of_five))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.triangle_same))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.cells_flat_of_diagonal))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.anonymous_stair_turns_even_of_flat))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.anonymous_stair_turns_even))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.stair_turns_same_diagonal_turns_of_stairFlat))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.stairFlat_of_four))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.stair_turns_same_diagonal_turns))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.anonymous_diagonal_turns_even_of_flat))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.anonymous_diagonal_not_odd_of_flat))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.unanimous_diagonal_turns_once))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.unanimous_diagonal_near))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.no_anonymous_unanimous_of_flat_and_stair))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.no_anonymous_unanimous_of_flat))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.no_anonymous_unanimous_near_rule))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.no_anonymous_unanimous_near_rule_of_diagonal))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.four_places_admit))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.three_places_admit_diagonal))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.three_places_admit_flat))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.flat_and_stair_each_needed))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.anonymous_unanimous_near_exists_iff))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.anonymous_unanimous_diagonal_near_exists_iff))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.near_three))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.near_two))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.each_condition_needed))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.cut_wall))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.chair_wall))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.fixed_wall))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.jump_wall))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.CircleAggregation.four_stair_turns_once))

@@ -1,0 +1,72 @@
+{
+ "id": "r-ws-second-reader-round-4-2026-11-30",
+ "owner": "WS",
+ "reader": "a fourth fresh Opus agent session started by row WS; it wrote none of the links and saw none of rounds 1 to 3, the owners' revisions or the writers' own second reads",
+ "date": "2026-11-30",
+ "scope": "the samples of the round-4 rule frozen in row WS's PLAN.md (sha256 10071112a90e62d9a04b61f9bec9cd7b4598f16dcf652109a53d63a9f11e6c5d, committed at abdb6d61f before any read): links whose present relation no second reader had given against their present law, in the passes at bd000b9ace. Row DT 10 of 10 unread; row WD 30 of 143; row WD's contrary sayings 14 of 14; row WAY's THEWAY.md 21 of 21.",
+ "method": [
+  "Blind packets under version 3 of the definitions (registry.json at fafac2af1): case records as the law, each under its premises; a wisdom node's wording as context only; a link naming no law sent the reader to search the records and chapters in both vocabularies.",
+  "Verdicts computed afterwards by the round-3 rule's definitions, as the round-4 rule says: a link whose named law the reader finds wrong is disagree whatever the relation."
+ ],
+ "absent": [],
+ "results": {
+  "DT": {
+   "sample": 10,
+   "agree": 8,
+   "near": 0,
+   "disagree": 2,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.8,
+   "agree_of_judged": 0.8,
+   "cannot_judge_of_sample": 0.0,
+   "pass": false,
+   "note": "sample of 10, the whole unread population, smaller than 25"
+  },
+  "WD": {
+   "sample": 30,
+   "agree": 24,
+   "near": 1,
+   "disagree": 5,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.833,
+   "agree_of_judged": 0.8,
+   "cannot_judge_of_sample": 0.0,
+   "pass": false
+  },
+  "WD-contrary": {
+   "sample": 14,
+   "agree": 9,
+   "near": 4,
+   "disagree": 1,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.929,
+   "agree_of_judged": 0.643,
+   "cannot_judge_of_sample": 0.0,
+   "pass": true,
+   "note": "sample of 14, the whole unread population, smaller than 25"
+  },
+  "WAY": {
+   "sample": 21,
+   "agree": 18,
+   "near": 0,
+   "disagree": 3,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.857,
+   "agree_of_judged": 0.857,
+   "cannot_judge_of_sample": 0.0,
+   "pass": true,
+   "note": "sample of 21, the whole unread population, smaller than 25"
+  }
+ },
+ "definition_points": [
+  "a notion no law defines: non-possessive-generative-coupling-and-love-field states that plurality beats assimilation, so 'plurality' may be a notion a law does define",
+  "a practice described: indicative design sentences were read as demands",
+  "read in its sentence: whether the other clauses of the sentence count as what the saying asserts",
+  "two withheld texts (Onondaga, Whyte) were judged from their locators and the known works"
+ ],
+ "summary": {
+  "en": "Row WAY's THEWAY.md pass passes (agree or near 85.7% of judged, agree 85.7%, all 21 links), and so does row WD's pass of contrary sayings (92.9%, 64.3%, all 14 links). Row WD's main pass does not yet: 83.3%, 80.0% (30 links), up from 42.3%, 53.6% and 75.9% in rounds 1 to 3. Row DT's 10 newly unread links: 80.0%, 80.0%; two disagree (Ghazālī read as having no counterpart; Laozi 48 against the-split-that-makes-sense). Nothing is deleted or rewritten; each owner decides.",
+  "zh": "WAY 行的 THEWAY.md 批次通过（已判断者中同意或相近 85.7%，同意 85.7%，全部 21 条）；WD 行的相反说法批次亦通过（92.9%、64.3%，全部 14 条）。WD 主批次尚未通过：83.3%、80.0%（30 条），第一至三轮为 42.3%、53.6%、75.9%。DT 新近未读的 10 条：80.0%、80.0%；两条不同（安萨里读为无对应；老子四十八章对 the-split-that-makes-sense）。链接不删不改，由各行自行决定。"
+ },
+ "recheck": []
+}

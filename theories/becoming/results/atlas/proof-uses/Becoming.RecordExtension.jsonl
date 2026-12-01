@@ -1,0 +1,2 @@
+{"name": "Becoming.Sequences.dense_of_tail", "uses": ["Becoming.Sequences.agree_iff"]}
+{"name": "Becoming.Sequences.neither_of_tail", "uses": ["Becoming.Sequences.dense_of_tail", "Becoming.Verified.not_adheres_compl", "Becoming.not_refutable_of_adheres", "Becoming.verifiable_iff_verified"]}

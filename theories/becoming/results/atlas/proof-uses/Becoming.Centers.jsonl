@@ -4,13 +4,10 @@
 {"name": "Becoming.Flow.InOneLoop.trans", "uses": ["Becoming.WithinClosure.trans"]}
 {"name": "Becoming.Flow.ReachReturns.of_loop", "uses": ["Becoming.WithinClosure.trans"]}
 {"name": "Becoming.Flow.ReachReturns.represented", "uses": ["Becoming.Flow.withinCoupling_of_withinInfluence", "Becoming.Flow.withinReach_iff_influence"]}
-{"name": "Becoming.Flow.exists_reachReturns", "uses": ["Becoming.Flow.holdsCount_lt", "Becoming.Flow.holdsCount_pos", "Becoming.Flow.search", "Becoming.WithinClosure.refl", "Becoming.WithinClosure.trans"]}
-{"name": "Becoming.Flow.holdsCount_lt", "uses": ["Becoming.Web.holdsCount_le_of_imp", "Becoming.Web.toNat_le_of_imp"]}
-{"name": "Becoming.Flow.holdsCount_pos", "uses": []}
+{"name": "Becoming.Flow.exists_reachReturns", "uses": ["Becoming.FiniteCycles.exists_returnsAlong"]}
 {"name": "Becoming.Flow.reachReturns_iff_closed", "uses": ["Becoming.Flow.InOneLoop.refl", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.Flow.reachReturns_iff_loop", "uses": []}
 {"name": "Becoming.Flow.reachReturns_iff_represented", "uses": ["Becoming.Flow.ReachReturns.represented", "Becoming.Flow.withinCoupling_thresholdOnly", "Becoming.Flow.withinReach_iff_influence"]}
-{"name": "Becoming.Flow.search", "uses": []}
 {"name": "Becoming.Flow.withinReach_iff_influence", "uses": ["Becoming.WithinClosure.converse"]}
 {"name": "Becoming.Line.a_affects_b", "uses": []}
 {"name": "Becoming.Line.closed_b_affects_a", "uses": []}

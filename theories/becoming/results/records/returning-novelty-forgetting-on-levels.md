@@ -79,7 +79,7 @@ Ren, 14 October 2026: “why do we need "World"? wasn't this about the whole and
 - related, not a proved adapter: [premises-read-off-the-exchange](premises-read-off-the-exchange.md). Step 2 of the same re-founding: the premises read off the exchange, with states of parts remaining.
 - related, not a proved adapter: [where-novelty-gain-comes-from](where-novelty-gain-comes-from.md). Advances its reading “novelty without end is gain without bound from beyond the part”: with the rest counted every rise is given, and novelty needs gain, under the first law through the boundary or from the rest.
 
-**Used by:** [what-keeping-widening-needs](what-keeping-widening-needs.md) · [where-novelty-gain-comes-from](where-novelty-gain-comes-from.md)
+**Used by:** [counted-levels-that-carry-an-opening](counted-levels-that-carry-an-opening.md) · [what-keeping-widening-needs](what-keeping-widening-needs.md) · [where-novelty-gain-comes-from](where-novelty-gain-comes-from.md)
 
 <a id="sources--来源"></a>
 ### Sources

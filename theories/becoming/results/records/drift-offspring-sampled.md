@@ -47,7 +47,7 @@ Canonical source: [Drift.lean](../../../../experiments/integrated-correction/gen
 <a id="next--下一步"></a>
 ## Next
 
-drift with selection in one draw; mutation (transmission not exact); an independent review.
+Wanted. An exponential bound on undoing a selected step, more than two kinds and an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -75,8 +75,9 @@ Wright-Fisher sampling (Fisher 1930; Wright 1931): binomial sampling of a two-al
 - related, not a proved adapter: [selection-term-over-generations](selection-term-over-generations.md). The step of selection a sampled generation can undo.
 - related, not a proved adapter: [selection-among-groups-by-ending](selection-among-groups-by-ending.md). A rise by ending among groups, subject to drift.
 - related, not a proved adapter: [fixation-by-drift](fixation-by-drift.md). Many generations of sampling: the count kept, the still-varied histories bounded by a share falling geometrically, and the fixing share within that of the starting share.
+- related, not a proved adapter: [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md). Selection and mutation in sampled generations
 
-**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md) · [fixation-by-drift](fixation-by-drift.md)
+**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md) · [fixation-by-drift](fixation-by-drift.md) · [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -103,7 +104,8 @@ Aliases: `drift`, `genetic drift`, `Wright-Fisher sampling`, `漂变`, `offsprin
 - 20 October 2026, EV9: Becoming.Drift gains many sampled generations (record fixation-by-drift, study section 278): fixation and loss over many generations, this record's first open item, is stated there in the neutral case; this record's laws and their statements are unchanged.
 - 26 October 2026, board item DF1b (study section 422): The related note on fixation-by-drift gives its finite bounds, not a limit.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

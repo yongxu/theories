@@ -1,0 +1,89 @@
+{
+ "lane": "robustness",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/overlay/Becoming/RobustReading.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/build-RobustReading.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/lister-RobustReading.txt"
+ ],
+ "modules": [
+  "Becoming.RobustReading"
+ ],
+ "theorems": [
+  {
+   "name": "Becoming.RobustReading.robustExact_iff_cross_fibers",
+   "module": "Becoming.RobustReading",
+   "statement": "RobustExact obs R ↔ ∀ i j w w', obs i w = obs j w' → (R w ↔ R w'), where RobustExact obs R := Kernel.Modal.ExactSummary (fun (_ : Unit) p => R p.2) (fun p => obs p.1 p.2)",
+   "calls": "Becoming.Kernel.Modal.exactSummary_iff_fibers"
+  },
+  {
+   "name": "Becoming.RobustReading.two_sided_erases",
+   "module": "Becoming.RobustReading",
+   "statement": "obs i w = o → obs j w' = o → R w → ¬ R w' → ∀ c : O → Prop, ((∀ i w, c (obs i w) → R w) → ¬ c o) ∧ ((∀ i w, R w → c (obs i w)) → c o) ∧ ¬ (complete ∧ sound)",
+   "calls": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+  },
+  {
+   "name": "Becoming.RobustReading.each_model_exact_pool_erases",
+   "module": "Becoming.RobustReading",
+   "statement": "(∀ i, RobustExact (fun (_ : Unit) => flipObs i) IsTrue) ∧ ¬ RobustExact flipObs IsTrue ∧ (∀ c, (∀ i w, c (flipObs i w) → IsTrue w) → ∀ o, ¬ c o) ∧ (∀ c, (∀ i w, c (flipObs i w) → ¬ IsTrue w) → ∀ o, ¬ c o)",
+   "calls": "Becoming.RobustReading.robustExact_iff_cross_fibers, Becoming.RobustReading.two_sided_erases"
+  },
+  {
+   "name": "Becoming.RobustReading.robustExact_coded_iff",
+   "module": "Becoming.RobustReading",
+   "statement": "RobustExact (coded s) IsTrue ↔ ∀ n, s n = false (coded s none w = w, coded s (some n) w = cond (s n) (!w) w)",
+   "calls": "Becoming.RobustReading.robustExact_iff_cross_fibers"
+  },
+  {
+   "name": "Becoming.RobustReading.robust_not_verifiable",
+   "module": "Becoming.RobustReading",
+   "statement": "¬ Verifiable (fun r : Run (Sequences.process Bool) => RobustExact (coded r.act) IsTrue)",
+   "calls": "Becoming.Sequences.never_not_verifiable, Becoming.RobustReading.robustExact_coded_iff"
+  },
+  {
+   "name": "Becoming.RobustReading.refutable_robust_iff_markov",
+   "module": "Becoming.RobustReading",
+   "statement": "Refutable (fun r : Run (Sequences.process Bool) => RobustExact (coded r.act) IsTrue) ↔ Markov",
+   "calls": "Becoming.refutable_passes, Becoming.false_below_or_true, Becoming.Sequences.splice_agree, Becoming.Sequences.splice_after, Becoming.RobustReading.robustExact_coded_iff"
+  }
+ ],
+ "build": {
+  "runs": 5,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 6,
+  "mathlib_clean": "n/a: this lane has no Mathlib-side file"
+ },
+ "tests": [
+  {
+   "test": "(1) Build: RobustReading.lean through scratch_build.py ends with unclean [] and with_axioms {}, and has no simp, decide, omega or funext",
+   "result": "passed",
+   "why": "The last build is saved in build-RobustReading.json: 6 theorems, 10 declarations, with_axioms {}, no warnings, empty stderr. A grep of the file finds none of the four tactics, and no sorry, private, propext or Classical."
+  },
+  {
+   "test": "(2) Proof-term calls shown by the lister",
+   "result": "passed",
+   "why": "lister-RobustReading.txt (aaRow, direct uses) shows every call the test names. cross_fibers uses exactSummary_iff_fibers. two_sided_erases uses agree_refutes_closed_cert. each_model_exact_pool_erases uses two_sided_erases (both certificate clauses) and cross_fibers. coded_iff uses cross_fibers. robust_not_verifiable uses never_not_verifiable and coded_iff. refutable_robust_iff_markov uses refutable_passes and false_below_or_true."
+  },
+  {
+   "test": "(3) No weakening: both erasure clauses kept; refutable_robust_iff_markov an iff at Sequences.process Bool",
+   "result": "passed",
+   "why": "Both clauses are stated as frozen. The calibration is an iff at the fixed process. The only change is the name IsTrue for the frozen isTrue, because the root export Decidable.isTrue would clash with it."
+  },
+  {
+   "test": "(4) Refutable prediction: no core declaration gives a Markov calibration at one fixed process",
+   "result": "passed",
+   "why": "Not found in what was read. Searched: stmts.jsonl for 'Markov' (5 statements) and for the shape ¬∀ k, p k = false … = true (2 statements), git grep of the core .lean files, and the changed .lean files of the SY, WD and PL worktrees. This turned up Steps.markov_of_keepsWidening_of_generation, which the critic did not list. It gives Markov one way, asked of every decided chain, so it is not a fixed-process calibration. The header cites it."
+  },
+  {
+   "test": "(5) Telling: robust reading named an instance of the lumping law; pointers to LumpedWithin.finer, diagnosis_not_identifying, judges_iff_lumpedOn, PairwiseShared; nothing called new; no Specker/Mermin–Peres seat",
+   "result": "passed",
+   "why": "Checked against the header by the implementer only. A reader who did not write it should check it."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken from what the critic says the scout missed:\n- The Rule 2 face in Horizon's terms: robust_not_verifiable, and refutable_robust_iff_markov, a calibration at a fixed process. It replaces the scout's extraction calibration.\n- The erasure as a case of the bus (two_sided_erases).\n\nLeft:\n- The optional Orzack–Sober theorem on readings via ParamIndep.cannot_entail_dep. The critic calls it thin. It would be a per-domain copy of Firewall 2, so it is told by a pointer in the header instead.\n- Not built: a plain fixed-process form, Refutable (fun r => ∀ n, r.act n = false) ↔ Markov. It is the same argument. Stating it would put a second dress of one fact here, and it belongs to Horizon's owner.\n- Not built: a stronger form of robust_not_verifiable, that every robust run is adhered to by non-robust runs. It is in reach through splice, but the frozen form was kept.\n\nCut as the critic ruled:\n- ExactUnder and the one-liners exactUnder_of_robustExact and robustExact_of_fewer.\n- robustExact_pooled_iff and robustExact_pooled_of (in stock as PartialReadout.LumpedWithin.finer).\n- witness_restores_without_identifying (vacuous; in stock as PooledEnvelopes.diagnosis_not_identifying).\n- robustExact_iff_models_agree.\n- confusion_extraction_iff_markov.\n- robustExact_or_confused (in stock as Readout.judges_iff_lumpedOn).\n\nEach cut item is pointed to in the module docstring.",
+ "stacked_on": "",
+ "doubts": "- **The cross-fiber iff is near-definitional.** robustExact_iff_cross_fibers is exactSummary_iff_fibers on a chosen carrier. Its worth is as the anchor the other results call.\n- **The witness is computed.** each_model_exact_pool_erases is a Bool witness (the one-time pad). The general content is in two_sided_erases, which is itself the bus at one carrier.\n- **The calibration is dressed.** refutable_robust_iff_markov is the fixed-process calibration of the tests reading, put through robustExact_coded_iff. A reader may judge the plain form the better answer to L-17 Q47. Its (→) repeats the six-line argument of refutable_passes_iff_markov, whose .mp needs every process and so cannot be called.\n- **The disclosure reading is a recognition.** Reading the coded family as models disclosed one per step is not proved of any actual practice.\n- **Evidence limits.** Test (5) was checked only by me. Prediction (4) rests on the greps listed, and stmts.jsonl dates from 29 November; the Mathlib side was not swept. The lister counts direct uses only.\n- **Load.** The machine's load was about 16 to 19.",
+ "report": "Row MP, lane robustness: the narrowed leaf `Becoming.RobustReading` is built, 212 lines of which about 100 are proofs. It is clean at the core level: unclean [], with_axioms {}, 6 theorems, no warnings. I used 5 Lean runs through the queue: 3 builds, the first failing on a `nomatch` parse, and 2 lister runs. No full suite or gate was run; that is deliberate.\n\n**What is proved.** Each model i fixes how a world yields an observation. A target R is read robustly where one decoder, the same for every model, reads R exactly.\n\n1. **`robustExact_iff_cross_fibers`.** A robust reading exists exactly where R agrees at any two worlds that any two models send to one observation. This is Kernel I's `exactSummary_iff_fibers` on models × worlds, the core's lumping law, and is told as such. It is the anchor the results below call.\n2. **`two_sided_erases`.** Suppose one observation comes from a world inside R under one model and from a world outside under another. Then every certificate sound for R withholds that observation, every complete one grants it, and none is both. This is Kernel I's bus (`agree_refutes_closed_cert`) with \"same observation\" as the agreement.\n3. **`each_model_exact_pool_erases`.** Two models of one bit: the observation is the world or its negation. Each model alone reads the target exactly. Under uncertainty between them there is no robust reading, and no sound certificate of the target, or of its failure, grants any observation: what each model makes fully informative is erased, not weakened.\n4. **Rule 2's face.** Models are disclosed one per step of a run.\n   - The family reads robustly exactly where no disclosed model negates (`robustExact_coded_iff`).\n   - No finite stage verifies a robust reading (`robust_not_verifiable`, through `Sequences.never_not_verifiable`).\n   - Its failures are refutable at finite stages exactly under Markov's principle, at this one process (`refutable_robust_iff_markov`, through `refutable_passes` and `false_below_or_true`).\n   - Of what was read, this is the first Markov calibration in the core at a fixed process, the question LOGIC.md L-17 Q47 asks.\n\n**Frozen tests.**\n- The build and the no-tactics check passed.\n- The lister shows every proof-term call the test names.\n- Nothing was weakened. The only change is renaming `isTrue` to `IsTrue`, to avoid a clash with the root export `Decidable.isTrue`.\n- The prediction that no core declaration gives a fixed-process Markov calibration survives my sweep. The sweep also found `Steps.markov_of_keepsWidening_of_generation`, which gives Markov one way and is asked of every decided chain, so it is not one.\n- The telling test was checked by me only; it needs a reader who did not write it.\n\n**Pointed to, not restated.** The header points to what is already in the stock: the derivational form and Orzack–Sober (`ParamIndep`), pooling (`LumpedWithin.finer`), \"need not identify\" (`diagnosis_not_identifying`), the finite decision (`judges_iff_lumpedOn`), and the reading/act contrast (`PairwiseShared`).\n\nNo frozen statement was found false. No other row's work was stacked on."
+}

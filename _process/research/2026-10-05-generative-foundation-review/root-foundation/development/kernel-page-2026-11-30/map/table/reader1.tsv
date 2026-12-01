@@ -1,0 +1,779 @@
+card	row	column	verdict	sure	also	law	note
+P1-001	judge	scale	iff	2			
+P1-002	judge	scale	fails	2			merged readings defeat every judge
+P1-003	judge	scale	fails	1			no coarsest adequate reading
+P1-004	kept	run	iff	1	parts		kept n steps iff a branching plan
+P1-005	kept	one	base	1			greatest E-closed subregion; common response clause is judge
+P1-006	judge	one	iff	1			cross-separation decides reports
+P1-007	judge	parts	holds	1	scale		diagnostic certificates; pooling keeps soundness
+P1-008	other	one	holds	1		bounded search soundness and termination	
+P1-009	nolaw	run	na	1			list filter algebra
+P1-010	judge	one	iff	1			identification from records
+P1-011	judge	one	needs	1			instances of resolution and failures
+P1-012	other	one	iff	1		segmentation recovers words iff boundaries	
+P1-013	other	one	fails	1		segmentation recovers words iff boundaries	
+P1-014	judge	run	iff	1			retrodiction from dated controls
+P1-015	judge	run	iff	0			end controls cannot locate change
+P1-016	judge	one	fails	1			unread point not fixed by record
+P1-017	judge	scale	holds	1			also return in finitely many states (count)
+P1-018	judge	one	needs	1			confound witness
+P1-019	judge	scale	iff	1	parts		projection to a part carries law
+P1-020	judge	scale	iff	2			lumpability iff fibre-consistent
+P1-021	other	scale	holds	1		bisimulation and coarsest quotient	
+P1-022	count	run	holds	1			Fine-Wilf bounded agreement
+P1-023	count	run	needs	1			exactness of N+N'-1
+P1-024	descent	run	holds	1			refinement chain stabilizes; Moore bound
+P1-025	other	run	holds	1		identification in the limit bound	
+P1-026	other	one	iff	1		bisimulation equals same tests	
+P1-027	other	one	iff	1		bisimulation equals same tests	postponement
+P1-028	other	clock	holds	1	scale	bisimulation equals same tests	blocks of steps
+P1-029	other	clock	holds	1	scale	bisimulation and coarsest quotient	derived frames match courses
+P1-030	judge	clock	fails	1			prefix blocks hide loss
+P1-031	other	parts	fails	0		bisimulation and coarsest quotient	role-only joinings collapse
+P1-032	other	parts	holds	1		bisimulation and coarsest quotient	open maps, span of alike pairs
+P1-033	other	scale	holds	1	parts	bisimulation and coarsest quotient	
+P1-034	judge	scale	iff	1			
+P1-035	alike	open	holds	2	parts		
+P1-036	alike	open	needs	1			named webs; also lock (Runaway)
+P1-037	other	run	holds	1		selection raises favoured share	
+P1-038	other	parts	holds	0		strongly connected loops and return	
+P1-039	alike	parts	holds	1			blanket screening
+P1-040	alike	parts	iff	1			
+P1-041	alike	parts	needs	1			
+P1-042	judge	parts	iff	0			admissibility of part-determined law
+P1-043	alike	parts	holds	0	open		open composition and blanket screening
+P1-044	other	one	iff	1		conditional independence via detailed balance	
+P1-045	other	one	needs	1		conditional independence via detailed balance	
+P1-046	nolaw	one	na	2			
+P1-047	other	one	iff	2		free-energy (Gibbs) bound	
+P1-048	nolaw	one	na	2			
+P1-049	other	one	needs	1		free-energy (Gibbs) bound	
+P1-050	other	parts	iff	1		contextual gluing obstruction	
+P1-051	other	parts	iff	1		contextual gluing obstruction	
+P1-052	other	parts	fails	1		contextual gluing obstruction	
+P1-053	other	run	holds	0		topology of finite-stretch verification	
+P1-054	other	one	iff	2		constructive principle calibration	
+P1-055	balance	run	holds	1			also drawdown: cycles need D <= R
+P1-056	other	rule	needs	0		plan revision answers failures	
+P1-057	firewall	rule	holds	1			blind revision rule misses failure
+P1-058	descent	run	iff	1			counted work and fuel
+P1-059	other	one	iff	2	scale	value of holding for a reading	
+P1-060	other	run	needs	1		value of holding for a reading	
+P1-061	judge	rule	fails	0	parts		greedy screens and handoff codes lose; mixed kind
+P1-062	other	run	iff	1		resting at a reachable target	
+P1-063	diagonal	one	base	2			
+P1-064	other	run	holds	0		bisimulation and coarsest quotient	core approximated by stages
+P1-065	judge	scale	iff	1	clock		causal abstraction exact iff go-alike
+P1-066	alike	parts	holds	0	open		one-way cones; mixed with latency buffer
+P1-067	late	open	needs	0			mixed: margin viability, late probing, capture
+P1-068	late	rule	holds	1			verification before capture lock
+P1-069	late	rule	iff	0			turning window before lock; also lock
+P1-070	other	run	iff	1		minimax headroom dynamic programming	
+P1-071	other	scale	holds	0		data processing inequality	mixed periodic table
+P1-072	judge	one	holds	0	rule		code acquisition from probes
+P2-001	judge	scale	iff	2			
+P2-002	judge	run	iff	1	scale		law along one run
+P2-003	judge	scale	needs	1			
+P2-004	judge	rule	iff	1	scale		state has own law iff rule irrelevant
+P2-005	other	run	holds	0		bisimulation and coarsest quotient	simulation gives same observations
+P2-006	judge	one	fails	2			
+P2-007	other	run	holds	1		identification in the limit bound	
+P2-008	judge	scale	iff	1	run		learnable through a map
+P2-009	judge	run	iff	0			identification where runs part
+P2-010	other	run	holds	1		identification in the limit bound	
+P2-011	diagonal	one	holds	2			
+P2-012	descent	run	holds	1			monotone chain reaches least fixed point
+P2-013	reach	run	base	1			
+P2-014	reach	run	iff	1			also kept: task keeping
+P2-015	judge	one	iff	1			uniform policy over readings
+P2-016	judge	rule	holds	0			finer reading opens correction
+P2-017	balance	parts	needs	0			stock and link witness
+P2-018	judge	rule	iff	1	scale		selection survives revision of relation
+P2-019	balance	run	iff	2			
+P2-020	descent	run	iff	1			running down; recurrence
+P2-021	other	run	holds	0		seeking more never rests	also count
+P2-022	judge	run	holds	1			tied likelihood; firewall-like
+P2-023	nolaw	one	na	2			
+P2-024	other	one	iff	1		free-energy (Gibbs) bound	
+P2-025	other	scale	iff	1		value of holding for a reading	
+P2-026	other	scale	iff	1		value of holding for a reading	
+P2-027	other	rule	iff	1		value of holding for a reading	
+P2-028	judge	parts	fails	0			valuation change not lumped through record
+P2-029	other	one	iff	1		gain-loss order on plans	
+P2-030	judge	scale	iff	2			
+P2-031	judge	one	holds	1			unread input left free; firewall-like
+P2-032	judge	scale	iff	1			
+P2-033	judge	one	iff	1			equivariance treats ties alike
+P2-034	other	run	iff	1		topology of finite-stretch verification	
+P2-035	other	run	holds	1		topology of finite-stretch verification	
+P2-036	other	run	iff	1		topology of finite-stretch verification	
+P2-037	other	one	iff	2		constructive principle calibration	
+P2-038	other	one	holds	1		bisimulation equals same tests	
+P2-039	other	one	holds	1		version-space learning safe answer	
+P2-040	other	run	needs	1		version-space learning safe answer	
+P2-041	other	one	iff	2		revealed preference acyclicity	
+P2-042	late	run	iff	0	parts		read within window or drawer exceeds margin
+P2-043	alike	parts	holds	1	run		reach along route in time; also late
+P2-044	alike	parts	needs	1			
+P2-045	judge	one	holds	1			fallible discrimination bound
+P2-046	alike	open	holds	1			residual relatum
+P2-047	alike	one	holds	1			sensitivity as least coupling
+P2-048	judge	parts	iff	0			readings through parts
+P2-049	alike	clock	holds	1			sampled selection through couplings
+P2-050	nolaw	one	na	1			room witnesses, grammar read on a model
+P2-051	nolaw	run	na	1			counting concentration bounds, library
+P2-052	nolaw	one	na	1			
+P2-053	judge	scale	fails	2			fibre split refutes macro predicate
+P2-054	other	run	iff	1		Beck-Chevalley for span composition	
+P2-055	judge	open	needs	0			facade games schedule; unannounced challenge
+P2-056	judge	scale	holds	0	rule		premise recognition bundle
+P2-057	descent	run	iff	1	scale		Krylov rank stabilization
+P2-058	other	scale	holds	1		data processing inequality	
+P2-059	judge	scale	iff	1			common responses across readings
+P2-060	nolaw	rule	na	1			bundle of periphery syntheses, no single law
+P2-061	judge	scale	holds	0			calibration: what references fix
+P2-062	nolaw	one	na	1			
+P3-001	reach	run	iff	1			
+P3-002	reach	run	needs	0			activation witness
+P3-003	other	run	iff	1		drawn iff no return	
+P3-004	reach	run	holds	1			
+P3-005	reach	run	holds	2			
+P3-006	count	run	iff	1			merge-free listed carrier returns
+P3-007	count	run	holds	2			
+P3-008	nolaw	run	na	1			determined runs that meet stay together
+P3-009	other	run	needs	1		drawn iff no return	
+P3-010	alike	parts	iff	1	rule		unread coordinate leaves courses alike
+P3-011	kept	run	holds	2			also count
+P3-012	other	one	fails	1		constructive principle calibration	
+P3-013	descent	run	holds	2			
+P3-014	descent	run	holds	2			
+P3-015	descent	run	needs	2			
+P3-016	drawdown	run	holds	0			recurring uptake needs replenishment; descent-based
+P3-017	drawdown	run	holds	0			
+P3-018	drawdown	run	needs	0			
+P3-019	count	parts	holds	0			census bounds; arising unceasing
+P3-020	balance	run	holds	2			
+P3-021	other	run	holds	1		irreversibility of dissipated record	
+P3-022	descent	open	holds	1			taking without end draws from beyond
+P3-023	descent	open	needs	1			
+P3-024	drawdown	run	holds	2			
+P3-025	drawdown	run	holds	2			
+P3-026	drawdown	run	holds	1			
+P3-027	drawdown	run	holds	1			also late: point of no return
+P3-028	other	run	holds	1		history decides level (path dependence)	
+P3-029	other	run	holds	1		first breaking step of a run	
+P3-030	other	run	holds	1		restoration under net renewal	
+P3-031	drawdown	run	needs	1			
+P3-032	drawdown	parts	holds	0			renewal over a region
+P3-033	other	run	holds	1		dependence kept-broken-formed trichotomy	
+P3-034	kept	one	iff	0			band between need and cap
+P3-035	other	run	holds	0		support passed by recent gainers	
+P3-036	drawdown	rule	iff	0			consumption survives dependence change
+P3-037	drawdown	run	holds	1			
+P3-038	alike	parts	holds	1			feeding closure
+P3-039	balance	run	iff	0			carried while condition stands
+P3-040	alike	parts	needs	1			
+P3-041	judge	scale	fails	1			parent summary predicts neither
+P3-042	alike	parts	holds	0			counterfactual fixed by the act
+P3-043	alike	parts	holds	1			
+P3-044	judge	run	iff	1			record does not fix untaken move
+P3-045	alike	parts	needs	0			
+P3-046	other	parts	holds	1	run	quantitative gap propagation bound	
+P3-047	other	parts	holds	1		quantitative gap propagation bound	on act worlds
+P3-048	other	run	holds	0		loop formation timing	
+P3-049	descent	run	holds	1			schedules settle; also count
+P3-050	descent	open	holds	2			rest theorem under enclosure
+P3-051	descent	run	holds	2			
+P3-052	descent	open	needs	2			
+P3-053	count	run	holds	1			configurations bound changes
+P3-054	balance	open	holds	1			a rise has a net giver or the rest
+P3-055	other	run	holds	1		selection raises favoured share	
+P3-056	lock	rule	holds	2			
+P3-057	lock	rule	needs	1			reading the loss in time turns lock; also late
+P3-058	lock	rule	iff	1			
+P3-059	alike	parts	holds	1			
+P3-060	lock	rule	needs	1			
+P3-061	other	run	holds	1		drift and fixation probabilities	
+P3-062	other	run	holds	1		path-sum transfer composition	
+P3-063	other	run	holds	1		concentration by counting (LLN)	
+P3-064	judge	run	fails	2			no finite prefix decides renewing
+P3-065	judge	scale	iff	1			
+P3-066	judge	scale	needs	1			
+P3-067	late	run	holds	1			every loss passes a juncture
+P3-068	late	run	holds	2			source before juncture; also alike
+P3-069	other	run	holds	0		grammar degeneration ends branches	
+P3-070	nolaw	one	na	1			grammar regions read on lines
+P3-071	nolaw	run	na	0			grammar going-alike readings
+P3-072	kept	parts	holds	1	open		assume-guarantee joint viability
+P3-073	kept	parts	holds	0			spine bundle; also firewall
+P3-074	firewall	one	base	2			
+P3-075	nolaw	one	na	1			
+P3-076	judge	parts	needs	0			pairwise probes miss shared caps; also late
+P3-077	drawdown	rule	holds	0			optimum forces overdraw
+P3-078	drawdown	rule	holds	1	parts		
+P3-079	other	parts	holds	1		negative-feedback regulation settles	
+P4-001	descent	run	holds	2			
+P4-002	nolaw	one	na	1			
+P4-003	other	run	holds	1		return grades of restoration	
+P4-004	other	run	needs	1		return grades of restoration	
+P4-005	descent	run	holds	2			
+P4-006	other	run	holds	1	parts	order-preserving (monotone) dynamics	
+P4-007	other	one	iff	1		exact threshold of down-closed fate	
+P4-008	nolaw	one	na	1			
+P4-009	drawdown	run	iff	1			threshold of no return; also late
+P4-010	drawdown	one	holds	0			where the point of no return lies
+P4-011	drawdown	run	needs	1			
+P4-012	other	run	holds	0		order-preserving (monotone) dynamics	
+P4-013	descent	run	holds	1			monotone convergence over reals
+P4-014	drawdown	parts	holds	2			
+P4-015	count	run	holds	2			
+P4-016	count	run	holds	1			
+P4-017	balance	run	holds	1			also descent
+P4-018	balance	run	holds	2			
+P4-019	nolaw	one	na	1			
+P4-020	drawdown	run	holds	1			
+P4-021	drawdown	parts	holds	1			
+P4-022	other	one	needs	2		constructive principle calibration	
+P4-023	drawdown	parts	needs	1			
+P4-024	descent	scale	holds	1			
+P4-025	descent	scale	needs	1			
+P4-026	nolaw	scale	na	2			
+P4-027	descent	scale	iff	1			
+P4-028	other	parts	iff	1		quantitative gap propagation bound	
+P4-029	other	parts	holds	1		quantitative gap propagation bound	
+P4-030	other	parts	iff	1		quantitative gap propagation bound	
+P4-031	other	run	holds	1	parts	quantitative gap propagation bound	
+P4-032	alike	parts	holds	2			
+P4-033	alike	parts	holds	1			
+P4-034	alike	parts	needs	1			
+P4-035	alike	run	iff	1			where courses rejoin
+P4-036	other	run	iff	1		negative-feedback regulation settles	
+P4-037	late	clock	iff	1			delay-reading rule band bound
+P4-038	late	clock	iff	1			
+P4-039	other	rule	holds	0		two-timescale paced rule course	
+P4-040	count	rule	iff	1			Fine-Wilf for held rules
+P4-041	lock	rule	holds	2			
+P4-042	other	rule	holds	1		order-preserving (monotone) dynamics	
+P4-043	nolaw	one	na	2			
+P4-044	lock	rule	holds	1			
+P4-045	lock	rule	needs	1			
+P4-046	lock	rule	iff	1			shapers favoured iff c <= s
+P4-047	lock	parts	iff	0	rule		group selection of shaping
+P4-048	late	rule	iff	2			read in time turns lock; also lock
+P4-049	late	rule	needs	1			
+P4-050	nolaw	run	na	0			mixed definitions and constant_iff
+P4-051	drawdown	run	holds	1			
+P4-052	late	rule	iff	2			
+P4-053	late	rule	iff	2			also lock
+P4-054	nolaw	run	na	1			
+P4-055	late	rule	needs	1			
+P4-056	late	rule	iff	1			reading the level alone; also judge
+P4-057	late	rule	needs	1			
+P4-058	nolaw	one	na	1			
+P4-059	reach	run	holds	1			line closure
+P4-060	alike	run	holds	1			
+P4-061	alike	parts	fails	0			idle units leave level, not ending
+P4-062	drawdown	run	holds	2			
+P4-063	drawdown	run	iff	1			
+P4-064	balance	run	holds	2			
+P4-065	nolaw	scale	na	1			
+P4-066	drawdown	run	needs	1			
+P4-067	nolaw	scale	na	0			examples as courses of the line
+P4-068	nolaw	one	na	1			
+P4-069	late	run	iff	1			
+P4-070	drawdown	one	holds	0			comparisons of two-unit ways
+P4-071	drawdown	run	needs	0			
+P4-072	nolaw	rule	na	1			
+P4-073	drawdown	rule	holds	0			tested or ends; also lock
+P4-074	lock	rule	holds	1			
+P4-075	drawdown	rule	needs	0			
+P4-076	other	parts	holds	1		whole persists through arising parts	
+P4-077	other	parts	holds	1		whole persists through arising parts	
+P4-078	other	parts	needs	1		whole persists through arising parts	
+P4-079	other	run	holds	0		quantitative gap propagation bound	loop return map
+P4-080	other	parts	iff	1		quantitative gap propagation bound	
+P4-081	other	parts	needs	1		quantitative gap propagation bound	
+P4-082	firewall	one	base	2			
+P4-083	judge	scale	fails	2			
+P4-084	kept	parts	holds	2	open		open-interface composition
+P4-085	kept	scale	holds	2	clock		
+P4-086	kept	rule	holds	2			epoch handoff
+P4-087	nolaw	parts	na	2			bundle
+P4-088	drawdown	rule	holds	0	parts		scope selection; narrow scope exhausts substrate
+P4-089	judge	parts	iff	0			pulse discovery
+P4-090	kept	clock	iff	2			block kernel iff fine kernel
+P4-091	kept	clock	holds	1			pace-margin sandwich; also late
+P4-092	kept	clock	iff	0			mixed: cadence hold, diagonal bounds
+P4-093	drawdown	parts	fails	1			local accounts exact, joint store collapses
+P4-094	kept	rule	holds	0			transformative viability order
+P4-095	drawdown	run	holds	1			
+P4-096	descent	run	holds	1			second law to least loss, periphery
+P4-097	judge	scale	iff	0			mixed real periphery regimes
+P4-098	nolaw	one	na	1			bundle
+P4-099	nolaw	one	na	2			
+P5-001	other	parts	iff	0		admission margin condition	from balance with part withheld
+P5-002	balance	parts	holds	1			withheld levels
+P5-003	other	one	iff	1		admission margin condition	
+P5-004	nolaw	one	na	2			
+P5-005	nolaw	one	na	1			order algebra of cases
+P5-006	other	one	holds	0		comparison of courses (retaining, widening)	
+P5-007	alike	parts	holds	0			comparison on what part reached
+P5-008	reach	run	holds	1			unsupported stays unsupported
+P5-009	other	parts	needs	0		comparison of courses (retaining, widening)	
+P5-010	other	open	fails	0		comparison of courses (retaining, widening)	verdict changes with boundary
+P5-011	drawdown	run	needs	0			
+P5-012	nolaw	one	na	2			
+P5-013	descent	run	iff	1			counted work
+P5-014	descent	run	holds	2			
+P5-015	reach	run	iff	2			
+P5-016	judge	one	holds	0			certificate over retained possibilities
+P5-017	nolaw	open	na	0			bundle of guarantee breakers
+P5-018	kept	run	iff	1			plan completion
+P5-019	alike	parts	holds	1			summary-reading selection blind
+P5-020	alike	parts	needs	1			
+P5-021	alike	parts	holds	1			pooled closure
+P5-022	late	run	iff	2			
+P5-023	nolaw	one	na	1			
+P5-024	nolaw	one	na	1			
+P5-025	other	open	iff	0		continuation condition characterization	
+P5-026	other	parts	iff	1		continuation condition characterization	
+P5-027	alike	open	holds	0			beyond coupling no significance
+P5-028	other	parts	needs	0		continuation condition characterization	
+P5-029	other	one	iff	1		grounding of living significance	
+P5-030	other	one	needs	1		grounding of living significance	
+P5-031	nolaw	one	na	1			
+P5-032	nolaw	run	na	1			
+P5-033	other	parts	holds	1		comparison of courses (retaining, widening)	overdrawer ranked lower
+P5-034	other	one	iff	1		comparison of courses (retaining, widening)	
+P5-035	judge	scale	iff	1			regrouping fidelity
+P5-036	judge	scale	fails	1			
+P5-037	judge	scale	fails	1	parts		marginals miss joint bundles
+P5-038	other	one	iff	1		lexical comparison under classification	
+P5-039	other	one	iff	2		constructive principle calibration	
+P5-040	nolaw	run	na	0			causal growth definitions
+P5-041	other	one	iff	1		causal growth stems and precedence	
+P5-042	other	run	holds	1		causal growth stems and precedence	
+P5-043	other	run	needs	1		causal growth stems and precedence	
+P5-044	other	one	fails	1		comparison of courses (retaining, widening)	crossed widenings close a cycle
+P5-045	other	run	needs	1		causal growth stems and precedence	
+P5-046	descent	run	holds	1			
+P5-047	other	scale	needs	0		causal growth stems and precedence	
+P5-048	other	one	holds	1		comparison of courses (retaining, widening)	
+P5-049	other	one	needs	0		comparison of courses (retaining, widening)	lag order witnesses
+P5-050	other	run	holds	1		topology of finite-stretch verification	eventual widening undecidable by records
+P5-051	count	run	holds	2			
+P5-052	other	run	holds	0		keeping widening of the possible	opened by the opened
+P5-053	other	run	needs	1		keeping widening of the possible	
+P5-054	other	scale	holds	0	rule	comparison of courses (retaining, widening)	widening along readings and growth
+P5-055	other	one	holds	1		positive reason from secured content	
+P5-056	nolaw	one	na	2			
+P5-057	other	one	needs	1		positive reason from secured content	
+P5-058	other	run	holds	1		version-space learning safe answer	
+P5-059	other	one	holds	1		policy scope antitone in belief	
+P5-060	other	one	iff	1		mass follows inclusion	
+P5-061	other	one	iff	1		revealed preference acyclicity	
+P5-062	other	run	fails	0		revealed preference acyclicity	
+P5-063	reach	run	iff	0			grammar: class holding effects carries line
+P5-064	reach	run	holds	1			
+P5-065	reach	run	iff	0			grammar class of being joined
+P5-066	reach	run	needs	0			grammar path witnesses
+P5-067	firewall	one	base	2			
+P5-068	firewall	one	fails	0			mixed: myopic weights, Specker
+P5-069	alike	parts	holds	1			observation-factored policy blind across worlds
+P5-070	other	rule	holds	0		order learning convergence	
+P5-071	kept	rule	holds	1			timely scope switch; also late
+P5-072	other	parts	fails	1		Nash stability under menu widening	
+P5-073	other	one	iff	0		chain-template acquisition optimum	
+P5-074	late	parts	iff	1			hop count against horizon
+P6-001	reach	run	holds	0			grammar
+P6-002	reach	one	holds	0			grammar own class
+P6-003	alike	parts	iff	0			own class is coupling closure
+P6-004	other	scale	holds	0		continuation condition characterization	
+P6-005	other	one	holds	1		continuation condition characterization	
+P6-006	other	one	iff	1		continuation condition characterization	
+P6-007	other	one	holds	1		continuation condition characterization	
+P6-008	other	one	holds	1		positive reason from secured content	
+P6-009	nolaw	one	na	1			
+P6-010	firewall	one	base	2			
+P6-011	other	one	iff	2		constructive principle calibration	
+P6-012	reach	run	iff	0			grammar core continues
+P6-013	descent	run	holds	2	rule		
+P6-014	descent	rule	holds	1			
+P6-015	descent	rule	fails	2			revision resets remaining work
+P6-016	reach	run	holds	2			
+P6-017	reach	run	holds	1			
+P6-018	count	run	holds	1			
+P6-019	count	open	holds	1			also descent
+P6-020	other	run	iff	0		keeping widening of the possible	
+P6-021	nolaw	run	na	1			
+P6-022	other	run	needs	1		keeping widening of the possible	
+P6-023	reach	rule	iff	0			rule tower held possibility
+P6-024	other	run	needs	1		keeping widening of the possible	
+P6-025	nolaw	one	na	1			
+P6-026	other	one	iff	1		comparison of courses (retaining, widening)	
+P6-027	other	one	iff	1		comparison of courses (retaining, widening)	
+P6-028	other	parts	holds	1		comparison of courses (retaining, widening)	
+P6-029	other	parts	holds	1		comparison of courses (retaining, widening)	
+P6-030	other	parts	needs	1		comparison of courses (retaining, widening)	
+P6-031	other	parts	fails	0		comparison of courses (retaining, widening)	
+P6-032	other	one	fails	1		score representation of lexical priority	
+P6-033	other	one	holds	1		lexical comparison under classification	
+P6-034	count	one	iff	0			loss matching as counting
+P6-035	nolaw	one	na	0			definition consequence
+P6-036	count	one	needs	0			repair courses matched by counting
+P6-037	other	one	holds	1		grounding of living significance	
+P6-038	other	one	iff	1		grounding of living significance	forced significance is seed closure
+P6-039	other	one	iff	1		continuation condition characterization	
+P6-040	other	one	holds	0		grounding of living significance	
+P6-041	other	parts	iff	1		need for a part (copies, shortfall)	
+P6-042	other	parts	iff	1		need for a part (copies, shortfall)	
+P6-043	balance	parts	holds	1			
+P6-044	other	parts	iff	1		need for a part (copies, shortfall)	
+P6-045	other	parts	iff	1		admission margin condition	
+P6-046	other	parts	needs	0		comparison of courses (retaining, widening)	
+P6-047	drawdown	run	holds	1	parts		
+P6-048	other	one	iff	2		revealed preference acyclicity	
+P6-049	count	run	holds	2			
+P6-050	other	one	iff	1		comparison of courses (retaining, widening)	self-concern as increasing order
+P6-051	other	one	iff	1		comparison of courses (retaining, widening)	
+P6-052	other	one	iff	1		comparison of courses (retaining, widening)	
+P6-053	other	one	fails	0		comparison of courses (retaining, widening)	
+P6-054	nolaw	one	na	1			
+P6-055	other	one	holds	0		comparison of courses (retaining, widening)	graded transforms
+P6-056	nolaw	one	na	1			
+P6-057	other	run	iff	1		comparison of courses (retaining, widening)	covering of reachable ranges
+P6-058	other	run	holds	0		comparison of courses (retaining, widening)	
+P6-059	other	run	needs	0		comparison of courses (retaining, widening)	
+P6-060	alike	parts	iff	0			route equals relation in time
+P6-061	alike	parts	holds	2	rule		
+P6-062	alike	parts	holds	2			
+P6-063	alike	parts	needs	1			
+P6-064	judge	rule	fails	0			persistence selection registers no removal
+P6-065	alike	parts	holds	0			generated course of acts
+P6-066	alike	rule	needs	0			habitat and commons readings
+P6-067	reach	rule	holds	1			region closed under revision kept
+P6-068	reach	rule	needs	0			
+P6-069	other	rule	holds	2		Price equation	
+P6-070	other	one	iff	1		gain-loss order on plans	
+P6-071	other	one	needs	1		gain-loss order on plans	
+P6-072	balance	run	iff	1			
+P6-073	nolaw	run	na	0			periphery bundle
+P6-074	other	parts	holds	1		task composition (constructor theory)	
+P6-075	other	parts	needs	1		task composition (constructor theory)	
+P6-076	balance	parts	holds	0			additive conservation pattern
+P6-077	alike	rule	holds	1			training through couplings
+P6-078	drawdown	rule	needs	0			
+P6-079	nolaw	one	na	1			
+P7-001	other	one	holds	1		invariance under re-identification	
+P7-002	other	one	iff	1		invariance under re-identification	
+P7-003	other	one	fails	1		invariance under re-identification	
+P7-004	count	run	iff	1			
+P7-005	other	run	holds	0		invariance under re-identification	
+P7-006	balance	one	iff	1			
+P7-007	balance	parts	iff	1			
+P7-008	balance	parts	needs	1			
+P7-009	balance	run	iff	1			restatement of balance four ways
+P7-010	nolaw	run	na	1			
+P7-011	other	open	iff	1		continuation condition characterization	
+P7-012	reach	one	base	2			
+P7-013	other	parts	holds	1		closure inclusions on flows	
+P7-014	other	parts	needs	1		closure inclusions on flows	
+P7-015	other	parts	iff	1		closure under cutting a link	
+P7-016	other	one	holds	0		bisimulation and coarsest quotient	determinacy up to likeness
+P7-017	judge	scale	iff	2			
+P7-018	judge	scale	holds	1			untaken move not fixed
+P7-019	other	one	holds	0		difference-making dichotomy	
+P7-020	other	run	iff	1		process equals its traces	
+P7-021	other	run	needs	1		process equals its traces	
+P7-022	reach	one	iff	0			precedence is reach of links
+P7-023	other	one	iff	2		constructive principle calibration	
+P7-024	balance	run	holds	2			
+P7-025	nolaw	run	na	1			
+P7-026	count	run	iff	2			
+P7-027	count	run	holds	1			also balance
+P7-028	count	run	holds	1			
+P7-029	nolaw	one	na	1			
+P7-030	count	run	iff	0			ceasing count as shortfall
+P7-031	balance	run	holds	1			census balance under continuation
+P7-032	nolaw	one	na	2			
+P7-033	balance	run	needs	1			
+P7-034	count	run	needs	1			
+P7-035	nolaw	one	na	1			
+P7-036	nolaw	one	na	2			
+P7-037	nolaw	run	na	0			
+P7-038	descent	run	holds	2			
+P7-039	descent	open	holds	1			
+P7-040	descent	open	needs	1			
+P7-041	judge	one	fails	0			change does not decide living
+P7-042	drawdown	run	holds	1			
+P7-043	nolaw	one	na	1			space of worlds
+P7-044	nolaw	one	na	0			census read off exchange
+P7-045	other	one	iff	1		constructive principle calibration	
+P7-046	nolaw	one	na	0			
+P7-047	count	one	iff	1			tally is the law of counting
+P7-048	count	one	iff	1			
+P7-049	count	one	holds	1			
+P7-050	balance	one	holds	1			nothing from nothing
+P7-051	descent	open	holds	1			enclosure bounds change
+P7-052	count	run	holds	0			change bound; LPO
+P7-053	count	one	needs	1			
+P7-054	count	one	needs	1			
+P7-055	nolaw	one	na	0			
+P7-056	balance	one	holds	1			
+P7-057	nolaw	one	na	1			
+P7-058	descent	open	iff	0			continued change needs openness
+P7-059	balance	run	iff	0			world is a run; balance restated
+P7-060	judge	one	fails	0			levels do not fix exchange
+P7-061	nolaw	one	na	1			
+P7-062	judge	run	iff	1			
+P7-063	nolaw	one	na	1			
+P7-064	other	run	holds	1		symmetry preserved along runs and scores	
+P7-065	other	parts	holds	1		joint plan footprint support	
+P7-066	other	parts	fails	1		joint plan footprint support	
+P7-067	judge	scale	iff	1	parts		
+P7-068	other	parts	iff	1		separable (rectangular) wholes	
+P7-069	other	parts	holds	1		separable (rectangular) wholes	
+P7-070	other	parts	iff	1		pooled context courses compose	
+P7-071	other	run	holds	0		pooled context courses compose	
+P7-072	other	parts	iff	0		renewing and consuming along continuations	
+P7-073	nolaw	one	na	1			
+P7-074	other	scale	holds	0		grammar classes under coarsening	
+P7-075	other	one	iff	1		bisimulation and coarsest quotient	
+P7-076	nolaw	one	na	1			grammar witness
+P7-077	kept	one	base	0			greatest family renewing into itself
+P7-078	nolaw	one	na	1			
+P7-079	nolaw	one	na	1			
+P7-080	reach	run	holds	1			leaving a preserved property passes a gate
+P7-081	reach	one	iff	1			
+P7-082	balance	one	holds	1			pairing conserves count
+P7-083	nolaw	run	na	1			relation composition algebra
+P7-084	count	run	holds	1			
+P7-085	judge	scale	iff	0			going alike, lumping on models
+P7-086	other	one	holds	1		comparison of courses (retaining, widening)	
+P7-087	count	run	holds	1			
+P7-088	nolaw	one	na	2			
+P7-089	nolaw	one	na	2			
+P7-090	other	scale	holds	1		path-sum transfer composition	
+P7-091	judge	scale	fails	1			possibility readings miss cancellation
+P7-092	other	run	holds	1		concentration by counting (LLN)	
+P8-001	nolaw	one	na	2			
+P8-002	descent	scale	holds	0			ending pulled back along a map
+P8-003	other	one	holds	0		invariance under re-identification	
+P8-004	judge	scale	fails	2			
+P8-005	diagonal	one	holds	2			
+P8-006	other	run	iff	1		history sets of laws are splice-closed	
+P8-007	other	run	iff	1		process equals its traces	
+P8-008	judge	scale	iff	2			
+P8-009	judge	scale	needs	1			
+P8-010	other	one	holds	1		bisimulation and coarsest quotient	
+P8-011	other	one	needs	1		bisimulation and coarsest quotient	
+P8-012	other	scale	iff	1	parts	bisimulation and coarsest quotient	
+P8-013	judge	scale	iff	0			exact projection iff forth and lift
+P8-014	other	clock	iff	0		premises invariant under re-timing	
+P8-015	other	clock	iff	1		premises invariant under re-timing	
+P8-016	balance	clock	holds	0			totals kept by re-timing
+P8-017	other	clock	fails	1		premises invariant under re-timing	
+P8-018	other	clock	fails	1		premises invariant under re-timing	
+P8-019	balance	open	holds	2			
+P8-020	nolaw	one	na	2			
+P8-021	judge	one	holds	0			requirement read off exchange
+P8-022	judge	one	fails	1			
+P8-023	balance	run	needs	0			balance in expectation, periphery
+P8-024	other	one	needs	1		logical relations among world premises	
+P8-025	other	one	holds	1		logical relations among world premises	
+P8-026	other	one	needs	1		logical relations among world premises	
+P8-027	other	one	iff	0		logical relations among world premises	
+P8-028	descent	run	holds	1	scale		
+P8-029	nolaw	one	na	0			Petri nets as a case of the spine
+P8-030	count	run	iff	2			
+P8-031	count	run	holds	2			
+P8-032	count	run	iff	1			
+P8-033	count	run	needs	0			
+P8-034	count	run	iff	1			
+P8-035	reach	one	iff	2			
+P8-036	other	one	iff	2		constructive principle calibration	
+P8-037	balance	one	holds	1			
+P8-038	other	one	iff	1		completeness of stated step laws	
+P8-039	other	run	iff	1		completeness of stated step laws	
+P8-040	other	one	needs	1		completeness of stated step laws	
+P8-041	balance	scale	iff	0			
+P8-042	balance	scale	holds	1			
+P8-043	balance	scale	holds	0			finer unit keeps relations
+P8-044	other	clock	holds	1		premises invariant under re-timing	sampling composes balance and dissipation
+P8-045	other	clock	iff	1		premises invariant under re-timing	
+P8-046	other	parts	iff	0	scale	where a move is formed	
+P8-047	alike	parts	iff	1			
+P8-048	other	parts	iff	1		dependence-carried responses are monotone	
+P8-049	other	clock	holds	1		reordering by commuting exchanges (traces)	
+P8-050	other	clock	iff	2		reordering by commuting exchanges (traces)	
+P8-051	other	clock	holds	1		reordering by commuting exchanges (traces)	
+P8-052	other	clock	iff	1		reordering by commuting exchanges (traces)	
+P8-052b	other	clock	needs	1		reordering by commuting exchanges (traces)	
+P8-054	other	one	iff	1		causal growth stems and precedence	Szpilrajn
+P8-055	other	one	holds	1		causal growth stems and precedence	
+P8-056	other	run	holds	0		causal growth stems and precedence	
+P8-057	nolaw	one	na	2			
+P8-058	other	one	needs	1		causal growth stems and precedence	
+P8-059	other	parts	iff	1		interleavings of local courses	
+P8-060	nolaw	one	na	1			
+P8-061	other	parts	iff	1		interleavings of local courses	
+P8-062	other	clock	holds	1		interleavings of local courses	
+P8-063	other	run	holds	1		path-sum transfer composition	
+P8-064	nolaw	one	na	0			witness: move does not fix outcome
+P8-065	balance	one	iff	1			
+P8-066	balance	one	iff	1			periphery thermodynamics
+P9-001	drawdown	run	holds	2			
+P9-002	drawdown	run	iff	2			
+P9-003	drawdown	parts	fails	1			also kept: guards, plans, deadlines
+P9-004	drawdown	parts	holds	1			
+P9-005	drawdown	parts	holds	1			
+P9-006	late	run	holds	1			score read after outrun; also judge
+P9-007	balance	open	holds	1			rise paid from beyond; also drawdown
+P9-008	balance	open	holds	0			selected rise drawn beyond coupling; also alike
+P9-009	drawdown	open	needs	1			
+P9-010	other	run	holds	1		selection raises favoured share	
+P9-011	drawdown	one	iff	1			
+P9-012	other	open	iff	1		optima of rising orders draw beyond	
+P9-013	other	open	iff	1		optima of rising orders draw beyond	
+P9-014	other	parts	holds	1		optima of rising orders draw beyond	
+P9-015	drawdown	run	iff	2	rule		
+P9-016	drawdown	parts	fails	1			
+P9-017	drawdown	parts	holds	1			
+P9-018	other	parts	holds	1		drawer race equilibria	
+P9-019	other	parts	iff	1		drawer race equilibria	
+P9-020	other	parts	iff	1		drawer race equilibria	
+P9-021	other	parts	needs	1		drawer race equilibria	
+P9-022	nolaw	run	na	1			
+P9-023	other	run	holds	1		horizon optima of draw	
+P9-024	other	run	iff	1		horizon optima of draw	
+P9-025	other	run	holds	1		horizon optima of draw	
+P9-026	other	run	needs	1		horizon optima of draw	
+P9-027	other	one	needs	1		optima of rising orders draw beyond	
+P9-028	other	one	needs	1		optima of rising orders draw beyond	
+P9-029	nolaw	one	na	2			
+P9-030	judge	scale	iff	1	parts		positions certify excess through spread
+P9-031	alike	parts	iff	1			
+P9-032	alike	parts	holds	2			
+P9-033	alike	parts	iff	1			
+P9-034	alike	parts	needs	1			
+P9-035	alike	parts	holds	0			cascade
+P9-036	nolaw	rule	na	0			
+P9-037	kept	run	iff	2			also reach: funnels
+P9-038	kept	run	holds	1			also drawdown
+P9-039	other	one	iff	2		constructive principle calibration	
+P9-040	kept	run	iff	2			
+P9-041	nolaw	one	na	1			periphery instance bundle
+P9-042	nolaw	one	na	1			
+P9-043	other	parts	iff	1		convention formation in shared codes	
+P9-044	other	parts	iff	1		convention formation in shared codes	
+P9-045	judge	rule	fails	0			written-back resolution unrecoverable
+P9-046	other	run	holds	2		symmetry preserved along runs and scores	
+P9-047	other	one	holds	1		symmetry preserved along runs and scores	
+P9-048	other	run	needs	1		symmetry preserved along runs and scores	
+P9-049	other	run	holds	1		order-preserving (monotone) dynamics	
+P9-050	other	parts	iff	1		withholding propagation along waits	
+P9-051	other	parts	holds	1		withholding propagation along waits	
+P9-052	judge	parts	holds	1			fault envelope certificates
+P9-053	other	run	holds	1		reciprocity rules for giving pairs	
+P9-054	other	run	holds	1		reciprocity rules for giving pairs	
+P9-055	other	parts	iff	0		selection raises favoured share	
+P9-056	balance	parts	holds	1			
+P9-057	other	parts	needs	0		reciprocity rules for giving pairs	
+P9-058	other	parts	iff	1		difference-making dichotomy	
+P9-059	other	parts	needs	1		difference-making dichotomy	
+P9-060	kept	parts	iff	2			
+P9-061	kept	parts	holds	2			
+P9-062	other	parts	holds	1		closure inclusions on flows	
+P9-063	nolaw	run	na	1			
+P9-064	drawdown	run	holds	1			
+P9-065	drawdown	rule	iff	1			
+P9-066	kept	rule	iff	1			rule held within a band
+P9-067	other	one	holds	1		frontier of a strict comparison	
+P9-068	nolaw	one	na	1			
+P9-069	kept	rule	holds	0			ledger check through handoff
+P9-070	kept	rule	holds	0	scale		succession on funded carrier
+P9-071	nolaw	one	na	2			
+P9-072	nolaw	one	na	2			
+P10-001	reach	run	holds	1	scale		
+P10-002	other	scale	holds	0		maps preserve realizable bundles	
+P10-003	judge	scale	iff	1			
+P10-004	other	run	holds	1		version-space learning safe answer	
+P10-005	other	one	holds	0		comparison of courses (retaining, widening)	lifted comparison
+P10-006	balance	run	holds	1			
+P10-007	descent	open	holds	1			
+P10-008	nolaw	one	na	1			
+P10-009	descent	open	needs	1			
+P10-010	other	one	iff	1		constructive principle calibration	
+P10-011	nolaw	one	na	2			
+P10-012	balance	run	holds	1			count conservation
+P10-013	nolaw	one	na	1			
+P10-014	other	one	iff	2		constructive principle calibration	
+P10-015	balance	clock	holds	1			
+P10-016	count	run	holds	2			
+P10-017	drawdown	run	holds	2			
+P10-018	drawdown	parts	needs	1			
+P10-019	drawdown	run	iff	1			
+P10-020	balance	one	holds	1			
+P10-021	other	run	holds	1		selection pace bound	
+P10-022	descent	run	holds	1			also count
+P10-023	other	one	base	0		Price equation	arithmetic identity, could be nolaw
+P10-024	other	run	iff	1		Price equation	Fisher form
+P10-025	nolaw	one	na	2			
+P10-026	other	run	iff	1		mutation-selection balance	
+P10-027	other	run	holds	1		selection raises favoured share	
+P10-028	other	run	holds	0		inactive leaves no descendant	
+P10-029	other	parts	iff	2		multilevel selection decomposition	
+P10-030	other	parts	holds	1		multilevel selection decomposition	
+P10-031	other	parts	iff	1		multilevel selection decomposition	Hamilton's rule
+P10-032	other	parts	needs	1		multilevel selection decomposition	
+P10-033	other	parts	iff	1		multilevel selection decomposition	
+P10-034	other	run	holds	1		transmission bound along descent	
+P10-035	other	run	holds	1		transmission bound along descent	
+P10-036	other	run	needs	1		transmission bound along descent	
+P10-037	other	run	iff	0		transmission bound along descent	
+P10-038	nolaw	one	na	2			
+P10-039	nolaw	one	na	1			
+P10-040	drawdown	parts	holds	1			coextinction
+P10-041	other	one	holds	1		grounding of living significance	
+P10-042	nolaw	one	na	1			
+P10-043	balance	run	iff	0			construction completes iff supply and support cover
+P10-044	other	one	iff	0		copying cost by word structure	
+P10-045	reach	run	iff	1	rule		change only at gated steps
+P10-046	other	one	iff	1		inspection never raises defects	
+P10-047	nolaw	one	na	0			
+P10-048	balance	run	holds	1			
+P10-049	judge	scale	fails	2			
+P10-050	judge	scale	iff	1			
+P10-051	other	one	holds	1		soundness of derivations	
+P10-052	other	one	iff	0		soundness of derivations	derivability is reachability
+P10-053	diagonal	one	base	1			Curry
+P10-054	other	one	iff	0		parametric carrying across roles	
+P10-055	nolaw	one	na	2			
+P10-056	judge	scale	iff	0			propext as lumping
+P10-057	nolaw	one	na	0			grammar candidates
+P10-058	other	one	needs	0		grammar conditional laws	
+P10-059	nolaw	one	na	2			
+P10-060	other	run	holds	1		whole persists through arising parts	pattern passing
+P10-061	drawdown	run	iff	0			stock buys time
+P10-062	firewall	one	holds	1			
+P10-063	other	run	holds	1		drift and fixation probabilities	
+P10-064	other	run	holds	1		drift and fixation probabilities	
+P10-065	nolaw	one	na	2			
+P10-066	count	run	iff	1			
+P10-067	judge	scale	iff	1			
+P10-068	descent	run	holds	0			nuclear law settles
+P10-069	other	run	holds	1		symmetry preserved along runs and scores	
+P10-070	other	parts	iff	1		contextual gluing obstruction	
+P10-071	nolaw	one	na	1			
+P10-072	nolaw	run	na	1			
+P10-073	other	rule	holds	0		comparison of courses (retaining, widening)	covering of moves
+P10-074	count	run	holds	0			Konig lifting
+P10-075	alike	parts	fails	0			tail sets: no least coupling
+P10-076	other	one	holds	0		discrete representation limits	
+P10-077	reach	run	holds	0			
+P10-078	nolaw	one	na	1			
+P10-079	nolaw	one	na	0			
+P10-080	other	run	needs	1		selection pace bound	
+P10-081	nolaw	one	na	2			
+P10-082	judge	scale	fails	1			terms leave fate open
+P10-083	other	run	holds	0		lineage continuation and degeneration	

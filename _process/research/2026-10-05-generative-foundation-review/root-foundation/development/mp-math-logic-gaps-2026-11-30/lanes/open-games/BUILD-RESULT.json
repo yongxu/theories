@@ -1,0 +1,336 @@
+{
+ "lane": "open-games",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/overlay/Becoming/OpenGames.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/overlay/Becoming/OpenGamesOneShot.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/overlay/Becoming/PerfectInTurn.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/build-OpenGames.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/build-OpenGamesOneShot.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/build-PerfectInTurn.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/lister/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/open-games/lister/lister-out.txt"
+ ],
+ "modules": [
+  "Becoming.OpenGames",
+  "Becoming.OpenGamesOneShot",
+  "Becoming.PerfectInTurn"
+ ],
+ "theorems": [
+  {
+   "name": "Becoming.OpenGames.decision_uniform (def)",
+   "module": "Becoming.OpenGames",
+   "statement": "UniformSelection (decision u first more): for every continuation k, the policy x ↦ bestOf (value from k) x (first x) (more x) is at equilibrium (BestAt on first x :: more x) at every history x",
+   "calls": "Becoming.HeldForReading.bestOf_best"
+  },
+  {
+   "name": "Becoming.OpenGames.seqPerfect_uniform (def)",
+   "module": "Becoming.OpenGames",
+   "statement": "UniformSelection G → UniformSelection H → UniformSelection (seqPerfect G H)  (backward induction: H's strategy first, then G's against the continuation it makes)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.seqPerfect_selection / seq_selection (defs)",
+   "module": "Becoming.OpenGames",
+   "statement": "Selection G → UniformSelection H → Selection (seqPerfect G H), and → Selection (seq G H)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.seqPerfect_equil_imp_seq",
+   "module": "Becoming.OpenGames",
+   "statement": "(seqPerfect G H).Equil x k p → (seq G H).Equil x k p",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.seq_assoc_iff",
+   "module": "Becoming.OpenGames",
+   "statement": "(seq (seq G H) K).Equil x k ((σ,τ),ρ) ↔ (seq G (seq H K)).Equil x k (σ,(τ,ρ))",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.seqPerfect_assoc_iff",
+   "module": "Becoming.OpenGames",
+   "statement": "(seqPerfect (seqPerfect G H) K).Equil x k ((σ,τ),ρ) ↔ (seqPerfect G (seqPerfect H K)).Equil x k (σ,(τ,ρ)), no inhabitant premise (uses G.play σ x)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.blindAfter_selection (def)",
+   "module": "Becoming.OpenGames",
+   "statement": "Selection (blindAfter u a as): a later mover not reading the history has a strategy at equilibrium at each history",
+   "calls": "Becoming.HeldForReading.bestOf_best"
+  },
+  {
+   "name": "Becoming.OpenGames.PITerm.perfect_exists",
+   "module": "Becoming.OpenGames",
+   "statement": "For every finite chain t of decisions (finite nonempty history-dependent menus, Nat utilities of one shared outcome) wired by seqPerfect, and every k, ∃ σ, ∀ x, t.eval.Equil x k σ",
+   "calls": "PITerm.select (decision_uniform, seqPerfect_uniform)"
+  },
+  {
+   "name": "Becoming.OpenGames.mem_false_true",
+   "module": "Becoming.OpenGames",
+   "statement": "∀ b : Bool, b ∈ [false, true]",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.threat_nash",
+   "module": "Becoming.OpenGames",
+   "statement": "(seq first second).Equil () close threat, threat = (stay out, fight iff entered)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.threat_not_perfect",
+   "module": "Becoming.OpenGames",
+   "statement": "¬ (seqPerfect first second).Equil () close threat",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.yield_after_entry / yield_after_out / enter_first / enter_best / yield_best",
+   "module": "Becoming.OpenGames",
+   "statement": "Bool case facts on Entry.pay: best responses after entry and after stay-out are yield; given both, entering is the first's best",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.perfect_iff",
+   "module": "Becoming.OpenGames",
+   "statement": "(seqPerfect first second).Equil () close p ↔ p.1 () = true ∧ p.2 ((),true) = false ∧ p.2 ((),false) = false",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.threat_play_unperfect",
+   "module": "Becoming.OpenGames",
+   "statement": "∀ p, (seqPerfect first second).Equil () close p → (seqPerfect first second).play p () ≠ (seq first second).play threat ()",
+   "calls": "Entry.perfect_iff"
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.nash_not_read_off_play",
+   "module": "Becoming.OpenGames",
+   "statement": "threat and (stay out, always yield) have the same play; threat is Nash, the other is not",
+   "calls": "Entry.threat_nash"
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.perfect_not_read_off_play",
+   "module": "Becoming.OpenGames",
+   "statement": "(enter, always yield) and (enter, yield exactly after entry) have the same play; the first is perfect, the second not perfect but Nash",
+   "calls": "Entry.perfect_iff"
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.no_closed_cert",
+   "module": "Becoming.OpenGames",
+   "statement": "Every cert closed under same play is not both complete and sound for (seq first second).Equil () close",
+   "calls": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.no_play_certificate",
+   "module": "Becoming.OpenGames",
+   "statement": "¬ ExactSummary (Nash equilibrium) (play) ∧ ¬ ExactSummary (perfect equilibrium) (play) in the entry game",
+   "calls": "Becoming.Kernel.Modal.exactSummary_iff_fibers"
+  },
+  {
+   "name": "Becoming.OpenGames.Entry.selected_enters",
+   "module": "Becoming.OpenGames",
+   "statement": "The selection seqPerfect_uniform firstSel secondSel at close enters and yields after either move (by rfl, computed)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Pennies.no_mutual_best",
+   "module": "Becoming.OpenGames",
+   "statement": "No (s,t) has both players at a best response in matching pennies",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Pennies.par_none",
+   "module": "Becoming.OpenGames",
+   "statement": "∀ p, ¬ (par first blind).Equil ((),()) closePar p",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Pennies.wiring_decides_existence",
+   "module": "Becoming.OpenGames",
+   "statement": "(∀ x, (seqPerfect first sees).Equil x closeSeq (seqPerfect_uniform firstSel seesSel closeSeq).1) ∧ (∀ p, ¬ (par first blind).Equil ((),()) closePar p)",
+   "calls": "seqPerfect_uniform, decision_uniform (via firstSel, seesSel), Pennies.par_none"
+  },
+  {
+   "name": "Becoming.OpenGames.Pennies.par_does_not_keep_selection",
+   "module": "Becoming.OpenGames",
+   "statement": "¬ ∀ G H, UniformSelection G → UniformSelection H → ∀ x k, ∃ p, (par G H).Equil x k p",
+   "calls": "Pennies.par_none"
+  },
+  {
+   "name": "Becoming.OpenGames.Pennies.blind_not_uniform",
+   "module": "Becoming.OpenGames",
+   "statement": "¬ ∃ τ, ∀ y, (blindAfter Prod.snd false [true]).Equil y closeSeq τ",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Pennies.seq_blind_none",
+   "module": "Becoming.OpenGames",
+   "statement": "∀ p, ¬ (seq first (blindAfter Prod.snd false [true])).Equil () closeSeq p",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.Pennies.seq_needs_uniform",
+   "module": "Becoming.OpenGames",
+   "statement": "¬ ∀ G H, (∀ x k, ∃ σ, G.Equil x k σ) → (∀ y k, ∃ τ, H.Equil y k τ) → ∀ x k, ∃ p, (seq G H).Equil x k p",
+   "calls": "blindAfter_selection (bestOf_best), Pennies.seq_blind_none"
+  },
+  {
+   "name": "Becoming.OpenGames.par_decisions_equil_iff_pureNash",
+   "module": "Becoming.OpenGamesOneShot",
+   "statement": "(∀ z, menu z = true ↔ z ∈ a :: as) → ((oneShot a as).Equil ((),()) (oneShotClose r₁ r₂) p ↔ EndogenousOrder.PureNash r₁ r₂ menu menu (p.1 ()) (p.2 ()))",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.wide_lists / all_lists",
+   "module": "Becoming.OpenGamesOneShot",
+   "statement": "Restraint.wide z = true ↔ z ∈ [false,true]; (fun _ => true) z = true ↔ z ∈ [false,true]",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.OpenGames.par_restraint_iff",
+   "module": "Becoming.OpenGamesOneShot",
+   "statement": "(oneShot false [true]).Equil ((),()) (oneShotClose ownScore (fun x y => ownScore y x)) p ↔ p.1 () = true ∧ p.2 () = true",
+   "calls": "par_decisions_equil_iff_pureNash, Becoming.EndogenousOrder.sym_pureNash_iff_mutualBest, Becoming.Weighting.Restraint.wide_best_iff"
+  },
+  {
+   "name": "Becoming.OpenGames.pennies_no_pureNash",
+   "module": "Becoming.OpenGamesOneShot",
+   "statement": "¬ ∃ x y, EndogenousOrder.PureNash (pay ·.1) (pay ·.2) (fun _ => true) (fun _ => true) x y",
+   "calls": "Pennies.par_none, par_decisions_equil_iff_pureNash"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.bestUpTo_congr",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "(∀ i ≤ z, f i = g i) → bestUpTo f z = bestUpTo g z",
+   "calls": "Becoming.Optimum.InTurn.bestUpTo_le"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.pass_congr / drawn_congr",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "pass reads only the rules of drawers d..d+c-1 at t; drawn (drawer d < k, j steps from s) reads only rules of drawers < k at steps s..s+j-1",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.later_congr",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "d < k → t + j + 1 = N → (rules = rules' at every (d',t') with t<t' or (t'=t ∧ d<d'), t'<N, d'<k) → later G rules k d j t b = later G rules' k d j t b",
+   "calls": "Becoming.add_sub_of_le"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.later_congr_needs_drawer",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "The same statement without d < k is false (k=0, d=0, N=2, t=0, j=1, G t x = x, rules = 0, rules' = id, b = 1)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.revise_congr",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "d < k → t < N → (agreement on later coordinates) → revise G low rules k N d t a = revise G low rules' k N d t a",
+   "calls": "later_congr, bestUpTo_congr, Becoming.Naturals.sub_sub, Becoming.add_sub_of_le"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.settles_step / settles_from_end",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "From round c·k on, every coordinate (d<k) of the last c steps satisfies revised (m+1) = revised m; within a step, drawers settle from the last back, one a round",
+   "calls": "revise_congr"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.revised_settles",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "∀ start m d t a, t < N → d < k → (N-1-t)*k + (k-1-d) < m → revised G low k N start (m+1) d t a = revised G low k N start m d t a",
+   "calls": "settles_step, settles_from_end, Becoming.Naturals.sub_sub, Becoming.Naturals.add_left_cancel, Becoming.add_sub_of_le"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.revised_perfect",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "(∀ d t a, low d t a ≤ a) → ∀ start, Perfect G low (revised G low k N start (N*k + 1)) k N, for every G, k, N",
+   "calls": "Becoming.Optimum.InTurn.revise_revises, settles_from_end, later_congr"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.perfect_exists",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "(∀ d t a, low d t a ≤ a) → ∃ rules, Perfect G low rules k N",
+   "calls": "revised_perfect"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.pass_add / pass_split",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "pass t d (c + c') b = pass t (d+c) c' (pass t d c b); for d < k, pass t 0 k z = pass t (d+1) (k-(d+1)) (rules d t (pass t 0 d z))",
+   "calls": "Becoming.add_sub_of_le"
+  },
+  {
+   "name": "Becoming.Optimum.InTurn.perfect_resists_rule_change",
+   "module": "Becoming.PerfectInTurn",
+   "statement": "Perfect G low rules k N → d < k → (dev = rules off drawer d) → (low d t a ≤ dev d t a ≤ a) → ∀ j t z, t + j = N → drawn G dev k d j t z ≤ drawn G rules k d j t z",
+   "calls": "pass_congr, pass_split (and the Perfect hypothesis)"
+  }
+ ],
+ "build": {
+  "runs": 11,
+  "unclean": "[] for Becoming.OpenGames, Becoming.OpenGamesOneShot and Becoming.PerfectInTurn (final scratch builds; 9 build runs and 2 proof-term lister runs through leanq.sh)",
+  "with_axioms": "{} for all three modules (OpenGames 26 theorems / 62 declarations, OpenGamesOneShot 5 / 5, PerfectInTurn 14 / 14)",
+  "theorem_count": 45,
+  "mathlib_clean": "not applicable: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "(1) Entry: threat_nash, threat_not_perfect, perfect_iff, threat_play_unperfect compile as stated",
+   "result": "passed",
+   "why": "All four proved; the pair threat_nash / threat_not_perfect separates seq from seqPerfect, which differ only in that conjunct."
+  },
+  {
+   "test": "(2) Pennies: wiring_decides_existence with the sequential profile taken from seqPerfect_uniform of the two decision_uniform selections; par_none for all four profiles",
+   "result": "passed",
+   "why": "par_none carries the content; the first conjunct is met by construction (the critic says so), with the profile from firstSel/seesSel, which are decision_uniform."
+  },
+  {
+   "test": "(3) Entry.no_play_certificate for both forms, through Kernel.Modal.exactSummary_iff_fibers or agree_refutes_closed_cert",
+   "result": "passed",
+   "why": "The lister shows no_play_certificate calls exactSummary_iff_fibers and no_closed_cert calls agree_refutes_closed_cert."
+  },
+  {
+   "test": "(4, amended) par_restraint_iff calls Weighting.Restraint.wide_best_iff; pennies_no_pureNash calls par_none through par_decisions_equil_iff_pureNash",
+   "result": "passed",
+   "why": "Confirmed by the proof-term lister (lister-out.txt)."
+  },
+  {
+   "test": "(5) seqPerfect_assoc_iff with no inhabitant premise",
+   "result": "met-by-construction",
+   "why": "The critic dropped it as a test. It holds using G.play σ x as the middle history, but it is only re-association."
+  },
+  {
+   "test": "(6)/(8) P6 on the existing Optimum.InTurn.revised, from an arbitrary start, only floors, calling revise_revises",
+   "result": "passed",
+   "why": "revised_perfect: N*k+1 rounds from any start; the lister shows revise_revises. No twin of revised was defined."
+  },
+  {
+   "test": "(7) seq_needs_uniform with first and blindAfter Prod.snd false [true], both with pointwise selections",
+   "result": "passed",
+   "why": "Proved through blindAfter_selection (bestOf_best) and seq_blind_none. blind_not_uniform shows blindAfter's Equil does not read the history, so it has no uniform selection."
+  },
+  {
+   "test": "Critic's revised_settles in the rank form (N-1-t)*k + (k-1-d) < m",
+   "result": "passed",
+   "why": "Proved as stated, by settles_step and settles_from_end."
+  },
+  {
+   "test": "Critic's later_congr as frozen (no premise d < k)",
+   "result": "failed",
+   "why": "False. Lean counterexample later_congr_needs_drawer. Proved with the added premise d < k, which every use meets."
+  },
+  {
+   "test": "Every core module ends with unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "Final scratch builds of all three modules, saved as build-<Module>.json."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "Optimum.InTurn.later_congr (critic's amended form): t + j + 1 = N → (∀ d' t' a', (t < t' ∨ (t' = t ∧ d < d')) → t' < N → d' < k → rules d' t' a' = rules' d' t' a') → ∀ b, later G rules k d j t b = later G rules' k d j t b, with no premise on d",
+   "counterexample": "k = 0, d = 0, N = 2, t = 0, j = 1, G t x = x, rules = fun _ _ _ => 0, rules' = fun _ _ a => a, b = 1. The agreement is vacuous (d' < 0), and later = 1 under rules but 0 under rules', because drawer d reads its own rule at step 1 and d ≥ k is outside the agreement. Checked in Lean as Becoming.Optimum.InTurn.later_congr_needs_drawer (by decide).",
+   "end_form": "later_congr with the added premise d < k (proved). It is the form every use needs: revise, Revises and Perfect read later only for d < k. The exact boundary is not stated as an iff. The form would also hold for j = 0, and the counterexample shows d ≥ k fails once j ≥ 1."
+  }
+ ],
+ "taken_and_left": "Taken. All critic amendments: Eq renamed to Equil; the docstring says that seqPerfect checks every history of its input type; blindAfter, blindAfter_selection, blind_not_uniform, seq_blind_none and seq_needs_uniform added; oneShot and oneShotClose moved into Becoming.OpenGames, with Pennies.first and Pennies.blind defined through them; P5 kept in its own module, OpenGamesOneShot, so that OpenGames does not import EndogenousOrder; P6 stated on the stock's revised from any start, with no backward twin. Critic-missed items: (1) ConstructiveSynthesis.APS (APSSelfGeneration) cited in the docstrings: grim trigger and coop_in_selfGenSet_of_threshold beside P2, static_nash_in_selfGenSet beside P5, one_shot_deviation_principle beside the new theorem; (3) AtOnce.Perfect, Coupled.Perfect/perfect_uncoupled, PerfectPosition and course_menu_widening_nash_obstruction cited; (4) the finite-horizon one-shot deviation principle built as perfect_resists_rule_change (with pass_add and pass_split). P4: LANES.md puts it in a docstring, and the general play_certifies_no_equilibrium / equilibrium_not_summary_of_play are not written, since they are kernel theorems instantiated. I kept the critic's Entry witnesses and added two short Entry instances, no_closed_cert and no_play_certificate, that call the kernel theorems, so the docstring's sentence is checked rather than told. Left: critic option (d), existence for CoupledDrawers' Coupled.Perfect with InTurn as its case via perfect_uncoupled, because it needs a coupled revise and its own locality lemmas (more effort than the cap left room for after the core items). Item 5, a value-of-information join via HeldForReading.reading_gains_iff, also left, because the critic marked it not required. No join by proof term with RelSpan, OplaxHistory, PolyComposition or OpenComposition; scout and critic agree. Matching pennies: the parallel-composite fact (par_none) and its PureNash reading (pennies_no_pureNash) are held here; lane equilibria holds the potential-game face, and the joiner reconciles the two. Cut: nothing the critic kept.",
+ "stacked_on": "",
+ "doubts": "1. Most of P1 is short and partly definitional (seqPerfect_uniform, seq_selection, the assoc lemmas, PITerm.perfect_exists). Its weight rests on the witnesses and on the proof-term joins: bestOf_best, the kernel bus, PureNash/wide_best_iff and revise_revises. 2. seqPerfect checks the later part at every history of its input type, including histories no play reaches. Calling it subgame perfection is a reading, stated only in docstrings. 3. PerfectInTurn joins open games, and perfect_resists_rule_change joins APS.one_shot_deviation_principle, by telling only, not by proof term. InTurn strategies are Markov in the level. 4. The first conjunct of wiring_decides_existence and selected_enters (rfl) are met by construction. 5. \"No earlier non-existence of a pure equilibrium in the stock\" rests on shape greps of stmts.jsonl (29 Nov snapshot) and on the scout and critic sweeps. It is not found in what was read, not shown absent. 6. The lister is my own (direct Becoming.* constants, following auxiliary declarations under the same name). Nobody else has attacked it. 7. LANES.md said P4 goes into a docstring, and I added two small kernel-calling Entry theorems; a joiner may prefer to drop them. 8. Selected evidence only: three scratch builds and two lister runs. The full suite, the core run and the gate were deliberately not run, and the builds are working builds, not receipts. Final file sha256: OpenGames.lean 2d6eb8df…31778b0, OpenGamesOneShot.lean 8750a6a2…ce09d, PerfectInTurn.lean c00f9abf…6422d0.",
+ "report": "Three core modules, all Init-only. Each ends with unclean [] and with_axioms {}. That took 11 queue runs: 9 builds and 2 proof-term lister runs.\n\nBecoming.OpenGames (P1–P3 as amended, plus P4's Entry witnesses). OpenGame has play, coplay and Equil; seq, seqPerfect, par and decision are built on it, and decision's Equil is HeldForReading.BestAt. The constructive law: uniform selections compose along perfect sequential wiring (seqPerfect_uniform). So every finite chain of decisions with finite nonempty history-dependent menus and Nat utilities has a profile at equilibrium at every history (PITerm.perfect_exists). decision_uniform calls bestOf_best.\n\nThe sharp points:\n- In the entry game, \"stay out; fight if entered\" is Nash at the history played but not perfect. The perfect profiles are exactly enter/yield/yield, and none of them plays the threat's play.\n- Two profiles with one play split on equilibrium. Through Kernel.Modal.agree_refutes_closed_cert and exactSummary_iff_fibers (both called), no certificate closed under same play is exact.\n- Matching pennies has no equilibrium in parallel, though both parts have uniform selections. In sequence, with the second seeing the first, backward induction solves it.\n- A blind second mover has a selection at each history but no uniform one, and in sequence it leaves no equilibrium. So the uniformity premise of seq_selection binds (seq_needs_uniform).\n\nBecoming.OpenGamesOneShot (P5). Two decisions at once are at equilibrium exactly at an EndogenousOrder.PureNash. par_restraint_iff calls sym_pureNash_iff_mutualBest and Restraint.wide_best_iff. pennies_no_pureNash calls Pennies.par_none through the bridge.\n\nBecoming.PerfectInTurn (P6, plus the critic's next target). The revision at (d,t) reads only later coordinates, so revisions settle one coordinate a round from the horizon back (revised_settles, the critic's rank form). From every start, N·k+1 rounds of the stock's revised give a perfect profile, for every law, every floor at most what is given, every k and every N (revised_perfect, which calls revise_revises; perfect_exists). The stock's existence held only where two drawers had no floor. Against a perfect profile, no drawer gains by changing its whole rule over the remaining steps (perfect_resists_rule_change). This is the model's finite-horizon one-shot deviation principle, joined to APS.one_shot_deviation_principle by telling only.\n\nFailed statement: the critic's later_congr lacks the premise d < k and is false. The counterexample is in Lean as later_congr_needs_drawer. The form with d < k is proved, and every use meets it.\n\nNot found: any proof-term join with RelSpan, OplaxHistory, PolyComposition or OpenComposition. Left: existence for Coupled drawers, which would make perfect_exists its case. Checks run: the scratch builds of the three modules and the lister. The full suite, the core run and the gate were deliberately not run."
+}

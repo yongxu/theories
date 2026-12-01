@@ -1,0 +1,47 @@
+{"name": "Becoming.InternalModel.Follower.course_aligned", "uses": ["Becoming.InternalModel.Follower.xorB_self"]}
+{"name": "Becoming.InternalModel.Follower.detects", "uses": ["Becoming.InternalModel.Follower.xorB_apart", "Becoming.RequisiteVariety.detects_of_apart"]}
+{"name": "Becoming.InternalModel.Follower.factors", "uses": ["Becoming.InternalModel.Follower.detects", "Becoming.InternalModel.Follower.held", "Becoming.InternalModel.Follower.listed", "Becoming.InternalModel.listed_model_factors"]}
+{"name": "Becoming.InternalModel.Follower.held", "uses": ["Becoming.InternalModel.Follower.course_aligned"]}
+{"name": "Becoming.InternalModel.Follower.listed", "uses": ["Becoming.InternalModel.bool_listed"]}
+{"name": "Becoming.InternalModel.Follower.model_at", "uses": []}
+{"name": "Becoming.InternalModel.Follower.xorB_apart", "uses": []}
+{"name": "Becoming.InternalModel.Follower.xorB_self", "uses": []}
+{"name": "Becoming.InternalModel.Ramp.carried_at", "uses": ["Becoming.InternalModel.frozen_reading_carried"]}
+{"name": "Becoming.InternalModel.Ramp.frozen_eq", "uses": []}
+{"name": "Becoming.InternalModel.Ramp.orbit_eq", "uses": []}
+{"name": "Becoming.InternalModel.Ramp.reads_world_at", "uses": ["Becoming.InternalModel.frozen_reading_single", "Becoming.RequisiteVariety.Ramp.detects", "Becoming.RequisiteVariety.Ramp.held"]}
+{"name": "Becoming.InternalModel.Ramp.runs_frozen_at", "uses": ["Becoming.InternalModel.held_runs_frozen", "Becoming.RequisiteVariety.Ramp.held"]}
+{"name": "Becoming.InternalModel.Ramp.square_at", "uses": ["Becoming.InternalModel.exosystem_square", "Becoming.RequisiteVariety.Ramp.detects", "Becoming.RequisiteVariety.Ramp.held"]}
+{"name": "Becoming.InternalModel.agree_until_sensed_leaves", "uses": ["Becoming.Blanket.Blanketed.agent_through_sensory", "Becoming.Law.orbit_add"]}
+{"name": "Becoming.InternalModel.alarm_counts", "uses": ["Becoming.Law.orbit_shift"]}
+{"name": "Becoming.InternalModel.alarm_quiet", "uses": ["Becoming.InternalModel.alarm_counts", "Becoming.le_dest"]}
+{"name": "Becoming.InternalModel.bool_listed", "uses": []}
+{"name": "Becoming.InternalModel.course_one_add", "uses": []}
+{"name": "Becoming.InternalModel.decoder_reads", "uses": ["Becoming.InternalModel.search_finds"]}
+{"name": "Becoming.InternalModel.differs_after_sensed_leaves", "uses": ["Becoming.InternalModel.agree_until_sensed_leaves"]}
+{"name": "Becoming.InternalModel.exosystem_square", "uses": ["Becoming.InternalModel.frozen_reading_carried", "Becoming.InternalModel.frozen_reading_single"]}
+{"name": "Becoming.InternalModel.first_differs_one_after", "uses": ["Becoming.InternalModel.agree_until_sensed_leaves", "Becoming.InternalModel.alarm_counts", "Becoming.InternalModel.alarm_quiet", "Becoming.InternalModel.course_one_add"]}
+{"name": "Becoming.InternalModel.frozen_reading_carried", "uses": []}
+{"name": "Becoming.InternalModel.frozen_reading_single", "uses": ["Becoming.InternalModel.world_of_frozen", "Becoming.Readout.reading_single_iff"]}
+{"name": "Becoming.InternalModel.frozen_reading_square", "uses": ["Becoming.InternalModel.frozen_reading_single", "Becoming.InternalModel.frozen_reading_steps"]}
+{"name": "Becoming.InternalModel.frozen_reading_steps", "uses": ["Becoming.Blanket.congr3", "Becoming.InternalModel.course_one_add", "Becoming.InternalModel.held_runs_frozen"]}
+{"name": "Becoming.InternalModel.held_blind", "uses": ["Becoming.InternalModel.agree_until_sensed_leaves", "Becoming.InternalModel.course_one_add"]}
+{"name": "Becoming.InternalModel.held_in_reading", "uses": ["Becoming.InternalModel.held_runs_frozen"]}
+{"name": "Becoming.InternalModel.held_runs_frozen", "uses": ["Becoming.InternalModel.runs_frozen_of_sensed", "Becoming.InternalModel.sensed_from_one", "Becoming.Law.orbit_add"]}
+{"name": "Becoming.InternalModel.holding_sensed_needed", "uses": ["Becoming.InternalModel.bool_listed", "Becoming.InternalModel.tracker_course", "Becoming.RequisiteVariety.counting_unreturning", "Becoming.RequisiteVariety.detects_of_apart", "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent"]}
+{"name": "Becoming.InternalModel.listed_model_decodes", "uses": ["Becoming.InternalModel.decoder_reads", "Becoming.InternalModel.listed_orbit_returns", "Becoming.InternalModel.orbit_below", "Becoming.InternalModel.world_of_frozen"]}
+{"name": "Becoming.InternalModel.listed_model_factors", "uses": ["Becoming.InternalModel.listed_model_decodes"]}
+{"name": "Becoming.InternalModel.listed_orbit_returns", "uses": ["Becoming.InternalModel.held_runs_frozen", "Becoming.le_dest", "Becoming.length_pairsOf", "Becoming.mem_pairsOf", "Becoming.revisits_within"]}
+{"name": "Becoming.InternalModel.listed_world_eventually_periodic", "uses": ["Becoming.InternalModel.listed_orbit_returns", "Becoming.InternalModel.world_returns"]}
+{"name": "Becoming.InternalModel.not_frozen_from_zero", "uses": []}
+{"name": "Becoming.InternalModel.orbit_below", "uses": ["Becoming.Law.orbit_add", "Becoming.le_dest"]}
+{"name": "Becoming.InternalModel.runs_frozen_of_sensed", "uses": ["Becoming.InternalModel.step_agentParts"]}
+{"name": "Becoming.InternalModel.searchStep_found", "uses": []}
+{"name": "Becoming.InternalModel.searchStep_keeps", "uses": []}
+{"name": "Becoming.InternalModel.search_finds", "uses": ["Becoming.InternalModel.searchStep_found", "Becoming.InternalModel.searchStep_keeps", "Becoming.le_succ_cases"]}
+{"name": "Becoming.InternalModel.sensed_from_one", "uses": ["Becoming.RequisiteVariety.held_from"]}
+{"name": "Becoming.InternalModel.step_agentParts", "uses": []}
+{"name": "Becoming.InternalModel.tracker_course", "uses": []}
+{"name": "Becoming.InternalModel.world_of_frozen", "uses": ["Becoming.InternalModel.course_one_add", "Becoming.InternalModel.held_runs_frozen", "Becoming.RequisiteVariety.model_of_held"]}
+{"name": "Becoming.InternalModel.world_period", "uses": ["Becoming.InternalModel.world_returns"]}
+{"name": "Becoming.InternalModel.world_returns", "uses": ["Becoming.InternalModel.world_of_frozen", "Becoming.Law.orbit_add"]}

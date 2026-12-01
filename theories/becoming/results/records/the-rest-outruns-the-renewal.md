@@ -65,7 +65,7 @@ Pivotality at a threshold (Palfrey and Rosenthal 1984) read on the rest: a membe
 - related, not a proved adapter: [the-gap-for-ones-own-act](the-gap-for-ones-own-act.md). The gap read on the rest: the member's act differs only where its reading no longer looks once the rest has ended the condition, so no selection through that reading tells its acts apart.
 - related, not a proved adapter: [risk-minimization-on-a-shared-renewal](risk-minimization-on-a-shared-renewal.md). Risk minimization on a shared renewal: the outrun law read on a chooser of least risk, against risk minimization ensuring needs.
 
-**Used by:** [regulation-from-one-side-and-locally](regulation-from-one-side-and-locally.md) · [risk-minimization-on-a-shared-renewal](risk-minimization-on-a-shared-renewal.md) · [what-training-installs](what-training-installs.md)
+**Used by:** [division-across-permitted-conditions](division-across-permitted-conditions.md) · [regulation-from-one-side-and-locally](regulation-from-one-side-and-locally.md) · [risk-minimization-on-a-shared-renewal](risk-minimization-on-a-shared-renewal.md) · [what-training-installs](what-training-installs.md)
 
 <a id="sources--来源"></a>
 ### Sources

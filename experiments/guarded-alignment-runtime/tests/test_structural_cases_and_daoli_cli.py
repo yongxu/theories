@@ -225,8 +225,9 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
             self.assertEqual(d_exact["overall_structural_status"], "GUARDED")
 
             r_over = _run_daoli("check", str(p_over), "--json")
-            self.assertEqual(r_over.returncode, 0, r_over.stderr + r_over.stdout)
+            self.assertEqual(r_over.returncode, 3, r_over.stderr + r_over.stdout)
             d_over = json.loads(r_over.stdout)
+            self.assertEqual(d_over["overall_structural_status"], "OBSTRUCTED")
             cad_over = next(c for c in d_over["checks"] if c["check_id"] == "cadence_and_viability_cone")
             self.assertEqual(
                 cad_over["status"],
@@ -246,7 +247,7 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
             buf_over = io.StringIO()
             with contextlib.redirect_stdout(buf_over):
                 rc_ov = cli_main(["check", str(p_over), "--json"])
-            self.assertEqual(rc_ov, 0)
+            self.assertEqual(rc_ov, 3)
             rep_ov = json.loads(buf_over.getvalue())
             self.assertEqual(rep_ov["verdict"], "OBSTRUCTED")
 
@@ -278,6 +279,7 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         self.assertEqual(rep_raw.to_dict(), rep.to_dict())
 
     def test_lean_anchor_verification_uses_shared_resolver_pass_and_fail_closed(self) -> None:
+        self._assert_anchor_line_says_names_found_not_premises_checked()
         # Ensure structural_cases.py delegates to tools/research/lean_anchors.py (no duplicate receipt parser)
         sc_src = (PACKAGE_DIR / "guarded_alignment" / "structural_cases.py").read_text(encoding="utf-8")
         self.assertIn("lean_anchors.py", sc_src)
@@ -442,12 +444,47 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         self.assertEqual(demo_out["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
         self.assertIn("bucket_counts", demo_out)
 
+        # check exits 3 on an OBSTRUCTED proposal (the `verdict` path of daoli.py check)
+        self._assert_daoli_check_exits_3_on_obstructed_proposal()
+
         # 6. ir --verify and ir verify both delegate cleanly and succeed
         for ir_arg in ("--verify", "verify"):
             with self.subTest(ir_arg=ir_arg):
                 r_ir = _run_daoli("ir", ir_arg)
                 self.assertEqual(r_ir.returncode, 0, r_ir.stderr + r_ir.stdout)
                 self.assertIn("OK:", r_ir.stdout)
+
+    def _assert_anchor_line_says_names_found_not_premises_checked(self) -> None:
+        from guarded_alignment.structural_cases import format_anchor_verification_text
+
+        found = format_anchor_verification_text({"verified": ["A.x", "B.y"], "missing": []})
+        some_missing = format_anchor_verification_text({"verified": ["A.x"], "missing": ["B.y"]})
+        for line in (found, some_missing):
+            self.assertNotIn("all verified", line)
+            self.assertIn("names found in passed receipts", line)
+            self.assertIn("premises not checked", line)
+        self.assertIn("2/2", found)
+        self.assertIn("1/2", some_missing)
+        self.assertIn("MISSING", some_missing)
+        # The cadence check names its PacedStock anchors as related theorems, not as what it establishes.
+        for cid in ("ecological_fishery_mussel_bed", "ai_rlhf_self_refit_judge"):
+            cad = next(
+                c for c in diagnose_case(get_structural_case(cid)).checks
+                if c.check_id == "cadence_and_viability_cone"
+            )
+            self.assertIn("premises", cad.summary)
+            self.assertIn("not computed by this check", cad.summary)
+
+    def _assert_daoli_check_exits_3_on_obstructed_proposal(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="daoli_check_obstructed_") as tmp:
+            p = Path(tmp) / "closed.json"
+            p.write_text(
+                json.dumps(builtin_example_specs()["proposal_constitutional_ai_closed"]),
+                encoding="utf-8",
+            )
+            r = _run_daoli("check", str(p), "--json")
+            self.assertEqual(r.returncode, 3, r.stderr + r.stdout)
+            self.assertEqual(json.loads(r.stdout)["verdict"], "OBSTRUCTED")
 
 
 if __name__ == "__main__":

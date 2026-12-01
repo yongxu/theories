@@ -111,6 +111,7 @@
 {"name": "Becoming.balance_over_stretch_on", "uses": []}
 {"name": "Becoming.beq_self", "uses": []}
 {"name": "Becoming.between_of_mem_steps", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.book_iff", "uses": ["Becoming.add_right_cancel"]}
 {"name": "Becoming.bool_and_true", "uses": []}
 {"name": "Becoming.bool_eq_of_iff", "uses": []}
 {"name": "Becoming.bool_of_and_true", "uses": []}

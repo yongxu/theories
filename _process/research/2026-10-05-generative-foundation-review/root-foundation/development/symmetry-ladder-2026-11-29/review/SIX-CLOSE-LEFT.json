@@ -1,0 +1,192 @@
+{
+ "leftFindings": [
+  {
+   "lane": "PAR",
+   "theorem": "distinct_form_gives_de_morgan (docstring) and def taggedFour",
+   "category": "wording",
+   "severity": "low",
+   "what": "The docstring says the four points of `taggedFour A B x y` \"are listed without repetition, by the first component or the side, with no premise\". The proof of `distinct : Distinct (taggedFour A B x y).claims` uses `fst`, which is `ne : ¬ x = y`, a hypothesis of the theorem `{x y : C} (ne : ¬ x = y) (all : ∀ e : C → Bool, e x = e y) ...`. Only the extensionality premise `fe` and the `A`, `B` premises are absent. The report repeats \"distinct with no premise\".",
+   "fix": "Write \"with no premise beyond `ne`\" (or \"without using `fe`, `A` or `B`\") in the docstring and the report."
+  },
+  {
+   "lane": "PAR",
+   "theorem": "module head line ~108 (`uniform_form_needs_stable` sentence)",
+   "category": "wording",
+   "severity": "low",
+   "what": "The head says \"stability is needed there: the form without it, for every set, gives double-negation elimination (`uniform_form_needs_stable`)\". The hypothesis `h` of that theorem is `∀ (X : (Unit → Bool) → Prop) (E : Unit → Unit → Prop), ... ∃ (A : Type) P w, ∀ v, X v ↔ Potential parityGroup P w v`, which is for every set on one configuration. This round fixed the same \"for every set\" wording in the titles of the two new solvability theorems and in the head sentence about hidden configurations. This sentence was missed.",
+   "fix": "Say \"for every set on one configuration\", as the `uniform_form_needs_stable` docstring itself does."
+  },
+  {
+   "lane": "PAR",
+   "theorem": "and_false_of_left, not_inj'",
+   "category": "wording",
+   "severity": "low",
+   "what": "Both are new public declarations with no docstring: `theorem and_false_of_left : ∀ a b : Bool, addParity a false = false → addParity (a && b) false = false` and `theorem not_inj' : ∀ a b : Bool, (!a) = (!b) → a = b`. BRIEF-11 says docstrings must carry every premise. `and_false_of_left` also sits between the `even_of_unseparated` proof and its wall with no comment. It is used by two walls.",
+   "fix": "Add one-line docstrings, or make them `private`. Neither is renamed."
+  },
+  {
+   "lane": "PAR",
+   "theorem": "Critic cross-cutting: why PAR's WEM walls need `fe` and `pe` while RES's need neither",
+   "category": "not-fixed",
+   "severity": "low",
+   "what": "The critic asked for this to be said once as a sentence. The report only says \"left to the joiner and THE-LADDER\" and gives PAR's side in prose. No docstring or module-head sentence in WeightedCourses.lean states why the premises `fe` and `pe` are hypotheses here. The only trace is the report's own account of where `fe` and `pe` are used. The report also admits the lane did not read RES.",
+   "fix": "Add one sentence to the WeightedCourses head: `fe` makes the constant maps from a refuted proposition equal, so tagged points coincide or become inseparable; `pe` is used only in `wem_of_separating`. Leave the RES half to the joiner."
+  },
+  {
+   "lane": "PAR",
+   "theorem": "argued model facts still stated inside docstrings (counted_form_iff_separated, counted_form_gives_nn_wem, readings_of_uniform_form, uniform_readings_iff_solvability, module head)",
+   "category": "still-short",
+   "severity": "low",
+   "what": "Critic item 5 asked for register entries \"not docstring prose\". The report records four register entries. It also keeps a one-clause \"argued, not stated in Lean\" in several docstrings: sheaves on ℝ, Kripke models on two worlds and on a three-world fork, and finite Kripke models. The register entries are the only place with the arguments. The clauses are labelled, and do not claim more than they say. The three-world fork claim that SOLV gives neither WEM nor DNE is stated flatly in the head, in `readings_of_uniform_form` and in `uniform_readings_iff_solvability`, and its argument exists only in the register.",
+   "fix": "Acceptable if the register entries travel with the join. State the register id in each docstring clause, or keep the claims to a single \"see the register\" pointer."
+  },
+  {
+   "lane": "RES",
+   "theorem": "compose_needs_period (RecurrentCore.lean, docstring)",
+   "category": "wording",
+   "severity": "low",
+   "what": "The docstring says \"`1 + 1` steps are no period of the law on its core, nor of the law (`a` goes to `c`)\". The Lean conjunct is `¬ PeriodOf Cycle3.law (1 + 1)`, proved by `per Three.a : Three.c = Three.a`. So it is two steps from `a` that land at `c`, and one step goes to `b`. The bare \"`a` goes to `c`\" reads as a one-step map.",
+   "fix": "Write \"(two steps from `a` are at `c`)\"."
+  },
+  {
+   "lane": "RES",
+   "theorem": "SymmetryLadderResidue.kernel_compose (ResiduePeriod.lean, docstring)",
+   "category": "wording",
+   "severity": "low",
+   "what": "The docstring says \"We read the recurring iterates as S14's kernel `{Tⁱ, …, T^{i+r−1}}`, `i` the index …, which is `kernel_index`\". The relative clause is ambiguous: `kernel_index` is the theorem that finds `i`, not the kernel. `kernel_compose` itself still states no index. The theorem is sound. Only the pointer reads loosely.",
+   "fix": "Write \"whose index and distinct iterates are `kernel_index`\"."
+  },
+  {
+   "lane": "RES",
+   "theorem": "resAct_faithful_of_listed (lane report text)",
+   "category": "wording",
+   "severity": "low",
+   "what": "The report calls the conclusion \"the 8-conjunct conclusion of `resAct_faithful_of_returns`\". The Lean statement is `∃ j, j ≤ m ∧ (j+1) ∣ (m+1) ∧ LeastPeriodOf … ∧ alike ∧ one ∧ mul ∧ faithful`, an `∃ j` over seven conjuncts. The Lean docstring does not count conjuncts, so only the report is off.",
+   "fix": "Say \"seven conjuncts under `∃ j`\" in the report."
+  },
+  {
+   "lane": "KRA",
+   "theorem": "phase_family_unitary_wall (cited by head item 5 and by the docstring of two_symmetries_need_mixing)",
+   "category": "narrowed-silently",
+   "severity": "low",
+   "what": "Lean: `¬ ∃ (κ : Type) (_ : Fintype κ) (L : κ → Matrix (Fin 1) (Fin 1) ℂ) (c : κ → ℂ), (∀ X, ∑ k, L k * X * (L k)ᴴ = (KrausChannel.id (Fin 1)).apply X) ∧ (∀ k, star (c k) * c k = 1) ∧ ∀ k, (2•1) * L k * (2•1)ᴴ = c k • L k`. It is one matrix size (1x1), one symmetry (2•1), and κ in Type. This round's head item 5 and the two_symmetries_need_mixing docstring say 'under 2•1 the identity channel's family (1) carries it by the phase 1 here, while no Kraus family of that channel carries 2•1 by phases of modulus one in the conjugation form'. 'The identity channel' reads as any size. For the pair they discuss, U = V = 2•1, nothing is stated either; the wall has a single U.",
+   "fix": "Say 'the identity channel on 1x1 matrices, κ in Type, one symmetry 2•1' where the wall is cited. Or generalize the wall to Fin n; the proof is the same, since 4 • L = c • L with |c| = 1 forces L = 0."
+  },
+  {
+   "lane": "KRA",
+   "theorem": "mixing_not_phase_wall (docstring)",
+   "category": "wording",
+   "severity": "low",
+   "what": "Lean: `Xmᴴ * Xm = 1 ∧ (∀ X, dephase.apply (Xm*X*Xmᴴ) = …) ∧ … ∧ (¬ ∃ c, ∀ i, dephase.kraus i * Xm = c i • (Xm * dephase.kraus i)) ∧ … ∧ (∀ i, dephaseAlt i * Xm = ![1,-1] i • (Xm * dephaseAlt i))`. This is a statement about one unitary X and the dephasing family. This round it also carries the sentence 'Where two unitary symmetries meet, a family … exists on the family's own index type exactly where they have commuting unitary mixings … exactly where (U*V)*K i*(U*V)ᴴ = (V*U)*K i*(V*U)ᴴ'. That sentence omits that the family's map must be covariant under both U and V for the `conj_comm` iff (it is a hypothesis hcU hcV). It also says 'they have commuting unitary mixings' without saying mixings 'of that family'. None of the sentence's claims is a clause of this wall.",
+   "fix": "Add 'for a family whose map is covariant under both' before the two iff citations and 'of that family' after 'mixings'. Or move the sentence into the section-7 head item, where the premises are stated."
+  },
+  {
+   "lane": "CHI",
+   "theorem": "shift_first_equal_step_wall (docstring heading and head item 6, 'first equal step')",
+   "category": "wording",
+   "severity": "low",
+   "what": "Docstring: \"Wall for faithfulness, at the first equal step\"; head item 6: \"That the first equal step's set is the stable set ... needs the premise (`shift_first_equal_step_wall`)\". The Lean states `zeroGap (iterChannel shiftChannel 3) = zeroGap (iterChannel shiftChannel 2) ∧ multDomain ... 3 = multDomain ... 2 ∧ stableZeroGap shiftChannel ≠ zeroGap (iterChannel shiftChannel 2) ∧ stableMultDomain shiftChannel ≠ multDomain (iterChannel shiftChannel 2)`. It walls the theorems correctly, because those hold at any equal step k and the wall is at k = 2 with every other premise met. But that k = 2 is the FIRST equal step of either chain is not a statement of the file. The wall theorem does not state zeroGap 0 ≠ zeroGap 1 ≠ zeroGap 2 or the multDomain analogue. The first-ness follows from `shift_iterChannel_wall` and the report says so, but the docstring and head say it as if proved.",
+   "fix": "Say \"at an equal step (k = 2, which is also the first one; see shift_iterChannel_wall)\", or add `zeroGap (iterChannel shiftChannel 1) ≠ zeroGap (iterChannel shiftChannel 2)` and the multDomain twin as conjuncts."
+  },
+  {
+   "lane": "CHI",
+   "theorem": "shift_adjoint_iterate_three",
+   "category": "wording",
+   "severity": "low",
+   "what": "`theorem shift_adjoint_iterate_three : shiftChannel.adjoint^[3] = shiftChannel.adjoint^[2]`. The statement is right. The docstring says both send `A` to \"the diagonal matrix with `A 2 2` in every place\". That can be read as the all-entries matrix `A 2 2 • (all ones)`. The true value is `A 2 2 • 1` (diagonal, as the earlier oscillation_wall docstring said before the edit).",
+   "fix": "Write \"to `A 2 2 • 1`\"."
+  },
+  {
+   "lane": "CHI",
+   "theorem": "Module head item 4 (pointer to `StableJoin`)",
+   "category": "wording",
+   "severity": "low",
+   "what": "The head now says the equality is \"left to a module importing both (`StableJoin`)\". No such module exists in this tree (the report confirms there is no lanes/six-STJ yet), so the Lean docstring names a module that is not there. The same sentence cites a process file, `review/SIX-CRITIC.md`, as the source for the Carbone and Jenčová summary. The report names the owed edit, replacing `(StableJoin)` with the theorem's name, but it is still undone in the file.",
+   "fix": "The integrator must put the name of the joined theorem in place of `(StableJoin)` once STJ lands. Otherwise say \"a module importing both, not in this tree\"."
+  },
+  {
+   "lane": "CHI",
+   "theorem": "register entry iterZeroGap_stable_from_sq_sub_card_add_one",
+   "category": "still-short",
+   "severity": "low",
+   "what": "Not a defect of the file. The end form is `∀ m, card n ^ 2 - card n + 1 ≤ m → iterZeroGap Φ m = iterZeroGap Φ (card n ^ 2 - card n + 1)`. I checked the argument as recalled: proper unital subalgebra dimension ≤ n²−n+1, step 0 is ⊤, strict steps are at most n²−n+1, and the bound equals n²−1 at n=2, is smaller at n≥3 and one larger at n=1. The \"why not now\" (Burnside / maximal subalgebra bound not in the pinned Mathlib) is plausible but not verified by me; I did not search Mathlib.",
+   "fix": "None. Keep as a register entry."
+  },
+  {
+   "lane": "RAH",
+   "theorem": "PeripheralSpectrum.lean head (bullet on two-sided part) and ampDamp_stableStar_split docstring",
+   "category": "overstated",
+   "severity": "low",
+   "what": "The head and the docstring of `ampDamp_stableStar_split : IsCompl (stableStar ampDamp) (decaying ampDamp) ∧ spectrum ℂ (stableStarAdjoint ampDamp) = {μ | μ ∈ spectrum ℂ (adjointLin ampDamp) ∧ ‖μ‖ = 1}` say that the automorphism, the splitting and the spectral part of Rahaman's Thm 2.5 'hold for amplitude damping'. That theorem is stated there for unital trace-preserving channels (LITERATURE S4), and amplitude damping is not unital. The cited theorem states only the splitting and the spectrum equality. The automorphism part comes from `stableStar_star_automorphism_of_dualFaithful` applied to `ampDamp_faithful`, which neither the head's parenthesis nor the statement names.",
+   "fix": "Say 'the analogues of the automorphism, splitting and spectral parts of Rahaman's Thm 2.5, which he states for unital channels, hold on the two-sided part of amplitude damping', and cite `stableStar_star_automorphism_of_dualFaithful` for the automorphism."
+  },
+  {
+   "lane": "RAH",
+   "theorem": "Head literature paragraph: arXiv:2403.12926 sentence",
+   "category": "citation",
+   "severity": "low",
+   "what": "The head says `peripheral_le_stable_iff_mul` 'sits beside the decoherence-free algebra results of arXiv:2403.12926, as the same reader summarised its abstract'. SIX-CRITIC.md says only that the reader saw an abstract-level summary of 1905.00857, and that it ran two web searches for the rest. It does not say the abstract of 2403.12926 was summarised. The 'abstract only' attribution is therefore not backed for 2403.12926.",
+   "fix": "Write 'as the same reader reported it from a search, source text not read' for 2403.12926, or drop 'its abstract'."
+  },
+  {
+   "lane": "RAH",
+   "theorem": "register entry mul_mem_decaying_of_mem_stable: 'For amplitude damping it is the nonzero span of |0⟩⟨1|'",
+   "category": "overstated",
+   "severity": "low",
+   "what": "No Lean statement or computed argument in the report shows that the decaying stable matrices of amplitude damping form exactly that span. `ampDamp_stable_decaying_wall` gives only one matrix, `|0⟩⟨1|`. I checked by hand that the decaying part is span{|0⟩⟨1|, |1⟩⟨0|} and that `|1⟩⟨0|` alone is not stable. A mixed `b|0⟩⟨1| + c|1⟩⟨0|` with c ≠ 0 was not shown to be unstable. The entry's end-form `mul_mem_decaying_of_mem_stable (hA : A ∈ stableZeroGap Φ) (hD : A ∈ decaying Φ) (hB : B ∈ stableZeroGap Φ) : A * B ∈ decaying Φ ∧ B * A ∈ decaying Φ` is true by my hand check: the iterate factors by `adjoint_mul_of_gap_zero` and the dual map is power-bounded.",
+   "fix": "Mark the amplitude-damping clause as unproved ('it contains the span of |0⟩⟨1|; equality was argued by hand only'), or add it to the entry's end form."
+  },
+  {
+   "lane": "RAH",
+   "theorem": "about 18 wall-computation helpers (e.g. `flip_neg_one_not_mem_stable_spectrum : (-1 : ℂ) ∉ spectrum ℂ …`, `flip_faithful`, `coin_unital`, `absorb_faithful`)",
+   "category": "wording",
+   "severity": "low",
+   "what": "I counted 18 declarations with no docstring, matching the report. They include substantive facts such as `flip_faithful : DualFaithful flipChannel` and `flip_neg_one_not_mem_stable_spectrum`, not just arithmetic. The close aim is that no wrong sentence stays. Undocumented helpers are not wrong, but their premises are stated nowhere except in the wall that uses them.",
+   "fix": "One-line docstrings for these, or leave them as the register item the report already records."
+  },
+  {
+   "lane": "RAH",
+   "theorem": "joined-8/RESULT.md line 20 and THE-LADDER.md retelling",
+   "category": "not-fixed",
+   "severity": "low",
+   "what": "The report records that RESULT.md cites seven renamed names. Those names would now misread. This is correctly left to the joiner, since it is not a file of this lane, and it remains open. It is the only stale sentence I found outside the lane file. Within `PeripheralSpectrum.lean` no old unsuffixed name remains in any docstring (I checked 24 old names), and every backticked name resolves to this file, another source file, or Mathlib.",
+   "fix": "The joiner updates RESULT.md and THE-LADDER.md to the `_of_faithful_state`, `_of_dualFaithful` and `_of_mul_closed` names before STJ, as the report lists."
+  }
+ ],
+ "critic": {
+  "items": [
+   {
+    "key": "PAR",
+    "atItsEnd": true,
+    "why": "The critic's items 1 to 4 are all in the Lean of joined-9 with the signatures asked for: two_form_distinct_gives_nn_wem (pe, fe, h) and distinct_form_of_separated bracket the Distinct-only form; uniform_readings_iff_solvability and uniform_readings_give_dne_of_stable_solvability reduce and wall `stable`; even_of_unseparated_needs_conj is new and _needs_closed gained its conjunct; nn_interpolate_needs_one/_add/_conj and evenClosed_uniform_form_needs_closed exist; nn_interpolate no longer takes `zero`. Item 5 is register P2 to P4. 14 sentences checked against signatures; all match.",
+    "remaining": "Open question P1 (is the Distinct-only form exactly the separation principle), in the register. Five low telling findings, in the register as O1 to O5 (O1, O2 confirmed at the cited lines). Nothing outside the register."
+   },
+   {
+    "key": "CHI",
+    "atItsEnd": true,
+    "why": "Every clause of the brief's end is a theorem: iterChannel with iterChannel_apply and iterChannel_adjoint_eq, Choi at every step (coe_zeroGap_iterChannel, coe_multDomain_iterChannel), stableZeroGap_eq_iInf_zeroGap with no premise, the exact condition stableMultDomain_toSubalgebra_eq_iff, and the close's first-equal-step forms with shift_first_equal_step_wall and swing_multDomain_succ_incomparable. 12 sentences checked; all match.",
+    "remaining": "Inside the item: nothing. Across items: the CHI-RAH join StableJoin (aim 3 of the close brief) was not built; register J1. Register C1 to C3 (step bound n^2-n+1, attainment at n=2, one equal step without DualFaithful) and O11 to O13 (wording; the head names a module StableJoin that is not in the tree). All in the register."
+   },
+   {
+    "key": "RAH",
+    "atItsEnd": true,
+    "why": "Parts (i) to (iv) are one theorem under a faithful invariant state (peripheral_splitting_of_faithful_state); the exact conditions for every channel (isCompl_stable_decaying_iff, stable_eq_peripheral_iff, peripheral_le_stable_iff_mul, isCompl_stable_decaying_iff_mul_star) and the two-sided forms under DualFaithful are stated as RESULT.md says; flip_stableStar_spectrum_wall walls the product premise; drop_two_sided_wall carries the injectivity conjunct. 12 sentences checked against signatures.",
+    "remaining": "Register H1, H2, J1, O13, O15. NOT in the register: RAH's own open findings, which register O14 calls unknown but which reached this critic in part. (1) Head lines 107-110 and the docstring of ampDamp_stableStar_split say the automorphism, splitting and spectral part of Rahaman's Thm 2.5 'hold for amplitude damping', citing a theorem that states only the splitting and the spectrum equality; Rahaman states it for unital channels and amplitude damping is not unital. Should read 'the analogues ... hold on the two-sided part', citing stableStar_star_automorphism_of_dualFaithful for the automorphism. (2) Head line 163 says arXiv:2403.12926 was 'summarised [from] its abstract'; SIX-CRITIC.md supports an abstract-level reading only for 1905.00857. (3) Register H1's amplitude-damping clause (see resultTrue). O14 should be replaced by these three entries; the tail of RAH's list was cut off for me too."
+   },
+   {
+    "key": "RES",
+    "atItsEnd": true,
+    "why": "(a) resAct_faithful_of_least and resAct_faithful_of_listed; (b) exact walls resFaithful_iff_wem_deceq, resFaithful_wem_iff_decEq, and the list walled exactly by period_decided_without_list_iff and both halves of exists_leastPeriodOf_without_list_iff; (c) finite_residue_period with the two new conjuncts and kernel_index. The scale and period walls (chain_recurs_needs_scale, cycleFix_needs_scale, compose_needs_period) have conjuncts that refute the directions RESULT.md names. 13 sentences checked; one loose (see resultTrue).",
+    "remaining": "Nothing of the item. Register R1 (WEM does not give decided equality, a model fact), J6 (join with RAH), O6 to O8 (wording). All in the register."
+   },
+   {
+    "key": "KRA",
+    "atItsEnd": true,
+    "why": "(i) kraus_unitary_freedom and kraus_two_way_freedom, rectangular, no trace preservation; (ii) covariant_iff_mixing; (iii) zeroGap_eq_top_iff_conj with no premise. The close added choiMatrix with gram_eq_choiMatrix and krausSum_eq_iff_choi, join 4 in channel and family form (adjoint_eq_of_apply_eq, gap_sets_eq_of_apply_eq, exists_krausChannel_gap_sets_eq), the two-symmetry iff exists_common_phase_family_iff_covariant_comm, and the repaired normal_unitary_diagonalize_wall (W invertible, not unitary). 14 sentences checked; all match.",
+    "remaining": "Register K1 (peripheral and decaying parts of join 4), K2 (Gram equivalence in span form), J3, J5, and O9, O10 (the head cites phase_family_unitary_wall, a 1x1, one-symmetry statement, as 'the identity channel'). All in the register."
+   }
+  ],
+  "resultTrue": "Sampled 65 sentences (12 to 14 per item) against signatures in joined-9; no Lean was run. Three do not match, all low:\n\n1. REGISTER-SIX.md, H1: \"For amplitude damping it is the nonzero span of `|0⟩⟨1|`.\" The Lean (`ampDamp_stable_decaying_wall`) states only that `!![0, 1; 0, 0]` is a nonzero matrix in both `stableZeroGap ampDamp` and `decaying ampDamp`. That the intersection equals the span is not a statement of the file. Correction: \"For amplitude damping it contains the nonzero `|0⟩⟨1|`; that it is exactly its span is argued, not stated.\"\n\n2. joined-9/RESULT.md, RES: \"`iterKernel` has as its range the iterates on `[i, i + j + 1)`, and it is injective there.\" In `kernel_index` the injectivity conjunct is `Set.InjOn (fun n x => Law.orbit T x n) (Set.Ico i (i + (j + 1)))`: the map from step count to iterate is injective on that interval, not `iterKernel`. Correction: \"and those iterates are distinct.\"\n\n3. joined-9/RESULT.md, summary: \"13 low findings from four close reports (register O1 to O13) ... RAH's own open findings are not known here (register O14)\", and the register's O14 to the same effect. RAH's close output does carry open findings; at least three reached this critic (listed under RAH). Correction: replace O14 with those entries and count them.\n\nThe register's end forms are uncompiled proposals, as it says. The names they call that I looked up exist, including `dualFaithful_of_faithful_state` (in `SchwarzGap`, not `PeripheralSpectrum`).",
+  "verdict": "All five items are at their end, by the signatures in joined-9. The sixth part's close is not closed. Aim 3, the CHI-RAH join `StableJoin`, was not built (register J1), and two module heads point to it. Aim 1 (\"no wrong sentence stays\") is unmet: 13 registered low wording findings remain, and three RAH findings are not registered, one of them overstated (Rahaman's Thm 2.5 said to \"hold for amplitude damping\"). Still owed: build J1 (about 8 Lean runs), one docstring pass over O1 to O13 and RAH's three, the two RESULT/register corrections, and a reader on joined-9. PAR's P1 and joins 2, 3, 5, 6 are properly recorded."
+ }
+}

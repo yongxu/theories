@@ -31,3 +31,9 @@ At 00:14 WIB he wrote here:
 > Well, I think I already answered to the other session. Do you have further questions? Or you can just keep going.
 
 Reading (AI-written): his answer in row WS's session settles the shared principle for both designs. The one question left open here was whether the board's table is committed at all. The session takes it as its own choice under "keep going": not committed, generated on this Mac, read-only, at the board's path. Its fallback, a copy committed by the batch, stays open to him. The session claims row NS before any build. The building waits on row WS's stage 1 and the coordinator's order. The direction page is unchanged.
+
+At 01:54 WIB on 30 November, after a restart, the session asked (AI-written summary): stage 1, the board's rows and queue as record stores, still waits on row WS's store library. Stage 2 needs nothing from it. Under stage 2, filings and claims stop rendering, and the train re-renders the six index pages in seconds after its last merge. It would be built on a feature branch with its own worktree and go to the coordinator's batch. Should it be built now, or wait for the coordinator? The two reply buttons were labelled by the session. At 01:56 WIB Ren chose:
+
+> Yes, build stage 2
+
+Reading (AI-written): his yes is to build stage 2 on a feature branch for the batch. The landing order stays the integrator's. The session built it on `claude/ns-stage2-indexes-20261130` (`4f64177b3`). After train TR-30N it merged main into the branch for the next train.

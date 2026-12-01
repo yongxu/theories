@@ -19,7 +19,7 @@
 4. Witnesses of two conducts, read as counting the dweller or not. In Clearing every selection read off what couples into the clearer and its source by threshold only selects sparing and clearing alike, while the dweller ends under clearing. In Diversion the act ending the dweller raises the store the taker gauges, and a selection read off the taker's couplings holds at it and fails at refraining. (`Becoming.Clearing.counting`, `Becoming.Clearing.countingLevel`, `Becoming.Clearing.DwellerKept`, `Becoming.Clearing.counting_dweller_unselected`, `Becoming.Diversion.counting`, `Becoming.Diversion.countingLevel`, `Becoming.Diversion.counting_selected_against`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
 5. Pooled over the formations whose acts return, nothing lies beyond: with finitely many formations listed and reach decided, every formation lies within their pooled coupling closure, for every coupling by level, since it lies within the influence closure of one. The law above bites only for a pool leaving one out. (`Becoming.Flow.returning_pool_covers`, `Becoming.Flow.returning_pool_covers_either`)
-   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

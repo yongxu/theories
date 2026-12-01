@@ -1,0 +1,71 @@
+{"name": "Becoming.BlockCross.blockRestartClosed", "uses": ["Becoming.Viability.iterMap_succ_apply"]}
+{"name": "Becoming.BlockCross.crossRestart_id", "uses": ["Becoming.succ_sub_self"]}
+{"name": "Becoming.BlockRestartClosed.blockCross", "uses": ["Becoming.BlockRestartClosed.orbit"]}
+{"name": "Becoming.BlockRestartClosed.orbit", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_le_of_le_add", "Becoming.Viability.iterMap_succ_apply", "Becoming.strict_mono_le", "Becoming.trace_split"]}
+{"name": "Becoming.BranchWitness.choice_needed", "uses": ["Becoming.Invariant.reach", "Becoming.Invariant.trace", "Becoming.Reach.refl", "Becoming.le_of_sub_eq_zero", "Becoming.succ_sub_self", "Becoming.unitCertifiesAt_iff_restartGfp", "_private.Becoming.StrideTube.0.Becoming.single_step"]}
+{"name": "Becoming.CrossRestart.blockCross_id", "uses": ["Becoming.succ_sub_self", "_private.Becoming.StrideTube.0.Becoming.single_step"]}
+{"name": "Becoming.LaxSim.UnitCertifiesAt.orbitMargin", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.epoch_trace", "Becoming.LaxSim.sim_block", "Becoming.LaxSim.unit_chain", "Becoming.SlackDist.refl", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.iterMap_succ_apply", "Becoming.succ_sub_self", "Becoming.traces_of_live"]}
+{"name": "Becoming.LaxSim.UnitCertifiesAt.reachMargin", "uses": ["Becoming.Viability.Certificate.kernel"]}
+{"name": "Becoming.LaxSim.UnitCertifiesAt.restart_defect", "uses": ["Becoming.LaxSim.restart_tube"]}
+{"name": "Becoming.LaxSim.UnitCertifiesAt.restart_margin", "uses": ["Becoming.LaxSim.restart_tube", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.LaxSim.blockCross", "uses": ["Becoming.BlockRestartClosed.blockCross", "Becoming.LaxSim.blockRestartClosed", "Becoming.LaxSim.strict"]}
+{"name": "Becoming.LaxSim.blockRestartClosed", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.epoch_trace", "Becoming.LaxSim.excursion", "Becoming.LaxSim.sim_block"]}
+{"name": "Becoming.LaxSim.crossRestart", "uses": ["Becoming.BlockCross.crossRestart_id", "Becoming.LaxSim.blockCross"]}
+{"name": "Becoming.LaxSim.floor_unitCertifies", "uses": ["Becoming.CoreHelpers.le_sub_add_nat", "Becoming.Reach.refl"]}
+{"name": "Becoming.LaxSim.restart_relational", "uses": ["Becoming.LaxSim.advance_blocks", "Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.epoch_trace", "Becoming.LaxSim.slack_le_of_absorb", "Becoming.LaxSim.α_mono", "Becoming.Naturals.add_left_cancel", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.succ_ne_zero", "Becoming.SlackDist.refl"]}
+{"name": "Becoming.LaxSim.restart_tube", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.epoch_trace", "Becoming.LaxSim.slack_eq_iterMap", "Becoming.LaxSim.slack_le_of_absorb", "Becoming.LaxSim.unit_chain", "Becoming.LaxSim.α_mono", "Becoming.SlackDist.refl"]}
+{"name": "Becoming.LaxSim.unit_restart_defect", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.unit_step", "Becoming.SlackDist.refl"]}
+{"name": "Becoming.LaxSim.unit_step", "uses": ["Becoming.LaxSim.unit_chain"]}
+{"name": "Becoming.LiveWitness.live_needed", "uses": ["Becoming.succ_sub_self", "_private.Becoming.StrideTube.0.Becoming.single_step"]}
+{"name": "Becoming.PathLaxSim.certifiesAt_every_stride", "uses": ["Becoming.PathLaxSim.certifiesAt_tube", "Becoming.iterCertifies_of_tube"]}
+{"name": "Becoming.PathLaxSim.certifiesAt_tube", "uses": ["Becoming.PathLaxSim.tiedSet_start", "Becoming.PathLaxSim.tiedSet_step", "Becoming.PathLaxSim.tiedSet_tube", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.epochTrace", "Becoming.block_decompose", "_private.Becoming.StrideTube.0.Becoming.stride_block"]}
+{"name": "Becoming.PathLaxSim.tiedSet_start", "uses": ["Becoming.SlackDist.refl"]}
+{"name": "Becoming.PathLaxSim.tiedSet_step", "uses": ["Becoming.ListTests.length_append", "Becoming.Naturals.add_sub_of_le", "Becoming.PathLaxSim.epoch_step", "Becoming.PathLaxSim.sim_block", "Becoming.PathLaxSim.strict", "Becoming.Viability.epochTrace", "Generative.trace_append_iff", "_private.Becoming.StrideTube.0.Becoming.stride_block"]}
+{"name": "Becoming.PathLaxSim.tiedSet_tube", "uses": ["Becoming.PathLaxSim.excursion", "_private.Becoming.StrideTube.0.Becoming.stride_block"]}
+{"name": "Becoming.PhaseWitness.cyc_cases", "uses": []}
+{"name": "Becoming.PhaseWitness.cyc_floor", "uses": ["Becoming.PhaseWitness.cyc_cases"]}
+{"name": "Becoming.PhaseWitness.cyc_grid", "uses": ["Becoming.PhaseWitness.grid_two"]}
+{"name": "Becoming.PhaseWitness.cyc_reach", "uses": ["Becoming.ListTests.length_append", "Generative.trace_append_iff"]}
+{"name": "Becoming.PhaseWitness.cyc_trace", "uses": ["Becoming.Viability.epochTrace"]}
+{"name": "Becoming.PhaseWitness.excursion_values", "uses": []}
+{"name": "Becoming.PhaseWitness.grid_certifies", "uses": ["Becoming.PhaseWitness.kgcert", "Becoming.SwitchedDrainWitness.floor"]}
+{"name": "Becoming.PhaseWitness.grid_excursion", "uses": ["Becoming.PhaseWitness.cyc_grid", "Becoming.PhaseWitness.excursion_values", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PhaseWitness.grid_restart", "uses": ["Becoming.BlockCross.blockRestartClosed", "Becoming.LaxSim.blockCross", "Becoming.LaxSim.strict", "Becoming.PhaseWitness.kgcert", "Becoming.SwitchedDrainWitness.floor", "Becoming.Viability.Certificate.kernel", "Becoming.reachMargin_detProcess_iff", "Becoming.restartClosedSim_certifies"]}
+{"name": "Becoming.PhaseWitness.grid_step", "uses": ["Becoming.PhaseWitness.cyc_grid", "Becoming.PhaseWitness.grid_step_values"]}
+{"name": "Becoming.PhaseWitness.grid_step_values", "uses": []}
+{"name": "Becoming.PhaseWitness.grid_two", "uses": []}
+{"name": "Becoming.PhaseWitness.kept", "uses": ["Becoming.PhaseWitness.cyc_floor", "Becoming.PhaseWitness.cyc_trace"]}
+{"name": "Becoming.PhaseWitness.kgcert", "uses": []}
+{"name": "Becoming.PhaseWitness.root_iter_never_closes", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.PhaseWitness.cyc_reach", "Becoming.SwitchedDrainWitness.sub_pred_le", "Becoming.iterCertifies_iff_tube", "Becoming.sub_eq_zero_of_le", "_private.Becoming.StrideTube.0.Becoming.PhaseWitness.le_of_sub_le_one", "_private.Becoming.StrideTube.0.Becoming.PhaseWitness.le_of_sub_le_zero"]}
+{"name": "Becoming.PhaseWitness.root_relational_never_closes", "uses": ["Becoming.LaxSim.restart_relational", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.PhaseWitness.root_unit_never_closes", "uses": ["Becoming.LaxSim.UnitCertifiesAt.restart_margin"]}
+{"name": "Becoming.PhaseWitness.stride_needed_for_macro", "uses": ["Becoming.LaxSim.floor_unitCertifies", "Becoming.PhaseWitness.grid_certifies", "Becoming.PhaseWitness.kept", "Becoming.PhaseWitness.root_unit_never_closes"]}
+{"name": "Becoming.SwitchedDrainWitness.R_square", "uses": ["Becoming.SwitchedDrainWitness.swapQ_swapQ"]}
+{"name": "Becoming.SwitchedDrainWitness.orbit_swap", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.stride_needed_for_swap_step", "uses": ["Becoming.SwitchedDrainWitness.R_square", "Becoming.SwitchedDrainWitness.floor", "Becoming.SwitchedDrainWitness.kcert", "Becoming.SwitchedDrainWitness.narrow_unit_certifies"]}
+{"name": "Becoming.SwitchedDrainWitness.swapQ_swapQ", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.swap_unit_never_closes", "uses": ["Becoming.LaxSim.UnitCertifiesAt.restart_margin"]}
+{"name": "Becoming.SwitchedDrainWitness.swap_unit_path", "uses": ["Becoming.PathLaxSim.certifiesAt_every_stride", "Becoming.PathLaxSim.sim_block", "Becoming.SlackDist.refl", "Becoming.SwitchedDrainWitness.floor", "Becoming.SwitchedDrainWitness.kcert", "Becoming.SwitchedDrainWitness.orbit_swap"]}
+{"name": "Becoming.allTraceRestart_iff_blockRestartClosed", "uses": ["Becoming.ListTests.length_append", "Becoming.blockRestartOp_mono", "Generative.trace_append_iff"]}
+{"name": "Becoming.blockCross_iff_blockRestartClosed", "uses": ["Becoming.BlockCross.blockRestartClosed", "Becoming.BlockRestartClosed.blockCross"]}
+{"name": "Becoming.blockRestartClosed_gfp_iff", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_postfixed", "Becoming.blockRestartOp_mono"]}
+{"name": "Becoming.blockRestartOp_mono", "uses": []}
+{"name": "Becoming.block_decompose", "uses": []}
+{"name": "Becoming.iterCertifies_iff_tube", "uses": ["Becoming.PathLaxSim.certifiesAt_tube", "Becoming.iterCertifies_of_tube", "Becoming.iterMap_add", "_private.Becoming.StrideTube.0.Becoming.iterMap_block"]}
+{"name": "Becoming.iterCertifies_of_tube", "uses": ["Becoming.tubeSim_certifiesAt"]}
+{"name": "Becoming.iterCertifies_stride_iff", "uses": ["Becoming.iterCertifies_iff_tube"]}
+{"name": "Becoming.iterMap_add", "uses": ["Becoming.Viability.iterMap_succ_apply"]}
+{"name": "Becoming.laxCertifies_iff_blockCross", "uses": ["Becoming.blockCross_iff_blockRestartClosed", "Becoming.laxCertifies_iff_blockRestartClosed", "Becoming.reachMargin_detProcess_iff"]}
+{"name": "Becoming.laxCertifies_iff_blockRestartClosed", "uses": ["Becoming.LaxSim.blockRestartClosed", "Becoming.LaxSim.α_mono", "Becoming.LaxSim.β_ge_id", "Becoming.LaxSim.β_mono", "Becoming.Viability.Certificate.kernel", "Becoming.restartClosedSim_certifies"]}
+{"name": "Becoming.reachMargin_detProcess_iff", "uses": ["Becoming.Viability.reach_detProcess_iterMap", "Becoming.Viability.trace_detProcess_eq_iterMap"]}
+{"name": "Becoming.restartClosedSim_certifies", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
+{"name": "Becoming.traces_of_live", "uses": ["Becoming.ListTests.length_append", "Generative.trace_append_iff"]}
+{"name": "Becoming.tubeSim_certifiesAt", "uses": ["Becoming.iterMap_add", "_private.Becoming.StrideTube.0.Becoming.iterMap_block"]}
+{"name": "Becoming.unitCertifiesAt_iff_certifies", "uses": ["Becoming.LaxSim.unitCertifiesAt_of_closing"]}
+{"name": "Becoming.unitCertifiesAt_iff_crossRestart", "uses": ["Becoming.BlockCross.blockRestartClosed", "Becoming.CrossRestart.blockCross_id", "Becoming.Kernel.Modal.gfp_greatest", "Becoming.LaxSim.UnitCertifiesAt.reachMargin", "Becoming.LaxSim.crossRestart", "Becoming.LaxSim.α_mono", "Becoming.reachMargin_detProcess_iff", "Becoming.unitCertifiesAt_iff_restartGfp"]}
+{"name": "Becoming.unitCertifiesAt_iff_restartGfp", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_postfixed", "Becoming.LaxSim.UnitCertifiesAt.reachMargin", "Becoming.LaxSim.blockRestartClosed", "Becoming.LaxSim.α_mono", "Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Becoming.blockRestartOp_mono"]}
+{"name": "_private.Becoming.StrideTube.0.Becoming.PhaseWitness.le_of_sub_le_one", "uses": ["Becoming.CoreHelpers.le_sub_add_nat"]}
+{"name": "_private.Becoming.StrideTube.0.Becoming.PhaseWitness.le_of_sub_le_zero", "uses": ["Becoming.CoreHelpers.le_sub_add_nat"]}
+{"name": "_private.Becoming.StrideTube.0.Becoming.iterMap_block", "uses": ["Becoming.iterMap_add"]}
+{"name": "_private.Becoming.StrideTube.0.Becoming.single_step", "uses": []}
+{"name": "_private.Becoming.StrideTube.0.Becoming.stride_block", "uses": ["Becoming.coarsen_block_length"]}

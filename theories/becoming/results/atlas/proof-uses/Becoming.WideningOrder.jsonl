@@ -1,0 +1,18 @@
+{"name": "Becoming.LagWitness.rising_above_lagging_above_travelling", "uses": ["Becoming.Delayed.rising_widens", "Becoming.LagWitness.lagging_iff", "Becoming.LagWitness.lagging_keeps_widening", "Becoming.LagWitness.tailOrder_decides", "Becoming.LagWitness.travelling_iff", "Becoming.OwnCondition.rising_iff", "Becoming.OwnCondition.rising_keeps_widening", "Becoming.Web.RanksWideningOnTail.keeps", "Becoming.Web.RanksWideningOnTail.widens", "Becoming.Web.WidensWithoutEnd.eventually", "Becoming.Web.not_includesFrom_of_admission_bound", "Becoming.Web.ranksWideningOnTail_of_admission_bounds", "Becoming.Web.widensByKeeping_of_keeps", "Becoming.length_le_of_sub"]}
+{"name": "Becoming.OwnCondition.keeping_widening_neither", "uses": ["Becoming.OwnCondition.not_monotone", "Becoming.Web.widening_neither"]}
+{"name": "Becoming.OwnCondition.no_order_on_all_courses", "uses": ["Becoming.OwnCondition.full_eventually_widens_rising", "Becoming.OwnCondition.not_monotone", "Becoming.OwnCondition.rising_keeps_widening", "Becoming.Web.ranksWideningOnTail_iff"]}
+{"name": "Becoming.OwnCondition.rising_above_full", "uses": ["Becoming.OwnCondition.full_admits", "Becoming.OwnCondition.not_monotone", "Becoming.OwnCondition.rising_iff", "Becoming.Web.widensByKeeping_of_keeps"]}
+{"name": "Becoming.Web.KeepsWideningOnTail.of_agree", "uses": ["Becoming.Web.KeepsWidening.later"]}
+{"name": "Becoming.Web.RanksWideningOnTail.keeps", "uses": []}
+{"name": "Becoming.Web.RanksWideningOnTail.order", "uses": []}
+{"name": "Becoming.Web.RanksWideningOnTail.widens", "uses": []}
+{"name": "Becoming.Web.ranksWideningOnTail_iff", "uses": ["Becoming.Web.RanksWideningOnTail.keeps", "Becoming.Web.RanksWideningOnTail.order", "Becoming.Web.RanksWideningOnTail.widens", "Becoming.Web.widensByKeeping_of_keeps", "Becoming.Web.widensByKeeping_order"]}
+{"name": "Becoming.Web.ranksWideningOnTail_iff_no_reverse", "uses": ["Becoming.Web.RanksWideningOnTail.keeps", "Becoming.Web.RanksWideningOnTail.order", "Becoming.Web.RanksWideningOnTail.widens", "Becoming.Web.ranksWideningOnTail_iff"]}
+{"name": "Becoming.Web.ranksWideningOnTail_of_admission_bounds", "uses": ["Becoming.Web.eventuallyWidens_iff", "Becoming.Web.not_includesFrom_of_admission_bound", "Becoming.Web.ranksWideningOnTail_iff"]}
+{"name": "Becoming.Web.widening_after_record", "uses": ["Becoming.Sequences.dense_of_tail", "Becoming.Web.KeepsWideningOnTail.of_agree"]}
+{"name": "Becoming.Web.widening_comparison_record", "uses": ["Becoming.Adheres.mono", "Becoming.Sequences.dense_of_tail", "Becoming.Web.KeepsWideningOnTail.of_agree", "Becoming.not_refutable_of_adheres", "Becoming.not_verifiable_of_adheres"]}
+{"name": "Becoming.Web.widening_neither", "uses": ["Becoming.Sequences.neither_of_tail", "Becoming.Web.KeepsWideningOnTail.of_agree"]}
+{"name": "Becoming.Web.widening_record_iff", "uses": ["Becoming.Web.widening_after_record"]}
+{"name": "Becoming.Web.widensByKeeping_iff_of_same", "uses": []}
+{"name": "Becoming.Web.widensByKeeping_of_keeps", "uses": []}
+{"name": "Becoming.Web.widensByKeeping_order", "uses": ["Becoming.Web.EventuallyWidens.irrefl", "Becoming.Web.EventuallyWidens.trans", "Becoming.strictJoin_irrefl", "Becoming.strictJoin_trans"]}

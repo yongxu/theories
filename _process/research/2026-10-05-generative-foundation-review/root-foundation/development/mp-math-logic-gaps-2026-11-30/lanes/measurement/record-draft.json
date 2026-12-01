@@ -1,0 +1,291 @@
+{
+  "schema_version": 2,
+  "id": "two-person-rankings-under-comparability",
+  "title": {
+    "en": "Two-person rankings under ordinal and unit comparability"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T21:19:07+00:00",
+  "statement": {
+    "en": "On two people's whole-number values, the anonymous, strongly Paretian weak orders unchanged by every common order embedding are exactly leximin's and leximax's; the reflexive, anonymous, strongly Paretian relations unchanged by separate shifts of each person's values are exactly the sum's order."
+  },
+  "laws": [
+    {
+      "en": "A weak order on two-person pairs is anonymous, strongly Paretian and unchanged by every common order embedding of both people's values exactly when it agrees pair by pair with leximin's weak order or with leximax's; its strict part is then exactly leximin's or exactly leximax's, and both rules meet the three premises.",
+      "declarations": [
+        "Becoming.LevelComparability.OrdinalAdmissible",
+        "Becoming.LevelComparability.InvariantUnder",
+        "Becoming.LevelComparability.leximin_or_leximax",
+        "Becoming.LevelComparability.ordinal_admissible_iff",
+        "Becoming.LevelComparability.leximin_meets",
+        "Becoming.LevelComparability.leximax_meets",
+        "Becoming.LevelComparability.lexiMinBetter_ordinal",
+        "Becoming.LevelComparability.lexiMaxBetter_ordinal",
+        "Becoming.LevelComparability.weak_iff_not_lex",
+        "Becoming.LevelComparability.iff_of_forward"
+      ]
+    },
+    {
+      "en": "Under anonymity, strong Pareto and invariance under common order embeddings, a transitive relation holds both ways between two pairs only when their sorted values agree; reflexivity and totality are not used.",
+      "declarations": [
+        "Becoming.LevelComparability.only_permutations_indifferent",
+        "Becoming.LevelComparability.no_tie_four",
+        "Becoming.LevelComparability.no_tie_three"
+      ]
+    },
+    {
+      "en": "A relation invariant under common order embeddings compares the sorted pairs of every four-valued nested configuration as it compares (0, 3) and (1, 2), and those of every three-valued one as (0, 2) and (1, 1). With transitivity and strong Pareto, leximin's verdict on one of these with leximax's on the other is refuted by a cycle.",
+      "declarations": [
+        "Becoming.LevelComparability.classify",
+        "Becoming.LevelComparability.embed4_move",
+        "Becoming.LevelComparability.nestedFour_le",
+        "Becoming.LevelComparability.nestedThree_le",
+        "Becoming.LevelComparability.no_min_four_max_three",
+        "Becoming.LevelComparability.no_max_four_min_three"
+      ]
+    },
+    {
+      "en": "Each ordinal premise is needed: weak sorted dominance is not total, the pattern-split rule is total and not transitive, reversed leximin is not Paretian, leximin refined by the first value is not anonymous, and the sum order is not invariant. Each meets the other premises and its strict part is neither rule.",
+      "declarations": [
+        "Becoming.LevelComparability.totality_needed",
+        "Becoming.LevelComparability.transitivity_needed",
+        "Becoming.LevelComparability.pareto_needed",
+        "Becoming.LevelComparability.anonymity_needed",
+        "Becoming.LevelComparability.invariance_needed"
+      ]
+    },
+    {
+      "en": "Strong Pareto cannot be weakened to weak Pareto: maximin, whose strict part is the floor order, is a weak order, anonymous, invariant under common order embeddings and weakly Paretian, and its strict part is neither leximin's nor leximax's.",
+      "declarations": [
+        "Becoming.LevelComparability.WeakPareto",
+        "Becoming.LevelComparability.maximin",
+        "Becoming.LevelComparability.weak_pareto_not_enough"
+      ]
+    },
+    {
+      "en": "A relation on two-person pairs that is reflexive, anonymous, strongly Paretian and unchanged by adding any whole number to the first person's values and any to the second's holds exactly where the first pair's sum is at most the second's, and conversely the sum's order meets each premise; so such a relation is transitive and total.",
+      "declarations": [
+        "Becoming.LevelComparability.TranslationInvariant",
+        "Becoming.LevelComparability.pairSum",
+        "Becoming.LevelComparability.sum_key",
+        "Becoming.LevelComparability.unit_key",
+        "Becoming.LevelComparability.sum_of_unit_comparability",
+        "Becoming.LevelComparability.unit_rung_total_preorder",
+        "Becoming.LevelComparability.sum_meets_unit",
+        "Becoming.LevelComparability.unit_admissible_iff"
+      ]
+    },
+    {
+      "en": "Each unit premise is needed: the strict sum order is not reflexive, twice the first value plus the second is not anonymous, total indifference is not Paretian, and leximin is not shift invariant. Each meets the other premises and none is represented by the sum.",
+      "declarations": [
+        "Becoming.LevelComparability.unit_reflexivity_needed",
+        "Becoming.LevelComparability.unit_anonymity_needed",
+        "Becoming.LevelComparability.unit_pareto_needed",
+        "Becoming.LevelComparability.unit_invariance_needed"
+      ]
+    },
+    {
+      "en": "Between (4, 0) and (2, 1), every relation meeting the unit premises ranks (4, 0) strictly first. Every weak order meeting the ordinal premises is strict between them, as it is between (0, 3) and (1, 2), and both verdicts occur: leximax ranks (4, 0) first and leximin (2, 1). A common order embedding reverses the sum's strict order there; every common interval move keeps it on all pairs.",
+      "declarations": [
+        "Becoming.LevelComparability.comparability_fixes_verdict",
+        "Becoming.LevelComparability.ordinal_rung_verdict",
+        "Becoming.LevelComparability.ordinal_rung_both_verdicts",
+        "Becoming.LevelComparability.sumBetter_reversed",
+        "Becoming.LevelComparability.sumBetter_interval"
+      ]
+    },
+    {
+      "en": "On whole-number pairs leximin has no whole-number representation, the pairs (0, n) rising without end below (1, 1); leximax has one, the triangular number of the larger value plus the smaller, which is the place at which the diagonal walk through all pairs lists the pair of the spread and the smaller value.",
+      "declarations": [
+        "Becoming.LevelComparability.leximin_no_whole_score",
+        "Becoming.LevelComparability.tri_cross",
+        "Becoming.LevelComparability.leximax_whole_score",
+        "Becoming.LevelComparability.leximax_score_place"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "A pair holds two whole-number values, the first and the second person's. Anonymity: swapping either pair's values leaves the relation unchanged. Strong Pareto: a pair at least as high in both values and higher in one is ranked strictly above."
+    },
+    {
+      "en": "Ordinal rung: a weak order (reflexive, transitive, total) unchanged when one order embedding of the whole numbers (g a ≤ g b exactly when a ≤ b) is applied to both people's values in both pairs, for every such embedding."
+    },
+    {
+      "en": "Unit rung: reflexivity only, with no transitivity or totality; unchanged when the same whole number is added to the first person's values in both pairs and another to the second person's, for every two such numbers: a common fixed unit with free origins."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A preorder meeting anonymity, strong Pareto and invariance under common order embeddings need not be total: weak sorted dominance leaves (1, 2) and (0, 3) unranked.",
+      "kind": "non-implication",
+      "witness": "Becoming.LevelComparability.totality_needed"
+    },
+    {
+      "en": "A total relation meeting the ordinal premises need not be transitive: the pattern-split rule follows leximin on four-valued nested pairs and leximax on three-valued ones.",
+      "kind": "non-implication",
+      "witness": "Becoming.LevelComparability.transitivity_needed"
+    },
+    {
+      "en": "Weak Pareto with the other ordinal premises does not give leximin or leximax: maximin meets them all and is neither.",
+      "kind": "non-implication",
+      "witness": "Becoming.LevelComparability.weak_pareto_not_enough"
+    },
+    {
+      "en": "The ordinal premises do not fix the verdict between (4, 0) and (2, 1): leximax and leximin both meet them and rank the two oppositely.",
+      "kind": "non-implication",
+      "witness": "Becoming.LevelComparability.ordinal_rung_both_verdicts"
+    },
+    {
+      "en": "Anonymity, strong Pareto and shift invariance without reflexivity do not give the sum's order: the strict sum order meets all three.",
+      "kind": "non-implication",
+      "witness": "Becoming.LevelComparability.unit_reflexivity_needed"
+    },
+    {
+      "en": "More than two people, rational or real values, and invariance under common bijections of a dense scale are not treated; on the whole numbers the only order embedding with an inverse of its kind is the identity.",
+      "kind": "scope"
+    },
+    {
+      "en": "Invariance under common-unit moves u ↦ c_i + k·u, with an origin c_i for each person and one 0 < k, includes the separate shifts at k = 1, so the sum follows there too; that is argued, not stated as a theorem.",
+      "kind": "scope"
+    },
+    {
+      "en": "A law that reads only a dynamics and holds at some dynamics entails neither verdict at the ordinal rung, but only because it cannot mention the order; the content is that both verdicts occur.",
+      "kind": "non-implication",
+      "witness": "Becoming.LevelComparability.ordinal_level_not_entails_either"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [],
+  "validation_scope": {
+    "en": "A focused scratch build of the joint overlay (273 modules) audits this module, 95 theorems in 132 declarations, and its scale-types import with empty axiom reports; Init and core modules only. The lister's proof heads show the calls named in the dependencies. An independent AI checker read both files in full and checked the proofs by hand; a confirming pass found nothing unhandled. The core run, the full suite and a person's review are not yet done."
+  },
+  "next_delta": {
+    "en": "State both characterizations for any finite number of people, and the cardinal-unit rung as a theorem; check the welfarist attributions against their texts."
+  },
+  "correspondence": {
+    "en": "The two rungs are two-person cases of the welfarist characterizations under levels of comparability (as recalled, unchecked against the texts): under ordinal level comparability an anonymous, strongly Paretian social ordering is leximin or leximax (d'Aspremont and Gevers 1977, whose step from extreme equity to leximin or leximax is Hammond's argument, Hammond 1976, Econometrica 44, with a debt to Strasnick 1976; the two-person case in Hammond 1979, 'Equity in two person situations', Econometrica 47; Gevers 1979; Deschamps and Gevers 1978 for the joint characterization with more than two people, where separability has force); under unit comparability a reflexive, anonymous, strongly Paretian relation unchanged by separate shifts is the sum's order (Milnor's argument, 1954, 'Games against nature', as used in d'Aspremont and Gevers 1977; without transitivity, Denicolò 1999, Social Choice and Welfare 16). The levels as invariance classes are Sen's (Collective Choice and Social Welfare, 1970; 'On Weights and Measures', 1977). Here the values are fixed pairs, so welfarism and independence are not premises, and the invariance class is the monoid of order embeddings of the whole numbers in place of a group of bijections. Arrow's setting, ordinal values with no comparison between people, is the rung below. Locators unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelComparability.lean",
+  "aliases": [
+    "leximin or leximax under ordinal level comparability",
+    "unit comparability gives the sum",
+    "Becoming.LevelComparability.ordinal_admissible_iff",
+    "Becoming.LevelComparability.unit_admissible_iff",
+    "Becoming.LevelComparability.comparability_fixes_verdict"
+  ],
+  "dependencies": [
+    {
+      "id": "meaningful-statements-by-scale-type",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The ordinal rung's invariance is under ScaleTypes.OrdinalMove; the sum's reversal uses ScaleTypes.lift_ordinal; leximin_no_whole_score is ScaleTypes.no_representation_above_ascent at (0, n) below (1, 1); unit_admissible_iff and unit_rung_total_preorder use ScaleTypes.Represents.total_preorder; sumBetter_interval uses ScaleTypes.affine_pair."
+      }
+    },
+    {
+      "id": "evaluative-independence-universal",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The pairs, anonymity and the step from sorted to componentwise monotonicity are the record's TwoOutcomePair, SwapInvariant and componentMonotone_of_sortedMonotone (leximin_meets, leximax_meets, sortedDom_of_dominates). ordinal_level_not_entails_either calls the kernel's ParamIndep.entails_iff_universal and paramIndep_of_dynamics, which the record states as Independent.entails_iff_universal and independent_of_dynamics."
+      }
+    },
+    {
+      "id": "standings-not-read-off-the-occurrence-model",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "lexiMinBetter_ordinal, lexiMaxBetter_ordinal and lexPre_invariant use UnreadStandings.lt_relabelled and eq_relabelled for the invariance of the two rules; sumBetter_interval uses UnreadStandings.lt_scaled."
+      }
+    },
+    {
+      "id": "learning-by-refutation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "leximax_score_place calls Learning.pairAt_place, and tri_cross calls Learning.place_lt and Learning.tri_mono: leximax's whole-number score is the place of a pair in the record's diagonal walk."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "protection-priority-excludes-uniform-aggregation",
+      "detail": {
+        "en": "Both give a lexical order on whole numbers with no whole-number score: there protection above any number of gains, here leximin, whose pairs (0, n) all lie below (1, 1)."
+      }
+    },
+    {
+      "id": "finite-agreement-does-not-identify-priority",
+      "detail": {
+        "en": "There no fixed weight agrees with lexical priority on every pair; here which of leximin, leximax and the sum is admitted depends on the invariance the ranking keeps."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelComparability.lean",
+      "role": "proof",
+      "sha256": "b4295380916fb3ab19ab7843f60db065412e9424e7a4acb1117b248edd812466",
+      "declarations": [
+        "Becoming.LevelComparability.OrdinalAdmissible",
+        "Becoming.LevelComparability.InvariantUnder",
+        "Becoming.LevelComparability.leximin_or_leximax",
+        "Becoming.LevelComparability.ordinal_admissible_iff",
+        "Becoming.LevelComparability.leximin_meets",
+        "Becoming.LevelComparability.leximax_meets",
+        "Becoming.LevelComparability.lexiMinBetter_ordinal",
+        "Becoming.LevelComparability.lexiMaxBetter_ordinal",
+        "Becoming.LevelComparability.weak_iff_not_lex",
+        "Becoming.LevelComparability.iff_of_forward",
+        "Becoming.LevelComparability.only_permutations_indifferent",
+        "Becoming.LevelComparability.no_tie_four",
+        "Becoming.LevelComparability.no_tie_three",
+        "Becoming.LevelComparability.classify",
+        "Becoming.LevelComparability.embed4_move",
+        "Becoming.LevelComparability.nestedFour_le",
+        "Becoming.LevelComparability.nestedThree_le",
+        "Becoming.LevelComparability.no_min_four_max_three",
+        "Becoming.LevelComparability.no_max_four_min_three",
+        "Becoming.LevelComparability.totality_needed",
+        "Becoming.LevelComparability.transitivity_needed",
+        "Becoming.LevelComparability.pareto_needed",
+        "Becoming.LevelComparability.anonymity_needed",
+        "Becoming.LevelComparability.invariance_needed",
+        "Becoming.LevelComparability.WeakPareto",
+        "Becoming.LevelComparability.maximin",
+        "Becoming.LevelComparability.weak_pareto_not_enough",
+        "Becoming.LevelComparability.TranslationInvariant",
+        "Becoming.LevelComparability.pairSum",
+        "Becoming.LevelComparability.sum_key",
+        "Becoming.LevelComparability.unit_key",
+        "Becoming.LevelComparability.sum_of_unit_comparability",
+        "Becoming.LevelComparability.unit_rung_total_preorder",
+        "Becoming.LevelComparability.sum_meets_unit",
+        "Becoming.LevelComparability.unit_admissible_iff",
+        "Becoming.LevelComparability.unit_reflexivity_needed",
+        "Becoming.LevelComparability.unit_anonymity_needed",
+        "Becoming.LevelComparability.unit_pareto_needed",
+        "Becoming.LevelComparability.unit_invariance_needed",
+        "Becoming.LevelComparability.comparability_fixes_verdict",
+        "Becoming.LevelComparability.ordinal_rung_verdict",
+        "Becoming.LevelComparability.ordinal_rung_both_verdicts",
+        "Becoming.LevelComparability.sumBetter_reversed",
+        "Becoming.LevelComparability.sumBetter_interval",
+        "Becoming.LevelComparability.leximin_no_whole_score",
+        "Becoming.LevelComparability.tri_cross",
+        "Becoming.LevelComparability.leximax_whole_score",
+        "Becoming.LevelComparability.leximax_score_place",
+        "Becoming.LevelComparability.ordinal_level_not_entails_either"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane measurement, at Ren's word (sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md) to add the pieces the map misses from logic, topology, other mathematics and philosophy of science. A scout and a critic froze the lane's brief, an implementer built Becoming.LevelComparability beside Becoming.ScaleTypes, an independent checker read both files in full (eleven findings taken, five new items handled) and a confirming pass found them ready. The name comparability_fixes_verdict is kept from the frozen brief; its statement is the contrast between the two rungs, and the rename to comparability_decides_verdict is registered with the integrator."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

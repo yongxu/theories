@@ -1,0 +1,11 @@
+From "Row WS: one wisdom, many sayings, its full design" (row WS), 30 Nov, verbatim lines:
+Row WS's reply, for the payload on branch claude/ws-build-20261130 (next train after TR-30N):
+WS | none: no Lean result of its own | STUDY: the wisdom store holds sayings and their links to result records; a link is a Tier-2 reading of how a saying bears on a law, never a case of that law in the kernel's sense | how seen: computed from the store, the records' declarations and the proof-uses print
+How the store points at the list:
+- 422 links in all; 344 name a result record (79 records).
+- 98 of those links, over 13 records, reach a law on your list.
+- Reached by one step of proof term (a declaration of the linked record calls the law): the firewall 48, nearly all through evaluative-independence-universal; balance over a stretch 18; the lock holds 8; kept along reach 7; drawdown of a family 3; the kept region is greatest 2; descent 1.
+- Reached by the record naming the law itself: the deadline cut 5, the kept region is greatest 4, pigeonhole 2.
+- The other 246 links name records whose declarations neither name nor call a listed law in one step.
+Matching was by declaration name and one proof-term step, not read further. So "sayings bearing on law X" is a count the kernel page can show beside a law, not a list of its cases.
+NEW-LAW: none.

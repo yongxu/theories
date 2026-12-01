@@ -1,12 +1,33 @@
 {"name": "Becoming.PassingOn.best_balance", "uses": ["Becoming.Drift.lost_weight", "Becoming.PassingOn.best_cons", "Becoming.Typicality.total_congr", "Becoming.Typicality.total_weight", "Becoming.total_add", "Becoming.total_mul"]}
 {"name": "Becoming.PassingOn.best_cons", "uses": []}
 {"name": "Becoming.PassingOn.best_direction", "uses": ["Becoming.Naturals.two_mul", "Becoming.PassingOn.best_balance", "Becoming.add_right_cancel"]}
+{"name": "Becoming.PassingOn.copied_learners", "uses": []}
+{"name": "Becoming.PassingOn.copied_luck_wall", "uses": []}
 {"name": "Becoming.PassingOn.empty_cohort", "uses": []}
+{"name": "Becoming.PassingOn.even_tie_wall", "uses": []}
 {"name": "Becoming.PassingOn.first_rising_size", "uses": ["Becoming.Clear.false_before", "Becoming.Clear.first_of_true", "Becoming.Clear.not_both", "Becoming.Naturals.two_mul", "Becoming.PassingOn.best_balance", "Becoming.PassingOn.rises_by_bound", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.PassingOn.generation_course_weight", "uses": ["Becoming.ConditionalWeights.mass_map", "Becoming.ConditionalWeights.mass_meetsEach", "Becoming.ListTests.append_nil", "Becoming.PassingOn.handoff_weights", "Becoming.length_map"]}
+{"name": "Becoming.PassingOn.generations_balance", "uses": ["Becoming.Drift.expected_zeros", "Becoming.Drift.weighted_zeros_step", "Becoming.add_mul_split"]}
+{"name": "Becoming.PassingOn.generations_change", "uses": ["Becoming.Drift.expected_ones", "Becoming.Drift.expected_zeros"]}
+{"name": "Becoming.PassingOn.handoff_bias", "uses": ["Becoming.Naturals.two_mul", "Becoming.PassingOn.best_direction", "Becoming.PassingOn.handoff_total"]}
+{"name": "Becoming.PassingOn.handoff_total", "uses": ["Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.PassingOn.handoff_weights", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.Drift.lost_weight", "Becoming.Naturals.add_sub_cancel", "Becoming.PassingOn.best_cons", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_congr_mem", "Becoming.Typicality.total_weight", "Becoming.total_add"]}
+{"name": "Becoming.PassingOn.kept_across_generations", "uses": ["Becoming.PassingOn.handoff_total", "Becoming.PassingOn.kept_generation_courses", "Becoming.PassingOn.learner_endpoint_mass"]}
+{"name": "Becoming.PassingOn.kept_generation_courses", "uses": ["Becoming.JudgingTogether.jury_vanishes", "Becoming.PassingOn.odd_endpoint_mass"]}
+{"name": "Becoming.PassingOn.learner_course_total", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_mul_right", "Becoming.PassingOn.generation_course_weight", "Becoming.PassingOn.matching_course_total", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_congr_mem", "Becoming.total_congr_on", "Becoming.total_swap"]}
+{"name": "Becoming.PassingOn.learner_endpoint_mass", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_map", "Becoming.ConditionalWeights.whole_courses", "Becoming.ConditionalWeights.whole_typical", "Becoming.ListTests.append_nil", "Becoming.PassingOn.learner_course_total", "Becoming.Typicality.total_congr", "Becoming.total_congr"]}
+{"name": "Becoming.PassingOn.lost_across_generations", "uses": ["Becoming.PassingOn.handoff_total", "Becoming.PassingOn.learner_endpoint_mass", "Becoming.PassingOn.lost_generation_courses"]}
+{"name": "Becoming.PassingOn.lost_generation_courses", "uses": ["Becoming.JudgingTogether.jury_vanishes", "Becoming.PassingOn.odd_endpoint_mass"]}
+{"name": "Becoming.PassingOn.lost_iff_below_threshold", "uses": ["Becoming.PassingOn.first_rising_size", "Becoming.PassingOn.handoff_bias"]}
+{"name": "Becoming.PassingOn.matching_course_total", "uses": ["Becoming.FinerTraces.of_mem_joinMap", "Becoming.FinerTraces.of_mem_openSteps", "Becoming.ListTests.mem_map_iff", "Becoming.ListTests.mem_singleton_iff", "Becoming.PassingOn.best_cons", "Becoming.Typicality.courses.eq_2", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_congr", "Becoming.Typicality.total_extend"]}
 {"name": "Becoming.PassingOn.no_gain_wall", "uses": ["Becoming.PassingOn.best_balance", "Becoming.add_right_cancel"]}
+{"name": "Becoming.PassingOn.odd_endpoint", "uses": ["Becoming.Naturals.two_mul", "Becoming.Typicality.ones_add_zeros"]}
+{"name": "Becoming.PassingOn.odd_endpoint_mass", "uses": ["Becoming.PassingOn.odd_endpoint", "Becoming.PassingOn.swap_counts", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_congr_mem", "Becoming.Typicality.weight_pow", "Becoming.total_congr"]}
 {"name": "Becoming.PassingOn.one_learner_falls", "uses": ["Becoming.Naturals.two_mul"]}
 {"name": "Becoming.PassingOn.retaining_teacher", "uses": []}
 {"name": "Becoming.PassingOn.rises_by_bound", "uses": ["Becoming.FreeEnergyCounting.bernoulli", "Becoming.FreeEnergyCounting.self_pow_pos", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.two_mul", "Becoming.mul_assoc_nat"]}
 {"name": "Becoming.PassingOn.shared_error_wall", "uses": []}
+{"name": "Becoming.PassingOn.swap_counts", "uses": ["Becoming.Typicality.courses.eq_2", "Becoming.Typicality.total_extend", "Becoming.total_congr"]}
 {"name": "Becoming.PassingOn.tie_wall", "uses": []}
+{"name": "Becoming.PassingOn.tied_across_generations", "uses": ["Becoming.JudgingTogether.fair_stays_half", "Becoming.PassingOn.odd_endpoint_mass"]}
 {"name": "Becoming.PassingOn.weaker_teacher_wall", "uses": []}

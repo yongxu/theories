@@ -1,0 +1,67 @@
+import Lean
+import Becoming.OpenGames
+import Becoming.OpenGamesOneShot
+import Becoming.PerfectInTurn
+
+open Lean Meta
+
+/-- Every `Becoming.*` constant (theorem or definition) a declaration's value uses directly, and,
+for auxiliary declarations under the same name, theirs too. -/
+def usesOf (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return s!"{n}: MISSING"
+  | some ci =>
+    let val? : Option Expr := match ci with
+      | .thmInfo t => some t.value | .defnInfo d => some d.value | _ => none
+    match val? with
+    | none => return s!"{n}: no value"
+    | some v =>
+      let mut seen : Array Name := #[]
+      let mut todo : Array Expr := #[v]
+      let mut out : Array Name := #[]
+      while todo.size > 0 do
+        let e := todo.back!
+        todo := todo.pop
+        for c in e.getUsedConstants do
+          if !(seen.contains c) then
+            seen := seen.push c
+            if n.isPrefixOf c && c != n then
+              match env.find? c with
+              | some (.thmInfo t) => todo := todo.push t.value
+              | some (.defnInfo d) => todo := todo.push d.value
+              | _ => pure ()
+            else if (`Becoming).isPrefixOf c && c != n then
+              out := out.push c
+      return s!"{n}: " ++ ", ".intercalate (out.toList.map toString)
+
+#eval show MetaM Unit from do
+  for n in [`Becoming.OpenGames.decision_uniform,
+      `Becoming.OpenGames.blindAfter_selection,
+      `Becoming.OpenGames.PITerm.select,
+      `Becoming.OpenGames.PITerm.perfect_exists,
+      `Becoming.OpenGames.seqPerfect_exists_iff,
+      `Becoming.OpenGames.Pennies.wiring_decides_existence,
+      `Becoming.OpenGames.Pennies.par_does_not_keep_selection,
+      `Becoming.OpenGames.Pennies.seqPerfect_blind_none,
+      `Becoming.OpenGames.Pennies.seq_needs_uniform,
+      `Becoming.OpenGames.Entry.perfect_not_read_off_play,
+      `Becoming.OpenGames.Entry.threat_play_unperfect,
+      `Becoming.OpenGames.Entry.selected_enters,
+      `Becoming.OpenGames.Entry.no_closed_cert,
+      `Becoming.OpenGames.Entry.no_play_certificate,
+      `Becoming.OpenGames.par_restraint_iff,
+      `Becoming.OpenGames.pennies_no_pureNash,
+      `Becoming.Optimum.InTurn.later_congr_iff,
+      `Becoming.Optimum.InTurn.later_congr_needs_drawer,
+      `Becoming.Optimum.InTurn.revised_forgets_start,
+      `Becoming.Optimum.InTurn.revised_settles,
+      `Becoming.Optimum.InTurn.revised_one_profile,
+      `Becoming.Optimum.InTurn.revised_perfect,
+      `Becoming.Optimum.InTurn.perfect_exists_iff,
+      `Becoming.Optimum.InTurn.revise_at_perfect_floor,
+      `Becoming.Optimum.InTurn.revised_reaches_perfect_floor,
+      `Becoming.Optimum.InTurn.perfect_resists_rule_change,
+      `Becoming.Optimum.InTurn.later_resists_rule_change,
+      `Becoming.Optimum.InTurn.perfect_iff_no_rule_change] do
+    IO.println ("USES " ++ (← usesOf n))

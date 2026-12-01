@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "batch": "np-stage-b-networkhandoffs-2026-11-30",
+  "date": "2026-11-30T09:10:25+00:00",
+  "base_commit": "334065f3c5f5c51c57ca7da790ccdbf881f03739",
+  "tool": "tools/research/moves.py",
+  "files": [
+    {
+      "old_path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean",
+      "new_path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean",
+      "sha256": "307af96ee59d2d72ff9d9ea99083b3ff15c6b122de26e10f1e1e0a5c45147367",
+      "blob": "c18a79549d7f7dff035eadfd6750da68e24c6ce9",
+      "reason": "the module holds the structure NetworkHandoff; a singular module name duplicated the namespace (row NP stage B)",
+      "plan_entry": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean"
+    }
+  ],
+  "keep_references": false,
+  "rewritten": [
+    {
+      "path": "_process/LEAN-ELEGANT-L2-RESULT.md",
+      "old_sha256": "448744fe11a3c96702c58e8b65d6bc1fd12da16a168a3bdb8b24bf5e681d7d11",
+      "new_sha256": "fd2270f51e65813f3c93dd0f574bd34025897c83e969e5dcf45187bed8a27ef5",
+      "references": 1
+    },
+    {
+      "path": "_process/reviews/2026-11-29/full-review/FINDINGS-BY-LANE.md",
+      "old_sha256": "3563d281b503788640f25ac5b9e25198c9d799726490c6c085e2b2ec0766ee32",
+      "new_sha256": "b119abf41f759dba9e0503daa8bdbc59cc987b41a76a775afb8dbc1d102f4bd4",
+      "references": 1
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
+      "old_sha256": "a3dfadc9b3807c79851198cc9ab422894725eb303a7d9d2a8c37e646fd3da065",
+      "new_sha256": "70a5f58053a647ca4e87184819cbcca9f519634963f1585391db34c79a2955ab",
+      "references": 1
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "old_sha256": "1816892da0dbe4210052419db56e7aabfb8de9d833ff9a736c0b5fcfd6f1e23e",
+      "new_sha256": "08b36abace363907dba3a1662876b8fd376f4fb66ce9c5abf4c92ac3cb885d59",
+      "references": 2
+    },
+    {
+      "path": "theories/becoming/KERNEL.md",
+      "old_sha256": "117d9b2965d25a5f0cc389569b27283e7ee3d927b14ac3b11fb88eadb2808a1b",
+      "new_sha256": "8bfaabd3a54d25ae872cf574e3265bede5df0551d0f55d7724ebf4f50615ad75",
+      "references": 1
+    },
+    {
+      "path": "theories/becoming/KERNEL.zh.md",
+      "old_sha256": "8810fa064a5c465df9237c807ea0a3baf49d5609a7e4be065bfef021aa9b521e",
+      "new_sha256": "b11a39aaff4d7ff353735fb0c6adf215737e9af4ad40347f1ac97df5855a5192",
+      "references": 1
+    },
+    {
+      "path": "theories/becoming/results/records/open-concern.json",
+      "old_sha256": "3d4c5f5bc55a8b5409f5965b8bf4f195cbc2e7a8684e2de32fb72087b7c1a223",
+      "new_sha256": "b69ee5e327248dafb8b58cea00e108346c4223a74ee7615ccc9e86940d1dd822",
+      "references": 2
+    }
+  ],
+  "history_roots": [],
+  "generated_pages_to_rerender": [],
+  "verification_errors": [
+    "theories/becoming/results/records/open-concern.json: reference sha256 differs at experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean"
+  ]
+}

@@ -69,7 +69,7 @@ Model admissibility is not automatically ethical permission; effect coverage and
 
 - none
 
-**Used by:** [a-response-common-over-a-reading](a-response-common-over-a-reading.md) (interpretive) · [joint-plan-composition](joint-plan-composition.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive)
+**Used by:** [a-response-common-over-a-reading](a-response-common-over-a-reading.md) (interpretive) · [joint-plan-composition](joint-plan-composition.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive) · [what-holding-for-a-reading-is-worth](what-holding-for-a-reading-is-worth.md) · [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md)
 
 <a id="sources--来源"></a>
 ### Sources

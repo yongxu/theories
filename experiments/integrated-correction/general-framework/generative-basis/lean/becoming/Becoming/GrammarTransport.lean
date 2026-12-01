@@ -238,15 +238,10 @@ theorem «而之像» {R S : «际» α} {R' S' : «际» β} (hR : «谓» («�
 /-- **Reach kept (及之对应).** -/
 theorem «及之对应» {R : «际» α} {R' : «际» β} (hR : «谓» («像» e.to R) R') (x y : α) :
     «及» R x y ↔ «及» R' (e.to x) (e.to y) :=
-  ⟨fun r => by
-    induction r with
-    | one c => exact .one ((«对应之逐点» hR _ _).mp c)
-    | more c _ ih => exact .more ((«对应之逐点» hR _ _).mp c) ih,
+  ⟨fun r => «保之及» e.to (fun _ _ c => («对应之逐点» hR _ _).mp c) r,
    fun r =>
-    have back : ∀ {u v}, «及» R' u v → «及» R (e.back u) (e.back v) := fun r => by
-      induction r with
-      | one c => exact .one ((«对应之回» hR _ _).mp c)
-      | more c _ ih => exact .more ((«对应之回» hR _ _).mp c) ih
+    have back : ∀ {u v}, «及» R' u v → «及» R (e.back u) (e.back v) := fun r =>
+      «保之及» e.back (fun _ _ c => («对应之回» hR _ _).mp c) r
     Eq.subst (motive := fun b => «及» R x b) (e.back_to y)
       (Eq.subst (motive := fun a => «及» R a (e.back (e.to y))) (e.back_to x) (back r))⟩
 
@@ -287,14 +282,11 @@ theorem «所及之对应» (hR : «谓» («像» e.to R) R') (hL : «谓» («
 /-- **Lying within the closure, kept (所闭之对应).** -/
 theorem «所闭之对应» (hR : «谓» («像» e.to R) R') (x y : α) :
     «所闭» R x y ↔ «所闭» R' (e.to x) (e.to y) :=
-  ⟨fun within P' closed held =>
-    within (fun a => P' (e.to a)) (fun a b inside r => closed _ _ inside ((«对应之逐点» hR a b).mp r))
-      held,
-   fun within P closed held =>
-    have reads : P (e.back (e.to y)) :=
-      within (fun b => P (e.back b)) (fun u v inside r' => closed _ _ inside ((«对应之回» hR u v).mp r'))
-        (Eq.subst (motive := P) (e.back_to x).symm held)
-    Eq.subst (motive := P) (e.back_to y) reads⟩
+  ⟨«保之所闭» e.to (fun a b r => «缘在所闭» ((«对应之逐点» hR a b).mp r)),
+   fun within =>
+    have reads := «保之所闭» e.back (fun u v r' => «缘在所闭» ((«对应之回» hR u v).mp r')) within
+    Eq.subst (motive := fun z => «所闭» R x z) (e.back_to y)
+      (Eq.subst (motive := fun z => «所闭» R z (e.back (e.to y))) (e.back_to x) reads)⟩
 
 /-- **The family kept (同族之对应).** -/
 theorem «同族之对应» (hR : «谓» («像» e.to R) R') (hE : «谓» («像» e.to E) E') (x y : α) :

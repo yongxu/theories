@@ -31,7 +31,7 @@
 ## Does not show
 
 - When an actual member stops reading its own coupling: in the probabilistic model (Bikhchandani, Hirshleifer and Welch 1992), once the public evidence outweighs any private signal, a premise here.
-- That a cascade errs: it suppresses what later members' couplings carry, and can be accurate.
+- That a cascade errs: it suppresses what later members' couplings carry, and can be accurate; for one hearing rule, how much the majority errs is counted (a floor q²/(p²+q²) at every size, in verdicts-heard-in-turn-leave-a-floor-of-error).
 - That a pool's later selection keeps a coupling one member's act carries.
 - Weighted averaging (DeGroot 1974) and its wisdom condition (Golub and Jackson 2010); a bound depending on who reads whom (laws ignoring some earlier acts are covered); members in no well-founded order.
 - **Counterexample:** Copying: worlds differing in every member's coupling but the first give every member the same act (Turns.Copying.reaches_first_only). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Cascade.lean)
@@ -63,8 +63,9 @@ The deterministic form of an information cascade (Bikhchandani, Hirshleifer and 
 - **formal-reuse**: [generalization-through-lumping](generalization-through-lumping.md). Training.Through, the selection through a relation of being alike.
 - related, not a proved adapter: [what-pooled-coupling-reaches](what-pooled-coupling-reaches.md). A pool reaches no further than the union of its members' closures; where, from some member on, every member reads only the acts before it, a selection through the acts reaches only what couples into the members before that one.
 - related, not a proved adapter: [a-cascade-at-the-histories-reached](a-cascade-at-the-histories-reached.md). This record's cascade laws (acts, act, selection through the acts) with the premise asked only at the histories a world reaches, for the two couplings compared at one of the two worlds, and for the selection at every world; this record's premise gives it; weaker by a witness, member 0 reading its coupling only after a non-empty list of earlier acts, which no world gives it.
+- related, not a proved adapter: [verdicts-heard-in-turn-leave-a-floor-of-error](verdicts-heard-in-turn-leave-a-floor-of-error.md). A rule that reads its own reading at some history from every member on, so cascade_through never applies to it (CascadeError.hearing_reads_own); its cascades leave the majority a floor of error.
 
-**Used by:** [a-cascade-at-the-histories-reached](a-cascade-at-the-histories-reached.md) · [active-inquiry-deadline-cascade-and-blankets](active-inquiry-deadline-cascade-and-blankets.md) · [odd-jury-error](odd-jury-error.md)
+**Used by:** [a-cascade-at-the-histories-reached](a-cascade-at-the-histories-reached.md) · [active-inquiry-deadline-cascade-and-blankets](active-inquiry-deadline-cascade-and-blankets.md) · [odd-jury-error](odd-jury-error.md) · [verdicts-heard-in-turn-leave-a-floor-of-error](verdicts-heard-in-turn-leave-a-floor-of-error.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -90,6 +91,7 @@ Aliases: `readers reading readers`, `读者读读者`, `a cascade`, `级联`, `B
 - 31 October 2026, board item RF, the tests' designs (study section 476): the next step names its test as designed, TR3 in experiments/formations-that-read, which can refute at most the bridge that sequential choosers meet the premise at the histories reached, never the law; no statement or declaration changed. PLAN.md re-pointed: since this record's reviewed hash the plan changed only where the tests' readers found it misstating the Lean (§3, §4, §8, §11, §12) and in §10, the tests; read against this record before re-pointing, nothing it says changed.
 - 4 November 2026, board item TRL: the lemma the next step named is stated, a-cascade-at-the-histories-reached, with the premise asked only at the histories a world reaches and weaker by a witness; this record's statement and declarations unchanged, its next step and related list updated.
 - 4 November 2026, board item RFZ: the test TR3 frozen before any call to a model (experiments/formations-that-read/FREEZE-3.md), its walk following the act a member ignores its draw with and resting on a-cascade-at-the-histories-reached; not run. The law is unchanged; next_delta's step is now the frozen test's run, which waits on Ren's yes.
+- 1 December 2026, row FW2: the does_not_show line on a cascade's error notes the counting form proved, for one hearing rule, in verdicts-heard-in-turn-leave-a-floor-of-error; related link added. The statement and laws are unchanged.
 
 </details>
 

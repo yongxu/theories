@@ -82,7 +82,7 @@ Renewal and stock are related coordinates updated in the same activity. Time-var
 - related, not a proved adapter: [conditional-foundation-assessment](conditional-foundation-assessment.md). Reuses established conditional support limits to advance a concrete formation-maintenance-ending connection without claiming zero substantive axioms.
 - related, not a proved adapter: [formed-software-continuation](formed-software-continuation.md). Historical formed continuation identifies relationships omitted by the fixed-law model; it neither refutes nor numerically validates this theorem.
 
-**Used by:** [formed-software-continuation](formed-software-continuation.md) (interpretive)
+**Used by:** [formed-software-continuation](formed-software-continuation.md) (interpretive) · [rising-events-hold-together](rising-events-hold-together.md) · [two-thresholds-on-the-draw-axis](two-thresholds-on-the-draw-axis.md)
 
 <a id="sources--来源"></a>
 ### Sources

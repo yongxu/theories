@@ -107,6 +107,8 @@ Identify living positions and complete gains/losses through formation, failure a
   - Preserved conditions: Interpretive application, not a new grouping model or proof of invariance under every partition; concentrated loss and normative sufficiency remain separate. [CROSSED-CLAIMS-ARGUMENT.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/CROSSED-CLAIMS-ARGUMENT.md)
 - related, not a proved adapter: [protection-priority-excludes-uniform-aggregation](protection-priority-excludes-uniform-aggregation.md). Its independence and score-class scope show that comparative strength must be disclosed; FR neither overturns J2 across basic/optional layers nor follows from that construction.
 
+**Used by:** [strict-chain-recurrence-is-return-on-listed-configurations](strict-chain-recurrence-is-return-on-listed-configurations.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

@@ -1,0 +1,19 @@
+{"name": "Becoming.GridSperner.bottom_side_wall", "uses": ["Becoming.CircleAggregation.upto_two"]}
+{"name": "Becoming.GridSperner.cell_counts", "uses": ["Becoming.CircleAggregation.below_three", "Becoming.GridSperner.on_corners"]}
+{"name": "Becoming.GridSperner.corner_round", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.GridSperner.fill_cell_total", "uses": ["Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.CoreHelpers.sub_eq_sub_succ_add_one", "Becoming.GridSperner.gridTotal_congr"]}
+{"name": "Becoming.GridSperner.fill_count", "uses": ["Becoming.GridSperner.fill_cell_total", "Becoming.GridSperner.gridTotal_congr", "Becoming.Naturals.add_congr", "Becoming.mark_zero"]}
+{"name": "Becoming.GridSperner.gridTotal_add", "uses": ["Becoming.GridSperner.sumBelow_congr", "Becoming.total_add"]}
+{"name": "Becoming.GridSperner.gridTotal_congr", "uses": ["Becoming.GridSperner.sumBelow_congr"]}
+{"name": "Becoming.GridSperner.grid_counts", "uses": ["Becoming.GridFixedPoint.boundary_cell_sum", "Becoming.GridSperner.cell_counts", "Becoming.GridSperner.gridTotal_add", "Becoming.GridSperner.gridTotal_congr", "Becoming.GridSperner.sum_scaled", "Becoming.Integers.Same.trans", "Becoming.Naturals.add_congr"]}
+{"name": "Becoming.GridSperner.on_corners", "uses": ["Becoming.CircleAggregation.NearGrid.within"]}
+{"name": "Becoming.GridSperner.repeated_corner_wall", "uses": ["Becoming.GridFixedPoint.upto_one"]}
+{"name": "Becoming.GridSperner.square_sperner", "uses": ["Becoming.GridSperner.square_winding"]}
+{"name": "Becoming.GridSperner.square_winding", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.GridSperner.grid_counts", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridSperner.square_zero_rounds", "uses": ["Becoming.GridSperner.square_winding"]}
+{"name": "Becoming.GridSperner.sumBelow_congr", "uses": ["Becoming.steps_within", "Becoming.total_congr_on"]}
+{"name": "Becoming.GridSperner.sum_scaled", "uses": ["Becoming.CircleAggregation.pairSum_succ", "Becoming.CircleAggregation.sumBelow_succ", "Becoming.Integers.Same.add", "Becoming.Integers.Same.refl"]}
+{"name": "Becoming.GridSperner.three_place_cell", "uses": ["Becoming.CircleAggregation.below_three", "Becoming.GridSperner.on_corners"]}
+{"name": "Becoming.GridSperner.triangle_sperner", "uses": ["Becoming.GridSperner.triangle_sperner_signed"]}
+{"name": "Becoming.GridSperner.triangle_sperner_signed", "uses": ["Becoming.CircleAggregation.below_three", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.GridFixedPoint.boundary_rim", "Becoming.GridSperner.corner_round", "Becoming.GridSperner.fill_cell_total", "Becoming.GridSperner.fill_count", "Becoming.GridSperner.square_sperner", "Becoming.GridSperner.two_label_side", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.swap", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridSperner.two_label_side", "uses": ["Becoming.CircleAggregation.below_three", "Becoming.CircleAggregation.move_self", "Becoming.Integers.Same.add", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}

@@ -1,0 +1,153 @@
+{
+ "lane": "bifurcation",
+ "read": "Read: BRIEF.md in full. Grepped stmts.jsonl by name and by shape (hysteres/saddle/bifurc/slowing/tipping/critical; schedules of draws `Hs : Nat → Nat`, `underDraws`; per-step displacement bounds `+ d * n`; order-keeping laws). Opened the Lean of DrawHistory.lean (all), RegimeMargin.lean (header; ends_iff_below, holds, ends_beyond_giving, rises_by_draw, not_before, falls_within, step_mono, rests_within, leading/leading_exact/leading_eq), BandRest.lean, Lasting (below_orbit, stays_below_iff, orbit_mono), Viability (Kernel, disturbed, history, certificate_disturbed_iff, history_shift, never_leaves_iff_kernel), EndogenousTurning (falls_or_bound_ge, falls_within_ge, short_stays_below_ge, safe_regime_step_viable), Restoration.Slowing, RuleShaping and DrawnShaping headers (tipping, critical_mass_iff), Change.LPO, and on the Mathlib side warning/SlowingDown.lean (all), ConcernEmergence/ContinuousPhase.lean (bistable statements), AlignmentReals.linear_fa_leakage_hysteresis, BecomingReals and RegimeReals headers. Records: the-draws-before, slowing-down-before-an-own-end. Crosswalk dynamics-physics-complexity (cx-dpc-fold, cx-dpc-hysteresis, cx-dpc-rate-tipping, Absent list) and correspondence_groups.json absences. The attractor-atlas PLAN.md (CY row and its §7 hysteresis test). Other rows: diffs of the SY, WD, PL, round-a and EV17 worktrees against main. WD's unlanded Reversal.lean (two_rest_cost), read through git show. SY's THE-LADDER.md (no bifurcation or hysteresis). I ran two Python checks that read nothing and wrote nothing: the witness numbers below, and a brute-force check of the band law. Disclosure: I briefly wrote one temporary copy of WD's Reversal.lean into the session scratchpad (outside the repository) and deleted it at once; no other file was written.",
+ "existing": [
+  {
+   "decl": "Becoming.DrawHistory.{underDraws, inflow_kept, leaving_needs_a_lower_draw, collapses, two_levels, history_decides, histories_differ, Loop.two_paths, Loop.bounds}",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawHistory.lean",
+   "what": "Core hysteresis read as history dependence, with separated bounds. A draw above every giving is enough for collapse, and leaving the inflow needs a draw below it. Its record lists as not shown the least draw that breaks the held band, a recovery draw, and that leaving the inflow is upward. Its Loop giving has z+g z non-monotone at 6 to 7, so it is not an order-keeping instance."
+  },
+  {
+   "decl": "Becoming.RegimeMargin.{ends_iff_below, holds, ends_beyond_giving, rises_by_draw, not_before, falls_within, step_ge, step_mono, rests_within, leading, leading_exact, leading_eq, AtMost, Keeps, Meets}",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean",
+   "what": "At a fixed draw, the point of no return H+y is exact. A draw beyond all giving ends the condition. The point rises at least by the rise in the draw. The time to break lies in a band, not_before with d=H and falls_within with H-Y. leading_exact is the one law of exact thresholds, so far used only on the level axis."
+  },
+  {
+   "decl": "Becoming.EndogenousTurning.{falls_or_bound_ge, falls_within_ge, short_stays_below_ge, safe_regime_step_viable}",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousTurning.lean",
+   "what": "One-sided laws under draws that vary over time: collapse under draws at least H_min, no recovery below the point under draws at least H_safe, a one-step hold under draws at most H_safe. These are separate bounds; they give no two-sided thresholds and no loop."
+  },
+  {
+   "decl": "Becoming.DrawnShaping.critical_mass_iff, Becoming.RuleShaping.{threshold_rises, threshold_falls}",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnShaping.lean",
+   "what": "Tipping, with the band lo<c<hi in a constant c. The crosswalk entry cx-dpc-hysteresis proposes a loop across it, but c is fixed. No order-keeping lemma for the composed share step in c was found in what was read."
+  },
+  {
+   "decl": "Becoming.Slowing.{phase, slowing_recovery, unbounded}",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Restoration.lean",
+   "what": "A witness that the time to return can grow without bound. It has no parameter and no fold."
+  },
+  {
+   "decl": "Becoming.SlowingDown.{foldStep, foldStep_rest, foldMultiplier, foldStep_hasDerivAt, foldMultiplier_tendsto, fold_variance_tendsto, fold_margin_read, drawnStep, drawn_variance_tendsto, need_not_read, drawn_safe_with_regime_holds}",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean",
+   "what": "Mathlib side: critical slowing down at the fold step x+h(m-x^2) and at a transcritical end, with variance and lag-1 autocorrelation. Only the stable rest √m is treated. Not stated: the unstable partner -√m, the absence of rests for m<0, and the bottleneck passage time."
+  },
+  {
+   "decl": "ConcernEmergence.{bistable_critical_mass_phase_transition, bistable_hysteresis_irreversibility}",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
+   "what": "A bistable replicator with stable states 0 and 1 at every parameter, and path dependence after a temporary change of parameter. There is no fold, and no parameter value at which a state disappears, so no distinct collapse and recovery thresholds."
+  },
+  {
+   "decl": "AlignmentReals.linear_fa_leakage_hysteresis",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean",
+   "what": "A switchover lag from feature leakage; called hysteresis, but it is not a band."
+  },
+  {
+   "decl": "Becoming.BandRest.{rests_on_band, keeps_one_way}; Becoming.Lasting.{stays_below_iff, below_orbit, orbit_mono}; Becoming.Viability.{Kernel, disturbed, history, certificate_disturbed_iff, Certificate.kernel, kernel_step_iff, never_leaves_iff_kernel, history_shift}; Becoming.LPO",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/{BandRest,Lasting,Viability,Change}.lean",
+   "what": "The laws the new proofs call. stays_below_iff (the orbit is the worst growth) is the comparison principle the band law rests on."
+  },
+  {
+   "decl": "Becoming.Reversal.{TwoRests, threshold, two_rest_cost} (unlanded, row WD)",
+   "file": "/Users/ren/theories/.claude/worktrees/wisdom-domains-20261129 (branch HEAD 521e0815b): experiments/.../becoming/Becoming/Reversal.lean",
+   "what": "State pulses between two rests at one fixed parameter, with the basin boundary found by leading_exact. Adjacent to this lane; cite it, do not reprove it. Its subject is pulses in state; this lane's subject is thresholds in the parameter and the path through them."
+  }
+ ],
+ "held_by_other_row": "No other row holds the parameter band, the fold, or its passage law. Row WD (unlanded) holds Reversal.two_rest_cost, state-pulse switching costs at a fixed draw: cite it, do not reprove it. Row SY holds Conley and the recurrent core (RecurrentCore, ReturnInReadings), which has no fold or hysteresis content. Landed EndogenousTurning and DrawHistory hold the one-sided bounds under varying draws, which the new laws sharpen and do not replace.",
+ "proposals": [
+  {
+   "name": "Becoming.Hysteresis.worst_schedule (with mirror best_schedule)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis at /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/overlay/Becoming/Hysteresis.lean (imports Becoming.DrawHistory, Becoming.Change)",
+   "statement": "theorem worst_schedule {V : Type u} {rel : V → V → Prop} (refl : ∀ a, rel a a) (trans : ∀ a b c, rel a b → rel b c → rel a c) {f : V → Nat → V} (mono : ∀ H a b, rel a b → rel (f a H) (f b H)) (lowers : ∀ H H' x, H ≤ H' → rel (f x H') (f x H)) {L : Nat} {v θ : V} {n : Nat} : (∀ Hs : Nat → Nat, (∀ t, L ≤ Hs t) → ∀ k, k ≤ n → rel (Viability.history f v Hs k) θ) ↔ ∀ k, k ≤ n → rel (Law.orbit (fun x => f x L) v k) θ. The mirror best_schedule is the same with rel reversed and draws Hs t ≤ U. A helper history_const: Viability.history f v (fun _ => L) k = Law.orbit (fun x => f x L) v k.",
+   "joins": "Calls Lasting.stays_below_iff (both directions) and Lasting.below_orbit; the growth premise is discharged by `lowers`. The constant schedule is the history_const case, and Viability.history is unfolded per step.",
+   "advances": "Join plus constructive principle. In an order-keeping family whose step falls as the draw rises, the constant draw at the edge of the band is the worst course over every schedule, at every horizon. A schedule-wide claim reduces to one orbit. This is the comparison law under all hysteresis statements below. It is Lasting's 'the orbit is the worst growth' read along the parameter axis.",
+   "classical_remainder": "none",
+   "est_lines": 30
+  },
+  {
+   "name": "Becoming.Hysteresis.band_kernel_iff",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis",
+   "statement": "theorem band_kernel_iff {V} {rel} (trans) {f : V → Nat → V} (mono : ∀ H a b, rel a b → rel (f a H) (f b H)) (lowers : ∀ H H' x, H ≤ H' → rel (f x H') (f x H)) {a b : V} {L U : Nat} (band : L ≤ U) : (Viability.Kernel (Viability.disturbed f (fun H => L ≤ H ∧ H ≤ U)) (fun x => rel x a) a ∧ Viability.Kernel (Viability.disturbed f (fun H => L ≤ H ∧ H ≤ U)) (fun x => rel b x) b) ↔ (rel (f a L) a ∧ rel b (f b U))",
+   "joins": "Sufficiency calls Viability.certificate_disturbed_iff and Viability.Certificate.kernel, with K = {x | rel x a} and K = {x | rel b x}. Necessity calls Viability.kernel_step_iff at the draws L and U, one step each.",
+   "advances": "Constructive design principle and sharp obstruction. A low level and a high level both survive every path of the parameter within [L, U] exactly when one step at each end passes. The certificate is finite and the property covers infinitely many schedules. Walls (proposal 6) show that the order and the fall with the draw are both needed.",
+   "classical_remainder": "none",
+   "est_lines": 35
+  },
+  {
+   "name": "Becoming.Hysteresis.recovery_exact and collapse_exact",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis",
+   "statement": "def recovery (f : Nat → Nat → Nat) (a hi : Nat) : Nat := RegimeMargin.leading (fun H => decide (a < f a H)) (hi + 1). def collapse (f : Nat → Nat → Nat) (b hi : Nat) : Nat := RegimeMargin.leading (fun H => decide (b ≤ f b H)) (hi + 1). theorem recovery_exact (lowers : ∀ H H' x, H ≤ H' → f x H' ≤ f x H) : ∀ H, H ≤ hi → (f a H ≤ a ↔ recovery f a hi ≤ H). theorem collapse_exact (lowers) : ∀ H, H ≤ hi → (b ≤ f b H ↔ H < collapse f b hi).",
+   "joins": "Calls RegimeMargin.leading_exact on the draw axis: both readings are closed downward by `lowers`. leading_le bounds the thresholds by hi+1.",
+   "advances": "Exact thresholds, the gap that the-draws-before, cx-dpc-hysteresis and CY(b) name. The law of exact thresholds, until now used only on levels, now cuts the parameter. One threshold is a draw at and above which the low level is kept (recovery); the other is the least draw at which the high level is lost (collapse). The band is [recovery, collapse).",
+   "classical_remainder": "Within a bound hi, none. Without a bound, finding the threshold is LPO (proposal 8).",
+   "est_lines": 45
+  },
+  {
+   "name": "Becoming.Hysteresis.last_exit_decides",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis",
+   "statement": "theorem last_exit_decides {f : Nat → Nat → Nat} {hi a b Hc Hr L U T : Nat} (mono : ∀ H x y, x ≤ y → f x H ≤ f y H) (lowers : ∀ H H' x, H ≤ H' → f x H' ≤ f x H) (keeps : ∀ H x, x ≤ hi → f x H ≤ hi) (ab : a < b) (bhi : b ≤ hi) (past : collapse f b hi ≤ Hc) (hcHi : Hc ≤ hi) (noMiddleDown : ∀ r, r ≤ b → f r Hc = r → r ≤ a) (before : Hr < recovery f a hi) (noMiddleUp : ∀ r, a ≤ r → r ≤ hi → f r Hr = r → b ≤ r) (lowEdge : recovery f a hi ≤ L) (highEdge : U < collapse f b hi) (long : hi ≤ T) : (∀ Hs x, x ≤ b → (∀ t, t < T → Hs t = Hc) → (∀ t, T ≤ t → L ≤ Hs t ∧ Hs t ≤ U) → ∀ k, Viability.history f x Hs (T + k) ≤ a) ∧ (∀ Hs x, a ≤ x → x ≤ hi → (∀ t, t < T → Hs t = Hr) → (∀ t, T ≤ t → L ≤ Hs t ∧ Hs t ≤ U) → ∀ k, b ≤ Viability.history f x Hs (T + k)) ∧ (∀ Hs, (∀ t, L ≤ Hs t ∧ Hs t ≤ U) → ∀ n, Viability.history f a Hs n ≤ a ∧ b ≤ Viability.history f b Hs n)",
+   "joins": "Calls BandRest.rests_on_band (the run under Hc or Hr comes to rest within hi steps), BandRest.keeps_one_way (it moves one way), Lasting.orbit_mono (starts at or below b follow the run from b), worst_schedule and best_schedule (the band phase), recovery_exact and collapse_exact, and Viability.history_shift.",
+   "advances": "The loop as a law, which the crosswalk says no law states ('no law runs a path through a band'). Within the band, the level is decided by the side from which the draw last left it. A collapse needs a draw at or above the collapse threshold, a recovery needs a draw below the recovery threshold, and the width between them is what restoration costs. It generalizes the shape of DrawHistory.history_decides, which stays as the non-ordered one-sided case.",
+   "classical_remainder": "none",
+   "est_lines": 90
+  },
+  {
+   "name": "Becoming.Hysteresis.{regime_order, regime_inflow_kept_iff, regime_held_iff, underDraws_eq_history}",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis",
+   "statement": "theorem regime_order {g : Nat → Nat} (ordered : ∀ z z', z ≤ z' → z + g z ≤ z' + g z') : (∀ H x y, x ≤ y → RegimeMargin.step g H x ≤ RegimeMargin.step g H y) ∧ (∀ H H' x, H ≤ H' → RegimeMargin.step g H' x ≤ RegimeMargin.step g H x). theorem regime_inflow_kept_iff (g : Nat → Nat) (H : Nat) : RegimeMargin.step g H (g 0) ≤ g 0 ↔ (g 0 ≤ H ∨ g (g 0 - H) ≤ H). theorem regime_held_iff (g : Nat → Nat) {H b : Nat} (le : H ≤ b) : b ≤ RegimeMargin.step g H b ↔ H ≤ g (b - H). theorem underDraws_eq_history (g Hs : Nat → Nat) (x : Nat) : ∀ n, DrawHistory.underDraws g Hs x n = Viability.history (fun x H => RegimeMargin.step g H x) x Hs n.",
+   "joins": "underDraws_eq_history makes DrawHistory's schedule a history of the disturbed regime, by induction with rfl steps, so DrawHistory and the band law speak of one object. regime_order generalizes RegimeMargin.step_mono: the premise drops from g monotone to z+g z monotone, giving that falls by at most one per unit. The regime is then an instance of proposals 1 to 4.",
+   "advances": "Closes the-draws-before's three 'does not show' items under the stated ordering premise. Leaving the inflow is upward. A draw below the recovery threshold (read off giving as g(ι−H) > H) brings recovery to a held level. A held level b breaks exactly at the least draw with g(b−H) < H. This is 'the least draw that breaks a held band, read off giving', the record's Next.",
+   "classical_remainder": "none",
+   "est_lines": 55
+  },
+  {
+   "name": "Becoming.Hysteresis.Hump.{giving, thresholds, saddle_meets_node, loop} and Walls.{order_needed, lowering_needed}",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis",
+   "statement": "def Hump.giving (z : Nat) : Nat := if z = 0 then 1 else if z = 1 then 2 else if z = 2 then 3 else if z ≤ 4 then 4 else if z ≤ 7 then 8 - z else 0. theorem Hump.thresholds : recovery (fun x H => RegimeMargin.step Hump.giving H x) 1 8 = 1 ∧ collapse (fun x H => RegimeMargin.step Hump.giving H x) 8 8 = 5. theorem Hump.saddle_meets_node : (List.range 9).filter (fun x => RegimeMargin.step Hump.giving 2 x == x) = [1,3,8] ∧ (… 3 …) = [1,5,8] ∧ (… 4 …) = [1,7,8] ∧ (… 5 …) = [1]. theorem Hump.loop : (∀ k, 8 ≤ DrawHistory.underDraws Hump.giving (fun _ => 2) 8 k) ∧ (∀ k, DrawHistory.underDraws Hump.giving Hump.up 8 (8 + k) = 1) ∧ (∀ k, DrawHistory.underDraws Hump.giving Hump.down 1 (8 + k) = 8), with up t := if t < 8 then 5 else 2 and down t := if t < 8 then 0 else 2. theorem Walls.order_needed : ∃ f : Nat → Nat → Nat, (∀ H H' x, H ≤ H' → f x H' ≤ f x H) ∧ 2 ≤ f 2 1 ∧ ∃ Hs : Nat → Nat, (∀ t, Hs t ≤ 1) ∧ Viability.history f 2 Hs 2 < 2 (witness f x H := if x = 2 then (if H = 0 then 3 else 2) else if x = 3 then 0 else x). theorem Walls.lowering_needed : ∃ f : Nat → Nat → Nat, (∀ H x y, x ≤ y → f x H ≤ f y H) ∧ 2 ≤ f 2 0 ∧ 2 ≤ f 2 2 ∧ f 2 1 < 2 (witness f x H := if H = 1 then 0 else x).",
+   "joins": "Hump.loop is a call of last_exit_decides with hi=8, a=1, b=8, Hc=5, Hr=0, L=1, U=4, T=8, and of regime_order. The `= 1` and `= 8` come from bounds on both sides: the step is at least φ(0)=1, and Keeps gives at most 8.",
+   "advances": "A whole-number saddle-node. As the draw rises from 2 to 4, the unstable rest (3, then 5, then 7) climbs to the stable rest 8 and both vanish at 5. The collapse threshold 5 and the recovery threshold 1 are distinct, a band of width 4. The walls show that neither premise of band_kernel_iff can be dropped.",
+   "classical_remainder": "none",
+   "est_lines": 80
+  },
+  {
+   "name": "Becoming.Hysteresis.{falls_at_most, rises_at_most, not_before_case, peak_passage}",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis",
+   "statement": "theorem falls_at_most {f : Nat → Nat} {b d x : Nat} (slow : ∀ y, b ≤ y → y ≤ f y + d) : ∀ n, b + d * n ≤ x → b ≤ Law.orbit f x n. theorem rises_at_most {f : Nat → Nat} {c d x : Nat} (slow : ∀ y, y ≤ c → f y ≤ y + d) : ∀ n, x + d * n ≤ c → Law.orbit f x n ≤ c. theorem not_before_case (g : Nat → Nat) {H x b n : Nat} (early : b + H * n ≤ x) : b ≤ (Law.run (RegimeMargin.step g H) x).state n — proved by falls_at_most with d := H from RegimeMargin.step_ge. theorem peak_passage {g : Nat → Nat} {H Y b x : Nat} (peak : ∀ z, b ≤ z + H → z + H ≤ x → g z = Y) (yle : Y ≤ H) (hb : H ≤ b) : ∀ n, (∀ k, k ≤ n → b ≤ Law.orbit (RegimeMargin.step g H) x k) ↔ b + (H - Y) * n ≤ x.",
+   "joins": "RegimeMargin.not_before becomes the case d = H of falls_at_most, by proof term through step_ge. peak_passage is falls_at_most's lower side meeting the upper side of RegimeMargin.falls_within, made exact on a window where giving stands at Y.",
+   "advances": "Critical slowing down in natural amounts, which the slowing-down record's Next asks for. Where giving lies within d of the draw, moving a distance w takes at least w/d steps, both returning from below and falling from above. Just past the fold, the passage across a peak plateau takes exactly the least n with x < b + (H−Y)n: inverse in the distance past the fold. That is the ghost of the fold in whole numbers. The inverse-square-root law belongs to the quadratic form over the reals (proposal 9).",
+   "classical_remainder": "none",
+   "est_lines": 60
+  },
+  {
+   "name": "Becoming.Hysteresis.collapse_threshold_iff_lpo",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Hysteresis",
+   "statement": "theorem collapse_threshold_iff_lpo : (∀ f : Nat → Nat → Nat, (∀ H x y, x ≤ y → f x H ≤ f y H) → (∀ H H' x, H ≤ H' → f x H' ≤ f x H) → ∀ b, (∃ F, ∀ H, (b ≤ f b H ↔ H < F)) ∨ ∀ H, b ≤ f b H) ↔ Becoming.LPO",
+   "joins": "Uses Becoming.LPO (Change.lean). From LPO the threshold is built: given an H0 that breaks the hold, F := RegimeMargin.leading over H0+1, with leading_exact. To LPO, the encoding is f x H := if (some s k = true with k ≤ H) then 0 else x, an order-keeping family falling with the draw, with the bounded search written by RegimeMargin.below.",
+   "advances": "Sharp obstruction, calibrated. Even within order-keeping families that fall with the draw, deciding between 'some draw breaks the held level, at a least one' and 'none does' is exactly LPO when draws are unbounded. With a bound it is the constructive leading run. This marks where the fold can be found without a classical principle.",
+   "classical_remainder": "LPO, which the theorem states as an equivalence.",
+   "est_lines": 50
+  },
+  {
+   "name": "FoldBifurcation.{foldStep_rest_iff, fold_no_rest, fold_two_rests, fold_saddle, fold_node_saddle, fold_bottleneck, fold_bottleneck_exits}",
+   "placement": "mathlib (lane file importing SlowingDown; package folder warning/)",
+   "module": "FoldBifurcation at /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/FoldBifurcation.lean",
+   "statement": "open Becoming.SlowingDown. theorem foldStep_rest_iff {h m x : ℝ} (hh : h ≠ 0) : foldStep h m x = x ↔ x ^ 2 = m. theorem fold_no_rest {h m : ℝ} (hh : h ≠ 0) (hm : m < 0) (x : ℝ) : foldStep h m x ≠ x. theorem fold_two_rests {h m : ℝ} (hh : h ≠ 0) (hm : 0 < m) (x : ℝ) : foldStep h m x = x ↔ x = Real.sqrt m ∨ x = -Real.sqrt m. theorem fold_saddle (h : ℝ) {m : ℝ} (hm : 0 ≤ m) : foldStep h m (-Real.sqrt m) = -Real.sqrt m ∧ HasDerivAt (foldStep h m) (1 + 2 * h * Real.sqrt m) (-Real.sqrt m). theorem fold_node_saddle {h m : ℝ} (hh : 0 < h) (hm : 0 < m) (small : h * Real.sqrt m < 1) : |foldMultiplier h m| < 1 ∧ 1 < 1 + 2 * h * Real.sqrt m. theorem fold_bottleneck {h m : ℝ} (hh : 0 < h) (hm : m < 0) : ∀ n : ℕ, (n : ℝ) * (2 * h * (-m)) ≤ 2 * Real.sqrt (-m) → -Real.sqrt (-m) ≤ (foldStep h m)^[n] (Real.sqrt (-m)). theorem fold_bottleneck_exits {h m : ℝ} (hh : 0 < h) (hm : m < 0) : ∃ n : ℕ, (n : ℝ) ≤ 2 / (h * Real.sqrt (-m)) + 1 ∧ (foldStep h m)^[n] (Real.sqrt (-m)) < -Real.sqrt (-m).",
+   "joins": "Calls SlowingDown.foldStep_rest and foldStep_hasDerivAt for the stable branch, and reuses foldStep and foldMultiplier.",
+   "advances": "Makes the name 'fold' in SlowingDown mean what it says. A stable rest √m and an unstable rest −√m, at distance 2√m, meet at m=0 and vanish for m<0. Past the fold, passage across the ghost window [−√|m|, √|m|] takes between 1/(h√|m|) and 2/(h√|m|)+1 steps, the inverse-square-root bottleneck. The crosswalk entry cx-dpc-fold lists this time as 'source adds'; this carries it for the normal form, not its genericity.",
+   "classical_remainder": "Lean's three standard axioms, through Mathlib's reals.",
+   "est_lines": 110
+  }
+ ],
+ "test_that_could_fail": "Frozen now, before any build.\n\n(1) Witness numbers, computed from giving alone by the stated rules: for Hump.giving on levels up to 8, recovery(1) = 1 and collapse(8) = 5. Rests under draws 1, 2, 3, 4 and 5 are [1,8], [1,3,8], [1,5,8], [1,7,8] and [1]. From 8, the run under draw 5 is 8, 7, 5, 1, 1, …. From 1, the run under draw 0 is 1, 3, 7, 8, 8, …. So Hump.loop's values are 8 throughout, then 1 from step 8 on, then 8 from step 8 on. Any `decide` that disagrees refutes the proposal. I computed these in Python.\n\n(2) Brute-force attack on band_kernel_iff, done before freezing. Over 76,392 configurations: random giving laws with z+g z monotone on up to 7 amounts, every pair a<b, and every band [L,U]. The prediction 'recovery(a) ≤ L ∧ U < collapse(b)' matched exact invariance under every schedule of length up to 3, with 0 mismatches. A rerun by the implementer that finds one mismatch refutes the statement as frozen.\n\n(3) The two walls must compute as stated: schedule 0,0 takes 2 to 3 to 0; draw 1 sends 2 to 0 while draws 0 and 2 keep it.\n\n(4) Mathlib side: the first exit time n* of foldStep from √|m| below −√|m| must lie in [1/(h√|m|), 2/(h√|m|)+1]. Computed values: 158 in [100, 201] at (h,m)=(0.1,−0.01); 1571 in [1000, 2001] at (0.1,−1e−4); 15708 in [10000, 20001] at (0.01,−1e−4); 16 in [10, 21] at (0.5,−0.04). n* is close to π/(2h√|m|).\n\n(5) Rule 2, design only, held under Ren's hold of 6 November on new test designs: the attractor plan's held hysteresis test becomes refutable. On a stock whose giving is measured beforehand in constant regimes and found ordered (it falls by at most one unit per unit), fix [recovery, collapse) before reading a forward-and-back series. A recovery seen at a draw at or above the recovery threshold, or a collapse at a draw below the collapse threshold, from a start on the matching side, counts against the recognition, not against the theorem.",
+ "verdict": "build",
+ "verdict_reason": "The core states hysteresis only as history dependence with separated bounds. DrawHistory's own record lists as not shown 'the least draw that breaks the band' and 'a recovery draw'. The crosswalk lists 'no law of hysteresis or a path through a band' and 'the bottleneck's inverse-square-root time' as absent. The attractor plan's CY(b) is open. The Mathlib fold names only the stable rest. The proposals close these by joins, not islands. The band law is Lasting.stays_below_iff read along the parameter. Its kernels are Viability certificates. Its thresholds are RegimeMargin.leading_exact on the draw axis. The regime and DrawHistory's schedule are its instance. not_before becomes a case of the new passage law. LPO calibrates finding the fold without a bound. The fold step's two branches and its bottleneck extend SlowingDown by calling it. Everything in the core is constructive; the only classical remainder is the LPO equivalence, and it is stated as a theorem. No other row holds this subject.",
+ "risks": "- **Looks near-definitional.** band_kernel_iff alone is a one-step certificate argument. Its weight comes from worst_schedule (all horizons, any θ), last_exit_decides and the regime instance. A reader should check that the telling does not inflate it.\n- **Stronger ordering premise.** The regime instance needs z+g z monotone, so giving falls by at most one per unit. That is stronger than DrawHistory's premises. DrawHistory.Loop is not an instance (z+g z is 8 at 6 and 7 at 7), so DrawHistory must not be called a case, except through underDraws_eq_history.\n- **Hidden propext.** It can enter through `decide` on List equality in saddle_meets_node, through rewriting with Iff lemmas such as Nat.not_lt (use .mp/.mpr, not rw), and through `if` in the schedules (use if_pos/if_neg as DrawHistory does). The bounded existential in the LPO encoding should be written with RegimeMargin.below, not List.any lemmas that use simp.\n- **last_exit_decides is long.** It has 15 premises; the implementer may split it into three theorems. It must not be narrowed silently: the no-middle-rest premises are needed, since without them a run can stop at an intermediate rest.\n- **Mathlib side.** It relies on SlowingDown.olean built on 28 November. If core RegimeMargin has changed since, the oleans may be stale. Function.iterate must be used rather than Law.orbit there, and fold_bottleneck_exits needs Nat.ceil.\n- **Naming.** In the core, do not call anything 'the saddle-node theorem'. The core states thresholds of an order-keeping family with a whole-number witness in which a saddle meets a node. In whole numbers the passage law is inverse in the distance past the fold, on a plateau. Inverse-square-root belongs to the quadratic normal form over the reals only.\n- **Stag hunt left out.** The crosswalk proposes the stag hunt (DrawnShaping, c swept across (lo, hi)) as a second instance. It is not in the targets: no order-keeping lemma for the composed share step in c was found in what was read, and CarrierCounts.order with zero counts may not be transitive. It would need its own scout.\n- **Budget.** About 6 to 10 core runs and 4 to 6 Mathlib runs, within the cap of about 25."
+}

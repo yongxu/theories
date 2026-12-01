@@ -1,0 +1,108 @@
+{
+  "note": "Row MP2, lane tree. Apply after row MP's crosswalk edits (every edit here is after_mp: its 'old' is row MP's new value, copied from row MP's merged crosswalk-edits.json, edit number in 'mp_edit'), and after the record tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped is installed at status recorded-checked with its home paragraph in 05-COLLECTIVES.md (the new target's anchor needs both). Strings are whole field values; the targets edit inserts one item at index 1 and removes none, so no index path of another edit moves. Regenerate with make research-render; never hand-edit the generated crosswalk pages.",
+  "edits": [
+    {
+      "file": "theories/becoming/results/atlas/entries/correspondences.json",
+      "entry": "cx-dpc-percolation",
+      "path": [
+        "reading",
+        "en"
+      ],
+      "old": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. No law gives a critical kept share, a cluster's size or a threshold for a whole web; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it.",
+      "new": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. On the binary tree the share joined to depth n keeps a positive floor at every depth exactly where a link's kept weight exceeds its dropped weight, with bounds of order 1/n at equal weights, the counting form of the tree's critical share one half. No law gives a critical kept share for a lattice or a whole web, or a cluster's size; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it.",
+      "after_mp": true,
+      "mp_edit": 67
+    },
+    {
+      "file": "theories/becoming/results/atlas/entries/correspondences.json",
+      "entry": "cx-dpc-percolation",
+      "path": [
+        "source_adds",
+        "en"
+      ],
+      "old": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, and one formation's window.",
+      "new": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, one formation's window, and on the binary tree the three regimes of reaching depth n, each at every finite depth, with no limit stated.",
+      "after_mp": true,
+      "mp_edit": 70
+    },
+    {
+      "file": "theories/becoming/results/atlas/entries/correspondences.json",
+      "entry": "cx-dpc-percolation",
+      "path": [
+        "targets"
+      ],
+      "old": [
+        {
+          "record": "rising-events-hold-together",
+          "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-rising-events-hold-together",
+          "says": {
+            "en": "Theorem (courses of independent steps with natural product weights, none assumed positive; one weight for the share laws; for connection, every formation listed): two rising events hold together at least as often as independence predicts, and with one weight every rising event's share is nondecreasing from p : q to p' : q' exactly where they are ordered. On a web whose links the steps keep, connection to the start is giving at the step equal to the length of a list of every formation, so connection events are positively correlated and their share rises with the kept share; one tolerating formation has a window at a margin."
+          },
+          "role": "carries"
+        },
+        {
+          "record": "thresholds-of-waiting",
+          "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
+          "says": {
+            "en": "Theorem (any type; the web reading on the World): under the tolerating law a formation gives where all but its tolerance of what it waits on gave. A set giving at the start, each member waiting on at most its tolerance outside it, keeps giving whatever the rest does, and a thin withholding passes out in one step. In a triad one withholding spreads to all with tolerance zero and passes out with tolerance one, while total withholding is kept."
+          },
+          "role": "neighbour"
+        }
+      ],
+      "new": [
+        {
+          "record": "rising-events-hold-together",
+          "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-rising-events-hold-together",
+          "says": {
+            "en": "Theorem (courses of independent steps with natural product weights, none assumed positive; one weight for the share laws; for connection, every formation listed): two rising events hold together at least as often as independence predicts, and with one weight every rising event's share is nondecreasing from p : q to p' : q' exactly where they are ordered. On a web whose links the steps keep, connection to the start is giving at the step equal to the length of a list of every formation, so connection events are positively correlated and their share rises with the kept share; one tolerating formation has a window at a margin."
+          },
+          "role": "carries"
+        },
+        {
+          "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+          "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+          "says": {
+            "en": "Theorem (the binary tree of depth n, each link kept with natural weight p or dropped with weight q, product weights; 0 < p + q for the exclusion): the share joined to depth n never rises, keeps a positive floor at every depth exactly when q < p, exceeds that floor by at most (q/p)²·(2q/(p+q))^n, and at p = q lies between 3/(n+3) and 4/(n+4). That reaching depth n is a web's connection event is a recognition."
+          },
+          "role": "carries"
+        },
+        {
+          "record": "thresholds-of-waiting",
+          "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
+          "says": {
+            "en": "Theorem (any type; the web reading on the World): under the tolerating law a formation gives where all but its tolerance of what it waits on gave. A set giving at the start, each member waiting on at most its tolerance outside it, keeps giving whatever the rest does, and a thin withholding passes out in one step. In a triad one withholding spreads to all with tolerance zero and passes out with tolerance one, while total withholding is kept."
+          },
+          "role": "neighbour"
+        }
+      ],
+      "after_mp": true,
+      "mp_edit": 68
+    },
+    {
+      "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+      "entry": "cxg-dynamics-physics-complexity",
+      "path": [
+        "coverage",
+        "absent",
+        1,
+        "en"
+      ],
+      "old": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling (per-graph threshold laws are present, and over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together)",
+      "new": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling on a lattice or a whole web (per-graph threshold laws are present, over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together, and on the binary tree the threshold of reaching depth n at equal kept and dropped weights, tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped)",
+      "after_mp": true,
+      "mp_edit": 74
+    },
+    {
+      "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+      "entry": "cxg-dynamics-physics-complexity",
+      "path": [
+        "summary",
+        "en"
+      ],
+      "old": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none.",
+      "new": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, the binary tree's threshold of reach at equal kept and dropped weights, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold on a lattice or a whole web, or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none.",
+      "after_mp": true,
+      "mp_edit": 58
+    }
+  ]
+}

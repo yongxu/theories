@@ -96,8 +96,8 @@
       ]
     },
     {
-      "en": "On the root, on a finite list with two-valued admission and additive natural-number weights positive on every listed item: the grammar's widening, «广», of what one course admits over another is exactly what every such weighting ranks higher. The weights are amounts assigned to what is admitted, a second sort the grammar has none of.",
-      "zh": "在根上，于有限所列项、二值接纳、及在每一所列项上为正的可加自然数权重之下：一条进程所接纳者对另一条之文法之「广」，恰是每个这样的加权都排得更高者。权重是赋予所接纳者之量，为文法所无的第二种类。",
+      "en": "On the root, on a finite list with two-valued admission and additive natural-number weights positive on every listed item: the grammar's widening, «广», of what one course admits over another is exactly what every such weighting ranks higher. The weights are amounts assigned to what is admitted; «广» uses none, and the theorem ranges over every such weighting.",
+      "zh": "在根上，于有限所列项、二值接纳、及在每一所列项上为正的可加自然数权重之下：一条进程所接纳者对另一条之文法之「广」，恰是每个这样的加权都排得更高者。权重是赋予所接纳者之量；「广」不用权重，定理遍及每个这样的加权。",
       "declarations": [
         "Becoming.Weighting.grammar_widens_iff_every_positive"
       ],
@@ -343,7 +343,7 @@
         "Becoming.unrestricted_atCenters_iff",
         "Becoming.withinSome"
       ],
-      "sha256": "9a8bac45b7060135ebfc8ca24d9d1a6d3d183200a25e1ece545dbfa259221a02"
+      "sha256": "a5d64f8efe39394a48cfdf553489968ce74fb3135e3da9d38b98a2bd94a10287"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regions.lean",
@@ -388,7 +388,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
       "declarations": [
         "Becoming.bool_and_true",
         "Becoming.bool_of_and_true",
@@ -415,7 +415,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     }
   ],

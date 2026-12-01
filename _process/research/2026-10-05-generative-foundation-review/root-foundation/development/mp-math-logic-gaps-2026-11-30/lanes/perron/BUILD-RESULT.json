@@ -1,0 +1,294 @@
+{
+ "lane": "perron",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/overlay/Becoming/ShareMixing.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/PerronCertificate.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/build-ShareMixing.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/build-PerronCertificate.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/ListerShareMixing.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/lister-ShareMixing.txt"
+ ],
+ "modules": [
+  "Becoming.ShareMixing (core, overlay)",
+  "Becoming.Representation.Perron (Mathlib side, PerronCertificate.lean)"
+ ],
+ "theorems": [
+  {
+   "name": "pool_gap",
+   "module": "Becoming.ShareMixing",
+   "statement": "Gap (u.c*v.o) (v.c*u.o) e → Gap (x.c*y.o) (y.c*x.o) g → the pooled cross products of x, y differ by exactly e*g",
+   "calls": "ClosedCapture.Drawn.cross (via pool_cross_left/right); Drawn.rearrange_eq (via gap_mul, cross_kept)"
+  },
+  {
+   "name": "pool_kept",
+   "module": "Becoming.ShareMixing",
+   "statement": "signed form: u.c*v.o = v.c*u.o + e and x.c*y.o = y.c*x.o + g give (pool x).c*(pool y).o = (pool y).c*(pool x).o + e*g",
+   "calls": "Drawn.cross, Drawn.rearrange_eq (via cross_kept)"
+  },
+  {
+   "name": "pool_spread_eq",
+   "module": "Becoming.ShareMixing",
+   "statement": "spread(pool x, pool y) = 2*(x.c*y.c*(u.c*u.o) + x.o*y.o*(v.c*v.o)) + crossSum u v * spread x y",
+   "calls": "Drawn.cross"
+  },
+  {
+   "name": "course_gap",
+   "module": "Becoming.ShareMixing",
+   "statement": "along courses the cross gap is e^t*g and g*crossSum^t ≤ spread_t",
+   "calls": "pool_gap, pool_spread"
+  },
+  {
+   "name": "factor_lt_one_iff",
+   "module": "Becoming.ShareMixing",
+   "statement": "Gap (u.c*v.o)(v.c*u.o) e → (e < crossSum u v ↔ 0 < u.c ∧ 0 < v.c)",
+   "calls": ""
+  },
+  {
+   "name": "one_step_factor_sharp",
+   "module": "Becoming.ShareMixing",
+   "statement": "c*crossSum < d*e → ∃ n, the pair ⟨0,1⟩,⟨n,1⟩ has one-step gap e*n and c*spread_1 < d*(e*n)",
+   "calls": "pool_gap"
+  },
+  {
+   "name": "pool_pool / two_step_factor",
+   "module": "Becoming.ShareMixing",
+   "statement": "two steps are one step of (pool u v u, pool u v v); where 0 < v.c its gap e*e is below its cross sum",
+   "calls": "pool_gap, factor_lt_one_iff"
+  },
+  {
+   "name": "uniform_forgetting",
+   "module": "Becoming.ShareMixing",
+   "statement": "0 < v.c → ∀ N x y g, Gap → N*(e^T*g) ≤ spread at T = 2*N*(e*e+1), whatever the starts",
+   "calls": "FreeEnergyCounting.bernoulli (via bernoulli_floor), two_step_factor, course_gap"
+  },
+  {
+   "name": "forgets_iff",
+   "module": "Becoming.ShareMixing",
+   "statement": "(∀ N ∃ T, every pair has N*gap_T ≤ spread_T) ↔ (0 < v.carrier ∨ u.carrier = 0)",
+   "calls": "uniform_forgetting, course_gap, no_return_keeps_gap"
+  },
+  {
+   "name": "no_return_keeps_gap",
+   "module": "Becoming.ShareMixing",
+   "statement": "v.c = 0, 0 < u.c → courses from ⟨1,1⟩ and ⟨0,1⟩ have gap equal to their (positive) spread at every t",
+   "calls": ""
+  },
+  {
+   "name": "bracketed / bracket_closes",
+   "module": "Becoming.ShareMixing",
+   "statement": "order.le v u → course v t ≤ course x (t+1) ≤ course u t in share; the bracket's gap is e^(t+1), spread ≥ crossSum^(t+1)",
+   "calls": "Drawn.pool_mono (via course_mono), Law.orbit_shift, gap_along"
+  },
+  {
+   "name": "run_eq_course / balance_eigen",
+   "module": "Becoming.ShareMixing",
+   "statement": "0<m,w,d → Mutation.run k m w c d t = course ⟨k,m⟩ ⟨0,w⟩ ⟨c,d⟩ t; pool ⟨w+s,m⟩⟨0,w⟩⟨s,m⟩ = ⟨(w+s)s,(w+s)m⟩",
+   "calls": "Reproduction.Mutation.run (by definition)"
+  },
+  {
+   "name": "mutation_deviation",
+   "module": "Becoming.ShareMixing",
+   "statement": "k = w+s, 0<m,w,d, Gap (c*m)(s*d) g → ∀ t, Gap (run.1*m)(s*run.2)(w^t*g)",
+   "calls": "run_eq_course, course_gap (→ pool_gap), balance_course"
+  },
+  {
+   "name": "below_always_through_pool",
+   "module": "Becoming.ShareMixing",
+   "statement": "Mutation.below_always's statement, with k = w+s and 0<m,w,d, re-derived",
+   "calls": "mutation_below (signed, via course_kept → pool_kept)"
+  },
+  {
+   "name": "mutation_converges",
+   "module": "Becoming.ShareMixing",
+   "statement": "k=w+s, 0<s, 0<w, c*m+s*d ≤ q*(c*m), Gap (c*m)(s*d) g → ∀ t ≥ w*N*q, N*(w^t*g) ≤ run.1*m + s*run.2",
+   "calls": "FreeEnergyCounting.bernoulli (via pow_floor)"
+  },
+  {
+   "name": "select_keeps_gap",
+   "module": "Becoming.ShareMixing",
+   "statement": "selection multiplies both cross products by g.c*g.o (near-definitional)",
+   "calls": ""
+  },
+  {
+   "name": "selectThenMix_keeps_apart / selectThenMix_cross",
+   "module": "Becoming.ShareMixing",
+   "statement": "proportional selection then pool ⟨4,1⟩⟨1,4⟩: from ⟨2,1⟩ carriers stay ≥ 2×others, from ⟨1,2⟩ the mirror; cross ratio ≥ 4 for ever",
+   "calls": ""
+  },
+  {
+   "name": "mixing_alone_forgets",
+   "module": "Becoming.ShareMixing",
+   "statement": "pool ⟨4,1⟩⟨1,4⟩ alone forgets uniformly, and after one step from ⟨2,1⟩,⟨1,2⟩ the cross ratio is below 4",
+   "calls": "uniform_forgetting"
+  },
+  {
+   "name": "fixed_symmetric_keeps_side_and_forgets",
+   "module": "Becoming.ShareMixing",
+   "statement": "pool ⟨2,1⟩⟨1,2⟩ keeps xo<xc for ever, forgets uniformly, ⟨3,1⟩ ↦ ⟨7,5⟩ lowers the share, and ⟨2,1⟩ ↦ ⟨5,4⟩ breaks the 2:1 invariant",
+   "calls": "uniform_forgetting"
+  },
+  {
+   "name": "no_share_kept_golden",
+   "module": "Becoming.ShareMixing",
+   "statement": "under pool ⟨2,1⟩⟨1,1⟩ no population keeps its share (a*a = a*b+b*b has no solution with b ≥ 1)",
+   "calls": ""
+  },
+  {
+   "name": "rate_between / rate_rowsum_between",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M, v > 0, 0 ≤ lo, lo*v ≤ Mv ≤ hi*v → lo ≤ rate (step M) ≤ hi; row sums bound the rate",
+   "calls": "Representation.rate_le"
+  },
+  {
+   "name": "rate_eq_of_eigen",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M, v > 0, M v = ρ v → rate (step M) = ρ",
+   "calls": "Representation.rate_le"
+  },
+  {
+   "name": "vanishes_iff_eigen / runaway_of_profile",
+   "module": "Becoming.Representation.Perron",
+   "statement": "corollaries: vanishing iff ρ < 1; a profile growing by lo > 1 runs away",
+   "calls": "Representation.vanishes_iff, Representation.unbounded_of_one_lt"
+  },
+  {
+   "name": "rate_lt_one_iff_profile",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M: rate < 1 ↔ ∃ v > 0, ∀ i, (M v) i < v i",
+   "calls": "rate_le_of_profile"
+  },
+  {
+   "name": "rate_transpose",
+   "module": "Becoming.Representation.Perron",
+   "statement": "rate (step Mᵀ) = rate (step M) for every real square M",
+   "calls": "Representation.vanishes_iff, rate_smul, rate_nonneg"
+  },
+  {
+   "name": "rate_lt_one_iff_left_profile",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M: rate < 1 ↔ ∃ w > 0, ∀ j, ∑ i, w i * M i j < w j",
+   "calls": "rate_lt_one_iff_profile, rate_lt_one_iff_transpose"
+  },
+  {
+   "name": "storage_of_left_profile / falling_storage_of_rate_lt_one",
+   "module": "Becoming.Representation.Perron",
+   "statement": "wᵀM ≤ wᵀ makes the weighted total a storage: sublevels are viability kernels; rate < 1 gives such a strictly falling w > 0",
+   "calls": "OperationalSpace.Willems.RelDissipative.ofDet, RelDissipative.sublevel_certifies_kernel"
+  },
+  {
+   "name": "rate_mono",
+   "module": "Becoming.Representation.Perron",
+   "statement": "0 ≤ M ≤ N entrywise → rate (step M) ≤ rate (step N)",
+   "calls": "Representation.rate_bdd"
+  },
+  {
+   "name": "exists_pos_eigen_of_pos",
+   "module": "Becoming.Representation.Perron",
+   "statement": "all entries positive → ∃ ρ > 0, ∃ v > 0, B v = ρ v",
+   "calls": "isCompact_stdSimplex, IsCompact.exists_isMaxOn"
+  },
+  {
+   "name": "pos_eigen_unique",
+   "module": "Becoming.Representation.Perron",
+   "statement": "B > 0, v > 0 eigen at ρ, w ≥ 0, w ≠ 0 eigen at σ → σ = ρ ∧ ∃ c > 0, w = c v",
+   "calls": "rate_eq_of_eigen"
+  },
+  {
+   "name": "exists_pos_eigen_of_primitive / primitive_rate_is_root",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M, 0 < k, M^k > 0 → positive eigenvector at positive ρ, and rate (step M) is that root",
+   "calls": "exists_pos_eigen_of_pos, pos_eigen_unique, rate_eq_of_eigen"
+  },
+  {
+   "name": "primitive_needs_positive_power",
+   "module": "Becoming.Representation.Perron",
+   "statement": "1×1 zero matrix: 0^0 has positive entries, yet no positive eigenvector at positive eigenvalue",
+   "calls": ""
+  },
+  {
+   "name": "leslie_rate / neumann_rate / golden_rate",
+   "module": "Becoming.Representation.Perron",
+   "statement": "rate !![0,2;1,1] = 2; rate !![1/2,1/4;1/4,1/2] = 3/4; rate !![2,1;1,1] = (3+√5)/2",
+   "calls": "rate_eq_of_eigen"
+  }
+ ],
+ "build": {
+  "runs": 13,
+  "unclean": "[] (Becoming.ShareMixing, scratch_build, last run)",
+  "with_axioms": "{} (80 theorems, 85 declarations audited)",
+  "theorem_count": 125,
+  "mathlib_clean": "PerronCertificate.lean: exit 0, no errors, no warnings, no sorry, no private (45 theorems)"
+ },
+ "tests": [
+  {
+   "test": "Core module unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "build-ShareMixing.json, last run after the final edit"
+  },
+  {
+   "test": "Mathlib side compiles with no errors, warnings, sorry or private",
+   "result": "passed",
+   "why": "build-PerronCertificate.txt, exit 0 with empty output on the final file"
+  },
+  {
+   "test": "(b) lister: pool_gap calls Drawn.cross and Drawn.rearrange_eq",
+   "result": "passed",
+   "why": "one step down: pool_gap uses pool_cross_left/right (each uses Drawn.cross) and gap_mul → cross_kept (uses Drawn.rearrange_eq)"
+  },
+  {
+   "test": "(b) lister: bracketed calls Drawn.pool_mono",
+   "result": "passed",
+   "why": "bracketed uses course_mono, whose proof term uses Drawn.pool_mono"
+  },
+  {
+   "test": "(b) lister: positive-parameter mutation_deviation calls run_eq_course and pool_gap",
+   "result": "passed",
+   "why": "uses run_eq_course and course_gap; course_gap → gap_along → pool_gap"
+  },
+  {
+   "test": "(b) one of Mutation.below_always / above_always re-derived from it",
+   "result": "narrowed",
+   "why": "below_always_through_pool is re-derived from mutation_below, the signed pool law (course_kept → pool_kept), because the unsigned Gap of mutation_deviation loses the sign"
+  },
+  {
+   "test": "(a) fixed symmetric pool ⟨2,1⟩⟨1,2⟩ keeps a side and forgets; lock wall false of it (⟨3,1⟩ ↦ ⟨7,5⟩)",
+   "result": "passed",
+   "why": "fixed_symmetric_keeps_side_and_forgets, with decide on the concrete steps"
+  },
+  {
+   "test": "(c) forgets_iff forward at v.carrier = 0 from ⟨1,1⟩, ⟨0,1⟩: gap equals spread at every step",
+   "result": "passed",
+   "why": "no_return_keeps_gap for every u with 0 < u.carrier, u = ⟨1,1⟩ included"
+  },
+  {
+   "test": "Scout Lean predictions: factor e/crossSum, sharpness, no one-step contraction without carriers from carriers, two steps contract",
+   "result": "passed",
+   "why": "course_gap, one_step_factor_sharp, factor_lt_one_iff, two_step_factor"
+  },
+  {
+   "test": "mutation_converges needs 0 < c and is not uniform in the start",
+   "result": "narrowed",
+   "why": "under the critic's scale-free ratio premise c = 0 forces g = 0, so 0 < c is not a premise; the bound depends on the start only through q"
+  },
+  {
+   "test": "Mathlib numerics: golden (3+√5)/2, Neumann 3/4, Leslie 2",
+   "result": "passed",
+   "why": "golden_rate, neumann_rate, leslie_rate through rate_eq_of_eigen; each could fail on the eigen arithmetic"
+  },
+  {
+   "test": "Scout's Python checks",
+   "result": "not-run",
+   "why": "already passed before freezing and cannot fail now (critic)"
+  },
+  {
+   "test": "Recognition test (measured two-way switching or migration closes normalized gaps by e/crossSum)",
+   "result": "not-run",
+   "why": "empirical, Rule 2; no data handled in this lane"
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken from the critic's missed list: Mutation as the v.carrier = 0 pool (run_eq_course, balance_eigen, balance_course); Drawn.rearrange_eq in pool_gap; FreeEnergyCounting.bernoulli for the Bernoulli step; bracketed with bracket_closes; forgets_iff with no_return_keeps_gap; the share-read wall selectThenMix at K = 4 with the fixed symmetric witness and mixing_alone_forgets; rate_rowsum_between and rate_mono (DEBTS row sums, monotonicity); rate_transpose for the strict left profile; LoopReturn.ring_even cited in the docstring. Added: pool_kept, course_kept, mutation_below, signed forms needed for the sign case; primitive_needs_positive_power (why 0 < k).\nLeft: eigen_abs_le_rate (needs complexification; run budget); countReinforced_rises (critic option 1, superseded by option 2); the K = 3 threshold (argued only); the unrestricted mutation_deviation with m, w or d zero (the pool form needs positive counts); the reducible Perron case.\nCut as the critic decided: pool_order_iff, select_order_iff, the corner one-liners, square_contracts, P4.\nNote for row SY's owner: pool_gap is the count face of TwoStateFlow's tv_gen; it should not be built twice.",
+ "stacked_on": "",
+ "doubts": "At this pin the oleans for Mathlib.Analysis.Matrix.Normed (linftyOpNormedRing) and LinearAlgebra.Matrix.Irreducible.Defs (IsPrimitive) are not built. So the rate is taken of step M, the continuous linear map on ι → ℝ with the sup norm. That is the same ∞-operator norm. Primitivity is spelled out as Mathlib's premise: nonneg, with ∃ k > 0, M^k > 0.\n\nThe frozen ∃ ρ > 0 forms elaborated ρ as ℕ, so I annotated them as ℝ.\n\nstorage_of_left_profile drops the unused premise w ≥ 0, and mutation_converges drops 0 < m, which it does not use. Both are stronger forms.\n\nThe lister follows auxiliary declarations to depth 4. Its last run was before a docstring-only edit. The proof terms did not change.\n\nThe numerical checks go through rate_eq_of_eigen.\n\nThe golden-ratio limit of shares is a reading, not proved. The existence proof is classical (compactness).",
+ "report": "Lane perron is built, and both modules are clean. Core Becoming.ShareMixing has 80 theorems with unclean [] and with_axioms {}. The Mathlib-side PerronCertificate.lean has 45 theorems and compiles with no warnings. I used 13 Lean runs, all through the queue: 4 core builds, 6 Mathlib compiles and 3 lister runs. I ran no full suite, deliberately.\n\nCore: this is the two-kind case of Perron–Frobenius, stated on the stock's own counts. One generation, Drawn.pool u v, multiplies the cross gap of two populations by exactly the rule's determinant gap (pool_gap, through Drawn.cross and Drawn.rearrange_eq). The spread of the images is given by an exact identity (pool_spread_eq).\n\nUniform forgetting holds exactly where the others leave carriers, or the carriers leave none (forgets_iff). Its modulus is explicit, through FreeEnergyCounting.bernoulli. That condition is primitivity within CarrierCounts. Courses are bracketed between the courses from v and u, at width (e/crossSum)^(t+1), through Drawn.pool_mono.\n\nReproduction.Mutation is the v.carrier = 0 case (run_eq_course). The deviation from the balance is multiplied by exactly w, through pool_gap. Mutation.below_always is re-derived through the signed pool law. Convergence to the balance holds at a scale-free rate.\n\nThere are two walls:\n- The share-read wall: selection by the proportional reading, followed by the same fixed mixing, keeps two mirrored courses four to one apart in cross ratio for ever, while the mixing alone forgets.\n- A fixed rule can keep a side for ever and still forget.\n\nCalibration: under pool ⟨2,1⟩⟨1,1⟩ no population keeps its share.\n\nMathlib side: these are the Collatz–Wielandt bounds on Representation.rate. The rate equals the eigenvalue of any positive eigenvector. The rate is below one exactly where some positive profile, right or left, strictly falls. The rate of Mᵀ is the rate of M. A falling left weighting is a Willems storage, so its sublevels certify viability kernels (sublevel_certifies_kernel). The rate is monotone in the strengths.\n\nPerron's theorem is proved for positive matrices: existence by compactness, and uniqueness up to scale through rate_eq_of_eigen. For primitive matrices it gives a positive eigenvector, and the rate is the Perron root. This closes the debt in 08-METHOD and DEBTS for primitive webs: \"the rate is not shown to be the Perron root\". The numerical checks pass: the golden step gives (3+√5)/2, the Neumann step 3/4 and the Leslie step 2.\n\nNarrowed:\n- The sign case comes from the signed mutation_below, not from the unsigned mutation_deviation.\n- Mathlib's matrix norm and IsPrimitive are not compiled at the pin, so I worked with the operator and spelled out the premise.\n\nNot proved: simplicity and dominance of the root, |λ| ≤ rate, the reducible case, and the n-kind settling of proportions.\n\nNo frozen statement turned out false."
+}

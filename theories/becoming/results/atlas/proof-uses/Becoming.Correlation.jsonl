@@ -1,0 +1,50 @@
+{"name": "Becoming.Correlation.Below.brecOn", "uses": []}
+{"name": "Becoming.Correlation.Below.refl", "uses": []}
+{"name": "Becoming.Correlation.Falling.and", "uses": ["Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.Correlation.Falling.not", "uses": ["Becoming.ListTests.false_of_not"]}
+{"name": "Becoming.Correlation.ProductWeighting.cross", "uses": ["Becoming.Correlation.ProductWeighting.onFalse", "Becoming.Correlation.ProductWeighting.onTrue", "Becoming.Naturals.mul_mul_mul_comm"]}
+{"name": "Becoming.Correlation.ProductWeighting.harris", "uses": ["Becoming.Correlation.ProductWeighting.mass_step", "Becoming.Correlation.ProductWeighting.nil", "Becoming.Correlation.ProductWeighting.whole_succ", "Becoming.Correlation.ProductWeighting.whole_zero", "Becoming.Correlation.Rising.slice", "Becoming.Correlation.Rising.slice_le", "Becoming.Correlation.base_le", "Becoming.Correlation.harris_step", "Becoming.FreeEnergyCounting.rearrange"]}
+{"name": "Becoming.Correlation.ProductWeighting.harris_falling", "uses": ["Becoming.ConditionalWeights.mass_and_comm", "Becoming.ConditionalWeights.mass_split", "Becoming.Correlation.Falling.not", "Becoming.Correlation.ProductWeighting.rising_falling_anticorrelate", "Becoming.Correlation.ProductWeighting.whole", "Becoming.Correlation.cancel_cross", "Becoming.Naturals.add_congr"]}
+{"name": "Becoming.Correlation.ProductWeighting.mass_step", "uses": ["Becoming.ConditionalWeights.entry_mul_left", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.Correlation.ProductWeighting.onFalse", "Becoming.Correlation.ProductWeighting.onTrue", "Becoming.Naturals.add_congr", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_add", "Becoming.Typicality.total_congr_mem", "Becoming.Typicality.total_extend", "Becoming.Typicality.total_mul"]}
+{"name": "Becoming.Correlation.ProductWeighting.nil", "uses": []}
+{"name": "Becoming.Correlation.ProductWeighting.onFalse", "uses": []}
+{"name": "Becoming.Correlation.ProductWeighting.onTrue", "uses": []}
+{"name": "Becoming.Correlation.ProductWeighting.rising_falling_anticorrelate", "uses": ["Becoming.ConditionalWeights.mass_split", "Becoming.Correlation.Falling.not", "Becoming.Correlation.ProductWeighting.harris", "Becoming.Correlation.ProductWeighting.whole", "Becoming.Correlation.cancel_cross"]}
+{"name": "Becoming.Correlation.ProductWeighting.whole", "uses": ["Becoming.Correlation.ProductWeighting.mass_step", "Becoming.Correlation.ProductWeighting.nil", "Becoming.Correlation.ProductWeighting.whole_succ", "Becoming.Correlation.ProductWeighting.whole_zero", "Becoming.Naturals.add_congr", "Becoming.add_mul_split"]}
+{"name": "Becoming.Correlation.ProductWeighting.whole_succ", "uses": []}
+{"name": "Becoming.Correlation.ProductWeighting.whole_zero", "uses": []}
+{"name": "Becoming.Correlation.Rising.and", "uses": ["Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.Correlation.Rising.not", "uses": ["Becoming.ListTests.false_of_not"]}
+{"name": "Becoming.Correlation.Rising.slice", "uses": []}
+{"name": "Becoming.Correlation.Rising.slice_le", "uses": ["Becoming.Correlation.Below.refl", "Becoming.mass_mono"]}
+{"name": "Becoming.Correlation.Witness.agree_table", "uses": []}
+{"name": "Becoming.Correlation.Witness.below_ff_ft", "uses": []}
+{"name": "Becoming.Correlation.Witness.below_ff_tf", "uses": ["Becoming.Correlation.Below.refl"]}
+{"name": "Becoming.Correlation.Witness.below_ft_tt", "uses": ["Becoming.Correlation.Below.refl"]}
+{"name": "Becoming.Correlation.Witness.below_tf_tt", "uses": []}
+{"name": "Becoming.Correlation.Witness.premises_needed", "uses": ["Becoming.Correlation.entry_rising"]}
+{"name": "Becoming.Correlation.Witness.product_not_needed", "uses": ["Becoming.Correlation.ProductWeighting.cross", "Becoming.Correlation.Witness.agree_table", "Becoming.Correlation.Witness.below_ff_ft", "Becoming.Correlation.Witness.below_ff_tf", "Becoming.Correlation.Witness.below_ft_tt", "Becoming.Correlation.Witness.below_tf_tt", "Becoming.Typicality.mem_courses_iff"]}
+{"name": "Becoming.Correlation.base_le", "uses": []}
+{"name": "Becoming.Correlation.cancel_cross", "uses": ["Becoming.add_mul_split", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Correlation.entry_rises", "uses": ["Becoming.Correlation.Below.brecOn"]}
+{"name": "Becoming.Correlation.entry_rising", "uses": ["Becoming.Correlation.entry_rises"]}
+{"name": "Becoming.Correlation.form_le", "uses": []}
+{"name": "Becoming.Correlation.harris", "uses": ["Becoming.Correlation.ProductWeighting.harris", "Becoming.Correlation.weight_product"]}
+{"name": "Becoming.Correlation.harris_falling", "uses": ["Becoming.Correlation.ProductWeighting.harris_falling", "Becoming.Correlation.weight_product"]}
+{"name": "Becoming.Correlation.harris_step", "uses": ["Becoming.Correlation.form_le", "Becoming.Correlation.pair_product", "Becoming.Correlation.pair_times_sum", "Becoming.Naturals.add_congr", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.Correlation.joint_at_least_product", "uses": ["Becoming.ConditionalWeights.whole_typical", "Becoming.Correlation.Rising.and", "Becoming.Correlation.harris", "Becoming.Correlation.joint_of_pairwise"]}
+{"name": "Becoming.Correlation.joint_failure_at_least_product", "uses": ["Becoming.ConditionalWeights.whole_typical", "Becoming.Correlation.Falling.and", "Becoming.Correlation.harris_falling", "Becoming.Correlation.joint_of_pairwise"]}
+{"name": "Becoming.Correlation.joint_of_pairwise", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.Correlation.mass_entry_zero", "uses": []}
+{"name": "Becoming.Correlation.mass_succ", "uses": ["Becoming.Correlation.ProductWeighting.mass_step", "Becoming.Correlation.weight_product"]}
+{"name": "Becoming.Correlation.mono_step", "uses": ["Becoming.Correlation.share_step", "Becoming.Naturals.add_congr", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.Correlation.pair_product", "uses": ["Becoming.Correlation.regroup", "Becoming.Naturals.add_congr", "Becoming.Naturals.mul_mul_mul_comm", "Becoming.add_mul_split"]}
+{"name": "Becoming.Correlation.pair_times_sum", "uses": ["Becoming.Correlation.regroup", "Becoming.Naturals.add_congr", "Becoming.Naturals.mul_right_comm", "Becoming.add_mul_split"]}
+{"name": "Becoming.Correlation.record_never_lowers", "uses": ["Becoming.ConditionalWeights.mass_restrict", "Becoming.ConditionalWeights.whole_restrict", "Becoming.ConditionalWeights.whole_typical", "Becoming.Correlation.harris"]}
+{"name": "Becoming.Correlation.regroup", "uses": []}
+{"name": "Becoming.Correlation.rising_falling_anticorrelate", "uses": ["Becoming.Correlation.ProductWeighting.rising_falling_anticorrelate", "Becoming.Correlation.weight_product"]}
+{"name": "Becoming.Correlation.rising_share_mono", "uses": ["Becoming.Correlation.Rising.slice", "Becoming.Correlation.Rising.slice_le", "Becoming.Correlation.mass_succ", "Becoming.Correlation.mono_step", "Becoming.FreeEnergyCounting.rearrange"]}
+{"name": "Becoming.Correlation.rising_share_mono_iff", "uses": ["Becoming.Correlation.entry_rising", "Becoming.Correlation.mass_entry_zero", "Becoming.Correlation.rising_share_mono", "Becoming.Naturals.le_of_add_le_add_left"]}
+{"name": "Becoming.Correlation.share_step", "uses": ["Becoming.Correlation.regroup", "Becoming.Naturals.add_congr", "Becoming.Naturals.mul_right_comm", "Becoming.add_mul_split"]}
+{"name": "Becoming.Correlation.steps_product", "uses": []}
+{"name": "Becoming.Correlation.weight_product", "uses": []}

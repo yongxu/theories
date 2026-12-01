@@ -1,0 +1,24 @@
+Home of record falling-exactly-off-what-returns (row MP, lane conley)
+
+Chapter: theories/becoming/chapters/02-MAP.md
+Section: "2. Return and attraction" (anchor #return)
+Placement: two new paragraphs, the theorem and its calibration, after the paragraph at
+#r-reaching-before-and-after-a-juncture (the last theorem paragraph of section 2) and before the
+line "Earlier modules state cases on frames, at their scope:".
+Why there: the register (owed item 4) asked for a home beside #r-attraction-is-not-returning. The
+paragraph also uses #r-basins-of-a-determined-law (every listed course enters what returns) and the
+juncture (the "Definition. 机" line before #r-every-loss-passes-a-juncture), so it follows the
+juncture paragraphs and every word it uses is defined above it. If the integrator keeps it right
+beside attraction instead, put it after #r-basins-of-a-determined-law; the juncture for itself is
+glossed inline, so the paragraph reads the same there.
+Link check: the crosswalk target in crosswalk-edits.json quotes "a finite form of Conley's split,
+not his theorem", which is verbatim in the theorem paragraph below.
+
+----- paragraphs to insert (between the two markers) -----
+
+<a id="r-falling-exactly-off-what-returns"></a>
+**Theorem** (any type; any process). For any process, a reading into `Nat` that never rises along a step has one value at configurations that reach each other (`ConleySplit.level_where_undone`). Under a determined law with returning decided, some reading never rises, is `0` exactly where the configuration returns and falls along a step exactly where it does not, exactly when every course meets a returning configuration (`ConleySplit.split_iff_enters`, through `Lasting.orbit_reaches_iff_variant`). With equality decided and every configuration listed, the number of steps to a returning configuration is such a reading, at most the number of reached configurations that do not return (`ConleySplit.returning_split`, `ConleySplit.returnRank_bound`); counting on has none (`ConleySplit.succ_no_split`, by `falls_not_recurring`). For a process on listed configurations with equality and steps decided, the number of configurations reached never rises and falls along a step exactly where the step cannot be undone (`ConleySplit.reach_split`). A reading that does so and is also `0` exactly where the configuration returns exists exactly when no configuration is a juncture for itself, one that returns and has a step that cannot be undone (`ConleySplit.zero_split_iff_no_juncture`; witnesses `Fork3`, which has such a configuration, and `Join3`, which branches and has none). A determined law has no juncture, so on listed configurations its split, without the bound, is a case (`ConleySplit.law_zero_split`). There is no topology and no chain recurrence, and a reading `0` on every returning configuration does not separate one cycle from another: a finite form of Conley's split, not his theorem ([record](../results/records/falling-exactly-off-what-returns.md)).
+
+**Calibration.** If every law on a type has a reading that falls along a step exactly where the configuration does not return, any two configurations satisfy `¬ x = y ∨ ¬ ¬ x = y` (`ConleySplit.split_needs_wem`); if every law has one that is `0` exactly where the configuration returns, `x = y ∨ ¬ x = y` (`ConleySplit.zero_level_decides`). Neither uses a list. On a listed type, decided apartness gives every law a split whose zero clause is `¬ ¬` returning (`ConleySplit.split_of_apartness`).
+
+----- end -----

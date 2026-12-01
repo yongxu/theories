@@ -1,0 +1,49 @@
+{"name": "Becoming.RingTurns.Link.comp", "uses": []}
+{"name": "Becoming.RingTurns.Link.keeps", "uses": []}
+{"name": "Becoming.RingTurns.Reflects.comp", "uses": ["Becoming.RingTurns.Reflects.keeps", "Becoming.RingTurns.reflect_twice"]}
+{"name": "Becoming.RingTurns.Reflects.keeps", "uses": []}
+{"name": "Becoming.RingTurns.Reflects.link", "uses": ["Becoming.RingTurns.Reflects.keeps", "Becoming.RingTurns.le_of_eq_of_le", "Becoming.RingTurns.sub_le_sub_left'"]}
+{"name": "Becoming.RingTurns.around_link", "uses": ["Becoming.RingTurns.Link.comp", "Becoming.RingTurns.around_q"]}
+{"name": "Becoming.RingTurns.around_q", "uses": ["Becoming.RingTurns.flips_three", "Becoming.RingTurns.odd_add", "Becoming.RingTurns.odd_add_cond", "Becoming.RingTurns.returnMap_append", "Becoming.RingTurns.reversals_add", "Becoming.RingTurns.segment"]}
+{"name": "Becoming.RingTurns.count_late", "uses": ["Becoming.RingTurns.le_of_eq_of_le"]}
+{"name": "Becoming.RingTurns.divide", "uses": []}
+{"name": "Becoming.RingTurns.even_returns", "uses": ["Becoming.BandRest.rests_on_band", "Becoming.RingTurns.Link.keeps", "Becoming.RingTurns.around_link", "Becoming.RingTurns.count_late", "Becoming.RingTurns.divide", "Becoming.RingTurns.sampled", "Becoming.RingTurns.within", "Becoming.le_dest"]}
+{"name": "Becoming.RingTurns.flips_not", "uses": []}
+{"name": "Becoming.RingTurns.flips_three", "uses": []}
+{"name": "Becoming.RingTurns.flips_xor", "uses": []}
+{"name": "Becoming.RingTurns.le_of_eq_of_le", "uses": []}
+{"name": "Becoming.RingTurns.none_even", "uses": ["Becoming.RingTurns.reversals_none"]}
+{"name": "Becoming.RingTurns.odd_add", "uses": ["Becoming.RingTurns.flips_not"]}
+{"name": "Becoming.RingTurns.odd_add_cond", "uses": []}
+{"name": "Becoming.RingTurns.odd_double", "uses": []}
+{"name": "Becoming.RingTurns.odd_returns", "uses": ["Becoming.RingTurns.Link.keeps", "Becoming.RingTurns.around_link", "Becoming.RingTurns.count_late", "Becoming.RingTurns.divide", "Becoming.RingTurns.sampled", "Becoming.RingTurns.within", "Becoming.RunTurns.reversing_period_two", "Becoming.le_dest"]}
+{"name": "Becoming.RingTurns.one_link", "uses": []}
+{"name": "Becoming.RingTurns.one_link_keeping", "uses": ["Becoming.RingTurns.even_returns", "Becoming.RingTurns.one_link"]}
+{"name": "Becoming.RingTurns.one_link_reversing", "uses": ["Becoming.RingTurns.odd_returns", "Becoming.RingTurns.one_link"]}
+{"name": "Becoming.RingTurns.pair_four", "uses": []}
+{"name": "Becoming.RingTurns.pass", "uses": []}
+{"name": "Becoming.RingTurns.reflect_twice", "uses": ["Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.RingTurns.reflecting_never_one_circuit", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.RingTurns.Reflects.keeps", "Becoming.RingTurns.odd_double", "Becoming.RingTurns.reflect_twice", "Becoming.RingTurns.reflecting_returns", "Becoming.RingTurns.within"]}
+{"name": "Becoming.RingTurns.reflecting_returns", "uses": ["Becoming.RingTurns.Reflects.comp", "Becoming.RingTurns.Reflects.keeps", "Becoming.RingTurns.around_q", "Becoming.RingTurns.ring_return", "Becoming.RingTurns.within", "Becoming.le_dest"]}
+{"name": "Becoming.RingTurns.rest_of_reflection", "uses": []}
+{"name": "Becoming.RingTurns.returnMap_append", "uses": []}
+{"name": "Becoming.RingTurns.returnMap_same", "uses": []}
+{"name": "Becoming.RingTurns.returnMap_twist", "uses": []}
+{"name": "Becoming.RingTurns.reversals_add", "uses": []}
+{"name": "Becoming.RingTurns.reversals_none", "uses": []}
+{"name": "Becoming.RingTurns.reversals_twist", "uses": []}
+{"name": "Becoming.RingTurns.ring_rest_iff", "uses": ["Becoming.RingTurns.ring_return"]}
+{"name": "Becoming.RingTurns.ring_return", "uses": ["Becoming.RingTurns.pass", "Becoming.RingTurns.returnMap_append"]}
+{"name": "Becoming.RingTurns.sampled", "uses": ["Becoming.RingTurns.ring_return"]}
+{"name": "Becoming.RingTurns.segment", "uses": ["Becoming.RingTurns.le_of_eq_of_le", "Becoming.RingTurns.odd_add_cond"]}
+{"name": "Becoming.RingTurns.shift_exact", "uses": ["Becoming.Naturals.succ_ne_zero", "Becoming.RingTurns.none_even", "Becoming.RingTurns.pass", "Becoming.RingTurns.reflecting_returns", "Becoming.RingTurns.returnMap_same"]}
+{"name": "Becoming.RingTurns.shift_meets", "uses": ["Becoming.RingTurns.Reflects.link", "Becoming.RingTurns.none_even"]}
+{"name": "Becoming.RingTurns.sub_le_sub_left'", "uses": []}
+{"name": "Becoming.RingTurns.twist_odd", "uses": ["Becoming.RingTurns.reversals_twist"]}
+{"name": "Becoming.RingTurns.twist_reflects", "uses": []}
+{"name": "Becoming.RingTurns.twisted_exact", "uses": ["Becoming.RingTurns.pass", "Becoming.RingTurns.reflecting_never_one_circuit", "Becoming.RingTurns.reflecting_returns", "Becoming.RingTurns.returnMap_twist", "Becoming.RingTurns.twist_odd", "Becoming.RingTurns.twist_reflects", "Becoming.le_dest"]}
+{"name": "Becoming.RingTurns.twisted_meets", "uses": ["Becoming.RingTurns.Reflects.link", "Becoming.RingTurns.twist_odd", "Becoming.RingTurns.twist_reflects"]}
+{"name": "Becoming.RingTurns.wall_neither", "uses": ["Becoming.Law.orbit_add", "Becoming.RingTurns.one_link", "Becoming.RunTurns.ThreeCycle.keeps", "Becoming.RunTurns.ThreeCycle.neither", "Becoming.RunTurns.ThreeCycle.returns"]}
+{"name": "Becoming.RingTurns.wall_rest_of_odd_loop", "uses": ["Becoming.RingTurns.Reflects.link", "Becoming.RingTurns.rest_of_reflection"]}
+{"name": "Becoming.RingTurns.wall_unbounded", "uses": ["Becoming.Naturals.ne_of_lt", "Becoming.RingTurns.one_link"]}
+{"name": "Becoming.RingTurns.within", "uses": []}

@@ -66,6 +66,8 @@ That the protected condition is basic and each gain is generative content realiz
 - related, not a proved adapter: [alignment-direction-under-widening](alignment-direction-under-widening.md). Turns the alignment direction's §3 statement that the priority of basic conditions is not implied by living significance and rejects some aggregate compensation into a checked claim.
 - related, not a proved adapter: [relational-generative-comparison](relational-generative-comparison.md). Uses the same ComparisonPrinciple (C); that result's C-dependent strict comparison keeps its scope.
 
+**Used by:** [meaningful-statements-by-scale-type](meaningful-statements-by-scale-type.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

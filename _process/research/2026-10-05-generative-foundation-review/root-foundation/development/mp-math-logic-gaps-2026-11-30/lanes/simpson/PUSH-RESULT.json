@@ -1,0 +1,251 @@
+{
+ "lane": "simpson",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/overlay/Becoming/PooledShares.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/overlay/Becoming/PooledSelection.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/build-PooledShares.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/build-PooledSelection.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/uses/PrintUses.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/uses/uses.txt"
+ ],
+ "modules": [
+  "Becoming.PooledShares",
+  "Becoming.PooledSelection"
+ ],
+ "theorems": [
+  {
+   "name": "Becoming.ConditionalWeights.Share.Same.trans",
+   "module": "Becoming.PooledShares",
+   "statement": "0 < b.whole → a.Same b → b.Same c → a.Same c (declared in namespace ConditionalWeights, so h.trans reaches it)",
+   "calls": "Naturals.mul_right_comm"
+  },
+  {
+   "name": "Becoming.PooledShares.share_split",
+   "module": "Becoming.PooledShares",
+   "statement": "share l w e = pool (share l (restrict r w) e) (share l (restrict (fun x => !r x) w) e), no premise",
+   "calls": "ConditionalWeights.mass_split, ConditionalWeights.mass_restrict"
+  },
+  {
+   "name": "Becoming.PooledShares.kept_under_every_weighting",
+   "module": "Becoming.PooledShares",
+   "statement": "every stratum of arm c ≤ every stratum of arm t → pooled c ≤ pooled t under all weightings wc, wt",
+   "calls": "PooledShares.poolAll_le_of_cross, preimage_of_mem_map"
+  },
+  {
+   "name": "Becoming.PooledShares.heavy_weight_decides",
+   "module": "Becoming.PooledShares",
+   "statement": "Below u x → Below (pool (scale K u) v) (pool (scale K x) y) with K = heavyWeight u x v y = u.part·y.whole + v.part·x.whole + v.part·y.whole + 1, no premise",
+   "calls": "PooledShares.below_of_heavy, PooledShares.big_enough"
+  },
+  {
+   "name": "Becoming.PooledShares.heavy_pair_decides",
+   "module": "Becoming.PooledShares",
+   "statement": "Below u x → ∃ k, 0 < k ∧ Below (pool (scale k u) v) (pool (scale k x) y)",
+   "calls": "PooledShares.heavy_weight_decides"
+  },
+  {
+   "name": "Becoming.PooledShares.total_bump",
+   "module": "Becoming.PooledShares",
+   "statement": "Distinct σ → i ∈ σ → total σ (fun k => bumpAt i e k * q k) = e * q i + total σ q, bumpAt i e k = 1 + (if k = i then e else 0)",
+   "calls": "total_le_at, le_total_of_mem, total_congr, total_add"
+  },
+  {
+   "name": "Becoming.PooledShares.pool_bumped",
+   "module": "Becoming.PooledShares",
+   "statement": "Distinct σ → i ∈ σ → poolAll (σ.map fun k => scale (bumpAt i e k) (f k)) = pool (scale e (f i)) (poolAll (σ.map f))",
+   "calls": "PooledShares.total_bump, PooledShares.poolAll_map"
+  },
+  {
+   "name": "Becoming.PooledShares.kept_every_positive_weighting_list_iff",
+   "module": "Becoming.PooledShares",
+   "statement": "[DecidableEq K], Distinct σ: (∀ wc wt positive on σ, (poolAll (σ.map scale wc c)).le (poolAll (σ.map scale wt t))) ↔ ∀ i ∈ σ, ∀ j ∈ σ, (c i).le (t j); no premise on the shares",
+   "calls": "PooledShares.heavy_pair_decides, PooledShares.pool_bumped (⇒); PooledShares.kept_under_every_weighting (⇐)"
+  },
+  {
+   "name": "Becoming.PooledShares.kept_every_positive_weighting_iff",
+   "module": "Becoming.PooledShares",
+   "statement": "(∀ i j k l > 0, (pool (scale i c₁) (scale j c₂)).le (pool (scale k t₁) (scale l t₂))) ↔ c₁≤t₁ ∧ c₁≤t₂ ∧ c₂≤t₁ ∧ c₂≤t₂, no premise",
+   "calls": "PooledShares.kept_every_positive_weighting_list_iff at [true, false], PooledShares.two_strata"
+  },
+  {
+   "name": "Becoming.PooledShares.own_mix_beats_iff",
+   "module": "Becoming.PooledShares",
+   "statement": "(∃ k j > 0, Below r (pool (scale k x) (scale j y))) ↔ Below r x ∨ Below r y",
+   "calls": "PooledShares.own_mix_above (which calls heavy_pair_decides)"
+  },
+  {
+   "name": "Becoming.PooledShares.poolAll_le_of_alike",
+   "module": "Becoming.PooledShares",
+   "statement": "grounded lower arm, each (c k).le (t k), alike weights Same ⟨c_k.whole, C⟩ ⟨t_k.whole, T⟩ → (poolAll (σ.map c)).le (poolAll (σ.map t))",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledShares.pooled_le_of_alike_record",
+   "module": "Becoming.PooledShares",
+   "statement": "two strata z/!z, arms x/!x of one weighting: inside, outside stratum comparisons and (share W₀ z).Same (share W₁ z) → pooled arm comparison",
+   "calls": "PooledShares.share_split, PooledShares.poolAll_le_of_alike, ConditionalWeights.whole_restrict"
+  },
+  {
+   "name": "Becoming.PooledShares.pooled_le_of_independent_arm",
+   "module": "Becoming.PooledShares",
+   "statement": "product weighting w₁ c.1 * w₂ c.2, stratum on c.1, arm on c.2: the two stratum comparisons alone give the pooled comparison",
+   "calls": "ConditionalWeights.restrict_independent, ConditionalWeights.Share.Same.trans, ConditionalWeights.mass_restrict_le, PooledShares.pooled_le_of_alike_record"
+  },
+  {
+   "name": "Becoming.PooledShares.Witness.reversal_on_records",
+   "module": "Becoming.PooledShares",
+   "statement": "eight listed cells: treated above untreated in each stratum (1/5>0/1, 1/1>4/5), below when pooled (2/6<4/6); stratum shares evaluated",
+   "calls": "PooledShares.share_split, PooledShares.Witness.reversal"
+  },
+  {
+   "name": "Becoming.PooledShares.Witness.alike_needed",
+   "module": "Becoming.PooledShares",
+   "statement": "¬ (∀ l w x z e on Cell, inside → outside → pooled comparison), i.e. pooled_le_of_alike_record without alike is false",
+   "calls": "PooledShares.Witness.reversal_on_records"
+  },
+  {
+   "name": "Becoming.PooledShares.Witness.grounded_needed",
+   "module": "Becoming.PooledShares",
+   "statement": "¬ (∀ σ c t, each → alike → pooled ≤), refuted at c = ⟨1,0⟩,⟨0,1⟩, t = ⟨0,0⟩,⟨0,1⟩ (representation hygiene)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledShares.Witness.alike_keeps",
+   "module": "Becoming.PooledShares",
+   "statement": "same stratum rates, alike weights: pooled 4/10 below 6/10, as in each stratum (evaluation)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledSelection.meanShare_balance",
+   "module": "Becoming.PooledSelection",
+   "statement": "a p + b p = 1 on ps → total ps b * weighted ps w a + discord = weighted ps w b * total ps a + concord",
+   "calls": "SelectionTerm.covariation"
+  },
+  {
+   "name": "Becoming.PooledSelection.selects_for_iff_above",
+   "module": "Becoming.PooledSelection",
+   "statement": "binary amount: discord < concord ↔ Below (meanShare ps w b) (meanShare ps w a); twin not_for_iff_not_above: concord ≤ discord ↔ (meanShare a).le (meanShare b)",
+   "calls": "SelectionTerm.lt_iff_of_balance"
+  },
+  {
+   "name": "Becoming.PooledSelection.meanShare_whole",
+   "module": "Becoming.PooledSelection",
+   "statement": "meanShare (whole gs) w a = poolAll (gs.map fun g => meanShare g w a)",
+   "calls": "SelectionLevels.whole_weighted, SelectionLevels.whole_total, PooledShares.poolAll_map"
+  },
+  {
+   "name": "Becoming.PooledSelection.among_for_of_rises_sized",
+   "module": "Becoming.PooledSelection",
+   "statement": "any amount, any group sizes: common multiple n > 0, concordWithinBy ≤ discordWithinBy, whole rises → discordMeans < concordMeans",
+   "calls": "SelectionLevels.rises_iff_sized"
+  },
+  {
+   "name": "Becoming.PooledSelection.means_by_one",
+   "module": "Becoming.PooledSelection",
+   "statement": "groups of m members: concordMeans gs (fun _ => 1) = m·m·concordAmong and discordMeans gs (fun _ => 1) = m·m·discordAmong",
+   "calls": "SelectionLevels.pairs_context, SelectionLevels.among_by_one"
+  },
+  {
+   "name": "Becoming.PooledSelection.means_lt_iff_among",
+   "module": "Becoming.PooledSelection",
+   "statement": "groups of m > 0 members: discordMeans (factor one) < concordMeans ↔ discordAmong < concordAmong",
+   "calls": "PooledSelection.means_by_one, SelectionLevels.square_lt_iff"
+  },
+  {
+   "name": "Becoming.PooledSelection.reversal_forces_among_means",
+   "module": "Becoming.PooledSelection",
+   "statement": "common multiple n > 0, binary, every group carriers' mean ≤ others', whole others' strictly below carriers' → discordMeans < concordMeans",
+   "calls": "PooledSelection.among_for_of_rises_sized, PooledSelection.not_for_iff_not_above, PooledSelection.selects_for_iff_above"
+  },
+  {
+   "name": "Becoming.PooledSelection.pooled_not_above_of_alike",
+   "module": "Becoming.PooledSelection",
+   "statement": "g.length·c g = n, 0 < n, c g·total g a = d, binary, every group carriers' mean ≤ others' → same in whole",
+   "calls": "PooledShares.poolAll_le_of_alike, PooledSelection.meanShare_whole, PooledSelection.alike_weights"
+  },
+  {
+   "name": "Becoming.PooledSelection.EveryGroupAgainst.every_group_against_whole_for",
+   "module": "Becoming.PooledSelection",
+   "statement": "two groups of five: carriers below in each group (2<3, 0<1), above in the whole (8/5>7/5), means select for",
+   "calls": "PooledSelection.reversal_forces_among_means"
+  },
+  {
+   "name": "Becoming.PooledSelection.EveryGroupAgainst.alike_needed",
+   "module": "Becoming.PooledSelection",
+   "statement": "¬ (pooled_not_above_of_alike without alike), refuted at c ≡ 1, n = 5 on these groups (carriers 4/5 against 1/5)",
+   "calls": "PooledShares.not_le_of_below"
+  },
+  {
+   "name": "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed",
+   "module": "Becoming.PooledSelection",
+   "statement": "¬ (pooled_not_above_of_alike without 0 < n), refuted at c ≡ 0, n = d = 0 (representation hygiene)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledSelection.AmongWinsCase.among_forced",
+   "module": "Becoming.PooledSelection",
+   "statement": "on SelectionLevels.AmongWins data: discordAmong groups offspring holds < concordAmong groups offspring holds (the stock's own among order)",
+   "calls": "PooledSelection.reversal_forces_among_means, PooledSelection.means_lt_iff_among"
+  }
+ ],
+ "build": {
+  "runs": 12,
+  "unclean": "[] for both modules (final joint run, build-PooledShares.json = build-PooledSelection.json)",
+  "with_axioms": "{} for both: PooledShares 43 theorems / 52 declarations, PooledSelection 27 theorems / 34 declarations",
+  "theorem_count": 70,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "(a) both modules build, unclean [] and with_axioms {}; frozen statements unchanged (iff no premise, grounded on lower arm only, independent-arm theorem as written)",
+   "result": "passed",
+   "why": "The final joint scratch build is clean. kept_every_positive_weighting_iff keeps its frozen statement; only its proof changed."
+  },
+  {
+   "test": "(b) lister shows the frozen calls",
+   "result": "passed",
+   "why": "uses.txt was reprinted after the final build. My printer, which follows auxiliary declarations, and the atlas kit's aaRow (copied verbatim) both show all 35 claimed calls. One route changed. The two-strata iff now calls kept_every_positive_weighting_list_iff, whose ⇒ calls heavy_pair_decides and whose ⇐ calls kept_under_every_weighting, which calls poolAll_le_of_cross. So the frozen calls are one step removed."
+  },
+  {
+   "test": "(c) reversal_on_records reaches its pooled conjunct through share_split",
+   "result": "met-by-construction",
+   "why": "The share_split rewrite is there, but it runs over evaluated (rfl) stratum shares, as the reader found. The witness does its work in the new Witness.alike_needed, which refutes pooled_le_of_alike_record without alike."
+  },
+  {
+   "test": "(d) no theorem called Simpson's; 'not shown' names confounder against mediator",
+   "result": "passed",
+   "why": "Checked with grep. 'Simpson' appears only in credits and as the phenomenon's name."
+  },
+  {
+   "test": "F1 end form: stock SelectionLevels.among_for_of_rises is a case of among_for_of_rises_sized",
+   "result": "passed",
+   "why": "StockCase.among_for_of_rises_is_case in uses/PrintUses.lean states the stock law word for word. It is proved from among_for_of_rises_sized, within_by_one and means_lt_iff_among, with whole_nil at size zero. Lean prints that it depends on no axioms. It is kept outside the core so the stock statement is not stated twice."
+  },
+  {
+   "test": "necessity witnesses for the substantive premises (alike, on records and on groups)",
+   "result": "passed",
+   "why": "Witness.alike_needed and EveryGroupAgainst.alike_needed are Lean refutations (¬∀) of the alike-free statements."
+  },
+  {
+   "test": "grounded_needed and positive_multiple_needed",
+   "result": "met-by-construction",
+   "why": "Both are now refutations of the statement itself. They are still evaluations at degenerate shares or factors, and are told as representation hygiene."
+  },
+  {
+   "test": "scout test 4 (Rule 2: what counts against an applied reading)",
+   "result": "met-by-construction",
+   "why": "It is written beforehand into both module docstrings. No measured case exists to run it against."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "Critic's amended pooled_not_above_of_alike with no positivity premise (common, alike, binary, each → whole carriers' mean ≤ others').",
+   "counterexample": "EveryGroupAgainst's groups with c ≡ 0 and n = d = 0. common and alike hold vacuously, carriers lie below in each group, and the whole has them above (8/5 against 7/5). Checked in Lean as EveryGroupAgainst.positive_multiple_needed. This was found by the first implementer and still stands.",
+   "end_form": "pooled_not_above_of_alike with 0 < n, which is weaker than the scout's 0 < n·|whole|. Its substantive premise, alike, is now shown necessary by EveryGroupAgainst.alike_needed at c ≡ 1, n = 5."
+  }
+ ],
+ "taken_and_left": "Per finding:\n- F1 (taken, pushed to the end): stated among_for_of_rises_sized (any amount, any sizes) via rises_iff_sized, and reversal_forces_among_means is now its binary corollary. Added the bridge means_by_one / means_lt_iff_among (pairs_context, among_by_one). The stock among_for_of_rises is checked as a case in the receipts file, not re-declared in the core (FREEZE 4). Not done: moving the sized law into SelectionLevels so the stock proof calls it, because that edits a landed module.\n- F2 (taken): rewrote the Siblings paragraph. PooledSelection's real calls are named (covariation, rises_iff_sized, poolAll_le_of_alike); rises_iff_within_of_alike is \"pointed to, not called\".\n- F3 (taken): def heavyWeight and theorem heavy_weight_decides with the weight in place; heavy_pair_decides is its ∃ corollary.\n- F4 (taken): kept_every_positive_weighting_list_iff (Distinct σ, DecidableEq), with bumpAt / total_bump / pool_bumped, calling the stock total_le_at and le_total_of_mem. PooledShares now imports Becoming.Dissipation. The two-strata iff is re-proved as its case at [true, false].\n- F5 (taken): among_forced now concludes discordAmong < concordAmong through means_lt_iff_among.\n- F6 (taken): grounded_needed is a ¬∀ of poolAll_le_of_alike without grounding. reversal_on_records is told as evaluated. Added Witness.alike_needed, which makes the record witness refute the alike-free record law. Test (c) is still reported as met by construction.\n- F7 (taken): added EveryGroupAgainst.alike_needed (c ≡ 1, n = 5); positive_multiple_needed is relabelled as hygiene.\n- F8 (taken): it is now Becoming.ConditionalWeights.Share.Same.trans, declared from PooledShares.lean.\n- F9 (taken): 'does not select for' in both places.\n- F10 (taken): reran the uses print after the final build, adding the atlas aaRow; both printers agree.\n- Left: within_for_of_rises_sized (the sized twin of within_for_of_rises), which no finding asked for. Also left the critic's optional tilt theorem through Drawn.pool_mono, as the first implementer did.\n- Also fixed: a module sentence that said the reversal 'is the same event' as selection among means. It is an implication, now worded as one.",
+ "stacked_on": "",
+ "doubts": "- PooledShares now imports Becoming.Dissipation, for total_le_at and Flow's le_total_of_mem. The single stock lemma total_eq_at lives in the much heavier Weightings, and I did not import that. A landing may prefer either.\n- The case check of the stock among_for_of_rises lives in uses/PrintUses.lean, outside the core. Making the stock proof call the sized law needs the law moved into SelectionLevels. That is a landing decision.\n- Share.Same.trans is declared in namespace ConditionalWeights from PooledShares.lean. A landing may move it into ConditionalWeights.lean beside Share.le_trans.\n- Test (b)'s iff calls are now one step removed, through the list form.\n- Whose result the cross-dominance iff is, is not checked.\n- The proof-use printer is my own. aaRow was copied from the atlas kit, and the two agree, but no one else has attacked either.\n- Final sha256: PooledShares.lean 1f819071…c9cf, PooledSelection.lean 94674b49…c1bb.",
+ "report": "Both modules build clean in one overlay: unclean [] and with_axioms {}. PooledShares has 43 theorems and PooledSelection 27. This push used 5 Lean runs, so the lane total is 12. One build failed because `nomatch` swallowed a comma; then came two clean builds and two receipt prints.\n\nWhat changed, finding by finding:\n- **F1 (stops short, pushed to the end).** `among_for_of_rises_sized` states Price's sized law for any amount and any group sizes. Where the groups' own terms do not go for an amount and the whole selects for it, the term of the means does. `reversal_forces_among_means` is now its binary rate form. With the bridge `means_by_one` / `means_lt_iff_among` (from `pairs_context` and `among_by_one`), the stock `SelectionLevels.among_for_of_rises` is its case at factor one. That is checked by a theorem in the lane receipts, depending on no axioms, that states the stock law word for word; it is not re-declared in the core.\n- **F4 (pushed).** `kept_every_positive_weighting_list_iff`: over strata listed once, the pooled verdict holds under every positive weighting exactly where every stratum of one arm is at most every stratum of the other. The ⇒ direction weights each arm one everywhere and adds the heavy weight at the offending pair, through the stock `total_le_at` and `le_total_of_mem`. The two-strata iff is now its case.\n- **F3.** The weight is explicit (`heavyWeight`, `heavy_weight_decides`), and the ∃ form is its corollary.\n- **F5.** `among_forced` now proves the stock's own among order.\n- **F7.** `EveryGroupAgainst.alike_needed` refutes the statement without its alike premise, which is the premise that carries the content. `positive_multiple_needed` is now told as hygiene.\n- **F6.** `grounded_needed` is now a refutation of the statement. A new `Witness.alike_needed` refutes `pooled_le_of_alike_record` without alike on the eight cells.\n- **F2, F9.** Docstrings corrected.\n- **F8.** The lemma is now `ConditionalWeights.Share.Same.trans`.\n- **F10.** I reprinted uses after the final build with my printer and the atlas kit's aaRow. All 35 claimed calls appear in both.\n\nTests:\n- Passed: (a), (b) and (d). In (b), the iff now reaches heavy_pair_decides and poolAll_le_of_cross through the list form.\n- Met by construction only: (c), the two hygiene witnesses, and the Rule 2 text.\n- Not run, by the brief: the full suite, core run and gate. These are focused builds, not a full pass.\n\nNot shown: whether the stratifier is a confounder or a mediator."
+}

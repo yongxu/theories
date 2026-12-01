@@ -272,13 +272,13 @@
         "Becoming.Viability.iterMap",
         "Becoming.Viability.natOrderedScale"
       ],
-      "sha256": "f1cdc5aa558aeced700236d159cceb99a1298630f9228bdbc746e25848ea7fe3"
+      "sha256": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94"
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
@@ -311,7 +311,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "f843e38bb903812196905738097af494c6c1f771f5da771690d7a9b37d43cd4e"
+      "sha256": "d0126412d2c455e940deb4c4ad7a6d0cfe7a52ca5c1ebe682f5282d1fee85215"
     }
   ],
   "proof_bindings": [

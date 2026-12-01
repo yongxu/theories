@@ -1,0 +1,6 @@
+{"name": "Becoming.CensusReadingFit.inactive_giver", "uses": ["Becoming.ArisingGiver.arises_widens", "Becoming.ArisingGiver.withheld"]}
+{"name": "Becoming.EarlierReadingFit.earlier_gift_remains", "uses": ["Becoming.ArisingGiver.arises_widens", "Becoming.ArisingGiver.withheld", "Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.Flow.Balances.read_alike_of_inactive_before", "uses": ["Becoming.Flow.Balances.read_alike_of_unreached_active", "Becoming.TimedResponse.not_reached_before_source"]}
+{"name": "Becoming.Flow.Balances.read_alike_of_unreached_active", "uses": ["Becoming.Flow.pos_of_withheld_pos", "Becoming.Flow.respondsThroughCoupling_withhold", "Becoming.ListTests.false_of_not_true", "Becoming.TimedResponse.answer_alike_before"]}
+{"name": "Becoming.Web.Census.read_alike_of_full_after", "uses": ["Becoming.Flow.Balances.read_alike_of_unreached_active", "Becoming.Web.Census.room_after_lasting"]}
+{"name": "Becoming.Web.Census.room_after_lasting", "uses": ["Becoming.ListTests.length_append", "Becoming.ListTests.mem_append_iff", "Becoming.ListTests.mem_singleton_iff", "Becoming.Naturals.le_sub_of_add_le", "Becoming.distinct_append", "Becoming.length_le_of_sub", "Becoming.sub_eq_zero_of_le"]}

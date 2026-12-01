@@ -1,0 +1,25 @@
+{
+ "id": "r-wt-medicine",
+ "reader": "Codex astra (ultra effort), one reading team per tradition, for row WT; checked by the row's session and by row WS's validator",
+ "date": "2026-11-29",
+ "scope": "The medical traditions read as thought about keeping a living whole going: the Huangdi neijing, Nanjing and Shanghan lun; the Hippocratic corpus and Galen; Caraka and Suśruta; Ibn Sīnā's Canon; the Tibetan rgyud bzhi; and the physiology they meet (Bernard, Cannon, Sterling, hormesis, iatrogenesis).",
+ "method": "Each teaching's passage read online in its original, with edition, locator and URL; recognized by meaning in the theorem stock before a law was called missing. Basis as it stands: stored where the text is verbatim in a hashed file in sources/ (path and sha256, with a named decoder where needed, including the tier A import of 30 November), cited with edition and URL otherwise, recalled where unchecked; modern copyrighted originals withheld with work, locator and URL.",
+ "absent": [
+  "a law on the map for: Aphorisms (II.23, acute illness)",
+  "a law on the map for: Aphorisms (II.24, indicative days)",
+  "a law on the map for: Epidemics (I, Third Constitution §3, case of Antiph)",
+  "a law on the map for: rGyud bzhi (Four Tantras) (Explanatory Tantra 8, pp. 95–97)",
+  "a law on the map for: P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquino (Figure 1 and results, adult C. elegans)",
+  "a law on the map for: P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquino (Abstract, stress-response activity and l)",
+  "an open stored edition of Ibn Sīnā, al-Qānūn fī l-ṭibb (licence not stated by amir-saleh.com; to be confirmed, or an open edition found)",
+  "an open stored edition of Caraka Saṃhitā (licence not stated by www.vedicsamhita.in; to be confirmed, or an open edition found)",
+  "an open stored edition of Suśruta Saṃhitā (licence not stated by www.saktumiva.org; to be confirmed, or an open edition found)"
+ ],
+ "summary": {
+  "en": "44 sayings in 7 languages and 6 system roots (21 stored, 23 cited, 0 recalled; 3 withheld for copyright), 41 links (6 agreement, 25 scope, 1 divergence, 3 contrary, 6 with no counterpart), 23 terms.",
+  "zh": "医学：说法44条，7种语言、6个体系根（存档21、引据23、凭记忆0；因版权未录原文3）；链接41条（相合6、定域25、相分1、反读3、无对应6）；术语23条。"
+ },
+ "recheck": [
+  "s-chinese-suwen-yipian-preserved-qi"
+ ]
+}

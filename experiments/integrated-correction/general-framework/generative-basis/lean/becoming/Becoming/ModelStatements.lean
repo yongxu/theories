@@ -90,7 +90,7 @@ Not shown here:
 * that re-identification carries `participating`, `bearing`, the names' relations or the relations
   read across a step. Only the World's ten relations are shown carried;
 * that the comparisons of needs with levels, the order of outcomes, or the need within `δ` are laws
-  of amounts. They are relations of the model read from amounts, outside the second sort's interface;
+  of amounts. They are relations of the model read from amounts, outside the interface of amounts;
 * the rows whose terms are amounts computed over a family (`responses_le_missBound`,
   `Drift.falls_back`, `RelativePosition.rise_needs_fall`), which no relation of the model states;
 * the continuation condition as living significance, which is read on the root elsewhere.

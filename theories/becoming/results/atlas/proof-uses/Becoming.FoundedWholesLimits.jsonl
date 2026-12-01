@@ -1,0 +1,8 @@
+{"name": "Becoming.FoundedWholes.FallsBack.outlasts", "uses": ["Becoming.Flow.Balances.on", "Becoming.FoundedWholes.liveAsOne_of_two", "Becoming.ListTests.mem_bools", "Becoming.ListTests.mem_singleton_iff", "Becoming.between_of_mem_steps"]}
+{"name": "Becoming.FoundedWholes.Linked.not_depending", "uses": ["Becoming.Flow.DependsAcross.beyond", "Becoming.Flow.DependsAcross.short", "Becoming.ListTests.mem_bools", "Becoming.steps_of_within", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.FoundedWholes.MovedIn.one_link", "uses": ["Becoming.WhatLasts.TwoPairs.amounts", "Becoming.WhatLasts.TwoPairs.listed", "Becoming.WhatLasts.TwoPairs.pair_closed"]}
+{"name": "Becoming.FoundedWholes.OneWay.unreturned", "uses": ["Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.FoundedWholes.Paused.quiet_needed", "uses": []}
+{"name": "Becoming.FoundedWholes.Shrinking.founded_while_losing_stock", "uses": ["Becoming.Flow.Balances.on", "Becoming.FoundedWholes.liveAsOne_of_two", "Becoming.ListTests.mem_bools", "Becoming.ListTests.mem_singleton_iff", "Becoming.le_dest", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.FoundedWholes.overshoot_ends_at_the_bound", "uses": ["Becoming.Flow.Balances.on", "Becoming.FoundedWholes.ends_along_chain", "Becoming.Overshoot.acting", "Becoming.Overshoot.balances", "Becoming.Overshoot.dependent", "Becoming.Overshoot.taking"]}
+{"name": "Becoming.FoundedWholes.seed_restoration_and_silence", "uses": ["Becoming.Flow.Balances.on", "Becoming.Flow.restored_from_beyond", "Becoming.ListTests.mem_singleton_iff", "Becoming.SourceSeed.source_gives"]}

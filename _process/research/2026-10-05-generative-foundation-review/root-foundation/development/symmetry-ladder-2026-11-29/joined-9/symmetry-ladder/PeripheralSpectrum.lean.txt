@@ -1,0 +1,3395 @@
+import SchwarzGap
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Nat.Choose.Bounds
+import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Algebra.Polynomial.Div
+
+/-!
+# The stable set, the decaying part and the peripheral spectrum (row SY, item RAH)
+
+Complex matrices on a finite type `n`; a `KrausChannel ι n n` of the operator layer, with Kraus
+operators `K i`, `∑ i, (K i)ᴴ * K i = 1`, and dual map `Φ.adjoint A = ∑ i, (K i)ᴴ * A * K i`.
+`SchwarzGap` defines the square gap `gap Φ A = Φ.adjoint (Aᴴ * A) - (Φ.adjoint A)ᴴ * Φ.adjoint A`,
+the stable set `stableZeroGap Φ` (every iterate of `A` under the dual map has zero gap), and
+proves that the dual map acts on it as an algebra automorphism where it is faithful
+(`stableAut`). This file adds three subspaces of the matrices:
+
+* `decaying Φ`: the matrices whose iterates under the dual map tend to `0`;
+* `peripheral Φ`: the span of the eigenvectors of the dual map for eigenvalues of modulus one;
+* `stableStar Φ`: the two-sided stable part, the matrices that lie with their conjugate
+  transpose in the stable set.
+
+For every channel, with no further premise:
+
+* the dual map is power-bounded: the energy `re trace (Zᴴ * Z)` of `Φ.adjoint^[k] Z` is at most
+  `card n` times that of `Z` (`energy_iterate_le`, from Kadison–Schwarz for the iterates and
+  `trace (P * Q) ≤ trace P * trace Q` for positive semidefinite `P`, `Q`);
+* so every eigenvalue of the dual map has modulus at most one (`norm_le_one_of_eigen`), and there
+  is no Jordan block on or outside the unit circle (`adjoint_eq_smul_of_sq_of_one_le_norm`;
+  inside the circle there can be one, `jordan_wall`);
+* the matrices split as the peripheral part ⊕ the decaying part (`isCompl_peripheral_decaying`):
+  the generalized eigenspaces inside the circle decay (`maxGenEigenspace_le_decaying`, whose
+  analysis is `tendsto_pow_apply_of_mem_maxGenEigenspace`, with no channel content), those on it
+  are eigenspaces, and a decaying eigenvector has an eigenvalue inside the circle. Every subspace
+  the dual map keeps splits the same way, as its meet with the peripheral part ⊕ its meet with
+  the decaying part (`invariant_split`; for the stable set, `stable_split`). The peripheral part
+  is closed under the conjugate transpose (`conjTranspose_mem_peripheral`);
+* intertwining, `A * K i = μ • (K i * A)` for every Kraus operator, gives an eigenvector in the
+  stable set (`eigen_and_stable_of_intertwine`);
+* **the exact condition for the splitting by the stable set.** The stable set and the decaying
+  part are complementary exactly where the stable set is the peripheral part
+  (`isCompl_stable_decaying_iff`), and that holds exactly where (i) and (ii) do
+  (`stable_eq_peripheral_iff`):
+  - (i), the peripheral part lies in the stable set, holds exactly where every eigenvector of the
+    dual map for an eigenvalue of modulus one has zero gap (`peripheral_le_stable_iff`),
+    equivalently intertwines with every Kraus operator (`peripheral_le_stable_iff_intertwine`),
+    equivalently has its Gram matrix `Aᴴ * A` in the peripheral part
+    (`peripheral_le_stable_iff_gram`), and exactly where the peripheral part is closed under
+    products (`peripheral_le_stable_iff_mul`). The step from the Gram matrix to the gap: the gap
+    of such an eigenvector is positive semidefinite and peripheral, the traces of its iterates
+    are nonnegative with bounded partial sums, so it decays, hence is `0`
+    (`gap_eq_zero_of_gram_mem_peripheral`);
+  - (ii), the stable set meets the decaying part only in `0`, holds exactly where the stable set
+    lies in the peripheral part (`disjoint_stable_decaying_iff`), and exactly where every
+    eigenvalue of the dual map on the stable set has modulus one, which is (iv)
+    (`disjoint_stable_decaying_iff_eigen`, `disjoint_stable_decaying_iff_spectrum`). The proof
+    is the case of `invariant_split` with a zero meet with the decaying part
+    (`le_peripheral_of_invariant_of_disjoint`).
+
+  So (iii) holds exactly where the peripheral part is closed under products and every nonzero
+  eigenvector of the dual map in the stable set has an eigenvalue of modulus one
+  (`isCompl_stable_decaying_iff_mul_eigen`): (iii) is (i) and (iv) together. Neither conjunct
+  gives the other: amplitude damping has the first and not the second
+  (`ampDamp_stable_decaying_wall`), the lazy gambler the second and not the first
+  (`lazy_mul_eigen_wall`). The second conjunct may be replaced by a condition on the stable set
+  alone, its closure under the conjugate transpose (`isCompl_stable_decaying_iff_mul_star`):
+  closure makes the dual map injective on the stable set
+  (`stableAdjoint_injective_of_star_closed`), a stable matrix that decays is then nilpotent
+  (`isNilpotent_of_mem_stable_of_mem_decaying_of_injective`), and so for a stable `A` that decays
+  the Hermitian nilpotent `Aᴴ * A`, and with it `A`, is `0`
+  (`disjoint_stable_decaying_of_star_closed`). Where the stable set is the peripheral part, it is
+  closed under the conjugate transpose, the dual map on it is a multiplicative bijection that
+  keeps the conjugate transpose (`stable_star_automorphism_of_eq_peripheral`), and its spectrum
+  there is its peripheral spectrum (`spectrum_stable_eq_of_eq_peripheral`); no faithfulness is
+  used.
+
+Where the dual map is faithful (`DualFaithful`, the premise of `stableAut`), with no invariant
+state:
+
+* a stable matrix that decays is nilpotent
+  (`isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful`; the proof uses only that the dual
+  map is injective on the stable set, `isNilpotent_of_mem_stable_of_mem_decaying_of_injective`,
+  which `DualFaithful` gives by `stableAdjoint_bijective`): the automorphism keeps the
+  minimal polynomial `p = X ^ m * q`, `q 0 ≠ 0`, along the iterates
+  (`minpoly_iterate_of_mem_stable_of_dualFaithful`); as they tend to `0`, `q` of one of them is
+  invertible, so its `m`-th power is `0`, and `p` divides `X ^ m`;
+* so on the two-sided part (ii) and (iv) hold: it meets the decaying part only in `0`
+  (`eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful`,
+  `disjoint_stableStar_decaying_of_dualFaithful`), lies in the peripheral part
+  (`stableStar_le_peripheral_of_dualFaithful`), and its eigenvectors have eigenvalues of modulus
+  one (`norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful`);
+* the matrices split as the two-sided part ⊕ the decaying part exactly where the peripheral part
+  is closed under products (`isCompl_stableStar_decaying_iff_of_dualFaithful`). Amplitude damping
+  splits by its two-sided part (`ampDamp_stableStar_split`), while its one-sided stable set, which
+  is not closed under the conjugate transpose, does not split off the decaying part
+  (`ampDamp_stable_decaying_wall`, `isCompl_stable_decaying_iff_mul_star`);
+* the dual map is a multiplicative bijection of the two-sided part that keeps the conjugate
+  transpose, and its spectrum there lies in its spectrum on the unit circle
+  (`stableStar_star_automorphism_of_dualFaithful`), with equality where the peripheral part is
+  closed under products (`spectrum_stableStar_eq_of_dualFaithful_of_mul_closed`; a faithful dual
+  map alone does not give it, `flip_stableStar_spectrum_wall`). So, with Rahaman's `M_{E^∞}`
+  read as the two-sided part, the analogues of the automorphism, splitting and spectral parts of
+  his Thm 2.5, which he states for unital channels, hold on the two-sided part of amplitude
+  damping, which is not unital and has no faithful invariant state: the automorphism by
+  `stableStar_star_automorphism_of_dualFaithful` with `ampDamp_faithful`, with an inverse other
+  than his `E*` (`IteratedChannel`'s `ampDamp_inverse_wall`), and the splitting and the spectral
+  part by `ampDamp_stableStar_split`. On `IteratedChannel`'s `stableMultDomain`, which is the same
+  set, the three are `StableJoin`'s `ampDamp_stableMultDomain_split`;
+* where, besides, the dual map sends every matrix to a diagonal one, as for a classical chain,
+  the stable set meets the decaying part only in `0`
+  (`disjoint_stable_decaying_of_dualFaithful_of_adjoint_diagonal`): the dual map sends a stable matrix that
+  decays to a diagonal nilpotent one, which is `0`, and it is injective on the stable set.
+
+A faithful invariant state, a positive definite `ρ` with `Φ.apply ρ = ρ` (the unital case is
+`ρ = 1`), is sufficient for both sides of the exact condition, so under it the peripheral part is
+the stable set. The theorems that assume it carry `_of_faithful_state` in their names:
+
+1. (i) Every eigenvector of the dual map for an eigenvalue of modulus one has zero gap
+   (`gap_eq_zero_of_peripheral_of_faithful_state`), so it and its conjugate transpose lie in the
+   stable set (`mem_stable_of_peripheral_of_faithful_state`,
+   `peripheral_le_stable_of_faithful_state`). For such eigenvalues, being an eigenvector is
+   intertwining (`peripheral_iff_intertwine_of_faithful_state`).
+2. (iv) A nonzero zero-gap eigenvector has an eigenvalue of modulus one
+   (`norm_eq_one_of_gap_zero_of_eigen_of_faithful_state`), so the spectrum of the dual map on the
+   stable set is exactly the spectrum of the dual map on the unit circle
+   (`stable_hasEigenvalue_iff_of_faithful_state`, `spectrum_stable_eq_of_faithful_state`, cases of
+   the forms under `stable = peripheral`).
+3. (ii) The stable set meets the decaying part only in `0`
+   (`disjoint_stable_decaying_of_faithful_state`).
+4. (iii) The matrices split as the stable set ⊕ the decaying part
+   (`isCompl_stable_decaying_of_faithful_state`); the stable set is the peripheral span
+   (`stable_eq_peripheral_of_faithful_state`); both are cases of the exact condition. The stable
+   set is closed under the conjugate transpose (`conjTranspose_mem_stable_of_faithful_state`), so
+   it is the two-sided part (`stableStar_eq_stable_of_faithful_state`); the dual map on it is a
+   `*`-preserving multiplicative bijection, and its inverse is `B ↦ Φ.apply (B * ρ) * ρ⁻¹`
+   (`stable_star_automorphism_of_faithful_state`, `stableAut_symm_apply_of_invariant`); at
+   `ρ = 1` the inverse is the channel itself, Rahaman's `E*`. Parts (i) to (iv) in one statement:
+   `peripheral_splitting_of_faithful_state`.
+
+The unital case (`isCompl_stable_decaying_of_unital`, `peripheral_splitting_of_unital`) is the
+splitting and the spectral part of M. Rahaman, arXiv:1701.06205 (2017), Thm 2.5, stated there for
+unital trace-preserving channels (`review/LITERATURE.md`, S4). His `M_{E^∞}` is the stabilised
+two-sided multiplicative domain (`review/LITERATURE.md`, S1 and S4). Here that is `stableStar`, the
+matrices that lie with their conjugate transpose in the stable set: `IteratedChannel`, which this
+file does not import, proves that these are the matrices in the two-sided multiplicative domain of
+every iterated channel (`mem_stableMultDomain_iff`). Where the stable set is the peripheral part,
+so under a faithful invariant state and for unital channels, the two-sided part is the stable set
+(`stableStar_eq_stable_of_eq_peripheral`), and the theorems here on `stableZeroGap` are theorems on
+`stableStar`. The module `StableJoin`, which imports both files, joins them: for every channel
+`stableStar Φ` is the subspace of `stableMultDomain Φ`, and the dual map has the same spectrum on
+both (`stableStar_eq_stableMultDomain`, `spectrum_stableMultAdjoint_eq_stableStar`); under a
+faithful invariant state `stableMultDomain Φ` is the stable set and the peripheral part
+(`stableMultDomain_toSubalgebra_of_faithful_state`,
+`stableMultDomain_eq_peripheral_of_faithful_state`), and the analogues of the three parts of
+Rahaman's Thm 2.5, which he states for unital channels, hold on it
+(`stableMultDomain_rahaman_of_faithful_state`; the unital case, his setting, with inverse
+`Φ.apply`, `stableMultDomain_rahaman_of_unital`).
+
+Carbone and Jenčová, "On period, cycles and fixed points of a quantum channel", arXiv:1905.00857,
+work under a faithful invariant state with the decoherence-free algebra, the multiplicative domain
+and the peripheral eigenvectors (abstract only, as a reader summarised it in
+`review/SIX-CRITIC.md`; the paper has no entry in `review/LITERATURE.md`). That under a faithful
+invariant state the peripheral eigenvectors span a `*`-algebra on which the dual map is an
+automorphism, that it splits off the decaying part and that it is the decoherence-free algebra,
+the content of 1 to 4, is known in substance, by that reader's account: there, and, from the
+reader's memory, in Frigerio and Verri (1982, for semigroups) and in Wolf's lecture notes on
+quantum channels, chapter 6. Which of these statements each source makes, and in what form, was
+not checked. The same reader (`review/SIX-CRITIC.md`; whether from its two web searches or from
+memory is not recorded) named arXiv:2403.12926 ("Decoherence-free algebras in quantum dynamics")
+as related to the exact condition through products (`peripheral_le_stable_iff_mul`), and reported
+that it finds the attractor subspace equal to a Choi–Effros decoherence-free algebra exactly for
+faithful dynamics; that is the reader's report, and the paper was not read here, not even at
+abstract level. No theorem number of these sources is checked here, and whether the exact
+conditions for every channel (`isCompl_stable_decaying_iff_mul_eigen`,
+`isCompl_stable_decaying_iff_mul_star`) appear in them was not checked.
+
+The tools under the state are two identities of the trace against `ρ`: the dual map does not
+increase `trace (Aᴴ * A * ρ)` (Kadison–Schwarz read against `ρ`, `trace_gram_adjoint_re_le`),
+and it keeps `trace (Aᴴ * B * ρ)` where `B` has zero gap
+(`trace_adjoint_mul_adjoint_of_gap_zero`).
+
+Walls. The first three meet every premise but the faithful invariant state, which is refuted;
+each has a faithful dual map (`DualFaithful`) and fixes a positive semidefinite state:
+
+* amplitude damping (`ampDamp_stable_decaying_wall`): it fixes `|0⟩⟨0|`, and `|0⟩⟨1|` is a
+  nonzero matrix in the stable set with eigenvalue `4/5`, so `4/5` lies in the spectrum of the
+  dual map on the stable set, and it decays. So for the one-sided stable set neither weaker
+  premise gives (ii), (iv), the inclusion ⊆ of `spectrum_stable_eq_of_faithful_state` or the
+  disjoint half of (iii). The wall rests on the stable set being one-sided: the conjugate
+  transpose of `|0⟩⟨1|` is not stable (`ampDamp_stable_not_star_closed`), and for every channel
+  a stable set closed under the conjugate transpose splits off the decaying part wherever (i)
+  holds (`isCompl_stable_decaying_iff_mul_star`). Part (i) does hold there
+  (`ampDamp_peripheral_le_stable`).
+* the lazy gambler chain `!![1, 0, 0; 1/4, 1/2, 1/4; 0, 0, 1]` as lane F's channel
+  (`lazy_peripheral_wall`, `lazy_codisjoint_wall`, `lazy_peripheral_not_mul_closed`): it fixes
+  `|0⟩⟨0|`, and its dual map fixes `diag(0, 1/2, 1)`, which has nonzero gap, does not commute
+  with every Kraus operator, and lies outside the stable set and outside the stable set ⊔ the
+  decaying part; its peripheral part is not closed under products. So neither weaker premise
+  gives (i), `stable_eq_peripheral_of_faithful_state`, the forward direction of
+  `peripheral_iff_intertwine_of_faithful_state` or the spanning half of (iii). Its stable set
+  still meets the decaying part only in `0` (`lazy_mul_eigen_wall`).
+* the chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` (`flip_stable_spectrum_wall`,
+  `flip_gram_eigen_wall`): it fixes `diag(0, 1/2, 1/2)`; `-1` lies in the spectrum of the dual
+  map but not in its spectrum on the stable set, and `|0⟩⟨0|`, its own Gram matrix, has
+  eigenvalue `1/2`. So neither weaker premise gives the inclusion ⊇ of
+  `spectrum_stable_eq_of_faithful_state` or `eq_one_of_gram_eigen_of_faithful_state`.
+
+Walls for other premises:
+
+* the fair coin `!![1/2, 1/2; 1/2, 1/2]` (`coin_eigen_gap_wall`): unital, so `ρ = 1` is a
+  faithful invariant state and the dual map is faithful, and `diag(1, -1)` is an eigenvector for
+  `0` with nonzero gap, outside the stable set, decaying, not nilpotent, with Gram matrix `1`, and
+  the dual map changes its minimal polynomial. So the modulus premise of
+  `gap_eq_zero_of_peripheral_of_faithful_state`, `peripheral_iff_intertwine_of_faithful_state` and
+  `gap_eq_zero_of_gram_mem_peripheral`, the zero-gap premise of
+  `norm_eq_one_of_gap_zero_of_eigen_of_faithful_state`, and the stable-set premise of
+  `minpoly_adjoint_of_mem_stable_of_dualFaithful` and `isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful`, cannot be
+  dropped.
+* the shift `0 → 1 → 2 → 2` (`jordan_wall`): a Jordan block for `0`, and `|1⟩⟨1|` a generalized
+  eigenvector for `0` outside the peripheral part, so `1 ≤ ‖μ‖` cannot be dropped from
+  `adjoint_eq_smul_of_sq_of_one_le_norm` or `maxGenEigenspace_le_peripheral`.
+* the chain `!![1, 0; 1, 0]` (`drop_two_sided_wall`): its dual map is not faithful, and `|1⟩⟨1|`
+  is its own conjugate transpose, stable, decaying, not nilpotent, an eigenvector for `0`, and the
+  dual map changes its minimal polynomial; the two-sided part meets the decaying part and does
+  not lie in the peripheral part, and the peripheral part (the scalars) is closed under products
+  while the two-sided part does not split off the decaying part. So `DualFaithful` cannot be
+  dropped from `minpoly_adjoint_of_mem_stable_of_dualFaithful`, the nilpotent form, the two-sided forms of (ii),
+  (iv) and of the inclusion in the peripheral part, the exact condition
+  `isCompl_stableStar_decaying_iff_of_dualFaithful`, or `disjoint_stable_decaying_of_dualFaithful_of_adjoint_diagonal` (the chain
+  is classical); and, `|1⟩⟨1|` being stable and sent to `0`, so that the dual map is not
+  injective on the stable set, the closure premise of
+  `eq_zero_of_mem_stable_of_adjoint_eq_zero_of_star_closed` and the injectivity premise of the
+  forms `_of_injective` cannot be dropped either.
+* the chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` again (`flip_stableStar_spectrum_wall`): its dual
+  map is faithful, and `-1` lies in the spectrum of the dual map and not in its spectrum on the
+  two-sided part. So the product premise of
+  `spectrum_stableStar_eq_of_dualFaithful_of_mul_closed` cannot be dropped, and the chain's
+  peripheral part is not closed under products.
+* amplitude damping again (`ampDamp_symm_formula_wall`): with `ρ = 1` (invertible, not
+  invariant) the inverse formula of `stableAut_symm_apply_of_invariant` fails at `B = 1`, and with
+  `ρ = |0⟩⟨0|` (invariant, not invertible) no matrix in place of `ρ⁻¹` makes it hold at `B = 1`.
+
+The faithful invariant state is sufficient and not necessary: the chain `!![1, 0; 1/2, 1/2]`
+(`absorb_split_without_faithful_state`, `absorb_star_spectrum_without_faithful_state`) has a
+faithful dual map and no faithful invariant state, and its stable set is its peripheral part (both
+are the scalars), so the splitting (iii), the closure under the conjugate transpose, the spectral
+identity and the bijection hold there.
+-/
+
+namespace SymmetryLadderI.Peripheral
+
+open Matrix QuantumOperatorLayer Filter Topology
+open scoped Matrix
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+/-! ## 0. Generic lemmas with no channel content -/
+
+section Generic
+
+/-- **No Jordan block of length two gives no Jordan block.** For a linear map `f` and a scalar
+`μ`, with `N = f - μ • 1`: if `N (N x) = 0` gives `N x = 0` for every `x`, then the generalized
+eigenspace of `μ` is the eigenspace. -/
+theorem maxGenEigenspace_le_eigenspace_of_sq {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (f : Module.End ℂ V) (μ : ℂ)
+    (h : ∀ x, (f - μ • 1) ((f - μ • 1) x) = 0 → (f - μ • 1) x = 0) :
+    f.maxGenEigenspace μ ≤ f.eigenspace μ := by
+  intro x hx
+  obtain ⟨k, hk⟩ := (Module.End.mem_maxGenEigenspace f μ x).mp hx
+  have key : ∀ (k : ℕ) (y : V), ((f - μ • 1) ^ k) y = 0 → (f - μ • 1) y = 0 := by
+    intro k
+    induction k with
+    | zero =>
+        intro y hy
+        rw [pow_zero, Module.End.one_apply] at hy
+        rw [hy, map_zero]
+    | succ k ih =>
+        intro y hy
+        rw [pow_succ, Module.End.mul_apply] at hy
+        exact h y (ih _ hy)
+  have e := key k x hk
+  rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply] at e
+  rw [Module.End.mem_eigenspace_iff]
+  exact sub_eq_zero.mp e
+
+/-- **A binomial times a power below one tends to zero.** For `‖μ‖ < 1` and every `j`:
+`C(k, j) * μ ^ (k - j) → 0` as `k → ∞`. Bound by `k ^ j * r ^ (k - j)` with
+`r = max ‖μ‖ (1/2)`. -/
+theorem tendsto_choose_mul_pow_sub {μ : ℂ} (hμ : ‖μ‖ < 1) (j : ℕ) :
+    Tendsto (fun k : ℕ => (k.choose j : ℂ) * μ ^ (k - j)) atTop (𝓝 0) := by
+  obtain ⟨r, hr0, hr1, hμr⟩ : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ ‖μ‖ ≤ r :=
+    ⟨max ‖μ‖ (1 / 2), lt_of_lt_of_le (by norm_num) (le_max_right _ _), max_lt hμ (by norm_num),
+      le_max_left _ _⟩
+  have hlim : Tendsto (fun k : ℕ => (k : ℝ) ^ j * r ^ k * (r ^ j)⁻¹) atTop (𝓝 0) := by
+    have h := (tendsto_pow_const_mul_const_pow_of_lt_one j hr0.le hr1).mul_const (r ^ j)⁻¹
+    rw [zero_mul] at h
+    exact h
+  refine squeeze_zero_norm' ?_ hlim
+  filter_upwards [eventually_ge_atTop j] with k hk
+  have h1 : ((k.choose j : ℕ) : ℝ) ≤ (k : ℝ) ^ j := by exact_mod_cast Nat.choose_le_pow k j
+  have h2 : ‖μ‖ ^ (k - j) ≤ r ^ (k - j) := pow_le_pow_left₀ (norm_nonneg μ) hμr _
+  calc ‖(k.choose j : ℂ) * μ ^ (k - j)‖ = (k.choose j : ℝ) * ‖μ‖ ^ (k - j) := by
+        rw [norm_mul, norm_pow, Complex.norm_natCast]
+    _ ≤ (k : ℝ) ^ j * r ^ (k - j) := mul_le_mul h1 h2 (by positivity) (by positivity)
+    _ = (k : ℝ) ^ j * r ^ k * (r ^ j)⁻¹ := by rw [pow_sub₀ r hr0.ne' hk, mul_assoc]
+
+/-- **A generalized eigenvector for an eigenvalue of modulus below one decays.** For a linear map
+`f` on a topological vector space over `ℂ` (addition and scalar multiplication continuous), a
+scalar `μ` with `‖μ‖ < 1` and `x` in the generalized eigenspace of `μ`: `f ^ k x → 0`. With
+`N = f - μ • 1` and `N ^ M x = 0`, the binomial expansion gives
+`f ^ k x = ∑ m < M, C(k, m) * μ ^ (k - m) • N ^ m x` for `k ≥ M`, and each coefficient tends to
+`0` (`tendsto_choose_mul_pow_sub`). -/
+theorem tendsto_pow_apply_of_mem_maxGenEigenspace {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [TopologicalSpace V] [ContinuousAdd V] [ContinuousSMul ℂ V] (f : Module.End ℂ V) {μ : ℂ}
+    (hμ : ‖μ‖ < 1) {x : V} (hx : x ∈ f.maxGenEigenspace μ) :
+    Tendsto (fun k : ℕ => (f ^ k) x) atTop (𝓝 0) := by
+  obtain ⟨M, hM⟩ := (Module.End.mem_maxGenEigenspace f μ x).mp hx
+  obtain ⟨N, hN⟩ : ∃ N, N = f - μ • (1 : Module.End ℂ V) := ⟨_, rfl⟩
+  rw [← hN] at hM
+  have hf : f = N + μ • 1 := by rw [hN, sub_add_cancel]
+  have hc : Commute N (μ • (1 : Module.End ℂ V)) := (Commute.one_right N).smul_right μ
+  have hzero : ∀ m, M ≤ m → (N ^ m) x = 0 := by
+    intro m hm
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
+    rw [add_comm, pow_add, Module.End.mul_apply, hM, map_zero]
+  have hterm : ∀ k m, (N ^ m * (μ • (1 : Module.End ℂ V)) ^ (k - m) *
+      ((k.choose m : ℕ) : Module.End ℂ V)) x = ((k.choose m : ℂ) * μ ^ (k - m)) • (N ^ m) x := by
+    intro k m
+    rw [Module.End.mul_apply, Module.End.mul_apply, Module.End.natCast_apply, smul_pow, one_pow,
+      LinearMap.smul_apply, Module.End.one_apply, map_smul, map_nsmul, mul_comm, mul_smul,
+      Nat.cast_smul_eq_nsmul ℂ]
+  have hform : ∀ k, (f ^ k) x =
+      ∑ m ∈ Finset.range (k + 1), ((k.choose m : ℂ) * μ ^ (k - m)) • (N ^ m) x := by
+    intro k
+    rw [hf, hc.add_pow, LinearMap.sum_apply]
+    exact Finset.sum_congr rfl fun m _ => hterm k m
+  have hev : ∀ᶠ k in atTop, (f ^ k) x =
+      ∑ m ∈ Finset.range M, ((k.choose m : ℂ) * μ ^ (k - m)) • (N ^ m) x := by
+    filter_upwards [eventually_ge_atTop M] with k hk
+    rw [hform k]
+    symm
+    apply Finset.sum_subset
+    · intro m hm
+      rw [Finset.mem_range] at hm ⊢
+      omega
+    · intro m _ hm
+      rw [Finset.mem_range, not_lt] at hm
+      rw [hzero m hm, smul_zero]
+  have hlim : Tendsto (fun k : ℕ =>
+      ∑ m ∈ Finset.range M, ((k.choose m : ℂ) * μ ^ (k - m)) • (N ^ m) x) atTop (𝓝 0) := by
+    have h := tendsto_finsetSum (Finset.range M) fun m _ =>
+      (tendsto_choose_mul_pow_sub hμ m).smul_const ((N ^ m) x)
+    simp only [zero_smul, Finset.sum_const_zero] at h
+    exact h
+  exact hlim.congr' (hev.mono fun _ hk => hk.symm)
+
+/-- `trace ((a • A)ᴴ * (b • B) * ρ) = (star a * b) * trace (Aᴴ * B * ρ)`. -/
+theorem trace_smul_conjTranspose_mul_smul {n : Type*} [Fintype n] (a b : ℂ)
+    (A B ρ : Matrix n n ℂ) :
+    ((a • A)ᴴ * (b • B) * ρ).trace = (star a * b) * (Aᴴ * B * ρ).trace := by
+  simp only [conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+  ring
+
+/-- `star μ * μ = ‖μ‖ ^ 2`, as a complex number. -/
+theorem star_mul_self_eq (μ : ℂ) : star μ * μ = ((‖μ‖ ^ 2 : ℝ) : ℂ) := by
+  rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
+
+/-- On the unit circle, `star μ * μ = 1`. -/
+theorem star_mul_self_of_norm_eq_one {μ : ℂ} (h : ‖μ‖ = 1) : star μ * μ = 1 := by
+  rw [star_mul_self_eq, h]
+  norm_num
+
+/-- A sequence of matrices tending to `0` whose entry `(i, j)` is a constant `c` has `c = 0`. -/
+theorem eq_zero_of_tendsto_entry {n : Type*} {f : ℕ → Matrix n n ℂ} {c : ℂ} (i j : n)
+    (hf : Tendsto f atTop (𝓝 0)) (hc : ∀ k, f k i j = c) : c = 0 := by
+  have l := ((continuous_id.matrix_elem i j).tendsto 0).comp hf
+  have l' : Tendsto (fun _ : ℕ => c) atTop (𝓝 ((0 : Matrix n n ℂ) i j)) := l.congr fun k => hc k
+  have h := tendsto_nhds_unique tendsto_const_nhds l'
+  rwa [Matrix.zero_apply] at h
+
+/-- A sequence of matrices whose entries are bounded by a real sequence tending to `0` tends to
+`0`. -/
+theorem tendsto_zero_of_norm_apply_le {n : Type*} {f : ℕ → Matrix n n ℂ} {t : ℕ → ℝ}
+    (ht : Tendsto t atTop (𝓝 0)) (h : ∀ k i j, ‖f k i j‖ ≤ t k) :
+    Tendsto f atTop (𝓝 0) :=
+  tendsto_pi_nhds.mpr fun i => tendsto_pi_nhds.mpr fun j =>
+    squeeze_zero_norm (fun k => h k i j) ht
+
+/-- **A Hermitian nilpotent matrix is zero.** If `Hᴴ = H` and `H ^ m = 0`, then `H = 0`: from
+`H ^ (2 ^ (j + 1)) = 0`, the matrix `X = H ^ (2 ^ j)` has `Xᴴ * X = 0`, so `X = 0`. -/
+theorem eq_zero_of_isHermitian_of_isNilpotent {n : Type*} [Fintype n] [DecidableEq n]
+    {H : Matrix n n ℂ} (hH : Hᴴ = H) (hN : IsNilpotent H) : H = 0 := by
+  obtain ⟨m, hm⟩ := hN
+  have key : ∀ j : ℕ, H ^ (2 ^ j) = 0 → H = 0 := by
+    intro j
+    induction j with
+    | zero =>
+        intro h
+        rwa [pow_zero, pow_one] at h
+    | succ j ih =>
+        intro h
+        apply ih
+        have hsq : (H ^ 2 ^ j)ᴴ * H ^ 2 ^ j = 0 := by
+          rw [conjTranspose_pow, hH, ← pow_add, ← two_mul, ← pow_succ']
+          exact h
+        exact SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self
+          (M := fun _ : Unit => H ^ 2 ^ j) (by rw [Fintype.sum_unique]; exact hsq) ()
+  exact key m (pow_eq_zero_of_le (Nat.lt_two_pow_self (n := m)).le hm)
+
+end Generic
+
+/-! ## 1. The two parts: decaying and peripheral -/
+
+section Parts
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **The decaying part**: the matrices `A` whose iterates `Φ.adjoint^[k] A` under the dual map
+tend to `0` (entrywise). A subspace, with no premise. -/
+noncomputable def decaying (Φ : KrausChannel ι n n) : Submodule ℂ (Matrix n n ℂ) where
+  carrier := {A | Tendsto (fun k : ℕ => Φ.adjoint^[k] A) atTop (𝓝 0)}
+  add_mem' := fun {A B} hA hB => by
+    show Tendsto (fun k : ℕ => Φ.adjoint^[k] (A + B)) atTop (𝓝 0)
+    simp only [iterate_adjoint_add]
+    have h := hA.add hB
+    rw [add_zero] at h
+    exact h
+  zero_mem' := by
+    show Tendsto (fun k : ℕ => Φ.adjoint^[k] 0) atTop (𝓝 0)
+    simp only [iterate_adjoint_zero]
+    exact tendsto_const_nhds
+  smul_mem' := fun c {A} hA => by
+    show Tendsto (fun k : ℕ => Φ.adjoint^[k] (c • A)) atTop (𝓝 0)
+    simp only [iterate_adjoint_smul]
+    have h := hA.const_smul c
+    rw [smul_zero] at h
+    exact h
+
+/-- A matrix decays exactly where its iterates under the dual map tend to `0`. -/
+theorem mem_decaying (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ decaying Φ ↔ Tendsto (fun k : ℕ => Φ.adjoint^[k] A) atTop (𝓝 0) := Iff.rfl
+
+/-- **The peripheral part**: the span of the eigenspaces of the dual map for the eigenvalues of
+modulus one. -/
+noncomputable def peripheral (Φ : KrausChannel ι n n) : Submodule ℂ (Matrix n n ℂ) :=
+  ⨆ μ : {μ : ℂ // ‖μ‖ = 1}, (adjointLin Φ).eigenspace (μ : ℂ)
+
+/-- An eigenvector of the dual map for an eigenvalue of modulus one is peripheral: if
+`‖μ‖ = 1` and `Φ.adjoint A = μ • A`, then `A ∈ peripheral Φ`. -/
+theorem mem_peripheral_of_eigen (Φ : KrausChannel ι n n) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    {A : Matrix n n ℂ} (hA : Φ.adjoint A = μ • A) : A ∈ peripheral Φ :=
+  Submodule.mem_iSup_of_mem (⟨μ, hμ⟩ : {μ : ℂ // ‖μ‖ = 1})
+    (Module.End.mem_eigenspace_iff.mpr hA)
+
+/-- The shifted dual map `adjointLin Φ - μ • 1` sends `X` to `Φ.adjoint X - μ • X`. -/
+theorem adjointLin_sub_smul_apply (Φ : KrausChannel ι n n) (μ : ℂ) (X : Matrix n n ℂ) :
+    (adjointLin Φ - μ • 1) X = Φ.adjoint X - μ • X := rfl
+
+/-- The iterates of an eigenvector: `Φ.adjoint A = μ • A` gives `Φ.adjoint^[k] A = μ ^ k • A`. -/
+theorem iterate_adjoint_of_eigen (Φ : KrausChannel ι n n) {μ : ℂ} {A : Matrix n n ℂ}
+    (hA : Φ.adjoint A = μ • A) : ∀ k, Φ.adjoint^[k] A = μ ^ k • A
+  | 0 => by rw [Function.iterate_zero_apply, pow_zero, one_smul]
+  | k + 1 => by
+      rw [Function.iterate_succ_apply', iterate_adjoint_of_eigen Φ hA k, adjoint_smul, hA,
+        smul_smul, pow_succ]
+
+/-- **An eigenvector below the circle decays**, for every channel: if `Φ.adjoint A = μ • A` with
+`‖μ‖ < 1`, then `A ∈ decaying Φ`. -/
+theorem eigen_mem_decaying_of_norm_lt_one (Φ : KrausChannel ι n n) {μ : ℂ} (hμ : ‖μ‖ < 1)
+    {A : Matrix n n ℂ} (hA : Φ.adjoint A = μ • A) : A ∈ decaying Φ := by
+  rw [mem_decaying]
+  have h := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hμ).smul_const A
+  rw [zero_smul] at h
+  exact h.congr fun k => (iterate_adjoint_of_eigen Φ hA k).symm
+
+end Parts
+
+/-! ## 2. Identities of the trace against an invariant state -/
+
+section RhoTrace
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **The iterated dual map keeps the trace against an invariant state.** If `Φ.apply ρ = ρ`,
+then `trace (Φ.adjoint^[k] Y * ρ) = trace (Y * ρ)` for every `k` and `Y`. -/
+theorem trace_iterate_adjoint_mul_of_invariant (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (k : ℕ) (Y : Matrix n n ℂ) :
+    (Φ.adjoint^[k] Y * ρ).trace = (Y * ρ).trace := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [Function.iterate_succ_apply', Φ.trace_adjoint_eq, hinv, ih]
+
+/-- **The gap against an invariant state.** If `Φ.apply ρ = ρ`, then
+`trace (gap Φ A * ρ) = trace (Aᴴ * A * ρ) - trace ((Φ.adjoint A)ᴴ * Φ.adjoint A * ρ)`. -/
+theorem trace_gap_mul_of_invariant (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (A : Matrix n n ℂ) :
+    (gap Φ A * ρ).trace = (Aᴴ * A * ρ).trace - ((Φ.adjoint A)ᴴ * Φ.adjoint A * ρ).trace := by
+  rw [gap, gapOf, Matrix.sub_mul, Matrix.trace_sub, Φ.trace_adjoint_eq, hinv]
+
+/-- **At zero gap the dual map keeps the pairing against an invariant state.** If
+`Φ.apply ρ = ρ` and `gap Φ B = 0`, then for every `A`:
+`trace ((Φ.adjoint A)ᴴ * Φ.adjoint B * ρ) = trace (Aᴴ * B * ρ)`. No positivity is used: the dual
+map is multiplicative on the right of `B` (`adjoint_mul_of_gap_zero`). -/
+theorem trace_adjoint_mul_adjoint_of_gap_zero (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) {B : Matrix n n ℂ} (hB : gap Φ B = 0) (A : Matrix n n ℂ) :
+    ((Φ.adjoint A)ᴴ * Φ.adjoint B * ρ).trace = (Aᴴ * B * ρ).trace := by
+  rw [← SymmetryLadderF.adjoint_conjTranspose Φ A, ← adjoint_mul_of_gap_zero Φ hB Aᴴ,
+    Φ.trace_adjoint_eq, hinv]
+
+/-- **A nonzero matrix has nonzero energy against a positive definite matrix.** If `ρ` is
+positive definite and `A ≠ 0`, then `trace (Aᴴ * A * ρ) ≠ 0`. -/
+theorem trace_gram_mul_posDef_ne_zero {ρ A : Matrix n n ℂ} (hρ : IsPosDef ρ) (hA : A ≠ 0) :
+    (Aᴴ * A * ρ).trace ≠ 0 := by
+  intro h
+  have h0 : Aᴴ * A = 0 := psd_eq_zero_of_trace_mul_posDef (IsPosSemidef.gram A) hρ h
+  exact hA (SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self (M := fun _ : Unit => A)
+    (by rw [Fintype.sum_unique]; exact h0) ())
+
+/-- **Kadison–Schwarz read against an invariant state: the dual map does not increase the
+energy.** If `Φ.apply ρ = ρ` with `ρ` positive semidefinite, then for every `A`:
+`re trace ((Φ.adjoint A)ᴴ * Φ.adjoint A * ρ) ≤ re trace (Aᴴ * A * ρ)`. -/
+theorem trace_gram_adjoint_re_le (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosSemidef ρ) (A : Matrix n n ℂ) :
+    ((Φ.adjoint A)ᴴ * Φ.adjoint A * ρ).trace.re ≤ (Aᴴ * A * ρ).trace.re := by
+  have h := (gap_psd Φ A).trace_mul_nonneg hρ
+  rw [trace_gap_mul_of_invariant Φ hinv, Complex.sub_re] at h
+  linarith
+
+/-- **Under a faithful invariant state a Gram eigenvector has eigenvalue one.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ`, `A ≠ 0` and
+`Φ.adjoint (Aᴴ * A) = μ • (Aᴴ * A)`, then `μ = 1`: the trace against `ρ` is kept
+(`trace_iterate_adjoint_mul_of_invariant`), so `μ * trace (Aᴴ * A * ρ) = trace (Aᴴ * A * ρ)`, and
+that trace is not zero (`trace_gram_mul_posDef_ne_zero`). With a positive semidefinite invariant
+state in place of the positive definite one it fails (`flip_gram_eigen_wall`: `|0⟩⟨0|` is its
+own Gram matrix, with eigenvalue `1/2`). -/
+theorem eq_one_of_gram_eigen_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ} (hA0 : A ≠ 0) {μ : ℂ}
+    (h : Φ.adjoint (Aᴴ * A) = μ • (Aᴴ * A)) : μ = 1 := by
+  have e := trace_iterate_adjoint_mul_of_invariant Φ hinv 1 (Aᴴ * A)
+  rw [Function.iterate_one, h, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul] at e
+  exact mul_right_cancel₀ (trace_gram_mul_posDef_ne_zero hρ hA0) (e.trans (one_mul _).symm)
+
+/-- **A test for no faithful invariant state.** If the dual map sends the matrix unit
+`single i i 1` to `μ • single i i 1` with `μ ≠ 1`, then no positive definite `ρ` has
+`Φ.apply ρ = ρ` (`eq_one_of_gram_eigen_of_faithful_state` at `A = single i i 1`). -/
+theorem no_faithful_state_of_single_eigen (Φ : KrausChannel ι n n) (i : n) {μ : ℂ}
+    (hμ : μ ≠ 1) (h : Φ.adjoint (single i i 1) = μ • single i i 1) :
+    ¬ ∃ ρ : Matrix n n ℂ, Φ.apply ρ = ρ ∧ IsPosDef ρ := by
+  rintro ⟨ρ, hinv, hρ⟩
+  have hE : (single i i (1 : ℂ))ᴴ * single i i 1 = single i i 1 := by
+    rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+  have hne : (single i i (1 : ℂ)) ≠ 0 := by
+    intro h0
+    have := congrFun (congrFun h0 i) i
+    simp at this
+  exact hμ (eq_one_of_gram_eigen_of_faithful_state Φ hinv hρ hne (by rw [hE]; exact h))
+
+end RhoTrace
+
+/-! ## 3. (i) Eigenvectors of modulus one lie in the stable set -/
+
+section PeripheralStable
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **Under a faithful invariant state, an eigenvector of modulus one has zero gap.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ`, `‖μ‖ = 1` and `Φ.adjoint A = μ • A`, then
+`gap Φ A = 0`: the gap is positive semidefinite and its trace against `ρ` is
+`(1 - ‖μ‖ ^ 2) * trace (Aᴴ * A * ρ) = 0`. Without `‖μ‖ = 1` it fails (`coin_eigen_gap_wall`: an
+eigenvector for `0` with nonzero gap under `ρ = 1`). -/
+theorem gap_eq_zero_of_peripheral_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    {A : Matrix n n ℂ} (hA : Φ.adjoint A = μ • A) : gap Φ A = 0 := by
+  refine psd_eq_zero_of_trace_mul_posDef (gap_psd Φ A) hρ ?_
+  rw [trace_gap_mul_of_invariant Φ hinv, hA, trace_smul_conjTranspose_mul_smul,
+    star_mul_self_of_norm_eq_one hμ, one_mul, sub_self]
+
+/-- **A zero-gap eigenvector lies in the stable set**, for every channel: if
+`Φ.adjoint A = μ • A` and `gap Φ A = 0`, every iterate is `μ ^ k • A`
+(`iterate_adjoint_of_eigen`) and has zero gap (`gap_smul`). -/
+theorem mem_stable_of_eigen_of_gap_zero (Φ : KrausChannel ι n n) {μ : ℂ} {A : Matrix n n ℂ}
+    (hA : Φ.adjoint A = μ • A) (hg : gap Φ A = 0) : A ∈ stableZeroGap Φ := by
+  refine (mem_stableZeroGap Φ A).mpr fun k => ?_
+  rw [iterate_adjoint_of_eigen Φ hA k]
+  exact gap_smul _ hg
+
+/-- **(i) Under a faithful invariant state, an eigenvector of modulus one and its conjugate
+transpose lie in the stable set.** If `Φ.apply ρ = ρ` for a positive definite `ρ`, `‖μ‖ = 1` and
+`Φ.adjoint A = μ • A`, then `A ∈ stableZeroGap Φ` and `Aᴴ ∈ stableZeroGap Φ`: each has zero gap
+(`gap_eq_zero_of_peripheral_of_faithful_state`; `Aᴴ` is an eigenvector for `star μ`), so
+`mem_stable_of_eigen_of_gap_zero` applies. -/
+theorem mem_stable_of_peripheral_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    {A : Matrix n n ℂ} (hA : Φ.adjoint A = μ • A) :
+    A ∈ stableZeroGap Φ ∧ Aᴴ ∈ stableZeroGap Φ := by
+  have hA' : Φ.adjoint Aᴴ = star μ • Aᴴ := by
+    rw [SymmetryLadderF.adjoint_conjTranspose, hA, conjTranspose_smul]
+  have hμ' : ‖star μ‖ = 1 := by rw [norm_star]; exact hμ
+  exact ⟨mem_stable_of_eigen_of_gap_zero Φ hA
+      (gap_eq_zero_of_peripheral_of_faithful_state Φ hinv hρ hμ hA),
+    mem_stable_of_eigen_of_gap_zero Φ hA'
+      (gap_eq_zero_of_peripheral_of_faithful_state Φ hinv hρ hμ' hA')⟩
+
+/-- **For an eigenvector, zero gap is intertwining**, for every channel: if
+`Φ.adjoint A = μ • A`, then `gap Φ A = 0` exactly where `A * K i = μ • (K i * A)` for every
+Kraus operator (`gap_eq_zero_iff`). -/
+theorem gap_eq_zero_iff_intertwine_of_eigen (Φ : KrausChannel ι n n) {μ : ℂ}
+    {A : Matrix n n ℂ} (hA : Φ.adjoint A = μ • A) :
+    gap Φ A = 0 ↔ ∀ i, A * Φ.kraus i = μ • (Φ.kraus i * A) := by
+  rw [gap_eq_zero_iff, hA]
+  simp only [Matrix.mul_smul]
+
+/-- **(i) exactly, for every channel: the peripheral part lies in the stable set exactly where
+every eigenvector of modulus one has zero gap.** One way: such an eigenvector is peripheral
+(`mem_peripheral_of_eigen`), so stable. The other: a zero-gap eigenvector is stable
+(`mem_stable_of_eigen_of_gap_zero`), and the peripheral part is spanned by them. The lazy gambler
+is a case where the condition fails (`lazy_peripheral_wall`: `diag(0, 1/2, 1)` is fixed with
+nonzero gap), amplitude damping one where it holds without a faithful invariant state
+(`ampDamp_peripheral_le_stable`). The forms through products are `peripheral_le_stable_iff_gram`
+and `peripheral_le_stable_iff_mul`. -/
+theorem peripheral_le_stable_iff (Φ : KrausChannel ι n n) :
+    peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ) ↔
+      ∀ (μ : ℂ) (A : Matrix n n ℂ), ‖μ‖ = 1 → Φ.adjoint A = μ • A → gap Φ A = 0 := by
+  constructor
+  · intro h μ A hμ hA
+    exact gap_zero_of_mem_stable Φ
+      ((Subalgebra.mem_toSubmodule _).mp (h (mem_peripheral_of_eigen Φ hμ hA)))
+  · intro h
+    refine iSup_le fun μ => ?_
+    intro A hA
+    have hAe : Φ.adjoint A = (μ : ℂ) • A := Module.End.mem_eigenspace_iff.mp hA
+    exact (Subalgebra.mem_toSubmodule _).mpr
+      (mem_stable_of_eigen_of_gap_zero Φ hAe (h μ A μ.2 hAe))
+
+/-- **(i) exactly, in the intertwining form**, for every channel: the peripheral part lies in the
+stable set exactly where every eigenvector `A` of the dual map for an eigenvalue `μ` of modulus
+one has `A * K i = μ • (K i * A)` for every Kraus operator (`peripheral_le_stable_iff` and
+`gap_eq_zero_iff_intertwine_of_eigen`). -/
+theorem peripheral_le_stable_iff_intertwine (Φ : KrausChannel ι n n) :
+    peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ) ↔
+      ∀ (μ : ℂ) (A : Matrix n n ℂ), ‖μ‖ = 1 → Φ.adjoint A = μ • A →
+        ∀ i, A * Φ.kraus i = μ • (Φ.kraus i * A) := by
+  rw [peripheral_le_stable_iff]
+  exact forall_congr' fun μ => forall_congr' fun A => forall_congr' fun _ =>
+    forall_congr' fun hA => gap_eq_zero_iff_intertwine_of_eigen Φ hA
+
+/-- **(i) The peripheral part lies in the stable set**, where `Φ.apply ρ = ρ` for a positive
+definite `ρ`: the case of `peripheral_le_stable_iff` given by
+`gap_eq_zero_of_peripheral_of_faithful_state`. Without the faithful state it can fail
+(`lazy_peripheral_wall`), and it can hold (`ampDamp_peripheral_le_stable`). -/
+theorem peripheral_le_stable_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ) :=
+  (peripheral_le_stable_iff Φ).mpr fun _ _ hμ hA =>
+    gap_eq_zero_of_peripheral_of_faithful_state Φ hinv hρ hμ hA
+
+/-- **Intertwining gives an eigenvector in the stable set, for every channel.** For every Kraus
+channel, every `μ` and every `A` with `A * K i = μ • (K i * A)` for every Kraus operator:
+`Φ.adjoint A = μ • A` (by `∑ i, (K i)ᴴ * K i = 1`) and `A ∈ stableZeroGap Φ` (each iterate is
+`μ ^ k • A`, and `A * K i = K i * Φ.adjoint A` is zero gap, `gap_eq_zero_iff`). No state and no
+modulus condition is used. -/
+theorem eigen_and_stable_of_intertwine (Φ : KrausChannel ι n n) {μ : ℂ} {A : Matrix n n ℂ}
+    (h : ∀ i, A * Φ.kraus i = μ • (Φ.kraus i * A)) :
+    Φ.adjoint A = μ • A ∧ A ∈ stableZeroGap Φ := by
+  have hadj : Φ.adjoint A = μ • A := by
+    calc Φ.adjoint A = ∑ i, (Φ.kraus i)ᴴ * (A * Φ.kraus i) := by
+          simp only [KrausChannel.adjoint, Matrix.mul_assoc]
+      _ = ∑ i, μ • ((Φ.kraus i)ᴴ * Φ.kraus i * A) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [h i, Matrix.mul_smul, Matrix.mul_assoc]
+      _ = μ • A := by
+          rw [← Finset.smul_sum, ← Finset.sum_mul, Φ.tp, Matrix.one_mul]
+  exact ⟨hadj, mem_stable_of_eigen_of_gap_zero Φ hadj
+    ((gap_eq_zero_iff_intertwine_of_eigen Φ hadj).mpr h)⟩
+
+/-- **Under a faithful invariant state, on the unit circle an eigenvector is an intertwiner.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ` and `‖μ‖ = 1`: `Φ.adjoint A = μ • A` exactly where
+`A * K i = μ • (K i * A)` for every Kraus operator. The reverse direction needs neither premise
+(`eigen_and_stable_of_intertwine`). Without the faithful state the forward direction fails
+(`lazy_peripheral_wall`, last clause: `diag(0, 1/2, 1)` is fixed and does not commute with every
+Kraus operator), and without `‖μ‖ = 1` it fails (`coin_eigen_gap_wall`, last clause). For every
+channel, the forward direction for all eigenvectors of modulus one is (i) itself
+(`peripheral_le_stable_iff_intertwine`). -/
+theorem peripheral_iff_intertwine_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    (A : Matrix n n ℂ) :
+    Φ.adjoint A = μ • A ↔ ∀ i, A * Φ.kraus i = μ • (Φ.kraus i * A) :=
+  ⟨fun hA => (gap_eq_zero_iff_intertwine_of_eigen Φ hA).mp
+    (gap_eq_zero_of_peripheral_of_faithful_state Φ hinv hρ hμ hA),
+    fun h => (eigen_and_stable_of_intertwine Φ h).1⟩
+
+/-- **`fixed_iff_commute_of_faithful_state` as the case `μ = 1`** of
+`peripheral_iff_intertwine_of_faithful_state`: if `Φ.apply ρ = ρ` for a positive definite `ρ`, the
+dual map fixes `A` exactly where `A` commutes with every Kraus operator. Without the faithful state
+the forward direction fails (`lazy_peripheral_wall`, last clause). -/
+theorem fixed_iff_commute_of_faithful_state_as_case (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) (A : Matrix n n ℂ) :
+    Φ.adjoint A = A ↔ ∀ i, A * Φ.kraus i = Φ.kraus i * A := by
+  have h := peripheral_iff_intertwine_of_faithful_state Φ hinv hρ (μ := 1) norm_one A
+  simp only [one_smul] at h
+  exact h
+
+end PeripheralStable
+
+/-! ## 4. (iv) Under a faithful invariant state, stable eigenvalues have modulus one -/
+
+section Spectrum
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **(iv) Under a faithful invariant state, a nonzero zero-gap eigenvector has an eigenvalue of
+modulus one.** If `Φ.apply ρ = ρ` for a positive definite `ρ`, `gap Φ A = 0`, `A ≠ 0` and
+`Φ.adjoint A = μ • A`, then `‖μ‖ = 1`: the pairing identity at `B = A` gives
+`‖μ‖ ^ 2 * trace (Aᴴ * A * ρ) = trace (Aᴴ * A * ρ)`, and the trace is not zero. Without the state it
+fails (`ampDamp_stable_decaying_wall`, where the conjugate transpose of the eigenvector is not
+stable), and without `gap Φ A = 0` it fails (`coin_eigen_gap_wall`). Where `A` and `Aᴴ` are both
+stable, a faithful dual map is enough (`norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful`). -/
+theorem norm_eq_one_of_gap_zero_of_eigen_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ}
+    (hg : gap Φ A = 0) (hA0 : A ≠ 0) {μ : ℂ} (hA : Φ.adjoint A = μ • A) : ‖μ‖ = 1 := by
+  have e := trace_adjoint_mul_adjoint_of_gap_zero Φ hinv hg A
+  rw [hA, trace_smul_conjTranspose_mul_smul, star_mul_self_eq] at e
+  have h1 : ((‖μ‖ ^ 2 : ℝ) : ℂ) = 1 :=
+    mul_right_cancel₀ (trace_gram_mul_posDef_ne_zero hρ hA0) (e.trans (one_mul _).symm)
+  have h2 : ‖μ‖ ^ 2 = 1 := by exact_mod_cast h1
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg μ) two_ne_zero).mp h2
+
+/-- **Under a faithful invariant state, an eigenvector lies in the stable set exactly where its
+eigenvalue has modulus one.** If `Φ.apply ρ = ρ` for a positive definite `ρ`, `A ≠ 0` and
+`Φ.adjoint A = μ • A`, then `A ∈ stableZeroGap Φ ↔ ‖μ‖ = 1`. Without the faithful state both
+directions can fail, each where the dual map is faithful and a positive semidefinite state is
+invariant: → at amplitude damping (`ampDamp_stable_decaying_wall`: `|0⟩⟨1|` is stable with
+eigenvalue `4/5`), ← at the lazy gambler (`lazy_peripheral_wall`: `diag(0, 1/2, 1)` is fixed and not
+stable). -/
+theorem eigen_mem_stable_iff_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ} (hA0 : A ≠ 0) {μ : ℂ}
+    (hA : Φ.adjoint A = μ • A) : A ∈ stableZeroGap Φ ↔ ‖μ‖ = 1 :=
+  ⟨fun h => norm_eq_one_of_gap_zero_of_eigen_of_faithful_state Φ hinv hρ
+      (gap_zero_of_mem_stable Φ h) hA0 hA,
+    fun h => (mem_stable_of_peripheral_of_faithful_state Φ hinv hρ h hA).1⟩
+
+end Spectrum
+
+/-! ## 5. (ii) The stable set meets the decaying part only in zero -/
+
+section Disjoint
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **On the stable set the energy against an invariant state is constant.** If
+`Φ.apply ρ = ρ` and `A ∈ stableZeroGap Φ`, then for every `k`:
+`trace ((Φ.adjoint^[k] A)ᴴ * Φ.adjoint^[k] A * ρ) = trace (Aᴴ * A * ρ)`. -/
+theorem trace_gram_iterate_of_mem_stable (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) {A : Matrix n n ℂ} (hA : A ∈ stableZeroGap Φ) (k : ℕ) :
+    ((Φ.adjoint^[k] A)ᴴ * Φ.adjoint^[k] A * ρ).trace = (Aᴴ * A * ρ).trace := by
+  rw [← iterate_adjoint_conjTranspose Φ k A,
+    ← iterate_adjoint_mul Φ (A := Aᴴ) ((mem_stableZeroGap Φ A).mp hA) k,
+    trace_iterate_adjoint_mul_of_invariant Φ hinv k]
+
+/-- **(ii) Under a faithful invariant state, a stable matrix that decays is zero.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ`, `A ∈ stableZeroGap Φ` and the iterates of `A` tend to
+`0`, then `A = 0`: the energy `trace (Xᴴ * X * ρ)` is continuous in `X`, constant along the iterates
+and `0` at the limit. -/
+theorem eq_zero_of_mem_stable_of_mem_decaying_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ}
+    (hS : A ∈ stableZeroGap Φ) (hD : A ∈ decaying Φ) : A = 0 := by
+  have hc : Continuous fun X : Matrix n n ℂ => (Xᴴ * X * ρ).trace :=
+    ((continuous_id.matrix_conjTranspose.matrix_mul continuous_id).matrix_mul
+      continuous_const).matrix_trace
+  have h1 := (hc.tendsto 0).comp ((mem_decaying Φ A).mp hD)
+  have h2 : Tendsto (fun _ : ℕ => (Aᴴ * A * ρ).trace) atTop
+      (𝓝 (((0 : Matrix n n ℂ)ᴴ * 0 * ρ).trace)) :=
+    h1.congr fun k => trace_gram_iterate_of_mem_stable Φ hinv hS k
+  have h3 := tendsto_nhds_unique tendsto_const_nhds h2
+  simp only [conjTranspose_zero, Matrix.zero_mul, Matrix.trace_zero] at h3
+  by_contra hA0
+  exact trace_gram_mul_posDef_ne_zero hρ hA0 h3
+
+/-- **(ii) The stable set and the decaying part are disjoint**, where `Φ.apply ρ = ρ` for a
+positive definite `ρ`. Without the faithful state it can fail (`ampDamp_stable_decaying_wall`);
+the exact condition, for every channel, is `disjoint_stable_decaying_iff`. For the two-sided
+stable part a faithful dual map is enough (`disjoint_stableStar_decaying_of_dualFaithful`). -/
+theorem disjoint_stable_decaying_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) := by
+  rw [Submodule.disjoint_def]
+  intro A hS hD
+  exact eq_zero_of_mem_stable_of_mem_decaying_of_faithful_state Φ hinv hρ
+    ((Subalgebra.mem_toSubmodule _).mp hS) hD
+
+end Disjoint
+
+/-! ## 6. The energy: the dual map is power-bounded, for every channel -/
+
+section EnergyGeneric
+
+variable {n : Type*} [Fintype n]
+
+/-- The energy of a matrix, `re trace (Zᴴ * Z)`: the sum of the squared moduli of its entries
+(`energy_eq_sum`). -/
+noncomputable def energy (Z : Matrix n n ℂ) : ℝ := (Zᴴ * Z).trace.re
+
+/-- The energy is the sum of the squared moduli of the entries, column by column. -/
+theorem energy_eq_sum (Z : Matrix n n ℂ) : energy Z = ∑ j, ∑ i, ‖Z i j‖ ^ 2 := by
+  rw [energy]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, conjTranspose_apply,
+    Complex.re_sum]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
+  rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
+
+/-- The energy of every matrix is nonnegative. -/
+theorem energy_nonneg (Z : Matrix n n ℂ) : 0 ≤ energy Z := by
+  rw [energy_eq_sum]
+  exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+/-- A nonzero matrix has positive energy. -/
+theorem energy_pos {Z : Matrix n n ℂ} (hZ : Z ≠ 0) : 0 < energy Z := by
+  obtain ⟨i, j, hij⟩ : ∃ i j, Z i j ≠ 0 := by
+    by_contra h
+    exact hZ (Matrix.ext fun i j => by_contra fun hij => h ⟨i, j, hij⟩)
+  rw [energy_eq_sum]
+  have hpos : 0 < ‖Z i j‖ ^ 2 := pow_pos (norm_pos_iff.mpr hij) 2
+  refine lt_of_lt_of_le hpos (le_trans ?_ (Finset.single_le_sum
+    (f := fun j' => ∑ i', ‖Z i' j'‖ ^ 2)
+    (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ j)))
+  exact Finset.single_le_sum (f := fun i' => ‖Z i' j‖ ^ 2) (fun _ _ => sq_nonneg _)
+    (Finset.mem_univ i)
+
+/-- `energy (c • Z) = ‖c‖ ^ 2 * energy Z`. -/
+theorem energy_smul (c : ℂ) (Z : Matrix n n ℂ) : energy (c • Z) = ‖c‖ ^ 2 * energy Z := by
+  simp only [energy_eq_sum, Matrix.smul_apply, smul_eq_mul, norm_mul, mul_pow, Finset.mul_sum]
+
+/-- `energy (a - b) ≤ 2 * energy a + 2 * energy b`. -/
+theorem energy_sub_le (a b : Matrix n n ℂ) : energy (a - b) ≤ 2 * energy a + 2 * energy b := by
+  have hx : ∀ x y : ℂ, ‖x - y‖ ^ 2 ≤ 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 := fun x y => by
+    nlinarith [norm_sub_le x y, norm_nonneg (x - y), norm_nonneg x, norm_nonneg y,
+      sq_nonneg (‖x‖ - ‖y‖)]
+  rw [energy_eq_sum, energy_eq_sum, energy_eq_sum, Finset.mul_sum, Finset.mul_sum,
+    ← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun j _ => ?_
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [Matrix.sub_apply]
+  exact hx _ _
+
+end EnergyGeneric
+
+section Energy
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **The trace of a product of two positive semidefinite matrices is at most the product of
+their traces.** For `P` and `Q` positive semidefinite:
+`re trace (P * Q) ≤ re trace P * re trace Q`. Write `P = L * Lᴴ`, `Q = N * Nᴴ`; then
+`trace (P * Q)` is the energy of `Nᴴ * L`, and each entry is bounded by Cauchy–Schwarz. -/
+theorem trace_mul_re_le_of_psd {P Q : Matrix n n ℂ} (hP : IsPosSemidef P)
+    (hQ : IsPosSemidef Q) : (P * Q).trace.re ≤ P.trace.re * Q.trace.re := by
+  obtain ⟨L, rfl⟩ := hP.exists_gram
+  obtain ⟨N, rfl⟩ := hQ.exists_gram
+  have e1 : (L * Lᴴ * (N * Nᴴ)).trace = ((Nᴴ * L)ᴴ * (Nᴴ * L)).trace := by
+    calc (L * Lᴴ * (N * Nᴴ)).trace = (L * (Lᴴ * N * Nᴴ)).trace := by
+          simp only [Matrix.mul_assoc]
+      _ = (Lᴴ * N * Nᴴ * L).trace := Matrix.trace_mul_comm _ _
+      _ = ((Nᴴ * L)ᴴ * (Nᴴ * L)).trace := by
+          rw [conjTranspose_mul, conjTranspose_conjTranspose]
+          simp only [Matrix.mul_assoc]
+  rw [e1, Matrix.trace_mul_comm L Lᴴ, Matrix.trace_mul_comm N Nᴴ]
+  change energy (Nᴴ * L) ≤ energy L * energy N
+  rw [energy_eq_sum, energy_eq_sum, energy_eq_sum, Finset.sum_mul_sum]
+  refine Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun i _ => ?_
+  have hn : ‖(Nᴴ * L) i j‖ ≤ ∑ k, ‖N k i‖ * ‖L k j‖ := by
+    rw [Matrix.mul_apply]
+    refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl fun k _ => ?_))
+    rw [norm_mul, conjTranspose_apply, norm_star]
+  calc ‖(Nᴴ * L) i j‖ ^ 2 ≤ (∑ k, ‖N k i‖ * ‖L k j‖) ^ 2 :=
+        pow_le_pow_left₀ (norm_nonneg _) hn 2
+    _ ≤ (∑ k, ‖N k i‖ ^ 2) * ∑ k, ‖L k j‖ ^ 2 :=
+        Finset.sum_mul_sq_le_sq_mul_sq _ (fun k => ‖N k i‖) (fun k => ‖L k j‖)
+    _ = (∑ k, ‖L k j‖ ^ 2) * ∑ k, ‖N k i‖ ^ 2 := mul_comm _ _
+
+/-- **An entry of a positive semidefinite matrix is bounded by its trace.** For `P` positive
+semidefinite: `‖P i j‖ ≤ re trace P`. The squared entry is at most the energy
+`re trace (Pᴴ * P) = re trace (P * P)`, which is at most `(re trace P) ^ 2`
+(`trace_mul_re_le_of_psd`). -/
+theorem norm_apply_le_trace_re_of_psd {P : Matrix n n ℂ} (hP : IsPosSemidef P) (i j : n) :
+    ‖P i j‖ ≤ P.trace.re := by
+  have h1 : ‖P i j‖ ^ 2 ≤ energy P := by
+    rw [energy_eq_sum]
+    refine le_trans ?_ (Finset.single_le_sum (f := fun j' => ∑ i', ‖P i' j'‖ ^ 2)
+      (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ j))
+    exact Finset.single_le_sum (f := fun i' => ‖P i' j‖ ^ 2) (fun _ _ => sq_nonneg _)
+      (Finset.mem_univ i)
+  have h2 : energy P ≤ P.trace.re * P.trace.re := by
+    rw [energy, hP.1.eq]
+    exact trace_mul_re_le_of_psd hP hP
+  nlinarith [norm_nonneg (P i j), hP.trace_nonneg]
+
+/-- Every iterate of the dual map keeps positive semidefiniteness. -/
+theorem iterate_adjoint_psd (Φ : KrausChannel ι n n) {P : Matrix n n ℂ} (hP : IsPosSemidef P) :
+    ∀ k : ℕ, IsPosSemidef (Φ.adjoint^[k] P)
+  | 0 => hP
+  | k + 1 => by
+      rw [Function.iterate_succ_apply']
+      exact Φ.adjoint_psd (iterate_adjoint_psd Φ hP k)
+
+/-- Every iterate of the dual map keeps differences:
+`Φ.adjoint^[k] (A - B) = Φ.adjoint^[k] A - Φ.adjoint^[k] B`. -/
+theorem iterate_adjoint_sub (Φ : KrausChannel ι n n) (k : ℕ) (A B : Matrix n n ℂ) :
+    Φ.adjoint^[k] (A - B) = Φ.adjoint^[k] A - Φ.adjoint^[k] B := by
+  rw [iterate_adjoint_eq]
+  exact map_sub _ A B
+
+/-- **Duality for the iterates.** `trace (Φ.adjoint^[k] Y * X) = trace (Y * Φ.apply^[k] X)`. -/
+theorem trace_iterate_adjoint_mul (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (Y X : Matrix n n ℂ), (Φ.adjoint^[k] Y * X).trace = (Y * Φ.apply^[k] X).trace
+  | 0, _, _ => rfl
+  | k + 1, Y, X => by
+      rw [Function.iterate_succ_apply', Φ.trace_adjoint_eq, trace_iterate_adjoint_mul Φ k Y,
+        Function.iterate_succ_apply]
+
+/-- For every `k`, the `k`-th iterate of the channel applied to the identity,
+`Φ.apply^[k] 1`, is positive semidefinite. -/
+theorem apply_iterate_one_psd (Φ : KrausChannel ι n n) :
+    ∀ k : ℕ, IsPosSemidef (Φ.apply^[k] 1)
+  | 0 => isPosSemidef_one
+  | k + 1 => by
+      rw [Function.iterate_succ_apply']
+      exact Φ.apply_psd (apply_iterate_one_psd Φ k)
+
+/-- Every iterate of the channel keeps the trace: `trace (Φ.apply^[k] X) = trace X`. -/
+theorem apply_iterate_trace (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (X : Matrix n n ℂ), (Φ.apply^[k] X).trace = X.trace
+  | 0, _ => rfl
+  | k + 1, X => by rw [Function.iterate_succ_apply', Φ.apply_trace, apply_iterate_trace Φ k X]
+
+/-- **The dual map is power-bounded, for every channel.** For every `k` and `Z`:
+`energy (Φ.adjoint^[k] Z) ≤ card n * energy Z`. The gap of the iterate is positive semidefinite
+(Kadison–Schwarz, `gap_iterate_psd`), so the energy is at most
+`re trace (Φ.adjoint^[k] (Zᴴ * Z)) = re trace (Zᴴ * Z * Φ.apply^[k] 1)`, and `Φ.apply^[k] 1` is
+positive semidefinite with trace `card n` (`trace_mul_re_le_of_psd`). -/
+theorem energy_iterate_le (Φ : KrausChannel ι n n) (k : ℕ) (Z : Matrix n n ℂ) :
+    energy (Φ.adjoint^[k] Z) ≤ Fintype.card n * energy Z := by
+  have h1 := (gap_iterate_psd Φ k Z).trace_nonneg
+  rw [gapOf, Matrix.trace_sub, Complex.sub_re] at h1
+  have h2 : (Φ.adjoint^[k] (Zᴴ * Z)).trace = (Zᴴ * Z * Φ.apply^[k] 1).trace := by
+    rw [← trace_iterate_adjoint_mul Φ k, Matrix.mul_one]
+  rw [h2] at h1
+  have h3 := trace_mul_re_le_of_psd (IsPosSemidef.gram Z) (apply_iterate_one_psd Φ k)
+  rw [apply_iterate_trace, Matrix.trace_one, Complex.natCast_re] at h3
+  calc energy (Φ.adjoint^[k] Z) ≤ (Zᴴ * Z * Φ.apply^[k] 1).trace.re := by
+        rw [energy]
+        linarith
+    _ ≤ (Zᴴ * Z).trace.re * Fintype.card n := h3
+    _ = Fintype.card n * energy Z := by rw [energy, mul_comm]
+
+/-- **(iv) Every eigenvalue of the dual map has modulus at most one, for every channel.** If
+`A ≠ 0` and `Φ.adjoint A = μ • A`, then `‖μ‖ ≤ 1`: the energy of `Φ.adjoint^[k] A = μ ^ k • A`
+is `(‖μ‖ ^ 2) ^ k * energy A`, at most `card n * energy A` (`energy_iterate_le`). -/
+theorem norm_le_one_of_eigen (Φ : KrausChannel ι n n) {A : Matrix n n ℂ} (hA0 : A ≠ 0) {μ : ℂ}
+    (hA : Φ.adjoint A = μ • A) : ‖μ‖ ≤ 1 := by
+  by_contra hc
+  have h1 : 1 < ‖μ‖ ^ 2 := by nlinarith [not_le.mp hc]
+  have hE := energy_pos hA0
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (Fintype.card n : ℝ) h1
+  have hb := energy_iterate_le Φ k A
+  have e : (‖μ‖ ^ k) ^ 2 = (‖μ‖ ^ 2) ^ k := by rw [← pow_mul, ← pow_mul, mul_comm]
+  rw [iterate_adjoint_of_eigen Φ hA k, energy_smul, norm_pow, e] at hb
+  have := mul_lt_mul_of_pos_right hk hE
+  linarith
+
+/-- **No Jordan block on or outside the unit circle, for every channel.** If `1 ≤ ‖μ‖` and
+`Y = Φ.adjoint X - μ • X` satisfies `Φ.adjoint Y = μ • Y`, then `Y = 0`. If `Y ≠ 0`, then
+`‖μ‖ = 1` (`norm_le_one_of_eigen`), `μ • Φ.adjoint^[k] X = μ ^ (k + 1) • X + (k * μ ^ k) • Y`, so
+`k ^ 2 * energy Y ≤ 2 * (card n + 1) * energy X` for every `k` (`energy_iterate_le`), which
+forces `energy Y = 0`. Without `1 ≤ ‖μ‖` it fails (`jordan_wall`). -/
+theorem adjoint_eq_smul_of_sq_of_one_le_norm (Φ : KrausChannel ι n n) {μ : ℂ} (hμ : 1 ≤ ‖μ‖)
+    {X : Matrix n n ℂ}
+    (hX : Φ.adjoint (Φ.adjoint X - μ • X) = μ • (Φ.adjoint X - μ • X)) :
+    Φ.adjoint X = μ • X := by
+  obtain ⟨Y, hY⟩ : ∃ Y, Y = Φ.adjoint X - μ • X := ⟨_, rfl⟩
+  rw [← hY] at hX
+  by_contra hne
+  have hY0 : Y ≠ 0 := by
+    rw [hY]
+    exact sub_ne_zero.mpr hne
+  have h1 : ‖μ‖ = 1 := le_antisymm (norm_le_one_of_eigen Φ hY0 hX) hμ
+  have hadj : Φ.adjoint X = μ • X + Y := by
+    rw [hY]
+    abel
+  have hform : ∀ k : ℕ, μ • Φ.adjoint^[k] X = μ ^ (k + 1) • X + ((k : ℂ) * μ ^ k) • Y := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+        rw [Function.iterate_succ_apply', ← adjoint_smul, ih, adjoint_add, adjoint_smul,
+          adjoint_smul, hadj, hX]
+        ext i j
+        simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+        push_cast
+        ring
+  have hbound : ∀ k : ℕ, (k : ℝ) ^ 2 * energy Y ≤ 2 * (Fintype.card n + 1) * energy X := by
+    intro k
+    have e : ((k : ℂ) * μ ^ k) • Y = μ • Φ.adjoint^[k] X - μ ^ (k + 1) • X := by
+      rw [hform k]
+      abel
+    have h2 := energy_sub_le (μ • Φ.adjoint^[k] X) (μ ^ (k + 1) • X)
+    simp only [← e, energy_smul, norm_mul, norm_pow, h1, one_pow, mul_one, one_mul,
+      Complex.norm_natCast] at h2
+    nlinarith [energy_iterate_le Φ k X, energy_nonneg X]
+  have hYpos := energy_pos hY0
+  obtain ⟨k, hk⟩ := exists_nat_gt (2 * (Fintype.card n + 1) * energy X / energy Y)
+  rw [div_lt_iff₀ hYpos] at hk
+  have hkk : (k : ℝ) ≤ (k : ℝ) * k := by exact_mod_cast Nat.le_mul_self k
+  nlinarith [hbound k, mul_le_mul_of_nonneg_right hkk hYpos.le]
+
+end Energy
+
+/-! ## 7. (iii) The splitting -/
+
+section Splitting
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **Generalized eigenvectors on or outside the circle lie in the peripheral part, for every
+channel.** If `1 ≤ ‖μ‖`, the generalized eigenspace of the dual map for `μ` lies in
+`peripheral Φ`: it is the eigenspace (`adjoint_eq_smul_of_sq_of_one_le_norm`), and it is `0`
+unless `‖μ‖ = 1` (`norm_le_one_of_eigen`). Without `1 ≤ ‖μ‖` it fails (`jordan_wall`, last
+clause: a generalized eigenvector for `0` outside the peripheral part). -/
+theorem maxGenEigenspace_le_peripheral (Φ : KrausChannel ι n n) {μ : ℂ} (hμ : 1 ≤ ‖μ‖) :
+    (adjointLin Φ).maxGenEigenspace μ ≤ peripheral Φ := by
+  have hsq : (adjointLin Φ).maxGenEigenspace μ ≤ (adjointLin Φ).eigenspace μ :=
+    maxGenEigenspace_le_eigenspace_of_sq _ μ fun y hy => by
+      rw [adjointLin_sub_smul_apply, adjointLin_sub_smul_apply] at hy
+      rw [adjointLin_sub_smul_apply]
+      exact sub_eq_zero.mpr (adjoint_eq_smul_of_sq_of_one_le_norm Φ hμ (sub_eq_zero.mp hy))
+  intro x hx
+  by_cases hx0 : x = 0
+  · rw [hx0]
+    exact zero_mem _
+  · have hxe : Φ.adjoint x = μ • x := Module.End.mem_eigenspace_iff.mp (hsq hx)
+    have h1 : ‖μ‖ = 1 := le_antisymm (norm_le_one_of_eigen Φ hx0 hxe) hμ
+    exact mem_peripheral_of_eigen Φ h1 hxe
+
+/-- **Generalized eigenvectors inside the circle decay, for every channel.** If `‖μ‖ < 1`, the
+generalized eigenspace of the dual map for `μ` lies in `decaying Φ`
+(`tendsto_pow_apply_of_mem_maxGenEigenspace`). -/
+theorem maxGenEigenspace_le_decaying (Φ : KrausChannel ι n n) {μ : ℂ} (hμ : ‖μ‖ < 1) :
+    (adjointLin Φ).maxGenEigenspace μ ≤ decaying Φ := by
+  intro x hx
+  rw [mem_decaying]
+  have h := tendsto_pow_apply_of_mem_maxGenEigenspace (adjointLin Φ) hμ hx
+  exact h.congr fun k => by rw [iterate_adjoint_eq]
+
+/-- **The peripheral part and the decaying part span the matrices, for every channel**: the
+generalized eigenspaces of the dual map span (over `ℂ`, algebraically closed), those on or
+outside the circle lie in the peripheral part and those inside it decay. -/
+theorem peripheral_sup_decaying_eq_top (Φ : KrausChannel ι n n) :
+    peripheral Φ ⊔ decaying Φ = ⊤ := by
+  rw [eq_top_iff, ← Module.End.iSup_maxGenEigenspace_eq_top (adjointLin Φ)]
+  refine iSup_le fun μ => ?_
+  by_cases h : ‖μ‖ < 1
+  · exact le_sup_of_le_right (maxGenEigenspace_le_decaying Φ h)
+  · exact le_sup_of_le_left (maxGenEigenspace_le_peripheral Φ (not_lt.mp h))
+
+/-- The dual map maps the peripheral part into itself. -/
+theorem adjoint_mem_peripheral (Φ : KrausChannel ι n n) {x : Matrix n n ℂ}
+    (hx : x ∈ peripheral Φ) : Φ.adjoint x ∈ peripheral Φ := by
+  refine Submodule.iSup_induction
+    (fun μ : {μ : ℂ // ‖μ‖ = 1} => (adjointLin Φ).eigenspace (μ : ℂ))
+    (motive := fun x => Φ.adjoint x ∈ peripheral Φ) hx ?_ ?_ ?_
+  · intro μ y hy
+    have e : Φ.adjoint y = (μ : ℂ) • y := Module.End.mem_eigenspace_iff.mp hy
+    show Φ.adjoint y ∈ peripheral Φ
+    rw [e]
+    exact Submodule.smul_mem _ _ (mem_peripheral_of_eigen Φ μ.2 e)
+  · show Φ.adjoint 0 ∈ peripheral Φ
+    rw [adjoint_zero]
+    exact zero_mem _
+  · intro x y hx hy
+    show Φ.adjoint (x + y) ∈ peripheral Φ
+    rw [adjoint_add]
+    exact add_mem hx hy
+
+/-- The dual map maps the decaying part into itself. -/
+theorem adjoint_mem_decaying (Φ : KrausChannel ι n n) {x : Matrix n n ℂ}
+    (hx : x ∈ decaying Φ) : Φ.adjoint x ∈ decaying Φ := by
+  rw [mem_decaying] at hx ⊢
+  exact ((tendsto_add_atTop_iff_nat 1).mpr hx).congr fun k => Function.iterate_succ_apply _ _ _
+
+/-- **An eigenvector in the peripheral part has an eigenvalue of modulus one**, for every
+channel: eigenspaces of distinct eigenvalues are independent (`eigenspaces_iSupIndep`). -/
+theorem norm_eq_one_of_mem_peripheral_of_eigen (Φ : KrausChannel ι n n) {ν : ℂ}
+    {w : Matrix n n ℂ} (hw0 : w ≠ 0) (hw : Φ.adjoint w = ν • w) (hP : w ∈ peripheral Φ) :
+    ‖ν‖ = 1 := by
+  by_contra hν
+  have hle : peripheral Φ ≤ ⨆ (μ : ℂ) (_ : μ ≠ ν), (adjointLin Φ).eigenspace μ := by
+    refine iSup_le fun μ => ?_
+    have hμν : (μ : ℂ) ≠ ν := fun h => hν (by rw [← h]; exact μ.2)
+    exact le_iSup₂_of_le (μ : ℂ) hμν le_rfl
+  have hd := Module.End.eigenspaces_iSupIndep (adjointLin Φ) ν
+  exact hw0 ((Submodule.disjoint_def.mp hd) w (Module.End.mem_eigenspace_iff.mpr hw) (hle hP))
+
+/-- **A decaying eigenvector has an eigenvalue of modulus below one**, for every channel: if
+`w ≠ 0`, `Φ.adjoint w = ν • w` and `w` decays, then `‖ν‖ < 1` (a nonzero entry of `ν ^ k • w`
+tends to `0`). -/
+theorem norm_lt_one_of_mem_decaying_of_eigen (Φ : KrausChannel ι n n) {ν : ℂ}
+    {w : Matrix n n ℂ} (hw0 : w ≠ 0) (hw : Φ.adjoint w = ν • w) (hD : w ∈ decaying Φ) :
+    ‖ν‖ < 1 := by
+  obtain ⟨i, j, hij⟩ : ∃ i j, w i j ≠ 0 := by
+    by_contra h
+    exact hw0 (Matrix.ext fun i j => by_contra fun hij => h ⟨i, j, hij⟩)
+  have l := ((continuous_id.matrix_elem i j).tendsto 0).comp ((mem_decaying Φ w).mp hD)
+  have l' : Tendsto (fun k : ℕ => ν ^ k * w i j) atTop (𝓝 ((0 : Matrix n n ℂ) i j)) :=
+    l.congr fun k => by
+      show (Φ.adjoint^[k] w) i j = ν ^ k * w i j
+      rw [iterate_adjoint_of_eigen Φ hw k, Matrix.smul_apply, smul_eq_mul]
+  rw [Matrix.zero_apply] at l'
+  have l2 := l'.mul_const (w i j)⁻¹
+  rw [zero_mul] at l2
+  have l3 : Tendsto (fun k : ℕ => ν ^ k) atTop (𝓝 0) :=
+    l2.congr fun k => by
+      show ν ^ k * w i j * (w i j)⁻¹ = ν ^ k
+      rw [mul_assoc, mul_inv_cancel₀ hij, mul_one]
+  have l4 := l3.norm
+  rw [norm_zero] at l4
+  have l5 : Tendsto (fun k : ℕ => ‖ν‖ ^ k) atTop (𝓝 0) := l4.congr fun k => norm_pow ν k
+  rw [tendsto_pow_atTop_nhds_zero_iff, abs_of_nonneg (norm_nonneg ν)] at l5
+  exact l5
+
+/-- **The peripheral part meets the decaying part only in zero, for every channel.** Their meet
+is mapped into itself by the dual map; were it not zero, it would hold an eigenvector of the dual
+map (over `ℂ`), whose eigenvalue would have modulus one (`norm_eq_one_of_mem_peripheral_of_eigen`)
+and modulus below one (`norm_lt_one_of_mem_decaying_of_eigen`). -/
+theorem disjoint_peripheral_decaying (Φ : KrausChannel ι n n) :
+    Disjoint (peripheral Φ) (decaying Φ) := by
+  rw [disjoint_iff]
+  by_contra hW
+  have hinvW : ∀ x ∈ peripheral Φ ⊓ decaying Φ, adjointLin Φ x ∈ peripheral Φ ⊓ decaying Φ :=
+    fun x hx => Submodule.mem_inf.mpr ⟨adjoint_mem_peripheral Φ (Submodule.mem_inf.mp hx).1,
+      adjoint_mem_decaying Φ (Submodule.mem_inf.mp hx).2⟩
+  haveI : Nontrivial ↥(peripheral Φ ⊓ decaying Φ) := Submodule.nontrivial_iff_ne_bot.mpr hW
+  obtain ⟨ν, hν⟩ := Module.End.exists_eigenvalue ((adjointLin Φ).restrict hinvW)
+  obtain ⟨w, hw⟩ := hν.exists_hasEigenvector
+  have hw' := Module.End.hasEigenvector_iff.mp hw
+  have hwe : Φ.adjoint (w : Matrix n n ℂ) = ν • (w : Matrix n n ℂ) :=
+    congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hw'.1)
+  have hw0 : (w : Matrix n n ℂ) ≠ 0 := fun h0 => hw'.2 (Subtype.ext h0)
+  have h1 := norm_eq_one_of_mem_peripheral_of_eigen Φ hw0 hwe (Submodule.mem_inf.mp w.2).1
+  have h2 := norm_lt_one_of_mem_decaying_of_eigen Φ hw0 hwe (Submodule.mem_inf.mp w.2).2
+  rw [h1] at h2
+  exact lt_irrefl _ h2
+
+/-- **The matrices are the peripheral part ⊕ the decaying part, for every channel**
+(`IsCompl`), with no state: `disjoint_peripheral_decaying` and `peripheral_sup_decaying_eq_top`.
+A faithful invariant state is sufficient for the identification of the peripheral part with the
+stable set (`stable_eq_peripheral_of_faithful_state`). Without it the identification can fail
+(`lazy_peripheral_wall`, `ampDamp_stable_decaying_wall`). It is not necessary
+(`absorb_split_without_faithful_state`); the exact condition is `isCompl_stable_decaying_iff`,
+and through products and eigenvalues `isCompl_stable_decaying_iff_mul_eigen`. -/
+theorem isCompl_peripheral_decaying (Φ : KrausChannel ι n n) :
+    IsCompl (peripheral Φ) (decaying Φ) :=
+  ⟨disjoint_peripheral_decaying Φ, codisjoint_iff.mpr (peripheral_sup_decaying_eq_top Φ)⟩
+
+/-- **The peripheral part is closed under the conjugate transpose, for every channel**: the dual
+map keeps the conjugate transpose (`SymmetryLadderF.adjoint_conjTranspose`), so `Aᴴ` is an
+eigenvector for `star μ`, of modulus one, wherever `A` is one for `μ`. -/
+theorem conjTranspose_mem_peripheral (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : A ∈ peripheral Φ) : Aᴴ ∈ peripheral Φ := by
+  refine Submodule.iSup_induction
+    (fun μ : {μ : ℂ // ‖μ‖ = 1} => (adjointLin Φ).eigenspace (μ : ℂ))
+    (motive := fun x => xᴴ ∈ peripheral Φ) hA ?_ ?_ ?_
+  · intro μ x hx
+    have hxe : Φ.adjoint x = (μ : ℂ) • x := Module.End.mem_eigenspace_iff.mp hx
+    refine mem_peripheral_of_eigen Φ (μ := star (μ : ℂ)) (by rw [norm_star]; exact μ.2) ?_
+    rw [SymmetryLadderF.adjoint_conjTranspose, hxe, conjTranspose_smul]
+  · show (0 : Matrix n n ℂ)ᴴ ∈ peripheral Φ
+    rw [conjTranspose_zero]
+    exact zero_mem _
+  · intro x y hx hy
+    show (x + y)ᴴ ∈ peripheral Φ
+    rw [conjTranspose_add]
+    exact add_mem hx hy
+
+/-- The gap of an eigenvector of modulus one: if `‖μ‖ = 1` and `Φ.adjoint A = μ • A`, then
+`gap Φ A = Φ.adjoint (Aᴴ * A) - Aᴴ * A`. -/
+theorem gap_eq_of_eigen (Φ : KrausChannel ι n n) {μ : ℂ} (hμ : ‖μ‖ = 1) {A : Matrix n n ℂ}
+    (hA : Φ.adjoint A = μ • A) : gap Φ A = Φ.adjoint (Aᴴ * A) - Aᴴ * A := by
+  rw [gap, gapOf, hA, conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+    star_mul_self_of_norm_eq_one hμ, one_smul]
+
+/-- **An eigenvector of modulus one whose Gram matrix is peripheral has zero gap**, for every
+channel. If `‖μ‖ = 1`, `Φ.adjoint A = μ • A` and `Aᴴ * A ∈ peripheral Φ`, then `gap Φ A = 0`.
+The gap `G = Φ.adjoint (Aᴴ * A) - Aᴴ * A` (`gap_eq_of_eigen`) is positive semidefinite
+(Kadison–Schwarz, `gap_psd`) and peripheral. The sum of its first `k` iterates telescopes to
+`Φ.adjoint^[k] (Aᴴ * A) - Aᴴ * A`, whose trace is at most `card n * re trace (Aᴴ * A)`
+(`trace_mul_re_le_of_psd` against `Φ.apply^[k] 1`). The traces of the iterates are nonnegative,
+so they are summable and tend to `0`; each entry of a positive semidefinite matrix is bounded by
+its trace (`norm_apply_le_trace_re_of_psd`), so `G` decays. Peripheral and decaying, `G = 0`
+(`disjoint_peripheral_decaying`). Without `‖μ‖ = 1` it fails (`coin_eigen_gap_wall`: an
+eigenvector for `0` whose Gram matrix is `1`, with nonzero gap); without the Gram premise it fails
+(`lazy_peripheral_wall`). -/
+theorem gap_eq_zero_of_gram_mem_peripheral (Φ : KrausChannel ι n n) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    {A : Matrix n n ℂ} (hA : Φ.adjoint A = μ • A) (hP : Aᴴ * A ∈ peripheral Φ) :
+    gap Φ A = 0 := by
+  have hGe := gap_eq_of_eigen Φ hμ hA
+  have hGP : gap Φ A ∈ peripheral Φ := by
+    rw [hGe]
+    exact sub_mem (adjoint_mem_peripheral Φ hP) hP
+  have hpsd : ∀ j, IsPosSemidef (Φ.adjoint^[j] (gap Φ A)) := iterate_adjoint_psd Φ (gap_psd Φ A)
+  have htel : ∀ k, ∑ j ∈ Finset.range k, Φ.adjoint^[j] (gap Φ A) =
+      Φ.adjoint^[k] (Aᴴ * A) - Aᴴ * A := by
+    intro k
+    induction k with
+    | zero => rw [Finset.sum_range_zero, Function.iterate_zero_apply, sub_self]
+    | succ k ih =>
+        rw [Finset.sum_range_succ, ih, hGe, iterate_adjoint_sub, Function.iterate_succ_apply]
+        abel
+  have hbound : ∀ k, ∑ j ∈ Finset.range k, (Φ.adjoint^[j] (gap Φ A)).trace.re ≤
+      (Fintype.card n : ℝ) * (Aᴴ * A).trace.re := by
+    intro k
+    have e : ∑ j ∈ Finset.range k, (Φ.adjoint^[j] (gap Φ A)).trace.re =
+        (Φ.adjoint^[k] (Aᴴ * A)).trace.re - (Aᴴ * A).trace.re := by
+      rw [← Complex.re_sum, ← Matrix.trace_sum, htel, Matrix.trace_sub, Complex.sub_re]
+    have h2 : (Φ.adjoint^[k] (Aᴴ * A)).trace = (Aᴴ * A * Φ.apply^[k] 1).trace := by
+      rw [← trace_iterate_adjoint_mul Φ k, Matrix.mul_one]
+    have h3 := trace_mul_re_le_of_psd (IsPosSemidef.gram A) (apply_iterate_one_psd Φ k)
+    rw [apply_iterate_trace, Matrix.trace_one, Complex.natCast_re] at h3
+    have h4 := (IsPosSemidef.gram A).trace_nonneg
+    rw [e, h2]
+    nlinarith
+  have hsum : Summable fun j => (Φ.adjoint^[j] (gap Φ A)).trace.re :=
+    summable_of_sum_range_le (fun j => (hpsd j).trace_nonneg) hbound
+  have hD : gap Φ A ∈ decaying Φ := by
+    rw [mem_decaying]
+    exact tendsto_zero_of_norm_apply_le hsum.tendsto_atTop_zero fun k i j =>
+      norm_apply_le_trace_re_of_psd (hpsd k) i j
+  exact (Submodule.disjoint_def.mp (disjoint_peripheral_decaying Φ)) _ hGP hD
+
+/-- **Where the peripheral part lies in the stable set, it is closed under products**, for every
+channel. For eigenvectors `A` (for `μ`) and `B` (for `ν`) of modulus one, `B` is stable, so
+`Φ.adjoint (A * B) = Φ.adjoint A * Φ.adjoint B = (μ * ν) • (A * B)` (`adjoint_mul_of_gap_zero`),
+of modulus one; the peripheral part is spanned by such eigenvectors. -/
+theorem mul_mem_peripheral_of_le_stable (Φ : KrausChannel ι n n)
+    (h : peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ)) {A B : Matrix n n ℂ}
+    (hA : A ∈ peripheral Φ) (hB : B ∈ peripheral Φ) : A * B ∈ peripheral Φ := by
+  refine Submodule.iSup_induction
+    (fun μ : {μ : ℂ // ‖μ‖ = 1} => (adjointLin Φ).eigenspace (μ : ℂ))
+    (motive := fun x => x * B ∈ peripheral Φ) hA ?_ ?_ ?_
+  · intro μ x hx
+    have hxe : Φ.adjoint x = (μ : ℂ) • x := Module.End.mem_eigenspace_iff.mp hx
+    refine Submodule.iSup_induction
+      (fun ν : {μ : ℂ // ‖μ‖ = 1} => (adjointLin Φ).eigenspace (ν : ℂ))
+      (motive := fun y => x * y ∈ peripheral Φ) hB ?_ ?_ ?_
+    · intro ν y hy
+      have hye : Φ.adjoint y = (ν : ℂ) • y := Module.End.mem_eigenspace_iff.mp hy
+      have hyS : y ∈ stableZeroGap Φ :=
+        (Subalgebra.mem_toSubmodule _).mp (h (mem_peripheral_of_eigen Φ ν.2 hye))
+      refine mem_peripheral_of_eigen Φ (μ := (μ : ℂ) * ν) (by rw [norm_mul, μ.2, ν.2, one_mul]) ?_
+      rw [adjoint_mul_of_gap_zero Φ (gap_zero_of_mem_stable Φ hyS), hxe, hye, Matrix.smul_mul,
+        Matrix.mul_smul, smul_smul]
+    · show x * 0 ∈ peripheral Φ
+      rw [Matrix.mul_zero]
+      exact zero_mem _
+    · intro y y' hy hy'
+      show x * (y + y') ∈ peripheral Φ
+      rw [Matrix.mul_add]
+      exact add_mem hy hy'
+  · show (0 : Matrix n n ℂ) * B ∈ peripheral Φ
+    rw [Matrix.zero_mul]
+    exact zero_mem _
+  · intro x x' hx hx'
+    show (x + x') * B ∈ peripheral Φ
+    rw [Matrix.add_mul]
+    exact add_mem hx hx'
+
+/-- **(i) exactly, through the Gram matrix**, for every channel: the peripheral part lies in the
+stable set exactly where every eigenvector `A` of modulus one has `Aᴴ * A` in the peripheral part.
+One way: zero gap makes `Aᴴ * A` fixed (`gap_eq_of_eigen`). The other is
+`gap_eq_zero_of_gram_mem_peripheral` with `peripheral_le_stable_iff`. -/
+theorem peripheral_le_stable_iff_gram (Φ : KrausChannel ι n n) :
+    peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ) ↔
+      ∀ (μ : ℂ) (A : Matrix n n ℂ), ‖μ‖ = 1 → Φ.adjoint A = μ • A → Aᴴ * A ∈ peripheral Φ := by
+  rw [peripheral_le_stable_iff]
+  refine ⟨fun h μ A hμ hA => ?_, fun h μ A hμ hA =>
+    gap_eq_zero_of_gram_mem_peripheral Φ hμ hA (h μ A hμ hA)⟩
+  have hg := h μ A hμ hA
+  rw [gap_eq_of_eigen Φ hμ hA] at hg
+  refine mem_peripheral_of_eigen Φ norm_one ?_
+  rw [one_smul]
+  exact sub_eq_zero.mp hg
+
+/-- **(i) exactly, as closure under products**, for every channel: the peripheral part lies in the
+stable set exactly where the product of two peripheral matrices is peripheral. One way is
+`mul_mem_peripheral_of_le_stable`. The other: for an eigenvector `A` of modulus one, `Aᴴ` is
+peripheral (`conjTranspose_mem_peripheral`), so `Aᴴ * A` is, and `peripheral_le_stable_iff_gram`
+applies. The lazy gambler fails it (`lazy_peripheral_not_mul_closed`). -/
+theorem peripheral_le_stable_iff_mul (Φ : KrausChannel ι n n) :
+    peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ) ↔
+      ∀ A ∈ peripheral Φ, ∀ B ∈ peripheral Φ, A * B ∈ peripheral Φ := by
+  refine ⟨fun h A hA B hB => mul_mem_peripheral_of_le_stable Φ h hA hB, fun h => ?_⟩
+  rw [peripheral_le_stable_iff_gram]
+  intro μ A hμ hA
+  have hP := mem_peripheral_of_eigen Φ hμ hA
+  exact h _ (conjTranspose_mem_peripheral Φ hP) _ hP
+
+/-- **Every subspace the dual map keeps splits by the two parts**, for every channel: if the dual
+map maps `W` into itself, then `W` is its meet with the peripheral part ⊕ its meet with the
+decaying part, the two meets spanning `W` and meeting only in `0`. Such a `W` is the span of its
+meets with the generalized eigenspaces of the dual map (`Submodule.eq_iSup_inf_genEigenspace`, over
+`ℂ`); a meet for `‖μ‖ < 1` lies in the decaying part (`maxGenEigenspace_le_decaying`), a meet for
+`1 ≤ ‖μ‖` in the peripheral part (`maxGenEigenspace_le_peripheral`); and the two parts meet only
+in `0` (`disjoint_peripheral_decaying`). At `W = ⊤` this is `isCompl_peripheral_decaying`. -/
+theorem invariant_split (Φ : KrausChannel ι n n) (W : Submodule ℂ (Matrix n n ℂ))
+    (hW : ∀ x ∈ W, adjointLin Φ x ∈ W) :
+    W ⊓ peripheral Φ ⊔ W ⊓ decaying Φ = W ∧
+      Disjoint (W ⊓ peripheral Φ) (W ⊓ decaying Φ) := by
+  refine ⟨le_antisymm (sup_le inf_le_left inf_le_left) ?_,
+    (disjoint_peripheral_decaying Φ).mono inf_le_right inf_le_right⟩
+  refine (Submodule.eq_iSup_inf_genEigenspace ⊤ hW
+    (Module.End.iSup_maxGenEigenspace_eq_top (adjointLin Φ))).le.trans (iSup_le fun μ => ?_)
+  by_cases h : ‖μ‖ < 1
+  · exact le_sup_of_le_right (inf_le_inf_left W (maxGenEigenspace_le_decaying Φ h))
+  · exact le_sup_of_le_left (inf_le_inf_left W (maxGenEigenspace_le_peripheral Φ (not_lt.mp h)))
+
+/-- **A subspace the dual map keeps that meets the decaying part only in zero lies in the
+peripheral part**, for every channel: the case of `invariant_split` where the meet with the
+decaying part is `0`. -/
+theorem le_peripheral_of_invariant_of_disjoint (Φ : KrausChannel ι n n)
+    (W : Submodule ℂ (Matrix n n ℂ)) (hW : ∀ x ∈ W, adjointLin Φ x ∈ W)
+    (hd : Disjoint W (decaying Φ)) : W ≤ peripheral Φ := by
+  have h := (invariant_split Φ W hW).1
+  rw [disjoint_iff.mp hd, sup_bot_eq] at h
+  rw [← h]
+  exact inf_le_right
+
+/-- **The stable set splits by the two parts**, for every channel, with no premise: it is its meet
+with the peripheral part ⊕ its meet with the decaying part (`invariant_split`, as the dual map maps
+the stable set into itself, `adjoint_mem_stable`). The second meet is `0` exactly where (ii) holds
+(`disjoint_stable_decaying_iff`); for amplitude damping it is not (`ampDamp_stable_decaying_wall`).
+-/
+theorem stable_split (Φ : KrausChannel ι n n) :
+    Subalgebra.toSubmodule (stableZeroGap Φ) ⊓ peripheral Φ ⊔
+        Subalgebra.toSubmodule (stableZeroGap Φ) ⊓ decaying Φ =
+      Subalgebra.toSubmodule (stableZeroGap Φ) ∧
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ) ⊓ peripheral Φ)
+      (Subalgebra.toSubmodule (stableZeroGap Φ) ⊓ decaying Φ) :=
+  invariant_split Φ _ fun _ hx => (Subalgebra.mem_toSubmodule _).mpr
+    (adjoint_mem_stable Φ ((Subalgebra.mem_toSubmodule _).mp hx))
+
+/-- **Where the stable set meets the decaying part only in zero, it lies in the peripheral part**,
+for every channel: the case of `le_peripheral_of_invariant_of_disjoint`, since the dual map maps
+the stable set into itself (`adjoint_mem_stable`). -/
+theorem stable_le_peripheral_of_disjoint (Φ : KrausChannel ι n n)
+    (hd : Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ)) :
+    Subalgebra.toSubmodule (stableZeroGap Φ) ≤ peripheral Φ :=
+  le_peripheral_of_invariant_of_disjoint Φ _ (fun _ hx => (Subalgebra.mem_toSubmodule _).mpr
+    (adjoint_mem_stable Φ ((Subalgebra.mem_toSubmodule _).mp hx))) hd
+
+/-- **(ii) exactly: the stable set meets the decaying part only in zero exactly where it lies in
+the peripheral part**, for every channel, with no state. One way is
+`stable_le_peripheral_of_disjoint`; the other is `disjoint_peripheral_decaying`. -/
+theorem disjoint_stable_decaying_iff (Φ : KrausChannel ι n n) :
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ↔
+      Subalgebra.toSubmodule (stableZeroGap Φ) ≤ peripheral Φ :=
+  ⟨stable_le_peripheral_of_disjoint Φ, fun h => (disjoint_peripheral_decaying Φ).mono_left h⟩
+
+/-- **(ii) is (iv), for every channel.** The stable set meets the decaying part only in zero
+exactly where every nonzero matrix `A` of the stable set with `Φ.adjoint A = μ • A` has
+`‖μ‖ = 1`. One way: `‖μ‖ ≤ 1` (`norm_le_one_of_eigen`), and `‖μ‖ < 1` would make `A` decay
+(`eigen_mem_decaying_of_norm_lt_one`). The other: the meet is mapped into itself by the dual
+map; were it not zero it would hold an eigenvector, of modulus one by the hypothesis and below
+one by `norm_lt_one_of_mem_decaying_of_eigen`. -/
+theorem disjoint_stable_decaying_iff_eigen (Φ : KrausChannel ι n n) :
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ↔
+      ∀ (A : Matrix n n ℂ) (μ : ℂ), A ∈ stableZeroGap Φ → A ≠ 0 → Φ.adjoint A = μ • A →
+        ‖μ‖ = 1 := by
+  constructor
+  · intro hd A μ hA hA0 he
+    refine le_antisymm (norm_le_one_of_eigen Φ hA0 he) (not_lt.mp fun hlt => hA0 ?_)
+    exact (Submodule.disjoint_def.mp hd) A ((Subalgebra.mem_toSubmodule _).mpr hA)
+      (eigen_mem_decaying_of_norm_lt_one Φ hlt he)
+  · intro h
+    rw [disjoint_iff]
+    by_contra hW
+    have hinvW : ∀ x ∈ Subalgebra.toSubmodule (stableZeroGap Φ) ⊓ decaying Φ,
+        adjointLin Φ x ∈ Subalgebra.toSubmodule (stableZeroGap Φ) ⊓ decaying Φ :=
+      fun x hx => Submodule.mem_inf.mpr ⟨(Subalgebra.mem_toSubmodule _).mpr
+        (adjoint_mem_stable Φ ((Subalgebra.mem_toSubmodule _).mp (Submodule.mem_inf.mp hx).1)),
+        adjoint_mem_decaying Φ (Submodule.mem_inf.mp hx).2⟩
+    haveI : Nontrivial ↥(Subalgebra.toSubmodule (stableZeroGap Φ) ⊓ decaying Φ) :=
+      Submodule.nontrivial_iff_ne_bot.mpr hW
+    obtain ⟨ν, hν⟩ := Module.End.exists_eigenvalue ((adjointLin Φ).restrict hinvW)
+    obtain ⟨w, hw⟩ := hν.exists_hasEigenvector
+    have hw' := Module.End.hasEigenvector_iff.mp hw
+    have hwe : Φ.adjoint (w : Matrix n n ℂ) = ν • (w : Matrix n n ℂ) :=
+      congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hw'.1)
+    have hw0 : (w : Matrix n n ℂ) ≠ 0 := fun h0 => hw'.2 (Subtype.ext h0)
+    have h1 := h w ν ((Subalgebra.mem_toSubmodule _).mp (Submodule.mem_inf.mp w.2).1) hw0 hwe
+    have h2 := norm_lt_one_of_mem_decaying_of_eigen Φ hw0 hwe (Submodule.mem_inf.mp w.2).2
+    rw [h1] at h2
+    exact lt_irrefl _ h2
+
+/-- **(ii) is (iv), for the spectrum, for every channel.** The stable set meets the decaying part
+only in zero exactly where every point of the spectrum of the dual map restricted to the stable
+set has modulus one. -/
+theorem disjoint_stable_decaying_iff_spectrum (Φ : KrausChannel ι n n) :
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ↔
+      ∀ μ ∈ spectrum ℂ (stableAdjoint Φ).toLinearMap, ‖μ‖ = 1 := by
+  rw [disjoint_stable_decaying_iff_eigen]
+  constructor
+  · intro h μ hμ
+    obtain ⟨v, hv⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
+    have hv' := Module.End.hasEigenvector_iff.mp hv
+    exact h v μ v.2 (fun h0 => hv'.2 (Subtype.ext h0))
+      (congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv'.1))
+  · intro h A μ hA hA0 he
+    exact h μ (Module.End.hasEigenvalue_iff_mem_spectrum.mp
+      (Module.End.hasEigenvalue_of_hasEigenvector (x := ⟨A, hA⟩)
+        (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr (Subtype.ext he),
+          fun h0 => hA0 (congrArg Subtype.val h0)⟩)))
+
+/-- **A subspace of the peripheral part is a complement of the decaying part exactly where it is
+the peripheral part**, for every channel. One way: a peripheral `p = w + d` with `w ∈ W` and `d`
+decaying has `d = p - w` peripheral and decaying, so `d = 0` (`disjoint_peripheral_decaying`).
+The other is `isCompl_peripheral_decaying`. -/
+theorem isCompl_decaying_iff_eq_of_le (Φ : KrausChannel ι n n) {W : Submodule ℂ (Matrix n n ℂ)}
+    (hle : W ≤ peripheral Φ) : IsCompl W (decaying Φ) ↔ W = peripheral Φ := by
+  constructor
+  · intro hc
+    refine le_antisymm hle fun p hp => ?_
+    have htop : p ∈ W ⊔ decaying Φ := by
+      rw [codisjoint_iff.mp hc.codisjoint]
+      exact Submodule.mem_top
+    obtain ⟨w, hw, d, hd, hwd⟩ := Submodule.mem_sup.mp htop
+    have hdP : d ∈ peripheral Φ := by
+      have e : d = p - w := by
+        rw [← hwd]
+        abel
+      rw [e]
+      exact sub_mem hp (hle hw)
+    have hd0 : d = 0 := (Submodule.disjoint_def.mp (disjoint_peripheral_decaying Φ)) d hdP hd
+    rw [← hwd, hd0, add_zero]
+    exact hw
+  · intro h
+    rw [h]
+    exact isCompl_peripheral_decaying Φ
+
+/-- **(iii) exactly: the splitting by the stable set holds exactly where the stable set is the
+peripheral part**, for every channel, with no state. One way: disjointness gives the stable set
+inside the peripheral part (`stable_le_peripheral_of_disjoint`), and then
+`isCompl_decaying_iff_eq_of_le` applies. The other is `isCompl_peripheral_decaying`. -/
+theorem isCompl_stable_decaying_iff (Φ : KrausChannel ι n n) :
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ↔
+      Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ := by
+  constructor
+  · intro hc
+    exact (isCompl_decaying_iff_eq_of_le Φ (stable_le_peripheral_of_disjoint Φ hc.disjoint)).mp hc
+  · intro h
+    rw [h]
+    exact isCompl_peripheral_decaying Φ
+
+/-- **The stable set is the peripheral part exactly where (i) and (ii) hold**, for every
+channel: the peripheral part lies in the stable set, and the stable set meets the decaying part
+only in zero. -/
+theorem stable_eq_peripheral_iff (Φ : KrausChannel ι n n) :
+    Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ ↔
+      peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ) ∧
+        Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) := by
+  constructor
+  · intro h
+    rw [h]
+    exact ⟨le_rfl, disjoint_peripheral_decaying Φ⟩
+  · rintro ⟨h1, h2⟩
+    exact le_antisymm (stable_le_peripheral_of_disjoint Φ h2) h1
+
+/-- **(iii) exactly, as (i) and (iv) together**, for every channel: the matrices are the stable
+set ⊕ the decaying part exactly where the product of two peripheral matrices is peripheral and
+every nonzero eigenvector of the dual map in the stable set has an eigenvalue of modulus one.
+`isCompl_stable_decaying_iff`, `stable_eq_peripheral_iff`, `peripheral_le_stable_iff_mul` and
+`disjoint_stable_decaying_iff_eigen`, one after another. The second conjunct is (iv) on the stable
+set. Neither conjunct gives the other: amplitude damping has the first and not the second
+(`ampDamp_stable_decaying_wall`), the lazy gambler the second and not the first
+(`lazy_mul_eigen_wall`). The second may be replaced by closure of the stable set under the
+conjugate transpose (`isCompl_stable_decaying_iff_mul_star`). -/
+theorem isCompl_stable_decaying_iff_mul_eigen (Φ : KrausChannel ι n n) :
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ↔
+      (∀ A ∈ peripheral Φ, ∀ B ∈ peripheral Φ, A * B ∈ peripheral Φ) ∧
+        ∀ (A : Matrix n n ℂ) (μ : ℂ), A ∈ stableZeroGap Φ → A ≠ 0 → Φ.adjoint A = μ • A →
+          ‖μ‖ = 1 := by
+  rw [isCompl_stable_decaying_iff, stable_eq_peripheral_iff, peripheral_le_stable_iff_mul,
+    disjoint_stable_decaying_iff_eigen]
+
+/-- **Where the stable set is the peripheral part, it is closed under the conjugate
+transpose**, for every channel (`conjTranspose_mem_peripheral`). -/
+theorem conjTranspose_mem_stable_of_eq_peripheral (Φ : KrausChannel ι n n)
+    (h : Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ) {A : Matrix n n ℂ}
+    (hA : A ∈ stableZeroGap Φ) : Aᴴ ∈ stableZeroGap Φ := by
+  have hP : A ∈ peripheral Φ := by
+    rw [← h]
+    exact (Subalgebra.mem_toSubmodule _).mpr hA
+  have hP' := conjTranspose_mem_peripheral Φ hP
+  rw [← h] at hP'
+  exact (Subalgebra.mem_toSubmodule _).mp hP'
+
+/-- **Where the stable set is the peripheral part, the eigenvalues of the dual map on it are its
+eigenvalues of modulus one**, for every channel: a stable eigenvector is peripheral, so its
+eigenvalue has modulus one (`norm_eq_one_of_mem_peripheral_of_eigen`), and an eigenvector of
+modulus one is peripheral, so stable. -/
+theorem stable_hasEigenvalue_iff_of_eq_peripheral (Φ : KrausChannel ι n n)
+    (h : Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ) (μ : ℂ) :
+    Module.End.HasEigenvalue (stableAdjoint Φ).toLinearMap μ ↔
+      Module.End.HasEigenvalue (adjointLin Φ) μ ∧ ‖μ‖ = 1 := by
+  constructor
+  · intro he
+    obtain ⟨v, hv⟩ := he.exists_hasEigenvector
+    have hv' := Module.End.hasEigenvector_iff.mp hv
+    have hve : Φ.adjoint (v : Matrix n n ℂ) = μ • (v : Matrix n n ℂ) :=
+      congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv'.1)
+    have hv0 : (v : Matrix n n ℂ) ≠ 0 := fun h0 => hv'.2 (Subtype.ext h0)
+    have hvP : (v : Matrix n n ℂ) ∈ peripheral Φ := by
+      rw [← h]
+      exact (Subalgebra.mem_toSubmodule _).mpr v.2
+    exact ⟨Module.End.hasEigenvalue_of_hasEigenvector
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hve, hv0⟩),
+      norm_eq_one_of_mem_peripheral_of_eigen Φ hv0 hve hvP⟩
+  · rintro ⟨he, hμ⟩
+    obtain ⟨v, hv⟩ := he.exists_hasEigenvector
+    have hv' := Module.End.hasEigenvector_iff.mp hv
+    have hve : Φ.adjoint v = μ • v := Module.End.mem_eigenspace_iff.mp hv'.1
+    have hmem : v ∈ stableZeroGap Φ := by
+      have hvP := mem_peripheral_of_eigen Φ hμ hve
+      rw [← h] at hvP
+      exact (Subalgebra.mem_toSubmodule _).mp hvP
+    exact Module.End.hasEigenvalue_of_hasEigenvector (x := ⟨v, hmem⟩)
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr (Subtype.ext hve),
+        fun h0 => hv'.2 (congrArg Subtype.val h0)⟩)
+
+/-- **Where the stable set is the peripheral part, the spectrum of the dual map on it is its
+peripheral spectrum**, for every channel (`stable_hasEigenvalue_iff_of_eq_peripheral`). -/
+theorem spectrum_stable_eq_of_eq_peripheral (Φ : KrausChannel ι n n)
+    (h : Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ) :
+    spectrum ℂ (stableAdjoint Φ).toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} := by
+  ext μ
+  rw [Set.mem_setOf_eq, ← Module.End.hasEigenvalue_iff_mem_spectrum,
+    ← Module.End.hasEigenvalue_iff_mem_spectrum]
+  exact stable_hasEigenvalue_iff_of_eq_peripheral Φ h μ
+
+/-- **Where the stable set is the peripheral part, the dual map on it is bijective**, for every
+channel, with no faithfulness: an eigenvector `x` for `μ` of modulus one is
+`Φ.adjoint (μ⁻¹ • x)`, so the dual map maps the peripheral part onto itself, and an onto
+endomorphism of a finite-dimensional space is injective. -/
+theorem stableAdjoint_bijective_of_eq_peripheral (Φ : KrausChannel ι n n)
+    (h : Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ) :
+    Function.Bijective (stableAdjoint Φ) := by
+  have hsurj : Function.Surjective (stableAdjoint Φ) := by
+    intro B
+    have hBP : (B : Matrix n n ℂ) ∈ peripheral Φ := by
+      rw [← h]
+      exact (Subalgebra.mem_toSubmodule _).mpr B.2
+    obtain ⟨A, hAP, hAB⟩ : ∃ A ∈ peripheral Φ, Φ.adjoint A = B := by
+      refine Submodule.iSup_induction
+        (fun μ : {μ : ℂ // ‖μ‖ = 1} => (adjointLin Φ).eigenspace (μ : ℂ))
+        (motive := fun x => ∃ A ∈ peripheral Φ, Φ.adjoint A = x) hBP ?_ ?_ ?_
+      · intro μ x hx
+        have hxe : Φ.adjoint x = (μ : ℂ) • x := Module.End.mem_eigenspace_iff.mp hx
+        have hμ0 : (μ : ℂ) ≠ 0 := fun h0 => by
+          have h1 := μ.2
+          rw [h0, norm_zero] at h1
+          exact zero_ne_one h1
+        refine ⟨(μ : ℂ)⁻¹ • x, Submodule.smul_mem _ _ (mem_peripheral_of_eigen Φ μ.2 hxe), ?_⟩
+        rw [adjoint_smul, hxe, smul_smul, inv_mul_cancel₀ hμ0, one_smul]
+      · exact ⟨0, zero_mem _, adjoint_zero Φ⟩
+      · rintro x y ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+        exact ⟨a + b, add_mem ha hb, adjoint_add Φ a b⟩
+    have hAS : A ∈ stableZeroGap Φ := by
+      rw [← h] at hAP
+      exact (Subalgebra.mem_toSubmodule _).mp hAP
+    exact ⟨⟨A, hAS⟩, Subtype.ext hAB⟩
+  have hlin : Function.Surjective (stableAdjoint Φ).toLinearMap := hsurj
+  exact ⟨LinearMap.injective_iff_surjective.mpr hlin, hsurj⟩
+
+/-- **Rahaman's automorphism part where the stable set is the peripheral part**, for every
+channel: on the stable set, closed under the conjugate transpose
+(`conjTranspose_mem_stable_of_eq_peripheral`), the dual map keeps the conjugate transpose
+(`SymmetryLadderF.adjoint_conjTranspose`), is bijective
+(`stableAdjoint_bijective_of_eq_peripheral`) and is multiplicative (`adjoint_mul_of_gap_zero`):
+a `*`-automorphism. The chain of `absorb_split_without_faithful_state` meets the premise with no
+faithful invariant state (`absorb_star_spectrum_without_faithful_state`). -/
+theorem stable_star_automorphism_of_eq_peripheral (Φ : KrausChannel ι n n)
+    (h : Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ) :
+    (∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ) ∧
+    (∀ A : Matrix n n ℂ, Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ) ∧
+    Function.Bijective (stableAdjoint Φ) ∧
+    (∀ A ∈ stableZeroGap Φ, ∀ B ∈ stableZeroGap Φ,
+      Φ.adjoint (A * B) = Φ.adjoint A * Φ.adjoint B) :=
+  ⟨fun _ hA => conjTranspose_mem_stable_of_eq_peripheral Φ h hA,
+    SymmetryLadderF.adjoint_conjTranspose Φ, stableAdjoint_bijective_of_eq_peripheral Φ h,
+    fun A _ _ hB => adjoint_mul_of_gap_zero Φ (gap_zero_of_mem_stable Φ hB) A⟩
+
+/-- **(iii) Under a faithful invariant state, the stable set is the peripheral span**, where
+`Φ.apply ρ = ρ` for a positive definite `ρ`: it is spanned by the eigenvectors of the dual map for
+eigenvalues of modulus one. The case of `stable_eq_peripheral_iff` given by
+`peripheral_le_stable_of_faithful_state` and `disjoint_stable_decaying_of_faithful_state`. Without
+the faithful state the inclusion of the peripheral part can fail (`lazy_peripheral_wall`); the state
+is not necessary (`absorb_split_without_faithful_state`). -/
+theorem stable_eq_peripheral_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ :=
+  (stable_eq_peripheral_iff Φ).mpr
+    ⟨peripheral_le_stable_of_faithful_state Φ hinv hρ,
+      disjoint_stable_decaying_of_faithful_state Φ hinv hρ⟩
+
+/-- **(iii) The splitting under a faithful invariant state: the matrices are the stable set ⊕ the
+decaying part.** If `Φ.apply ρ = ρ` for a positive definite `ρ`, the stable set and the decaying
+part are complementary subspaces (`IsCompl`): the case of `isCompl_stable_decaying_iff` given by
+`stable_eq_peripheral_of_faithful_state`. Without the faithful state the first half can fail
+(`ampDamp_stable_decaying_wall`) and so can the second (`lazy_codisjoint_wall`); the state is not
+necessary (`absorb_split_without_faithful_state`). -/
+theorem isCompl_stable_decaying_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) :=
+  (isCompl_stable_decaying_iff Φ).mpr (stable_eq_peripheral_of_faithful_state Φ hinv hρ)
+
+/-- **(iv) Under a faithful invariant state, the eigenvalues of the dual map on the stable set are
+its eigenvalues of modulus one.** If `Φ.apply ρ = ρ` for a positive definite `ρ`: `μ` is an
+eigenvalue of the dual map restricted to `stableZeroGap Φ` exactly where it is an eigenvalue of the
+dual map and `‖μ‖ = 1`. The case of `stable_hasEigenvalue_iff_of_eq_peripheral` given by
+`stable_eq_peripheral_of_faithful_state`. -/
+theorem stable_hasEigenvalue_iff_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) (μ : ℂ) :
+    Module.End.HasEigenvalue (stableAdjoint Φ).toLinearMap μ ↔
+      Module.End.HasEigenvalue (adjointLin Φ) μ ∧ ‖μ‖ = 1 :=
+  stable_hasEigenvalue_iff_of_eq_peripheral Φ (stable_eq_peripheral_of_faithful_state Φ hinv hρ) μ
+
+/-- **(iv) Under a faithful invariant state, the spectrum of the dual map on the stable set is its
+peripheral spectrum.** If `Φ.apply ρ = ρ` for a positive definite `ρ`, the spectrum of the dual map
+restricted to `stableZeroGap Φ` is the set of points of the spectrum of the dual map with modulus
+one (Rahaman 2017, Thm 2.5, for unital trace-preserving channels, `review/LITERATURE.md` S4): the
+case of `spectrum_stable_eq_of_eq_peripheral` given by `stable_eq_peripheral_of_faithful_state`.
+Without the state the inclusion ⊆ fails (`ampDamp_stable_decaying_wall`: `4/5` on the stable set)
+and so does ⊇ (`flip_stable_spectrum_wall`: `-1` off it), each where the dual map is faithful and a
+positive semidefinite state is invariant. -/
+theorem spectrum_stable_eq_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    spectrum ℂ (stableAdjoint Φ).toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} :=
+  spectrum_stable_eq_of_eq_peripheral Φ (stable_eq_peripheral_of_faithful_state Φ hinv hρ)
+
+/-- **Under a faithful invariant state the stable set is closed under the conjugate transpose.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ` and `A ∈ stableZeroGap Φ`, then `Aᴴ ∈ stableZeroGap Φ`:
+the case of `conjTranspose_mem_stable_of_eq_peripheral` given by
+`stable_eq_peripheral_of_faithful_state`. Amplitude damping, with no faithful invariant state, has a
+stable set that is not closed (`ampDamp_stable_not_star_closed`). -/
+theorem conjTranspose_mem_stable_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ}
+    (hA : A ∈ stableZeroGap Φ) : Aᴴ ∈ stableZeroGap Φ :=
+  conjTranspose_mem_stable_of_eq_peripheral Φ (stable_eq_peripheral_of_faithful_state Φ hinv hρ) hA
+
+/-- **At zero gap the channel undoes the dual map against any matrix.** If `gap Φ A = 0`, then
+`Φ.apply (Φ.adjoint A * X) = A * Φ.apply X` for every `X`: each `K i * Φ.adjoint A` is
+`A * K i` (`gap_eq_zero_iff`). The case `X = 1` is `apply_adjoint_of_gap_zero`. -/
+theorem apply_adjoint_mul_of_gap_zero (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (h : gap Φ A = 0) (X : Matrix n n ℂ) : Φ.apply (Φ.adjoint A * X) = A * Φ.apply X := by
+  have hc := (gap_eq_zero_iff Φ A).mp h
+  show ∑ i, Φ.kraus i * (Φ.adjoint A * X) * (Φ.kraus i)ᴴ =
+    A * ∑ i, Φ.kraus i * X * (Φ.kraus i)ᴴ
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← Matrix.mul_assoc (Φ.kraus i), ← hc i]
+  simp only [Matrix.mul_assoc]
+
+/-- **The inverse of the stable automorphism through an invertible invariant matrix.** Where the
+dual map is faithful and `Φ.apply ρ = ρ` for an invertible `ρ` (a faithful invariant state is
+one, `IsPosDef.isUnit`), the inverse of `stableAut` sends `B` to `Φ.apply (B * ρ) * ρ⁻¹`
+(`apply_adjoint_mul_of_gap_zero` at `X = ρ`). At `ρ = 1` it is the channel itself, the inverse
+`E*` of Rahaman 2017, Thm 2.5 (`review/LITERATURE.md`, S4); `stableAut_symm_apply` is the form
+through `Φ.apply 1`. Neither premise on `ρ` can be dropped (`ampDamp_symm_formula_wall`): with
+`ρ = 1`, invertible and not invariant, the formula fails at `B = 1`; with `ρ = |0⟩⟨0|`, invariant
+and not invertible, no matrix in place of `ρ⁻¹` makes it hold at `B = 1`. -/
+theorem stableAut_symm_apply_of_invariant (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsUnit ρ) (B : stableZeroGap Φ) :
+    (((stableAut Φ hΦ).symm B : stableZeroGap Φ) : Matrix n n ℂ) =
+      Φ.apply ((B : Matrix n n ℂ) * ρ) * ρ⁻¹ := by
+  have hdet : IsUnit ρ.det := (Matrix.isUnit_iff_isUnit_det _).mp hρ
+  obtain ⟨A, rfl⟩ := (stableAut Φ hΦ).surjective B
+  rw [AlgEquiv.symm_apply_apply, stableAut_apply,
+    apply_adjoint_mul_of_gap_zero Φ (gap_zero_of_mem_stable Φ A.2), hinv, Matrix.mul_assoc,
+    Matrix.mul_nonsing_inv _ hdet, Matrix.mul_one]
+
+/-- **Rahaman's automorphism part under a faithful invariant state.** If `Φ.apply ρ = ρ` for a
+positive definite `ρ`, then on the stable set the four clauses of
+`stable_star_automorphism_of_eq_peripheral` hold (its case given by
+`stable_eq_peripheral_of_faithful_state`: closed under the conjugate transpose, the conjugate
+transpose kept, the dual map bijective and multiplicative), and `B ↦ Φ.apply (B * ρ) * ρ⁻¹` undoes
+it. So the dual map is a `*`-automorphism of the stable set with that inverse. Rahaman 2017, Thm 2.5
+(`review/LITERATURE.md`, S4) states this for unital channels with inverse `E*`, the case `ρ = 1`
+(`SchwarzGap.stable_star_inverse_of_unital`). Amplitude damping, with no faithful invariant state,
+has a stable set that is not `*`-closed (`ampDamp_stable_not_star_closed`). -/
+theorem stable_star_automorphism_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    (∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ) ∧
+    (∀ A : Matrix n n ℂ, Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ) ∧
+    Function.Bijective (stableAdjoint Φ) ∧
+    (∀ A ∈ stableZeroGap Φ, ∀ B ∈ stableZeroGap Φ,
+      Φ.adjoint (A * B) = Φ.adjoint A * Φ.adjoint B) ∧
+    (∀ A ∈ stableZeroGap Φ, Φ.apply (Φ.adjoint A * ρ) * ρ⁻¹ = A) := by
+  have hdet : IsUnit ρ.det := (Matrix.isUnit_iff_isUnit_det _).mp hρ.isUnit
+  obtain ⟨h1, h2, h3, h4⟩ :=
+    stable_star_automorphism_of_eq_peripheral Φ (stable_eq_peripheral_of_faithful_state Φ hinv hρ)
+  refine ⟨h1, h2, h3, h4, fun A hA => ?_⟩
+  rw [apply_adjoint_mul_of_gap_zero Φ (gap_zero_of_mem_stable Φ hA), hinv, Matrix.mul_assoc,
+    Matrix.mul_nonsing_inv _ hdet, Matrix.mul_one]
+
+/-- **The unital case of the splitting** (Rahaman 2017, Thm 2.5, `review/LITERATURE.md` S4):
+for a unital channel (`Φ.apply 1 = 1`), the matrices are the stable set ⊕ the decaying part. The
+case `ρ = 1` of `isCompl_stable_decaying_of_faithful_state`. -/
+theorem isCompl_stable_decaying_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1) :
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) :=
+  isCompl_stable_decaying_of_faithful_state Φ hu isPosDef_one
+
+/-- **Parts (i) to (iv) under a faithful invariant state, in one statement.** If `Φ.apply ρ = ρ`
+for a positive definite `ρ`:
+every eigenvector of the dual map for an eigenvalue of modulus one lies in the stable set; the
+stable set and the decaying part are complementary; the stable set is the peripheral span; and the
+spectrum of the dual map on the stable set is its spectrum on the unit circle. One call each of
+`mem_stable_of_peripheral_of_faithful_state`, `isCompl_stable_decaying_of_faithful_state`,
+`stable_eq_peripheral_of_faithful_state` and `spectrum_stable_eq_of_faithful_state`. -/
+theorem peripheral_splitting_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    (∀ μ : ℂ, ‖μ‖ = 1 → ∀ A, Φ.adjoint A = μ • A → A ∈ stableZeroGap Φ) ∧
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ∧
+    Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ ∧
+    spectrum ℂ (stableAdjoint Φ).toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} :=
+  ⟨fun _ hμ _ hA => (mem_stable_of_peripheral_of_faithful_state Φ hinv hρ hμ hA).1,
+    isCompl_stable_decaying_of_faithful_state Φ hinv hρ,
+    stable_eq_peripheral_of_faithful_state Φ hinv hρ,
+    spectrum_stable_eq_of_faithful_state Φ hinv hρ⟩
+
+/-- **Rahaman's splitting and peripheral spectrum, the unital case** (Rahaman 2017, Thm 2.5, stated
+for unital trace-preserving channels, `review/LITERATURE.md` S4; trace preservation is built into
+`KrausChannel`): for `Φ.apply 1 = 1`, the four clauses of `peripheral_splitting_of_faithful_state`
+at `ρ = 1`. With `stableAut` and `stable_star_inverse_of_unital` (`SchwarzGap`) this covers the
+three parts of that theorem on the stable set. Read as the stabilised two-sided multiplicative
+domain, his `M_{E^∞}` is `stableStar` here (the carrier of `IteratedChannel.stableMultDomain`, not
+imported here), and for a unital channel that is the stable set
+(`stableStar_eq_stable_of_faithful_state` at `ρ = 1`). -/
+theorem peripheral_splitting_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1) :
+    (∀ μ : ℂ, ‖μ‖ = 1 → ∀ A, Φ.adjoint A = μ • A → A ∈ stableZeroGap Φ) ∧
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ∧
+    Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ ∧
+    spectrum ℂ (stableAdjoint Φ).toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} :=
+  peripheral_splitting_of_faithful_state Φ hu isPosDef_one
+
+end Splitting
+
+/-! ## 7b. The two-sided part under a faithful dual map, with no state -/
+
+section TwoSided
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- Every iterate of the dual map maps the stable set into itself. -/
+theorem iterate_mem_stable (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : A ∈ stableZeroGap Φ) : ∀ k : ℕ, Φ.adjoint^[k] A ∈ stableZeroGap Φ
+  | 0 => hA
+  | k + 1 => by
+      rw [Function.iterate_succ_apply']
+      exact adjoint_mem_stable Φ (iterate_mem_stable Φ hA k)
+
+/-- **Where the stable set is closed under the conjugate transpose, the dual map sends no nonzero
+stable matrix to `0`**, for every channel, with no faithfulness. If `Φ.adjoint A = 0` for a stable
+`A`, then `A * K j = 0` for every Kraus operator (`gap_eq_zero_iff`); so each `K i * A` has zero
+gap and image `0`, hence is stable (`mem_stable_of_eigen_of_gap_zero`), and so is its conjugate
+transpose `Aᴴ * (K i)ᴴ`, whose image is `0` too; its zero gap gives `Aᴴ * (K i)ᴴ * K i = 0`, and
+`Aᴴ = ∑ i, Aᴴ * (K i)ᴴ * K i = 0`. Without the closure it fails (`drop_two_sided_wall`: `|1⟩⟨1|`
+is stable, nonzero, and sent to `0`). The closure is not necessary: amplitude damping's stable set
+is not closed (`ampDamp_stable_not_star_closed`) and its dual map is faithful (`ampDamp_faithful`),
+so injective on it (`stableAdjoint_bijective`). -/
+theorem eq_zero_of_mem_stable_of_adjoint_eq_zero_of_star_closed (Φ : KrausChannel ι n n)
+    (hs : ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ) {A : Matrix n n ℂ}
+    (hA : A ∈ stableZeroGap Φ) (h0 : Φ.adjoint A = 0) : A = 0 := by
+  have hAK : ∀ j, A * Φ.kraus j = 0 := fun j => by
+    rw [(gap_eq_zero_iff Φ A).mp (gap_zero_of_mem_stable Φ hA) j, h0, Matrix.mul_zero]
+  have hX : ∀ i, Aᴴ * (Φ.kraus i)ᴴ * Φ.kraus i = 0 := by
+    intro i
+    have hKA0 : Φ.adjoint (Φ.kraus i * A) = 0 := by
+      show ∑ k, (Φ.kraus k)ᴴ * (Φ.kraus i * A) * Φ.kraus k = 0
+      refine Finset.sum_eq_zero fun k _ => ?_
+      simp only [Matrix.mul_assoc, hAK, Matrix.mul_zero]
+    have hKA : Φ.kraus i * A ∈ stableZeroGap Φ := by
+      refine mem_stable_of_eigen_of_gap_zero Φ (μ := 0) (by rw [hKA0, zero_smul]) ?_
+      refine (gap_eq_zero_iff Φ _).mpr fun j => ?_
+      rw [hKA0, Matrix.mul_zero, Matrix.mul_assoc, hAK j, Matrix.mul_zero]
+    have hS' := hs _ hKA
+    rw [conjTranspose_mul] at hS'
+    have hY0 : Φ.adjoint (Aᴴ * (Φ.kraus i)ᴴ) = 0 := by
+      rw [← conjTranspose_mul, SymmetryLadderF.adjoint_conjTranspose, hKA0, conjTranspose_zero]
+    have e := (gap_eq_zero_iff Φ _).mp (gap_zero_of_mem_stable Φ hS') i
+    rw [hY0, Matrix.mul_zero] at e
+    exact e
+  have hAh : Aᴴ = 0 := by
+    calc Aᴴ = Aᴴ * ∑ i, (Φ.kraus i)ᴴ * Φ.kraus i := by rw [Φ.tp, Matrix.mul_one]
+      _ = ∑ i, Aᴴ * (Φ.kraus i)ᴴ * Φ.kraus i := by
+          rw [Finset.mul_sum]
+          simp only [Matrix.mul_assoc]
+      _ = 0 := Finset.sum_eq_zero fun i _ => hX i
+  exact Matrix.conjTranspose_eq_zero.mp hAh
+
+/-- **Where the stable set is closed under the conjugate transpose, the dual map is injective on
+it**, for every channel (`eq_zero_of_mem_stable_of_adjoint_eq_zero_of_star_closed` at a
+difference). -/
+theorem stableAdjoint_injective_of_star_closed (Φ : KrausChannel ι n n)
+    (hs : ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ) : Function.Injective (stableAdjoint Φ) := by
+  intro A B h
+  have h' : Φ.adjoint ((A : Matrix n n ℂ) - B) = 0 := by
+    rw [adjoint_sub, sub_eq_zero]
+    exact congrArg Subtype.val h
+  exact Subtype.ext (sub_eq_zero.mp
+    (eq_zero_of_mem_stable_of_adjoint_eq_zero_of_star_closed Φ hs (sub_mem A.2 B.2) h'))
+
+/-- **The dual map keeps the minimal polynomial on the stable set, where it is injective there**:
+if the dual map restricted to the stable set is injective and `A ∈ stableZeroGap Φ`, then
+`minpoly ℂ (Φ.adjoint A) = minpoly ℂ A`. The restriction is an algebra map (`stableAdjoint`), and
+an injective algebra map keeps minimal polynomials (`minpoly.algHom_eq`). Without injectivity on
+the stable set it fails (`drop_two_sided_wall`: the stable `|1⟩⟨1|` is sent to `0`), and so it
+does for a matrix outside the stable set (`coin_eigen_gap_wall`). -/
+theorem minpoly_adjoint_of_mem_stable_of_injective (Φ : KrausChannel ι n n)
+    (hinj : Function.Injective (stableAdjoint Φ)) {A : Matrix n n ℂ}
+    (hA : A ∈ stableZeroGap Φ) : minpoly ℂ (Φ.adjoint A) = minpoly ℂ A := by
+  have hinj' : Function.Injective ((stableZeroGap Φ).val.comp (stableAdjoint Φ)) :=
+    Subtype.val_injective.comp hinj
+  have e1 := minpoly.algHom_eq _ hinj' ⟨A, hA⟩
+  have e2 := minpoly.algHom_eq (stableZeroGap Φ).val Subtype.val_injective ⟨A, hA⟩
+  exact e1.trans e2.symm
+
+/-- **The dual map keeps the minimal polynomial on the stable set**, where it is faithful: if
+`DualFaithful Φ` and `A ∈ stableZeroGap Φ`, then `minpoly ℂ (Φ.adjoint A) = minpoly ℂ A`, the
+case of `minpoly_adjoint_of_mem_stable_of_injective` given by `stableAdjoint_bijective`. Without
+`DualFaithful` it fails (`drop_two_sided_wall`), and so it does for a matrix outside the stable set
+(`coin_eigen_gap_wall`); in both walls the dual map sends a nonzero matrix to `0`. -/
+theorem minpoly_adjoint_of_mem_stable_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) {A : Matrix n n ℂ} (hA : A ∈ stableZeroGap Φ) :
+    minpoly ℂ (Φ.adjoint A) = minpoly ℂ A :=
+  minpoly_adjoint_of_mem_stable_of_injective Φ (stableAdjoint_bijective Φ hΦ).1 hA
+
+/-- **Every iterate keeps the minimal polynomial on the stable set, where the dual map is
+injective there**: if the dual map restricted to the stable set is injective and
+`A ∈ stableZeroGap Φ`, then `minpoly ℂ (Φ.adjoint^[k] A) = minpoly ℂ A` for every `k`, by
+induction from `minpoly_adjoint_of_mem_stable_of_injective` (the iterates stay in the stable set,
+`iterate_mem_stable`). -/
+theorem minpoly_iterate_of_mem_stable_of_injective (Φ : KrausChannel ι n n)
+    (hinj : Function.Injective (stableAdjoint Φ)) {A : Matrix n n ℂ}
+    (hA : A ∈ stableZeroGap Φ) : ∀ k : ℕ, minpoly ℂ (Φ.adjoint^[k] A) = minpoly ℂ A
+  | 0 => rfl
+  | k + 1 => by
+      rw [Function.iterate_succ_apply',
+        minpoly_adjoint_of_mem_stable_of_injective Φ hinj (iterate_mem_stable Φ hA k),
+        minpoly_iterate_of_mem_stable_of_injective Φ hinj hA k]
+
+/-- **Where the dual map is faithful, every iterate keeps the minimal polynomial on the stable
+set**: if `DualFaithful Φ` and `A ∈ stableZeroGap Φ`, then
+`minpoly ℂ (Φ.adjoint^[k] A) = minpoly ℂ A` for every `k`, the case of
+`minpoly_iterate_of_mem_stable_of_injective` given by `stableAdjoint_bijective`. -/
+theorem minpoly_iterate_of_mem_stable_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) {A : Matrix n n ℂ} (hA : A ∈ stableZeroGap Φ) :
+    ∀ k : ℕ, minpoly ℂ (Φ.adjoint^[k] A) = minpoly ℂ A :=
+  minpoly_iterate_of_mem_stable_of_injective Φ (stableAdjoint_bijective Φ hΦ).1 hA
+
+/-- **(ii), the strongest one-sided form: where the dual map is injective on the stable set, a
+stable matrix that decays is nilpotent.** If the dual map restricted to the stable set is
+injective, `A ∈ stableZeroGap Φ` and the iterates of `A` tend to `0`, then `A ^ m = 0` for some
+`m`. Every iterate `M = Φ.adjoint^[k] A` has the minimal polynomial `p` of `A`
+(`minpoly_iterate_of_mem_stable_of_injective`). Write `p = X ^ m * q` with
+`q 0 ≠ 0`. As `M → 0`, `det (q M) → q 0 ^ card n ≠ 0`, so for some `k` the matrix `q M` is
+invertible, and `p M = 0` gives `M ^ m = 0`. So `p` divides `X ^ m`, and `A ^ m = 0`. Amplitude
+damping's `|0⟩⟨1|` is such a matrix (`ampDamp_stable_decaying_wall`). Without injectivity on the
+stable set it fails (`drop_two_sided_wall`: the dual map is not injective there, and `|1⟩⟨1|` is
+stable, decays and is not nilpotent), and so it does for a matrix outside the stable set
+(`coin_eigen_gap_wall`: `diag(1, -1)` decays and is not nilpotent, under a dual map that is
+injective on the stable set, being faithful). -/
+theorem isNilpotent_of_mem_stable_of_mem_decaying_of_injective (Φ : KrausChannel ι n n)
+    (hinj : Function.Injective (stableAdjoint Φ)) {A : Matrix n n ℂ} (hS : A ∈ stableZeroGap Φ)
+    (hD : A ∈ decaying Φ) : IsNilpotent A := by
+  have hint : IsIntegral ℂ A := IsIntegral.of_finite ℂ A
+  obtain ⟨q, hpq, hq⟩ := Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd
+    (minpoly ℂ A) (minpoly.ne_zero hint) 0
+  rw [Polynomial.C_0, sub_zero] at hpq hq
+  generalize (minpoly ℂ A).rootMultiplicity 0 = m at hpq
+  have hq0 : q.coeff 0 ≠ 0 := fun h0 => hq (Polynomial.X_dvd_iff.mpr h0)
+  have hdet : Tendsto (fun k : ℕ => (Polynomial.aeval (Φ.adjoint^[k] A) q).det) atTop
+      (𝓝 (Polynomial.aeval (0 : Matrix n n ℂ) q).det) :=
+    (((Polynomial.continuous_aeval q).matrix_det).tendsto 0).comp ((mem_decaying Φ A).mp hD)
+  have h0 : (Polynomial.aeval (0 : Matrix n n ℂ) q).det ≠ 0 := by
+    rw [Polynomial.aeval_def, Polynomial.eval₂_at_zero, Matrix.algebraMap_eq_diagonal,
+      Matrix.det_diagonal]
+    simp only [Pi.algebraMap_apply, Algebra.algebraMap_self_apply,
+      Finset.prod_const, Finset.card_univ]
+    exact pow_ne_zero _ hq0
+  obtain ⟨k, hk⟩ := (hdet.eventually_ne h0).exists
+  have hpM : Polynomial.aeval (Φ.adjoint^[k] A) (minpoly ℂ A) = 0 := by
+    rw [← minpoly_iterate_of_mem_stable_of_injective Φ hinj hS k]
+    exact minpoly.aeval ℂ _
+  rw [hpq, map_mul, map_pow, Polynomial.aeval_X] at hpM
+  have hu : IsUnit (Polynomial.aeval (Φ.adjoint^[k] A) q).det := isUnit_iff_ne_zero.mpr hk
+  have hMm : (Φ.adjoint^[k] A) ^ m = 0 := by
+    calc (Φ.adjoint^[k] A) ^ m = (Φ.adjoint^[k] A) ^ m *
+          (Polynomial.aeval (Φ.adjoint^[k] A) q * (Polynomial.aeval (Φ.adjoint^[k] A) q)⁻¹) := by
+          rw [Matrix.mul_nonsing_inv _ hu, Matrix.mul_one]
+      _ = ((Φ.adjoint^[k] A) ^ m * Polynomial.aeval (Φ.adjoint^[k] A) q) *
+          (Polynomial.aeval (Φ.adjoint^[k] A) q)⁻¹ := by rw [Matrix.mul_assoc]
+      _ = 0 := by rw [hpM, Matrix.zero_mul]
+  have hdvd : minpoly ℂ (Φ.adjoint^[k] A) ∣ Polynomial.X ^ m :=
+    minpoly.dvd ℂ _ (by rw [map_pow, Polynomial.aeval_X]; exact hMm)
+  rw [minpoly_iterate_of_mem_stable_of_injective Φ hinj hS k] at hdvd
+  obtain ⟨s, hs⟩ := hdvd
+  refine ⟨m, ?_⟩
+  have e := congrArg (Polynomial.aeval A) hs
+  rw [map_pow, Polynomial.aeval_X, map_mul, minpoly.aeval, Matrix.zero_mul] at e
+  exact e
+
+/-- **Where the dual map is faithful, a stable matrix that decays is nilpotent**: if
+`DualFaithful Φ`, `A ∈ stableZeroGap Φ` and `A ∈ decaying Φ`, then `A` is nilpotent, the case of
+`isNilpotent_of_mem_stable_of_mem_decaying_of_injective` given by `stableAdjoint_bijective`.
+Without `DualFaithful` it fails (`drop_two_sided_wall`), and so it does for a matrix outside the
+stable set (`coin_eigen_gap_wall`). -/
+theorem isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) {A : Matrix n n ℂ} (hS : A ∈ stableZeroGap Φ) (hD : A ∈ decaying Φ) :
+    IsNilpotent A :=
+  isNilpotent_of_mem_stable_of_mem_decaying_of_injective Φ (stableAdjoint_bijective Φ hΦ).1 hS hD
+
+/-- **(ii) on the two-sided part, where the dual map is injective on the stable set: a matrix
+that lies with its conjugate transpose in the stable set and decays is zero.** If the dual map
+restricted to the stable set is injective, `A ∈ stableZeroGap Φ`, `Aᴴ ∈ stableZeroGap Φ` and the
+iterates of `A` tend to `0`, then `A = 0`. `Aᴴ * A` is stable and decays (its iterates are
+`(Φ.adjoint^[k] A)ᴴ * Φ.adjoint^[k] A`), so it is nilpotent
+(`isNilpotent_of_mem_stable_of_mem_decaying_of_injective`) and Hermitian, so zero
+(`eq_zero_of_isHermitian_of_isNilpotent`). No invariant state is used. Without injectivity on the
+stable set it fails (`drop_two_sided_wall`: `|1⟩⟨1|` is its own conjugate transpose, stable,
+decaying and not zero). -/
+theorem eq_zero_of_mem_stable_star_of_mem_decaying_of_injective (Φ : KrausChannel ι n n)
+    (hinj : Function.Injective (stableAdjoint Φ)) {A : Matrix n n ℂ} (hS : A ∈ stableZeroGap Φ)
+    (hS' : Aᴴ ∈ stableZeroGap Φ) (hD : A ∈ decaying Φ) : A = 0 := by
+  have hPS : Aᴴ * A ∈ stableZeroGap Φ := mul_mem hS' hS
+  have hPD : Aᴴ * A ∈ decaying Φ := by
+    rw [mem_decaying]
+    have hc : Continuous fun X : Matrix n n ℂ => Xᴴ * X :=
+      continuous_id.matrix_conjTranspose.matrix_mul continuous_id
+    have h := (hc.tendsto 0).comp ((mem_decaying Φ A).mp hD)
+    rw [conjTranspose_zero, Matrix.zero_mul] at h
+    refine h.congr fun k => ?_
+    show (Φ.adjoint^[k] A)ᴴ * Φ.adjoint^[k] A = Φ.adjoint^[k] (Aᴴ * A)
+    rw [iterate_adjoint_mul Φ ((mem_stableZeroGap Φ A).mp hS) k, iterate_adjoint_conjTranspose]
+  have h0 : Aᴴ * A = 0 := eq_zero_of_isHermitian_of_isNilpotent
+    (by rw [conjTranspose_mul, conjTranspose_conjTranspose])
+    (isNilpotent_of_mem_stable_of_mem_decaying_of_injective Φ hinj hPS hPD)
+  exact SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self (M := fun _ : Unit => A)
+    (by rw [Fintype.sum_unique]; exact h0) ()
+
+/-- **(ii) on the two-sided part: where the dual map is faithful, a matrix that lies with its
+conjugate transpose in the stable set and decays is zero**: the case of
+`eq_zero_of_mem_stable_star_of_mem_decaying_of_injective` given by `stableAdjoint_bijective`.
+Amplitude damping's wall (`ampDamp_stable_decaying_wall`) uses a stable `|0⟩⟨1|` whose conjugate
+transpose is not stable; without `DualFaithful` this form fails (`drop_two_sided_wall`). -/
+theorem eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) {A : Matrix n n ℂ} (hS : A ∈ stableZeroGap Φ)
+    (hS' : Aᴴ ∈ stableZeroGap Φ) (hD : A ∈ decaying Φ) : A = 0 :=
+  eq_zero_of_mem_stable_star_of_mem_decaying_of_injective Φ (stableAdjoint_bijective Φ hΦ).1
+    hS hS' hD
+
+/-- **(ii) where the stable set is closed under the conjugate transpose**, for every channel,
+with no faithfulness: the stable set meets the decaying part only in `0`. The dual map is
+injective on the stable set (`stableAdjoint_injective_of_star_closed`), and
+`eq_zero_of_mem_stable_star_of_mem_decaying_of_injective` applies to every stable matrix. -/
+theorem disjoint_stable_decaying_of_star_closed (Φ : KrausChannel ι n n)
+    (hs : ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ) :
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) :=
+  Submodule.disjoint_def.mpr fun A hA hD =>
+    eq_zero_of_mem_stable_star_of_mem_decaying_of_injective Φ
+      (stableAdjoint_injective_of_star_closed Φ hs) ((Subalgebra.mem_toSubmodule _).mp hA)
+      (hs A ((Subalgebra.mem_toSubmodule _).mp hA)) hD
+
+/-- **(iii) exactly, through the conjugate transpose, for every channel: the matrices are the
+stable set ⊕ the decaying part exactly where the product of two peripheral matrices is peripheral
+and the stable set is closed under the conjugate transpose.** No faithfulness and no state. One
+way: the splitting makes the stable set the peripheral part (`isCompl_stable_decaying_iff`),
+which gives both (`stable_eq_peripheral_iff`, `peripheral_le_stable_iff_mul`,
+`conjTranspose_mem_stable_of_eq_peripheral`). The other: product closure puts the peripheral part
+in the stable set (`peripheral_le_stable_iff_mul`), and closure under the conjugate transpose
+makes the stable set meet the decaying part only in `0` (`disjoint_stable_decaying_of_star_closed`).
+Beside `isCompl_stable_decaying_iff_mul_eigen`, the second conjunct is a condition on the stable
+set alone, not on the spectrum. Amplitude damping has the first conjunct and not the second
+(`ampDamp_peripheral_le_stable`, `ampDamp_stable_not_star_closed`), and fails the splitting
+(`ampDamp_stable_decaying_wall`). -/
+theorem isCompl_stable_decaying_iff_mul_star (Φ : KrausChannel ι n n) :
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) ↔
+      (∀ A ∈ peripheral Φ, ∀ B ∈ peripheral Φ, A * B ∈ peripheral Φ) ∧
+        ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ := by
+  constructor
+  · intro hc
+    have h := (isCompl_stable_decaying_iff Φ).mp hc
+    exact ⟨(peripheral_le_stable_iff_mul Φ).mp ((stable_eq_peripheral_iff Φ).mp h).1,
+      fun _ hA => conjTranspose_mem_stable_of_eq_peripheral Φ h hA⟩
+  · rintro ⟨hm, hs⟩
+    exact (isCompl_stable_decaying_iff Φ).mpr ((stable_eq_peripheral_iff Φ).mpr
+      ⟨(peripheral_le_stable_iff_mul Φ).mpr hm, disjoint_stable_decaying_of_star_closed Φ hs⟩)
+
+/-- **(iv) on the two-sided part: where the dual map is faithful, an eigenvector that lies with
+its conjugate transpose in the stable set has an eigenvalue of modulus one.** If
+`DualFaithful Φ`, `A ≠ 0`, `A` and `Aᴴ` lie in `stableZeroGap Φ` and `Φ.adjoint A = μ • A`, then
+`‖μ‖ = 1`: `‖μ‖ ≤ 1` (`norm_le_one_of_eigen`), and `‖μ‖ < 1` would make `A` decay
+(`eigen_mem_decaying_of_norm_lt_one`), hence zero (`eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful`).
+Without `DualFaithful` it fails (`drop_two_sided_wall`: an eigenvector for `0`). -/
+theorem norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) {A : Matrix n n ℂ} (hS : A ∈ stableZeroGap Φ) (hS' : Aᴴ ∈ stableZeroGap Φ) (hA0 : A ≠ 0)
+    {μ : ℂ} (he : Φ.adjoint A = μ • A) : ‖μ‖ = 1 :=
+  le_antisymm (norm_le_one_of_eigen Φ hA0 he) (not_lt.mp fun hlt => hA0
+    (eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful Φ hΦ hS hS'
+      (eigen_mem_decaying_of_norm_lt_one Φ hlt he)))
+
+/-- **The two-sided stable part**: the matrices that lie with their conjugate transpose in the
+stable set. A subspace, with no premise. -/
+noncomputable def stableStar (Φ : KrausChannel ι n n) : Submodule ℂ (Matrix n n ℂ) where
+  carrier := {A | A ∈ stableZeroGap Φ ∧ Aᴴ ∈ stableZeroGap Φ}
+  add_mem' := fun {A B} hA hB => ⟨add_mem hA.1 hB.1, by
+    show (A + B)ᴴ ∈ stableZeroGap Φ
+    rw [conjTranspose_add]
+    exact add_mem hA.2 hB.2⟩
+  zero_mem' := ⟨zero_mem _, by
+    show (0 : Matrix n n ℂ)ᴴ ∈ stableZeroGap Φ
+    rw [conjTranspose_zero]
+    exact zero_mem _⟩
+  smul_mem' := fun c {A} hA => ⟨Subalgebra.smul_mem _ hA.1 c, by
+    show (c • A)ᴴ ∈ stableZeroGap Φ
+    rw [conjTranspose_smul]
+    exact Subalgebra.smul_mem _ hA.2 _⟩
+
+/-- A matrix lies in the two-sided stable part exactly where it and its conjugate transpose lie
+in the stable set. -/
+theorem mem_stableStar (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableStar Φ ↔ A ∈ stableZeroGap Φ ∧ Aᴴ ∈ stableZeroGap Φ := Iff.rfl
+
+/-- The dual map maps the two-sided stable part into itself (it keeps the conjugate transpose,
+`SymmetryLadderF.adjoint_conjTranspose`). -/
+theorem adjoint_mem_stableStar (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : A ∈ stableStar Φ) : Φ.adjoint A ∈ stableStar Φ := by
+  obtain ⟨h1, h2⟩ := (mem_stableStar Φ A).mp hA
+  refine (mem_stableStar Φ _).mpr ⟨adjoint_mem_stable Φ h1, ?_⟩
+  rw [← SymmetryLadderF.adjoint_conjTranspose]
+  exact adjoint_mem_stable Φ h2
+
+/-- **(ii) on the two-sided part**: where the dual map is faithful, the two-sided stable part
+meets the decaying part only in zero (`eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful`). Without
+`DualFaithful` it fails (`drop_two_sided_wall`). -/
+theorem disjoint_stableStar_decaying_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) : Disjoint (stableStar Φ) (decaying Φ) :=
+  Submodule.disjoint_def.mpr fun A hA hD =>
+    eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful Φ hΦ ((mem_stableStar Φ A).mp hA).1
+      ((mem_stableStar Φ A).mp hA).2 hD
+
+/-- **Where the dual map is faithful, the two-sided stable part lies in the peripheral part**,
+with no invariant state: it is spanned by eigenvectors of the dual map for eigenvalues of modulus
+one (`le_peripheral_of_invariant_of_disjoint` with `disjoint_stableStar_decaying_of_dualFaithful`). Without
+`DualFaithful` it fails (`drop_two_sided_wall`). -/
+theorem stableStar_le_peripheral_of_dualFaithful (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    stableStar Φ ≤ peripheral Φ :=
+  le_peripheral_of_invariant_of_disjoint Φ _ (fun _ hx => adjoint_mem_stableStar Φ hx)
+    (disjoint_stableStar_decaying_of_dualFaithful Φ hΦ)
+
+/-- **(iii) on the two-sided part, exactly: where the dual map is faithful, the matrices are the
+two-sided stable part ⊕ the decaying part exactly where the product of two peripheral matrices
+is peripheral.** The two-sided part lies in the peripheral part (`stableStar_le_peripheral_of_dualFaithful`), so
+the splitting is the two being equal (`isCompl_decaying_iff_eq_of_le`); that is the peripheral
+part lying in the stable set, since the peripheral part is closed under the conjugate transpose
+(`conjTranspose_mem_peripheral`), which is closure under products
+(`peripheral_le_stable_iff_mul`). Amplitude damping meets it (`ampDamp_stableStar_split`), the
+lazy gambler does not (`lazy_peripheral_not_mul_closed`). Without `DualFaithful` the reverse
+direction fails (`drop_two_sided_wall`: the peripheral part is closed under products and the
+two-sided part does not split off the decaying part). -/
+theorem isCompl_stableStar_decaying_iff_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) : IsCompl (stableStar Φ) (decaying Φ) ↔
+      ∀ A ∈ peripheral Φ, ∀ B ∈ peripheral Φ, A * B ∈ peripheral Φ := by
+  rw [isCompl_decaying_iff_eq_of_le Φ (stableStar_le_peripheral_of_dualFaithful Φ hΦ),
+    ← peripheral_le_stable_iff_mul]
+  constructor
+  · intro h p hp
+    rw [← h] at hp
+    exact (Subalgebra.mem_toSubmodule _).mpr ((mem_stableStar Φ p).mp hp).1
+  · intro h
+    refine le_antisymm (stableStar_le_peripheral_of_dualFaithful Φ hΦ) fun p hp =>
+      (mem_stableStar Φ p).mpr ⟨(Subalgebra.mem_toSubmodule _).mp (h hp),
+        (Subalgebra.mem_toSubmodule _).mp (h (conjTranspose_mem_peripheral Φ hp))⟩
+
+/-- The dual map restricted to the two-sided stable part, which it maps into itself
+(`adjoint_mem_stableStar`). -/
+noncomputable def stableStarAdjoint (Φ : KrausChannel ι n n) : Module.End ℂ (stableStar Φ) :=
+  (adjointLin Φ).restrict fun _ hA => adjoint_mem_stableStar Φ hA
+
+/-- `stableStarAdjoint Φ` acts as the dual map: on `A` in the two-sided stable part its value,
+as a matrix, is `Φ.adjoint A`. -/
+theorem stableStarAdjoint_apply (Φ : KrausChannel ι n n) (A : stableStar Φ) :
+    ((stableStarAdjoint Φ A : stableStar Φ) : Matrix n n ℂ) = Φ.adjoint A := rfl
+
+/-- **Rahaman's automorphism part on the two-sided part, where the dual map is faithful, with no
+state.** If `DualFaithful Φ`, the two-sided stable part `stableStar Φ` is closed under products
+(`stableZeroGap Φ` is a subalgebra and `(A * B)ᴴ = Bᴴ * Aᴴ`) and under the conjugate transpose;
+the dual map keeps the conjugate transpose (`SymmetryLadderF.adjoint_conjTranspose`), is
+multiplicative on it (`adjoint_mul_of_gap_zero`), and restricted to it is bijective (injective
+because it is on the stable set, `stableAdjoint_bijective`; onto by finite dimension); and the
+spectrum of the restriction lies in the spectrum of the dual map on the unit circle
+(`norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful`). So the dual map is a
+`*`-automorphism of the two-sided part (Rahaman 2017, Thm 2.5, `review/LITERATURE.md` S4,
+states this on `M_{E^∞}` for unital channels), for amplitude damping too, whose one-sided stable
+set is not closed under the conjugate transpose (`ampDamp_stable_not_star_closed`). Equality of the
+spectra, where the peripheral part is closed under products:
+`spectrum_stableStar_eq_of_dualFaithful_of_mul_closed`; not without that premise
+(`flip_stableStar_spectrum_wall`).
+Without `DualFaithful` the restriction need not be injective (`drop_two_sided_wall`: `|1⟩⟨1|` is
+in the two-sided part and the dual map sends it to `0`). -/
+theorem stableStar_star_automorphism_of_dualFaithful (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) :
+    (∀ A ∈ stableStar Φ, ∀ B ∈ stableStar Φ, A * B ∈ stableStar Φ) ∧
+    (∀ A ∈ stableStar Φ, Aᴴ ∈ stableStar Φ) ∧
+    (∀ A : Matrix n n ℂ, Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ) ∧
+    (∀ A ∈ stableStar Φ, ∀ B ∈ stableStar Φ,
+      Φ.adjoint (A * B) = Φ.adjoint A * Φ.adjoint B) ∧
+    Function.Bijective (stableStarAdjoint Φ) ∧
+    spectrum ℂ (stableStarAdjoint Φ) ⊆ {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} := by
+  have hinj : Function.Injective (stableStarAdjoint Φ) := by
+    intro A B h
+    have h' : stableAdjoint Φ ⟨(A : Matrix n n ℂ), ((mem_stableStar Φ _).mp A.2).1⟩ =
+        stableAdjoint Φ ⟨(B : Matrix n n ℂ), ((mem_stableStar Φ _).mp B.2).1⟩ :=
+      Subtype.ext (congrArg (fun x : stableStar Φ => (x : Matrix n n ℂ)) h)
+    exact Subtype.ext (congrArg (fun x : stableZeroGap Φ => (x : Matrix n n ℂ))
+      ((stableAdjoint_bijective Φ hΦ).1 h'))
+  refine ⟨fun A hA B hB => ?_, fun A hA => ?_, SymmetryLadderF.adjoint_conjTranspose Φ,
+    fun A _ B hB => adjoint_mul_of_gap_zero Φ
+      (gap_zero_of_mem_stable Φ ((mem_stableStar Φ B).mp hB).1) A,
+    ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩, fun μ hμ => ?_⟩
+  · obtain ⟨hA1, hA2⟩ := (mem_stableStar Φ A).mp hA
+    obtain ⟨hB1, hB2⟩ := (mem_stableStar Φ B).mp hB
+    refine (mem_stableStar Φ _).mpr ⟨mul_mem hA1 hB1, ?_⟩
+    rw [conjTranspose_mul]
+    exact mul_mem hB2 hA2
+  · obtain ⟨hA1, hA2⟩ := (mem_stableStar Φ A).mp hA
+    refine (mem_stableStar Φ _).mpr ⟨hA2, ?_⟩
+    rw [conjTranspose_conjTranspose]
+    exact hA1
+  · obtain ⟨v, hv⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
+    have hv' := Module.End.hasEigenvector_iff.mp hv
+    have hve : Φ.adjoint (v : Matrix n n ℂ) = μ • (v : Matrix n n ℂ) :=
+      congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv'.1)
+    have hv0 : (v : Matrix n n ℂ) ≠ 0 := fun h0 => hv'.2 (Subtype.ext h0)
+    obtain ⟨h1, h2⟩ := (mem_stableStar Φ _).mp v.2
+    rw [Set.mem_setOf_eq]
+    exact ⟨Module.End.hasEigenvalue_iff_mem_spectrum.mp (Module.End.hasEigenvalue_of_hasEigenvector
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hve, hv0⟩)),
+      norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful Φ hΦ h1 h2 hv0 hve⟩
+
+/-- **Rahaman's spectral part on the two-sided part, where the dual map is faithful and the
+peripheral part is closed under products.** If `DualFaithful Φ` and the product of two
+peripheral matrices is peripheral, the spectrum of the dual map restricted to `stableStar Φ` is
+the spectrum of the dual map on the unit circle. One inclusion is
+`stableStar_star_automorphism_of_dualFaithful`; for the other, the two-sided part is then the
+peripheral part (`isCompl_stableStar_decaying_iff_of_dualFaithful`,
+`isCompl_decaying_iff_eq_of_le`), so an eigenvector for an eigenvalue of modulus one lies in it.
+Amplitude damping meets both premises (`ampDamp_faithful`, and `ampDamp_peripheral_le_stable`
+with `peripheral_le_stable_iff_mul`), so the equality holds for it (`ampDamp_stableStar_split`).
+The product premise cannot be dropped, even where the dual map is faithful
+(`flip_stableStar_spectrum_wall`: `-1` lies in the spectrum of the dual map and not in its
+spectrum on the two-sided part). -/
+theorem spectrum_stableStar_eq_of_dualFaithful_of_mul_closed (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ)
+    (hm : ∀ A ∈ peripheral Φ, ∀ B ∈ peripheral Φ, A * B ∈ peripheral Φ) :
+    spectrum ℂ (stableStarAdjoint Φ) = {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} := by
+  have heq : stableStar Φ = peripheral Φ :=
+    (isCompl_decaying_iff_eq_of_le Φ (stableStar_le_peripheral_of_dualFaithful Φ hΦ)).mp
+      ((isCompl_stableStar_decaying_iff_of_dualFaithful Φ hΦ).mpr hm)
+  refine Set.Subset.antisymm (stableStar_star_automorphism_of_dualFaithful Φ hΦ).2.2.2.2.2 ?_
+  rintro μ ⟨hμ, hμ1⟩
+  obtain ⟨v, hv⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
+  have hv' := Module.End.hasEigenvector_iff.mp hv
+  have hve : Φ.adjoint v = μ • v := Module.End.mem_eigenspace_iff.mp hv'.1
+  have hmem : v ∈ stableStar Φ := by
+    rw [heq]
+    exact mem_peripheral_of_eigen Φ hμ1 hve
+  exact Module.End.hasEigenvalue_iff_mem_spectrum.mp
+    (Module.End.hasEigenvalue_of_hasEigenvector (x := ⟨v, hmem⟩)
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr (Subtype.ext hve),
+        fun h0 => hv'.2 (congrArg Subtype.val h0)⟩))
+
+/-- **The two-sided part is the stable set exactly where the stable set is closed under the
+conjugate transpose**, for every channel. (`IteratedChannel.stableMultDomain_toSubalgebra_eq_iff`
+is the same statement for the star subalgebra with this carrier; that file is not imported
+here.) -/
+theorem stableStar_eq_stable_iff (Φ : KrausChannel ι n n) :
+    stableStar Φ = Subalgebra.toSubmodule (stableZeroGap Φ) ↔
+      ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ := by
+  constructor
+  · intro h A hA
+    have hA' : A ∈ stableStar Φ := by
+      rw [h]
+      exact (Subalgebra.mem_toSubmodule _).mpr hA
+    exact ((mem_stableStar Φ A).mp hA').2
+  · intro h
+    ext A
+    rw [mem_stableStar, Subalgebra.mem_toSubmodule]
+    exact ⟨fun hA => hA.1, fun hA => ⟨hA, h A hA⟩⟩
+
+/-- **Where the stable set is the peripheral part, it is the two-sided part**, for every channel
+(`stableStar_eq_stable_iff` with `conjTranspose_mem_stable_of_eq_peripheral`). So there the
+two-sided reading of Rahaman's `M_{E^∞}` and the one-sided stable set are one set. -/
+theorem stableStar_eq_stable_of_eq_peripheral (Φ : KrausChannel ι n n)
+    (h : Subalgebra.toSubmodule (stableZeroGap Φ) = peripheral Φ) :
+    stableStar Φ = Subalgebra.toSubmodule (stableZeroGap Φ) :=
+  (stableStar_eq_stable_iff Φ).mpr fun _ hA => conjTranspose_mem_stable_of_eq_peripheral Φ h hA
+
+/-- **Under a faithful invariant state the stable set is the two-sided part.** If `Φ.apply ρ = ρ`
+for a positive definite `ρ`, then `stableStar Φ` is the stable set: the case of
+`stableStar_eq_stable_of_eq_peripheral` given by `stable_eq_peripheral_of_faithful_state`. At
+`ρ = 1` this is the unital case. Amplitude damping, with no faithful invariant state, has a stable
+set that is not closed under the conjugate transpose (`ampDamp_stable_not_star_closed`). -/
+theorem stableStar_eq_stable_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    stableStar Φ = Subalgebra.toSubmodule (stableZeroGap Φ) :=
+  stableStar_eq_stable_of_eq_peripheral Φ (stable_eq_peripheral_of_faithful_state Φ hinv hρ)
+
+/-- **Where the dual map is faithful and sends every matrix to a diagonal one, the stable set meets
+the decaying part only in zero.** If `DualFaithful Φ` and every `Φ.adjoint A` is a diagonal
+matrix, as for a classical chain (lane F's channel, `classical_adjoint_apply`), then a stable `s`
+that decays is `0`: `Φ.adjoint s` is stable and decays, so it is nilpotent
+(`isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful`); a diagonal nilpotent matrix is `0`; and the dual
+map is injective on the stable set (`stableAdjoint_bijective`). So for such a channel (ii) and
+(iv) hold with no state. Without `DualFaithful` it fails (`drop_two_sided_wall`, a classical
+chain); without the diagonal premise it fails (`ampDamp_stable_decaying_wall`, where `|0⟩⟨1|` is
+an eigenvector for `4/5`). -/
+theorem disjoint_stable_decaying_of_dualFaithful_of_adjoint_diagonal (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ) (hd : ∀ A : Matrix n n ℂ, ∃ d : n → ℂ, Φ.adjoint A = diagonal d) :
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap Φ)) (decaying Φ) := by
+  rw [Submodule.disjoint_def]
+  intro s hs hD
+  have hS : s ∈ stableZeroGap Φ := (Subalgebra.mem_toSubmodule _).mp hs
+  obtain ⟨k, hk⟩ := isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful Φ hΦ
+    (adjoint_mem_stable Φ hS) (adjoint_mem_decaying Φ hD)
+  obtain ⟨d, hdd⟩ := hd s
+  have ht : Φ.adjoint s = 0 := by
+    rw [hdd] at hk ⊢
+    rw [diagonal_pow] at hk
+    ext i j
+    by_cases hij : i = j
+    · rw [hij, diagonal_apply_eq, Matrix.zero_apply]
+      have e := congrFun (congrFun hk j) j
+      rw [diagonal_apply_eq, Matrix.zero_apply, Pi.pow_apply] at e
+      exact IsNilpotent.eq_zero ⟨k, e⟩
+    · rw [diagonal_apply_ne _ hij, Matrix.zero_apply]
+  have h0 : stableAdjoint Φ ⟨s, hS⟩ = stableAdjoint Φ 0 := by
+    rw [map_zero]
+    exact Subtype.ext ht
+  exact congrArg Subtype.val ((stableAdjoint_bijective Φ hΦ).1 h0)
+
+end TwoSided
+
+/-! ## 8. Wall: amplitude damping (faithful dual map, no faithful invariant state) -/
+
+section AmpDampWall
+
+open SymmetryLadderD (ampDamp)
+
+/-- The norm of the complex number `4 / 5` is `4 / 5`. No premise. -/
+theorem norm_four_fifths : ‖(4 / 5 : ℂ)‖ = 4 / 5 := by
+  rw [norm_div, Complex.norm_ofNat, Complex.norm_ofNat]
+
+/-- A `2 × 2` matrix with zero off-diagonal entries and equal diagonal entries is a scalar. -/
+theorem eq_smul_one_of_entries (Y : Matrix (Fin 2) (Fin 2) ℂ) (h01 : Y 0 1 = 0)
+    (h10 : Y 1 0 = 0) (h11 : Y 1 1 = Y 0 0) : Y = Y 0 0 • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [h01, h10, h11]
+
+/-- The dual map of amplitude damping entry by entry:
+`Φ.adjoint Y = !![Y 0 0, (4/5) Y 0 1; (4/5) Y 1 0, (16/25) Y 1 1 + (9/25) Y 0 0]`. -/
+theorem ampDamp_adjoint_entries (Y : Matrix (Fin 2) (Fin 2) ℂ) :
+    (ampDamp.adjoint Y) 0 0 = Y 0 0 ∧ (ampDamp.adjoint Y) 0 1 = 4 / 5 * Y 0 1 ∧
+    (ampDamp.adjoint Y) 1 0 = 4 / 5 * Y 1 0 ∧
+    (ampDamp.adjoint Y) 1 1 = 16 / 25 * Y 1 1 + 9 / 25 * Y 0 0 := by
+  simp only [SymmetryLadderD.ampDamp_adjoint, Matrix.add_apply, Matrix.mul_apply,
+    Fin.sum_univ_two]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    norm_num [SymmetryLadderD.K0, SymmetryLadderD.K1, SymmetryLadderD.K1d] <;> ring
+
+/-- **The eigenvectors of modulus one of amplitude damping are the scalars.** If `‖μ‖ = 1` and
+`Φ.adjoint Y = μ • Y`, then `Y 0 1 = 0`, `Y 1 0 = 0` and `Y 1 1 = Y 0 0`: the off-diagonal
+entries are scaled by `4/5 ≠ μ`; if `Y 0 0 = 0`, then `(16/25) Y 1 1 = μ Y 1 1` forces
+`Y 1 1 = 0`; otherwise `μ = 1`, and `(16/25) Y 1 1 + (9/25) Y 0 0 = Y 1 1`. -/
+theorem ampDamp_eigen_scalar (Y : Matrix (Fin 2) (Fin 2) ℂ) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    (h : ampDamp.adjoint Y = μ • Y) : Y 0 1 = 0 ∧ Y 1 0 = 0 ∧ Y 1 1 = Y 0 0 := by
+  have ent : ∀ i j, (ampDamp.adjoint Y) i j = μ * Y i j := fun i j => by
+    rw [h, Matrix.smul_apply, smul_eq_mul]
+  obtain ⟨a00, a01, a10, a11⟩ := ampDamp_adjoint_entries Y
+  have e00 : Y 0 0 = μ * Y 0 0 := a00.symm.trans (ent 0 0)
+  have e01 : 4 / 5 * Y 0 1 = μ * Y 0 1 := a01.symm.trans (ent 0 1)
+  have e10 : 4 / 5 * Y 1 0 = μ * Y 1 0 := a10.symm.trans (ent 1 0)
+  have e11 : 16 / 25 * Y 1 1 + 9 / 25 * Y 0 0 = μ * Y 1 1 := a11.symm.trans (ent 1 1)
+  have h45 : μ - 4 / 5 ≠ 0 := by
+    intro h0
+    rw [sub_eq_zero.mp h0, norm_four_fifths] at hμ
+    norm_num at hμ
+  have h01 : Y 0 1 = 0 := by
+    have : (μ - 4 / 5) * Y 0 1 = 0 := by linear_combination (-1 : ℂ) * e01
+    exact (mul_eq_zero.mp this).resolve_left h45
+  have h10 : Y 1 0 = 0 := by
+    have : (μ - 4 / 5) * Y 1 0 = 0 := by linear_combination (-1 : ℂ) * e10
+    exact (mul_eq_zero.mp this).resolve_left h45
+  refine ⟨h01, h10, ?_⟩
+  by_cases hY : Y 0 0 = 0
+  · have h1625 : μ - 16 / 25 ≠ 0 := by
+      intro h0
+      rw [sub_eq_zero.mp h0, norm_div, Complex.norm_ofNat, Complex.norm_ofNat] at hμ
+      norm_num at hμ
+    have : (μ - 16 / 25) * Y 1 1 = 0 := by
+      linear_combination (-1 : ℂ) * e11 + (9 / 25 : ℂ) * hY
+    rw [(mul_eq_zero.mp this).resolve_left h1625, hY]
+  · have hμ1 : μ = 1 := by
+      have : (μ - 1) * Y 0 0 = 0 := by linear_combination (-1 : ℂ) * e00
+      exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right hY)
+    rw [hμ1] at e11
+    linear_combination (-25 / 9 : ℂ) * e11
+
+/-- Amplitude damping fixes `|0⟩⟨0|`. -/
+theorem ampDamp_apply_E00 : ampDamp.apply (single 0 0 1) = single 0 0 1 := by
+  rw [SymmetryLadderD.ampDamp_apply]
+  ext a b
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases a <;> fin_cases b <;>
+    norm_num [SymmetryLadderD.K0, SymmetryLadderD.K1, SymmetryLadderD.K1d, single_apply]
+
+/-- **(i) holds for amplitude damping**, which has no faithful invariant state: its peripheral
+part (the scalars, `ampDamp_eigen_scalar`) lies in its stable set. So (i) does not need the
+faithful state, while the lazy gambler shows it can fail without it (`lazy_peripheral_wall`). In
+the terms of `peripheral_le_stable_iff`, every eigenvector of modulus one is a scalar and has zero
+gap. -/
+theorem ampDamp_peripheral_le_stable :
+    peripheral ampDamp ≤ Subalgebra.toSubmodule (stableZeroGap ampDamp) := by
+  refine iSup_le fun μ => ?_
+  intro Y hY
+  obtain ⟨h01, h10, h11⟩ := ampDamp_eigen_scalar Y μ.2 (Module.End.mem_eigenspace_iff.mp hY)
+  rw [eq_smul_one_of_entries Y h01 h10 h11]
+  exact (Subalgebra.mem_toSubmodule _).mpr (Subalgebra.smul_mem _ (Subalgebra.one_mem _) _)
+
+/-- **Wall for (ii), (iv), the inclusion ⊆ of `spectrum_stable_eq_of_faithful_state` and the
+disjoint half of (iii).** Amplitude damping with `γ = 9/25` has a faithful dual map (`DualFaithful`,
+the premise of `stableAut`), no faithful invariant state (the premise refuted), and fixes the
+positive semidefinite state `|0⟩⟨0|`; `|0⟩⟨1|` is a nonzero matrix of its stable set, an eigenvector
+of the dual map for `4/5`, which is not of modulus one, so `4/5` lies in the spectrum of the dual
+map on the stable set; and `|0⟩⟨1|` decays. So the stable set meets the decaying part outside `0`.
+Part (i) holds here (the last clause, `ampDamp_peripheral_le_stable`). The wall rests on the stable
+set being one-sided: the conjugate transpose of `|0⟩⟨1|` is not stable
+(`ampDamp_stable_not_star_closed`), and for every channel the splitting holds exactly where (i)
+does and the stable set is closed under the conjugate transpose
+(`isCompl_stable_decaying_iff_mul_star`). On the matrices that lie with their conjugate transpose in
+the stable set, `DualFaithful` alone gives (ii) and (iv)
+(`eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful`, `norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful`), and a
+stable matrix that decays is nilpotent (`isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful`), as `|0⟩⟨1|`
+is. -/
+theorem ampDamp_stable_decaying_wall :
+    DualFaithful ampDamp ∧
+    (¬ ∃ ρ : Matrix (Fin 2) (Fin 2) ℂ, ampDamp.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    (ampDamp.apply (single 0 0 1) = single 0 0 1 ∧
+      IsPosSemidef (single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ)) ∧
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableZeroGap ampDamp ∧
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 ∧
+    ampDamp.adjoint !![0, 1; 0, 0] = (4 / 5 : ℂ) • !![0, 1; 0, 0] ∧ ‖(4 / 5 : ℂ)‖ ≠ 1 ∧
+    (4 / 5 : ℂ) ∈ spectrum ℂ (stableAdjoint ampDamp).toLinearMap ∧
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈ decaying ampDamp ∧
+    ¬ Disjoint (Subalgebra.toSubmodule (stableZeroGap ampDamp)) (decaying ampDamp) ∧
+    peripheral ampDamp ≤ Subalgebra.toSubmodule (stableZeroGap ampDamp) := by
+  have hmem : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableZeroGap ampDamp :=
+    (ampDamp_mem_stable_iff _).mpr ⟨0, 1, rfl⟩
+  have hne : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 := fun h => by
+    have := congrFun (congrFun h 0) 1
+    simp at this
+  have heig : ampDamp.adjoint !![0, 1; 0, 0] = (4 / 5 : ℂ) • !![0, 1; 0, 0] := by
+    rw [ampDamp_adjoint_zeroGap]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  have hlt : ‖(4 / 5 : ℂ)‖ < 1 := by
+    rw [norm_four_fifths]
+    norm_num
+  have hdec := eigen_mem_decaying_of_norm_lt_one ampDamp hlt heig
+  have hfix := ampDamp_apply_E00
+  have hpsd : IsPosSemidef (single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    have e : (single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ) * (single 0 0 1)ᴴ = single 0 0 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [← e]
+    exact IsPosSemidef.gram_left _
+  have hspec : (4 / 5 : ℂ) ∈ spectrum ℂ (stableAdjoint ampDamp).toLinearMap :=
+    Module.End.hasEigenvalue_iff_mem_spectrum.mp
+      (Module.End.hasEigenvalue_of_hasEigenvector (x := ⟨!![0, 1; 0, 0], hmem⟩)
+        (Module.End.hasEigenvector_iff.mpr
+          ⟨Module.End.mem_eigenspace_iff.mpr (Subtype.ext heig),
+            fun h0 => hne (congrArg Subtype.val h0)⟩))
+  refine ⟨ampDamp_faithful_without_faithful_state.1, ampDamp_faithful_without_faithful_state.2,
+    ⟨hfix, hpsd⟩, hmem, hne, heig, hlt.ne, hspec, hdec, fun hd => hne ?_,
+    ampDamp_peripheral_le_stable⟩
+  exact (Submodule.disjoint_def.mp hd) _ ((Subalgebra.mem_toSubmodule _).mpr hmem) hdec
+
+/-- **Wall for the two premises on `ρ` of `stableAut_symm_apply_of_invariant`.** Amplitude
+damping has a faithful dual map, and the inverse of its stable automorphism sends `1` to `1`.
+With `ρ = 1`, invertible and not invariant (`Φ(1) = diag(34/25, 16/25)`), the formula
+`Φ.apply (B * ρ) * ρ⁻¹` at `B = 1` gives `Φ(1) ≠ 1`. With `ρ = |0⟩⟨0|`, invariant and not
+invertible, no matrix `X` in place of `ρ⁻¹` gives the formula at `B = 1`: `Φ(|0⟩⟨0|) * X` is
+`|0⟩⟨0| * X`, whose `(1, 1)` entry is `0`. So the wall does not rest on the value Mathlib gives
+`⁻¹` at a singular matrix. -/
+theorem ampDamp_symm_formula_wall :
+    DualFaithful ampDamp ∧
+    (IsUnit (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧ ampDamp.apply 1 ≠ 1 ∧
+      (((stableAut ampDamp ampDamp_faithful).symm 1 : stableZeroGap ampDamp) :
+          Matrix (Fin 2) (Fin 2) ℂ) ≠
+        ampDamp.apply (((1 : stableZeroGap ampDamp) : Matrix (Fin 2) (Fin 2) ℂ) * 1) *
+          (1 : Matrix (Fin 2) (Fin 2) ℂ)⁻¹) ∧
+    (ampDamp.apply (single 0 0 1) = single 0 0 1 ∧
+      ¬ IsUnit (single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
+      ∀ X : Matrix (Fin 2) (Fin 2) ℂ,
+        (((stableAut ampDamp ampDamp_faithful).symm 1 : stableZeroGap ampDamp) :
+            Matrix (Fin 2) (Fin 2) ℂ) ≠
+          ampDamp.apply (((1 : stableZeroGap ampDamp) : Matrix (Fin 2) (Fin 2) ℂ) *
+            single 0 0 1) * X) := by
+  have hsymm : (((stableAut ampDamp ampDamp_faithful).symm 1 : stableZeroGap ampDamp) :
+      Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
+    rw [map_one]
+    rfl
+  have hone : ((1 : stableZeroGap ampDamp) : Matrix (Fin 2) (Fin 2) ℂ) = 1 := rfl
+  have hdet : ¬ IsUnit (single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ).det := by
+    rw [Matrix.det_fin_two]
+    simp
+  have hnu : ¬ IsUnit (single 0 0 1 : Matrix (Fin 2) (Fin 2) ℂ) := fun h =>
+    hdet ((Matrix.isUnit_iff_isUnit_det _).mp h)
+  refine ⟨ampDamp_faithful, ⟨isUnit_one, ampDamp_faithful_not_unital.2, ?_⟩,
+    ⟨ampDamp_apply_E00, hnu, ?_⟩⟩
+  · rw [hsymm, hone, Matrix.mul_one, inv_one, Matrix.mul_one]
+    exact ampDamp_faithful_not_unital.2.symm
+  · intro X h
+    rw [hsymm, hone, Matrix.one_mul, ampDamp_apply_E00] at h
+    have e := congrFun (congrFun h 1) 1
+    simp [Matrix.mul_apply] at e
+
+/-- **Amplitude damping splits by its two-sided stable part, with its peripheral spectrum
+there.** Its one-sided stable set does not split off the decaying part
+(`ampDamp_stable_decaying_wall`), but with its dual map faithful and its peripheral part (the
+scalars) in its stable set (`ampDamp_peripheral_le_stable`), so closed under products
+(`peripheral_le_stable_iff_mul`), the matrices are the two-sided stable part ⊕ the decaying part
+(`isCompl_stableStar_decaying_iff_of_dualFaithful`), and the spectrum of the dual map on the
+two-sided part is its spectrum on the unit circle
+(`spectrum_stableStar_eq_of_dualFaithful_of_mul_closed`). So the analogues of the splitting and
+spectral parts of Rahaman's Thm 2.5, which he states for unital channels
+(`review/LITERATURE.md`, S4; amplitude damping is not unital), hold on the two-sided part of
+amplitude damping, with no faithful invariant state; the analogue of the automorphism part is
+`stableStar_star_automorphism_of_dualFaithful` with `ampDamp_faithful`, not a clause here, and its
+inverse is not his `E*` (`IteratedChannel`'s `ampDamp_inverse_wall`). -/
+theorem ampDamp_stableStar_split : IsCompl (stableStar ampDamp) (decaying ampDamp) ∧
+    spectrum ℂ (stableStarAdjoint ampDamp) =
+      {μ | μ ∈ spectrum ℂ (adjointLin ampDamp) ∧ ‖μ‖ = 1} := by
+  have hm := (peripheral_le_stable_iff_mul ampDamp).mp ampDamp_peripheral_le_stable
+  exact ⟨(isCompl_stableStar_decaying_iff_of_dualFaithful ampDamp ampDamp_faithful).mpr hm,
+    spectrum_stableStar_eq_of_dualFaithful_of_mul_closed ampDamp ampDamp_faithful hm⟩
+
+end AmpDampWall
+
+/-! ## 9. Wall: the lazy gambler (faithful dual map, a semidefinite invariant state) -/
+
+section LazyWall
+
+open SymmetryLadderD (Stochastic avg)
+
+/-- The lazy gambler: from `1`, to `0` or `2` with probability `1/4` each, else stay; `0` and
+`2` absorb. -/
+noncomputable def lazyGambler : Fin 3 → Fin 3 → ℝ :=
+  ![![1, 0, 0], ![1 / 4, 1 / 2, 1 / 4], ![0, 0, 1]]
+
+/-- The lazy gambler chain `!![1, 0, 0; 1/4, 1/2, 1/4; 0, 0, 1]` is a stochastic matrix
+(`Stochastic`): its entries are nonnegative and each row sums to `1`. No premise. -/
+theorem lazyGambler_stochastic : Stochastic lazyGambler where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [lazyGambler]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [lazyGambler, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev lazyChannel : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3) :=
+  SymmetryLadderF.classicalChannel lazyGambler_stochastic
+
+/-- The reading `(0, 1/2, 1)`: the chance of ending at `2`. -/
+noncomputable def lazyReading : Fin 3 → ℝ := ![0, 1 / 2, 1]
+
+/-- The reading as a diagonal matrix. -/
+noncomputable def lazyObs : Matrix (Fin 3) (Fin 3) ℂ := diagonal fun i => (lazyReading i : ℂ)
+
+/-- `Φ(1) = diag(5/4, 1/2, 5/4)`: the column sums of the chain. -/
+theorem lazy_apply_one :
+    lazyChannel.apply 1 = diagonal fun i => (((![5 / 4, 1 / 2, 5 / 4] : Fin 3 → ℝ) i : ℝ) : ℂ) := by
+  rw [classical_apply_eq]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [lazyGambler, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+
+/-- The lazy gambler's dual map is faithful: `Φ(1)` is positive definite. -/
+theorem lazy_faithful : DualFaithful lazyChannel := by
+  rw [dualFaithful_iff_posDef, lazy_apply_one]
+  exact IsPosDef.diagonal fun i => by fin_cases i <;> norm_num
+
+/-- The dual map fixes `diag(0, 1/2, 1)`: the reading is conserved on average. -/
+theorem lazy_adjoint_obs : lazyChannel.adjoint lazyObs = lazyObs := by
+  rw [lazyObs, classical_adjoint_real]
+  congr 1
+  funext i
+  fin_cases i <;> norm_num [avg, lazyGambler, lazyReading, Fin.sum_univ_succ]
+
+/-- The gap of `diag(0, 1/2, 1)` is not zero: its `(1, 1)` entry is the one-step variance
+`3/8 - 1/4 = 1/8` at state `1`. -/
+theorem lazy_gap_obs_ne_zero : gap lazyChannel lazyObs ≠ 0 := by
+  intro h
+  rw [lazyObs, classical_gap_diagonal] at h
+  have h11 := congrFun (congrFun h 1) 1
+  rw [diagonal_apply_eq, Matrix.zero_apply] at h11
+  norm_num [avg, lazyGambler, lazyReading, Fin.sum_univ_succ] at h11
+
+/-- **Wall for (i).** The lazy gambler as lane F's channel has a faithful dual map (`DualFaithful`),
+no faithful invariant state (the premise refuted), and a positive semidefinite invariant state
+`|0⟩⟨0|`; its dual map fixes `diag(0, 1/2, 1)` (eigenvalue `1`, of modulus one), which lies in the
+peripheral part, has nonzero gap, lies outside the stable set and does not commute with every Kraus
+operator. So neither weaker premise gives (i), `peripheral_le_stable_of_faithful_state`,
+`stable_eq_peripheral_of_faithful_state`, or the forward direction of
+`peripheral_iff_intertwine_of_faithful_state` and `fixed_iff_commute_of_faithful_state_as_case`. In
+the terms of `peripheral_le_stable_iff`, a fixed matrix has nonzero gap. -/
+theorem lazy_peripheral_wall :
+    DualFaithful lazyChannel ∧
+    (¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, lazyChannel.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    (lazyChannel.apply (single 0 0 1) = single 0 0 1 ∧
+      IsPosSemidef (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ)) ∧
+    lazyChannel.adjoint lazyObs = (1 : ℂ) • lazyObs ∧ ‖(1 : ℂ)‖ = 1 ∧
+    lazyObs ∈ peripheral lazyChannel ∧
+    gap lazyChannel lazyObs ≠ 0 ∧ lazyObs ∉ stableZeroGap lazyChannel ∧
+    ¬ ∀ i, lazyObs * lazyChannel.kraus i = lazyChannel.kraus i * lazyObs := by
+  have hfix : lazyChannel.adjoint lazyObs = (1 : ℂ) • lazyObs := by
+    rw [one_smul]
+    exact lazy_adjoint_obs
+  have hpsd : IsPosSemidef (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+    have e : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) * (single 0 0 1)ᴴ = single 0 0 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [← e]
+    exact IsPosSemidef.gram_left _
+  have hrest : lazyChannel.apply (single 0 0 1) = single 0 0 1 := by
+    rw [classical_apply_eq]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [single_apply, lazyGambler]
+  refine ⟨lazy_faithful, fun ⟨ρ, h, hρ⟩ => lazy_gap_obs_ne_zero
+    (gap_eq_zero_of_peripheral_of_faithful_state lazyChannel h hρ norm_one hfix), ⟨hrest, hpsd⟩,
+    hfix, norm_one, mem_peripheral_of_eigen lazyChannel norm_one hfix, lazy_gap_obs_ne_zero,
+    fun h => lazy_gap_obs_ne_zero (gap_zero_of_mem_stable _ h), fun h => lazy_gap_obs_ne_zero
+      (gap_zero_of_mem_stable _ (eigen_and_stable_of_intertwine lazyChannel (μ := 1)
+        fun i => by rw [one_smul]; exact h i).2)⟩
+
+/-- **The peripheral part of the lazy gambler is not closed under products**: were it closed,
+the peripheral part would lie in the stable set (`peripheral_le_stable_iff_mul`), and the fixed
+`diag(0, 1/2, 1)` is not stable (`lazy_peripheral_wall`). -/
+theorem lazy_peripheral_not_mul_closed :
+    ¬ ∀ A ∈ peripheral lazyChannel, ∀ B ∈ peripheral lazyChannel,
+      A * B ∈ peripheral lazyChannel := fun h =>
+  lazy_gap_obs_ne_zero (gap_zero_of_mem_stable _ ((Subalgebra.mem_toSubmodule _).mp
+    ((peripheral_le_stable_iff_mul lazyChannel).mpr h
+      (mem_peripheral_of_eigen lazyChannel norm_one (by rw [one_smul]; exact lazy_adjoint_obs)))))
+
+/-- A zero-gap matrix of the lazy gambler has equal corner entries: `s 0 0 = s 2 2`. The
+intertwining equations at the steps `1 → 0` and `1 → 2` read, at entries `(0, 1)` and `(2, 1)`,
+`s 0 0 * c = c * (Φ.adjoint s) 1 1 = s 2 2 * c` with `c = √(1/4) ≠ 0`. -/
+theorem lazy_gap_zero_diag (s : Matrix (Fin 3) (Fin 3) ℂ) (h : gap lazyChannel s = 0) :
+    s 0 0 = s 2 2 := by
+  have hc := (gap_eq_zero_iff _ s).mp h
+  have e1 := congrFun (congrFun (hc (1, 0)) 0) 1
+  have e2 := congrFun (congrFun (hc (1, 2)) 2) 1
+  have hP : lazyGambler 1 2 = lazyGambler 1 0 := rfl
+  have hc0 : ((Real.sqrt (lazyGambler 1 0) : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]
+    exact (Real.sqrt_pos.mpr (by norm_num [lazyGambler])).ne'
+  have k10 : lazyChannel.kraus (1, 0) = single 0 1 ((Real.sqrt (lazyGambler 1 0) : ℝ) : ℂ) := rfl
+  have k12 : lazyChannel.kraus (1, 2) = single 2 1 ((Real.sqrt (lazyGambler 1 0) : ℝ) : ℂ) := by
+    rw [← hP]
+    rfl
+  rw [k10, mul_single_apply_same, single_mul_apply_same] at e1
+  rw [k12, mul_single_apply_same, single_mul_apply_same] at e2
+  exact mul_right_cancel₀ hc0 (e1.trans e2.symm)
+
+/-- The dual map of the lazy gambler keeps the corner entries: `(Φ.adjoint A) 0 0 = A 0 0` and
+`(Φ.adjoint A) 2 2 = A 2 2` (rows `0` and `2` of the chain are unit vectors). -/
+theorem lazy_adjoint_corner (A : Matrix (Fin 3) (Fin 3) ℂ) :
+    (lazyChannel.adjoint A) 0 0 = A 0 0 ∧ (lazyChannel.adjoint A) 2 2 = A 2 2 := by
+  rw [classical_adjoint_apply]
+  constructor <;> simp [lazyGambler, Fin.sum_univ_succ]
+
+/-- A decaying matrix of the lazy gambler has zero corner entries. -/
+theorem lazy_decaying_diag (d : Matrix (Fin 3) (Fin 3) ℂ) (h : d ∈ decaying lazyChannel) :
+    d 0 0 = 0 ∧ d 2 2 = 0 := by
+  have hit : ∀ k, (lazyChannel.adjoint^[k] d) 0 0 = d 0 0 ∧
+      (lazyChannel.adjoint^[k] d) 2 2 = d 2 2 := by
+    intro k
+    induction k with
+    | zero => exact ⟨rfl, rfl⟩
+    | succ k ih =>
+        rw [Function.iterate_succ_apply']
+        exact ⟨(lazy_adjoint_corner _).1.trans ih.1, (lazy_adjoint_corner _).2.trans ih.2⟩
+  have hD := (mem_decaying _ _).mp h
+  exact ⟨eq_zero_of_tendsto_entry 0 0 hD fun k => (hit k).1,
+    eq_zero_of_tendsto_entry 2 2 hD fun k => (hit k).2⟩
+
+/-- **Wall for the spanning half of (iii).** The lazy gambler has a faithful dual map, no faithful
+invariant state (the premise refuted, by `lazy_peripheral_wall`, which also gives the positive
+semidefinite invariant state `|0⟩⟨0|`), its dual map fixes `diag(0, 1/2, 1)`, and that matrix is
+not a sum of a stable matrix and a decaying one (a stable matrix has equal corners, a decaying
+one zero corners, `diag(0, 1/2, 1)` has corners `0` and `1`). So the stable set and the decaying
+part do not span the matrices. -/
+theorem lazy_codisjoint_wall :
+    DualFaithful lazyChannel ∧
+    (¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, lazyChannel.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    lazyChannel.adjoint lazyObs = lazyObs ∧
+    lazyObs ∉ Subalgebra.toSubmodule (stableZeroGap lazyChannel) ⊔ decaying lazyChannel ∧
+    ¬ Codisjoint (Subalgebra.toSubmodule (stableZeroGap lazyChannel)) (decaying lazyChannel) := by
+  have hnot : lazyObs ∉
+      Subalgebra.toSubmodule (stableZeroGap lazyChannel) ⊔ decaying lazyChannel := by
+    intro h
+    obtain ⟨s, hs, d, hd, hsd⟩ := Submodule.mem_sup.mp h
+    have h1 := lazy_gap_zero_diag s
+      (gap_zero_of_mem_stable _ ((Subalgebra.mem_toSubmodule _).mp hs))
+    obtain ⟨h0, h2⟩ := lazy_decaying_diag d hd
+    have e0 := congrFun (congrFun hsd 0) 0
+    have e2 := congrFun (congrFun hsd 2) 2
+    rw [Matrix.add_apply, h0, add_zero, lazyObs, diagonal_apply_eq] at e0
+    rw [Matrix.add_apply, h2, add_zero, lazyObs, diagonal_apply_eq] at e2
+    have v0 : lazyReading 0 = 0 := rfl
+    have v2 : lazyReading 2 = 1 := rfl
+    rw [v0, Complex.ofReal_zero] at e0
+    rw [v2, Complex.ofReal_one] at e2
+    rw [h1, e2] at e0
+    exact one_ne_zero e0
+  refine ⟨lazy_faithful, lazy_peripheral_wall.2.1, lazy_adjoint_obs, hnot, fun hc => hnot ?_⟩
+  rw [codisjoint_iff.mp hc]
+  exact Submodule.mem_top
+
+/-- **The second conjunct of `isCompl_stable_decaying_iff_mul_eigen` without the first.** The
+lazy gambler's stable set meets the decaying part only in zero
+(`disjoint_stable_decaying_of_dualFaithful_of_adjoint_diagonal`: its dual map is faithful and sends every matrix to
+a diagonal one), so every nonzero stable eigenvector has an eigenvalue of modulus one
+(`disjoint_stable_decaying_iff_eigen`); its peripheral part is not closed under products
+(`lazy_peripheral_not_mul_closed`), and the stable set does not split off the decaying part
+(`lazy_codisjoint_wall`). With `ampDamp_stable_decaying_wall`, which has the first conjunct and
+not the second, neither conjunct can be dropped. -/
+theorem lazy_mul_eigen_wall :
+    Disjoint (Subalgebra.toSubmodule (stableZeroGap lazyChannel)) (decaying lazyChannel) ∧
+    (∀ (A : Matrix (Fin 3) (Fin 3) ℂ) (μ : ℂ), A ∈ stableZeroGap lazyChannel → A ≠ 0 →
+      lazyChannel.adjoint A = μ • A → ‖μ‖ = 1) ∧
+    (¬ ∀ A ∈ peripheral lazyChannel, ∀ B ∈ peripheral lazyChannel,
+      A * B ∈ peripheral lazyChannel) ∧
+    ¬ IsCompl (Subalgebra.toSubmodule (stableZeroGap lazyChannel)) (decaying lazyChannel) := by
+  have hd := disjoint_stable_decaying_of_dualFaithful_of_adjoint_diagonal lazyChannel lazy_faithful
+    fun A => ⟨_, classical_adjoint_apply lazyGambler_stochastic A⟩
+  exact ⟨hd, (disjoint_stable_decaying_iff_eigen _).mp hd, lazy_peripheral_not_mul_closed,
+    fun hc => lazy_codisjoint_wall.2.2.2.2 hc.codisjoint⟩
+
+end LazyWall
+
+/-! ## 10. Witness: the faithful invariant state is not necessary for the splitting -/
+
+section AbsorbWitness
+
+open SymmetryLadderD (Stochastic)
+
+/-- The chain `!![1, 0; 1/2, 1/2]`: `0` absorbs, `1` stays or falls to `0` with probability
+`1/2` each. -/
+noncomputable def absorbChain : Fin 2 → Fin 2 → ℝ := ![![1, 0], ![1 / 2, 1 / 2]]
+
+/-- The chain `!![1, 0; 1/2, 1/2]` is a stochastic matrix (`Stochastic`): its entries are
+nonnegative and each row sums to `1`. No premise. -/
+theorem absorbChain_stochastic : Stochastic absorbChain where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [absorbChain]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [absorbChain, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev absorbChannel : KrausChannel (Fin 2 × Fin 2) (Fin 2) (Fin 2) :=
+  SymmetryLadderF.classicalChannel absorbChain_stochastic
+
+/-- `Φ(1) = diag(3/2, 1/2)`: the column sums of the chain. -/
+theorem absorb_apply_one :
+    absorbChannel.apply 1 = diagonal fun i => (((![3 / 2, 1 / 2] : Fin 2 → ℝ) i : ℝ) : ℂ) := by
+  rw [classical_apply_eq]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [absorbChain, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+
+/-- The dual map of the chain `!![1, 0; 1/2, 1/2]` is faithful (`DualFaithful`): the channel sends
+`1` to a positive definite diagonal matrix (`absorb_apply_one`, `dualFaithful_iff_posDef`). -/
+theorem absorb_faithful : DualFaithful absorbChannel := by
+  rw [dualFaithful_iff_posDef, absorb_apply_one]
+  exact IsPosDef.diagonal fun i => by fin_cases i <;> norm_num
+
+/-- The dual map of the chain: `Φ.adjoint A = diag(A 0 0, (A 0 0 + A 1 1) / 2)`. -/
+theorem absorb_adjoint_apply (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    absorbChannel.adjoint A = diagonal ![A 0 0, (A 0 0 + A 1 1) / 2] := by
+  rw [classical_adjoint_apply]
+  congr 1
+  funext i
+  fin_cases i
+  · simp [absorbChain, Fin.sum_univ_two]
+  · simp [absorbChain, Fin.sum_univ_two]
+    ring
+
+/-- The dual map of the chain `!![1, 0; 1/2, 1/2]` sends `|1⟩⟨1|` to `(1/2) • |1⟩⟨1|`. No
+premise. -/
+theorem absorb_adjoint_E11 :
+    absorbChannel.adjoint (single 1 1 1) = (1 / 2 : ℂ) • single 1 1 1 := by
+  rw [absorb_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> norm_num [single_apply, diagonal_apply]
+
+/-- **A zero-gap matrix of the chain is a scalar.** If `gap Φ A = 0`, the intertwining equations
+`A * K = K * Φ.adjoint A` (`gap_eq_zero_iff`) at the steps `0 → 0`, `1 → 1` and `1 → 0` give
+`A 1 0 = 0`, `A 0 1 = 0` and `A 1 1 = (Φ.adjoint A) 1 1 = A 0 0`. -/
+theorem absorb_gap_zero (A : Matrix (Fin 2) (Fin 2) ℂ) (h : gap absorbChannel A = 0) :
+    A 0 1 = 0 ∧ A 1 0 = 0 ∧ A 1 1 = A 0 0 := by
+  have hc := (gap_eq_zero_iff _ A).mp h
+  have hP : absorbChain 1 1 = absorbChain 1 0 := rfl
+  have c1 : ((Real.sqrt (absorbChain 0 0) : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]
+    exact (Real.sqrt_pos.mpr (by norm_num [absorbChain])).ne'
+  have c2 : ((Real.sqrt (absorbChain 1 0) : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]
+    exact (Real.sqrt_pos.mpr (by norm_num [absorbChain])).ne'
+  have k00 : absorbChannel.kraus (0, 0) = single 0 0 ((Real.sqrt (absorbChain 0 0) : ℝ) : ℂ) :=
+    rfl
+  have k10 : absorbChannel.kraus (1, 0) = single 0 1 ((Real.sqrt (absorbChain 1 0) : ℝ) : ℂ) :=
+    rfl
+  have k11 : absorbChannel.kraus (1, 1) = single 1 1 ((Real.sqrt (absorbChain 1 0) : ℝ) : ℂ) := by
+    rw [← hP]
+    rfl
+  have e1 := congrFun (congrFun (hc (0, 0)) 1) 0
+  rw [k00, mul_single_apply_same,
+    single_mul_apply_of_ne _ (0 : Fin 2) (0 : Fin 2) (1 : Fin 2) (0 : Fin 2) (by decide)] at e1
+  have e2 := congrFun (congrFun (hc (1, 1)) 0) 1
+  rw [k11, mul_single_apply_same,
+    single_mul_apply_of_ne _ (1 : Fin 2) (1 : Fin 2) (0 : Fin 2) (1 : Fin 2) (by decide)] at e2
+  have e3 := congrFun (congrFun (hc (1, 0)) 0) 1
+  rw [k10, mul_single_apply_same, single_mul_apply_same] at e3
+  have e4 := congrFun (congrFun (hc (1, 1)) 1) 1
+  rw [k11, mul_single_apply_same, single_mul_apply_same] at e4
+  exact ⟨(mul_eq_zero.mp e2).resolve_right c2, (mul_eq_zero.mp e1).resolve_right c1,
+    mul_right_cancel₀ c2 (e4.trans e3.symm)⟩
+
+/-- **The eigenvectors of modulus one of the chain are the scalars.** If `‖μ‖ = 1` and
+`Φ.adjoint A = μ • A`, then `A 0 1 = 0`, `A 1 0 = 0` and `A 1 1 = A 0 0`
+(`absorb_adjoint_apply`: off the diagonal `μ * A i j = 0`; `A 0 0 = μ A 0 0`; and
+`(A 0 0 + A 1 1) / 2 = μ A 1 1`, with `μ ≠ 1/2`). -/
+theorem absorb_eigen (A : Matrix (Fin 2) (Fin 2) ℂ) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    (h : absorbChannel.adjoint A = μ • A) : A 0 1 = 0 ∧ A 1 0 = 0 ∧ A 1 1 = A 0 0 := by
+  have hμ0 : μ ≠ 0 := by
+    rintro rfl
+    rw [norm_zero] at hμ
+    exact zero_ne_one hμ
+  have ent : ∀ i j, (absorbChannel.adjoint A) i j = μ * A i j := fun i j => by
+    rw [h, Matrix.smul_apply, smul_eq_mul]
+  have e01 := ent 0 1
+  rw [absorb_adjoint_apply, diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1)] at e01
+  have e10 := ent 1 0
+  rw [absorb_adjoint_apply, diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0)] at e10
+  have e00 : A 0 0 = μ * A 0 0 := by
+    have := ent 0 0
+    rw [absorb_adjoint_apply, diagonal_apply_eq] at this
+    exact this
+  have e11 : (A 0 0 + A 1 1) / 2 = μ * A 1 1 := by
+    have := ent 1 1
+    rw [absorb_adjoint_apply, diagonal_apply_eq] at this
+    exact this
+  refine ⟨(mul_eq_zero.mp e01.symm).resolve_left hμ0, (mul_eq_zero.mp e10.symm).resolve_left hμ0,
+    ?_⟩
+  by_cases hA : A 0 0 = 0
+  · have h2 : 2 * μ - 1 ≠ 0 := by
+      intro h0
+      have hm : μ = 1 / 2 := by linear_combination (1 / 2 : ℂ) * h0
+      rw [hm, norm_div, norm_one, Complex.norm_ofNat] at hμ
+      norm_num at hμ
+    have : (2 * μ - 1) * A 1 1 = 0 := by linear_combination (-2 : ℂ) * e11 + hA
+    rw [(mul_eq_zero.mp this).resolve_left h2, hA]
+  · have hμ1 : μ = 1 := by
+      have : (μ - 1) * A 0 0 = 0 := by linear_combination (-1 : ℂ) * e00
+      exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right hA)
+    rw [hμ1] at e11
+    linear_combination (-2 : ℂ) * e11
+
+/-- **The faithful invariant state is sufficient and not necessary for the splitting.** The
+chain `!![1, 0; 1/2, 1/2]` as lane F's channel has a faithful dual map (`Φ(1) = diag(3/2, 1/2)`),
+no faithful invariant state (the dual map sends `|1⟩⟨1|` to `(1/2) |1⟩⟨1|`,
+`no_faithful_state_of_single_eigen`), and its stable set is its peripheral part: both are the
+scalars (`absorb_gap_zero`, `absorb_eigen`). So the matrices are the stable set ⊕ the decaying
+part (`isCompl_stable_decaying_iff`), and (i), (ii) and (iv) hold there with no faithful
+invariant state. -/
+theorem absorb_split_without_faithful_state :
+    DualFaithful absorbChannel ∧
+    (¬ ∃ ρ : Matrix (Fin 2) (Fin 2) ℂ, absorbChannel.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    Subalgebra.toSubmodule (stableZeroGap absorbChannel) = peripheral absorbChannel ∧
+    IsCompl (Subalgebra.toSubmodule (stableZeroGap absorbChannel)) (decaying absorbChannel) := by
+  have hS : Subalgebra.toSubmodule (stableZeroGap absorbChannel) = peripheral absorbChannel := by
+    refine le_antisymm (fun A hA => ?_) (iSup_le fun μ => fun A hA => ?_)
+    · obtain ⟨h01, h10, h11⟩ := absorb_gap_zero A
+        (gap_zero_of_mem_stable _ ((Subalgebra.mem_toSubmodule _).mp hA))
+      rw [eq_smul_one_of_entries A h01 h10 h11]
+      exact Submodule.smul_mem _ _ (mem_peripheral_of_eigen _ norm_one
+        (by rw [one_smul]; exact KrausChannel.adjoint_one _))
+    · obtain ⟨h01, h10, h11⟩ := absorb_eigen A μ.2 (Module.End.mem_eigenspace_iff.mp hA)
+      rw [eq_smul_one_of_entries A h01 h10 h11]
+      exact (Subalgebra.mem_toSubmodule _).mpr (Subalgebra.smul_mem _ (Subalgebra.one_mem _) _)
+  exact ⟨absorb_faithful,
+    no_faithful_state_of_single_eigen absorbChannel 1 (by norm_num) absorb_adjoint_E11, hS,
+    (isCompl_stable_decaying_iff _).mpr hS⟩
+
+/-- **Rahaman's star and spectral parts for the chain, with no faithful invariant state.** For
+the chain `!![1, 0; 1/2, 1/2]`, whose stable set is its peripheral part
+(`absorb_split_without_faithful_state`): the stable set is closed under the conjugate transpose,
+the spectrum of the dual map on it is its peripheral spectrum, and the dual map on it is
+bijective. One call each of `conjTranspose_mem_stable_of_eq_peripheral`,
+`spectrum_stable_eq_of_eq_peripheral` and `stableAdjoint_bijective_of_eq_peripheral`. -/
+theorem absorb_star_spectrum_without_faithful_state :
+    (∀ A ∈ stableZeroGap absorbChannel, Aᴴ ∈ stableZeroGap absorbChannel) ∧
+    spectrum ℂ (stableAdjoint absorbChannel).toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin absorbChannel) ∧ ‖μ‖ = 1} ∧
+    Function.Bijective (stableAdjoint absorbChannel) :=
+  ⟨fun _ hA => conjTranspose_mem_stable_of_eq_peripheral _
+      absorb_split_without_faithful_state.2.2.1 hA,
+    spectrum_stable_eq_of_eq_peripheral _ absorb_split_without_faithful_state.2.2.1,
+    stableAdjoint_bijective_of_eq_peripheral _ absorb_split_without_faithful_state.2.2.1⟩
+
+end AbsorbWitness
+
+/-! ## 11. Wall: the inclusion ⊇ of the spectrum on the stable set -/
+
+section FlipWall
+
+open SymmetryLadderD (Stochastic)
+
+/-- The chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]`: `0` stays or leaves to `1` with probability
+`1/2` each; `1` and `2` swap. -/
+noncomputable def flipChain : Fin 3 → Fin 3 → ℝ :=
+  ![![1 / 2, 1 / 2, 0], ![0, 0, 1], ![0, 1, 0]]
+
+/-- The chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` is a stochastic matrix (`Stochastic`): its entries
+are nonnegative and each row sums to `1`. No premise. -/
+theorem flipChain_stochastic : Stochastic flipChain where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [flipChain]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [flipChain, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev flipChannel : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3) :=
+  SymmetryLadderF.classicalChannel flipChain_stochastic
+
+/-- `Φ(1) = diag(1/2, 3/2, 1)`: the column sums of the chain. -/
+theorem flip_apply_one :
+    flipChannel.apply 1 = diagonal fun i => (((![1 / 2, 3 / 2, 1] : Fin 3 → ℝ) i : ℝ) : ℂ) := by
+  rw [classical_apply_eq]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [flipChain, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+
+/-- The dual map of the chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` is faithful (`DualFaithful`): the
+channel sends `1` to a positive definite diagonal matrix (`flip_apply_one`,
+`dualFaithful_iff_posDef`). -/
+theorem flip_faithful : DualFaithful flipChannel := by
+  rw [dualFaithful_iff_posDef, flip_apply_one]
+  exact IsPosDef.diagonal fun i => by fin_cases i <;> norm_num
+
+/-- The invariant state `diag(0, 1/2, 1/2)`, positive semidefinite, not faithful. -/
+noncomputable def flipState : Matrix (Fin 3) (Fin 3) ℂ :=
+  diagonal fun i => (((![0, 1 / 2, 1 / 2] : Fin 3 → ℝ) i : ℝ) : ℂ)
+
+/-- The chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` fixes `flipState = diag(0, 1/2, 1/2)`, which is
+positive semidefinite. No premise. -/
+theorem flip_state : flipChannel.apply flipState = flipState ∧ IsPosSemidef flipState := by
+  refine ⟨?_, IsPosSemidef.diagonal fun i => by fin_cases i <;> norm_num⟩
+  rw [classical_apply_eq, flipState]
+  ext a b
+  fin_cases a <;> fin_cases b <;> norm_num [flipChain, Fin.sum_univ_succ, diagonal_apply]
+
+/-- The dual map of the chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` sends `|0⟩⟨0|` to
+`(1/2) • |0⟩⟨0|`. No premise. -/
+theorem flip_adjoint_E00 :
+    flipChannel.adjoint (single 0 0 1) = (1 / 2 : ℂ) • single 0 0 1 := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [single_apply, flipChain, Fin.sum_univ_succ, diagonal_apply]
+
+/-- The reading `diag(1, -3, 3)`: the chain sends it to its negative. -/
+noncomputable def flipObs : Matrix (Fin 3) (Fin 3) ℂ :=
+  diagonal fun i => (((![1, -3, 3] : Fin 3 → ℝ) i : ℝ) : ℂ)
+
+/-- `flipObs = diag(1, -3, 3)` is sent to `-flipObs` by the dual map of the chain
+`!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]`. No premise. -/
+theorem flip_adjoint_obs : flipChannel.adjoint flipObs = (-1 : ℂ) • flipObs := by
+  rw [classical_adjoint_apply, flipObs]
+  ext a b
+  fin_cases a <;> fin_cases b <;> norm_num [flipChain, Fin.sum_univ_succ, diagonal_apply]
+
+/-- `flipObs = diag(1, -3, 3)` is not the zero matrix. No premise. -/
+theorem flip_obs_ne_zero : flipObs ≠ 0 := by
+  intro h
+  have := congrFun (congrFun h 0) 0
+  simp [flipObs] at this
+
+/-- **No stable eigenvector for `-1`.** If `v` lies in the stable set of the chain and
+`Φ.adjoint v = -v`, then `v = 0`: the intertwining equations (`gap_eq_zero_iff`) at the steps
+`0 → 0`, `0 → 1` and `2 → 1` give `v 0 0 = -v 0 0`, `v 1 1 = -v 0 0` and `v 1 1 = -v 2 2`, so
+the diagonal is `0`, and `v = -Φ.adjoint v` is diagonal (`classical_adjoint_apply`). -/
+theorem flip_stable_neg_one (v : Matrix (Fin 3) (Fin 3) ℂ) (hv : v ∈ stableZeroGap flipChannel)
+    (he : flipChannel.adjoint v = (-1 : ℂ) • v) : v = 0 := by
+  have hc := (gap_eq_zero_iff _ v).mp (gap_zero_of_mem_stable _ hv)
+  have ent : ∀ i j, (flipChannel.adjoint v) i j = -v i j := fun i j => by
+    rw [he, Matrix.smul_apply, smul_eq_mul, neg_one_mul]
+  have hP : flipChain 0 1 = flipChain 0 0 := rfl
+  have p00 : flipChain 0 0 = 1 / 2 := rfl
+  have p21 : flipChain 2 1 = 1 := rfl
+  have c0 : ((Real.sqrt (flipChain 0 0) : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero, p00]
+    exact (Real.sqrt_pos.mpr (by norm_num)).ne'
+  have c2 : ((Real.sqrt (flipChain 2 1) : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero, p21]
+    exact (Real.sqrt_pos.mpr (by norm_num)).ne'
+  have k00 : flipChannel.kraus (0, 0) = single 0 0 ((Real.sqrt (flipChain 0 0) : ℝ) : ℂ) := rfl
+  have k01 : flipChannel.kraus (0, 1) = single 1 0 ((Real.sqrt (flipChain 0 0) : ℝ) : ℂ) := by
+    rw [← hP]
+    rfl
+  have k21 : flipChannel.kraus (2, 1) = single 1 2 ((Real.sqrt (flipChain 2 1) : ℝ) : ℂ) := rfl
+  have e1 := congrFun (congrFun (hc (0, 0)) 0) 0
+  rw [k00, mul_single_apply_same, single_mul_apply_same, ent] at e1
+  have h00 : v 0 0 = 0 := by
+    have : (2 * ((Real.sqrt (flipChain 0 0) : ℝ) : ℂ)) * v 0 0 = 0 := by linear_combination e1
+    exact (mul_eq_zero.mp this).resolve_left (mul_ne_zero two_ne_zero c0)
+  have e2 := congrFun (congrFun (hc (0, 1)) 1) 0
+  rw [k01, mul_single_apply_same, single_mul_apply_same, ent, h00, neg_zero, mul_zero] at e2
+  have h11 : v 1 1 = 0 := (mul_eq_zero.mp e2).resolve_right c0
+  have e3 := congrFun (congrFun (hc (2, 1)) 1) 2
+  rw [k21, mul_single_apply_same, single_mul_apply_same, ent, h11, zero_mul] at e3
+  have h22 : v 2 2 = 0 := neg_eq_zero.mp ((mul_eq_zero.mp e3.symm).resolve_left c2)
+  have hv' : v = -(flipChannel.adjoint v) := by rw [he, neg_one_smul, neg_neg]
+  rw [hv', classical_adjoint_apply]
+  ext i j
+  simp [Fin.sum_univ_three, h00, h11, h22]
+
+/-- `-1` lies in the spectrum of the dual map of the chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]`, with
+eigenvector `flipObs` (`flip_adjoint_obs`, `flip_obs_ne_zero`). No premise. -/
+theorem flip_neg_one_mem_spectrum : (-1 : ℂ) ∈ spectrum ℂ (adjointLin flipChannel) :=
+  Module.End.hasEigenvalue_iff_mem_spectrum.mp (Module.End.hasEigenvalue_of_hasEigenvector
+    (Module.End.hasEigenvector_iff.mpr
+      ⟨Module.End.mem_eigenspace_iff.mpr flip_adjoint_obs, flip_obs_ne_zero⟩))
+
+/-- `-1` does not lie in the spectrum of the dual map of the chain
+`!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` restricted to its stable set: a stable eigenvector for `-1` is
+`0` (`flip_stable_neg_one`). No premise. -/
+theorem flip_neg_one_not_mem_stable_spectrum :
+    (-1 : ℂ) ∉ spectrum ℂ (stableAdjoint flipChannel).toLinearMap := by
+  intro h
+  obtain ⟨v, hv⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr h).exists_hasEigenvector
+  have hv' := Module.End.hasEigenvector_iff.mp hv
+  exact hv'.2 (Subtype.ext (flip_stable_neg_one v v.2
+    (congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv'.1))))
+
+/-- **Wall for the inclusion ⊇ of `spectrum_stable_eq_of_faithful_state`.** The chain
+`!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` as lane F's channel has a faithful dual map
+(`Φ(1) = diag(1/2, 3/2, 1)`), no faithful invariant state (the premise refuted: the dual map sends
+`|0⟩⟨0|` to `(1/2) |0⟩⟨0|`), and the positive semidefinite invariant state `diag(0, 1/2, 1/2)`;
+`-1`, of modulus one, lies in the spectrum of the dual map (eigenvector `diag(1, -3, 3)`) and not in
+the spectrum of the dual map on the stable set. So neither weaker premise gives the inclusion ⊇ of
+`spectrum_stable_eq_of_faithful_state`, nor the reverse direction of
+`stable_hasEigenvalue_iff_of_faithful_state`. -/
+theorem flip_stable_spectrum_wall :
+    DualFaithful flipChannel ∧
+    (¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, flipChannel.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    (flipChannel.apply flipState = flipState ∧ IsPosSemidef flipState) ∧
+    (-1 : ℂ) ∈ spectrum ℂ (adjointLin flipChannel) ∧ ‖(-1 : ℂ)‖ = 1 ∧
+    (-1 : ℂ) ∉ spectrum ℂ (stableAdjoint flipChannel).toLinearMap :=
+  ⟨flip_faithful, no_faithful_state_of_single_eigen flipChannel 0 (by norm_num) flip_adjoint_E00,
+    flip_state, flip_neg_one_mem_spectrum, by rw [norm_neg, norm_one],
+    flip_neg_one_not_mem_stable_spectrum⟩
+
+/-- **Wall for the positive definiteness of `eq_one_of_gram_eigen_of_faithful_state`.** The
+chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` fixes the positive semidefinite state
+`diag(0, 1/2, 1/2)` and has no faithful invariant state; `|0⟩⟨0|` is nonzero and its own Gram
+matrix, and the dual map sends it to `(1/2) • |0⟩⟨0|`, with `1/2 ≠ 1`. -/
+theorem flip_gram_eigen_wall :
+    (flipChannel.apply flipState = flipState ∧ IsPosSemidef flipState) ∧
+    (¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, flipChannel.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ≠ 0 ∧
+    flipChannel.adjoint ((single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * single 0 0 1) =
+      (1 / 2 : ℂ) • ((single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * single 0 0 1) ∧
+    (1 / 2 : ℂ) ≠ 1 := by
+  have hE : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * single 0 0 1 = single 0 0 1 := by
+    rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+  refine ⟨flip_state, flip_stable_spectrum_wall.2.1, fun h => ?_,
+    by rw [hE]; exact flip_adjoint_E00, by norm_num⟩
+  have := congrFun (congrFun h 0) 0
+  simp at this
+
+/-- `-1` is not in the spectrum of the dual map of the chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]`
+on its two-sided stable part: an eigenvector there lies in the stable set, where
+`flip_stable_neg_one` makes it `0`. -/
+theorem flip_neg_one_not_mem_stableStar_spectrum :
+    (-1 : ℂ) ∉ spectrum ℂ (stableStarAdjoint flipChannel) := by
+  intro h
+  obtain ⟨v, hv⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr h).exists_hasEigenvector
+  have hv' := Module.End.hasEigenvector_iff.mp hv
+  have hve : flipChannel.adjoint (v : Matrix (Fin 3) (Fin 3) ℂ) =
+      (-1 : ℂ) • (v : Matrix (Fin 3) (Fin 3) ℂ) :=
+    congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv'.1)
+  exact hv'.2 (Subtype.ext (flip_stable_neg_one v ((mem_stableStar flipChannel _).mp v.2).1 hve))
+
+/-- **Wall for the product premise of `spectrum_stableStar_eq_of_dualFaithful_of_mul_closed`.**
+The chain `!![1/2, 1/2, 0; 0, 0, 1; 0, 1, 0]` as lane F's channel has a faithful dual map; `-1`,
+of modulus one, lies in the spectrum of the dual map and not in its spectrum on the two-sided
+stable part, so the two spectra differ. So a faithful dual map alone does not give the equality
+of spectra, and, by that theorem, the chain's peripheral part is not closed under products. -/
+theorem flip_stableStar_spectrum_wall :
+    DualFaithful flipChannel ∧
+    (-1 : ℂ) ∈ spectrum ℂ (adjointLin flipChannel) ∧ ‖(-1 : ℂ)‖ = 1 ∧
+    (-1 : ℂ) ∉ spectrum ℂ (stableStarAdjoint flipChannel) ∧
+    spectrum ℂ (stableStarAdjoint flipChannel) ≠
+      {μ | μ ∈ spectrum ℂ (adjointLin flipChannel) ∧ ‖μ‖ = 1} ∧
+    ¬ ∀ A ∈ peripheral flipChannel, ∀ B ∈ peripheral flipChannel,
+      A * B ∈ peripheral flipChannel := by
+  have hn : ‖(-1 : ℂ)‖ = 1 := by rw [norm_neg, norm_one]
+  have hne : spectrum ℂ (stableStarAdjoint flipChannel) ≠
+      {μ | μ ∈ spectrum ℂ (adjointLin flipChannel) ∧ ‖μ‖ = 1} := by
+    intro h
+    apply flip_neg_one_not_mem_stableStar_spectrum
+    rw [h, Set.mem_setOf_eq]
+    exact ⟨flip_neg_one_mem_spectrum, hn⟩
+  exact ⟨flip_faithful, flip_neg_one_mem_spectrum, hn, flip_neg_one_not_mem_stableStar_spectrum,
+    hne, fun hm => hne
+      (spectrum_stableStar_eq_of_dualFaithful_of_mul_closed flipChannel flip_faithful hm)⟩
+
+end FlipWall
+
+/-! ## 12. Walls for the modulus, zero-gap and Jordan premises -/
+
+section CoinWall
+
+open SymmetryLadderD (Stochastic avg)
+
+/-- The fair coin `!![1/2, 1/2; 1/2, 1/2]`. -/
+noncomputable def coinChain : Fin 2 → Fin 2 → ℝ := ![![1 / 2, 1 / 2], ![1 / 2, 1 / 2]]
+
+/-- The fair coin `!![1/2, 1/2; 1/2, 1/2]` is a stochastic matrix (`Stochastic`): its entries are
+nonnegative and each row sums to `1`. No premise. -/
+theorem coinChain_stochastic : Stochastic coinChain where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [coinChain]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [coinChain, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev coinChannel : KrausChannel (Fin 2 × Fin 2) (Fin 2) (Fin 2) :=
+  SymmetryLadderF.classicalChannel coinChain_stochastic
+
+/-- The reading `(1, -1)`. -/
+noncomputable def coinReading : Fin 2 → ℝ := ![1, -1]
+
+/-- The reading as a diagonal matrix. -/
+noncomputable def coinObs : Matrix (Fin 2) (Fin 2) ℂ := diagonal fun i => (coinReading i : ℂ)
+
+/-- The fair coin's channel is unital: it sends `1` to `1`. No premise. -/
+theorem coin_unital : coinChannel.apply 1 = 1 := by
+  rw [classical_apply_eq]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [coinChain, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+
+/-- The fair coin's dual map sends `coinObs = diag(1, -1)` to `0 • coinObs`: an eigenvector for the
+eigenvalue `0`. No premise. -/
+theorem coin_adjoint_obs : coinChannel.adjoint coinObs = (0 : ℂ) • coinObs := by
+  rw [coinObs, classical_adjoint_real, zero_smul]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [avg, coinChain, coinReading, Fin.sum_univ_succ, diagonal_apply]
+
+/-- `coinObs = diag(1, -1)` is not the zero matrix. No premise. -/
+theorem coin_obs_ne_zero : coinObs ≠ 0 := by
+  intro h
+  have := congrFun (congrFun h 0) 0
+  simp [coinObs, coinReading] at this
+
+/-- The gap of `diag(1, -1)` is not zero: its `(0, 0)` entry is the one-step variance `1`. -/
+theorem coin_gap_obs_ne_zero : gap coinChannel coinObs ≠ 0 := by
+  intro h
+  rw [coinObs, classical_gap_diagonal] at h
+  have h00 := congrFun (congrFun h 0) 0
+  rw [diagonal_apply_eq, Matrix.zero_apply] at h00
+  norm_num [avg, coinChain, coinReading, Fin.sum_univ_succ] at h00
+
+/-- `diag(1, -1)` squares to `1`. -/
+theorem coin_obs_mul_self : coinObs * coinObs = 1 := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [coinObs, coinReading, Matrix.mul_apply, Fin.sum_univ_two, diagonal_apply,
+      Matrix.one_apply]
+
+/-- The Gram matrix of `diag(1, -1)` is `1`. -/
+theorem coin_obs_gram : coinObsᴴ * coinObs = 1 := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [coinObs, coinReading, Matrix.mul_apply, Fin.sum_univ_two, diagonal_apply,
+      Matrix.one_apply]
+
+/-- **Wall for the modulus premise of (i), the zero-gap premise of (iv), and the stable-set
+premise of the minimal-polynomial and nilpotent forms.** The fair coin as lane F's channel is
+unital, so `ρ = 1` is a faithful invariant state and the dual map is faithful; `diag(1, -1)` is a
+nonzero eigenvector of the dual map for `0`, not of modulus one, its gap is not zero, it is not in
+the stable set, and it does not intertwine at `μ = 0`; it decays, it is not nilpotent (its square
+is `1`), its Gram matrix `1` is peripheral, and the dual map changes its minimal polynomial (it
+sends it to `0`). So `‖μ‖ = 1` cannot be dropped from
+`gap_eq_zero_of_peripheral_of_faithful_state`, `mem_stable_of_peripheral_of_faithful_state`,
+`gap_eq_zero_of_gram_mem_peripheral` or the forward direction of
+`peripheral_iff_intertwine_of_faithful_state`; `gap Φ A = 0` cannot be dropped from
+`norm_eq_one_of_gap_zero_of_eigen_of_faithful_state`; and the stable-set premise cannot be dropped
+from `minpoly_adjoint_of_mem_stable_of_dualFaithful` or `isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful`. -/
+theorem coin_eigen_gap_wall :
+    coinChannel.apply 1 = 1 ∧ IsPosDef (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
+    coinObs ≠ 0 ∧ coinChannel.adjoint coinObs = (0 : ℂ) • coinObs ∧ ‖(0 : ℂ)‖ ≠ 1 ∧
+    gap coinChannel coinObs ≠ 0 ∧ coinObs ∉ stableZeroGap coinChannel ∧
+    (¬ ∀ i, coinObs * coinChannel.kraus i = (0 : ℂ) • (coinChannel.kraus i * coinObs)) ∧
+    DualFaithful coinChannel ∧ coinObs ∈ decaying coinChannel ∧ ¬ IsNilpotent coinObs ∧
+    coinObsᴴ * coinObs ∈ peripheral coinChannel ∧
+    minpoly ℂ (coinChannel.adjoint coinObs) ≠ minpoly ℂ coinObs := by
+  have hnil : ¬ IsNilpotent coinObs := by
+    rintro ⟨k, hk⟩
+    have e := (Commute.refl coinObs).mul_pow k
+    rw [coin_obs_mul_self, one_pow, hk, zero_mul] at e
+    exact one_ne_zero e
+  have hmin : minpoly ℂ (coinChannel.adjoint coinObs) ≠ minpoly ℂ coinObs := by
+    rw [coin_adjoint_obs, zero_smul, minpoly.zero]
+    intro h
+    have e := minpoly.aeval ℂ coinObs
+    rw [← h, Polynomial.aeval_X] at e
+    exact coin_obs_ne_zero e
+  have hper : coinObsᴴ * coinObs ∈ peripheral coinChannel := by
+    rw [coin_obs_gram]
+    exact mem_peripheral_of_eigen _ norm_one (by rw [one_smul]; exact KrausChannel.adjoint_one _)
+  exact ⟨coin_unital, isPosDef_one, coin_obs_ne_zero, coin_adjoint_obs,
+    by rw [norm_zero]; exact zero_ne_one, coin_gap_obs_ne_zero,
+    fun h => coin_gap_obs_ne_zero (gap_zero_of_mem_stable _ h),
+    fun h => coin_gap_obs_ne_zero
+      (gap_zero_of_mem_stable _ (eigen_and_stable_of_intertwine _ h).2),
+    faithful_of_unital _ coin_unital,
+    eigen_mem_decaying_of_norm_lt_one _ (by rw [norm_zero]; norm_num) coin_adjoint_obs, hnil,
+    hper, hmin⟩
+
+end CoinWall
+
+section JordanWall
+
+/-- **Wall for the premise `1 ≤ ‖μ‖` of `adjoint_eq_smul_of_sq_of_one_le_norm`.** For the chain
+`0 → 1 → 2 → 2` as lane F's channel (`SchwarzGap.shiftChannel`), at `μ = 0` with
+`X = single 1 1 1`: `Y = Φ.adjoint X - 0 • X = single 0 0 1` satisfies `Φ.adjoint Y = 0 • Y`,
+while `Φ.adjoint X ≠ 0 • X`. So `X` lies in the generalized eigenspace of `0` and not in its
+eigenspace: a Jordan block inside the unit circle. And `X`, nonzero, decays
+(`maxGenEigenspace_le_decaying`), so it lies outside the peripheral part
+(`disjoint_peripheral_decaying`): the premise `1 ≤ ‖μ‖` cannot be dropped from
+`maxGenEigenspace_le_peripheral` either. -/
+theorem jordan_wall :
+    shiftChannel.adjoint (shiftChannel.adjoint (single 1 1 1) - (0 : ℂ) • single 1 1 1) =
+      (0 : ℂ) • (shiftChannel.adjoint (single 1 1 1) - (0 : ℂ) • single 1 1 1) ∧
+    shiftChannel.adjoint (single 1 1 1) ≠ (0 : ℂ) • single 1 1 1 ∧ ¬ (1 ≤ ‖(0 : ℂ)‖) ∧
+    (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ (adjointLin shiftChannel).maxGenEigenspace 0 ∧
+    (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ (adjointLin shiftChannel).eigenspace 0 ∧
+    (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ peripheral shiftChannel := by
+  have hne : shiftChannel.adjoint (single 1 1 1) ≠ (0 : ℂ) • single 1 1 1 := by
+    rw [shift_adjoint_E11, zero_smul]
+    intro h
+    have := congrFun (congrFun h 0) 0
+    simp at this
+  have hmem : (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈
+      (adjointLin shiftChannel).maxGenEigenspace 0 := by
+    rw [Module.End.mem_maxGenEigenspace]
+    refine ⟨2, ?_⟩
+    rw [zero_smul, sub_zero, pow_two, Module.End.mul_apply]
+    show shiftChannel.adjoint (shiftChannel.adjoint (single 1 1 1)) = 0
+    rw [shift_adjoint_E11, shift_adjoint_E00]
+  have hne0 : (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ≠ 0 := by
+    intro h
+    have := congrFun (congrFun h 1) 1
+    simp at this
+  refine ⟨by simp only [zero_smul, sub_zero, shift_adjoint_E11, shift_adjoint_E00], hne,
+    by rw [norm_zero]; norm_num, hmem, fun h => hne (Module.End.mem_eigenspace_iff.mp h),
+    fun hP => hne0 ((Submodule.disjoint_def.mp (disjoint_peripheral_decaying shiftChannel)) _ hP
+      (maxGenEigenspace_le_decaying shiftChannel (by rw [norm_zero]; norm_num) hmem))⟩
+
+end JordanWall
+
+/-! ## 13. Wall: the two-sided forms need a faithful dual map -/
+
+section DropWall
+
+open SymmetryLadderD (Stochastic)
+
+/-- The chain `!![1, 0; 1, 0]`: both states move to `0`. -/
+noncomputable def dropChain : Fin 2 → Fin 2 → ℝ := ![![1, 0], ![1, 0]]
+
+/-- The chain `!![1, 0; 1, 0]` is a stochastic matrix (`Stochastic`): its entries are nonnegative
+and each row sums to `1`. No premise. -/
+theorem dropChain_stochastic : Stochastic dropChain where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [dropChain]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [dropChain, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev dropChannel : KrausChannel (Fin 2 × Fin 2) (Fin 2) (Fin 2) :=
+  SymmetryLadderF.classicalChannel dropChain_stochastic
+
+/-- The dual map sends `|1⟩⟨1|` to `0`: no state reaches `1`. -/
+theorem drop_adjoint_E11 : dropChannel.adjoint (single 1 1 1) = 0 := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [single_apply, dropChain, Fin.sum_univ_two, diagonal_apply]
+
+/-- `|1⟩⟨1|` lies in the stable set: its gap is `Φ*(|1⟩⟨1|) - 0 = 0`, and every later iterate is
+`0`. -/
+theorem drop_E11_mem_stable :
+    (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableZeroGap dropChannel := by
+  have hE : (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ * single 1 1 1 = single 1 1 1 := by
+    rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+  rw [mem_stableZeroGap]
+  intro k
+  cases k with
+  | zero =>
+      rw [Function.iterate_zero_apply, gap, gapOf, hE, drop_adjoint_E11, conjTranspose_zero,
+        Matrix.zero_mul, sub_zero]
+  | succ k =>
+      rw [Function.iterate_succ_apply, drop_adjoint_E11, iterate_adjoint_zero]
+      exact gap_zero dropChannel
+
+/-- The dual map of the chain: `Φ.adjoint A = A 0 0 • 1`. -/
+theorem drop_adjoint_apply (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    dropChannel.adjoint A = A 0 0 • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [dropChain, Fin.sum_univ_two, diagonal_apply, Matrix.one_apply]
+
+/-- **The eigenvectors of modulus one of the chain are scalars**: `Φ.adjoint A = μ • A` with
+`‖μ‖ = 1` gives `A = (μ⁻¹ * A 0 0) • 1` (`drop_adjoint_apply`). -/
+theorem drop_eigen (A : Matrix (Fin 2) (Fin 2) ℂ) {μ : ℂ} (hμ : ‖μ‖ = 1)
+    (h : dropChannel.adjoint A = μ • A) : A = (μ⁻¹ * A 0 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  have hμ0 : μ ≠ 0 := by
+    rintro rfl
+    rw [norm_zero] at hμ
+    exact zero_ne_one hμ
+  rw [drop_adjoint_apply] at h
+  calc A = μ⁻¹ • (μ • A) := by rw [smul_smul, inv_mul_cancel₀ hμ0, one_smul]
+    _ = (μ⁻¹ * A 0 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by rw [← h, smul_smul]
+
+/-- **(i) holds for the chain**: its peripheral part (the scalars, `drop_eigen`) lies in its stable
+set, so it is closed under products (`peripheral_le_stable_iff_mul`). -/
+theorem drop_peripheral_le_stable :
+    peripheral dropChannel ≤ Subalgebra.toSubmodule (stableZeroGap dropChannel) := by
+  refine iSup_le fun μ => ?_
+  intro Y hY
+  rw [drop_eigen Y μ.2 (Module.End.mem_eigenspace_iff.mp hY)]
+  exact (Subalgebra.mem_toSubmodule _).mpr (Subalgebra.smul_mem _ (Subalgebra.one_mem _) _)
+
+/-- **Wall for `DualFaithful` in the forms under it.** The chain `!![1, 0; 1, 0]` as lane F's
+channel has a dual map that is not faithful (it sends the positive semidefinite `|1⟩⟨1|` to `0`)
+and sends every matrix to a diagonal one (`classical_adjoint_apply`). `|1⟩⟨1|`, its own conjugate
+transpose, lies in the stable set, decays, is not zero and is not nilpotent (it is idempotent),
+is an eigenvector of the dual map for `0`, not of modulus one, and the dual map changes its
+minimal polynomial. So the stable set and the two-sided part meet the decaying part, and the
+two-sided part does not lie in the peripheral part. The peripheral part (the scalars) is closed
+under products (`drop_peripheral_le_stable`), while the two-sided part does not split off the
+decaying part. So `DualFaithful` cannot be dropped from `minpoly_adjoint_of_mem_stable_of_dualFaithful`,
+`isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful`, `eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful`,
+`norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful`, `disjoint_stableStar_decaying_of_dualFaithful`,
+`stableStar_le_peripheral_of_dualFaithful`, the reverse direction of `isCompl_stableStar_decaying_iff_of_dualFaithful`, or
+`disjoint_stable_decaying_of_dualFaithful_of_adjoint_diagonal`. As `|1⟩⟨1|` is stable, nonzero and
+sent to `0`, the chain is also the wall for the closure premise of
+`eq_zero_of_mem_stable_of_adjoint_eq_zero_of_star_closed` (so its stable set is not closed under
+the conjugate transpose, the next to last clause) and for the injectivity premise of
+`minpoly_adjoint_of_mem_stable_of_injective`, `isNilpotent_of_mem_stable_of_mem_decaying_of_injective`
+and `eq_zero_of_mem_stable_star_of_mem_decaying_of_injective` (the dual map restricted to the
+stable set is not injective, the last clause). -/
+theorem drop_two_sided_wall :
+    ¬ DualFaithful dropChannel ∧
+    (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableZeroGap dropChannel ∧
+    (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ ∈ stableZeroGap dropChannel ∧
+    (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ decaying dropChannel ∧
+    (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 ∧
+    ¬ IsNilpotent (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
+    dropChannel.adjoint (single 1 1 1) = (0 : ℂ) • single 1 1 1 ∧ ‖(0 : ℂ)‖ ≠ 1 ∧
+    minpoly ℂ (dropChannel.adjoint (single 1 1 1)) ≠
+      minpoly ℂ (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
+    (∀ A : Matrix (Fin 2) (Fin 2) ℂ, ∃ d : Fin 2 → ℂ, dropChannel.adjoint A = diagonal d) ∧
+    ¬ Disjoint (Subalgebra.toSubmodule (stableZeroGap dropChannel)) (decaying dropChannel) ∧
+    (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableStar dropChannel ∧
+    ¬ Disjoint (stableStar dropChannel) (decaying dropChannel) ∧
+    (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∉ peripheral dropChannel ∧
+    ¬ stableStar dropChannel ≤ peripheral dropChannel ∧
+    (∀ A ∈ peripheral dropChannel, ∀ B ∈ peripheral dropChannel,
+      A * B ∈ peripheral dropChannel) ∧
+    ¬ IsCompl (stableStar dropChannel) (decaying dropChannel) ∧
+    (¬ ∀ A ∈ stableZeroGap dropChannel, Aᴴ ∈ stableZeroGap dropChannel) ∧
+    ¬ Function.Injective (stableAdjoint dropChannel) := by
+  have hne : (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 := by
+    intro h
+    have := congrFun (congrFun h 1) 1
+    simp at this
+  have hstar : (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ = single 1 1 1 := by
+    rw [conjTranspose_single, star_one]
+  have heig : dropChannel.adjoint (single 1 1 1) = (0 : ℂ) • single 1 1 1 := by
+    rw [zero_smul]
+    exact drop_adjoint_E11
+  have hpsd : IsPosSemidef (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    have e : (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) * (single 1 1 1)ᴴ = single 1 1 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [← e]
+    exact IsPosSemidef.gram_left _
+  have hidem : ∀ j : ℕ, (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ^ (j + 1) = single 1 1 1 := by
+    intro j
+    induction j with
+    | zero => rw [zero_add, pow_one]
+    | succ j ih => rw [pow_succ, ih, single_mul_single_same, mul_one]
+  have hnil : ¬ IsNilpotent (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    rintro ⟨k, hk⟩
+    cases k with
+    | zero =>
+        rw [pow_zero] at hk
+        exact one_ne_zero hk
+    | succ k =>
+        rw [hidem k] at hk
+        exact hne hk
+  have hmin : minpoly ℂ (dropChannel.adjoint (single 1 1 1)) ≠
+      minpoly ℂ (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    rw [drop_adjoint_E11, minpoly.zero]
+    intro h
+    have e := minpoly.aeval ℂ (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ)
+    rw [← h, Polynomial.aeval_X] at e
+    exact hne e
+  have hdec : (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ decaying dropChannel :=
+    eigen_mem_decaying_of_norm_lt_one _ (by rw [norm_zero]; norm_num) heig
+  have hSS : (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableStar dropChannel :=
+    (mem_stableStar _ _).mpr ⟨drop_E11_mem_stable, by rw [hstar]; exact drop_E11_mem_stable⟩
+  have hdisj : ¬ Disjoint (stableStar dropChannel) (decaying dropChannel) := fun hd =>
+    hne ((Submodule.disjoint_def.mp hd) _ hSS hdec)
+  have hnP : (single 1 1 1 : Matrix (Fin 2) (Fin 2) ℂ) ∉ peripheral dropChannel := fun hP =>
+    hne ((Submodule.disjoint_def.mp (disjoint_peripheral_decaying dropChannel)) _ hP hdec)
+  exact ⟨fun hΦ => hne (hΦ _ hpsd drop_adjoint_E11), drop_E11_mem_stable,
+    by rw [hstar]; exact drop_E11_mem_stable, hdec, hne, hnil, heig,
+    by rw [norm_zero]; exact zero_ne_one, hmin,
+    fun A => ⟨_, classical_adjoint_apply dropChain_stochastic A⟩,
+    fun hd => hne ((Submodule.disjoint_def.mp hd) _
+      ((Subalgebra.mem_toSubmodule _).mpr drop_E11_mem_stable) hdec),
+    hSS, hdisj, hnP, fun hle => hnP (hle hSS),
+    (peripheral_le_stable_iff_mul dropChannel).mp drop_peripheral_le_stable,
+    fun hc => hdisj hc.disjoint, fun hs => hne
+      (eq_zero_of_mem_stable_of_adjoint_eq_zero_of_star_closed _ hs drop_E11_mem_stable
+        drop_adjoint_E11), fun hinj => hne (congrArg Subtype.val
+      (hinj (a₁ := ⟨single 1 1 1, drop_E11_mem_stable⟩) (a₂ := 0)
+        ((Subtype.ext drop_adjoint_E11 : stableAdjoint dropChannel
+          ⟨single 1 1 1, drop_E11_mem_stable⟩ = 0).trans (map_zero _).symm)))⟩
+
+end DropWall
+
+end SymmetryLadderI.Peripheral

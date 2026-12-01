@@ -204,7 +204,8 @@ theorem «阶全生成则上无终» {R : «际» α} {Es : Nat → «际» α} 
 
 A pattern whose parts branch (a species whose members die, a fire passed along several fuels) has
 lines that end while it goes on. So the regions are read on branches: the pattern goes on along some
-branch (`«延»`, coinductive) or ends on every branch (`«尽»`, inductive). The forms above that read
+branch (`«延»`, coinductive) or ends on every branch (`«尽»`, inductive); a sequence continued at
+every step goes on along some branch (`yan_of_line`). The forms above that read
 the whole coarse line are stronger and weaker than these: `«全生成»` and `«全守»` ask every point
 reached to go on (`«不穷»`), which gives `«延»` (`«不穷则延»`), and `«有终»` asks an end at one point
 reached, where `«尽»` asks one on every branch. How `«全生成»` and `«全守»` stand to `«生成»` and
@@ -236,6 +237,17 @@ theorem «延尽不并» {R L : «际» α} {x : α} (h : «尽» R L x) : ¬ «
     intro ⟨S, hx, hS⟩
     match hS _ hx with
     | ⟨w, hw, c⟩ => exact ih w c ⟨S, hw, hS⟩
+
+/-- **A line of continuations goes on along some branch** (`«延»`): the points of a sequence that is
+continued at every step form a family witnessing `«延»` at its start. With `«延尽不并»`, what ends on
+every branch has no such line (`Becoming.LobFrame.ends_no_line`). A run of a process is its case at
+the process's steps (`Becoming.run_yan`). The converse at `L := «一»`, asked of every relation on a
+type of the first universe, is exactly dependent choice (`Becoming.yan_line_iff_dependentChoice`), and holds with nothing chosen within finitely many points
+(`Becoming.yan_line_of_list`). -/
+theorem yan_of_line {R L : «际» α} {x : α} (s : Nat → α) (start : s 0 = x)
+    (line : ∀ n, «续» R L (s n) (s (n + 1))) : «延» R L x :=
+  ⟨fun z => ∃ n, s n = z, ⟨0, start⟩,
+    fun z ⟨n, e⟩ => ⟨s (n + 1), ⟨n + 1, rfl⟩, match z, e with | _, rfl => line n⟩⟩
 
 /-- Going on along every branch is going on along some. -/
 theorem «不穷则延» {R L : «际» α} {x : α} (h : «不穷» R L x) : «延» R L x :=

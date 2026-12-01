@@ -1,0 +1,69 @@
+{
+ "batch": "np-non-possessive-support-2026-11-30",
+ "date": "2026-11-30",
+ "renames": [
+  {
+   "old": "non-possessive-generative-coupling-and-love-field",
+   "new": "non-possessive-support",
+   "reason": "Ren 30 Nov: the best name for the whole (row NP)"
+  }
+ ],
+ "files": [
+  {
+   "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
+   "sha256_before": "9787fd7f04fbdd7506b143e98cc15faa49b897e76c7b50e9c1ec0c210d27b887",
+   "sha256_after": "46eb5221d2a7cf94dd5ad13363f293291d03a09980e26c05a2c4ee27993d3711"
+  },
+  {
+   "path": "theories/becoming/CANONICAL-MAP.md",
+   "sha256_before": "0278e3dac145ced89eb0fccf8e482414ddf4552abed7181caed67bcb41e3bfa9",
+   "sha256_after": "1958d016a5eafc4eb00e001ac5d7177bfcefa87bf9459fbbb02ee0d58426395e"
+  },
+  {
+   "path": "theories/becoming/CANONICAL-MAP.zh.md",
+   "sha256_before": "d6e9d7473351bbbefc0717a5e87c49b2c4414b247d391ec58d5dae99b09abc70",
+   "sha256_after": "150396b432081065c8791fa61ee165c6d2cbd8f8e4ec9309e7258fdbe755f614"
+  },
+  {
+   "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
+   "sha256_before": "eabc6bd39e14d317886d48cec6e9f3de13fde2c2985429624c6040f29e594724",
+   "sha256_after": "2e292fcd8b5c345921f1a80e30ace2674f62b800f9362b95744b7afbf4be0aa4"
+  },
+  {
+   "path": "theories/becoming/results/atlas/entries/dynamics.json",
+   "sha256_before": "b23e30b8ba09b8e5f29dac381bb1de7b4f005e047e7aa57897c5d9b6cedec010",
+   "sha256_after": "66e64757c4b24c46a56d21c854dbb6f563b58302d82624f0e4a42fae484d2a80"
+  },
+  {
+   "path": "theories/becoming/results/atlas/entries/premises.json",
+   "sha256_before": "9307705d6e0ce5dfba5003301a202c9ea15c8579347c7b5f24e1ea2743408901",
+   "sha256_after": "094ea845c4a5484a8de6fd1d89091b0ffed2b097e6901f8699553774ee5cdf41"
+  },
+  {
+   "path": "theories/becoming/results/data/regions.json",
+   "sha256_before": "98a8101eceb7de83db7eb41695d5b82ba664ec2f405d5bd2c3bfbb04a881197b",
+   "sha256_after": "0e51e21bc617e6f771d5795051e56d0ba415b0d009257694934c900ec0c414da"
+  },
+  {
+   "path": "theories/becoming/results/data/shared-laws.json",
+   "sha256_before": "11ff45786d74747c78f01aa43130a32c970949ea858a7b3055befc598d17d729",
+   "sha256_after": "d96376b4b418b5aff48804aadf22bac947706db280398a0be1571bae881ed5ac"
+  },
+  {
+   "path": "theories/becoming/results/records/concern-emergence-and-open-ontology-phases.json",
+   "sha256_before": "84769bb349b0b161bf4c77d259ddcc982fdd620c8a62bcb0304136393390f745",
+   "sha256_after": "8eecdf90d893b9c62ccdca23498433df7b2a21dd01eff4cc7821527818c248cb"
+  },
+  {
+   "path": "theories/becoming/results/records/generative-viability-core.json",
+   "sha256_before": "53fdcc1b5fab7cffa994494fecb8205df6c64eed522f9c41e51647364e707b44",
+   "sha256_after": "528d53832503d555a634b281e6fc3a24ed06e2bfe0f6fc4ab7bf965b3c10731c"
+  },
+  {
+   "path": "theories/becoming/results/records/non-possessive-support.json",
+   "former_path": "theories/becoming/results/records/non-possessive-generative-coupling-and-love-field.json",
+   "sha256_after": "bc6a0cb90a8f04fdde0474882502350dd4208570c01a5dc194d251e8ebc7928a"
+  }
+ ],
+ "scope": "Record ids renamed with former_ids kept; live references rewritten; history, evidence and sources keep the old ids, and records/OLD.md is a generated redirect page."
+}

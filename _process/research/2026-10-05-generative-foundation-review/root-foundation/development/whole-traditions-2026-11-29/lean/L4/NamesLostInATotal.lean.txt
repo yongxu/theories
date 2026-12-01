@@ -61,10 +61,12 @@ theorem cleared_charges (registry : List α) (w : α → Nat) (ps : List (List �
     rw [ih, ← total_add]
     apply total_congr
     intro x
+    change newCharge w [] p x + w x * periodCount x ps =
+      w x * (if x ∈ p then periodCount x ps + 1 else periodCount x ps)
     by_cases here : x ∈ p
-    · rw [newCharge, if_pos here, if_neg ListTests.not_mem_nil, periodCount, if_pos here,
+    · rw [newCharge, if_pos here, if_neg ListTests.not_mem_nil, if_pos here,
           Nat.mul_succ, Nat.add_comm]
-    · rw [newCharge, if_neg here, periodCount, if_neg here, Nat.zero_add]
+    · rw [newCharge, if_neg here, if_neg here, Nat.zero_add]
 
 /-- With receipts retained, each requested registry entry contributes its rate once if unseen. -/
 theorem retained_charges (registry : List α) (w : α → Nat) (seen : List α)
@@ -83,12 +85,12 @@ theorem retained_charges (registry : List α) (w : α → Nat) (seen : List α)
     by_cases here : x ∈ p
     · have received := mem_append_of_left seen here
       have requested := mem_append_of_left ps.flatten here
-      unfold newCharge
+      delta newCharge
       rw [if_pos here, if_pos requested]
       by_cases later : x ∈ ps.flatten
       · rw [if_pos later, if_pos received, Nat.add_zero]
       · rw [if_neg later, Nat.add_zero]
-    · unfold newCharge
+    · delta newCharge
       rw [if_neg here, Nat.zero_add]
       by_cases later : x ∈ ps.flatten
       · rw [if_pos later, if_pos (mem_append_of_right p later)]
@@ -116,12 +118,12 @@ times its number of appearances in distinct periods after its first. -/
 theorem cleared_eq_retained_add_repeats (base : Nat) (w : α → Nat) (ps : List (List α)) :
     standing false base w ps = standing true base w ps +
       total (names ps) (fun x => w x * (periodCount x ps - 1)) := by
-  unfold standing
+  delta standing
   rw [cleared_charges, retained_charges, Nat.add_assoc, ← total_add]
   apply congrArg (base + ·)
   apply total_congr
   intro x
-  unfold newCharge
+  delta newCharge
   cases count : periodCount x ps with
   | zero =>
     have absent : x ∉ ps.flatten := fun h =>
@@ -154,7 +156,7 @@ theorem strict_excess_iff_recurrence (base : Nat) (w : α → Nat) (ps : List (L
 /-- With receipts retained, removing every boundary gives the same final assessment. -/
 theorem retaining_eq_single_period (base : Nat) (w : α → Nat) (ps : List (List α)) :
     standing true base w ps = standing true base w [ps.flatten] := by
-  unfold standing names
+  delta standing names
   rw [retained_charges, retained_charges]
   change _ = base + total (ps.flatten ++ []).eraseDups (newCharge w [] (ps.flatten ++ []))
   rw [ListTests.append_nil]
@@ -162,7 +164,7 @@ theorem retaining_eq_single_period (base : Nat) (w : α → Nat) (ps : List (Lis
 /-- After a first request the retained assessment carries the base plus that name's rate. -/
 theorem retained_single_request (base : Nat) (w : α → Nat) (x : α) :
     standing true base w [[x]] = base + w x := by
-  unfold standing
+  delta standing
   rw [retained_charges]
   change base + newCharge w [] [x] x = _
   have present : x ∈ [x] := .head []
@@ -180,7 +182,7 @@ theorem retained_two_requests (base : Nat) (w : α → Nat) (x y : α) :
     cases (y == x) <;> rfl
   have charge (z : α) (requested : z ∈ [x, y]) : newCharge w [] [x, y] z = w z := by
     rw [newCharge, if_pos requested, if_neg ListTests.not_mem_nil]
-  unfold standing
+  delta standing
   rw [retained_charges, roster]
   by_cases same : y = x
   · have eqTest : (y == x) = true := decide_eq_true same

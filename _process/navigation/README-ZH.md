@@ -42,6 +42,8 @@
 
 ## 从哪里读起
 
+[几条道理，各自的证明与限度（英文）](../../README.md#some-wisdoms-each-with-its-proof-and-its-limit)从一个调节问题说起：在离散时间线性模型中，若闭环与外部系统满足多项式非共振条件，则对每种耦合都存在零误差轨道，当且仅当控制器携带外部系统的内模。轨道的存在性与系统是否收敛到它，是两个问题。文中也给出共同取用、预警和旧信号的例子。
+
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
 | [形式数学核](../../theories/becoming/KERNEL.zh.md) | 关系怎样组合，经典与量子模型怎样共用同一条定理，以及怎样用这些规律构造策略、检验边界。[英文版](../../theories/becoming/KERNEL.md) | 约 {{time:theories/becoming/KERNEL.zh.md}} |

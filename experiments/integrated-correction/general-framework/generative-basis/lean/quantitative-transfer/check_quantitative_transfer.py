@@ -4,7 +4,7 @@
 AI-written (24 November 2026, Frontier 3).
 
 `QuantitativeTransfer` imports `ObservationalFidelity` (plus its transitive `AlignmentReals`,
-`BecomingReals`, the other Mathlib periphery modules and the `Becoming.*` core closure) and Mathlib
+the other Mathlib periphery modules and the `Becoming.*` core closure) and Mathlib
 calculus, compiled with Lean 4.30.0-rc2 against the pinned Mathlib (`SYSTEMS_MATHLIB_PROJECT`,
 default `~/repos/生生不息`). Every transitive dependency must already match a passed receipt. The
 module's own declarations may depend only on Lean's three standard axioms (`propext`,

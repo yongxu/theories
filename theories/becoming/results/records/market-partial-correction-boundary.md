@@ -101,6 +101,8 @@ Critical recovery depends on renewal actually changing subsequent influence; par
 - related, not a proved adapter: [material-preparation-output](material-preparation-output.md). Actual prepared material is a candidate interface, with no proved adapter to a market renewal share.
 - related, not a proved adapter: [market-finite-support-obstruction](market-finite-support-obstruction.md). Completed finite-support obstruction preserving this record’s narrower result.
 
+**Used by:** [falling-exactly-off-what-returns](falling-exactly-off-what-returns.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

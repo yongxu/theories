@@ -1,0 +1,64 @@
+{"name": "Becoming.ShortDescriptions.UndescribedBySearch.llpo", "uses": ["Becoming.LLPO.of_forDecided", "Becoming.ShortDescriptions.undescribedBySearch_iff_llpoForDecided"]}
+{"name": "Becoming.ShortDescriptions.UndescribedBySearchAt.at_one", "uses": ["Becoming.ShortDescriptions.UndescribedBySearchAt.lower"]}
+{"name": "Becoming.ShortDescriptions.UndescribedBySearchAt.lower", "uses": ["Becoming.LLPO.succ_inj", "Becoming.Naturals.succ_ne_zero", "Becoming.ShortDescriptions.raise_decided", "Becoming.ShortDescriptions.raise_once"]}
+{"name": "Becoming.ShortDescriptions.UndescribedBySearchAt.of_llpo", "uses": ["Becoming.Decided.exists_below", "Becoming.Decided.exists_mem", "Becoming.Decided.not", "Becoming.Decided.weakly", "Becoming.EitherThroughout.list", "Becoming.ShortDescriptions.exists_undescribed", "Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.courses_length", "Becoming.Typicality.mem_courses_iff", "Becoming.eitherThroughout_iff_llpoForDecided"]}
+{"name": "Becoming.ShortDescriptions.at_most_two", "uses": ["Becoming.length_le_of_matched"]}
+{"name": "Becoming.ShortDescriptions.boolEq_cond", "uses": []}
+{"name": "Becoming.ShortDescriptions.codable_iff", "uses": ["Becoming.ShortDescriptions.codable_of_lt", "Becoming.ShortDescriptions.few_short_descriptions"]}
+{"name": "Becoming.ShortDescriptions.codable_of_lt", "uses": ["Becoming.ShortDescriptions.distinct_shorter", "Becoming.ShortDescriptions.lookup_covers", "Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.ShortDescriptions.shorter_length"]}
+{"name": "Becoming.ShortDescriptions.cond_boolEq", "uses": []}
+{"name": "Becoming.ShortDescriptions.decodesTo_true_iff", "uses": ["Becoming.ListTests.none_ne_some"]}
+{"name": "Becoming.ShortDescriptions.determinism_needed", "uses": []}
+{"name": "Becoming.ShortDescriptions.distinct_bools", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.ShortDescriptions.distinct_filter", "uses": ["Becoming.ListTests.mem_filter_iff"]}
+{"name": "Becoming.ShortDescriptions.distinct_shorter", "uses": ["Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.mem_courses_iff", "Becoming.distinct_append"]}
+{"name": "Becoming.ShortDescriptions.exists_distinct_part", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.ShortDescriptions.exists_undescribed", "uses": ["Becoming.ShortDescriptions.exists_unmatched", "Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.ShortDescriptions.shorter_lt"]}
+{"name": "Becoming.ShortDescriptions.exists_unmatched", "uses": ["Becoming.Decided.exists_mem", "Becoming.Decided.exists_not_in", "Becoming.Decided.not", "Becoming.length_le_of_matched", "Becoming.not_not_all"]}
+{"name": "Becoming.ShortDescriptions.far_ahead_codable", "uses": ["Becoming.ListTests.mem_filter_iff", "Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.ShortDescriptions.codable_of_lt", "Becoming.ShortDescriptions.total_atLeast_one", "Becoming.Typicality.few_far_ahead", "Becoming.Typicality.mem_courses_iff"]}
+{"name": "Becoming.ShortDescriptions.few_short_descriptions", "uses": ["Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.ShortDescriptions.shorter_lt", "Becoming.length_le_of_matched"]}
+{"name": "Becoming.ShortDescriptions.few_well_predicted", "uses": ["Becoming.ShortDescriptions.total_atLeast_one", "Becoming.ShortDescriptions.well_predicted_count", "Becoming.Typicality.few_far_ahead"]}
+{"name": "Becoming.ShortDescriptions.first_two_gaps_need_a_bit", "uses": ["Becoming.Diagonal.flip_moves", "Becoming.Diagonal.unfolding_unfolds", "Becoming.ShortDescriptions.gaps_need_long_codes"]}
+{"name": "Becoming.ShortDescriptions.four_not_codable", "uses": ["Becoming.ShortDescriptions.distinct_shorter", "Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.ShortDescriptions.shorter_length", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.courses_length", "Becoming.forced_iff_more"]}
+{"name": "Becoming.ShortDescriptions.gaps_need_long_codes", "uses": ["Becoming.PacedStock.diagonal_covering_stock_le", "Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.ShortDescriptions.shorter_length"]}
+{"name": "Becoming.ShortDescriptions.incompressible_exists", "uses": ["Becoming.Frame.exists_fresh", "Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.ShortDescriptions.shorter_lt", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.courses_length", "Becoming.Typicality.mem_courses_iff"]}
+{"name": "Becoming.ShortDescriptions.incompressible_record", "uses": ["Becoming.ShortDescriptions.incompressible_exists", "Becoming.TypicalRuns.mem_courses_iff", "Becoming.Typicality.mem_courses_iff"]}
+{"name": "Becoming.ShortDescriptions.length_filter_split", "uses": []}
+{"name": "Becoming.ShortDescriptions.length_one", "uses": ["Becoming.LLPO.succ_inj", "Becoming.Naturals.succ_ne_zero"]}
+{"name": "Becoming.ShortDescriptions.lookup_cons", "uses": []}
+{"name": "Becoming.ShortDescriptions.lookup_covers", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.ShortDescriptions.lookup_cons", "Becoming.ShortDescriptions.pick_fails", "Becoming.ShortDescriptions.pick_holds", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.ShortDescriptions.lookup_mem", "uses": ["Becoming.ListTests.none_ne_some", "Becoming.ShortDescriptions.pick_some"]}
+{"name": "Becoming.ShortDescriptions.mem_shorter_iff", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.Typicality.mem_courses_iff", "Becoming.mem_append_cases", "Becoming.mem_append_of_left", "Becoming.mem_append_of_right"]}
+{"name": "Becoming.ShortDescriptions.most_incompressible", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.ListTests.mem_filter_iff", "Becoming.ShortDescriptions.decodesTo_true_iff", "Becoming.ShortDescriptions.distinct_filter", "Becoming.ShortDescriptions.few_short_descriptions", "Becoming.ShortDescriptions.length_filter_split", "Becoming.ShortDescriptions.mem_shorter_iff", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.courses_length"]}
+{"name": "Becoming.ShortDescriptions.most_incompressible_attained", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.ListTests.mem_filter_iff", "Becoming.ShortDescriptions.decodesTo_true_iff", "Becoming.ShortDescriptions.distinct_filter", "Becoming.ShortDescriptions.distinct_shorter", "Becoming.ShortDescriptions.exists_distinct_part", "Becoming.ShortDescriptions.length_filter_split", "Becoming.ShortDescriptions.lookup_covers", "Becoming.ShortDescriptions.lookup_mem", "Becoming.ShortDescriptions.shorter_length", "Becoming.ShortDescriptions.shorter_lt", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.courses_length", "Becoming.length_le_of_matched"]}
+{"name": "Becoming.ShortDescriptions.once_not_necessary", "uses": ["Becoming.Naturals.two_pow_pos", "Becoming.ShortDescriptions.at_most_two"]}
+{"name": "Becoming.ShortDescriptions.peeking_breaks_count", "uses": []}
+{"name": "Becoming.ShortDescriptions.pick_fails", "uses": []}
+{"name": "Becoming.ShortDescriptions.pick_holds", "uses": []}
+{"name": "Becoming.ShortDescriptions.pick_some", "uses": []}
+{"name": "Becoming.ShortDescriptions.predicted_codable", "uses": ["Becoming.ShortDescriptions.far_ahead_codable", "Becoming.ShortDescriptions.replay_rightMarks", "Becoming.ShortDescriptions.rightMarks_length"]}
+{"name": "Becoming.ShortDescriptions.raise_decided", "uses": ["Becoming.Decided.and"]}
+{"name": "Becoming.ShortDescriptions.raise_once", "uses": []}
+{"name": "Becoming.ShortDescriptions.repeatLast_round_trip", "uses": ["Becoming.ShortDescriptions.replay_rightMarks"]}
+{"name": "Becoming.ShortDescriptions.repeated_member_breaks_count", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.ShortDescriptions.replay_length", "uses": []}
+{"name": "Becoming.ShortDescriptions.replay_rightMarks", "uses": ["Becoming.ShortDescriptions.cond_boolEq"]}
+{"name": "Becoming.ShortDescriptions.rightMarks_length", "uses": []}
+{"name": "Becoming.ShortDescriptions.rightMarks_replay", "uses": ["Becoming.ShortDescriptions.boolEq_cond"]}
+{"name": "Becoming.ShortDescriptions.rightMarks_true", "uses": []}
+{"name": "Becoming.ShortDescriptions.search_not_all_described", "uses": ["Becoming.ShortDescriptions.few_short_descriptions", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.courses_length", "Becoming.Typicality.mem_courses_iff"]}
+{"name": "Becoming.ShortDescriptions.shared_description_breaks_count", "uses": ["Becoming.ShortDescriptions.distinct_bools"]}
+{"name": "Becoming.ShortDescriptions.shorter_length", "uses": ["Becoming.ListTests.length_append", "Becoming.Typicality.courses_length"]}
+{"name": "Becoming.ShortDescriptions.shorter_lt", "uses": ["Becoming.ShortDescriptions.shorter_length"]}
+{"name": "Becoming.ShortDescriptions.three_codable", "uses": ["Becoming.ShortDescriptions.codable_of_lt"]}
+{"name": "Becoming.ShortDescriptions.total_atLeast_one", "uses": ["Becoming.ShortDescriptions.weight_one"]}
+{"name": "Becoming.ShortDescriptions.twoSearch_decided", "uses": []}
+{"name": "Becoming.ShortDescriptions.twoSearch_once", "uses": []}
+{"name": "Becoming.ShortDescriptions.uncodable_iff", "uses": ["Becoming.ShortDescriptions.codable_of_lt", "Becoming.ShortDescriptions.few_short_descriptions"]}
+{"name": "Becoming.ShortDescriptions.undescribedBySearchAt_succ_iff", "uses": ["Becoming.ShortDescriptions.UndescribedBySearchAt.at_one", "Becoming.ShortDescriptions.UndescribedBySearchAt.of_llpo", "Becoming.ShortDescriptions.length_one", "Becoming.ShortDescriptions.twoSearch_decided", "Becoming.ShortDescriptions.twoSearch_once", "Becoming.eitherNever_iff_llpoForDecided"]}
+{"name": "Becoming.ShortDescriptions.undescribedBySearchAt_zero", "uses": []}
+{"name": "Becoming.ShortDescriptions.undescribedBySearch_iff_llpoForDecided", "uses": ["Becoming.ShortDescriptions.UndescribedBySearchAt.of_llpo", "Becoming.ShortDescriptions.undescribedBySearchAt_succ_iff"]}
+{"name": "Becoming.ShortDescriptions.undescribed_iff_weakly", "uses": ["Becoming.ShortDescriptions.distinct_bools", "Becoming.ShortDescriptions.exists_undescribed"]}
+{"name": "Becoming.ShortDescriptions.unfolding_gaps_codable", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.PacedStock.upto_length", "Becoming.ShortDescriptions.codable_of_lt", "Becoming.ShortDescriptions.shorter_length", "Becoming.ShortDescriptions.shorter_lt", "Becoming.Undecided.mem_upto", "Becoming.length_map"]}
+{"name": "Becoming.ShortDescriptions.weight_one", "uses": []}
+{"name": "Becoming.ShortDescriptions.well_predicted_count", "uses": ["Becoming.ListTests.mem_filter_iff", "Becoming.ShortDescriptions.distinct_filter", "Becoming.ShortDescriptions.replay_length", "Becoming.ShortDescriptions.replay_rightMarks", "Becoming.ShortDescriptions.rightMarks_length", "Becoming.ShortDescriptions.rightMarks_replay", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.mem_courses_iff", "Becoming.length_le_of_matched"]}

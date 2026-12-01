@@ -1,0 +1,1730 @@
+import KrausConserved
+import OpennessStorage
+import Becoming.Kernel.Enriched
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Algebra.Star.Subalgebra
+
+/-!
+# The quantum square gap, where it is zero, faithfulness and the stable set (row SY, lane I; push lane Q)
+
+Complex matrices on a finite type `n`; a `KrausChannel ι n n` of the operator layer, with Kraus
+operators `K i`, `∑ i, (K i)ᴴ * K i = 1`, and dual map `Φ.adjoint A = ∑ i, (K i)ᴴ * A * K i`.
+The square gap of `A` is `gap Φ A = Φ.adjoint (Aᴴ * A) - (Φ.adjoint A)ᴴ * Φ.adjoint A`.
+Sources are cited as `review/LITERATURE.md` gives them. "Choi 1974" is M.-D. Choi, Illinois J.
+Math. 18 (1974) 565–574, as stated in N. Johnston's note and in M. Rahaman, arXiv:1701.06205,
+§1 (the original was not opened). "Rahaman 2017" is arXiv:1701.06205, read on ar5iv, about the
+first 100k characters (`review/LITERATURE.md`, S4).
+
+Proved:
+
+1. `gap_eq_sum_sq`: with `B = Φ.adjoint A`, the gap is `∑ i, (A * K i - K i * B)ᴴ * (A * K i - K i * B)`
+   (by `SymmetryLadderI.intertwine_sum_sq`, stated in `KrausConserved`), so it is positive
+   semidefinite (`gap_psd`): the Kadison–Schwarz inequality for a channel given by Kraus operators
+   (Choi 1974). At `B = A` the sum is lane F's `commutator_sum_sq`.
+2. `gap_eq_zero_iff`: `gap Φ A = 0` exactly where `A * K i = K i * Φ.adjoint A` for every `i`.
+3. Choi's multiplicative domain (Choi 1974). `gap Φ A = 0` exactly where
+   `Φ.adjoint (X * A) = Φ.adjoint X * Φ.adjoint A` for every `X` (`gap_eq_zero_iff_mul_right`),
+   and `gap Φ Aᴴ = 0` exactly where `Φ.adjoint (A * X) = Φ.adjoint A * Φ.adjoint X` for every `X`
+   (`gap_conjTranspose_eq_zero_iff_mul_left`). The zero-gap matrices form a subalgebra
+   (`zeroGap`); `gap Φ A = 0` alone does not give the left form (`ampDamp_left_mul_wall`). The
+   matrices with both gaps zero form a `*`-subalgebra (`multDomain`), on which the dual map is a
+   unital `*`-homomorphism (`multDomainHom`, `mem_multDomain_iff_mul`). For a unital channel
+   (`Φ.apply 1 = 1`) one zero gap gives the other, so the two domains coincide
+   (`mem_multDomain_iff_gap_zero_of_unital`, by the traces of the two gaps); amplitude damping,
+   not unital, shows the premise is needed (`ampDamp_zeroGap_not_star_closed`).
+4. `classical_gap_diagonal`, `classical_gap_of_conserved`: for a stochastic matrix as lane F's
+   channel, the gap of `diag f` is the diagonal of the chain's one-step variance, and of
+   `OpennessStorage`'s gap where `f` is conserved on average.
+5. Witnesses. Under a unitary conjugation every matrix has zero gap (`conj_gap_zero`), so the
+   multiplicative domain is everything, while the fixed set is the commutant of `U`
+   (`conj_fixed_iff_commute`) and `|0⟩⟨1|` is not fixed under `Z` (`conj_multDomain_ne_fixed`).
+   Amplitude damping (`GeneratorExchange`): the zero-gap matrices are exactly `!![c, d; 0, c]`
+   (`ampDamp_gap_zero_iff`), not closed under `ᴴ`; the two-sided ones are the scalars
+   (`ampDamp_two_sided_iff`).
+6. Faithfulness. `psd_eq_zero_of_trace_mul_posDef`: a positive semidefinite `P` with
+   `trace (P * Q) = 0` for a positive definite `Q` is zero. So the dual map sends no nonzero
+   positive semidefinite matrix to zero exactly where `Φ.apply 1` is positive definite
+   (`dualFaithful_iff_posDef`; reasoned here, no source found that states it). A unital channel
+   is the case `Φ.apply 1 = 1` (`faithful_of_unital`); amplitude damping, which is not unital,
+   meets it (`ampDamp_faithful_not_unital`).
+7. A faithful invariant state. Where `Φ.apply ρ = ρ` for a positive definite `ρ`, the dual map
+   fixes `A` exactly where `A` commutes with every Kraus operator
+   (`fixed_iff_commute_of_faithful_state`); then the square is fixed too and the channel is
+   covariant under `X ↦ A * X * Aᴴ` and under every `exp (c • A)`, so for Hermitian `A` under
+   its unitary group `e^{itA}` (`covariant_exp_of_fixed_of_faithful_state`), and the fixed set
+   lies in the multiplicative domain (`fixed_mem_multDomain_of_faithful_state`; the inclusion can
+   be strict, `conj_multDomain_ne_fixed`). The unital case `ρ = 1` (`fixed_iff_commute_of_unital`)
+   matches the fixed-point theorem of A. Arias, A. Gheondea and S. Gudder, J. Math. Phys. 43
+   (2002), as stated in arXiv:0908.2475 and arXiv:1710.00427; the source was not opened, and
+   `review/LITERATURE.md` (S5) records its premise as "unital" only, while
+   `SymmetryLadderF.wall_fixed_not_square` shows that a unital operation alone is not enough. The
+   premise is met beyond the unital case: the chain `!![1/2, 1/2; 1, 0]` as lane F's channel
+   fixes the faithful state `diag(2/3, 1/3)` and is not unital (`faithful_state_not_unital`; its
+   fixed set is the scalars, by a hand computation not stated here); on three states, the same
+   chain beside a resting state fixes the faithful state `diag(2/9, 1/9, 2/3)`, is not unital,
+   and fixes `diag(1, 1, 0)`, which is not a scalar (`faithful_state_not_unital_not_scalar`). A
+   faithful invariant state makes the dual map faithful (`dualFaithful_of_faithful_state`).
+   Walls: the three-state `wallChannel` has an invariant state that is not faithful and a fixed
+   `A` that does not commute and lies outside the multiplicative domain (`faithful_state_wall`,
+   `wall_fixed_not_multDomain`, which states the missing state); `KrausConserved`'s
+   `tiltChannel` has no faithful invariant state, fixes the Hermitian `H = diag(0, 16/25, 1)`,
+   and is not covariant under the unitary `exp ((π * I) • H)` (`exp_symmetry_state_wall`);
+   amplitude damping has a faithful dual map and no faithful invariant state
+   (`ampDamp_faithful_without_faithful_state`). So the first premise is strictly stronger than
+   faithfulness of the dual map.
+8. Iterates. `iterZeroGap Φ k` holds the matrices whose first `k` iterates have zero gap
+   (`mem_iterZeroGap_iff_forall`, no faithfulness); one equal step makes every later step equal
+   (`mem_iterZeroGap_succ`, `iterZeroGap_eq_of_succ_eq`), so by the kernel's
+   `antitone_chain_stabilizes` at the dimension the chain is constant from step `(card n)^2` on
+   (`iterZeroGap_stable_from_sq`). Where the dual map is faithful (`DualFaithful`), these are the
+   zero-gap sets of the iterated dual maps (`mem_iterZeroGap_iff`), which are nested and
+   stabilize by step `(card n)^2` (`zeroGap_iterates_stabilize_by_sq`). Without faithfulness the
+   nesting of those zero-gap sets fails (`shift_wall`).
+9. The stable set. `stableZeroGap Φ` (every iterate has zero gap) is a subalgebra, equal to
+   `⨅ k, iterZeroGap Φ k` and to `iterZeroGap Φ ((card n)^2)`. The dual map maps it into itself
+   (`adjoint_mem_stable`, no faithfulness). Where the dual map is faithful, it does so injectively
+   and onto, as a unital algebra automorphism (`stableAut`, `stable_automorphism`), whose inverse
+   is `B ↦ Φ.apply B * (Φ.apply 1)⁻¹` (`stableAut_symm_apply`, from
+   `Φ.apply (Φ.adjoint A) = A * Φ.apply 1` at zero gap, `apply_adjoint_of_gap_zero`). Without
+   faithfulness the restriction need not be injective (`stable_faithful_wall`, which states that
+   the dual map there is not faithful). For a unital channel the stable set is `*`-closed and
+   `Φ.apply` inverts the dual map on it (`stable_star_inverse_of_unital`; the dual map keeps `ᴴ`
+   there as it does for every channel, `SymmetryLadderF.adjoint_conjTranspose`), and the stable
+   set is exactly where both gaps of every iterate `Φ.adjoint^[k]` vanish
+   (`mem_stable_iff_iterate_gaps_of_unital`). Rahaman 2017, Thm 2.5, stated there for unital
+   trace-preserving channels, has three parts: `E` restricted to `M_{E^∞}` (the meet of the
+   multiplicative domains of the powers of `E`) is a `*`-automorphism with inverse the adjoint;
+   the splitting `M_d = M_{E^∞} ⊕ {x : Eⁿx → 0}`; and the peripheral spectrum. With `stableAut`,
+   the theorems above give the first part, once two zero gaps of `Φ.adjoint^[k]` are read as its
+   multiplicative domain (Choi's characterization, proved here for `k = 1`,
+   `mem_multDomain_iff_mul`); that reading is not a theorem here. The splitting and the spectral
+   part are not proved here. For amplitude damping (not unital) the stable set is
+   `!![c, d; 0, c]`, not `*`-closed, and the automorphism is
+   `d ↦ (4/5) d` (`ampDamp_mem_stable_iff`, `ampDamp_stable_not_star_closed`,
+   `ampDamp_stableAut_apply`): invertible, not a `*`-automorphism.
+-/
+
+namespace SymmetryLadderI
+
+open Matrix QuantumOperatorLayer
+open scoped Matrix
+
+/-- Matrices over `ℂ` on a finite type are finite-dimensional (the instance of the unbuilt
+`Mathlib.LinearAlgebra.Matrix.FiniteDimensional`, restated through the function type). -/
+local instance instFDMatrix {n : Type*} [Fintype n] : FiniteDimensional ℂ (Matrix n n ℂ) :=
+  inferInstanceAs (FiniteDimensional ℂ (n → n → ℂ))
+
+section General
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- The square gap of a map `D` on matrices at `A`: `D (Aᴴ * A) - (D A)ᴴ * D A`. -/
+noncomputable def gapOf (D : Matrix n n ℂ → Matrix n n ℂ) (A : Matrix n n ℂ) : Matrix n n ℂ :=
+  D (Aᴴ * A) - (D A)ᴴ * D A
+
+/-- The square gap of the dual map of a Kraus channel:
+`Φ.adjoint (Aᴴ * A) - (Φ.adjoint A)ᴴ * Φ.adjoint A`. -/
+noncomputable def gap (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) : Matrix n n ℂ :=
+  gapOf Φ.adjoint A
+
+theorem adjoint_add (Φ : KrausChannel ι n n) (X Y : Matrix n n ℂ) :
+    Φ.adjoint (X + Y) = Φ.adjoint X + Φ.adjoint Y := by
+  simp only [KrausChannel.adjoint, Matrix.mul_add, Matrix.add_mul, Finset.sum_add_distrib]
+
+theorem adjoint_sub (Φ : KrausChannel ι n n) (X Y : Matrix n n ℂ) :
+    Φ.adjoint (X - Y) = Φ.adjoint X - Φ.adjoint Y := by
+  simp only [KrausChannel.adjoint, Matrix.mul_sub, Matrix.sub_mul, Finset.sum_sub_distrib]
+
+theorem adjoint_smul (Φ : KrausChannel ι n n) (c : ℂ) (X : Matrix n n ℂ) :
+    Φ.adjoint (c • X) = c • Φ.adjoint X := by
+  simp only [KrausChannel.adjoint, Matrix.mul_smul, Matrix.smul_mul, ← Finset.smul_sum]
+
+theorem adjoint_zero (Φ : KrausChannel ι n n) : Φ.adjoint 0 = 0 := by
+  simp [KrausChannel.adjoint]
+
+/-! ## 1. The gap as one sum of squares -/
+
+/-- **The gap as one sum of squares.** For every matrix `A`, with `B = Φ.adjoint A`:
+`gap Φ A = ∑ i, (A * K i - K i * B)ᴴ * (A * K i - K i * B)`. -/
+theorem gap_eq_sum_sq (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    gap Φ A = ∑ i, (A * Φ.kraus i - Φ.kraus i * Φ.adjoint A)ᴴ *
+      (A * Φ.kraus i - Φ.kraus i * Φ.adjoint A) := by
+  rw [gap, gapOf, intertwine_sum_sq, SymmetryLadderF.adjoint_conjTranspose]
+  abel
+
+/-- **The gap is positive semidefinite** (in the operator layer's sense `IsPosSemidef`), for
+every matrix `A`: the Kadison–Schwarz inequality `(Φ.adjoint A)ᴴ * Φ.adjoint A ≤
+Φ.adjoint (Aᴴ * A)` for a channel given by Kraus operators (Choi 1974, as stated in Johnston's
+note and Rahaman 2017, §1). -/
+theorem gap_psd (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) : IsPosSemidef (gap Φ A) := by
+  rw [gap_eq_sum_sq]
+  exact IsPosSemidef.sum _ _ fun i _ => IsPosSemidef.gram _
+
+/-- **Lane F's identity, the intertwining sum at `B = A`.** For every matrix `A`:
+`∑ i, (A * K i - K i * A)ᴴ * (A * K i - K i * A) =
+Φ.adjoint (Aᴴ * A) - Aᴴ * Φ.adjoint A - Φ.adjoint Aᴴ * A + Aᴴ * A`, which is
+`SymmetryLadderF.commutator_sum_sq`, itself the case `B = A` of `intertwine_sum_sq`. -/
+theorem commutator_sum_sq_by_intertwine (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    ∑ i, (A * Φ.kraus i - Φ.kraus i * A)ᴴ * (A * Φ.kraus i - Φ.kraus i * A) =
+      Φ.adjoint (Aᴴ * A) - Aᴴ * Φ.adjoint A - Φ.adjoint Aᴴ * A + Aᴴ * A :=
+  SymmetryLadderF.commutator_sum_sq Φ A
+
+/-- **Lane F's sum is the gap where the dual map fixes `A`.** If `Φ.adjoint A = A`, then
+`gap Φ A = ∑ i, (A * K i - K i * A)ᴴ * (A * K i - K i * A)`, by `gap_eq_sum_sq`. -/
+theorem gap_eq_commutator_sum_of_fixed (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : Φ.adjoint A = A) :
+    gap Φ A = ∑ i, (A * Φ.kraus i - Φ.kraus i * A)ᴴ * (A * Φ.kraus i - Φ.kraus i * A) := by
+  have h := gap_eq_sum_sq Φ A
+  rw [hA] at h
+  exact h
+
+/-! ## 2. Where the gap is zero -/
+
+/-- **Zero gap is intertwining.** `gap Φ A = 0` exactly where `A * K i = K i * Φ.adjoint A` for
+every Kraus operator `K i`. -/
+theorem gap_eq_zero_iff (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    gap Φ A = 0 ↔ ∀ i, A * Φ.kraus i = Φ.kraus i * Φ.adjoint A := by
+  rw [gap_eq_sum_sq]
+  constructor
+  · intro h i
+    exact sub_eq_zero.mp (SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self h i)
+  · intro h
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [sub_eq_zero.mpr (h i), conjTranspose_zero, Matrix.zero_mul]
+
+/-! ## 3. The multiplicative domain -/
+
+/-- **Multiplicative on the right of a zero-gap matrix.** If `gap Φ A = 0` then
+`Φ.adjoint (X * A) = Φ.adjoint X * Φ.adjoint A` for every `X`. -/
+theorem adjoint_mul_of_gap_zero (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (h : gap Φ A = 0) (X : Matrix n n ℂ) :
+    Φ.adjoint (X * A) = Φ.adjoint X * Φ.adjoint A := by
+  have hc := (gap_eq_zero_iff Φ A).mp h
+  show ∑ i, (Φ.kraus i)ᴴ * (X * A) * Φ.kraus i =
+    (∑ i, (Φ.kraus i)ᴴ * X * Φ.kraus i) * Φ.adjoint A
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  calc (Φ.kraus i)ᴴ * (X * A) * Φ.kraus i = (Φ.kraus i)ᴴ * X * (A * Φ.kraus i) := by
+        simp only [Matrix.mul_assoc]
+    _ = (Φ.kraus i)ᴴ * X * (Φ.kraus i * Φ.adjoint A) := by rw [hc i]
+    _ = (Φ.kraus i)ᴴ * X * Φ.kraus i * Φ.adjoint A := by simp only [Matrix.mul_assoc]
+
+/-- **Choi's right multiplicative domain.** `gap Φ A = 0` exactly where
+`Φ.adjoint (X * A) = Φ.adjoint X * Φ.adjoint A` for every `X` (Choi 1974). The reverse direction
+reads the product at `X = Aᴴ`. -/
+theorem gap_eq_zero_iff_mul_right (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    gap Φ A = 0 ↔ ∀ X, Φ.adjoint (X * A) = Φ.adjoint X * Φ.adjoint A := by
+  refine ⟨fun h X => adjoint_mul_of_gap_zero Φ h X, fun h => ?_⟩
+  show Φ.adjoint (Aᴴ * A) - (Φ.adjoint A)ᴴ * Φ.adjoint A = 0
+  rw [h Aᴴ, SymmetryLadderF.adjoint_conjTranspose, sub_self]
+
+/-- **Multiplicative on the left is given by the gap of `Aᴴ`.** If `gap Φ Aᴴ = 0` then
+`Φ.adjoint (A * X) = Φ.adjoint A * Φ.adjoint X` for every `X`. The gap of `A` alone does not
+give it (`ampDamp_left_mul_wall`). -/
+theorem adjoint_mul_left_of_gap_zero (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (h : gap Φ Aᴴ = 0) (X : Matrix n n ℂ) :
+    Φ.adjoint (A * X) = Φ.adjoint A * Φ.adjoint X := by
+  have e := adjoint_mul_of_gap_zero Φ h Xᴴ
+  rw [← conjTranspose_mul] at e
+  simp only [SymmetryLadderF.adjoint_conjTranspose] at e
+  rw [← conjTranspose_mul] at e
+  exact conjTranspose_inj.mp e
+
+/-- **Choi's left multiplicative domain.** `gap Φ Aᴴ = 0` exactly where
+`Φ.adjoint (A * X) = Φ.adjoint A * Φ.adjoint X` for every `X` (Choi 1974). -/
+theorem gap_conjTranspose_eq_zero_iff_mul_left (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    gap Φ Aᴴ = 0 ↔ ∀ X, Φ.adjoint (A * X) = Φ.adjoint A * Φ.adjoint X := by
+  refine ⟨fun h X => adjoint_mul_left_of_gap_zero Φ h X, fun h => ?_⟩
+  refine (gap_eq_zero_iff_mul_right Φ Aᴴ).mpr fun X => ?_
+  calc Φ.adjoint (X * Aᴴ) = Φ.adjoint ((A * Xᴴ)ᴴ) := by
+        rw [conjTranspose_mul, conjTranspose_conjTranspose]
+    _ = (Φ.adjoint A * Φ.adjoint Xᴴ)ᴴ := by
+        rw [SymmetryLadderF.adjoint_conjTranspose, h]
+    _ = Φ.adjoint X * Φ.adjoint Aᴴ := by
+        rw [conjTranspose_mul, SymmetryLadderF.adjoint_conjTranspose Φ X,
+          conjTranspose_conjTranspose, SymmetryLadderF.adjoint_conjTranspose Φ A]
+
+theorem gap_one (Φ : KrausChannel ι n n) : gap Φ 1 = 0 := by
+  refine (gap_eq_zero_iff Φ 1).mpr fun i => ?_
+  rw [Φ.adjoint_one, Matrix.one_mul, Matrix.mul_one]
+
+theorem gap_zero (Φ : KrausChannel ι n n) : gap Φ 0 = 0 := by
+  refine (gap_eq_zero_iff Φ 0).mpr fun i => ?_
+  rw [adjoint_zero, Matrix.zero_mul, Matrix.mul_zero]
+
+theorem gap_add {Φ : KrausChannel ι n n} {A A' : Matrix n n ℂ} (h : gap Φ A = 0)
+    (h' : gap Φ A' = 0) : gap Φ (A + A') = 0 := by
+  have hc := (gap_eq_zero_iff Φ A).mp h
+  have hc' := (gap_eq_zero_iff Φ A').mp h'
+  refine (gap_eq_zero_iff Φ _).mpr fun i => ?_
+  rw [adjoint_add, Matrix.add_mul, Matrix.mul_add, hc i, hc' i]
+
+theorem gap_smul {Φ : KrausChannel ι n n} (c : ℂ) {A : Matrix n n ℂ} (h : gap Φ A = 0) :
+    gap Φ (c • A) = 0 := by
+  have hc := (gap_eq_zero_iff Φ A).mp h
+  refine (gap_eq_zero_iff Φ _).mpr fun i => ?_
+  rw [adjoint_smul, Matrix.smul_mul, Matrix.mul_smul, hc i]
+
+theorem gap_mul {Φ : KrausChannel ι n n} {A A' : Matrix n n ℂ} (h : gap Φ A = 0)
+    (h' : gap Φ A' = 0) : gap Φ (A * A') = 0 := by
+  have hc := (gap_eq_zero_iff Φ A).mp h
+  have hc' := (gap_eq_zero_iff Φ A').mp h'
+  refine (gap_eq_zero_iff Φ _).mpr fun i => ?_
+  rw [adjoint_mul_of_gap_zero Φ h' A]
+  calc A * A' * Φ.kraus i = A * (A' * Φ.kraus i) := Matrix.mul_assoc _ _ _
+    _ = A * (Φ.kraus i * Φ.adjoint A') := by rw [hc' i]
+    _ = A * Φ.kraus i * Φ.adjoint A' := (Matrix.mul_assoc _ _ _).symm
+    _ = Φ.kraus i * Φ.adjoint A * Φ.adjoint A' := by rw [hc i]
+    _ = Φ.kraus i * (Φ.adjoint A * Φ.adjoint A') := Matrix.mul_assoc _ _ _
+
+/-- **The zero-gap matrices form a subalgebra**: they contain `1` and are closed under product,
+sum and scalar multiples (by the intertwining form `gap_eq_zero_iff`). This is Choi's right
+multiplicative domain. -/
+noncomputable def zeroGap (Φ : KrausChannel ι n n) : Subalgebra ℂ (Matrix n n ℂ) where
+  carrier := {A | gap Φ A = 0}
+  mul_mem' := fun ha hb => gap_mul ha hb
+  one_mem' := gap_one Φ
+  add_mem' := fun ha hb => gap_add ha hb
+  zero_mem' := gap_zero Φ
+  algebraMap_mem' := fun c => by
+    show gap Φ (algebraMap ℂ (Matrix n n ℂ) c) = 0
+    rw [Algebra.algebraMap_eq_smul_one]
+    exact gap_smul c (gap_one Φ)
+
+theorem mem_zeroGap (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ zeroGap Φ ↔ gap Φ A = 0 := Iff.rfl
+
+/-- **The multiplicative domain** (Choi 1974): the matrices with `gap Φ A = 0` and
+`gap Φ Aᴴ = 0`, a `*`-subalgebra. -/
+noncomputable def multDomain (Φ : KrausChannel ι n n) : StarSubalgebra ℂ (Matrix n n ℂ) where
+  carrier := {A | gap Φ A = 0 ∧ gap Φ Aᴴ = 0}
+  mul_mem' := fun {_ _} ha hb =>
+    ⟨gap_mul ha.1 hb.1, by rw [conjTranspose_mul]; exact gap_mul hb.2 ha.2⟩
+  one_mem' := ⟨gap_one Φ, by rw [conjTranspose_one]; exact gap_one Φ⟩
+  add_mem' := fun {_ _} ha hb =>
+    ⟨gap_add ha.1 hb.1, by rw [conjTranspose_add]; exact gap_add ha.2 hb.2⟩
+  zero_mem' := ⟨gap_zero Φ, by rw [conjTranspose_zero]; exact gap_zero Φ⟩
+  algebraMap_mem' := fun c => by
+    refine ⟨?_, ?_⟩
+    · show gap Φ (algebraMap ℂ (Matrix n n ℂ) c) = 0
+      rw [Algebra.algebraMap_eq_smul_one]
+      exact gap_smul c (gap_one Φ)
+    · show gap Φ (algebraMap ℂ (Matrix n n ℂ) c)ᴴ = 0
+      rw [Algebra.algebraMap_eq_smul_one, conjTranspose_smul, conjTranspose_one]
+      exact gap_smul _ (gap_one Φ)
+  star_mem' := fun {_} ha =>
+    ⟨ha.2, by rw [star_eq_conjTranspose, conjTranspose_conjTranspose]; exact ha.1⟩
+
+theorem mem_multDomain (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ multDomain Φ ↔ gap Φ A = 0 ∧ gap Φ Aᴴ = 0 := Iff.rfl
+
+/-- **The multiplicative domain, read by products** (Choi 1974): `A` is in it exactly where
+`Φ.adjoint (X * A) = Φ.adjoint X * Φ.adjoint A` and `Φ.adjoint (A * X) = Φ.adjoint A * Φ.adjoint X`
+for every `X`. -/
+theorem mem_multDomain_iff_mul (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ multDomain Φ ↔ ∀ X, Φ.adjoint (X * A) = Φ.adjoint X * Φ.adjoint A ∧
+      Φ.adjoint (A * X) = Φ.adjoint A * Φ.adjoint X := by
+  rw [mem_multDomain, gap_eq_zero_iff_mul_right, gap_conjTranspose_eq_zero_iff_mul_left]
+  exact ⟨fun h X => ⟨h.1 X, h.2 X⟩, fun h => ⟨fun X => (h X).1, fun X => (h X).2⟩⟩
+
+/-- **On the multiplicative domain the dual map is a unital `*`-homomorphism.** -/
+noncomputable def multDomainHom (Φ : KrausChannel ι n n) : multDomain Φ →⋆ₐ[ℂ] Matrix n n ℂ where
+  toFun A := Φ.adjoint A
+  map_one' := Φ.adjoint_one
+  map_mul' A B := adjoint_mul_of_gap_zero Φ ((mem_multDomain Φ B).mp B.2).1 A
+  map_zero' := adjoint_zero Φ
+  map_add' A B := adjoint_add Φ A B
+  commutes' c := by
+    show Φ.adjoint (algebraMap ℂ (Matrix n n ℂ) c) = algebraMap ℂ (Matrix n n ℂ) c
+    rw [Algebra.algebraMap_eq_smul_one, adjoint_smul, Φ.adjoint_one]
+  map_star' A := SymmetryLadderF.adjoint_conjTranspose Φ A
+
+end General
+
+/-! ## 4. The classical channel: the quantum gap is the chain's gap -/
+
+section Classical
+
+open SymmetryLadderD (avg Stochastic)
+
+variable {σ : Type*} [Fintype σ] [DecidableEq σ]
+
+/-- The dual map of lane F's classical channel on any matrix reads only its diagonal:
+`Φ.adjoint A = diag (i ↦ ∑ j, P i j * A j j)`. -/
+theorem classical_adjoint_apply {P : σ → σ → ℝ} (hP : Stochastic P) (A : Matrix σ σ ℂ) :
+    (SymmetryLadderF.classicalChannel hP).adjoint A =
+      diagonal fun i => ∑ j, (P i j : ℂ) * A j j := by
+  simp only [KrausChannel.adjoint, SymmetryLadderF.classicalChannel,
+    SymmetryLadderF.classicalKraus, conjTranspose_single, single_mul_mul_single]
+  rw [Fintype.sum_prod_type]
+  simp only [SymmetryLadderF.sum_single_same]
+  rw [← sum_single_eq_diagonal]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  congr 1
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [mul_comm (star _) (A j j), mul_assoc, SymmetryLadderF.star_sqrt_mul_sqrt (hP.nonneg i j),
+    mul_comm]
+
+/-- Lane F's classical channel on any matrix reads only its diagonal and moves it along the
+chain: `Φ.apply X = diag (j ↦ ∑ i, P i j * X i i)`. -/
+theorem classical_apply_eq {P : σ → σ → ℝ} (hP : Stochastic P) (X : Matrix σ σ ℂ) :
+    (SymmetryLadderF.classicalChannel hP).apply X =
+      diagonal fun j => ∑ i, (P i j : ℂ) * X i i := by
+  simp only [KrausChannel.apply, SymmetryLadderF.classicalChannel,
+    SymmetryLadderF.classicalKraus, conjTranspose_single, single_mul_mul_single]
+  rw [Fintype.sum_prod_type, Finset.sum_comm]
+  simp only [SymmetryLadderF.sum_single_same]
+  rw [← sum_single_eq_diagonal]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [mul_comm _ (star _), ← mul_assoc, SymmetryLadderF.star_sqrt_mul_sqrt (hP.nonneg i j)]
+
+theorem classical_adjoint_real {P : σ → σ → ℝ} (hP : Stochastic P) (g : σ → ℝ) :
+    (SymmetryLadderF.classicalChannel hP).adjoint (diagonal fun i => (g i : ℂ)) =
+      diagonal fun i => ((avg P g i : ℝ) : ℂ) := by
+  rw [SymmetryLadderF.classical_adjoint_diagonal]
+  congr 1
+  funext i
+  rw [avg]
+  push_cast
+  rfl
+
+theorem real_diag_sq (g : σ → ℝ) :
+    (diagonal fun i => (g i : ℂ))ᴴ * diagonal (fun i => (g i : ℂ)) =
+      diagonal fun i => ((g i ^ 2 : ℝ) : ℂ) := by
+  rw [diagonal_conjTranspose, diagonal_mul_diagonal]
+  congr 1
+  funext i
+  rw [Pi.star_apply, Complex.star_def, Complex.conj_ofReal]
+  push_cast
+  ring
+
+/-- **The quantum gap of a diagonal reading is the chain's variance of one step.** For a
+stochastic `P` as lane F's channel and a real reading `f`:
+`gap Φ (diag f) = diag (P (f^2) - (P f)^2)`. -/
+theorem classical_gap_diagonal {P : σ → σ → ℝ} (hP : Stochastic P) (f : σ → ℝ) :
+    gap (SymmetryLadderF.classicalChannel hP) (diagonal fun i => (f i : ℂ)) =
+      diagonal fun i => ((avg P (fun j => f j ^ 2) i - avg P f i ^ 2 : ℝ) : ℂ) := by
+  rw [gap, gapOf, real_diag_sq, classical_adjoint_real, classical_adjoint_real, real_diag_sq,
+    diagonal_sub]
+  congr 1
+  funext i
+  exact (Complex.ofReal_sub _ _).symm
+
+/-- **The join with `OpennessStorage`.** For a stochastic `P` and a reading `f` conserved on
+average (`P f = f`): the quantum gap of `diag f` at lane F's channel is the diagonal of
+`SymmetryLadderG.gap P f`, by a call of `SymmetryLadderG.avg_sq_of_conserved`. -/
+theorem classical_gap_of_conserved {P : σ → σ → ℝ} (hP : Stochastic P) {f : σ → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    gap (SymmetryLadderF.classicalChannel hP) (diagonal fun i => (f i : ℂ)) =
+      diagonal fun i => ((SymmetryLadderG.gap P f i : ℝ) : ℂ) := by
+  rw [classical_gap_diagonal]
+  congr 1
+  funext i
+  rw [SymmetryLadderG.avg_sq_of_conserved hP.rows hf i, hf i]
+  congr 1
+  ring
+
+end Classical
+
+/-! ## 5. Witnesses: a unitary conjugation and amplitude damping -/
+
+section Witnesses
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Conjugation by `U` with `Uᴴ * U = 1`, as a one-operator Kraus channel. -/
+noncomputable def conjChannel (U : Matrix n n ℂ) (hU : Uᴴ * U = 1) : KrausChannel Unit n n where
+  kraus _ := U
+  tp := by
+    rw [Fintype.sum_unique]
+    exact hU
+
+/-- **Under a unitary conjugation every matrix has zero gap.** -/
+theorem conj_gap_zero (U : Matrix n n ℂ) (hU : Uᴴ * U = 1) (A : Matrix n n ℂ) :
+    gap (conjChannel U hU) A = 0 := by
+  refine (gap_eq_zero_iff _ A).mpr fun _ => ?_
+  have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+  show A * U = U * ∑ _ : Unit, Uᴴ * A * U
+  rw [Fintype.sum_unique, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hU', Matrix.one_mul]
+
+theorem conj_zeroGap_top (U : Matrix n n ℂ) (hU : Uᴴ * U = 1) :
+    zeroGap (conjChannel U hU) = ⊤ :=
+  eq_top_iff.mpr fun A _ => conj_gap_zero U hU A
+
+/-- **The fixed set of a unitary conjugation is the commutant of `U`.** The dual map
+`A ↦ Uᴴ * A * U` fixes `A` exactly where `U * A = A * U`
+(`SymmetryLadderD.heisenberg_fixed_iff_commute_of_isometry`). -/
+theorem conj_fixed_iff_commute (U : Matrix n n ℂ) (hU : Uᴴ * U = 1) (A : Matrix n n ℂ) :
+    (conjChannel U hU).adjoint A = A ↔ U * A = A * U := by
+  have e : (conjChannel U hU).adjoint A = Uᴴ * A * U := by
+    show ∑ _ : Unit, Uᴴ * A * U = Uᴴ * A * U
+    rw [Fintype.sum_unique]
+  rw [e]
+  exact SymmetryLadderD.heisenberg_fixed_iff_commute_of_isometry hU
+
+end Witnesses
+
+section ConjWall
+
+/-- `Zᴴ * Z = 1`. -/
+theorem Zm_isometry : SymmetryLadderD.Zmᴴ * SymmetryLadderD.Zm = 1 := by
+  rw [SymmetryLadderD.Zm_conjTranspose, SymmetryLadderD.Zm_mul_self]
+
+/-- **The multiplicative domain is not the fixed set.** Under conjugation by `Z`, `|0⟩⟨1|` is in
+the multiplicative domain (every matrix is, `conj_gap_zero`), and the dual map sends it to
+`-|0⟩⟨1|`, so it is not fixed. -/
+theorem conj_multDomain_ne_fixed :
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈
+      multDomain (conjChannel SymmetryLadderD.Zm Zm_isometry) ∧
+    (conjChannel SymmetryLadderD.Zm Zm_isometry).adjoint !![0, 1; 0, 0] ≠ !![0, 1; 0, 0] := by
+  refine ⟨(mem_multDomain _ _).mpr ⟨conj_gap_zero _ _ _, conj_gap_zero _ _ _⟩, fun h => ?_⟩
+  have h01 := congrFun (congrFun h 0) 1
+  simp only [KrausChannel.adjoint, conjChannel, Fintype.sum_unique,
+    SymmetryLadderD.Zm_conjTranspose, Matrix.mul_apply, Fin.sum_univ_two] at h01
+  norm_num [SymmetryLadderD.Zm] at h01
+
+end ConjWall
+
+section AmpDamp
+
+open SymmetryLadderD
+
+/-- **The zero-gap matrices of amplitude damping.** For `K₀ = diag(1, 4/5)` and
+`K₁ = (3/5)·|0⟩⟨1|`: `gap Y = 0` exactly where `Y = !![c, d; 0, c]` for some `c d`. So the zero-gap
+matrices are spanned by `1` and `|0⟩⟨1|`, not the scalars only. -/
+theorem ampDamp_gap_zero_iff (Y : Matrix (Fin 2) (Fin 2) ℂ) :
+    gap ampDamp Y = 0 ↔ ∃ c d : ℂ, Y = !![c, d; 0, c] := by
+  rw [gap_eq_zero_iff, ampDamp_adjoint]
+  constructor
+  · intro h
+    have h1 := h 1
+    have e11 := congrFun (congrFun h1 1) 1
+    have e01 := congrFun (congrFun h1 0) 1
+    simp [ampDamp, krausAD, K0, K1, K1d, Matrix.mul_apply, Fin.sum_univ_two, vecMul,
+      dotProduct] at e11 e01
+    refine ⟨Y 0 0, Y 0 1, ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j
+    · rfl
+    · rfl
+    · simpa using e11
+    · simp only [Fin.mk_one, Fin.isValue, of_apply, cons_val', cons_val_one, cons_val_fin_one,
+        empty_val']
+      linear_combination (-125 / 48 : ℂ) * e01
+  · rintro ⟨c, d, rfl⟩ i
+    fin_cases i
+    all_goals
+      ext a b
+      fin_cases a <;> fin_cases b <;>
+        simp [ampDamp, krausAD, K0, K1, K1d, Matrix.mul_apply, Fin.sum_univ_two]
+    all_goals ring
+
+/-- **The zero-gap matrices of amplitude damping are not closed under `ᴴ`.** `|0⟩⟨1|` has zero
+gap and `|1⟩⟨0|` does not. -/
+theorem ampDamp_zeroGap_not_star_closed :
+    gap ampDamp !![0, 1; 0, 0] = 0 ∧ gap ampDamp (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ ≠ 0 := by
+  refine ⟨(ampDamp_gap_zero_iff _).mpr ⟨0, 1, rfl⟩, fun h => ?_⟩
+  obtain ⟨c, d, h'⟩ := (ampDamp_gap_zero_iff _).mp h
+  have := congrFun (congrFun h' 1) 0
+  simp [conjTranspose_apply] at this
+
+/-- **Two-sided zero gap: the scalars only.** `gap Y = 0` and `gap Yᴴ = 0` hold together exactly
+where `Y` is a multiple of the identity: the multiplicative domain of amplitude damping is the
+scalars. For this channel it equals the fixed set (`SymmetryLadderD.ampDamp_adjoint_fixed_iff`).
+Under a faithful invariant state the fixed set always lies in the multiplicative domain
+(`fixed_mem_multDomain_of_faithful_state`; amplitude damping has no such state,
+`ampDamp_faithful_without_faithful_state`), and without one it need not
+(`wall_fixed_not_multDomain`). Equality is not a law: under conjugation by `Z` the multiplicative
+domain is every matrix and the fixed set is not (`conj_multDomain_ne_fixed`). -/
+theorem ampDamp_two_sided_iff (Y : Matrix (Fin 2) (Fin 2) ℂ) :
+    (gap ampDamp Y = 0 ∧ gap ampDamp Yᴴ = 0) ↔ ∃ c : ℂ, Y = c • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    obtain ⟨c, d, rfl⟩ := (ampDamp_gap_zero_iff _).mp h1
+    obtain ⟨c', d', h'⟩ := (ampDamp_gap_zero_iff _).mp h2
+    have hd := congrFun (congrFun h' 1) 0
+    simp [conjTranspose_apply] at hd
+    refine ⟨c, ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [hd]
+  · rintro ⟨c, rfl⟩
+    refine ⟨gap_smul c (gap_one _), ?_⟩
+    rw [conjTranspose_smul, conjTranspose_one]
+    exact gap_smul _ (gap_one _)
+
+/-- **The dual map on the zero-gap matrices of amplitude damping**:
+`!![c, d; 0, c] ↦ !![c, (4/5) d; 0, c]`. -/
+theorem ampDamp_adjoint_zeroGap (c d : ℂ) :
+    ampDamp.adjoint !![c, d; 0, c] = !![c, 4 / 5 * d; 0, c] := by
+  rw [ampDamp_adjoint]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [K0, K1, K1d]
+  all_goals ring
+
+/-- **Wall: zero gap alone is not multiplicativity on the left.** `|0⟩⟨1|` has zero gap for
+amplitude damping, and at `X = |1⟩⟨0|`: `Φ.adjoint (|0⟩⟨1| * X) = diag(1, 9/25)` while
+`Φ.adjoint |0⟩⟨1| * Φ.adjoint X = (16/25)·|0⟩⟨0|`; the `(1, 1)` entries differ. -/
+theorem ampDamp_left_mul_wall :
+    gap ampDamp !![0, 1; 0, 0] = 0 ∧
+    ampDamp.adjoint ((!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) * !![0, 0; 1, 0]) ≠
+      ampDamp.adjoint !![0, 1; 0, 0] * ampDamp.adjoint (!![0, 0; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) := by
+  refine ⟨(ampDamp_gap_zero_iff _).mpr ⟨0, 1, rfl⟩, fun h => ?_⟩
+  rw [ampDamp_adjoint, ampDamp_adjoint, ampDamp_adjoint] at h
+  have h11 := congrFun (congrFun h 1) 1
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two] at h11
+  norm_num [K0, K1, K1d] at h11
+
+end AmpDamp
+
+/-! ## 6. Faithfulness and a faithful invariant state -/
+
+section Faithful
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+omit [DecidableEq n] in
+/-- A diagonal entry of `Lᴴ * Q * L` is the quadratic form of `Q` at the column of `L`. -/
+theorem conj_diag_eq_quadForm {m : Type*} (L : Matrix n m ℂ) (Q : Matrix n n ℂ) (j : m) :
+    (Lᴴ * Q * L) j j = star (fun i => L i j) ⬝ᵥ (Q *ᵥ fun i => L i j) := by
+  simp only [Matrix.mul_apply, dotProduct, Matrix.mulVec, conjTranspose_apply, Pi.star_apply,
+    Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  ring
+
+/-- **A positive semidefinite matrix orthogonal to a positive definite one is zero.** For
+`P` positive semidefinite and `Q` positive definite (the operator layer's senses), if
+`trace (P * Q) = 0` then `P = 0`. Write `P = L * Lᴴ`; then `Lᴴ * Q * L` is positive semidefinite
+with trace zero, so it is zero, and each column of `L` has `Q`-norm zero. -/
+theorem psd_eq_zero_of_trace_mul_posDef {P Q : Matrix n n ℂ} (hP : IsPosSemidef P)
+    (hQ : IsPosDef Q) (h : (P * Q).trace = 0) : P = 0 := by
+  obtain ⟨L, rfl⟩ := hP.exists_gram
+  have h1 : (Lᴴ * Q * L).trace = 0 := by
+    calc (Lᴴ * Q * L).trace = (L * (Lᴴ * Q)).trace := (Matrix.trace_mul_comm _ _).symm
+      _ = 0 := by rw [← Matrix.mul_assoc]; exact h
+  have h2 : Lᴴ * Q * L = 0 := (hQ.psd.conj L).eq_zero_of_trace_eq_zero h1
+  have hcol : ∀ j, (fun i => L i j) = 0 := by
+    intro j
+    by_contra hv
+    have hpos := hQ.2 _ hv
+    rw [← conj_diag_eq_quadForm, h2] at hpos
+    simp at hpos
+  have hL : L = 0 := by
+    ext i j
+    exact congrFun (hcol j) i
+  rw [hL, Matrix.zero_mul]
+
+/-- Two positive semidefinite matrices summing to zero: the first is zero. -/
+theorem psd_eq_zero_of_add_eq_zero {P Q : Matrix n n ℂ} (hP : IsPosSemidef P)
+    (hQ : IsPosSemidef Q) (h : P + Q = 0) : P = 0 := by
+  have ht : P.trace.re + Q.trace.re = 0 := by
+    rw [← Complex.add_re, ← Matrix.trace_add, h, Matrix.trace_zero, Complex.zero_re]
+  have hp := hP.trace_nonneg
+  have hq := hQ.trace_nonneg
+  exact hP.trace_eq_zero_iff.mp (by linarith)
+
+/-- The dual map is faithful on positive semidefinite matrices: it sends none but `0` to `0`. -/
+def DualFaithful (Φ : KrausChannel ι n n) : Prop :=
+  ∀ P : Matrix n n ℂ, IsPosSemidef P → Φ.adjoint P = 0 → P = 0
+
+/-- **Faithfulness of the dual map is positivity of the image of `1`.** For a trace-preserving
+Kraus channel: the dual map sends no nonzero positive semidefinite matrix to zero exactly where
+`Φ.apply 1 = ∑ i, K i * (K i)ᴴ` is positive definite. One way: `trace (Φ.adjoint P) =
+trace (P * Φ.apply 1)` and `psd_eq_zero_of_trace_mul_posDef`. The other: a vector `v` with
+`⟨v, Φ(1) v⟩ = 0` gives `P = v vᴴ` with `trace (Φ.adjoint P) = 0`, so `Φ.adjoint P = 0`. Reasoned
+here; no source was found that states it. -/
+theorem dualFaithful_iff_posDef (Φ : KrausChannel ι n n) :
+    DualFaithful Φ ↔ IsPosDef (Φ.apply 1) := by
+  constructor
+  · intro hΦ
+    refine ⟨Φ.apply_isHermitian isHermitian_one, fun v hv => ?_⟩
+    rcases ((Φ.apply_psd isPosSemidef_one).2 v).lt_or_eq with hlt | heq
+    · exact hlt
+    · exfalso
+      let L : Matrix n Unit ℂ := fun i _ => v i
+      have hP : IsPosSemidef (L * Lᴴ) := IsPosSemidef.gram_left L
+      have hq : (Lᴴ * Φ.apply 1 * L) () () = star v ⬝ᵥ (Φ.apply 1 *ᵥ v) :=
+        conj_diag_eq_quadForm L (Φ.apply 1) ()
+      have hU : (Lᴴ * Φ.apply 1 * L).trace = (Lᴴ * Φ.apply 1 * L) () () := by
+        simp [Matrix.trace]
+      have htr : (Φ.adjoint (L * Lᴴ)).trace.re = 0 := by
+        have e := Φ.trace_adjoint_eq (L * Lᴴ) 1
+        rw [Matrix.mul_one] at e
+        rw [e, Matrix.mul_assoc, Matrix.trace_mul_comm, hU, hq]
+        exact heq.symm
+      have h0 : Φ.adjoint (L * Lᴴ) = 0 := (Φ.adjoint_psd hP).trace_eq_zero_iff.mp htr
+      have hL0 : L * Lᴴ = 0 := hΦ _ hP h0
+      apply hv
+      funext i
+      have hii := congrFun (congrFun hL0 i) i
+      simpa [L, Matrix.mul_apply] using hii
+  · intro hpd P hP h0
+    refine psd_eq_zero_of_trace_mul_posDef hP hpd ?_
+    have e := Φ.trace_adjoint_eq P 1
+    rw [Matrix.mul_one, h0, Matrix.trace_zero] at e
+    exact e.symm
+
+/-- **A unital channel has a faithful dual map.** If `Φ.apply 1 = 1` (that is,
+`∑ i, K i * (K i)ᴴ = 1`), the dual map is faithful: the case `Φ.apply 1 = 1` of
+`dualFaithful_iff_posDef`. -/
+theorem faithful_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1) : DualFaithful Φ :=
+  (dualFaithful_iff_posDef Φ).mpr (by rw [hu]; exact isPosDef_one)
+
+/-- **Under a faithful invariant state, fixed is commuting.** For a trace-preserving Kraus
+channel with `Φ.apply ρ = ρ` for a positive definite `ρ`: the dual map fixes `A` exactly where
+`A * K i = K i * A` for every Kraus operator. For `A` fixed, the gap is
+`Φ.adjoint (Aᴴ * A) - Aᴴ * A`, positive semidefinite (`gap_psd`), and its trace against `ρ` is
+zero by duality and invariance, so it is zero (`psd_eq_zero_of_trace_mul_posDef`). -/
+theorem fixed_iff_commute_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) (A : Matrix n n ℂ) :
+    Φ.adjoint A = A ↔ ∀ i, A * Φ.kraus i = Φ.kraus i * A := by
+  constructor
+  · intro hA
+    have hg : gap Φ A = 0 := by
+      refine psd_eq_zero_of_trace_mul_posDef (gap_psd Φ A) hρ ?_
+      have e2 := Φ.trace_adjoint_eq (Aᴴ * A) ρ
+      rw [hinv] at e2
+      show ((Φ.adjoint (Aᴴ * A) - (Φ.adjoint A)ᴴ * Φ.adjoint A) * ρ).trace = 0
+      rw [hA, Matrix.sub_mul, Matrix.trace_sub, e2, sub_self]
+    intro i
+    have h := (gap_eq_zero_iff Φ A).mp hg i
+    rwa [hA] at h
+  · intro hc
+    exact ((SymmetryLadderF.fixed_and_square_iff_commute Φ A).mpr hc).1
+
+/-- **The unital case.** For a unital channel (`Φ.apply 1 = 1`; trace preservation is built into
+`KrausChannel`), the dual map fixes `A` exactly where `A` commutes with every Kraus operator, the
+case `ρ = 1` of `fixed_iff_commute_of_faithful_state`. It matches the fixed-point theorem of
+Arias, Gheondea and Gudder (2002) as stated in arXiv:0908.2475 and arXiv:1710.00427 (source not
+opened; `review/LITERATURE.md` S5 records the premise "unital" only). Unitality of the operation
+alone does not suffice: the dual map of `SymmetryLadderF.wallChannel` is a unital operation, and
+it fixes `A3`, which does not commute with its Kraus operators
+(`SymmetryLadderF.wall_fixed_not_square`). -/
+theorem fixed_iff_commute_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1)
+    (A : Matrix n n ℂ) : Φ.adjoint A = A ↔ ∀ i, A * Φ.kraus i = Φ.kraus i * A :=
+  fixed_iff_commute_of_faithful_state Φ hu isPosDef_one A
+
+/-- Under a faithful invariant state, a fixed `A` has its square `Aᴴ * A` fixed too: the square
+clause of `fixed_and_square_iff_commute` is then not needed. -/
+theorem fixed_square_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ} (hA : Φ.adjoint A = A) :
+    Φ.adjoint (Aᴴ * A) = Aᴴ * A :=
+  ((SymmetryLadderF.fixed_and_square_iff_commute Φ A).mpr
+    ((fixed_iff_commute_of_faithful_state Φ hinv hρ A).mp hA)).2
+
+/-- Under a faithful invariant state, a fixed `A` gives covariance:
+`Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ` for every `X`. -/
+theorem covariant_of_fixed_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ} (hA : Φ.adjoint A = A)
+    (X : Matrix n n ℂ) : Φ.apply (A * X * Aᴴ) = A * Φ.apply X * Aᴴ :=
+  SymmetryLadderF.covariant_of_commute Φ ((fixed_iff_commute_of_faithful_state Φ hinv hρ A).mp hA)
+    X
+
+/-- **Under a faithful invariant state, a fixed observable generates symmetries.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ` and `Φ.adjoint A = A`, then for every `c : ℂ` the
+channel is covariant under `X ↦ exp (c • A) * X * (exp (c • A))ᴴ` (the matrix exponential); for
+Hermitian `A` and `c = t * I` this is the unitary group `e^{itA}`. A call of
+`SymmetryLadderF.covariant_exp_of_commute` through `fixed_iff_commute_of_faithful_state`. Without
+the state it fails (`exp_symmetry_state_wall`). -/
+theorem covariant_exp_of_fixed_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ} (hA : Φ.adjoint A = A) (c : ℂ)
+    (X : Matrix n n ℂ) :
+    Φ.apply (NormedSpace.exp (c • A) * X * (NormedSpace.exp (c • A))ᴴ) =
+      NormedSpace.exp (c • A) * Φ.apply X * (NormedSpace.exp (c • A))ᴴ :=
+  SymmetryLadderF.covariant_exp_of_commute Φ
+    ((fixed_iff_commute_of_faithful_state Φ hinv hρ A).mp hA) c X
+
+/-- **A faithful invariant state makes the dual map faithful.** If `Φ.apply ρ = ρ` for a positive
+definite `ρ`, then `DualFaithful Φ`: for `P` positive semidefinite with `Φ.adjoint P = 0`,
+`trace (P * ρ) = trace (P * Φ.apply ρ) = trace (Φ.adjoint P * ρ) = 0`, so `P = 0`
+(`psd_eq_zero_of_trace_mul_posDef`). The converse fails
+(`ampDamp_faithful_without_faithful_state`). -/
+theorem dualFaithful_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) : DualFaithful Φ := by
+  intro P hP h0
+  refine psd_eq_zero_of_trace_mul_posDef hP hρ ?_
+  have e := Φ.trace_adjoint_eq P ρ
+  rw [h0, Matrix.zero_mul, Matrix.trace_zero, hinv] at e
+  exact e.symm
+
+/-- **Under a faithful invariant state the fixed set lies in the multiplicative domain.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ` and `Φ.adjoint A = A`, then `gap Φ A = 0` and
+`gap Φ Aᴴ = 0`: `A` and `Aᴴ` are fixed, so both commute with every Kraus operator
+(`fixed_iff_commute_of_faithful_state`). The inclusion can be strict
+(`conj_multDomain_ne_fixed`), and without the state it fails (`wall_fixed_not_multDomain`). -/
+theorem fixed_mem_multDomain_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) {A : Matrix n n ℂ} (hA : Φ.adjoint A = A) :
+    A ∈ multDomain Φ := by
+  have hAd : Φ.adjoint Aᴴ = Aᴴ := by rw [SymmetryLadderF.adjoint_conjTranspose, hA]
+  refine (mem_multDomain Φ A).mpr ⟨(gap_eq_zero_iff Φ A).mpr fun i => ?_,
+    (gap_eq_zero_iff Φ Aᴴ).mpr fun i => ?_⟩
+  · rw [hA]
+    exact (fixed_iff_commute_of_faithful_state Φ hinv hρ A).mp hA i
+  · rw [hAd]
+    exact (fixed_iff_commute_of_faithful_state Φ hinv hρ Aᴴ).mp hAd i
+
+end Faithful
+
+/-! ## 6b. A faithful invariant state beyond the unital case -/
+
+section FaithfulWitness
+
+open SymmetryLadderD (Stochastic)
+
+/-- The chain `!![1/2, 1/2; 1, 0]`: from `0` to either state, from `1` back to `0`. -/
+noncomputable def stepBack : Fin 2 → Fin 2 → ℝ := ![![1 / 2, 1 / 2], ![1, 0]]
+
+theorem stepBack_stochastic : Stochastic stepBack where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [stepBack]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [stepBack, Fin.sum_univ_two]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev stepBackChannel : KrausChannel (Fin 2 × Fin 2) (Fin 2) (Fin 2) :=
+  SymmetryLadderF.classicalChannel stepBack_stochastic
+
+/-- The stationary state `diag(2/3, 1/3)`. -/
+noncomputable def stepBackState : Matrix (Fin 2) (Fin 2) ℂ :=
+  diagonal fun i => (((![2 / 3, 1 / 3] : Fin 2 → ℝ) i : ℝ) : ℂ)
+
+/-- **A faithful invariant state of a channel that is not unital.** The chain `!![1/2, 1/2; 1, 0]`
+as lane F's channel fixes `diag(2/3, 1/3)`, which is positive definite, and sends `1` to
+`diag(3/2, 1/2) ≠ 1`; so `fixed_iff_commute_of_faithful_state` applies to it (its last clause),
+beyond the unital case `fixed_iff_commute_of_unital`. Here both sides of the last clause are the
+scalars (the chain is irreducible; a hand computation, not stated here);
+`faithful_state_not_unital_not_scalar` gives a witness with a fixed matrix that is not a
+scalar. -/
+theorem faithful_state_not_unital :
+    stepBackChannel.apply stepBackState = stepBackState ∧ IsPosDef stepBackState ∧
+    stepBackChannel.apply 1 ≠ 1 ∧
+    ∀ A, stepBackChannel.adjoint A = A ↔ ∀ k, A * stepBackChannel.kraus k =
+      stepBackChannel.kraus k * A := by
+  have hinv : stepBackChannel.apply stepBackState = stepBackState := by
+    rw [classical_apply_eq]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      norm_num [stepBackState, stepBack, Fin.sum_univ_two, diagonal_apply]
+  have hpd : IsPosDef stepBackState := IsPosDef.diagonal fun i => by fin_cases i <;> norm_num
+  refine ⟨hinv, hpd, fun h => ?_, fixed_iff_commute_of_faithful_state _ hinv hpd⟩
+  rw [classical_apply_eq] at h
+  have h00 := congrFun (congrFun h 0) 0
+  norm_num [stepBack, Fin.sum_univ_two] at h00
+
+/-- The chain on three states: `stepBack` on `{0, 1}` beside the resting state `2`. -/
+noncomputable def stepBackRest : Fin 3 → Fin 3 → ℝ :=
+  ![![1 / 2, 1 / 2, 0], ![1, 0, 0], ![0, 0, 1]]
+
+theorem stepBackRest_stochastic : Stochastic stepBackRest where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [stepBackRest]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [stepBackRest, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev stepBackRestChannel : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3) :=
+  SymmetryLadderF.classicalChannel stepBackRest_stochastic
+
+/-- The stationary state `diag(2/9, 1/9, 2/3)`. -/
+noncomputable def stepBackRestState : Matrix (Fin 3) (Fin 3) ℂ :=
+  diagonal fun i => (((![2 / 9, 1 / 9, 2 / 3] : Fin 3 → ℝ) i : ℝ) : ℂ)
+
+/-- `diag(1, 1, 0)`: the reading that tells the two classes apart. -/
+noncomputable def classSplit : Matrix (Fin 3) (Fin 3) ℂ :=
+  diagonal fun i => (((![1, 1, 0] : Fin 3 → ℝ) i : ℝ) : ℂ)
+
+/-- **A faithful invariant state of a channel that is not unital, with a fixed matrix that is not a
+scalar.** The chain `!![1/2, 1/2, 0; 1, 0, 0; 0, 0, 1]` as lane F's channel fixes the positive
+definite `diag(2/9, 1/9, 2/3)`, sends `1` to `diag(3/2, 1/2, 1) ≠ 1`, so
+`fixed_iff_commute_of_faithful_state` applies to it; and its dual map fixes `diag(1, 1, 0)`,
+which is not a multiple of `1`. -/
+theorem faithful_state_not_unital_not_scalar :
+    stepBackRestChannel.apply stepBackRestState = stepBackRestState ∧
+    IsPosDef stepBackRestState ∧ stepBackRestChannel.apply 1 ≠ 1 ∧
+    (∀ A, stepBackRestChannel.adjoint A = A ↔ ∀ k, A * stepBackRestChannel.kraus k =
+      stepBackRestChannel.kraus k * A) ∧
+    stepBackRestChannel.adjoint classSplit = classSplit ∧ ∀ c : ℂ, classSplit ≠ c • 1 := by
+  have hinv : stepBackRestChannel.apply stepBackRestState = stepBackRestState := by
+    rw [classical_apply_eq]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      norm_num [stepBackRestState, stepBackRest, Fin.sum_univ_succ, diagonal_apply]
+  have hpd : IsPosDef stepBackRestState := IsPosDef.diagonal fun i => by fin_cases i <;> norm_num
+  refine ⟨hinv, hpd, fun h => ?_, fixed_iff_commute_of_faithful_state _ hinv hpd, ?_,
+    fun c h => ?_⟩
+  · rw [classical_apply_eq] at h
+    have h00 := congrFun (congrFun h 0) 0
+    norm_num [stepBackRest, Fin.sum_univ_succ] at h00
+  · rw [classSplit, classical_adjoint_real]
+    congr 1
+    funext i
+    fin_cases i <;> norm_num [SymmetryLadderD.avg, stepBackRest, Fin.sum_univ_succ]
+  · have v0 : ((![1, 1, 0] : Fin 3 → ℝ) 0) = 1 := rfl
+    have v2 : ((![1, 1, 0] : Fin 3 → ℝ) 2) = 0 := rfl
+    have h0 := congrFun (congrFun h 0) 0
+    have h2 := congrFun (congrFun h 2) 2
+    rw [classSplit, diagonal_apply_eq, v0, Complex.ofReal_one, Matrix.smul_apply,
+      Matrix.one_apply_eq, smul_eq_mul, mul_one] at h0
+    rw [classSplit, diagonal_apply_eq, v2, Complex.ofReal_zero, Matrix.smul_apply,
+      Matrix.one_apply_eq, smul_eq_mul, mul_one] at h2
+    exact one_ne_zero (h0.trans h2.symm)
+
+end FaithfulWitness
+
+/-! ## 7. The iterated dual maps -/
+
+section Iterates
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+omit [DecidableEq n] in
+/-- **The gap of a composite.** For `D` additive under subtraction and any `E`:
+`gapOf (D ∘ E) A = D (gapOf E A) + gapOf D (E A)`. -/
+theorem gapOf_comp (D E : Matrix n n ℂ → Matrix n n ℂ) (hD : ∀ X Y, D (X - Y) = D X - D Y)
+    (A : Matrix n n ℂ) : gapOf (D ∘ E) A = D (gapOf E A) + gapOf D (E A) := by
+  simp only [gapOf, Function.comp_apply, hD]
+  abel
+
+/-- **The gap of the next iterate.** `gapOf (Φ.adjoint^[k+1]) A =
+Φ.adjoint (gapOf (Φ.adjoint^[k]) A) + gap Φ (Φ.adjoint^[k] A)`. -/
+theorem gap_iterate_succ (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    gapOf (Φ.adjoint^[k + 1]) A =
+      Φ.adjoint (gapOf (Φ.adjoint^[k]) A) + gap Φ (Φ.adjoint^[k] A) := by
+  have e : Φ.adjoint^[k + 1] = Φ.adjoint ∘ Φ.adjoint^[k] := Function.iterate_succ' _ _
+  rw [e, gapOf_comp _ _ (adjoint_sub Φ)]
+  rfl
+
+/-- The gap of every iterate of the dual map is positive semidefinite. -/
+theorem gap_iterate_psd (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (A : Matrix n n ℂ), IsPosSemidef (gapOf (Φ.adjoint^[k]) A)
+  | 0, A => by
+      have e : gapOf (Φ.adjoint^[0]) A = 0 := sub_self _
+      rw [e]
+      exact isPosSemidef_zero
+  | k + 1, A => by
+      rw [gap_iterate_succ]
+      exact (Φ.adjoint_psd (gap_iterate_psd Φ k A)).add (gap_psd Φ _)
+
+/-- **Zero gap at the next iterate, split.** Where the dual map is faithful:
+`gapOf (Φ.adjoint^[k+1]) A = 0` exactly where `gapOf (Φ.adjoint^[k]) A = 0` and
+`gap Φ (Φ.adjoint^[k] A) = 0`. -/
+theorem gap_iterate_succ_eq_zero_iff (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) (k : ℕ)
+    (A : Matrix n n ℂ) :
+    gapOf (Φ.adjoint^[k + 1]) A = 0 ↔
+      gapOf (Φ.adjoint^[k]) A = 0 ∧ gap Φ (Φ.adjoint^[k] A) = 0 := by
+  rw [gap_iterate_succ]
+  constructor
+  · intro h
+    have h1 := psd_eq_zero_of_add_eq_zero (Φ.adjoint_psd (gap_iterate_psd Φ k A))
+      (gap_psd Φ _) h
+    refine ⟨hΦ _ (gap_iterate_psd Φ k A) h1, ?_⟩
+    rw [h1, zero_add] at h
+    exact h
+  · rintro ⟨h1, h2⟩
+    rw [h1, h2, adjoint_zero, add_zero]
+
+/-- **Nested.** Where the dual map is faithful, a matrix of zero gap for the `(k+1)`-fold dual
+map has zero gap for the `k`-fold one. -/
+theorem zeroGap_iterate_nested (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) (k : ℕ)
+    {A : Matrix n n ℂ} (h : gapOf (Φ.adjoint^[k + 1]) A = 0) : gapOf (Φ.adjoint^[k]) A = 0 :=
+  ((gap_iterate_succ_eq_zero_iff Φ hΦ k A).mp h).1
+
+/-- The dual map as a linear map. -/
+noncomputable def adjointLin (Φ : KrausChannel ι n n) : Module.End ℂ (Matrix n n ℂ) where
+  toFun := Φ.adjoint
+  map_add' := adjoint_add Φ
+  map_smul' := adjoint_smul Φ
+
+/-- The subspaces `Z 0 = ⊤`, `Z (k+1) = Z k ⊓ (Φ.adjoint^k)⁻¹ (zeroGap Φ)`. -/
+noncomputable def iterZeroGap (Φ : KrausChannel ι n n) : ℕ → Submodule ℂ (Matrix n n ℂ)
+  | 0 => ⊤
+  | k + 1 => iterZeroGap Φ k ⊓ (Subalgebra.toSubmodule (zeroGap Φ)).comap (adjointLin Φ ^ k)
+
+/-- **What `iterZeroGap` holds, with no faithfulness.** `A ∈ iterZeroGap Φ k` exactly where
+`gap Φ (Φ.adjoint^[j] A) = 0` for every `j < k`. -/
+theorem mem_iterZeroGap_iff_forall (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (A : Matrix n n ℂ),
+      A ∈ iterZeroGap Φ k ↔ ∀ j, j < k → gap Φ (Φ.adjoint^[j] A) = 0
+  | 0, A => ⟨fun _ j hj => absurd hj (Nat.not_lt_zero j), fun _ => Submodule.mem_top⟩
+  | k + 1, A => by
+      show A ∈ iterZeroGap Φ k ⊓ _ ↔ _
+      rw [Submodule.mem_inf, Submodule.mem_comap, Module.End.pow_apply,
+        mem_iterZeroGap_iff_forall Φ k A]
+      constructor
+      · rintro ⟨h, hk⟩ j hj
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
+        · exact h j hj
+        · exact hk
+      · intro h
+        exact ⟨fun j hj => h j (Nat.lt_succ_of_lt hj), h k (Nat.lt_succ_self k)⟩
+
+/-- **The zero-gap set of each iterate is a subspace.** Where the dual map is faithful,
+`A ∈ iterZeroGap Φ k` exactly where `gapOf (Φ.adjoint^[k]) A = 0`. Faithfulness is used only for
+this identification; `iterZeroGap` itself needs none (`mem_iterZeroGap_iff_forall`). -/
+theorem mem_iterZeroGap_iff (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    ∀ (k : ℕ) (A : Matrix n n ℂ), A ∈ iterZeroGap Φ k ↔ gapOf (Φ.adjoint^[k]) A = 0
+  | 0, A => by
+      have e : gapOf (Φ.adjoint^[0]) A = 0 := sub_self _
+      exact ⟨fun _ => e, fun _ => Submodule.mem_top⟩
+  | k + 1, A => by
+      rw [gap_iterate_succ_eq_zero_iff Φ hΦ, ← mem_iterZeroGap_iff Φ hΦ k A]
+      show A ∈ iterZeroGap Φ k ⊓ _ ↔ _
+      rw [Submodule.mem_inf, Submodule.mem_comap, Module.End.pow_apply]
+      rfl
+
+theorem iterZeroGap_antitone (Φ : KrausChannel ι n n) : Antitone (iterZeroGap Φ) :=
+  antitone_nat_of_succ_le fun k => by
+    show iterZeroGap Φ k ⊓ _ ≤ _
+    exact inf_le_left
+
+/-- **Propagation, with no faithfulness.** `A ∈ iterZeroGap Φ (k+1)` exactly where
+`gap Φ A = 0` and `Φ.adjoint A ∈ iterZeroGap Φ k`. -/
+theorem mem_iterZeroGap_succ (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    A ∈ iterZeroGap Φ (k + 1) ↔ gap Φ A = 0 ∧ Φ.adjoint A ∈ iterZeroGap Φ k := by
+  rw [mem_iterZeroGap_iff_forall, mem_iterZeroGap_iff_forall]
+  constructor
+  · intro h
+    refine ⟨h 0 (Nat.succ_pos k), fun j hj => ?_⟩
+    have h' := h (j + 1) (Nat.succ_lt_succ hj)
+    rwa [Function.iterate_succ_apply] at h'
+  · rintro ⟨h0, h⟩ j hj
+    cases j with
+    | zero => exact h0
+    | succ j =>
+        rw [Function.iterate_succ_apply]
+        exact h j (Nat.lt_of_succ_lt_succ hj)
+
+/-- **One equal step propagates.** If `iterZeroGap Φ (k+1) = iterZeroGap Φ k` then
+`iterZeroGap Φ (k+2) = iterZeroGap Φ (k+1)`. -/
+theorem iterZeroGap_succ_eq_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) = iterZeroGap Φ k) :
+    iterZeroGap Φ (k + 1 + 1) = iterZeroGap Φ (k + 1) := by
+  ext A
+  rw [mem_iterZeroGap_succ Φ (k + 1) A, mem_iterZeroGap_succ Φ k A, h]
+
+/-- **After one equal step the chain is constant.** If `iterZeroGap Φ (k+1) = iterZeroGap Φ k`
+then `iterZeroGap Φ m = iterZeroGap Φ k` for every `m ≥ k`. -/
+theorem iterZeroGap_eq_of_succ_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) = iterZeroGap Φ k) :
+    ∀ m, k ≤ m → iterZeroGap Φ m = iterZeroGap Φ k := by
+  have step : ∀ d, iterZeroGap Φ (k + d + 1) = iterZeroGap Φ (k + d) := by
+    intro d
+    induction d with
+    | zero => exact h
+    | succ d ihd => exact iterZeroGap_succ_eq_of_eq Φ ihd
+  have all : ∀ d, iterZeroGap Φ (k + d) = iterZeroGap Φ k := by
+    intro d
+    induction d with
+    | zero => rfl
+    | succ d ihd => exact (step d).trans ihd
+  intro m hm
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
+  exact all d
+
+/-- **The chain is constant from step `n²` on**, with `n = card n` and no faithfulness: for every
+`m ≥ (card n)^2`, `iterZeroGap Φ m = iterZeroGap Φ ((card n)^2)`. The dimensions form a
+descending chain of naturals from `(card n)^2`, so by the kernel's
+`Becoming.Kernel.Enriched.antitone_chain_stabilizes` one step at most `(card n)^2` is equal, and
+from it on the chain is constant (`iterZeroGap_eq_of_succ_eq`). -/
+theorem iterZeroGap_stable_from_sq (Φ : KrausChannel ι n n) :
+    ∀ m, Fintype.card n ^ 2 ≤ m → iterZeroGap Φ m = iterZeroGap Φ (Fintype.card n ^ 2) := by
+  obtain ⟨k, hk, hkeq⟩ := Becoming.Kernel.Enriched.antitone_chain_stabilizes
+    (fun k => Module.finrank ℂ (iterZeroGap Φ k))
+    (fun k => Submodule.finrank_mono (iterZeroGap_antitone Φ (Nat.le_succ k)))
+  have h0 : Module.finrank ℂ (iterZeroGap Φ 0) = Fintype.card n ^ 2 := by
+    show Module.finrank ℂ (⊤ : Submodule ℂ (Matrix n n ℂ)) = _
+    rw [finrank_top, Module.finrank_matrix, Module.finrank_self, mul_one, sq]
+  have heq : iterZeroGap Φ (k + 1) = iterZeroGap Φ k :=
+    Submodule.eq_of_le_of_finrank_eq (iterZeroGap_antitone Φ (Nat.le_succ k)) hkeq
+  have hall := iterZeroGap_eq_of_succ_eq Φ heq
+  have hk' : k ≤ Fintype.card n ^ 2 := by
+    rw [← h0]
+    exact hk
+  intro m hm
+  rw [hall m (le_trans hk' hm), hall _ hk']
+
+/-- **The chain of subspaces stabilizes**, by finite dimension: there is `N` with
+`iterZeroGap Φ m = iterZeroGap Φ N` for every `m ≥ N` (for example `N = (card n)^2`,
+`iterZeroGap_stable_from_sq`). -/
+theorem iterZeroGap_stabilizes (Φ : KrausChannel ι n n) :
+    ∃ N, ∀ m, N ≤ m → iterZeroGap Φ m = iterZeroGap Φ N :=
+  ⟨_, iterZeroGap_stable_from_sq Φ⟩
+
+/-- **The zero-gap sets of the iterates stabilize by step `n²`.** Where the dual map is faithful,
+for every `m ≥ (card n)^2` a matrix has zero gap for the `m`-fold dual map exactly where it has
+zero gap for the `(card n)^2`-fold one. -/
+theorem zeroGap_iterates_stabilize_by_sq (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    ∀ m, Fintype.card n ^ 2 ≤ m → ∀ A,
+      gapOf (Φ.adjoint^[m]) A = 0 ↔ gapOf (Φ.adjoint^[Fintype.card n ^ 2]) A = 0 := by
+  intro m hm A
+  rw [← mem_iterZeroGap_iff Φ hΦ, ← mem_iterZeroGap_iff Φ hΦ, iterZeroGap_stable_from_sq Φ m hm]
+
+/-- **The zero-gap sets of the iterates stabilize.** Where the dual map is faithful (for
+example a unital channel), there is `N` such that for every `m ≥ N` a matrix has zero gap for
+the `m`-fold dual map exactly where it has zero gap for the `N`-fold one; and for `k ≤ m`,
+zero gap at `m` gives zero gap at `k`. `N = (card n)^2` serves
+(`zeroGap_iterates_stabilize_by_sq`). -/
+theorem zeroGap_iterates_stabilize (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    (∀ k m, k ≤ m → ∀ A, gapOf (Φ.adjoint^[m]) A = 0 → gapOf (Φ.adjoint^[k]) A = 0) ∧
+    ∃ N, ∀ m, N ≤ m → ∀ A, gapOf (Φ.adjoint^[m]) A = 0 ↔ gapOf (Φ.adjoint^[N]) A = 0 := by
+  refine ⟨fun k m hkm A h => ?_, ⟨_, zeroGap_iterates_stabilize_by_sq Φ hΦ⟩⟩
+  rw [← mem_iterZeroGap_iff Φ hΦ] at h ⊢
+  exact iterZeroGap_antitone Φ hkm h
+
+end Iterates
+
+/-! ## 8. The stable set and the automorphism on it -/
+
+section Stable
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+theorem iterate_adjoint_eq (Φ : KrausChannel ι n n) (k : ℕ) :
+    Φ.adjoint^[k] = ⇑(adjointLin Φ ^ k) :=
+  (Module.End.coe_pow (adjointLin Φ) k).symm
+
+theorem iterate_adjoint_add (Φ : KrausChannel ι n n) (k : ℕ) (A B : Matrix n n ℂ) :
+    Φ.adjoint^[k] (A + B) = Φ.adjoint^[k] A + Φ.adjoint^[k] B := by
+  rw [iterate_adjoint_eq]
+  exact map_add _ A B
+
+theorem iterate_adjoint_smul (Φ : KrausChannel ι n n) (k : ℕ) (c : ℂ) (A : Matrix n n ℂ) :
+    Φ.adjoint^[k] (c • A) = c • Φ.adjoint^[k] A := by
+  rw [iterate_adjoint_eq]
+  exact map_smul _ c A
+
+theorem iterate_adjoint_zero (Φ : KrausChannel ι n n) (k : ℕ) : Φ.adjoint^[k] 0 = 0 := by
+  rw [iterate_adjoint_eq]
+  exact map_zero _
+
+theorem iterate_adjoint_one (Φ : KrausChannel ι n n) (k : ℕ) : Φ.adjoint^[k] 1 = 1 :=
+  Function.iterate_fixed Φ.adjoint_one k
+
+/-- Where every iterate of `B` has zero gap, every iterate of the dual map is multiplicative on
+the right of `B`. -/
+theorem iterate_adjoint_mul (Φ : KrausChannel ι n n) {A B : Matrix n n ℂ}
+    (hB : ∀ k, gap Φ (Φ.adjoint^[k] B) = 0) :
+    ∀ k, Φ.adjoint^[k] (A * B) = Φ.adjoint^[k] A * Φ.adjoint^[k] B
+  | 0 => rfl
+  | k + 1 => by
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
+        Function.iterate_succ_apply', iterate_adjoint_mul Φ hB k,
+        adjoint_mul_of_gap_zero Φ (hB k)]
+
+/-- **The stable zero-gap set**: the matrices every iterate of which under the dual map has zero
+gap. A subalgebra, with no faithfulness. -/
+noncomputable def stableZeroGap (Φ : KrausChannel ι n n) : Subalgebra ℂ (Matrix n n ℂ) where
+  carrier := {A | ∀ k, gap Φ (Φ.adjoint^[k] A) = 0}
+  mul_mem' := fun {_ _} ha hb k => by
+    rw [iterate_adjoint_mul Φ hb k]
+    exact gap_mul (ha k) (hb k)
+  one_mem' := fun k => by
+    rw [iterate_adjoint_one]
+    exact gap_one Φ
+  add_mem' := fun {_ _} ha hb k => by
+    rw [iterate_adjoint_add]
+    exact gap_add (ha k) (hb k)
+  zero_mem' := fun k => by
+    rw [iterate_adjoint_zero]
+    exact gap_zero Φ
+  algebraMap_mem' := fun c k => by
+    rw [Algebra.algebraMap_eq_smul_one, iterate_adjoint_smul, iterate_adjoint_one]
+    exact gap_smul c (gap_one Φ)
+
+theorem mem_stableZeroGap (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔ ∀ k, gap Φ (Φ.adjoint^[k] A) = 0 := Iff.rfl
+
+theorem gap_zero_of_mem_stable (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (h : A ∈ stableZeroGap Φ) : gap Φ A = 0 :=
+  (mem_stableZeroGap Φ A).mp h 0
+
+/-- The stable set is the meet of the chain: `⨅ k, iterZeroGap Φ k`. -/
+theorem stableZeroGap_toSubmodule (Φ : KrausChannel ι n n) :
+    Subalgebra.toSubmodule (stableZeroGap Φ) = ⨅ k, iterZeroGap Φ k := by
+  ext A
+  rw [Subalgebra.mem_toSubmodule, mem_stableZeroGap, Submodule.mem_iInf]
+  simp only [mem_iterZeroGap_iff_forall]
+  exact ⟨fun h _ j _ => h j, fun h j => h (j + 1) j (Nat.lt_succ_self j)⟩
+
+/-- **The stable set is reached by step `n²`.** `A ∈ stableZeroGap Φ` exactly where
+`A ∈ iterZeroGap Φ ((card n)^2)`. -/
+theorem mem_stableZeroGap_iff_sq (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔ A ∈ iterZeroGap Φ (Fintype.card n ^ 2) := by
+  rw [mem_stableZeroGap, mem_iterZeroGap_iff_forall]
+  refine ⟨fun h j _ => h j, fun h j => ?_⟩
+  have hmem : A ∈ iterZeroGap Φ (max (j + 1) (Fintype.card n ^ 2)) := by
+    rw [iterZeroGap_stable_from_sq Φ _ (le_max_right _ _), mem_iterZeroGap_iff_forall]
+    exact h
+  exact (mem_iterZeroGap_iff_forall Φ _ A).mp hmem j
+    (lt_of_lt_of_le (Nat.lt_succ_self j) (le_max_left _ _))
+
+/-- The dual map maps the stable set into itself. -/
+theorem adjoint_mem_stable (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : A ∈ stableZeroGap Φ) : Φ.adjoint A ∈ stableZeroGap Φ := by
+  rw [mem_stableZeroGap] at hA ⊢
+  intro k
+  have h := hA (k + 1)
+  rwa [Function.iterate_succ_apply] at h
+
+/-- **The dual map is injective on the zero-gap matrices**, where it is faithful: if
+`gap Φ A = 0` and `Φ.adjoint A = 0` then `Φ.adjoint (Aᴴ * A) = 0`, so `Aᴴ * A = 0` and `A = 0`. -/
+theorem eq_zero_of_gap_zero_of_adjoint_eq_zero (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ)
+    {A : Matrix n n ℂ} (hg : gap Φ A = 0) (h0 : Φ.adjoint A = 0) : A = 0 := by
+  have e : Φ.adjoint (Aᴴ * A) = 0 := by
+    have h := hg
+    rw [gap, gapOf, h0, conjTranspose_zero, Matrix.zero_mul, sub_zero] at h
+    exact h
+  have hAA : Aᴴ * A = 0 := hΦ _ (IsPosSemidef.gram A) e
+  exact SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self (M := fun _ : Unit => A)
+    (by rw [Fintype.sum_unique]; exact hAA) ()
+
+/-- The dual map restricted to the stable set, as an algebra map. -/
+noncomputable def stableAdjoint (Φ : KrausChannel ι n n) :
+    stableZeroGap Φ →ₐ[ℂ] stableZeroGap Φ where
+  toFun A := ⟨Φ.adjoint A, adjoint_mem_stable Φ A.2⟩
+  map_one' := Subtype.ext Φ.adjoint_one
+  map_mul' A B := Subtype.ext (adjoint_mul_of_gap_zero Φ (gap_zero_of_mem_stable Φ B.2) A)
+  map_zero' := Subtype.ext (adjoint_zero Φ)
+  map_add' A B := Subtype.ext (adjoint_add Φ A B)
+  commutes' c := Subtype.ext (by
+    show Φ.adjoint (algebraMap ℂ (Matrix n n ℂ) c) = algebraMap ℂ (Matrix n n ℂ) c
+    rw [Algebra.algebraMap_eq_smul_one, adjoint_smul, Φ.adjoint_one])
+
+/-- Where the dual map is faithful, its restriction to the stable set is bijective: injective by
+`eq_zero_of_gap_zero_of_adjoint_eq_zero`, onto by finite dimension. -/
+theorem stableAdjoint_bijective (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    Function.Bijective (stableAdjoint Φ) := by
+  have hinj : Function.Injective (stableAdjoint Φ) := by
+    intro A B h
+    have h' : Φ.adjoint ((A : Matrix n n ℂ) - B) = 0 := by
+      rw [adjoint_sub, sub_eq_zero]
+      exact congrArg Subtype.val h
+    exact Subtype.ext (sub_eq_zero.mp (eq_zero_of_gap_zero_of_adjoint_eq_zero Φ hΦ
+      (gap_zero_of_mem_stable Φ (sub_mem A.2 B.2)) h'))
+  refine ⟨hinj, ?_⟩
+  have hlin : Function.Injective (stableAdjoint Φ).toLinearMap := hinj
+  exact LinearMap.injective_iff_surjective.mp hlin
+
+/-- **The automorphism of the stable set.** Where the dual map is faithful, it acts on the
+stable zero-gap set as a unital algebra automorphism, with inverse
+`B ↦ Φ.apply B * (Φ.apply 1)⁻¹` (`stableAut_symm_apply`). Known in another form: Rahaman 2017,
+Thm 2.5, for unital trace-preserving channels (there a `*`-automorphism with inverse the
+adjoint; that case is `stable_star_inverse_of_unital`); here the premise is `DualFaithful`,
+which amplitude damping meets, and without it the restriction need not be injective
+(`stable_faithful_wall`). -/
+noncomputable def stableAut (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    stableZeroGap Φ ≃ₐ[ℂ] stableZeroGap Φ :=
+  AlgEquiv.ofBijective (stableAdjoint Φ) (stableAdjoint_bijective Φ hΦ)
+
+theorem stableAut_apply (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) (A : stableZeroGap Φ) :
+    ((stableAut Φ hΦ A : stableZeroGap Φ) : Matrix n n ℂ) = Φ.adjoint A := rfl
+
+/-- **At zero gap the channel undoes the dual map, up to `Φ.apply 1`.** If `gap Φ A = 0` then
+`Φ.apply (Φ.adjoint A) = A * Φ.apply 1`: each `K i * Φ.adjoint A` is `A * K i`
+(`gap_eq_zero_iff`). No faithfulness is used. -/
+theorem apply_adjoint_of_gap_zero (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (h : gap Φ A = 0) : Φ.apply (Φ.adjoint A) = A * Φ.apply 1 := by
+  have hc := (gap_eq_zero_iff Φ A).mp h
+  show ∑ i, Φ.kraus i * Φ.adjoint A * (Φ.kraus i)ᴴ = A * ∑ i, Φ.kraus i * 1 * (Φ.kraus i)ᴴ
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← hc i, Matrix.mul_one, Matrix.mul_assoc]
+
+/-- **The inverse of the stable automorphism.** Where the dual map is faithful, `Φ.apply 1` is
+positive definite (`dualFaithful_iff_posDef`), hence invertible, and the inverse of `stableAut`
+sends `B` to `Φ.apply B * (Φ.apply 1)⁻¹` (`apply_adjoint_of_gap_zero`). -/
+theorem stableAut_symm_apply (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ)
+    (B : stableZeroGap Φ) :
+    (((stableAut Φ hΦ).symm B : stableZeroGap Φ) : Matrix n n ℂ) =
+      Φ.apply B * (Φ.apply 1)⁻¹ := by
+  have hdet : IsUnit (Φ.apply 1).det :=
+    (Matrix.isUnit_iff_isUnit_det _).mp ((dualFaithful_iff_posDef Φ).mp hΦ).isUnit
+  obtain ⟨A, rfl⟩ := (stableAut Φ hΦ).surjective B
+  rw [AlgEquiv.symm_apply_apply, stableAut_apply,
+    apply_adjoint_of_gap_zero Φ (gap_zero_of_mem_stable Φ A.2), Matrix.mul_assoc,
+    Matrix.mul_nonsing_inv _ hdet, Matrix.mul_one]
+
+/-- **The dual map on the stable set, in four clauses.** Where the dual map is faithful, on
+`stableZeroGap Φ` it maps into the set, is injective, is onto, and is multiplicative. -/
+theorem stable_automorphism (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    (∀ A ∈ stableZeroGap Φ, Φ.adjoint A ∈ stableZeroGap Φ) ∧
+    (∀ A ∈ stableZeroGap Φ, ∀ B ∈ stableZeroGap Φ, Φ.adjoint A = Φ.adjoint B → A = B) ∧
+    (∀ B ∈ stableZeroGap Φ, ∃ A ∈ stableZeroGap Φ, Φ.adjoint A = B) ∧
+    (∀ A ∈ stableZeroGap Φ, ∀ B ∈ stableZeroGap Φ,
+      Φ.adjoint (A * B) = Φ.adjoint A * Φ.adjoint B) := by
+  refine ⟨fun A hA => adjoint_mem_stable Φ hA, fun A hA B hB h => ?_, fun B hB => ?_,
+    fun A _ B hB => adjoint_mul_of_gap_zero Φ (gap_zero_of_mem_stable Φ hB) A⟩
+  · have e : stableAdjoint Φ ⟨A, hA⟩ = stableAdjoint Φ ⟨B, hB⟩ := Subtype.ext h
+    exact congrArg Subtype.val ((stableAdjoint_bijective Φ hΦ).1 e)
+  · obtain ⟨A, hA⟩ := (stableAdjoint_bijective Φ hΦ).2 ⟨B, hB⟩
+    exact ⟨A, A.2, congrArg Subtype.val hA⟩
+
+end Stable
+
+/-! ## 8b. The unital case: one zero gap gives the other -/
+
+section Unital
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- For a unital channel (`Φ.apply 1 = 1`) the dual map keeps the trace:
+`trace (Φ.adjoint Y) = trace (Y * Φ.apply 1) = trace Y`. -/
+theorem trace_adjoint_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1)
+    (Y : Matrix n n ℂ) : (Φ.adjoint Y).trace = Y.trace := by
+  have e := Φ.trace_adjoint_eq Y 1
+  rwa [Matrix.mul_one, hu, Matrix.mul_one] at e
+
+/-- **For a unital channel, zero gap at `A` gives zero gap at `Aᴴ`.** The two gaps have the same
+trace (the dual map keeps the trace, and `trace (M * Mᴴ) = trace (Mᴴ * M)`), and the gap of `Aᴴ`
+is positive semidefinite (`gap_psd`), so it is zero. Amplitude damping, which is not unital,
+has a zero-gap matrix whose conjugate transpose has nonzero gap
+(`ampDamp_zeroGap_not_star_closed`). -/
+theorem gap_conjTranspose_eq_zero_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1)
+    {A : Matrix n n ℂ} (h : gap Φ A = 0) : gap Φ Aᴴ = 0 := by
+  have ht : (gap Φ Aᴴ).trace = (gap Φ A).trace := by
+    simp only [gap, gapOf]
+    rw [conjTranspose_conjTranspose, SymmetryLadderF.adjoint_conjTranspose,
+      conjTranspose_conjTranspose, Matrix.trace_sub, Matrix.trace_sub,
+      trace_adjoint_of_unital Φ hu, trace_adjoint_of_unital Φ hu,
+      Matrix.trace_mul_comm A Aᴴ, Matrix.trace_mul_comm (Φ.adjoint A) (Φ.adjoint A)ᴴ]
+  refine (gap_psd Φ Aᴴ).eq_zero_of_trace_eq_zero ?_
+  rw [ht, h, Matrix.trace_zero]
+
+/-- **For a unital channel the one-sided and two-sided multiplicative domains coincide**:
+`A ∈ multDomain Φ` exactly where `gap Φ A = 0` (`gap_conjTranspose_eq_zero_of_unital`). -/
+theorem mem_multDomain_iff_gap_zero_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1)
+    (A : Matrix n n ℂ) : A ∈ multDomain Φ ↔ gap Φ A = 0 :=
+  ⟨fun h => ((mem_multDomain Φ A).mp h).1,
+    fun h => (mem_multDomain Φ A).mpr ⟨h, gap_conjTranspose_eq_zero_of_unital Φ hu h⟩⟩
+
+/-- Every iterate of the dual map commutes with the conjugate transpose. -/
+theorem iterate_adjoint_conjTranspose (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (A : Matrix n n ℂ), Φ.adjoint^[k] Aᴴ = (Φ.adjoint^[k] A)ᴴ
+  | 0, _ => rfl
+  | k + 1, A => by
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
+        iterate_adjoint_conjTranspose Φ k A, SymmetryLadderF.adjoint_conjTranspose]
+
+/-- **For a unital channel the stable set is `*`-closed and `Φ.apply` inverts the dual map on
+it.** For `Φ.apply 1 = 1` and `A ∈ stableZeroGap Φ`: `Aᴴ ∈ stableZeroGap Φ`,
+`Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ` (this clause holds for every channel,
+`SymmetryLadderF.adjoint_conjTranspose`), and `Φ.apply (Φ.adjoint A) = A`. With `stableAut` (a
+unital channel has a faithful dual map, `faithful_of_unital`) this gives the automorphism part of
+Rahaman 2017, Thm 2.5 (a `*`-automorphism with inverse the adjoint), once the stable set is read as
+Rahaman's `M_{E^∞}` (`mem_stable_iff_iterate_gaps_of_unital` and the module head, item 9: the
+reading is not a theorem here). The splitting and the spectral part of that theorem are not proved
+here. Amplitude damping, not unital, has a stable set that is not `*`-closed
+(`ampDamp_stable_not_star_closed`). -/
+theorem stable_star_inverse_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1) :
+    ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ ∧ Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ ∧
+      Φ.apply (Φ.adjoint A) = A := by
+  intro A hA
+  refine ⟨(mem_stableZeroGap Φ _).mpr fun k => ?_, SymmetryLadderF.adjoint_conjTranspose Φ A,
+    ?_⟩
+  · rw [iterate_adjoint_conjTranspose]
+    exact gap_conjTranspose_eq_zero_of_unital Φ hu ((mem_stableZeroGap Φ A).mp hA k)
+  · rw [apply_adjoint_of_gap_zero Φ (gap_zero_of_mem_stable Φ hA), hu, Matrix.mul_one]
+
+/-- **For a unital channel the stable set is where both gaps of every iterate vanish.** For
+`Φ.apply 1 = 1`: `A ∈ stableZeroGap Φ` exactly where `gapOf (Φ.adjoint^[k]) A = 0` and
+`gapOf (Φ.adjoint^[k]) Aᴴ = 0` for every `k`. By `mem_iterZeroGap_iff` (the dual map is faithful,
+`faithful_of_unital`) and the `*`-closure of `stable_star_inverse_of_unital`. Read through Choi's
+characterization (two zero gaps are the multiplicative domain), this is the meet of the
+multiplicative domains of the iterated dual maps. -/
+theorem mem_stable_iff_iterate_gaps_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1)
+    (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔
+      ∀ k, gapOf (Φ.adjoint^[k]) A = 0 ∧ gapOf (Φ.adjoint^[k]) Aᴴ = 0 := by
+  have key : ∀ B, B ∈ stableZeroGap Φ ↔ ∀ k, gapOf (Φ.adjoint^[k]) B = 0 := fun B => by
+    rw [mem_stableZeroGap]
+    constructor
+    · intro h k
+      exact (mem_iterZeroGap_iff Φ (faithful_of_unital Φ hu) k B).mp
+        ((mem_iterZeroGap_iff_forall Φ k B).mpr fun j _ => h j)
+    · intro h j
+      exact (mem_iterZeroGap_iff_forall Φ (j + 1) B).mp
+        ((mem_iterZeroGap_iff Φ (faithful_of_unital Φ hu) (j + 1) B).mpr (h (j + 1))) j
+        (Nat.lt_succ_self j)
+  constructor
+  · intro hA k
+    exact ⟨(key A).mp hA k, (key Aᴴ).mp (stable_star_inverse_of_unital Φ hu A hA).1 k⟩
+  · intro h
+    exact (key A).mpr fun k => (h k).1
+
+end Unital
+
+/-! ## 9. Amplitude damping: faithful, no faithful invariant state, its stable set -/
+
+section AmpDampChecks
+
+open SymmetryLadderD
+
+/-- `Φ(1) = K₀K₀ᴴ + K₁K₁ᴴ = diag(34/25, 16/25)` for amplitude damping. -/
+theorem ampDamp_apply_one :
+    ampDamp.apply 1 = diagonal fun i => (((![34 / 25, 16 / 25] : Fin 2 → ℝ) i : ℝ) : ℂ) := by
+  rw [ampDamp_apply]
+  ext a b
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases a <;> fin_cases b <;> norm_num [K0, K1, K1d, Matrix.diagonal_apply]
+
+/-- **Amplitude damping has a faithful dual map and is not unital.** `Φ(1) = diag(34/25, 16/25)`
+is positive definite and is not `1`. So `faithful_of_unital`'s premise is sufficient, not
+needed. -/
+theorem ampDamp_faithful_not_unital : DualFaithful ampDamp ∧ ampDamp.apply 1 ≠ 1 := by
+  refine ⟨?_, fun h => ?_⟩
+  · rw [dualFaithful_iff_posDef, ampDamp_apply_one]
+    exact IsPosDef.diagonal fun i => by fin_cases i <;> norm_num
+  · rw [ampDamp_apply_one] at h
+    have h00 := congrFun (congrFun h 0) 0
+    norm_num at h00
+
+theorem ampDamp_faithful : DualFaithful ampDamp := ampDamp_faithful_not_unital.1
+
+/-- The `(1, 1)` entry of the channel: `(Φ ρ) 1 1 = (16/25) ρ 1 1`. -/
+theorem ampDamp_apply_11 (ρ : Matrix (Fin 2) (Fin 2) ℂ) :
+    (ampDamp.apply ρ) 1 1 = 16 / 25 * ρ 1 1 := by
+  rw [ampDamp_apply]
+  simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two]
+  norm_num [K0, K1, K1d]
+  ring
+
+/-- **Faithful dual map, no faithful invariant state.** Amplitude damping has a faithful dual
+map, and no positive definite `ρ` has `Φ ρ = ρ` (the `(1, 1)` entry would be
+`(16/25) ρ 1 1 = ρ 1 1`). So `DualFaithful` (the premise of the stable automorphism) does not give
+the faithful invariant state of `fixed_iff_commute_of_faithful_state`, while that state gives
+`DualFaithful` (`dualFaithful_of_faithful_state`): the state is the strictly stronger premise. -/
+theorem ampDamp_faithful_without_faithful_state :
+    DualFaithful ampDamp ∧ ¬ ∃ ρ : Matrix (Fin 2) (Fin 2) ℂ, ampDamp.apply ρ = ρ ∧ IsPosDef ρ := by
+  refine ⟨ampDamp_faithful, ?_⟩
+  rintro ⟨ρ, h, hpd⟩
+  have e : 16 / 25 * ρ 1 1 = ρ 1 1 := by rw [← ampDamp_apply_11, h]
+  have h11 : ρ 1 1 = 0 := by linear_combination (-25 / 9 : ℂ) * e
+  have hpos := hpd.diag_pos 1
+  rw [h11, Complex.zero_re] at hpos
+  exact lt_irrefl 0 hpos
+
+/-- The iterates of the dual map on `!![c, d; 0, c]`: `!![c, (4/5)^k d; 0, c]`. -/
+theorem ampDamp_iterate_zeroGap (c d : ℂ) :
+    ∀ k, ampDamp.adjoint^[k] !![c, d; 0, c] = !![c, (4 / 5) ^ k * d; 0, c]
+  | 0 => by simp
+  | k + 1 => by
+      rw [Function.iterate_succ_apply', ampDamp_iterate_zeroGap c d k, ampDamp_adjoint_zeroGap]
+      have e : (4 / 5 : ℂ) * ((4 / 5) ^ k * d) = (4 / 5) ^ (k + 1) * d := by ring
+      rw [e]
+
+/-- **The stable set of amplitude damping** is its zero-gap set, `!![c, d; 0, c]`. -/
+theorem ampDamp_mem_stable_iff (Y : Matrix (Fin 2) (Fin 2) ℂ) :
+    Y ∈ stableZeroGap ampDamp ↔ ∃ c d : ℂ, Y = !![c, d; 0, c] := by
+  constructor
+  · intro h
+    exact (ampDamp_gap_zero_iff Y).mp (gap_zero_of_mem_stable ampDamp h)
+  · rintro ⟨c, d, rfl⟩
+    rw [mem_stableZeroGap]
+    intro k
+    rw [ampDamp_iterate_zeroGap]
+    exact (ampDamp_gap_zero_iff _).mpr ⟨c, _, rfl⟩
+
+/-- **The stable set of amplitude damping is not `*`-closed**, so the automorphism there is not a
+`*`-automorphism as in the unital case (`stable_star_inverse_of_unital`). -/
+theorem ampDamp_stable_not_star_closed :
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableZeroGap ampDamp ∧
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ ∉ stableZeroGap ampDamp :=
+  ⟨(ampDamp_mem_stable_iff _).mpr ⟨0, 1, rfl⟩,
+    fun h => ampDamp_zeroGap_not_star_closed.2 (gap_zero_of_mem_stable ampDamp h)⟩
+
+/-- **The automorphism for amplitude damping**: `!![c, d; 0, c] ↦ !![c, (4/5) d; 0, c]`, with
+preimage `!![c, (5/4) d; 0, c]`. It is invertible and does not preserve the size of `d`. -/
+theorem ampDamp_stableAut_apply (c d : ℂ) (h : !![c, d; 0, c] ∈ stableZeroGap ampDamp) :
+    ((stableAut ampDamp ampDamp_faithful ⟨!![c, d; 0, c], h⟩ : stableZeroGap ampDamp) :
+      Matrix (Fin 2) (Fin 2) ℂ) = !![c, 4 / 5 * d; 0, c] ∧
+    ampDamp.adjoint !![c, 5 / 4 * d; 0, c] = !![c, d; 0, c] := by
+  refine ⟨(stableAut_apply _ _ _).trans (ampDamp_adjoint_zeroGap c d), ?_⟩
+  rw [ampDamp_adjoint_zeroGap]
+  have e : (4 / 5 : ℂ) * (5 / 4 * d) = d := by ring
+  rw [e]
+
+end AmpDampChecks
+
+/-! ## 10. Wall: an invariant state that is not faithful -/
+
+section StateWall
+
+open SymmetryLadderF (wallChannel A3 restState)
+
+/-- **`wallChannel` has no faithful invariant state**: by `fixed_iff_commute_of_faithful_state`
+such a state would make the fixed `A3 = diag(0, 1/2, 1)` commute with every Kraus operator,
+which it does not (`SymmetryLadderF.wall_fixed_not_square`). -/
+theorem wallChannel_no_faithful_state :
+    ¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, wallChannel.apply ρ = ρ ∧ IsPosDef ρ := by
+  rintro ⟨ρ, h, hρ⟩
+  exact SymmetryLadderF.wall_fixed_not_square.2.2
+    ((fixed_iff_commute_of_faithful_state _ h hρ _).mp SymmetryLadderF.wall_fixed_not_square.1)
+
+/-- **Wall for the faithfulness of the invariant state.** `wallChannel` fixes the positive
+semidefinite state `|0⟩⟨0|`, which is not positive definite, and its dual map fixes
+`A3 = diag(0, 1/2, 1)`, which does not commute with every Kraus operator. So
+`fixed_iff_commute_of_faithful_state` needs the invariant state positive definite. -/
+theorem faithful_state_wall :
+    wallChannel.apply restState = restState ∧ IsPosSemidef restState ∧ ¬ IsPosDef restState ∧
+    wallChannel.adjoint A3 = A3 ∧ ¬ ∀ i, A3 * wallChannel.kraus i = wallChannel.kraus i * A3 :=
+  ⟨SymmetryLadderF.wallChannel_apply_restState,
+    IsPosSemidef.diagonal fun i => by fin_cases i <;> norm_num,
+    fun hpd => wallChannel_no_faithful_state ⟨_, SymmetryLadderF.wallChannel_apply_restState, hpd⟩,
+    SymmetryLadderF.wall_fixed_not_square.1, SymmetryLadderF.wall_fixed_not_square.2.2⟩
+
+/-- **Wall for the faithful invariant state of `fixed_mem_multDomain_of_faithful_state`.**
+`wallChannel` has no faithful invariant state (the premise refuted), its dual map fixes
+`A3 = diag(0, 1/2, 1)`, and the gap of `A3` is not zero, so `A3` is outside the multiplicative
+domain. -/
+theorem wall_fixed_not_multDomain :
+    (¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, wallChannel.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    wallChannel.adjoint A3 = A3 ∧ gap wallChannel A3 ≠ 0 ∧ A3 ∉ multDomain wallChannel := by
+  have hg : gap wallChannel A3 ≠ 0 := fun h => SymmetryLadderF.wall_fixed_not_square.2.2
+    fun i => by
+      have e := (gap_eq_zero_iff _ A3).mp h i
+      rwa [SymmetryLadderF.wall_fixed_not_square.1] at e
+  exact ⟨wallChannel_no_faithful_state, SymmetryLadderF.wall_fixed_not_square.1, hg,
+    fun hm => hg ((mem_multDomain _ _).mp hm).1⟩
+
+/-- **`tiltChannel` has no faithful invariant state**: by `fixed_iff_commute_of_faithful_state`
+such a state would make the fixed `H = diag(0, 16/25, 1)` commute with every Kraus operator,
+which it does not (`SymmetryLadderF.tilt_not_commute`). -/
+theorem tilt_no_faithful_state :
+    ¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, SymmetryLadderF.tiltChannel.apply ρ = ρ ∧ IsPosDef ρ := by
+  rintro ⟨ρ, h, hρ⟩
+  exact SymmetryLadderF.tilt_not_commute
+    ((fixed_iff_commute_of_faithful_state _ h hρ _).mp SymmetryLadderF.tilt_adjoint_H)
+
+/-- **Wall for the faithful invariant state of `covariant_exp_of_fixed_of_faithful_state`.**
+`tiltChannel` has no faithful invariant state (the premise refuted); its dual map fixes the
+Hermitian `H = diag(0, 16/25, 1)`; and the channel is not covariant under
+`X ↦ U * X * Uᴴ` for the unitary `U = exp ((π * I) • H)`
+(`SymmetryLadderF.wall_conserved_not_symmetry`). -/
+theorem exp_symmetry_state_wall :
+    (¬ ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, SymmetryLadderF.tiltChannel.apply ρ = ρ ∧ IsPosDef ρ) ∧
+    SymmetryLadderF.tiltHᴴ = SymmetryLadderF.tiltH ∧
+    SymmetryLadderF.tiltChannel.adjoint SymmetryLadderF.tiltH = SymmetryLadderF.tiltH ∧
+    ¬ ∀ X, SymmetryLadderF.tiltChannel.apply
+        (NormedSpace.exp (((Real.pi : ℂ) * Complex.I) • SymmetryLadderF.tiltH) * X *
+          (NormedSpace.exp (((Real.pi : ℂ) * Complex.I) • SymmetryLadderF.tiltH))ᴴ) =
+      NormedSpace.exp (((Real.pi : ℂ) * Complex.I) • SymmetryLadderF.tiltH) *
+        SymmetryLadderF.tiltChannel.apply X *
+          (NormedSpace.exp (((Real.pi : ℂ) * Complex.I) • SymmetryLadderF.tiltH))ᴴ :=
+  ⟨tilt_no_faithful_state, SymmetryLadderF.tiltH_conjTranspose, SymmetryLadderF.tilt_adjoint_H,
+    SymmetryLadderF.wall_conserved_not_symmetry.2.2.2.2⟩
+
+end StateWall
+
+/-! ## Wall: without faithfulness the zero-gap sets of the iterates are not nested -/
+
+section ShiftWall
+
+open SymmetryLadderD (Stochastic)
+
+/-- The deterministic chain `0 → 1 → 2 → 2`. -/
+noncomputable def shift3 : Fin 3 → Fin 3 → ℝ := ![![0, 1, 0], ![0, 0, 1], ![0, 0, 1]]
+
+theorem shift3_stochastic : Stochastic shift3 where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [shift3]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [shift3, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev shiftChannel : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3) :=
+  SymmetryLadderF.classicalChannel shift3_stochastic
+
+theorem shift_adjoint_E01 : shiftChannel.adjoint (single 0 1 1) = 0 := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [single_apply, Fin.sum_univ_three]
+
+theorem shift_adjoint_E11 : shiftChannel.adjoint (single 1 1 1) = single 0 0 1 := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [single_apply, shift3]
+
+theorem shift_adjoint_E00 : shiftChannel.adjoint (single 0 0 1) = 0 := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [single_apply, shift3]
+
+/-- **Wall.** For the chain `0 → 1 → 2 → 2` as a channel, `|0⟩⟨1|` has nonzero gap for the dual
+map and zero gap for its square; and the dual map sends the positive semidefinite `|0⟩⟨0|` to
+`0`, so it is not faithful. Without faithfulness the zero-gap sets of the iterates are not
+nested. -/
+theorem shift_wall :
+    gap shiftChannel (single 0 1 1) ≠ 0 ∧
+    gapOf (shiftChannel.adjoint^[2]) (single 0 1 1) = 0 ∧
+    shiftChannel.adjoint (single 0 0 1) = 0 ∧ (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ≠ 0 := by
+  have hsq : (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * single 0 1 1 = single 1 1 1 := by
+    rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+  have hne : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ≠ 0 := by
+    intro h
+    have := congrFun (congrFun h 0) 0
+    simp at this
+  refine ⟨?_, ?_, shift_adjoint_E00, hne⟩
+  · show shiftChannel.adjoint ((single 0 1 1)ᴴ * single 0 1 1) -
+        (shiftChannel.adjoint (single 0 1 1))ᴴ * shiftChannel.adjoint (single 0 1 1) ≠ 0
+    rw [hsq, shift_adjoint_E11, shift_adjoint_E01, conjTranspose_zero, Matrix.zero_mul, sub_zero]
+    exact hne
+  · show shiftChannel.adjoint (shiftChannel.adjoint ((single 0 1 1)ᴴ * single 0 1 1)) -
+        (shiftChannel.adjoint (shiftChannel.adjoint (single 0 1 1)))ᴴ *
+          shiftChannel.adjoint (shiftChannel.adjoint (single 0 1 1)) = 0
+    rw [hsq, shift_adjoint_E11, shift_adjoint_E00, shift_adjoint_E01, adjoint_zero,
+      conjTranspose_zero, Matrix.zero_mul, sub_zero]
+
+/-- **Wall for the faithfulness premise of `stableAut`.** For the chain `0 → 1 → 2 → 2` as a
+channel, the dual map is not faithful (the premise refuted: it sends the positive semidefinite
+`|0⟩⟨0|` to `0`); `|0⟩⟨0|` is in the stable zero-gap set (its gap is `Φ.adjoint |0⟩⟨0| = 0`, and
+every later iterate is `0`), the dual map sends it to `0`, and it is not `0`. So the dual map
+restricted to the stable set is not injective. -/
+theorem stable_faithful_wall :
+    ¬ DualFaithful shiftChannel ∧
+    (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ stableZeroGap shiftChannel ∧
+    shiftChannel.adjoint (single 0 0 1) = 0 ∧ (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ≠ 0 ∧
+    ¬ Function.Injective (stableAdjoint shiftChannel) := by
+  have hne : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ≠ 0 := by
+    intro h
+    have := congrFun (congrFun h 0) 0
+    simp at this
+  have hpsd : IsPosSemidef (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+    have e : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) * (single 0 0 1)ᴴ = single 0 0 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [← e]
+    exact IsPosSemidef.gram_left _
+  have hmem : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ stableZeroGap shiftChannel := by
+    refine (mem_stableZeroGap _ _).mpr fun k => ?_
+    cases k with
+    | zero =>
+        show shiftChannel.adjoint ((single 0 0 1)ᴴ * single 0 0 1) -
+          (shiftChannel.adjoint (single 0 0 1))ᴴ * shiftChannel.adjoint (single 0 0 1) = 0
+        rw [conjTranspose_single, single_mul_single_same, star_one, mul_one, shift_adjoint_E00,
+          conjTranspose_zero, Matrix.zero_mul, sub_zero]
+    | succ k =>
+        rw [Function.iterate_succ_apply, shift_adjoint_E00, iterate_adjoint_zero]
+        exact gap_zero _
+  refine ⟨fun hΦ => hne (hΦ _ hpsd shift_adjoint_E00), hmem, shift_adjoint_E00, hne,
+    fun hinj => hne ?_⟩
+  have e : stableAdjoint shiftChannel ⟨single 0 0 1, hmem⟩ = stableAdjoint shiftChannel 0 := by
+    rw [map_zero]
+    exact Subtype.ext shift_adjoint_E00
+  exact congrArg Subtype.val (hinj e)
+
+end ShiftWall
+
+end SymmetryLadderI
+
+open SymmetryLadderI in
+#print axioms intertwine_sum_sq
+open SymmetryLadderI in
+#print axioms gap_eq_sum_sq
+open SymmetryLadderI in
+#print axioms gap_psd
+open SymmetryLadderI in
+#print axioms commutator_sum_sq_by_intertwine
+open SymmetryLadderI in
+#print axioms gap_eq_zero_iff
+open SymmetryLadderI in
+#print axioms adjoint_mul_of_gap_zero
+open SymmetryLadderI in
+#print axioms zeroGap
+open SymmetryLadderI in
+#print axioms classical_gap_of_conserved
+open SymmetryLadderI in
+#print axioms conj_gap_zero
+open SymmetryLadderI in
+#print axioms ampDamp_gap_zero_iff
+open SymmetryLadderI in
+#print axioms ampDamp_two_sided_iff
+open SymmetryLadderI in
+#print axioms zeroGap_iterates_stabilize
+open SymmetryLadderI in
+#print axioms faithful_of_unital
+open SymmetryLadderI in
+#print axioms shift_wall
+open SymmetryLadderI in
+#print axioms gap_eq_zero_iff_mul_right
+open SymmetryLadderI in
+#print axioms gap_conjTranspose_eq_zero_iff_mul_left
+open SymmetryLadderI in
+#print axioms ampDamp_left_mul_wall
+open SymmetryLadderI in
+#print axioms multDomainHom
+open SymmetryLadderI in
+#print axioms mem_multDomain_iff_mul
+open SymmetryLadderI in
+#print axioms conj_multDomain_ne_fixed
+open SymmetryLadderI in
+#print axioms psd_eq_zero_of_trace_mul_posDef
+open SymmetryLadderI in
+#print axioms dualFaithful_iff_posDef
+open SymmetryLadderI in
+#print axioms ampDamp_faithful_not_unital
+open SymmetryLadderI in
+#print axioms fixed_iff_commute_of_faithful_state
+open SymmetryLadderI in
+#print axioms fixed_iff_commute_of_unital
+open SymmetryLadderI in
+#print axioms covariant_of_fixed_of_faithful_state
+open SymmetryLadderI in
+#print axioms ampDamp_faithful_without_faithful_state
+open SymmetryLadderI in
+#print axioms faithful_state_wall
+open SymmetryLadderI in
+#print axioms iterZeroGap_stable_from_sq
+open SymmetryLadderI in
+#print axioms zeroGap_iterates_stabilize_by_sq
+open SymmetryLadderI in
+#print axioms mem_stableZeroGap_iff_sq
+open SymmetryLadderI in
+#print axioms stableAut
+open SymmetryLadderI in
+#print axioms stable_automorphism
+open SymmetryLadderI in
+#print axioms ampDamp_mem_stable_iff
+open SymmetryLadderI in
+#print axioms ampDamp_stableAut_apply
+open SymmetryLadderI in
+#print axioms classical_apply_eq
+open SymmetryLadderI in
+#print axioms conj_fixed_iff_commute
+open SymmetryLadderI in
+#print axioms dualFaithful_of_faithful_state
+open SymmetryLadderI in
+#print axioms fixed_mem_multDomain_of_faithful_state
+open SymmetryLadderI in
+#print axioms faithful_state_not_unital
+open SymmetryLadderI in
+#print axioms apply_adjoint_of_gap_zero
+open SymmetryLadderI in
+#print axioms stableAut_symm_apply
+open SymmetryLadderI in
+#print axioms gap_conjTranspose_eq_zero_of_unital
+open SymmetryLadderI in
+#print axioms mem_multDomain_iff_gap_zero_of_unital
+open SymmetryLadderI in
+#print axioms stable_star_inverse_of_unital
+open SymmetryLadderI in
+#print axioms wall_fixed_not_multDomain
+open SymmetryLadderI in
+#print axioms stable_faithful_wall
+open SymmetryLadderI in
+#print axioms covariant_exp_of_fixed_of_faithful_state
+open SymmetryLadderI in
+#print axioms faithful_state_not_unital_not_scalar
+open SymmetryLadderI in
+#print axioms mem_stable_iff_iterate_gaps_of_unital
+open SymmetryLadderI in
+#print axioms tilt_no_faithful_state
+open SymmetryLadderI in
+#print axioms exp_symmetry_state_wall

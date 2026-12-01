@@ -1,0 +1,55 @@
+{"name": "Becoming.CascadeError.actsOf_turns", "uses": ["Becoming.CascadeError.acts_cons"]}
+{"name": "Becoming.CascadeError.acts_cons", "uses": ["Becoming.Naturals.ne_of_lt"]}
+{"name": "Becoming.CascadeError.alternate_level", "uses": ["Becoming.CascadeError.alternate_succ"]}
+{"name": "Becoming.CascadeError.alternate_succ", "uses": []}
+{"name": "Becoming.CascadeError.apart", "uses": []}
+{"name": "Becoming.CascadeError.binom_middle", "uses": ["Becoming.CascadeError.binom_mono", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.CascadeError.binom_mono", "uses": ["Becoming.Loops.binom_zero"]}
+{"name": "Becoming.CascadeError.cascadeRight_snoc", "uses": ["Becoming.CascadeError.ones_snoc_false", "Becoming.CascadeError.zeros_snoc_false"]}
+{"name": "Becoming.CascadeError.cascadeWrong_snoc", "uses": ["Becoming.CascadeError.ones_snoc_true", "Becoming.CascadeError.zeros_snoc_true"]}
+{"name": "Becoming.CascadeError.cascade_masses", "uses": ["Becoming.CascadeError.expect_pairs", "Becoming.CascadeError.led_of_fits", "Becoming.CascadeError.total_by_lead", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.whole_typical"]}
+{"name": "Becoming.CascadeError.cascade_ratio", "uses": ["Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.expect_pairs", "uses": ["Becoming.CascadeError.expect_succ", "Becoming.Naturals.two_mul", "Becoming.add_mul_split", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.expect_succ", "uses": ["Becoming.Typicality.total_extend", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn", "Becoming.total_congr"]}
+{"name": "Becoming.CascadeError.fits_actsOf", "uses": ["Becoming.CascadeError.fits_step"]}
+{"name": "Becoming.CascadeError.fits_step", "uses": ["Becoming.CascadeError.hear_eq", "Becoming.CascadeError.hear_of_right", "Becoming.CascadeError.hear_of_wrong", "Becoming.CascadeError.led_of_fits", "Becoming.CascadeError.ones_snoc_false", "Becoming.CascadeError.ones_snoc_true", "Becoming.CascadeError.zeros_snoc_false", "Becoming.CascadeError.zeros_snoc_true"]}
+{"name": "Becoming.CascadeError.fits_turns", "uses": ["Becoming.CascadeError.fits_step"]}
+{"name": "Becoming.CascadeError.floor_walls", "uses": []}
+{"name": "Becoming.CascadeError.ge_counted_wall", "uses": []}
+{"name": "Becoming.CascadeError.hear_eq", "uses": []}
+{"name": "Becoming.CascadeError.hear_of_right", "uses": ["Becoming.CascadeError.hear_eq", "Becoming.CascadeError.led_of_fits"]}
+{"name": "Becoming.CascadeError.hear_of_wrong", "uses": []}
+{"name": "Becoming.CascadeError.heard_below_one", "uses": ["Becoming.CascadeError.cascade_ratio", "Becoming.CascadeError.masses_whole", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.heard_closed", "uses": ["Becoming.CascadeError.wrong_closed", "Becoming.add_mul_split", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.heard_excess", "uses": ["Becoming.CascadeError.heard_closed", "Becoming.Naturals.sub_add_cancel", "Becoming.add_mul_split", "Becoming.add_right_cancel", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.heard_fair", "uses": ["Becoming.CascadeError.heard_excess"]}
+{"name": "Becoming.CascadeError.heard_floor", "uses": ["Becoming.CascadeError.heard_excess", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.CascadeError.heard_ge_counted", "uses": ["Becoming.CascadeError.binom_middle", "Becoming.CascadeError.heard_step", "Becoming.JudgingTogether.jury_step", "Becoming.Naturals.mul_pow_eq", "Becoming.le_of_add_le_add_right", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.heard_share", "uses": ["Becoming.CascadeError.expect_pairs", "Becoming.CascadeError.expect_succ", "Becoming.CascadeError.maj_of_fits", "Becoming.CascadeError.total_by_lead", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.whole_typical"]}
+{"name": "Becoming.CascadeError.heard_share_turns", "uses": ["Becoming.CascadeError.actsOf_turns", "Becoming.CascadeError.heard_share", "Becoming.ConditionalWeights.mass_congr"]}
+{"name": "Becoming.CascadeError.heard_step", "uses": ["Becoming.CascadeError.heard_step_split", "Becoming.Naturals.sub_add_cancel", "Becoming.add_mul_split", "Becoming.add_right_cancel", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.heard_step_split", "uses": ["Becoming.Naturals.two_mul", "Becoming.add_mul_split", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.heard_tends", "uses": ["Becoming.CascadeError.heard_excess", "Becoming.CascadeError.square_split", "Becoming.Loops.pow_mul_nat", "Becoming.Naturals.add_sub_cancel_left", "Becoming.ReadInTime.powers_eq_pow", "Becoming.mul_assoc_nat", "Becoming.powers_outgrow"]}
+{"name": "Becoming.CascadeError.heard_vs_counted", "uses": ["Becoming.CascadeError.heard_floor", "Becoming.JudgingTogether.jury_vanishes"]}
+{"name": "Becoming.CascadeError.hearing_reads_own", "uses": []}
+{"name": "Becoming.CascadeError.led_of_fits", "uses": ["Becoming.CascadeError.apart", "Becoming.CascadeError.not_two_le_one"]}
+{"name": "Becoming.CascadeError.locked_right", "uses": ["Becoming.CascadeError.hear_of_right", "Becoming.CascadeError.right_lead_holds", "Becoming.Turns.acts_alike_along", "Becoming.Turns.lawAlikeAlong_of_along", "Becoming.le_dest"]}
+{"name": "Becoming.CascadeError.locked_wrong", "uses": ["Becoming.CascadeError.hear_of_wrong", "Becoming.CascadeError.wrong_lead_holds", "Becoming.Turns.acts_alike_along", "Becoming.Turns.lawAlikeAlong_of_along", "Becoming.le_dest"]}
+{"name": "Becoming.CascadeError.maj_of_fits", "uses": ["Becoming.Naturals.two_mul", "Becoming.Typicality.ones_add_zeros"]}
+{"name": "Becoming.CascadeError.masses_whole", "uses": ["Becoming.CascadeError.expect_pairs", "Becoming.Typicality.total_weight", "Becoming.total_congr"]}
+{"name": "Becoming.CascadeError.no_fixed_member", "uses": ["Becoming.CascadeError.alternate_level", "Becoming.CascadeError.fits_turns", "Becoming.CascadeError.hear_eq", "Becoming.CascadeError.led_of_fits"]}
+{"name": "Becoming.CascadeError.not_two_le_one", "uses": []}
+{"name": "Becoming.CascadeError.ones_snoc_false", "uses": []}
+{"name": "Becoming.CascadeError.ones_snoc_true", "uses": []}
+{"name": "Becoming.CascadeError.own_before_lead", "uses": ["Becoming.CascadeError.hear_eq"]}
+{"name": "Becoming.CascadeError.right_closed", "uses": ["Becoming.CascadeError.square_split", "Becoming.add_mul_split", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.right_lead_holds", "uses": ["Becoming.CascadeError.cascadeRight_snoc", "Becoming.CascadeError.hear_of_right"]}
+{"name": "Becoming.CascadeError.scripted_fixed_member", "uses": ["Becoming.CascadeError.locked_wrong"]}
+{"name": "Becoming.CascadeError.square_split", "uses": ["Becoming.Naturals.two_mul", "Becoming.add_mul_split"]}
+{"name": "Becoming.CascadeError.start_depends_on_world", "uses": []}
+{"name": "Becoming.CascadeError.three_five_eleven", "uses": []}
+{"name": "Becoming.CascadeError.total_by_lead", "uses": ["Becoming.CascadeError.fits_actsOf", "Becoming.total_congr"]}
+{"name": "Becoming.CascadeError.wrong_closed", "uses": ["Becoming.CascadeError.square_split", "Becoming.add_mul_split", "Becoming.mul_turn"]}
+{"name": "Becoming.CascadeError.wrong_lead_holds", "uses": ["Becoming.CascadeError.cascadeWrong_snoc", "Becoming.CascadeError.hear_of_wrong"]}
+{"name": "Becoming.CascadeError.zeros_snoc_false", "uses": []}
+{"name": "Becoming.CascadeError.zeros_snoc_true", "uses": []}

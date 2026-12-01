@@ -209,7 +209,7 @@
     "amounts-by-unit-matchings": {
       "region": "root",
       "base": "old-base",
-      "note": "UnitMatchings U1b: amounts, the root's second sort, by their interface: balance represented by selected frame matchings, both ways; the crossing laws at a rise; the residual counts and dissipation; not derived, the residual units accounting"
+      "note": "UnitMatchings U1b: amounts, counted in a supplied unit, by their interface: balance represented by selected frame matchings, both ways; the crossing laws at a rise; the residual counts and dissipation; not derived, the residual units accounting"
     },
     "any-number-of-drawers-in-turn": {
       "region": "retire",
@@ -330,6 +330,16 @@
       "region": "life",
       "base": "general",
       "note": "SelectionHorizon: read with the share a strict lock leaves the others below every bound; read against it both kinds keep a share exactly when the reading gaps are bounded"
+    },
+    "what-lasts-closes-loops-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: where no consumed condition falls by w across w steps (a capacity gives w = cap+1), a list closed under feeding closes a loop of feeding in time within every length·w steps; FiniteCycles.returns_in_time; the capacity bound is exact at two members"
+    },
+    "what-lasts-is-fed-from-within-through-a-loop": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: members consuming required conditions beyond their starting stocks in a list closed under feeding are reached from an internal feeding loop, plural where none gives back to its consumed condition"
     },
     "causal-models-as-processes": {
       "region": "knowing",
@@ -1371,10 +1381,10 @@
       "base": "old-base",
       "note": "under dissipation"
     },
-    "non-possessive-generative-coupling-and-love-field": {
+    "non-possessive-support": {
       "region": "significance",
       "base": "periphery",
-      "note": "GenerativeViability LoveField & LoveFieldBridges (#21): 0-axiom L1 care cone, anti-martyrdom, possessive vs enabling fiber split, non-definition plurality, self-effacing handoff, symmetric vulnerability-tolerant careFieldGate, L2 stochastic capacity & FEP walls, L3 intrusive definition disturbance, and universal not_entails firewall"
+      "note": "GenerativeViability NonPossessiveSupport (#21): 0-axiom L1 care cone, anti-martyrdom, possessive vs enabling fiber split, non-definition plurality, self-effacing handoff, symmetric vulnerability-tolerant careFieldGate, L2 FEP walls, L3 intrusive definition disturbance, and the joint witness the core not_entails schemas take"
     },
     "normal-forms-need-decided-apartness": {
       "region": "root",
@@ -1901,6 +1911,11 @@
       "base": "old-base",
       "note": "SelectionHorizon: the drawers' selected rise ends their condition by a computed bound; the whole then selects against drawing where the holders' condition is their own, and every group ends where it is shared"
     },
+    "a-certified-drain-lets-nothing-outlast-its-stock": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: after a certified drain starts, each stretch of positive uptake is bounded by its starting stock, and groups that need the shared condition at the failed gate leave no offspring"
+    },
     "selection-right-exactly-where-read": {
       "region": "knowing",
       "base": "general",
@@ -2009,7 +2024,7 @@
     "standings-not-read-off-the-occurrence-model": {
       "region": "root",
       "base": "grammar",
-      "note": "UnreadStandings DU: the occurrence model's selected relations agree at a finer unit, so for k ≠ 1 no reading gives a positive standing in both; in still worlds every relabelling keeping sign and order, so none up to a unit"
+      "note": "UnreadStandings DU: the occurrence model's selected relations agree at a finer unit, so for k ≠ 1 no reading gives a positive standing in both; in still worlds every relabelling keeping sign and order, so none up to a unit; with exchange too, on any class holding two premised worlds with taking"
     },
     "steps-met-again-after-a-fall": {
       "region": "collective",
@@ -2549,7 +2564,7 @@
     "when-to-inquire-and-when-to-respond": {
       "region": "knowing",
       "base": "periphery",
-      "note": "InquiryChoice; core GuardHorizon choice from readings"
+      "note": "InquiryChoice, the choice criterion for readings in Becoming.Keeping, and its admissible-move case in GuardHorizon"
     },
     "where-a-formations-acts-return": {
       "region": "knowing",
@@ -2625,6 +2640,16 @@
       "region": "map",
       "base": "old-base",
       "note": "Wholes"
+    },
+    "wholes-close-loops-in-time-at-their-own-scale": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts across scales: grouped into wholes, a lasting composition closes loops of wholes in time within every wholes·w steps from its members' premises alone; loops go up towers; lift where members are kept apart, not where merged (exchange-once pair as one whole); FiniteCycles.PredecessorsWithin.regroup"
+    },
+    "loops-do-not-join-a-composition": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: two pairs meet the capacity form at capacity one with disjoint feeding closures and no common feeder; members all requiring one condition falling by less than the stretch have a common feeder"
     },
     "widening-along-a-reading": {
       "region": "significance",
@@ -2884,7 +2909,7 @@
     "lax-multi-scale-viability": {
       "region": "map",
       "base": "general",
-      "note": "MultiScaleViability P1C: lax (π, σ) viability simulation, kernel transfer, vertical tower composition with epoch_compat + Lipschitz modulus, and non-lumping 2-scale witness"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical path composition from lower restart at upper block starts, epoch compatibility, a monotone projection modulus, lower absorption and directed path transport, and non-lumping 2-scale witness; at unit stride a macro certificate, boundary absorption and the excursion guard margin make the certified set a fine certificate. At unit stride a relational macro closes at Δ iff its reach margin holds at Δ and some monotone γ with γ Δ ≤ Δ places every reached pair of fine trace length and final reading in the restart greatest fixed point for gains (γ, id) and zero slacks."
     },
     "open-interface-composition-and-replacement": {
       "region": "map",
@@ -2894,7 +2919,7 @@
     "polynomial-dynamic-interfaces-and-coupled-laxity": {
       "region": "map",
       "base": "general",
-      "note": "PolyComposition L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification vs. self-blinding, epoch- and reserve-serialized concurrent reconfig, and coupled-substrate LaxSim small-gain"
+      "note": "PolyComposition L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification vs. self-blinding, epoch- and reserve-serialized concurrent reconfig, and coupled-substrate LaxSim small-gain. Held-step witnesses supply path coarsening of a unit substrate or open part, with time-independent outer fine and macro epochs for the open part."
     },
     "interventional-causal-abstraction-and-goodhart": {
       "region": "knowing",
@@ -2949,7 +2974,7 @@
     "master-alignment-spine-and-sharpness": {
       "region": "map",
       "base": "general",
-      "note": "AlignmentSpine L5: 0-axiom 3-pillar OpenComposition master alignment spine, inhabited-Int hide and live replacement witnesses, failure/metaethical dichotomy, and CE01-CE15 sharpness counter-models"
+      "note": "AlignmentSpine L5: 0-axiom 3-pillar OpenComposition master alignment spine, inhabited-Int hide and live replacement witnesses, failure/metaethical dichotomy, and eleven counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take"
     },
     "selection-through-couplings-at-a-coarser-step": {
       "region": "knowing",
@@ -3086,10 +3111,25 @@
       "base": "general",
       "note": "Becoming.DownstreamConcernAndMediatedReturn: chain-context concern acquisition, tripartite separation, and L-hop mediated return"
     },
-    "universal-process-kernel-and-periodic-table": {
+    "universal-process-kernel-and-classicality-separations": {
       "region": "knowing",
       "base": "periphery",
-      "note": "Tier 0a Becoming.Frame + Tier 0b UniversalKernel (#20): proved-once DPI, ContractiveTube certificates, L3 commutant splits, and 4-tier Periodic Table"
+      "note": "Tier 0a Becoming.Frame + Tier 0b UniversalKernel (#20): proved-once DPI, ContractiveTube certificates, L3 commutant splits, and four classicality separations"
+    },
+    "joins-between-the-layers": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "What a finite stochastic system surely keeps is the relational kernel of its support; a sharp effect has a joint table exactly under commutation; the integer square's lines are its jointly measurable pairs; the diagonal density states in the chosen basis are exactly the embedded finite distributions."
+    },
+    "one-picture-across-contexts": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Sharp normalized tests with shared pointwise marginals give a global table on a finite classical model. The noisy triangle shows how full support can coexist with incompatible probabilities."
+    },
+    "pairwise-tables-and-independent-generating-points": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "On a base-norm space generated by finitely many exposed points of unit one, every pair of effects has a joint table exactly where the points are linearly independent, where the space is carried onto the classical model."
     },
     "evaluative-independence-universal": {
       "region": "significance",
@@ -3101,25 +3141,25 @@
       "base": "periphery",
       "note": "GenerativeViability (#21): 0-axiom L1 open viability-refinement cone, boundary sandwich, witness pooling, L2 variational FEP bridge, and L3 dynamic subalgebra boundary"
     },
-    "material-cognitive-flow-and-metacognition": {
+    "reserve-coupled-reading": {
       "region": "knowing",
       "base": "periphery",
-      "note": "GenerativeViability CognitiveFlow & CognitiveBridges (#21): 0-axiom L1 inner ecology, calibrated inhibitory hold, concept synthesis, co-regulation, and L2/L3 bridges"
+      "note": "GenerativeViability ReserveCoupledReading & ReserveCoupledReadingBridges (#21): 0-axiom L1 inner ecology, calibrated inhibitory hold, concept synthesis, co-regulation, and L2/L3 bridges"
     },
     "scale-irreducibility-hierarchy": {
       "region": "knowing",
       "base": "periphery",
-      "note": "ScaleIrreducibility (#22): 0-authored-axiom L1 contextual anti-ranking (k >= 2), constructive k -> k+1 scale-lift hierarchy, greedy oOpt drain blockage, (m+1)^k & bits(m+1) capacity across L1-L3, and Periodic Table"
+      "note": "ScaleIrreducibility (#22): 0-authored-axiom L1 contextual anti-ranking (k >= 2), constructive k -> k+1 scale-lift hierarchy, greedy oOpt drain blockage, (m+1)^k & bits(m+1) capacity across L1-L3, and cross-layer conjunction"
     },
     "open-ontology-and-scale-condensation": {
       "region": "knowing",
       "base": "periphery",
       "note": "OpenOntology (#23): 102 L1 0-authored-axiom thms for unindexed OntologyStage/AnchorPullback, diagonal escape, endogenous Moore/bisimulation condensation & dom4 all-partition uniqueness, L2 slow-manifold transfer, L3 Type I operator tower & tower-native Pauli disturbance, and coupled 3-layer firewall"
     },
-    "concern-emergence-and-open-ontology-phases": {
+    "open-concern": {
       "region": "knowing",
       "base": "periphery",
-      "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter NonConstantCondensesAcrossThreeLayers, and 4-dim firewall"
+      "note": "OpenConcern (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter NonConstantCondensesAcrossThreeLayers, and 4-dim firewall"
     },
     "a-selection-read-from-its-share-closed-over-its-reserve": {
       "region": "map",
@@ -3230,6 +3270,461 @@
       "region": "knowing",
       "base": "general",
       "note": "two runs kept related off what a difference reaches (row AU); four inductions of Testing, TimedResponse, Observation and Thresholds as cases"
+    },
+    "comparing-courses-by-keeping-widening": {
+      "region": "significance",
+      "base": "old-base",
+      "note": "priority for courses that keep widening, its compatibility with eventual widening, and what finite records can decide (row DT/S, 07)"
+    },
+    "counted-levels-that-carry-an-opening": {
+      "region": "significance",
+      "base": "general",
+      "note": "a carrier of retained and recurring new admissions takes arbitrarily many distinct values (row DT/R, 02)"
+    },
+    "how-much-of-a-fresh-reading-keeps-a-margin": {
+      "region": "knowing",
+      "base": "general",
+      "note": "fresh and retained weights determine an exact tracking margin and settling rate (row DT/F, 03)"
+    },
+    "renewal-from-an-opening": {
+      "region": "life",
+      "base": "frame",
+      "note": "widening of the held possible, recurring arising and ceasing, and the cost of a record counted as a level (row DT/R, 04)"
+    },
+    "the-cost-of-acting-on-old-readings": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the sharp tracking cost of the newest reading's age and of the weighted mean age (row DT/F and J, 03)"
+    },
+    "what-does-not-end-holds-room": {
+      "region": "root",
+      "base": "old-base",
+      "note": "room left by lasting members of a bounded census and when withholding is invisible to a reader (row DT/F, 01)"
+    },
+    "when-an-older-reading-helps": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the minimax width of an equal reading window and when such a window improves on the newest (row DT/N, 03)"
+    },
+    "where-two-classmates-split": {
+      "region": "root",
+      "base": "general",
+      "note": "refinement of kinds defined by future readings, the location of a split, and the widening of least-member names (row DT/K, 01)"
+    },
+    "division-across-permitted-conditions": {
+      "region": "collective",
+      "base": "general",
+      "note": "Hall's condition; division across conditions within every provision (row WT, 05, 荀子's 分)"
+    },
+    "how-many-reports-preserve-local-answers": {
+      "region": "knowing",
+      "base": "general",
+      "note": "k reports exactly where the conflict graph is k-colourable; two fail at a parity contradiction (row WT, 03)"
+    },
+    "one-end-when-forks-rejoin": {
+      "region": "root",
+      "base": "general",
+      "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
+    },
+    "when-clearing-receipts-raises-the-assessment": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a ledger that clears names charges recurring liabilities again; Huang Zongxi's law (row WT, 05)"
+    },
+    "when-two-periodic-readings-meet": {
+      "region": "knowing",
+      "base": "general",
+      "note": "two periodic readings: which phases meet, once per lcm window; the kernel phase lemma as a case (row WT)"
+    },
+    "when-a-tree-can-supply-every-withdrawal": {
+      "region": "root",
+      "base": "general",
+      "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
+    },
+    "equilibria-of-composed-open-games": {
+      "region": "collective",
+      "base": "general",
+      "note": "OpenGames, OpenGamesOneShot: equilibria of sequential and parallel composites (row MP open-games, 05 §11)"
+    },
+    "falling-exactly-off-what-returns": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleySplit: a rank falling exactly off returning states exists exactly where every course meets one (row MP conley, 02 §2)"
+    },
+    "fold-rests-and-passage": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "FoldBifurcation (Mathlib side): the fold step's two rests, multipliers and passage times (row MP bifurcation, 03 §10)"
+    },
+    "fresh-search-sees-every-course-alike": {
+      "region": "knowing",
+      "base": "general",
+      "note": "NoFreeSearch: over fair Boolean tables every deterministic policy asking a listed key not yet asked sees each value sequence equally often (row MP nofreesearch, 03 §6)"
+    },
+    "gluing-by-dual-witnesses": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "DualGluing (Mathlib side): dual witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03 §6)"
+    },
+    "gluing-over-any-amounts": {
+      "region": "knowing",
+      "base": "general",
+      "note": "LinearGluing, FieldElimination: weighted contradicting selections exclude every context-free reading, and over a decided field are the only obstruction; Gluing's parity laws are calls (row MP sheaf, 03 §6)"
+    },
+    "lob-axiom-where-every-branch-ends": {
+      "region": "knowing",
+      "base": "grammar",
+      "note": "LobFrame: Löb's axiom for the kernel box at a point exactly where the relation is transitive on its triangles and the point ends on every branch (row MP lob, 03 §6)"
+    },
+    "meaningful-statements-by-scale-type": {
+      "region": "root",
+      "base": "general",
+      "note": "ScaleTypes: meaningfulness as a case of the firewall; finite whole-number representation and its walls (row MP measurement, 01 §8.6)"
+    },
+    "near-aggregation-on-a-cycle": {
+      "region": "collective",
+      "base": "general",
+      "note": "CircleAggregation: no near, anonymous, unanimous rule for two parties on a cycle of at least five places (row MP chichilnisky, 05 §8)"
+    },
+    "one-reading-whichever-model-holds": {
+      "region": "knowing",
+      "base": "general",
+      "note": "RobustReading: a reading exact whichever model holds, as the kernel's fibre law on models and worlds (row MP robustness, 03 §9)"
+    },
+    "pareto-and-two-spheres-cycle": {
+      "region": "collective",
+      "base": "general",
+      "note": "RightsAndUnanimity: Sen's Paretian liberal at an explicit profile; choice from a menu exactly where it has no cycle (row MP social-choice, 05 §8)"
+    },
+    "perfect-profiles-of-drawers-in-turn-exist": {
+      "region": "collective",
+      "base": "general",
+      "note": "PerfectInTurn: a perfect profile of drawers in turn exists exactly where every floor is at most what is given (row MP open-games, 05 §7)"
+    },
+    "rate-of-a-nonnegative-web-read-off-positive-profiles": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Representation.Perron (Mathlib side): positive profiles bracket the rate of a nonnegative web (row MP perron, 08 §4)"
+    },
+    "requisite-variety-and-the-held-regulator": {
+      "region": "knowing",
+      "base": "general",
+      "note": "RequisiteVariety: disturbances at most outcomes times responses, a case of pigeonhole; the model a held regulator carries (row MP variety, 03 §12)"
+    },
+    "rising-events-hold-together": {
+      "region": "collective",
+      "base": "general",
+      "note": "Correlation, WebEnsembles: rising events correlate under every product weighting, on courses and on webs (row MP percolation, 05 §5)"
+    },
+    "selection-among-means-under-a-reversal-in-rates": {
+      "region": "life",
+      "base": "general",
+      "note": "PooledSelection: a reversal in mean offspring forces selection among groups' means for the trait (row MP simpson, 04 §5)"
+    },
+    "self-trust-only-for-what-is-proved": {
+      "region": "knowing",
+      "base": "general",
+      "note": "LobDerivability: Löb's theorem from six derivability conditions and a Löb sentence; Curry as the identity box (row MP lob, 03 §6)"
+    },
+    "short-descriptions-by-counting": {
+      "region": "knowing",
+      "base": "general",
+      "note": "ShortDescriptions: fewer than 2^k things have descriptions shorter than k bits where no word describes two; pointing past search is LLPO (row MP kolmogorov, 03 §6)"
+    },
+    "sperner-on-a-line": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Equilibria: Sperner's lemma in one dimension from Gluing's telescope (row MP equilibria, 03 §6)"
+    },
+    "strategy-proof-choice-has-a-dictator": {
+      "region": "collective",
+      "base": "general",
+      "note": "StrategyProof: Gibbard–Satterthwaite on strict ballots, derived from ArrowAggregation.arrow (row MP social-choice, 05 §8)"
+    },
+    "stratum-comparisons-kept-or-turned-by-pooling": {
+      "region": "knowing",
+      "base": "general",
+      "note": "PooledShares: Simpson's reversal; pooling keeps a stratum-wise comparison under common weights (row MP simpson, 03 §6)"
+    },
+    "two-kinds-breeding-into-each-other-forget-their-start": {
+      "region": "life",
+      "base": "general",
+      "note": "ShareMixing: two kinds breeding into each other forget their start uniformly exactly where the others leave carriers or none do (row MP perron, 04 §6)"
+    },
+    "two-person-rankings-under-comparability": {
+      "region": "significance",
+      "base": "general",
+      "note": "LevelComparability: leximin or leximax under ordinal comparability, the sum under unit comparability (row MP measurement, 07 §5)"
+    },
+    "two-thresholds-on-the-draw-axis": {
+      "region": "map",
+      "base": "frame",
+      "note": "Hysteresis: two computed thresholds on the draw axis and the band between them (row MP bifurcation, 02 §5)"
+    },
+    "where-unilateral-improvement-comes-to-rest": {
+      "region": "collective",
+      "base": "general",
+      "note": "Unilateral, Equilibria: better-response rules rest exactly at equilibria; potentials and acyclicity bring play to rest (row MP equilibria, 05 §7)"
+    },
+    "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModel: with the sensed value fixed the regulator runs by itself, and where the blanket detects the world the world is read off that run (row MP2 imp, 03 §12)"
+    },
+    "mutual-reach-told-apart-at-a-resolution": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyResolution: a reading equal exactly at configurations that reach each other, and the split along chains at a fixed resolution (row MP2 conley, 02 §2)"
+    },
+    "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeThreshold: the share joined to depth n keeps a positive floor exactly where the kept weight exceeds the dropped (row MP2 tree, 05 §5)"
+    },
+    "a-grid-map-nearly-fixes-some-point": {
+      "region": "knowing",
+      "base": "general",
+      "note": "GridFixedPoint: a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate (row MP2 brouwer, 03 §6)"
+    },
+    "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionComplexity: under a universal member with an overhead, a sound certifier of no short description is silent beyond twice its overhead (row MP2 complexity, 03 §6)"
+    },
+    "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovCodes (Mathlib side): the universality premise met for Mathlib's partial recursive codes (row MP2 complexity, 03 §6)"
+    },
+    "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Representation.PerronGap (Mathlib side): settling, a gap below the root and simplicity for positive matrices; dominance for primitive ones (row MP2 perron, 08 §4)"
+    },
+    "a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModelSufficiency: universal decoding for held, detecting regulators implies limited omniscience (row MP4 imp2, 03)"
+    },
+    "a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModelSufficiency: a regulator carrying a model along its own orbit holds what it senses (row MP4 imp2, 03)"
+    },
+    "a-finite-record-fixes-the-readings-of-a-held-regulator-with-listed-parts": {
+      "region": "knowing",
+      "base": "general",
+      "note": "ListedReadings: a finite record fixes the readings of a held regulator with listed parts (row MP12, 03)"
+    },
+    "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LinearInternalModel (Mathlib side): finite-dimensional linear signal generators carry excited, observed eigenvalues (row MP4 lin, 03)"
+    },
+    "regulation-under-every-coupling-forces-the-exosystem-into-the-controller": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "RobustInternalModel (Mathlib side): regulation under every coupling of the exosystem forces it into the controller (row MP9, 03)"
+    },
+    "a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "RobustInternalModel (Mathlib side): a nonresonant loop regulates every coupling exactly when its controller carries the internal model (row MP9, 03)"
+    },
+    "a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LearnedInternalModel (Mathlib side): a controller comes to carry the model by growing an error-driven copy, learned from a finite record within a bound (row MP10, 03)"
+    },
+    "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": {
+      "region": "method",
+      "base": "periphery",
+      "note": "PerronPrimitive (Mathlib side): settling at every step through a positive power (row MP4 perron2, 08)"
+    },
+    "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeSubcritical: reach to depth n on the binary tree below the threshold: the mean rate, up to constants (row MP4 tree2, 05)"
+    },
+    "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyListed: separating propositionally decided equivalences and two-valued unique choice on listed types (row MP4 conley2, 02)"
+    },
+    "strict-chain-recurrence-is-return-on-listed-configurations": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyListed: when strict chain recurrence is law return on a listed space (row MP4 conley2, 02)"
+    },
+    "tricolored-triangles-count-the-boundary-rounds-on-three-places": {
+      "region": "knowing",
+      "base": "general",
+      "note": "GridSperner: Sperner's lemma on the standard triangulation of the right triangle, by the winding of the boundary (row MP4 green, 03)"
+    },
+    "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns": {
+      "region": "collective",
+      "base": "general",
+      "note": "CircleAggregation: Green's identity on the grid, for any edge labels (row MP4 green, 05)"
+    },
+    "a-continuous-map-of-the-square-to-itself-fixes-some-point": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "PlaneFixedPoint (Mathlib side): a continuous map of the square to itself fixes some point (row MP4 brouwer2, 03)"
+    },
+    "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionPairing: Kraft's inequality for prefix-free words, and one schedule reading them (row MP4 pair, 03)"
+    },
+    "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovPairing (Mathlib side): partial recursive codes under the length-first pairing (row MP4 pair, 03)"
+    },
+    "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionPairing: a length-first pairing, and a sound certifier's bound at its own size plus logarithmic terms (row MP4 pair, 03)"
+    },
+    "a-composition-runs-down-or-renews-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts (row EV22): a composition runs down or renews in time; home 04 §1"
+    },
+    "wholes-summed-into-a-flow-of-their-own": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WholeFlows (row EV22): wholes summed into a flow of their own; home 04 §1"
+    },
+    "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeUniversal: a family without reflection that carries its own universal member (row MP6 halt, 03)"
+    },
+    "no-partial-recursive-code-decides-diagonal-halting": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovHalting (Mathlib side): diagonal halting at Mathlib's partial recursive codes (row MP6 halt, 03)"
+    },
+    "the-unhalted-diagonal-is-the-halting-set-of-no-member": {
+      "region": "knowing",
+      "base": "general",
+      "note": "HaltingGap: halting as a case of the diagonal gap (row MP6 halt, 03)"
+    },
+    "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree": {
+      "region": "collective",
+      "base": "general",
+      "note": "WebSubcritical: where each step names at most one link and at most Δ links enter a formation, first arrival at distance n weighs at most (Δp/(p+q))^n of the courses (row MP6 web, 05)"
+    },
+    "tree-reach-is-root-reach-on-a-web-of-kept-links": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeWeb: the binary tree as a web of kept links, by a coding that keeps every mass (row MP6 tree, 05)"
+    },
+    "irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one": {
+      "region": "method",
+      "base": "periphery",
+      "note": "PerronIrreducible (Mathlib side): the outer eigenvalues of an irreducible web, and its period (row MP6 perron3, 08)"
+    },
+    "continuations-within-a-symmetry-orbit": {
+      "region": "root",
+      "base": "general",
+      "note": "RelationalIdentity (row IR): continuations within a symmetry orbit; home 01"
+    },
+    "what-demand-leaves-of-renewal": {
+      "region": "map",
+      "base": "general",
+      "note": "LeftOfRenewal (row SA): what demand leaves of renewal; home 02"
+    },
+    "dephasing-image-and-effect-compatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Finite basis dephasing recovers the diagonal distributions. Joint measurement of equally noisy qubit X and Z effects has an exact visibility threshold."
+    },
+    "a-balanced-margin-runs-out-in-time": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW6: a balanced margin is ruined in time while its mean is kept; reflection, ruin_in_time, drift_bound (03)"
+    },
+    "a-holding-kept-all-along-a-line": {
+      "region": "life",
+      "base": "general",
+      "note": "FW8: a holding kept all along a line, not at its endpoint; kept_floor, kept_bounded_iff (04)"
+    },
+    "an-answered-breach-does-not-end": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW3: an answered breach does not end; pair_never_returns, return_leaves_unanswered (05)"
+    },
+    "going-past-brings-a-shortfall-elsewhere": {
+      "region": "map",
+      "base": "old-base",
+      "note": "FW5: going past is falling short elsewhere; the cap of FitsBand derived in a closed whole; excess_falls_short, active_fitsBand"
+    },
+    "pooling-across-independent-draws": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW7: pooling across independent draws defers ruin and raises typical growth; ruin_deferred, block_raised, sign_turns (03)"
+    },
+    "the-sign-of-a-loop-bounds-a-rings-return": {
+      "region": "map",
+      "base": "general",
+      "note": "FW1: a ring answers itself through its loop: the sign of a loop bounds its return; even_returns, odd_returns, one_link"
+    },
+    "verdicts-heard-in-turn-leave-a-floor-of-error": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW2: verdicts heard in turn leave the majority a floor of error; heard_floor, heard_ge_counted (05)"
+    },
+    "a-lineage-open-to-inflow": {
+      "region": "life",
+      "base": "old-base",
+      "note": "LineageInflow (EV29, chapter 04)"
+    },
+    "group-selection-under-synergy-mixing-and-inexact-transmission": {
+      "region": "life",
+      "base": "general",
+      "note": "GroupMixing (EV29, chapter 04)"
+    },
+    "joining-read-forward-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "JoinedInTime (EV29, chapter 04)"
+    },
+    "selection-and-mutation-in-sampled-generations": {
+      "region": "life",
+      "base": "old-base",
+      "note": "SampledFixation (EV29, chapter 04)"
+    },
+    "separately-renewing-parts-come-to-live-as-one": {
+      "region": "life",
+      "base": "old-base",
+      "note": "FoundedWholes (EV29, chapter 04)"
+    },
+    "the-normal-equations-solved": {
+      "region": "life",
+      "base": "general",
+      "note": "NormalEquations (EV29, chapter 04)"
+    },
+    "when-a-follower-outgrows-a-competitor": {
+      "region": "life",
+      "base": "general",
+      "note": "ReadingsSelected (EV29, chapter 04)"
+    },
+    "wholes-as-units-of-selection": {
+      "region": "life",
+      "base": "old-base",
+      "note": "UnitsOfSelection (EV29, chapter 04)"
+    },
+    "wholes-last-where-no-member-does": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WholesLasting (EV29, chapter 04)"
+    },
+    "wholes-whose-members-move": {
+      "region": "life",
+      "base": "old-base",
+      "note": "MovingWholes (EV29, chapter 04)"
     }
   },
   "modules": {
@@ -3482,6 +3977,11 @@
       "region": "root",
       "base": "grammar",
       "note": "R49 classes along continuation, split/merge laws; Grammar + Web"
+    },
+    "Becoming.RelationalIdentity": {
+      "region": "root",
+      "base": "grammar",
+      "note": "IR: identity read off a structure of relations, continuations within a symmetry orbit (01 identity across steps): continuations_coset, fixed_iff_orbit, DirectedTriangle.wall; conservation a case (fixed_iff_as_case, continues_as_alike_as_case)"
     },
     "Becoming.ContinuingRevision": {
       "region": "life",
@@ -3737,6 +4237,16 @@
       "region": "root",
       "base": "frame",
       "note": "situations are courses of one process"
+    },
+    "Becoming.WholeFlows": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV22: a flow summed along a grouping into wholes; balance passes exactly, feeding passes as an image; a whole can feed itself where no member does; support does not pass"
+    },
+    "Becoming.FiniteCycles": {
+      "region": "root",
+      "base": "grammar",
+      "note": "row EV18: the finite cycle law on the grammar: every member of a list has a predecessor in it exactly when every member is reached from a cycle within it; Centers' returning reach and the feeding loops of a lasting composition are its cases"
     },
     "Becoming.Flow": {
       "region": "map",
@@ -5086,7 +5596,12 @@
     "Becoming.UnreadStandings": {
       "region": "root",
       "base": "grammar",
-      "note": "DU: what the occurrence model leaves free in the standings (01 §8.6): atFinerUnit_agree, standing_not_read, stillAt_relabel_agree, standing_not_read_up_to_unit"
+      "note": "DU: what the occurrence model leaves free in the standings (01 §8.6): atFinerUnit_agree, standing_not_read, stillAt_relabel_agree, standing_not_read_up_to_unit, not_read_up_to_unit_of_pair"
+    },
+    "Becoming.UnreadUnderExchange": {
+      "region": "root",
+      "base": "grammar",
+      "note": "UX: standings not read up to a unit where there is exchange (01 §8.6): two premised worlds with taking agree on every selected relation with no common factor; squared_agree, standing_not_read_up_to_unit_under_exchange"
     },
     "Becoming.Unrolling": {
       "region": "knowing",
@@ -5127,6 +5642,11 @@
       "region": "significance",
       "base": "old-base",
       "note": "IV1/IV2 step of invariance; weightings rank widening"
+    },
+    "Becoming.WhatLasts": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV18: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes; a certified drain lets no one's giving carry consumption past the stock (04 §1, §5)"
     },
     "Becoming.WholeAmounts": {
       "region": "method",
@@ -5268,6 +5788,11 @@
       "base": "general",
       "note": "where a run turns: the step breaks the order there; reversing steps end at rest or period two; a period-three witness (CY)"
     },
+    "Becoming.LeftOfRenewal": {
+      "region": "map",
+      "base": "general",
+      "note": "what demand leaves of renewal (demand rising, renewal not): at most one rest, rest or period two; under strictly rising demand collapse or an alternation that never rests; two walls (SA)"
+    },
     "Becoming.BandRest": {
       "region": "map",
       "base": "general",
@@ -5356,7 +5881,7 @@
     "Becoming.MultiScaleViability": {
       "region": "map",
       "base": "general",
-      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical tower composition, and non-lumping 2-scale witness"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical path composition from lower restart at upper block starts, epoch compatibility, a monotone projection modulus, lower absorption and directed path transport, and non-lumping 2-scale witness; at unit stride a macro certificate, boundary absorption and the excursion guard margin make the certified set a fine certificate"
     },
     "Becoming.OpenComposition": {
       "region": "map",
@@ -5391,12 +5916,12 @@
     "Becoming.AlignmentSpine": {
       "region": "map",
       "base": "general",
-      "note": "L5 0-axiom 3-pillar OpenComposition master alignment spine, failure/non-entailment dichotomy, and CE01-CE15 hypothesis-dropping sharpness suite"
+      "note": "L5 0-axiom 3-pillar OpenComposition master alignment spine, failure/non-entailment dichotomy, and eleven counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take"
     },
     "Becoming.PolyComposition": {
       "region": "map",
       "base": "general",
-      "note": "L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification, serialized concurrent reconfiguration, and coupled-substrate LaxSim small-gain"
+      "note": "L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification, serialized concurrent reconfiguration, and coupled-substrate LaxSim small-gain. Fine epochs propagate along traces from the initial epoch by LaxSim.epoch_trace."
     },
     "Becoming.CausalAbstraction": {
       "region": "knowing",
@@ -5611,7 +6136,77 @@
     "UniversalKernel": {
       "region": "knowing",
       "base": "periphery",
-      "note": "Mathlib v4.30.0-rc2 periphery #20 (Tier 0b): cross-substrate DPI, ContractiveTube viability transfer, L3 commutant splits via Frame, and 4-tier Periodic Table"
+      "note": "Mathlib v4.30.0-rc2 periphery #20 (Tier 0b): cross-substrate DPI, ContractiveTube viability transfer, L3 commutant splits via Frame, and four classicality separations"
+    },
+    "LayerJoins.SureSafety": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A guard is surely kept by a finite Markov kernel exactly where the core’s viability kernel of the support process holds."
+    },
+    "LayerJoins.SharpCompatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A Hermitian idempotent effect and any effect have a joint table exactly where their matrices commute."
+    },
+    "LayerJoins.ContextJoin": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "The core’s Mermin–Peres square in the operator model: lines as the jointly measurable pairs, line statistics on the core’s supports, and no classical readout model of them."
+    },
+    "LayerJoins.DiagonalImage": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A density state is the diagonal embedding of a finite distribution exactly where its off-diagonal entries vanish."
+    },
+    "LayerJoins.ClassicalFamilies": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "An effect of the quantum model has a joint table with every computational-basis projector exactly where its matrix is diagonal; all pairs are compatible exactly where the index type has at most one element."
+    },
+    "LayerJoins.PairwiseTables": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For finitely many exposed points of unit one, every pair of effects at the points has a table functional exactly where the points are linearly independent."
+    },
+    "LayerJoins.GeneratedCones": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "On a base-norm space generated by finitely many exposed points of unit one, all pairs of effects have joint tables exactly where a linear equivalence carries cone and unit onto the classical model's; a square has an incompatible pair."
+    },
+    "LayerJoins.FiniteSeparation": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "The Farkas alternative for finitely many points of a real vector space; exposedness exactly where the points are irredundant; pruning to an irredundant subfamily with the same cone."
+    },
+    "LayerJoins.FinitelyGeneratedCones": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For a base-norm space with a finitely generated positive cone and a strict unit, all pairs of effects have joint tables exactly where it is carried onto a finite classical model."
+    },
+    "LayerJoins.DualClosed": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Dual-closed cones and bounded states, stated with functionals; in finite dimension an atom among the positive functionals exists and every functional attains its maximum on the states."
+    },
+    "LayerJoins.ClosedCones": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For a finite-dimensional base-norm space with a dual-closed cone and bounded states, all pairs of effects have joint tables exactly where it is carried onto a finite classical model."
+    },
+    "LayerJoins.DiscCone": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "The cone over a disc: dual-closed, bounded states, not finitely generated, with an explicit pair of effects that has no joint table."
+    },
+    "LayerJoins.QuantumCone": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For a finite index type, a real-linear equivalence carries the quantum positive semidefinite cone and trace unit onto the cone and unit of a finite classical model exactly where the index type has at most one element."
+    },
+    "LayerJoins.GlobalTables": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Sharp single-claim marginals on a finite classical model give a global table for the averaged context tables. Specker’s triangle separates support from probability. A separate result gives explicit weights for three cyclic ranking rates whose sum lies in [1, 2], with each rate in [0, 1]."
     },
     "GenerativeViability": {
       "region": "knowing",
@@ -5624,7 +6219,7 @@
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #23 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleCondensation, L2 ContinuousCondensation, L3 OperatorTower, and PeriodicTable"
     },
-    "ConcernEmergence": {
+    "OpenConcern": {
       "region": "knowing",
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #26 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleConcern, L2 ContinuousPhase (0 project-L3 imports), native L3 QuantumConcernStage, and PeriodicTable"
@@ -5717,7 +6312,7 @@
     "Becoming.LaxChain": {
       "region": "map",
       "base": "general",
-      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, not attained; contractive links only"
+      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, with attainment of the margin unproved and an absorbing radius required for each finer link"
     },
     "Becoming.LaxChainWitness": {
       "region": "map",
@@ -5727,12 +6322,17 @@
     "Becoming.OpenLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness; block stride 1 in every instance"
+      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness with its certified set as a fine certificate; block stride 1 in every instance"
     },
     "Becoming.SealedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound and depth-2 closing; SealedPairWitness; block stride 1 in every instance, one sampling schedule, no theorem over depth"
+      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound; one closing over every finite tree of products and sealings, with depth 2 as its case; SealedPairWitness; NestedCellsWitness over every depth; block stride 1 in every instance, one sampling schedule"
+    },
+    "Becoming.StridedLaxComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "The block-start excursion bounds the three-part floor by 120 at stride bound ≥ 2. Its stride-two path closing certifies 191. For a nonempty list of contracted parts on the common block schedule of length n + 1, at stride bound n + 1 and every drift δ, parts-first absorption at Δ is equivalent to the unit bound at coupling radius Δ + δ under both member comparisons and slack gaps ≤ 1 for the substrate and each member. The substrate and open coarsenPath constructors use held-step witnesses at unit stride for each positive block length. The open path also takes time-independent outer fine and macro epochs and satisfies both coarsening comparisons. At every block length the sealed pair absorbs at 11 through drift 8 and fails there at 9."
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -5838,6 +6438,551 @@
       "region": "life",
       "base": "general",
       "note": "row EV17: on counts a strict rule read with or against its share (the lock, the band, Markov's principle); on the World the drawers' selected rise ends its condition by a computed bound (04 §5, §6)"
+    },
+    "Becoming.OpeningCarrier": {
+      "region": "map",
+      "base": "general",
+      "note": "a carrier of retained and recurring new admissions takes arbitrarily many distinct values (row DT/R, 02)"
+    },
+    "Becoming.RenewalOpening": {
+      "region": "life",
+      "base": "frame",
+      "note": "widening of the held possible, recurring arising and ceasing, and the cost of a record counted as a level (row DT/R, 04)"
+    },
+    "Becoming.FormedKinds": {
+      "region": "root",
+      "base": "general",
+      "note": "refinement of kinds defined by future readings, the location of a split, and the widening of least-member names (row DT/K, 01)"
+    },
+    "Becoming.RecordExtension": {
+      "region": "knowing",
+      "base": "frame",
+      "note": "extending finite prefixes with the tail of a member or a nonmember (row DT/S, 03)"
+    },
+    "Becoming.WideningOrder": {
+      "region": "significance",
+      "base": "old-base",
+      "note": "priority for courses that keep widening, its compatibility with eventual widening, and what finite records can decide (row DT/S, 07)"
+    },
+    "Becoming.ReadingAge": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the sharp tracking cost of the newest reading's age and of the weighted mean age (row DT/F and J, 03)"
+    },
+    "Becoming.FixedShareReading": {
+      "region": "knowing",
+      "base": "general",
+      "note": "fresh and retained weights determine an exact tracking margin and settling rate (row DT/F, 03)"
+    },
+    "Becoming.CensusFirewall": {
+      "region": "root",
+      "base": "old-base",
+      "note": "room left by lasting members of a bounded census and when withholding is invisible to a reader (row DT/F, 01)"
+    },
+    "Becoming.ReadingNoise": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the weighted mean squared error on a ramp under independent fair signed noise (row DT/N, 03)"
+    },
+    "Becoming.ReadingWindow": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the minimax width of an equal reading window and when such a window improves on the newest (row DT/N, 03)"
+    },
+    "Becoming.RuleAndWeighing": {
+      "region": "knowing",
+      "base": "frame",
+      "note": "holding for a reading and replying after an inquiry as cases of the common-act criterion (row DT/J, 03)"
+    },
+    "Becoming.DivisionAcrossConditions": {
+      "region": "collective",
+      "base": "general",
+      "note": "Hall's condition; division across conditions within every provision (row WT, 05, 荀子's 分)"
+    },
+    "Becoming.StandpointReports": {
+      "region": "knowing",
+      "base": "general",
+      "note": "k reports exactly where the conflict graph is k-colourable; two fail at a parity contradiction (row WT, 03)"
+    },
+    "Becoming.OneEndWhateverOrder": {
+      "region": "root",
+      "base": "general",
+      "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
+    },
+    "Becoming.SinkTriangleFirings": {
+      "region": "root",
+      "base": "general",
+      "note": "the sink triangle: one stable end from every marking, an instance of one end whatever the order on a place/transition net (row WT)"
+    },
+    "Becoming.NamesLostInATotal": {
+      "region": "collective",
+      "base": "general",
+      "note": "a ledger that clears names charges recurring liabilities again; Huang Zongxi's law (row WT, 05)"
+    },
+    "Becoming.TwoCycles": {
+      "region": "root",
+      "base": "general",
+      "note": "two periodic readings: which phases meet, once per lcm window; the kernel phase lemma as a case (row WT)"
+    },
+    "Becoming.DeliveryThroughBranches": {
+      "region": "map",
+      "base": "general",
+      "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
+    },
+    "Becoming.LobFrame": {
+      "region": "knowing",
+      "base": "grammar",
+      "note": "where the kernel box obeys Löb's axiom: transitive on the triangles from a point and ending on every branch there; modalized self-readings settled exactly where the frame ends (row MP lob, 03)"
+    },
+    "Becoming.LobDerivability": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Löb's theorem from six derivability conditions and a Löb sentence; self-trust only for what is proved; Curry as the identity box (row MP lob, 03)"
+    },
+    "Becoming.ModalAgents": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FairBot and PrudentBot on the frame of finite depths: mutual cooperation by Löb's rule, its one solution (row MP lob, 03)"
+    },
+    "Becoming.StrategyProof": {
+      "region": "collective",
+      "base": "general",
+      "note": "Gibbard–Satterthwaite on strict ballots, derived from Arrow's theorem; strategy-proof is Maskin-monotone; the two-alternative wall (row MP social-choice, 05)"
+    },
+    "Becoming.RightsAndUnanimity": {
+      "region": "collective",
+      "base": "general",
+      "note": "Sen's Paretian liberal: weak Pareto and two protected spheres cycle at an explicit profile; choice from a menu exactly where it has no cycle (row MP social-choice, 05)"
+    },
+    "Becoming.ScaleTypes": {
+      "region": "significance",
+      "base": "general",
+      "note": "scale types as monoids of moves; meaningfulness as a case of the firewall; finite representation and its walls (row MP measurement, 07)"
+    },
+    "Becoming.LevelComparability": {
+      "region": "significance",
+      "base": "general",
+      "note": "two people's values: ordinal comparability admits exactly leximin and leximax, translation invariance exactly the sum (row MP measurement, 07)"
+    },
+    "Becoming.PooledShares": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Simpson's reversal: a stratum-wise comparison kept under every positive weighting exactly under cross-stratum dominance; kept under alike wholes or independent assignment (row MP simpson, 03)"
+    },
+    "Becoming.PooledSelection": {
+      "region": "life",
+      "base": "general",
+      "note": "the reversal in rates read through the division of selection: selection against within groups and for in the whole forces selection among the means (row MP simpson, 04)"
+    },
+    "Becoming.Unilateral": {
+      "region": "collective",
+      "base": "general",
+      "note": "unilateral improvement below Training: a better-response rule rests exactly at the equilibria; local search its one-member case (row MP equilibria, 05)"
+    },
+    "Becoming.Equilibria": {
+      "region": "collective",
+      "base": "general",
+      "note": "where unilateral improvement comes to rest: potentials, no improvement cycle, WLPO and LPO calibrations, exact potentials on a grid, 2x2 mixed equilibria, Sperner on a line (row MP equilibria, 05)"
+    },
+    "Becoming.RequisiteVariety": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Ashby's requisite variety as a case of the kernel's pigeonhole; a held regulator carries a model; an unreturning world needs unlisted values (row MP variety, 03)"
+    },
+    "Becoming.ShareMixing": {
+      "region": "life",
+      "base": "general",
+      "note": "two kinds breeding into each other forget their start uniformly where the others leave carriers; one-way mutation its case without return (row MP perron, 04)"
+    },
+    "Becoming.Hysteresis": {
+      "region": "map",
+      "base": "general",
+      "note": "two thresholds on the draw axis and the loop through the band between them; deciding the loss threshold is LPO (row MP bifurcation, 02)"
+    },
+    "Becoming.Correlation": {
+      "region": "collective",
+      "base": "general",
+      "note": "rising events hold together under every product weighting: the finite Harris inequality (row MP percolation, 05)"
+    },
+    "Becoming.WebEnsembles": {
+      "region": "collective",
+      "base": "general",
+      "note": "webs whose links are kept by independent steps: giving by a step is a rising event, its share rising with the kept share (row MP percolation, 05)"
+    },
+    "Becoming.OpenGames": {
+      "region": "collective",
+      "base": "general",
+      "note": "open games in sequence and in parallel: backward induction as composition, a threat Nash but not perfect, no certificate read off the play (row MP open-games, 05)"
+    },
+    "Becoming.OpenGamesOneShot": {
+      "region": "collective",
+      "base": "general",
+      "note": "the stock's one-shot pure Nash equilibrium as two decisions wired in parallel (row MP open-games, 05)"
+    },
+    "Becoming.PerfectInTurn": {
+      "region": "collective",
+      "base": "general",
+      "note": "drawers in turn: revision forgets its start; a perfect profile exists exactly where every floor is at most what is given (row MP open-games, 05)"
+    },
+    "Becoming.RobustReading": {
+      "region": "knowing",
+      "base": "general",
+      "note": "one reading whichever model holds: exactly where the target agrees across the fibers of every model; finite refutability of a robust reading of coded sequences is Markov's principle (row MP robustness, 03)"
+    },
+    "Becoming.ShortDescriptions": {
+      "region": "knowing",
+      "base": "general",
+      "note": "incompressibility by counting: fewer than 2^k things have descriptions shorter than k bits; pointing at an undescribed word by search is LLPO (row MP kolmogorov, 03)"
+    },
+    "Becoming.LinearGluing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "gluing over any commutative amounts: separable witnesses exclude every context-free reading; the exchange law they cannot cross; Gluing's parity laws as its calls (row MP sheaf, 03)"
+    },
+    "Becoming.FieldElimination": {
+      "region": "knowing",
+      "base": "general",
+      "note": "over a decided field weighted selections are the only obstruction to a global reading (row MP sheaf, 03)"
+    },
+    "Becoming.LinearGluingCases": {
+      "region": "knowing",
+      "base": "general",
+      "note": "where separable gluing witnesses stop: the Klein four-group, a constant offset, a strongly contextual four-claim model (row MP sheaf, 03)"
+    },
+    "Becoming.CircleAggregation": {
+      "region": "collective",
+      "base": "general",
+      "note": "two parties on a cycle of at least five places: no near rule is both anonymous and unanimous, a discrete two-party analogue of Chichilnisky (row MP chichilnisky, 05)"
+    },
+    "Becoming.ConleySplit": {
+      "region": "map",
+      "base": "frame",
+      "note": "a finite split into what returns and a reading falling exactly off it; not Conley's theorem (row MP conley, 02)"
+    },
+    "Becoming.NoFreeSearch": {
+      "region": "knowing",
+      "base": "general",
+      "note": "no free lunch for search over fair label tables: every deterministic policy asking, at each history, a listed key not yet asked scores alike in total; FreeMass.unread_bit a case of half_given_blind (row MP nofreesearch, 03)"
+    },
+    "Representation.Perron": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Mathlib ℝ periphery: positive profiles bracket the rate of a nonnegative web; positive and primitive matrices have a positive eigenvector at the rate (row MP perron, 08)"
+    },
+    "FoldBifurcation": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib ℝ periphery: the fold x + h(m − x²), its rests, multipliers and bottleneck passage, joined to SlowingDown (row MP bifurcation, 03)"
+    },
+    "DualGluing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib periphery: dual (character) witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03)"
+    },
+    "Becoming.StrideTube": {
+      "region": "map",
+      "base": "general",
+      "note": "At every strict schedule, monotone gains with β ≥ id and α Δ + ε ≤ Δ, a restart-closed family and a reach margin at β Δ + η characterize lax closings. At unit stride, a relational macro closes at prescribed Δ iff its reach margin holds and some monotone γ absorbing Δ puts every reached time and reading in the unit restart greatest fixed point. A branching example closes at zero while the all-traces bounds, absorption and reach margin cannot hold together at any radius. For a total deterministic step the criterion uses full-block and excursion bounds along restarted orbits and an orbit margin. Unit stride needs only a monotone absorbing gain, the one-step cross-restart bound and the orbit margin at Δ. The phase witness rebuilds a stride-two closing at boundary radius 0 and margin 1."
+    },
+    "Becoming.LaxCoarsening": {
+      "region": "map",
+      "base": "general",
+      "note": "a unit-stride lax simulation with a deterministic, live macro step, read in blocks, closes at a radius exactly when its source does; the threshold law for iterated monotone gains (row CL2)"
+    },
+    "Becoming.FamilyLaxViability": {
+      "region": "map",
+      "base": "general",
+      "note": "a lax certificate for a family over a parameter: needed as a proposition that can fail; never needed at unit stride with common epochs; needed at stride two (switched drain)"
+    },
+    "Becoming.InternalModel": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a regulator whose sensed value stays fixed runs by one map of its own; where the blanket detects the world its course is read off that run, and a listed regulator holding its sensed value has only an eventually periodic world (row MP2 imp, 03)"
+    },
+    "Becoming.ConleyResolution": {
+      "region": "map",
+      "base": "frame",
+      "note": "mutual reach told apart by a reading on listed configurations, and the split along chains at a fixed resolution; not Conley's theorem (row MP2 conley, 02)"
+    },
+    "Becoming.TreeThreshold": {
+      "region": "collective",
+      "base": "general",
+      "note": "kept links on the binary tree: the share joined to depth n falls geometrically, keeps a floor, or falls like 1/n, by whether kept outweighs dropped (row MP2 tree, 05)"
+    },
+    "Becoming.GridFixedPoint": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate; a grid form of Poincaré–Miranda (row MP2 brouwer, 03)"
+    },
+    "Becoming.DescriptionComplexity": {
+      "region": "knowing",
+      "base": "general",
+      "note": "descriptions under a universal member with an overhead: invariance, and a sound certifier of no short description falls silent beyond twice its overhead (row MP2 complexity, 03)"
+    },
+    "Representation.PerronGap": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Mathlib ℝ periphery: a positive matrix settles at a geometric rate, with a gap below the Perron root and a one-line generalized eigenspace; strict dominance for a primitive one (row MP2 perron, 08)"
+    },
+    "KolmogorovCodes": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib periphery: partial recursive codes have a universal member under the self-delimiting pairing, overhead linear in the index's bit length; a classical complexity function and its limit (row MP2 complexity, 03)"
+    },
+    "Becoming.InternalModelSufficiency": {
+      "region": "knowing",
+      "base": "general",
+      "note": "From a matching sensor and world, a model that commutes with the world step and keeps the next sensor fixed on the reached frozen orbit gives holding and decodes the world from step zero (row MP4 imp2, 03)"
+    },
+    "Becoming.ListedReadings": {
+      "region": "knowing",
+      "base": "general",
+      "note": "ListedReadings: orbits in lists of lengths m and n agree forever once their readings agree before m + n - 1, and two held regulators with listed parts are fixed from step one by p + q - 1 readings (row MP12, 03)"
+    },
+    "Becoming.ConleyListed": {
+      "region": "map",
+      "base": "frame",
+      "note": "For a law on listed points with a decided total scale preorder, a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, strict chain recurrence is law return (row MP4 conley2, 02)"
+    },
+    "Becoming.TreeSubcritical": {
+      "region": "collective",
+      "base": "general",
+      "note": "With natural product weights p < q and c+p=q on the binary tree, the share joined to depth n is between [(2q+p)c/(2q²)]·m^n and m^n for m=2p/(p+q) (row MP4 tree2, 05)"
+    },
+    "Becoming.GridSperner": {
+      "region": "knowing",
+      "base": "general",
+      "note": "On the standard triangulation of x + y ≤ N, labels in {0,1,2}, distinct corner labels and only endpoint labels on each side give an odd number of tricolored triangles (row MP4 green, 03)"
+    },
+    "Becoming.DescriptionPairing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "The length-first pairing adds at most the index length plus logarithmic terms, and no injective pairing on all natural inputs and indices can always add at most the index length plus a fixed constant (row MP4 pair, 03)"
+    },
+    "KolmogorovPairing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For the length-first pairing a universal code exists, and any code certifying only outputs whose plain complexity under it exceeds the input is silent from its code length plus logarithmic terms (row MP4 pair, 03)"
+    },
+    "LinearInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a finite-dimensional generating controller for which the transfer fails, the shift restricted to the span of the output sequence's shifts (rows MP4 lin and MP8, 03)"
+    },
+    "RobustInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, in discrete time: where plant and exosystem are nonresonant, regulation under every coupling of the exosystem into the error forces the exosystem into the controller; where the loop is nonresonant, regulation under every coupling holds exactly when the controller carries the internal model (row MP9, 03)"
+    },
+    "LearnedInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, in discrete time: any controller augmented by an error-driven copy of the exosystem carries the internal model; a recurrence of order at most d checked on the first 2d samples of the output holds for the whole signal, and on an observable orbit that spans the world it kills the exosystem step, so its companion is such a copy; without a bound no finite window certifies (row MP10, 03)"
+    },
+    "Representation.PerronPrimitive": {
+      "region": "method",
+      "base": "periphery",
+      "note": "If a nonnegative real matrix on n > 0 kinds has an entrywise positive k-th power at k > 0, its normalized ratios converge to one level and its complex generalized Perron eigenspace is a line (row MP4 perron2, 08)"
+    },
+    "PlaneFixedPoint": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "PlaneFixedPoint gives a fixed point for every continuous self-map of a nonempty closed real rectangle, including segments and singletons, by applying the square common-zero theorem to displacements (row MP4 brouwer2, 03)"
+    },
+    "Becoming.HaltingGap": {
+      "region": "knowing",
+      "base": "general",
+      "note": "HaltingGap rules out a member halting exactly on the unhalted diagonal in any numbered family, while universality and diagonal precomposition realize diagonal halting (row MP6 halt, 03)"
+    },
+    "Becoming.SchemeFamily": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeFamily has persistent outputs, local steps, a zero gate and diagonal precomposition, and no member decides whether the input halts on itself (row MP6 halt, 03)"
+    },
+    "Becoming.SchemeUniversal": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeUniversal builds an interpreter from its family’s own indices under the length-first pairing and exhibits a paired word on which it has no output (row MP6 halt, 03)"
+    },
+    "Becoming.WebSubcritical": {
+      "region": "collective",
+      "base": "general",
+      "note": "For threshold-one reach on N product steps p:q with one link up to reversal per position and in-degree ≤ Δ, first-arrival mass at a fixed vertex at n times (p+q)^n is at most (Δp)^n(p+q)^N (row MP6 web, 05)"
+    },
+    "Becoming.TreeWeb": {
+      "region": "collective",
+      "base": "general",
+      "note": "At depth n the full binary-tree codes list every prescribed course once, preserve event mass for common natural link weights, and identify the joined event with root reach from the leaves at step n (row MP6 tree, 05)"
+    },
+    "Representation.PerronIrreducible": {
+      "region": "method",
+      "base": "periphery",
+      "note": "For a finite nonempty irreducible nonnegative real matrix of period h and rate ρ, the outer eigenvalues are the h values ρω with ω^h = 1, and some M^k with k > 0 is entrywise positive iff h = 1 (row MP6 perron3, 08)"
+    },
+    "KolmogorovHalting": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovHalting shows that definedness of a Mathlib code on its own number is not computable and that a length-first universal code diverges on a named word (row MP6 halt, 03)"
+    },
+    "Becoming.TurnsBothWays": {
+      "region": "map",
+      "base": "general",
+      "note": "strict reversal on a finite band and fall-then-rise turn witnesses (WDL)"
+    },
+    "Becoming.PerfectStopping": {
+      "region": "collective",
+      "base": "general",
+      "note": "a perfect profile for position in the two-drawer, two-step Stopping world (WDL)"
+    },
+    "LayerJoins.PauliCompatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For qubit X and Z effects with equal visibility η in [0,1], a joint table exists exactly when 2η² ≤ 1."
+    },
+    "LayerJoins.Dephasing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Complete basis dephasing has the diagonal distributions as its image and makes every pair of pulled-back effects compatible. Partial basis dephasing scales the trace distance of states with equal diagonals by the retained fraction."
+    },
+    "Becoming.RingTurns": {
+      "region": "map",
+      "base": "general",
+      "note": "FW1: a ring answers itself through its loop: the sign of a loop bounds its return; even_returns, odd_returns, one_link"
+    },
+    "Becoming.CascadeError": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW2: verdicts heard in turn leave the majority a floor of error; heard_floor, heard_ge_counted (05)"
+    },
+    "Becoming.AnsweredBreach": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW3: an answered breach does not end; pair_never_returns, return_leaves_unanswered (05)"
+    },
+    "Becoming.ExcessElsewhere": {
+      "region": "map",
+      "base": "old-base",
+      "note": "FW5: going past is falling short elsewhere; the cap of FitsBand derived in a closed whole; excess_falls_short, active_fitsBand"
+    },
+    "Becoming.BalancedRuin": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW6: a balanced margin is ruined in time while its mean is kept; reflection, ruin_in_time, drift_bound (03)"
+    },
+    "Becoming.PooledDraws": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW7: pooling across independent draws defers ruin and raises typical growth; ruin_deferred, block_raised, sign_turns (03)"
+    },
+    "Becoming.KeptAllAlong": {
+      "region": "life",
+      "base": "general",
+      "note": "FW8: a holding kept all along a line, not at its endpoint; kept_floor, kept_bounded_iff (04)"
+    },
+    "Becoming.MovingWholes": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a covering label list bounds return under windowed predecessors, and a fixed classification whose classes stay together preserves a member path"
+    },
+    "Becoming.JoinedInTime": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: on a finite list the existence of a uniform window for block reach is equivalent to the existence of one for ordered reach"
+    },
+    "Becoming.WholesLasting": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: fixed wholes can sustain loops through complete turnover, and on a fixed balanced flow with dependent members and decidable condition equality the available uniform stock reductions characterize preservation of dependence under admissible re-levelling"
+    },
+    "Becoming.WholesLastingChecks": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: passed balance and consumption apply the lasting laws to a summed flow, and support of positive givers identifies the unfed premise on the designated condition"
+    },
+    "Becoming.FoundedWholes": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: resident deficit under the use, balance and stock bounds forces net import over the window, and crossings into every inhabited proper side characterize joining on the closed roster"
+    },
+    "Becoming.FoundedWholesEnding": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: deficit under balance and backward persistence bounds activity by stock, with successive deadlines along a chain under donor confinement"
+    },
+    "Becoming.NeededParts": {
+      "region": "significance",
+      "base": "old-base",
+      "note": "row EV29: under the listing, balance, activity, whitelist, stock and cap hypotheses, an indispensable giver class is characterized by a step with insufficient capacity after masking it"
+    },
+    "Becoming.FoundedWholesCases": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a four-part ring feeds into every inhabited proper side, while a single coarse flow can conceal distinct founding histories"
+    },
+    "Becoming.FoundedWholesLimits": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a founded pair can lose stock throughout its later window, and renewed activity can defeat a stock deadline"
+    },
+    "Becoming.UnitsOfSelection": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: unique parental labels characterize composed descent on a distinct covering founder list. At a composed step with equal parent sizes, a common positive brood ratio, balanced member transmission and net within-parent selection balance, the verdict counts listed offspring-whole occurrences"
+    },
+    "Becoming.GroupMixing": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: affine mixing, exact inheritance and a reproductive floor bound the change of spread among groups relative to whole spread"
+    },
+    "Becoming.GroupReturns": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: at equal group sizes, a quadratic shared base and a linear private rate in group holding give two synergy terms, and pooling by parent group yields an inexact transmission balance under a common size scale"
+    },
+    "Becoming.NormalEquations": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: finite lists of members and natural predictors with natural weights admit a positive-denominator spanned solution of all normal equations. Such solutions agree in relative positions on the listed members after cross-scaling"
+    },
+    "Becoming.CovariationUnits": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: affine recounting on carried numerators scales covariation and spread and preserves the mean comparisons across a step at a common positive unit"
+    },
+    "Becoming.SampledGenerations": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: under fixed-size sampling with a positive common whole, a binary reading with absorbing zero and a uniform positive chance of going from reading one to zero has geometrically decaying surviving share. Positive floors on both draw shares give a mixed-share floor for size at least two"
+    },
+    "Becoming.SampledFixation": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: positive fitnesses and a positive common whole give finite-horizon fixation bounds and an exact size-two identity"
+    },
+    "Becoming.LineageInflow": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: from a strict first increase the offspring-number reading forces lowering by an explicit horizon under balance, bounded inflow and the final census and standing bounds"
+    },
+    "Becoming.LineageInflowCases": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a unit-margin pool attains the stock bound, and varying its source reserve changes the last balanced transfer at fixed pool stock and selection"
+    },
+    "Becoming.SelectionPaceCarriers": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: under exact transmission the resource bounds can be restricted to carriers, and bounded amounts admit a layer-by-layer inflow bound"
+    },
+    "Becoming.StepsAhead": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: for positive exact counts under weak advantage, the appropriate one-sided bounds at strict steps characterize outgrowth and retention of a share"
+    },
+    "Becoming.ReadingsSelected": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: given positive starts, exact multiplication, positive competitor offspring and shared injective enactment, if the follower agrees with the enforced verdict on the course, a bound on the competitor’s multiplier at departures makes follower outgrowth equivalent to arbitrarily late competitor departures"
     }
   }
 }

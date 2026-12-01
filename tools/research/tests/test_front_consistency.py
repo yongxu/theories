@@ -84,7 +84,7 @@ class FrontConsistencyTest(unittest.TestCase):
         self.assertIn(f"`{self.metrics['periphery']['total']}`-module layered periphery", self.map_md)
         self.assertIn(f"all {self.metrics['periphery']['total']} verified periphery modules", self.map_md)
         for name in ('ONE-PAGE.md', 'ONE-PAGE.zh.md'):
-            for pkg in ('OperationalSpace', 'ConstructiveSynthesis', 'ConcernEmergence'):
+            for pkg in ('OperationalSpace', 'ConstructiveSynthesis', 'OpenConcern'):
                 with self.subTest(page=name, pkg=pkg):
                     self.assertIn(pkg, self.pages[name])
         zh_canon = self.pages['CANONICAL-MAP.zh.md']

@@ -89,6 +89,8 @@ Ren's proposal says that the whole is perspective-dependent: “how much does on
 - related, not a proved adapter: [metaethical-core-characterization](metaethical-core-characterization.md). The definitions of relational neutrality (transmits) and Neutral.
 - related, not a proved adapter: [levels-of-closure](levels-of-closure.md). A self's least boundary along a relation is its closure; the sixth law says a continuing family's conveyance closure is not within the family.
 
+**Used by:** [a-lineage-open-to-inflow](a-lineage-open-to-inflow.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

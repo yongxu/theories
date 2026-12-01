@@ -10,6 +10,7 @@
 {"name": "Becoming.Viability.ScaleTube.toViabilityCertificate", "uses": ["Becoming.Kernel.Enriched.ScaleTube.tube_sound", "Becoming.Viability.ScaleTube.toViabilityInvariant"]}
 {"name": "Becoming.Viability.ScaleTube.toViabilityInvariant", "uses": ["Becoming.Kernel.Enriched.ScaleTube.closed", "Becoming.Kernel.Modal.closed_iff_process_invariant"]}
 {"name": "Becoming.Viability.agrees_of_within", "uses": ["Becoming.Viability.step_of_ready"]}
+{"name": "Becoming.Viability.below_closed", "uses": []}
 {"name": "Becoming.Viability.blockAdvance", "uses": ["Becoming.CoreHelpers.sub_sub_cancel_mono", "Becoming.ListTests.length_append", "Becoming.Naturals.add_sub_of_le", "Becoming.Viability.epochTrace", "Becoming.Viability.trace_split", "Becoming.le_of_add_le_add_right", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.Viability.blockTraceBound", "uses": ["Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_le_of_le_add", "Becoming.Viability.blockAdvance", "Becoming.le_of_add_le_add_right"]}
 {"name": "Becoming.Viability.block_of_strict", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.Naturals.add_sub_of_le"]}
@@ -27,6 +28,7 @@
 {"name": "Becoming.Viability.history_reach", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
 {"name": "Becoming.Viability.history_shift", "uses": []}
 {"name": "Becoming.Viability.iterMap_succ_apply", "uses": ["Becoming.Kernel.Enriched.iterMap_succ_apply"]}
+{"name": "Becoming.Viability.kept_below_iff", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.below_closed", "Becoming.Viability.certificate_disturbed_iff"]}
 {"name": "Becoming.Viability.kernel_certificate", "uses": ["Becoming.Viability.kernel_iff_held", "Becoming.invariant_iff_closedUnder", "Becoming.«所闭之承在内»", "Becoming.«所闭之承闭»"]}
 {"name": "Becoming.Viability.kernel_detProcess_iff_iterMap", "uses": ["Becoming.Viability.reach_detProcess_iterMap", "Becoming.Viability.trace_detProcess_eq_iterMap"]}
 {"name": "Becoming.Viability.kernel_iff_certificate", "uses": ["Becoming.Viability.Certificate.kernel", "Becoming.Viability.kernel_certificate"]}

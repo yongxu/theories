@@ -10,8 +10,10 @@ This module (Wave 2 Pillar `L0`) extends `Becoming.RegimeMargin`,
 `Becoming.CoreHelpers`, and `Becoming.MultiScaleViability` with open-loop boundaries (`OpenLoop`,
 `LoopCertificate`), explicit internal vs. exposed boundary ports (`OpenComponent`,
 `InterfaceContract`), horizontal gluing (`compose`, `composeListComponent`, `familyComponent`) and
-boundary hiding (`hide`, `withHiddenSite`; contracts through `hideContract` and
-`InterfaceContract.hide`, sharing the cap lift `hide_caps_within`) with constructive associativity/commutativity
+boundary hiding (`hide`, `withHiddenSite`; `hideEnv`, where the world also draws on the hidden sites
+through the disturbance, with `hide` its case at no draw by `rfl`; contracts through `hideContract`,
+`InterfaceContract.hide` and `InterfaceContract.hideEnv`, sharing the cap lift `hide_caps_within`)
+with constructive associativity/commutativity
 (`ComponentEquiv`, `ContractEquiv`), composition-preserved closed substrate viability vs.
 hidden-coupling collapse, heterogeneous sub-component replacement (`ContractRefines`,
 `ReconfigProcess`, `widen_interface_heals_blindness`), and synchronous-product compositional lax
@@ -77,7 +79,10 @@ theorem effFloor_le_of_margin {ι : Type} {inScope : ι → Bool} {x_crit extra 
 
 /-- **Scoped countdown-margin step (`0` axioms).** Draw bounds, warning margin, and lag margin are
 required only on in-scope sites, while post-countdown recovery is read on the full effective floor
-`effFloor inScope x_crit`. -/
+`effFloor inScope x_crit`. At the end of the countdown, the one step at a draw within `H_safe` is the
+edge law's closure `Viability.below_closed` at the converse pointwise order: the substrate step keeps
+the order (`indexedStep_mono`), every draw within `H_safe` gives a step at least the step at
+`H_safe` (`indexedStep_antitone_H`), and one step at `H_safe` keeps the floor (`post_viable`). -/
 theorem scoped_substrate_margin_step {ι : Type}
     {G : ι → (ι → Nat) → Nat}
     (G_rises : ∀ j, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G j))
@@ -120,10 +125,14 @@ theorem scoped_substrate_margin_step {ι : Type}
         effFloor_le_of_margin (extra := fun k => curLag * preTotal k) margin
       have stepSafe : effFloor inScope x_crit j ≤
           RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j :=
-        Nat.le_trans (post_viable j)
-          (Nat.le_trans
-            (indexedStep_antitone_H G_rises H_le_safe (effFloor inScope x_crit) j)
-            (indexedStep_mono G_rises H effAll j))
+        Viability.below_closed (rel := fun (u v : ι → Nat) => ∀ k, v k ≤ u k)
+          (fun (u v w : ι → Nat) (ab : ∀ k, v k ≤ u k) (bc : ∀ k, w k ≤ v k) k =>
+            Nat.le_trans (bc k) (ab k))
+          (f := fun (y D : ι → Nat) => RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G D y)
+          (adm := fun (D : ι → Nat) => ∀ k, D k ≤ H_safe k) (e := H_safe)
+          (fun (D u v : ι → Nat) (below : ∀ k, v k ≤ u k) k => indexedStep_mono G_rises D below k)
+          (fun (D y : ι → Nat) (hD : ∀ k, D k ≤ H_safe k) k => indexedStep_antitone_H G_rises hD y k)
+          (a := effFloor inScope x_crit) post_viable x H H_le_safe effAll j
       rw [effFloor_of_true hj] at stepSafe
       rw [hNext0, Nat.zero_mul, Nat.add_zero]
       exact stepSafe
@@ -563,6 +572,45 @@ def OpenComponent.hide {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
   silenceLoad p := C.silenceLoad p.1
   favours p := C.favours p.1
 
+/-- Boundary hiding with a world draw on the hidden sites (`hideEnv`): `hide`, with the hidden
+substrate drawn at every step by `C`'s draw on `Sum.inr k` plus the world's draw `envHide d k`,
+where `d` is the disturbance of that step. The world reaches a sealed site only through the
+disturbance: `OpenComponent.next` receives `Dist` and nothing else. `drawInt` on a hidden site
+stays `C`'s own draw (the draw a contract caps); the world's draw is not the component's.
+`hide` is `hideEnv` at `envHide := fun _ _ => 0` (`hide_eq_hideEnv_zero`, by `rfl`); `hide` keeps
+its own body because `MasterSpine` unfolds it by name (`dsimp only [.., OpenComponent.hide, ..]`),
+where a call of `hideEnv` would leave `+ 0` terms. -/
+def OpenComponent.hideEnv {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+    (C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide))
+    (G_hide : ExtHide → (ExtHide → Nat) → Nat)
+    (wireObs : ObsOuter → (ExtHide → Nat) → Obs)
+    (envHide : Dist → ExtHide → Nat) :
+    OpenComponent (S × (ExtHide → Nat)) ObsOuter Dist (Sum Int ExtHide) ExtKeep where
+  next p oa d :=
+    let obsC := wireObs oa.1 p.2
+    let alEff := oa.2 || C.emitAlarm p.1 obsC
+    let s' := C.next p.1 (obsC, alEff) d
+    let x' := RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole
+      G_hide (fun k => C.drawExt p.1 (Sum.inr k) + envHide d k) p.2
+    (s', x')
+  drawInt p
+    | .inl j => C.drawInt p.1 j
+    | .inr k => C.drawExt p.1 (Sum.inr k)
+  drawExt p k := C.drawExt p.1 (Sum.inl k)
+  emitAlarm p o := C.emitAlarm p.1 (wireObs o p.2)
+  silenceLoad p := C.silenceLoad p.1
+  favours p := C.favours p.1
+
+/-- `hide` is `hideEnv` with no world draw on the hidden sites, by `rfl` (`x + 0` reduces to
+`x`). -/
+theorem OpenComponent.hide_eq_hideEnv_zero {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+    (C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide))
+    (G_hide : ExtHide → (ExtHide → Nat) → Nat)
+    (wireObs : ObsOuter → (ExtHide → Nat) → Obs) :
+    OpenComponent.hide C G_hide wireObs =
+      OpenComponent.hideEnv C G_hide wireObs (fun (_ : Dist) (_ : ExtHide) => 0) :=
+  rfl
+
 /-- Pre-adaptation caps of `OpenComponent.hide C ..` on its private sites `Sum Int ExtHide`: the
 contract's private caps on `Int`, and its exposed caps on the hidden slice `Sum.inr`. -/
 def hidePreCapInt {S Obs Dist Int ExtKeep ExtHide : Type}
@@ -638,29 +686,27 @@ theorem hide_silent_warn_forces_zero {S Obs ObsOuter Dist Int ExtKeep ExtHide : 
   ⟨hw, Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.le_trans hcap (Nat.le_add_left _ _)) hsum),
    Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.le_add_right _ _) hsum)⟩
 
-/-- **A contract sealed by `hide`, with its invariant and caps only** (`InterfaceContract.hide`):
-an `InterfaceContract` of `OpenComponent.hide C G_hide wireObs` from `(init, x₀_hide)` with the
-outer tolerance `tolOuter`, the outer warning `warnOuter`, the invariant `c.K p.1`, the countdown
-`c.eta p.1`, and the caps of `hide_caps_within`. Its premises are that every outer tolerance
-lifts to `c.tol` through `wireObs` (`tol_lifts`) and that every outer warning is wired to an
-inner one (`wire_outer_warn`). It certifies no floor on the hidden levels and assumes nothing of
-`G_hide`: a hidden floor is supplied by the sealed simulation's margin
-(`PolyComposition.hide_closed_lax_kernel`). `hideContract` carries a hidden floor in its
-invariant; when `c.warnObs` holds of no observation and `ObsOuter` has an element, its premises
-`wire_hide_warn` and `hide_warn_margin` force `warnHide`, the hidden caps
-`c.preCapExt (Sum.inr k)` and `x_crit_hide` to `0` (`hide_silent_warn_forces_zero`). -/
-def InterfaceContract.hide {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+/-- **A contract sealed by `hideEnv`, with its invariant and caps only**
+(`InterfaceContract.hideEnv`): the contract of `InterfaceContract.hide`, for the sealed component
+`OpenComponent.hideEnv C G_hide wireObs envHide` whose hidden sites also receive the world's draw
+`envHide`. Its body is `InterfaceContract.hide`'s: the invariant `c.K p.1`, the countdown and the
+caps read only `p.1` and `C`'s own draws, and the first component of a `hideEnv` step is the first
+component of a `hide` step, so nothing is assumed of `envHide`. It certifies no floor on the
+hidden levels; `InterfaceContract.hide` is its case at `envHide := fun _ _ => 0`, by its proof
+term. -/
+def InterfaceContract.hideEnv {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
     {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)}
     {init : S}
     (c : InterfaceContract C init)
     (G_hide : ExtHide → (ExtHide → Nat) → Nat)
     (wireObs : ObsOuter → (ExtHide → Nat) → Obs)
+    (envHide : Dist → ExtHide → Nat)
     (tolOuter : ObsOuter × Bool → Dist → Prop)
     (warnOuter : ObsOuter → Prop)
     (tol_lifts : ∀ o xh al b d, tolOuter (o, al) d → c.tol (wireObs o xh, b) d)
     (wire_outer_warn : ∀ o xh, warnOuter o → c.warnObs (wireObs o xh))
     (x₀_hide : ExtHide → Nat) :
-    InterfaceContract (OpenComponent.hide C G_hide wireObs) (init, x₀_hide) where
+    InterfaceContract (OpenComponent.hideEnv C G_hide wireObs envHide) (init, x₀_hide) where
   tol := tolOuter
   warnObs := warnOuter
   preCapInt := hidePreCapInt c
@@ -689,6 +735,33 @@ def InterfaceContract.hide {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
     show c.eta (C.next p.1 (wireObs o p.2, true || C.emitAlarm p.1 (wireObs o p.2)) d) = 0
     rw [alTrue]
     exact c.eta_alarm_zero p.1 (wireObs o p.2) d (tol_lifts o p.2 true true d adm) hp h0
+
+/-- **A contract sealed by `hide`, with its invariant and caps only** (`InterfaceContract.hide`):
+an `InterfaceContract` of `OpenComponent.hide C G_hide wireObs` from `(init, x₀_hide)` with the
+outer tolerance `tolOuter`, the outer warning `warnOuter`, the invariant `c.K p.1`, the countdown
+`c.eta p.1`, and the caps of `hide_caps_within`. Its premises are that every outer tolerance
+lifts to `c.tol` through `wireObs` (`tol_lifts`) and that every outer warning is wired to an
+inner one (`wire_outer_warn`). It certifies no floor on the hidden levels and assumes nothing of
+`G_hide`: a hidden floor is supplied by the sealed simulation's margin
+(`PolyComposition.hide_closed_lax_kernel`). `hideContract` carries a hidden floor in its
+invariant; when `c.warnObs` holds of no observation and `ObsOuter` has an element, its premises
+`wire_hide_warn` and `hide_warn_margin` force `warnHide`, the hidden caps
+`c.preCapExt (Sum.inr k)` and `x_crit_hide` to `0` (`hide_silent_warn_forces_zero`). It is
+`InterfaceContract.hideEnv` at `envHide := fun _ _ => 0`, by its proof term. -/
+def InterfaceContract.hide {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+    {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)}
+    {init : S}
+    (c : InterfaceContract C init)
+    (G_hide : ExtHide → (ExtHide → Nat) → Nat)
+    (wireObs : ObsOuter → (ExtHide → Nat) → Obs)
+    (tolOuter : ObsOuter × Bool → Dist → Prop)
+    (warnOuter : ObsOuter → Prop)
+    (tol_lifts : ∀ o xh al b d, tolOuter (o, al) d → c.tol (wireObs o xh, b) d)
+    (wire_outer_warn : ∀ o xh, warnOuter o → c.warnObs (wireObs o xh))
+    (x₀_hide : ExtHide → Nat) :
+    InterfaceContract (OpenComponent.hide C G_hide wireObs) (init, x₀_hide) :=
+  InterfaceContract.hideEnv c G_hide wireObs (fun (_ : Dist) (_ : ExtHide) => 0) tolOuter
+    warnOuter tol_lifts wire_outer_warn x₀_hide
 
 /-- Hiding a boundary slice `ExtHide` yields an outer `InterfaceContract` whose invariant
 guarantees permanent safety `x_crit_hide ≤ xHide` on every hidden site whenever internal monitoring

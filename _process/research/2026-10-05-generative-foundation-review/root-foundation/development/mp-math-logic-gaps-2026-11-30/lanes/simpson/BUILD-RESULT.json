@@ -1,0 +1,197 @@
+{
+ "lane": "simpson",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/overlay/Becoming/PooledShares.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/overlay/Becoming/PooledSelection.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/build-PooledShares.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/build-PooledSelection.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/uses/PrintUses.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/uses/uses.txt"
+ ],
+ "modules": [
+  "Becoming.PooledShares",
+  "Becoming.PooledSelection"
+ ],
+ "theorems": [
+  {
+   "name": "Becoming.PooledShares.share_split",
+   "module": "Becoming.PooledShares",
+   "statement": "share l w e = pool (share l (restrict r w) e) (share l (restrict (fun x => !r x) w) e)",
+   "calls": "ConditionalWeights.mass_split, ConditionalWeights.mass_restrict"
+  },
+  {
+   "name": "Becoming.PooledShares.poolAll_le_of_cross",
+   "module": "Becoming.PooledShares",
+   "statement": "(∀ c ∈ cs, ∀ t ∈ ts, c.le t) → (poolAll cs).le (poolAll ts), no premise (via le_poolAll, poolAll_le)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledShares.kept_under_every_weighting",
+   "module": "Becoming.PooledShares",
+   "statement": "every stratum of arm c ≤ every stratum of arm t → pooled c ≤ pooled t under all weightings wc, wt",
+   "calls": "Becoming.preimage_of_mem_map"
+  },
+  {
+   "name": "Becoming.PooledShares.heavy_pair_decides",
+   "module": "Becoming.PooledShares",
+   "statement": "Below u x → ∃ k, 0 < k ∧ Below (pool (scale k u) v) (pool (scale k x) y), k = u.p·y.w + v.p·x.w + v.p·y.w + 1, no premise",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledShares.kept_every_positive_weighting_iff",
+   "module": "Becoming.PooledShares",
+   "statement": "(∀ i j k l > 0, (pool (scale i c₁) (scale j c₂)).le (pool (scale k t₁) (scale l t₂))) ↔ c₁≤t₁ ∧ c₁≤t₂ ∧ c₂≤t₁ ∧ c₂≤t₂",
+   "calls": "PooledShares.heavy_pair_decides (⇒), PooledShares.poolAll_le_of_cross (⇐)"
+  },
+  {
+   "name": "Becoming.PooledShares.own_mix_beats_iff",
+   "module": "Becoming.PooledShares",
+   "statement": "(∃ k j > 0, Below r (pool (scale k x) (scale j y))) ↔ Below r x ∨ Below r y",
+   "calls": "PooledShares.own_mix_above (which calls heavy_pair_decides)"
+  },
+  {
+   "name": "Becoming.PooledShares.poolAll_le_of_alike",
+   "module": "Becoming.PooledShares",
+   "statement": "grounded lower arm, each (c k).le (t k), alike weights Same ⟨c_k.w, C⟩ ⟨t_k.w, T⟩ → (poolAll (σ.map c)).le (poolAll (σ.map t))",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledShares.pooled_le_of_alike_record",
+   "module": "Becoming.PooledShares",
+   "statement": "two strata z/!z, arms x/!x of one weighting: inside, outside stratum comparisons and (share W₀ z).Same (share W₁ z) → pooled arm comparison",
+   "calls": "PooledShares.share_split, PooledShares.poolAll_le_of_alike, ConditionalWeights.whole_restrict"
+  },
+  {
+   "name": "Becoming.PooledShares.pooled_le_of_independent_arm",
+   "module": "Becoming.PooledShares",
+   "statement": "product weighting w₁ c.1 * w₂ c.2, stratum on c.1, arm on c.2: the two stratum comparisons alone give the pooled comparison",
+   "calls": "ConditionalWeights.restrict_independent, ConditionalWeights.mass_restrict_le, PooledShares.pooled_le_of_alike_record"
+  },
+  {
+   "name": "Becoming.PooledShares.Witness.reversal_on_records",
+   "module": "Becoming.PooledShares",
+   "statement": "eight listed cells: treated above untreated in each stratum (1/5>0/1, 1/1>4/5), below when pooled (2/6<4/6)",
+   "calls": "PooledShares.share_split, PooledShares.Witness.reversal"
+  },
+  {
+   "name": "Becoming.PooledShares.Witness.alike_keeps",
+   "module": "Becoming.PooledShares",
+   "statement": "same stratum rates, alike weights: pooled 4/10 below 6/10, as in each stratum",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledShares.Witness.grounded_needed",
+   "module": "Becoming.PooledShares",
+   "statement": "with ⟨1,0⟩ in the lower arm, each and alike hold and the pooled conclusion of poolAll_le_of_alike fails",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledSelection.meanShare_balance",
+   "module": "Becoming.PooledSelection",
+   "statement": "a p + b p = 1 on ps → total ps b * weighted ps w a + discord = weighted ps w b * total ps a + concord",
+   "calls": "SelectionTerm.covariation"
+  },
+  {
+   "name": "Becoming.PooledSelection.selects_for_iff_above",
+   "module": "Becoming.PooledSelection",
+   "statement": "binary amount: discord < concord ↔ Below (meanShare ps w b) (meanShare ps w a); twin not_for_iff_not_above for ≤",
+   "calls": "SelectionTerm.lt_iff_of_balance"
+  },
+  {
+   "name": "Becoming.PooledSelection.meanShare_whole",
+   "module": "Becoming.PooledSelection",
+   "statement": "meanShare (whole gs) w a = poolAll (gs.map fun g => meanShare g w a)",
+   "calls": "SelectionLevels.whole_weighted, SelectionLevels.whole_total, PooledShares.poolAll_map"
+  },
+  {
+   "name": "Becoming.PooledSelection.reversal_forces_among_means",
+   "module": "Becoming.PooledSelection",
+   "statement": "common multiple n > 0, binary, every group carriers' mean ≤ others', whole others' strictly below carriers' → discordMeans < concordMeans",
+   "calls": "SelectionLevels.rises_iff_sized"
+  },
+  {
+   "name": "Becoming.PooledSelection.pooled_not_above_of_alike",
+   "module": "Becoming.PooledSelection",
+   "statement": "Price premises (g.length·c g = n, 0 < n, c g·total g a = d), binary, every group carriers' mean ≤ others' → same in whole",
+   "calls": "PooledShares.poolAll_le_of_alike, PooledSelection.meanShare_whole, PooledSelection.alike_weights"
+  },
+  {
+   "name": "Becoming.PooledSelection.EveryGroupAgainst.every_group_against_whole_for",
+   "module": "Becoming.PooledSelection",
+   "statement": "two groups of five: carriers below in each group (2<3, 0<1), above in the whole (8/5>7/5), means select for",
+   "calls": "PooledSelection.reversal_forces_among_means"
+  },
+  {
+   "name": "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed",
+   "module": "Becoming.PooledSelection",
+   "statement": "¬ (pooled_not_above_of_alike without 0 < n), refuted at c ≡ 0, n = d = 0 on these groups",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.PooledSelection.AmongWinsCase.among_forced",
+   "module": "Becoming.PooledSelection",
+   "statement": "on SelectionLevels.AmongWins data, discordMeans groups 1 offspring holds < concordMeans groups 1 offspring holds",
+   "calls": "PooledSelection.reversal_forces_among_means, SelectionLevels.equal"
+  }
+ ],
+ "build": {
+  "runs": 7,
+  "unclean": "[] for both modules (final runs: build-PooledShares.json, build-PooledSelection.json)",
+  "with_axioms": "{} for both: PooledShares 36 theorems / 43 declarations, PooledSelection 23 theorems / 30 declarations",
+  "theorem_count": 59,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "(a) both modules build with unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "The final per-module scratch builds report unclean [] and with_axioms {}. An earlier run found propext coming from core Nat.mul_assoc, Nat.mul_left_comm and Nat.right_distrib. I replaced them with Prelude's mul_assoc_nat, mul_turn and add_mul_split."
+  },
+  {
+   "test": "(a) kept_every_positive_weighting_iff has no premise on the shares; poolAll_le_of_alike has grounded on the lower arm only; pooled_le_of_independent_arm is exactly as written out",
+   "result": "passed",
+   "why": "The statements are as frozen. Neither `within` nor a premise on both arms was needed, and no positivity premise was added to the independent-arm theorem."
+  },
+  {
+   "test": "(b) lister: share_split→mass_split; pooled_le_of_alike_record→share_split+poolAll_le_of_alike; pooled_le_of_independent_arm→restrict_independent; iff→heavy_pair_decides and poolAll_le_of_cross; meanShare_balance→covariation; reversal_forces_among_means→rises_iff_sized; pooled_not_above_of_alike→PooledShares.poolAll_le_of_alike",
+   "result": "passed",
+   "why": "Every listed call appears in uses/uses.txt, printed by my own Lean printer (direct uses, following auxiliary declarations under the theorem's name). The printer shows both calls in the iff's term; that ⇒ uses heavy_pair_decides and ⇐ uses poolAll_le_of_cross is read from the source."
+  },
+  {
+   "test": "(c) Witness.reversal_on_records reaches its pooled conjunct through share_split",
+   "result": "passed",
+   "why": "Its proof term uses share_split and Witness.reversal; the four stratum shares are rfl."
+  },
+  {
+   "test": "(d) no docstring calls a theorem Simpson's theorem; the 'not shown' part names confounder against mediator",
+   "result": "passed",
+   "why": "Checked with grep. 'Simpson' appears only in the credits and as the name of the phenomenon."
+  },
+  {
+   "test": "scout test 2 (within_needed), reduced to grounded_needed",
+   "result": "met-by-construction",
+   "why": "Following the critic, it is an evaluation of numerals and stands only as representation hygiene."
+  },
+  {
+   "test": "scout test 4 (Rule 2: what counts against an applied reading)",
+   "result": "met-by-construction",
+   "why": "It is written into both module docstrings beforehand. No measured case exists to run it against."
+  },
+  {
+   "test": "critic-amended pooled_not_above_of_alike without a positivity premise",
+   "result": "failed",
+   "why": "False: refuted in Lean by EveryGroupAgainst.positive_multiple_needed. The statement that holds needs 0 < n."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "Critic's amended pooled_not_above_of_alike with no positivity premise (\"The positivity premise can then be dropped\"): common (g.length * c g = n), alike (c g * total g a = d), binary, each group carriers' mean ≤ others' → whole carriers' mean ≤ others'.",
+   "counterexample": "EveryGroupAgainst's two groups of five with c := fun _ => 0 and n = d = 0. common and alike hold trivially and carriers lie strictly below in each group (8/4 against 3/1, 0/1 against 4/4), yet in the whole they lie above (8/5 against 7/5). Checked in Lean as Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed, a ¬∀ over the whole statement.",
+   "end_form": "pooled_not_above_of_alike with pos : 0 < n, which is weaker than the scout's 0 < n * (whole gs).length. It is proved through PooledShares.poolAll_le_of_alike, using alike_weights (Price's alike means are the alike weights of carriers and others). With n > 0 there are no empty groups and each group's carrier share is d/n."
+  }
+ ],
+ "taken_and_left": "Taken from what the critic says the scout missed:\n- `grounded` replaces `within`. This lets the mean-offspring shares, whose part exceeds the whole, be a case of PooledShares.\n- `within_needed` is dropped. It is kept only as the one-line `grounded_needed`, which cites `positive_part_zero_whole`.\n- Weighting.widens_iff_every_positive and mixed_either_way are cited as the additive analogue.\n- Row EV17's SelectionHorizon (`own_condition_at_horizon`, `TwoGroups.opposite_at_horizon` at b5eb20825) is cited by name and not stacked.\n- ClosedCapture.Drawn.pool and pool_favours are cited and said not to be cases.\n\nAdded within the critic's frame:\n- `own_mix_beats_iff`, so that the docstring's \"exactly when\" is proved and not only told.\n- `AmongWinsCase.among_forced`, the critic's corollary option; it replaces the sentence \"AmongWins becomes a case\".\n- `EveryGroupAgainst`'s third conjunct is now derived by `reversal_forces_among_means`, not computed.\n\nRenames as the critic asked: exists_reversing_weight→heavy_pair_decides, randomized_pooled_le→pooled_le_of_independent_arm, carriers→meanShare, same_trans'→Share.Same.trans.\n\nCut: `stratumwise_entails_pooled_iff`, as the critic decided. It survives as one docstring sentence marked as a reading with no kernel call.\n\nLeft:\n- The tilt theorem calling Drawn.pool_mono. It needs a Share–CarrierCounts bridge (part:whole against carrier:other, with other_pos), and it would restate the mixing fact that heavy_pair_decides and own_mix_beats_iff already state on Share.\n- The σ-list form of the positive-weighting iff, which the scout marked optional.",
+ "stacked_on": "",
+ "doubts": "- `Share.Same.trans` is declared as `Becoming.PooledShares.Share.Same.trans`, so dot notation on Share.Same does not reach it. A landing may want to move it to ConditionalWeights.\n- In this toolchain, core Nat.mul_assoc, Nat.mul_left_comm and Nat.right_distrib bring in propext, as Prelude's comment already says for mul_assoc. Other lanes may trip on the same thing.\n- The proof-use printer is my own (uses/PrintUses.lean), not the atlas aaRow. Treat its output as a floor until someone else checks it.\n- Whose result the cross-dominance iff is, is not checked.\n- A few lines run to 101–102 characters.\n- SCOUT.json and CRITIC.json show a new mtime (02:07) with the same sizes. I built from what I read at the start.\n- The live-change notices on my two overlay files came from my own sed and python edits.",
+ "report": "Both core modules build clean in one overlay with unclean [] and with_axioms {}. Becoming.PooledShares has 36 theorems and Becoming.PooledSelection has 23. Lean ran 7 times through the queue: 6 builds and 1 proof-use print.\n\nWhat is proved, on ConditionalWeights.Share:\n- **Total weight for shares.** `share_split` reads ConditionalWeights.mass_split for shares: an event's share is the pool (mediant) of its shares given a record and given the record's complement.\n- **The sharp obstruction.** `heavy_pair_decides` gives an explicit natural weight on a strictly ordered pair that decides any pooled comparison, with no premise. So, for two strata, `kept_every_positive_weighting_iff` holds: the pooled verdict survives every positive weighting of the four cells exactly where each stratum of one arm lies at most each stratum of the other. Positive weight in every cell does not prevent a reversal.\n- **The one-sided form.** `own_mix_beats_iff`: an arm that sets its own positive mix of two contexts ends strictly above a fixed share exactly where one of its contexts does.\n- **The constructive principle.** `poolAll_le_of_alike`: under alike weights, with the lower arm grounded, the stratum verdicts pass to the pool. `pooled_le_of_alike_record` states it on records, through share_split. `pooled_le_of_independent_arm` derives it from ConditionalWeights.restrict_independent, with no premise beyond the two stratum comparisons: a product weighting, which is what randomized assignment gives, supplies the common weights.\n- **Witnesses.** The strict reversal 0/1<1/5 and 4/5<1/1 but 2/6<4/6 pooled, on numbers and on eight listed cells. With alike weights the verdict is kept. A grounding witness shows `grounded` cannot be dropped.\n\nThe join: for a binary amount, the sign of Price's selection term is the comparison of mean offspring (`meanShare_balance`, from SelectionTerm.covariation; `selects_for_iff_above`).\n- `reversal_forces_among_means`, through rises_iff_sized: for groups of any sizes, a reversal in every group with the whole going for the trait forces selection among the groups' means to go for it.\n- `pooled_not_above_of_alike` is proved by PooledShares.poolAll_le_of_alike. This is the proof-term link between the two modules.\n- The stock AmongWins data and the new EveryGroupAgainst witness are cases of `reversal_forces_among_means`.\n\nFailed and pushed to its end: the critic's claim that the positivity premise can be dropped is false. `positive_multiple_needed` refutes it in Lean at factor and multiple zero. The form that holds needs only 0 < n, which is weaker than the scout's 0 < n·|whole|.\n\nFrozen tests:\n- Passed: the build test (a), the proof-use test (b) (all listed calls present), the share_split route of the record witness (c), and the docstring test (d).\n- Met only by construction: the grounding witness and the Rule-2 text.\n\nNot run, by the brief: full suite, core run, gate. These are focused builds, not a full pass.\n\nNot shown: whether the stratified or the pooled comparison is the right one (confounder against mediator)."
+}

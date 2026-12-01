@@ -1,0 +1,72 @@
+import Lean
+import Becoming.Correlation
+import Becoming.WebEnsembles
+
+open Lean Meta
+
+partial def aaStrip : Expr → Expr
+  | .lam _ _ b _ => aaStrip b
+  | .mdata _ e => aaStrip e
+  | e => e
+
+def aaRow (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some ci =>
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .inductInfo _ => "inductive" | .ctorInfo _ => "ctor"
+      | .axiomInfo _ => "axiom" | .opaqueInfo _ => "opaque" | .recInfo _ => "recursor" | _ => "other"
+    let val : Option Expr := match ci with
+      | .thmInfo t => some t.value | _ => none
+    let hd := match val with
+      | some v => match (aaStrip v).getAppFn.constName? with | some c => (toString c).quote | none => "null"
+      | none => "null"
+    let uses := match val with
+      | some v => v.getUsedConstants.filter (fun c => (`Becoming).isPrefixOf c && match env.find? c with
+          | some (.thmInfo _) => c != n | _ => false)
+      | none => #[]
+    forallTelescope ci.type fun xs _ => do
+      let mut parts : Array String := #[]
+      let mut i := 0
+      for x in xs do
+        i := i + 1
+        let t ← inferType x
+        if ← isProp t then
+          let d ← x.fvarId!.getDecl
+          let s := toString (← ppExpr t)
+          let bi := match d.binderInfo with
+            | .default => "explicit" | .implicit => "implicit" | .strictImplicit => "strict" | .instImplicit => "instance"
+          parts := parts.push ("{\"name\": " ++ (toString d.userName).quote ++ ", \"position\": " ++ toString i
+            ++ ", \"info\": " ++ bi.quote ++ ", \"type\": " ++ s.quote ++ "}")
+      return "{\"law\": " ++ (toString n).quote ++ ", \"kind\": " ++ kind.quote ++ ", \"arity\": " ++ toString xs.size
+        ++ ", \"head\": " ++ hd ++ ", \"uses\": [" ++ ", ".intercalate (uses.toList.map (fun c => (toString c).quote))
+        ++ "], \"binders\": [" ++ ", ".intercalate parts.toList ++ "]}"
+
+
+
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.mass_succ))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.harris))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.rising_falling_anticorrelate))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.harris_falling))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.record_never_lowers))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.joint_of_pairwise))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.joint_at_least_product))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.joint_failure_at_least_product))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.rising_share_mono))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.Correlation.Witness.premises_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.orbit_event_rising))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.fixed_web_event_rising))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.ensemble_correlate))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.ensemble_share_mono))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.kept_correlate))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.kept_share_mono))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.toleratingB_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.toleratingB_course))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.toleratingB_mono))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.threshold_above))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.threshold_below))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.threshold_below_exponential))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.triadGives_rising))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.Witness.cascade_manufactures_correlation))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.WebEnsembles.Witness.shared_link_correlates))

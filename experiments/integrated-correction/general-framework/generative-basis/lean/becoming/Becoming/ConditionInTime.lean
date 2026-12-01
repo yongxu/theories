@@ -323,12 +323,10 @@ theorem returnsAlong_affectsBefore_iff {x : Nat × F} :
 forgetting the steps, an exchange before a need is affecting, and going on is staying. -/
 theorem WithinTime.withinReach {x y : Nat × F} (within : L.WithinTime W x y) :
     L.WithinReach W x.2 y.2 :=
-  fun P closed holds => within (fun z => P z.2)
-    (fun a b inside step => match step with
-      | .inl ⟨_, same⟩ => Eq.subst (motive := P) same.symm inside
+  «保之所闭» Prod.snd (fun a b step => match step with
+      | .inl ⟨_, same⟩ => Eq.subst (motive := fun z => «所闭» _ a.2 z) same.symm («所闭之自反» _ a.2)
       | .inr ⟨_, c, requires, present, exchanges⟩ =>
-        closed a.2 b.2 inside ⟨c, ⟨b.1, requires⟩, a.1, present, exchanges⟩)
-    holds
+        «缘在所闭» ⟨c, ⟨b.1, requires⟩, a.1, present, exchanges⟩) within
 
 /-- A formation's continuation from a step lies within its closure in time at every later step. -/
 theorem withinTime_onward (u : Nat) (g : F) : ∀ k, L.WithinTime W (u, g) (u + k, g)

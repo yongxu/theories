@@ -1,0 +1,27 @@
+# EV18 fold B: one drawdown law, with the family drawdown and EV17's deficit law as its cases
+
+AI-written brief, 30 November 2026. Read `/Users/ren/theories/tmp/ev18-1130/COMMON.md` (rules: write only in your overlay `/Users/ren/theories/tmp/ev18-1130/foldB/`; compile only through the queue; no axioms; no weakened targets; report walls; a cap is a stop: 25 Lean runs). Ren's word for this work (30 Nov): "Yes, let's go all the way to the end, map the whole thing out, no toy work, focusing on what's important, and finish elegantly." The kernel is a short list of laws, each with cases across regions; "drawdown of a family" (`Flow.family_excess_ends`, `Continuation.lean`) is on it. A result that is a case of a law goes below it, not beside it.
+
+The overlay `foldB/Becoming/` holds the five files that differ from main: `Continuation.lean` (as on main; you edit it), `SelectionHorizon.lean` (EV17; you edit it), `WhatLasts.lean`, `FiniteCycles.lean`, `Centers.lean` (EV18; do not edit). Compile with, from `/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming`, using a bash array for several modules (zsh does not split a variable):
+
+```
+bash -c 'MODS=(Becoming.Continuation Becoming.SelectionHorizon Becoming.WhatLasts Becoming.Founding Becoming.GroupEnding Becoming.EvolutionaryDrawdown Becoming.MapInstances Becoming.LineageRegimes Becoming.LineageDrawdown Becoming.OverExchange Becoming.UnifiedDrawdown Becoming.Wholes); BECOMING_JOBS=1 /Users/ren/theories/tmp/round-a-1129/leanq.sh python3 -B scratch_build.py /Users/ren/theories/tmp/ev18-1130/foldB "${MODS[@]}"'
+```
+
+The nine modules after `WhatLasts` call `family_excess_ends` directly; their statements do not change, and they are compiled only to confirm it. The integrator's core run recompiles every dependent.
+
+## The law to prove (in `Continuation.lean`, beside `family_excess_ends_at`)
+
+Today `Flow.family_excess_ends_at` (read it, and `family_excess_bounded_at`, `family_stays_below_at`, `family_ends_below_at`, `family_excess_ends`) needs uptake above replenishment at **every** one of `n` steps, from a stock below `n + m`. EV17's `SelectionHorizon.deficit_while_met_ends` (read it, with `drawDeadline`, `deadline_budget`, `Flow.deficit_bounded_prefix`, `Flow.stays_below`) needs, on one condition, `given + loss ≤ taken` only at the steps at which the level still meets the gate, over `drawDeadline` steps.
+
+State one law on a family `ds` with a shortfall `loss > 0`: where, at each of `n` steps from `T` **at which the family's stock still meets the gate** (`m ≤ W.stock ds (T + j)`), replenishment plus `loss` is at most uptake, and the stock at `T` is below `n * loss + m`, then (a) the stock is below `m` from `T + n` on (a `..._below` form, all later steps), and (b) every formation depending on a member at need at least `m` is inactive from `T + n` on (the `_ends` form), under the same gate, giver and dependence premises `family_excess_ends_at` takes. Prove it without casing on activity (find the first step below the gate by a search over natural numbers, as `deficit_while_met_ends` does with `first_of_decided`; if none comes before `n`, the deficit held at every step).
+
+Then make the two existing laws its cases, statements unchanged:
+1. `Flow.family_excess_ends_at` (and so `family_excess_ends`): `loss = 1`, its every-step excess giving the while-met premise. Its proof body becomes a call of the new law.
+2. `SelectionHorizon.deficit_while_met_ends`: the family `[c]` (check that `L.replenishment [c] t` and `L.uptake [c] t` and `W.stock [c] t` reduce to `L.given t c`, `L.taken t c`, `W.level t c`, or prove the one-step conversions), `n := drawDeadline …` with `deadline_budget`. Its proof body becomes a call.
+
+Report the lines that go and the lines added, whichever way they fall. If (2) needs the gate on the family stock where EV17's gate is on one level and the conversion is not short, say so; if the family law cannot take EV17's form without a premise beyond those named, stop and report the wall.
+
+Docstrings: exactly as wide as the statements (no dropped premise; "from `T + n` on", not "eventually"); name the two cases in the new law's docstring.
+
+Return (plain text): the new law's statements verbatim; the two cases' new proof bodies; lines gone and added; the last compile JSON; Lean runs used.

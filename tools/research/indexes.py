@@ -34,6 +34,11 @@ SOURCES = 'sources'
 DIRECTIVE_GROUPS = ('sources/15-', 'sources/16-')
 DIRECTIVE_REGISTER = '_process/RESEARCH-DIRECTIVES.md'
 DIRECTIVE_INDEX = '_process/DIRECTIVE-INDEX.md'
+# The six directory indexes `render` writes. They count files, so every filing or new study changes them; only
+# the integrator's batch writes them (Ren, 30 November 2026: "pages written only by the integrator's batch";
+# row NS), with `research.py render --indexes` after its last merge of main, and `check --indexes` compares them.
+PAGES = (CHAPTERS + '/README.md', STUDIES + '/README.md', ROOT_FOUNDATION + '/INDEX.md', ROOT_FOUNDATION + '/REVIEWS.md',
+         SOURCES + '/README.md', DIRECTIVE_INDEX)
 
 
 def marker(what: str) -> str:
@@ -517,7 +522,7 @@ def render(root: Path = ROOT, generated: set[str] | None = None) -> dict[str, st
             generated = set(json.loads(manifest.read_text()).get('files', {}))
         except (OSError, ValueError):
             generated = set()
-    return {
+    pages = {
         CHAPTERS + '/README.md': chapters_index(root, generated),
         STUDIES + '/README.md': studies_index(root, frozenset({ROOT_FOUNDATION + '/INDEX.md'})),
         ROOT_FOUNDATION + '/INDEX.md': root_foundation_index(root),
@@ -525,6 +530,8 @@ def render(root: Path = ROOT, generated: set[str] | None = None) -> dict[str, st
         SOURCES + '/README.md': sources_readme(root),
         DIRECTIVE_INDEX: directive_index(root),
     }
+    assert tuple(pages) == PAGES
+    return pages
 
 
 def adopted(root: Path = ROOT) -> dict[str, str]:

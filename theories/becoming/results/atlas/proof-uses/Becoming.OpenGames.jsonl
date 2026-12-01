@@ -1,0 +1,28 @@
+{"name": "Becoming.OpenGames.Entry.enter_best", "uses": []}
+{"name": "Becoming.OpenGames.Entry.enter_first", "uses": []}
+{"name": "Becoming.OpenGames.Entry.nash_not_read_off_play", "uses": ["Becoming.OpenGames.Entry.threat_nash"]}
+{"name": "Becoming.OpenGames.Entry.no_closed_cert", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert", "Becoming.OpenGames.Entry.nash_not_read_off_play"]}
+{"name": "Becoming.OpenGames.Entry.no_play_certificate", "uses": ["Becoming.Kernel.Modal.exactSummary_iff_fibers", "Becoming.OpenGames.Entry.nash_not_read_off_play", "Becoming.OpenGames.Entry.perfect_not_read_off_play"]}
+{"name": "Becoming.OpenGames.Entry.perfect_iff", "uses": ["Becoming.OpenGames.Entry.enter_best", "Becoming.OpenGames.Entry.enter_first", "Becoming.OpenGames.Entry.yield_after_entry", "Becoming.OpenGames.Entry.yield_after_out", "Becoming.OpenGames.Entry.yield_best"]}
+{"name": "Becoming.OpenGames.Entry.perfect_not_read_off_play", "uses": ["Becoming.OpenGames.Entry.perfect_iff"]}
+{"name": "Becoming.OpenGames.Entry.selected_enters", "uses": ["Becoming.OpenGames.Entry.perfect_iff"]}
+{"name": "Becoming.OpenGames.Entry.threat_nash", "uses": []}
+{"name": "Becoming.OpenGames.Entry.threat_not_perfect", "uses": []}
+{"name": "Becoming.OpenGames.Entry.threat_play_unperfect", "uses": ["Becoming.OpenGames.Entry.perfect_iff"]}
+{"name": "Becoming.OpenGames.Entry.yield_after_entry", "uses": []}
+{"name": "Becoming.OpenGames.Entry.yield_after_out", "uses": []}
+{"name": "Becoming.OpenGames.Entry.yield_best", "uses": []}
+{"name": "Becoming.OpenGames.PITerm.brecOn.eq", "uses": []}
+{"name": "Becoming.OpenGames.PITerm.perfect_exists", "uses": []}
+{"name": "Becoming.OpenGames.Pennies.blind_not_uniform", "uses": []}
+{"name": "Becoming.OpenGames.Pennies.no_mutual_best", "uses": []}
+{"name": "Becoming.OpenGames.Pennies.par_does_not_keep_selection", "uses": ["Becoming.OpenGames.Pennies.par_none"]}
+{"name": "Becoming.OpenGames.Pennies.par_none", "uses": ["Becoming.OpenGames.Pennies.no_mutual_best"]}
+{"name": "Becoming.OpenGames.Pennies.seqPerfect_blind_none", "uses": ["Becoming.OpenGames.Pennies.blind_not_uniform", "Becoming.OpenGames.seqPerfect_exists_iff"]}
+{"name": "Becoming.OpenGames.Pennies.seq_blind_none", "uses": ["Becoming.OpenGames.Pennies.no_mutual_best"]}
+{"name": "Becoming.OpenGames.Pennies.seq_needs_uniform", "uses": ["Becoming.OpenGames.Pennies.seq_blind_none"]}
+{"name": "Becoming.OpenGames.Pennies.wiring_decides_existence", "uses": ["Becoming.OpenGames.Pennies.par_none"]}
+{"name": "Becoming.OpenGames.seqPerfect_assoc_iff", "uses": []}
+{"name": "Becoming.OpenGames.seqPerfect_equil_imp_seq", "uses": []}
+{"name": "Becoming.OpenGames.seqPerfect_exists_iff", "uses": []}
+{"name": "Becoming.OpenGames.seq_assoc_iff", "uses": []}

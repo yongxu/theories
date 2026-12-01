@@ -92,8 +92,8 @@
       ]
     },
     {
-      "en": "Parameter-free webDrawnDependence detects lost admission (W.Adds, ¬ W.Retains) while staying below Unrestricted given a non-dependent unreached bystander; in Clearing, withholding preserves .dweller whereas clearerPart depletes .habitat and loses .dweller (with 3-premise Rung 5 non-vacuity), bridging onto matched (T, K >= 1) Nat vs ℝ geometric weights, fairBool, C2FinState, and Pauli/Bell dual walls.",
-      "zh": "无自由参数的 webDrawnDependence 仅凭结构依附与汲取检测容许丧失（W.Adds 与 ¬ W.Retains），并在有非依赖未触及旁观者时严弱于无限制；清林见证中扣留保住林栖者而清林方耗竭栖地使其丧失（附三前提五阶非空见证），并与匹配 (T, K >= 1) 自然数对几何实数权、公平期望、零 TV 与贝尔/Pauli 对偶墙贯通。",
+      "en": "Parameter-free webDrawnDependence detects lost admission (W.Adds, ¬ W.Retains) while staying below Unrestricted given a non-dependent unreached bystander; in Clearing, withholding preserves .dweller whereas clearerPart depletes .habitat and loses .dweller (with 3-premise Rung 5 non-vacuity), bridging onto matched (T, K >= 1) Nat vs ℝ geometric weights, fairBool, C2FinState, and the Bell local-marginal wall.",
+      "zh": "无自由参数的 webDrawnDependence 仅凭结构依附与汲取检测容许丧失（W.Adds 与 ¬ W.Retains），并在有非依赖未触及旁观者时严弱于无限制；清林见证中扣留保住林栖者而清林方耗竭栖地使其丧失（附三前提五阶非空见证），并与匹配 (T, K >= 1) 自然数对几何实数权、公平期望、零 TV 与贝尔局部边缘墙贯通。",
       "declarations": [
         "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
         "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent",
@@ -108,9 +108,7 @@
         "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
-        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-        "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"
       ]
     }
   ],
@@ -170,8 +168,7 @@
     "Becoming.EvaluativeIndependence.CoupledValueSystem",
     "Becoming.EvaluativeIndependence.ScopeLe",
     "Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission",
-    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
-    "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis"
   ],
   "related": [],
   "dependencies": [
@@ -299,27 +296,25 @@
         "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
-        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-        "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"
       ],
-      "sha256": "7616a118accb5428df7859d9bd6ebdedaece41c8233f1772722b9a08fd8c4af6"
+      "sha256": "2203f33ad2906fd5a1bd78fefd406619c9faecb91d87d8a741d5374dd53f8f87"
     },
     {
       "path": "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
       "role": "provenance",
-      "sha256": "2289e7963f36c63e702f76a7f30bede6606c2d1f81fed832baba4fb169621d4e"
+      "sha256": "25053c2400a7689499a38ff3b954e040ddfbf3567ad1f68087a6ab4d0f851df6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "73df33d4fa2f515ce1ac6283054cb8f06628d4e37d906e25b4d97720fde05d6f",
+      "sha256": "598bf75ea61b860d7e870bda7cc10c1a9cfd9be771c7d6ee073bbe77682829a9",
       "declarations": []
     }
   ],
@@ -350,6 +345,13 @@
     {
       "en": "27 November 2026: finalized Becoming.EvaluativeIndependence (L1, 0 axioms), Becoming.EvaluativeBridge (L1, 0 axioms), and QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3, standard Mathlib axioms): obs-factored CoupledValueSystem.policy with separated universe levels, nonempty-window matched-(T, K >= 1) Nat vs real geometric weight contrast, unified TwoOutcomePair, pairwise Specker sections + LocallyValidFamily firewall, parameter-free webDrawnDependence with 3-premise Rung 5 non-vacuity on ClearingWithBystander, symmetric Bell action impossibility under hStep + commuting vs non-commuting Pauli contrast, and 18/18 -O tamper + full Lean env.constants.map₂ axiom + --json diagnostic checks. AI-written.",
       "zh": "2026年11月27日：定稿 Becoming.EvaluativeIndependence（零公理 L1）、Becoming.EvaluativeBridge（零公理 L1）与 QuantumOperatorLayer.EvaluativeFirewallBridge（标准 Mathlib 公理 L2/L3）：分离宇宙层级的观测因子化 CoupledValueSystem.policy、匹配 (T, K >= 1) 非空窗自然数对几何实数权对比、统一 TwoOutcomePair、Specker 任二截面与局部有效族防火墙、无自由参数 webDrawnDependence 与三前提五阶非空清林见证、hStep 下对称贝尔行动不分与对易/非对易 Pauli 对比以及 18/18 项 -O 篡改、全环境公理审计与 --json 诊断测试。AI 撰写。"
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): QuantumOperatorLayer.three_layer_evaluative_independence_synthesis, which only gathered the theorems already listed beside it, is retired and removed from the declarations, aliases and references. Nothing else changed. AI-written.",
+      "zh": "2026 年 11 月 30 日（NPC 行，依任之言 \"Retire the cross-layer conjunctions too\"；sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md）：QuantumOperatorLayer.three_layer_evaluative_independence_synthesis 只汇集其旁已列之定理，今已退役，自声明、别名与引用中删去。余皆未变。AI 撰写。"
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall, which only joined pauli_xz_no_joint_povm, the Lüders disturbance and the classical contrast (proved in IncompatibleObservables) with independent_of_dynamics at a qubit law, is retired; law 4 no longer lists it or its Pauli wall. AI-written."
     }
   ]
 }

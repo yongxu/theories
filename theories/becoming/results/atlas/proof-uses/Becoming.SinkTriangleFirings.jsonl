@@ -1,0 +1,8 @@
+{"name": "Becoming.OneEndWhateverOrder.triangle_firing_loses_one", "uses": ["Becoming.exists_add_of_le", "_private.Becoming.SinkTriangleFirings.0.Becoming.OneEndWhateverOrder.triangle_step_iff"]}
+{"name": "Becoming.OneEndWhateverOrder.triangle_firings_from_two_two", "uses": []}
+{"name": "Becoming.OneEndWhateverOrder.triangle_forks_join", "uses": ["Becoming.OneEndWhateverOrder.triangle_opposite_firings", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.refl", "_private.Becoming.SinkTriangleFirings.0.Becoming.OneEndWhateverOrder.triangle_step_iff"]}
+{"name": "Becoming.OneEndWhateverOrder.triangle_has_one_end", "uses": ["Becoming.OneEndWhateverOrder.one_end_of_joinable_forks", "Becoming.OneEndWhateverOrder.terminating_of_rank", "Becoming.OneEndWhateverOrder.triangle_firing_loses_one", "Becoming.OneEndWhateverOrder.triangle_forks_join"]}
+{"name": "Becoming.OneEndWhateverOrder.triangle_irreducible_end_iff", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.OneEndWhateverOrder.triangle_firings_from_two_two", "Becoming.OneEndWhateverOrder.triangle_has_one_end", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
+{"name": "Becoming.OneEndWhateverOrder.triangle_opposite_firings", "uses": ["Becoming.exists_add_of_le", "_private.Becoming.SinkTriangleFirings.0.Becoming.OneEndWhateverOrder.triangle_step_iff"]}
+{"name": "_private.Becoming.SinkTriangleFirings.0.Becoming.OneEndWhateverOrder.mem_guardedCons", "uses": ["Becoming.ListTests.mem_cons_iff"]}
+{"name": "_private.Becoming.SinkTriangleFirings.0.Becoming.OneEndWhateverOrder.triangle_step_iff", "uses": ["Becoming.ListTests.not_mem_nil", "_private.Becoming.SinkTriangleFirings.0.Becoming.OneEndWhateverOrder.mem_guardedCons"]}

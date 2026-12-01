@@ -1,0 +1,104 @@
+{
+  "tree": "/Users/ren/theories/tmp/mp-round2-2026-11-30/empty-overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/empty-overlay-418b46dc03420e0d",
+  "modules": 148,
+  "ran": [
+    "Becoming.RequisiteVariety",
+    "BecomingRequisiteVarietyAxiomAudit",
+    "BecomingRequisiteVarietySignatures",
+    "Becoming.InternalModel",
+    "BecomingInternalModelAxiomAudit",
+    "BecomingInternalModelSignatures",
+    "Becoming.ConleySplit",
+    "BecomingConleySplitAxiomAudit",
+    "BecomingConleySplitSignatures",
+    "Becoming.ConleyResolution",
+    "BecomingConleyResolutionAxiomAudit",
+    "BecomingConleyResolutionSignatures",
+    "Becoming.GridFixedPoint",
+    "BecomingGridFixedPointAxiomAudit",
+    "BecomingGridFixedPointSignatures",
+    "Becoming.ShortDescriptions",
+    "BecomingShortDescriptionsAxiomAudit",
+    "BecomingShortDescriptionsSignatures",
+    "Becoming.DescriptionComplexity",
+    "BecomingDescriptionComplexityAxiomAudit",
+    "BecomingDescriptionComplexitySignatures",
+    "Becoming.RequisiteVariety.PreludeOnly",
+    "Becoming.InternalModel.PreludeOnly",
+    "Becoming.ConleySplit.PreludeOnly",
+    "Becoming.ConleyResolution.PreludeOnly",
+    "Becoming.GridFixedPoint.PreludeOnly",
+    "Becoming.ShortDescriptions.PreludeOnly",
+    "Becoming.DescriptionComplexity.PreludeOnly"
+  ],
+  "reused": 282,
+  "unclean": [],
+  "audits": {
+    "Becoming.InternalModel": {
+      "theorems": 47,
+      "declarations": 66,
+      "with_axioms": {}
+    },
+    "Becoming.ConleyResolution": {
+      "theorems": 50,
+      "declarations": 60,
+      "with_axioms": {}
+    },
+    "Becoming.GridFixedPoint": {
+      "theorems": 73,
+      "declarations": 126,
+      "with_axioms": {}
+    },
+    "Becoming.DescriptionComplexity": {
+      "theorems": 46,
+      "declarations": 69,
+      "with_axioms": {}
+    },
+    "Becoming.ShortDescriptions": {
+      "theorems": 64,
+      "declarations": 78,
+      "with_axioms": {}
+    },
+    "Becoming.ConleySplit": {
+      "theorems": 71,
+      "declarations": 95,
+      "with_axioms": {}
+    },
+    "Becoming.RequisiteVariety": {
+      "theorems": 37,
+      "declarations": 48,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.RequisiteVariety": 0.964,
+    "BecomingRequisiteVarietyAxiomAudit": 0.56,
+    "BecomingRequisiteVarietySignatures": 0.501,
+    "Becoming.InternalModel": 1.23,
+    "BecomingInternalModelAxiomAudit": 0.545,
+    "BecomingInternalModelSignatures": 0.537,
+    "Becoming.ConleySplit": 0.95,
+    "BecomingConleySplitAxiomAudit": 0.361,
+    "BecomingConleySplitSignatures": 0.508,
+    "Becoming.ConleyResolution": 1.194,
+    "BecomingConleyResolutionAxiomAudit": 0.572,
+    "BecomingConleyResolutionSignatures": 0.846,
+    "Becoming.GridFixedPoint": 3.693,
+    "BecomingGridFixedPointAxiomAudit": 0.875,
+    "BecomingGridFixedPointSignatures": 0.43,
+    "Becoming.ShortDescriptions": 1.382,
+    "BecomingShortDescriptionsAxiomAudit": 0.575,
+    "BecomingShortDescriptionsSignatures": 0.719,
+    "Becoming.DescriptionComplexity": 0.764,
+    "BecomingDescriptionComplexityAxiomAudit": 0.469,
+    "BecomingDescriptionComplexitySignatures": 0.637,
+    "Becoming.RequisiteVariety.PreludeOnly": 0.602,
+    "Becoming.InternalModel.PreludeOnly": 1.041,
+    "Becoming.ConleySplit.PreludeOnly": 0.86,
+    "Becoming.ConleyResolution.PreludeOnly": 0.731,
+    "Becoming.GridFixedPoint.PreludeOnly": 2.603,
+    "Becoming.ShortDescriptions.PreludeOnly": 0.787,
+    "Becoming.DescriptionComplexity.PreludeOnly": 1.236
+  }
+}

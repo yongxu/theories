@@ -340,18 +340,28 @@ def check_links(root: Path = ROOT, only=None, classifier=None, include_generated
     """Broken relative links and anchors in live (and generated) Markdown files."""
     classifier = classifier or path_roles.Classifier(root=root)
     files = inventory(root)
-    present = set(files)
+    # The work board's page is a git-ignored view of the files under _process/board/, whose links are written relative
+    # to the page's folder (row NS, stage 1): the page is checked as assembled in memory, its files not one by one.
+    virtual = {}
     dirs = directories(files)
+    if (root / '_process/board').is_dir():
+        from tools.research import board
+        files = [f for f in files if not f.startswith(board.FOLDER + '/') and f != board.BOARD]
+        virtual[board.BOARD] = board.view(root)
+    present = set(files) | set(virtual)
     submodules = gitlinks(root)
     roles_ok = {'live', 'generated'} if include_generated else {'live'}
-    selected = [f for f in files if f.endswith('.md') and classifier.role(f) in roles_ok
+    selected = [f for f in sorted(present) if f.endswith('.md') and classifier.role(f) in roles_ok
                 and (not only or any(f == p.rstrip('/') or f.startswith(p.rstrip('/') + '/') for p in only))]
     anchor_cache: dict[str, set[str]] = {}
+
+    def text_of(path):
+        return virtual[path] if path in virtual else (root / path).read_text(errors='replace')
 
     def anchors_of(path):
         if path not in anchor_cache:
             try:
-                anchor_cache[path] = anchors((root / path).read_text(errors='replace'))
+                anchor_cache[path] = anchors(text_of(path))
             except OSError:
                 anchor_cache[path] = set()
         return anchor_cache[path]
@@ -359,7 +369,7 @@ def check_links(root: Path = ROOT, only=None, classifier=None, include_generated
     broken, checked, absent = [], 0, []
     for referrer in selected:
         try:
-            text = (root / referrer).read_text(errors='replace')
+            text = text_of(referrer)
         except OSError:
             continue
         for start, _end, raw in links(text):

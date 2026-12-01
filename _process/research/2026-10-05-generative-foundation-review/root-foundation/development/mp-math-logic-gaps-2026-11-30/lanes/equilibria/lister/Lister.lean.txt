@@ -1,0 +1,67 @@
+import Lean
+import Becoming.Equilibria
+
+open Lean Meta
+
+/-! Row MP, lane equilibria: what each theorem of `Becoming.Equilibria` calls by proof term.
+`direct` lists the theorems of other `Becoming` modules its own term uses; `deep` follows the module's
+own theorems (and auxiliary declarations) and lists every other `Becoming` theorem reached. -/
+
+def eqPrefix : Name := `Becoming.Equilibria
+
+def usedOf (env : Environment) (c : Name) : Array Name :=
+  match env.find? c with
+  | some (.thmInfo t) => t.value.getUsedConstants
+  | some (.defnInfo d) => d.value.getUsedConstants
+  | _ => #[]
+
+def isThm (env : Environment) (c : Name) : Bool :=
+  match env.find? c with
+  | some (.thmInfo _) => true
+  | _ => false
+
+/-- Uses of `n`, following auxiliary declarations under its own name. -/
+def ownUses (env : Environment) (n : Name) : Array Name := Id.run do
+  let mut all := usedOf env n
+  for c in usedOf env n do
+    if n.isPrefixOf c && c != n then
+      all := all ++ usedOf env c
+  return all
+
+partial def deep (env : Environment) (todo : List Name) (seen : NameSet) (acc : NameSet) : NameSet :=
+  match todo with
+  | [] => acc
+  | c :: rest =>
+    if seen.contains c then deep env rest seen acc else
+    let seen := seen.insert c
+    let us := usedOf env c
+    let inner := us.toList.filter fun u => eqPrefix.isPrefixOf u
+    let outer := us.toList.filter fun u => (`Becoming).isPrefixOf u && !eqPrefix.isPrefixOf u && isThm env u
+    deep env (inner ++ rest) seen (outer.foldl (fun s u => s.insert u) acc)
+
+def row (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some _ =>
+    let direct := (ownUses env n).toList.eraseDups.filter fun u =>
+      (`Becoming).isPrefixOf u && !eqPrefix.isPrefixOf u && isThm env u
+    let dp := (deep env [n] {} {}).toList
+    let q (l : List Name) := ", ".intercalate (l.map fun c => (toString c).quote)
+    return "{\"law\": " ++ (toString n).quote ++ ", \"direct\": [" ++ q direct ++ "], \"deep\": [" ++ q dp ++ "]}"
+
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let names := env.constants.fold (fun acc n ci => match ci with
+    | .thmInfo _ => if eqPrefix.isPrefixOf n && !n.isInternal then acc.push n else acc
+    | _ => acc) (#[] : Array Name)
+  let names := names.qsort (fun a b => toString a < toString b)
+  for n in names do
+    IO.println ("ROW " ++ (← row n))
+  -- No theorem of the module has the type of `Gluing.Cycle.telescope`.
+  let tel := (env.find? `Becoming.Gluing.Cycle.telescope).get!.type
+  let mut same : Array Name := #[]
+  for n in names do
+    let ty := (env.find? n).get!.type
+    if ← isDefEq ty tel then same := same.push n
+  IO.println ("TELESCOPE_TYPE_TWINS " ++ toString same.toList)

@@ -1,0 +1,76 @@
+{
+ "lane": "variety",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "held_leaves_list_within (lines 475-491) is the finite window form. From any step N, it takes is.length*as.length+1 steps on which the world does not return, and concludes that the regulator leaves is or as at one of them. The proof goes through Becoming.revisits_within and model_of_held, as the lister shows, and needs non-return and listing only on the window. unreturning_needs_unlisted_agent keeps its stock_unheld proof, which frozen T2 requires. Its docstring correctly says the window form at N := 0 also gives it, since 0+t+1 = t+1 propositionally. The finite end is reached for the world and the lists, but not for holding: HeldAt and Detects stay global premises. The docstring's gloss on this point overclaims; see new finding N1."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "detects_of_apart now takes (∀ s, ColumnsApart (fun e a => b.nextSensory s a e)), and that is the old premise exactly. active_is_model needs the column premise only at the held value o. The new held_needs_actives (lines 438-451) calls held_needs_readings at the table fun t a => b.nextSensory o a (world at t+1), so the section-1 count and the blanket half are now joined by proof term. Left, and reported: the Detects-side count goes through revisits_within, not through the section-1 count, and no list-of-steps or cross-course form under Detects was written."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "model_steps (lines 402-414) states the square. Equal internal and active parts at held steps stay equal one step on, and the world's next part is b.nextExternal o a e taken from the other course's parts. The docstring says correctly that the first two conjuncts are determinism and the third is model_of_held. The internal model principle is kept under Readings [AI reading], and it names the difference: here the world's step takes the active part, while in the principle the exosystem runs on its own."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "(a) Line 46 and agent_new now say that the pair never returns, and agent_new says nothing of either part alone. (b) Lines 25-26 and 290-292 now say 'at one situation at most'. (c) Items 4 and 5 of the push report carry Detects. Item 2 of the same report drops a different premise, ColumnsApart; this is the same class of slip, recorded as N2."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "The three counts now take a local premise, ColumnsApartOn outcome ds. columns_needed now also meets the premises of held_needs_readings, holds at o, and refutes the one-to-one conclusion, so the column premise is shown to do work there. For non-vacuity, held_responds_apart's docstring points to mark_apart and mark_self, which literally are its premises at the table mark. No re-packing theorem was added, and that is acceptable. held_responds_apart keeps the global premise, because its route through common_response_iff_apart is global; this was reported."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "The Readings line (lines 74-76) says Ashby's count and Landauer's narrowing_spreads 'are not joined here by proof term'. No other line claims a join. The generic product law in Kernel/FiniteCounting is left, because it edits the kernel; it belongs in the register."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "held_leaves_list_within (docstring lines 473-474)",
+   "kind": "docstring-overclaims",
+   "severity": "medium",
+   "detail": "The docstring says: 'Only the window's steps are used, so a finite record of a held course refutes that a regulator listed by is and as holds it there.' That holds for unreturning and for the lists, not for holding. The proof passes the global HeldAt to model_of_held. model_of_held uses held_from at N+i+1 and N+j+1, then held_world_through_agent, which needs agreeing sensed values at every later step because Detects reads whole courses. Here is a course that holds on the window but not later. Take I = A = Unit, S = E = Nat, nextExternal e = e+1, and nextSensory e = 0 for e < K, else e. Detects holds, because the sensed value eventually equals the world. From world 0 and sensed 0, steps 1..K hold 0, the world does not return, and the regulator lies in [()]. So a finite record does not refute holding 'there' on the window. Where the blanket detects the world, it refutes holding from then on. Suggested wording: 'Of the world's non-return and of the lists, only the window's steps are used; holding is used at every later step, through Detects. So, where the blanket detects the world, a finite record of the window refutes that the course holds the sensed value from then on.' The finite end for holding as well lies on the column-premise side: held_needs_actives uses holding only at steps t+1 and t+2 for t in ts, so a form with holding assumed only there is one line away. It is not stated."
+  },
+  {
+   "theorem": "held_responds_apart (push report item 2; module header bullet 2, line 24)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "Item 2 of the push report says 'A held outcome makes the response one-to-one' without the column premise, and columns_needed refutes that as worded. The header bullet's heading also lacks the premise inside the bullet; it reaches the premise only through 'such regulators' three lines up. The theorem docstring carries the premise. The board, record and crosswalk telling should read: 'Where no column repeats an outcome, a held outcome makes the response one-to-one.'"
+  },
+  {
+   "theorem": "model_of_held / model_steps (header lines 43-45, Readings lines 84-86, model_steps docstring, report item 4)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The Lean proves a functional relation: equal internal and active parts at held steps give equal world parts. No function π is constructed, and the scout noted that building one would need choice. The texts say 'is a function' and 'a function π', and the report says 'That function carries...'. Better: 'a functional relation, read as a function π on held configurations'."
+  },
+  {
+   "theorem": "columns_needed (docstring lines 269-270; header line 23)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The texts say the column premise 'does work in ... every law of section 3'. common_response_iff_apart is in section 3 and has no column premise; it is an iff under covers and once. The premise does work in held_responds_apart and held_reads_apart. The wording should name those two."
+  },
+  {
+   "theorem": "held_responds_apart (Standing, lines 65-66)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The Standing calls the covering-law route 'a join by recognition ... not one the proof needs'. The lister shows that the proof term calls «依读而应则共应» and common_response_iff_apart, and by the brief's definition that is a join by proof term. What is true is that the conclusion does not need it, since a two-line direct proof from ColumnsApart exists. Better: 'a join by proof term that the conclusion does not need'."
+  },
+  {
+   "theorem": "module header (line 12)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The header says it proves its four items 'with no choice, no decision and no probability'. The laws use no decidability, but the witnesses mark, attain, attained and Ramp take DecidableEq, and attained is listed in the first bullet. Better: 'the laws use no choice, decision or probability; the witness tables use decidable equality'."
+  }
+ ],
+ "telling": "Ashby's count: where no response gives one outcome at two of a list of distinct disturbances, the list is no longer than the outcomes reached times the readings or responses used. It is proved as a case of the kernel's no_injective_into_shorter_list. The bound is met with equality at every pair of sizes, and one table without the column premise breaks it. Under the same column premise, a regulator that holds the outcome at one value responds one-to-one to the disturbances; this is the CommonResponse covering law applied to regulation. On a blanketed law, take a regulator whose sensed value is held at one value. If no column of the sensory step at that value repeats, the active part at held steps fixes the world's part, and it needs as many values as the distinct world parts it meets (Ashby's count again). If instead the blanket's whole course fixes the world's start (Detects), equal internal and active parts at held steps give equal world parts, and this relation is carried by the step. Hence, where the blanket detects the world and the course holds from then on, a regulator whose parts stay in lists is and as cannot last is.length·as.length+1 consecutive steps on which the world does not return; against a world that never returns, no lists hold it. Witnesses show that Detects, holding and the finite lists each do work. The internal model principle itself, Conant–Ashby optimality, the entropy form, and a proof-term join with Landauer's count are not proved.",
+ "verdict": "ready-with-register",
+ "summary": "I am the second reader of the variety lane. I opened the module as it now stands and built nothing. Becoming.RequisiteVariety: 646 lines, 37 theorems, sha256 9c85b426…, the same bytes as the scratch build copy in ~/.cache/becoming-lean/scratch/overlay-37785d846ef14b62.\n\nChecks I did:\n- **Build output:** run7 and build-RequisiteVariety.json show unclean [] and with_axioms {} over 48 declarations.\n- **Lister:** lister.out was written after the last edit (02:34:14, against 02:33:44). Its 37 rows match the file's 37 theorems.\n- **Stock signatures:** I checked stock_unheld, no_injective_into_shorter_list, revisits_within, pairsOf/pairedWith/length_pairsOf, Blanketed/step/congr3/agent_through_sensory, and «共应», «静», «共应之细», «静之共应当且仅当遍», «依读而应则共应».\n\n**Prior findings:**\n- F1, pushed to its end: held_leaves_list_within is the window form, through revisits_within and model_of_held.\n- F2, resolved: detects_of_apart now takes the column premise of the sensory step, and held_needs_actives calls held_needs_readings, a proof-term join of the count with the blanket half.\n- F3, resolved: model_steps states the square, and the internal model principle stays a labelled reading that names the exosystem difference.\n- F4, resolved.\n- F5, resolved: ColumnsApartOn is local, and columns_needed also breaks the held bound and the one-to-one conclusion.\n- F6, resolved as a telling: the docstring says Ashby's count and Landauer's are not joined by proof term.\n\n**Frozen tests:**\n- T1: passed.\n- T2, as amended: every named call is in the lister.\n- T3, as amended for the list form: attained, columns_needed, detects_needed and Ramp are real tests.\n- T4: this read.\n\nI found no false statement and no hidden premise in any theorem.\n\n**New findings, all in docstrings or the report:**\n- N1 (medium): held_leaves_list_within's docstring says 'Only the window's steps are used … refutes that [it] holds it there'. Holding and Detects are used at every later step. A Detects law whose sensed value stays 0 for K steps, then equals the world, holds on the window and not after. The wording should be 'refutes holding from then on'.\n- N2 (low): item 2 of the push report drops ColumnsApart from 'a held outcome makes the response one-to-one'.\n- N3 (nit): 'a function π' should be 'a functional relation'.\n- N4 (nit): 'every law of section 3' should name only the two theorems that have the column premise.\n- N5 (nit): 'join by recognition' describes a call that is in the proof term.\n- N6 (nit): 'no decision', yet the witnesses take DecidableEq.\n\n**Register for landing:**\n- The N1–N6 edits, then one rebuild.\n- The fold of a generic product law into Kernel/FiniteCounting (F6).\n- Forms left unwritten: a list-of-steps or cross-course count under Detects, and a form of held_needs_actives with holding assumed only on the steps used.\n- ReadingLoop's 'no model necessity is proved' sentence.\n- The crosswalk entries cx-syscyb-ashby-requisite-variety and cx-syscyb-good-regulator, and REST-TR4-TR5's line on the internal model principle.\n- Tell rows SY (ReturnInReadings) and RF."
+}

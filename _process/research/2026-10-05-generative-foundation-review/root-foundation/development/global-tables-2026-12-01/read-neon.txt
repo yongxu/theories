@@ -1,0 +1,256 @@
+DEFECTS FOUND (HIGHEST PRIORITY FIRST)
+
+1. False "recognition" / unlinked twin — `rankings_cycleProfile` (lines 304–312), fails checks (5) and (1).
+   The doc comment calls this "A recognition of the ballots ABC, BCA and CAB in Becoming.JudgingTogether.cycleProfile: equal weight on these ballots gives all three comparison rates two thirds."
+   In fact, neither the statement nor the proof imports, mentions, unfolds, or calls `Becoming.JudgingTogether.cycleProfile` (or `Option3`, or anything from `Becoming.JudgingTogether`). It only runs `norm_num` on a hard-coded function `Order3 -> R` assigning `1/3` to `.abc`, `.bca`, `.cab` and `0` to the other three tags. Under the brief's rule ("An unfolding of an existing lemma is called 'a recognition'"), this is a separate restatement (a twin), not a recognition.
+
+2. Doc comment overstates the theorem's scope — `triangle_agreement_bound` (lines 210–212), fails check (1).
+   The doc comment says: "A global extension forces the three agreement masses to sum to at least one."
+   The statement does not prove this for arbitrary pair tables on the three openings; it proves `1 <= 3 * (2 * e)` only for the symmetric one-parameter family `triangle e he` (with `e in [0, 1/2]`) on `Specker.within`, where every opening has identical agreeing entries `e` and disagreeing entries `1/2 - e`. The doc omits both the Specker setting and the specialization to `triangle e he` (even though the proof method via `classical_not_sure` would generalize to arbitrary `ContextTables Specker.within Bool`).
+
+3. Misstated or incomplete doc comments on headline theorems and key definitions — check (1).
+   - `hasGlobalTable_of_sharp` (lines 79–80): "Sharp normalized tests with the stated pointwise marginals give a global table for every mixture of the pointwise context tables."
+     "Sharp normalized tests with the stated pointwise marginals" reverses the direction of `Marginals J M`: it is the pointwise context tables `J u k` that have the tests `M c · u` as their single-claim marginals, not the tests that have marginals. The doc also omits the finiteness/decidability premises (`Fintype U`, `Fintype C`, `DecidableEq C`, `Fintype V`, decidable `within`).
+   - `not_noGlobal_of_sharp` (lines 114–115): "Sharp normalized tests and their pointwise context tables have a common supported reading after averaging in any finite state."
+     Omits the exact marginal-matching premise ("and their pointwise context tables" is vague), omits the finiteness/decidability premises on `C`, `V`, `within`, and states the classical equivalent ("have a common supported reading", i.e. `Exists v, ...`) whereas the formal conclusion is the double negation `not (NoGlobal (tableSupport (averagedTables p J)))`.
+   - `not_hasGlobalTable_of_noGlobal` (lines 49–51): "A positive atom of a global table has positive mass in every restriction."
+     This describes the proof mechanism, not what is proved (`NoGlobal (tableSupport mu) -> not (HasGlobalTable mu)`) or its premises (`ContextTables within V`, finite decidable `C`, decidable `within`, finite `V`).
+   - `tableSupport_local` (lines 31–32): "A recognition of locality: agreement within a context gives equal restrictions."
+     Again describes the proof mechanism rather than the proved statement (`Local within (tableSupport mu)` for any `mu : ContextTables within V`). Also borderline on check (5): it unfolds the *definition* `Becoming.Local` rather than an existing lemma, though the brief itself suggested "(likely a recognition)".
+   - `Reproduces` (line 255): "The probabilities of A over B, B over C, and C over A under six order weights."
+     Reads like a function returning probabilities rather than a `Prop`, and omits the two distribution conditions (`∀ o, 0 <= w o` and sum equal to `1`).
+   - `sharp_needed` (lines 188–189) and `noisy_triangle` (lines 239–240):
+     Neither doc names the setting (Specker's three Boolean boxes and three pair openings). `sharp_needed` omits that averaging is against the point-mass distribution `diracDist ()` on `Unit`. `noisy_triangle` says "support has a common reading" where the formal conjunct is `not (NoGlobal (tableSupport mu))` (classically equivalent; its proof exhibits `fun _ => false`).
+   - `rankings_mixture_iff` (lines 292–293): "Three unit-interval comparison rates arise from six strict orders..."
+     Compresses "a probability distribution (convex mixture) over six strict orders", does not specify the cyclic order of comparisons (`A>B`, `B>C`, `C>A`), and treats `Order3` as strict orders even though no order relation is formalized.
+   - `rankings_nine_tenths` (lines 314–315): "At rate 9/10 in each direction of the cycle both binary outcomes have positive probability for each comparison and no ranking mixture exists."
+     "Both binary outcomes have positive probability for each comparison" is prose glossing bare real-number inequalities `0 < (9/10 : R)` and `0 < 1 - (9/10 : R)`; no binary outcome table, `ContextTables`, `tableSupport`, or `not NoGlobal` appears in the statement.
+
+4. Unused section typeclass instances auto-included on `Marginals` and `Sharp` — check (4) / Lean technicality.
+   Because `variable [Fintype C] [DecidableEq C] [Fintype V]` (line 18) and `variable [Fintype U]` (line 59) are in scope without `omit`, Lean 4 automatically adds `[Fintype U]` to `Marginals` (line 64) and all four of `[Fintype C]`, `[DecidableEq C]`, `[Fintype V]`, `[Fintype U]` to `Sharp` (line 68). `Sharp` uses none of them, and `Marginals` does not use `[Fintype U]`.
+
+5. Unformalized semantic links in the rankings section (lines 251–323) — checks (2) and (3).
+   - `Order3` is a bare 6-constructor enumeration (explicitly permitted by Target 6), with no formal strict-order relation on a 3-element set and no bijection with `Equiv.Perm (Fin 3)`. That `.abc + .acb + .cab` represents `A > B`, `.abc + .bac + .bca` represents `B > C`, and `.bca + .cab + .cba` represents `C > A` is checked only by human inspection of `Reproduces`.
+   - The rankings section is completely disconnected in Lean from `ContextTables`, `tableSupport`, `HasGlobalTable`, `NoGlobal`, and `LayerJoins.classical_not_sure`.
+
+6. Missing doc comments on the module's core definitions.
+   `Readout`, `restrict`, `ContextTables`, `tableSupport`, `HasGlobalTable`, `averagedTables`, `Marginals`, `Sharp`, `triangle`, and `fairTest` have no doc comments. While not strictly forbidden by the brief, the main definitions carry the meaning of every theorem in the file.
+
+
+----------------------------------------------------------------------
+DECLARATION-BY-DECLARATION AUDIT (CHECKS 1–6)
+----------------------------------------------------------------------
+
+Note on general section variables (lines 11–59):
+Lines 11–119 do NOT assume `[Fintype K]` or `[DecidableEq V]`. That makes Targets 1–3 strictly more general than the brief's stated setting ("contexts K finite", "values V with decidable equality"). Everything else (`[Fintype C]`, `[DecidableEq C]`, `[Fintype V]`, `[forall k, DecidablePred (within k)]`, and `[Fintype U]` from line 59) is used to form `FinDist (Readout within k V)`, `FinDist (C -> V)`, and `FinDist U`, except where auto-included on `Marginals` and `Sharp` as noted above.
+
+- `Readout` (L13), `restrict` (L15–16):
+  No doc comments. Exact match to brief (`{c // within k c} -> V` and restriction of `v : C -> V`).
+
+- `ContextTables` (L20–21):
+  No doc comment. Faithful to brief (check 3): `(k : K) -> FinDist (Readout within k V)` packages nonnegativity and summing to `1` for each context `k`.
+
+- `tableSupport` (L25–26):
+  No doc comment. Faithful to brief (check 3): `0 < (mu k).w (restrict within k v)`.
+
+- `HasGlobalTable` (L28–29):
+  No doc comment. Faithful to brief (check 3): `Exists nu : FinDist (C -> V), forall k, FiniteProb.pushforward (restrict within k) nu = mu k`. Since pushforward evaluates by summing weights over fibers (witnessed by `pushforward_weight` and `weight_le_pushforward`), this is equivalent to the brief's `forall k t, sum_{restrict k v = t} nu v = mu k t`.
+
+- `tableSupport_local` (L31–35):
+  (1) Doc gives proof reason, not the exact statement/premises.
+  (2) Non-vacuous, exact.
+  (4) All premises needed to typecheck `mu : ContextTables within V`.
+  (5) Called "A recognition of locality"; unfolds the definition `Becoming.Local` rather than an existing lemma (minor/borderline under house style, though prompted by the brief).
+  (6) Not a conjunction.
+
+- `exists_positive_weight` (L37–39), `weight_le_pushforward` (L41–47):
+  Helper theorems with no doc comments. Non-vacuous, all premises needed, clean proofs.
+
+- `not_hasGlobalTable_of_noGlobal` (L49–57):
+  (1) Doc describes the proof idea rather than the theorem statement (`NoGlobal (tableSupport mu) -> not (HasGlobalTable mu)`) and its premises.
+  (2) Non-vacuous, sharp.
+  (4) All premises needed.
+  (5) Not called a recognition.
+  (6) Not a conjunction.
+
+- `averagedTables` (L61–62):
+  No doc comment. Faithful to brief (check 3): `fun k => ObservationalFidelity.pushKernel (fun u => J u k) p`. The proof of `hasGlobalTable_of_sharp` (lines 100–112) and `pushKernel_diracDist_eq` (line 203) confirm `pushKernel` computes the `p`-weighted average `sum u, p.w u * (J u k).w t`.
+
+- `Marginals` (L64–66):
+  No doc comment. Faithful to brief (check 3): for every `u`, `k`, `c` in `within k`, and `a : V`, the pushforward of `J u k` along evaluation at `c` equals `M c a u`.
+  (4) Auto-includes unused `[Fintype U]` from line 59.
+
+- `Sharp` (L68):
+  No doc comment. Faithful to brief (check 3): `forall c a u, M c a u = 0 or M c a u = 1`.
+  (4) Auto-includes four unused section instances `[Fintype C] [DecidableEq C] [Fintype V] [Fintype U]`.
+
+- `weight_zero_off_unit_atom` (L70–77):
+  (1) Doc matches statement (implicit that `p` is a finite probability distribution).
+  (2) Non-vacuous, exact.
+  (4) All premises used.
+
+- `hasGlobalTable_of_sharp` (L79–112):
+  (1) Doc reverses marginal direction ("Sharp normalized tests with the stated pointwise marginals" should say pointwise context tables whose single-claim marginals are the sharp normalized tests) and omits finiteness/decidability premises.
+  (2) Non-vacuous, strong, exact.
+  (4) Premise check — subtle and important:
+      - `norm : forall c u, sum a, M c a u = 1` IS genuinely needed for the theorem as stated. Without `norm` (and without assuming `Nonempty V` or that every claim lies in some context), take `U = Unit`, `C = Unit`, `V = Empty`, `K = Empty` (or `within _ _ := False`): `Sharp M` and `Marginals J M` hold vacuously, while `C -> V` is empty so `FinDist (C -> V)` does not exist and `HasGlobalTable` is false.
+      - However, for every claim `c` that lies in at least one context (`Exists k, within k c`), `norm c u` is mathematically implied by `Marginals J M` (pushforwards of `FinDist` automatically sum to `1`). So `norm` is only non-redundant on uncovered claims (where it rules out `V = Empty`).
+      - For a fixed `p`, `norm`, `sharp`, and `marg` at points `u` with `p.w u = 0` do not mathematically affect `averagedTables p J`, though quantifying over all `u : U` is natural for arbitrary `p` and matches Target 3.
+      - No extra premise beyond Target 3 is carried. (Note: `0 <= M c a u` is rightly omitted because `Sharp M` implies it.)
+  (5)–(6) Clean.
+
+- `not_noGlobal_of_sharp` (L114–119):
+  (1) Doc slightly blurs `Marginals J M`, omits finiteness/decidability of `C, V, within`, and states `Exists v, ...` whereas the formal type is `not (NoGlobal ...)`.
+  (2) Non-vacuous; calls `not_hasGlobalTable_of_noGlobal` and `hasGlobalTable_of_sharp` (composing them, not conjoining).
+  (4) Same `norm` analysis as `hasGlobalTable_of_sharp`. In addition, mathematically `not (NoGlobal (tableSupport (averagedTables p J)))` would already hold if `sharp` and `marg` held at just a single point `u` with `0 < p.w u`; requiring them at all `u` is stronger than minimally needed for this corollary, though completely standard as a direct corollary of `hasGlobalTable_of_sharp`.
+  (5)–(6) Clean.
+
+- `boxEq`, `openingEq`, `boxes`, `openings`, `withinDecidable` (L123–133):
+  Named scoped instances. Clean and faithful to `Specker`.
+
+- `PairReadout` (L135), `second_ne_first` (L137–138), `pairCoords` (L140–151), `sum_pair_coords` (L153–157):
+  No doc comments. All sound, exact, non-vacuous helpers.
+
+- `pairWeight` (L159–160):
+  (1) Doc exact. (2) Sound.
+
+- `triangle` (L162–166), `fairTest` (L168):
+  No doc comments. Exact match to Targets 4 and 5 (`e = 0` gives `0` agreeing / `1/2` disagreeing; `e = 1/10` gives `1/10` agreeing / `2/5` disagreeing).
+
+- `pushforward_weight` (L170–176):
+  (1) Doc exact. (2), (4) Clean.
+
+- `triangle_fair` (L178–186):
+  No doc comment. Sound and non-vacuous; proves `Marginals (fun _ : Unit => triangle e he) fairTest`.
+
+- `sharp_needed` (L188–205):
+  (1) Doc omits the Specker three-box/three-opening setting and the `diracDist ()` state.
+  (2) Non-vacuous; directly witnesses that dropping `Sharp` breaks `not_noGlobal_of_sharp` (and hence `hasGlobalTable_of_sharp` via Target 2). Calls `triangle_fair`, `Specker.noGlobal`, and `ObservationalFidelity.pushKernel_diracDist_eq`.
+  (4) No unused premises (closed theorem).
+  (5) Not called a recognition.
+  (6) Conjoins four facts, but does NOT *only* conjoin earlier theorems: only the 2nd conjunct (`Marginals J fairTest`) is an existing theorem (`triangle_fair`); the 1st, 3rd, and 4th are proved here.
+
+- `agreement` (L207–208):
+  No doc comment. Clean helper.
+
+- `triangle_agreement_bound` (L210–237):
+  (1) DEFECT: Doc overstates generality ("A global extension forces the three agreement masses to sum to at least one"), omitting that the theorem is proved only for the symmetric family `triangle e he` on `Specker.within`.
+  (2) Non-vacuous, sharp lower bound (`e >= 1/6`, total disagreement `<= 2`). Cleanly calls `LayerJoins.classical_not_sure Specker.noGlobal`.
+  (4) All premises (`e`, `he`, `global`) used.
+  (5)–(6) Clean.
+
+- `noisy_triangle` (L239–249):
+  (1) Doc omits the Specker setting and renders `not (NoGlobal (tableSupport mu))` as "support has a common reading".
+  (2) Non-vacuous, exact match to Target 5.
+  (4) Closed theorem.
+  (5) Not called a recognition.
+  (6) Conjoins three facts, but does NOT *only* conjoin earlier theorems: only the 1st is `triangle_fair`, while the 2nd (`not NoGlobal`) and 3rd (`not HasGlobalTable`, calling `triangle_agreement_bound`) are proved inline.
+
+- `Order3` (L251–253):
+  (1) Doc explains intended meaning of constructors. (3) Valid explicit enumeration as allowed by Target 6, though no formal order relation is defined.
+
+- `Reproduces` (L255–261):
+  (1) Doc omits that `Reproduces` is a `Prop` requiring nonnegativity and unit total weight, not only the three pairwise sums.
+  (3) Algebraically faithful to the brief's rates for `A>B`, `B>C`, `C>A` under the intended reading of `Order3`:
+      `A>B`: `abc, acb, cab`; `B>C`: `abc, bac, bca`; `C>A`: `bca, cab, cba`. All three sums are exact.
+
+- `rankings_weights` (L263–276):
+  (1) Doc accurately explains the piecewise-linear construction.
+  (2)–(3) Explicit closed-form witness; mathematically sound across the entire polytope `p, q, r in [0, 1]` and `1 <= p + q + r <= 2`.
+
+- `rankings_weights_reproduce` (L278–290):
+  (1) Doc accurately states what is proved and all premises (minor: doesn't explicitly say "cyclic comparison rates `A>B, B>C, C>A`").
+  (2) Non-vacuous, genuinely constructive witness theorem.
+  (4) Every premise (`hp`, `hq`, `hr`, `hs`) is mathematically necessary.
+  (5)–(6) Clean.
+
+- `rankings_mixture_iff` (L292–302):
+  (1) Doc slightly compresses "probability distribution over six strict orders" to "six strict orders" and omits the cyclic comparison labels.
+  (2) Non-vacuous, exact biconditional.
+  (4) All three premises `hp`, `hq`, `hr` are needed for the `<-` direction (e.g. `(2, 0, 0)` has sum in `[1, 2]` but no mixture). They are not needed for `->` alone, which is proved directly in 2 lines of `linarith` rather than via `classical_not_sure` (explicitly allowed by Target 6).
+  (5)–(6) Clean.
+
+- `rankings_cycleProfile` (L304–312):
+  (1), (5) MAJOR DEFECT: Claims to be "A recognition of the ballots ABC, BCA and CAB in Becoming.JudgingTogether.cycleProfile", yet never references `Becoming.JudgingTogether.cycleProfile` at all. It is an unlinked twin proved by `norm_num`.
+  (2) The arithmetic statement itself is true and non-vacuous, just unlinked to `JudgingTogether`.
+
+- `rankings_nine_tenths` (L314–322):
+  (1)–(2) Doc says "both binary outcomes have positive probability for each comparison", which over-interprets the first two conjuncts `0 < (9/10 : R)` and `0 < 1 - (9/10 : R)` — trivial arithmetic inequalities not tied to any binary-table or `NoGlobal` model. The third conjunct (`not Exists w, Reproduces w (9/10) (9/10) (9/10)`) is solid and follows from `rankings_mixture_iff`.
+  (6) Conjoins two `norm_num` inequalities with a `rankings_mixture_iff` corollary; not strictly a conjunction of earlier named theorems, though lightweight.
+
+
+----------------------------------------------------------------------
+JUDGMENT ON THE BRIEF'S SIX TARGETS
+----------------------------------------------------------------------
+
+- Target 1 (`tableSupport_local`):
+  HOLDS AS WRITTEN (strictly more general, since `[Fintype K]` and `[DecidableEq V]` are not needed). Minor caveat: the doc comment calls it "a recognition" for unfolding a definition rather than a lemma, and gives the proof idea rather than the statement.
+
+- Target 2 (`not_hasGlobalTable_of_noGlobal`):
+  HOLDS AS WRITTEN (also without `[Fintype K]` or `[DecidableEq V]`). Doc comment needs tightening to state the theorem rather than the proof idea.
+
+- Target 3 (`hasGlobalTable_of_sharp`, `not_noGlobal_of_sharp`):
+  HOLDS AS WRITTEN (and passes the fail check: requires NO premise beyond those listed in Target 3; indeed drops `[Fintype K]` and `[DecidableEq V]`). Caveats: doc comments need correction on marginal direction and missing finiteness premises; `Marginals` and `Sharp` pick up unused section typeclass instances.
+
+- Target 4 (`sharp_needed`):
+  HOLDS AS WRITTEN, and cleanly reuses `Specker.Box`, `Specker.Opening`, `Specker.within`, and `Specker.noGlobal`. Minor doc-comment omissions (setting and `diracDist`).
+
+- Target 5 (`noisy_triangle` and `triangle_agreement_bound`):
+  HOLDS AS WRITTEN, and in fact `triangle_agreement_bound` proves the sharp bound `1 <= 3 * (2 * e)` for the whole symmetric family `e in [0, 1/2]` by calling `LayerJoins.classical_not_sure Specker.noGlobal`. Caveat: `triangle_agreement_bound`'s doc comment overstates its scope beyond the symmetric family `triangle e he`.
+
+- Target 6 (`rankings_weights`, `rankings_weights_reproduce`, `rankings_mixture_iff`, `rankings_cycleProfile`, `rankings_nine_tenths`):
+  MAIN PART HOLDS AS WRITTEN; TWO OPTIONAL EXAMPLES ARE NARROWER / DEFECTIVE.
+  - `rankings_mixture_iff`, `rankings_weights`, and `rankings_weights_reproduce` hold as written, and the converse is genuinely constructive (explicit closed-form weights). Using a direct `linarith` proof instead of calling `classical_not_sure` is explicitly permitted by the brief.
+  - `rankings_cycleProfile` is NARROWER / DEFECTIVE as a "recognition": it checks equal `1/3` weight on three tags of `Order3`, not a formal recognition of `Becoming.JudgingTogether.cycleProfile`.
+  - `rankings_nine_tenths` is NARROWER in its formalization of "every single outcome occurs with positive rate": it only states `0 < 9/10` and `0 < 1 - 9/10`, not a formal positive-support / `not NoGlobal` statement on context tables.
+  - Note also that all of Target 6 stands formally outside the `ContextTables` / `HasGlobalTable` / `NoGlobal` framework of Targets 1–5.
+
+
+----------------------------------------------------------------------
+WHAT A PUBLIC PAGE MAY CLAIM (IN PLAIN WORDS)
+----------------------------------------------------------------------
+
+Every claim below is machine-checked in `GlobalTables.lean` under Lean's standard axioms, within the stated conditions:
+
+1. Context tables have local support (`tableSupport_local`).
+   Suppose there are finitely many claims, finitely many possible values, and a collection of contexts (each picking out a decidable subset of claims), and each context comes with a probability table over assignments to its own claims. Whether a full assignment gets positive probability in a given context depends only on the values it assigns to claims inside that context.
+
+2. No common positive-probability reading means no global probability table (`not_hasGlobalTable_of_noGlobal`).
+   Under the same finite setting, if no single assignment to all claims gets positive probability in every context (`NoGlobal`), then no single probability distribution over all full assignments can reproduce every context's table as its marginal.
+
+3. Classical sharp tests always glue (`hasGlobalTable_of_sharp`, `not_noGlobal_of_sharp`).
+   Suppose there is a finite classical state space with a probability distribution over states, finitely many claims, and finitely many values. Suppose that at every state, each claim has a sharp 0/1 test (normalized to sum to 1 across values), and each context's probability table at that state has those sharp tests as its single-claim marginals. Then averaging the context tables over the states ALWAYS produces context tables that come from a single global probability distribution—and therefore `NoGlobal` cannot occur.
+
+4. Dropping sharpness breaks classical gluing (`sharp_needed`).
+   Even with a single classical state, three yes/no claims, and the three pair contexts, if each single-claim test is a fair coin (`1/2, 1/2`) and each pair table puts `1/2` on each disagreeing pair and `0` on each agreeing pair, then normalization and single-claim marginal matching both hold, sharpness fails, and no global assignment has positive probability in all three pairs (`NoGlobal`). Thus unsharp tests on a classical space can still produce `NoGlobal`.
+
+5. Probabilistic gluing can fail even when every global assignment is possible (`triangle_agreement_bound`, `noisy_triangle`).
+   On the same three-pair yes/no setup, for any symmetric pair tables giving weight `e in [0, 1/2]` to each agreeing outcome and `1/2 - e` to each disagreeing outcome, any global probability distribution reproducing them forces the three pairs' agreement probabilities (`2e` each) to sum to at least `1` (so `e >= 1/6`, or total disagreement probability at most `2`). In particular, at `e = 1/10` (agreeing weight `1/10`, disagreeing weight `2/5`, disagreement `4/5` per pair), every claim is still a fair coin in every pair and a globally supported assignment exists (`not NoGlobal`), yet no global probability distribution reproduces the three pair tables.
+
+6. Exact rule and explicit formula for three cyclic pairwise rates from strict rankings (`rankings_weights`, `rankings_weights_reproduce`, `rankings_mixture_iff`, `rankings_cycleProfile`, `rankings_nine_tenths`).
+   For three numbers `p, q, r` in `[0, 1]` representing the probabilities of `A > B`, `B > C`, and `C > A`, there exist six nonnegative weights summing to `1` on the six strict orders of three alternatives reproducing `(p, q, r)` if and only if `1 <= p + q + r <= 2`. Whenever `1 <= p + q + r <= 2`, an explicit piecewise-linear formula constructs those six weights. Equal `1/3` weight on `ABC`, `BCA`, and `CAB` reproduces `(2/3, 2/3, 2/3)`. At `(9/10, 9/10, 9/10)`, both `9/10` and `1 - 9/10` are strictly positive yet no distribution over the six orders reproduces those rates.
+
+
+----------------------------------------------------------------------
+WHAT A PUBLIC PAGE MAY NOT CLAIM FROM THIS MODULE
+----------------------------------------------------------------------
+
+1. Do NOT claim the converse of `not_hasGlobalTable_of_noGlobal`: avoiding `NoGlobal` does not guarantee a global probability table (`noisy_triangle` is a counterexample).
+
+2. Do NOT claim sharpness is necessary for a global table to exist: `sharp_needed` shows sharpness is necessary for the *theorem* that single-claim marginal agreement forces a global table, not that every family with a global table must come from sharp tests (e.g. independent fair coins have a global table with unsharp tests).
+
+3. Do NOT claim the sharp-test theorem holds for infinite claim sets, infinite outcome sets, or continuous/infinite state spaces: `C`, `V`, and `U` are assumed finite.
+
+4. Do NOT claim `triangle_agreement_bound` proves `1 <= sum(agreement masses)` for arbitrary (asymmetric or biased) pair tables, or that `e = 1/6` is proved achievable: the proved bound covers only the symmetric family `triangle e he` and proves only the lower bound `1 <= 6e`, not existence at `e = 1/6`.
+
+5. Do NOT claim this module formalizes quantum incompatibility, POVMs, or operational-space effect compatibility: the seam proved here is purely on finite classical state spaces with pointwise context tables and 0/1 single-claim marginals.
+
+6. Do NOT claim `rankings_cycleProfile` is a machine-checked link to `Becoming.JudgingTogether.cycleProfile`: that file/definition is never referenced in `GlobalTables.lean`.
+
+7. Do NOT claim this module machine-checks that `Order3` equals the strict total orders on three alternatives (or `Equiv.Perm (Fin 3)`), or formally derives the rankings result as a special case of `ContextTables`, `HasGlobalTable`, `NoGlobal`, or `classical_not_sure`: the rankings section uses a standalone 6-tag type and three hard-coded sums.
+
+8. Do NOT claim `rankings_nine_tenths` formally proves `not NoGlobal` on a context-table model: it checks only `0 < 9/10`, `0 < 1 - 9/10`, and nonexistence of `Reproduces` weights.
+
+9. Do NOT claim the `[1, 2]` sum criterion generalizes to four or more alternatives: only three alternatives are treated here.
+
+10. Do NOT claim any real-world polls, judges, votes, or measurements satisfy these premises: recognizing whether an actual situation has sharp tests, fixed states, or strict rankings is empirical, not proved by Lean.

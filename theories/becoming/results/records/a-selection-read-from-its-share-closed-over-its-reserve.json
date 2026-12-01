@@ -519,7 +519,7 @@
         "Becoming.OpenComposition.close_contract_viable",
         "Becoming.OpenComposition.closed_margin_certificate"
       ],
-      "sha256": "97c9a567b2db8092a13513cc42604a9755cfc4680e3fd16dba9036baa5399a71"
+      "sha256": "567fda0e078d2e973993f7cdb22c118f1151041f0d2336e597ca5b0cf0427132"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
@@ -528,7 +528,7 @@
         "Becoming.AlignmentSpine.ComposedSpine.master_alignment_spine_viable",
         "Becoming.AlignmentSpine.ComposedSpine.spine_obs_detects"
       ],
-      "sha256": "ce9bf4fe024330ef506bd0d5966269540d437154206522dc57de0a1bb5200318"
+      "sha256": "fb18a8575def39c3858c2b11e99c23644287276b9c33ce8ea8cf81c6a8f89c2b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnShaping.lean",
@@ -544,7 +544,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94"
+      "sha256": "125c5aa4892142d68f84e4e9dcb57acdd465b5c2b4adddad1fc9dfc70b20c6b6"
     }
   ],
   "proof_bindings": [

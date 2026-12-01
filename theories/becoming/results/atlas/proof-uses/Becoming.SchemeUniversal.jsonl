@@ -1,0 +1,43 @@
+{"name": "Becoming.SchemeUniversal.Program.returns", "uses": []}
+{"name": "Becoming.SchemeUniversal.Term.brecOn.eq", "uses": []}
+{"name": "Becoming.SchemeUniversal.answer_settles", "uses": ["Becoming.SchemeUniversal.answer_succ", "Becoming.SchemeUniversal.answer_zero", "Becoming.SchemeUniversal.layer_oracle", "Becoming.SchemeUniversal.oracle_word", "Becoming.SchemeUniversal.term_settles"]}
+{"name": "Becoming.SchemeUniversal.answer_sound", "uses": ["Becoming.SchemeFamily.tagStep_keeps", "Becoming.SchemeUniversal.answer_succ", "Becoming.SchemeUniversal.answer_zero", "Becoming.SchemeUniversal.cell_outside", "Becoming.SchemeUniversal.layer_oracle", "Becoming.SchemeUniversal.oracle_word", "Becoming.SchemeUniversal.pack_hit", "Becoming.SchemeUniversal.pack_unpack"]}
+{"name": "Becoming.SchemeUniversal.answer_succ", "uses": ["Becoming.SchemeUniversal.cell_inside"]}
+{"name": "Becoming.SchemeUniversal.answer_zero", "uses": ["Becoming.SchemeUniversal.cell_inside", "Becoming.SchemeUniversal.cell_outside"]}
+{"name": "Becoming.SchemeUniversal.appendCell_val", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.SchemeUniversal.cell_val", "Becoming.SchemeUniversal.compile_val", "Becoming.SchemeUniversal.previous_val"]}
+{"name": "Becoming.SchemeUniversal.blank_val", "uses": ["Becoming.SchemeUniversal.fold_agrees", "Becoming.SchemeUniversal.previous_val"]}
+{"name": "Becoming.SchemeUniversal.cell_inside", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.SchemeUniversal.tabulate_offset", "Becoming.le_dest"]}
+{"name": "Becoming.SchemeUniversal.cell_outside", "uses": ["Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.SchemeUniversal.cell_val", "uses": ["Becoming.SchemeUniversal.drop_val", "Becoming.SchemeUniversal.minus_val"]}
+{"name": "Becoming.SchemeUniversal.compile_val", "uses": []}
+{"name": "Becoming.SchemeUniversal.dispatch_val", "uses": []}
+{"name": "Becoming.SchemeUniversal.drop_cons", "uses": ["Becoming.DescriptionPairing.readWord''_word''"]}
+{"name": "Becoming.SchemeUniversal.drop_val", "uses": ["Becoming.SchemeUniversal.fold_agrees", "Becoming.SchemeUniversal.previous_val"]}
+{"name": "Becoming.SchemeUniversal.firstTrial_iff", "uses": ["Becoming.SchemeFamily.computes_comp", "Becoming.SchemeFamily.computes_search", "Becoming.SchemeUniversal.Program.returns", "Becoming.SchemeUniversal.program_iff"]}
+{"name": "Becoming.SchemeUniversal.first_of_hit", "uses": ["Becoming.SchemeUniversal.program_iff"]}
+{"name": "Becoming.SchemeUniversal.fold_agrees", "uses": []}
+{"name": "Becoming.SchemeUniversal.layer_oracle", "uses": ["Becoming.SchemeUniversal.dispatch_val", "Becoming.SchemeUniversal.rules_oracle"]}
+{"name": "Becoming.SchemeUniversal.minus_val", "uses": ["Becoming.DescriptionPairing.readWord''_word''"]}
+{"name": "Becoming.SchemeUniversal.miss_iff", "uses": ["Becoming.SchemeUniversal.program_iff"]}
+{"name": "Becoming.SchemeUniversal.oracle_word", "uses": ["Becoming.DescriptionPairing.readWord''_word''"]}
+{"name": "Becoming.SchemeUniversal.pack_hit", "uses": []}
+{"name": "Becoming.SchemeUniversal.pack_unpack", "uses": []}
+{"name": "Becoming.SchemeUniversal.previous_val", "uses": ["Becoming.DescriptionPairing.readWord''_word''"]}
+{"name": "Becoming.SchemeUniversal.probe_iff", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.SchemeUniversal.answer_settles", "Becoming.SchemeUniversal.answer_sound", "Becoming.SchemeUniversal.oracle_word", "Becoming.SchemeUniversal.pack_hit", "Becoming.SchemeUniversal.probe_val"]}
+{"name": "Becoming.SchemeUniversal.probe_val", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.SchemeUniversal.cell_val", "Becoming.SchemeUniversal.tables_val"]}
+{"name": "Becoming.SchemeUniversal.program_iff", "uses": ["Becoming.DescriptionComplexity.computes_unique", "Becoming.SchemeFamily.scheme_mono", "Becoming.SchemeUniversal.Program.returns"]}
+{"name": "Becoming.SchemeUniversal.round_val", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.SchemeUniversal.appendCell_val", "Becoming.SchemeUniversal.fold_agrees", "Becoming.SchemeUniversal.previous_val"]}
+{"name": "Becoming.SchemeUniversal.rules_oracle", "uses": ["Becoming.SchemeFamily.tagStep.eq_6", "Becoming.SchemeFamily.tagStep.eq_7", "Becoming.SchemeFamily.tagStep.eq_8", "Becoming.SchemeFamily.tagStep.eq_9"]}
+{"name": "Becoming.SchemeUniversal.scheme_chaitin_limit", "uses": ["Becoming.DescriptionPairing.chaitin_limit_word''", "Becoming.SchemeUniversal.scheme_universal"]}
+{"name": "Becoming.SchemeUniversal.scheme_diagonal_boundary", "uses": ["Becoming.HaltingGap.diagonal_halting_boundary", "Becoming.SchemeFamily.scheme_diagonal", "Becoming.SchemeUniversal.scheme_universal"]}
+{"name": "Becoming.SchemeUniversal.scheme_diagonal_halts", "uses": ["Becoming.HaltingGap.halts_diagonal_precomp_iff", "Becoming.SchemeFamily.computes_on_diagonal", "Becoming.SchemeUniversal.scheme_universal"]}
+{"name": "Becoming.SchemeUniversal.scheme_succ_after", "uses": ["Becoming.SchemeFamily.computes_comp", "Becoming.SchemeFamily.computes_on_diagonal", "Becoming.SchemeFamily.computes_succ"]}
+{"name": "Becoming.SchemeUniversal.scheme_universal", "uses": ["Becoming.DescriptionComplexity.computes_unique", "Becoming.SchemeFamily.scheme_mono", "Becoming.SchemeUniversal.first_of_hit", "Becoming.SchemeUniversal.miss_iff", "Becoming.SchemeUniversal.probe_iff", "Becoming.SchemeUniversal.universal_graph"]}
+{"name": "Becoming.SchemeUniversal.scheme_universal_diverges", "uses": ["Becoming.HaltingGap.universal_diverges_at", "Becoming.SchemeFamily.scheme_mono", "Becoming.SchemeUniversal.scheme_succ_after", "Becoming.SchemeUniversal.scheme_universal"]}
+{"name": "Becoming.SchemeUniversal.scheme_universal_halting_undecided", "uses": ["Becoming.HaltingGap.no_universal_halting_decider", "Becoming.SchemeFamily.scheme_diagonal", "Becoming.SchemeFamily.scheme_gate", "Becoming.SchemeFamily.scheme_mono", "Becoming.SchemeUniversal.scheme_universal"]}
+{"name": "Becoming.SchemeUniversal.scheme_universal_no_total_table", "uses": ["Becoming.HaltingGap.universal_no_total_table", "Becoming.SchemeFamily.scheme_mono", "Becoming.SchemeUniversal.scheme_succ_after", "Becoming.SchemeUniversal.scheme_universal"]}
+{"name": "Becoming.SchemeUniversal.tables_val", "uses": ["Becoming.SchemeUniversal.blank_val", "Becoming.SchemeUniversal.fold_agrees", "Becoming.SchemeUniversal.round_val"]}
+{"name": "Becoming.SchemeUniversal.tabulate_offset", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.SchemeUniversal.drop_cons"]}
+{"name": "Becoming.SchemeUniversal.term_settles", "uses": []}
+{"name": "Becoming.SchemeUniversal.universal_graph", "uses": ["Becoming.SchemeFamily.computes_comp", "Becoming.SchemeFamily.computes_id", "Becoming.SchemeFamily.computes_pair", "Becoming.SchemeUniversal.firstTrial_iff", "Becoming.SchemeUniversal.program_iff"]}
+{"name": "Becoming.SchemeUniversal.unrecognized_diverges", "uses": ["Becoming.DescriptionComplexity.none_ne_some", "Becoming.SchemeUniversal.scheme_universal", "Becoming.le_dest"]}

@@ -183,8 +183,11 @@ class PageTests(unittest.TestCase):
         # ethics once, dynamics first, in the fronts' one sentence, with 07 §4 and T8 linked
         self.assertNotIn('admitted pairs fit in a finite list', self.page)
         self.assertNotIn('ranks every extension between two level paths', self.page)
-        self.assertIn('No law in the account evaluates: there is no should beyond becoming and no good and evil set over it; right and '
-                      'wrong form within it, in people and AI, and its ethics emerges from continuation', self.page)
+        self.assertIn('In the account, every evaluation is with respect to something that formed: there is no should beyond becoming '
+                      'and no good and evil set over it; right and wrong form within it, in people and AI; how what an evaluation '
+                      'answers to is built', self.page)
+        self.assertIn("link('theories/becoming/chapters/07-SIGNIFICANCE.md#with-respect-to','07 §1'),'); and its ethics emerges "
+                      "from continuation", self.page)
         self.assertIn("link('theories/becoming/chapters/07-SIGNIFICANCE.md#scope-and-order','07 §4'),' says how, how far that has "
                       "been seen, and what is open)", self.page)
         self.assertIn("is counting the losses that never come back to whoever causes them", self.page)
