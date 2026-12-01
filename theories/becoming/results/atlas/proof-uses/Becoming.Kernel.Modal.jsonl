@@ -10,7 +10,11 @@
 {"name": "Becoming.Kernel.Modal.ParamIndep.not_entails", "uses": ["Becoming.Kernel.Modal.Closed.not_entails", "Becoming.Kernel.Modal.paramIndep_iff_closed"]}
 {"name": "Becoming.Kernel.Modal.ParamIndep.not_entails_dep", "uses": ["Becoming.Kernel.Modal.Closed.not_entails", "Becoming.Kernel.Modal.paramIndep_iff_closed"]}
 {"name": "Becoming.Kernel.Modal.ParamIndep.not_strictly_weaker", "uses": ["Becoming.Kernel.Modal.ParamIndep.implies_target"]}
+{"name": "Becoming.Kernel.Modal.SoundFor.refuses_blurred", "uses": ["Becoming.Kernel.Modal.Closed.not_entails"]}
+{"name": "Becoming.Kernel.Modal.SoundFor.within_best", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.soundFor_iff_postFixed"]}
 {"name": "Becoming.Kernel.Modal.agree_refutes_closed_cert", "uses": []}
+{"name": "Becoming.Kernel.Modal.best_iff_closure", "uses": ["Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"]}
+{"name": "Becoming.Kernel.Modal.best_soundFor", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono", "Becoming.Kernel.Modal.soundFor_iff_postFixed"]}
 {"name": "Becoming.Kernel.Modal.box_antitone_rel", "uses": []}
 {"name": "Becoming.Kernel.Modal.box_iff_grammar_held", "uses": []}
 {"name": "Becoming.Kernel.Modal.box_mono", "uses": []}
@@ -42,6 +46,7 @@
 {"name": "Becoming.Kernel.Modal.postFixed_trace_preserved", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.Kernel.Modal.reads_off_iff_fibers", "uses": ["Becoming.Kernel.Modal.fiberDecode_exact_iff", "Becoming.Kernel.Modal.merged_reads_alike"]}
 {"name": "Becoming.Kernel.Modal.realized_judge_exact", "uses": []}
+{"name": "Becoming.Kernel.Modal.soundFor_iff_postFixed", "uses": ["Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
 {"name": "Becoming.Kernel.Modal.widening_pair_breaks_agree", "uses": []}
 {"name": "Becoming.Kernel.Modal.widening_preserves_closed", "uses": ["Becoming.Kernel.Modal.closed_antitone_rel"]}
 {"name": "Becoming.Kernel.Modal.widening_refines_separates", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert", "Becoming.Kernel.Modal.factorizing_cert_iff_closed", "Becoming.Kernel.Modal.widening_pair_breaks_agree", "Becoming.Kernel.Modal.widening_preserves_closed"]}

@@ -22,7 +22,7 @@
 {"name": "Becoming.Web.readOffCouplings_iff_closed", "uses": ["Becoming.Web.AlikeThrough.symm"]}
 {"name": "Becoming.Web.readOffCouplings_thresholdOnly_iff", "uses": ["Becoming.Web.ReadOffContinuations.couplings"]}
 {"name": "Becoming.Web.separates_continuations", "uses": ["Becoming.Web.continuationClass_reads"]}
-{"name": "Becoming.Web.sound_refuses_alike", "uses": ["Becoming.Kernel.Modal.Closed.not_entails", "Becoming.Web.readOffCouplings_iff_closed"]}
+{"name": "Becoming.Web.sound_refuses_alike", "uses": ["Becoming.Kernel.Modal.SoundFor.refuses_blurred", "Becoming.Web.readOffCouplings_iff_closed"]}
 {"name": "Becoming.act_courses_unselected_throughout", "uses": ["Becoming.Web.readOffCouplings_alike_of_steps", "Becoming.act_courses_unselected_pool"]}
 {"name": "Becoming.not_tracks_of_alike", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert"]}
 {"name": "Becoming.ownClosure_not_unrestricted_of_acyclic", "uses": ["Becoming.ownClosure_unrestricted_iff_noOutside", "Becoming.«续无外则同一中心»"]}

@@ -484,7 +484,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "cc1f3bae406e49d6e4d246f197e60cbc8e578ae820c6d12180bfc7ec341d541a"
+      "sha256": "10fa39ce9503721bd5f4c18503e592d90bc2534f56e9a2e1ed08d9e97d4baa31"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",

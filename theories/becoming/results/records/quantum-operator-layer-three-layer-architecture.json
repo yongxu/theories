@@ -320,7 +320,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "7d46f5f90553c7420104d5ad257cf4229254c081bac0839f2d66fd59414df605"
+      "sha256": "208c0a63736803c77f7350d158d459b3189040b1cac3b638e266034b9906f394"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/verify_countermodels.py",
@@ -340,7 +340,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "598bf75ea61b860d7e870bda7cc10c1a9cfd9be771c7d6ee073bbe77682829a9",
+      "sha256": "5a27f505bc8267598624fdc4def25338ba4300f5fd11e747652fc64add144bc9",
       "declarations": []
     }
   ],

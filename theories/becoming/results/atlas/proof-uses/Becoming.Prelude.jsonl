@@ -22,6 +22,7 @@
 {"name": "Becoming.ListTests.contains_false_iff", "uses": ["Becoming.ListTests.contains_true_iff", "Becoming.ListTests.false_iff_not"]}
 {"name": "Becoming.ListTests.contains_true_iff", "uses": ["Becoming.ListTests.beq_false_iff", "Becoming.ListTests.decide_true_iff", "Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.not_mem_nil"]}
 {"name": "Becoming.ListTests.decide_true_iff", "uses": []}
+{"name": "Becoming.ListTests.eraseDupsBy_loop_length", "uses": ["Becoming.ListTests.reverseAux_length"]}
 {"name": "Becoming.ListTests.false_iff_not", "uses": []}
 {"name": "Becoming.ListTests.false_of_not", "uses": []}
 {"name": "Becoming.ListTests.false_of_not_true", "uses": []}
@@ -42,6 +43,8 @@
 {"name": "Becoming.ListTests.mem_map_iff", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.not_mem_nil"]}
 {"name": "Becoming.ListTests.mem_map_of", "uses": ["Becoming.ListTests.mem_map_iff"]}
 {"name": "Becoming.ListTests.mem_of_find_some", "uses": []}
+{"name": "Becoming.ListTests.mem_of_mem_eraseDupsBy_loop", "uses": ["Becoming.ListTests.mem_of_mem_reverseAux"]}
+{"name": "Becoming.ListTests.mem_of_mem_reverseAux", "uses": []}
 {"name": "Becoming.ListTests.mem_singleton_iff", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.not_mem_nil"]}
 {"name": "Becoming.ListTests.ne_not", "uses": []}
 {"name": "Becoming.ListTests.none_ne_some", "uses": []}
@@ -58,6 +61,7 @@
 {"name": "Becoming.ListTests.or_left", "uses": []}
 {"name": "Becoming.ListTests.or_right", "uses": []}
 {"name": "Becoming.ListTests.or_true_iff", "uses": []}
+{"name": "Becoming.ListTests.reverseAux_length", "uses": []}
 {"name": "Becoming.ListTests.some_inj", "uses": []}
 {"name": "Becoming.ListTests.true_of_cond_pos", "uses": []}
 {"name": "Becoming.Naturals.add_congr", "uses": []}

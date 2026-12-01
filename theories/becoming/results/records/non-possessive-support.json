@@ -202,7 +202,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "9467214cb9854a7fcbd347b41f31a67c028f94e1d2d6c5ffd99083723901ac8e"
+      "sha256": "6835c59d83ea2ff098620e47f290f9c106db17f070780fdfb6e245b4993167e9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
@@ -232,7 +232,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "14268e1026904bb48fc78b8918b8e2de0257b0f52799aa674b9b2faa07c2fd82",
+      "sha256": "60fd7b592e2871b4b83e55936353bacde659c5945f9aa135854e03a0d1843d07",
       "declarations": []
     }
   ],

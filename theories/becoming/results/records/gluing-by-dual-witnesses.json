@@ -133,7 +133,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/dual-gluing-verification.json",
       "role": "receipt",
-      "sha256": "ed58a097fbb6dad3f0a4c0073ce447556798c242680d8996eea1772ccc6a1f65",
+      "sha256": "b07e4684f15c45a2c22b1b14707abcb8d7856daaa345b4376bdeb3fdf9155043",
       "declarations": []
     }
   ],

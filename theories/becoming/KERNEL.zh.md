@@ -12,7 +12,7 @@
 
 | 部分或构造 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
 |---|---|---:|---:|---|---|
-| **结构定理**（Core Kernel I） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `206` / `140` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
+| **结构定理**（Core Kernel I） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `213` / `145` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
 | **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `12` | `436` / `287` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络与 `L2`/`L3` 姊妹模型 |
 | **构造层 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `11`（`7` 支柱、`3` 个连接模块、根模块） | `644` / `434` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 重复博弈、反思时钟与 `AG EF`、Ville、指数型越障概率上界、Wald–Chernoff 下界、非平稳 SGD |
 | **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `635` / `327` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
@@ -177,7 +177,7 @@
 
 | 模块 | 声明 / 定理 | 公理 | 核心定理与精确前提 | 紧边界壁／范围注记 |
 |---|---:|---:|---|---|
-| [`Becoming/Kernel/Modal.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `62` / `47` | `0` | `agree_refutes_closed_cert`、`widening_refines_separates`、`exactSummary_iff_fibers`、`Closed.not_entails`、`ParamIndep.cannot_entail_dep`、`gfp_fixed`、`gfp_step_viability` | `Gfp` 刻画有限迹安全性，包含满足守卫的死锁态（不含活性） |
+| [`Becoming/Kernel/Modal.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `69` / `52` | `0` | `agree_refutes_closed_cert`、`widening_refines_separates`、`exactSummary_iff_fibers`、`Closed.not_entails`、`ParamIndep.cannot_entail_dep`、`gfp_fixed`、`gfp_step_viability` | `Gfp` 刻画有限迹安全性，包含满足守卫的死锁态（不含活性） |
 | [`Becoming/Kernel/DissipativeOpen.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) | `55` / `27` | `0` | `neutral_pair_invariant`、`neutral_pair_gfp_viability`、`nat_stretch_balance`、`cyclic_pair_dissipative_invariant`（`draw₁+draw₂ ≤ supply₁+supply₂`） | 需 `RightCancellative M`（在 `Nat` 上消去）；非空真证人 `cyclic_pair_nonvacuous_witness` |
 | [`Becoming/Kernel/Enriched.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) | `48` / `31` | `0` | `dpi_scale_comp`、`BoundaryCone.certifies_gfp`、`VSimulation.absorbing_radius_transfer`、`total_refutes_crossed_relations`、`monotone_scalar_collapse`、`BoundedRankChain.stabilizes_within_slack`、`antitone_chain_stabilizes` | `stabilizes_within_slack` 仅保证 `≤ N - rank 0` 步内出现一次相邻相等，无持久性前提时不保证永久恒定 |
 | [`Becoming/Kernel/Diagonal.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean) | `23` / `18` | `0` | `gap_unsaid`、`fixed_of_complete`、`claims_incomplete`、`complete_iff_alike`、`Unfolds.gaps_differ`、`Unfolds.never_returns`、`unfolding_unfolds` | 与有限计数严格解耦；`complete_iff_alike` 需 `[DecidableEq B]` |
@@ -263,7 +263,7 @@ python3 -B tools/research/gate.py hold -- \
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest \
   experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/test_constructive_synthesis_tampers.py -v
 
-# 3. Core Kernel I（Becoming.Kernel.*：5 文件，206 声明 / 140 定理，纯 Init 0 公理）与 0 公理核心脊柱
+# 3. Core Kernel I（Becoming.Kernel.*：5 文件，213 声明 / 145 定理，纯 Init 0 公理）与 0 公理核心脊柱
 (cd experiments/integrated-correction/general-framework/generative-basis/lean && \
   for f in Modal DissipativeOpen Enriched Diagonal FiniteCounting; do \
     lake env lean becoming/Becoming/Kernel/$f.lean; \

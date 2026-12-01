@@ -12,7 +12,7 @@ The same question arises for reachability. A quotient that projects paths and li
 
 | Part or construction | Lean Package / Entry | Modules | Decls / Thms | Axiom Profile | Mathematical Role |
 |---|---|---:|---:|---|---|
-| **Structural theorems** (Core Kernel I) | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` anchor files (inside `16`-mod `L0-kernel`) | `206` / `140` | **`0` axioms** (`Init`-only) | 10-atom relational modal, dissipative, enriched, diagonal, and finite-counting nucleus (`L0`/`L1`) |
+| **Structural theorems** (Core Kernel I) | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` anchor files (inside `16`-mod `L0-kernel`) | `213` / `145` | **`0` axioms** (`Init`-only) | 10-atom relational modal, dissipative, enriched, diagonal, and finite-counting nucleus (`L0`/`L1`) |
 | **Operational mathematics** (Core Kernel II) | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `12` | `436` / `287` | Standard `3` (`Classical.choice`, `Quot.sound`, `propext`) | Matrix-free base-norm space, `θ ∈ (0, ∞]` Donsker–Varadhan, Willems cyclic networks, `L2`/`L3` sister models |
 | **Constructive #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `11` (`7` pillars, `3` joining modules, root) | `644` / `434` | Pillar 3: **`0` axioms** `[]`; others: Standard `3` | Partial-obs synthesis, APS repeated games, reflective clocks & `AG EF`, Ville, exponential barrier-crossing bound, Wald–Chernoff lower bound, non-stationary SGD |
 | **Constructive #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `635` / `327` | L1 authored proofs `[]` | Fiberwise worst-case debit and interface upkeep |
@@ -177,7 +177,7 @@ For a positive block length, with the total deterministic block macro and the in
 
 | Module | Decls / Thms | Axioms | Key Theorems & Exact Hypotheses | Sharp Walls / Scope Caveats |
 |---|---:|---:|---|---|
-| [`Becoming/Kernel/Modal.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `62` / `47` | `0` | `agree_refutes_closed_cert`, `widening_refines_separates`, `exactSummary_iff_fibers`, `Closed.not_entails`, `ParamIndep.cannot_entail_dep`, `gfp_fixed`, `gfp_step_viability` | `Gfp` covers finite-trace safety incl. guarded deadlocks (no liveness/progress) |
+| [`Becoming/Kernel/Modal.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `69` / `52` | `0` | `agree_refutes_closed_cert`, `widening_refines_separates`, `exactSummary_iff_fibers`, `Closed.not_entails`, `ParamIndep.cannot_entail_dep`, `gfp_fixed`, `gfp_step_viability` | `Gfp` covers finite-trace safety incl. guarded deadlocks (no liveness/progress) |
 | [`Becoming/Kernel/DissipativeOpen.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) | `55` / `27` | `0` | `neutral_pair_invariant`, `neutral_pair_gfp_viability`, `nat_stretch_balance`, `cyclic_pair_dissipative_invariant` (`draw₁+draw₂ ≤ supply₁+supply₂`) | Requires `RightCancellative M` (discharged on `Nat`); non-vacuous `cyclic_pair_nonvacuous_witness` |
 | [`Becoming/Kernel/Enriched.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) | `48` / `31` | `0` | `dpi_scale_comp`, `BoundaryCone.certifies_gfp`, `VSimulation.absorbing_radius_transfer`, `total_refutes_crossed_relations`, `monotone_scalar_collapse`, `BoundedRankChain.stabilizes_within_slack`, `antitone_chain_stabilizes` | `stabilizes_within_slack` yields one adjacent equality in `≤ N - rank 0` steps, not permanent constancy without persistence |
 | [`Becoming/Kernel/Diagonal.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean) | `23` / `18` | `0` | `gap_unsaid`, `fixed_of_complete`, `claims_incomplete`, `complete_iff_alike`, `Unfolds.gaps_differ`, `Unfolds.never_returns`, `unfolding_unfolds` | Strictly separated from finite counting; `complete_iff_alike` requires inhabitants `a₀ : A`, `b₀ : B`, and `[DecidableEq B]` |
@@ -263,7 +263,7 @@ python3 -B tools/research/gate.py hold -- \
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest \
   experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/test_constructive_synthesis_tampers.py -v
 
-# 3. Core Kernel I (Becoming.Kernel.*: 5 files, 206 decls / 140 thms, 0 axioms Init-only) & 0-axiom core spine
+# 3. Core Kernel I (Becoming.Kernel.*: 5 files, 213 decls / 145 thms, 0 axioms Init-only) & 0-axiom core spine
 (cd experiments/integrated-correction/general-framework/generative-basis/lean && \
   for f in Modal DissipativeOpen Enriched Diagonal FiniteCounting; do \
     lake env lean becoming/Becoming/Kernel/$f.lean; \

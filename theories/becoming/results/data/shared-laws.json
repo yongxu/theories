@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T231222.484441Z",
- "core_sources_sha256": "cf243cba63a69bce72b2d67d2df44635c13856188f9cd97606de8664b89a9814",
+ "core_receipt": "20261201T132058.226185Z",
+ "core_sources_sha256": "6cec6d430c91ae05a796596a5382f835fe25f6de27ee1a44e883ca833363d5dd",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -85039,7 +85039,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "6a08a37a866f4d08116c0c9f6dca953a1897b0d121a8f745b61a16eb76805494",
+   "modules_sha256": "598d431eebb9518ee80b685c8ba3d7543a47dcc66117fe8826f770428c242bd4",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

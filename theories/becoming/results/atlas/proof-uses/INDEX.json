@@ -4,10 +4,10 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "8b068e7882fd9732f484f0c3b314245cfdc5631e",
-  "core_run": "20261130T231222.484441Z"
+  "commit": "0f1834e8c6bfac907e5221053f8b231ef3e58a52",
+  "core_run": "20261201T132058.226185Z"
  },
- "core_sources_sha256": "cf243cba63a69bce72b2d67d2df44635c13856188f9cd97606de8664b89a9814",
+ "core_sources_sha256": "6cec6d430c91ae05a796596a5382f835fe25f6de27ee1a44e883ca833363d5dd",
  "modules": {
   "Becoming": {
    "source_sha256": "1830326508df368d872d3b1aaa9df856eee8d0ee6e9c29ccd12b65d33c0b2ab5",
@@ -98,7 +98,7 @@
    "theorems": 2
   },
   "Becoming.BeyondCoupling": {
-   "source_sha256": "45019e84daad2186563944536932d7b2603208b23edb2689dc6c843bdc333fe2",
+   "source_sha256": "5e6a83b957ed0dd30926a79696af6900201503ae32dedc5dd54e50c2c8a68d8d",
    "theorems": 30
   },
   "Becoming.Blanket": {
@@ -1006,8 +1006,8 @@
    "theorems": 17
   },
   "Becoming.Kernel.Modal": {
-   "source_sha256": "914ec6c781db561690e9ec9e67f0c7a5ff328f5564972f9aeababd5ace9a207a",
-   "theorems": 47
+   "source_sha256": "62f503d6ee17e05a0898fa397ce75f86e8259ba9e2e10f1e1af718c6cc9f6aaa",
+   "theorems": 52
   },
   "Becoming.Labelled": {
    "source_sha256": "ced01e53d0dc9c9cc8141c1a020f154cd5599feadbafb2d26826d48dedefe2d7",
@@ -1522,8 +1522,8 @@
    "theorems": 23
   },
   "Becoming.Prelude": {
-   "source_sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
-   "theorems": 177
+   "source_sha256": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
+   "theorems": 181
   },
   "Becoming.PremiseRecognition": {
    "source_sha256": "e999385c6e43ae7cdb0e64eb9be9fe397e43f2b0d6e3c1504b6bfddc703e12d2",
@@ -2062,8 +2062,8 @@
    "theorems": 38
   },
   "Becoming.Soundness": {
-   "source_sha256": "6b76e595ded730ae75dfa71a6feafcaa94615e4c782b50c370b9cd6a27752c4b",
-   "theorems": 51
+   "source_sha256": "b3fee525972d170a8ad64b0956fe2005a323842247076a343487efbfd853f91c",
+   "theorems": 42
   },
   "Becoming.Space": {
    "source_sha256": "477bd4a687925da7ba44dddb493012b2595dd3866096432eab1d2012dc2bfdf9",
