@@ -31,19 +31,19 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Applies only when the real selector or monitor strictly factors through the declared quotient and satisfies `Rising`, `Room`, and attained `Frontier`; refuted as a blanket claim where function-approximation leakage couples unread features indirectly (`EM1`) or hard constraints eliminate trade-off room.
 - **Empirical Failure-First Strip:** failed=1, mixed=2, no-verdict=1, passed=2 — `UE31b` (failed): T2's former wording failed: the pupae and adults, a class of fewer variables, did better.; `EM1` (mixed): Contrasts X1, X2 and X4 failed and X3 and X5 passed; E1 failed and E2 and E3 passed. Three of ele...; `MQ1 (simulation)` (mixed): Blind draw predicted which cells an exact optimizer spends to its need, and failed for learners s... ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L125-L130)
+  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L131-L136)
     ```lean
     theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (cert : U → Prop) (hClosed : Closed Agree cert) : ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧ ((∀ u, PropU u → cert u) → cert u₂) ∧ ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))
     ```
-  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L114-L116)
+  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L120-L122)
     ```lean
     theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} : (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔ Closed Agree PropU
     ```
-  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L294-L296)
+  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L300-L302)
     ```lean
     theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w} (live : C → S → Prop) (q : S → Q) : ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t
     ```
-  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L154-L162)
+  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L160-L168)
     ```lean
     theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop} (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) : (∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧ (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧ (¬ AgreeWide u₁ u₂) ∧ (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)
     ```
@@ -97,7 +97,7 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Assumes every shared resource across composed components is declared on the interface (hidden coupling breaks composition) and upkeep is bounded; in our 880-episode generative-viability benchmark, conservative lag-floor gating under-explored (`H3` 0.550 < 0.700 and `H5` 27/40 remain recorded as defeated), and field handoff tests (`CAH`, `CAHR`) exposed urgent deadline misses under incomplete public fields.
 - **Empirical Failure-First Strip:** mixed=5 — `CAH` (mixed): On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility...; `CAHR` (mixed): The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false gu...; `CG3 (round 2)` (mixed): Round two's threshold failed: two of six conditions and contrast Z1 failed. Its early-start contr... ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L511-L514)
+  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L569-L572)
     ```lean
     theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
     ```

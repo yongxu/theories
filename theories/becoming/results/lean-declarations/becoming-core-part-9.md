@@ -2724,7 +2724,7 @@ Definitions and types:
 <a id="module-78c717dbc7ad"></a>
 
 <details>
-<summary>Soundness.lean — 68 explicit declarations</summary>
+<summary>Soundness.lean — 57 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · No direct module-documentation link found · Core receipt: core layer, bytes as checked
 
@@ -2734,77 +2734,66 @@ Imports: `Becoming.Gated`, `Becoming.BeyondCoupling`, `Becoming.ClosedCapture`, 
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.Soundness.soundFor_iff_postFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L86) | 86 |
-| [Becoming.Soundness.SoundFor.within_best](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L97) | 97 |
-| [Becoming.Soundness.best_soundFor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L102) | 102 |
-| [Becoming.Soundness.best_iff_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L108) | 108 |
-| [Becoming.Soundness.SoundFor.refuses_blurred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L114) | 114 |
-| [Becoming.Web.best_readOffCouplings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L123) | 123 |
-| [Becoming.Soundness.selfEndorsement_cannot_authorize_of_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L145) | 145 |
-| [Becoming.Soundness.selfEndorsement_authorizes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L160) | 160 |
-| [Becoming.Soundness.selfEndorsement_trivial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L170) | 170 |
-| [Becoming.Soundness.selfEndorsement_sound_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L180) | 180 |
-| [Becoming.Soundness.capture_selfEndorsement_cannot_authorize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L199) | 199 |
-| [Becoming.Soundness.ReRevisableBy.change_by_allowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L248) | 248 |
-| [Becoming.Soundness.ReRevisable.change_by_actedOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L258) | 258 |
-| [Becoming.Soundness.ReRevisableBy.not_of_failure_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L268) | 268 |
-| [Becoming.Soundness.ReRevisableBy.not_of_locked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L280) | 280 |
-| [Becoming.Soundness.reRevisable_iff_among](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L306) | 306 |
-| [Becoming.Soundness.ReRevisableBy.not_of_silenced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L319) | 319 |
-| [Becoming.Soundness.ReRevisable.not_of_silenced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L331) | 331 |
-| [Becoming.Soundness.silenced_needs_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L344) | 344 |
-| [Becoming.Soundness.reRevisable_never_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L369) | 369 |
-| [Becoming.Soundness.ReRevisableBy.not_of_ruleCapture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L407) | 407 |
-| [Becoming.Soundness.reverseAux_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L426) | 426 |
-| [Becoming.Soundness.eraseDupsBy_loop_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L432) | 432 |
-| [Becoming.Soundness.governance_of_no_yes_voters](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L447) | 447 |
-| [Becoming.Soundness.governance_of_nobody_present](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L462) | 462 |
-| [Becoming.Soundness.nobody_present_keeps_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L469) | 469 |
-| [Becoming.Soundness.handoff_to_none_not_reRevisable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L508) | 508 |
-| [Becoming.Soundness.revised_handed_to_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L518) | 518 |
-| [Becoming.Soundness.rule_kept_unless_voted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L539) | 539 |
-| [Becoming.Soundness.nobody_present_silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L558) | 558 |
-| [Becoming.Soundness.mem_of_mem_reverseAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L570) | 570 |
-| [Becoming.Soundness.mem_of_mem_eraseDupsBy_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L579) | 579 |
-| [Becoming.Soundness.voter_on_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L602) | 602 |
-| [Becoming.Soundness.yesVoter_of_governance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L610) | 610 |
-| [Becoming.Soundness.ruleWithRoster_kept_unless_members_vote](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L637) | 637 |
-| [Becoming.Soundness.nobody_present_among](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L668) | 668 |
-| [Becoming.Soundness.revised_handed_to_none_among](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L706) | 706 |
-| [Becoming.Soundness.courseProcess_keeps_past](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L733) | 733 |
-| [Becoming.Soundness.recoverableBy_courses_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L749) | 749 |
-| [Becoming.Soundness.recoverableBy_courses_iff_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L758) | 758 |
-| [Becoming.Soundness.ReRevisableBy.repairs_in_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L769) | 769 |
-| [Becoming.Soundness.frontier_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L789) | 789 |
-| [Becoming.Soundness.frontier_cannot_entail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L798) | 798 |
-| [Becoming.Soundness.required_reaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L806) | 806 |
-| [Becoming.Soundness.SoundFor.pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L822) | 822 |
-| [Becoming.Soundness.SoundFor.refine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L829) | 829 |
-| [Becoming.Soundness.SoundFor.lost_coarser](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L837) | 837 |
-| [Becoming.Soundness.SoundFor.chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L847) | 847 |
-| [Becoming.Soundness.exact_chain_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L853) | 853 |
+| [Becoming.Web.best_readOffCouplings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L83) | 83 |
+| [Becoming.Soundness.selfEndorsement_cannot_authorize_of_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L105) | 105 |
+| [Becoming.Soundness.selfEndorsement_authorizes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L120) | 120 |
+| [Becoming.Soundness.selfEndorsement_trivial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L130) | 130 |
+| [Becoming.Soundness.selfEndorsement_sound_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L140) | 140 |
+| [Becoming.Soundness.capture_selfEndorsement_cannot_authorize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L159) | 159 |
+| [Becoming.Soundness.ReRevisableBy.change_by_allowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L208) | 208 |
+| [Becoming.Soundness.ReRevisable.change_by_actedOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L218) | 218 |
+| [Becoming.Soundness.ReRevisableBy.not_of_failure_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L228) | 228 |
+| [Becoming.Soundness.ReRevisableBy.not_of_locked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L240) | 240 |
+| [Becoming.Soundness.reRevisable_iff_among](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L266) | 266 |
+| [Becoming.Soundness.ReRevisableBy.not_of_silenced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L279) | 279 |
+| [Becoming.Soundness.ReRevisable.not_of_silenced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L291) | 291 |
+| [Becoming.Soundness.silenced_needs_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L304) | 304 |
+| [Becoming.Soundness.reRevisable_never_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L329) | 329 |
+| [Becoming.Soundness.ReRevisableBy.not_of_ruleCapture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L367) | 367 |
+| [Becoming.Soundness.governance_of_no_yes_voters](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L386) | 386 |
+| [Becoming.Soundness.governance_of_nobody_present](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L401) | 401 |
+| [Becoming.Soundness.nobody_present_keeps_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L408) | 408 |
+| [Becoming.Soundness.handoff_to_none_not_reRevisable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L447) | 447 |
+| [Becoming.Soundness.revised_handed_to_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L457) | 457 |
+| [Becoming.Soundness.rule_kept_unless_voted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L478) | 478 |
+| [Becoming.Soundness.nobody_present_silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L497) | 497 |
+| [Becoming.Soundness.voter_on_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L509) | 509 |
+| [Becoming.Soundness.yesVoter_of_governance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L517) | 517 |
+| [Becoming.Soundness.ruleWithRoster_kept_unless_members_vote](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L544) | 544 |
+| [Becoming.Soundness.nobody_present_among](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L575) | 575 |
+| [Becoming.Soundness.revised_handed_to_none_among](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L613) | 613 |
+| [Becoming.Soundness.courseProcess_keeps_past](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L640) | 640 |
+| [Becoming.Soundness.recoverableBy_courses_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L656) | 656 |
+| [Becoming.Soundness.recoverableBy_courses_iff_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L665) | 665 |
+| [Becoming.Soundness.ReRevisableBy.repairs_in_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L676) | 676 |
+| [Becoming.Soundness.frontier_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L696) | 696 |
+| [Becoming.Soundness.frontier_cannot_entail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L705) | 705 |
+| [Becoming.Soundness.required_reaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L713) | 713 |
+| [Becoming.Soundness.SoundFor.pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L729) | 729 |
+| [Becoming.Soundness.SoundFor.refine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L736) | 736 |
+| [Becoming.Soundness.SoundFor.lost_coarser](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L744) | 744 |
+| [Becoming.Soundness.SoundFor.chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L754) | 754 |
+| [Becoming.Soundness.exact_chain_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L760) | 760 |
 
 Definitions and types:
 
-- `def` [Becoming.Soundness.SoundFor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L82) (L82)
-- `def` [Becoming.Soundness.BestSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L93) (L93)
-- `def` [Becoming.Soundness.SelfEndorses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L139) (L139)
-- `def` [Becoming.Soundness.RecoverableBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L221) (L221)
-- `structure` [Becoming.Soundness.ReRevisableBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L227) (L227)
-- `abbrev` [Becoming.Soundness.ReRevisable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L236) (L236)
-- `def` [Becoming.Soundness.Voiced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L241) (L241)
-- `def` [Becoming.Soundness.SilentBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L289) (L289)
-- `abbrev` [Becoming.Soundness.Silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L293) (L293)
-- `abbrev` [Becoming.Soundness.ReRevisableAmong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L300) (L300)
-- `def` [Becoming.Soundness.flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L339) (L339)
-- `def` [Becoming.Soundness.odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L359) (L359)
-- `def` [Becoming.Soundness.stepOrStay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L364) (L364)
-- `def` [Becoming.Soundness.turnProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L398) (L398)
-- `def` [Becoming.Soundness.hasYesVoter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L528) (L528)
-- `def` [Becoming.Soundness.handoffMovers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L618) (L618)
-- `def` [Becoming.Soundness.ruleWithRoster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L627) (L627)
-- `def` [Becoming.Soundness.actsOnMembers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L630) (L630)
-- `def` [Becoming.Soundness.courseProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L728) (L728)
+- `def` [Becoming.Soundness.SelfEndorses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L99) (L99)
+- `def` [Becoming.Soundness.RecoverableBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L181) (L181)
+- `structure` [Becoming.Soundness.ReRevisableBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L187) (L187)
+- `abbrev` [Becoming.Soundness.ReRevisable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L196) (L196)
+- `def` [Becoming.Soundness.Voiced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L201) (L201)
+- `def` [Becoming.Soundness.SilentBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L249) (L249)
+- `abbrev` [Becoming.Soundness.Silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L253) (L253)
+- `abbrev` [Becoming.Soundness.ReRevisableAmong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L260) (L260)
+- `def` [Becoming.Soundness.flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L299) (L299)
+- `def` [Becoming.Soundness.odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L319) (L319)
+- `def` [Becoming.Soundness.stepOrStay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L324) (L324)
+- `def` [Becoming.Soundness.turnProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L358) (L358)
+- `def` [Becoming.Soundness.hasYesVoter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L467) (L467)
+- `def` [Becoming.Soundness.handoffMovers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L525) (L525)
+- `def` [Becoming.Soundness.ruleWithRoster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L534) (L534)
+- `def` [Becoming.Soundness.actsOnMembers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L537) (L537)
+- `def` [Becoming.Soundness.courseProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Soundness.lean#L635) (L635)
 
 </details>
 
