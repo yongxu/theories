@@ -171,24 +171,15 @@ def mathlib_paths(
 
 
 def build_module_index() -> dict[str, list[Path]]:
+    """The `lean/` module index, plus `Becoming.*` modules of the shared-encounter package, which lies
+    outside `lean/` (`ScaleIrreducibility.LearnedInterface` imports `Becoming.SharedEncounter`)."""
     index = core.module_index()
-    package_roots = (
-        LEAN_ROOT / "operational-space",
-        LEAN_ROOT / "universal-kernel",
-        LEAN_ROOT / "quantum-operator-layer",
-        LEAN_ROOT / "generative-viability",
-        (LEAN_ROOT.parent.parent.parent.parent / "shared-encounter" / "lean").resolve(),
-        PACKAGE_DIR,
-    )
-    for pkg_root in package_roots:
-        if not pkg_root.is_dir():
+    shared = (LEAN_ROOT.parent.parent.parent.parent / "shared-encounter" / "lean").resolve()
+    for p in sorted(shared.rglob("*.lean")):
+        rel = p.relative_to(shared)
+        if any(part.startswith(".") or part.endswith("-checks") for part in rel.parts):
             continue
-        for p in sorted(pkg_root.rglob("*.lean")):
-            rel = p.relative_to(pkg_root)
-            if any(part.startswith(".") or part.endswith("-checks") for part in rel.parts):
-                continue
-            mod_name = ".".join(rel.with_suffix("").parts)
-            index[mod_name] = [p]
+        index[".".join(rel.with_suffix("").parts)] = [p]
     return index
 
 

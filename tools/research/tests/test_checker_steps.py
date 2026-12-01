@@ -463,6 +463,28 @@ class Runner(unittest.TestCase):
                          'a docstring with a comment after it')
 
 
+class ModuleIndex(unittest.TestCase):
+    """`module_index` names a periphery submodule by its library's dotted name, from the outermost package."""
+
+    def test_a_library_submodule_has_one_path(self):
+        checker = load_checker()
+        paths = checker.module_index()['ProbabilisticLearning.Hedge']
+        self.assertEqual(paths, [checker.LEAN_ROOT / 'probabilistic-learning/ProbabilisticLearning/Hedge.lean'])
+
+    def test_a_nested_package_is_named_from_its_outermost_folder(self):
+        checker = load_checker()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for rel in ('lib/X.lean', 'lib/X/Y.lean', 'lib/X/Y/Z.lean'):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text('-- probe\n')
+            checker.LEAN_ROOT = root
+            index = checker.module_index()
+        self.assertEqual(index['X.Y.Z'], [root / 'lib/X/Y/Z.lean'])
+        self.assertEqual(index['X.Y'], [root / 'lib/X/Y.lean'])
+        self.assertNotIn('Y.Z', index)
+
+
 class InheritedReceipts(unittest.TestCase):
     """`receipts_for` reads each receipt's bindings once; it must find what `binds`, walking per module, finds."""
 
