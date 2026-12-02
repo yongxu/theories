@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "status": "passed",
+  "verified_utc": "2026-12-02T21:40:33Z",
+  "total_theorems": 61,
+  "files": {
+    "daoli-l2/DaoliNativeKernel.lean": {
+      "sha256": "6c9a38a472c7cdfc34a06823e8043aaba863c4a349f1cc83646ba582427fe40a",
+      "namespace": "Daoli.Native",
+      "expected_axiom_profile": "zero",
+      "theorem_count": 41,
+      "type_pins_verified": true,
+      "warning_as_error": true,
+      "axioms": {
+        "闭之及": [],
+        "闭即所闭": [],
+        "核即自守": [],
+        "核为至大守": [],
+        "核即全步守": [],
+        "闭不推": [],
+        "同盲不可两全": [],
+        "同盲三判": [],
+        "闭证即标闭": [],
+        "拟确即分同": [],
+        "宽界必分盲": [],
+        "错局无全序": [],
+        "限秩必同": [],
+        "移遗不言": [],
+        "自指无全言": [],
+        "限态不尽异": [],
+        "步储补耗衡": [],
+        "偶环中和守核": [],
+        "闭核合一": [],
+        "窗验不证全": [],
+        "窗验无常证": [],
+        "独不推义": [],
+        "四盲合一": [],
+        "验独并锁": [],
+        "察转早于三限": [],
+        "撤接保返": [],
+        "返大于守": [],
+        "复耗必外补": [],
+        "并溃序守": [],
+        "中界在粗细间": [],
+        "常律二限步": [],
+        "私探破伪": [],
+        "借复守核": [],
+        "二步逾一步": [],
+        "谬证无全合": [],
+        "及尽即自证": [],
+        "裕足开界无封": [],
+        "码易律不异": [],
+        "无实皆可推": [],
+        "通而不封": [],
+        "四盾判真伪": []
+      }
+    },
+    "daoli-l2/DaoliNativePeriphery.lean": {
+      "sha256": "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106",
+      "namespace": "Daoli.NativePeriphery",
+      "expected_axiom_profile": "standard",
+      "theorem_count": 10,
+      "type_pins_verified": true,
+      "warning_as_error": true,
+      "axioms": {
+        "正渠不增距": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "非易孤不可传": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "对易即相通": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "非易实证": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "无差确可挽": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "险差即熵": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "潜即熵差": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "趋拐缓升": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "小耦环守核": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "逾耦环必逸": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "daoli-l2/DaoliNativeSynthesis.lean": {
+      "sha256": "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008",
+      "namespace": "Daoli.NativeSynthesis",
+      "expected_axiom_profile": "standard",
+      "theorem_count": 10,
+      "type_pins_verified": true,
+      "warning_as_error": true,
+      "axioms": {
+        "守信即有策": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "余足探乃守": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "自复即共衡": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "单偏止多偏": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "折足自协": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "正鞅随限误": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "止时下界熵": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "势障限穿率": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "协步界守核": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "逾步必逸": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

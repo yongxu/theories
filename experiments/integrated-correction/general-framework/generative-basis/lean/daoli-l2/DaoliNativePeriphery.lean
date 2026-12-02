@@ -183,7 +183,7 @@ theorem «正渠不增距» {V₁ : Type u} {V₂ : Type v}
     距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val) :=
   Φ.baseDist_dpi ρ σ
 
-/-- **非易孤不可传**：任何有限 Kraus 量子通道均不能同时忠实广播非对易纯比特对 `|0⟩` 与 `|+⟩`。 -/
+/-- **非易孤不可传**：任何有限 Kraus 量子通道均不能同时忠实广播由 `|0⟩` 与 `|+⟩` 按相反 `1/3` 与 `2/3` 权重混合构造的一对混合态（`thirdMixture zeroQubit plusState` 与 `thirdMixture plusState zeroQubit`）。 -/
 theorem «非易孤不可传» {ι : Type*} [Fintype ι]
     (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
     let ρ := OperationalSpace.Quantum.thirdMixture

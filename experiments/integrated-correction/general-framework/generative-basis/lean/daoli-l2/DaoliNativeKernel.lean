@@ -170,7 +170,7 @@ abbrev «自证» {S : Type u} (R : «际» S) (P : S → Prop) (x : S) : Prop :
   Becoming.LobFrame.LobAt R P x
 
 /-- 线性约束系无全局截面（`rfl` 同构于 `Becoming.NoGlobal`）。 -/
-abbrev «全合» {K C G : Type} (sup : K → (C → G) → Prop) : Prop :=
+abbrev «无全合» {K C G : Type} (sup : K → (C → G) → Prop) : Prop :=
   Becoming.NoGlobal sup
 
 /-- 催化块可借复态集（`rfl` 同构于 `Becoming.CatalyticBlockViability.catalyticBlockSet`）。 -/
@@ -502,7 +502,8 @@ theorem «偶环中和守核» {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
   Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant D₁ D₂ Allowed R hNeu
 
 /-- **闭核合一（跨层原生合一）**：对任意单组件自然数耗散系统，只要允许输入下 `耗 ≤ 补`，
-则在一条原生定理里打通四层：`闭`（单步闭）→ `及`（`«闭之及»` 传递保持）→ `核`（`«核为至大守»` 入最大不动点）→ `Trace`（全有限迹守界）。 -/
+则从单步闭性 `闭` 并行导出传递可达保持（`«闭之及»`）与最大不动点核（`«核为至大守»`），再由核导出全有限迹守界（`Trace`）。
+*量词精度*：与其他 `Gfp` 安全性陈述一致，本定理不排除空子水平集或守卫内死锁态。 -/
 theorem «闭核合一» {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative Nat natOrderedScale X U Y)
     (Allowed : X → U → Prop) (R : Nat)
@@ -524,8 +525,9 @@ theorem «闭核合一» {X : Type v} {U : Type w} {Y : Type z}
 /-! ## 六、双防火墙与跨层原生合一（`«窗验不证全»` / `«独不推义»` / `«四盲合一»` / `«验独并锁»`） -/
 
 /-- **窗验不证全（Firewall 1 抽象母律，由 `«同盲不可两全»` 直接导出）**：
-任何仅依赖 `0..T` 有限前缀之检核器 `M`（因而在 `窗同[T]` 下闭合），只要存在前 `T` 步相同而尾部分岔的两条轨道 `(tr₁, tr₂)`，
-则该检核器绝不能充要判定永续前提 `P`；特别地，若其健全（永立必不拒），则对恶尾 `tr₂` 必放行（不能拒真）。 -/
+前提：检核谓词 `M` 沿有限窗前缀一致关系 `窗同[T]` 闭合，且存在前 `T` 步相同而目标 `P` 分岔的一对轨道 `(tr₁, tr₂)`（`窗同[T] tr₁ tr₂ ∧ P tr₁ ∧ ¬ P tr₂`）。
+结论：(1) 若 `M` 健全（凡满足 `P` 皆不被拒，即保持未拒/不定），则 `M` 对恶尾 `tr₂` 亦必返回未拒（`M tr₂`）；
+(2) `M` 绝不能充要刻画 `P`（`¬ ∀ tr, M tr ↔ P tr`）；注：该否定仅排除充要分类，仍允许保守监视器在其余前缀上保守报不定。 -/
 theorem «窗验不证全» {S : Type u} (T : Nat)
     (M : (Nat → S) → Prop) (hWin : 闭[«窗同» T] M)
     (P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S}
@@ -558,8 +560,8 @@ theorem «窗验无常证» (upStream : Nat → Nat) (drainMax T : Nat) :
   exact ⟨trGood, trBad, hPre, hGood, hBad, fun m hm t ht => (hMonUp m hm t ht).1⟩
 
 /-- **独不推义（Firewall 2 母律，由 `«闭不推»` 一行直接导出）**：
-凡独立于价值参量 `V` 之动力学定律 `law`（即 `独[law]`），只要在某 `(d, v)` 成立且同动力学下存在反参量 `v₀` 使 `¬ val d v₀`，
-则 `law` 绝不能蕴涵 `val`。 -/
+前提：动力学定律满足参量独立性 `独[«律»]`、存在某 `(d, v)` 使 `«律» d v` 成立，且**在同一动力学 `d`** 下存在反参量 `v₀` 使 `¬ «义» d v₀`。
+结论：`«律»` 绝不能蕴涵 `«义»`（`¬ ∀ d' v', «律» d' v' → «义» d' v'`）。 -/
 theorem «独不推义» {D : Type u} {V : Type v} {«律» «义» : D → V → Prop}
     (hInd : 独[«律»]) {d : D} {v v₀ : V} (hHold : «律» d v) (hFail : ¬ «义» d v₀) :
     ¬ (∀ d' v', «律» d' v' → «义» d' v') := by
@@ -604,9 +606,9 @@ theorem «四盲合一» :
   · intro D V «律» «义» d v v₀ hInd hHold hFail
     exact «独不推义» hInd hHold hFail
 
-/-- **验独并锁（双防火墙联合非充分性定理）**：
-同时给定有限视界窗验（Firewall 1）与参量独立动力学定律（Firewall 2），
-前者不能靠有限通过前缀认证永续前提，后者不能靠动力学定律推出正交价值目标。 -/
+/-- **验独并锁（双防火墙联合封装定理）**：
+给定 Firewall 1 前提（`闭[«窗同» T] M` 及不可分好/坏轨对 `(tr₁, tr₂)`）与 Firewall 2 前提（`独[«律»]`、`«律» d v` 及同动力学反参量 `¬ «义» d v₀`），
+同时得到：有限窗检核器 `M` 不能充要分类 `P`（仍允许保守未拒），且 `«律»` 不能蕴涵 `«义»`。 -/
 theorem «验独并锁» {S : Type u} {D : Type v} {V : Type w}
     (T : Nat) (M P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S}
     (hWin : 闭[«窗同» T] M) (hPre : 窗同[T] tr₁ tr₂) (hGood : P tr₁) (hBad : ¬ P tr₂)
@@ -631,7 +633,8 @@ theorem «撤接保返» {S : Type u} {A : Type v} {C : Type w} {B : Type z}
   ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff
     π hOpen hRev
 
-/-- **返大于守**：可返未来 (`AG EF`) 严格强于单纯守卫安全（存在守安全却永久失返之实证陷阱）。 -/
+/-- **返大于守**：构造性安全陷阱反例——`.hub` 满足守卫安全核 `Viability.Kernel` 且各目标初始均可达，
+但一旦走入不可逆分支便永久丧失另一目标（`¬ OpenFuture`），证明单纯安全性并不蕴涵可返未来。 -/
 theorem «返大于守» :
     (¬ safeGuard .collapsed) ∧
     Becoming.Viability.Kernel irreversibleBranchProcess safeGuard .hub ∧
@@ -799,11 +802,11 @@ theorem «二步逾一步» (R B : Nat) (hB : 0 < B) :
             (Becoming.CatalyticBlockViability.oscRun R B).state (2 * k + 1) = (R + B, true))) :=
   Becoming.CatalyticBlockViability.catalytic_stride_two_strict_separation R B hB
 
-/-- **谬证无全合（`K12` · `0` 公理）**：交换量线性约束系只要存在抵消而目标和不为零的矛盾见证，就绝无全局截面。 -/
+/-- **谬证无全合（`K12` · `0` 公理）**：交换量线性约束系只要存在抵消而目标和不为零的矛盾见证，就绝无全局截面（`«无全合»`）。 -/
 theorem «谬证无全合» {K C G A B : Type} {M : Becoming.Amounts A}
     {S : Becoming.LinearSystem K C G M}
     {N : Becoming.Amounts B} {ws : List (K × Becoming.Amounts.Additive M N)}
-    (hContra : S.Contradicts ws) : «全合» S.support :=
+    (hContra : S.Contradicts ws) : «无全合» S.support :=
   S.contradicts_noGlobal hContra
 
 /-- **及尽即自证（`K12` · `0` 公理）**：内核盒算子在点 `x` 上对一切谓词满足 Löb 公理，
@@ -830,10 +833,10 @@ theorem «裕足开界无封» (O : OpenOntology.OntologyStage.{u}) (s₀ : O.St
 
 /-! ## 九、符号对等性与破假数学/假道理四盾（原生 `0` 公理证明与合一） -/
 
-/-- **码易律不异（原生 `0` 公理证明 · `字 = 数学符号` 对等性定理）**：
-任意两套符号载体 `A, B` 之间只要存在互逆双射 `互逆[f, g]`，则在转码下
-(1) 关系闭性 `闭`、(2) 传递可达 `及`、(3) 最大不动点 `核[守步]` 与 (4) 不可分商关系 `同` 严格保持不变。
-形式证明：数学符号与汉字在结构不变量层面完全平等，优劣仅取决于融洽性、前提实证性与防火墙清醒度。 -/
+/-- **码易律不异（原生 `0` 公理证明 · 双射拉回不变性）**：
+对任意两个载体 `A, B` 及互逆双射 `互逆[f, g]`，沿拉回 `R' y₁ y₂ := R (g y₁) (g y₂)`、`P' y := P (g y)`、`G' y := G (g y)`
+严格保持四项指定构造：(1) `闭`、(2) `及`、(3) `核[守步]`、(4) `同`。
+*边界说明*：本定理陈述的是双射拉回下的四项形式构造不变性（为字与数学符号的转码对等提供形式化支点，而非对自然语言实证使用习惯的经验断言）。 -/
 theorem «码易律不异» {A : Type u} {B : Type v} (f : A → B) (g : B → A)
     (hBij : 互逆[f, g]) (R : «际» A) (P G : A → Prop) :
     let R' : «际» B := fun y₁ y₂ => R (g y₁) (g y₂)
@@ -890,21 +893,19 @@ theorem «码易律不异» {A : Type u} {B : Type v} (f : A → B) (g : B → A
     change R u₁ u₂ ↔ R (g (f u₁)) (g (f u₂))
     rw [hBij.1 u₁, hBij.1 u₂]
 
-/-- **无实皆可推（原生 `0` 公理证明 · 破空前提假数学/假道理）**：
-(1) 若前提 `H` 永无现实见证（`∀ x, ¬ H x`），则 `H → P` 对任意结论 `P`（乃至 `False`）皆平凡成立——
-这是脱离现实前提的「空转假数学 / 假道理」的精确逻辑机制；
-(2) 反之，凡具现实见证 `H x₀` 者，绝不可能蕴涵 `False`，故真实定理须同时附带非空见证与经验检核 `验`。 -/
+/-- **无实皆可推（原生 `0` 公理证明 · 逻辑空前提坍塌 vs 见证阻爆）**：
+(1) 若谓词 `H` 逻辑上为空（`∀ x, ¬ H x`），则 `∀ x, H x → P x` 对任意 `P` 平凡成立；
+(2) 若存在逻辑见证 `∃ x₀, H x₀`，则 `¬ ∀ x, H x → False`。
+*边界说明*：本定理刻画纯逻辑空前提坍塌；实际现实系统是否满足前提则归属 Rule 2（Firewall 1 经验识别，不由此定理给出）。 -/
 theorem «无实皆可推» {U : Type u} (H : U → Prop) :
     ((∀ x, ¬ H x) → ∀ (P : U → Prop) (x : U), H x → P x) ∧
     ((∃ x₀, H x₀) → ¬ ∀ x, H x → False) :=
   ⟨fun hEmpty _ x hx => False.elim (hEmpty x hx),
    fun ⟨x₀, hx₀⟩ hFalse => hFalse x₀ hx₀⟩
 
-/-- **通而不封（原生 `0` 公理跨层合一 · 融洽而不封闭）**：
-联合证明一套活的符号体系必须同时满足的三大结构律：
-(1) **自指不穷尽**（`«自指无全言»`：无任何自指族可封闭穷尽全部谓词）；
-(2) **扩界必分盲**（`«宽界必分盲»`：当新分岔击穿粗商时，细化既保旧闭证又破盲对）；
-(3) **本体永不封**（`«裕足开界无封»`：凡具余裕之存活本体阶段，皆可保核锚定而不封锁扩展）。 -/
+/-- **通而不封（原生 `0` 公理三条独立定理之封装合取）**：
+将三条已证定理打包为单一入口：(1) `«自指无全言»`、(2) `«宽界必分盲»`、(3) `«裕足开界无封»`。
+*边界说明*：本声明是三条各自独立前提定理的合取封装，不另行宣称统一的跨系统融洽性定理。 -/
 theorem «通而不封» :
     (∀ {A : Type u} (ψ : A → A → Prop), ¬ ∀ g : A → Prop, 言[Iff, ψ] g) ∧
     (∀ {U : Type u} {R R' : «际» U} {P : U → Prop} {u₁ u₂ : U},
@@ -930,12 +931,12 @@ theorem «通而不封» :
    fun hRef hCoarse hYes hNo hWide => «宽界必分盲» hRef hCoarse hYes hNo hWide,
    fun O s₀ hKern hHead => «裕足开界无封» O s₀ hKern hHead⟩
 
-/-- **四盾判真伪（原生 `0` 公理跨层合一 · 防假数学与假道理的四重清醒之盾）**：
-一次证成辨别真假符号体系的四道硬边界：
-(1) **破空转（无实皆可推）**：无现实见证的前提可推出一切荒谬结论；
-(2) **破终封（自指无全言）**：无任何自指符号族可宣称穷尽一切性质；
-(3) **破以偏概全（Firewall 1 · 窗验不证全）**：有限时间窗通过永不认证永续前提；
-(4) **破以是推应当（Firewall 2 · 独不推义）**：参量独立动力学定律绝不推出有反例的价值目标。 -/
+/-- **四盾判真伪（原生 `0` 公理四条边界定理之封装合取）**：
+将四条各自具备显式前提的否定边界定理打包并列：
+(1) `«无实皆可推»`（空前提逻辑坍塌）；(2) `«自指无全言»`（对角不可穷尽）；
+(3) `«窗验不证全»` 之充要否定半支（给定窗闭与分岔轨对，排除充要分类，仍允许保守未拒）；
+(4) `«独不推义»`（给定 `独[«律»]`、成立见证与同动力学反参量，否定蕴涵）。
+*边界说明*：本声明是四条独立限制性定理的合取封装，并非统一的“真理性充分判据”。 -/
 theorem «四盾判真伪» :
     (∀ {U : Type u} (H : U → Prop),
       ((∀ x, ¬ H x) → ∀ (P : U → Prop) (x : U), H x → P x) ∧

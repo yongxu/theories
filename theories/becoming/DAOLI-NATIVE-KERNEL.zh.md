@@ -6,23 +6,23 @@
 
 ## 一、融洽而不封：统一符号平面与三层架构定位
 
-> **符号对等原则（`«码易律不异»`）**：数学符号（`∀, ∃, →, ≤, D_KL`）与形式汉字（`闭, 核, 同, 盲, 独, 验, 距, 渠`）本质上同属符号；在任意互逆转码下，关系闭性 `闭`、可达 `及`、不动点 `核` 与不可分商 `同` 严格保持不变。真正区分「真数学 / 真道理」与「假数学 / 假道理」的，不是字形门派，而是四道硬盾（`«四盾判真伪»`）：**破空转前提、破终极封闭、破有限充永（Firewall 1）、破以是推应当（Firewall 2）**。
+> **形式边界说明**：`«码易律不异»` 证明沿任意互逆双射拉回 `(R, P, G)` 时四项指定构造（`闭`、`及`、`核[守步]`、`同`）严格不变（为字与数学符号的转码对等提供形式化支点，而非自然语言使用习惯的经验断言）；`«四盾判真伪»` 是四条各自具备显式前提的限制性定理的合取封装（空前提坍塌、对角不可穷尽、有限窗无法充要分类、参量独立定律不蕴涵反参量目标），并非统一的“真理性充分判据”；现实系统是否满足前提仍须由 Rule 2 经验识别与实证测试裁定。
 
-1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`41`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`10`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`10`** 条构造综合支柱声明）= **`61`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`14/14`）。表达式记号全部采用裸汉字配 **`52`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。
+1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`41`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`10`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`10`** 条构造综合支柱声明）= **`61`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`14/14`），并由 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编（`-DwarningAsError=true` + 关键定理类型钉死 + 真实 `#print axioms` 输出验真）锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`52`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。
 2. **第二层 · 零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`6` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。
 3. **第三层 · `公` 公共底座双轨镜像**：全部 **`61`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` / `Daoli.EN.Synthesis` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。
 
-## 二、原生跨层证明合一与破假数学/假道理四盾（全部 `0` 公理 `Init`-only）
+## 二、原生跨层证明、合取封装与精确前提范围（全部 `0` 公理 `Init`-only）
 
-| 原生母定理 | ASCII 镜像 | 证明类型 | 公理 | 穿透的跨层同构 / 符号哲学意义 |
+| 原生定理 | ASCII 镜像 | 类型 | 公理 | 精确证明内容与前提边界 |
 | :--- | :--- | :---: | :---: | :--- |
-| **`«闭不推»` → `«四盲合一»`** | `closed_not_entails` → `four_blindnesses_unified` | `native_join` | `0` | 用真实 Lean 4 证明项证明：**商盲**（`«同盲不可两全»`）、**读盲**（摘要判官盲）、**Firewall 1**（`«窗验不证全»`）、**Firewall 2**（`«独不推义»`）全由同一条 1 行母律 `«闭不推»` 直接实例化 |
-| **`«码易律不异»`** | `symbol_relabeling_preserves_invariants` | `native_proof` | `0` | 任意互逆双射 `互逆[f, g]` 严格保持 `闭` / `及` / `核` / `同`：形式证明「字」与「数学符号」在结构不变量上完全对等 |
-| **`«无实皆可推»`** | `vacuous_premise_entails_anything` | `native_proof` | `0` | 揭示空转假数学/假道理之逻辑机制：无现实见证的前提可平凡推出一切（乃至 `False`）；唯有非空见证方阻断爆炸 |
-| **`«通而不封»`** | `coherent_yet_unsealed` | `native_join` | `0` | 联合 `«自指无全言»` + `«宽界必分盲»` + `«裕足开界无封»`：活符号体系内部融洽可组合，但永不宣称终极封闭 |
-| **`«四盾判真伪»`** | `four_gates_against_fake_symbol_systems` | `native_join` | `0` | 破空转（`«无实皆可推»`）∧ 破终封（`«自指无全言»`）∧ 破有限充永（`«窗验不证全»`）∧ 破以是推应当（`«独不推义»`） |
-| **`«闭核合一»`** | `closed_gfp_dissipative_unification` | `native_join` | `0` | 单一定理串联耗散中和（`耗 ≤ 补`）→ 单步闭（`闭`）→ 传递可达（`«闭之及»`）→ 最大不动点（`核`）→ 全有限迹守界（`Trace`） |
-| **`«验独并锁»`** | `dual_firewall_joint_lock` | `native_join` | `0` | 联合锁定双防火墙：有限前缀通过永不证永立，动力学定律永不推正交价值目标 |
+| **`«闭不推»` → `«四盲合一»`** | `closed_not_entails` → `four_blindnesses_unified` | `native_join` | `0` | 由同一条 1 行定理 `«闭不推»` 分别实例化：**商盲**（`«同盲不可两全»`）、**读盲**（摘要判官盲）、**Firewall 1 充要否定**（给定 `闭[«窗同» T] M` 与不可分好/坏轨对，排除充要分类，仍允许保守未拒）、**Firewall 2**（给定 `独[«律»]`、成立见证与同动力学反参量，否定蕴涵） |
+| **`«码易律不异»`** | `symbol_relabeling_preserves_invariants` | `native_proof` | `0` | 沿互逆双射 `互逆[f, g]` 对 `(R, P, G)` 作拉回时，四项指定构造（`闭` / `及` / `核[守步]` / `同`）严格等价 |
+| **`«无实皆可推»`** | `vacuous_premise_entails_anything` | `native_proof` | `0` | 纯逻辑空前提坍塌（空谓词蕴涵任意谓词）与见证阻爆（存在逻辑见证则不蕴涵 `False`）；经验前提识别属 Rule 2 |
+| **`«通而不封»`** | `coherent_yet_unsealed` | `native_join` | `0` | 三条独立已证定理之合取封装（`«自指无全言»` ∧ `«宽界必分盲»` ∧ `«裕足开界无封»`），不另行宣称跨系统统一融洽定理 |
+| **`«四盾判真伪»`** | `four_gates_against_fake_symbol_systems` | `native_join` | `0` | 四条独立限制性定理之合取封装（`«无实皆可推»` ∧ `«自指无全言»` ∧ `«窗验不证全»` 充要否定 ∧ `«独不推义»`），非充分真理判据 |
+| **`«闭核合一»`** | `closed_gfp_dissipative_unification` | `native_join` | `0` | 在 `耗 ≤ 补` 下，从单步闭性 `闭` 并行导出传递保持（`«闭之及»`）与最大不动点（`«核为至大守»`），再由核导出全有限迹守界（含空子水平与守卫死锁） |
+| **`«验独并锁»`** | `dual_firewall_joint_lock` | `native_join` | `0` | 在 Firewall 1 前提（窗闭 + 不可分好/坏轨对）与 Firewall 2 前提（`独[«律»]` + 成立见证 + 同动力学反参量）下，并列给出有限窗充要分类否定（仍允许保守未拒）与定律不蕴涵目标 |
 
 ## 三、零公理原生内核全表（[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) · `41/41` `0`-axiom）
 
@@ -46,15 +46,15 @@
 | 16 | `«限态不尽异»` | `finite_stock_unheld` | `backend_bridge` | `K5` | `(∀ m < n, ¬∀ x, E (d m x) (d n x)) → ¬∀ n, ∃ i < L, ∀ x, E (r i x) (d n x)` |
 | 17 | `«步储补耗衡»` | `nat_stretch_balance` | `backend_bridge` | `K2` | `储[D](x (S + n)) + ∑补[D] ≤ 储[D](x S) + ∑耗[D]` |
 | 18 | `«偶环中和守核»` | `cyclic_pair_neutral_gfp` | `backend_bridge` | `K2` | `(耗₁ + 耗₂ ≤ 补₁ + 补₂) → 闭(储₁+储₂≤R) ∧ 核(储₁+储₂≤R) ∧ 全迹守界` |
-| 19 | `«闭核合一»` | `closed_gfp_dissipative_unification` | `native_join` | `K2` | `(耗[D] ≤ 补[D]) → 闭[步] 守 ∧ (守→及→守) ∧ (守→核[守步]) ∧ (守→Trace→守)` |
-| 20 | `«窗验不证全»` | `finite_prefix_monitor_cannot_certify_eternal` | `native_join` | `F1` | `闭[窗同 T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬P tr₂ → ((∀ tr, P tr → M tr) → M tr₂) ∧ ¬(∀ tr, M tr ↔ P tr)` |
+| 19 | `«闭核合一»` | `closed_gfp_dissipative_unification` | `native_join` | `K2` | `(耗[D] ≤ 补[D]) → 闭[步] 守 ∧ (守→及→守) ∧ (守→核[守步]) ∧ (守→Trace→守)（含空子水平/守卫死锁）` |
+| 20 | `«窗验不证全»` | `finite_prefix_monitor_cannot_certify_eternal` | `native_join` | `F1` | `闭[«窗同» T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬P tr₂ → ((∀ tr, P tr → M tr) → M tr₂ 未拒) ∧ ¬(∀ tr, M tr ↔ P tr)` |
 | 21 | `«窗验无常证»` | `finite_prefix_no_green_light_witness` | `backend_bridge` | `F1` | `∃ trGood trBad, 窗同[T] trGood trBad ∧ premise trGood ∧ ¬tail trBad ∧ ∀ sound m, refutes = false` |
-| 22 | `«独不推义»` | `paramIndep_cannot_entail_target` | `native_join` | `F2` | `独[«律»] → «律» d v → ¬«义» d v₀ → ¬(∀ d' v', «律» d' v' → «义» d' v')` |
+| 22 | `«独不推义»` | `paramIndep_cannot_entail_target` | `native_join` | `F2` | `独[«律»] → «律» d v → ¬«义» d v₀（同动力学 d）→ ¬(∀ d' v', «律» d' v' → «义» d' v')` |
 | 23 | `«四盲合一»` | `four_blindnesses_unified` | `native_join` | `K1` | `同盲不可两全 ∧ 读盲 ∧ 窗验不证全(F1) ∧ 独不推义(F2) — 四者同源于一行母律 闭不推` |
-| 24 | `«验独并锁»` | `dual_firewall_joint_lock` | `native_join` | `F2` | `(闭[窗同 T] M ∧ 窗同分岔) ∧ (独[«律»] ∧ 反参量) → ¬(∀ tr, M tr ↔ P tr) ∧ ¬(∀ d' v', «律» d' v' → «义» d' v')` |
+| 24 | `«验独并锁»` | `dual_firewall_joint_lock` | `native_join` | `F2` | `(闭[«窗同» T] M ∧ 窗同分岔) ∧ (独[«律»] ∧ 成立见证 ∧ 同动反参量) → ¬(∀ tr, M tr ↔ P tr) ∧ ¬(∀ d' v', «律» d' v' → «义» d' v')` |
 | 25 | `«察转早于三限»` | `reflective_competing_clocks_iff` | `backend_bridge` | `K7` | `(∃ π, 解锁[C] π) ↔ 几[C]` |
 | 26 | `«撤接保返»` | `revocable_handoff_preserves_open_future` | `backend_bridge` | `K7` | `返[P, T] s₀ → 可撤 P Q π s₀ c₀ → 返[Q, 升标 π T] c₀` |
-| 27 | `«返大于守»` | `open_future_strictly_stronger_than_safety` | `backend_bridge` | `K7` | `Kernel safeGuard .hub ∧ (∀ g, 可达 g) ∧ ¬返[irreversibleBranchProcess, branchTargets] .hub` |
+| 27 | `«返大于守»` | `open_future_strictly_stronger_than_safety` | `backend_bridge` | `K7` | `构造性安全陷阱反例：.hub 在 Kernel 内且各目标初可达，但 ¬返[irreversibleBranchProcess, branchTargets] .hub` |
 | 28 | `«复耗必外补»` | `fed_from_beyond` | `backend_bridge` | `K2` | `Balances ∧ Dissipative ∧ Around ∧ 复取 → ¬∀ t ≥ N, ¬外补[L, ds](t)` |
 | 29 | `«并溃序守»` | `concurrent_serial_dichotomy` | `backend_bridge` | `K2` | `单请各自守核 ∧ 陈旧快照并发 4→3→1→0 破核 ∧ 序读重验恒守核` |
 | 30 | `«中界在粗细间»` | `boundary_sweet_spot_sandwich` | `backend_bridge` | `K3` | `粗盲败 ∧ 细维超限败 ∧ 中可行 → classCount O_coarse < classCount O* < classCount O_fine` |
@@ -62,20 +62,20 @@
 | 32 | `«私探破伪»` | `private_challenge_catches_facade_before_collapse` | `backend_bridge` | `K9` | `响应有辨 ∧ 伪盲于探 → (∃ c, 探破伪且保底) ∧ (∀ c, 诚恒过且守核)` |
 | 33 | `«借复守核»` | `catalytic_block_gfp_viability` | `backend_bridge` | `K11` | `段内有界借 B ∧ 段末还清 → 闭[步] 借复 ∧ 核[守步] x₀ ∧ 全迹守卫` |
 | 34 | `«二步逾一步»` | `catalytic_stride_two_strict_separation` | `backend_bridge` | `K11` | `无单步储量闭集与单步吸收模拟 ∧ 二步催化块认证永续核与振荡活轨` |
-| 35 | `«谬证无全合»` | `contradicts_noGlobal` | `backend_bridge` | `K12` | `S.Contradicts ws → 全合 S.support（无全局截面）` |
+| 35 | `«谬证无全合»` | `contradicts_noGlobal` | `backend_bridge` | `K12` | `S.Contradicts ws → «无全合» S.support` |
 | 36 | `«及尽即自证»` | `lobAt_iff` | `backend_bridge` | `K12` | `(∀ P, 自证[R, P] x) ↔ (∀ y z, R x y → R y z → R x z) ∧ 尽[R] x` |
 | 37 | `«裕足开界无封»` | `open_ontology_universal_non_sealing` | `backend_bridge` | `K12` | `存活本体阶段 ∧ 一步余裕 → ∃ 合法交接, 不封[ext] ∧ 双向保核且锚定` |
-| 38 | `«码易律不异»` | `symbol_relabeling_preserves_invariants` | `native_proof` | `K1` | `互逆[f, g] → (闭↔闭') ∧ (及↔及') ∧ (核↔核') ∧ (同↔同') — 字与数学符号严格对等` |
-| 39 | `«无实皆可推»` | `vacuous_premise_entails_anything` | `native_proof` | `F1` | `((∀ x, ¬H x) → ∀ P x, H x → P x) ∧ ((∃ x₀, H x₀) → ¬∀ x, H x → False)` |
-| 40 | `«通而不封»` | `coherent_yet_unsealed` | `native_join` | `K12` | `自指无全言 ∧ 宽界必分盲 ∧ 裕足开界无封 — 活符号体系融洽而永不封锁` |
-| 41 | `«四盾判真伪»` | `four_gates_against_fake_symbol_systems` | `native_join` | `F1` | `无实皆可推(破空转) ∧ 自指无全言(破终封) ∧ 窗验不证全(F1) ∧ 独不推义(F2)` |
+| 38 | `«码易律不异»` | `symbol_relabeling_preserves_invariants` | `native_proof` | `K1` | `互逆[f, g] 下沿 (R, P, G) 拉回保持四项构造：(闭↔闭') ∧ (及↔及') ∧ (核↔核') ∧ (同↔同')` |
+| 39 | `«无实皆可推»` | `vacuous_premise_entails_anything` | `native_proof` | `F1` | `纯逻辑空前提坍塌 ((∀ x, ¬H x) → ∀ P x, H x → P x) ∧ 逻辑见证阻爆 ((∃ x₀, H x₀) → ¬∀ x, H x → False)` |
+| 40 | `«通而不封»` | `coherent_yet_unsealed` | `native_join` | `K12` | `三条独立定理合取封装：自指无全言 ∧ 宽界必分盲 ∧ 裕足开界无封` |
+| 41 | `«四盾判真伪»` | `four_gates_against_fake_symbol_systems` | `native_join` | `F1` | `四条独立边界定理合取封装：无实皆可推 ∧ 自指无全言 ∧ 窗验充要否定 ∧ 独不推义` |
 
 ## 四、操作空间原生外核全表（[`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · `10/10` 标准三公理）
 
 | # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 核心签名 |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«正渠不增距»` | `baseDist_dpi` | `backend_bridge` | `K6` | `距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)` |
-| 2 | `«非易孤不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `∀ Φ_Kraus, ¬(保左右偏迹 on |0⟩, |+⟩)` |
+| 2 | `«非易孤不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `∀ Φ_Kraus, ¬同时忠实广播 (2/3|0⟩⟨0|+1/3|+⟩⟨+|) 与 (1/3|0⟩⟨0|+2/3|+⟩⟨+|) 两混合态` |
 | 3 | `«对易即相通»` | `comm_eq_zero_iff` | `backend_bridge` | `K6` | `易[A, B] ↔ A * B = B * A` |
 | 4 | `«非易实证»` | `pauli_xz_noncommuting` | `backend_bridge` | `K6` | `¬易[pauliX, pauliZ]` |
 | 5 | `«无差确可挽»` | `kl_zero_exact_reversibility` | `backend_bridge` | `K6` | `ΔKL(p, q; K) = 0 → p = 挽[q, K](K p)` |
@@ -95,7 +95,7 @@
 | 4 | `«单偏止多偏»` | `one_shot_deviation_principle` | `backend_bridge` | `K8` | `共衡[G](σ, V) ∧ 仅 i 偏离 → v' i ≤ (V h).1 i` |
 | 5 | `«折足自协»` | `coop_in_selfGenSet_iff_ge_crit` | `backend_bridge` | `K8` | `gc2CoopVec P ∈ 自复[gc2Game P, 1] ↔ 折限(P.g, P.γ) ≤ P.δ` |
 | 6 | `«正鞅随限误»` | `anytime_ville_inequality` | `backend_bridge` | `K9` | `非负上鞅 M ∧ M [] ≤ 1 → 阶率[K, T](穿障[M, 1/α], []) ≤ α` |
-| 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `误熵(1 - βBar, αBar) / 极熵(P₁, P₀) ≤ 止时[P₁, test, T]` |
+| 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
 | 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `满支 ∧ DV_β ≤ 0 → 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))` |
 | 9 | `«协步界守核»` | `moving_target_sgd_certifies_kernel` | `backend_bridge` | `K10` | `星协强制 ∧ 步缩(μ,L,η)*R + η*b + δ ≤ R → ∀ s ∈ 球, 追核[...] s` |
 | 10 | `«逾步必逸»` | `sgd_overshoot_diverges_wall` | `backend_bridge` | `K10` | `2/L < η ∧ w₀ ≠ w* → ∀ R, ∃ t, R < ‖w_t - w*‖` |

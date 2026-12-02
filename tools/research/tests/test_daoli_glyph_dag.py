@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 
 from tools.research import daoli_glyph_dag as dgd
 
@@ -202,13 +205,73 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_nax, _, _ = dgd.verify_data(bad_nat_ax, dgd.ROOT, decl_map)
         self.assertTrue(any("must expect expected_axioms='zero'" in e for e in errs_nax), errs_nax)
 
-        # 12. Check 19 tamper rejection (missing Rosetta slot K8)
+        # 12. Check 19 tamper rejection (missing Rosetta slot K8 & swapped F1/F2 slot-anchor pin)
         bad_nat_slot = copy.deepcopy(data)
         for b in bad_nat_slot["native_kernel_bindings"]:
             if b["rosetta_slot"] == "K8":
                 b["rosetta_slot"] = "K7"
         errs_nslot, _, _ = dgd.verify_data(bad_nat_slot, dgd.ROOT, decl_map)
         self.assertTrue(any("Native Rosetta full-spine gap (Check 19)" in e and "K8" in e for e in errs_nslot), errs_nslot)
+
+        bad_swap = copy.deepcopy(data)
+        for b in bad_swap["native_kernel_bindings"]:
+            if b["rosetta_slot"] == "F1":
+                b["rosetta_slot"] = "F2"
+            elif b["rosetta_slot"] == "F2":
+                b["rosetta_slot"] = "F1"
+        errs_swap, _, _ = dgd.verify_data(bad_swap, dgd.ROOT, decl_map)
+        self.assertTrue(any("slot-anchor pin mismatch (Check 19)" in e for e in errs_swap), errs_swap)
+
+    def test_rejects_lean_source_mutations_for_checks_17_to_19(self):
+        """Real source-file mutation tamper tests (private Stratum-3 decl, axiom, string-masked sorry,
+        forbidden import, commented-out @[app_unexpander], and SHA-256 receipt drift)."""
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+        src_l2 = dgd.LEAN_BASE / "daoli-l2"
+
+        def run_with_mutated_core(mutator):
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_root = Path(tmp)
+                tmp_lean = tmp_root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+                tmp_l2 = tmp_lean / "daoli-l2"
+                shutil.copytree(src_l2, tmp_l2)
+                # Symlink core subdirs so transitive import audit can resolve local modules
+                for sub in ("becoming", "generative-viability", "open-ontology", "constructive-synthesis",
+                            "scale-irreducibility", "deeper", "inquiry-root",
+                            "GenerativeCore.lean", "Depletion.lean"):
+                    src_p = dgd.LEAN_BASE / sub
+                    if src_p.exists():
+                        (tmp_lean / sub).symlink_to(src_p)
+                core_fp = tmp_l2 / "DaoliNativeKernel.lean"
+                core_fp.write_text(mutator(core_fp.read_text(encoding="utf-8")), encoding="utf-8")
+                errs, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
+                return errs
+
+        # 1. private theorem «生» must be caught by Firewall-2 lexical lock
+        errs_priv = run_with_mutated_core(lambda s: s + "\nprivate theorem «生» : True := trivial\n")
+        self.assertTrue(any("Native Firewall-2 lexical violation" in e and "生" in e for e in errs_priv), errs_priv)
+
+        # 2. Injected custom axiom must be caught
+        errs_ax = run_with_mutated_core(lambda s: s + "\naxiom fakeAx : False\n")
+        self.assertTrue(any("forbidden token 'axiom'" in e for e in errs_ax), errs_ax)
+
+        # 3. Real sorry placed after string containing "/-" must be caught by lexer-aware stripper
+        errs_sorry = run_with_mutated_core(lambda s: s + '\ndef mask := "/-"\n-- trick\ndef bad : False := sorry\n')
+        self.assertTrue(any("forbidden token 'sorry'" in e for e in errs_sorry), errs_sorry)
+
+        # 4. Forbidden Mathlib import in 0-axiom Core must be caught by transitive allowlist
+        errs_imp = run_with_mutated_core(lambda s: "import Mathlib.Data.Real.Basic\n" + s)
+        self.assertTrue(any("forbidden transitive periphery/Mathlib import" in e for e in errs_imp), errs_imp)
+
+        # 5. Commented-out @[app_unexpander «闭»] must be caught by Check 18 notation <-> unexpander parity
+        errs_unexp = run_with_mutated_core(
+            lambda s: s.replace("@[app_unexpander «闭»]", "-- @[app_unexpander «闭»]", 1)
+        )
+        self.assertTrue(any("scoped notation missing @[app_unexpander]" in e and "闭" in e for e in errs_unexp), errs_unexp)
+
+        # 6. Any source tamper (e.g. replacing «窗验无常证» body) must fail Check 17 SHA-256 receipt lock
+        errs_sha = run_with_mutated_core(lambda s: s + "\n-- tampered\n")
+        self.assertTrue(any("SHA-256 mismatch for daoli-l2/DaoliNativeKernel.lean" in e for e in errs_sha), errs_sha)
 
 
 if __name__ == "__main__":

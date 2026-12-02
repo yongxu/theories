@@ -217,8 +217,9 @@ theorem «正鞅随限误» {Obs : Type*} [Fintype Obs]
     阶率[K, T](穿障[M, 1 / α], []) ≤ α :=
   anytime_ville_inequality K M hα hSM hInit T
 
-/-- **止时下界熵（`K9`）**：在正最大分辨 KL 散度下，任何达到错误上限 `(αBar, βBar)` 的自适应序贯检验，
-其期望停止时间必不低于 `误熵(1 - βBar, αBar) / 极熵(P₁, P₀)`。 -/
+/-- **止时下界熵（`K9`）**：在逐行动绝对连续（`ActionAbsCont P₁ P₀`）、错误上限 `alarmProb P₀ ≤ αBar`、
+`1 - alarmProb P₁ ≤ βBar`、`αBar + βBar ≤ 1` 且 `0 < 极熵(P₁, P₀)` 下，
+`P₁` 分布下视界截断至 `T` 之期望停止时 `止时[P₁, test, T]` 必不低于 `误熵(1 - βBar, αBar) / 极熵(P₁, P₀)`。 -/
 theorem «止时下界熵» {Act Obs : Type}
     [Fintype Act] [Nonempty Act] [Fintype Obs]
     (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs)

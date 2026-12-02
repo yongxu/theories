@@ -15,6 +15,7 @@ humility) and Firewall 2 (Stratum-3 zero-dynamics-anchor isolation).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -37,17 +38,199 @@ DECL_RE = re.compile(
     re.MULTILINE,
 )
 THM_DECL_RE = re.compile(r"^(?:theorem|lemma)\s+([^\s(:]+)", re.MULTILINE)
-NATIVE_CJK_THM_RE = re.compile(r"^(?:theorem|lemma)\s+«([^»]+)»", re.MULTILINE)
-NATIVE_CJK_ABBREV_RE = re.compile(r"^abbrev\s+«([^»]+)»", re.MULTILINE)
-NATIVE_MIRROR_RE = re.compile(r"^abbrev\s+([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*@«([^»]+)»", re.MULTILINE)
-NATIVE_UNEXPANDER_RE = re.compile(r"^@\[app_unexpander\s+«([^»]+)»\]", re.MULTILINE)
+NATIVE_CJK_THM_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+|local\s+|scoped\s+)*"
+    r"(?:theorem|lemma)\s+«([^»]+)»",
+    re.MULTILINE,
+)
+NATIVE_CJK_ANY_DECL_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+|local\s+|scoped\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|inductive|class|opaque|axiom)\s+«([^»]+)»",
+    re.MULTILINE,
+)
+NATIVE_CJK_ABBREV_RE = re.compile(
+    r"^[ \t]*(?:private\s+|protected\s+|noncomputable\s+|local\s+|scoped\s+)*abbrev\s+«([^»]+)»",
+    re.MULTILINE,
+)
+NATIVE_MIRROR_RE = re.compile(r"^[ \t]*abbrev\s+([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*@«([^»]+)»", re.MULTILINE)
+NATIVE_UNEXPANDER_RE = re.compile(r"^[ \t]*@\[app_unexpander\s+«([^»]+)»\]", re.MULTILINE)
+NATIVE_NOTATION_TARGET_RE = re.compile(
+    r"scoped\s+notation[^\n]*=>\s*(?:\n[ \t]*)?Daoli\.(?:Native|NativePeriphery|NativeSynthesis)\.«([^»]+)»"
+)
+NATIVE_NOTATION_STR_RE = re.compile(r'scoped\s+notation[^\n]*?=>', re.DOTALL)
 NATIVE_PRINT_AXIOMS_RE = re.compile(
-    r"^#print\s+axioms\s+Daoli\.(?:Native|NativePeriphery|NativeSynthesis)\.«([^»]+)»", re.MULTILINE
+    r"^[ \t]*#print\s+axioms\s+Daoli\.(?:Native|NativePeriphery|NativeSynthesis)\.«([^»]+)»", re.MULTILINE
 )
 REQUIRED_NATIVE_ROSETTA_SLOTS = frozenset({f"K{i}" for i in range(1, 13)} | {"F1", "F2"})
+REQUIRED_SLOT_ANCHORS: dict[str, tuple[str, ...]] = {
+    "K1": ("闭不推", "同盲不可两全", "码易律不异"),
+    "K2": ("步储补耗衡", "偶环中和守核", "复耗必外补", "并溃序守"),
+    "K3": ("闭之及", "核即全步守", "中界在粗细间", "守信即有策"),
+    "K4": ("错局无全序", "限秩必同"),
+    "K5": ("移遗不言", "自指无全言", "常律二限步"),
+    "K6": ("正渠不增距", "非易孤不可传", "险差即熵"),
+    "K7": ("察转早于三限", "撤接保返", "返大于守"),
+    "K8": ("自复即共衡", "单偏止多偏", "折足自协"),
+    "K9": ("私探破伪", "正鞅随限误", "止时下界熵"),
+    "K10": ("势障限穿率", "协步界守核", "逾步必逸"),
+    "K11": ("借复守核", "二步逾一步"),
+    "K12": ("谬证无全合", "及尽即自证", "裕足开界无封"),
+    "F1": ("窗验不证全", "窗验无常证", "无实皆可推"),
+    "F2": ("独不推义", "验独并锁"),
+}
+ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
+    "Becoming.",
+    "Becoming",
+    "GenerativeCore",
+    "Depletion",
+    "RelationalRenewal",
+    "InquirySufficiency",
+    "ScaleIrreducibility.Core",
+    "GenerativeViability.Core",
+    "OpenOntology.Core",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "Init",
+    "Std",
+)
+STANDARD_LEAN_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+FORBIDDEN_NATIVE_TOKENS_RE = re.compile(r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by)\b")
 PRINT_AXIOMS_RE = re.compile(r"^#print\s+axioms\s+([^\s]+)", re.MULTILINE)
-IMPORT_RE = re.compile(r"^import\s+([^\s]+)", re.MULTILINE)
+IMPORT_RE = re.compile(r"^[ \t]*import\s+([^\s]+)", re.MULTILINE)
 VALID_NATIVE_KINDS = frozenset({"native_proof", "native_join", "backend_bridge"})
+
+
+def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
+    """Lexer-aware Lean 4 comment stripper handling nested `/- ... -/`, `-- ...`, and string literals."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    block_depth = 0
+    in_line_comment = False
+    in_string = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+                out.append("\n")
+            i += 1
+            continue
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if in_string:
+            if ch == "\\" and i + 1 < n:
+                if not strip_strings:
+                    out.append(ch)
+                    out.append(nxt)
+                i += 2
+                continue
+            if ch == '"':
+                in_string = False
+                if not strip_strings:
+                    out.append(ch)
+                i += 1
+                continue
+            if not strip_strings:
+                out.append(ch)
+            elif ch == "\n":
+                out.append("\n")
+            i += 1
+            continue
+        if ch == '"':
+            in_string = True
+            if not strip_strings:
+                out.append(ch)
+            else:
+                out.append(" ")
+            i += 1
+            continue
+        if ch == "-" and nxt == "-":
+            in_line_comment = True
+            i += 2
+            continue
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def _is_allowed_zero_axiom_import(mod: str) -> bool:
+    for pref in ALLOWED_ZERO_AXIOM_CORE_IMPORTS:
+        if pref.endswith("."):
+            if mod.startswith(pref):
+                return True
+        elif mod == pref or mod.startswith(pref + "."):
+            return True
+    return False
+
+
+def _resolve_local_lean_module(lean_base: Path, mod: str) -> Path | None:
+    rel_parts = mod.split(".")
+    candidates = [
+        lean_base / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "becoming" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "generative-viability" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "open-ontology" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "constructive-synthesis" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "operational-space" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "quantum-operator-layer" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "scale-irreducibility" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "concern-emergence" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "deeper" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "inquiry-root" / "sufficiency" / Path(*rel_parts).with_suffix(".lean"),
+        lean_base / "inquiry-root" / Path(*rel_parts).with_suffix(".lean"),
+    ]
+    for c in candidates:
+        if c.is_file():
+            return c
+    return None
+
+
+_IMPORT_SCAN_CACHE: dict[tuple[str, int, int], list[str]] = {}
+
+
+def _cached_module_imports(mod_file: Path) -> list[str]:
+    st = mod_file.stat()
+    key = (str(mod_file.resolve()), st.st_mtime_ns, st.st_size)
+    cached = _IMPORT_SCAN_CACHE.get(key)
+    if cached is not None:
+        return cached
+    mod_code = strip_lean_comments(mod_file.read_text(encoding="utf-8", errors="ignore"), strip_strings=True)
+    imps = IMPORT_RE.findall(mod_code)
+    _IMPORT_SCAN_CACHE[key] = imps
+    return imps
+
+
+def check_transitive_core_imports(lean_base: Path, start_code: str, rel_path: str, errors: list[str]) -> None:
+    queue = deque(IMPORT_RE.findall(start_code))
+    visited: set[str] = set()
+    while queue:
+        mod = queue.popleft()
+        if mod in visited:
+            continue
+        visited.add(mod)
+        if not _is_allowed_zero_axiom_import(mod):
+            errors.append(f"{rel_path} forbidden transitive periphery/Mathlib import: {mod}")
+            continue
+        mod_file = _resolve_local_lean_module(lean_base, mod)
+        if mod_file is not None:
+            for child in _cached_module_imports(mod_file):
+                if child not in visited:
+                    queue.append(child)
 
 ALLOWED_TREATISE_PUNCT = set("，。；：")
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
@@ -726,7 +909,8 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             verified_anchors.add(("daoli-l2/WisdomFirewallBifurcation.lean", thm_name))
 
     # Check 17 & 18: Native Glyph x Math Kernel parity, ASCII mirrors, Firewall-2 lexical lock,
-    # 0-OOV closed vocabulary check, and @[app_unexpander] rendering parity.
+    # transitive zero-axiom core import audit, SHA-256 Lean elaboration/axiom receipt verification,
+    # 0-OOV closed vocabulary check, and exact notation <-> @[app_unexpander] parity.
     native_bindings = data.get("native_kernel_bindings", [])
     if not native_bindings:
         errors.append("Missing native_kernel_bindings")
@@ -735,6 +919,19 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "daoli-l2/DaoliNativePeriphery.lean": "standard",
         "daoli-l2/DaoliNativeSynthesis.lean": "standard",
     }
+    receipt_path = l2_dir / "daoli-native-verification.json"
+    receipt_files: dict[str, dict] = {}
+    if not receipt_path.is_file():
+        errors.append("Missing SHA-256 Lean verification receipt: daoli-l2/daoli-native-verification.json")
+    else:
+        try:
+            receipt_obj = json.loads(receipt_path.read_text(encoding="utf-8"))
+            if receipt_obj.get("status") != "passed":
+                errors.append(f"daoli-native-verification.json status != 'passed': {receipt_obj.get('status')!r}")
+            receipt_files = receipt_obj.get("files", {})
+        except Exception as exc:
+            errors.append(f"Invalid daoli-native-verification.json: {exc}")
+
     native_parsed: dict[str, dict[str, object]] = {}
     native_unexpanders_total = 0
     native_abbrevs_total = 0
@@ -751,23 +948,47 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 "unexpanders": set(),
             }
             continue
-        txt = fp.read_text(encoding="utf-8")
+        raw_bytes = fp.read_bytes()
+        txt = raw_bytes.decode("utf-8")
+        actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+        code_no_comments = strip_lean_comments(txt, strip_strings=False)
+        code_no_str = strip_lean_comments(txt, strip_strings=True)
+
+        # SHA-256 receipt parity (guarantees Lean elaboration, -DwarningAsError, type pins, and actual #print axioms output)
+        rec_entry = receipt_files.get(rel_path)
+        if not rec_entry:
+            errors.append(f"daoli-native-verification.json missing entry for {rel_path}")
+        else:
+            if rec_entry.get("sha256") != actual_sha:
+                errors.append(
+                    f"SHA-256 mismatch for {rel_path}: receipt={rec_entry.get('sha256')} != disk={actual_sha} "
+                    f"(re-run daoli-l2/check_daoli_native.py --write-receipt)"
+                )
+            if not rec_entry.get("type_pins_verified") or not rec_entry.get("warning_as_error"):
+                errors.append(f"Receipt for {rel_path} missing type_pins_verified / warning_as_error")
+            if rec_entry.get("expected_axiom_profile") != expected_file_ax:
+                errors.append(
+                    f"Receipt axiom profile mismatch for {rel_path}: {rec_entry.get('expected_axiom_profile')!r}"
+                )
+
         if expected_file_ax == "zero":
-            for imp in IMPORT_RE.findall(txt):
-                if imp.startswith(FORBIDDEN_CORE_IMPORTS):
-                    errors.append(f"{rel_path} forbidden periphery/Mathlib import: {imp}")
-            native_rfl_checks = len(re.findall(r"^example\s*:.*:=\s*rfl\s*$", txt, re.MULTILINE))
+            check_transitive_core_imports(lean_base, code_no_str, rel_path, errors)
+            native_rfl_checks = len(re.findall(r"^[ \t]*example\s*:.*:=\s*rfl\s*$", code_no_str, re.MULTILINE))
             if native_rfl_checks < 5:
                 errors.append(f"{rel_path} expected >= 5 definitional rfl self-checks, found {native_rfl_checks}")
-        code_no_comments = re.sub(r"/-.*?-/", "", txt, flags=re.S)
-        code_no_comments = re.sub(r"--[^\n]*", "", code_no_comments)
-        if re.search(r"\bsorry\b", code_no_comments):
-            errors.append(f"{rel_path} contains 'sorry'")
-        thms = set(NATIVE_CJK_THM_RE.findall(txt))
-        abbrevs = set(NATIVE_CJK_ABBREV_RE.findall(txt))
-        unexpanders = set(NATIVE_UNEXPANDER_RE.findall(txt))
-        axioms_printed = set(NATIVE_PRINT_AXIOMS_RE.findall(txt))
-        mirrors_raw = NATIVE_MIRROR_RE.findall(txt)
+
+        bad_tok = FORBIDDEN_NATIVE_TOKENS_RE.search(code_no_str)
+        if bad_tok:
+            errors.append(f"{rel_path} contains forbidden token '{bad_tok.group(0)}'")
+
+        # Scan comment-stripped code only (prevents commented-out mirrors/unexpanders/axioms from passing)
+        thms = set(NATIVE_CJK_THM_RE.findall(code_no_str))
+        any_cjk_decls = set(NATIVE_CJK_ANY_DECL_RE.findall(code_no_str))
+        abbrevs = set(NATIVE_CJK_ABBREV_RE.findall(code_no_str))
+        unexpanders = set(NATIVE_UNEXPANDER_RE.findall(code_no_comments))
+        notation_targets = set(NATIVE_NOTATION_TARGET_RE.findall(code_no_comments))
+        axioms_printed = set(NATIVE_PRINT_AXIOMS_RE.findall(code_no_str))
+        mirrors_raw = NATIVE_MIRROR_RE.findall(code_no_str)
         mirror_by_thm: dict[str, str] = {}
         seen_ascii: set[str] = set()
         for ascii_name, cjk_thm in mirrors_raw:
@@ -778,25 +999,31 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         native_unexpanders_total += len(unexpanders)
         native_abbrevs_total += len(abbrevs)
 
-        # Firewall-2 lexical lock + 0-OOV check on all native CJK operator abbrevs and theorems
-        for op_name in sorted(abbrevs):
-            s3_hits = sorted(set(op_name) & STRATUM3_GLYPHS)
+        # Firewall-2 lexical lock + 0-OOV check across ALL CJK declarations (incl. private/protected/def/axiom)
+        for decl_name in sorted(any_cjk_decls):
+            s3_hits = sorted(set(decl_name) & STRATUM3_GLYPHS)
             if s3_hits:
-                errors.append(f"Native Firewall-2 lexical violation: operator '{op_name}' in {rel_path} uses Stratum-3 {s3_hits}")
-            oov = sorted(c for c in op_name if c not in valid_vocab)
+                errors.append(
+                    f"Native Firewall-2 lexical violation: declaration '{decl_name}' in {rel_path} uses Stratum-3 {s3_hits}"
+                )
+            oov = sorted(c for c in decl_name if c not in valid_vocab)
             if oov:
-                errors.append(f"Native 0-OOV violation: operator '{op_name}' in {rel_path} has OOV chars {oov}")
-        for thm_name in sorted(thms):
-            s3_hits = sorted(set(thm_name) & STRATUM3_GLYPHS)
-            if s3_hits:
-                errors.append(f"Native Firewall-2 lexical violation: theorem '{thm_name}' in {rel_path} uses Stratum-3 {s3_hits}")
-            oov = sorted(c for c in thm_name if c not in valid_vocab)
-            if oov:
-                errors.append(f"Native 0-OOV violation: theorem '{thm_name}' in {rel_path} has OOV chars {oov}")
-        # Unexpander integrity: every @[app_unexpander «X»] must target a declared CJK abbrev
+                errors.append(
+                    f"Native 0-OOV violation: declaration '{decl_name}' in {rel_path} has OOV chars {oov}"
+                )
+        for not_hdr in NATIVE_NOTATION_STR_RE.findall(code_no_comments):
+            s3_not = sorted(set(not_hdr) & STRATUM3_GLYPHS)
+            if s3_not:
+                errors.append(
+                    f"Native Firewall-2 lexical violation: notation in {rel_path} uses Stratum-3 {s3_not}"
+                )
+        # Exact notation <-> @[app_unexpander] bijection: every scoped notation macro must have an unexpander
         dangling_unexp = sorted(unexpanders - abbrevs)
         if dangling_unexp:
             errors.append(f"{rel_path} @[app_unexpander] references undeclared abbrev(s): {dangling_unexp}")
+        missing_unexp = sorted(notation_targets - unexpanders)
+        if missing_unexp:
+            errors.append(f"{rel_path} scoped notation missing @[app_unexpander] for: {missing_unexp}")
         if not unexpanders:
             errors.append(f"{rel_path} missing @[app_unexpander] pretty-printers")
 
@@ -806,12 +1033,14 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             "axioms": axioms_printed,
             "abbrevs": abbrevs,
             "unexpanders": unexpanders,
+            "receipt_axioms": (rec_entry or {}).get("axioms", {}),
         }
         verified_mods.add(rel_path)
 
     seen_native_thms: dict[str, set[str]] = {k: set() for k in native_files}
     seen_native_ascii: set[str] = set()
     native_kind_counts: Counter[str] = Counter()
+    native_slot_thms: dict[str, set[str]] = defaultdict(set)
     for b in native_bindings:
         thm = b.get("theorem", "")
         ascii_m = b.get("ascii_mirror", "")
@@ -835,6 +1064,8 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         native_kind_counts[kind] += 1
         if slot not in VALID_ROSETTA_SLOTS or slot == "S3":
             errors.append(f"native_kernel_binding '{thm}' invalid mechanistic rosetta_slot={slot!r}")
+        else:
+            native_slot_thms[slot].add(thm)
         if not b.get("signature_preview", "").strip():
             errors.append(f"native_kernel_binding '{thm}' missing signature_preview")
         if sf not in native_files:
@@ -859,6 +1090,15 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             )
         if thm not in parsed["axioms"]:
             errors.append(f"native_kernel_binding '{thm}' missing #print axioms in {sf}")
+        rec_ax_map = parsed.get("receipt_axioms", {})
+        if thm not in rec_ax_map:
+            errors.append(f"native_kernel_binding '{thm}' missing from Lean receipt axioms in {sf}")
+        else:
+            actual_axs = rec_ax_map[thm]
+            if exp_ax == "zero" and actual_axs != []:
+                errors.append(f"Lean receipt axiom violation for '{thm}': expected [], got {actual_axs}")
+            elif exp_ax == "standard" and not set(actual_axs).issubset(STANDARD_LEAN_AXIOMS):
+                errors.append(f"Lean receipt non-standard axiom violation for '{thm}': {actual_axs}")
 
     for rel_path in native_files:
         parsed_thms = native_parsed[rel_path]["thms"]
@@ -869,13 +1109,20 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 f"missing={sorted(parsed_thms - bound_thms)}, extra={sorted(bound_thms - parsed_thms)}"
             )
 
-    # Check 19: Complete 12/12 DAOLI-ROSETTA (K1-K12 + F1 + F2) full-spine slot coverage
+    # Check 19: Complete 12/12 DAOLI-ROSETTA (K1-K12 + F1 + F2) full-spine slot & anchor pinning
     covered_native_slots = {b.get("rosetta_slot", "") for b in native_bindings}
     missing_native_slots = sorted(REQUIRED_NATIVE_ROSETTA_SLOTS - covered_native_slots)
     if missing_native_slots:
         errors.append(
             f"Native Rosetta full-spine gap (Check 19): missing slots {missing_native_slots}"
         )
+    for req_slot, req_anchors in REQUIRED_SLOT_ANCHORS.items():
+        present = native_slot_thms.get(req_slot, set())
+        missing_anc = [a for a in req_anchors if a not in present]
+        if missing_anc:
+            errors.append(
+                f"Native Rosetta slot-anchor pin mismatch (Check 19) for {req_slot}: missing {missing_anc}"
+            )
 
     metrics = {
         "glue": len(strict_glue),
@@ -978,9 +1225,9 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 14. L2-Display ↔ L2-Lean 双向同步 | **`{metrics['l2_bindings']}/20`** 定理 1:1 对应（`Core {metrics['l2_core_thms']}` `0`-axiom + `Periphery {metrics['l2_periph_thms']}`） | 防 L2 规范与实编 Lean 漂移 | PASS |",
         f"| 15. 古典智慧 4D 正交总谱 | **`{metrics['wisdom_total']}`** 字（`{metrics['wisdom_mech']}M/{metrics['wisdom_eth']}E/{metrics['wisdom_dual']}D`，`Δ\\|ROOTS\\|=0`，`0` OOV，`0` 环，深 `≤{metrics['wisdom_max_depth']}`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |",
         f"| 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |",
-        f"| 17. 原生字数内核 × ASCII 镜像 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`** + [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`{metrics['native_synth_thms']}`** = **`{metrics['native_total_thms']}`** 条（`{metrics['native_join_count']}` 跨层原生合一 + `{metrics['native_proof_count']}` 原生证明 + `{metrics['native_bridge_count']}` 零拷贝桥接） | `1:1` `Daoli.EN` 镜像；零 `生/计/愿` 力学标识符 | PASS |",
-        f"| 18. 原生内核 `0 OOV` 与 InfoView 反展开 | **`{metrics['native_abbrevs']}`** 汉字原语与 **`{metrics['native_total_thms']}`** 定理全落 `307` 闭集（`0 OOV`）；**`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]` | `Δ\\|ROOTS\\|=0, Δ\\|GLYPHS\\|=0`；证明目标双向渲染字数记号 | PASS |",
-        f"| 19. 全脊梁 `12/12` Rosetta 槽位覆盖 | **`{metrics['native_rosetta_slots']}/14`**（`K1–K12` + `F1` + `F2` 100% 命中，含 `«码易律不异»` / `«通而不封»` / `«四盾判真伪»`） | 融洽而不封；破假数学与假道理 | PASS |",
+        f"| 17. 原生字数内核 × SHA-256 实编收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`** + [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`{metrics['native_synth_thms']}`** = **`{metrics['native_total_thms']}`** 条；由 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定 `-DwarningAsError` 实编与类型钉死 | 传递零公理导入白名单 + 词法去注释扫描 + 零 `生/计/愿` / `sorry` / `axiom` | PASS |",
+        f"| 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`{metrics['native_abbrevs']}`** 汉字原语与 **`{metrics['native_total_thms']}`** 定理全落 `307` 闭集（`0 OOV`）；**`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\\|ROOTS\\|=0, Δ\\|GLYPHS\\|=0`；删任一反展开器即失败 | PASS |",
+        f"| 19. 全脊梁 `12/12` Rosetta 槽位与锚点钉死 | **`{metrics['native_rosetta_slots']}/14`**（`K1–K12` + `F1` + `F2` 100% 命中并钉死各槽位代表锚点） | 互换 `F1`/`F2` 或删锚即报错 | PASS |",
         "",
         "## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `233` 形式字）",
         "",
@@ -1511,23 +1758,23 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         "",
         "## 一、融洽而不封：统一符号平面与三层架构定位",
         "",
-        "> **符号对等原则（`«码易律不异»`）**：数学符号（`∀, ∃, →, ≤, D_KL`）与形式汉字（`闭, 核, 同, 盲, 独, 验, 距, 渠`）本质上同属符号；在任意互逆转码下，关系闭性 `闭`、可达 `及`、不动点 `核` 与不可分商 `同` 严格保持不变。真正区分「真数学 / 真道理」与「假数学 / 假道理」的，不是字形门派，而是四道硬盾（`«四盾判真伪»`）：**破空转前提、破终极封闭、破有限充永（Firewall 1）、破以是推应当（Firewall 2）**。",
+        "> **形式边界说明**：`«码易律不异»` 证明沿任意互逆双射拉回 `(R, P, G)` 时四项指定构造（`闭`、`及`、`核[守步]`、`同`）严格不变（为字与数学符号的转码对等提供形式化支点，而非自然语言使用习惯的经验断言）；`«四盾判真伪»` 是四条各自具备显式前提的限制性定理的合取封装（空前提坍塌、对角不可穷尽、有限窗无法充要分类、参量独立定律不蕴涵反参量目标），并非统一的“真理性充分判据”；现实系统是否满足前提仍须由 Rule 2 经验识别与实证测试裁定。",
         "",
-        f"1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`{metrics['native_core_thms']}`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`{metrics['native_periph_thms']}`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`{metrics['native_synth_thms']}`** 条构造综合支柱声明）= **`{metrics['native_total_thms']}`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`{metrics['native_rosetta_slots']}/14`）。表达式记号全部采用裸汉字配 **`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。",
+        f"1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`{metrics['native_core_thms']}`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`{metrics['native_periph_thms']}`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`{metrics['native_synth_thms']}`** 条构造综合支柱声明）= **`{metrics['native_total_thms']}`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`{metrics['native_rosetta_slots']}/14`），并由 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编（`-DwarningAsError=true` + 关键定理类型钉死 + 真实 `#print axioms` 输出验真）锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。",
         f"2. **第二层 · 零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`{metrics['native_rfl_checks']}` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。",
         f"3. **第三层 · `公` 公共底座双轨镜像**：全部 **`{metrics['native_total_thms']}`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` / `Daoli.EN.Synthesis` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。",
         "",
-        "## 二、原生跨层证明合一与破假数学/假道理四盾（全部 `0` 公理 `Init`-only）",
+        "## 二、原生跨层证明、合取封装与精确前提范围（全部 `0` 公理 `Init`-only）",
         "",
-        "| 原生母定理 | ASCII 镜像 | 证明类型 | 公理 | 穿透的跨层同构 / 符号哲学意义 |",
+        "| 原生定理 | ASCII 镜像 | 类型 | 公理 | 精确证明内容与前提边界 |",
         "| :--- | :--- | :---: | :---: | :--- |",
-        "| **`«闭不推»` → `«四盲合一»`** | `closed_not_entails` → `four_blindnesses_unified` | `native_join` | `0` | 用真实 Lean 4 证明项证明：**商盲**（`«同盲不可两全»`）、**读盲**（摘要判官盲）、**Firewall 1**（`«窗验不证全»`）、**Firewall 2**（`«独不推义»`）全由同一条 1 行母律 `«闭不推»` 直接实例化 |",
-        "| **`«码易律不异»`** | `symbol_relabeling_preserves_invariants` | `native_proof` | `0` | 任意互逆双射 `互逆[f, g]` 严格保持 `闭` / `及` / `核` / `同`：形式证明「字」与「数学符号」在结构不变量上完全对等 |",
-        "| **`«无实皆可推»`** | `vacuous_premise_entails_anything` | `native_proof` | `0` | 揭示空转假数学/假道理之逻辑机制：无现实见证的前提可平凡推出一切（乃至 `False`）；唯有非空见证方阻断爆炸 |",
-        "| **`«通而不封»`** | `coherent_yet_unsealed` | `native_join` | `0` | 联合 `«自指无全言»` + `«宽界必分盲»` + `«裕足开界无封»`：活符号体系内部融洽可组合，但永不宣称终极封闭 |",
-        "| **`«四盾判真伪»`** | `four_gates_against_fake_symbol_systems` | `native_join` | `0` | 破空转（`«无实皆可推»`）∧ 破终封（`«自指无全言»`）∧ 破有限充永（`«窗验不证全»`）∧ 破以是推应当（`«独不推义»`） |",
-        "| **`«闭核合一»`** | `closed_gfp_dissipative_unification` | `native_join` | `0` | 单一定理串联耗散中和（`耗 ≤ 补`）→ 单步闭（`闭`）→ 传递可达（`«闭之及»`）→ 最大不动点（`核`）→ 全有限迹守界（`Trace`） |",
-        "| **`«验独并锁»`** | `dual_firewall_joint_lock` | `native_join` | `0` | 联合锁定双防火墙：有限前缀通过永不证永立，动力学定律永不推正交价值目标 |",
+        "| **`«闭不推»` → `«四盲合一»`** | `closed_not_entails` → `four_blindnesses_unified` | `native_join` | `0` | 由同一条 1 行定理 `«闭不推»` 分别实例化：**商盲**（`«同盲不可两全»`）、**读盲**（摘要判官盲）、**Firewall 1 充要否定**（给定 `闭[«窗同» T] M` 与不可分好/坏轨对，排除充要分类，仍允许保守未拒）、**Firewall 2**（给定 `独[«律»]`、成立见证与同动力学反参量，否定蕴涵） |",
+        "| **`«码易律不异»`** | `symbol_relabeling_preserves_invariants` | `native_proof` | `0` | 沿互逆双射 `互逆[f, g]` 对 `(R, P, G)` 作拉回时，四项指定构造（`闭` / `及` / `核[守步]` / `同`）严格等价 |",
+        "| **`«无实皆可推»`** | `vacuous_premise_entails_anything` | `native_proof` | `0` | 纯逻辑空前提坍塌（空谓词蕴涵任意谓词）与见证阻爆（存在逻辑见证则不蕴涵 `False`）；经验前提识别属 Rule 2 |",
+        "| **`«通而不封»`** | `coherent_yet_unsealed` | `native_join` | `0` | 三条独立已证定理之合取封装（`«自指无全言»` ∧ `«宽界必分盲»` ∧ `«裕足开界无封»`），不另行宣称跨系统统一融洽定理 |",
+        "| **`«四盾判真伪»`** | `four_gates_against_fake_symbol_systems` | `native_join` | `0` | 四条独立限制性定理之合取封装（`«无实皆可推»` ∧ `«自指无全言»` ∧ `«窗验不证全»` 充要否定 ∧ `«独不推义»`），非充分真理判据 |",
+        "| **`«闭核合一»`** | `closed_gfp_dissipative_unification` | `native_join` | `0` | 在 `耗 ≤ 补` 下，从单步闭性 `闭` 并行导出传递保持（`«闭之及»`）与最大不动点（`«核为至大守»`），再由核导出全有限迹守界（含空子水平与守卫死锁） |",
+        "| **`«验独并锁»`** | `dual_firewall_joint_lock` | `native_join` | `0` | 在 Firewall 1 前提（窗闭 + 不可分好/坏轨对）与 Firewall 2 前提（`独[«律»]` + 成立见证 + 同动力学反参量）下，并列给出有限窗充要分类否定（仍允许保守未拒）与定律不蕴涵目标 |",
         "",
         f"## 三、零公理原生内核全表（[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) · `{len(core_rows)}/{len(core_rows)}` `0`-axiom）",
         "",
