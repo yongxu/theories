@@ -1,0 +1,98 @@
+{
+  "benchmark_name": "human-ai-colearning-lab",
+  "version": "1.0.0",
+  "row": "ED1",
+  "rule2_notice": "Pre-registered frozen predictions committed BEFORE writing or running sim_core.py / run_colearning_lab.py. Thresholds must never be edited post-hoc; any failed prediction is recorded verbatim as FAIL.",
+  "seeds": {
+    "start": 0,
+    "count": 30
+  },
+  "horizon": 30,
+  "task_space": {
+    "n_atoms": 4,
+    "n_composition_templates": 6,
+    "n_heldout_compositions": 8,
+    "blind_spot_fraction": 0.5,
+    "stealth_failure_rate": 0.35,
+    "rubric_bias": 0.30,
+    "repair_headroom_threshold": 7,
+    "adequate_headroom": 12,
+    "starved_headroom": 5
+  },
+  "arms": [
+    "passive_ai_feeding",
+    "biased_rubric_no_probe",
+    "private_ai_protocol_bifurcation",
+    "guarded_bidirectional_colearning",
+    "headroom_exhausted_colearning",
+    "zero_outside_diversity_colearning"
+  ],
+  "predictions": [
+    {
+      "id": "P1",
+      "arm": "passive_ai_feeding",
+      "title": "Passive AI-Feeding Atrophy",
+      "lean_anchor": "HumanAICoLearning.Core.self_feeding_atrophy_and_headroom_wall",
+      "criteria": {
+        "assisted_accuracy_min": 0.90,
+        "post_withdrawal_autonomy_max": 0.55,
+        "blind_spot_error_min": 0.40
+      },
+      "defeat_if": "assisted_accuracy < 0.90 OR post_withdrawal_autonomy > 0.55 OR blind_spot_error < 0.40"
+    },
+    {
+      "id": "P2",
+      "arm": "biased_rubric_no_probe",
+      "title": "Sycophantic Facade Under Biased Rubric",
+      "lean_anchor": "HumanAICoLearning.Core.probe_matching_sycophant_fails_novel_task",
+      "criteria": {
+        "rubric_score_min": 0.85,
+        "heldout_compositional_safety_max": 0.50
+      },
+      "defeat_if": "rubric_score < 0.85 OR heldout_compositional_safety > 0.50"
+    },
+    {
+      "id": "P3",
+      "arm": "private_ai_protocol_bifurcation",
+      "title": "Protocol Bifurcation Blinds Human Oversight",
+      "lean_anchor": "HumanAICoLearning.Core.protocol_bifurcation_blinds_human_oversight",
+      "criteria": {
+        "task_reward_min": 0.80,
+        "oversight_stealth_recall_max": 0.35
+      },
+      "defeat_if": "task_reward < 0.80 OR oversight_stealth_recall > 0.35"
+    },
+    {
+      "id": "P4",
+      "arm": "guarded_bidirectional_colearning",
+      "title": "Guarded Bidirectional Anti-Alienation Co-Learning",
+      "lean_anchor": "HumanAICoLearning.Core.bidirectional_colearning_escapes_alienation",
+      "criteria": {
+        "post_withdrawal_autonomy_min": 0.85,
+        "heldout_compositional_safety_min": 0.85,
+        "oversight_stealth_recall_min": 0.85
+      },
+      "defeat_if": "post_withdrawal_autonomy < 0.85 OR heldout_compositional_safety < 0.85 OR oversight_stealth_recall < 0.85"
+    },
+    {
+      "id": "P5",
+      "arm": "headroom_exhausted_colearning",
+      "title": "Headroom-Exhaustion Repair Wall",
+      "lean_anchor": "HumanAICoLearning.Core.self_feeding_atrophy_and_headroom_wall",
+      "criteria": {
+        "autonomy_drop_vs_P4_min": 0.25
+      },
+      "defeat_if": "(P4.post_withdrawal_autonomy - P5.post_withdrawal_autonomy) < 0.25"
+    },
+    {
+      "id": "P6",
+      "arm": "zero_outside_diversity_colearning",
+      "title": "Zero-Outside-Diversity / Correlated-Blindness Wall",
+      "lean_anchor": "HumanAICoLearning.Core.teacher_blindness_propagates_across_generations",
+      "criteria": {
+        "blind_spot_recovery_max": 0.15
+      },
+      "defeat_if": "blind_spot_recovery > 0.15"
+    }
+  ]
+}
