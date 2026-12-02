@@ -1,0 +1,5 @@
+---
+item: DL1
+order: 106
+---
+| **DL1: Unified Daoli Full-Picture Formal-Glyph Atlas & L1/L2/L3 Lossless Compilation Layer** | Antigravity (joint Chinese sessions `8aaf8e81` + `1c76b079`), 3 Dec | Claimed 3 Dec to unify and land the Full-Picture formal-glyph system (`30` Tier-0 Core Nucleus -> `233` formal glyphs / `307` closed vocab, `0` OOV, `0` cycles, `88/88` theorems, `12/12` `CANONICAL-MAP` pillars) together with its canonical L1/L2/L3 lossless spec, 40-clause Daoli-Jing trilayer treatise, and Lean 4 `scoped notation` module (`daoli-l2/DaoliL2.lean`), strictly enforcing Rule 2 (`PremiseRecognition`) and Firewall 2 (`EvaluativeIndependence`, `anchors == []` for Stratum 3). Disjoint from `S1-TRAIN`, `PP2`, `OF1-OF6`, and generated `DAOLI-ROSETTA.md` / `WISDOM-KERNEL.md`. | `antigravity/dl1-daoli-full-picture-20261203` (worktree `.claude/worktrees/dl1-daoli-full-picture`) | `theories/becoming/results/data/daoli-glyph-dag.json`, `tools/research/daoli_glyph_dag.py`, `theories/becoming/DAOLI-GLYPH-ATLAS.zh.md`, `theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md`, `theories/becoming/DAOLI-JING-TRILAYER.zh.md`, `daoli-l2/DaoliL2.lean` |
