@@ -1,0 +1,246 @@
+import MultiLevelCodes.Core
+import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Real.Archimedean
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+
+/-!
+# Multi-Level Optimal Communication & Symbol Evolution Dynamics (`MultiLevelCodes.Dynamics`)
+
+3 December 2026 (Row `MC1`). Mathlib `L2` quantitative and strategic dynamics layer extending
+`MultiLevelCodes.Core`:
+
+1. **Real Semantic Decoupling Critical Rate (`real_decoupling_critical_rate`):**
+   - Exact continuous critical cross-community coupling rate
+     `critLambdaR := (semInit - surfInit) / (driftLoss - decoupledStep)`
+     separating the surface-bound phase (`crossFreq < critLambdaR`) from the semantically
+     decoupled phase (`critLambdaR < crossFreq`), plus `real_zero_drift_always_favors_surface`.
+2. **Logarithmic Bit Separation (`flat_hierarchy_log_bits_vs_compositional`):**
+   - Base-2 bit complexity `log2 (((m + 1) ^ k : Nat) : ℝ) = (k : ℝ) * log2 ((m + 1 : Nat) : ℝ)`
+     exceeds every finite bit allowance `B` and constant compositional grammar bit overhead
+     `log2 (m + 1) + opBits` for sufficiently deep hierarchies `k`.
+3. **Continuous Crawford–Sobel (1982) Strategic Cheap-Talk Ceiling (`crawford_sobel_*`):**
+   - Closed-form partition recursion (`crawford_sobel_closed_form`), sharp ceiling
+     `2 * b * N * (N - 1) < 1` (`crawford_sobel_partition_ceiling`), exact babbling collapse at
+     `1 / 4 ≤ b` (`crawford_sobel_quarter_bias_forces_babbling`), and constructive 2-interval
+     informative equilibrium with strictly lower receiver quadratic error when `0 < b < 1 / 4`
+     (`crawford_sobel_two_interval_exists`).
+-/
+
+namespace MultiLevelCodes.Dynamics
+
+/-! ## Section 1: Real Decoupling Critical Rate -/
+
+def surfaceBurdenR (surfInit crossFreq driftLoss : ℝ) : ℝ :=
+  surfInit + crossFreq * driftLoss
+
+def decoupledBurdenR (semInit crossFreq decoupledStep : ℝ) : ℝ :=
+  semInit + crossFreq * decoupledStep
+
+noncomputable def critLambdaR (surfInit semInit driftLoss decoupledStep : ℝ) : ℝ :=
+  (semInit - surfInit) / (driftLoss - decoupledStep)
+
+/-- **Exact Continuous Decoupling Phase Boundary (`real_decoupling_critical_rate`):**
+When `surfInit < semInit` and `decoupledStep < driftLoss`, `critLambdaR > 0`, and the decoupled
+protocol strictly improves on the surface-bound protocol iff `critLambdaR < crossFreq` (and
+conversely for `crossFreq < critLambdaR`). -/
+theorem real_decoupling_critical_rate
+    {surfInit semInit crossFreq driftLoss decoupledStep : ℝ}
+    (hInit : surfInit < semInit) (hDrift : decoupledStep < driftLoss) :
+    0 < critLambdaR surfInit semInit driftLoss decoupledStep ∧
+    (decoupledBurdenR semInit crossFreq decoupledStep < surfaceBurdenR surfInit crossFreq driftLoss ↔
+      critLambdaR surfInit semInit driftLoss decoupledStep < crossFreq) ∧
+    (surfaceBurdenR surfInit crossFreq driftLoss < decoupledBurdenR semInit crossFreq decoupledStep ↔
+      crossFreq < critLambdaR surfInit semInit driftLoss decoupledStep) := by
+  have hDiffPos : 0 < driftLoss - decoupledStep := sub_pos.mpr hDrift
+  have hInitPos : 0 < semInit - surfInit := sub_pos.mpr hInit
+  have hCritPos : 0 < critLambdaR surfInit semInit driftLoss decoupledStep :=
+    div_pos hInitPos hDiffPos
+  refine ⟨hCritPos, ?_, ?_⟩
+  · unfold decoupledBurdenR surfaceBurdenR critLambdaR
+    rw [div_lt_iff₀ hDiffPos]
+    constructor <;> intro h <;> linarith
+  · unfold decoupledBurdenR surfaceBurdenR critLambdaR
+    rw [lt_div_iff₀ hDiffPos]
+    constructor <;> intro h <;> linarith
+
+/-- **Continuous Zero-Drift / Assimilation Regime (`real_zero_drift_always_favors_surface`):**
+When `driftLoss ≤ decoupledStep`, `0 ≤ crossFreq`, and `surfInit < semInit`, surface-bound coding
+strictly dominates at every interaction rate `crossFreq`. -/
+theorem real_zero_drift_always_favors_surface
+    {surfInit semInit crossFreq driftLoss decoupledStep : ℝ}
+    (hInit : surfInit < semInit) (hFreq : 0 ≤ crossFreq) (hNoDrift : driftLoss ≤ decoupledStep) :
+    surfaceBurdenR surfInit crossFreq driftLoss < decoupledBurdenR semInit crossFreq decoupledStep := by
+  unfold surfaceBurdenR decoupledBurdenR
+  have hMul : crossFreq * driftLoss ≤ crossFreq * decoupledStep :=
+    mul_le_mul_of_nonneg_left hNoDrift hFreq
+  linarith
+
+/-! ## Section 2: Logarithmic Bit Complexity Separation -/
+
+noncomputable def log2 (x : ℝ) : ℝ := Real.log x / Real.log 2
+
+theorem log2_pow_nat (m k : Nat) :
+    log2 (((m + 1) ^ k : Nat) : ℝ) = (k : ℝ) * log2 ((m + 1 : Nat) : ℝ) := by
+  unfold log2
+  have hCast : (((m + 1) ^ k : Nat) : ℝ) = ((m + 1 : Nat) : ℝ) ^ k := by push_cast; rfl
+  rw [hCast, Real.log_pow, mul_div_assoc]
+
+theorem log2_ge_one_of_ge_two (m : Nat) (hm : 1 ≤ m) :
+    1 ≤ log2 ((m + 1 : Nat) : ℝ) := by
+  unfold log2
+  have hLog2Pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hBaseGe : (2 : ℝ) ≤ ((m + 1 : Nat) : ℝ) := by exact_mod_cast Nat.succ_le_succ hm
+  have hLogGe : Real.log 2 ≤ Real.log ((m + 1 : Nat) : ℝ) := Real.log_le_log (by norm_num) hBaseGe
+  exact (one_le_div hLog2Pos).mpr hLogGe
+
+/-- **Logarithmic Bit Separation (`flat_hierarchy_log_bits_vs_compositional`):**
+For any non-trivial branching (`1 ≤ m`), any fixed bit allowance `B : ℝ`, and any constant
+compositional grammar bit overhead `opBits : ℝ`, there exists a hierarchy depth `k : Nat` where a
+flat exact code exceeds both `B` and the compositional code's constant bit complexity. -/
+theorem flat_hierarchy_log_bits_vs_compositional
+    (m : Nat) (hm : 1 ≤ m) (B opBits : ℝ) :
+    ∃ k : Nat,
+      B < log2 (((m + 1) ^ k : Nat) : ℝ) ∧
+      log2 ((m + 1 : Nat) : ℝ) + opBits < log2 (((m + 1) ^ k : Nat) : ℝ) := by
+  have hUnit : 1 ≤ log2 ((m + 1 : Nat) : ℝ) := log2_ge_one_of_ge_two m hm
+  let target : ℝ := max B (log2 ((m + 1 : Nat) : ℝ) + opBits)
+  obtain ⟨k, hk⟩ := exists_nat_gt target
+  refine ⟨k, ?_, ?_⟩
+  · have hTk : B < (k : ℝ) := lt_of_le_of_lt (le_max_left _ _) hk
+    have hkPos : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+    have hScale : (k : ℝ) ≤ (k : ℝ) * log2 ((m + 1 : Nat) : ℝ) :=
+      le_mul_of_one_le_right hkPos hUnit
+    rw [log2_pow_nat]
+    exact lt_of_lt_of_le hTk hScale
+  · have hTk : log2 ((m + 1 : Nat) : ℝ) + opBits < (k : ℝ) := lt_of_le_of_lt (le_max_right _ _) hk
+    have hkPos : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+    have hScale : (k : ℝ) ≤ (k : ℝ) * log2 ((m + 1 : Nat) : ℝ) :=
+      le_mul_of_one_le_right hkPos hUnit
+    rw [log2_pow_nat]
+    exact lt_of_lt_of_le hTk hScale
+
+theorem log2_two_eq_one : log2 2 = 1 := by
+  unfold log2
+  have hNe : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+  exact div_self hNe
+
+/-- Concrete logarithmic bit witness at `m = 1, opBits = 2, k = 4`: `3 < 4` bits. -/
+theorem log_bits_concrete_witness :
+    log2 ((1 + 1 : Nat) : ℝ) + 2 < log2 (((1 + 1) ^ 4 : Nat) : ℝ) := by
+  rw [log2_pow_nat]
+  have hBase : ((1 + 1 : Nat) : ℝ) = 2 := by norm_num
+  rw [hBase, log2_two_eq_one]
+  norm_num
+
+/-! ## Section 3: Exact Crawford–Sobel (1982) Continuous Quadratic Cheap-Talk Ceiling -/
+
+/-- Monotone Crawford–Sobel interval partition `0 = a 0 < a 1 < ... < a N = 1` under sender bias
+`b > 0` satisfying the interior quadratic indifference condition. -/
+structure CSPartition (b : ℝ) (N : Nat) (a : Nat → ℝ) where
+  hb : 0 < b
+  h0 : a 0 = 0
+  hN : a N = 1
+  hMono : ∀ i, i < N → a i < a (i + 1)
+  hIndiff : ∀ i, i + 2 ≤ N → a (i + 2) - a (i + 1) = (a (i + 1) - a i) + 4 * b
+
+/-- **Crawford–Sobel Closed-Form Partition Formula (`crawford_sobel_closed_form`):**
+Every boundary `a k` (`k ≤ N`) satisfies `a k = k * a 1 + 2 * b * k * (k - 1)`. -/
+theorem crawford_sobel_closed_form {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) :
+    ∀ k, k ≤ N → a k = (k : ℝ) * a 1 + 2 * b * (k : ℝ) * ((k : ℝ) - 1) := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    intro hkN
+    cases k with
+    | zero =>
+      rw [P.h0]
+      simp
+    | succ k' =>
+      cases k' with
+      | zero =>
+        simp
+      | succ i =>
+        have hiN : i ≤ N := Nat.le_trans (Nat.le_add_right i 2) hkN
+        have hi1N : i + 1 ≤ N := Nat.le_trans (Nat.le_succ (i + 1)) hkN
+        have hI : a i = (i : ℝ) * a 1 + 2 * b * (i : ℝ) * ((i : ℝ) - 1) :=
+          ih i (Nat.lt_trans (Nat.lt_succ_self i) (Nat.lt_succ_self (i + 1))) hiN
+        have hI1 : a (i + 1) = ((i + 1 : Nat) : ℝ) * a 1 + 2 * b * ((i + 1 : Nat) : ℝ) * (((i + 1 : Nat) : ℝ) - 1) :=
+          ih (i + 1) (Nat.lt_succ_self (i + 1)) hi1N
+        have hStep := P.hIndiff i hkN
+        have hEq : a (i + 2) = 2 * a (i + 1) - a i + 4 * b := by linarith
+        rw [hEq, hI1, hI]
+        push_cast
+        ring
+
+/-- **Crawford–Sobel Partition Ceiling (`crawford_sobel_partition_ceiling`):**
+Any `N`-interval partition (`1 ≤ N`) satisfies `2 * b * N * (N - 1) < 1`. -/
+theorem crawford_sobel_partition_ceiling {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) (hN : 1 ≤ N) :
+    2 * b * (N : ℝ) * ((N : ℝ) - 1) < 1 := by
+  have hClosed := crawford_sobel_closed_form P N (le_refl N)
+  rw [P.hN] at hClosed
+  have hA1Pos : 0 < a 1 := by
+    have h0lt := P.hMono 0 hN
+    rwa [P.h0] at h0lt
+  have hNPos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN
+  have hMulPos : 0 < (N : ℝ) * a 1 := mul_pos hNPos hA1Pos
+  linarith
+
+/-- **Quarter-Bias Babbling Collapse (`crawford_sobel_quarter_bias_forces_babbling`):**
+Whenever `1 / 4 ≤ b`, NO informative (`2 ≤ N`) Crawford–Sobel partition exists: only babbling
+(`N = 1`) survives. -/
+theorem crawford_sobel_quarter_bias_forces_babbling {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (hb : (1 : ℝ) / 4 ≤ b) (hN : 2 ≤ N) (P : CSPartition b N a) : False := by
+  have hCeil := crawford_sobel_partition_ceiling P (Nat.le_trans (by decide) hN)
+  have hN2 : (2 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+  have hNm1 : (1 : ℝ) ≤ (N : ℝ) - 1 := by linarith
+  have h1 : (1 : ℝ) / 2 ≤ 2 * b := by linarith
+  have h2 : (1 : ℝ) ≤ 2 * b * (N : ℝ) := by nlinarith
+  have hProd : 1 ≤ 2 * b * (N : ℝ) * ((N : ℝ) - 1) := by nlinarith
+  linarith
+
+/-- Explicit 2-interval partition boundary function for `0 < b < 1 / 4`. -/
+noncomputable def twoIntervalBoundary (b : ℝ) : Nat → ℝ
+  | 0 => 0
+  | 1 => (1 : ℝ) / 2 - 2 * b
+  | _ => 1
+
+/-- **Constructive 2-Interval Informative Equilibrium Below `1 / 4`
+(`crawford_sobel_two_interval_exists`):**
+For `0 < b < 1 / 4`, `twoIntervalBoundary b` is a valid 2-interval `CSPartition b 2`, and achieves
+strictly smaller receiver mean-squared error `((a 1)^3 + (1 - a 1)^3) / 12 < 1 / 12` than
+uninformative babbling (`1 / 12`). -/
+theorem crawford_sobel_two_interval_exists {b : ℝ} (hbPos : 0 < b) (hbLt : b < (1 : ℝ) / 4) :
+    Nonempty (CSPartition b 2 (twoIntervalBoundary b)) ∧
+    ((twoIntervalBoundary b 1) ^ 3 + (1 - twoIntervalBoundary b 1) ^ 3) / 12 < (1 : ℝ) / 12 := by
+  refine ⟨⟨⟨hbPos, rfl, rfl, ?_, ?_⟩⟩, ?_⟩
+  · intro i hi
+    match i with
+    | 0 =>
+      dsimp only [twoIntervalBoundary]
+      linarith
+    | 1 =>
+      dsimp only [twoIntervalBoundary]
+      linarith
+    | _ + 2 => exact absurd hi (by omega)
+  · intro i hi
+    match i with
+    | 0 =>
+      dsimp only [twoIntervalBoundary]
+      ring
+    | _ + 1 => exact absurd hi (by omega)
+  · dsimp only [twoIntervalBoundary]
+    have hGap : 0 < 1 - (((1 : ℝ) / 2 - 2 * b) ^ 3 + (1 - ((1 : ℝ) / 2 - 2 * b)) ^ 3) := by
+      have hId : 1 - (((1 : ℝ) / 2 - 2 * b) ^ 3 + (1 - ((1 : ℝ) / 2 - 2 * b)) ^ 3) =
+          12 * ((1 : ℝ) / 4 - b) * ((1 : ℝ) / 4 + b) := by ring
+      rw [hId]
+      have h1 : 0 < (1 : ℝ) / 4 - b := sub_pos.mpr hbLt
+      have h2 : 0 < (1 : ℝ) / 4 + b := by linarith
+      positivity
+    linarith
+
+end MultiLevelCodes.Dynamics
