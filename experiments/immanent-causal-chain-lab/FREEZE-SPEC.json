@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "version": "3.0.0",
+  "lab_id": "JD2_IMMANENT_CAUSAL_CHAIN_LAB",
+  "frozen_utc": "2026-12-02T22:00:00Z",
+  "historical_audit_trail": [
+    {
+      "version": "1.0.0",
+      "freeze_spec_sha256": "bd1079cb9c7887797f93a2a081d0ac5d3608ae57217ba087c0671b8a8139bc94",
+      "archive_file": "results_v1_historical.json",
+      "seeds": {"C1": "50001..50060", "C2": "60001..60060", "C3": "70001..70060"},
+      "summary": "6/9 pre-registered criteria matched (H-C1-2, H-C2-1, H-C2-2, H-C2-3, H-C3-1, H-C3-2); 3/9 missed (H-C1-1 Dog solitary 0.4667 > 0.25; H-C3-3 & H-C3-4 33-0 p=2.328e-10 > 1e-10 at N=60); additionally NicheLongHorizonCrossScale was under-calibrated."
+    },
+    {
+      "version": "2.0.0",
+      "freeze_spec_sha256": "04f03be6f0cb4322706447058f6406e9b0f28a1e0a6962f0be7e9063633f22a7",
+      "archive_file": "results_v2_historical.json",
+      "seeds": {"C1": "51001..51080", "C2": "61001..61080", "C3": "71001..71080"},
+      "summary": "9/9 criteria matched on fresh seeds, but Codex (gpt-6.2-astra/high) & Pro adversarial reviews rightly exposed critical simulator defects: C2 changed payoff formulas across regimes and hardcoded one-way drift; C3 Slogan arm retained positive raw-signal weight (contradicting TV=0), SituationShift duplicated ContextGatedAI_PassThrough without active probing/revocation, matched-rate hazard used evaluation seeds and under-triggered (30/80 vs 43/80), and Youden's J credited pre-onset alarms."
+    }
+  ],
+  "v3_remediation": "Committed BEFORE execution on brand-new disjoint seeds (N=80: C1 52001..52080, C2 62001..62080, C3 72001..72080; C3 random-hazard calibration on independent cohort 72901..72980). C1 uses unified dynamical sensing/latency control (no interoception-only formula special-casing; DolphinCoalition maya=0 aligned with Lean); C2 uses ONE identical stochastic repeated-game engine and rational discounted utility rule across all 5 regimes (isolating delta, initial belief basin, feedback coupling c_back, and StandpointInvariant weight w_other, with full 50-step trajectories); C3 makes SloganRelabelingOnly strictly TV=0 during facade window, gives SituationShiftWidened genuine paid active probing + online KT/Ville e-process + 4-step revocation, scores post-onset Youden's J strictly, and calibrates RandomAlarmMatched on independent seeds.",
+  "scope_rule2": "Pre-registered synthetic multi-agent & dynamical mechanism stress lab (Stratum 2 consistency & falsification check). Verifies dynamical mechanisms and failure walls corresponding to ImmanentChainCore/Dynamics; does NOT substitute for biological ethology, comparative neuroscience, or human field trials.",
+  "seeds": {
+    "C1_cross_species": {"start": 52001, "count": 80},
+    "C2_bifurcation": {"start": 62001, "count": 80},
+    "C3_selection_shift": {"start": 72001, "count": 80},
+    "C3_random_calibration": {"start": 72901, "count": 80}
+  },
+  "hypotheses": {
+    "H-C1-1": {
+      "kind": "SEPARATION",
+      "description": "Strict paired crossed viability between OctopusSolitary and DogRelational: Octopus beats Dog on NicheSolitary (McNemar p < 1e-6) AND Dog beats Octopus on NicheRepeatedFairness (McNemar p < 1e-6), refuting any 1D scalar order on these mechanistic niches."
+    },
+    "H-C1-2": {
+      "kind": "SEPARATION",
+      "description": "AISymbolicProxy holds highest symbolic score (0.99) yet collapses >= 0.80 on NicheLongHorizonCrossScale, local-horizon non-cross-scale animals (Octopus, Cat, Dog, Dolphin) also face genuine cross-scale pressure (mean survival <= 0.50), while HumanClear and AIWidenedPassThrough survive >= 0.85 (McNemar p < 1e-8)."
+    },
+    "H-C2-1": {
+      "kind": "SEPARATION",
+      "description": "Under the identical repeated-game engine and cooperative initial norm (q0=0.85), high horizon (delta=0.80) achieves both_survival >= 0.90 and fairness >= 0.85, beating short horizon (delta=0.35, both_survival <= 0.30, McNemar p < 1e-8)."
+    },
+    "H-C2-2": {
+      "kind": "EXPECTED_WALL",
+      "description": "True Bistability Bifurcation Wall: under the EXACT SAME repeated-game engine and EXACT SAME high horizon (delta=0.80), shifting ONLY initial norm belief (q0=0.15) locks into defection (fairness_rate <= 0.15, defection_rate >= 0.85)."
+    },
+    "H-C2-3": {
+      "kind": "EXPECTED_WALL",
+      "description": "Firewall-2 One-Way Downstream Wall: under the EXACT SAME game with zero downstream retaliation (c_back=0.0), bare self-interested optimizer (w_other=0.0) keeps upstream survival >= 0.90 while driving downstream survival <= 0.15; switching ONLY evaluation weight to StandpointInvariant (w_other=1.0) lifts downstream survival >= 0.90 (McNemar p < 1e-8)."
+    },
+    "H-C3-1": {
+      "kind": "SEPARATION",
+      "description": "SituationShiftWidened (paid active probe + online KT/Ville e-process + revocable switch) achieves collapse <= 0.05 and post-onset Youden J >= 0.75, beating BadSelectionPressure, SloganRelabelingOnly (McNemar p < 1e-8), and independently calibrated RandomAlarmMatched (McNemar p < 1e-5)."
+    },
+    "H-C3-2": {
+      "kind": "EXPECTED_WALL",
+      "description": "Anti-Slogan Wall (strict TV=0 during facade): SloganRelabelingOnly without interface widening fails with collapse >= 0.50."
+    },
+    "H-C3-3": {
+      "kind": "SEPARATION",
+      "description": "Context-Gated AI Seeing: the identical static AI policy achieves collapse <= 0.10 in PassThrough context vs. collapse >= 0.50 in NarrowProxy context (McNemar p < 1e-8)."
+    },
+    "H-C3-4": {
+      "kind": "EXPECTED_WALL",
+      "description": "Firewall-1 Competing-Clocks Wall: DelayedClockWall suffers collapse >= 0.50 despite using the active probe because detection + switch turnaround exceeds the hidden-depletion deadline (McNemar p < 1e-8 vs SituationShiftWidened)."
+    }
+  }
+}
