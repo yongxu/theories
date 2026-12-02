@@ -16,7 +16,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -112,7 +112,7 @@ def build_fig2_svg(mc3: dict, mc4: dict, out_path: Path) -> None:
     w, h = 920, 380
     lines = _svg_header(w, h, "Iterated Learning Bottleneck: Uncovered Failure vs Atomic Coverage & REINFORCE")
     ax0, ax1, ay0, ay1 = 70.0, 515.0, 310.0, 55.0
-    lines.append('<text x="292" y="28" text-anchor="middle" class="t hdr">A. Gen-40 Accuracy at Cap=9 (MC3 Uncovered vs MC4 Covered)</text>')
+    lines.append('<text x="292" y="28" text-anchor="middle" class="t hdr">A. Gen-40 Accuracy at Cap=9 (MC4 Covered vs Control Uncovered)</text>')
     for ty in (0.0, 0.25, 0.5, 0.75, 1.0):
         yy = ay0 - ty * (ay0 - ay1)
         lines.append(f'<line x1="{ax0}" y1="{yy:.1f}" x2="{ax1}" y2="{yy:.1f}" class="grid"/>')
@@ -123,12 +123,12 @@ def build_fig2_svg(mc3: dict, mc4: dict, out_path: Path) -> None:
         lines.append(f'<text x="{xx:.1f}" y="{ay0+16}" text-anchor="middle" class="t small">{n}</text>')
     lines.append(f'<rect x="{ax0}" y="{ay1}" width="{ax1-ax0}" height="{ay0-ay1}" class="ax"/>')
     lines.append('<text x="292" y="352" text-anchor="middle" class="t lbl">Channel bit-flip noise rate</text>')
-    lines.append(f'<text x="20" y="185" text-anchor="middle" transform="rotate(-90 20 185)" class="t lbl">Gen-40 preservation / injectivity</text>')
+    lines.append(f'<text x="20" y="185" text-anchor="middle" transform="rotate(-90 20 185)" class="t lbl">Gen-40 preservation / distinct ratio</text>')
 
     series = [
         ("MC4 Covered Full", [r["covered_comp_full_mean"] for r in mc4["exp_b_coverage_intervention"]["grid"]], "#16a34a"),
-        ("MC4 Covered Injectivity", [r["covered_injectivity_mean"] for r in mc4["exp_b_coverage_intervention"]["grid"]], "#2563eb"),
-        ("Uncovered Comp Full", [r["uncovered_comp_full_mean"] for r in mc4["exp_b_coverage_intervention"]["grid"]], "#dc2626"),
+        ("MC4 Covered Distinct Out", [r["covered_injectivity_mean"] for r in mc4["exp_b_coverage_intervention"]["grid"]], "#2563eb"),
+        ("MC4 Control Uncovered", [r["uncovered_comp_full_mean"] for r in mc4["exp_b_coverage_intervention"]["grid"]], "#dc2626"),
     ]
     for s_idx, (lbl, vals, col) in enumerate(series):
         pts = [f"{xx:.1f},{ay0 - v*(ay0-ay1):.1f}" for xx, v in zip(xs, vals)]
@@ -252,10 +252,10 @@ Multi-level adaptive systems---from genetic translation and human writing system
 
 \section{{Formal Mathematical Results in Lean~4 ({total_thms} Theorems / {total_decls} Declarations)}}
 \begin{{enumerate}}
-  \item \textbf{{Minimal Quotient Universality \& Finite Sweet Spot:}} Conditional on a supplied minimal canonical code and representative section (\texttt{{minimalCode\_universal\_factorization}}), every context-exact code factors uniquely up to isomorphism, sandwiched strictly on the finite 3-element carrier \texttt{{TriState}} (\texttt{{sweetSpot\_finite\_carrier\_witness}}, $2 < 3 < 5$).
+  \item \textbf{{Minimal Quotient Universality \& Finite Sweet Spot:}} Conditional on a supplied minimal canonical code and representative section (\texttt{{minimalCode\_universal\_factorization}} proving $\mathrm{{mc.encode}} = \pi \circ q'$), any other exact protocol factors through it uniquely up to isomorphism, sandwiched strictly on the finite 3-element carrier \texttt{{TriState}} (\texttt{{sweetSpot\_finite\_carrier\_witness}}, $2 < 3 < 5$).
   \item \textbf{{Unified Burden Separation \& Finite Compositional Coding:}} Any flat 1-token exact vocabulary on \texttt{{allWords k m}} requires $\ge (m+1)^k$ symbols and $\ge k \log_2(m+1)$ bits. Under the shared additive functional \texttt{{unifiedBurden}} combining dictionary size, grammar upkeep, and codeword length (\texttt{{unified\_burden\_separation}}), a finite-carrier compositional encoder (\texttt{{boolBoundedEncoder}}) separates all $2^4=16$ binary 4-tuples with unified burden $2+2+4=8 < 17$.
-  \item \textbf{{Sample-Driven Iterated Learning \& Blind-Split Discovery:}} Explicit sample reconstruction \texttt{{recIterEncode}} survives forever when every generation covers \texttt{{atomicExemplars m}} without assuming invariance (\texttt{{sampled\_iterated\_learning\_survives\_forever}}), collapses if two atoms are omitted (\texttt{{learnCompEncode\_collapses\_on\_two\_omitted\_atoms}}), and extends constructively via \texttt{{splitObsStage}} (\texttt{{open\_refinement\_discovers\_blind\_pair}}).
-  \item \textbf{{Semantic Decoupling Phase Rate $\lambda^*$ \& Arbitrary-$N$ Crawford--Sobel Equivalence:}} $\lambda^* = (c_{{\mathrm{{sem}}}} - c_{{\mathrm{{surf}}}})/(d_{{\mathrm{{drift}}}} - d_{{\mathrm{{dec}}}})$ (\texttt{{real\_decoupling\_critical\_rate}}) collapses to permanent surface dominance at zero drift. For arbitrary $N$-interval Uniform$[0,1]$ cheap talk, \texttt{{csPartition\_receiver\_best\_response}}, \texttt{{csPartition\_sender\_incentive\_compatible}}, and \texttt{{monotone\_equilibrium\_implies\_csPartition}} prove exact equivalence with \texttt{{CSPartition}} equations and $b \ge 1/4$ babbling collapse (\texttt{{monotone\_equilibrium\_quarter\_bias\_babbling}}), while probe weight $p_{{\mathrm{{eff}}}}$ linearly shifts bias to $b_{{\mathrm{{eff}}}} = b - p_{{\mathrm{{eff}}}}/2$ (\texttt{{probed\_quadratic\_loss\_effective\_bias}}).
+  \item \textbf{{Sample-Driven Iterated Learning \& Blind-Split Discovery:}} Explicit sample reconstruction \texttt{{recIterEncode}} survives forever whenever every generation covers \texttt{{atomicExemplars m}} without assuming invariance (\texttt{{sampled\_iterated\_learning\_survives\_forever}}), collapses if two atoms are omitted (\texttt{{learnCompEncode\_collapses\_on\_two\_omitted\_atoms}}), and extends constructively via \texttt{{splitObsStage}} (\texttt{{open\_refinement\_discovers\_blind\_pair}}).
+  \item \textbf{{Semantic Decoupling Phase Rate $\lambda^*$ \& Monotone-$N$ Crawford--Sobel Partition Equivalence:}} $\lambda^* = (c_{{\mathrm{{sem}}}} - c_{{\mathrm{{surf}}}})/(d_{{\mathrm{{drift}}}} - d_{{\mathrm{{dec}}}})$ (\texttt{{real\_decoupling\_critical\_rate}}) collapses to permanent surface dominance at zero drift. For arbitrary monotone $N$-interval Uniform$[0,1]$ partitions with interior boundary indifference, \texttt{{csPartition\_receiver\_best\_response}}, \texttt{{csPartition\_sender\_all\_cells\_best}}, and \texttt{{monotone\_equilibrium\_implies\_csPartition}} prove exact characterization with \texttt{{CSPartition}} and $b \ge 1/4$ collapse, while \texttt{{probed\_abs\_truthful\_global\_min}} proves symmetric absolute probes eliminate displacement once $p_{{\mathrm{{eff}}}} \ge 2b$ (the complete {total_thms}-theorem audit table is archived in \texttt{{paper6-universal-grammar-of-multilevel-codes.md}} \S8).
   \item \textbf{{Firewall 2 (3-Premise Non-Entailment):}} Conditional on parameter independence, satisfiability, and a rival counter-valuation, protocol optimality never entails normative superiority (\texttt{{symbol\_optimality\_never\_entails\_worth}}).
 \end{{enumerate}}
 
@@ -338,12 +338,11 @@ def build_pdf(mc3: dict, mc4: dict, total_thms: int, total_decls: int, out_path:
         Paragraph("<b>Abstract.</b> Multi-level adaptive systems must coordinate across heterogeneous, drifting sub-communities under bounded dictionary upkeep, generational bottlenecks, and strategic incentive bias. We pair a machine-checked Lean 4 theory (<i>MultiLevelCodes</i>) with two pre-registered computational suites (MC3: "
                   f"{mc3_pass}/9 PASS; MC4: {mc4_pass}/8 PASS) and three real-world empirical benchmarks (standard IUPAC 64-codon code, Unicode 18.0 Unihan variants / ISO 639-3 / ISO 15924, and pure-Python REINFORCE agents), preserving all falsifications verbatim.", body_st),
         Paragraph("1. Machine-Checked Formal Architecture (Stratum 1)", h1_st),
-        Paragraph(f"Across <b>{total_thms}</b> verified Lean 4 theorems (<b>{total_decls}</b> total declarations; zero axioms in <i>MultiLevelCodes.Core</i> and <i>MultiLevelCodes.Learning</i>; standard Mathlib axioms in <i>MultiLevelCodes.Dynamics</i>), we establish: (i) conditional universal factorization and bijection uniqueness of minimal quotient codes wedged inside the finite 3-element <i>TriState</i> sweet spot (2 &lt; 3 &lt; 5); (ii) unified additive representation-burden separation (<i>unified_burden_separation</i>, finite <i>Bool</i> compositional burden 8 &lt; 17 vs. any flat 1-token exact code); (iii) assumption-free sample-driven iterated survival (<i>sampled_iterated_learning_survives_forever</i>) vs. two-atom omission collapse, plus constructive blind-pair discovery (<i>open_refinement_discovers_blind_pair</i>); (iv) exact decoupling phase rate lambda* and full arbitrary-<i>N</i> Crawford–Sobel Bayes–Nash equivalence (<i>csPartition_receiver_best_response</i>, <i>csPartition_sender_incentive_compatible</i>, <i>monotone_equilibrium_implies_csPartition</i>, and effective probe shift b_eff = b - p_eff/2); and (v) three-premise Firewall 2 non-entailment.", body_st),
+        Paragraph(f"Across <b>{total_thms}</b> verified Lean 4 theorems (<b>{total_decls}</b> total declarations; zero axioms in <i>MultiLevelCodes.Core</i> and <i>MultiLevelCodes.Learning</i>; standard Mathlib axioms in <i>MultiLevelCodes.Dynamics</i>), we establish: (i) conditional universal factorization (mc.encode = pi o q') and bijection uniqueness of minimal quotient codes wedged inside the finite 3-element <i>TriState</i> sweet spot (2 &lt; 3 &lt; 5); (ii) unified additive representation-burden separation (<i>unified_burden_separation</i>, finite <i>Bool</i> compositional burden 8 &lt; 17 vs. any flat 1-token exact code); (iii) sample-driven iterated survival under atomic coverage (<i>sampled_iterated_learning_survives_forever</i>) vs. two-atom omission collapse, plus constructive blind-pair discovery (<i>open_refinement_discovers_blind_pair</i>); (iv) exact decoupling phase rate lambda* and monotone <i>N</i>-interval Crawford–Sobel equivalence across all <i>N</i> cells (<i>csPartition_receiver_best_response</i>, <i>csPartition_sender_all_cells_best</i>, <i>monotone_equilibrium_implies_csPartition</i>, plus global absolute-probe truthfulness <i>probed_abs_truthful_global_min</i> once p_eff &gt;= 2b); and (v) three-premise Firewall 2 non-entailment (full {total_thms}-row theorem index in <i>paper6-universal-grammar-of-multilevel-codes.md</i> Section 8).", body_st),
         Paragraph("2. Pre-Registered MC3 (5/9) & MC4 Interventions (4/8 PASS) + Vector Synthesis", h1_st),
-        Paragraph("While MC3 exposed stochastic atom dropout without coverage guarantees (P-B1: 0.2037, P-B2: 0.0648) and weak-probe collapse (P-C3: 0.25 &lt; 0.70 yielded 2.00 symbols), MC4 demonstrates exact noise-free restoration via 3 canonical orthogonal anchors (P-B4: 1.0000, PASS), redundancy limits under 0.05 noise (P-B5: 0.1444 full vs 0.4037 injectivity, FAIL), sharp multi-symbol recovery across p_eff = 2b = 0.70 (1.00 -&gt; 7.25 -&gt; 7.60 active symbols), and exploration escape from pooled 1-message absorbing traps (P-C5: 1.00 -&gt; 7.75, PASS).", body_st),
+        Paragraph("While MC3 exposed stochastic atom dropout without coverage guarantees (P-B1: 0.2037, P-B2: 0.0648) and weak-probe collapse (P-C3: 0.25 &lt; 0.70 yielded 2.00 symbols), MC4 demonstrates exact noise-free restoration via 3 canonical orthogonal anchors (P-B4: 1.0000, PASS), redundancy limits under 0.05 noise (P-B5: 0.1444 full vs 0.4037 distinct-output ratio against 0.2056 uncovered baseline, FAIL), sharp multi-symbol recovery across p_eff = 2b = 0.70 (1.00 -&gt; 7.25 -&gt; 7.60 active symbols; myopic local partitions keep MSE 0.027511 even though continuous optimum displacement is 0), and exploration escape from pooled 1-message absorbing traps (P-C5: 1.00 -&gt; 7.75, PASS).", body_st),
         _pdf_plot_drawing_mc4(mc3, mc4),
         Spacer(1, 6),
-        Paragraph("3. Real-World Cross-Domain Empirical Benchmarks", h1_st),
     ]
 
     tbl_data = [
@@ -353,7 +352,7 @@ def build_pdf(mc3: dict, mc4: dict, total_thms: int, total_decls: int, out_path:
         ["AI-RL Compositional (P-R3)", f"Comp unseen {rlc['comp_unseen_mean']:.4f}", f"Flat unseen {rlc['flat_unseen_mean']:.4f}", "PASS"],
         ["AI-RL Biased Probes (P-R4)", f"MSE {rlb['unprobed_mse_mean']:.4f}->{rlb['probed_mse_mean']:.4f}", f"Delta {rlb['mse_reduction']:.4f}", "FAIL (<0.03)"],
     ]
-    tbl = Table(tbl_data, colWidths=[1.65 * inch, 1.8 * inch, 1.9 * inch, 1.05 * inch])
+    tbl = Table(tbl_data, colWidths=[1.65 * inch, 1.8 * inch, 1.9 * inch, 1.05 * inch], repeatRows=1)
     tbl.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f3f4f6")),
         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
@@ -362,7 +361,7 @@ def build_pdf(mc3: dict, mc4: dict, total_thms: int, total_decls: int, out_path:
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("PADDING", (0, 0), (-1, -1), 4),
     ]))
-    story.append(tbl)
+    story.append(KeepTogether([Paragraph("3. Real-World Cross-Domain Empirical Benchmarks", h1_st), tbl]))
     story.append(Spacer(1, 8))
     story.append(Paragraph("<b>Rule 2 &amp; Firewall 2 Disclosure.</b> Every failed pre-registered prediction (MC3 P-B1/P-B2/P-C2/P-C3; MC4 P-B5/P-C4/P-R1/P-R4) is reported alongside passing predictions to delineate real boundary conditions: minimal orthogonal spanning without 3x redundancy remains brittle to channel noise, deterministic best response requires exploration to escape pooled traps, and protocol optimality never entails normative worth.", body_st))
     doc.build(story)

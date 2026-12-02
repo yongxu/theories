@@ -43,8 +43,17 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode = True
+
+EXPECTED_PUB_ARTIFACTS = frozenset({
+    "papers/multilevel-optimal-codes/figures/fig1_decoupling_phase_and_lockin.svg",
+    "papers/multilevel-optimal-codes/figures/fig2_bottleneck_mc3_vs_mc4_coverage.svg",
+    "papers/multilevel-optimal-codes/figures/fig3_crawford_sobel_probes_and_rl.svg",
+    "papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.tex",
+    "papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.pdf",
+})
 
 APPROVED_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
 ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
@@ -419,25 +428,40 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
                 errors.append(f"Layer A: Recomputed MC4 scoreboard {p4_count}/{len(recomp4)} != manifest {emp4['passed']}/{emp4['total']}")
 
     pub_arts = manifest.get("publication_artifacts", [])
-    if len(pub_arts) < 5:
-        errors.append("Layer A: Manifest publication_artifacts incomplete")
+    if len(pub_arts) != len(set(pub_arts)) or set(pub_arts) != EXPECTED_PUB_ARTIFACTS:
+        errors.append(f"Layer A: Manifest publication_artifacts must be exact 5 unique expected paths (got {pub_arts!r})")
     for rel_art in pub_arts:
         ap = root / rel_art
         if not ap.is_file() or ap.stat().st_size == 0:
             errors.append(f"Layer A: Missing or empty publication artifact {rel_art}")
             continue
-        if rel_art.endswith(".svg") and "<svg" not in ap.read_text(encoding="utf-8"):
-            errors.append(f"Layer A: Invalid SVG header in {rel_art}")
-        if rel_art.endswith(".pdf") and not ap.read_bytes().startswith(b"%PDF-"):
-            errors.append(f"Layer A: Invalid PDF header in {rel_art}")
+        if rel_art.endswith(".svg"):
+            try:
+                svg_root = ET.fromstring(ap.read_text(encoding="utf-8"))
+                if not svg_root.tag.endswith("svg"):
+                    errors.append(f"Layer A: Unexpected SVG root tag {svg_root.tag!r} in {rel_art}")
+            except ET.ParseError as exc:
+                errors.append(f"Layer A: Invalid SVG XML in {rel_art}: {exc}")
+        if rel_art.endswith(".pdf"):
+            raw_pdf = ap.read_bytes()
+            if len(raw_pdf) < 3000 or not raw_pdf.startswith(b"%PDF-") or not raw_pdf.rstrip().endswith(b"%%EOF") or b"/Type /Page" not in raw_pdf:
+                errors.append(f"Layer A: Truncated or malformed PDF artifact {rel_art}")
 
     if not skip_git:
         commits = manifest["mc_provenance"]["commits"]
+        full_shas: dict[str, str] = {}
         for label, sha in commits.items():
             proc = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", sha], capture_output=True, text=True)
             if proc.returncode != 0:
                 errors.append(f"Layer A: Git commit {sha} ({label}) not found in {root}")
-        for f_k, r_k in (("mc3_freeze", "mc3_results"), ("mc4_freeze", "mc4_results")):
+            else:
+                full_shas[label] = proc.stdout.strip()
+        for f_k, r_k, forbidden_code in (
+            ("mc3_freeze", "mc3_results", "experiments/multi-level-codes-lab/sim_core.py"),
+            ("mc4_freeze", "mc4_results", "experiments/multi-level-codes-lab/mc4_core.py"),
+        ):
+            if full_shas.get(f_k) and full_shas.get(r_k) and full_shas[f_k] == full_shas[r_k]:
+                errors.append(f"Layer A: {f_k} commit must be strictly distinct from {r_k} commit")
             anc = subprocess.run(
                 ["git", "-C", str(root), "merge-base", "--is-ancestor", commits[f_k], commits[r_k]],
                 capture_output=True,
@@ -445,6 +469,13 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
             )
             if anc.returncode != 0:
                 errors.append(f"Layer A: {f_k} commit is not an ancestor of {r_k} commit")
+            code_in_freeze = subprocess.run(
+                ["git", "-C", str(root), "cat-file", "-e", f"{commits[f_k]}:{forbidden_code}"],
+                capture_output=True,
+                text=True,
+            )
+            if code_in_freeze.returncode == 0:
+                errors.append(f"Layer A: Implementation {forbidden_code} already exists in freeze commit {commits[f_k]}")
         for commit_key, rel_list in (
             ("mc3_freeze", ["experiments/multi-level-codes-lab/FREEZE-SPEC.json"]),
             (
@@ -561,8 +592,9 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
                 if "0 axioms" not in scope_low and "[]" not in scope_low:
                     errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits `0 axioms`/`[]` attribution")
             else:
-                if "mathlib" not in scope_low and "classical.choice" not in scope_low:
-                    errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits Mathlib axiom attribution")
+                missing_axs = [ax for ax in d["axioms"] if ax.lower() not in scope_low]
+                if missing_axs:
+                    errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits required axioms {missing_axs}")
             if d["kind"] == "theorem":
                 covered_theorems.add(qid)
         missing_thms = sorted(theorem_ids - covered_theorems)
@@ -570,6 +602,32 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
             errors.append(f"Layer B: Audit Table omits {len(missing_thms)} verified theorems: {missing_thms[:5]}")
         stats["covered_theorems"] = len(covered_theorems)
 
+        total_thms = manifest["generated_from_receipt"]["total_theorems"]
+        total_decls = manifest["generated_from_receipt"]["total_declarations"]
+        if str(total_thms) not in ptxt or str(total_decls) not in ptxt:
+            errors.append(f"Layer B: Paper 6 missing verified totals ({total_thms} theorems / {total_decls} decls)")
+        # Validate exact MC4 real-benchmark verdict rows and Abstract key numbers in context
+        for pid, expected_verdict in (
+            ("P-R1", "FAIL"),
+            ("P-R2", "PASS"),
+            ("P-R3", "PASS"),
+            ("P-R4", "FAIL"),
+        ):
+            row_re = re.compile(rf"\|\s*\*\*`[^`]*`\s*\(`{pid}`\)\*\*.*?\|\s*\*\*{expected_verdict}\b")
+            if not row_re.search(ptxt):
+                errors.append(f"Layer B: Paper 6 table missing or flipped verdict for `{pid}` (expected {expected_verdict})")
+        for ctx_pat, desc in (
+            (r"P-B1[^\n]*0\.2037", "Abstract P-B1 0.2037"),
+            (r"P-B2[^\n]*0\.0648", "Abstract P-B2 0.0648"),
+            (r"P-B4[^\n]*1\.0000", "Abstract/prose P-B4 1.0000"),
+            (r"P-B5[^\n]*0\.1444", "Abstract/prose P-B5 0.1444"),
+            (r"P-C4[^\n]*0\.027511", "Abstract/prose P-C4 0.027511"),
+            (r"96\.03%", "P-R1 96.03%"),
+            (r"0\.5510", "P-R2 0.5510"),
+            (r"31\.07x", "P-R2 31.07x"),
+        ):
+            if not re.search(ctx_pat, ptxt):
+                errors.append(f"Layer B: Paper 6 contextual number check failed for {desc}")
         if re.search(r"9\s*/\s*9\s+PASS|all\s+9\s+predictions\s+passed|8\s*/\s*8\s+PASS", ptxt, re.I):
             errors.append("Layer B: Paper 6 misreports 5/9 or 4/8 empirical scoreboard")
         for req_tok in ("5 / 9", "4 / 8", "P-B1", "P-B2", "P-C2", "P-C3", "P-B4", "P-B5", "P-C4", "P-C5", "P-R1", "P-R2", "P-R3", "P-R4", "symbol_optimality_never_entails_worth"):
@@ -583,6 +641,18 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
 
     if twin_path.is_file():
         ttxt = twin_path.read_text(encoding="utf-8")
+        for pid, expected_verdict in (
+            ("P-B4", "PASS"),
+            ("P-B5", "FAIL"),
+            ("P-C4", "FAIL"),
+            ("P-C5", "PASS"),
+            ("P-R1", "FAIL"),
+            ("P-R2", "PASS"),
+            ("P-R3", "PASS"),
+            ("P-R4", "FAIL"),
+        ):
+            if not re.search(rf"\|\s*\*\*`{pid}`[^|]*\|\s*\*\*{expected_verdict}\*\*", ttxt):
+                errors.append(f"Layer B: Glyph twin table missing or flipped verdict for `{pid}` (expected {expected_verdict})")
         if re.search(r"9\s*/\s*9\s+PASS|8\s*/\s*8\s+PASS", ttxt, re.I):
             errors.append("Layer B: Glyph twin misreports 5/9 or 4/8 empirical scoreboard")
         for req_tok in ("5/9", "4/8", "P-B1", "P-B2", "P-C2", "P-C3", "P-B4", "P-B5", "P-C4", "P-C5", "P-R1", "P-R2", "P-R3", "P-R4", "symbol_optimality_never_entails_worth"):

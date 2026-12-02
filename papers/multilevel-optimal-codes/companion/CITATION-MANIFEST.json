@@ -6,8 +6,8 @@
     "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/multi-level-codes-verification.json",
     "status": "passed",
     "toolchain": "leanprover/lean4:v4.30.0-rc2",
-    "total_declarations": 158,
-    "total_theorems": 109
+    "total_declarations": 164,
+    "total_theorems": 114
   },
   "mc_provenance": {
     "worktree_branch": "antigravity/mc1-multilevel-codes-20261203",
@@ -1490,7 +1490,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.decoupledBurdenR",
@@ -1503,7 +1503,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.critLambdaR",
@@ -1516,7 +1516,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.real_decoupling_critical_rate",
@@ -1529,7 +1529,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.real_zero_drift_always_favors_surface",
@@ -1542,7 +1542,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.log2",
@@ -1555,7 +1555,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.log2_pow_nat",
@@ -1568,7 +1568,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.log2_ge_one_of_ge_two",
@@ -1581,7 +1581,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.flat_hierarchy_log_bits_vs_compositional",
@@ -1594,7 +1594,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.log2_two_eq_one",
@@ -1607,7 +1607,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.log_bits_concrete_witness",
@@ -1620,7 +1620,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.CSPartition",
@@ -1633,7 +1633,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.crawford_sobel_closed_form",
@@ -1646,7 +1646,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.crawford_sobel_partition_ceiling",
@@ -1659,7 +1659,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.crawford_sobel_quarter_bias_forces_babbling",
@@ -1672,7 +1672,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.twoIntervalBoundary",
@@ -1685,7 +1685,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.crawford_sobel_two_interval_exists",
@@ -1698,7 +1698,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.twoIntervalAction",
@@ -1711,7 +1711,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.quadAntideriv",
@@ -1724,7 +1724,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.quadIntervalLoss_eq_midpoint_plus_variance",
@@ -1737,7 +1737,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.twoInterval_receiver_best_response",
@@ -1750,7 +1750,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.senderQuadLoss",
@@ -1763,7 +1763,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.twoInterval_sender_incentive_compatible",
@@ -1776,7 +1776,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.probedSenderLoss",
@@ -1789,7 +1789,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.probed_quadratic_loss_effective_bias",
@@ -1802,7 +1802,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.probed_truthful_once_double_bias",
@@ -1815,7 +1815,7 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff",
@@ -1828,72 +1828,150 @@
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
+    },
+    {
+      "qualified_id": "MultiLevelCodes.Dynamics.probedAbsSenderLoss",
+      "module": "MultiLevelCodes.Dynamics",
+      "kind": "def",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
+      "line": 362,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
+    },
+    {
+      "qualified_id": "MultiLevelCodes.Dynamics.probed_abs_truthful_global_min",
+      "module": "MultiLevelCodes.Dynamics",
+      "kind": "theorem",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
+      "line": 368,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.cellMidpoint",
       "module": "MultiLevelCodes.Dynamics",
       "kind": "def",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
-      "line": 364,
+      "line": 393,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.csPartition_receiver_best_response",
       "module": "MultiLevelCodes.Dynamics",
       "kind": "theorem",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
-      "line": 370,
+      "line": 400,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.csPartition_sender_incentive_compatible",
       "module": "MultiLevelCodes.Dynamics",
       "kind": "theorem",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
-      "line": 396,
+      "line": 426,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.monotone_equilibrium_implies_csPartition",
       "module": "MultiLevelCodes.Dynamics",
       "kind": "theorem",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
-      "line": 437,
+      "line": 467,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     },
     {
       "qualified_id": "MultiLevelCodes.Dynamics.monotone_equilibrium_quarter_bias_babbling",
       "module": "MultiLevelCodes.Dynamics",
       "kind": "theorem",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
-      "line": 469,
+      "line": 499,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "sha256_file": "926861f2e794a1eafbe60a456d15c984ab1c2118ac645df0bc1e995600749308"
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
+    },
+    {
+      "qualified_id": "MultiLevelCodes.Dynamics.csPartition_mono_le",
+      "module": "MultiLevelCodes.Dynamics",
+      "kind": "theorem",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
+      "line": 511,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
+    },
+    {
+      "qualified_id": "MultiLevelCodes.Dynamics.csPartition_sender_step_right",
+      "module": "MultiLevelCodes.Dynamics",
+      "kind": "theorem",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
+      "line": 523,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
+    },
+    {
+      "qualified_id": "MultiLevelCodes.Dynamics.csPartition_sender_step_left",
+      "module": "MultiLevelCodes.Dynamics",
+      "kind": "theorem",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
+      "line": 546,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
+    },
+    {
+      "qualified_id": "MultiLevelCodes.Dynamics.csPartition_sender_all_cells_best",
+      "module": "MultiLevelCodes.Dynamics",
+      "kind": "theorem",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
+      "line": 570,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sha256_file": "03d3b56ca5c845131e04c078d1d3ca08cdc40f3f87f7508987656520d1136ec5"
     }
   ]
 }

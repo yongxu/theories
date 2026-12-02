@@ -358,7 +358,36 @@ theorem probed_effective_bias_below_quarter_iff (b pEff : ℝ) :
     b - pEff / 2 < (1 : ℝ) / 4 ↔ 2 * (b - (1 : ℝ) / 4) < pEff := by
   constructor <;> intro h <;> linarith
 
-/-! ## Section 5: General `N`-Interval Crawford–Sobel ↔ Bayes–Nash Equilibrium Equivalence -/
+/-- Symmetric absolute-deviation probed sender loss matching `mc4_core.py` (`(a - (s + b))^2 + pEff * |a - s|`). -/
+noncomputable def probedAbsSenderLoss (s a b pEff : ℝ) : ℝ :=
+  (a - (s + b)) ^ 2 + pEff * |a - s|
+
+/-- **Global Truthful Optimality Under Absolute Probes (`probed_abs_truthful_global_min`):**
+For ALL `a : ℝ` (both `s ≤ a` and `a < s`), when `0 ≤ b`, `0 ≤ pEff`, and `2 * b ≤ pEff`, truthful
+action `a = s` globally minimizes `probedAbsSenderLoss` (effective bias displacement `max(b - pEff / 2, 0) = 0`). -/
+theorem probed_abs_truthful_global_min (s a b pEff : ℝ)
+    (hb : 0 ≤ b) (hp : 0 ≤ pEff) (hThreshold : 2 * b ≤ pEff) :
+    probedAbsSenderLoss s s b pEff ≤ probedAbsSenderLoss s a b pEff := by
+  dsimp only [probedAbsSenderLoss]
+  rw [sub_self, abs_zero, mul_zero, add_zero]
+  rcases le_or_gt s a with hGe | hLt
+  · have hEqAbs : |a - s| = a - s := abs_of_nonneg (sub_nonneg.mpr hGe)
+    rw [hEqAbs]
+    have hBase := probed_truthful_once_double_bias s a b pEff hGe hThreshold
+    dsimp only [probedSenderLoss] at hBase
+    have hZ : (s - (s + b)) ^ 2 + pEff * (s - s) = (s - (s + b)) ^ 2 := by ring
+    linarith
+  · have hEqAbs : |a - s| = -(a - s) := abs_of_neg (sub_neg.mpr hLt)
+    rw [hEqAbs]
+    have hDiffPos : 0 < s - a := sub_pos.mpr hLt
+    have hAlg :
+        (a - (s + b)) ^ 2 + pEff * (s - a) - (s - (s + b)) ^ 2 =
+          (s - a) ^ 2 + (2 * b + pEff) * (s - a) := by ring
+    have hLin : 0 ≤ (2 * b + pEff) * (s - a) := mul_nonneg (by linarith) (le_of_lt hDiffPos)
+    have hSq : 0 ≤ (s - a) ^ 2 := sq_nonneg _
+    linarith
+
+/-! ## Section 5: Monotone `N`-Interval Partition Equilibria ↔ `CSPartition` -/
 
 /-- Posterior-mean action of cell `i` (`[a i, a (i + 1)]`) under Uniform[0, 1]. -/
 noncomputable def cellMidpoint (a : Nat → ℝ) (i : Nat) : ℝ :=
@@ -366,7 +395,8 @@ noncomputable def cellMidpoint (a : Nat → ℝ) (i : Nat) : ℝ :=
 
 /-- **General `N`-Interval Receiver Posterior-Mean Optimality (`csPartition_receiver_best_response`):**
 For ANY `CSPartition b N a` and ANY cell `i < N`, `cellMidpoint a i` uniquely minimizes Uniform[0, 1]
-quadratic loss over `[a i, a (i + 1)]`, achieving exact cell MSE `(a (i + 1) - a i)^3 / 12`. -/
+quadratic loss over `[a i, a (i + 1)]`, achieving exact **integrated cell loss**
+`(a (i + 1) - a i)^3 / 12` (corresponding to conditional cell MSE `(a (i + 1) - a i)^2 / 12`). -/
 theorem csPartition_receiver_best_response {b : ℝ} {N : Nat} {a : Nat → ℝ}
     (P : CSPartition b N a) (i : Nat) (hi : i < N) :
     (∀ act : ℝ,
@@ -477,5 +507,73 @@ theorem monotone_equilibrium_quarter_bias_babbling {b : ℝ} {N : Nat} {a : Nat 
   have ⟨P⟩ := monotone_equilibrium_implies_csPartition
     (lt_of_lt_of_le (by norm_num) hb) h0 hN1 hMono hIndiffEq
   crawford_sobel_quarter_bias_forces_babbling hb hN P
+
+theorem csPartition_mono_le {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) : ∀ {m n : Nat}, m ≤ n → n ≤ N → a m ≤ a n
+  | m, 0, hmn, _ => by
+    have hm0 : m = 0 := Nat.le_zero.mp hmn
+    rw [hm0]
+  | m, n + 1, hmn, hnN => by
+    rcases Nat.eq_or_lt_of_le hmn with rfl | hLt
+    · exact le_refl _
+    · have hmn' : m ≤ n := Nat.le_of_lt_succ hLt
+      have hStep : a n < a (n + 1) := P.hMono n (Nat.lt_of_lt_of_le (Nat.lt_succ_self n) hnN)
+      exact le_trans (csPartition_mono_le P hmn' (Nat.le_trans (Nat.le_succ n) hnN)) (le_of_lt hStep)
+
+theorem csPartition_sender_step_right {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) {i : Nat} (s : ℝ) :
+    ∀ k, i ≤ k → k < N → s ≤ a (i + 1) →
+      senderQuadLoss b s (cellMidpoint a i) ≤ senderQuadLoss b s (cellMidpoint a k)
+  | 0, hik, _, _ => by
+    have hi0 : i = 0 := Nat.le_zero.mp hik
+    rw [hi0]
+  | k + 1, hik, hkN, hs => by
+    rcases Nat.eq_or_lt_of_le hik with rfl | hLt
+    · exact le_refl _
+    · have hik' : i ≤ k := Nat.le_of_lt_succ hLt
+      have hkN0 : k < N := Nat.lt_trans (Nat.lt_succ_self k) hkN
+      have ih := csPartition_sender_step_right P s k hik' hkN0 hs
+      have hLeIndiff : a (i + 1) ≤ a (k + 1) :=
+        csPartition_mono_le P (Nat.succ_le_succ hik') (le_of_lt hkN)
+      have hsLe : s ≤ a (k + 1) := le_trans hs hLeIndiff
+      have hIC := csPartition_sender_incentive_compatible P k hkN s
+      have hStepLe : senderQuadLoss b s (cellMidpoint a k) ≤ senderQuadLoss b s (cellMidpoint a (k + 1)) := by
+        rcases eq_or_lt_of_le hsLe with hEq | hStrict
+        · exact le_of_eq (hIC.2.1 hEq)
+        · exact le_of_lt (hIC.2.2.1 hStrict)
+      exact le_trans ih hStepLe
+
+theorem csPartition_sender_step_left {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) {j : Nat} (s : ℝ) :
+    ∀ i, j ≤ i → i < N → a i ≤ s →
+      senderQuadLoss b s (cellMidpoint a i) ≤ senderQuadLoss b s (cellMidpoint a j)
+  | 0, hji, _, _ => by
+    have hj0 : j = 0 := Nat.le_zero.mp hji
+    rw [hj0]
+  | k + 1, hji, hkN, hs => by
+    rcases Nat.eq_or_lt_of_le hji with rfl | hLt
+    · exact le_refl _
+    · have hjk : j ≤ k := Nat.le_of_lt_succ hLt
+      have hkN0 : k < N := Nat.lt_trans (Nat.lt_succ_self k) hkN
+      have haMono : a k < a (k + 1) := P.hMono k hkN0
+      have ih := csPartition_sender_step_left P s k hjk hkN0 (le_trans (le_of_lt haMono) hs)
+      have hIC := csPartition_sender_incentive_compatible P k hkN s
+      have hStepLe : senderQuadLoss b s (cellMidpoint a (k + 1)) ≤ senderQuadLoss b s (cellMidpoint a k) := by
+        rcases eq_or_lt_of_le hs with hEq | hStrict
+        · exact le_of_eq (hIC.2.1 hEq.symm).symm
+        · exact le_of_lt (hIC.2.2.2 hStrict)
+      exact le_trans hStepLe ih
+
+/-- **All-Cell Global Sender Incentive Compatibility (`csPartition_sender_all_cells_best`):**
+Any type `s ∈ [a i, a (i + 1)]` weakly prefers `cellMidpoint a i` over EVERY cell `j < N`
+(both left `j ≤ i` and right `i ≤ j`), strengthening adjacent indifference to all-message deviations. -/
+theorem csPartition_sender_all_cells_best {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) (i : Nat) (hi : i < N) (s : ℝ)
+    (hLow : a i ≤ s) (hHigh : s ≤ a (i + 1)) :
+    ∀ j, j < N → senderQuadLoss b s (cellMidpoint a i) ≤ senderQuadLoss b s (cellMidpoint a j) := by
+  intro j hjN
+  rcases le_or_gt i j with hij | hji
+  · exact csPartition_sender_step_right P s j hij hjN hHigh
+  · exact csPartition_sender_step_left P s i (le_of_lt hji) hi hLow
 
 end MultiLevelCodes.Dynamics
