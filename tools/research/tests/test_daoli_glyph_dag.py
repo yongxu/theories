@@ -24,7 +24,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
         self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "2.3.0")
+        self.assertEqual(data.get("schema_version"), "2.4.0")
         self.assertEqual(metrics["reduplicatives_count"], 10)
         self.assertEqual(metrics["structural_compounds_count"], 22)
         self.assertEqual(metrics["legacy_bridge_count"], 7)
@@ -40,12 +40,14 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["wisdom_eth"], 23)
         self.assertEqual(metrics["wisdom_dual"], 6)
         self.assertEqual(metrics["wisdom_firewall_theorems"], 27)
-        self.assertEqual(metrics["native_core_thms"], 27)
+        self.assertEqual(metrics["native_core_thms"], 41)
         self.assertEqual(metrics["native_periph_thms"], 10)
-        self.assertEqual(metrics["native_total_thms"], 37)
-        self.assertEqual(metrics["native_join_count"], 5)
-        self.assertEqual(metrics["native_unexpanders"], 35)
+        self.assertEqual(metrics["native_synth_thms"], 10)
+        self.assertEqual(metrics["native_total_thms"], 61)
+        self.assertEqual(metrics["native_join_count"], 7)
+        self.assertEqual(metrics["native_unexpanders"], 52)
         self.assertGreaterEqual(metrics["native_rfl_checks"], 6)
+        self.assertEqual(metrics["native_rosetta_slots"], 14)
 
     def test_rendered_atlas_treatise_and_sa_context_match_generator_on_disk(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
@@ -199,6 +201,14 @@ class DaoliGlyphDagTests(unittest.TestCase):
         bad_nat_ax["native_kernel_bindings"][0]["expected_axioms"] = "standard"
         errs_nax, _, _ = dgd.verify_data(bad_nat_ax, dgd.ROOT, decl_map)
         self.assertTrue(any("must expect expected_axioms='zero'" in e for e in errs_nax), errs_nax)
+
+        # 12. Check 19 tamper rejection (missing Rosetta slot K8)
+        bad_nat_slot = copy.deepcopy(data)
+        for b in bad_nat_slot["native_kernel_bindings"]:
+            if b["rosetta_slot"] == "K8":
+                b["rosetta_slot"] = "K7"
+        errs_nslot, _, _ = dgd.verify_data(bad_nat_slot, dgd.ROOT, decl_map)
+        self.assertTrue(any("Native Rosetta full-spine gap (Check 19)" in e and "K8" in e for e in errs_nslot), errs_nslot)
 
 
 if __name__ == "__main__":

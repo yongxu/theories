@@ -2,9 +2,9 @@
 
 [English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供原生 `字 × 数学` Lean 4 核心脊梁（`27` 条 `0`-axiom + `10` 条外核 + `1:1` ASCII 镜像 + `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。
+> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作空间 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。
 
-## 一、18 重自动化校验 Scorecard
+## 一、19 重自动化校验 Scorecard
 
 | 校验项目 | 实测指标 | 约束要求 | 状态 |
 | :--- | :--- | :--- | :---: |
@@ -14,7 +14,7 @@
 | 4. 递归定义 `0 OOV` | `203/203` 定义式零未定义字 | 严格落于下层形式字与胶水集 | PASS |
 | 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..14`（`{0: 30, 1: 25, 2: 25, 3: 21, 4: 26, 5: 24, 6: 17, 7: 19, 8: 12, 9: 10, 10: 9, 11: 6, 12: 3, 13: 5, 14: 1}`） | 严格偏序展开 | PASS |
 | 6. 极核全活跃 + 防火墙 2 | `30/30` 极核后代 `> 0`；Stratum-3 (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
-| 7. 实仓 Lean 4 全检 | **`173`** 模块 / **`562`** 实名声明 100% 命中 | 直接扫描现仓 `.lean` 源码 | PASS |
+| 7. 实仓 Lean 4 全检 | **`174`** 模块 / **`586`** 实名声明 100% 命中 | 直接扫描现仓 `.lean` 源码 | PASS |
 | 8. 定理 + 支柱 + 《道理经》 | **`88/88`** 定理、`12/12` 支柱、`40/40` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |
 | 9. 四重操作角色分类 | `Map=133` · `Projection=54` · `Construction=43` · `Orientation=3` | 严格区分规律、切面、解法与立向 | PASS |
 | 10. 叠词/复合词代数层 | `AA` 叠词 **`10`** 项 · `AB` 复合词 **`22`** 项（`0 OOV`） | `Δ\|GLYPHS\|=0` 合词不造新字 | PASS |
@@ -24,8 +24,9 @@
 | 14. L2-Display ↔ L2-Lean 双向同步 | **`20/20`** 定理 1:1 对应（`Core 12` `0`-axiom + `Periphery 8`） | 防 L2 规范与实编 Lean 漂移 | PASS |
 | 15. 古典智慧 4D 正交总谱 | **`198`** 字（`169M/23E/6D`，`Δ\|ROOTS\|=0`，`0` OOV，`0` 环，深 `≤17`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |
 | 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`27/27`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |
-| 17. 原生字数内核 × ASCII 镜像 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`27`**（`0` 公理，`6` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`10`**（标准三公理）= **`37`** 条（`5` 跨层原生合一 + `4` 原生证明 + `28` 零拷贝桥接） | `1:1` `Daoli.EN` 镜像；零 `生/计/愿` 力学标识符 | PASS |
-| 18. 原生内核 `0 OOV` 与 InfoView 反展开 | **`39`** 汉字原语与 **`37`** 定理全落 `307` 闭集（`0 OOV`）；**`35`** 个 `@[app_unexpander]` | `Δ\|ROOTS\|=0, Δ\|GLYPHS\|=0`；证明目标双向渲染字数记号 | PASS |
+| 17. 原生字数内核 × ASCII 镜像 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`41`**（`0` 公理，`6` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`10`** + [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`10`** = **`61`** 条（`7` 跨层原生合一 + `6` 原生证明 + `48` 零拷贝桥接） | `1:1` `Daoli.EN` 镜像；零 `生/计/愿` 力学标识符 | PASS |
+| 18. 原生内核 `0 OOV` 与 InfoView 反展开 | **`58`** 汉字原语与 **`61`** 定理全落 `307` 闭集（`0 OOV`）；**`52`** 个 `@[app_unexpander]` | `Δ\|ROOTS\|=0, Δ\|GLYPHS\|=0`；证明目标双向渲染字数记号 | PASS |
+| 19. 全脊梁 `12/12` Rosetta 槽位覆盖 | **`14/14`**（`K1–K12` + `F1` + `F2` 100% 命中，含 `«码易律不异»` / `«通而不封»` / `«四盾判真伪»`） | 融洽而不封；破假数学与假道理 | PASS |
 
 ## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `233` 形式字）
 
