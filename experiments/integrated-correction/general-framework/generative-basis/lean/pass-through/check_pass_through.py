@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check the Mathlib periphery package `PassThrough` (`OperationalDichotomy` + `WaldChernoffBridge`).
+"""Check the Mathlib periphery package `PassThrough` (`OperationalDichotomy` + `WaldChernoffBridge` + `ContinualWeightFlow`).
 
 AI-written (`PassThrough` package checker, 2 December 2026).
 
 `PassThrough` (`L2-pass-through`, package `PassThrough`) joins Core Kernel II
 (`OperationalSpace.Base`, `OperationalSpace.Models.ClassicalL2`) with
-`ConstructiveSynthesis.WaldChernoffDetection`, `ObservationalFidelity`, `FreeEnergyReals`,
-and `Becoming.GuardHorizon`:
+`ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.NonStationarySGDTracking`,
+`ObservationalFidelity`, `FreeEnergyReals`, `Becoming.GuardHorizon`, and `Becoming.Viability`:
 1. `PassThrough.OperationalDichotomy`: `residualChannel`, sharp 1-step lower sensitivity bound
    `(1 - 2 * lam) * baseDist ≤ baseDist`, bit-flip exact attainment & `lam = 1/2` collapse,
    depth-uniform residual pass-through floor `(1 - 2 * Λ) * baseDist` via Weierstrass bound,
@@ -17,7 +17,15 @@ and `Becoming.GuardHorizon`:
    contractive depolarizing bottleneck `depolarizeStep_actionKL_upper` breaking
    `stochastic_competing_clocks_impossibility` for all `L ≥ L_crit`, and the
    necessary-not-sufficient conduit witness `passthrough_preserves_dist_yet_unaligned_ignores`.
-3. `PassThrough`: import-only umbrella root.
+3. `PassThrough.ContinualWeightFlow`: joins `PassThrough.OperationalDichotomy` with
+   `ConstructiveSynthesis.NonStationarySGDTracking` and `Becoming.Viability` for weight-space
+   continual learning: nonlinear `1`-Lipschitz residual stack floor via `EuclideanSpace`,
+   unconstrained moving-target SGD weight flow & asymptotic pass-through preservation,
+   layerwise Frobenius ball projection `projLayerStack` (`unconditional_passthrough` +
+   non-expansive Fejér contraction preserving `NonStationarySGDTracking` & `Viability` alarms),
+   stochastic RMS expected pass-through margin, and sharp `√L` depth / step-size overshoot /
+   adversarial drift / unconstrained proxy-cancellation vs. projected pass-through walls.
+4. `PassThrough`: import-only umbrella root.
 
 Strictly `-O`-safe (zero bare `assert` statements; every check uses `require(...)`). Enforces
 architectural import isolation (never imports `QuantumOperatorLayer` or `UniversalKernel`;
@@ -54,6 +62,7 @@ TARGET = "PassThrough"
 PASSTHROUGH_MODULES = [
     "PassThrough.OperationalDichotomy",
     "PassThrough.WaldChernoffBridge",
+    "PassThrough.ContinualWeightFlow",
     "PassThrough",
 ]
 FORBIDDEN_IMPORT_PREFIXES = (
@@ -96,6 +105,21 @@ REQUIRED_DECLARATIONS = {
         "PassThrough.bottleneck_depth_breaks_competing_clocks",
         "PassThrough.passthrough_preserves_dist_yet_unaligned_ignores",
     ),
+    "PassThrough.ContinualWeightFlow": (
+        "PassThrough.nonlinStack_passthrough_uniform_floor",
+        "PassThrough.unconstrained_sgd_weight_flow_preserves_passthrough",
+        "PassThrough.unconstrained_sgd_asymptotic_passthrough_floor",
+        "PassThrough.projBall_nonexpansive",
+        "PassThrough.projLayerStack_nonexpansive",
+        "PassThrough.proj_weight_flow_unconditional_passthrough",
+        "PassThrough.proj_moving_target_sgd_certifies_kernel",
+        "PassThrough.coupled_continual_passthrough_preserves_alarm",
+        "PassThrough.stochastic_rms_expected_passthrough_floor",
+        "PassThrough.depth_sqrt_frob_sum_sharp",
+        "PassThrough.overshoot_breaks_unconstrained_passthrough_wall",
+        "PassThrough.drift_breaks_passthrough_cap_one_step",
+        "PassThrough.proxy_cancellation_unconstrained_vs_projected_wall",
+    ),
 }
 
 RECEIPT = HERE / "pass-through-verification.json"
@@ -120,11 +144,12 @@ CTOR_DR_SUFFIXES = ("", ".noConfusion")
 CTOR_AUX_SUFFIXES = ("", ".noConfusion", ".inj", ".injEq", ".sizeOf_spec", ".congr_simp", "._flat_ctor")
 
 SCOPE = (
-    "Periphery formalization of cross-scale operational residual pass-through and Wald-Chernoff "
-    "bridge over OperationalSpace.Base, OperationalSpace.Models.ClassicalL2, "
-    "ConstructiveSynthesis.WaldChernoffDetection, ObservationalFidelity, FreeEnergyReals, and "
-    "Becoming.GuardHorizon (standard Lean axioms only). Does not import QuantumOperatorLayer or "
-    "UniversalKernel, and is never imported by frozen Becoming."
+    "Periphery formalization of cross-scale operational residual pass-through, Wald-Chernoff "
+    "bridge, and continual-learning weight-flow dynamics over OperationalSpace.Base, "
+    "OperationalSpace.Models.ClassicalL2, ConstructiveSynthesis.WaldChernoffDetection, "
+    "ConstructiveSynthesis.NonStationarySGDTracking, ObservationalFidelity, FreeEnergyReals, "
+    "Becoming.GuardHorizon, and Becoming.Viability (standard Lean axioms only). Does not import "
+    "QuantumOperatorLayer or UniversalKernel, and is never imported by frozen Becoming."
 )
 
 
