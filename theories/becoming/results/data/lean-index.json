@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2531,
-    "distinct_byte_contents": 2149,
+    "lean_paths": 2535,
+    "distinct_byte_contents": 2153,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1342
+      "working-source": 1346
     },
-    "working_named_theorem_lemma_occurrences": 43489,
-    "working_explicit_named_declaration_occurrences": 64619,
+    "working_named_theorem_lemma_occurrences": 43617,
+    "working_explicit_named_declaration_occurrences": 64801,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 128,
+      "becoming-periphery": 132,
       "becoming-ring": 19,
       "concern": 15,
       "core": 151,
@@ -21029,6 +21029,42 @@
         "RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes.lean",
+      "sha256": "774dd97b13c41202b052f8507fd099777080f38a230633cefb2ef22fad7acdd4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean",
+      "sha256": "7dc801e4676c9219a06c3a0c78703cd72b5741bc1733d01349aca34eb83c40e4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
+      "sha256": "5a82d7363a3b402b0681acdb96680afe4849b36a0fda5110ebac832fa0a58f4b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean",
+      "sha256": "bd3c34fd221402f13a8af330857116117696d9cd6bc4606543eb2fe93a6180c5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -255793,6 +255829,347 @@
       },
       "print_axioms_commands": 7
     },
+    "5a82d7363a3b402b0681acdb96680afe4849b36a0fda5110ebac832fa0a58f4b": {
+      "byte_size": 39584,
+      "line_count": 783,
+      "imports": [
+        "MultiLevelCodes.Core",
+        "MultiLevelCodes.Learning",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "surfaceBurdenR",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.surfaceBurdenR",
+          "line": 37
+        },
+        {
+          "kind": "def",
+          "name": "decoupledBurdenR",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.decoupledBurdenR",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "critLambdaR",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.critLambdaR",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "real_decoupling_critical_rate",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.real_decoupling_critical_rate",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "real_zero_drift_always_favors_surface",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.real_zero_drift_always_favors_surface",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "log2",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "log2_pow_nat",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_pow_nat",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "log2_ge_one_of_ge_two",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_ge_one_of_ge_two",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_hierarchy_log_bits_vs_compositional",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.flat_hierarchy_log_bits_vs_compositional",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "log2_two_eq_one",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_two_eq_one",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "log_bits_concrete_witness",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log_bits_concrete_witness",
+          "line": 132
+        },
+        {
+          "kind": "structure",
+          "name": "CSPartition",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.CSPartition",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_closed_form",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_closed_form",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_partition_ceiling",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_partition_ceiling",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_quarter_bias_forces_babbling",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_quarter_bias_forces_babbling",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "twoIntervalBoundary",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoIntervalBoundary",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_two_interval_exists",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_two_interval_exists",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "twoIntervalAction",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoIntervalAction",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "quadAntideriv",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.quadAntideriv",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "quadIntervalLoss_eq_midpoint_plus_variance",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.quadIntervalLoss_eq_midpoint_plus_variance",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "twoInterval_receiver_best_response",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoInterval_receiver_best_response",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "senderQuadLoss",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.senderQuadLoss",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "twoInterval_sender_incentive_compatible",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoInterval_sender_incentive_compatible",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "probedSenderLoss",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probedSenderLoss",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_quadratic_loss_effective_bias",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_quadratic_loss_effective_bias",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_truthful_once_double_bias",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_truthful_once_double_bias",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_effective_bias_below_quarter_iff",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff",
+          "line": 358
+        },
+        {
+          "kind": "def",
+          "name": "singleGenMissProb",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.singleGenMissProb",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "randomSurvivalProb",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.randomSurvivalProb",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "singleGenMissProb_pos_and_lt_one",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.singleGenMissProb_pos_and_lt_one",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "random_sampling_survival_decays_geometrically",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.random_sampling_survival_decays_geometrically",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "random_sampling_vs_primer_separation",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.random_sampling_vs_primer_separation",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "absProbedSenderLoss",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.absProbedSenderLoss",
+          "line": 439
+        },
+        {
+          "kind": "structure",
+          "name": "ProbedCSPartition",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.ProbedCSPartition",
+          "line": 444
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_indifference_step",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_indifference_step",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_step_gap_ge",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_step_gap_ge",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_step_diff_ge",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_step_diff_ge",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_boundary_lower_bound",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_boundary_lower_bound",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_below_two_bias_caps_resolution",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_below_two_bias_caps_resolution",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_mc3_point_caps_at_two",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two",
+          "line": 549
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_collapse_below_escape_threshold",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold",
+          "line": 561
+        },
+        {
+          "kind": "def",
+          "name": "probedTwoIntervalBoundary",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probedTwoIntervalBoundary",
+          "line": 574
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_two_interval_exact_equilibrium",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_two_interval_exact_equilibrium",
+          "line": 583
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_mc3_two_interval_numbers",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_mc3_two_interval_numbers",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_strict_global_truthful_of_ge_two_bias",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias",
+          "line": 643
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_global_truthful_iff",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_global_truthful_iff",
+          "line": 671
+        },
+        {
+          "kind": "def",
+          "name": "gridPoint",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridPoint",
+          "line": 693
+        },
+        {
+          "kind": "def",
+          "name": "gridLeftMean",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridLeftMean",
+          "line": 697
+        },
+        {
+          "kind": "def",
+          "name": "gridRightMean",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridRightMean",
+          "line": 701
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_left_block_sum_eq",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.grid_left_block_sum_eq",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_right_block_sum_eq",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.grid_right_block_sum_eq",
+          "line": 716
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_grid_quarter_bias_knife_edge",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.finite_grid_quarter_bias_knife_edge",
+          "line": 733
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "structure": 2,
+        "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5a8a2765ca5ede5dbf66071c18c80e960fd270009ba42ff30b02312b870ffa8b": {
       "byte_size": 27994,
       "line_count": 506,
@@ -339120,6 +339497,25 @@
       },
       "print_axioms_commands": 0
     },
+    "774dd97b13c41202b052f8507fd099777080f38a230633cefb2ef22fad7acdd4": {
+      "byte_size": 683,
+      "line_count": 14,
+      "imports": [
+        "MultiLevelCodes.Core",
+        "MultiLevelCodes.Learning",
+        "MultiLevelCodes.Dynamics"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "77715de6a6bfe7ea60bf58c6d409444b1f0c171a1f3fae80c15ff92f2fa8d47b": {
       "byte_size": 5229,
       "line_count": 94,
@@ -353132,6 +353528,533 @@
       "declaration_counts": {
         "def": 1,
         "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "7dc801e4676c9219a06c3a0c78703cd72b5741bc1733d01349aca34eb83c40e4": {
+      "byte_size": 61064,
+      "line_count": 1202,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.JoiningCodes",
+        "Becoming.SharedCodes",
+        "Becoming.PerformativeRecognition",
+        "Becoming.EvaluativeIndependence",
+        "OpenOntology.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "exactProtocol_alphabet_lower_bound",
+          "qualified_name_hint": "MultiLevelCodes.Core.exactProtocol_alphabet_lower_bound",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "alphabet_too_small_forces_blindness",
+          "qualified_name_hint": "MultiLevelCodes.Core.alphabet_too_small_forces_blindness",
+          "line": 80
+        },
+        {
+          "kind": "structure",
+          "name": "MinimalCanonicalCode",
+          "qualified_name_hint": "MultiLevelCodes.Core.MinimalCanonicalCode",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "minimalCode_universal_factorization",
+          "qualified_name_hint": "MultiLevelCodes.Core.minimalCode_universal_factorization",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "minimalCodes_unique_up_to_iso",
+          "qualified_name_hint": "MultiLevelCodes.Core.minimalCodes_unique_up_to_iso",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "communication_sweet_spot_sandwich",
+          "qualified_name_hint": "MultiLevelCodes.Core.communication_sweet_spot_sandwich",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "triLive",
+          "qualified_name_hint": "MultiLevelCodes.Core.triLive",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_ne_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Core.nat_ne_of_lt",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "triSep",
+          "qualified_name_hint": "MultiLevelCodes.Core.triSep",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "triExact",
+          "qualified_name_hint": "MultiLevelCodes.Core.triExact",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "sweetSpot_concrete_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.sweetSpot_concrete_witness",
+          "line": 206
+        },
+        {
+          "kind": "inductive",
+          "name": "TriState",
+          "qualified_name_hint": "MultiLevelCodes.Core.TriState",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "TriState.coarseBool",
+          "qualified_name_hint": "MultiLevelCodes.Core.TriState.coarseBool",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "triState_sep",
+          "qualified_name_hint": "MultiLevelCodes.Core.triState_sep",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "sweetSpot_finite_carrier_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.sweetSpot_finite_carrier_witness",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "levelLive",
+          "qualified_name_hint": "MultiLevelCodes.Core.levelLive",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "list_eq_of_getNat_eq",
+          "qualified_name_hint": "MultiLevelCodes.Core.list_eq_of_getNat_eq",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "levelContextEq_implies_eq",
+          "qualified_name_hint": "MultiLevelCodes.Core.levelContextEq_implies_eq",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "allWords_context_separated_aux",
+          "qualified_name_hint": "MultiLevelCodes.Core.allWords_context_separated_aux",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "allWords_context_separated",
+          "qualified_name_hint": "MultiLevelCodes.Core.allWords_context_separated",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_hierarchy_alphabet_exponential_lower_bound",
+          "qualified_name_hint": "MultiLevelCodes.Core.flat_hierarchy_alphabet_exponential_lower_bound",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_two_pow",
+          "qualified_name_hint": "MultiLevelCodes.Core.lt_two_pow",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "pow_le_pow_left_nat",
+          "qualified_name_hint": "MultiLevelCodes.Core.pow_le_pow_left_nat",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_vocabulary_hits_capacity_wall",
+          "qualified_name_hint": "MultiLevelCodes.Core.flat_vocabulary_hits_capacity_wall",
+          "line": 349
+        },
+        {
+          "kind": "structure",
+          "name": "CompEncoder",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "CompEncoder.encode",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.encode_append",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_append",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.encode_inj",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_inj",
+          "line": 374
+        },
+        {
+          "kind": "def",
+          "name": "concatJoining",
+          "qualified_name_hint": "MultiLevelCodes.Core.concatJoining",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.lifts_concatJoining",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.lifts_concatJoining",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.exact_all_levels",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.exact_all_levels",
+          "line": 397
+        },
+        {
+          "kind": "def",
+          "name": "compGrammarUpkeep",
+          "qualified_name_hint": "MultiLevelCodes.Core.compGrammarUpkeep",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.encode_length",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_length",
+          "line": 406
+        },
+        {
+          "kind": "structure",
+          "name": "BoundedCompEncoder",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "BoundedCompEncoder.encode",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "BoundedCompEncoder.encode_append",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_append",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "BoundedCompEncoder.encode_length",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_length",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "BoundedCompEncoder.encode_inj_on",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_inj_on",
+          "line": 431
+        },
+        {
+          "kind": "def",
+          "name": "boolBoundedEncoder",
+          "qualified_name_hint": "MultiLevelCodes.Core.boolBoundedEncoder",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_code_escapes_exponential_wall",
+          "qualified_name_hint": "MultiLevelCodes.Core.compositional_code_escapes_exponential_wall",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_compositional_dictionary_separation",
+          "qualified_name_hint": "MultiLevelCodes.Core.bounded_compositional_dictionary_separation",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_vs_flat_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.compositional_vs_flat_witness",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "boolBounded_separation_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.boolBounded_separation_witness",
+          "line": 523
+        },
+        {
+          "kind": "structure",
+          "name": "EcologyParams",
+          "qualified_name_hint": "MultiLevelCodes.Core.EcologyParams",
+          "line": 540
+        },
+        {
+          "kind": "def",
+          "name": "surfaceTotalBurden",
+          "qualified_name_hint": "MultiLevelCodes.Core.surfaceTotalBurden",
+          "line": 547
+        },
+        {
+          "kind": "def",
+          "name": "decoupledTotalBurden",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupledTotalBurden",
+          "line": 550
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_lt_add_iff_left",
+          "qualified_name_hint": "MultiLevelCodes.Core.nat_add_lt_add_iff_left",
+          "line": 553
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupling_phase_transition_iff",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_phase_transition_iff",
+          "line": 559
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_pos_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Core.nat_sub_pos_of_lt",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupling_critical_threshold",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_critical_threshold",
+          "line": 603
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_drift_always_favors_surface",
+          "qualified_name_hint": "MultiLevelCodes.Core.zero_drift_always_favors_surface",
+          "line": 637
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_community_drift_drives_decoupling",
+          "qualified_name_hint": "MultiLevelCodes.Core.cross_community_drift_drives_decoupling",
+          "line": 646
+        },
+        {
+          "kind": "theorem",
+          "name": "surface_low_crossfreq_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.surface_low_crossfreq_witness",
+          "line": 668
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupled_multidialect_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupled_multidialect_witness",
+          "line": 672
+        },
+        {
+          "kind": "inductive",
+          "name": "RedundantForm",
+          "qualified_name_hint": "MultiLevelCodes.Core.RedundantForm",
+          "line": 680
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_code_lockin_preserves_redundancy",
+          "qualified_name_hint": "MultiLevelCodes.Core.shared_code_lockin_preserves_redundancy",
+          "line": 688
+        },
+        {
+          "kind": "theorem",
+          "name": "overcoarse_imposition_loses_and_needs_outside",
+          "qualified_name_hint": "MultiLevelCodes.Core.overcoarse_imposition_loses_and_needs_outside",
+          "line": 709
+        },
+        {
+          "kind": "theorem",
+          "name": "overcoarse_imposition_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.overcoarse_imposition_witness",
+          "line": 735
+        },
+        {
+          "kind": "inductive",
+          "name": "State3",
+          "qualified_name_hint": "MultiLevelCodes.Core.State3",
+          "line": 755
+        },
+        {
+          "kind": "def",
+          "name": "State3.toNat",
+          "qualified_name_hint": "MultiLevelCodes.Core.State3.toNat",
+          "line": 760
+        },
+        {
+          "kind": "theorem",
+          "name": "state3_toNat_inj",
+          "qualified_name_hint": "MultiLevelCodes.Core.state3_toNat_inj",
+          "line": 765
+        },
+        {
+          "kind": "def",
+          "name": "natDiff",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff",
+          "line": 777
+        },
+        {
+          "kind": "def",
+          "name": "distSq",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq",
+          "line": 780
+        },
+        {
+          "kind": "def",
+          "name": "fiberLoss3",
+          "qualified_name_hint": "MultiLevelCodes.Core.fiberLoss3",
+          "line": 784
+        },
+        {
+          "kind": "def",
+          "name": "ReceiverBR3",
+          "qualified_name_hint": "MultiLevelCodes.Core.ReceiverBR3",
+          "line": 791
+        },
+        {
+          "kind": "def",
+          "name": "SenderIC3",
+          "qualified_name_hint": "MultiLevelCodes.Core.SenderIC3",
+          "line": 796
+        },
+        {
+          "kind": "def",
+          "name": "eqState3",
+          "qualified_name_hint": "MultiLevelCodes.Core.eqState3",
+          "line": 799
+        },
+        {
+          "kind": "theorem",
+          "name": "eqState3_iff",
+          "qualified_name_hint": "MultiLevelCodes.Core.eqState3_iff",
+          "line": 810
+        },
+        {
+          "kind": "theorem",
+          "name": "aligned_full_revelation_equilibrium",
+          "qualified_name_hint": "MultiLevelCodes.Core.aligned_full_revelation_equilibrium",
+          "line": 823
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiff_zero_right",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_zero_right",
+          "line": 831
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiff_one_right",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_one_right",
+          "line": 835
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiff_two_right",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_two_right",
+          "line": 840
+        },
+        {
+          "kind": "theorem",
+          "name": "sq_lt_succ_sq",
+          "qualified_name_hint": "MultiLevelCodes.Core.sq_lt_succ_sq",
+          "line": 846
+        },
+        {
+          "kind": "theorem",
+          "name": "distSq_one_lt_zero",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq_one_lt_zero",
+          "line": 854
+        },
+        {
+          "kind": "theorem",
+          "name": "distSq_two_lt_one",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq_two_lt_one",
+          "line": 861
+        },
+        {
+          "kind": "theorem",
+          "name": "distSq_two_lt_zero",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq_two_lt_zero",
+          "line": 872
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberLoss3_singleton_best",
+          "qualified_name_hint": "MultiLevelCodes.Core.fiberLoss3_singleton_best",
+          "line": 875
+        },
+        {
+          "kind": "theorem",
+          "name": "misaligned_breaks_full_revelation",
+          "qualified_name_hint": "MultiLevelCodes.Core.misaligned_breaks_full_revelation",
+          "line": 925
+        },
+        {
+          "kind": "theorem",
+          "name": "large_bias_forces_babbling_only",
+          "qualified_name_hint": "MultiLevelCodes.Core.large_bias_forces_babbling_only",
+          "line": 947
+        },
+        {
+          "kind": "theorem",
+          "name": "private_probe_restores_honest_resolution",
+          "qualified_name_hint": "MultiLevelCodes.Core.private_probe_restores_honest_resolution",
+          "line": 1139
+        },
+        {
+          "kind": "theorem",
+          "name": "living_symbol_system_cannot_seal",
+          "qualified_name_hint": "MultiLevelCodes.Core.living_symbol_system_cannot_seal",
+          "line": 1161
+        },
+        {
+          "kind": "theorem",
+          "name": "symbol_optimality_never_entails_worth",
+          "qualified_name_hint": "MultiLevelCodes.Core.symbol_optimality_never_entails_worth",
+          "line": 1183
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupling_never_entails_community_worth",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_never_entails_community_worth",
+          "line": 1192
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "inductive": 3,
+        "structure": 4,
+        "theorem": 59
       },
       "textual_markers": {
         "sorry": [],
@@ -518681,6 +519604,310 @@
         "def": 7,
         "structure": 1,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "bd3c34fd221402f13a8af330857116117696d9cd6bc4606543eb2fe93a6180c5": {
+      "byte_size": 42944,
+      "line_count": 810,
+      "imports": [
+        "MultiLevelCodes.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "listNatEq",
+          "qualified_name_hint": "MultiLevelCodes.Learning.listNatEq",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "listNatEq_iff",
+          "qualified_name_hint": "MultiLevelCodes.Learning.listNatEq_iff",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "memListNat",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memListNat",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "memListNat_iff",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memListNat_iff",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "findUnseen",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "findUnseen_some_spec",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_some_spec",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "findUnseen_none_subset",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_none_subset",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "findUnseen_some_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_some_of_lt",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "two_unseen_combinations_exist",
+          "qualified_name_hint": "MultiLevelCodes.Learning.two_unseen_combinations_exist",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "memoCode",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memoCode",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "memorizer_blind_on_unseen_combination",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memorizer_blind_on_unseen_combination",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "compEncoder_agree_of_atom_agree",
+          "qualified_name_hint": "MultiLevelCodes.Learning.compEncoder_agree_of_atom_agree",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_understanding_zero_shot_generalization",
+          "qualified_name_hint": "MultiLevelCodes.Learning.compositional_understanding_zero_shot_generalization",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "altBinaryEnc",
+          "qualified_name_hint": "MultiLevelCodes.Learning.altBinaryEnc",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "understanding_vs_memorizer_witness",
+          "qualified_name_hint": "MultiLevelCodes.Learning.understanding_vs_memorizer_witness",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "learnAtom",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom",
+          "line": 339
+        },
+        {
+          "kind": "def",
+          "name": "learnCompEncode",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "learnAtom_recovers_of_mem",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom_recovers_of_mem",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "learnAtom_fallback_of_not_mem",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom_fallback_of_not_mem",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_map_of_mem_list",
+          "qualified_name_hint": "MultiLevelCodes.Learning.mem_map_of_mem_list",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "atomicExemplars",
+          "qualified_name_hint": "MultiLevelCodes.Learning.atomicExemplars",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "atomicExemplars_length",
+          "qualified_name_hint": "MultiLevelCodes.Learning.atomicExemplars_length",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_atomicExemplars_of_le",
+          "qualified_name_hint": "MultiLevelCodes.Learning.mem_atomicExemplars_of_le",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "learnCompEncode_agree_of_atom_agree",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_agree_of_atom_agree",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "learnCompEncode_recovers_all_of_atomic_coverage",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_recovers_all_of_atomic_coverage",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "learnCompEncode_collapses_on_two_omitted_atoms",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_collapses_on_two_omitted_atoms",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_language_collapses_under_bottleneck",
+          "qualified_name_hint": "MultiLevelCodes.Learning.flat_language_collapses_under_bottleneck",
+          "line": 454
+        },
+        {
+          "kind": "def",
+          "name": "recIterEncode",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "sampled_iterated_learning_survives_forever",
+          "qualified_name_hint": "MultiLevelCodes.Learning.sampled_iterated_learning_survives_forever",
+          "line": 479
+        },
+        {
+          "kind": "structure",
+          "name": "IteratedCompTrace",
+          "qualified_name_hint": "MultiLevelCodes.Learning.IteratedCompTrace",
+          "line": 512
+        },
+        {
+          "kind": "theorem",
+          "name": "iteratedCompTrace_preserves_atom",
+          "qualified_name_hint": "MultiLevelCodes.Learning.iteratedCompTrace_preserves_atom",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_language_survives_bottleneck_forever",
+          "qualified_name_hint": "MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "two_lt_pow_add_two",
+          "qualified_name_hint": "MultiLevelCodes.Learning.two_lt_pow_add_two",
+          "line": 538
+        },
+        {
+          "kind": "theorem",
+          "name": "bottleneck_selects_compositional_over_flat",
+          "qualified_name_hint": "MultiLevelCodes.Learning.bottleneck_selects_compositional_over_flat",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "bottleneck_separation_witness",
+          "qualified_name_hint": "MultiLevelCodes.Learning.bottleneck_separation_witness",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "symbol_refinement_repairs_blind_split",
+          "qualified_name_hint": "MultiLevelCodes.Learning.symbol_refinement_repairs_blind_split",
+          "line": 605
+        },
+        {
+          "kind": "def",
+          "name": "repVal",
+          "qualified_name_hint": "MultiLevelCodes.Learning.repVal",
+          "line": 646
+        },
+        {
+          "kind": "theorem",
+          "name": "repVal_length",
+          "qualified_name_hint": "MultiLevelCodes.Learning.repVal_length",
+          "line": 650
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_fallback_step",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_fallback_step",
+          "line": 657
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_fallback_absorbing",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_fallback_absorbing",
+          "line": 671
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_omitted_atom_locks_to_fallback",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_omitted_atom_locks_to_fallback",
+          "line": 683
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_succ_cons_eq_of_singleton",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_succ_cons_eq_of_singleton",
+          "line": 694
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_add_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Learning.exists_add_of_lt",
+          "line": 719
+        },
+        {
+          "kind": "theorem",
+          "name": "atomic_homonym_ratchet",
+          "qualified_name_hint": "MultiLevelCodes.Learning.atomic_homonym_ratchet",
+          "line": 737
+        },
+        {
+          "kind": "def",
+          "name": "positionSpecificPrimerCount",
+          "qualified_name_hint": "MultiLevelCodes.Learning.positionSpecificPrimerCount",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_nucleus_vs_position_specific_primer",
+          "qualified_name_hint": "MultiLevelCodes.Learning.shared_nucleus_vs_position_specific_primer",
+          "line": 784
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_nucleus_witness_k3_m2",
+          "qualified_name_hint": "MultiLevelCodes.Learning.shared_nucleus_witness_k3_m2",
+          "line": 805
+        }
+      ],
+      "declaration_counts": {
+        "def": 11,
+        "structure": 1,
+        "theorem": 35
       },
       "textual_markers": {
         "sorry": [],
