@@ -23,14 +23,16 @@ unindexed growing-catalog regime with **no** prestated global finite `Site` type
 
 2. **Part 2 — Endogenous History-Driven Discovery & Unbounded Viable Tower:**
    - `history_probe_discovers_stage_refinement`: Chronologically ordered (`t_probe ≤ t_reprobe ≤
-     t_commit`) discovery/verification step: discovers fresh handle representatives (`discoverNovelReps`)
-     via `DynamicSiteCapDiscovery.probeSameSite` without a site-ID oracle, verifies joint-load
-     admissibility of `assign` at `t_reprobe` via `jointLoadProbe`, verifies alias consistency of
-     `assign` + retained anchors via `confirmLeaseReprobe`, and transports caller-supplied
-     `DiscoveredCapSpec`, `LeaseWindow`, headroom bounds, and `Viability.Certificate` into an
-     anchored `CatalogRefinement` and `CatalogHandoff` (preserving `BatchFitsSites`,
-     `DiscoveredCapSafe`, and `MultiResourceAdmits` at `t_commit`, and expanding `sites.length`
-     whenever a newly arrived handle separates from all prior anchors).
+     t_commit`) discovery/verification step: `DynamicSiteCapDiscovery.probeSameSite` selects fresh
+     handle representatives (`discoveredNovelReps`) and determines the distinct-site count up to
+     physical renaming (while `discoveredStage.sites` maps those discovered representatives into
+     `S₁.Site` via `inp.routeSeq₁ inp.t_probe`), `jointLoadProbe` verifies joint-load admissibility
+     of `assign` at `t_reprobe`, `confirmLeaseReprobe` verifies alias consistency of `assign` +
+     retained anchors, and caller-supplied `DiscoveredCapSpec`, `LeaseWindow`, headroom bounds, and
+     `Viability.Certificate` are transported into an anchored `CatalogRefinement` and
+     `CatalogHandoff` (preserving `BatchFitsSites`, `DiscoveredCapSafe`, and `MultiResourceAdmits`
+     at `t_commit`, and expanding `sites.length` whenever a newly arrived handle separates from all
+     prior anchors).
    - `endogenous_open_catalog_viable_chain`: Every `OpenCatalogChain` lies in
      `Viability.Kernel (chainProcess C) (chainFullGuard C)`, keeping every stage's guard, floor,
      and composed anchor pullbacks back to every earlier stage forever.
@@ -591,7 +593,9 @@ theorem discoveredSites_distinct {S₀ : OpenCatalogStage.{0}} {st₀ : S₀.Sta
     (distinct_map_of_inj inp.embedSite S₀.sites_distinct inp.embedSite_inj)
     hRes.1 (fun x hx hy => hRes.2 x x hx hy rfl)
 
-/-- Stage `S₁` constructed endogenously from `inp`'s probe discoveries. -/
+/-- Stage `S₁` constructed from `inp`: `probeSameSite` selects `discoveredNovelReps inp`
+and determines the distinct-site count up to physical renaming, while `sites` maps those
+discovered representatives into `inp.Site₁` via `inp.routeSeq₁ inp.t_probe`. -/
 def discoveredStage {S₀ : OpenCatalogStage.{0}} {st₀ : S₀.State}
     (inp : HistoryProbeInput S₀ st₀) : OpenCatalogStage.{0} where
   Handle := inp.Handle₁
@@ -660,9 +664,11 @@ def discoveredHandoff {S₀ : OpenCatalogStage.{0}} {st₀ : S₀.State}
 
 /-- **Endogenous Stage Discovery & Verification (`history_probe_discovers_stage_refinement`):**
 Under chronological probe/lease epochs (`t_probe ≤ t_reprobe ≤ t_commit`):
-1. Discovers fresh handle representatives (`discoveredNovelReps`) and extends the stage's distinct
-   site catalog using ONLY `DynamicSiteCapDiscovery.probeSameSite` (without a site-ID oracle),
-   strictly growing `sites.length` whenever any arrived handle separates from all prior anchors;
+1. `DynamicSiteCapDiscovery.probeSameSite` selects the fresh handle representatives
+   (`discoveredNovelReps`) without a site-ID oracle and determines the distinct-site count up to
+   physical renaming, while `discoveredStage.sites` maps those discovered representatives into
+   `S₁.Site` via `inp.routeSeq₁ inp.t_probe` (strictly growing `sites.length` whenever any arrived
+   handle separates from all prior anchors);
 2. Verifies joint-load admissibility of `inp.assign` at `t_reprobe` via `jointLoadProbe` and
    alias consistency of `inp.assign` + retained anchors between `t_probe` and `t_reprobe` via
    `confirmLeaseReprobe`;
