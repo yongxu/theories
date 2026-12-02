@@ -39,9 +39,10 @@
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-12-03",
-   "english": "adae523b6914ed98ca05517a4a19da241574141d7f01125dd8e975541b1a79af",
+   "english": "e5d9da89ee1d501eebd8dbe3a3e098f6c38e77dff4f70d0b78203c076ae9c73e",
    "chinese": "163886894463af0ecbee72444cc7aae7d9f1380120e7fedf592b0529751825b3",
-   "english_commit": "e715be03f0"
+   "english_commit": "97abea65b2",
+   "unchanged": "English stated reading time adjusted to computed 16-21 minutes after H1 update; Chinese reading time remains 16-20 minutes."
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-29",
