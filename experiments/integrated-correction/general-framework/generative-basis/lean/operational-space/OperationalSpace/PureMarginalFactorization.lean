@@ -25,9 +25,9 @@ spectral theorem or `Matrix.PosDef` imports):
    `|+⟩⟨+|` (reducing broadcasting to exact cloning via `pure_marginals_force_product` /
    `pure_both_marginals_eq_prod`, then contradicting `traceDist_data_processing` via `3 / 4 < 6 / 7`).
    Because any universal broadcaster on all qubit states must broadcast `|0⟩⟨0|` and `|+⟩⟨+|`, this
-   rules out universal quantum broadcasting. **Scope boundary:** the general mixed-state Barnum et al.
-   (1996) no-broadcasting theorem for arbitrary non-commuting mixed pairs (without assuming a pure
-   marginal) is outside this module's scope. By contrast, `zBasisBroadcastChannel` explicitly
+   rules out universal quantum broadcasting. **Scope boundary:** the general finite-dimensional
+   mixed-state Barnum et al. (1996) no-broadcasting theorem for arbitrary non-commuting mixed pairs
+   (without assuming a pure marginal) is proved in `OperationalSpace.CommutingBroadcast`. By contrast, `zBasisBroadcastChannel` explicitly
    broadcasts the orthogonal pure pair `|0⟩⟨0|` and `|1⟩⟨1|`, confirming non-vacuity and sharpness.
 4. **Faithful mixed pair:** Exchanging the weights one third and two thirds on zero and plus gives
    two positive definite, noncommuting densities of rank two. Fixing both forces each marginal
@@ -878,7 +878,8 @@ theorem fixes_thirdMixtures_endpoints {ι n : Type*} [Fintype ι] [Fintype n] [D
 
 /-- No finite Kraus channel jointly broadcasts these two full-rank, noncommuting mixtures.
 Inverting the mixture coefficients forces each marginal channel to fix both pure endpoints.
-Necessity for an arbitrary mixed pair in the Barnum et al. theorem remains open here. -/
+The full arbitrary-dimension mixed-state necessity is proved in
+`OperationalSpace.CommutingBroadcast.commute_of_broadcastable`. -/
 theorem l3_no_faithful_qubit_pair_broadcasting {ι : Type*} [Fintype ι]
     (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
     let ρ := thirdMixture zeroQubit plusState

@@ -217,6 +217,24 @@ example {n : Type*} [Fintype n] [DecidableEq n] (ρ σ : DensityState n)
 """
         self._check_broadcast_tamper(source, "Commute ρ.mat σ.mat", "Commute ρ.mat ρ.mat")
 
+    def test_mixed_state_barnum_necessity_requires_both_marginals(self) -> None:
+        source = """import OperationalSpace.CommutingBroadcast
+open OperationalSpace.Quantum QuantumOperatorLayer
+example {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) (Φ : KrausChannel ι n (n × n))
+    (hρR : partialTraceRightDensity (Φ.applyDensity ρ) = ρ)
+    (hρL : partialTraceLeftDensity (Φ.applyDensity ρ) = ρ)
+    (hσR : partialTraceRightDensity (Φ.applyDensity σ) = σ)
+    (hσL : partialTraceLeftDensity (Φ.applyDensity σ) = σ) :
+    Commute ρ.mat σ.mat :=
+  commute_of_broadcastable ρ σ Φ hρR hρL hσR hσL
+"""
+        self._check_broadcast_tamper(
+            source,
+            "(hσL : partialTraceLeftDensity (Φ.applyDensity σ) = σ)",
+            "(hσL : partialTraceRightDensity (Φ.applyDensity σ) = σ)",
+        )
+
     def test_repeated_faithful_mixture_is_broadcastable(self) -> None:
         source = """import OperationalSpace.CommutingBroadcast
 open OperationalSpace.Quantum QuantumOperatorLayer
@@ -629,10 +647,15 @@ class TestOperationalSpaceRule9Joins(unittest.TestCase):
                  "LinearMap.IsSymmetric.directSum_isInternal_of_commute"),
                 ("OperationalSpace.Quantum.commuting_density_broadcastable", "OperationalSpace.Quantum.commuting_density_joint_basis"),
                 ("OperationalSpace.Quantum.commuting_density_broadcastable", "OperationalSpace.Quantum.basisBroadcast_marginals"),
+                ("OperationalSpace.Quantum.commute_of_broadcastable", "OperationalSpace.Quantum.commute_of_support_triple"),
+                ("OperationalSpace.Quantum.commute_of_support_triple", "OperationalSpace.Quantum.commute_of_spectralSplit_family"),
+                ("OperationalSpace.Quantum.commute_of_support_triple", "OperationalSpace.Quantum.commute_of_fixed_heisenberg"),
+                ("OperationalSpace.Quantum.quantum_broadcastable_iff_commute", "OperationalSpace.Quantum.commute_of_broadcastable"),
+                ("OperationalSpace.Quantum.quantum_broadcastable_iff_commute", "OperationalSpace.Quantum.commuting_density_broadcastable"),
                 ("OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting", "OperationalSpace.Quantum.fixes_thirdMixtures_endpoints"),
                 ("OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting", "OperationalSpace.Quantum.l3_no_universal_quantum_broadcasting"),
             ],
-            label="Simultaneous spectral decomposition and affine fixed points",
+            label="Simultaneous spectral decomposition and Barnum et al. (1996) necessity",
         )
 
     def test_rule9_quantum_l3_dpi_and_no_broadcasting_use_universal_laws(self) -> None:
