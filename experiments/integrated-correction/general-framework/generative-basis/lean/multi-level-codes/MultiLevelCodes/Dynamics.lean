@@ -362,9 +362,9 @@ theorem probed_effective_bias_below_quarter_iff (b pEff : ℝ) :
 noncomputable def probedAbsSenderLoss (s a b pEff : ℝ) : ℝ :=
   (a - (s + b)) ^ 2 + pEff * |a - s|
 
-/-- **Global Truthful Optimality Under Absolute Probes (`probed_abs_truthful_global_min`):**
+/-- **Global Truthful Weak Optimality Under Absolute Probes (`probed_abs_truthful_global_min`):**
 For ALL `a : ℝ` (both `s ≤ a` and `a < s`), when `0 ≤ b`, `0 ≤ pEff`, and `2 * b ≤ pEff`, truthful
-action `a = s` globally minimizes `probedAbsSenderLoss` (effective bias displacement `max(b - pEff / 2, 0) = 0`). -/
+action `a = s` weakly minimizes `probedAbsSenderLoss` (`probedAbsSenderLoss s s b pEff ≤ probedAbsSenderLoss s a b pEff`). -/
 theorem probed_abs_truthful_global_min (s a b pEff : ℝ)
     (hb : 0 ≤ b) (hp : 0 ≤ pEff) (hThreshold : 2 * b ≤ pEff) :
     probedAbsSenderLoss s s b pEff ≤ probedAbsSenderLoss s a b pEff := by
@@ -394,7 +394,7 @@ noncomputable def cellMidpoint (a : Nat → ℝ) (i : Nat) : ℝ :=
   (a i + a (i + 1)) / 2
 
 /-- **General `N`-Interval Receiver Posterior-Mean Optimality (`csPartition_receiver_best_response`):**
-For ANY `CSPartition b N a` and ANY cell `i < N`, `cellMidpoint a i` uniquely minimizes Uniform[0, 1]
+For ANY `CSPartition b N a` and ANY cell `i < N`, `cellMidpoint a i` weakly minimizes Uniform[0, 1]
 quadratic loss over `[a i, a (i + 1)]`, achieving exact **integrated cell loss**
 `(a (i + 1) - a i)^3 / 12` (corresponding to conditional cell MSE `(a (i + 1) - a i)^2 / 12`). -/
 theorem csPartition_receiver_best_response {b : ℝ} {N : Nat} {a : Nat → ℝ}

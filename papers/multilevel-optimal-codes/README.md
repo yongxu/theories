@@ -9,7 +9,7 @@ Standalone deliverable directory integrating the Lean 4 formal kernel (`MultiLev
 - [`paper6-universal-grammar-of-multilevel-codes.tex`](paper6-universal-grammar-of-multilevel-codes.tex) & [`paper6-universal-grammar-of-multilevel-codes.pdf`](paper6-universal-grammar-of-multilevel-codes.pdf) — Self-contained LaTeX summary and compiled ReportLab PDF with native vector synthesis plots (full `114`-row audit ledger in `paper6-universal-grammar-of-multilevel-codes.md` §8).
 - [`figures/`](figures/fig1_decoupling_phase_and_lockin.svg) — `fig1_decoupling_phase_and_lockin.svg`, `fig2_bottleneck_mc3_vs_mc4_coverage.svg`, and `fig3_crawford_sobel_probes_and_rl.svg` rendered directly from `results.json` and `mc4_results.json`.
 - [`companion/CITATION-MANIFEST.json`](companion/CITATION-MANIFEST.json) — Machine-checkable anchor table covering all `164` declarations (`114` theorems), `21` cited external anchors (`Becoming.*`, `OpenOntology.*`), `MC3` & `MC4` freeze provenance, and publication artifacts.
-- [`companion/verify_paper6_claims.py`](companion/verify_paper6_claims.py) — Standalone stdlib-only `-O`-safe verifier (`python3 -B -O companion/verify_paper6_claims.py --require-paper`).
+- [`companion/verify_paper6_claims.py`](companion/verify_paper6_claims.py) — Standalone `-O`-safe verifier (`stdlib` + `pypdf` for strict PDF structural verification; `python3 -B -O companion/verify_paper6_claims.py --require-paper`).
 - [`companion/build_paper6_figures_and_pdf.py`](companion/build_paper6_figures_and_pdf.py) — Live figure/LaTeX/PDF builder.
 - [`companion/REFEREE-GUIDE.md`](companion/REFEREE-GUIDE.md) & [`companion/REFEREE-AUDIT-LOG.md`](companion/REFEREE-AUDIT-LOG.md).
 
