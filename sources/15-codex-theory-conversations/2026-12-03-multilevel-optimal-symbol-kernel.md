@@ -22,4 +22,10 @@ After seeing the proposed four-theorem formal kernel + correspondence + empirica
 
 > 对对对，先做内核，然后继续打磨概念与边界。这确实是我想要的。是不是全貌我还不能确定，但我们先把它做完。或许在这个过程中我们还可以发现什么。
 
-Reading (AI-written): Authorizes Row `MC1` (`MultiLevelCodes`) to formalize the multi-level optimal communication code kernel (minimal quotient optimality and universal property, communication sweet-spot sandwich, exponential flat-vocabulary wall vs. compositional nucleus, semantic decoupling phase transition, evolutionary lock-in, strategic cheap-talk resolution collapse, active private probe recovery, open non-sealing, and Firewall-2 independence) in Lean 4 before empirical simulation and conceptual refinement.
+While the formal verification was running, Ren added a note on symbol-basis representation (single Chinese glyphs paired with mathematics/logic/formal notation rather than English prose terms) and asked for an analysis:
+
+> 我觉得我们应该以字为基础，而非英文，如果没有合适的字，用mathematics，逻辑，形式化的方式的词表达也行
+
+> 我不说很确定 - 你分析一下
+
+Reading (AI-written): Authorizes Row `MC1` (`MultiLevelCodes`) to formalize the multi-level optimal communication code kernel (minimal quotient optimality and universal property, communication sweet-spot sandwich, exponential flat-vocabulary wall vs. compositional nucleus, semantic decoupling phase transition, evolutionary lock-in, strategic cheap-talk resolution collapse, active private probe recovery, open non-sealing, and Firewall-2 independence) in Lean 4 before empirical simulation and conceptual refinement, and introduces the glyph-first + math/logic conceptual specification (`MULTI-LEVEL-CODES-GLYPH-KERNEL.zh.md`).
