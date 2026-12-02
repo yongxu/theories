@@ -48,11 +48,13 @@ native first-principles theorems beyond simple bridge packaging:
      unanimity (`anchored ... i₀ ≠ anchored ... j` for `n ≥ 2`) and tracks `world t`.
 
 5. **Coupled Cross-Boundary Symbolic Mis-Trigger × 止戈 (`OverlappingBoundaries.StoppingConflictCore` join):**
-   - `CrossBoundaryMismatch`, `mismatchReactionProcess`, `cross_boundary_mistrigger_vs_zhige_reopening`,
+   - `CrossBoundaryMismatch`, `valenceReactionProcess`, `valenceReactionProcess_clean_stays_peace`,
+     `mismatchReactionProcess`, `cross_boundary_mistrigger_vs_zhige_reopening`,
      `cross_boundary_mismatch_concrete_witness`:
-     drives `DefenseMode` transitions directly from `M.valB M.benignSym`: under misread (`valB = false`),
-     grim-trigger reaction permanently closes `OpenFuture` to `.peace`, whereas reopening **止戈**
-     deterrence keeps `OpenFuture` back to `.peace` intact alongside `SharedPoolProcess` viability.
+     models `DefenseMode` transitions parameterized by decoded benignity (`decodedBenign : Bool`):
+     clean decoding (`true`) stays eternally at `.peace`, whereas misreading (`valB = false`) under
+     `M.hMisreadB` bifurcates between grim-trigger escalation (permanently closing `OpenFuture` to
+     `.peace`) and reopening **止戈** deterrence (keeping `OpenFuture` to `.peace` intact).
 
 All declarations use strictly `0` axioms (`[]`), zero `sorry`/`admit`, zero `private`/`lemma`/`class`,
 and zero disallowed market terms.
@@ -780,18 +782,31 @@ structure CrossBoundaryMismatch (SymA : Type) where
   hBenignA : valA benignSym = true
   hMisreadB : valB benignSym = false
 
-/-- Coupled defense transition driven directly by Org B's valence readout `M.valB M.benignSym`:
-if decoded cleanly (`true`), stay peaceful; under misreading (`false`), choosing `useZhige = true`
+/-- Two-branch symbolic reaction process parameterized by decoded benignity (`decodedBenign`):
+if decoded cleanly (`true`), stay peaceful forever; under misreading (`false`), choosing `useZhige = true`
 runs `zhigeReopeningProcess`, whereas `useZhige = false` runs `grimTriggerWarProcess`. -/
-def mismatchReactionProcess {SymA : Type} (M : CrossBoundaryMismatch SymA) (useZhige : Bool) :
+def valenceReactionProcess (decodedBenign : Bool) (useZhige : Bool) :
     Process DefenseMode Unit where
   step mode a next :=
-    if M.valB M.benignSym then
+    if decodedBenign then
       next = DefenseMode.peace
     else if useZhige then
       zhigeReopeningProcess.step mode a next
     else
       grimTriggerWarProcess.step mode a next
+
+/-- When Org B decodes the benign symbol cleanly (`decodedBenign = true`), `valenceReactionProcess`
+stays eternally in `.peace` regardless of `useZhige`. -/
+theorem valenceReactionProcess_clean_stays_peace (useZhige : Bool) :
+    Viability.Kernel (valenceReactionProcess true useZhige) (fun m => m = .peace) .peace :=
+  Viability.Certificate.kernel ⟨fun _ h => h, fun _ _ _ h _ => h⟩ rfl
+
+/-- Coupled defense transition driven directly by Org B's valence readout `M.valB M.benignSym` via
+`valenceReactionProcess`: under misreading (`M.hMisreadB : valB benignSym = false`), `useZhige`
+selects between grim-trigger war and reopening `止戈`. -/
+def mismatchReactionProcess {SymA : Type} (M : CrossBoundaryMismatch SymA) (useZhige : Bool) :
+    Process DefenseMode Unit :=
+  valenceReactionProcess (M.valB M.benignSym) useZhige
 
 /-- **Coupled Cross-Boundary Mis-Trigger vs. Reopening 止戈 (`StoppingConflictCore` join):**
 Given a benign symbolic mis-trigger `M` where `M.valB M.benignSym = false ≠ true = M.valA M.benignSym`:
@@ -810,22 +825,22 @@ theorem cross_boundary_mistrigger_vs_zhige_reopening {SymA : Type} (M : CrossBou
     rw [M.hBenignA, M.hMisreadB]; exact Bool.noConfusion
   have hToGrim : ∀ s a t, (mismatchReactionProcess M false).step s a t → grimTriggerWarProcess.step s a t := by
     intro s a t h
-    dsimp [mismatchReactionProcess] at h
+    dsimp [mismatchReactionProcess, valenceReactionProcess] at h
     rw [M.hMisreadB] at h
     exact h
   have hFromGrim : ∀ s a t, grimTriggerWarProcess.step s a t → (mismatchReactionProcess M false).step s a t := by
     intro s a t h
-    dsimp [mismatchReactionProcess]
+    dsimp [mismatchReactionProcess, valenceReactionProcess]
     rw [M.hMisreadB]
     exact h
   have hToZhige : ∀ s a t, (mismatchReactionProcess M true).step s a t → zhigeReopeningProcess.step s a t := by
     intro s a t h
-    dsimp [mismatchReactionProcess] at h
+    dsimp [mismatchReactionProcess, valenceReactionProcess] at h
     rw [M.hMisreadB] at h
     exact h
   have hFromZhige : ∀ s a t, zhigeReopeningProcess.step s a t → (mismatchReactionProcess M true).step s a t := by
     intro s a t h
-    dsimp [mismatchReactionProcess]
+    dsimp [mismatchReactionProcess, valenceReactionProcess]
     rw [M.hMisreadB]
     exact h
   have hGrimK : Viability.Kernel (mismatchReactionProcess M false) grimWarStaticGuard .peace :=

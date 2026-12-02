@@ -16,17 +16,20 @@ mechanisms to continuous real-valued organizational write-access games and RLHF/
 dynamics:
 
 1. **Tripartite Write-Access Separation (`Community × Steward × ProxyOptimizer`, `APS` Join):**
-   - `TripartiteSpec`, `netTrustDrift`, `writeAccessCap`, `write_access_ceiling_sharp_dichotomy`:
+   - `TripartiteSpec`, `netTrustDrift`, `writeAccessCap`, `tripartitePassthrough`,
+     `write_access_ceiling_sharp_dichotomy`:
      proves the sharp **linear trust-gate ceiling** `writeAccessCap := trustRenew / distortionRate`:
      above cap (`writeWeight > trustRenew / D`), shared trust decays linearly below `trustGate` in
      finitely many steps; at or below cap (`writeWeight ≤ trustRenew / D`), trust stays `≥ T₀ ≥ trustGate`
      for ALL `t : Nat`; and when accountability pass-through satisfies `S.extractGain < S.accountability * S.trustPenalty`,
      proxy distortion yields strictly negative one-step net payoff.
-   - `tripartite_write_access_and_aps_ppe_dichotomy`: joins `TripartiteSpec` directly to `SymbolicOrgGame`
-     and `ConstructiveSynthesis.APS` (`trust_flow_phase_flip_under_separation`), proving BOTH linear trust-gate
-     sustainability (`writeWeight ≤ writeAccessCap`) AND guardian-free repeated-game equilibrium (`IsPublicPerfectEq`
-     under accountability `S.accountability`) vs uncoupled collapse (`gc2CoopVec ∉ SelfGenSet`), keeping the
-     trust-drain parameter `writeWeight` and incentive-coupling parameter `accountability` explicitly distinct.
+   - `tripartite_write_access_and_aps_ppe_dichotomy`: couples `writeWeight` directly into the APS game via
+     `tripartitePassthrough S := S.accountability * (1 - S.writeWeight)`, joining `TripartiteSpec` directly
+     to `SymbolicOrgGame` and `ConstructiveSynthesis.APS`: high proxy `writeWeight` (`S_bad.writeWeight = 1`)
+     simultaneously drains trust below `trustGate` AND zeros `tripartitePassthrough` so honest cooperation
+     cannot appear in any PPE (`gc2CoopVec ∉ SelfGenSet`), whereas bounded `writeWeight` (`S_good.writeWeight = 1/4`)
+     holding all other `TripartiteSpec` parameters identical keeps trust `≥ trustGate` forever AND yields
+     `IsPublicPerfectEq` (`tripartite_aps_concrete_witness`).
 
 2. **Continuous Endogenous Judge Capture vs. `x + f(x)` Residual Pass-Through:**
    - `judgeUpdate`, `judgeOrbit`, `pure_self_refit_freezes_judgment_under_drift`,
@@ -120,74 +123,101 @@ theorem write_access_ceiling_sharp_dichotomy (S : TripartiteSpec) (T₀ : ℝ) (
       mul_nonneg ht hDrift
     linarith
 
+/-- Residual accountability pass-through retained after proxy write-access capture:
+higher proxy `writeWeight` directly attenuates accountability coupling into the APS game. -/
+noncomputable def tripartitePassthrough (S : TripartiteSpec) : ℝ :=
+  S.accountability * (1 - S.writeWeight)
+
+theorem tripartitePassthrough_nonneg (S : TripartiteSpec) :
+    0 ≤ tripartitePassthrough S := by
+  unfold tripartitePassthrough
+  exact mul_nonneg S.hAcc0 (sub_nonneg.mpr S.hW1)
+
 /-- **Joined Tripartite Trust-Ceiling & APS PPE Dichotomy (`tripartite_write_access_and_aps_ppe_dichotomy`):**
 Connects `TripartiteSpec` directly to `SymbolicOrgGame` (`trustLoss := S.trustPenalty`, `g := S.extractGain`,
-coupling pass-through `α := S.accountability`) and `ConstructiveSynthesis.APS.IsPublicPerfectEq`:
-1. When write-access exceeds cap (`w_P > trustRenew / D`) and accountability coupling is `0`, trust drops below
-   `trustGate` in finite steps AND honest cooperation is impossible in every PPE (`gc2CoopVec ∉ SelfGenSet`);
-2. When write-access obeys cap (`w_P ≤ trustRenew / D`) and positive accountability `S.accountability > 0`
-   meets `(1 - δ)(g - α * trustPenalty) ≤ δ(1 - γ)`, trust holds `≥ trustGate` forever AND honest
-   symbolic cooperation self-generates as an explicit `IsPublicPerfectEq` (while defection remains in
-   `SelfGenSet`, respecting Firewall 2). -/
+and write-coupled pass-through `α := tripartitePassthrough S = S.accountability * (1 - S.writeWeight)`)
+and `ConstructiveSynthesis.APS.IsPublicPerfectEq`:
+1. Above cap (`writeAccessCap < writeWeight`), when `tripartitePassthrough S` pushes effective temptation
+   above the patience threshold (`δ * (1 - γ) < (1 - δ) * g_eff`), trust drops below `trustGate` in
+   finitely many steps AND honest cooperation is impossible in every PPE (`gc2CoopVec ∉ SelfGenSet`);
+2. At or below cap (`writeWeight ≤ writeAccessCap`), when `tripartitePassthrough S` keeps effective
+   temptation within the patience threshold (`(1 - δ) * g_eff ≤ δ * (1 - γ)`), trust holds `≥ trustGate`
+   forever AND honest symbolic cooperation self-generates as an explicit `IsPublicPerfectEq` (while
+   defection remains in `SelfGenSet`, respecting Firewall 2). -/
 theorem tripartite_write_access_and_aps_ppe_dichotomy
     (S : TripartiteSpec) (T₀ δ γ l : ℝ)
     (hInit : S.trustGate ≤ T₀)
     (hδ0 : 0 < δ) (hδ1 : δ < 1) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hgl : S.extractGain ≤ l)
-    (hAccPos : 0 < S.accountability)
-    (hEffPos : 0 < effectiveHijackTemptation S.extractGain S.trustPenalty S.accountability)
-    (hUncoupledFail : δ * (1 - γ) < (1 - δ) * S.extractGain)
-    (hSeparatedPass : (1 - δ) * effectiveHijackTemptation S.extractGain S.trustPenalty S.accountability ≤ δ * (1 - γ)) :
+    (hEffPos : 0 < effectiveHijackTemptation S.extractGain S.trustPenalty (tripartitePassthrough S)) :
     let G : SymbolicOrgGame :=
       ⟨δ, hδ0, hδ1, γ, hγ0, hγ1, S.extractGain, S.hGain, S.trustPenalty, S.hPen, l, hgl⟩
-    let specUncoupled := G.toGameSpec 0 (by simpa [effectiveHijackTemptation] using S.hGain) le_rfl
-    let specSeparated := G.toGameSpec S.accountability hEffPos (le_of_lt hAccPos)
+    let specS := G.toGameSpec (tripartitePassthrough S) hEffPos (tripartitePassthrough_nonneg S)
     (writeAccessCap S.trustRenew S.distortionRate < S.writeWeight →
-      ∃ n : Nat, trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew n < S.trustGate) ∧
+      δ * (1 - γ) < (1 - δ) * effectiveHijackTemptation S.extractGain S.trustPenalty (tripartitePassthrough S) →
+      (∃ n : Nat, trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew n < S.trustGate) ∧
+      gc2CoopVec specS ∉ SelfGenSet (gc2Game specS) 1) ∧
     (S.writeWeight ≤ writeAccessCap S.trustRenew S.distortionRate →
-      ∀ t : Nat, S.trustGate ≤ trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew t) ∧
-    gc2CoopVec specUncoupled ∉ SelfGenSet (gc2Game specUncoupled) 1 ∧
-    gc2CoopVec specSeparated ∈ SelfGenSet (gc2Game specSeparated) 1 ∧
-    (∃ σC VC, VC [] = gc2CoopVec specSeparated ∧ IsPublicPerfectEq (gc2Game specSeparated) σC VC) ∧
-    gc2DefectVec specSeparated ∈ SelfGenSet (gc2Game specSeparated) 1 := by
-  intro G specUncoupled specSeparated
+      (1 - δ) * effectiveHijackTemptation S.extractGain S.trustPenalty (tripartitePassthrough S) ≤ δ * (1 - γ) →
+      (∀ t : Nat, S.trustGate ≤ trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew t) ∧
+      gc2CoopVec specS ∈ SelfGenSet (gc2Game specS) 1 ∧
+      (∃ σC VC, VC [] = gc2CoopVec specS ∧ IsPublicPerfectEq (gc2Game specS) σC VC) ∧
+      gc2DefectVec specS ∈ SelfGenSet (gc2Game specS) 1) := by
+  intro G specS
   have hTri := write_access_ceiling_sharp_dichotomy S T₀ hInit
-  have hAPS := trust_flow_phase_flip_under_separation G S.accountability hAccPos hEffPos hUncoupledFail hSeparatedPass
-  exact ⟨hTri.1, hTri.2.1, hAPS.2.1, hAPS.2.2.2.1, hAPS.2.2.2.2.1, hAPS.2.2.2.2.2⟩
+  refine ⟨fun hAbove hLow => ?_, fun hBelow hHigh => ?_⟩
+  · have hNarrow := coop_impossible_below_threshold specS
+      (by simpa [specS, SymbolicOrgGame.toGameSpec] using hLow)
+    exact ⟨hTri.1 hAbove, hNarrow.2⟩
+  · have hWideMem : gc2CoopVec specS ∈ SelfGenSet (gc2Game specS) 1 :=
+      (coop_in_selfGenSet_iff specS).mpr (by simpa [specS, SymbolicOrgGame.toGameSpec] using hHigh)
+    have hWidePPE := (mem_selfGenSet_iff_ppe (gc2Game specS) (gc2CoopVec specS)).mp hWideMem
+    have hDefMem : gc2DefectVec specS ∈ SelfGenSet (gc2Game specS) 1 :=
+      always_defect_in_selfGenSet specS
+    exact ⟨hTri.2.1 hBelow, hWideMem, hWidePPE, hDefMem⟩
 
-/-- Inhabited concrete witness for `tripartite_write_access_and_aps_ppe_dichotomy`:
-`trustRenew = 1, distortionRate = 2` sets `writeAccessCap = 1/2`; with `extractGain = 1, trustPenalty = 1,
-δ = 1/2, γ = 1/4, accountability = 1/2`, trust holds at `w_P = 1/4 ≤ 1/2` and admits an honest APS PPE,
-whereas `w_P = 1 > 1/2` collapses trust below `trustGate` (`α = 0` fails PPE). -/
+/-- Inhabited single-parameter witness for `tripartite_write_access_and_aps_ppe_dichotomy`:
+`S_bad` and `S_good` share IDENTICAL `trustGate = 2, trustRenew = 1, distortionRate = 2, extractGain = 1,
+trustPenalty = 1, accountability = 1` (`δ = 1/2, γ = 1/4, l = 1`) and differ ONLY in `writeWeight`:
+at `writeWeight = 1 > 1/2`, trust collapses AND `tripartitePassthrough = 0` destroys cooperative PPE;
+at `writeWeight = 1/4 ≤ 1/2`, trust holds forever AND `tripartitePassthrough = 3/4` restores cooperative PPE. -/
 theorem tripartite_aps_concrete_witness :
     let S_bad : TripartiteSpec :=
       { trustGate := 2, trustRenew := 1, writeWeight := 1, distortionRate := 2,
-        extractGain := 1, trustPenalty := 1, accountability := 1 / 2,
+        extractGain := 1, trustPenalty := 1, accountability := 1,
         hGate := by norm_num, hRenew := by norm_num, hW0 := by norm_num, hW1 := by norm_num,
         hDist := by norm_num, hGain := by norm_num, hPen := by norm_num,
         hAcc0 := by norm_num, hAcc1 := by norm_num }
     let S_good : TripartiteSpec :=
       { trustGate := 2, trustRenew := 1, writeWeight := 1 / 4, distortionRate := 2,
-        extractGain := 1, trustPenalty := 1, accountability := 1 / 2,
+        extractGain := 1, trustPenalty := 1, accountability := 1,
         hGate := by norm_num, hRenew := by norm_num, hW0 := by norm_num, hW1 := by norm_num,
         hDist := by norm_num, hGain := by norm_num, hPen := by norm_num,
         hAcc0 := by norm_num, hAcc1 := by norm_num }
+    let G : SymbolicOrgGame :=
+      ⟨1 / 2, by norm_num, by norm_num, 1 / 4, by norm_num, by norm_num,
+       1, by norm_num, 1, by norm_num, 1, by norm_num⟩
+    let specBad := G.toGameSpec (tripartitePassthrough S_bad)
+      (by unfold tripartitePassthrough effectiveHijackTemptation; norm_num)
+      (tripartitePassthrough_nonneg S_bad)
+    let specGood := G.toGameSpec (tripartitePassthrough S_good)
+      (by unfold tripartitePassthrough effectiveHijackTemptation; norm_num)
+      (tripartitePassthrough_nonneg S_good)
     (∃ n : Nat, trustLevelLinear 2 S_bad.writeWeight S_bad.distortionRate S_bad.trustRenew n < S_bad.trustGate) ∧
+    gc2CoopVec specBad ∉ SelfGenSet (gc2Game specBad) 1 ∧
     (∀ t : Nat, S_good.trustGate ≤ trustLevelLinear 2 S_good.writeWeight S_good.distortionRate S_good.trustRenew t) ∧
-    (let G : SymbolicOrgGame :=
-       ⟨1 / 2, by norm_num, by norm_num, 1 / 4, by norm_num, by norm_num,
-        1, by norm_num, 1, by norm_num, 1, by norm_num⟩
-     let specSep := G.toGameSpec (1 / 2) (by unfold effectiveHijackTemptation; norm_num) (by norm_num)
-     ∃ σC VC, VC [] = gc2CoopVec specSep ∧ IsPublicPerfectEq (gc2Game specSep) σC VC) := by
-  intro S_bad S_good
-  have hBad := tripartite_write_access_and_aps_ppe_dichotomy S_bad 2 (1 / 2) (1 / 4) 1
-    le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) le_rfl (by norm_num)
-    (by unfold effectiveHijackTemptation; norm_num) (by norm_num) (by unfold effectiveHijackTemptation; norm_num)
-  have hGood := tripartite_write_access_and_aps_ppe_dichotomy S_good 2 (1 / 2) (1 / 4) 1
-    le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) le_rfl (by norm_num)
-    (by unfold effectiveHijackTemptation; norm_num) (by norm_num) (by unfold effectiveHijackTemptation; norm_num)
-  refine ⟨hBad.1 (by unfold writeAccessCap; norm_num),
-          hGood.2.1 (by unfold writeAccessCap; norm_num),
-          hGood.2.2.2.2.1⟩
+    (∃ σC VC, VC [] = gc2CoopVec specGood ∧ IsPublicPerfectEq (gc2Game specGood) σC VC) := by
+  intro S_bad S_good G specBad specGood
+  have hBad := (tripartite_write_access_and_aps_ppe_dichotomy S_bad 2 (1 / 2) (1 / 4) 1
+    le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) le_rfl
+    (by unfold tripartitePassthrough effectiveHijackTemptation; norm_num)).1
+    (by unfold writeAccessCap; norm_num)
+    (by unfold tripartitePassthrough effectiveHijackTemptation; norm_num)
+  have hGood := (tripartite_write_access_and_aps_ppe_dichotomy S_good 2 (1 / 2) (1 / 4) 1
+    le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) le_rfl
+    (by unfold tripartitePassthrough effectiveHijackTemptation; norm_num)).2
+    (by unfold writeAccessCap; norm_num)
+    (by unfold tripartitePassthrough effectiveHijackTemptation; norm_num)
+  exact ⟨hBad.1, hBad.2, hGood.1, hGood.2.2.1⟩
 
 /-! ## 2. Continuous Judge Capture vs. `x + f(x)` Residual Pass-Through -/
 

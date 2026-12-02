@@ -158,9 +158,13 @@ def module_index(require_all: bool = True) -> dict[str, list[Path]]:
 
 
 def imports_of_bytes(data: bytes) -> list[str]:
-    """Parse all Lean imports (including indented imports) after comment/string stripping (-O-safe)."""
+    """Parse all Lean imports (including indented and modifier-prefixed imports) after comment/string stripping (-O-safe)."""
     code = mc.strict_code_only(data.decode("utf-8"))
-    return [m.strip() for m in re.findall(r"^\s*import\s+(.+)$", code, re.M) if m.strip()]
+    return [
+        m.strip()
+        for m in re.findall(r"^\s*(?:(?:public|private|protected|meta)\s+)*import\s+(.+)$", code, re.M)
+        if m.strip()
+    ]
 
 
 def closure(index: dict[str, list[Path]], root: str = TARGET) -> list[str]:
@@ -183,12 +187,14 @@ def closure(index: dict[str, list[Path]], root: str = TARGET) -> list[str]:
     return order
 
 
-def check_zero_axiom_isolation(index: dict[str, list[Path]]) -> None:
+def check_zero_axiom_isolation(index: dict[str, list[Path]]) -> list[str]:
     """Verify `SymbolicFlow.Core` and `SymbolicFlow.Mechanisms` stay inside the explicit
-    pure L0/L1 allowlist and never import `Std`, `Lean`, `Mathlib`, or L2/L3 modules."""
+    pure L0/L1 allowlist and never import `Std`, `Lean`, `Mathlib`, or L2/L3 modules.
+    Returns sorted upstream modules that carry a documented bare `Std` import (`GenerativeCore`)."""
     def _matches_prefix(name: str, prefix: str) -> bool:
         return name == prefix or name.startswith(prefix + ".")
 
+    inherited_bare_std: set[str] = set()
     for mod in sorted(ZERO_AXIOM_MODULES):
         require(mod in index and len(index[mod]) == 1, ("Missing zero-axiom module", mod))
         trans = closure(index, mod)
@@ -204,7 +210,8 @@ def check_zero_axiom_isolation(index: dict[str, list[Path]]) -> None:
                         ("Zero-axiom isolation violation", mod, dep, forbidden),
                     )
             for raw_dep in imports_of_bytes(index[dep][0].read_bytes()):
-                if raw_dep == "Std" and dep not in ZERO_AXIOM_MODULES:
+                if raw_dep == "Std" and dep == "GenerativeCore":
+                    inherited_bare_std.add(dep)
                     continue
                 require(
                     any(_matches_prefix(raw_dep, ok) for ok in ALLOWED_ZERO_AXIOM_PREFIXES),
@@ -215,6 +222,7 @@ def check_zero_axiom_isolation(index: dict[str, list[Path]]) -> None:
                         not _matches_prefix(raw_dep, forbidden),
                         ("Zero-axiom transitive external import violation", mod, dep, raw_dep),
                     )
+    return sorted(inherited_bare_std)
 
 
 def scan_sf_module(name: str, data: bytes) -> list[dict[str, str]]:
@@ -401,11 +409,15 @@ def audit_module_environment(
                 matched = True
         require(matched, ("Unaccounted non-registry constant in environment", target, cname))
 
+    env_all_axioms = set(all_axioms)
+    if compiler_inj_eq_propext:
+        env_all_axioms.add("propext")
     summary: dict[str, object] = {
         "module_constants": reported_count,
         "source_private_declarations": 0,
         "compiler_private_constants": compiler_priv_count,
         "axioms": sorted(all_axioms),
+        "environment_all_axioms": sorted(env_all_axioms),
     }
     if compiler_inj_eq_propext:
         summary["compiler_inj_eq_propext"] = sorted(compiler_inj_eq_propext)
@@ -516,7 +528,8 @@ def main() -> None:
         core_closure = closure(index, "Becoming")
         for mod in SF_MODULES:
             require(mod not in core_closure, ("Frozen Becoming core imports SymbolicFlow module", mod))
-        check_zero_axiom_isolation(index)
+        inherited_bare_std = check_zero_axiom_isolation(index)
+        receipt["inherited_bare_std_modules"] = inherited_bare_std
 
         inherited = [name for name in order if name not in SF_MODULES]
         receipts = core.passed_receipts(exclude=(RECEIPT, RETAINED, out_receipt, out_runs))
@@ -761,6 +774,7 @@ def main() -> None:
                 "axioms": all_axioms,
                 "zero_axiom_modules_actual_axioms": zero_axiom_actual,
                 "zero_axiom_compiler_inj_eq_propext_count": compiler_inj_eq_count,
+                "inherited_bare_std_modules": receipt["inherited_bare_std_modules"],
                 "inherited_modules": len(inherited),
                 "lean_steps_run": len(steps["ran"]),
                 "lean_steps_reused": len(steps["reused"]),
