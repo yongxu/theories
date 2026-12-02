@@ -15,38 +15,47 @@ unindexed growing-catalog regime with **no** prestated global finite `Site` type
    Each stage `k : Nat` carries its own local `Handle`, `Site`, `State`, `Act`, `Obs` types
    (`Type u`), local process/guard/reserve/floor, local handle catalog, retained anchors,
    discovered distinct sites, and shared-cap constraints. `CatalogRefinement` provides the
-   anchor pullback (`projState`, `anchor_guard`, `anchor_floor`, `anchor_reserve`) and site/handle
-   embeddings alongside newly arrived handles and shared-cap constraints. `CatalogHandoff` tracks
-   `probeDraw + switchDraw` headroom and local invariant certificates. `OpenCatalogChain` composes
-   arbitrary chains of stage refinements and handoffs into `chainProcess`.
+   anchor pullback (`projState`, `anchor_guard`, `anchor_floor`, `anchor_reserve`), embeds prior
+   sites injectively on `S₀.sites`, preserves prior shared-cap constraints, and records newly
+   arrived handles and stage shared-cap entries. `CatalogHandoff` tracks `probeDraw + switchDraw`
+   headroom and local invariant certificates. `OpenCatalogChain` composes arbitrary chains of
+   stage refinements and handoffs into `chainProcess`.
 
 2. **Part 2 — Endogenous History-Driven Discovery & Unbounded Viable Tower:**
-   - `history_probe_discovers_stage_refinement`: From visible history alone, invoking
-     `DynamicSiteCapDiscovery.probeSameSite` (`discoverNovelReps`), `jointLoadProbe` /
-     `DiscoveredCapSpec`, and `confirmLeaseReprobe` (within `LeaseWindow` and `probeDraw + switchDraw`
-     headroom) builds an anchored `CatalogRefinement` and admissible `CatalogHandoff` into stage
-     `k + 1`, preserving physical admissibility (`BatchFitsSites`, `DiscoveredCapSafe`,
-     `MultiResourceAdmits`) at commit time and growing the discovered site catalog whenever a fresh
-     handle separates from existing anchors.
+   - `history_probe_discovers_stage_refinement`: Chronologically ordered (`t_probe ≤ t_reprobe ≤
+     t_commit`) discovery/verification step: discovers fresh handle representatives (`discoverNovelReps`)
+     via `DynamicSiteCapDiscovery.probeSameSite` without a site-ID oracle, verifies joint-load
+     admissibility of `assign` at `t_reprobe` via `jointLoadProbe`, verifies alias consistency of
+     `assign` + retained anchors via `confirmLeaseReprobe`, and transports caller-supplied
+     `DiscoveredCapSpec`, `LeaseWindow`, headroom bounds, and `Viability.Certificate` into an
+     anchored `CatalogRefinement` and `CatalogHandoff` (preserving `BatchFitsSites`,
+     `DiscoveredCapSafe`, and `MultiResourceAdmits` at `t_commit`, and expanding `sites.length`
+     whenever a newly arrived handle separates from all prior anchors).
    - `endogenous_open_catalog_viable_chain`: Every `OpenCatalogChain` lies in
      `Viability.Kernel (chainProcess C) (chainFullGuard C)`, keeping every stage's guard, floor,
      and composed anchor pullbacks back to every earlier stage forever.
-   - `open_catalog_escapes_every_fixed_finite_bound`: Constructs a concrete `0`-axiom growing-tower
-     witness (`growingCatalogChain`) whose stages are discovered endogenously via `probeSameSite`,
-     `jointLoadProbe`, and `confirmLeaseReprobe`, proving eternal viability across `chainProcess`
-     and proving that for every fixed finite bound `N : Nat`, a reachable viable stage strictly
-     exceeds `N` distinct sites and `N` shared-cap constraints (and cannot injectively embed into
-     any `N`-element global catalog, via `Kernel.FiniteCounting.no_injective_into_shorter_list`).
+   - `open_catalog_escapes_every_fixed_finite_bound` & `towerBank_sharedCap_strictly_tighter`:
+     Constructs a concrete `0`-axiom growing-tower witness (`growingCatalogChain`) with
+     non-redundant binding shared-cap bottlenecks (`cap = 1` across coupled site pairs), proving
+     eternal viability across `chainProcess` (replenishing headroom via `4 → 4 → 5 → 6` intra-stage
+     renewal) and proving that for every fixed finite bound `N : Nat`, a reachable viable stage
+     strictly exceeds `N` distinct sites and `N` shared-cap constraints (and cannot injectively
+     embed into any `N`-element global catalog, via `Kernel.FiniteCounting.no_injective_into_shorter_list`).
 
-3. **Part 3 — Exact Dichotomy & Diagonal Wall:**
-   - `unprobeable_or_overdraft_defeats_any_history_policy`: Via `Kernel.Modal.agree_refutes_closed_cert`,
-     whenever an arriving shared-cap coupling lies outside the probeable interface (plus concrete
-     `bankIndep` vs `bankShared` witness) or `probeDraw + switchDraw` exceeds remaining reserve
-     headroom, NO history-dependent policy preserves viability.
-   - `diagonal_coupling_escapes_fixed_probe_catalog`: Via `Kernel.Diagonal.gap_unsaid` (and
-     `Kernel.Diagonal.Unfolds` / `Kernel.FiniteCounting.indexed_stock_unheld`), no fixed finite
-     probe catalog separates every arriving coupling, backed by a concrete `MultiResourceBank`
-     shared-cap realization escaping any bounded probe list.
+3. **Part 3 — Obstruction Walls (Modal/Overdraft, Lawvere Diagonal, and Multi-Resource Indistinguishability):**
+   - `unprobeable_or_immediate_overdraft_wall`: Arm 1 (`Kernel.Modal.agree_refutes_closed_cert`)
+     rules out any `probeObs`-closed certificate/policy that is *both sound and complete* whenever
+     an unprobeable arriving coupling splits viability across identical probe observations (a
+     conservative policy may still preserve soundness by declining ambiguous inputs). Arm 2 rules
+     out an *immediate* `CatalogHandoff` at `(st₀, probeDraw, switchDraw)` when `reserve < floor +
+     probeDraw + switchDraw` (waiting and replenishing reserve before handoff can still succeed).
+   - `diagonal_coupling_escapes_fixed_probe_catalog`: Abstract Lawvere diagonal wall via
+     `Kernel.Diagonal.gap_unsaid` (together with `unfolding_diagonal_couplings_escape_finite_catalog`
+     via `Kernel.Diagonal.unfolding_unfolds` and `Kernel.FiniteCounting.indexed_stock_unheld`).
+   - `finite_probe_catalog_escaped_by_shared_cap`: Separate physical multi-resource bank
+     indistinguishability obstruction showing `escapingSharedBank M` matches `unsharedNatBank` on
+     every `jointLoadProbe` of length `≤ M` while rejecting the `(M + 1)`-site batch that
+     `unsharedNatBank` admits.
 
 Compiles from Lean's prelude alone (`leanprover/lean4:v4.30.0-rc2`, `0` axioms, `0` warnings,
 `0` disallowed tokens, `0` `MARKET_WORDS` in declaration names).
@@ -154,8 +163,9 @@ structure OpenCatalogStage : Type (u + 1) where
   anchors_in_handles : ∀ a, a ∈ anchors → a ∈ handles
 
 /-- Anchored stage refinement from `S₀` to `S₁`: pulls refined states back via `projState`
-(`anchor_guard`, `anchor_floor`, `anchor_reserve`), embeds prior sites and handles injectively,
-preserves prior shared-cap constraints, and records newly arrived handles and shared-cap constraints. -/
+(`anchor_guard`, `anchor_floor`, `anchor_reserve`), embeds prior sites injectively on `S₀.sites`,
+preserves prior handles, anchors, and shared-cap constraints, and records newly arrived handles
+(`arrivedHandles`) alongside stage shared-cap entries (`arrivedSharedCaps`). -/
 structure CatalogRefinement (S₀ S₁ : OpenCatalogStage.{u}) : Type u where
   projState : S₁.State → S₀.State
   embedSite : S₀.Site → S₁.Site
@@ -508,6 +518,7 @@ structure HistoryProbeInput (S₀ : OpenCatalogStage.{0}) (st₀ : S₀.State) w
   t_probe : Nat
   t_reprobe : Nat
   t_commit : Nat
+  probe_le_reprobe : t_probe ≤ t_reprobe
   reprobe_le_commit : t_reprobe ≤ t_commit
   embedHandle : S₀.Handle → Handle₁
   embedSite : S₀.Site → Site₁
@@ -647,15 +658,21 @@ def discoveredHandoff {S₀ : OpenCatalogStage.{0}} {st₀ : S₀.State}
   cert₁ := inp.cert₁
   post_in_K₁ := inp.post_in_K₁
 
-/-- **Endogenous History-Driven Stage Discovery (`history_probe_discovers_stage_refinement`):**
-From visible probe history alone (`probeSameSite`, `jointLoadProbe`, `DiscoveredCapSpec`,
-`confirmLeaseReprobe`, within `LeaseWindow` and `probeDraw + switchDraw` headroom):
-1. Builds `discoveredStage inp`, `discoveredRefinement inp`, and `discoveredHandoff inp` with
-   `Viability.Kernel` and anchor pullback into `S₀`;
-2. Certifies commit-time physical validity (`BatchFitsSites`, `DiscoveredCapSafe`, and
-   `MultiResourceAdmits`) for `inp.assign` at `t_commit`, plus alias-stability across anchors;
-3. Strictly expands `sites.length` whenever any arrived handle separates from existing anchors
-   under `probeSameSite`. -/
+/-- **Endogenous Stage Discovery & Verification (`history_probe_discovers_stage_refinement`):**
+Under chronological probe/lease epochs (`t_probe ≤ t_reprobe ≤ t_commit`):
+1. Discovers fresh handle representatives (`discoveredNovelReps`) and extends the stage's distinct
+   site catalog using ONLY `DynamicSiteCapDiscovery.probeSameSite` (without a site-ID oracle),
+   strictly growing `sites.length` whenever any arrived handle separates from all prior anchors;
+2. Verifies joint-load admissibility of `inp.assign` at `t_reprobe` via `jointLoadProbe` and
+   alias consistency of `inp.assign` + retained anchors between `t_probe` and `t_reprobe` via
+   `confirmLeaseReprobe`;
+3. Transports the caller-supplied `DiscoveredCapSpec`, `LeaseWindow`, headroom bounds, and local
+   `Viability.Certificate` into an anchored `CatalogRefinement` and `CatalogHandoff`, certifying
+   `Viability.Kernel`, pullback to `S₀`, and commit-time admissibility (`BatchFitsSites`,
+   `DiscoveredCapSafe`, `MultiResourceAdmits`) for `inp.assign` at `t_commit`.
+(Note: `inp.spec`, `inp.lease_ok`, and `inp.cert₁` are supplied by the caller rather than inferred
+from bare history alone, and lease consistency is verified specifically for `inp.assign` and
+`S₀.anchors`.) -/
 theorem history_probe_discovers_stage_refinement {S₀ : OpenCatalogStage.{0}} {st₀ : S₀.State}
     (inp : HistoryProbeInput S₀ st₀) :
     Viability.Kernel (discoveredStage inp).proc (discoveredStage inp).guard inp.postState ∧
@@ -864,31 +881,40 @@ theorem towerSites_distinct : ∀ k : Nat, Distinct (towerSites k)
     have hFresh := ListTests.mem_singleton_iff.mp hy
     exact nomatch (hPrev.trans hFresh)
 
-/-- Inductively growing shared-cap pool list at stage `k` (`k + 1` nested pools). -/
-def towerPools : ∀ k : Nat, List (List (TowerSite k))
-  | 0 => [[TowerSite.zero]]
-  | k + 1 => (towerPools k).map (List.map TowerSite.prev) ++ [towerSites (k + 1)]
+/-- Latest arrived site at stage `k`, coupled into a binding cap-`1` pair at stage `k + 1`. -/
+def latestSite : (k : Nat) → TowerSite k
+  | 0 => TowerSite.zero
+  | _ + 1 => TowerSite.fresh
+
+/-- Inductively growing shared-cap pool list at stage `k`: preserves all prior pools and adds a
+non-redundant binding cap-`1` constraint coupling `TowerSite.prev (latestSite k)` with
+`TowerSite.fresh` at each stage `k + 1`. -/
+def towerPools : ∀ k : Nat, List (List (TowerSite k) × Nat)
+  | 0 => [([TowerSite.zero], 1)]
+  | k + 1 =>
+    (towerPools k).map (fun p => (p.1.map TowerSite.prev, p.2)) ++
+      [([TowerSite.prev (latestSite k), TowerSite.fresh], 1)]
 
 theorem towerPools_length : ∀ k : Nat, (towerPools k).length = k + 1
   | 0 => rfl
   | k + 1 => by
-    show ((towerPools k).map (List.map TowerSite.prev) ++ [towerSites (k + 1)]).length = k + 2
+    show ((towerPools k).map (fun p : List (TowerSite k) × Nat => (p.1.map TowerSite.prev, p.2)) ++
+      [([TowerSite.prev (latestSite k), TowerSite.fresh], 1)]).length = k + 2
     rw [list_length_append, list_length_map, towerPools_length k]
     rfl
 
-def towerBank (k : Nat) : MultiResourceBank (TowerSite k) (List (TowerSite k)) where
+def towerBank (k : Nat) : MultiResourceBank (TowerSite k) (List (TowerSite k) × Nat) where
   siteCap _ := 1
   poolList := towerPools k
-  poolSites p := p
-  poolCap p := p.length
+  poolSites p := p.1
+  poolCap p := p.2
 
 def towerSpec (k : Nat) : DiscoveredCapSpec (TowerSite k) where
   discSiteCap _ := 1
-  sharedCaps := (towerPools k).map (fun p => (p, p.length))
+  sharedCaps := towerPools k
 
-theorem towerSpec_length (k : Nat) : (towerSpec k).sharedCaps.length = k + 1 := by
-  show ((towerPools k).map (fun p => (p, p.length))).length = k + 1
-  rw [list_length_map, towerPools_length k]
+theorem towerSpec_length (k : Nat) : (towerSpec k).sharedCaps.length = k + 1 :=
+  towerPools_length k
 
 /-- Local state at stage `k`: site-reserve vector and lag bit `eta`. -/
 abbrev TowerState (k : Nat) : Type := (TowerSite k → Nat) × Nat
@@ -1016,12 +1042,36 @@ theorem towerReach_4_to_6 (k : Nat) :
   have s3 : (towerProc k).step (fun _ => 5, 0) () (fun _ => 6, 0) := (towerStepFn_5_0 k).symm
   exact Reach.trans (Reach.of_step s1) (Reach.trans (Reach.of_step s2) (Reach.of_step s3))
 
-/-- Concrete history probe input from `towerStage k` to stage `k + 1` using `probeSameSite`,
-`jointLoadProbe`, `DiscoveredCapSpec`, and `confirmLeaseReprobe`. -/
+theorem fresh_handleLoad_prev {k : Nat} (s : TowerSite k) :
+    handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))
+      (TowerSite.prev s) = 0 := by
+  show cond (eqTowerSite (k + 1) TowerSite.fresh (TowerSite.prev s)) 1 0 = 0
+  rfl
+
+theorem fresh_handleLoad_fresh (k : Nat) :
+    handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))
+      TowerSite.fresh = 1 := by
+  show cond (eqTowerSite (k + 1) TowerSite.fresh TowerSite.fresh) 1 0 = 1
+  rfl
+
+theorem fresh_sumSitesLoad_prev {k : Nat} : ∀ (ps : List (TowerSite k)),
+    sumSitesLoad (ps.map TowerSite.prev)
+      (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))) = 0
+  | [] => rfl
+  | s :: rest => by
+    show handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))
+        (TowerSite.prev s) +
+      sumSitesLoad (rest.map TowerSite.prev)
+        (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))) = 0
+    rw [fresh_handleLoad_prev s, fresh_sumSitesLoad_prev rest]
+
+/-- Concrete history probe input from `towerStage k` to stage `k + 1` using chronological
+timestamps `t_probe := 0 ≤ t_reprobe := 1 ≤ t_commit := 2` and `probeSameSite`, `jointLoadProbe`,
+`DiscoveredCapSpec`, and `confirmLeaseReprobe`. -/
 def towerProbeInput (k : Nat) : HistoryProbeInput (towerStage k) (fun _ => 6, 0) where
   Handle₁ := TowerSite (k + 1)
   Site₁ := TowerSite (k + 1)
-  Pool₁ := List (TowerSite (k + 1))
+  Pool₁ := List (TowerSite (k + 1)) × Nat
   State₁ := TowerState (k + 1)
   Act₁ := Unit
   Obs₁ := Bool
@@ -1039,7 +1089,8 @@ def towerProbeInput (k : Nat) : HistoryProbeInput (towerStage k) (fun _ => 6, 0)
   t_probe := 0
   t_reprobe := 1
   t_commit := 2
-  reprobe_le_commit := by decide
+  probe_le_reprobe := Nat.le_of_ble_eq_true rfl
+  reprobe_le_commit := Nat.le_of_ble_eq_true rfl
   embedHandle := TowerSite.prev
   embedSite := TowerSite.prev
   embedSite_inj _ _ _ _ h := TowerSite.prev_inj h
@@ -1069,44 +1120,29 @@ def towerProbeInput (k : Nat) : HistoryProbeInput (towerStage k) (fun _ => 6, 0)
       cases ListTests.mem_singleton_iff.mp mh
       show Nat.ble (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1))) TowerSite.fresh) 1 = true
       rfl
-    · refine ListTests.all_true_iff.mpr fun p _ => ?_
-      have hLoadLe : ∀ s : TowerSite (k + 1),
-          handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1))) s ≤ 1 := by
-        intro s
-        show cond (eqTowerSite (k + 1) TowerSite.fresh s) 1 0 ≤ 1
-        cases eqTowerSite (k + 1) TowerSite.fresh s <;> exact Nat.le_of_ble_eq_true rfl
-      have hSumLe : ∀ ps : List (TowerSite (k + 1)),
-          sumSitesLoad ps (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))) ≤ ps.length := by
-        intro ps
-        induction ps with
-        | nil => exact Nat.le_refl 0
-        | cons x rest ih =>
-          show handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1))) x +
-            sumSitesLoad rest (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))) ≤
-            rest.length + 1
-          rw [Nat.add_comm]
-          exact Nat.add_le_add ih (hLoadLe x)
-      exact (CoreHelpers.natBle_true_iff _ _).mpr (hSumLe p)
+    · refine ListTests.all_true_iff.mpr fun p mp => ?_
+      cases ListTests.mem_append_iff.mp mp with
+      | inl mOld =>
+        obtain ⟨q, _, hEq⟩ := ListTests.mem_map_iff.mp mOld
+        cases hEq
+        show Nat.ble (sumSitesLoad (q.1.map TowerSite.prev)
+          (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1))))) q.2 = true
+        rw [fresh_sumSitesLoad_prev q.1]
+        exact (CoreHelpers.natBle_true_iff 0 q.2).mpr (Nat.zero_le _)
+      | inr mNew =>
+        cases ListTests.mem_singleton_iff.mp mNew
+        show Nat.ble (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))
+            (TowerSite.prev (latestSite k)) +
+          (handleLoadAt (eqTowerSite (k + 1)) id ([TowerSite.fresh] : List (TowerSite (k + 1)))
+            TowerSite.fresh + 0)) 1 = true
+        rw [fresh_handleLoad_prev (latestSite k), fresh_handleLoad_fresh k]
+        rfl
   spec := towerSpec (k + 1)
   spec_site_cov _ := rfl
-  spec_pool_cov p mp := ListTests.mem_map_of mp
-  spec_pool_sound sc msc := by
-    obtain ⟨p, mp, hEq⟩ := ListTests.mem_map_iff.mp msc
-    exact ⟨p, mp, hEq.symm⟩
-  sharedCaps_extend sc msc := by
-    obtain ⟨p, mp, hEq⟩ := ListTests.mem_map_iff.mp msc
-    have hPoolMem : p.map TowerSite.prev ∈ towerPools (k + 1) :=
-      ListTests.mem_append_iff.mpr (.inl (ListTests.mem_map_of mp))
-    have hMapped := ListTests.mem_map_of
-      (f := fun q : List (TowerSite (k + 1)) => (q, q.length)) hPoolMem
-    have hPair : (sc.1.map TowerSite.prev, sc.2) =
-        (p.map TowerSite.prev, (p.map TowerSite.prev).length) := by
-      cases hEq
-      exact congrArg (fun l => (p.map TowerSite.prev, l))
-        (list_length_map TowerSite.prev p).symm
-    change (sc.1.map TowerSite.prev, sc.2) ∈ (towerSpec (k + 1)).sharedCaps
-    rw [hPair]
-    exact hMapped
+  spec_pool_cov _ mp := mp
+  spec_pool_sound sc msc := ⟨sc, msc, rfl⟩
+  sharedCaps_extend sc msc :=
+    ListTests.mem_append_iff.mpr (.inl (ListTests.mem_map_of msc))
   projState := towerProjState k
   anchor_guard st hg s := hg (TowerSite.prev s)
   anchor_floor _ := Nat.le_refl 3
@@ -1253,14 +1289,101 @@ theorem open_catalog_escapes_every_fixed_finite_bound :
     exact Kernel.FiniteCounting.no_injective_into_shorter_list
       (growingCatalogChain.stage N).sites_distinct f hCov hInj hShort
 
-/-! ## Part 3: Exact Dichotomy & Diagonal Wall -/
+/-- **Non-Redundant Shared-Cap Witness (`towerBank_sharedCap_strictly_tighter`):**
+At every transition stage `k + 1` of `growingCatalogChain`, the newly added coupling
+`([TowerSite.prev (latestSite k), TowerSite.fresh], 1)` is genuinely tighter than per-site
+capacities (`siteCap = 1`): the conflicting pair `[TowerSite.prev (latestSite k), TowerSite.fresh]`
+passes `BatchFitsSites`, yet fails `MultiResourceAdmits (towerBank (k + 1))`,
+`DiscoveredCapSafe (towerSpec (k + 1))`, and `jointLoadProbe`; meanwhile `[TowerSite.fresh]`
+passes all three. -/
+theorem towerBank_sharedCap_strictly_tighter (k : Nat) :
+    let conflict : List (TowerSite (k + 1)) := [TowerSite.prev (latestSite k), TowerSite.fresh]
+    let admissible : List (TowerSite (k + 1)) := [TowerSite.fresh]
+    BatchFitsSites (eqTowerSite (k + 1)) id conflict (towerBank (k + 1)).siteCap ∧
+    ¬ MultiResourceAdmits (towerBank (k + 1)) (handleLoadAt (eqTowerSite (k + 1)) id conflict) ∧
+    ¬ DiscoveredCapSafe (towerSpec (k + 1)) (handleLoadAt (eqTowerSite (k + 1)) id conflict) ∧
+    jointLoadProbe (eqTowerSite (k + 1)) (towerBank (k + 1)) id conflict = false ∧
+    MultiResourceAdmits (towerBank (k + 1)) (handleLoadAt (eqTowerSite (k + 1)) id admissible) ∧
+    DiscoveredCapSafe (towerSpec (k + 1)) (handleLoadAt (eqTowerSite (k + 1)) id admissible) ∧
+    jointLoadProbe (eqTowerSite (k + 1)) (towerBank (k + 1)) id admissible = true := by
+  intro conflict admissible
+  have hFitsConflict : BatchFitsSites (eqTowerSite (k + 1)) id conflict
+      (towerBank (k + 1)).siteCap := by
+    intro h _
+    show handleLoadAt (eqTowerSite (k + 1)) id conflict h ≤ 1
+    unfold handleLoadAt
+    dsimp only [conflict, List.foldr, id]
+    cases hb₁ : eqTowerSite (k + 1) (TowerSite.prev (latestSite k)) h with
+    | true =>
+      have hEq : TowerSite.prev (latestSite k) = h := (eqTowerSite_iff (k + 1) _ _).mp hb₁
+      have hb₂ : eqTowerSite (k + 1) TowerSite.fresh h = false := by
+        rw [← hEq]
+        rfl
+      rw [hb₂]
+      exact Nat.le_refl 1
+    | false =>
+      cases eqTowerSite (k + 1) TowerSite.fresh h <;> exact Nat.le_of_ble_eq_true rfl
+  have hBindMem : ([TowerSite.prev (latestSite k), TowerSite.fresh], 1) ∈ (towerBank (k + 1)).poolList :=
+    ListTests.mem_append_iff.mpr (.inr (.head _))
+  have hLoadPrev : handleLoadAt (eqTowerSite (k + 1)) id conflict (TowerSite.prev (latestSite k)) = 1 := by
+    show cond (eqTowerSite (k + 1) (TowerSite.prev (latestSite k)) (TowerSite.prev (latestSite k)))
+        (cond (eqTowerSite (k + 1) TowerSite.fresh (TowerSite.prev (latestSite k))) 1 0 + 1)
+        (cond (eqTowerSite (k + 1) TowerSite.fresh (TowerSite.prev (latestSite k))) 1 0) = 1
+    have hSelf : eqTowerSite (k + 1) (TowerSite.prev (latestSite k)) (TowerSite.prev (latestSite k)) = true :=
+      (eqTowerSite_iff (k + 1) _ _).mpr rfl
+    rw [hSelf]
+    rfl
+  have hLoadFresh : handleLoadAt (eqTowerSite (k + 1)) id conflict TowerSite.fresh = 1 := by
+    show cond (eqTowerSite (k + 1) (TowerSite.prev (latestSite k)) TowerSite.fresh)
+        (cond (eqTowerSite (k + 1) TowerSite.fresh TowerSite.fresh) 1 0 + 1)
+        (cond (eqTowerSite (k + 1) TowerSite.fresh TowerSite.fresh) 1 0) = 1
+    rfl
+  have hSumTwo : sumSitesLoad ([TowerSite.prev (latestSite k), TowerSite.fresh])
+      (handleLoadAt (eqTowerSite (k + 1)) id conflict) = 2 := by
+    show handleLoadAt (eqTowerSite (k + 1)) id conflict (TowerSite.prev (latestSite k)) +
+      (handleLoadAt (eqTowerSite (k + 1)) id conflict TowerSite.fresh + 0) = 2
+    rw [hLoadPrev, hLoadFresh]
+  have hNotAdm : ¬ MultiResourceAdmits (towerBank (k + 1))
+      (handleLoadAt (eqTowerSite (k + 1)) id conflict) := by
+    intro hAdm
+    have hPool := hAdm.2 ([TowerSite.prev (latestSite k), TowerSite.fresh], 1) hBindMem
+    change sumSitesLoad ([TowerSite.prev (latestSite k), TowerSite.fresh])
+      (handleLoadAt (eqTowerSite (k + 1)) id conflict) ≤ 1 at hPool
+    rw [hSumTwo] at hPool
+    exact absurd hPool (by decide)
+  have hNotSpec : ¬ DiscoveredCapSafe (towerSpec (k + 1))
+      (handleLoadAt (eqTowerSite (k + 1)) id conflict) := by
+    intro hSafe
+    exact hNotAdm ((jointCapSpec_sound_and_complete (towerBank (k + 1)) (towerSpec (k + 1))
+      (fun _ => rfl) (fun _ mp => mp) (fun sc msc => ⟨sc, msc, rfl⟩) _).mp hSafe)
+  have hProbeFalse : jointLoadProbe (eqTowerSite (k + 1)) (towerBank (k + 1)) id conflict = false := by
+    cases hb : jointLoadProbe (eqTowerSite (k + 1)) (towerBank (k + 1)) id conflict with
+    | false => rfl
+    | true =>
+      exact absurd ((jointLoadProbe_true_iff_multiResourceAdmits (eqTowerSite_iff (k + 1))
+        (towerBank (k + 1)) id conflict).mp hb) hNotAdm
+  have hProbeTrue : jointLoadProbe (eqTowerSite (k + 1)) (towerBank (k + 1)) id admissible = true :=
+    (towerProbeInput k).joint_probe_ok
+  have hAdmGood : MultiResourceAdmits (towerBank (k + 1))
+      (handleLoadAt (eqTowerSite (k + 1)) id admissible) :=
+    (jointLoadProbe_true_iff_multiResourceAdmits (eqTowerSite_iff (k + 1))
+      (towerBank (k + 1)) id admissible).mp hProbeTrue
+  have hSpecGood : DiscoveredCapSafe (towerSpec (k + 1))
+      (handleLoadAt (eqTowerSite (k + 1)) id admissible) :=
+    (jointCapSpec_sound_and_complete (towerBank (k + 1)) (towerSpec (k + 1))
+      (fun _ => rfl) (fun _ mp => mp) (fun sc msc => ⟨sc, msc, rfl⟩) _).mpr hAdmGood
+  exact ⟨hFitsConflict, hNotAdm, hNotSpec, hProbeFalse, hAdmGood, hSpecGood, hProbeTrue⟩
 
-/-- **Unprobeable Coupling Refutation (`unprobeable_coupling_refutes_history_policy`):**
+/-! ## Part 3: Obstruction Walls (Modal/Overdraft, Lawvere Diagonal, and Multi-Resource Indistinguishability) -/
+
+/-! ### Part 3a: Unprobeable Coupling & Immediate Overdraft Wall -/
+
+/-- **Unprobeable Coupling Refutation (`unprobeable_coupling_refutes_exact_history_policy`):**
 Direct application of `Kernel.Modal.agree_refutes_closed_cert`: whenever two arriving substrate
 configurations `u₁, u₂` produce identical probe observations (`probeObs u₁ = probeObs u₂`) while
-`Viable u₁` and `¬ Viable u₂`, any history policy reading only `probeObs` (and any `Agree`-closed
-certificate) fails soundness or completeness and cannot be both sound and complete. -/
-theorem unprobeable_coupling_refutes_history_policy {U : Type u} {Q : Type v}
+`Viable u₁` and `¬ Viable u₂`, no `probeObs`-reading policy or `Agree`-closed certificate can be
+**both sound and complete** (a conservative policy may still preserve soundness by declining `u₁`). -/
+theorem unprobeable_coupling_refutes_exact_history_policy {U : Type u} {Q : Type v}
     (probeObs : U → Q) (Viable : U → Prop)
     {u₁ u₂ : U} (hSameObs : probeObs u₁ = probeObs u₂)
     (hYes : Viable u₁) (hNo : ¬ Viable u₂)
@@ -1287,12 +1410,14 @@ theorem unprobeable_coupling_refutes_history_policy {U : Type u} {Q : Type v}
   intro cert hClosed
   exact Kernel.Modal.agree_refutes_closed_cert (PropU := Viable) hSameObs hYes hNo cert hClosed
 
-/-- **Overdraft Refutation (`overdraft_defeats_handoff`):**
-Whenever `probeDraw s₀ + switchDraw s₀` exceeds remaining headroom above `S₀.floor s₀`,
-no `CatalogHandoff` exists from `(S₀, st₀)` with those draws, and (for positive floor `0 < S₀.floor s₀`)
-any post-handoff state whose reserve drops to `S₀.reserve st₀ s₀ - (probeDraw s₀ + switchDraw s₀)`
-breaks `S₁.guard` under any anchored refinement. -/
-theorem overdraft_defeats_handoff {S₀ S₁ : OpenCatalogStage.{u}}
+/-- **Immediate Overdraft Wall (`immediate_overdraft_blocks_handoff`):**
+Whenever `probeDraw s₀ + switchDraw s₀` exceeds remaining headroom above `S₀.floor s₀` at
+`preState = st₀`, no **immediate** `CatalogHandoff` exists from `(S₀, st₀)` with those draws, and
+(for positive floor `0 < S₀.floor s₀`) any post-handoff state whose reserve drops to
+`S₀.reserve st₀ s₀ - (probeDraw s₀ + switchDraw s₀)` breaks `S₁.guard` under any anchored
+refinement. (Waiting and replenishing reserve before handoff can still succeed, as
+`growingCatalogChain` illustrates via `towerReach_4_to_6`.) -/
+theorem immediate_overdraft_blocks_handoff {S₀ S₁ : OpenCatalogStage.{u}}
     (st₀ : S₀.State) (s₀ : S₀.Site) (probeDraw switchDraw : S₀.Site → Nat)
     (hOverdraft : S₀.reserve st₀ s₀ < S₀.floor s₀ + (probeDraw s₀ + switchDraw s₀)) :
     (∀ h : CatalogHandoff S₀ S₁,
@@ -1323,12 +1448,15 @@ theorem overdraft_defeats_handoff {S₀ S₁ : OpenCatalogStage.{u}}
         exact Nat.lt_of_add_lt_add_right hAddLt
     exact Nat.not_le_of_gt hSubLt (Nat.le_trans hFloor hResBound)
 
-/-- **Exact Dichotomy (`unprobeable_or_overdraft_defeats_any_history_policy`):**
-If either (a) an arriving shared-cap coupling `u₂` agrees with a viable `u₁` on the probeable
-interface `probeObs` while failing viability (`¬ Viable u₂`), or (b) `probeDraw + switchDraw`
-exceeds remaining reserve headroom above `S₀.floor`, NO history-dependent discovery policy
-preserves viability. -/
-theorem unprobeable_or_overdraft_defeats_any_history_policy
+/-- **Combined Obstruction Wall (`unprobeable_or_immediate_overdraft_wall`):**
+Under either failure hypothesis:
+- (a) an arriving coupling `u₂` agrees with a viable `u₁` on `probeObs` while violating `Viable`:
+  by `Kernel.Modal.agree_refutes_closed_cert`, NO `probeObs`-closed certificate is both sound and
+  complete (conservative policies that decline ambiguous inputs can still remain sound);
+- (b) `probeDraw + switchDraw` exceeds remaining headroom above `S₀.floor` at `(S₀, st₀)`:
+  NO immediate `CatalogHandoff` exists from `(S₀, st₀)` with those draws (replenishing first can
+  still recover viability). -/
+theorem unprobeable_or_immediate_overdraft_wall
     {U : Type u} {Q : Type v} (probeObs : U → Q) (Viable : U → Prop)
     {S₀ S₁ : OpenCatalogStage.{u}} (st₀ : S₀.State) (s₀ : S₀.Site)
     (probeDraw switchDraw : S₀.Site → Nat)
@@ -1352,12 +1480,13 @@ theorem unprobeable_or_overdraft_defeats_any_history_policy
     exact Kernel.Modal.agree_refutes_closed_cert (PropU := Viable)
       hObsEq hYes hNo cert hClosed
   | inr hOverdraft =>
-    exact .inr (overdraft_defeats_handoff st₀ s₀ probeDraw switchDraw hOverdraft)
+    exact .inr (immediate_overdraft_blocks_handoff st₀ s₀ probeDraw switchDraw hOverdraft)
 
-/-- Concrete instantiation of both dichotomy arms on `DynamicSiteCapDiscovery`'s
-`bankIndep` vs `bankShared` (under `≤ 2`-handle probes) and `towerStage0` (at reserve `4` with
-`probeDraw + switchDraw = 2 > 4 - 3`). -/
-theorem unprobeable_shared_cap_or_overdraft_witness :
+/-- Concrete witness instantiating both obstruction arms on `DynamicSiteCapDiscovery`'s
+`bankIndep` vs `bankShared` (no `≤ 2`-probe-closed certificate is both sound and complete) and on
+`towerStage0` at reserve `4` (`probeDraw + switchDraw = 2` blocks immediate handoff; waiting via
+`towerReach_4_to_6` replenishes to `6` and succeeds). -/
+theorem unprobeable_shared_cap_or_immediate_overdraft_witness :
     (∀ C : MultiResourceBank DynSite Unit → Bool,
       (∀ b₁ b₂, (∀ hs : List DynHandle, hs.length ≤ 2 →
         jointLoadProbe eqDynSite b₁ routeStatic3 hs =
@@ -1388,12 +1517,14 @@ theorem unprobeable_shared_cap_or_overdraft_witness :
     exact (Kernel.Modal.agree_refutes_closed_cert
       (PropU := fun b => MultiResourceAdmits b (handleLoadAt eqDynSite routeStatic3 [.hA, .hB_new, .hAux]))
       hWall.1 hWall.2.2.1 hWall.2.2.2 cert hClosed).2.2
-  · have hOv := overdraft_defeats_handoff (S₀ := towerStage0) (S₁ := towerStage 1)
+  · have hOv := immediate_overdraft_blocks_handoff (S₀ := towerStage0) (S₁ := towerStage 1)
       (fun _ => 4, 1) TowerSite.zero (fun _ => 1) (fun _ => 1) (by decide)
     exact ⟨hOv.1, hOv.2 (by decide)⟩
 
-/-- **Diagonal Wall Against Any Fixed Probe Catalog (`diagonal_coupling_escapes_fixed_probe_catalog`):**
-Via `Kernel.Diagonal.gap_unsaid`, for ANY fixed `A`-indexed probe/coupling catalog
+/-! ### Part 3b: Abstract Lawvere Diagonal Wall -/
+
+/-- **Lawvere Diagonal Wall Against Any Fixed Probe Catalog (`diagonal_coupling_escapes_fixed_probe_catalog`):**
+Purely via `Kernel.Diagonal.gap_unsaid`: for ANY fixed `A`-indexed probe/coupling catalog
 `ψ : A → A → Bool`, the diagonal arriving coupling `Kernel.Diagonal.gap (fun b => !b) ψ`
 is NOT realized by any member `a : A` of the fixed catalog. -/
 theorem diagonal_coupling_escapes_fixed_probe_catalog {A : Type u} (ψ : A → A → Bool) :
@@ -1423,9 +1554,14 @@ theorem unfolding_diagonal_couplings_escape_finite_catalog (L : Nat) (r : Nat �
       exact Kernel.Diagonal.unfolding_unfolds.gaps_differ Kernel.Diagonal.flip_moves
         (fun _ _ _ h1 h2 => h1.trans h2) m k hSame)
 
-/-- Concrete `MultiResourceBank` escaping any finite probe-batch list `probeCatalog`:
-if every batch in `probeCatalog` has length `≤ M`, an arriving `(M + 1)`-site shared-cap bank
-(`poolCap = M`) passes EVERY probe in `probeCatalog` while rejecting the full `(M + 1)`-handle batch. -/
+/-! ### Part 3c: Physical Multi-Resource Shared-Cap Indistinguishability Obstruction -/
+
+/-- Concrete `MultiResourceBank` escaping any bounded probe-batch list `probeCatalog`:
+if every batch in `probeCatalog` has length `≤ M`, `escapingSharedBank M` (`(M + 1)`-site pool
+with `poolCap = M`) gives identical `jointLoadProbe` outcomes to `unsharedNatBank` on every
+batch in `probeCatalog` while rejecting the `(M + 1)`-site batch `Undecided.upto (M + 1)`.
+(This is a finite multi-resource pool indistinguishability obstruction, distinct from the
+Lawvere diagonal wall in Part 3b.) -/
 def escapingSharedBank (M : Nat) : MultiResourceBank Nat Unit where
   siteCap _ := 1
   poolList := [()]
@@ -1568,11 +1704,12 @@ theorem sumSitesLoad_handleLoadAt_self_distinct {α : Type} {eqA : α → α →
     show handleLoadAt eqA id xs x + sumSitesLoad rest (handleLoadAt eqA id xs) = rest.length + 1
     rw [h1, hRest, Nat.add_comm]
 
-/-- **Concrete Shared-Cap Separation Against Any Finite Probe Catalog
+/-- **Concrete Shared-Cap Indistinguishability Against Any Finite Probe Catalog
 (`finite_probe_catalog_escaped_by_shared_cap`):**
 For any finite list of probe batches `probeCatalog : List (List Nat)` (with max batch size `M`),
-`escapingSharedBank M` gives identical `jointLoadProbe` responses to `unsharedNatBank` on every
-batch in `probeCatalog`, while rejecting the `(M + 1)`-site batch `Undecided.upto (M + 1)` that
+`escapingSharedBank M` gives identical `jointLoadProbe` outcomes to `unsharedNatBank` on every
+batch in `probeCatalog` (both fail any repeated-handle batch at `siteCap = 1` and agree on all
+batches of length `≤ M`), while rejecting the `(M + 1)`-site batch `Undecided.upto (M + 1)` that
 `unsharedNatBank` admits. -/
 theorem finite_probe_catalog_escaped_by_shared_cap (probeCatalog : List (List Nat)) :
     let M := probeCatalog.foldr (fun hs acc => CoreHelpers.natMax hs.length acc) 0
