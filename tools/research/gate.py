@@ -295,6 +295,7 @@ TESTS = {
                                '_process/navigation/REPOSITORY.md', 'README.md', '_process/BRIEF.md',
                                'experiments/guarded-alignment-runtime/**'),
     'test_mirror': ('_process/research-config.json',),
+    'test_paper_collection': ('papers/**', LEAN + '/**/*.lean', LEAN + '/**/*-verification.json'),
     'test_site': ('_process/research-config.json', 'tools/publishing/**', 'theories/becoming/*.md', 'README*.md', '?THEWAY.md'),
     'test_tests_page': (DATA + 'tests.json', DATA + 'tests.zh.json', 'TESTS.md', 'TESTS.zh.md', 'theories/becoming/chapters/08-METHOD.md'),
     'test_universal_kernel_tampers': (LEAN + '/universal-kernel/**', LEAN + '/operational-space/**',

@@ -1,0 +1,55 @@
+# 道理 / 智慧地图论文集（Mapping Wisdom Paper Collection）
+
+> **本地工作区说明（`AGENTS.md` 规则 7）：** 本论文集及全部配套核查工具仅保存在本地 Mac 上，未推送、未投稿、未外发。所有机器注册元数据位于 [CATALOG.json](CATALOG.json)，防 Lean 重构总控检查位于 [verify_collection.py](verify_collection.py)。
+
+本目录汇集围绕 **道理 / 智慧地图（Mapping Wisdom）** 撰写的学术论文系列。所有论文均严格遵守 **3 Strata + 2 Firewalls + 1 Orthogonal Plane** 认识论纪律，并以当前仓库 `Lean v4.30.0-rc2` 的 SHA-256 绑定验证收据（零 `sorryAx`）为形式背书。
+
+---
+
+## 一、论文总目录（Papers 1–7）
+
+| 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
+|---|---|---|---|---|---|---|
+| **Paper 1** | *Knowing From Within: Coupling, Structural Blindness, and Non-Certifying Monitors in Embedded Modeling* | EN | 内嵌建模、马尔可夫毯离散失效、自盲捕获与 Firewall 1 监控极限 | `PP1` · **`on_main`** | [knowing-from-within/paper1-immanent-modeling-and-monitors.md](knowing-from-within/paper1-immanent-modeling-and-monitors.md) | `papers/knowing-from-within/companion/verify_paper_claims.py` + `papers/verify_collection.py --gate` |
+| **Paper 2** | *Immanent Evaluation Without Transcendent "Should": One-Way Externalities, Coexisting Equilibria, and Anti-Domination* | EN | 内在元伦理学、APS 共存欠决定、单向外部性与 Firewall 2 反支配 | `PP1` · **`on_main`** | [knowing-from-within/paper2-immanent-evaluation-without-transcendent-should.md](knowing-from-within/paper2-immanent-evaluation-without-transcendent-should.md) | `papers/knowing-from-within/companion/verify_paper_claims.py` + `papers/verify_collection.py --gate` |
+| **Paper 3** | *Knowing and Valuing From Within: A Machine-Checked Account of Embedded Modeling, Self-Reinforcing Capture, and Open Evaluation* | EN | 3 Strata + 2 Firewalls 全栈架构综合与 `tools/daoli.py` 运行时实证 | `PP1` · **`on_main`** | [knowing-from-within/paper3-knowing-and-valuing-from-within.md](knowing-from-within/paper3-knowing-and-valuing-from-within.md) | `papers/knowing-from-within/companion/verify_paper_claims.py` + `papers/verify_collection.py --gate` |
+| **Paper 4** | *Stopping Conflict From Within (止戈): Overlapping Boundaries, Saturated Deterrence, and Open-Future De-Escalation* | EN | 重叠边界冲突止息、饱和死区威慑、抑制性停顿与可撤回降阶（`OB1+OB2`） | `PP2` · **`queued_for_main`** | 分支 `antigravity/pp2-frontier-papers-20261202` @ `7e8fc986f4`（目录 `papers/stopping-conflict-zhige/`） | `papers/stopping-conflict-zhige/companion/verify_paper4_claims.py` |
+| **Paper 5** | *Beyond Prestated Frames: Cross-Substrate Resource Spectra, Unbounded Open-Catalog Discovery, and Pre-Commit Causal Oversight* | EN | 跨基底资源谱、开放目录发现、因果穿透与 AgentDojo 前置溯源审计（`FS1–FS3`, `PT1–PT2`, `S1A–S1D`, `AD1`） | `PP2` · **`queued_for_main`** | 分支 `antigravity/pp2-frontier-papers-20261202` @ `7e8fc986f4`（目录 `papers/beyond-prestated-frames/`） | `papers/beyond-prestated-frames/companion/verify_paper5_claims.py` |
+| **Paper 6** | *The Universal Grammar of Multi-Level Codes (多层级编码通用语法)*（含 `字 × 数学/逻辑` 中文姊妹篇） | EN+ZH | 多层级编码语法内核（`MultiLevelCodes` `102` 定理）、遗传密码 / Unicode / REINFORCE 基准（`MC3`/`MC4`） | `PP3` / `MC-TRAIN` · **`queued_for_main`** | 分支 `antigravity/mc1-multilevel-codes-20261203` @ `791b948141`（目录 `papers/multilevel-optimal-codes/`） | `papers/multilevel-optimal-codes/companion/verify_paper6_claims.py` |
+| **Paper 7** | **从因果穿透到去蔽与扩充：演化蓝图、语言妄想（*Maya*）与王阳明“良知”的机检形式化研究** | ZH | 演化蓝图假说、商盲与自致盲 *Maya* 机制、Firewall 2 阶差、王阳明“良知”H1/H2/H3 对勘与 E1–E4 实验设计 | `PP4` · **`on_main`** | [evolutionary-blueprint-maya-liangzhi/paper-zh.md](evolutionary-blueprint-maya-liangzhi/paper-zh.md) | `papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py` + `papers/verify_collection.py --gate` |
+
+*(注：Paper 4–6 的队列分支尚未并入 `main`，因此上表中其目录以行内代码标出，避免 `research.py links` 在 `main` 上报断链；当 `PP2` 与 `MC-TRAIN` 并入 `main` 后，`verify_collection.py` 会自动发现并校验其落地目录。)*
+
+---
+
+## 二、防 Lean 重构过期与门禁保护（Refactor Protection）
+
+每当仓库中的 `.lean` 源码、`*-verification.json` 收据或 `papers/**` 发生变化时，`tools/research/gate.py` 会自动触发单元测试 `test:test_paper_collection`（定义于 `tools/research/tests/test_paper_collection.py`），调用 `papers/verify_collection.py --gate` 执行如下硬检查：
+
+1. **硬拦截（任意一项失败即阻止过门 `exit 1`）：**
+   - 任何论文所引用的 `main` JSON 收据丢失、`status != "passed"`、存在 `sorryAx` 或磁盘文件 SHA-256 不匹配；
+   - 任何被引用 `.lean` 源码（去注释后）出现 `sorry`、`admit`、`axiom`、`unsafe`、`native_decide`；
+   - 任何已落地论文所引用的 `main` Lean 声明在重构中被删除、改名、类型改变、公理谱退化（例如原零公理定理引入了新公理），或 Paper 7 定理的 `header_signature`（命题陈述本身）发生静默修改；
+   - 论文正文的审核表缺漏或违反隔离规则。
+2. **温和提示（不误杀无关合入列车）：**
+   - 如果 Lean 重构仅在文件上方增删了若干行、导致行号整体平移而定理名/陈述/收据/公理均完好，`--gate` 仅输出 `[NOTICE]` 提示，不阻断其他会话的 merge train。
+
+### 常用维护命令
+
+```bash
+# 1. 全论文集门禁校验（CI / gate 同款）
+python3 -O papers/verify_collection.py --gate
+
+# 2. 单独对 Paper 7 做严格行号全检
+python3 -O papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py --strict-lines
+
+# 3. Lean 重构仅移动了行号时，自动同步 Paper 7 的 citations.json 与 paper-zh.md 行号
+python3 -O papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py --sync
+```
+
+### 如何加入新论文（Paper 8+）
+
+1. 在 `papers/<new-paper-slug>/` 下放置正文、机器可读声明清单与独立校验脚本；
+2. 在 [CATALOG.json](CATALOG.json) 的 `"papers"` 数组追加一条记录（标明 `id`、`series_number`、`row`、`status`、`manuscripts`、`manifest`、`verifier`）；
+3. 在本文件总目录表补充一行（未并入 `main` 前用行内代码标目录，已并入 `main` 后使用相对 Markdown 链接）；
+4. 运行 `python3 -O papers/verify_collection.py --gate` 与 `python3 -B -O -m unittest discover -s tools/research/tests -p 'test_paper_collection.py'` 确认通过。

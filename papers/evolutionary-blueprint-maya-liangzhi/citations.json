@@ -1,0 +1,834 @@
+[
+  {
+    "audit_id": "P1.1",
+    "declaration": "Becoming.Flow.fed_from_beyond",
+    "file": "becoming/Becoming/Continuation.lean",
+    "line": 185,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem fed_from_beyond [DecidableEq C] (balances : L.Balances W) (dissipative : L.Dissipative) {ds : List C} (distinct : Distinct ds) {T₀ : Nat} (around : ∀ t, T₀ ≤ t → L.Around ds t) (recurs : ∀ N, ∃ t, N ≤ t ∧ 0 < L.takers ds t) (N : Nat) : ¬ ∀ t, N ≤ t → ¬ L.FedFromBeyond ds t"
+  },
+  {
+    "audit_id": "P1.2",
+    "declaration": "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+    "file": "becoming/Becoming/Kernel/DissipativeOpen.lean",
+    "line": 490,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤ D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)"
+  },
+  {
+    "audit_id": "P1.3",
+    "declaration": "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel",
+    "file": "operational-space/OperationalSpace/WillemsDissipative.lean",
+    "line": 558,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "operational-space/operational-space-verification.json",
+    "header_signature": "theorem quadratic_small_gain_certifies_kernel {X₁ X₂ : Type u} (C₁ : RelDissipative X₁ ℝ ℝ) (C₂ : RelDissipative X₂ ℝ ℝ) (γ₁ γ₂ R : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1) (hSup₁ : ∀ u y, C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) (hSup₂ : ∀ u y, C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) {guard : X₁ × X₂ → Prop} (hGuard : ∀ x, smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R → guard x) {x : X₁ × X₂} (hx : smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R) : Becoming.Viability.Kernel (crossFeedbackProcess C₁ C₂) guard x"
+  },
+  {
+    "audit_id": "P1.4",
+    "declaration": "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric",
+    "file": "operational-space/OperationalSpace/WillemsDissipative.lean",
+    "line": 646,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "operational-space/operational-space-verification.json",
+    "header_signature": "theorem small_gain_gt_one_escapes_parametric {γ₁ γ₂ : ℝ} (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hProd : 1 < γ₁ * γ₂) {x₀ : ℝ × ℝ} (hx₀ : x₀ ≠ (0, 0)) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (R : ℝ) : (∃ k : Nat, Becoming.Reach (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) x₀ ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)) ∧ R < w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 + w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) (fun x => w₁ * (gainComp γ₁).storage x.1 + w₂ * (gainComp γ₂).storage x.2 ≤ R) x₀"
+  },
+  {
+    "audit_id": "P1.5",
+    "declaration": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly",
+    "file": "internal-model/LinearInternalModel.lean",
+    "line": 174,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "internal-model/linear-internal-model-verification.json",
+    "header_signature": "theorem Generates.cyclic_minpoly_dvd_minpoly [FiniteDimensional 𝕜 V] (h : Generates F K z S Γ w) (obs : ObservableOnOrbit S Γ w) : minpoly 𝕜 (S.restrict (cyclicSpan_invariant S w)) ∣ minpoly 𝕜 F"
+  },
+  {
+    "audit_id": "P1.6",
+    "declaration": "Becoming.LinearInternalModel.observable_iff_annihilators_transfer",
+    "file": "internal-model/LinearInternalModel.lean",
+    "line": 412,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "internal-model/linear-internal-model-verification.json",
+    "header_signature": "theorem observable_iff_annihilators_transfer : ObservableOnOrbit S Γ w ↔ ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] U) (z : V) (p : 𝕜[X]), Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0"
+  },
+  {
+    "audit_id": "P1.7",
+    "declaration": "Becoming.RobustInternalModel.minpoly_dvd",
+    "file": "internal-model/RobustInternalModel.lean",
+    "line": 204,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "internal-model/robust-internal-model-verification.json",
+    "header_signature": "theorem minpoly_dvd [Nontrivial Y] [FiniteDimensional 𝕜 V] (hr : ∀ D, Regulates L S 0 D) (hn : Nonresonant L.A S) : minpoly 𝕜 S ∣ minpoly 𝕜 L.F"
+  },
+  {
+    "audit_id": "P1.8",
+    "declaration": "Becoming.RobustInternalModel.regulates_all_iff_carries",
+    "file": "internal-model/RobustInternalModel.lean",
+    "line": 603,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "internal-model/robust-internal-model-verification.json",
+    "header_signature": "theorem regulates_all_iff_carries (hn : Nonresonant (loopStep L) S) : (∀ E D, Regulates L S E D) ↔ CarriesInternalModel L.F L.G S"
+  },
+  {
+    "audit_id": "P1.9",
+    "declaration": "Becoming.RobustInternalModel.resonant_loop_wall",
+    "file": "internal-model/RobustInternalModel.lean",
+    "line": 866,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "internal-model/robust-internal-model-verification.json",
+    "header_signature": "theorem resonant_loop_wall : let I : Module.End 𝕜 𝕜 := 1 let L : Loop 𝕜 𝕜 𝕜 𝕜 𝕜 := ⟨I, 0, 0, I, I, 0⟩ CarriesInternalModel L.F L.G I ∧ (∀ D, ¬ Regulates L I I D) ∧ ¬ Nonresonant (loopStep L) I"
+  },
+  {
+    "audit_id": "P1.10",
+    "declaration": "Becoming.LearnedInternalModel.learned_internal_model",
+    "file": "internal-model/LearnedInternalModel.lean",
+    "line": 228,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "internal-model/learned-internal-model-verification.json",
+    "header_signature": "theorem learned_internal_model : aeval S b = 0 ∧ CarriesInternalModel (companionStep b Y) (companionInput b hd Y) S ∧ CarriesInternalModel (augmentStep (companionStep b Y) F H) (augmentInput (companionInput b hd Y) G) S"
+  },
+  {
+    "audit_id": "P1.11",
+    "declaration": "Becoming.LearnedInternalModel.delayed_impulse_wall",
+    "file": "internal-model/LearnedInternalModel.lean",
+    "line": 142,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "internal-model/learned-internal-model-verification.json",
+    "header_signature": "theorem delayed_impulse_wall (b : 𝕜[X]) (hm : b.Monic) (N : ℕ) : let o : ℕ → 𝕜 := fun n => if n = N + b.natDegree then 1 else 0 (∀ t < N, (b ⋆ o) t = 0) ∧ (b ⋆ o) N = 1 ∧ b ⋆ o ≠ 0"
+  },
+  {
+    "audit_id": "P1.12",
+    "declaration": "GenerativeViability.boundary_sweet_spot_sandwich",
+    "file": "generative-viability/GenerativeViability/Core.lean",
+    "line": 1387,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "generative-viability/generative-viability-verification.json",
+    "header_signature": "theorem boundary_sweet_spot_sandwich {X Act : Type} (xs : List X) (hNe : xs ≠ []) (acts : List Act) (stepDebit : X → Act → ExtNat) (ifaceDraw : Partition X → Nat) (hIfaceMono : ∀ O₁ O₂, classCount xs O₁ ≤ classCount xs O₂ → ifaceDraw O₁ ≤ ifaceDraw O₂) (O_coarse O_star O_fine : Partition X) (floor R_max : Nat) (hCoarseFail : ∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (fiberHeadroom xs acts stepDebit O_coarse (O_coarse.obs x)))) (hFineFail : R_max < floor + ifaceDraw O_fine) (hViable : ExtLe (extAdd (.fin floor) (worstTotalBurden xs acts stepDebit ifaceDraw O_star)) (.fin R_max)) (hRefCoarse : Refines xs O_star O_coarse) : (∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_coarse (O_coarse.obs x)))) ∧ (∀ x, x ∈ xs → ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_fine (O_fine.obs x)))) ∧ classCount xs O_coarse < classCount xs O_star ∧ classCount xs O_star < classCount xs O_fine"
+  },
+  {
+    "audit_id": "P1.13",
+    "declaration": "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
+    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+    "line": 389,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem winningBelief_iff_exists_safe_obs_policy {X : Type u} {Act : Type v} {Obs : Type w} (G : POGame X Act Obs) (B₀ : Set X) : B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, SafeFrom G B₀ π"
+  },
+  {
+    "audit_id": "P1.14",
+    "declaration": "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
+    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+    "line": 1014,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem probe_resolution_reserve_iff (floor probeDraw res : Nat) : probeInitBelief res ∈ WinningBelief (probeGame floor probeDraw) ↔ floor + probeDraw ≤ res"
+  },
+  {
+    "audit_id": "P1.15",
+    "declaration": "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
+    "file": "becoming/Becoming/Kernel/Enriched.lean",
+    "line": 328,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem total_refutes_crossed_relations {C : Type u} {S : Type v} (live : C → S → Prop) (le : S → S → Prop) (hTotal : ∀ x y, le x y ∨ le y x) {c d : C} {a b : S} (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) : ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)"
+  },
+  {
+    "audit_id": "P1.16",
+    "declaration": "Becoming.Kernel.Enriched.monotone_scalar_collapse",
+    "file": "becoming/Becoming/Kernel/Enriched.lean",
+    "line": 359,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem monotone_scalar_collapse {α : Type u} {V : Type v} (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b) (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) : ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))"
+  },
+  {
+    "audit_id": "P1.17",
+    "declaration": "Becoming.ScaleIrreducibility.catalytic_hierarchy_exponential_interface_bound",
+    "file": "scale-irreducibility/ScaleIrreducibility/Core.lean",
+    "line": 1405,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
+    "header_signature": "theorem catalytic_hierarchy_exponential_interface_bound (k m : Nat) : ∀ {Q : Type} (q : List Nat → Q) (codes : List Q), (∀ w, w ∈ allWords k m → q w ∈ codes) → ExactSummary (fun (ctx : (List Nat × Nat) × Nat) (u : List Nat) => AdmissibleWithin k ctx.1.1 ∧ 1 ≤ ctx.1.2 ∧ ctx.1.2 ≤ k ∧ 0 < ctx.2 ∧ ctx.2 ≤ m ∧ CatalyticRateLive ctx u) q → (m + 1) ^ k ≤ codes.length"
+  },
+  {
+    "audit_id": "P1.18",
+    "declaration": "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_iff_fiber_diameter",
+    "file": "scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
+    "line": 58,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
+    "header_signature": "theorem approxSummary_iff_fiber_diameter {C S Q : Type*} (margin : C → S → ℝ) (q : S → Q) (ε : ℝ) : ApproxSummary margin q ε ↔ ∀ s t, q s = q t → ∀ c, |margin c s - margin c t| ≤ 2 * ε"
+  },
+  {
+    "audit_id": "P1.19",
+    "declaration": "Becoming.Specker.noGlobal",
+    "file": "becoming/Becoming/Context.lean",
+    "line": 226,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem noGlobal : NoGlobal support"
+  },
+  {
+    "audit_id": "P1.20",
+    "declaration": "DualGluing.noGlobal_iff_dual_witness",
+    "file": "consequence-duality/DualGluing.lean",
+    "line": 158,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "consequence-duality/dual-gluing-verification.json",
+    "header_signature": "theorem noGlobal_iff_dual_witness (part : K → C → G →ₗ[F] M) (target : K → M) : Becoming.NoGlobal (fun k (v : C → G) => ∑ c, part k c (v c) = target k) ↔ ∃ χ : K → Dual F M, (∀ c g, ∑ k, χ k (part k c g) = 0) ∧ ∑ k, χ k (target k) ≠ 0"
+  },
+  {
+    "audit_id": "P1.21",
+    "declaration": "Becoming.LinearBlankets.Autonomous.em_loses_internal_external",
+    "file": "free-energy/LinearBlankets.lean",
+    "line": 813,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "free-energy/linear-blankets-verification.json",
+    "header_signature": "theorem em_loses_internal_external : emM 3 0 = -27800 / 984581 ∧ P 3 0 = 0"
+  },
+  {
+    "audit_id": "P1.22",
+    "declaration": "Becoming.BlanketWeights.LagRelay.not_independentGiven",
+    "file": "becoming/Becoming/BlanketWeights.lean",
+    "line": 535,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem not_independentGiven : ¬ IndependentGiven [false, true] [false, true] w"
+  },
+  {
+    "audit_id": "P1.23",
+    "declaration": "Becoming.BlanketCouplings.clocked_course",
+    "file": "becoming/Becoming/BlanketCouplings.lean",
+    "line": 558,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem clocked_course (x : ρ → Nat → α) (r : ρ) : ∀ n, (clocked x).course ⟨x r 0, x r 1, (), (r, 0)⟩ n = ⟨x r n, x r (n + 1), (), (r, n)⟩"
+  },
+  {
+    "audit_id": "P1.24",
+    "declaration": "Becoming.BlanketCouplings.ReadsExternal.not_blanketed",
+    "file": "becoming/Becoming/BlanketCouplings.lean",
+    "line": 747,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem not_blanketed : ¬ ∃ (b : Blanketed Bool Unit Unit Three) (x : Parts Bool Unit Unit Three), ∀ n, b.course x n = run n"
+  },
+  {
+    "audit_id": "P1.25",
+    "declaration": "Becoming.Blanket.ThresholdDrain.any_model",
+    "file": "becoming/Becoming/Blanket.lean",
+    "line": 371,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem any_model (m : M) (a : A) (d : Nat) {V : Type} (read : (Nat → Bool × M) → V) (reads : ∀ f g : Nat → Bool × M, (∀ k, k ≤ 4 → f k = g k) → read f = read g) : read (fun k => ((modelLaw update policy).course (start m a 3) k).internal) = read (fun k => ((modelLaw update policy).course (start m a (d + 4)) k).internal) ∧ ((modelLaw update policy).course (start m a 3) 5).internal.1 = false ∧ ((modelLaw update policy).course (start m a (d + 4)) 5).internal.1 = true"
+  },
+  {
+    "audit_id": "P1.26",
+    "declaration": "ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "line": 704,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem mem_selfGenSet_iff_ppe {n : ℕ} {A : Fin n → Type} {Y : Type} [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y] (G : PublicGame n A Y) (v₀ : BoxVec n G.bound) : v₀ ∈ SelfGenSet G 1 ↔ ∃ (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound), V [] = v₀ ∧ IsPublicPerfectEq G σ V"
+  },
+  {
+    "audit_id": "P1.27",
+    "declaration": "ConstructiveSynthesis.APS.coop_in_selfGenSet_iff",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "line": 1262,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem coop_in_selfGenSet_iff (P : GuardedCommons2Spec) : gc2CoopVec P ∈ SelfGenSet (gc2Game P) 1 ↔ (1 - P.δ) * P.g ≤ P.δ * (1 - P.γ)"
+  },
+  {
+    "audit_id": "P1.28",
+    "declaration": "ConstructiveSynthesis.APS.always_defect_in_selfGenSet",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "line": 982,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem always_defect_in_selfGenSet (P : GuardedCommons2Spec) : gc2DefectVec P ∈ SelfGenSet (gc2Game P) 1"
+  },
+  {
+    "audit_id": "P1.29",
+    "declaration": "ConstructiveSynthesis.APS.coexistence_preserves_not_entails",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "line": 1281,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem coexistence_preserves_not_entails (P : GuardedCommons2Spec) (hth : (1 - P.δ) * P.g ≤ P.δ * (1 - P.γ)) : let law : GuardedCommons2Spec → (Fin 2 → ℝ) → Prop := fun Q _ => gc2CoopVec Q ∈ SelfGenSet (gc2Game Q) 1 ∧ gc2DefectVec Q ∈ SelfGenSet (gc2Game Q) 1 (gc2CoopVec P ∈ SelfGenSet (gc2Game P) 1 ∧ gc2DefectVec P ∈ SelfGenSet (gc2Game P) 1) ∧ (∃ σC VC, VC [] = gc2CoopVec P ∧ IsPublicPerfectEq (gc2Game P) σC VC) ∧ (∃ σD VD, VD [] = gc2DefectVec P ∧ IsPublicPerfectEq (gc2Game P) σD VD) ∧ Becoming.EvaluativeIndependence.Independent law ∧ ¬ (∀ Q v, law Q v → (∃ hv, (⟨v, hv⟩ : BoxVec 2 (gc2Game Q).bound) ∈ SelfGenSet (gc2Game Q) 1) → v = fun _ => 1) ∧ ¬ (∀ Q v, law Q v → (∃ hv, (⟨v, hv⟩ : BoxVec 2 (gc2Game Q).bound) ∈ SelfGenSet (gc2Game Q) 1) → v = fun _ => 0)"
+  },
+  {
+    "audit_id": "P1.30",
+    "declaration": "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
+    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+    "line": 795,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem finite_exec_synthesis {X : Type u} {Act : Type v} {Obs : Type w} [Fintype X] [DecidableEq X] [Fintype Act] [Fintype Obs] [DecidableEq Obs] (G : POGame X Act Obs) [DecidablePred G.Guard] [∀ x a x', Decidable (G.Step x a x')] {acts : List Act} (hacts : ∀ a : Act, a ∈ acts) (fallback : Act) (B₀ : Finset X) : (B₀ : Set X) ∈ WinningBelief G → B₀ ∈ finWinningBelief G ∧ SafeFrom G (B₀ : Set X) (execSynthPolicy G acts fallback B₀)"
+  },
+  {
+    "audit_id": "P1.31",
+    "declaration": "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "file": "scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
+    "line": 179,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
+    "header_signature": "theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) {ε : ℝ} (hεHalf : ε < 1 / 2) {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q) (hCover : ∀ w, w ∈ allWords k m → q w ∈ codes) (hApprox : ApproxSummary (catalyticRateMargin k m) q ε) : (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ)"
+  },
+  {
+    "audit_id": "P1.32",
+    "declaration": "ConstructiveSynthesis.APS.one_shot_deviation_principle",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "line": 586,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem one_shot_deviation_principle {n : ℕ} {A : Fin n → Type} {Y : Type} [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y] (G : PublicGame n A Y) (σ σ' : PublicStrategy G) (V : List Y → BoxVec n G.bound) (hPPE : IsPublicPerfectEq G σ V) (i : Fin n) (hdev : ∀ h j, j ≠ i → σ' h j = σ h j) (h : List Y) (v' : Fin n → ℝ) (hInf' : InfiniteReturn G σ' h v') : v' i ≤ (V h).1 i"
+  },
+  {
+    "audit_id": "P2.1",
+    "declaration": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+    "file": "becoming/Becoming/Kernel/Modal.lean",
+    "line": 131,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (cert : U → Prop) (hClosed : Closed Agree cert) : ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧ ((∀ u, PropU u → cert u) → cert u₂) ∧ ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))"
+  },
+  {
+    "audit_id": "P2.2",
+    "declaration": "Becoming.Kernel.Modal.widening_refines_separates",
+    "file": "becoming/Becoming/Kernel/Modal.lean",
+    "line": 160,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop} (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) : (∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧ (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧ (¬ AgreeWide u₁ u₂) ∧ (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)"
+  },
+  {
+    "audit_id": "P2.3",
+    "declaration": "Becoming.Flow.unselected_beyond_coupling",
+    "file": "becoming/Becoming/Selection.lean",
+    "line": 345,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem unselected_beyond_coupling {l : Nat → C → Nat} (without : L.WithheldLevels part W l) {f : F} (balanced : ∀ t g c, L.WithinCoupling W obs f g → W.CoupledInto obs g c → L.BalancesOn W [c] t) (beyond : ∀ h, part h = true → ¬ L.WithinCoupling W obs f h) {g : F} (within : L.WithinCoupling W obs f g) {t : Nat} (through : W.SelectsThrough obs g t select) : select W.level ↔ select l"
+  },
+  {
+    "audit_id": "P2.4",
+    "declaration": "Becoming.Optimum.least_of_room",
+    "file": "becoming/Becoming/Optimum.lean",
+    "line": 609,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem least_of_room (rising : Rising ds better) (room : Room ds rest eligible) {o : C → Nat} (optimum : Frontier eligible better o) : Least rest eligible o"
+  },
+  {
+    "audit_id": "P2.5",
+    "declaration": "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
+    "file": "scale-irreducibility/ScaleIrreducibility/Core.lean",
+    "line": 1455,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
+    "header_signature": "theorem greedy_scale_k_drain_blocks_lift (k : Nat) {better : (Bool → Nat) → (Bool → Nat) → Prop} {eligible : (Bool → Nat) → Prop} (hRising : Optimum.Rising [false] better) (hRoom : Optimum.Room [false] [true] eligible) {o0 oOpt : Bool → Nat} (hBaseEligible : eligible o0) (hBaseZero : o0 true = 0) (hOpt : Requirement.Frontier eligible better oOpt) : oOpt true = 0 ∧ (∀ q, 0 < q → ¬ CatalyticRateLive ((separator k, k + 1), q) (scaleProfile k oOpt)) ∧ (∀ oAlt : Bool → Nat, 1 ≤ oAlt true → CatalyticRateLive ((separator k, k + 1), 1) (scaleProfile k oAlt))"
+  },
+  {
+    "audit_id": "P2.6",
+    "declaration": "Becoming.CausalGoodhartWitness.micro_boost_guardS_collapses",
+    "file": "becoming/Becoming/CausalAbstraction.lean",
+    "line": 1655,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem micro_boost_guardS_collapses : ∃ s₂, Trace (micro.proc true) s₀ [(), ()] s₂ ∧ ¬ guardS s₂ ∧ guardQ (π s₂)"
+  },
+  {
+    "audit_id": "P2.7",
+    "declaration": "OperationalSpace.OperationalChannel.baseDist_dpi",
+    "file": "operational-space/OperationalSpace/Base.lean",
+    "line": 642,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "operational-space/operational-space-verification.json",
+    "header_signature": "theorem OperationalChannel.baseDist_dpi {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂] {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂} (Φ : OperationalChannel B₁ B₂) (ρ σ : State B₁) : B₂.baseDist (Φ.applyState ρ).val (Φ.applyState σ).val ≤ B₁.baseDist ρ.val σ.val"
+  },
+  {
+    "audit_id": "P2.8",
+    "declaration": "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le",
+    "file": "operational-space/OperationalSpace/RelativeEntropyDPI.lean",
+    "line": 252,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "operational-space/operational-space-verification.json",
+    "header_signature": "theorem divergence_kpush_le {U W : Type*} [DecidableEq W] (S : Finset U) (T : Finset W) (K : U → W → ℝ) (hK : IsRowStochastic S T K) (π q : U → ℝ) (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) : Becoming.FreeEnergy.divergence T (kpush S K q) (kpush S K π) ≤ Becoming.FreeEnergy.divergence S q π"
+  },
+  {
+    "audit_id": "P2.9",
+    "declaration": "ConstructiveSynthesis.ReflectiveCapture.readsShare_memoryless_equiv",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "line": 99,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem readsShare_memoryless_equiv {P : Ideals.Preorder S} {M : Ideals.Preorder R} {h : S → R → R} (hMem : RuleCapture.ReadsShare P M h) (x : S) (g g' : R) : M.Equiv (h x g) (h x g')"
+  },
+  {
+    "audit_id": "P2.10",
+    "declaration": "ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "line": 107,
+    "kind": "def",
+    "axioms": [],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "def StatefulReadsShare (P : Ideals.Preorder S) (M : Ideals.Preorder R) (h : S → R → R) : Prop"
+  },
+  {
+    "audit_id": "P2.11",
+    "declaration": "ConstructiveSynthesis.ReflectiveCapture.stateful_downward_perturbation_not_reabsorbed",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "line": 239,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem stateful_downward_perturbation_not_reabsorbed : let f : Nat → Nat → Nat := fun x _ => x let h : Nat → Nat → Nat := fun x g => x + g let fav : Nat → Prop := fun g => 1 ≤ g let reads : Nat → Bool := fun _ => true RuleCapture.Raises natPreorder fav f ∧ StatefulReadsShare natPreorder natPreorder h ∧ RuleCapture.Locked natPreorder fav h (0, 10) ∧ fav 1 ∧ ¬ natPreorder.le 10 (Pace.paced f h reads (0, 1) 1).2"
+  },
+  {
+    "audit_id": "P2.12",
+    "declaration": "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "line": 627,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))"
+  },
+  {
+    "audit_id": "P2.13",
+    "declaration": "ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "line": 1201,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem reflective_competing_clocks_iff (C : CompetingClocks) : (∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔ C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)"
+  },
+  {
+    "audit_id": "P2.14",
+    "declaration": "ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation",
+    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+    "line": 1173,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem passive_blindness_vs_active_probe_separation : (maxActionKL passiveChannel1 passiveChannel0 = 0 ∧ ∀ (test : SeqTest Unit Bool) (T : ℕ), alarmProb passiveChannel0 test [] T = alarmProb passiveChannel1 test [] T ∧ alarmProb passiveChannel0 test [] T + (1 - alarmProb passiveChannel1 test [] T) = 1) ∧ (0 < actionKL activeChannel1 activeChannel0 true ∧ alarmProb activeChannel0 oneStepProbeTest [] 1 = 1 / 4 ∧ 1 - alarmProb activeChannel1 oneStepProbeTest [] 1 = 1 / 4 ∧ expectedStop activeChannel1 oneStepProbeTest [] 1 = 1 ∧ binaryKL (1 - (1 / 4 : ℝ)) (1 / 4 : ℝ) / maxActionKL activeChannel1 activeChannel0 = expectedStop activeChannel1 oneStepProbeTest [] 1)"
+  },
+  {
+    "audit_id": "P2.15",
+    "declaration": "ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound",
+    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+    "line": 1022,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem wald_chernoff_lower_bound {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (hAC : ActionAbsCont P₁ P₀) (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ} (hα : alarmProb P₀ test [] T ≤ αBar) (hβ : 1 - alarmProb P₁ test [] T ≤ βBar) (hsum : αBar + βBar ≤ 1) (hKLpos : 0 < maxActionKL P₁ P₀) : binaryKL (1 - βBar) αBar / maxActionKL P₁ P₀ ≤ expectedStop P₁ test [] T"
+  },
+  {
+    "audit_id": "P2.16",
+    "declaration": "ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_impossibility",
+    "file": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+    "line": 1257,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem stochastic_competing_clocks_impossibility {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (hAC : ActionAbsCont P₁ P₀) {αBar βBar τ_switch τ_deplete : ℝ} (hsum : αBar + βBar < 1) (hKLpos : 0 < maxActionKL P₁ P₀) (hwall : τ_deplete ≤ binaryKL (1 - βBar) αBar / maxActionKL P₁ P₀ + τ_switch) : ∀ (test : SeqTest Act Obs) (T : ℕ), alarmProb P₀ test [] T ≤ αBar → 1 - alarmProb P₁ test [] T ≤ βBar → τ_deplete ≤ expectedStop P₁ test [] T + τ_switch"
+  },
+  {
+    "audit_id": "P2.17",
+    "declaration": "ConstructiveSynthesis.Ville.anytime_ville_inequality",
+    "file": "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
+    "line": 493,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem anytime_ville_inequality {Obs : Type*} [Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (M : List Obs → ℝ) {α : ℝ} (hα : 0 < α) (hsm : IsNonnegSupermartingale K M) (hinit : M [] ≤ 1) (T : ℕ) : treeProb K (crossed M (1 / α)) [] T ≤ α"
+  },
+  {
+    "audit_id": "P2.18",
+    "declaration": "ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid",
+    "file": "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
+    "line": 705,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem kt_jeffreys_eprocess_anytime_valid (K : List Bool → ObservationalFidelity.FinDist Bool) {p₀ α : ℝ} (hα : 0 < α) (hp₀0 : 0 < p₀) (hp₀1 : p₀ < 1) (hnull : ∀ h, (K h).w true ≤ p₀) (T : ℕ) : treeProb K (crossed (bernoulliEProcess p₀ (ktForecast p₀ (1 / 2) 1 (max p₀ (1 - (1 : ℝ) / 10 ^ 9)))) (1 / α)) [] T ≤ α"
+  },
+  {
+    "audit_id": "P2.19",
+    "declaration": "Becoming.SeamLoop.recognition_backedge_witness",
+    "file": "becoming/Becoming/SeamLoop.lean",
+    "line": 837,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem recognition_backedge_witness : let s₀ := PerformativeRecognition.initPlant 6 let mFast := stepViolationMonitor 1 let PlantPremise : (Nat → PerformativeRecognition.PlantState) → Prop := fun tr => ∀ t, 1 ≤ (tr t).sub ((rawDrainOrbit sharedFacadePlant s₀ 3).sub = 0 ∧ (monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ 2).2.1 = true ∧ ∀ t, 1 ≤ (monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ t).1.sub) ∧ (∀ m₂ : PremiseMonitor Nat, MonitorSound PlantPremise (fun s => s.obs) m₂ → (∀ t, t ≤ 3 → monitorVerdict m₂ (tracePrefix (upStreamOf (fun s => s.obs) (rawDrainOrbit sharedFacadePlant s₀)) t) = .u) ∧ (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).2.1 = false ∧ (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).1.sub = 0) ∧ OplaxHistory.FiberViabilitySplit (PerformativeRecognition.obsPrefix 3) PerformativeRecognition.historyViable"
+  },
+  {
+    "audit_id": "P3.1",
+    "declaration": "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+    "file": "open-ontology/OpenOntology/Core.lean",
+    "line": 968,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "open-ontology/open-ontology-verification.json",
+    "header_signature": "theorem open_ontology_tower_exceeds_every_fixed_carrier (B : Nat) : (Viability.Kernel (towerStage B).proc (towerStage B).fullGuard (topLiveState B) ∧ (towerStage 0).anchorGuard ((towerChain B).pullback.projState (topLiveState B)) ∧ ExactSummary (towerStage B).live (towerStage B).obs ∧ (towerLiveStates B).length = B + 1) ∧ (∀ (Q : Type) (q : (towerStage B).State → Q) (codes : List Q), codes.length ≤ B → (∀ st, st ∈ towerLiveStates B → q st ∈ codes) → ¬ ExactSummary (towerStage B).live q) ∧ (∀ (q : TowerState B → Nat), (∀ s, q s < B) → ∃ s₁ s₂ : TowerState B, q s₁ = q s₂ ∧ s₁ ≠ s₂ ∧ ∀ (pol : TowerState B → TowerState B), PolicyRespects (fun x y => q x = q y) pol → ¬ (TowerSafe B s₁ (pol s₁) ∧ TowerSafe B s₂ (pol s₂)) ∧ (¬ (towerStage B).anchorGuard (towerStep B (s₁, 3) (pol s₁)) ∨ ¬ (towerStage B).anchorGuard (towerStep B (s₂, 3) (pol s₂))))"
+  },
+  {
+    "audit_id": "P3.2",
+    "declaration": "OpenConcern.open_concern_universal_non_sealing",
+    "file": "concern-emergence/OpenConcern/Core.lean",
+    "line": 1012,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "concern-emergence/concern-emergence-verification.json",
+    "header_signature": "theorem open_concern_universal_non_sealing (C : ConcernStage.{u}) (s₀ : C.base.State) (hKern : Viability.Kernel C.base.proc C.base.fullGuard s₀) (hHeadroom : ∃ a : C.base.Act, C.base.floor s₀ + C.base.stepDraw s₀ a + C.base.ifaceDraw s₀ ≤ C.base.reserve s₀) : let C' := adjoinConcernStage C s₀ let ext := OpenOntology.nonSealingExtensionRefining C.base s₀ ∃ h : ConcernHandoff C C' s₀ (.inl s₀) 0, h.pullback = adjoinConcernPullback C s₀ ∧ ¬ SealingConstraint ext ∧ ¬ ConcernSealing h.pullback ∧ NonConstantHarmPredicate C' (.inr PUnit.unit) ∧ Reach C'.base.proc (.inl s₀) (.inr PUnit.unit) ∧ Viability.Kernel C'.base.proc C'.base.fullGuard (.inl s₀) ∧ Viability.Kernel C'.base.proc C'.base.fullGuard (.inr PUnit.unit) ∧ C.base.anchorGuard (h.pullback.basePullback.projState (.inl s₀)) ∧ C.base.anchorGuard (h.pullback.basePullback.projState (.inr PUnit.unit))"
+  },
+  {
+    "audit_id": "P3.3",
+    "declaration": "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+    "file": "concern-emergence/OpenConcern/Core.lean",
+    "line": 1249,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "concern-emergence/concern-emergence-verification.json",
+    "header_signature": "theorem concern_tower_exceeds_every_fixed_circle (B : Nat) : (Viability.Kernel (concernTowerStage B).base.proc (concernTowerStage B).base.fullGuard (OpenOntology.topLiveState B) ∧ (concernTowerStage 0).base.anchorGuard ((concernTowerChain B).pullback.basePullback.projState (OpenOntology.topLiveState B)) ∧ ExactSummary (concernTowerStage B).base.live (concernTowerStage B).base.obs ∧ (OpenOntology.towerStates B).length = B + 1 ∧ Distinct (OpenOntology.towerStates B) ∧ (∀ e : (concernTowerStage B).Entity, (concernTowerStage B).concerned e) ∧ ¬ ConcernSealing (concernTowerStepPullback B)) ∧ (∀ (Q : Type) (q : (concernTowerStage B).base.State → Q) (codes : List Q), codes.length ≤ B → (∀ st, st ∈ OpenOntology.towerLiveStates B → q st ∈ codes) → ¬ ExactSummary (concernTowerStage B).base.live q) ∧ (∀ (q : OpenOntology.TowerState B → Nat), (∀ s, q s < B) → ∃ s₁ s₂ : OpenOntology.TowerState B, q s₁ = q s₂ ∧ s₁ ≠ s₂ ∧ ∀ (pol : OpenOntology.TowerState B → OpenOntology.TowerState B), PolicyRespects (fun x y => q x = q y) pol → ¬ (OpenOntology.TowerSafe B s₁ (pol s₁) ∧ OpenOntology.TowerSafe B s₂ (pol s₂)) ∧ (¬ (concernTowerStage B).base.anchorGuard (OpenOntology.towerStep B (s₁, 3) (pol s₁)) ∨ ¬ (concernTowerStage B).base.anchorGuard (OpenOntology.towerStep B (s₂, 3) (pol s₂))))"
+  },
+  {
+    "audit_id": "P3.4",
+    "declaration": "OpenConcern.scope_ladder_concern_escalation",
+    "file": "concern-emergence/OpenConcern/Core.lean",
+    "line": 1575,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "concern-emergence/concern-emergence-verification.json",
+    "header_signature": "theorem scope_ladder_concern_escalation : (EvaluativeIndependence.ScopeLt (EvaluativeIndependence.rungEmpty (Pos := Unit) (F := EvaluativeIndependence.LadderFormation)) (EvaluativeIndependence.rungSelf EvaluativeIndependence.ladderCenter) ∧ EvaluativeIndependence.ScopeLt (EvaluativeIndependence.rungSelf EvaluativeIndependence.ladderCenter) (EvaluativeIndependence.rungSustaining EvaluativeIndependence.ladderRel EvaluativeIndependence.ladderCenter) ∧ EvaluativeIndependence.ScopeLt (EvaluativeIndependence.rungSustaining EvaluativeIndependence.ladderRel EvaluativeIndependence.ladderCenter) (EvaluativeIndependence.rungAffected EvaluativeIndependence.ladderRel EvaluativeIndependence.ladderCenter EvaluativeIndependence.ladderAffected) ∧ EvaluativeIndependence.ScopeLt (EvaluativeIndependence.rungAffected EvaluativeIndependence.ladderRel EvaluativeIndependence.ladderCenter EvaluativeIndependence.ladderAffected) EvaluativeIndependence.rungUnrestricted) ∧ (∀ p t f, EvaluativeIndependence.ladderAffected p t f → EvaluativeIndependence.rungAffected EvaluativeIndependence.ladderRel EvaluativeIndependence.ladderCenter EvaluativeIndependence.ladderAffected p t f) ∧ (Viability.Kernel (ladderConcernStage .r5).base.proc (ladderConcernStage .r5).base.fullGuard (3, 3, 3) ∧ (ladderConcernStage .r1).base.anchorGuard (ladderEscalationChain.pullback.basePullback.projState (3, 3, 3))) ∧ (¬ ConcernSealing ladderPullback12 ∧ ¬ ConcernSealing ladderPullback24 ∧ ¬ ConcernSealing ladderPullback45) ∧ (Viability.Kernel ladderOpenProc (ladderConcernStage .r2).base.fullGuard (3, 3, 3) ∧ (∃ s' : Nat × Nat × Nat, ladderOpenProc.step (3, 3, 3) false s' ∧ (ladderConcernStage .r2).base.anchorGuard s' ∧ ¬ (ladderConcernStage .r4).base.anchorGuard s' ∧ ¬ (ladderConcernStage .r5).base.anchorGuard s') ∧ ¬ Viability.Kernel ladderOpenProc (ladderConcernStage .r4).base.fullGuard (3, 3, 3) ∧ ¬ Viability.Kernel ladderOpenProc (ladderConcernStage .r5).base.fullGuard (3, 3, 3))"
+  },
+  {
+    "audit_id": "P3.5",
+    "declaration": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+    "file": "becoming/Becoming/PremiseRecognition.lean",
+    "line": 1409,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem passing_finite_monitors_never_entails_eternal_premise (upStream : Nat → Nat) (drainMax T : Nat) : (∃ trGood trBad : Nat → ConePlantState, (∀ t, t ≤ T → trGood t = trBad t) ∧ conePlantPremise drainMax trGood ∧ (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧ (trBad (T + 1 + k)).downBreach = false ∧ (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ drainMax)) ∧ (∀ m : PremiseMonitor Nat, MonitorSound (conePlantPremise drainMax) conePlantUpObs m → ∀ t, t ≤ T → m.refutes (tracePrefix (upStreamOf conePlantUpObs trBad) t) = false ∧ monitorVerdict m (tracePrefix (upStreamOf conePlantUpObs trBad) t) = .u) ∧ (∀ m : PremiseMonitor (Nat × Bool), MonitorSound (conePlantPremise drainMax) conePlantPortObs m → ∀ t, t ≤ T → m.refutes (tracePrefix (upStreamOf conePlantPortObs trBad) t) = false ∧ monitorVerdict m (tracePrefix (upStreamOf conePlantPortObs trBad) t) = .u)) ∧ (Clearing.valuation.Held ∧ (∀ f, Clearing.valuation.SelfSignificance f) ∧ (∀ p e e', Clearing.valuation.sig p e → Clearing.flow.FedBy Clearing.web e e' → Clearing.valuation.sig p e') ∧ Clearing.valuation.living (.dweller, 0) ∧ ¬ Clearing.valuation.sig .clearer (.dweller, 0) ∧ ¬ Neutral Clearing.valuation.shares ∧ ¬ Clearing.valuation.Significant ∧ Clearing.valuation.related (.clearer, 0) (.dweller, 0) ∧ ¬ Within (fun i => Clearing.own i.1 i.2.1) Clearing.valuation.transmits ∧ Clearing.web.UnderminingAt 1 .clearer ∧ Clearing.web.active 1 .dweller ∧ ∀ n, ¬ Clearing.web.active (n + 2) .dweller)"
+  },
+  {
+    "audit_id": "P3.6",
+    "declaration": "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2",
+    "file": "becoming/Becoming/PremiseRecognition.lean",
+    "line": 1322,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem witness_port_promotes_class3_to_class2 (upStream : Nat → Nat) (drainMax : Nat) : MonitorSound (conePlantPremise drainMax) conePlantPortObs witnessPortMonitor ∧ (∀ R₀ h t d, 1 ≤ h → drainMax < d t → d t + h ≤ (conePlantRun upStream R₀ drainMax d t).downReserve → 0 < (conePlantRun upStream R₀ drainMax d (t + 1)).downReserve ∧ RefutesBeforeCollapse (fun s => s.downReserve = 0) conePlantPortObs witnessPortMonitor (conePlantRun upStream R₀ drainMax d)) ∧ (let d₀ : Nat → Nat := fun t => match t with | 0 => drainMax + 1 | _ + 1 => 0 ¬ conePlantPremise drainMax (conePlantRun upStream (drainMax + 1) drainMax d₀) ∧ ∀ m : PremiseMonitor (Nat × Bool), MonitorSound (conePlantPremise drainMax) conePlantPortObs m → ¬ RefutesBeforeCollapse (fun s => s.downReserve = 0) conePlantPortObs m (conePlantRun upStream (drainMax + 1) drainMax d₀))"
+  },
+  {
+    "audit_id": "P3.7",
+    "declaration": "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside",
+    "file": "becoming/Becoming/PremiseRecognition.lean",
+    "line": 1144,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem cone_premise_unrefutable_from_inside {S ObsUp : Type} (upObs : S → ObsUp) (GlobalPremise : (Nat → S) → Prop) (Collapsed : S → Prop) (hsplit : OplaxHistory.FiberViabilitySplit (upStreamOf upObs) GlobalPremise) : (∀ m : PremiseMonitor ObsUp, ¬ (MonitorSound GlobalPremise upObs m ∧ ∀ tr : Nat → S, (∀ T, m.refutes (tracePrefix (upStreamOf upObs tr) T) = false) → GlobalPremise tr)) ∧ (∃ tr₁ tr₂ : Nat → S, GlobalPremise tr₁ ∧ ¬ GlobalPremise tr₂ ∧ ∀ m : PremiseMonitor ObsUp, MonitorSound GlobalPremise upObs m → (∀ T, m.refutes (tracePrefix (upStreamOf upObs tr₂) T) = false) ∧ ¬ RefutesBeforeCollapse Collapsed upObs m tr₂)"
+  },
+  {
+    "audit_id": "P3.8",
+    "declaration": "Becoming.Kernel.Modal.ParamIndep.not_entails",
+    "file": "becoming/Becoming/Kernel/Modal.lean",
+    "line": 359,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem ParamIndep.not_entails {D : Type u} {V : Type v} {law : D → V → Prop} (ind : ParamIndep law) {Target : V → Prop} (entails : ∀ d v, law d v → Target v) {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} : ¬ law d v"
+  },
+  {
+    "audit_id": "P3.9",
+    "declaration": "Becoming.Clearing.center_not_derived",
+    "file": "becoming/Becoming/Standpoints.lean",
+    "line": 415,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem center_not_derived : valuation.Held ∧ (∀ f, valuation.SelfSignificance f) ∧ (∀ p e e', valuation.sig p e → flow.FedBy web e e' → valuation.sig p e') ∧ valuation.living (.dweller, 0) ∧ ¬ valuation.sig .clearer (.dweller, 0) ∧ ¬ Neutral valuation.shares ∧ ¬ valuation.Significant ∧ valuation.related (.clearer, 0) (.dweller, 0) ∧ ¬ Within (fun i => own i.1 i.2.1) valuation.transmits"
+  },
+  {
+    "audit_id": "P3.10",
+    "declaration": "Becoming.Downstream.one_way",
+    "file": "becoming/Becoming/Continuation.lean",
+    "line": 1057,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem one_way : flow.Balances web ∧ web.Dependent ∧ (∀ t c, web.requires t .self c → c = .ground) ∧ (∀ t, web.active t .self ∧ web.Supported t .self) ∧ ∀ n, ¬ web.active (n + 4) .down"
+  },
+  {
+    "audit_id": "P3.11",
+    "declaration": "Becoming.Drawing.mutual_not_fed",
+    "file": "becoming/Becoming/MutualDependence.lean",
+    "line": 213,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem mutual_not_fed : flow.Balances web ∧ flow.MutuallyDependent web ∧ ¬ flow.WithinFeeding web true false ∧ ¬ flow.WithinFeeding web false true"
+  },
+  {
+    "audit_id": "P3.12",
+    "declaration": "Becoming.Drawing.lapses",
+    "file": "becoming/Becoming/ConditionInTime.lean",
+    "line": 635,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem lapses : flow.MutuallyDependent web ∧ flow.MutuallyDependentFrom web 0 ∧ ¬ flow.MutuallyDependentFrom web 1"
+  },
+  {
+    "audit_id": "P3.13",
+    "declaration": "Becoming.routeB_universal_closed",
+    "file": "becoming/Becoming/BeyondCoupling.lean",
+    "line": 453,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem routeB_universal_closed : (∀ (rel : F → F → Prop) (center : Pos → F), Unrestricted (selfAscribed (ownClosure rel) center) ↔ ∀ p g, WithinClosure rel (center p) g) ∧ (∀ (rel : F → F → Prop) (center : Pos → F), «无环» rel → ∀ p q, center p ≠ center q → ¬ Unrestricted (selfAscribed (ownClosure rel) center)) ∧ (∀ (L : Flow F C) (W : Web F C) (obs : F → C → Prop) (rel : F → F → Prop) (center : Pos → F) (p : Pos), (∀ g, WithinClosure rel (center p) g → L.WithinCoupling W obs (center p) g) → ∀ h, ¬ L.WithinCoupling W obs (center p) h → ¬ Unrestricted (selfAscribed (ownClosure rel) center))"
+  },
+  {
+    "audit_id": "P3.14",
+    "declaration": "Becoming.unrestricted_iff_presupposed_along",
+    "file": "becoming/Becoming/Boundaries.lean",
+    "line": 522,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem unrestricted_iff_presupposed_along (rel : F → F → Prop) (center : Pos → F) {sig : Pos → Nat → F → Prop} : Unrestricted sig ↔ ∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p) ∧ BoundaryInvariant (Boundary rel (center p)) (SignificantWithin sig p)"
+  },
+  {
+    "audit_id": "P3.15",
+    "declaration": "Becoming.unrestricted_of_standpointInvariant",
+    "file": "becoming/Becoming/Boundaries.lean",
+    "line": 569,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem unrestricted_of_standpointInvariant {rel : F → F → Prop} {center : Pos → F} (centers : ∀ g, ∃ q, WithinClosure rel (center q) g) {sig : Pos → Nat → F → Prop} (presupposed : ∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) (invariant : StandpointInvariant sig) : Unrestricted sig"
+  },
+  {
+    "audit_id": "P3.16",
+    "declaration": "Becoming.Weighting.increasingInOwn_iff_increasing_of_unrestricted",
+    "file": "becoming/Becoming/PremiseWitnesses.lean",
+    "line": 415,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem increasingInOwn_iff_increasing_of_unrestricted {rel : F → F → Prop} {center : Pos → F} (unrestricted : Unrestricted (selfAscribed (ownClosure rel) center)) {p : Pos} {own : F → Bool} (marks : ∀ x, WithinClosure rel (center p) x → own x = true) (items : List F) (O : (F → Bool) → (F → Bool) → Prop) : IncreasingInOwn items own O ↔ Increasing items O"
+  },
+  {
+    "audit_id": "P3.17",
+    "declaration": "Becoming.not_rival_unrestricted_iff_stable",
+    "file": "becoming/Becoming/Significance.lean",
+    "line": 274,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem not_rival_unrestricted_iff_stable (p : Pos) (f : F) : (∀ sig : Pos → Nat → F → Prop, ¬ Rival sig → Unrestricted sig) ↔ ∀ q : Prop, ¬ ¬ q → q"
+  },
+  {
+    "audit_id": "P3.18",
+    "declaration": "Becoming.EvaluativeIndependence.nat_positive_weight_not_uniformly_window_dominated",
+    "file": "becoming/Becoming/EvaluativeIndependence.lean",
+    "line": 315,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem nat_positive_weight_not_uniformly_window_dominated {Pos : Type u} {F : Type v} (p : Pos) (f : F) (T K : Nat) (hK : 1 ≤ K) {w : Pos → Nat → F → Nat} (hpos : PositiveWeight w) : ¬ WindowDominated w T (w p 0 f + 1) K"
+  },
+  {
+    "audit_id": "P3.19",
+    "declaration": "Becoming.EvaluativeIndependence.specker_contextual_valuations_not_entails",
+    "file": "becoming/Becoming/EvaluativeIndependence.lean",
+    "line": 949,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "becoming/becoming-verification.json",
+    "header_signature": "theorem specker_contextual_valuations_not_entails {D : Type w} {law : D → Prop} {d : D} (holds : law d) : (∃ fam, LocallyValidFamily fam) ∧ (∀ fam, LocallyValidFamily fam → ¬ GlobalRealization fam) ∧ ¬ (∀ d' (fam : TriangleContext → TriVar → Bool), law d' → LocallyValidFamily fam → fam .c01 .v0 = true) ∧ ¬ (∀ d' (fam : TriangleContext → TriVar → Bool), law d' → LocallyValidFamily fam → fam .c01 .v0 = false)"
+  },
+  {
+    "audit_id": "P3.20",
+    "declaration": "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "line": 1524,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem openFuture_preserved_under_revocable_handoff {S : Type u} {A : Type v} {C : Type w} {B : Type z} {P : Process S A} {Q : Process C B} (π : C → S) {targets : (S → Prop) → Prop} {s₀ : S} {c₀ : C} (hOpen : OpenFuture P targets s₀) (hRevocable : ∀ c, Reach Q c₀ c → ∃ c_ret, Reach Q c c_ret ∧ Reach P s₀ (π c_ret) ∧ ∀ u, Reach P (π c_ret) u → ∃ c_u, Reach Q c_ret c_u ∧ π c_u = u) : OpenFuture Q (liftTargets π targets) c₀"
+  },
+  {
+    "audit_id": "P3.21",
+    "declaration": "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_stronger_than_arbitrary_safety",
+    "file": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "line": 1454,
+    "kind": "theorem",
+    "axioms": [],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem openFuture_not_stronger_than_arbitrary_safety : OpenFuture openBoolProcess boolTargets false ∧ ¬ Viability.Kernel openBoolProcess (fun b => b = false) false"
+  }
+]
