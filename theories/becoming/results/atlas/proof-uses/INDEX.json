@@ -4,7 +4,7 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "c540708507a8e526a32aab1302838f1a04f05e11",
+  "commit": "cf5e0b6640440032c0dc974ec0b58e9830c3336b",
   "core_run": "20261202T130650.810973Z"
  },
  "core_sources_sha256": "c1628b52e7b8c1ca34fff44adb5bd01db19c6808cf74b314e802a50023d4474f",
