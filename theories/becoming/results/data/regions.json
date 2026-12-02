@@ -7003,6 +7003,21 @@
       "region": "knowing",
       "base": "general",
       "note": "row PT1: 0-axiom bottleneck vs. residual bypass dichotomy and stateful history-dependent probe discovery / handoff headroom cliff"
+    },
+    "Becoming.FinitePrefixFirewall": {
+      "region": "knowing",
+      "base": "general",
+      "note": "row S1D: 0-axiom unified finite-prefix Firewall 1 law (agree_refutes_exact_classifier, sound_prefix_monitor_passes_bad) shared across PremiseRecognition, Parting, Learning, and LabelledRoles"
+    },
+    "Becoming.CatalyticOpenComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "row S1B: 0-axiom coupled open-component and listOpenNetwork stride-ge-2 catalytic block viability, PathLaxSim/LaxSim bridges, and symmetric stride-1 vs. stride-2 separation"
+    },
+    "Becoming.OpenSiteCapDiscovery": {
+      "region": "knowing",
+      "base": "general",
+      "note": "row S1C: 0-axiom unindexed growing-catalog Site/cap discovery escaping fixed finite bounds with non-redundant shared-cap pools and Firewall-1/Diagonal walls"
     }
   }
 }
