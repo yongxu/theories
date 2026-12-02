@@ -12,26 +12,35 @@ import OperationalSpace.WillemsDissipative
 
 Joins Core Kernel I (`Becoming.Kernel.DissipativeOpen.OrderedScale`) and Core Kernel II
 (`OperationalSpace.DonskerVaradhan`, `OperationalSpace.Willems`) with an instance-free
-formalization of ordered-semiring asymptotic spectra and the 4-stage Strassen–Fritz
-Positivstellensatz:
+formalization of ordered-semiring asymptotic spectra and a 4-stage Strassen–Fritz
+Positivstellensatz for **cancellative, difference-product-compatible Archimedean ordered semirings**:
 
 1. **Ordered-Semiring Resource Order (`ResourceOrder`):**
    `ResourceOrder`, `ResourceOrder.NonCollapsing`, `ResourceOrder.toMulOrderedScale`
    (an instance of `Becoming.Kernel.DissipativeOpen.OrderedScale`), and
    `toMulOrderedScale_interchange`.
+   *Scope note:* `ResourceOrder` assumes additive order cancellation (`add_le_cancel`),
+   difference-product compatibility (`mul_diff_le`), and an Archimedean integer unit bound
+   (`archimedean`), so localization (`LocFrac R`) uses positive integer denominators `ℕ+` rather
+   than arbitrary nonzero semiring elements as in Strassen's non-cancellative tensor semiring and
+   Fritz (2021, Def. 2.4 / Cor. 2.18). Under these hypotheses, strict spectral separation yields
+   the stronger intermediate integer-multiple certificate `strict_comparison_integer_multiple`
+   (`∃ k > 0, k • X ≤ k • Y`), from which the power-level Strassen–Fritz comparison follows.
 2. **Spectral Points & Asymptotic Preorder:**
    `SpectralPoint`, `natLogRate`, `logRate`, `AsymptoticLe`,
    `asymptoticLe_implies_spectral_le`, `spectralSet`, and `isCompact_spectralSet`.
 3. **Strassen–Fritz Positivstellensatz (4-stage instance-free proof):**
-   - Stage 1: localized `ℚ`-space `LocFrac R` and positive cone `locCone R`,
+   - Stage 1: localized `ℚ`-space `LocFrac R` (with `ℕ+` denominators) and positive cone `locCone R`,
    - Stage 2: instance-free `riesz_extension_rat` via `zorn_le_nonempty₀`,
    - Stage 3: Tychonoff compactness (`isCompact_univ_pi`) + minimal extreme face via
      `zorn_superset` + multiplicative decomposition `u = s / (1 + s), v = 1 / (1 + s)`,
-   - Stage 4: compactness + denominator clearing `X^m ≤ K · Y^m`, yielding
-     `spectrum_nonempty_iff` and `strassen_fritz_strict_comparison`.
+   - Stage 4: compactness + denominator clearing, yielding `spectrum_nonempty_iff`,
+     `strict_comparison_integer_multiple` (`k • X ≤ k • Y`), and `strassen_fritz_strict_comparison`
+     (`X^m ≤ K • Y^m` and `AsymptoticLe R X Y`).
 4. **Donsker–Varadhan & Willems Proof-Term Joins:**
    - `unifPrior`, `unifPrior_isFullSupportPrior`, `scaled_logSumExp_eq_dv_add_log_card`,
      `spectral_sum_branch_bound` (via `OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup`),
+     `resourceSum`, `spectral_directSum_branch_bound` (resource-level Eq. 2.3 direct-sum bound),
      and `scaled_logSumExp_variational_sSup` (via `OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup`).
    - `spectralReductionToWillems` and `spectralReduction_sublevel_certifies_kernel` (via
      `OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel`).
@@ -50,9 +59,16 @@ universe u v w
 
 /-! ## 1. Ordered-Semiring Resource Order & Kernel Scale Join -/
 
-/-- Instance-free ordered-semiring resource order with zero lower bound, additive cancellation,
-difference-product compatibility (`ac + bd ≤ ad + bc` for `a ≤ b`, `d ≤ c`), and Archimedean
-unit bound (`∀ a, ∃ n, a ≤ n • 1`). -/
+/-- Instance-free **cancellative, difference-product-compatible Archimedean ordered semiring**:
+ordered commutative semiring with zero lower bound (`zero_le`), additive order cancellation
+(`add_le_cancel : a + c ≤ b + c → a ≤ b`), difference-product compatibility
+(`mul_diff_le : a ≤ b → d ≤ c → ac + bd ≤ ad + bc`), and Archimedean unit bound
+(`archimedean : ∀ a, ∃ n, a ≤ n • 1`).
+
+Unlike Strassen's non-cancellative tensor semiring and Fritz (2021, Def. 2.4 / Cor. 2.18) where
+localization is taken at arbitrary nonzero elements, `ResourceOrder` supports localization at
+positive integer denominators `ℕ+` (`LocFrac R`), yielding the integer-multiple comparison
+certificate `strict_comparison_integer_multiple` (`∃ k > 0, k • X ≤ k • Y`). -/
 structure ResourceOrder (α : Type u) where
   zero : α
   one : α
@@ -2301,10 +2317,191 @@ theorem ResourceOrder.nsmul_npow_le_of_nsmul_le {α : Type u} (R : ResourceOrder
       exact hM
     exact R.le_trans hStep1 hStep2
 
+/-- **Integer-Multiple Strict Comparison Certificate (`strict_comparison_integer_multiple`):**
+under `R.NonCollapsing`, if `f X < f Y` at every spectral point `f ∈ spectralSet R`, then there
+exists a positive integer `k > 0` such that `k • X ≤ k • Y` (without passing to powers
+`X^m ≤ K • Y^m`). -/
+theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α)
+    (hNC : R.NonCollapsing) (X Y : α)
+    (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :
+    ∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y) := by
+  classical
+  let P₀ := partialRatFunOne R hNC
+  have hOneP₀ : locOne R ∈ P₀.dom := partialRatFunOne_one_mem R hNC
+  obtain ⟨φInit, hInitExt, hInitAdd, hInitSmul, hInitCone⟩ :=
+    riesz_extension_rat R P₀ hOneP₀
+  have hDualNe : (dualConeSet R).Nonempty := by
+    refine ⟨φInit, ?_, hInitAdd, hInitSmul, hInitCone⟩
+    rw [hInitExt (locOne R) hOneP₀, partialRatFunOne_val_one R hNC]
+  let z : LocFrac R := locSub R (locOf R Y) (locOf R X)
+  have hContZ : Continuous (fun φ : LocFrac R → ℝ => φ z) := continuous_apply z
+  obtain ⟨φMin, hφMinDual, hφMinLe⟩ :=
+    (isCompact_dualConeSet R).exists_isMinOn hDualNe hContZ.continuousOn
+  let F₀ : Set (LocFrac R → ℝ) := { φ ∈ dualConeSet R | φ z = φMin z }
+  have hF₀Face : IsExtremeFace R F₀ := by
+    refine ⟨⟨φMin, hφMinDual, rfl⟩, fun _ h => h.1,
+      (isCompact_dualConeSet R).isClosed.inter (isClosed_eq hContZ continuous_const),
+      ?_, ?_⟩
+    · intro φ₁ h1 φ₂ h2 t ht0 ht1
+      refine ⟨⟨by dsimp only; rw [h1.1.1, h2.1.1]; ring,
+        fun x y => by dsimp only; rw [h1.1.2.1, h2.1.2.1]; ring,
+        fun q x => by dsimp only; rw [h1.1.2.2.1, h2.1.2.2.1]; ring,
+        fun x hx => add_nonneg (mul_nonneg ht0 (h1.1.2.2.2 x hx))
+          (mul_nonneg (sub_nonneg.mpr ht1) (h2.1.2.2.2 x hx))⟩, ?_⟩
+      dsimp only; rw [h1.2, h2.2]; ring
+    · intro φ₁ h1 φ₂ h2 t ht0 ht1 hMix
+      have hm1 : φMin z ≤ φ₁ z := hφMinLe h1
+      have hm2 : φMin z ≤ φ₂ z := hφMinLe h2
+      have hEqMix : t * φ₁ z + (1 - t) * φ₂ z = φMin z := hMix.2
+      have ht1' : 0 < 1 - t := sub_pos.mpr ht1
+      exact ⟨⟨h1, by nlinarith⟩, ⟨h2, by nlinarith⟩⟩
+  obtain ⟨φExt, hφExtF₀, hφExtDual, hφExtMul⟩ := exists_multiplicative_in_face R hF₀Face
+  have hSpecMem : (fun a => φExt (locOf R a)) ∈ spectralSet R := by
+    refine ⟨?_, hφExtDual.1, fun a b => ?_, hφExtMul, fun a b hab => ?_⟩
+    · have h := hφExtDual.2.2.1 0 (locZero R)
+      rwa [locSmul_zero, Rat.cast_zero, zero_mul] at h
+    · dsimp only
+      rw [locOf_add, hφExtDual.2.1]
+    · exact dualConeSet_mono hφExtDual ((locLe_iff_sub_mem_locCone R _ _).mpr (locOf_mono R hab))
+  have hStrictAt : φExt (locOf R X) < φExt (locOf R Y) := hStrict _ hSpecMem
+  have hMuPos : 0 < φMin z := by
+    have hNeg : φExt (locNeg R (locOf R X)) = -φExt (locOf R X) := by
+      have h := hφExtDual.2.2.1 (-1) (locOf R X)
+      rw [locSmul_neg, locSmul_one] at h
+      simpa using h
+    have hEq : φExt z = φExt (locOf R Y) - φExt (locOf R X) := by
+      change φExt (locAdd R (locOf R Y) (locNeg R (locOf R X))) = _
+      rw [hφExtDual.2.1, hNeg]
+      ring
+    rw [← hφExtF₀.2, hEq]
+    linarith
+  have hZCone : z ∈ locCone R := by
+    by_cases hz : z ∈ P₀.dom
+    · obtain ⟨q, hq⟩ := hz
+      have hqEq : (q : ℝ) = φMin z := by
+        have h1 : φMin z = φMin (locSmul R q (locOne R)) := by rw [← hq]
+        rw [h1, hφMinDual.2.2.1, hφMinDual.1, mul_one]
+      have hqNonneg : 0 ≤ q := Rat.cast_nonneg.mp (hqEq ▸ hMuPos.le)
+      rw [hq]
+      exact locCone_smul_nonneg R hqNonneg (locCone_one R)
+    · let P₁ := partialRatFun_extend_step R P₀ hOneP₀ z hz
+      have hOneP₁ : locOne R ∈ P₁.dom :=
+        ⟨locOne R, hOneP₀, 0, by rw [locSmul_zero, locAdd_zero]⟩
+      obtain ⟨ψ, hψExt, hψAdd, hψSmul, hψCone⟩ := riesz_extension_rat R P₁ hOneP₁
+      have hψDual : ψ ∈ dualConeSet R := by
+        refine ⟨?_, hψAdd, hψSmul, hψCone⟩
+        have h1 := hψExt (locOne R) hOneP₁
+        have hP1One : P₁.val (locOne R) = 1 := by
+          dsimp only [P₁, partialRatFun_extend_step]
+          have hz1 : locOne R ∈ { w | ∃ x ∈ P₀.dom, ∃ q : ℚ, w = locAdd R x (locSmul R q z) } :=
+            ⟨locOne R, hOneP₀, 0, by rw [locSmul_zero, locAdd_zero]⟩
+          rw [dif_pos hz1]
+          have hspec := Classical.choose_spec hz1
+          have hqspec := Classical.choose_spec hspec.2
+          by_cases hq0 : Classical.choose hspec.2 = 0
+          · have hxEq : Classical.choose hz1 = locOne R := by
+              have h2 := hqspec
+              rw [hq0, locSmul_zero, locAdd_zero] at h2
+              exact h2.symm
+            rw [hq0, Rat.cast_zero, zero_mul, add_zero]
+            exact (congrArg P₀.val hxEq).trans (partialRatFunOne_val_one R hNC)
+          · exfalso
+            apply hz
+            have hSub : locSmul R (Classical.choose hspec.2) z =
+                locSub R (locOne R) (Classical.choose hz1) := by
+              unfold locSub
+              calc locSmul R (Classical.choose hspec.2) z
+                  = locAdd R (locAdd R (locNeg R (Classical.choose hz1)) (Classical.choose hz1))
+                             (locSmul R (Classical.choose hspec.2) z) := by
+                    rw [locNeg_add, locZero_add]
+                _ = locAdd R (locNeg R (Classical.choose hz1)) (locOne R) := by
+                    rw [locAdd_assoc, ← hqspec]
+                _ = locAdd R (locOne R) (locNeg R (Classical.choose hz1)) := locAdd_comm R _ _
+            have hMem := P₀.smul_mem (Classical.choose hspec.2)⁻¹
+              (hSub ▸ P₀.sub_mem hOneP₀ hspec.1)
+            rwa [← locSmul_mul, inv_mul_cancel₀ hq0, locSmul_one] at hMem
+        linarith
+      have hMinLe : φMin z ≤ ψ z := hφMinLe hψDual
+      have hzP₁ : z ∈ P₁.dom :=
+        ⟨locZero R, P₀.zero_mem, 1, by rw [locSmul_one, locZero_add]⟩
+      rw [hψExt z hzP₁] at hMinLe
+      let lowSet : Set ℝ := { r : ℝ | ∃ x ∈ P₀.dom, locSub R z x ∈ locCone R ∧ r = P₀.val x }
+      have hLowNe : lowSet.Nonempty := by
+        obtain ⟨N₂, hN₂⟩ := locFrac_archimedean R (locNeg R z)
+        refine ⟨P₀.val (locSmul R (-(N₂ : ℚ)) (locOne R)),
+          locSmul R (-(N₂ : ℚ)) (locOne R), ⟨-(N₂ : ℚ), rfl⟩, ?_, rfl⟩
+        have hEq : locSub R z (locSmul R (-(N₂ : ℚ)) (locOne R)) =
+            locSub R (locSmul R (N₂ : ℚ) (locOne R)) (locNeg R z) := by
+          unfold locSub; rw [locSmul_neg, locNeg_neg, locNeg_neg, locAdd_comm]
+        rwa [hEq]
+      have hP1Z : P₁.val z = sSup lowSet := by
+        dsimp only [P₁, partialRatFun_extend_step]
+        have hzMem : z ∈ { w | ∃ x ∈ P₀.dom, ∃ q : ℚ, w = locAdd R x (locSmul R q z) } :=
+          ⟨locZero R, P₀.zero_mem, 1, by rw [locSmul_one, locZero_add]⟩
+        rw [dif_pos hzMem]
+        have hspec := Classical.choose_spec hzMem
+        have hqspec := Classical.choose_spec hspec.2
+        have hqEq : Classical.choose hspec.2 = 1 := by
+          by_contra hqNe
+          apply hz
+          have hSub : locSmul R (Classical.choose hspec.2 - 1) z =
+              locNeg R (Classical.choose hzMem) := by
+            rw [sub_eq_add_neg, locSmul_add_left, locSmul_neg, locSmul_one]
+            calc locAdd R (locSmul R (Classical.choose hspec.2) z) (locNeg R z)
+                = locAdd R (locAdd R (locNeg R (Classical.choose hzMem)) (Classical.choose hzMem))
+                           (locAdd R (locSmul R (Classical.choose hspec.2) z) (locNeg R z)) := by
+                  rw [locNeg_add, locZero_add]
+              _ = locAdd R (locNeg R (Classical.choose hzMem))
+                           (locAdd R (locAdd R (Classical.choose hzMem) (locSmul R (Classical.choose hspec.2) z))
+                                     (locNeg R z)) := by
+                  rw [locAdd_assoc, locAdd_assoc]
+              _ = locAdd R (locNeg R (Classical.choose hzMem)) (locAdd R z (locNeg R z)) := by
+                  rw [← hqspec]
+              _ = locNeg R (Classical.choose hzMem) := by rw [locAdd_neg, locAdd_zero]
+          have hMem := P₀.smul_mem (Classical.choose hspec.2 - 1)⁻¹
+            (hSub ▸ P₀.neg_mem hspec.1)
+          rwa [← locSmul_mul, inv_mul_cancel₀ (sub_ne_zero.mpr hqNe), locSmul_one] at hMem
+        have hxEq : Classical.choose hzMem = locZero R := by
+          have h2 := hqspec
+          rw [hqEq, locSmul_one] at h2
+          calc Classical.choose hzMem
+              = locAdd R (Classical.choose hzMem) (locZero R) := (locAdd_zero R _).symm
+            _ = locAdd R (Classical.choose hzMem) (locAdd R z (locNeg R z)) := by rw [locAdd_neg]
+            _ = locAdd R (locAdd R (Classical.choose hzMem) z) (locNeg R z) :=
+                (locAdd_assoc R _ _ _).symm
+            _ = locAdd R z (locNeg R z) := by rw [← h2]
+            _ = locZero R := locAdd_neg R z
+        rw [hqEq, Rat.cast_one, one_mul]
+        have hZeroVal : P₀.val (Classical.choose hzMem) = 0 :=
+          (congrArg P₀.val hxEq).trans P₀.val_zero
+        rw [hZeroVal, zero_add]
+      rw [hP1Z] at hMinLe
+      have hLt : 0 < sSup lowSet := lt_of_lt_of_le hMuPos hMinLe
+      have hEx := exists_lt_of_lt_csSup hLowNe hLt
+      rcases hEx with ⟨r, ⟨x, ⟨q, rfl⟩, hzxCone, rfl⟩, hrPos⟩
+      have hqPos : 0 < q := by
+        have hEq : P₀.val (locSmul R q (locOne R)) = (q : ℝ) :=
+          partialRatFunOne_val_smul_one R hNC q
+        rw [hEq] at hrPos
+        exact Rat.cast_pos.mp hrPos
+      have hDecomp : z = locAdd R (locSub R z (locSmul R q (locOne R))) (locSmul R q (locOne R)) := by
+        unfold locSub
+        rw [locAdd_assoc, locNeg_add, locAdd_zero]
+      rw [hDecomp]
+      exact locCone_add R hzxCone (locCone_smul_nonneg R hqPos.le (locCone_one R))
+  have hLocLeXY : locLe R (locOf R X) (locOf R Y) :=
+    (locLe_iff_sub_mem_locCone R _ _).mpr hZCone
+  obtain ⟨r, hr⟩ := hLocLeXY
+  have hOneP : (1 : ℕ+).1 = 1 := rfl
+  dsimp only at hr
+  simp only [hOneP, Nat.mul_one, ResourceOrder.nsmul_zero, R.add_zero, R.zero_add] at hr
+  exact ⟨r.1, r.pos, hr⟩
+
 /-- **Strassen–Fritz Positivstellensatz (Strict Comparison, OpenAI Lemma 2.2):**
-if `Φ(X) < Φ(Y)` at every spectral point `Φ ∈ spectralSet R`, then there exists a positive
-integer denominator-clearing multiplier `K > 0` such that `X^m ≤ K • Y^m` for all `m ≥ 1`,
-and in particular `AsymptoticLe R X Y`. -/
+if `Φ(X) < Φ(Y)` at every spectral point `Φ ∈ spectralSet R`, then (via
+`strict_comparison_integer_multiple` when `R.NonCollapsing`, or collapse otherwise) there exists
+a positive integer multiplier `K > 0` such that `X^m ≤ K • Y^m` for all `m ≥ 1`, and in
+particular `AsymptoticLe R X Y`. -/
 theorem strassen_fritz_strict_comparison {α : Type u} (R : ResourceOrder α) (X Y : α)
     (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :
     (∃ K : ℕ, 0 < K ∧ ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) ∧
@@ -2319,179 +2516,10 @@ theorem strassen_fritz_strict_comparison {α : Type u} (R : ResourceOrder α) (X
       tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
     simpa [natLogRate] using hDiv
   by_cases hNC : R.NonCollapsing
-  · classical
-    let P₀ := partialRatFunOne R hNC
-    have hOneP₀ : locOne R ∈ P₀.dom := partialRatFunOne_one_mem R hNC
-    obtain ⟨φInit, hInitExt, hInitAdd, hInitSmul, hInitCone⟩ :=
-      riesz_extension_rat R P₀ hOneP₀
-    have hDualNe : (dualConeSet R).Nonempty := by
-      refine ⟨φInit, ?_, hInitAdd, hInitSmul, hInitCone⟩
-      rw [hInitExt (locOne R) hOneP₀, partialRatFunOne_val_one R hNC]
-    let z : LocFrac R := locSub R (locOf R Y) (locOf R X)
-    have hContZ : Continuous (fun φ : LocFrac R → ℝ => φ z) := continuous_apply z
-    obtain ⟨φMin, hφMinDual, hφMinLe⟩ :=
-      (isCompact_dualConeSet R).exists_isMinOn hDualNe hContZ.continuousOn
-    let F₀ : Set (LocFrac R → ℝ) := { φ ∈ dualConeSet R | φ z = φMin z }
-    have hF₀Face : IsExtremeFace R F₀ := by
-      refine ⟨⟨φMin, hφMinDual, rfl⟩, fun _ h => h.1,
-        (isCompact_dualConeSet R).isClosed.inter (isClosed_eq hContZ continuous_const),
-        ?_, ?_⟩
-      · intro φ₁ h1 φ₂ h2 t ht0 ht1
-        refine ⟨⟨by dsimp only; rw [h1.1.1, h2.1.1]; ring,
-          fun x y => by dsimp only; rw [h1.1.2.1, h2.1.2.1]; ring,
-          fun q x => by dsimp only; rw [h1.1.2.2.1, h2.1.2.2.1]; ring,
-          fun x hx => add_nonneg (mul_nonneg ht0 (h1.1.2.2.2 x hx))
-            (mul_nonneg (sub_nonneg.mpr ht1) (h2.1.2.2.2 x hx))⟩, ?_⟩
-        dsimp only; rw [h1.2, h2.2]; ring
-      · intro φ₁ h1 φ₂ h2 t ht0 ht1 hMix
-        have hm1 : φMin z ≤ φ₁ z := hφMinLe h1
-        have hm2 : φMin z ≤ φ₂ z := hφMinLe h2
-        have hEqMix : t * φ₁ z + (1 - t) * φ₂ z = φMin z := hMix.2
-        have ht1' : 0 < 1 - t := sub_pos.mpr ht1
-        exact ⟨⟨h1, by nlinarith⟩, ⟨h2, by nlinarith⟩⟩
-    obtain ⟨φExt, hφExtF₀, hφExtDual, hφExtMul⟩ := exists_multiplicative_in_face R hF₀Face
-    have hSpecMem : (fun a => φExt (locOf R a)) ∈ spectralSet R := by
-      refine ⟨?_, hφExtDual.1, fun a b => ?_, hφExtMul, fun a b hab => ?_⟩
-      · have h := hφExtDual.2.2.1 0 (locZero R)
-        rwa [locSmul_zero, Rat.cast_zero, zero_mul] at h
-      · dsimp only
-        rw [locOf_add, hφExtDual.2.1]
-      · exact dualConeSet_mono hφExtDual ((locLe_iff_sub_mem_locCone R _ _).mpr (locOf_mono R hab))
-    have hStrictAt : φExt (locOf R X) < φExt (locOf R Y) := hStrict _ hSpecMem
-    have hMuPos : 0 < φMin z := by
-      have hNeg : φExt (locNeg R (locOf R X)) = -φExt (locOf R X) := by
-        have h := hφExtDual.2.2.1 (-1) (locOf R X)
-        rw [locSmul_neg, locSmul_one] at h
-        simpa using h
-      have hEq : φExt z = φExt (locOf R Y) - φExt (locOf R X) := by
-        change φExt (locAdd R (locOf R Y) (locNeg R (locOf R X))) = _
-        rw [hφExtDual.2.1, hNeg]
-        ring
-      rw [← hφExtF₀.2, hEq]
-      linarith
-    have hZCone : z ∈ locCone R := by
-      by_cases hz : z ∈ P₀.dom
-      · obtain ⟨q, hq⟩ := hz
-        have hqEq : (q : ℝ) = φMin z := by
-          have h1 : φMin z = φMin (locSmul R q (locOne R)) := by rw [← hq]
-          rw [h1, hφMinDual.2.2.1, hφMinDual.1, mul_one]
-        have hqNonneg : 0 ≤ q := Rat.cast_nonneg.mp (hqEq ▸ hMuPos.le)
-        rw [hq]
-        exact locCone_smul_nonneg R hqNonneg (locCone_one R)
-      · let P₁ := partialRatFun_extend_step R P₀ hOneP₀ z hz
-        have hOneP₁ : locOne R ∈ P₁.dom :=
-          ⟨locOne R, hOneP₀, 0, by rw [locSmul_zero, locAdd_zero]⟩
-        obtain ⟨ψ, hψExt, hψAdd, hψSmul, hψCone⟩ := riesz_extension_rat R P₁ hOneP₁
-        have hψDual : ψ ∈ dualConeSet R := by
-          refine ⟨?_, hψAdd, hψSmul, hψCone⟩
-          have h1 := hψExt (locOne R) hOneP₁
-          have hP1One : P₁.val (locOne R) = 1 := by
-            dsimp only [P₁, partialRatFun_extend_step]
-            have hz1 : locOne R ∈ { w | ∃ x ∈ P₀.dom, ∃ q : ℚ, w = locAdd R x (locSmul R q z) } :=
-              ⟨locOne R, hOneP₀, 0, by rw [locSmul_zero, locAdd_zero]⟩
-            rw [dif_pos hz1]
-            have hspec := Classical.choose_spec hz1
-            have hqspec := Classical.choose_spec hspec.2
-            by_cases hq0 : Classical.choose hspec.2 = 0
-            · have hxEq : Classical.choose hz1 = locOne R := by
-                have h2 := hqspec
-                rw [hq0, locSmul_zero, locAdd_zero] at h2
-                exact h2.symm
-              rw [hq0, Rat.cast_zero, zero_mul, add_zero]
-              exact (congrArg P₀.val hxEq).trans (partialRatFunOne_val_one R hNC)
-            · exfalso
-              apply hz
-              have hSub : locSmul R (Classical.choose hspec.2) z =
-                  locSub R (locOne R) (Classical.choose hz1) := by
-                unfold locSub
-                calc locSmul R (Classical.choose hspec.2) z
-                    = locAdd R (locAdd R (locNeg R (Classical.choose hz1)) (Classical.choose hz1))
-                               (locSmul R (Classical.choose hspec.2) z) := by
-                      rw [locNeg_add, locZero_add]
-                  _ = locAdd R (locNeg R (Classical.choose hz1)) (locOne R) := by
-                      rw [locAdd_assoc, ← hqspec]
-                  _ = locAdd R (locOne R) (locNeg R (Classical.choose hz1)) := locAdd_comm R _ _
-              have hMem := P₀.smul_mem (Classical.choose hspec.2)⁻¹
-                (hSub ▸ P₀.sub_mem hOneP₀ hspec.1)
-              rwa [← locSmul_mul, inv_mul_cancel₀ hq0, locSmul_one] at hMem
-          linarith
-        have hMinLe : φMin z ≤ ψ z := hφMinLe hψDual
-        have hzP₁ : z ∈ P₁.dom :=
-          ⟨locZero R, P₀.zero_mem, 1, by rw [locSmul_one, locZero_add]⟩
-        rw [hψExt z hzP₁] at hMinLe
-        let lowSet : Set ℝ := { r : ℝ | ∃ x ∈ P₀.dom, locSub R z x ∈ locCone R ∧ r = P₀.val x }
-        have hLowNe : lowSet.Nonempty := by
-          obtain ⟨N₂, hN₂⟩ := locFrac_archimedean R (locNeg R z)
-          refine ⟨P₀.val (locSmul R (-(N₂ : ℚ)) (locOne R)),
-            locSmul R (-(N₂ : ℚ)) (locOne R), ⟨-(N₂ : ℚ), rfl⟩, ?_, rfl⟩
-          have hEq : locSub R z (locSmul R (-(N₂ : ℚ)) (locOne R)) =
-              locSub R (locSmul R (N₂ : ℚ) (locOne R)) (locNeg R z) := by
-            unfold locSub; rw [locSmul_neg, locNeg_neg, locNeg_neg, locAdd_comm]
-          rwa [hEq]
-        have hP1Z : P₁.val z = sSup lowSet := by
-          dsimp only [P₁, partialRatFun_extend_step]
-          have hzMem : z ∈ { w | ∃ x ∈ P₀.dom, ∃ q : ℚ, w = locAdd R x (locSmul R q z) } :=
-            ⟨locZero R, P₀.zero_mem, 1, by rw [locSmul_one, locZero_add]⟩
-          rw [dif_pos hzMem]
-          have hspec := Classical.choose_spec hzMem
-          have hqspec := Classical.choose_spec hspec.2
-          have hqEq : Classical.choose hspec.2 = 1 := by
-            by_contra hqNe
-            apply hz
-            have hSub : locSmul R (Classical.choose hspec.2 - 1) z =
-                locNeg R (Classical.choose hzMem) := by
-              rw [sub_eq_add_neg, locSmul_add_left, locSmul_neg, locSmul_one]
-              calc locAdd R (locSmul R (Classical.choose hspec.2) z) (locNeg R z)
-                  = locAdd R (locAdd R (locNeg R (Classical.choose hzMem)) (Classical.choose hzMem))
-                             (locAdd R (locSmul R (Classical.choose hspec.2) z) (locNeg R z)) := by
-                    rw [locNeg_add, locZero_add]
-                _ = locAdd R (locNeg R (Classical.choose hzMem))
-                             (locAdd R (locAdd R (Classical.choose hzMem) (locSmul R (Classical.choose hspec.2) z))
-                                       (locNeg R z)) := by
-                    rw [locAdd_assoc, locAdd_assoc]
-                _ = locAdd R (locNeg R (Classical.choose hzMem)) (locAdd R z (locNeg R z)) := by
-                    rw [← hqspec]
-                _ = locNeg R (Classical.choose hzMem) := by rw [locAdd_neg, locAdd_zero]
-            have hMem := P₀.smul_mem (Classical.choose hspec.2 - 1)⁻¹
-              (hSub ▸ P₀.neg_mem hspec.1)
-            rwa [← locSmul_mul, inv_mul_cancel₀ (sub_ne_zero.mpr hqNe), locSmul_one] at hMem
-          have hxEq : Classical.choose hzMem = locZero R := by
-            have h2 := hqspec
-            rw [hqEq, locSmul_one] at h2
-            calc Classical.choose hzMem
-                = locAdd R (Classical.choose hzMem) (locZero R) := (locAdd_zero R _).symm
-              _ = locAdd R (Classical.choose hzMem) (locAdd R z (locNeg R z)) := by rw [locAdd_neg]
-              _ = locAdd R (locAdd R (Classical.choose hzMem) z) (locNeg R z) :=
-                  (locAdd_assoc R _ _ _).symm
-              _ = locAdd R z (locNeg R z) := by rw [← h2]
-              _ = locZero R := locAdd_neg R z
-          rw [hqEq, Rat.cast_one, one_mul]
-          have hZeroVal : P₀.val (Classical.choose hzMem) = 0 :=
-            (congrArg P₀.val hxEq).trans P₀.val_zero
-          rw [hZeroVal, zero_add]
-        rw [hP1Z] at hMinLe
-        have hLt : 0 < sSup lowSet := lt_of_lt_of_le hMuPos hMinLe
-        have hEx := exists_lt_of_lt_csSup hLowNe hLt
-        rcases hEx with ⟨r, ⟨x, ⟨q, rfl⟩, hzxCone, rfl⟩, hrPos⟩
-        have hqPos : 0 < q := by
-          have hEq : P₀.val (locSmul R q (locOne R)) = (q : ℝ) :=
-            partialRatFunOne_val_smul_one R hNC q
-          rw [hEq] at hrPos
-          exact Rat.cast_pos.mp hrPos
-        have hDecomp : z = locAdd R (locSub R z (locSmul R q (locOne R))) (locSmul R q (locOne R)) := by
-          unfold locSub
-          rw [locAdd_assoc, locNeg_add, locAdd_zero]
-        rw [hDecomp]
-        exact locCone_add R hzxCone (locCone_smul_nonneg R hqPos.le (locCone_one R))
-    have hLocLeXY : locLe R (locOf R X) (locOf R Y) :=
-      (locLe_iff_sub_mem_locCone R _ _).mpr hZCone
-    obtain ⟨r, hr⟩ := hLocLeXY
-    have hOneP : (1 : ℕ+).1 = 1 := rfl
-    dsimp only at hr
-    simp only [hOneP, Nat.mul_one, ResourceOrder.nsmul_zero, R.add_zero, R.zero_add] at hr
-    refine hFromMul r.1 r.pos fun m hm => ?_
-    have hPow := R.nsmul_npow_le_of_nsmul_le hr m hm
-    exact R.le_trans (R.le_nsmul (R.npow X m) r.pos) hPow
+  · obtain ⟨k, hkPos, hkLe⟩ := strict_comparison_integer_multiple R hNC X Y hStrict
+    refine hFromMul k hkPos fun m hm => ?_
+    have hPow := R.nsmul_npow_le_of_nsmul_le hkLe m hm
+    exact R.le_trans (R.le_nsmul (R.npow X m) hkPos) hPow
   · have hAll : ∀ a b : α, R.le a b :=
       R.collapsing_le_all (not_not.mp hNC)
     exact hFromMul 1 Nat.zero_lt_one fun m _ => hAll (R.npow X m) (R.nsmul 1 (R.npow Y m))
@@ -2543,6 +2571,56 @@ theorem spectral_sum_branch_bound {U : Type*} (S : Finset U) (hNe : S.Nonempty)
   have hBound := OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup S hNe (unifPrior S) ℓ
     (unifPrior_isFullSupportPrior S hNe) hθ
   linarith
+
+/-- Finite direct sum `⊕_{u ∈ S} T u` in a `ResourceOrder`, formed via `Finset.fold R.add R.zero`
+using `R.add_comm` and `R.add_assoc` (instance-free). -/
+def resourceSum {α : Type u} {U : Type*} (R : ResourceOrder α) (S : Finset U) (T : U → α) : α :=
+  @Finset.fold U α R.add ⟨R.add_comm⟩ ⟨R.add_assoc⟩ R.zero T S
+
+theorem SpectralPoint.eval_resourceSum {α : Type u} {U : Type*} {R : ResourceOrder α}
+    (Φ : SpectralPoint R) (S : Finset U) (T : U → α) :
+    Φ.eval (resourceSum R S T) = ∑ u ∈ S, Φ.eval (T u) := by
+  letI : Std.Commutative R.add := ⟨R.add_comm⟩
+  letI : Std.Associative R.add := ⟨R.add_assoc⟩
+  induction S using Finset.cons_induction with
+  | empty =>
+    simp [resourceSum, Finset.fold_empty, Φ.map_zero]
+  | cons a s ha ih =>
+    unfold resourceSum at ih ⊢
+    rw [Finset.fold_cons ha, Φ.map_add, ih, Finset.sum_cons]
+
+/-- **Resource-Level Eq. (2.3) Direct-Sum Branch Bound (`spectral_directSum_branch_bound`):**
+for any `Φ : SpectralPoint R`, nonempty finite branch set `S : Finset U`, branch family `T : U → α`,
+and resource `sumT ≤ ⊕_{u ∈ S} T u` with positive spectral evaluations,
+`(1 / θ) * log (Φ sumT) ≤ sup'_{u ∈ S} ((1 / θ) * log (Φ (T u))) + (1 / θ) * log |S|`. -/
+theorem spectral_directSum_branch_bound {α : Type u} {U : Type*}
+    (R : ResourceOrder α) (Φ : SpectralPoint R)
+    (S : Finset U) (hNe : S.Nonempty) (T : U → α) (sumT : α)
+    (hSub : R.le sumT (resourceSum R S T))
+    (hPos : ∀ u ∈ S, 0 < Φ.eval (T u))
+    (hSumPos : 0 < Φ.eval sumT)
+    {θ : ℝ} (hθ : 0 < θ) :
+    (1 / θ) * Real.log (Φ.eval sumT) ≤
+      S.sup' hNe (fun u => (1 / θ) * Real.log (Φ.eval (T u))) +
+        (1 / θ) * Real.log (S.card : ℝ) := by
+  let ℓ : U → ℝ := fun u => (1 / θ) * Real.log (Φ.eval (T u))
+  have hExpSum : ∑ u ∈ S, Real.exp (θ * ℓ u) = Φ.eval (resourceSum R S T) := by
+    rw [Φ.eval_resourceSum]
+    refine Finset.sum_congr rfl fun u hu => ?_
+    dsimp only [ℓ]
+    have hMul : θ * ((1 / θ) * Real.log (Φ.eval (T u))) = Real.log (Φ.eval (T u)) := by
+      field_simp [hθ.ne']
+    rw [hMul, Real.exp_log (hPos u hu)]
+  have hMono : Φ.eval sumT ≤ ∑ u ∈ S, Real.exp (θ * ℓ u) := by
+    rw [hExpSum]
+    exact Φ.mono hSub
+  have hLogLe : Real.log (Φ.eval sumT) ≤ Real.log (∑ u ∈ S, Real.exp (θ * ℓ u)) :=
+    Real.log_le_log hSumPos hMono
+  have hInvNonneg : 0 ≤ (1 / θ : ℝ) := (div_pos one_pos hθ).le
+  have hScaled : (1 / θ) * Real.log (Φ.eval sumT) ≤
+      (1 / θ) * Real.log (∑ u ∈ S, Real.exp (θ * ℓ u)) :=
+    mul_le_mul_of_nonneg_left hLogLe hInvNonneg
+  exact hScaled.trans (spectral_sum_branch_bound S hNe ℓ hθ)
 
 /-- **Variational `sSup` Join (via `OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup`):**
 the scaled log-sum-exp equals the Donsker–Varadhan supremum over the simplex plus `(1 / θ) * log |S|`. -/

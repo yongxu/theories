@@ -1,3 +1,4 @@
+import ResourceSpectrum.AsymptoticSpectrum
 import OperationalSpace.Base
 import OperationalSpace.RealScale
 import OperationalSpace.WillemsDissipative
@@ -13,17 +14,43 @@ import Mathlib.Tactic
 /-!
 # Multi-Party Shared-Observation Geometry (`ResourceSpectrum.SharedObservationGeometry`)
 
-Formalizes shared-observation rate geometry (`SharedLabelSystem`, `wire`, `sharedDraw`),
-the Eq. (2.1) Steiner gluing-tree sandwich, copying-bound submodularity (Proposition 5.2) with
-an unconditional cut-indicator realization, Euclidean projection width (`projWidth`) with the
-Zero-Marginal-Cost Interior Observer Theorem and 3-point half-perimeter identity, the Behrend 3-AP
-triangle coding bound (`Behrend.roth_lower_bound`), and the exact classical Steiner (`√3`) vs.
-coded cycle (`3/2`) separation and viability window.
+Formalizes shared-observation rate geometry joined to `ResourceSpectrum.AsymptoticSpectrum`:
+
+1. **Semiring-to-Rate Join (`SpectralLabelSystem` & `spectral_diag_log_scaling`):**
+   Every `SpectralLabelSystem R U` over a `ResourceOrder R` and every `Φ : SpectralPoint R`
+   satisfies the non-trivial multiplicative-alphabet log-scaling law
+   `Real.logb 2 (Φ.eval (sys.diag A q)) = Real.logb 2 (Φ.eval (sys.diag A 2)) * Real.logb 2 q`
+   (proved by sandwiching `q ^ m` between powers of `2` and passing `m → ∞`) and induces a
+   `SharedLabelSystem U` (`toSharedLabelSystem`) placing `wireDistinguishability` inside
+   `OperationalSpace.Distinguishability` and `Becoming.Viability.QuasiDist`.
+2. **Eq. (2.1) Steiner Gluing-Tree Sandwich & Submodularity (Proposition 5.2):**
+   `GluingTree`, `diam_le_sharedDraw`, `sharedDraw_le_gluingTree`, `HasCopyingBound`,
+   `sharedDraw_submodular_of_copying`, and the unconditional `cutLabelSystem` realization.
+3. **Euclidean Projection Width (`projWidth`) vs. Behrend Upper Bound:**
+   - `projWidth` satisfies the **exact** 3-point half-perimeter identity
+     `projWidth {a, b, c} = (d(a,b) + d(b,c) + d(a,c)) / 2` (`projWidth_triple_eq_half_perimeter`)
+     and the Zero-Marginal-Cost Interior Observer Theorem (`projWidth_insert_convexComb_eq`).
+   - Behrend 3-AP coding (`HasSemiringThreeAPRestriction` → `HasThreeAPTriangleBound` via
+     `spectral_diag_log_scaling` and `Behrend.roth_lower_bound`) yields the **upper bound**
+     `sharedDraw {a, b, c} ≤ (wire a b + wire b c + wire a c) / 2`
+     (`sharedDraw_triple_le_half_perimeter`). As witnessed by the concrete Euclidean-diameter
+     counterexample `euclidDiamLabelSystem` (which satisfies `SharedLabelSystem`, matches
+     `euclidDist` on every pair, and satisfies `HasThreeAPTriangleBound`, yet achieves
+     `sharedDraw {eqTriV₁, eqTriV₂, eqTriV₃} = 1 < 3/2`), `SharedLabelSystem` +
+     `HasThreeAPTriangleBound` alone gives an upper bound `≤ P / 2` and does not force equality
+     `= P / 2`.
+4. **Classical Steiner (`√3`) vs. Coded Cycle (`3/2`) Separation & Viability Window:**
+   `equilateral_steiner_ge_sqrt_three`, `equilateral_steiner_attained`,
+   `coded_vs_steiner_strict_separation`, and `coded_viable_where_steiner_breaches_floor`.
 -/
 
 namespace ResourceSpectrum.SharedObservationGeometry
 
-/-! ## 1. Shared-Observation Label Systems & Metric Join -/
+open ResourceSpectrum.AsymptoticSpectrum
+
+universe u v
+
+/-! ## 1. Shared-Observation Label Systems, Semiring Join & Metric Join -/
 
 /-- Axiomatic shared-observation rate system over a label/observer type `U`.
 `sharedDraw A` is the asymptotic shared-observation rate `δ(A)` required to correlate the
@@ -44,23 +71,205 @@ def SharedLabelSystem.wire {U : Type*} [DecidableEq U] (S : SharedLabelSystem U)
 def sharedDraw {U : Type*} [DecidableEq U] (S : SharedLabelSystem U) (A : Finset U) : ℝ :=
   S.sharedDraw A
 
-/-- Finite-alphabet diagonal bit count `H(∆_A(q)) = δ(A) log₂ q`. -/
-noncomputable def diagBits {U : Type*} [DecidableEq U] (S : SharedLabelSystem U)
-    (A : Finset U) (q : ℕ) : ℝ :=
-  S.sharedDraw A * Real.logb 2 (q : ℝ)
+/-- Resource-semiring diagonal label system `∆_A(q)` valued in a `ResourceOrder R`.
+Models finite-alphabet correlated label resources `diag A q` before passing to asymptotic
+log-rates via a `SpectralPoint R`. -/
+structure SpectralLabelSystem {α : Type u} (R : ResourceOrder α)
+    (U : Type v) [DecidableEq U] where
+  diag : Finset U → ℕ → α
+  diag_singleton_le : ∀ (u : U) {q : ℕ}, 1 ≤ q → R.le (diag {u} q) R.one
+  diag_one_le : ∀ {A : Finset U} {q : ℕ}, A.Nonempty → 1 ≤ q → R.le R.one (diag A q)
+  diag_one_le_one : ∀ {A : Finset U}, A.Nonempty → R.le (diag A 1) R.one
+  diag_mul_alphabet : ∀ {A : Finset U} {q₁ q₂ : ℕ}, A.Nonempty → 1 ≤ q₁ → 1 ≤ q₂ →
+    R.le (diag A (q₁ * q₂)) (R.mul (diag A q₁) (diag A q₂)) ∧
+      R.le (R.mul (diag A q₁) (diag A q₂)) (diag A (q₁ * q₂))
+  diag_mono_alphabet : ∀ {A : Finset U} {q₁ q₂ : ℕ}, A.Nonempty → 1 ≤ q₁ → q₁ ≤ q₂ →
+    R.le (diag A q₁) (diag A q₂)
+  diag_mono_sites : ∀ {A B : Finset U} {q : ℕ}, A.Nonempty → A ⊆ B → 1 ≤ q →
+    R.le (diag A q) (diag B q)
+  diag_glue : ∀ {A B : Finset U} {q : ℕ}, (A ∩ B).Nonempty → 1 ≤ q →
+    R.le (diag (A ∪ B) q) (R.mul (diag A q) (diag B q))
 
-/-- **Diagonal Log-Rate Identity (`logRate_diag_eq`):**
-for alphabet size `q ≥ 2`, `H(∆_A(q)) = δ(A) log₂ q` and `H(∆_A(q)) / log₂ q = δ(A)`. -/
-theorem logRate_diag_eq {U : Type*} [DecidableEq U] (S : SharedLabelSystem U) (A : Finset U)
-    {q : ℕ} (hq : 2 ≤ q) :
-    diagBits S A q = S.sharedDraw A * Real.logb 2 (q : ℝ) ∧
-      diagBits S A q / Real.logb 2 (q : ℝ) = S.sharedDraw A := by
-  have hLogPos : 0 < Real.logb 2 (q : ℝ) := by
-    apply Real.logb_pos (by norm_num : (1 : ℝ) < 2)
-    exact_mod_cast (by omega : 1 < q)
-  refine ⟨rfl, ?_⟩
-  unfold diagBits
-  field_simp [hLogPos.ne']
+theorem SpectralLabelSystem.eval_diag_pow {α : Type u} {R : ResourceOrder α}
+    {U : Type v} [DecidableEq U] (sys : SpectralLabelSystem R U)
+    (Φ : SpectralPoint R) {A : Finset U} (hA : A.Nonempty) {b : ℕ} (hb : 1 ≤ b) :
+    ∀ m : ℕ, Φ.eval (sys.diag A (b ^ m)) = (Φ.eval (sys.diag A b)) ^ m
+  | 0 => by
+    rw [pow_zero, pow_zero]
+    exact le_antisymm (by simpa [Φ.map_one] using Φ.mono (sys.diag_one_le_one hA))
+      (by simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hA le_rfl))
+  | m + 1 => by
+    have hPowGe : 1 ≤ b ^ m := Nat.one_le_pow m b hb
+    have hMul := sys.diag_mul_alphabet hA hPowGe hb
+    have hEq : Φ.eval (sys.diag A (b ^ m * b)) =
+        Φ.eval (R.mul (sys.diag A (b ^ m)) (sys.diag A b)) :=
+      le_antisymm (Φ.mono hMul.1) (Φ.mono hMul.2)
+    rw [pow_succ, hEq, Φ.map_mul, sys.eval_diag_pow Φ hA hb m, pow_succ]
+
+/-- **Spectral Diagonal Log-Scaling Theorem (`spectral_diag_log_scaling`):**
+for any `SpectralLabelSystem R U`, `Φ : SpectralPoint R`, nonempty site set `A`, and alphabet
+size `q ≥ 1`, `log₂ (Φ (diag A q)) = log₂ (Φ (diag A 2)) * log₂ q`. -/
+theorem spectral_diag_log_scaling {α : Type u} {R : ResourceOrder α}
+    {U : Type v} [DecidableEq U] (sys : SpectralLabelSystem R U)
+    (Φ : SpectralPoint R) {A : Finset U} (hA : A.Nonempty) {q : ℕ} (hq : 1 ≤ q) :
+    Real.logb 2 (Φ.eval (sys.diag A q)) =
+      Real.logb 2 (Φ.eval (sys.diag A 2)) * Real.logb 2 (q : ℝ) := by
+  rcases eq_or_lt_of_le hq with rfl | hqGt1
+  · have h1 : Φ.eval (sys.diag A 1) = 1 :=
+      le_antisymm (by simpa [Φ.map_one] using Φ.mono (sys.diag_one_le_one hA))
+        (by simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hA le_rfl))
+    simp [h1]
+  · have h2Pos : (1 : ℝ) < 2 := by norm_num
+    have hLog2Pos : 0 < Real.log 2 := Real.log_pos h2Pos
+    have hEval2Ge : 1 ≤ Φ.eval (sys.diag A 2) := by
+      simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hA (by omega))
+    have hEvalQGe : 1 ≤ Φ.eval (sys.diag A q) := by
+      simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hA hq)
+    have hEval2Pos : 0 < Φ.eval (sys.diag A 2) := lt_of_lt_of_le one_pos hEval2Ge
+    have hEvalQPos : 0 < Φ.eval (sys.diag A q) := lt_of_lt_of_le one_pos hEvalQGe
+    let L2 : ℝ := Real.logb 2 (Φ.eval (sys.diag A 2))
+    let Lq : ℝ := Real.logb 2 (Φ.eval (sys.diag A q))
+    let B : ℝ := Real.logb 2 (q : ℝ)
+    have hL2Nonneg : 0 ≤ L2 := Real.logb_nonneg h2Pos hEval2Ge
+    have hQGt1R : (1 : ℝ) < (q : ℝ) := by exact_mod_cast hqGt1
+    have hBPos : 0 < B := Real.logb_pos h2Pos hQGt1R
+    have hErrBound : ∀ m : ℕ, 1 ≤ m → |Lq - L2 * B| ≤ L2 / (m : ℝ) := by
+      intro m hm
+      have hmPos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
+      let k : ℕ := Nat.floor ((m : ℝ) * B)
+      have hmBNonneg : 0 ≤ (m : ℝ) * B := mul_nonneg hmPos.le hBPos.le
+      have hkLe : (k : ℝ) ≤ (m : ℝ) * B := Nat.floor_le hmBNonneg
+      have hLtK1 : (m : ℝ) * B < (k : ℝ) + 1 := Nat.lt_floor_add_one _
+      have h2Pow : ∀ r : ℕ, ((2 ^ r : ℕ) : ℝ) = (2 : ℝ) ^ (r : ℝ) := fun r => by
+        rw [Real.rpow_natCast]; norm_cast
+      have hQPow : ((q ^ m : ℕ) : ℝ) = (2 : ℝ) ^ ((m : ℝ) * B) := by
+        have hPow : ((q ^ m : ℕ) : ℝ) = (q : ℝ) ^ (m : ℝ) := by
+          rw [Real.rpow_natCast]; norm_cast
+        have h2LogB : (2 : ℝ) ^ B = (q : ℝ) :=
+          Real.rpow_logb (by norm_num) (by norm_num) (by positivity)
+        rw [hPow, mul_comm (m : ℝ) B, Real.rpow_mul (by norm_num), h2LogB, Real.rpow_natCast]
+      have hNatLow : 2 ^ k ≤ q ^ m := by
+        have hR : ((2 ^ k : ℕ) : ℝ) ≤ ((q ^ m : ℕ) : ℝ) := by
+          rw [h2Pow k, hQPow]
+          exact Real.rpow_le_rpow_of_exponent_le (by norm_num) hkLe
+        exact_mod_cast hR
+      have hNatHigh : q ^ m ≤ 2 ^ (k + 1) := by
+        have hR : ((q ^ m : ℕ) : ℝ) ≤ ((2 ^ (k + 1) : ℕ) : ℝ) := by
+          rw [hQPow, h2Pow (k + 1), Nat.cast_add, Nat.cast_one]
+          exact Real.rpow_le_rpow_of_exponent_le (by norm_num) hLtK1.le
+        exact_mod_cast hR
+      have hEvalLow : (Φ.eval (sys.diag A 2)) ^ k ≤ (Φ.eval (sys.diag A q)) ^ m := by
+        rw [← sys.eval_diag_pow Φ hA (by omega) k, ← sys.eval_diag_pow Φ hA hq m]
+        exact Φ.mono (sys.diag_mono_alphabet hA (Nat.one_le_pow k 2 (by omega)) hNatLow)
+      have hEvalHigh : (Φ.eval (sys.diag A q)) ^ m ≤ (Φ.eval (sys.diag A 2)) ^ (k + 1) := by
+        rw [← sys.eval_diag_pow Φ hA hq m, ← sys.eval_diag_pow Φ hA (by omega) (k + 1)]
+        exact Φ.mono (sys.diag_mono_alphabet hA (Nat.one_le_pow m q hq) hNatHigh)
+      have hLogLow : (k : ℝ) * L2 ≤ (m : ℝ) * Lq := by
+        have h1 := Real.log_le_log (pow_pos hEval2Pos k) hEvalLow
+        rw [Real.log_pow, Real.log_pow] at h1
+        have h2 := div_le_div_of_nonneg_right h1 hLog2Pos.le
+        simpa [L2, Lq, Real.logb, mul_div_assoc] using h2
+      have hLogHigh : (m : ℝ) * Lq ≤ ((k : ℝ) + 1) * L2 := by
+        have h1 := Real.log_le_log (pow_pos hEvalQPos m) hEvalHigh
+        rw [Real.log_pow, Real.log_pow, Nat.cast_add, Nat.cast_one] at h1
+        have h2 := div_le_div_of_nonneg_right h1 hLog2Pos.le
+        simpa [L2, Lq, Real.logb, mul_div_assoc] using h2
+      have hLowM : ((m : ℝ) * B - 1) * L2 ≤ (m : ℝ) * Lq := by
+        have hKL : ((m : ℝ) * B - 1) * L2 ≤ (k : ℝ) * L2 :=
+          mul_le_mul_of_nonneg_right (by linarith) hL2Nonneg
+        exact hKL.trans hLogLow
+      have hHighM : (m : ℝ) * Lq ≤ ((m : ℝ) * B + 1) * L2 := by
+        have hKL : ((k : ℝ) + 1) * L2 ≤ ((m : ℝ) * B + 1) * L2 :=
+          mul_le_mul_of_nonneg_right (by linarith) hL2Nonneg
+        exact hLogHigh.trans hKL
+      have hDivLow : B * L2 - L2 / (m : ℝ) ≤ Lq := by
+        have h1 := div_le_div_of_nonneg_right hLowM hmPos.le
+        have hmNe : (m : ℝ) ≠ 0 := hmPos.ne'
+        calc B * L2 - L2 / (m : ℝ)
+            = (((m : ℝ) * B - 1) * L2) / (m : ℝ) := by field_simp [hmNe]
+          _ ≤ ((m : ℝ) * Lq) / (m : ℝ) := h1
+          _ = Lq := by field_simp [hmNe]
+      have hDivHigh : Lq ≤ B * L2 + L2 / (m : ℝ) := by
+        have h1 := div_le_div_of_nonneg_right hHighM hmPos.le
+        have hmNe : (m : ℝ) ≠ 0 := hmPos.ne'
+        calc Lq = ((m : ℝ) * Lq) / (m : ℝ) := by field_simp [hmNe]
+          _ ≤ (((m : ℝ) * B + 1) * L2) / (m : ℝ) := h1
+          _ = B * L2 + L2 / (m : ℝ) := by field_simp [hmNe]
+      rw [abs_le]
+      constructor <;> linarith
+    by_contra hNe
+    have hEpsPos : 0 < |Lq - L2 * B| := abs_pos.mpr (sub_ne_zero.mpr hNe)
+    obtain ⟨m, hm⟩ := exists_nat_gt (max 1 (L2 / |Lq - L2 * B|))
+    have hm1 : 1 ≤ m := by
+      have h1lt : (1 : ℝ) < (m : ℝ) := lt_of_le_of_lt (le_max_left _ _) hm
+      exact_mod_cast h1lt.le
+    have hmBound : L2 / |Lq - L2 * B| < (m : ℝ) :=
+      lt_of_le_of_lt (le_max_right _ _) hm
+    have hmPos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm1
+    have hSmall : L2 / (m : ℝ) < |Lq - L2 * B| := by
+      rw [div_lt_iff₀ hmPos]
+      have h1 : L2 < (m : ℝ) * |Lq - L2 * B| := (div_lt_iff₀ hEpsPos).mp hmBound
+      linarith
+    linarith [hErrBound m hm1]
+
+/-- Every `SpectralLabelSystem R U` and spectral point `Φ : SpectralPoint R` induce a
+`SharedLabelSystem U` with `sharedDraw A = log₂ (Φ (diag A 2))` for nonempty `A`. -/
+noncomputable def SpectralLabelSystem.toSharedLabelSystem {α : Type u} {R : ResourceOrder α}
+    {U : Type v} [DecidableEq U] (sys : SpectralLabelSystem R U)
+    (Φ : SpectralPoint R) : SharedLabelSystem U where
+  sharedDraw A := if A.Nonempty then Real.logb 2 (Φ.eval (sys.diag A 2)) else 0
+  empty_zero := by simp
+  singleton_zero u := by
+    have hNe : ({u} : Finset U).Nonempty := Finset.singleton_nonempty u
+    rw [if_pos hNe]
+    have hEq : Φ.eval (sys.diag {u} 2) = 1 :=
+      le_antisymm (by simpa [Φ.map_one] using Φ.mono (sys.diag_singleton_le u (by omega)))
+        (by simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hNe (by omega)))
+    simp [hEq]
+  mono {A B} hAB := by
+    have h2Pos : (1 : ℝ) < 2 := by norm_num
+    by_cases hA : A.Nonempty
+    · have hB : B.Nonempty := hA.mono hAB
+      rw [if_pos hA, if_pos hB]
+      have hEvalAPos : 0 < Φ.eval (sys.diag A 2) := by
+        have h1 : 1 ≤ Φ.eval (sys.diag A 2) := by
+          simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hA (by omega))
+        linarith
+      have hLe : Φ.eval (sys.diag A 2) ≤ Φ.eval (sys.diag B 2) :=
+        Φ.mono (sys.diag_mono_sites hA hAB (by omega))
+      have hLog := Real.log_le_log hEvalAPos hLe
+      exact div_le_div_of_nonneg_right hLog (Real.log_pos h2Pos).le
+    · rw [if_neg hA]
+      by_cases hB : B.Nonempty
+      · rw [if_pos hB]
+        have h1 : 1 ≤ Φ.eval (sys.diag B 2) := by
+          simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hB (by omega))
+        exact Real.logb_nonneg h2Pos h1
+      · rw [if_neg hB]
+  gluing {A B} hInter := by
+    have hA : A.Nonempty := hInter.mono Finset.inter_subset_left
+    have hB : B.Nonempty := hInter.mono Finset.inter_subset_right
+    have hAB : (A ∪ B).Nonempty := hA.mono Finset.subset_union_left
+    rw [if_pos hAB, if_pos hA, if_pos hB]
+    have hEvalAPos : 0 < Φ.eval (sys.diag A 2) := by
+      have h1 : 1 ≤ Φ.eval (sys.diag A 2) := by
+        simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hA (by omega))
+      linarith
+    have hEvalBPos : 0 < Φ.eval (sys.diag B 2) := by
+      have h1 : 1 ≤ Φ.eval (sys.diag B 2) := by
+        simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hB (by omega))
+      linarith
+    have hEvalABPos : 0 < Φ.eval (sys.diag (A ∪ B) 2) := by
+      have h1 : 1 ≤ Φ.eval (sys.diag (A ∪ B) 2) := by
+        simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hAB (by omega))
+      linarith
+    have hLe : Φ.eval (sys.diag (A ∪ B) 2) ≤
+        Φ.eval (sys.diag A 2) * Φ.eval (sys.diag B 2) := by
+      simpa [Φ.map_mul] using Φ.mono (sys.diag_glue hInter (by omega : 1 ≤ 2))
+    have hLog := Real.log_le_log hEvalABPos hLe
+    rw [Real.log_mul hEvalAPos.ne' hEvalBPos.ne'] at hLog
+    have hLog2Pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    simpa [Real.logb, add_div] using div_le_div_of_nonneg_right hLog hLog2Pos.le
 
 theorem SharedLabelSystem.wire_self {U : Type*} [DecidableEq U] (S : SharedLabelSystem U) (u : U) :
     S.wire u u = 0 := by
@@ -391,6 +600,31 @@ theorem euclidDist_symm (x y : Fin 2 → ℝ) : euclidDist x y = euclidDist y x 
   congr 1
   ring
 
+theorem euclidDist_triangle (x y z : Fin 2 → ℝ) :
+    euclidDist x y ≤ euclidDist x z + euclidDist z y := by
+  unfold euclidDist
+  rw [Real.sqrt_le_iff]
+  refine ⟨add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _), ?_⟩
+  have hNonneg1 : 0 ≤ (x 0 - z 0) ^ 2 + (x 1 - z 1) ^ 2 := by positivity
+  have hNonneg2 : 0 ≤ (z 0 - y 0) ^ 2 + (z 1 - y 1) ^ 2 := by positivity
+  have hDot : (x 0 - z 0) * (z 0 - y 0) + (x 1 - z 1) * (z 1 - y 1) ≤
+      Real.sqrt ((x 0 - z 0) ^ 2 + (x 1 - z 1) ^ 2) *
+        Real.sqrt ((z 0 - y 0) ^ 2 + (z 1 - y 1) ^ 2) := by
+    rw [← Real.sqrt_mul hNonneg1]
+    by_cases hPos : 0 ≤ (x 0 - z 0) * (z 0 - y 0) + (x 1 - z 1) * (z 1 - y 1)
+    · apply Real.le_sqrt_of_sq_le
+      nlinarith [sq_nonneg ((x 0 - z 0) * (z 1 - y 1) - (x 1 - z 1) * (z 0 - y 0))]
+    · exact le_trans (not_le.mp hPos).le (Real.sqrt_nonneg _)
+  have hSq1 : Real.sqrt ((x 0 - z 0) ^ 2 + (x 1 - z 1) ^ 2) ^ 2 =
+      (x 0 - z 0) ^ 2 + (x 1 - z 1) ^ 2 := Real.sq_sqrt hNonneg1
+  have hSq2 : Real.sqrt ((z 0 - y 0) ^ 2 + (z 1 - y 1) ^ 2) ^ 2 =
+      (z 0 - y 0) ^ 2 + (z 1 - y 1) ^ 2 := Real.sq_sqrt hNonneg2
+  have hId : (x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2 =
+      ((x 0 - z 0) ^ 2 + (x 1 - z 1) ^ 2) + ((z 0 - y 0) ^ 2 + (z 1 - y 1) ^ 2) +
+        2 * ((x 0 - z 0) * (z 0 - y 0) + (x 1 - z 1) * (z 1 - y 1)) := by ring
+  rw [hId, add_sq, hSq1, hSq2]
+  linarith
+
 /-- 1D projection of `p : Fin 2 → ℝ` along angle `θ`. -/
 noncomputable def projEval (θ : ℝ) (p : Fin 2 → ℝ) : ℝ :=
   p 0 * Real.cos θ + p 1 * Real.sin θ
@@ -664,7 +898,9 @@ theorem three_real_span_eq_half_perimeter (u v w : ℝ) :
   split_ifs <;> linarith
 
 /-- **3-Point Half-Perimeter Identity (`projWidth_triple_eq_half_perimeter`):**
-for any three points `a, b, c ∈ ℝ²`, `projWidth {a, b, c} = (d(a,b) + d(b,c) + d(a,c)) / 2`. -/
+for any three points `a, b, c ∈ ℝ²`, Euclidean projection width gives the **exact** half-perimeter
+identity `projWidth {a, b, c} = (d(a,b) + d(b,c) + d(a,c)) / 2` (in contrast to the Behrend
+coding theorem `sharedDraw_triple_le_half_perimeter`, which gives an upper bound `≤ P / 2`). -/
 theorem projWidth_triple_eq_half_perimeter (a b c : Fin 2 → ℝ) :
     projWidth {a, b, c} = (euclidDist a b + euclidDist b c + euclidDist a c) / 2 := by
   have hNe : ({a, b, c} : Finset (Fin 2 → ℝ)).Nonempty := Finset.insert_nonempty a _
@@ -770,7 +1006,10 @@ def HasThreeAPTriangleBound {U : Type*} [DecidableEq U] (S : SharedLabelSystem U
 
 /-- **Behrend 3-AP Half-Perimeter Upper Bound (`sharedDraw_triple_le_half_perimeter`):**
 using Mathlib's `addRothNumber_spec` and `Behrend.roth_lower_bound`, any 3-observer system
-satisfying `HasThreeAPTriangleBound` obeys `δ({a,b,c}) ≤ (wire a b + wire b c + wire a c) / 2`. -/
+satisfying `HasThreeAPTriangleBound` obeys the upper bound
+`δ({a,b,c}) ≤ (wire a b + wire b c + wire a c) / 2`.
+(This is an upper bound rather than an equality: see `euclidDiamLabelSystem` below, where
+`sharedDraw {eqTriV₁, eqTriV₂, eqTriV₃} = 1 < 3 / 2` while `HasThreeAPTriangleBound` holds.) -/
 theorem sharedDraw_triple_le_half_perimeter {U : Type*} [DecidableEq U] (S : SharedLabelSystem U)
     (a b c : U) (hBehrend : HasThreeAPTriangleBound S a b c) :
     S.sharedDraw {a, b, c} ≤ (S.wire a b + S.wire b c + S.wire a c) / 2 := by
@@ -928,6 +1167,113 @@ theorem sharedDraw_triple_le_half_perimeter {U : Type*} [DecidableEq U] (S : Sha
   have hLim := le_of_tendsto_of_tendsto tendsto_const_nhds hRhsTendsto hEvBound
   linarith
 
+/-- Semiring-level Behrend 3-AP triangle restriction for a `SpectralLabelSystem`:
+each coding block of `M * T.card` edge-disjoint triangles on `3 * M` residues per observer
+satisfies `diag {a,b,c} (M * |T|) ≤ diag {a,b} (3*M) * diag {b,c} (3*M) * diag {a,c} (3*M)`
+in `R`. -/
+def HasSemiringThreeAPRestriction {α : Type u} {R : ResourceOrder α}
+    {U : Type v} [DecidableEq U] (sys : SpectralLabelSystem R U) (a b c : U) : Prop :=
+  ∀ (M : ℕ), 2 ≤ M →
+    ∀ T : Finset ℕ, T ⊆ Finset.range M → ThreeAPFree (T : Set ℕ) → 2 ≤ T.card →
+      R.le (sys.diag {a, b, c} (M * T.card))
+        (R.mul (R.mul (sys.diag {a, b} (3 * M)) (sys.diag {b, c} (3 * M)))
+               (sys.diag {a, c} (3 * M)))
+
+/-- **Semiring-to-Behrend Join (`SpectralLabelSystem.hasThreeAPTriangleBound_of_semiring`):**
+using `spectral_diag_log_scaling`, any `SpectralLabelSystem` satisfying
+`HasSemiringThreeAPRestriction` lowers at every spectral point `Φ : SpectralPoint R` to
+`HasThreeAPTriangleBound (sys.toSharedLabelSystem Φ) a b c`. -/
+theorem SpectralLabelSystem.hasThreeAPTriangleBound_of_semiring
+    {α : Type u} {R : ResourceOrder α} {U : Type v} [DecidableEq U]
+    (sys : SpectralLabelSystem R U) (Φ : SpectralPoint R) (a b c : U)
+    (hRestr : HasSemiringThreeAPRestriction sys a b c) :
+    HasThreeAPTriangleBound (sys.toSharedLabelSystem Φ) a b c := by
+  intro M hM T hTsub hTfree hTcard
+  have hMT1 : 1 ≤ M * T.card := by nlinarith
+  have h3M1 : 1 ≤ 3 * M := by omega
+  have hNeABC : ({a, b, c} : Finset U).Nonempty := Finset.insert_nonempty a _
+  have hNeAB : ({a, b} : Finset U).Nonempty := Finset.insert_nonempty a _
+  have hNeBC : ({b, c} : Finset U).Nonempty := Finset.insert_nonempty b _
+  have hNeAC : ({a, c} : Finset U).Nonempty := Finset.insert_nonempty a _
+  have hMono := Φ.mono (hRestr M hM T hTsub hTfree hTcard)
+  rw [Φ.map_mul, Φ.map_mul] at hMono
+  have hPosABC : 0 < Φ.eval (sys.diag {a, b, c} (M * T.card)) := by
+    have h1 : 1 ≤ Φ.eval (sys.diag {a, b, c} (M * T.card)) := by
+      simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hNeABC hMT1)
+    linarith
+  have hPosAB : 0 < Φ.eval (sys.diag {a, b} (3 * M)) := by
+    have h1 : 1 ≤ Φ.eval (sys.diag {a, b} (3 * M)) := by
+      simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hNeAB h3M1)
+    linarith
+  have hPosBC : 0 < Φ.eval (sys.diag {b, c} (3 * M)) := by
+    have h1 : 1 ≤ Φ.eval (sys.diag {b, c} (3 * M)) := by
+      simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hNeBC h3M1)
+    linarith
+  have hPosAC : 0 < Φ.eval (sys.diag {a, c} (3 * M)) := by
+    have h1 : 1 ≤ Φ.eval (sys.diag {a, c} (3 * M)) := by
+      simpa [Φ.map_one] using Φ.mono (sys.diag_one_le hNeAC h3M1)
+    linarith
+  have hLog2Pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hLog := Real.log_le_log hPosABC hMono
+  rw [Real.log_mul (mul_pos hPosAB hPosBC).ne' hPosAC.ne',
+      Real.log_mul hPosAB.ne' hPosBC.ne'] at hLog
+  have hLogb : Real.logb 2 (Φ.eval (sys.diag {a, b, c} (M * T.card))) ≤
+      Real.logb 2 (Φ.eval (sys.diag {a, b} (3 * M))) +
+        Real.logb 2 (Φ.eval (sys.diag {b, c} (3 * M))) +
+        Real.logb 2 (Φ.eval (sys.diag {a, c} (3 * M))) := by
+    simpa [Real.logb, add_div] using div_le_div_of_nonneg_right hLog hLog2Pos.le
+  rw [spectral_diag_log_scaling sys Φ hNeABC hMT1,
+      spectral_diag_log_scaling sys Φ hNeAB h3M1,
+      spectral_diag_log_scaling sys Φ hNeBC h3M1,
+      spectral_diag_log_scaling sys Φ hNeAC h3M1] at hLogb
+  have hDrawABC : (sys.toSharedLabelSystem Φ).sharedDraw {a, b, c} =
+      Real.logb 2 (Φ.eval (sys.diag {a, b, c} 2)) := if_pos hNeABC
+  have hWireAB : (sys.toSharedLabelSystem Φ).wire a b =
+      Real.logb 2 (Φ.eval (sys.diag {a, b} 2)) := if_pos hNeAB
+  have hWireBC : (sys.toSharedLabelSystem Φ).wire b c =
+      Real.logb 2 (Φ.eval (sys.diag {b, c} 2)) := if_pos hNeBC
+  have hWireAC : (sys.toSharedLabelSystem Φ).wire a c =
+      Real.logb 2 (Φ.eval (sys.diag {a, c} 2)) := if_pos hNeAC
+  rw [← hDrawABC, ← hWireAB, ← hWireBC, ← hWireAC] at hLogb
+  have hScaled := mul_le_mul_of_nonneg_right hLogb hLog2Pos.le
+  have hLogbMul : ∀ x : ℝ, Real.logb 2 x * Real.log 2 = Real.log x := fun x => by
+    unfold Real.logb
+    field_simp [hLog2Pos.ne']
+  calc (sys.toSharedLabelSystem Φ).sharedDraw {a, b, c} * Real.log ((M * T.card : ℕ) : ℝ)
+      = ((sys.toSharedLabelSystem Φ).sharedDraw {a, b, c} * Real.logb 2 ((M * T.card : ℕ) : ℝ)) *
+          Real.log 2 := by rw [mul_assoc, hLogbMul]
+    _ ≤ (Real.logb 2 (Φ.eval (sys.diag {a, b} 2)) * Real.logb 2 ((3 * M : ℕ) : ℝ) +
+          Real.logb 2 (Φ.eval (sys.diag {b, c} 2)) * Real.logb 2 ((3 * M : ℕ) : ℝ) +
+          Real.logb 2 (Φ.eval (sys.diag {a, c} 2)) * Real.logb 2 ((3 * M : ℕ) : ℝ)) *
+          Real.log 2 := by
+        simpa [hWireAB, hWireBC, hWireAC] using hScaled
+    _ = ((sys.toSharedLabelSystem Φ).wire a b + (sys.toSharedLabelSystem Φ).wire b c +
+          (sys.toSharedLabelSystem Φ).wire a c) * Real.log ((3 * M : ℕ) : ℝ) := by
+        rw [← hWireAB, ← hWireBC, ← hWireAC]
+        have h1 := hLogbMul ((3 * M : ℕ) : ℝ)
+        calc ((sys.toSharedLabelSystem Φ).wire a b * Real.logb 2 ((3 * M : ℕ) : ℝ) +
+              (sys.toSharedLabelSystem Φ).wire b c * Real.logb 2 ((3 * M : ℕ) : ℝ) +
+              (sys.toSharedLabelSystem Φ).wire a c * Real.logb 2 ((3 * M : ℕ) : ℝ)) *
+              Real.log 2
+            = ((sys.toSharedLabelSystem Φ).wire a b + (sys.toSharedLabelSystem Φ).wire b c +
+                (sys.toSharedLabelSystem Φ).wire a c) *
+                (Real.logb 2 ((3 * M : ℕ) : ℝ) * Real.log 2) := by ring
+          _ = ((sys.toSharedLabelSystem Φ).wire a b + (sys.toSharedLabelSystem Φ).wire b c +
+                (sys.toSharedLabelSystem Φ).wire a c) * Real.log ((3 * M : ℕ) : ℝ) := by rw [h1]
+
+/-- **End-to-End Semiring-to-Half-Perimeter Bound:**
+under `HasSemiringThreeAPRestriction`, the induced `SharedLabelSystem` at every spectral point
+`Φ` satisfies `δ({a,b,c}) ≤ (wire a b + wire b c + wire a c) / 2`. -/
+theorem SpectralLabelSystem.sharedDraw_triple_le_half_perimeter_of_semiring
+    {α : Type u} {R : ResourceOrder α} {U : Type v} [DecidableEq U]
+    (sys : SpectralLabelSystem R U) (Φ : SpectralPoint R) (a b c : U)
+    (hRestr : HasSemiringThreeAPRestriction sys a b c) :
+    (sys.toSharedLabelSystem Φ).sharedDraw {a, b, c} ≤
+      ((sys.toSharedLabelSystem Φ).wire a b + (sys.toSharedLabelSystem Φ).wire b c +
+        (sys.toSharedLabelSystem Φ).wire a c) / 2 :=
+  sharedDraw_triple_le_half_perimeter (sys.toSharedLabelSystem Φ) a b c
+    (sys.hasThreeAPTriangleBound_of_semiring Φ a b c hRestr)
+
 /-! ## 6. Exact Classical Steiner (`√3`) vs. Coded Cycle (`3/2`) Separation & Viability Window -/
 
 /-- First vertex `(0, 0)` of the unit equilateral triangle. -/
@@ -1024,9 +1370,10 @@ theorem equilateral_steiner_attained :
 
 /-- **Strict Separation (`coded_vs_steiner_strict_separation`):**
 on the unit equilateral triangle `{eqTriV₁, eqTriV₂, eqTriV₃}`, any Behrend-coded system
-matching Euclidean wires satisfies `δ({v₁, v₂, v₃}) ≤ 3/2 < √3 ≤ Steiner(x)` for every
-classical Steiner hub `x`, while the minimum Steiner wire is strictly below the 2-edge spanning
-tree `2`. -/
+matching Euclidean wires satisfies the upper bound `δ({v₁, v₂, v₃}) ≤ 3/2 < √3 ≤ Steiner(x)`
+for every classical Steiner hub `x` (while Euclidean projection width gives the exact value
+`projWidth {v₁, v₂, v₃} = 3/2` and Euclidean diameter `euclidDiamLabelSystem` gives `1 < 3/2`),
+and the minimum Steiner wire `√3` is strictly below the 2-edge spanning tree `2`. -/
 theorem coded_vs_steiner_strict_separation [DecidableEq (Fin 2 → ℝ)]
     (S : SharedLabelSystem (Fin 2 → ℝ))
     (hBehrend : HasThreeAPTriangleBound S eqTriV₁ eqTriV₂ eqTriV₃)
@@ -1052,10 +1399,13 @@ theorem coded_vs_steiner_strict_separation [DecidableEq (Fin 2 → ℝ)]
 
 /-- **Viability Separation Window (`coded_viable_where_steiner_breaches_floor`):**
 for any viability reserve floor `floor` and initial reserve `res` in the window
-`[floor + 3/2, floor + √3)`, the Behrend-coded protocol preserves reserve `≥ floor` on the
-single-round draw (and certifies eternal `Becoming.Viability.Kernel` under unit-window
-replenishment `3/2` via `OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel`),
-whereas every classical Steiner hub `x` strictly breaches `floor`. -/
+`[floor + 3/2, floor + √3)`:
+1. The first two conjuncts compare **one withdrawal** from `res`: the Behrend-coded protocol
+   preserves `floor ≤ res - δ({v₁,v₂,v₃})`, whereas every classical Steiner hub `x` strictly
+   breaches `floor` (`res - Steiner(x) < floor`).
+2. The third conjunct models the **repeated process with `3/2` replenishment per step**
+   (`r' = r + (3/2 - δ({v₁,v₂,v₃}))`), certifying eternal `Becoming.Viability.Kernel` from
+   every `r₀ ≥ floor` via `OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel`. -/
 theorem coded_viable_where_steiner_breaches_floor [DecidableEq (Fin 2 → ℝ)]
     (S : SharedLabelSystem (Fin 2 → ℝ))
     (hBehrend : HasThreeAPTriangleBound S eqTriV₁ eqTriV₂ eqTriV₃)
@@ -1087,5 +1437,186 @@ theorem coded_viable_where_steiner_breaches_floor [DecidableEq (Fin 2 → ℝ)]
       change floor - r ≤ 0 at hr
       linarith
     exact R.sublevel_certifies_kernel 0 hSupply hGuard (by change floor - r₀ ≤ 0; linarith)
+
+/-! ## 7. Euclidean-Diameter Counterexample (`SharedLabelSystem` + `HasThreeAPTriangleBound` ≠ Equality) -/
+
+/-- Euclidean diameter of a finite subset `A ⊆ ℝ²` (`0` when `A = ∅`). -/
+noncomputable def euclidDiam [DecidableEq (Fin 2 → ℝ)] (A : Finset (Fin 2 → ℝ)) : ℝ :=
+  if hNe : A.Nonempty then
+    (A ×ˢ A).sup' (hNe.product hNe) (fun p => euclidDist p.1 p.2)
+  else 0
+
+/-- Euclidean diameter as a `SharedLabelSystem` on `Fin 2 → ℝ`. -/
+noncomputable def euclidDiamLabelSystem [DecidableEq (Fin 2 → ℝ)] :
+    SharedLabelSystem (Fin 2 → ℝ) where
+  sharedDraw := euclidDiam
+  empty_zero := by simp [euclidDiam]
+  singleton_zero u := by
+    have hNe : ({u} : Finset (Fin 2 → ℝ)).Nonempty := Finset.singleton_nonempty u
+    unfold euclidDiam
+    rw [dif_pos hNe]
+    apply le_antisymm
+    · refine Finset.sup'_le _ _ fun p hp => ?_
+      rw [Finset.mem_product, Finset.mem_singleton, Finset.mem_singleton] at hp
+      rcases p with ⟨x, y⟩
+      dsimp only at hp
+      rw [hp.1, hp.2, euclidDist_self]
+    · have hMem : (u, u) ∈ ({u} ×ˢ {u} : Finset ((Fin 2 → ℝ) × (Fin 2 → ℝ))) :=
+        Finset.mem_product.mpr ⟨Finset.mem_singleton_self u, Finset.mem_singleton_self u⟩
+      have h0 := Finset.le_sup' (f := fun p : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist p.1 p.2) hMem
+      rw [euclidDist_self] at h0
+      exact h0
+  mono {A B} hAB := by
+    by_cases hA : A.Nonempty
+    · have hB : B.Nonempty := hA.mono hAB
+      unfold euclidDiam
+      rw [dif_pos hA, dif_pos hB]
+      refine Finset.sup'_le _ _ fun p hp => ?_
+      rw [Finset.mem_product] at hp
+      exact Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2)
+        (b := p) (Finset.mem_product.mpr ⟨hAB hp.1, hAB hp.2⟩)
+    · unfold euclidDiam
+      rw [dif_neg hA]
+      by_cases hB : B.Nonempty
+      · rw [dif_pos hB]
+        obtain ⟨b, hb⟩ := hB
+        have hMem : (b, b) ∈ B ×ˢ B := Finset.mem_product.mpr ⟨hb, hb⟩
+        have h0 := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2) hMem
+        rw [euclidDist_self] at h0
+        exact h0
+      · rw [dif_neg hB]
+  gluing {A B} hInter := by
+    obtain ⟨z, hz⟩ := hInter
+    rw [Finset.mem_inter] at hz
+    have hA : A.Nonempty := ⟨z, hz.1⟩
+    have hB : B.Nonempty := ⟨z, hz.2⟩
+    have hAB : (A ∪ B).Nonempty := ⟨z, Finset.mem_union_left B hz.1⟩
+    have hANonneg : 0 ≤ euclidDiam A := by
+      unfold euclidDiam
+      rw [dif_pos hA]
+      have hMem : (z, z) ∈ A ×ˢ A := Finset.mem_product.mpr ⟨hz.1, hz.1⟩
+      have h0 := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2) hMem
+      rw [euclidDist_self] at h0
+      exact h0
+    have hBNonneg : 0 ≤ euclidDiam B := by
+      unfold euclidDiam
+      rw [dif_pos hB]
+      have hMem : (z, z) ∈ B ×ˢ B := Finset.mem_product.mpr ⟨hz.2, hz.2⟩
+      have h0 := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2) hMem
+      rw [euclidDist_self] at h0
+      exact h0
+    unfold euclidDiam
+    rw [dif_pos hAB, dif_pos hA, dif_pos hB]
+    refine Finset.sup'_le _ _ fun p hp => ?_
+    rw [Finset.mem_product, Finset.mem_union, Finset.mem_union] at hp
+    rcases p with ⟨x, y⟩
+    dsimp only at hp ⊢
+    rcases hp.1 with hxA | hxB <;> rcases hp.2 with hyA | hyB
+    · have hLe := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2)
+        (b := (x, y)) (Finset.mem_product.mpr ⟨hxA, hyA⟩)
+      unfold euclidDiam at hBNonneg
+      rw [dif_pos hB] at hBNonneg
+      linarith
+    · have hxz := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2)
+        (b := (x, z)) (Finset.mem_product.mpr ⟨hxA, hz.1⟩)
+      have hzy := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2)
+        (b := (z, y)) (Finset.mem_product.mpr ⟨hz.2, hyB⟩)
+      exact (euclidDist_triangle x y z).trans (add_le_add hxz hzy)
+    · have hxz := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2)
+        (b := (x, z)) (Finset.mem_product.mpr ⟨hxB, hz.2⟩)
+      have hzy := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2)
+        (b := (z, y)) (Finset.mem_product.mpr ⟨hz.1, hyA⟩)
+      have hTri := (euclidDist_triangle x y z).trans (add_le_add hxz hzy)
+      linarith
+    · have hLe := Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2)
+        (b := (x, y)) (Finset.mem_product.mpr ⟨hxB, hyB⟩)
+      unfold euclidDiam at hANonneg
+      rw [dif_pos hA] at hANonneg
+      linarith
+
+/-- On every pair `{x, y}`, `euclidDiamLabelSystem.wire x y = euclidDist x y`. -/
+theorem euclidDiamLabelSystem_wire [DecidableEq (Fin 2 → ℝ)] (x y : Fin 2 → ℝ) :
+    euclidDiamLabelSystem.wire x y = euclidDist x y := by
+  change euclidDiam {x, y} = euclidDist x y
+  have hNe : ({x, y} : Finset (Fin 2 → ℝ)).Nonempty := Finset.insert_nonempty x _
+  unfold euclidDiam
+  rw [dif_pos hNe]
+  apply le_antisymm
+  · refine Finset.sup'_le _ _ fun p hp => ?_
+    rw [Finset.mem_product, Finset.mem_insert, Finset.mem_singleton,
+        Finset.mem_insert, Finset.mem_singleton] at hp
+    rcases p with ⟨a, b⟩
+    dsimp only at hp ⊢
+    rcases hp.1 with rfl | rfl <;> rcases hp.2 with rfl | rfl
+    · rw [euclidDist_self]; exact euclidDist_nonneg _ _
+    · exact le_rfl
+    · rw [euclidDist_symm]
+    · rw [euclidDist_self]; exact euclidDist_nonneg _ _
+  · have hMem : (x, y) ∈ ({x, y} ×ˢ {x, y} : Finset ((Fin 2 → ℝ) × (Fin 2 → ℝ))) :=
+      Finset.mem_product.mpr ⟨Finset.mem_insert_self x _,
+        Finset.mem_insert_of_mem (Finset.mem_singleton_self y)⟩
+    exact Finset.le_sup' (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2) hMem
+
+/-- **Strict Gap Counterexample (`euclidDiam_eqTri_eq_one`):**
+on the unit equilateral triangle `{eqTriV₁, eqTriV₂, eqTriV₃}`, `euclidDiamLabelSystem` has
+`sharedDraw = 1` (strictly below the half-perimeter `3 / 2`). -/
+theorem euclidDiam_eqTri_eq_one [DecidableEq (Fin 2 → ℝ)] :
+    euclidDiamLabelSystem.sharedDraw {eqTriV₁, eqTriV₂, eqTriV₃} = 1 := by
+  change euclidDiam {eqTriV₁, eqTriV₂, eqTriV₃} = 1
+  have hNe : ({eqTriV₁, eqTriV₂, eqTriV₃} : Finset (Fin 2 → ℝ)).Nonempty :=
+    Finset.insert_nonempty eqTriV₁ _
+  unfold euclidDiam
+  rw [dif_pos hNe]
+  apply le_antisymm
+  · refine Finset.sup'_le _ _ fun p hp => ?_
+    rw [Finset.mem_product] at hp
+    rcases p with ⟨a, b⟩
+    dsimp only at hp ⊢
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    rcases hp.1 with rfl | rfl | rfl <;> rcases hp.2 with rfl | rfl | rfl
+    · simp [euclidDist_self]
+    · rw [eqTri_side_12]
+    · rw [eqTri_side_13]
+    · rw [euclidDist_symm, eqTri_side_12]
+    · simp [euclidDist_self]
+    · rw [eqTri_side_23]
+    · rw [euclidDist_symm, eqTri_side_13]
+    · rw [euclidDist_symm, eqTri_side_23]
+    · simp [euclidDist_self]
+  · have hMem : (eqTriV₁, eqTriV₂) ∈
+        ({eqTriV₁, eqTriV₂, eqTriV₃} ×ˢ {eqTriV₁, eqTriV₂, eqTriV₃} :
+          Finset ((Fin 2 → ℝ) × (Fin 2 → ℝ))) :=
+      Finset.mem_product.mpr ⟨by simp, by simp⟩
+    have hLe := Finset.le_sup'
+      (f := fun q : (Fin 2 → ℝ) × (Fin 2 → ℝ) => euclidDist q.1 q.2) hMem
+    simpa [eqTri_side_12] using hLe
+
+theorem euclidDiam_eqTri_lt_three_halves [DecidableEq (Fin 2 → ℝ)] :
+    euclidDiamLabelSystem.sharedDraw {eqTriV₁, eqTriV₂, eqTriV₃} < 3 / 2 := by
+  rw [euclidDiam_eqTri_eq_one]
+  norm_num
+
+/-- `euclidDiamLabelSystem` satisfies `HasThreeAPTriangleBound` on `{eqTriV₁, eqTriV₂, eqTriV₃}`,
+demonstrating that `SharedLabelSystem + HasThreeAPTriangleBound` yields the Behrend upper bound
+`sharedDraw ≤ P / 2` without forcing `sharedDraw = P / 2`. -/
+theorem euclidDiamLabelSystem_threeAPTriangleBound [DecidableEq (Fin 2 → ℝ)] :
+    HasThreeAPTriangleBound euclidDiamLabelSystem eqTriV₁ eqTriV₂ eqTriV₃ := by
+  intro M hM T hTsub _ hTcard
+  rw [euclidDiam_eqTri_eq_one, euclidDiamLabelSystem_wire, euclidDiamLabelSystem_wire,
+      euclidDiamLabelSystem_wire, eqTri_side_12, eqTri_side_23, eqTri_side_13]
+  have hCardLe : T.card ≤ M := (Finset.card_le_card hTsub).trans (Finset.card_range M).le
+  have hPowNat : M * T.card ≤ (3 * M) ^ 3 := by
+    calc M * T.card ≤ M * M := Nat.mul_le_mul_left M hCardLe
+      _ ≤ 27 * M * M * M := by nlinarith
+      _ = (3 * M) ^ 3 := by ring
+  have hPosL : (0 : ℝ) < ((M * T.card : ℕ) : ℝ) := by
+    exact_mod_cast (by nlinarith : 0 < M * T.card)
+  have hLeR : ((M * T.card : ℕ) : ℝ) ≤ ((3 * M : ℕ) : ℝ) ^ 3 := by
+    exact_mod_cast hPowNat
+  have hLog := Real.log_le_log hPosL hLeR
+  rw [Real.log_pow] at hLog
+  norm_num at hLog
+  push_cast
+  linarith
 
 end ResourceSpectrum.SharedObservationGeometry
