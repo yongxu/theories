@@ -86,7 +86,7 @@ Both Round-3 audits independently confirmed **ZERO CRITICAL FINDINGS** (`0` Crit
 
 ### 3B. Fresh `research` Pro Subagent (`430a5b20-5473-4eb2-8c68-ebde461af897`) — **0 CRITICAL, 1 MODERATE, 3 MINOR (`REVISE`)**
 1. **[MODERATE] Nonexistent identifiers in EN/ZH maps:** `SymbolicFlowSystem.toPartition` (`fun _ _ => true`) -> `SymbolicValenceInterface.toPartition`, and `SharedSim / ObsAgrees` in EN -> `TrustedClosedFlow.hAgree` / `PremiseRecognition.no_green_light_from_agreement`.
-2. **[MINORS x3]:** Exact `v3` uncounted-hint phrasing (`6,537 / 10,202` tick-level vs `FullAudit` `12,828` agent-ticks / `7,429` disagreements); `DIRECTION.md` `57/97` split; `.Unread` -> `Unread` predicate + staging placeholders cleanup.
+2. **[MINORS x3]:** Exact `v3` uncounted-hint phrasing (`6,537 / 10,202` episode-tick hints on `used_audit` ticks; all 7 `FullAudit` regimes = `5,143` ticks / `61,716` agent-tick hints / `45,697` disagreements; `SF3-R4` `FullAudit` = `1,069` ticks / `12,828` agent-tick hints / `7,429` disagreements); `DIRECTION.md` `57/97` split; `.Unread` -> `Unread` predicate + staging placeholders cleanup.
 
 ### Round-2 & Round-3 Disposition Table (Final Remediation Commit)
 
@@ -101,15 +101,23 @@ Both Round-3 audits independently confirmed **ZERO CRITICAL FINDINGS** (`0` Crit
 
 ## 4. Round 4 — Confirmation Audits at Commit `3a68d8905d`
 
-Both Round-4 confirmation audits confirmed **ZERO CRITICAL FINDINGS** (`0` Critical in both Codex `astra/high` and Research Pro) and verified all Round-3 closures (`check_symbolic_flow.py` token parser + cache keys, `symbolic-flow-verification.json`, `test_symbolic_flow_tampers.py` `3/3 OK`, `test_symbolic_flow_lab.py` `8/8 OK`, untouched `v1`–`v4` files & `Becoming/` files), identifying only 4 final surgical fixes (`REVISE`):
+Both Round-4 confirmation audits confirmed **ZERO CRITICAL FINDINGS** (`0` Critical in both Codex `astra/high` and Research Pro) and returned **`REVISE`** on unresolved Round-3 / edge-case items:
 
 - **Codex (`cx -m astra -e high --fresh`, session `01a238c4-1a7c-7792-a040-cd8a935b35ce`, `668s`):** `0` CRITICAL, `4` MODERATE (`#1` guillemet-quoted `import «Std»` / `import «Becoming».Frame` in `imports_of_bytes`; `#2` EN `信/伪` `"violates"` vs `"satisfies"` inequality reversal; `#3` `DualPathSymbolicSystem.auditDraw` -> `recalDraw`; `#4` `v3` `SF3-R4` `12,828`/`7,429` vs all-`v3` `61,716`/`45,697` `FullAudit` agent-ticks), `3` MINOR (ZH `v4` description mentioning `settled`/`recal_lag`/`eff_proxy_w`; `REFEREE-AUDIT-LOG.md` R1 Pro `#6` + R2 Codex `#10`–`#12` slot details; `DIRECTION.md` `"across..."` clause placement).
 - **Research Pro (`003c45fd-dac2-493d-bb4a-3c3393e98b08`):** `0` CRITICAL, `1` MODERATE (EN `信/伪` `"violates"` -> `"satisfies"`), `2` MINOR (`DualPathSymbolicSystem.recalDraw`; `SF3-R4` `12,828`/`7,429` vs all-`v3` `61,716` agent-ticks).
 
-**Resolution:** All `4` Moderate + `3` Minor items resolved in Commit D (with guillemet `import «Std»` & `import «Becoming».Frame` tests added to `test_symbolic_flow_tampers.py` and re-verified).
+**Resolution:** All `4` Moderate + `3` Minor items resolved in Commit `9d4c4d651f` (with guillemet `import «Std»` & `import «Becoming».Frame` tests added to `test_symbolic_flow_tampers.py` and re-verified).
 
 ---
 
-## 5. Round 5 — Final Confirmation Audits
+## 5. Round 5 — Final Confirmation Audits at Commit `9d4c4d651f`
 
-*(Populated in Commit E after Round-5 confirmation checks complete.)*
+- **Research Pro (`003c45fd-dac2-493d-bb4a-3c3393e98b08`) — Verdict: `ACCEPT`** (`0` CRITICAL, `0` MODERATE, `0` MINOR; verified `test_symbolic_flow_tampers.py` `3/3 OK` in `62.240s` and `test_symbolic_flow_lab.py` `8/8 OK` in `0.048s`, exact `v3` `61,716`/`12,828` reconciliation, guillemet `import «Std»` / `import «Becoming».Frame`, and all EN/ZH fixes).
+- **Codex (`cx -r 01a238c4-1a7c-7792-a040-cd8a935b35ce`, `149s`) — Verdict: `REVISE`** (`0` CRITICAL, `1` MODERATE: adjacent no-whitespace guillemet `import«Std»` / `import«Becoming».Frame` in `imports_of_bytes`; `2` MINOR: line `89` `SF3-R4` qualification and line `104` Round-4 overview wording).
+- **Resolution:** Fixed `imports_of_bytes` regex (`\bimport\b(?:\s+all\b\s*|\s*)`), added `"import«Std»\n"` + `"import«Becoming».Frame\n"` to `test_symbolic_flow_tampers.py`, and fixed lines `89` & `104` here ahead of Round-6 confirmation.
+
+---
+
+## 6. Round 6 — Codex Confirmation Receipt
+
+*(Populated after Round-6 `cx -r 01a238c4-1a7c-7792-a040-cd8a935b35ce` confirms final `ACCEPT`.)*

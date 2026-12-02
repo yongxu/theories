@@ -170,11 +170,11 @@ def _normalize_lean_mod_name(raw: str) -> str:
 
 def imports_of_bytes(data: bytes) -> list[str]:
     """Parse every Lean `import` module name (including indented, modifier-prefixed,
-    single-line multi-import, and guillemet-quoted identifiers such as `import «Std»`) (-O-safe)."""
+    single-line multi-import, and adjacent guillemet-quoted identifiers such as `import«Std»`) (-O-safe)."""
     code = mc.strict_code_only(data.decode("utf-8"))
     return [
         _normalize_lean_mod_name(m.strip())
-        for m in re.findall(rf"\bimport\s+(?:all\s+)?({_LEAN_MOD_NAME})", code)
+        for m in re.findall(rf"\bimport\b(?:\s+all\b\s*|\s*)({_LEAN_MOD_NAME})", code)
         if m.strip()
     ]
 

@@ -89,6 +89,7 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
                 "public import Mathlib.Data.Real.Basic\n",
                 "import Init.Prelude import Std\n",
                 "import «Std»\n",
+                "import«Std»\n",
                 "import «Std».Data.HashMap\n",
                 "import Std.Data.HashMap\n",
             ):
@@ -101,7 +102,7 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
                     self.assertRaises(RuntimeError, csf.check_zero_axiom_isolation, tampered_index)
 
         # Verify cache keys (sf_module_keys) invalidate when Becoming.Frame changes under indented, public, OR guillemet-quoted import
-        for import_stmt in ("  import Becoming.Frame\n", "public import Becoming.Frame\n", "import «Becoming».Frame\n"):
+        for import_stmt in ("  import Becoming.Frame\n", "public import Becoming.Frame\n", "import «Becoming».Frame\n", "import«Becoming».Frame\n"):
             srcs_a = {"Becoming.Frame": b"def x := 1\n", "Child": (import_stmt + "def y := x\n").encode("utf-8")}
             srcs_b = {"Becoming.Frame": b"def x := 2\n", "Child": srcs_a["Child"]}
             keys_a = csf.sf_module_keys(["t"], srcs_a, ["Becoming.Frame", "Child"])
