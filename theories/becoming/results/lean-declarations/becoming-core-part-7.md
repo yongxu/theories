@@ -11,6 +11,67 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 7 of 10
 
+<a id="module-177cad249c62"></a>
+
+<details>
+<summary>PartialReadout.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-REFERENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean`
+
+Imports: `Becoming.Readout`, `Becoming.LearnableRuns`, `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.PartialReadout.ExactWithin.sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L79) | 79 |
+| [Becoming.PartialReadout.ExactWithin.lumped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L84) | 84 |
+| [Becoming.PartialReadout.exactWithin_univ_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L90) | 90 |
+| [Becoming.PartialReadout.lumpedWithin_univ_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L96) | 96 |
+| [Becoming.PartialReadout.ExactWithin.ofSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L113) | 113 |
+| [Becoming.PartialReadout.exact_exists_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L130) | 130 |
+| [Becoming.PartialReadout.SoundWithin.silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L137) | 137 |
+| [Becoming.PartialReadout.SoundWithin.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L147) | 147 |
+| [Becoming.PartialReadout.LumpedWithin.finer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L153) | 153 |
+| [Becoming.PartialReadout.ExactWithin.retained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L159) | 159 |
+| [Becoming.PartialReadout.silent_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L166) | 166 |
+| [Becoming.PartialReadout.silent_not_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L171) | 171 |
+| [Becoming.PartialReadout.safe_of_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L180) | 180 |
+| [Becoming.PartialReadout.paired_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L217) | 217 |
+| [Becoming.PartialReadout.signal_not_lumped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L224) | 224 |
+| [Becoming.PartialReadout.signal_no_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L228) | 228 |
+| [Becoming.PartialReadout.signal_sound_silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L232) | 232 |
+| [Becoming.PartialReadout.direct_exact_unreversed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L240) | 240 |
+| [Becoming.PartialReadout.direct_not_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L246) | 246 |
+| [Becoming.PartialReadout.direct_right_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L250) | 250 |
+| [Becoming.PartialReadout.negated_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L253) | 253 |
+| [Becoming.PartialReadout.Runs.finer_lumped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L273) | 273 |
+| [Becoming.PartialReadout.Runs.silent_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L279) | 279 |
+| [Becoming.PartialReadout.Runs.silent_not_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L284) | 284 |
+| [Becoming.PartialReadout.Runs.exact_iff_predictsFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L296) | 296 |
+
+Definitions and types:
+
+- `def` [Becoming.PartialReadout.SoundWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L67) (L67)
+- `def` [Becoming.PartialReadout.ExactWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L71) (L71)
+- `def` [Becoming.PartialReadout.LumpedWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L75) (L75)
+- `def` [Becoming.PartialReadout.SectionWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L103) (L103)
+- `def` [Becoming.PartialReadout.throughSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L107) (L107)
+- `def` [Becoming.PartialReadout.SafeWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L176) (L176)
+- `structure` [Becoming.PartialReadout.Channel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L188) (L188)
+- `def` [Becoming.PartialReadout.signal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L193) (L193)
+- `def` [Becoming.PartialReadout.bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L196) (L196)
+- `def` [Becoming.PartialReadout.every](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L199) (L199)
+- `def` [Becoming.PartialReadout.unreversed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L202) (L202)
+- `def` [Becoming.PartialReadout.reference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L205) (L205)
+- `def` [Becoming.PartialReadout.paired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L208) (L208)
+- `def` [Becoming.PartialReadout.decodePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L211) (L211)
+- `def` [Becoming.PartialReadout.direct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L214) (L214)
+- `def` [Becoming.PartialReadout.Runs.prefixBefore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L266) (L266)
+- `def` [Becoming.PartialReadout.Runs.featureAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean#L270) (L270)
+
+</details>
+
 <a id="module-cfce0a952f3b"></a>
 
 <details>
