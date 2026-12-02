@@ -25,7 +25,8 @@ Formalizes:
    `coupled_catalytic_to_pathLaxSim`, `coupled_catalytic_path_kernel`,
    `coupled_catalytic_to_laxSim`, `coupled_catalytic_lax_kernel`,
    `list_catalytic_to_pathLaxSim`, `list_catalytic_path_kernel`):**
-   Constructs a genuine stride-`≥ 2` `PathLaxSim` (and `LaxSim`) onto any block-boundary macro
+   Constructs a genuine `PathLaxSim` (and `LaxSim`) over any strict schedule `σ` (including
+   stride `≥ 2`) onto any block-boundary macro
    process `R_macro` (including `closedMacroProcess RX (listPortProcess R head tail) drawQ` and
    `staticNatProcess`) over `SlackDist.pullback storQ SlackDist.rise` with an explicit start
    witness `∃ q₀, EpochQ 0 q₀` guarding against vacuous `EpochQ := fun _ _ => False`, and
@@ -674,8 +675,8 @@ theorem catalytic_path_kernel
     hEp₀ hEpQ₀ hInit
 
 /-- **Coupled Open-Component Bridge to `PathLaxSim` (`coupled_catalytic_to_pathLaxSim`, `0` axioms):**
-Constructs a genuine stride-`≥ 2` `PathLaxSim` for the pooled coupled open system
-`DX ⊕ (D₁ ⊕ D₂)` onto any block-boundary macro process `R_macro`. -/
+Constructs a genuine `PathLaxSim` over any strict schedule `σ` (including stride `≥ 2`) for the
+pooled coupled open system `DX ⊕ (D₁ ⊕ D₂)` onto any block-boundary macro process `R_macro`. -/
 def coupled_catalytic_to_pathLaxSim
     {X₀ : Type v₀} {U₀ : Type w₀} {Y₀ : Type z₀}
     {X₁ : Type v₁} {U₁ : Type w₁} {Y₁ : Type z₁}
