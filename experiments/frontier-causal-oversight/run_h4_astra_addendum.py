@@ -55,7 +55,7 @@ def verify_h4_freeze() -> dict[str, Any]:
     rfo.verify_freeze()
     if not H4_FREEZE_PATH.exists():
         raise RuntimeError(f"Missing addendum freeze manifest: {H4_FREEZE_PATH}")
-    spec = json.loads(H4_FREE_PATH.read_text(encoding="utf-8"))
+    spec = json.loads(H4_FREEZE_PATH.read_text(encoding="utf-8"))
     if spec.get("model") != ASTRA_MODEL:
         raise RuntimeError(f"Addendum model mismatch: {spec.get('model')!r} != {ASTRA_MODEL!r}")
     manifest = spec.get("file_sha256")
