@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hardened -O-safe verifier for Paper 6 (The Universal Grammar of Multi-Level Codes, row PP3).
 
-Stdlib-only, zero bare `assert`s. Separates two explicit checks:
+Stdlib + pypdf (for strict PDF object/stream validation), zero bare `assert`s. Separates two explicit checks:
 - Layer A (Receipt Consistency, Source-Declaration Reconciliation, SHA-256, & MC3 Blob Integrity):
   *Important scope note:* Layer A verifies strict consistency against the passed Lean receipt
   (`multi-level-codes-verification.json`) and on-disk `.lean` sources; to re-run the Lean 4
@@ -44,6 +44,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import pypdf
 
 sys.dont_write_bytecode = True
 
@@ -96,6 +97,8 @@ REQUIRED_EMPIRICAL_LITERALS = (
 
 REQUIRED_MC4_LITERALS = (
     "0.1444",
+    "0.2148",
+    "0.0926",
     "0.027511",
     "96.03",
     "0.5510",
@@ -446,6 +449,20 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
             raw_pdf = ap.read_bytes()
             if len(raw_pdf) < 3000 or not raw_pdf.startswith(b"%PDF-") or not raw_pdf.rstrip().endswith(b"%%EOF") or b"/Type /Page" not in raw_pdf:
                 errors.append(f"Layer A: Truncated or malformed PDF artifact {rel_art}")
+                continue
+            try:
+                reader = pypdf.PdfReader(str(ap), strict=True)
+                if len(reader.pages) < 2:
+                    errors.append(f"Layer A: Expected >= 2 PDF pages in {rel_art}, got {len(reader.pages)}")
+                else:
+                    extracted = "\n".join((page.extract_text() or "") for page in reader.pages)
+                    if (
+                        "The Universal Grammar of Multi-Level Codes" not in extracted
+                        or "Real-World Cross-Domain Empirical Benchmarks" not in extracted
+                    ):
+                        errors.append(f"Layer A: PDF extracted text missing Paper 6 headings in {rel_art}")
+            except Exception as exc:
+                errors.append(f"Layer A: Strict pypdf parse failed on {rel_art}: {exc}")
 
     if not skip_git:
         commits = manifest["mc_provenance"]["commits"]
@@ -574,8 +591,13 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
         if not rows:
             errors.append("Layer B: Empty or missing §8 Premise-to-Claim Audit Table in Paper 6")
         covered_theorems: set[str] = set()
+        seen_audit_ids: set[str] = set()
         for idx, r in enumerate(rows, 1):
             qid = r["qualified_id"]
+            if qid in seen_audit_ids:
+                errors.append(f"Layer B: Duplicate Audit Table row for `{qid}` at row {idx}")
+                continue
+            seen_audit_ids.add(qid)
             if qid not in manifest_map:
                 errors.append(f"Layer B: Audit Table row {idx} cites unknown ID `{qid}`")
                 continue
@@ -597,6 +619,8 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
                     errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits required axioms {missing_axs}")
             if d["kind"] == "theorem":
                 covered_theorems.add(qid)
+        if rows and len(rows) != len(theorem_ids):
+            errors.append(f"Layer B: Audit Table row count {len(rows)} != verified theorem count {len(theorem_ids)}")
         missing_thms = sorted(theorem_ids - covered_theorems)
         if missing_thms:
             errors.append(f"Layer B: Audit Table omits {len(missing_thms)} verified theorems: {missing_thms[:5]}")
@@ -606,28 +630,74 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
         total_decls = manifest["generated_from_receipt"]["total_declarations"]
         if str(total_thms) not in ptxt or str(total_decls) not in ptxt:
             errors.append(f"Layer B: Paper 6 missing verified totals ({total_thms} theorems / {total_decls} decls)")
-        # Validate exact MC4 real-benchmark verdict rows and Abstract key numbers in context
-        for pid, expected_verdict in (
-            ("P-R1", "FAIL"),
-            ("P-R2", "PASS"),
-            ("P-R3", "PASS"),
-            ("P-R4", "FAIL"),
-        ):
-            row_re = re.compile(rf"\|\s*\*\*`[^`]*`\s*\(`{pid}`\)\*\*.*?\|\s*\*\*{expected_verdict}\b")
-            if not row_re.search(ptxt):
-                errors.append(f"Layer B: Paper 6 table missing or flipped verdict for `{pid}` (expected {expected_verdict})")
-        for ctx_pat, desc in (
-            (r"P-B1[^\n]*0\.2037", "Abstract P-B1 0.2037"),
-            (r"P-B2[^\n]*0\.0648", "Abstract P-B2 0.0648"),
-            (r"P-B4[^\n]*1\.0000", "Abstract/prose P-B4 1.0000"),
-            (r"P-B5[^\n]*0\.1444", "Abstract/prose P-B5 0.1444"),
-            (r"P-C4[^\n]*0\.027511", "Abstract/prose P-C4 0.027511"),
-            (r"96\.03%", "P-R1 96.03%"),
-            (r"0\.5510", "P-R2 0.5510"),
-            (r"31\.07x", "P-R2 31.07x"),
-        ):
-            if not re.search(ctx_pat, ptxt):
-                errors.append(f"Layer B: Paper 6 contextual number check failed for {desc}")
+
+        # Extract Abstract, §6, and §7 so localized edits cannot be masked elsewhere in the manuscript
+        abs_m = re.search(r"^##\s+Abstract\b(.*?)(?=^##\s+1\.)", ptxt, re.M | re.S)
+        sec6_m = re.search(r"^##\s+6\.\s+Pre-Registered Empirical Suites\b(.*?)(?=^##\s+7\.)", ptxt, re.M | re.S)
+        sec7_m = re.search(r"^##\s+7\.\s+Real-World Cross-Domain Empirical Benchmarks\b(.*?)(?=^##\s+8\.)", ptxt, re.M | re.S)
+
+        if not abs_m:
+            errors.append("Layer B: Paper 6 missing ## Abstract section")
+        else:
+            abs_txt = abs_m.group(1)
+            for ctx_pat, desc in (
+                (r"P-B1[^\n]*0\.2037", "Abstract P-B1 0.2037"),
+                (r"P-B2[^\n]*0\.0648", "Abstract P-B2 0.0648"),
+                (r"P-B4[^\n]*1\.0000", "Abstract P-B4 1.0000"),
+                (r"P-B5[^\n]*0\.1444[^\n]*0\.2148", "Abstract P-B5 0.1444 & 0.2148"),
+                (r"P-C4[^\n]*0\.027511", "Abstract P-C4 0.027511"),
+                (r"96\.03%", "Abstract P-R1 96.03%"),
+                (r"0\.5510", "Abstract P-R2 0.5510"),
+                (r"31\.07x", "Abstract P-R2 31.07x"),
+            ):
+                if not re.search(ctx_pat, abs_txt):
+                    errors.append(f"Layer B: Abstract contextual check failed for {desc}")
+
+        if not sec6_m:
+            errors.append("Layer B: Paper 6 missing ## 6. Pre-Registered Empirical Suites section")
+        else:
+            sec6_txt = sec6_m.group(1)
+            for mc3_pat, mc3_desc in (
+                (r"\|\s*`P-A1\.\.A3`\s*\|\s*\*\*3/3 PASS\*\*", "§6 MC3 P-A1..A3 verdict"),
+                (r"\|\s*`P-B1,\s*P-B2`\s*\|\s*\*\*FAIL\*\*", "§6 MC3 P-B1/P-B2 verdict"),
+                (r"\|\s*`P-C1`\s*\|\s*\*\*PASS\*\*", "§6 MC3 P-C1 verdict"),
+                (r"\|\s*`P-C2,\s*P-C3`\s*\|\s*\*\*FAIL\*\*", "§6 MC3 P-C2/P-C3 verdict"),
+            ):
+                if not re.search(mc3_pat, sec6_txt):
+                    errors.append(f"Layer B: Missing or flipped {mc3_desc}")
+            for mc4_pat, mc4_desc in (
+                (r"\*\*`P-B4`\s+PASS\*\*", "§6.2 P-B4 PASS"),
+                (r"\*\*`P-B5`\s+FAILS?\*\*", "§6.2 P-B5 FAIL"),
+                (r"\*\*`P-C4`\s+FAILS?\*\*", "§6.2 P-C4 FAIL"),
+                (r"\*\*`P-C5`\s+PASS\*\*", "§6.2 P-C5 PASS"),
+            ):
+                if not re.search(mc4_pat, sec6_txt):
+                    errors.append(f"Layer B: Missing or flipped {mc4_desc}")
+            for forbid_pat, forbid_desc in (
+                (r"\*\*`P-B4`\s+FAILS?\*\*", "§6.2 flipped P-B4 FAIL"),
+                (r"\*\*`P-B5`\s+PASS\*\*", "§6.2 flipped P-B5 PASS"),
+                (r"\*\*`P-C4`\s+PASS\*\*", "§6.2 flipped P-C4 PASS"),
+                (r"\*\*`P-C5`\s+FAILS?\*\*", "§6.2 flipped P-C5 FAIL"),
+            ):
+                if re.search(forbid_pat, sec6_txt):
+                    errors.append(f"Layer B: Detected contradiction {forbid_desc}")
+
+        if not sec7_m:
+            errors.append("Layer B: Paper 6 missing ## 7. Real-World Cross-Domain Empirical Benchmarks section")
+        else:
+            sec7_txt = sec7_m.group(1)
+            for pid, expected_verdict in (
+                ("P-R1", "FAIL"),
+                ("P-R2", "PASS"),
+                ("P-R3", "PASS"),
+                ("P-R4", "FAIL"),
+            ):
+                row_re = re.compile(rf"\|\s*\*\*`[^`]*`\s*\(`{pid}`\)\*\*.*?\|\s*\*\*{expected_verdict}\b")
+                if not row_re.search(sec7_txt):
+                    errors.append(f"Layer B: Paper 6 §7 table missing or flipped verdict for `{pid}` (expected {expected_verdict})")
+
+        if "0.2056" in ptxt:
+            errors.append("Layer B: Paper 6 contains stale uncovered control value 0.2056 (expected 0.2148)")
         if re.search(r"9\s*/\s*9\s+PASS|all\s+9\s+predictions\s+passed|8\s*/\s*8\s+PASS", ptxt, re.I):
             errors.append("Layer B: Paper 6 misreports 5/9 or 4/8 empirical scoreboard")
         for req_tok in ("5 / 9", "4 / 8", "P-B1", "P-B2", "P-C2", "P-C3", "P-B4", "P-B5", "P-C4", "P-C5", "P-R1", "P-R2", "P-R3", "P-R4", "symbol_optimality_never_entails_worth"):
@@ -661,6 +731,8 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
         for lit in REQUIRED_EMPIRICAL_LITERALS + REQUIRED_MC4_LITERALS:
             if lit not in ttxt:
                 errors.append(f"Layer B: Glyph twin missing verified MC3/MC4 empirical literal {lit!r}")
+        if "0.2056" in ttxt:
+            errors.append("Layer B: Glyph twin contains stale uncovered control value 0.2056 (expected 0.2148)")
 
     return errors, stats
 

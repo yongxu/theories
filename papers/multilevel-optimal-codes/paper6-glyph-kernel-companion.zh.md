@@ -59,10 +59,10 @@
 
 7. **单调 $N$-区间 Crawford–Sobel 平衡刻画与全消息偏离最优化**  
    - 离散 `MultiLevelCodes.Core.State3`（`0` 公理）：`bias >= 2` 强制全均衡塌为恒定接收动作（`MultiLevelCodes.Core.large_bias_forces_babbling_only`）。  
-   - 连续 $[0,1]$（`Dynamics`）：对任意满足 `CSPartition` 边界条件之 $N$-区间划分，证明区间后验均值独优（积分损失 $\Delta^3/12$，对应条件方差 $\Delta^2/12$：`MultiLevelCodes.Dynamics.csPartition_receiver_best_response`），且每型发送者在所有 $N$ 个消息中皆以本区间均值最优（全消息偏离证明：`MultiLevelCodes.Dynamics.csPartition_sender_all_cells_best`）；反之，任意严格单调分区加上各内边界对邻近中点之无差异即导出 `CSPartition` 与 $b \ge 1/4$ 无非退化单调均衡（`MultiLevelCodes.Dynamics.monotone_equilibrium_implies_csPartition`、`MultiLevelCodes.Dynamics.monotone_equilibrium_quarter_bias_babbling`）。任意可测策略能否归约至单调区间仍依循 Crawford & Sobel (1982)。
+   - 连续 $[0,1]$（`Dynamics`）：对任意满足 `CSPartition` 边界条件之 $N$-区间划分，证明区间后验均值达成全局弱最优（`≤`；积分损失 $\Delta^3/12$，对应条件方差 $\Delta^2/12$：`MultiLevelCodes.Dynamics.csPartition_receiver_best_response`），且每型发送者在所有 $N$ 个消息中皆以本区间均值弱最优（全消息偏离证明：`MultiLevelCodes.Dynamics.csPartition_sender_all_cells_best`）；反之，任意严格单调分区加上各内边界对邻近中点之无差异即导出 `CSPartition` 与 $b \ge 1/4$ 无非退化单调均衡（`MultiLevelCodes.Dynamics.monotone_equilibrium_implies_csPartition`、`MultiLevelCodes.Dynamics.monotone_equilibrium_quarter_bias_babbling`）。任意可测策略能否归约至单调区间仍依循 Crawford & Sobel (1982)。
 
-8. **突击私探、全局对称罚项极小与显式分裂器构造破封**  
-   - 存在性检出 `MultiLevelCodes.Core.private_probe_restores_honest_resolution`；有符号罚项线性位移 `probed_quadratic_loss_effective_bias`；而对与 `MC4` 仿真一致之**绝对值对称罚项** `(a - (s + b))^2 + pEff * |a - s|`，`MultiLevelCodes.Dynamics.probed_abs_truthful_global_min` 直接证出在全实轴上最优位移为 $\max(b - p_{\mathrm{eff}}/2, 0)$，一旦 $p_{\mathrm{eff}} \ge 2b$ 即以真值 $a = s$ 为全轴唯一极小点。  
+8. **突击私探、全局对称罚项弱极小与显式分裂器构造破封**  
+   - 存在性检出 `MultiLevelCodes.Core.private_probe_restores_honest_resolution`；有符号罚项线性位移 `probed_quadratic_loss_effective_bias`；而对与 `MC4` 仿真一致之**绝对值对称罚项** `(a - (s + b))^2 + pEff * |a - s|`，`MultiLevelCodes.Dynamics.probed_abs_truthful_global_min` 在前提 $0 \le b$、$0 \le p_{\mathrm{eff}}$ 与 $2b \le p_{\mathrm{eff}}$ 下证出真值 $a = s$ 为全实轴 `a : ℝ` 上之弱全局极小点（`probedAbsSenderLoss s b pEff s ≤ probedAbsSenderLoss s b pEff a`；从而在 `b = 0.35, p_eff = 0.90` 排除负偏置假设）。  
    - $[O.\mathrm{obs}\ s_1 = O.\mathrm{obs}\ s_2 \land O.\mathrm{live}\ c\ s_1 \land \neg O.\mathrm{live}\ c\ s_2 \land \mathrm{dist}\ s_1 \ne \mathrm{dist}\ s_2] \vdash$ 显式配对 `(O.obs s, dist s)`（`MultiLevelCodes.Learning.open_refinement_discovers_blind_pair`）直接分裂盲区并打破 `OpenOntology.SealingConstraint`；另在原台账具备有核余量时，由 `MultiLevelCodes.Core.living_symbol_system_cannot_seal` 在独立构造台 `nonSealingExtensionStage` 上证出保核破封移交。
 
 9. **Firewall 2 三前提非蕴涵律**  
@@ -82,8 +82,8 @@
 | 实验与预测 | 判决 | 实测关键数字与严格同类对比 |
 |---|---|---|
 | **`P-B4` (Exp B 无噪 3-正交原子锚)** | **PASS** | `cap = 9` 下保留 3 个正交样本 + 6 随机抽样，40 代准确率与单射度全恢复 **`1.0000`** |
-| **`P-B5` (Exp B 有噪 `0.05` 原子锚)** | **FAIL** | 仅覆 `1×` 最小正交跨度下 `comp_full = 0.1444`（同类准确率对比无覆盖对照组 `0.0519` 仅增 `+0.0925`；同度量**不同输出类比例**为 `0.4037` 对无覆盖对照组 `0.2056`）——最小单次跨度虽保护了输出差异度免于彻底坍缩，但对单次噪声漂移仍脆弱（冗余多次核验为合理待验假说） |
-| **`P-C4` (`b=0.35` 跨 `2b` 探针扫参)** | **FAIL** | 随 `p_eff` 跨过 `2b=0.70` 活跃符数从 `1.00 -> 2.00 -> 7.25 -> 7.60` 跃升；按已证之对称绝对惩罚定理 `probed_abs_truthful_global_min`，连续最优点位移为 $\max(b - p_{\mathrm{eff}}/2, 0) = 0$，实测 `probed_mse = 0.027511` 未达 `< 0.015` 之故在于**近视贪心离散最佳响应停驻在不规则多区间局部分区**（非所谓负偏置） |
+| **`P-B5` (Exp B 有噪 `0.05` 原子锚)** | **FAIL** | 仅覆 `1×` 最小正交跨度下 `comp_full = 0.1444`（`78/540`，同类准确率对比同种子无覆盖对照组 `0.0519` [`28/540`] 增益 `50/540 = +0.0926`；同度量**不同输出类比例**为 `0.4037` [`218/540`] 对无覆盖对照组 `0.2148` [`116/540`]）——最小单次跨度虽保护了输出差异度免于彻底坍缩，但对单次噪声漂移仍脆弱（冗余多次核验为合理待验假说） |
+| **`P-C4` (`b=0.35` 跨 `2b` 探针扫参)** | **FAIL** | 随 `p_eff` 跨过 `2b=0.70` 活跃符数从 `1.00 -> 2.00 -> 7.25 -> 7.60` 跃升；按已证之对称绝对惩罚定理 `probed_abs_truthful_global_min`，在 $0 \le b, 0 \le p_{\mathrm{eff}}, 2b \le p_{\mathrm{eff}}$ 下真值 $a = s$ 为全轴弱全局极小点（故不存在负偏置），实测 `probed_mse = 0.027511` 未达 `< 0.015` 之故在于**近视贪心离散最佳响应停驻在不规则多区间局部分区** |
 | **`P-C5` (1-消息吸收陷阱逃逸)** | **PASS** | 确定性最优响应永久死锁于 `1.00` 符（`mse=0.083325`），加入 `eps=0.10` 探索扰动即逃逸至 **`7.75`** 符（`mse=0.027386`） |
 | **`P-R1` (`Real-Bio` 标准 IUPAC 遗传密码)** | **FAIL** | 真实 64 密码子化学组守恒率 `0.5104`（同义 `0.2396`）高于 2,000 个等简并度随机密码子均值 `0.4497 ± 0.0321`，处于 **`96.03%`** 分位（$85/2000 = 0.0425$，Monte Carlo $p = 0.0430$，未达预注册门槛 `> 98.0%`） |
 | **`P-R2` (`Real-Unicode-CJK` 官方大表)** | **PASS** | 基于正式库 `Unihan_Variants.txt` 全部 8 个异体字段（含 `kSpoofingVariant`）连通归并得 `16825 -> 7554` 商类（压缩率 **`0.5510`**）；ISO 639-3 现存个体语言 `7021` 对 ISO 15924 全部 226 个登录项之比 **`31.07x`** |
