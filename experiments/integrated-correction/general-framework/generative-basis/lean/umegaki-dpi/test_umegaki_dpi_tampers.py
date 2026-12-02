@@ -48,9 +48,15 @@ def resolve_lean_and_mathlib() -> tuple[list[str], list[Path]]:
     return command, mpaths
 
 
-def run_lean(command: list[str], mpaths: list[Path], args: list[str]) -> subprocess.CompletedProcess[str]:
+def run_lean(
+    command: list[str],
+    mpaths: list[Path],
+    args: list[str],
+    fresh_dir: Path | None = None,
+) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
-    env["LEAN_PATH"] = ":".join([str(OLEAN_ROOT)] + [str(p) for p in mpaths])
+    search = ([str(fresh_dir)] if fresh_dir is not None else []) + [str(OLEAN_ROOT)] + [str(p) for p in mpaths]
+    env["LEAN_PATH"] = ":".join(search)
     return subprocess.run([*command, *args], capture_output=True, text=True, env=env, timeout=TIMEOUT)
 
 
@@ -117,12 +123,30 @@ class TestUmegakiDPISemanticTampers(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.command, cls.mpaths = resolve_lean_and_mathlib()
+        cls._tmpdir = tempfile.TemporaryDirectory(prefix="uq1-fresh-oleans-")
+        cls.fresh_dir = Path(cls._tmpdir.name)
+        receipt = json.loads(cud.RECEIPT.read_text(encoding="utf-8"))
+        for mod in ("UmegakiDPI.Core", "UmegakiDPI.Corollaries", "UmegakiDPI"):
+            src = HERE / (mod.replace(".", "/") + ".lean")
+            actual_sha = hashlib.sha256(src.read_bytes()).hexdigest()
+            cud.require(
+                actual_sha == receipt["source_sha256"][mod],
+                ("Tamper suite source SHA mismatch vs verification receipt", mod, actual_sha),
+            )
+            olean = cls.fresh_dir / (mod.replace(".", "/") + ".olean")
+            olean.parent.mkdir(parents=True, exist_ok=True)
+            res = run_lean(cls.command, cls.mpaths, ["-o", str(olean), str(src)], fresh_dir=cls.fresh_dir)
+            cud.require(res.returncode == 0, ("Fresh .olean compile failed", mod, res.stdout + res.stderr))
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmpdir.cleanup()
 
     def _run_snippet(self, body: str) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory(prefix="uq1-tamper-") as tmp:
             path = Path(tmp) / "Tamper.lean"
             path.write_text(body, encoding="utf-8")
-            return run_lean(self.command, self.mpaths, [str(path)])
+            return run_lean(self.command, self.mpaths, [str(path)], fresh_dir=self.fresh_dir)
 
     def test_positive_baseline_and_semantic_tampers(self) -> None:
         ok = self._run_snippet(
@@ -183,7 +207,9 @@ class TestUmegakiDPISemanticTampers(unittest.TestCase):
             "  tp := by simp\n"
         )
         self.assertNotEqual(bad_superunital.returncode, 0)
-        self.assertIn("4", bad_superunital.stdout + bad_superunital.stderr)
+        err_super = bad_superunital.stdout + bad_superunital.stderr
+        self.assertIn("unsolved goals", err_super)
+        self.assertNotIn("unknown identifier", err_super)
 
         # Tamper 4: non-commuting witness plusState vs biasedQubitDiag(3/4) cannot have D = 0
         bad_zero_relent = self._run_snippet(

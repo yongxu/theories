@@ -387,7 +387,7 @@ theorem matFunc_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Matrix logarithm on Hermitian matrices via Mathlib's totalized `Real.log` applied on the
 spectrum (`Real.log 0 = 0`, `Real.log (-x) = Real.log x`). Agrees with the standard Hermitian
-logarithm on `IsPosDef` operators and on the support of any pair satisfying `SupportLe`. -/
+logarithm on `IsPosDef` operators and on the support of any PSD pair satisfying `SupportLe`. -/
 noncomputable def matLog {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (hA : IsHermitian A) : Matrix n n ℂ :=
   matFunc hA Real.log
