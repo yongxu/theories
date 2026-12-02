@@ -3,8 +3,17 @@ import Becoming.Kernel.Enriched
 import Becoming.Kernel.Diagonal
 import Becoming.Kernel.FiniteCounting
 import Becoming.Kernel.DissipativeOpen
+import Becoming.Continuation
+import Becoming.PolyComposition
+import Becoming.Pace
+import Becoming.PerformativeRecognition
+import Becoming.CatalyticBlockViability
+import Becoming.LinearGluing
+import Becoming.LobFrame
 import Becoming.PremiseRecognition
 import Becoming.EvaluativeIndependence
+import GenerativeViability.Core
+import OpenOntology.Core
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 
 /-!
@@ -148,6 +157,37 @@ abbrev «可撤» {S : Type u} {A : Type v} {C : Type w} {B : Type z}
 abbrev «升标» {S : Type u} {C : Type w} (π : C → S) (T : (S → Prop) → Prop) : (C → Prop) → Prop :=
   ConstructiveSynthesis.ReflectiveCapture.liftTargets π T
 
+/-- 族受外源补给（`rfl` 同构于 `Becoming.Flow.FedFromBeyond`）。 -/
+abbrev «外补» {F C : Type} (L : Becoming.Flow F C) (ds : List C) (t : Nat) : Prop :=
+  L.FedFromBeyond ds t
+
+/-- 关系在点 `x` 沿每一分支皆终尽（`rfl` 同构于 `Becoming.«尽» R Becoming.«一» x`）。 -/
+abbrev «尽» {S : Type u} (R : «际» S) (x : S) : Prop :=
+  Becoming.«尽» R Becoming.«一» x
+
+/-- 盒算子 Löb 自证条件（`rfl` 同构于 `Becoming.LobFrame.LobAt`）。 -/
+abbrev «自证» {S : Type u} (R : «际» S) (P : S → Prop) (x : S) : Prop :=
+  Becoming.LobFrame.LobAt R P x
+
+/-- 线性约束系无全局截面（`rfl` 同构于 `Becoming.NoGlobal`）。 -/
+abbrev «无全合» {K C G : Type} (sup : K → (C → G) → Prop) : Prop :=
+  Becoming.NoGlobal sup
+
+/-- 催化块可借复态集（`rfl` 同构于 `Becoming.CatalyticBlockViability.catalyticBlockSet`）。 -/
+abbrev «借复» {V : Type u} {M : OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
+    (D : DiscreteDissipative V M X U Y) (Allowed : X → U → Prop)
+    (σ : Nat → Nat) (Epoch : Nat → X → Prop) (R : V) (x : X) : Prop :=
+  Becoming.CatalyticBlockViability.catalyticBlockSet D Allowed σ Epoch R x
+
+/-- 开放本体扩展未封锁条件（`rfl` 同构于 `¬ OpenOntology.SealingConstraint`）。 -/
+abbrev «不封» {O O' : OpenOntology.OntologyStage.{u}}
+    (ext : OpenOntology.RefiningExtension O O') : Prop :=
+  ¬ OpenOntology.SealingConstraint ext
+
+/-- 两套符号载体间的互逆双射（`字` 与 `数学符号` 对等转码之形式定义）。 -/
+abbrev «互逆» {A : Type u} {B : Type v} (f : A → B) (g : B → A) : Prop :=
+  (∀ x, g (f x) = x) ∧ (∀ y, f (g y) = y)
+
 /-! ### 记号定义与 `@[app_unexpander]`（让源码与 InfoView 证明目标双向呈现 `字 × 数学`） -/
 
 scoped notation:70 "闭[" R "] " P:max => Daoli.Native.«闭» R P
@@ -172,6 +212,11 @@ scoped notation:70 "窗同[" T "] " tr₁:max tr₂:max => Daoli.Native.«窗同
 scoped notation:70 "返[" P ", " T "] " s:max => Daoli.Native.«返» P T s
 scoped notation:70 "几[" C "]" => Daoli.Native.«几» C
 scoped notation:70 "解锁[" C "] " π:max => Daoli.Native.«解锁» C π
+scoped notation:70 "外补[" L ", " ds "](" t ")" => Daoli.Native.«外补» L ds t
+scoped notation:70 "尽[" R "] " x:max => Daoli.Native.«尽» R x
+scoped notation:70 "自证[" R ", " P "] " x:max => Daoli.Native.«自证» R P x
+scoped notation:70 "不封[" ext "]" => Daoli.Native.«不封» ext
+scoped notation:70 "互逆[" f ", " g "]" => Daoli.Native.«互逆» f g
 
 @[app_unexpander «闭»]
 def unexpandClosed : Lean.PrettyPrinter.Unexpander
@@ -281,6 +326,31 @@ def unexpandClocks : Lean.PrettyPrinter.Unexpander
 @[app_unexpander «解锁»]
 def unexpandEscapes : Lean.PrettyPrinter.Unexpander
   | `($_ $C $π) => `(解锁[$C] $π)
+  | _ => throw ()
+
+@[app_unexpander «外补»]
+def unexpandFedFromBeyond : Lean.PrettyPrinter.Unexpander
+  | `($_ $L $ds $t) => `(外补[$L, $ds]($t))
+  | _ => throw ()
+
+@[app_unexpander «尽»]
+def unexpandEnds : Lean.PrettyPrinter.Unexpander
+  | `($_ $R $x) => `(尽[$R] $x)
+  | _ => throw ()
+
+@[app_unexpander «自证»]
+def unexpandLobAt : Lean.PrettyPrinter.Unexpander
+  | `($_ $R $P $x) => `(自证[$R, $P] $x)
+  | _ => throw ()
+
+@[app_unexpander «不封»]
+def unexpandNotSealing : Lean.PrettyPrinter.Unexpander
+  | `($_ $ext) => `(不封[$ext])
+  | _ => throw ()
+
+@[app_unexpander «互逆»]
+def unexpandBijection : Lean.PrettyPrinter.Unexpander
+  | `($_ $f $g) => `(互逆[$f, $g])
   | _ => throw ()
 
 /-! ### 零拷贝 `rfl` 同构自检（保证无封装漂移） -/
@@ -432,7 +502,8 @@ theorem «偶环中和守核» {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
   Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant D₁ D₂ Allowed R hNeu
 
 /-- **闭核合一（跨层原生合一）**：对任意单组件自然数耗散系统，只要允许输入下 `耗 ≤ 补`，
-则在一条原生定理里打通四层：`闭`（单步闭）→ `及`（`«闭之及»` 传递保持）→ `核`（`«核为至大守»` 入最大不动点）→ `Trace`（全有限迹守界）。 -/
+则从单步闭性 `闭` 并行导出传递可达保持（`«闭之及»`）与最大不动点核（`«核为至大守»`），再由核导出全有限迹守界（`Trace`）。
+*量词精度*：与其他 `Gfp` 安全性陈述一致，本定理不排除空子水平集或守卫内死锁态。 -/
 theorem «闭核合一» {X : Type v} {U : Type w} {Y : Type z}
     (D : DiscreteDissipative Nat natOrderedScale X U Y)
     (Allowed : X → U → Prop) (R : Nat)
@@ -454,8 +525,9 @@ theorem «闭核合一» {X : Type v} {U : Type w} {Y : Type z}
 /-! ## 六、双防火墙与跨层原生合一（`«窗验不证全»` / `«独不推义»` / `«四盲合一»` / `«验独并锁»`） -/
 
 /-- **窗验不证全（Firewall 1 抽象母律，由 `«同盲不可两全»` 直接导出）**：
-任何仅依赖 `0..T` 有限前缀之检核器 `M`（因而在 `窗同[T]` 下闭合），只要存在前 `T` 步相同而尾部分岔的两条轨道 `(tr₁, tr₂)`，
-则该检核器绝不能充要判定永续前提 `P`；特别地，若其健全（永立必不拒），则对恶尾 `tr₂` 必放行（不能拒真）。 -/
+前提：检核谓词 `M` 沿有限窗前缀一致关系 `窗同[T]` 闭合，且存在前 `T` 步相同而目标 `P` 分岔的一对轨道 `(tr₁, tr₂)`（`窗同[T] tr₁ tr₂ ∧ P tr₁ ∧ ¬ P tr₂`）。
+结论：(1) 若 `M` 健全（凡满足 `P` 皆不被拒，即保持未拒/不定），则 `M` 对恶尾 `tr₂` 亦必返回未拒（`M tr₂`）；
+(2) `M` 绝不能充要刻画 `P`（`¬ ∀ tr, M tr ↔ P tr`）；注：该否定仅排除充要分类，仍允许保守监视器在其余前缀上保守报不定。 -/
 theorem «窗验不证全» {S : Type u} (T : Nat)
     (M : (Nat → S) → Prop) (hWin : 闭[«窗同» T] M)
     (P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S}
@@ -488,8 +560,8 @@ theorem «窗验无常证» (upStream : Nat → Nat) (drainMax T : Nat) :
   exact ⟨trGood, trBad, hPre, hGood, hBad, fun m hm t ht => (hMonUp m hm t ht).1⟩
 
 /-- **独不推义（Firewall 2 母律，由 `«闭不推»` 一行直接导出）**：
-凡独立于价值参量 `V` 之动力学定律 `law`（即 `独[law]`），只要在某 `(d, v)` 成立且同动力学下存在反参量 `v₀` 使 `¬ val d v₀`，
-则 `law` 绝不能蕴涵 `val`。 -/
+前提：动力学定律满足参量独立性 `独[«律»]`、存在某 `(d, v)` 使 `«律» d v` 成立，且**在同一动力学 `d`** 下存在反参量 `v₀` 使 `¬ «义» d v₀`。
+结论：`«律»` 绝不能蕴涵 `«义»`（`¬ ∀ d' v', «律» d' v' → «义» d' v'`）。 -/
 theorem «独不推义» {D : Type u} {V : Type v} {«律» «义» : D → V → Prop}
     (hInd : 独[«律»]) {d : D} {v v₀ : V} (hHold : «律» d v) (hFail : ¬ «义» d v₀) :
     ¬ (∀ d' v', «律» d' v' → «义» d' v') := by
@@ -534,9 +606,9 @@ theorem «四盲合一» :
   · intro D V «律» «义» d v v₀ hInd hHold hFail
     exact «独不推义» hInd hHold hFail
 
-/-- **验独并锁（双防火墙联合非充分性定理）**：
-同时给定有限视界窗验（Firewall 1）与参量独立动力学定律（Firewall 2），
-前者不能靠有限通过前缀认证永续前提，后者不能靠动力学定律推出正交价值目标。 -/
+/-- **验独并锁（双防火墙联合封装定理）**：
+给定 Firewall 1 前提（`闭[«窗同» T] M` 及不可分好/坏轨对 `(tr₁, tr₂)`）与 Firewall 2 前提（`独[«律»]`、`«律» d v` 及同动力学反参量 `¬ «义» d v₀`），
+同时得到：有限窗检核器 `M` 不能充要分类 `P`（仍允许保守未拒），且 `«律»` 不能蕴涵 `«义»`。 -/
 theorem «验独并锁» {S : Type u} {D : Type v} {V : Type w}
     (T : Nat) (M P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S}
     (hWin : 闭[«窗同» T] M) (hPre : 窗同[T] tr₁ tr₂) (hGood : P tr₁) (hBad : ¬ P tr₂)
@@ -561,13 +633,324 @@ theorem «撤接保返» {S : Type u} {A : Type v} {C : Type w} {B : Type z}
   ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff
     π hOpen hRev
 
-/-- **返大于守**：可返未来 (`AG EF`) 严格强于单纯守卫安全（存在守安全却永久失返之实证陷阱）。 -/
+/-- **返大于守**：构造性安全陷阱反例——`.hub` 满足守卫安全核 `Viability.Kernel` 且各目标初始均可达，
+但一旦走入不可逆分支便永久丧失另一目标（`¬ OpenFuture`），证明单纯安全性并不蕴涵可返未来。 -/
 theorem «返大于守» :
     (¬ safeGuard .collapsed) ∧
     Becoming.Viability.Kernel irreversibleBranchProcess safeGuard .hub ∧
     (∀ g, branchTargets g → ∃ u, Reach irreversibleBranchProcess .hub u ∧ g u) ∧
     ¬ 返[irreversibleBranchProcess, branchTargets] .hub :=
   ConstructiveSynthesis.ReflectiveCapture.openFuture_strictly_stronger_than_safety
+
+/-! ## 八、补全 `K2 / K3 / K5 / K9 / K11 / K12` 零公理脊梁（开放外补、并发序读、中界、辨步、私探、催化块、线性粘合、Löb 与不封本体） -/
+
+/-- **复耗必外补（`K2`）**：有限无重族在守恒、定额耗散、常在且任意晚仍被取用下，必不可能长期无外源补给。 -/
+theorem «复耗必外补» {F C : Type} [DecidableEq C] {L : Becoming.Flow F C} {W : Becoming.Web F C}
+    (hBal : L.Balances W) (hDiss : L.Dissipative) {ds : List C} (hDist : Distinct ds)
+    {T₀ : Nat} (hAround : ∀ t, T₀ ≤ t → L.Around ds t)
+    (hRecurs : ∀ N, ∃ t, N ≤ t ∧ 0 < L.takers ds t) (N : Nat) :
+    ¬ ∀ t, N ≤ t → ¬ 外补[L, ds](t) :=
+  Becoming.Flow.fed_from_beyond hBal hDiss hDist hAround hRecurs N
+
+/-- **并溃序守（`K2`）**：共享储备下，两独立合法请求各自安全，但陈旧快照并发必溃至零，而提交后重读序列化恒守核。 -/
+theorem «并溃序守» :
+    (Becoming.PolyComposition.ConcurrentSerialWitness.csProc.step
+      Becoming.PolyComposition.ConcurrentSerialWitness.st₀
+      (.reconfigA Becoming.PolyComposition.ConcurrentSerialWitness.reqA)
+      Becoming.PolyComposition.ConcurrentSerialWitness.stA ∧
+     Becoming.Viability.Kernel
+      Becoming.PolyComposition.ConcurrentSerialWitness.csProc
+      Becoming.PolyComposition.ConcurrentSerialWitness.csGuard
+      Becoming.PolyComposition.ConcurrentSerialWitness.stA) ∧
+    (Becoming.PolyComposition.ConcurrentSerialWitness.csProc.step
+      Becoming.PolyComposition.ConcurrentSerialWitness.st₀
+      (.reconfigB Becoming.PolyComposition.ConcurrentSerialWitness.reqB)
+      Becoming.PolyComposition.ConcurrentSerialWitness.stB ∧
+     Becoming.Viability.Kernel
+      Becoming.PolyComposition.ConcurrentSerialWitness.csProc
+      Becoming.PolyComposition.ConcurrentSerialWitness.csGuard
+      Becoming.PolyComposition.ConcurrentSerialWitness.stB) ∧
+    ((Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 0).1 () = 4 ∧
+     (Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 1).1 () = 3 ∧
+     (Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 2).1 () = 1 ∧
+     (Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 3).1 () = 0 ∧
+     ¬ Becoming.Viability.Kernel
+      Becoming.PolyComposition.ConcurrentSerialWitness.concurrentUnguardedProcess
+      (fun st => 3 ≤ st.1 ())
+      (Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 0)) ∧
+    (Becoming.Transactions.fresh
+      Becoming.PolyComposition.ConcurrentSerialWitness.w₁.installation
+      Becoming.PolyComposition.ConcurrentSerialWitness.reqB.req = false ∧
+     Becoming.Reconfiguration.reconfigure
+      Becoming.PolyComposition.ConcurrentSerialWitness.reqB'.opened
+      Becoming.PolyComposition.ConcurrentSerialWitness.reqB'.amount
+      Becoming.PolyComposition.ConcurrentSerialWitness.reqB'.depth
+      Becoming.PolyComposition.ConcurrentSerialWitness.reqB'.candidate
+      Becoming.PolyComposition.ConcurrentSerialWitness.w₁ = none ∧
+     (∀ st', ¬ Becoming.PolyComposition.ConcurrentSerialWitness.csProc.step
+      Becoming.PolyComposition.ConcurrentSerialWitness.stA
+      (.reconfigB Becoming.PolyComposition.ConcurrentSerialWitness.reqB') st') ∧
+     Becoming.Viability.Kernel
+      Becoming.PolyComposition.ConcurrentSerialWitness.csProc
+      Becoming.PolyComposition.ConcurrentSerialWitness.csGuard
+      Becoming.PolyComposition.ConcurrentSerialWitness.st₀) :=
+  Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy
+
+/-- **中界在粗细间（`K3`）**：当粗划分因盲区失守、细划分因界面维护超限失守而中划分可行时，
+严格满足划分粒数夹逼 `classCount O_coarse < classCount O_star < classCount O_fine`。 -/
+theorem «中界在粗细间» {X Act : Type}
+    (xs : List X) (hNe : xs ≠ []) (acts : List Act)
+    (stepDebit : X → Act → Becoming.EndogenousHeadroomDP.ExtNat)
+    (ifaceDraw : GenerativeViability.Partition X → Nat)
+    (hIfaceMono : ∀ O₁ O₂, GenerativeViability.classCount xs O₁ ≤ GenerativeViability.classCount xs O₂ →
+      ifaceDraw O₁ ≤ ifaceDraw O₂)
+    (O_coarse O_star O_fine : GenerativeViability.Partition X) (floor R_max : Nat)
+    (hCoarseFail : ∃ x, x ∈ xs ∧ GenerativeViability.ExtLt (.fin R_max)
+      (Becoming.EndogenousHeadroomDP.extAdd (.fin floor)
+        (GenerativeViability.fiberHeadroom xs acts stepDebit O_coarse (O_coarse.obs x))))
+    (hFineFail : R_max < floor + ifaceDraw O_fine)
+    (hViable : Becoming.EndogenousHeadroomDP.ExtLe
+      (Becoming.EndogenousHeadroomDP.extAdd (.fin floor)
+        (GenerativeViability.worstTotalBurden xs acts stepDebit ifaceDraw O_star))
+      (.fin R_max))
+    (hRefCoarse : GenerativeViability.Refines xs O_star O_coarse) :
+    (∃ x, x ∈ xs ∧ GenerativeViability.ExtLt (.fin R_max)
+      (Becoming.EndogenousHeadroomDP.extAdd (.fin floor)
+        (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O_coarse (O_coarse.obs x)))) ∧
+    (∀ x, x ∈ xs → GenerativeViability.ExtLt (.fin R_max)
+      (Becoming.EndogenousHeadroomDP.extAdd (.fin floor)
+        (GenerativeViability.totalBurden xs acts stepDebit ifaceDraw O_fine (O_fine.obs x)))) ∧
+    GenerativeViability.classCount xs O_coarse < GenerativeViability.classCount xs O_star ∧
+    GenerativeViability.classCount xs O_star < GenerativeViability.classCount xs O_fine :=
+  GenerativeViability.boundary_sweet_spot_sandwich xs hNe acts stepDebit ifaceDraw
+    hIfaceMono O_coarse O_star O_fine floor R_max hCoarseFail hFineFail hViable hRefCoarse
+
+/-- **常律二限步（`K5`）**：在至少两值输出字母表上，统一辨明全部不超过 `N` 态的常持规则轨道当且仅当步长 `L ≥ 2N - 1`。 -/
+theorem «常律二限步» {O : Type w} {x y : O} (hTwo : x ≠ y) (N L : Nat) :
+    Becoming.Pace.StretchFixes O N L ↔ N + N - 1 ≤ L :=
+  Becoming.Pace.pace_law hTwo N L
+
+/-- **私探破伪（`K9` · `0` 公理）**：只要存在可区分响应且伪装策略盲于私密挑战，
+则必存在二元私探在系统崩塌前抓获伪装，同时诚实系统对所有挑战恒过并保核。 -/
+theorem «私探破伪»
+    (expected : Bool → Bool) (hDiff : expected true ≠ expected false)
+    (facadePolicy : Bool → Bool) (hBlind : facadePolicy true = facadePolicy false)
+    {s : Becoming.PerformativeRecognition.PlantState}
+    (hs : Becoming.PerformativeRecognition.plantGuard s) :
+    (∃ c : Bool,
+      Becoming.PerformativeRecognition.auditCatches expected c (facadePolicy c) = true ∧
+      1 ≤ s.sub ∧
+      1 ≤ (Becoming.PerformativeRecognition.challengeStep expected c (facadePolicy c) true s).sub ∧
+      (2 ≤ s.sub → 1 ≤ (Becoming.PerformativeRecognition.plantStep s (.drain 1)).sub)) ∧
+    (∀ c : Bool,
+      Becoming.PerformativeRecognition.auditCatches expected c (expected c) = false ∧
+      Becoming.Viability.Kernel
+        (Becoming.PerformativeRecognition.honestChallengeProc expected c)
+        Becoming.PerformativeRecognition.plantGuard s) :=
+  Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse
+    expected hDiff facadePolicy hBlind hs
+
+/-- **借复守核（`K11` · `0` 公理）**：在任意交换右消序标度上，段内有界借 `B` 且段末还清即认证催化块闭性、永续 `核` 与全迹守卫。 -/
+theorem «借复守核» {V : Type u} {M : OrderedScale V}
+    {X : Type v} {U : Type w} {Y : Type z}
+    (D : DiscreteDissipative V M X U Y) (hI : Interchange M) (hCancel : RightCancellative M)
+    {Allowed : X → U → Prop} {σ : Nat → Nat} (hStrict : Becoming.Strict σ)
+    {Epoch : Nat → X → Prop}
+    (hEpochStep : ∀ t x u x', Epoch t x → (D.toProcess Allowed).step x u x' → Epoch (t + 1) x')
+    (s d : U → V)
+    (hs : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (s u) (补[D](u, D.out x u)))
+    (hd : ∀ x u x', (D.toProcess Allowed).step x u x' → M.le (耗[D](u, D.out x u)) (d u))
+    (R B : V)
+    (hReturn : ∀ k x₀ w x', Epoch (σ k) x₀ → w.length = σ (k + 1) - σ k →
+      Trace (D.toProcess Allowed) x₀ w x' → M.le (M.sum w d) (M.sum w s))
+    (hBorrow : ∀ k x₀ w u, Epoch (σ k) x₀ → w.length < σ (k + 1) - σ k →
+      Trace (D.toProcess Allowed) x₀ w u → M.le (M.sum w d) (M.add B (M.sum w s)))
+    {guard : X → Prop} (hSound : ∀ x, D.sublevel (M.add R B) x → guard x)
+    {x₀ : X} (hEp₀ : Epoch (σ 0) x₀) (hSub₀ : D.sublevel R x₀) :
+    闭[D.allowedStepRel Allowed] («借复» D Allowed σ Epoch R) ∧
+    核[守步[D.allowedStepRel Allowed, guard]] x₀ ∧
+    (∀ x', (∃ us, Trace (D.toProcess Allowed) x₀ us x') → guard x') :=
+  Becoming.CatalyticBlockViability.catalytic_block_gfp_viability
+    D hI hCancel hStrict hEpochStep s d hs hd R B hReturn hBorrow hSound hEp₀ hSub₀
+
+/-- **二步逾一步（`K11` · `0` 公理）**：`catBuf B`（`0 < B`）具体见证：排除任意储量亚水平集闭集、
+任意含初态 `(R, false)` 且蕴涵守卫 `guard` 之储量闭集，以及满足指定条件之单步松弛模拟证书；
+但二步催化块严格认证永续 `核`、双向存活性与振荡活轨。 -/
+theorem «二步逾一步» (R B : Nat) (hB : 0 < B) :
+    let D := Becoming.CatalyticBlockViability.catBuf B
+    let guard : (Nat × Bool) → Prop := fun x => 储[D](x) ≤ R + B
+    (∃ x u, Becoming.CatalyticBlockViability.catAllowed x u ∧
+      补[D](u, D.out x u) < 耗[D](u, D.out x u)) ∧
+    (∀ R', ¬ 闭[D.allowedStepRel Becoming.CatalyticBlockViability.catAllowed] (D.sublevel R')) ∧
+    (∀ I : Nat → Prop, I (储[D]((R, false))) →
+      闭[D.allowedStepRel Becoming.CatalyticBlockViability.catAllowed] (fun x => I (储[D](x))) →
+      ¬ ∀ x, I (储[D](x)) → guard x) ∧
+    (∀ {ActQ : Type} {R_macro : Process Nat ActQ} {σ : Nat → Nat}
+      (sim : Becoming.LaxSim (D.toProcess Becoming.CatalyticBlockViability.catAllowed)
+        R_macro D.storage σ Becoming.SlackDist.nat),
+      (∀ k, σ (k + 1) = σ k + 1) →
+      (∀ q b q', R_macro.step q b q' → q' ≤ q) →
+      (∀ t₁ t₂ x, sim.Epoch t₁ x → sim.Epoch t₂ x) →
+      (∀ t x y, 储[D](x) = 储[D](y) → sim.Epoch t x → sim.Epoch t y) →
+      sim.Epoch (σ 0) (R, false) →
+      ∀ Δ : Nat, ¬ (sim.α Δ + sim.ε ≤ Δ)) ∧
+    (核[守步[D.allowedStepRel Becoming.CatalyticBlockViability.catAllowed, guard]] (R, false) ∧
+      ((Becoming.CatalyticBlockViability.catBuf_stride_two_symmetric_laxSim B).α 0 +
+        (Becoming.CatalyticBlockViability.catBuf_stride_two_symmetric_laxSim B).ε ≤ 0) ∧
+      Becoming.Viability.Kernel (D.toProcess Becoming.CatalyticBlockViability.catAllowed) guard (R, false) ∧
+      Becoming.Viability.Kernel (D.toProcess Becoming.CatalyticBlockViability.catAllowed) guard (R, true) ∧
+      (∀ k, (Becoming.CatalyticBlockViability.oscRun R B).state (2 * k) = (R, false) ∧
+            (Becoming.CatalyticBlockViability.oscRun R B).state (2 * k + 1) = (R + B, true))) :=
+  Becoming.CatalyticBlockViability.catalytic_stride_two_strict_separation R B hB
+
+/-- **谬证无全合（`K12` · `0` 公理）**：交换量线性约束系只要存在抵消而目标和不为零的矛盾见证，就绝无全局截面（`«无全合»`）。 -/
+theorem «谬证无全合» {K C G A B : Type} {M : Becoming.Amounts A}
+    {S : Becoming.LinearSystem K C G M}
+    {N : Becoming.Amounts B} {ws : List (K × Becoming.Amounts.Additive M N)}
+    (hContra : S.Contradicts ws) : «无全合» S.support :=
+  S.contradicts_noGlobal hContra
+
+/-- **及尽即自证（`K12` · `0` 公理）**：内核盒算子在点 `x` 上对一切谓词满足 Löb 公理，
+当且仅当关系在 `x` 上三角传递且 `x` 沿每一分支皆终尽。 -/
+theorem «及尽即自证» {S : Type u} {R : «际» S} {x : S} :
+    (∀ P : S → Prop, 自证[R, P] x) ↔ ((∀ y z, R x y → R y z → R x z) ∧ 尽[R] x) :=
+  Becoming.LobFrame.lobAt_iff
+
+/-- **裕足开界无封（`K12` · `0` 公理）**：任意带一步余裕的存活本体阶段，皆存在锚定、保核且不封锁的开放扩展。 -/
+theorem «裕足开界无封» (O : OpenOntology.OntologyStage.{u}) (s₀ : O.State)
+    (hKern : Becoming.Viability.Kernel O.proc O.fullGuard s₀)
+    (hHeadroom : ∃ a : O.Act, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀) :
+    let O' := OpenOntology.nonSealingExtensionStage O s₀
+    let ext := OpenOntology.nonSealingExtensionRefining O s₀
+    ∃ h : OpenOntology.AdmissibleHandoff O O' s₀ (.inl s₀) 0,
+      h.pullback = ext.pullback ∧
+      不封[ext] ∧
+      Reach O'.proc (.inl s₀) (.inr PUnit.unit) ∧
+      Becoming.Viability.Kernel O'.proc O'.fullGuard (.inl s₀) ∧
+      Becoming.Viability.Kernel O'.proc O'.fullGuard (.inr PUnit.unit) ∧
+      O.anchorGuard (h.pullback.projState (.inl s₀)) ∧
+      O.anchorGuard (h.pullback.projState (.inr PUnit.unit)) :=
+  OpenOntology.open_ontology_universal_non_sealing O s₀ hKern hHeadroom
+
+/-! ## 九、符号对等性与破假数学/假道理四盾（原生 `0` 公理证明与合一） -/
+
+/-- **码易律不异（原生 `0` 公理证明 · 双射拉回不变性）**：
+对任意两个载体 `A, B` 及互逆双射 `互逆[f, g]`，沿拉回 `R' y₁ y₂ := R (g y₁) (g y₂)`、`P' y := P (g y)`、`G' y := G (g y)`
+严格保持四项指定构造：(1) `闭`、(2) `及`、(3) `核[守步]`、(4) `同`。
+*边界说明*：本定理陈述的是双射拉回下的四项形式构造不变性（为字与数学符号的转码对等提供形式化支点，而非对自然语言实证使用习惯的经验断言）。 -/
+theorem «码易律不异» {A : Type u} {B : Type v} (f : A → B) (g : B → A)
+    (hBij : 互逆[f, g]) (R : «际» A) (P G : A → Prop) :
+    let R' : «际» B := fun y₁ y₂ => R (g y₁) (g y₂)
+    let P' : B → Prop := fun y => P (g y)
+    let G' : B → Prop := fun y => G (g y)
+    (闭[R] P ↔ 闭[R'] P') ∧
+    (∀ x₁ x₂, 及[R] x₁ x₂ ↔ 及[R'] (f x₁) (f x₂)) ∧
+    (∀ x, 核[守步[R, G]] x ↔ 核[守步[R', G']] (f x)) ∧
+    (∀ u₁ u₂, 同[R] u₁ u₂ ↔ 同[R'] (f u₁) (f u₂)) := by
+  intro R' P' G'
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · constructor
+    · intro hClosed y₁ hy₁ y₂ hry
+      exact hClosed (g y₁) hy₁ (g y₂) hry
+    · intro hClosed' x₁ hx₁ x₂ hrx
+      have hx₁' : P' (f x₁) := by change P (g (f x₁)); rw [hBij.1 x₁]; exact hx₁
+      have hrx' : R' (f x₁) (f x₂) := by change R (g (f x₁)) (g (f x₂)); rw [hBij.1 x₁, hBij.1 x₂]; exact hrx
+      have hx₂' : P' (f x₂) := hClosed' (f x₁) hx₁' (f x₂) hrx'
+      change P (g (f x₂)) at hx₂'
+      rwa [hBij.1 x₂] at hx₂'
+  · intro x₁ x₂
+    constructor
+    · intro hReach
+      exact Becoming.«保之及» f (fun a b hab => by
+        change R (g (f a)) (g (f b))
+        rw [hBij.1 a, hBij.1 b]
+        exact hab) hReach
+    · intro hReach'
+      have hBack : 及[R] (g (f x₁)) (g (f x₂)) :=
+        Becoming.«保之及» g (fun y₁ y₂ hy => hy) hReach'
+      rwa [hBij.1 x₁, hBij.1 x₂] at hBack
+  · intro x
+    constructor
+    · rintro ⟨K, hPost, hx⟩
+      refine ⟨fun y => K (g y), ?_, ?_⟩
+      · intro y hy
+        exact ⟨(hPost (g y) hy).1, fun y₂ hy₂ => (hPost (g y) hy).2 (g y₂) hy₂⟩
+      · change K (g (f x))
+        rw [hBij.1 x]
+        exact hx
+    · rintro ⟨K', hPost', hfx⟩
+      refine ⟨fun a => K' (f a), ?_, hfx⟩
+      intro a ha
+      have hga : G' (f a) := (hPost' (f a) ha).1
+      change G (g (f a)) at hga
+      rw [hBij.1 a] at hga
+      refine ⟨hga, fun b hab => ?_⟩
+      have hab' : R' (f a) (f b) := by
+        change R (g (f a)) (g (f b))
+        rw [hBij.1 a, hBij.1 b]
+        exact hab
+      exact (hPost' (f a) ha).2 (f b) hab'
+  · intro u₁ u₂
+    change R u₁ u₂ ↔ R (g (f u₁)) (g (f u₂))
+    rw [hBij.1 u₁, hBij.1 u₂]
+
+/-- **无实皆可推（原生 `0` 公理证明 · 逻辑空前提坍塌 vs 见证阻爆）**：
+(1) 若谓词 `H` 逻辑上为空（`∀ x, ¬ H x`），则 `∀ x, H x → P x` 对任意 `P` 平凡成立；
+(2) 若存在逻辑见证 `∃ x₀, H x₀`，则 `¬ ∀ x, H x → False`。
+*边界说明*：本定理刻画纯逻辑空前提坍塌；实际现实系统是否满足前提则归属 Rule 2（Firewall 1 经验识别，不由此定理给出）。 -/
+theorem «无实皆可推» {U : Type u} (H : U → Prop) :
+    ((∀ x, ¬ H x) → ∀ (P : U → Prop) (x : U), H x → P x) ∧
+    ((∃ x₀, H x₀) → ¬ ∀ x, H x → False) :=
+  ⟨fun hEmpty _ x hx => False.elim (hEmpty x hx),
+   fun ⟨x₀, hx₀⟩ hFalse => hFalse x₀ hx₀⟩
+
+/-- **通而不封（原生 `0` 公理三条独立定理之封装合取）**：
+将三条已证定理打包为单一入口：(1) `«自指无全言»`、(2) `«宽界必分盲»`、(3) `«裕足开界无封»`。
+*边界说明*：本声明是三条各自独立前提定理的合取封装，不另行宣称统一的跨系统融洽性定理。 -/
+theorem «通而不封» :
+    (∀ {A : Type u} (ψ : A → A → Prop), ¬ ∀ g : A → Prop, 言[Iff, ψ] g) ∧
+    (∀ {U : Type u} {R R' : «际» U} {P : U → Prop} {u₁ u₂ : U},
+      细[R', R] → 同[R] u₁ u₂ → P u₁ → ¬ P u₂ →
+      (∃ C : U → Prop, 闭[R'] C ∧ ∀ u, C u ↔ P u) →
+      (∀ C : U → Prop, 闭[R] C → 闭[R'] C) ∧
+      (¬ ∃ C : U → Prop, 闭[R] C ∧ ∀ u, C u ↔ P u) ∧
+      (¬ 同[R'] u₁ u₂) ∧
+      (∃ x y, 同[R] x y ∧ ¬ 同[R'] x y)) ∧
+    (∀ (O : OpenOntology.OntologyStage.{u}) (s₀ : O.State),
+      Becoming.Viability.Kernel O.proc O.fullGuard s₀ →
+      (∃ a : O.Act, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀) →
+      let O' := OpenOntology.nonSealingExtensionStage O s₀
+      let ext := OpenOntology.nonSealingExtensionRefining O s₀
+      ∃ h : OpenOntology.AdmissibleHandoff O O' s₀ (.inl s₀) 0,
+        h.pullback = ext.pullback ∧ 不封[ext] ∧
+        Reach O'.proc (.inl s₀) (.inr PUnit.unit) ∧
+        Becoming.Viability.Kernel O'.proc O'.fullGuard (.inl s₀) ∧
+        Becoming.Viability.Kernel O'.proc O'.fullGuard (.inr PUnit.unit) ∧
+        O.anchorGuard (h.pullback.projState (.inl s₀)) ∧
+        O.anchorGuard (h.pullback.projState (.inr PUnit.unit))) :=
+  ⟨fun ψ => «自指无全言» ψ,
+   fun hRef hCoarse hYes hNo hWide => «宽界必分盲» hRef hCoarse hYes hNo hWide,
+   fun O s₀ hKern hHead => «裕足开界无封» O s₀ hKern hHead⟩
+
+/-- **四盾判真伪（原生 `0` 公理四条边界定理之封装合取）**：
+将四条各自具备显式前提的否定边界定理打包并列：
+(1) `«无实皆可推»`（空前提逻辑坍塌）；(2) `«自指无全言»`（对角不可穷尽）；
+(3) `«窗验不证全»` 之充要否定半支（给定窗闭与分岔轨对，排除充要分类，仍允许保守未拒）；
+(4) `«独不推义»`（给定 `独[«律»]`、成立见证与同动力学反参量，否定蕴涵）。
+*边界说明*：本声明是四条独立限制性定理的合取封装，并非统一的“真理性充分判据”。 -/
+theorem «四盾判真伪» :
+    (∀ {U : Type u} (H : U → Prop),
+      ((∀ x, ¬ H x) → ∀ (P : U → Prop) (x : U), H x → P x) ∧
+      ((∃ x₀, H x₀) → ¬ ∀ x, H x → False)) ∧
+    (∀ {A : Type u} (ψ : A → A → Prop), ¬ ∀ g : A → Prop, 言[Iff, ψ] g) ∧
+    (∀ {S : Type u} (T : Nat) (M P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S},
+      闭[«窗同» T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬ P tr₂ → ¬ (∀ tr, M tr ↔ P tr)) ∧
+    (∀ {D : Type u} {V : Type v} {«律» «义» : D → V → Prop} {d : D} {v v₀ : V},
+      独[«律»] → «律» d v → ¬ «义» d v₀ → ¬ (∀ d' v', «律» d' v' → «义» d' v')) :=
+  ⟨fun H => «无实皆可推» H,
+   fun ψ => «自指无全言» ψ,
+   fun {_} T M P {_ _} hWin hPre hGood hBad => («窗验不证全» T M hWin P hPre hGood hBad).2,
+   fun hInd hHold hFail => «独不推义» hInd hHold hFail⟩
 
 end Native
 
@@ -604,10 +987,24 @@ abbrev dual_firewall_joint_lock := @«验独并锁»
 abbrev reflective_competing_clocks_iff := @«察转早于三限»
 abbrev revocable_handoff_preserves_open_future := @«撤接保返»
 abbrev open_future_strictly_stronger_than_safety := @«返大于守»
+abbrev fed_from_beyond := @«复耗必外补»
+abbrev concurrent_serial_dichotomy := @«并溃序守»
+abbrev boundary_sweet_spot_sandwich := @«中界在粗细间»
+abbrev pace_law := @«常律二限步»
+abbrev private_challenge_catches_facade_before_collapse := @«私探破伪»
+abbrev catalytic_block_gfp_viability := @«借复守核»
+abbrev catalytic_stride_two_strict_separation := @«二步逾一步»
+abbrev contradicts_noGlobal := @«谬证无全合»
+abbrev lobAt_iff := @«及尽即自证»
+abbrev open_ontology_universal_non_sealing := @«裕足开界无封»
+abbrev symbol_relabeling_preserves_invariants := @«码易律不异»
+abbrev vacuous_premise_entails_anything := @«无实皆可推»
+abbrev coherent_yet_unsealed := @«通而不封»
+abbrev four_gates_against_fake_symbol_systems := @«四盾判真伪»
 
 end EN.Core
 
-/-! ## 九、`#print axioms` 全量零公理审计（27/27 声明必须零公理） -/
+/-! ## 十、`#print axioms` 全量零公理审计（41/41 声明必须零公理） -/
 
 #print axioms Daoli.Native.«闭之及»
 #print axioms Daoli.Native.«闭即所闭»
@@ -636,5 +1033,19 @@ end EN.Core
 #print axioms Daoli.Native.«察转早于三限»
 #print axioms Daoli.Native.«撤接保返»
 #print axioms Daoli.Native.«返大于守»
+#print axioms Daoli.Native.«复耗必外补»
+#print axioms Daoli.Native.«并溃序守»
+#print axioms Daoli.Native.«中界在粗细间»
+#print axioms Daoli.Native.«常律二限步»
+#print axioms Daoli.Native.«私探破伪»
+#print axioms Daoli.Native.«借复守核»
+#print axioms Daoli.Native.«二步逾一步»
+#print axioms Daoli.Native.«谬证无全合»
+#print axioms Daoli.Native.«及尽即自证»
+#print axioms Daoli.Native.«裕足开界无封»
+#print axioms Daoli.Native.«码易律不异»
+#print axioms Daoli.Native.«无实皆可推»
+#print axioms Daoli.Native.«通而不封»
+#print axioms Daoli.Native.«四盾判真伪»
 
 end Daoli

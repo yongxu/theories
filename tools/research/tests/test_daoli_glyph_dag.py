@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 
 from tools.research import daoli_glyph_dag as dgd
 
@@ -24,7 +27,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
         self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "2.3.0")
+        self.assertEqual(data.get("schema_version"), "2.4.0")
         self.assertEqual(metrics["reduplicatives_count"], 10)
         self.assertEqual(metrics["structural_compounds_count"], 22)
         self.assertEqual(metrics["legacy_bridge_count"], 7)
@@ -40,12 +43,14 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["wisdom_eth"], 23)
         self.assertEqual(metrics["wisdom_dual"], 6)
         self.assertEqual(metrics["wisdom_firewall_theorems"], 27)
-        self.assertEqual(metrics["native_core_thms"], 27)
+        self.assertEqual(metrics["native_core_thms"], 41)
         self.assertEqual(metrics["native_periph_thms"], 10)
-        self.assertEqual(metrics["native_total_thms"], 37)
-        self.assertEqual(metrics["native_join_count"], 5)
-        self.assertEqual(metrics["native_unexpanders"], 35)
+        self.assertEqual(metrics["native_synth_thms"], 10)
+        self.assertEqual(metrics["native_total_thms"], 61)
+        self.assertEqual(metrics["native_join_count"], 7)
+        self.assertEqual(metrics["native_unexpanders"], 52)
         self.assertGreaterEqual(metrics["native_rfl_checks"], 6)
+        self.assertEqual(metrics["native_rosetta_slots"], 14)
 
     def test_rendered_atlas_treatise_and_sa_context_match_generator_on_disk(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
@@ -199,6 +204,179 @@ class DaoliGlyphDagTests(unittest.TestCase):
         bad_nat_ax["native_kernel_bindings"][0]["expected_axioms"] = "standard"
         errs_nax, _, _ = dgd.verify_data(bad_nat_ax, dgd.ROOT, decl_map)
         self.assertTrue(any("must expect expected_axioms='zero'" in e for e in errs_nax), errs_nax)
+
+        # 12. Check 19 tamper rejection (missing Rosetta slot K8 & swapped F1/F2 slot-anchor pin)
+        bad_nat_slot = copy.deepcopy(data)
+        for b in bad_nat_slot["native_kernel_bindings"]:
+            if b["rosetta_slot"] == "K8":
+                b["rosetta_slot"] = "K7"
+        errs_nslot, _, _ = dgd.verify_data(bad_nat_slot, dgd.ROOT, decl_map)
+        self.assertTrue(any("Native Rosetta full-spine gap (Check 19)" in e and "K8" in e for e in errs_nslot), errs_nslot)
+
+        bad_swap = copy.deepcopy(data)
+        for b in bad_swap["native_kernel_bindings"]:
+            if b["rosetta_slot"] == "F1":
+                b["rosetta_slot"] = "F2"
+            elif b["rosetta_slot"] == "F2":
+                b["rosetta_slot"] = "F1"
+        errs_swap, _, _ = dgd.verify_data(bad_swap, dgd.ROOT, decl_map)
+        self.assertTrue(any("slot-anchor pin mismatch (Check 19)" in e for e in errs_swap), errs_swap)
+
+    def test_rejects_lean_source_mutations_for_checks_17_to_19(self):
+        """Real source-file mutation tamper tests (private Stratum-3 decl, axiom, string-masked sorry,
+        forbidden import, commented-out @[app_unexpander], and SHA-256 receipt drift)."""
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+        src_l2 = dgd.LEAN_BASE / "daoli-l2"
+
+        def run_with_mutated_core(mutator):
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_root = Path(tmp)
+                tmp_lean = tmp_root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+                tmp_l2 = tmp_lean / "daoli-l2"
+                shutil.copytree(src_l2, tmp_l2)
+                # Symlink core subdirs so transitive import audit can resolve local modules
+                for sub in ("becoming", "generative-viability", "open-ontology", "constructive-synthesis",
+                            "scale-irreducibility", "deeper", "inquiry-root",
+                            "GenerativeCore.lean", "Depletion.lean"):
+                    src_p = dgd.LEAN_BASE / sub
+                    if src_p.exists():
+                        (tmp_lean / sub).symlink_to(src_p)
+                core_fp = tmp_l2 / "DaoliNativeKernel.lean"
+                core_fp.write_text(mutator(core_fp.read_text(encoding="utf-8")), encoding="utf-8")
+                errs, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
+                return errs
+
+        # 1. private theorem «生» must be caught by Firewall-2 lexical lock
+        errs_priv = run_with_mutated_core(lambda s: s + "\nprivate theorem «生» : True := trivial\n")
+        self.assertTrue(any("Native Firewall-2 lexical violation" in e and "生" in e for e in errs_priv), errs_priv)
+
+        # 2. Injected custom axiom must be caught
+        errs_ax = run_with_mutated_core(lambda s: s + "\naxiom fakeAx : False\n")
+        self.assertTrue(any("forbidden token 'axiom'" in e for e in errs_ax), errs_ax)
+
+        # 3. Real sorry placed after string containing "/-" must be caught by lexer-aware stripper
+        errs_sorry = run_with_mutated_core(lambda s: s + '\ndef mask := "/-"\n-- trick\ndef bad : False := sorry\n')
+        self.assertTrue(any("forbidden token 'sorry'" in e for e in errs_sorry), errs_sorry)
+
+        # 4. Forbidden Mathlib import in 0-axiom Core must be caught by transitive allowlist
+        errs_imp = run_with_mutated_core(lambda s: "import Mathlib.Data.Real.Basic\n" + s)
+        self.assertTrue(any("forbidden transitive periphery/Mathlib import" in e for e in errs_imp), errs_imp)
+
+        # 5. Commented-out @[app_unexpander «闭»] must be caught by Check 18 notation <-> unexpander parity
+        errs_unexp = run_with_mutated_core(
+            lambda s: s.replace("@[app_unexpander «闭»]", "-- @[app_unexpander «闭»]", 1)
+        )
+        self.assertTrue(any("scoped notation missing @[app_unexpander]" in e and "闭" in e for e in errs_unexp), errs_unexp)
+
+        # 6. Any source tamper (e.g. replacing «窗验无常证» body) must fail Check 17 SHA-256 receipt lock
+        errs_sha = run_with_mutated_core(lambda s: s + "\n-- tampered\n")
+        self.assertTrue(any("SHA-256 mismatch for daoli-l2/DaoliNativeKernel.lean" in e for e in errs_sha), errs_sha)
+
+        # 7. Comment-split import `import/-c-/Mathlib...` must be caught by block-comment whitespace separator
+        errs_cimp = run_with_mutated_core(lambda s: "import/-c-/Mathlib.Data.Real.Basic\n" + s)
+        self.assertTrue(any("forbidden transitive periphery/Mathlib import" in e for e in errs_cimp), errs_cimp)
+
+        # 8. `public import Mathlib...` must be caught by Check 17 import scanner
+        errs_pimp = run_with_mutated_core(lambda s: "public import Mathlib.Data.Real.Basic\n" + s)
+        self.assertTrue(any("forbidden transitive periphery/Mathlib import" in e for e in errs_pimp), errs_pimp)
+
+        # 9. Qualified Stratum-3 declaration `def Foo.«生»` must be caught by Firewall-2 lexical lock
+        errs_qdecl = run_with_mutated_core(lambda s: s + "\ndef Foo.«生» : True := trivial\n")
+        self.assertTrue(any("Native Firewall-2 lexical violation" in e and "生" in e for e in errs_qdecl), errs_qdecl)
+
+        # 10. `local notation "生x" => True` must be caught by Firewall-2 notation lock
+        errs_lnot = run_with_mutated_core(lambda s: s + '\nlocal notation "生x" => True\n')
+        self.assertTrue(any("Native Firewall-2 lexical violation: notation" in e and "生" in e for e in errs_lnot), errs_lnot)
+
+        # 11. Extra ASCII mirror pointing to an existing theorem must be caught
+        errs_xmir = run_with_mutated_core(
+            lambda s: s.replace("end EN.Core", "abbrev extra_bad_mirror := @«闭不推»\nend EN.Core", 1)
+        )
+        self.assertTrue(any("extra/duplicate ASCII mirror" in e for e in errs_xmir), errs_xmir)
+
+        # 12. Extra unmapped declaration inside Daoli.EN.Core must be caught
+        errs_xen = run_with_mutated_core(
+            lambda s: s.replace("end EN.Core", "abbrev unmapped_junk := True\nend EN.Core", 1)
+        )
+        self.assertTrue(any("extra/unmapped declaration(s) inside Daoli.EN.*" in e for e in errs_xen), errs_xen)
+
+        # 13. Specialized ASCII mirror `abbrev closed_along_closure := @«闭即所闭» Unit` must be caught
+        errs_spec = run_with_mutated_core(
+            lambda s: s.replace("abbrev closed_along_closure := @«闭即所闭»", "abbrev closed_along_closure := @«闭即所闭» Unit", 1)
+        )
+        self.assertTrue(
+            any("extra/unmapped declaration(s) inside Daoli.EN.*" in e or "ascii_mirror mismatch" in e for e in errs_spec),
+            errs_spec,
+        )
+
+        # 14. Injected `#eval` metaprogram must be caught
+        errs_eval = run_with_mutated_core(lambda s: s + '\n#eval IO.println "spoof"\n')
+        self.assertTrue(any("forbidden token '#eval'" in e for e in errs_eval), errs_eval)
+
+        # 15. Qualified unpinned glyph abbrev `abbrev Daoli.Native.«界核» : Prop := True` must be caught
+        errs_qabb = run_with_mutated_core(lambda s: s + "\nabbrev Daoli.Native.«界核» : Prop := True\n")
+        self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_qabb), errs_qabb)
+
+        # 16. Double-quote char literal `'"'` before `#eval` must be rejected
+        errs_char_eval = run_with_mutated_core(lambda s: s + '\ndef q : Char := \'"\'\n#eval IO.println "spoof"\n')
+        self.assertTrue(
+            any("forbidden character literal" in e or "forbidden token '#eval'" in e for e in errs_char_eval),
+            errs_char_eval,
+        )
+
+        # 17. Attributed glyph abbrev typed as Unexpander must be caught by Check 17 pinned_abbrev_names
+        errs_attr_abb = run_with_mutated_core(
+            lambda s: s + "\n@[app_unexpander Daoli.Native.«闭»]\nabbrev «界核» : Lean.PrettyPrinter.Unexpander := fun _ => throw ()\n"
+        )
+        self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_attr_abb), errs_attr_abb)
+
+        # 18. Interpolated strings (s! adjacent/whitespace/comment AND Macro.trace[...]) before `#eval` must be rejected
+        for variant in (
+            '\ndef sneaky := s!"{ /- " -/ }"\n#eval IO.println "spoof"\n',
+            '\ndef sneaky := s! "{ /- " -/ }"\n#eval IO.println "spoof"\n',
+            '\ndef sneaky := s!/-c-/"{ /- " -/ }"\n#eval IO.println "spoof"\n',
+            '\nopen Lean in def sneaky : MacroM Unit := do Macro.trace[Elab] "{ /- " -/ }"\n#eval IO.println "spoof"\n',
+        ):
+            errs_interp = run_with_mutated_core(lambda s, v=variant: s + v)
+            self.assertTrue(any("forbidden string literal outside scoped notation header" in e for e in errs_interp), errs_interp)
+
+        # 19. Raw string inside scoped notation header AND split-line `=>` header must be rejected by shared grammar
+        errs_raw_not = run_with_mutated_core(lambda s: s + '\nscoped notation:70 r"foo" => True\n')
+        self.assertTrue(any("forbidden raw string literal" in e for e in errs_raw_not), errs_raw_not)
+
+        errs_split_not = run_with_mutated_core(lambda s: s + '\nscoped notation:70 "foo"\n  => True\n')
+        self.assertTrue(any("must terminate with '=>' on the same line" in e for e in errs_split_not), errs_split_not)
+
+        errs_guil_arrow = run_with_mutated_core(lambda s: s + '\nscoped notation:70 "foo" «u₂=>»\n  => True\n')
+        self.assertTrue(
+            any("forbidden char/delimiter sequence inside guillemet" in e and "must terminate with '=>' on the same line" in " ".join(errs_guil_arrow) for e in errs_guil_arrow),
+            errs_guil_arrow,
+        )
+
+        # 20. Contradictory receipt counts (zeroed env_decls_audited / theorems_type_pinned / mirrors_verified) must fail Check 17
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            tmp_lean = tmp_root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+            tmp_l2 = tmp_lean / "daoli-l2"
+            shutil.copytree(src_l2, tmp_l2)
+            for sub in ("becoming", "generative-viability", "open-ontology", "constructive-synthesis",
+                        "scale-irreducibility", "deeper", "inquiry-root",
+                        "GenerativeCore.lean", "Depletion.lean"):
+                src_p = dgd.LEAN_BASE / sub
+                if src_p.exists():
+                    (tmp_lean / sub).symlink_to(src_p)
+            rec_fp = tmp_l2 / "daoli-native-verification.json"
+            rec_obj = json.loads(rec_fp.read_text(encoding="utf-8"))
+            core_rec = rec_obj["files"]["daoli-l2/DaoliNativeKernel.lean"]
+            core_rec["env_decls_audited"] = 0
+            core_rec["theorems_type_pinned"] = 0
+            core_rec["mirrors_verified"] = 0
+            rec_fp.write_text(json.dumps(rec_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+            errs_rec, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
+            self.assertTrue(any("env_decls_audited mismatch" in e for e in errs_rec), errs_rec)
+            self.assertTrue(any("theorems_type_pinned mismatch" in e for e in errs_rec), errs_rec)
+            self.assertTrue(any("mirrors_verified mismatch" in e for e in errs_rec), errs_rec)
 
 
 if __name__ == "__main__":

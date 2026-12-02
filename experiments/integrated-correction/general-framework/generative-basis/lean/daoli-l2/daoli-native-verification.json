@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.4.0",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "status": "passed",
+  "verified_utc": "2026-12-02T23:39:48Z",
+  "total_theorems": 61,
+  "total_abbrevs_pinned": 58,
+  "total_theorems_type_pinned": 17,
+  "total_unexpanders_roundtripped": 52,
+  "files": {
+    "daoli-l2/DaoliNativeKernel.lean": {
+      "sha256": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
+      "namespace": "Daoli.Native",
+      "expected_axiom_profile": "zero",
+      "theorem_count": 41,
+      "abbrevs_pinned": 33,
+      "pinned_abbrev_names": [
+        "不封",
+        "互逆",
+        "保序",
+        "借复",
+        "储",
+        "全序",
+        "全移",
+        "几",
+        "升标",
+        "及",
+        "可撤",
+        "同",
+        "同际",
+        "外补",
+        "守步",
+        "尽",
+        "所闭",
+        "拟确",
+        "无全合",
+        "核",
+        "独",
+        "界同",
+        "窗同",
+        "细",
+        "耗",
+        "自证",
+        "补",
+        "解锁",
+        "言",
+        "返",
+        "遗",
+        "闭",
+        "际"
+      ],
+      "theorems_type_pinned": 14,
+      "mirrors_verified": 41,
+      "unexpanders_roundtripped": 27,
+      "env_modules_count": 1202,
+      "env_decls_audited": 227,
+      "authored_defs_closed": true,
+      "separate_input_olean_audit": true,
+      "env_audit_passed": true,
+      "kernel_collect_axioms": true,
+      "type_pins_verified": true,
+      "warning_as_error": true,
+      "axioms": {
+        "闭之及": [],
+        "闭即所闭": [],
+        "核即自守": [],
+        "核为至大守": [],
+        "核即全步守": [],
+        "闭不推": [],
+        "同盲不可两全": [],
+        "同盲三判": [],
+        "闭证即标闭": [],
+        "拟确即分同": [],
+        "宽界必分盲": [],
+        "错局无全序": [],
+        "限秩必同": [],
+        "移遗不言": [],
+        "自指无全言": [],
+        "限态不尽异": [],
+        "步储补耗衡": [],
+        "偶环中和守核": [],
+        "闭核合一": [],
+        "窗验不证全": [],
+        "窗验无常证": [],
+        "独不推义": [],
+        "四盲合一": [],
+        "验独并锁": [],
+        "察转早于三限": [],
+        "撤接保返": [],
+        "返大于守": [],
+        "复耗必外补": [],
+        "并溃序守": [],
+        "中界在粗细间": [],
+        "常律二限步": [],
+        "私探破伪": [],
+        "借复守核": [],
+        "二步逾一步": [],
+        "谬证无全合": [],
+        "及尽即自证": [],
+        "裕足开界无封": [],
+        "码易律不异": [],
+        "无实皆可推": [],
+        "通而不封": [],
+        "四盾判真伪": []
+      }
+    },
+    "daoli-l2/DaoliNativePeriphery.lean": {
+      "sha256": "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106",
+      "namespace": "Daoli.NativePeriphery",
+      "expected_axiom_profile": "standard",
+      "theorem_count": 10,
+      "abbrevs_pinned": 13,
+      "pinned_abbrev_names": [
+        "交耦",
+        "倾",
+        "势",
+        "挽",
+        "易",
+        "渠",
+        "潜",
+        "熵",
+        "维",
+        "缓",
+        "耦储",
+        "距",
+        "险"
+      ],
+      "theorems_type_pinned": 1,
+      "mirrors_verified": 10,
+      "unexpanders_roundtripped": 13,
+      "env_modules_count": 5692,
+      "env_decls_audited": 85,
+      "authored_defs_closed": true,
+      "separate_input_olean_audit": true,
+      "env_audit_passed": true,
+      "kernel_collect_axioms": true,
+      "type_pins_verified": true,
+      "warning_as_error": true,
+      "axioms": {
+        "正渠不增距": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "非易孤不可传": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "对易即相通": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "非易实证": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "无差确可挽": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "险差即熵": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "潜即熵差": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "趋拐缓升": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "小耦环守核": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "逾耦环必逸": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "daoli-l2/DaoliNativeSynthesis.lean": {
+      "sha256": "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008",
+      "namespace": "Daoli.NativeSynthesis",
+      "expected_axiom_profile": "standard",
+      "theorem_count": 10,
+      "abbrevs_pinned": 12,
+      "pinned_abbrev_names": [
+        "信核",
+        "共衡",
+        "守策",
+        "折限",
+        "极熵",
+        "止时",
+        "步缩",
+        "穿障",
+        "自复",
+        "误熵",
+        "追核",
+        "阶率"
+      ],
+      "theorems_type_pinned": 2,
+      "mirrors_verified": 10,
+      "unexpanders_roundtripped": 12,
+      "env_modules_count": 5640,
+      "env_decls_audited": 80,
+      "authored_defs_closed": true,
+      "separate_input_olean_audit": true,
+      "env_audit_passed": true,
+      "kernel_collect_axioms": true,
+      "type_pins_verified": true,
+      "warning_as_error": true,
+      "axioms": {
+        "守信即有策": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "余足探乃守": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "自复即共衡": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "单偏止多偏": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "折足自协": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "正鞅随限误": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "止时下界熵": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "势障限穿率": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "协步界守核": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "逾步必逸": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  }
+}
