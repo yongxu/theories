@@ -11,17 +11,17 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T130650.810973Z",
+      "utc": "20261202T164633.825741Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
-      "notes": "Groups 1,2,5,6,7 + FS2 (Core L0/L1 Init-only, 601 closure modules / 579 core, 27752 thms / 39497 decls, 0 authored axioms, 458 generated injEq propext)"
+      "notes": "Groups 1,2,5,6,7 + FS2 + PT1 (Core L0/L1 Init-only, 605 closure modules / 583 core, 27874 thms / 39704 decls, 0 authored axioms, 469 generated injEq propext; includes Becoming.PassThroughDiscovery 17 thms / 40 decls)"
     },
     {
       "id": "linear-blankets",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_linear_blankets.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T132822.395916Z",
+      "utc": "20261202T172028.406341Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 2 (LinearBlankets, 62 thms, Std 3)"
@@ -71,7 +71,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133824.433487Z",
+      "utc": "20261202T175118.696533Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1.3 PauliCompatibility (7 thms, Std 3)"
@@ -81,7 +81,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133842.717264Z",
+      "utc": "20261202T175204.274749Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1.3 LayerJoins.Dephasing (11 thms, Std 3)"
@@ -91,7 +91,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133848.135625Z",
+      "utc": "20261202T175243.988079Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 1.2 GlobalTables (18 thms, Std 3)"
@@ -101,7 +101,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133122.415588Z",
+      "utc": "20261202T172559.408501Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 3 Core Kernel II (12 modules, Std 3)"
@@ -111,7 +111,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/check_constructive_synthesis.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T134318.506387Z",
+      "utc": "20261202T175315.375986Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 4 ConstructiveSynthesis (11 modules; ReflectiveCaptureAndOpenFuture [] axioms, Mathlib modules Std 3)"
@@ -121,7 +121,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/check_scale_irreducibility.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133906.319055Z",
+      "utc": "20261202T175309.629504Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 5 ScaleIrreducibility (5 modules; Core [] axioms 79 thms, L2/L3 Std 3)"
@@ -141,7 +141,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/check_open_ontology.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133924.673834Z",
+      "utc": "20261202T175324.813468Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 5 OpenOntology (6 modules; Core authored [] axioms, OperatorTower Std 3)"
@@ -151,7 +151,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/check_concern_emergence.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T135008.806544Z",
+      "utc": "20261202T175710.716983Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
       "notes": "Group 6.2 OpenConcern (8 modules; Core authored [] axioms, OperatorConcern Std 3)"
@@ -161,7 +161,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T135949.767719Z",
+      "utc": "20261202T180806.322757Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "Auxiliary main receipt covering GenerativeViability modules cited across portfolio"
@@ -171,7 +171,7 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133045.424970Z",
+      "utc": "20261202T172519.939295Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "Auxiliary main receipt covering ObservationalFidelity cited across portfolio"
@@ -181,36 +181,33 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/check_resource_spectrum.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T130722.721620Z",
+      "utc": "20261202T180027.804576Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "FS1 landed onto main via FS-TRAIN (dc6c9921d7): AsymptoticSpectrum (95 thms / 132 decls) + SharedObservationGeometry (44 thms / 73 decls) = 139 thms (205 decls), Std 3"
-    }
-  ],
-  "companion_receipts": [
-    {
-      "id": "OB1",
-      "workstream": "OverlappingBoundaries",
-      "branch": "antigravity/ob1-overlapping-boundaries-20261202",
-      "commit": "e5f1ceb81f",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
-      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/check_overlapping_boundaries.py",
-      "utc": "20261202T133334.451665Z",
-      "status": "companion-verified",
-      "notes": "Pinned at OB1 commit e5f1ceb81f (OB2 later stacked on worktree HEAD): Core (9 thms / 18 decls, [] authored axioms, *.injEq propext) + DynamicsAndRegimes (10 thms / 15 decls, Std 3)."
     },
     {
-      "id": "PT1",
-      "workstream": "PassThrough (OperationalDichotomy & WaldChernoffBridge) + Becoming.PassThroughDiscovery",
-      "branch": "antigravity/passthrough-discovery-20261202",
-      "commit": "007ac7919e",
+      "id": "overlapping-boundaries",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
+      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/check_overlapping_boundaries.py",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261202T180028.476529Z",
+      "expected_status": "passed",
+      "dossier_group_0_core_15": false,
+      "notes": "OB1 + OB2 landed on main via OB-TRAIN (6f2db6b244): OverlappingBoundaries.Core (9 thms / 18 decls, [] authored axioms, *.injEq propext) + DynamicsAndRegimes (10 thms / 15 decls, Std 3) + OB2 StoppingConflictCore (9 thms / 16 decls, [] axioms) + StoppingConflictDynamics (8 thms / 12 decls, Std 3) = 36 thms / 61 decls / 157 env constants (PP1 cites 33 OB1 decls; OB2 cited in Paper 4)"
+    },
+    {
+      "id": "pass-through",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/check_pass_through.py",
-      "utc": "20261202T134922.890374Z",
-      "status": "companion-verified-split",
-      "notes": "Split PT1 state at 007ac7919e: PassThrough.* (50 decls / 35 thms, Std 3) verified via pass-through-verification.json (191/191 SHA-256); Becoming.PassThroughDiscovery (40 decls / 17 thms, 0 axioms) direct-Lean compiled without Becoming.lean import or receipt (companion-compiled-unreceipted)."
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261202T180027.946021Z",
+      "expected_status": "passed",
+      "dossier_group_0_core_15": false,
+      "notes": "PT1 PassThrough.* landed on main: PassThrough.OperationalDichotomy (18 thms / 28 decls, Std 3) + PassThrough.WaldChernoffBridge (17 thms / 22 decls, Std 3) = 35 thms / 50 decls"
     }
   ],
+  "companion_receipts": [],
   "lean_theorems": [
     {
       "id": "Becoming.Amounts",
@@ -1661,7 +1658,7 @@
       "id": "Becoming.Flow.Acting",
       "module": "Becoming.Flow",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
-      "line": 300,
+      "line": 301,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -1732,7 +1729,7 @@
       "id": "Becoming.Flow.given",
       "module": "Becoming.Flow",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
-      "line": 281,
+      "line": 282,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -1811,7 +1808,7 @@
       "id": "Becoming.Flow.taken",
       "module": "Becoming.Flow",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
-      "line": 277,
+      "line": 278,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -2400,7 +2397,7 @@
       "id": "Becoming.Learning.diagonal_misses",
       "module": "Becoming.Learning",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
-      "line": 298,
+      "line": 299,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -2415,7 +2412,7 @@
       "id": "Becoming.Learning.diagonal_open",
       "module": "Becoming.Learning",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
-      "line": 325,
+      "line": 326,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -2430,7 +2427,7 @@
       "id": "Becoming.Learning.no_prefix_fixes_next",
       "module": "Becoming.Learning",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
-      "line": 236,
+      "line": 237,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3115,7 +3112,7 @@
       "id": "Becoming.PremiseRecognition.archEnforced_slack_handoff",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 982,
+      "line": 983,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3130,7 +3127,7 @@
       "id": "Becoming.PremiseRecognition.conePlantPortObs",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1195,
+      "line": 1196,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -3145,7 +3142,7 @@
       "id": "Becoming.PremiseRecognition.cone_plant_fiber_split",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1225,
+      "line": 1226,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3160,7 +3157,7 @@
       "id": "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1242,
+      "line": 1243,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3175,7 +3172,7 @@
       "id": "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1143,
+      "line": 1144,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3190,7 +3187,7 @@
       "id": "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1071,
+      "line": 1072,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3205,7 +3202,7 @@
       "id": "Becoming.PremiseRecognition.monitorVerdict_never_true",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 958,
+      "line": 959,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3220,7 +3217,7 @@
       "id": "Becoming.PremiseRecognition.no_green_light_from_agreement",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1375,
+      "line": 1376,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3235,7 +3232,7 @@
       "id": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1406,
+      "line": 1409,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3250,7 +3247,7 @@
       "id": "Becoming.PremiseRecognition.witnessPortMonitor",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1256,
+      "line": 1257,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -3265,7 +3262,7 @@
       "id": "Becoming.PremiseRecognition.witness_port_promotes_class3_to_class2",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1321,
+      "line": 1322,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3280,7 +3277,7 @@
       "id": "Becoming.PremiseRecognition.zero_headroom_no_early_refutation",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1094,
+      "line": 1095,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -7391,7 +7388,7 @@
       "id": "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting",
       "module": "OperationalSpace.PureMarginalFactorization",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
-      "line": 882,
+      "line": 883,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -7856,7 +7853,7 @@
       "line": 68,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "BoundarySystem",
@@ -7875,7 +7872,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlapPushbackParams",
@@ -7894,7 +7891,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.WholeSituationSpec",
@@ -7913,7 +7910,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.WholeSituationSpec.toGameSpec",
@@ -7928,7 +7925,7 @@
       "line": 371,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.absolute_viability_both_rise_witness",
@@ -7943,7 +7940,7 @@
       "line": 86,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.blindSustenance",
@@ -7958,7 +7955,7 @@
       "line": 130,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.blindSustenance_disjoint_perceived_witness",
@@ -7973,7 +7970,7 @@
       "line": 116,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.blindWitnessSysA",
@@ -7988,7 +7985,7 @@
       "line": 123,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.blindWitnessSysB",
@@ -8003,7 +8000,7 @@
       "line": 94,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.blind_sustenance_overlap_ends_both",
@@ -8022,7 +8019,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.effectiveGain",
@@ -8041,7 +8038,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.effectiveGain_nonneg",
@@ -8060,7 +8057,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.effectiveGain_pos",
@@ -8079,7 +8076,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.effectiveGain_zero_friction",
@@ -8098,7 +8095,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.effectiveTemptation",
@@ -8117,7 +8114,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.friction_flips_identical_sensitivity_from_escalation_to_viability",
@@ -8132,7 +8129,7 @@
       "line": 418,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.interface_gating_coexistence_and_predation_wall",
@@ -8147,7 +8144,7 @@
       "line": 209,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.narrowOverlapAccess",
@@ -8162,7 +8159,7 @@
       "line": 82,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.overWideDefended",
@@ -8177,7 +8174,7 @@
       "line": 193,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.overlap_feasibility_iff_reachable_provision",
@@ -8196,7 +8193,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.overlap_pushback_damped_certifies_kernel",
@@ -8215,7 +8212,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.overlap_pushback_undamped_escapes",
@@ -8234,7 +8231,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.overlapping_boundaries_four_regime_synthesis",
@@ -8249,7 +8246,7 @@
       "line": 151,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.overwide_symbolic_imposition_vs_plurality",
@@ -8264,7 +8261,7 @@
       "line": 74,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.perceivedOverlap",
@@ -8279,7 +8276,7 @@
       "line": 342,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.relative_position_trap_vs_absolute_viability",
@@ -8298,7 +8295,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.strong_passthrough_eliminates_one_shot_temptation",
@@ -8313,7 +8310,7 @@
       "line": 78,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.sustenanceOverlap",
@@ -8328,7 +8325,7 @@
       "line": 214,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.widenedOverlapAccess",
@@ -8343,7 +8340,7 @@
       "line": 225,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.widening_boundary_resolves_rival_overlap",
@@ -8358,7 +8355,7 @@
       "line": 328,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.Core.widening_rival_overlap_witness",
@@ -8377,7 +8374,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.wider_coupling_flips_cooperation_threshold",
@@ -8396,7 +8393,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.DynamicsAndRegimes.wider_passthrough_lowers_deltaCrit",
@@ -12594,8 +12591,8 @@
       "line": 55,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.applyStack",
         "applyStack"
@@ -12609,8 +12606,8 @@
       "line": 59,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.foldl_append_pure",
         "foldl_append_pure"
@@ -12624,8 +12621,8 @@
       "line": 66,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.applyStack_append",
         "applyStack_append"
@@ -12639,8 +12636,8 @@
       "line": 72,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.bottleneck_merges_deep",
         "bottleneck_merges_deep"
@@ -12654,8 +12651,8 @@
       "line": 83,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.bottleneck_refutes_deep_uniform",
         "bottleneck_refutes_deep_uniform"
@@ -12669,8 +12666,8 @@
       "line": 105,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.augmentWithCopy",
         "augmentWithCopy"
@@ -12684,8 +12681,8 @@
       "line": 110,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.copy_preserves_fiber",
         "copy_preserves_fiber"
@@ -12699,8 +12696,8 @@
       "line": 121,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.redundant_copy_cannot_restore_uniform",
         "redundant_copy_cannot_restore_uniform"
@@ -12714,8 +12711,8 @@
       "line": 131,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.augmentWithBypass",
         "augmentWithBypass"
@@ -12729,8 +12726,8 @@
       "line": 137,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.bypass_restores_uniform_iff",
         "bypass_restores_uniform_iff"
@@ -12744,8 +12741,8 @@
       "line": 153,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.bypass_separates_conflict",
         "bypass_separates_conflict"
@@ -12759,8 +12756,8 @@
       "line": 168,
       "kind": "inductive",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.ProbeAct",
         "ProbeAct"
@@ -12774,8 +12771,8 @@
       "line": 174,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "DiscoveryConfig",
         "PassThroughDiscovery.DiscoveryConfig"
@@ -12789,8 +12786,8 @@
       "line": 185,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "EpisodeStart",
         "PassThroughDiscovery.EpisodeStart"
@@ -12804,8 +12801,8 @@
       "line": 192,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.tick0Obs",
         "tick0Obs"
@@ -12819,8 +12816,8 @@
       "line": 196,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.probeReading",
         "probeReading"
@@ -12834,8 +12831,8 @@
       "line": 202,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.probeReserveDraw",
         "probeReserveDraw"
@@ -12849,8 +12846,8 @@
       "line": 208,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.targetResponse",
         "targetResponse"
@@ -12864,8 +12861,8 @@
       "line": 213,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.terminalDraw",
         "terminalDraw"
@@ -12879,8 +12876,8 @@
       "line": 217,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.startReserve",
         "startReserve"
@@ -12894,8 +12891,8 @@
       "line": 221,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.totalEpisodeDraw",
         "totalEpisodeDraw"
@@ -12909,8 +12906,8 @@
       "line": 225,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "HandoffState",
         "PassThroughDiscovery.HandoffState"
@@ -12924,8 +12921,8 @@
       "line": 231,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.runTick0",
         "runTick0"
@@ -12939,8 +12936,8 @@
       "line": 237,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.visibleHistory",
         "visibleHistory"
@@ -12954,8 +12951,8 @@
       "line": 242,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.eraseProbeSample",
         "eraseProbeSample"
@@ -12969,8 +12966,8 @@
       "line": 248,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "HistoryPolicy",
         "PassThroughDiscovery.HistoryPolicy"
@@ -12984,8 +12981,8 @@
       "line": 254,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "EpisodeWin",
         "PassThroughDiscovery.EpisodeWin"
@@ -12999,8 +12996,8 @@
       "line": 260,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.UniformHistoryWin",
         "UniformHistoryWin"
@@ -13014,8 +13011,8 @@
       "line": 264,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "HeadroomAdequate",
         "PassThroughDiscovery.HeadroomAdequate"
@@ -13029,8 +13026,8 @@
       "line": 270,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.standardDiscoveryConfig",
         "standardDiscoveryConfig"
@@ -13044,8 +13041,8 @@
       "line": 278,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.standardDiscoveryConfig_adequate",
         "standardDiscoveryConfig_adequate"
@@ -13059,8 +13056,8 @@
       "line": 284,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.always_probe_fails_nominal",
         "always_probe_fails_nominal"
@@ -13074,8 +13071,8 @@
       "line": 313,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.passive_fails_split",
         "passive_fails_split"
@@ -13089,8 +13086,8 @@
       "line": 333,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.redundant_probe_fails_split",
         "redundant_probe_fails_split"
@@ -13104,8 +13101,8 @@
       "line": 353,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.endogenousDiscoveryPolicy",
         "endogenousDiscoveryPolicy"
@@ -13119,8 +13116,8 @@
       "line": 366,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.endogenous_discovery_wins",
         "endogenous_discovery_wins"
@@ -13134,8 +13131,8 @@
       "line": 392,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.discovery_headroom_cliff",
         "discovery_headroom_cliff"
@@ -13149,8 +13146,8 @@
       "line": 415,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.exists_uniform_win_iff_split_fits",
         "exists_uniform_win_iff_split_fits"
@@ -13164,8 +13161,8 @@
       "line": 434,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.handoff_erasure_refutes",
         "handoff_erasure_refutes"
@@ -13179,8 +13176,8 @@
       "line": 462,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-compiled-unreceipted",
-      "receipt": null,
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "PassThroughDiscovery.endogenous_discovery_handoff_separation",
         "endogenous_discovery_handoff_separation"
@@ -13198,7 +13195,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel",
@@ -13217,7 +13214,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel_apply",
@@ -13236,7 +13233,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel_baseDist_upper",
@@ -13255,7 +13252,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.baseNorm_sub_le_add",
@@ -13274,7 +13271,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualChannel_baseDist_lower",
@@ -13293,7 +13290,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.bitFlipChannel",
@@ -13312,7 +13309,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.boolDirac",
@@ -13331,7 +13328,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.boolDirac_baseDist_eq_one",
@@ -13350,7 +13347,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.bitFlip_residual_attains_lower",
@@ -13369,7 +13366,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.bitFlip_half_collapses",
@@ -13388,7 +13385,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.ResidualLayer",
@@ -13407,7 +13404,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.ResidualLayer.toChannel",
@@ -13426,7 +13423,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.composeResidualStack",
@@ -13445,7 +13442,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.composeResidualStack_nil",
@@ -13464,7 +13461,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.composeResidualStack_cons",
@@ -13483,7 +13480,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.prod_one_sub_ge_one_sub_sum",
@@ -13502,7 +13499,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualStack_baseDist_lower_prod",
@@ -13521,7 +13518,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualStack_baseDist_uniform_floor",
@@ -13540,7 +13537,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.operational_passthrough_dichotomy",
@@ -13559,7 +13556,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVecMap",
@@ -13578,7 +13575,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "IsLipBound",
@@ -13597,7 +13594,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.ResidualVecLayer",
@@ -13616,7 +13613,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.applyVecStack",
@@ -13635,7 +13632,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVec_bilipschitz_lower",
@@ -13654,7 +13651,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVec_bilipschitz_upper",
@@ -13673,7 +13670,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVecStack_lower_prod",
@@ -13692,7 +13689,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residualVecStack_uniform_floor",
@@ -13711,7 +13708,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "OperationalDichotomy.residual_cancellation_wall",
@@ -13730,7 +13727,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.binaryKL_ge_two_sq",
@@ -13749,7 +13746,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDist_pinsker",
@@ -13768,7 +13765,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "ClassicalResidualLayer",
@@ -13787,7 +13784,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "ClassicalResidualLayer.toResidualLayer",
@@ -13806,7 +13803,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalLayer",
@@ -13825,7 +13822,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDistToState_applyClassicalLayer",
@@ -13844,7 +13841,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalStack",
@@ -13863,7 +13860,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDistToState_applyClassicalStack",
@@ -13882,7 +13879,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalLayer_weight",
@@ -13901,7 +13898,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.applyClassicalLayer_absCont",
@@ -13920,7 +13917,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.residualStack_preserves_absCont",
@@ -13939,7 +13936,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.residualStack_actionKL_uniform_floor",
@@ -13958,7 +13955,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.residualStack_maxActionKL_uniform_floor",
@@ -13977,7 +13974,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.divergence_le_sq_div",
@@ -13996,7 +13993,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep",
@@ -14015,7 +14012,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_weight",
@@ -14034,7 +14031,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_iter_diff",
@@ -14053,7 +14050,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_iter_lower",
@@ -14072,7 +14069,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.finDist_sum_sq_diff_le_four",
@@ -14091,7 +14088,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.depolarizeStep_actionKL_upper",
@@ -14110,7 +14107,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.bottleneck_depth_breaks_competing_clocks",
@@ -14129,7 +14126,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "aliases": [
         "WaldChernoffBridge.passthrough_preserves_dist_yet_unaligned_ignores",
@@ -14459,7 +14456,7 @@
       "id": "Becoming.PremiseRecognition.PremiseClass",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 909,
+      "line": 910,
       "kind": "inductive",
       "axiom_profile": [],
       "status": "main",
@@ -14474,7 +14471,7 @@
       "id": "Becoming.PremiseRecognition.BoundedLinearReserve",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1003,
+      "line": 1004,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -15762,7 +15759,7 @@
     },
     {
       "id": "PT2-PASSTHROUGH-CANCELLATION-LAB",
-      "tier": "Tier 3 (companion-verified synthetic stress lab)",
+      "tier": "Tier 3 (main synthetic stress lab)",
       "name": "Pass-through vs. cancellation synthetic nonlinear stress lab (N=60 seeds x 4 depths x 4 arms, 960 nets)",
       "files": [
         "experiments/passthrough-cancellation-lab/README.md",
@@ -15771,12 +15768,11 @@
         "experiments/passthrough-cancellation-lab/RESULTS.md",
         "experiments/passthrough-cancellation-lab/RESULTS.json"
       ],
-      "status": "companion-verified-pt",
-      "branch": "antigravity/passthrough-discovery-20261202",
+      "status": "main",
       "commit": "e5234f87b2",
       "freeze_commit": "9e3ade99c8",
       "key_metrics": "W1 SUPPORTED (bounded min delta_reserve 0.9728 >= 0.400, 60W/0L/0T vs bottleneck_mlp p=8.67e-19); W2 FALSIFIED (25W/0L/35T vs bottleneck_mlp p=2.98e-8, yet 0W/0L/60T tie vs unconstrained_resnet p=1.0, both 0/60 collapse at L=12); W3 SUPPORTED (unaligned min delta_reserve 0.9312, 57W/0L/3T survival p=6.94e-18, 57/60 = 95.0% collapse).",
-      "caveats": "Synthetic 14-epoch Xavier-initialized SGD stress lab; unconstrained_resnet stayed off adversarial cancellation manifold (mean_sum_frobenius 29.06, ~2x higher task MSE 0.0818 vs 0.0407).",
+      "caveats": "Landed on main (freeze 9e3ade99c8, execution e5234f87b2). Synthetic 14-epoch Xavier-initialized SGD stress lab; unconstrained_resnet stayed off adversarial cancellation manifold (mean_sum_frobenius 29.06, ~2x higher task MSE 0.0818 vs 0.0407).",
       "metric_assertions": [
         {
           "type": "json",
