@@ -131,7 +131,7 @@
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-extension",
-      "description": "Finite-dimensional non-commutative Type I operator algebra, CPTP quantum channels, odd-prime Heisenberg-Weyl irreducibility, and n-qubit Pauli span (QuantumOperatorLayer 7 submodules + root; QuantumMultiBody 3 submodules + root) recovering classical probability via commutative subalgebras.",
+      "description": "Finite-dimensional non-commutative Type I operator algebra, CPTP quantum channels, odd-prime Heisenberg-Weyl irreducibility, n-qubit Pauli span, and coordinate Hilbert tensor coherence & Kronecker naturality (QuantumOperatorLayer 7 submodules + root; QuantumMultiBody 4 submodules + root) recovering classical probability via commutative subalgebras.",
       "modules": [
         "QuantumOperatorLayer",
         "QuantumMultiBody"

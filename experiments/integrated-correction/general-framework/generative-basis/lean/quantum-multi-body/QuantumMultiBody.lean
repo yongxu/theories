@@ -1,6 +1,7 @@
 import QuantumMultiBody.HeisenbergWeyl
 import QuantumMultiBody.MultiQubitPauli
 import QuantumMultiBody.OperationalBridge
+import QuantumMultiBody.HilbertTensor
 
 /-!
 # Multi-Body Quantum Operators & Operational Bridges (`QuantumMultiBody`)
@@ -15,4 +16,9 @@ import QuantumMultiBody.OperationalBridge
    disturbance, complete prime visibility vs. multi-qubit subsystem commutant blindness & widening
    healing (`OperationalSpace.Models.QuantumL3` + `QuantumOperatorLayer.SubalgebraBoundary`), and
    Firewall 2 (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`).
+4. `QuantumMultiBody.HilbertTensor` — finite-coordinate Hilbert spaces (`EuclideanSpace ℂ ι`),
+   Mac Lane symmetric monoidal coherence isometries & adjoints, Kronecker functoriality, isometric
+   tensor-product comparison & naturality (`coordHilbTensorIso_kronecker_naturality`), composite
+   unitary channel `baseDist` / `prodState` bridges in `OperationalSpace.Models.QuantumL3`, and
+   `(n + m)`-qubit Pauli tensor append (`pauliNMat_append`).
 -/

@@ -49,6 +49,7 @@ SUBMODULES = [
     "QuantumMultiBody.HeisenbergWeyl",
     "QuantumMultiBody.MultiQubitPauli",
     "QuantumMultiBody.OperationalBridge",
+    "QuantumMultiBody.HilbertTensor",
 ]
 QMB_MODULES = SUBMODULES + [TARGET]
 FROZEN_ROOTS = ("Becoming", "OperationalSpace", "QuantumOperatorLayer")
@@ -103,7 +104,11 @@ SCOPE = (
     "full M_{2^n}(C) Pauli basis span, and locality/factorization); "
     "QuantumMultiBody.OperationalBridge (wiring Pauli incompatibility & single-site/two-site commutant "
     "blindness into OperationalSpace.Models.QuantumL3, QuantumOperatorLayer.SubalgebraBoundary, and "
-    "Becoming.Kernel.Modal.ParamIndep without modifying frozen modules); and import-only root QuantumMultiBody."
+    "Becoming.Kernel.Modal.ParamIndep without modifying frozen modules); "
+    "QuantumMultiBody.HilbertTensor (concrete coordinate Hilbert spaces, Mac Lane symmetric monoidal "
+    "coherence isometries & adjoints, Kronecker functoriality, isometric tensor-product comparison & "
+    "Kronecker naturality, composite unitary channel baseDist/prodState bridges into QuantumL3, and "
+    "(n+m)-qubit Pauli word tensor append); and import-only root QuantumMultiBody."
 )
 
 

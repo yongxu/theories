@@ -234,11 +234,11 @@
 
 ## 早先各文件夹后来如何
 
-对照表对读十六个早先的理论文件夹、十二个思想领域与本论，共提出 1186 条对应。它对一份随机样本的复核「82.6% sound, 14.2% with a label or role error and 3.2% with a reading error」（估计全部 1183 条中 82.6% 成立，14.2% 标签或角色有误，3.2% 读法有误；[怎样核对的](becoming/results/atlas/CROSSWALK.zh.md)）。[文件夹索引](README.md)给出每个文件夹的计数，[对照表](becoming/results/atlas/CROSSWALK.zh.md)给出每一条。*新读法*（fresh-reading）是说本论并不陈述这一联系，而是读者在那里提出它。
+对照表对读十六个早先的理论文件夹、十二个思想领域与本论，共提出 1187 条对应。它对一份随机样本的复核「82.6% sound, 14.2% with a label or role error and 3.2% with a reading error」（估计全部 1183 条中 82.6% 成立，14.2% 标签或角色有误，3.2% 读法有误；[怎样核对的](becoming/results/atlas/CROSSWALK.zh.md)）。[文件夹索引](README.md)给出每个文件夹的计数，[对照表](becoming/results/atlas/CROSSWALK.zh.md)给出每一条。*新读法*（fresh-reading）是说本论并不陈述这一联系，而是读者在那里提出它。
 
 | 承继 | 部分承继 | 改变 | 仅存于历史 | 未承继 | 新读法 |
 |---:|---:|---:|---:|---:|---:|
-| 5 | 492 | 189 | 20 | 103 | 377 |
+| 5 | 492 | 189 | 20 | 103 | 378 |
 
 每个早先的文件夹：它所取材料的日期跨度，据文件夹中的文字确定（一位找出两端，后来的读者指出其中十一个有误，已更正：[这次读取](../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-spine/reads/folder-dates.json)），两端各链到其所在行（某行只给出来源的时段时，取其末端）；它在对照表中的类别与主张数；以及它画出的主张最多对照的本论两部分（一条主张对照几个部分，就在每一部分各计一次；并列时取章号较小者），按连接图的计数：
 

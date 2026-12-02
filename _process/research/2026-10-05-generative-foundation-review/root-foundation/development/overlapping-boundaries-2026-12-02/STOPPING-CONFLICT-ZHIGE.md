@@ -49,12 +49,15 @@ When overlapping systems differ sharply in strength (`asymmetric_power_coalition
 2. **Restraint from strength via complementarity (`assimilation_collapses_while_plurality_survives`):** even a dominant system loses joint fiber headroom and breaches reserve margins when it imposes uniformity rather than preserving distinct complementary ontologies.
 3. **The honest Firewall-2 limit (`Clearing.greatest_continues` + `Clearing.loss_needs_significance`):** where a dominant system (`clearer`) does *not* causally depend on what it drains and faces no coalition check, it remains active and supported at every step while ending `dweller`. Counting that loss requires an evaluative orientation (`Unrestricted` / Stratum 3 `生生`), never bare mechanics alone.
 
-### Pillar 5 — Observable Inquiry & Anti-Schmitt Exception (`SB1` Harvest)
-Harvested from `repos/生生不息` (`Sincerity` + `X_反施密特`) into `0`-axiom `Init`-only `OverlappingBoundaries.ObservableInquiryAndException`:
+### Pillar 5 — Observable Inquiry, Anti-Mind-Reading & Anti-Schmitt Exception (`SB1` Deep Harvest)
+Harvested from `repos/生生不息` (`Sincerity`, `X_反施密特`, `W_非道之形式`, and `四界不混同 · 测量推感`) into `0`-axiom `Init`-only `OverlappingBoundaries.ObservableInquiryAndException`:
 1. **Anti-mind-reading (observable quotient blindness, `mindreading_verdict_refuted_on_agreeing_observables`):** whenever outer observables fail to distinguish inner states, `Becoming.Kernel.Modal.agree_refutes_closed_cert` proves no certificate respecting observable agreement can be sound and complete for inner states.
 2. **Coherence vs. truth Firewall 2 (`observable_consistency_not_entails_truth`):** an observable coherence predicate (`observableCoherenceLaw`, independent of outer target truth via `ParamIndep`) never entails that observable coherence guarantees external truth.
-3. **Inquiry hold vs. verdict escalation (`verdict_escalation_loses_openFuture`, `inquiry_hold_preserves_openFuture`, `inquiry_pause_widens_headroom_over_verdict`):** binary verdict escalation locks into `.permanentBreak`, staying inside a static guard while permanently closing `AG EF` reachability to `.alignedTarget`, whereas bounded inquiry hold preserves `OpenFuture` and widens `Viability.Kernel` headroom via `HoldBeforeSteering`.
-4. **Anti-Schmitt friend–enemy binary & exception puncture (`friend_enemy_binary_closes_reopening_middle`, `exception_puncture_breaks_symmetric_viability`, `anti_schmitt_dynamics_not_entails_normative`):** classifying interactions into `IsFriendEnemyBinary` (`grimTriggerWar` case) permanently closes the reopening peace middle, a unilateral exception draw above healthy surplus breaks symmetric `careFieldGate` viability even on healthy states, and Firewall 2 (`ParamIndep`) keeps dynamics open to normative evaluation rather than deriving enemy-exclusion as necessity.
+3. **Graded observable `T–E` alignment & asymptotic cultivation (`observableMatchCount_le`, `observableMatchCount_eq_iff_pointwise`, `asymptotic_cultivation_monotone_never_perfect`):** instead of binary pass/fail verdicts ("sincere" vs. "liar"), observable word–deed alignment is graded in `[0, n]`, agrees with pointwise equality only at the upper endpoint `n`, and admits strictly monotone improvement across infinite horizons without requiring retroactive binary perfection.
+4. **Observation sovereignty & consent gating (`ConsentGatedBoundary`, `unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy`):** when internal inspection lacks consent, observation-closed classifiers remain mathematically incomplete across inner splits while `NonPossessiveSupport.openInterface_preserves_internal_autonomy` protects interior `Viability.Kernel` behind voluntary outer ports.
+5. **Inquiry hold vs. verdict escalation (`verdict_escalation_loses_openFuture`, `inquiry_hold_preserves_openFuture`, `inquiry_pause_widens_headroom_over_verdict`):** binary verdict escalation locks into `.permanentBreak`, staying inside a static guard while permanently closing `AG EF` reachability to `.alignedTarget`, whereas bounded inquiry hold preserves `OpenFuture` and widens `Viability.Kernel` headroom via `HoldBeforeSteering`.
+6. **Schmitt three-pillar unification & Anti-Schmitt = Anti-Moloch (`friend_enemy_binary_closes_reopening_middle`, `schmitt_three_pillars_break_symmetric_open_order`, `anti_schmitt_dynamics_not_entails_normative`):** friend–enemy binary classification (`IsFriendEnemyBinary`), sovereign decisionist asymmetry (`IsDecisionistAsymmetry`), and unilateral state of exception (`IsStateOfException`) share one structural root—breaking symmetric rule universalizability (`careFieldGate`). Punched exceptions are the exact enabling condition for Moloch race-to-the-bottom externality drain below `floor` in bounded finite steps (`sharedPool_uncond_breaches`), whereas symmetric `careFieldGate` preserves `Viability.Kernel`. Universalizing unlimited partisan retaliation collapses **both** combatants below `floor` (`partisan_total_war_collapses_both_sides`), and plural middle reopening (`止戈`) separates cleanly from both friend–enemy lock and uniform absorbing capture (`plural_coexistence_separates_from_uniform_capture`), while Firewall 2 (`ParamIndep`) refuses to smuggle normative imperatives out of bare dynamics.
+7. **Design boundary — Four Non-Conflated Registers (`感 ≠ 测 ≠ 量 ≠ 推`):** following `四界不混同` in design and crosswalk without adding tautological enum boilerplate to Lean, `感` (situated responsiveness inside an unfolding) ≠ `测` (finite probe / boundary intervention) ≠ `量` (graded counting on `[0, n]` or real metrics) ≠ `推` (deductive inference inside a closed model)—matching Rule 2 (`PremiseRecognition`, finite passing prefixes never certify eternal premise satisfaction) and Firewall 2 (`EvaluativeIndependence`, bare mechanics never settle significance).
 
 ---
 
@@ -62,9 +65,9 @@ Harvested from `repos/生生不息` (`Sincerity` + `X_反施密特`) into `0`-ax
 
 - **Command:** `lake +leanprover/lean4:v4.30.0-rc2 build OverlappingBoundaries && python3 -OB .../check_overlapping_boundaries.py`
 - **Status:** `passed` (`python_optimize: true`, Lean `v4.30.0-rc2`, Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`)
-- **Receipt UTC:** `20261202T192431.298347Z`
-- **Retained run:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192431.298347Z`
-- **Package totals:** `50` theorems, `85` declarations, `202` module environment constants across `6` modules (`0` source-private declarations, `0` compiler-private constants, `"zero_axiom_modules_actual_axioms": []`).
+- **Receipt UTC:** `20261202T204237.469552Z`
+- **Retained run:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T204237.469552Z`
+- **Package totals:** `62` theorems, `103` declarations, `253` module environment constants across `6` modules (`0` source-private declarations, `0` compiler-private constants, `"zero_axiom_modules_actual_axioms": []`).
 
 | Module | Layer | Theorems | Declarations | Env constants | Actual axioms |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -72,5 +75,5 @@ Harvested from `repos/生生不息` (`Sincerity` + `X_反施密特`) into `0`-ax
 | `OverlappingBoundaries.DynamicsAndRegimes` | `L2-overlapping-boundaries` | `10` | `15` | `67` | `Classical.choice`, `Quot.sound`, `propext` |
 | `OverlappingBoundaries.StoppingConflictCore` | `L1-zero-axiom` | `9` | `16` | `37` | `[]` |
 | `OverlappingBoundaries.StoppingConflictDynamics` | `L2-overlapping-boundaries` | `8` | `12` | `16` | `Classical.choice`, `Quot.sound`, `propext` |
-| `OverlappingBoundaries.ObservableInquiryAndException` | `L1-zero-axiom` | `14` | `24` | `45` | `[]` |
+| `OverlappingBoundaries.ObservableInquiryAndException` | `L1-zero-axiom` | `26` | `42` | `96` | `[]` |
 | `OverlappingBoundaries` (root import) | `L2-overlapping-boundaries` | `0` | `0` | `0` | `[]` |

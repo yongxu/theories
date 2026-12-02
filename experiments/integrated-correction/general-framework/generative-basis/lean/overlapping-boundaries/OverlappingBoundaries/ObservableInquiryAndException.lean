@@ -44,7 +44,22 @@ L1 relational harvest joining two structural mechanisms from May 2026 (`Sincerit
      that dynamical collapse of friend–enemy / exception-punctured rules entails no normative or
      political target without an explicit evaluative premise (Firewall 2).
 
-4. **Unified synthesis:** `observable_inquiry_and_anti_schmitt_synthesis`.
+4. **Graded Observable Alignment, Observation Sovereignty, & Anti-Moloch / Partisan Dual Collapse (`SB1` Deep Dive):**
+   - `observableMatchCount`, `observableMatchCount_le`, `observableMatchCount_eq_iff_pointwise`,
+     and `asymptotic_cultivation_monotone_never_perfect`: graded `T–E` trajectory alignment without
+     binary pass/fail traps.
+   - `ConsentGatedBoundary` & `unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy`:
+     unconsented outer auditing cannot classify inner predicates while open interfaces preserve
+     internal `Viability.Kernel`.
+   - `IsDecisionistAsymmetry`, `IsStateOfException`, and
+     `schmitt_three_pillars_break_symmetric_open_order`: unifies all three Schmitt pillars as
+     symmetric-rule breakers that enable Moloch externality drain below `floor`.
+   - `partisanWarOrbit` & `partisan_total_war_collapses_both_sides`: universalized unlimited
+     mutual retaliation drives both sides below `floor` in finite steps.
+   - `plural_coexistence_separates_from_uniform_capture`: separates plural `止戈` reopening from
+     both friend–enemy lock and uniform absorbing capture.
+
+5. **Unified synthesis:** `observable_inquiry_and_anti_schmitt_synthesis`.
 
 All declarations use strictly `0` axioms (`[]`), zero `sorry`/`admit`, zero `private`/`lemma`/`class`,
 zero `native_decide`, and zero disallowed market words.
@@ -408,5 +423,283 @@ theorem observable_inquiry_and_anti_schmitt_synthesis
     (exception_puncture_breaks_symmetric_viability floor R₀ Y dBase vulnCap d c isVuln
       hFloorPos hInit hSurplus dPred cPred hPredOver mOut mMed hOutlay hNoRet hMedRet).2.2⟩,
    anti_schmitt_dynamics_not_entails_normative Target hFails⟩
+
+/-! ## 5. Graded Observable Alignment, Consent Sovereignty, & Schmitt Three-Pillar / Partisan Dual Collapse -/
+
+/-- Exact `0`-axiom Boolean match indicator (`1` if `a = b`, `0` otherwise). -/
+def boolMatchBit : Bool → Bool → Nat
+  | true, true => 1
+  | false, false => 1
+  | true, false => 0
+  | false, true => 0
+
+theorem boolMatchBit_le_one (a b : Bool) : boolMatchBit a b ≤ 1 := by
+  cases a <;> cases b <;> first | exact Nat.le_refl 1 | exact Nat.zero_le 1
+
+theorem boolMatchBit_eq_one_iff (a b : Bool) : boolMatchBit a b = 1 ↔ a = b := by
+  cases a <;> cases b
+  · exact ⟨fun _ => rfl, fun _ => rfl⟩
+  · exact ⟨fun h => Nat.noConfusion h, fun h => Bool.noConfusion h⟩
+  · exact ⟨fun h => Nat.noConfusion h, fun h => Bool.noConfusion h⟩
+  · exact ⟨fun _ => rfl, fun _ => rfl⟩
+
+/-- Recursive count of matching observable speech–act steps over prefix `[0, n)`. -/
+def observableMatchCount (speech act : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n + 1 => observableMatchCount speech act n + boolMatchBit (speech n) (act n)
+
+/-- **Graded Alignment Bound (`observableMatchCount_le`):**
+Observable `T–E` alignment is graded in `[0, n]` rather than a binary pass/fail verdict. -/
+theorem observableMatchCount_le (speech act : Nat → Bool) :
+    ∀ n : Nat, observableMatchCount speech act n ≤ n
+  | 0 => Nat.le_refl 0
+  | n + 1 =>
+      Nat.le_trans
+        (Nat.add_le_add (observableMatchCount_le speech act n)
+          (boolMatchBit_le_one (speech n) (act n)))
+        (Nat.le_refl (n + 1))
+
+/-- **Pointwise Characterization (`observableMatchCount_eq_iff_pointwise`):**
+Full finite-window count `n` holds iff speech and action agreed at every step `< n`. -/
+theorem observableMatchCount_eq_iff_pointwise (speech act : Nat → Bool) :
+    ∀ n : Nat, observableMatchCount speech act n = n ↔ ∀ t : Nat, t < n → speech t = act t
+  | 0 => ⟨fun _ _ ht => False.elim (Nat.not_lt_zero _ ht), fun _ => rfl⟩
+  | n + 1 => by
+      have ih := observableMatchCount_eq_iff_pointwise speech act n
+      have hle := observableMatchCount_le speech act n
+      constructor
+      · intro h t ht
+        change observableMatchCount speech act n + boolMatchBit (speech n) (act n) = n + 1 at h
+        have hBit : boolMatchBit (speech n) (act n) = 1 := by
+          cases hs : speech n <;> cases ha : act n
+          · rfl
+          · rw [hs, ha] at h
+            exact False.elim (Nat.not_succ_le_self n (Nat.le_trans (Nat.le_of_eq h.symm) hle))
+          · rw [hs, ha] at h
+            exact False.elim (Nat.not_succ_le_self n (Nat.le_trans (Nat.le_of_eq h.symm) hle))
+          · rfl
+        have hn : observableMatchCount speech act n = n := by
+          rw [hBit] at h
+          exact Nat.succ.inj h
+        have hLast : speech n = act n := (boolMatchBit_eq_one_iff (speech n) (act n)).mp hBit
+        cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ ht) with
+        | inl hlt => exact ih.mp hn t hlt
+        | inr heq => rw [heq]; exact hLast
+      · intro hAll
+        have hn : observableMatchCount speech act n = n :=
+          ih.mpr fun t ht => hAll t (Nat.lt_succ_of_lt ht)
+        have hLast : boolMatchBit (speech n) (act n) = 1 :=
+          (boolMatchBit_eq_one_iff (speech n) (act n)).mpr (hAll n (Nat.lt_succ_self n))
+        change observableMatchCount speech act n + boolMatchBit (speech n) (act n) = n + 1
+        rw [hn, hLast]
+
+/-- **Asymptotic Cultivation Without Binary Perfection (`asymptotic_cultivation_monotone_never_perfect`):**
+A trajectory with one early mismatch (`t = 0`) improves strictly at every subsequent step (`+1`)
+while remaining strictly below `n` (`observableMatchCount < n`) for all `n ≥ 1`. -/
+theorem asymptotic_cultivation_monotone_never_perfect :
+    ∃ speech act : Nat → Bool,
+      ∀ n : Nat, 1 ≤ n →
+        observableMatchCount speech act n = n - 1 ∧
+        observableMatchCount speech act n < n ∧
+        observableMatchCount speech act n < observableMatchCount speech act (n + 1) := by
+  let speech : Nat → Bool := fun _ => true
+  let act : Nat → Bool := fun t => match t with | 0 => false | _ + 1 => true
+  refine ⟨speech, act, ?_⟩
+  have hCount : ∀ k : Nat, observableMatchCount speech act (k + 1) = k := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ m ih =>
+        change observableMatchCount speech act (m + 1) + boolMatchBit true true = m + 1
+        rw [ih]
+        rfl
+  intro n hn
+  cases n with
+  | zero => exact False.elim (Nat.not_succ_le_zero 0 hn)
+  | succ k =>
+      have h1 : observableMatchCount speech act (k + 1) = k := hCount k
+      have h2 : observableMatchCount speech act (k + 2) = k + 1 := hCount (k + 1)
+      refine ⟨h1, ?_, ?_⟩
+      · rw [h1]
+        exact Nat.lt_succ_self k
+      · rw [h1, h2]
+        exact Nat.lt_succ_self k
+
+/-- Observation boundary pairing public observables `obs` and inner predicate `Inner` with
+an explicit consent flag. -/
+structure ConsentGatedBoundary (S Obs : Type) where
+  obs : S → Obs
+  inner : S → Prop
+  consented : Bool
+
+/-- **Consent Sovereignty & Internal Autonomy (`unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy`):**
+1. When unconsented (`b.consented = false`), any certificate closed under outer observations `b.obs`
+   fails sound-and-complete classification of `b.inner` on `obs`-agreeing states.
+2. Partnering through voluntary outer ports keeps hidden interior sites `ExtHide` inside
+   `Viability.Kernel` forever via `NonPossessiveSupport.openInterface_preserves_internal_autonomy`. -/
+theorem unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy
+    {S Obs : Type} (b : ConsentGatedBoundary S Obs)
+    (_hNoConsent : b.consented = false)
+    {s₁ s₂ : S} (hObs : b.obs s₁ = b.obs s₂) (hIn : b.inner s₁) (hOut : ¬ b.inner s₂)
+    (cert : S → Prop) (hClosed : Kernel.Modal.Closed (fun x y => b.obs x = b.obs y) cert)
+    {S' Obs' ObsOuter Dist Int ExtKeep ExtHide : Type}
+    {C : OpenComposition.OpenComponent S' Obs' Dist Int (Sum ExtKeep ExtHide)}
+    {init : S'}
+    (c : OpenComposition.InterfaceContract C init)
+    (G_hide : ExtHide → (ExtHide → Nat) → Nat)
+    (wireObs : ObsOuter → (ExtHide → Nat) → Obs')
+    (tolOuter : ObsOuter × Bool → Dist → Prop)
+    (warnOuter : ObsOuter → Prop)
+    (x_crit_hide warnHide H_safe_hide x₀_hide : ExtHide → Nat)
+    (tol_lifts : ∀ o xh al b' d, tolOuter (o, al) d → c.tol (wireObs o xh, b') d)
+    (G_hide_rises : ∀ k, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G_hide k))
+    (wire_outer_warn : ∀ o xh, warnOuter o → c.warnObs (wireObs o xh))
+    (wire_hide_warn : ∀ o xh, (∃ k, xh k < warnHide k) → c.warnObs (wireObs o xh))
+    (hide_post_viable : ∀ k, x_crit_hide k ≤
+      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G_hide H_safe_hide x_crit_hide k)
+    (hide_post_budget : ∀ k, c.postBudgetExt (Sum.inr k) ≤ H_safe_hide k)
+    (hide_warn_margin : ∀ k,
+      x_crit_hide k + (c.maxLag + 1) * c.preCapExt (Sum.inr k) ≤ warnHide k)
+    (hide_init_margin : ∀ k,
+      x_crit_hide k + c.eta init * c.preCapExt (Sum.inr k) ≤ x₀_hide k) :
+    ¬ ((∀ s, b.inner s → cert s) ∧ (∀ s, cert s → b.inner s)) ∧
+    Viability.Kernel
+      (OpenComposition.OpenComponent.process (OpenComposition.OpenComponent.hide C G_hide wireObs) tolOuter)
+      (fun p => ∀ k : ExtHide, x_crit_hide k ≤ p.2 k)
+      (init, x₀_hide) :=
+  ⟨(mindreading_verdict_refuted_on_agreeing_observables b.obs b.inner hObs hIn hOut cert hClosed).2.2,
+   (openInterface_preserves_internal_autonomy c G_hide wireObs tolOuter warnOuter
+     x_crit_hide warnHide H_safe_hide x₀_hide
+     tol_lifts G_hide_rises wire_outer_warn wire_hide_warn hide_post_viable hide_post_budget
+     hide_warn_margin hide_init_margin).2⟩
+
+/-- Decisionist sovereign asymmetry: two actors face opposite gate decisions at the same reserve
+level `R`, breaking universal rule symmetry. -/
+def IsDecisionistAsymmetry {Actor : Type} (gate : Actor → Nat → Bool) : Prop :=
+  ∃ a₁ a₂ : Actor, ∃ R : Nat, gate a₁ R = true ∧ gate a₂ R = false
+
+/-- Unilateral state-of-exception drain parameters: a healthy reserve floor together with an exempt
+draw exceeding renewal (`Y + cPred < dBase + dPred`). -/
+def IsStateOfException (floor Y dBase dPred cPred : Nat) : Prop :=
+  0 < floor ∧ Y + cPred < dBase + dPred
+
+/-- **Schmitt Three-Pillar Unification & Anti-Schmitt = Anti-Moloch (`schmitt_three_pillars_break_symmetric_open_order`):**
+All three Schmitt pillars break symmetric open coexistence cleanly without baked-in axioms:
+1. Friend–enemy binary (`IsFriendEnemyBinary P`) closes `OpenFuture` back to `.peace`.
+2. Decisionist asymmetry (`IsDecisionistAsymmetry gate`) refutes universal symmetric gating.
+3. State of exception (`IsStateOfException`) enables an unguarded Moloch race-to-the-bottom drain
+   strictly below `floor` in bounded finite steps, whereas symmetric `careFieldGate` preserves
+   `Viability.Kernel` forever. -/
+theorem schmitt_three_pillars_break_symmetric_open_order
+    (P : Process DefenseMode Unit) (hBin : IsFriendEnemyBinary P)
+    {Actor : Type} (gate : Actor → Nat → Bool) (hDec : IsDecisionistAsymmetry gate)
+    (floor R₀ Y dBase vulnCap d c : Nat) (isVuln : Bool)
+    (hInit : floor ≤ R₀) (hSurplus : dBase + vulnCap ≤ Y)
+    (dPred cPred : Nat) (hExc : IsStateOfException floor Y dBase dPred cPred)
+    (mMed : EvaluativeIndependence.ScopeContinuationModel)
+    (hMedRet : mMed.downstreamSupport < mMed.feedbackSupport) :
+    (¬ OpenFuture P peaceTarget .peace) ∧
+    (¬ (∀ a₁ a₂ : Actor, ∀ R : Nat, gate a₁ R = gate a₂ R)) ∧
+    ((∃ t : Nat,
+        t ≤ (R₀ - floor) / ((dBase + dPred) - (Y + cPred)) + 1 ∧
+        sharedOrbitUncond ⟨floor, R₀, Y, dBase, dPred, cPred⟩ t < floor) ∧
+     Viability.Kernel
+       (SharedPoolProcess (careFieldStep floor Y dBase vulnCap d c isVuln))
+       (fun R => R₀ ≤ R ∧ floor ≤ R) R₀) := by
+  refine ⟨(friend_enemy_binary_closes_reopening_middle P hBin).1, ?_, ?_⟩
+  · intro hSym
+    rcases hDec with ⟨a₁, a₂, R, ht, hf⟩
+    have hEq := hSym a₁ a₂ R
+    rw [ht, hf] at hEq
+    exact Bool.noConfusion hEq
+  · have hDrain := sharedPool_uncond_breaches ⟨floor, R₀, Y, dBase, dPred, cPred⟩ hExc.1 hExc.2
+    have hViab := (symmetric_careFieldGate_admits_vulnerability_and_blocks_predation
+      floor R₀ Y dBase vulnCap d c isVuln hInit hSurplus mMed hMedRet).2.2.2.2.1
+    exact ⟨hDrain, hViab⟩
+
+/-- Symmetric mutual total-war reserve trajectory with shared renewal `Y` and mutual war drain `dWar`. -/
+def partisanWarOrbit (rA₀ rB₀ Y dWar : Nat) : Nat → Nat × Nat
+  | 0 => (rA₀, rB₀)
+  | t + 1 =>
+      let prev := partisanWarOrbit rA₀ rB₀ Y dWar t
+      (prev.1 + Y - dWar, prev.2 + Y - dWar)
+
+theorem sub_le_sub_right_zero_ax : ∀ (c : Nat) {a b : Nat}, a ≤ b → a - c ≤ b - c
+  | 0, _, _, h => h
+  | c + 1, 0, b, _ => (Nat.zero_sub (c + 1)).symm ▸ Nat.zero_le (b - (c + 1))
+  | _ + 1, _ + 1, 0, h => False.elim (Nat.not_succ_le_zero _ h)
+  | c + 1, a + 1, b + 1, h =>
+      (Nat.succ_sub_succ a c).symm ▸ (Nat.succ_sub_succ b c).symm ▸
+        sub_le_sub_right_zero_ax c (Nat.le_of_succ_le_succ h)
+
+theorem nat_add_sub_le_pred {Y dWar : Nat} (hDrain : Y < dWar) (x : Nat) :
+    x + Y - dWar ≤ x - 1 := by
+  cases x with
+  | zero =>
+      rw [Nat.zero_add, Becoming.sub_eq_zero_of_le (Nat.le_of_lt hDrain)]
+      exact Nat.zero_le _
+  | succ x' =>
+      have hLe : x' + 1 + Y ≤ dWar + x' := by
+        rw [Nat.add_assoc, Nat.add_comm 1 Y, Nat.add_comm dWar x']
+        exact Nat.add_le_add_left hDrain x'
+      exact Becoming.Naturals.sub_le_of_le_add hLe
+
+theorem partisanWarOrbit_le (rA₀ rB₀ Y dWar : Nat) (hDrain : Y < dWar) :
+    ∀ t : Nat,
+      (partisanWarOrbit rA₀ rB₀ Y dWar t).1 ≤ rA₀ - t ∧
+      (partisanWarOrbit rA₀ rB₀ Y dWar t).2 ≤ rB₀ - t
+  | 0 => ⟨Nat.le_refl _, Nat.le_refl _⟩
+  | t + 1 => by
+      have ih := partisanWarOrbit_le rA₀ rB₀ Y dWar hDrain t
+      change (partisanWarOrbit rA₀ rB₀ Y dWar t).1 + Y - dWar ≤ rA₀ - (t + 1) ∧
+        (partisanWarOrbit rA₀ rB₀ Y dWar t).2 + Y - dWar ≤ rB₀ - (t + 1)
+      refine ⟨?_, ?_⟩
+      · refine Nat.le_trans (nat_add_sub_le_pred hDrain _) ?_
+        rw [← Becoming.Naturals.sub_sub]
+        exact sub_le_sub_right_zero_ax 1 ih.1
+      · refine Nat.le_trans (nat_add_sub_le_pred hDrain _) ?_
+        rw [← Becoming.Naturals.sub_sub]
+        exact sub_le_sub_right_zero_ax 1 ih.2
+
+/-- **Partisan Total-War Dual Collapse (`partisan_total_war_collapses_both_sides`):**
+When symmetric mutual unlimited retaliation exceeds renewal (`Y < dWar`, `0 < floor`), BOTH
+combatants fall strictly below `floor` within `rA₀ + rB₀` steps. -/
+theorem partisan_total_war_collapses_both_sides
+    (floor rA₀ rB₀ Y dWar : Nat) (hFloor : 0 < floor) (hDrain : Y < dWar) :
+    ∃ t : Nat, t ≤ rA₀ + rB₀ ∧
+      (partisanWarOrbit rA₀ rB₀ Y dWar t).1 < floor ∧
+      (partisanWarOrbit rA₀ rB₀ Y dWar t).2 < floor := by
+  refine ⟨rA₀ + rB₀, Nat.le_refl _, ?_⟩
+  have hLe := partisanWarOrbit_le rA₀ rB₀ Y dWar hDrain (rA₀ + rB₀)
+  have hA0 : rA₀ - (rA₀ + rB₀) = 0 := Becoming.sub_eq_zero_of_le (Nat.le_add_right rA₀ rB₀)
+  have hB0 : rB₀ - (rA₀ + rB₀) = 0 := Becoming.sub_eq_zero_of_le (Nat.le_add_left rB₀ rA₀)
+  have hA : (partisanWarOrbit rA₀ rB₀ Y dWar (rA₀ + rB₀)).1 ≤ 0 := hA0 ▸ hLe.1
+  have hB : (partisanWarOrbit rA₀ rB₀ Y dWar (rA₀ + rB₀)).2 ≤ 0 := hB0 ▸ hLe.2
+  exact ⟨Nat.lt_of_le_of_lt hA hFloor, Nat.lt_of_le_of_lt hB hFloor⟩
+
+/-- **Plural Coexistence Separates From Both Friend–Enemy Binary & Uniform Absorbing Capture
+(`plural_coexistence_separates_from_uniform_capture`):**
+`zhigeReopeningProcess` reaches distinct surviving modes (`.peace ≠ .deterrenceHold`) while
+preserving `OpenFuture`, whereas any friend–enemy binary closes `OpenFuture` and any uniform
+self-absorbing process (`∀ a t, P.step .peace a t → t = .peace`) fails reachability of distinct
+targets. -/
+theorem plural_coexistence_separates_from_uniform_capture
+    (PBin PUni : Process DefenseMode Unit)
+    (hBin : IsFriendEnemyBinary PBin)
+    (hUni : ∀ t : DefenseMode, PUni.step .peace () t → t = .peace) :
+    (zhigeReopeningProcess.step .peace () .deterrenceHold ∧
+     DefenseMode.peace ≠ DefenseMode.deterrenceHold ∧
+     OpenFuture zhigeReopeningProcess peaceTarget .peace) ∧
+    ¬ OpenFuture PBin peaceTarget .peace ∧
+    ¬ Reach PUni .peace .deterrenceHold := by
+  refine ⟨⟨trivial, fun h => DefenseMode.noConfusion h, zhigeReopening_preserves_openFuture⟩,
+    (friend_enemy_binary_closes_reopening_middle PBin hBin).1, ?_⟩
+  intro hReach
+  have hInv : Invariant PUni (fun m => m = .peace) := by
+    intro s a t hStep hs
+    subst hs
+    cases a
+    exact hUni t hStep
+  exact DefenseMode.noConfusion (hInv.reach hReach rfl)
 
 end OverlappingBoundaries

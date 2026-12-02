@@ -123,8 +123,9 @@ SCOPE = (
     "above delta >= g/(1-gamma), and unified zhige synthesis); "
     "OverlappingBoundaries.ObservableInquiryAndException (0-axiom Init L1 SB1 harvest: observable-only "
     "adjudication via agree_refutes_closed_cert, consistency vs. truth Firewall 2, inquiry-hold vs. "
-    "verdict escalation OpenFuture, friend-enemy binary & exception-puncture walls, and Firewall-2 "
-    "normative independence); and the import-only root OverlappingBoundaries."
+    "verdict escalation OpenFuture, graded T-E alignment & asymptotic cultivation, consent sovereignty, "
+    "Schmitt 3-pillar unification = Moloch enabler, partisan total-war dual collapse, plural middle vs. "
+    "uniform capture, and Firewall-2 normative independence); and the import-only root OverlappingBoundaries."
 )
 
 

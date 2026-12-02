@@ -1,18 +1,19 @@
 {
   "status": "passed",
-  "utc": "20261202T194952.571055Z",
+  "utc": "20261202T203001.234401Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L3-operator",
   "package": "BecomingQuantum",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/quantum-multi-body-checks/20261202T194952.571055Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/quantum-multi-body-checks/20261202T203001.234401Z",
   "target_module": "QuantumMultiBody",
   "bridge_module": "QuantumMultiBody",
   "quantum_multi_body_modules": [
     "QuantumMultiBody.HeisenbergWeyl",
     "QuantumMultiBody.MultiQubitPauli",
     "QuantumMultiBody.OperationalBridge",
+    "QuantumMultiBody.HilbertTensor",
     "QuantumMultiBody"
   ],
   "compile_order": [
@@ -210,6 +211,7 @@
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
     "QuantumMultiBody.OperationalBridge",
+    "QuantumMultiBody.HilbertTensor",
     "QuantumMultiBody"
   ],
   "source_paths": {
@@ -407,6 +409,7 @@
     "OperationalSpace.Models.ClassicalL2": "operational-space/OperationalSpace/Models/ClassicalL2.lean",
     "OperationalSpace.Models.QuantumL3": "operational-space/OperationalSpace/Models/QuantumL3.lean",
     "QuantumMultiBody.OperationalBridge": "quantum-multi-body/QuantumMultiBody/OperationalBridge.lean",
+    "QuantumMultiBody.HilbertTensor": "quantum-multi-body/QuantumMultiBody/HilbertTensor.lean",
     "QuantumMultiBody": "quantum-multi-body/QuantumMultiBody.lean"
   },
   "source_sha256": {
@@ -604,26 +607,28 @@
     "OperationalSpace.Models.ClassicalL2": "c2e534adebfdfbf9f1afc0e48295c78e55a25e1f674390e3ee1793a020368ca4",
     "OperationalSpace.Models.QuantumL3": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81",
     "QuantumMultiBody.OperationalBridge": "be155a0402f6c79204a8d144716d4f711f6bb1744824affc85b3c18a30ebd431",
-    "QuantumMultiBody": "5a29233c7f1280ed4aecb4ac3241cccf44c7dbcd8b4f410d0e2df3e178181260"
+    "QuantumMultiBody.HilbertTensor": "110a9db13bed46267851c067979d63d9c10ddb5244dae5caaeeab74e4cb7ac27",
+    "QuantumMultiBody": "8e0a3cde5373e419fde2b13a27370567711efef3655a8dca95d3d253da6be370"
   },
   "checker_sha256": {
-    "check_quantum_multi_body.py": "8ff347ef9ba51a903bee674ddad5af0a782fa8f5a2ed31fb6bc794f9c415a113",
+    "check_quantum_multi_body.py": "295b3073ea0188051a245bcf10c8e9bebb4fb8100b73699c44ef59399d39d09f",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
     "check_becoming.py": "04ef96474ca332834fdbcab810cded475fe3d982478ef52f7623d4426bb0fc16",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "ca5b7fac284dc88b0a676cad60dca30b413dd3254e9141eaebc97b83a91d3f10",
+  "runner_sha256": "35de75b2fb899a2f518c7c30b38ed0388d82050f9beaa8bc4ebb73094b4ff9fd",
   "source_commit": {
-    "main": "4671639c3aeb64a84d8b7f49bc106220e174298a",
+    "main": "9c101f80f40b691f2118a3f5f63d08dfa8eb6aa1",
     "copied": [
       "QuantumMultiBody.HeisenbergWeyl.lean",
+      "QuantumMultiBody.HilbertTensor.lean",
       "QuantumMultiBody.MultiQubitPauli.lean",
       "QuantumMultiBody.OperationalBridge.lean",
       "QuantumMultiBody.lean",
       "check_quantum_multi_body.py"
     ]
   },
-  "scope": "QuantumMultiBody (Row SB1, L3-operator extension under BecomingQuantum): QuantumMultiBody.HeisenbergWeyl (odd-prime ZMod p discrete Heisenberg-Weyl shift/clock unitaries, Weyl commutation, matrix-unit Fourier expansion, Schur-lemma trivial commutant, and full M_p(C) span); QuantumMultiBody.MultiQubitPauli (recursive n-qubit tensor Pauli operators pauliOp, involution, Hermitian self-adjointness, Hilbert-Schmidt inner product orthogonality, commutation/anticommutation, full M_{2^n}(C) Pauli basis span, and locality/factorization); QuantumMultiBody.OperationalBridge (wiring Pauli incompatibility & single-site/two-site commutant blindness into OperationalSpace.Models.QuantumL3, QuantumOperatorLayer.SubalgebraBoundary, and Becoming.Kernel.Modal.ParamIndep without modifying frozen modules); and import-only root QuantumMultiBody.",
+  "scope": "QuantumMultiBody (Row SB1, L3-operator extension under BecomingQuantum): QuantumMultiBody.HeisenbergWeyl (odd-prime ZMod p discrete Heisenberg-Weyl shift/clock unitaries, Weyl commutation, matrix-unit Fourier expansion, Schur-lemma trivial commutant, and full M_p(C) span); QuantumMultiBody.MultiQubitPauli (recursive n-qubit tensor Pauli operators pauliOp, involution, Hermitian self-adjointness, Hilbert-Schmidt inner product orthogonality, commutation/anticommutation, full M_{2^n}(C) Pauli basis span, and locality/factorization); QuantumMultiBody.OperationalBridge (wiring Pauli incompatibility & single-site/two-site commutant blindness into OperationalSpace.Models.QuantumL3, QuantumOperatorLayer.SubalgebraBoundary, and Becoming.Kernel.Modal.ParamIndep without modifying frozen modules); QuantumMultiBody.HilbertTensor (concrete coordinate Hilbert spaces, Mac Lane symmetric monoidal coherence isometries & adjoints, Kronecker functoriality, isometric tensor-product comparison & Kronecker naturality, composite unitary channel baseDist/prodState bridges into QuantumL3, and (n+m)-qubit Pauli word tensor append); and import-only root QuantumMultiBody.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
@@ -823,18 +828,22 @@
       "OperationalSpace.Models.ClassicalL2.log",
       "OperationalSpace.Models.QuantumL3.log",
       "QuantumMultiBody.OperationalBridge.log",
+      "QuantumMultiBody.HilbertTensor.log",
       "QuantumMultiBody.log",
       "QuantumMultiBodyHeisenbergWeylAxiomAudit.log",
       "QuantumMultiBodyMultiQubitPauliAxiomAudit.log",
       "QuantumMultiBodyOperationalBridgeAxiomAudit.log",
+      "QuantumMultiBodyHilbertTensorAxiomAudit.log",
       "QuantumMultiBodyAxiomAudit.log",
       "QuantumMultiBodyHeisenbergWeylSignatures.log",
       "QuantumMultiBodyMultiQubitPauliSignatures.log",
       "QuantumMultiBodyOperationalBridgeSignatures.log",
+      "QuantumMultiBodyHilbertTensorSignatures.log",
       "QuantumMultiBodySignatures.log",
       "QuantumMultiBodyHeisenbergWeylEnvAudit.log",
       "QuantumMultiBodyMultiQubitPauliEnvAudit.log",
       "QuantumMultiBodyOperationalBridgeEnvAudit.log",
+      "QuantumMultiBodyHilbertTensorEnvAudit.log",
       "QuantumMultiBodyEnvAudit.log"
     ],
     "reused": {},
@@ -1033,231 +1042,239 @@
       "OperationalSpace.Models.ClassicalL2.log": "c93dc2a5b5c0c09457cca6184c0e44b3e350ab834e4dc4a368e6cff11a90d35b",
       "OperationalSpace.Models.QuantumL3.log": "905b2c82fcdeca9c545e1769a4f77fef2d6797e8fdef4e9631d87facf7114a30",
       "QuantumMultiBody.OperationalBridge.log": "84df43eee2a141ba4c895fe3ffdbaf126baa0982a5c97065237b6d5fa238492b",
-      "QuantumMultiBody.log": "b14385f2284a01f5d9f4b2754809ee4afd016b5dc78e32a59e12d4bf8b36940f",
+      "QuantumMultiBody.HilbertTensor.log": "f1777876bcd4aaa86477a26dccb41149de8c9f714e99acaa46b6be0139c824b1",
+      "QuantumMultiBody.log": "68bb213b55bc9eb38646be27ff8266e8146daca0248b4bce433fd955181a7048",
       "QuantumMultiBodyHeisenbergWeylAxiomAudit.log": "3be6ad8577d9e5b1ee35f933b41d5ea410903ed0a9238bfc1471e883632c2cc6",
       "QuantumMultiBodyMultiQubitPauliAxiomAudit.log": "7ac12e620240143487906a077d76762491c0c8c34579d246f5231eacc0ffbb8a",
       "QuantumMultiBodyOperationalBridgeAxiomAudit.log": "2e91c8c563d997416095843dc336055e38fd2c85b5f3161d7625185dbe3a3516",
-      "QuantumMultiBodyAxiomAudit.log": "dc4e6394e584bb42f26d502939e002bd7d697deead47178388c24ee40d68daa8",
+      "QuantumMultiBodyHilbertTensorAxiomAudit.log": "d48bef90c7b6cce42ca59709247f053c5bce3e5c100c103f2a70342bc7952cdf",
+      "QuantumMultiBodyAxiomAudit.log": "c757eea5b4923b087074850ed7c5e2fa467c4f4e1da45963ff1eab98369b49c6",
       "QuantumMultiBodyHeisenbergWeylSignatures.log": "5b8a28b0ca67659bd8b5173453e1676bded11e350a24c0b718b8e13a732c5958",
       "QuantumMultiBodyMultiQubitPauliSignatures.log": "8eeebfc2309614ae6fb4e7d9e27fe8769dfeda072443375dc4ba8baec166883e",
       "QuantumMultiBodyOperationalBridgeSignatures.log": "92921213a95133049dccfbc418e96af9ba4e28e301778d1a69f3e56235afc88f",
-      "QuantumMultiBodySignatures.log": "48f2823be035bbc484c5a295da34711bd639664c08a7fbe5dcf60b1b5f2264d2",
+      "QuantumMultiBodyHilbertTensorSignatures.log": "bd06c22bf7302c0992efb6ea18f0dbb704a2d53e876f587f1cbdbd02799f82e9",
+      "QuantumMultiBodySignatures.log": "6a3413d745875596d3370d8d9194f61fe918d72106ee7953836ff5a7e74869f4",
       "QuantumMultiBodyHeisenbergWeylEnvAudit.log": "180c7837b5407df51d24f40a555376559d7a70b012e040cec508b56bdf4af13f",
       "QuantumMultiBodyMultiQubitPauliEnvAudit.log": "d8518ebefb61fabb3fcd1db390f265f2cf2435385069344cda502804de059267",
       "QuantumMultiBodyOperationalBridgeEnvAudit.log": "85395da779f0598e7d14ca6c15ae7d35b78da31616acc8789d54550611513650",
-      "QuantumMultiBodyEnvAudit.log": "653b9799df093d6b4ff57f8c253212d2c001ab7eae0bf179dc9cbf4b0172c2ad"
+      "QuantumMultiBodyHilbertTensorEnvAudit.log": "94f3e29f031da79ac7efe3e64f1ac4d3503f31517be8912338eefb9f01b5ae9b",
+      "QuantumMultiBodyEnvAudit.log": "8a2e8a438c0e02da677a274558d920370c04c6325cdeb35ab4bfcd6b08a60dee"
     },
     "seconds": {
-      "version.log": 0.051,
-      "QuantumMultiBody.HeisenbergWeyl.log": 12.272,
-      "QuantumMultiBody.MultiQubitPauli.log": 10.804,
-      "Becoming.Prelude.log": 1.547,
-      "Becoming.Grammar.log": 1.087,
-      "Becoming.GrammarMap.log": 0.713,
-      "Becoming.GrammarLaws.log": 1.741,
-      "GenerativeCore.log": 1.492,
-      "Becoming.Kernel.Modal.log": 0.705,
-      "Becoming.Frame.log": 0.809,
-      "Becoming.PredicateIteration.log": 0.679,
-      "Becoming.CommonResponse.log": 0.877,
-      "Becoming.CoreHelpers.log": 0.71,
-      "Becoming.Kernel.DissipativeOpen.log": 1.025,
-      "Becoming.Kernel.Enriched.log": 1.268,
-      "Becoming.Viability.log": 0.765,
-      "RelationalRenewal.log": 1.024,
-      "Becoming.Amounts.log": 0.573,
-      "Becoming.Renewal.log": 0.45,
-      "Becoming.World.log": 0.634,
-      "Becoming.Witnesses.log": 0.655,
-      "Becoming.Dependence.log": 1.419,
-      "Becoming.Restoration.log": 0.843,
-      "Becoming.Arising.log": 0.91,
-      "Becoming.Flow.log": 1.042,
-      "Becoming.Change.log": 0.847,
-      "Becoming.Evolution.log": 1.395,
-      "Becoming.Population.log": 1.491,
-      "Becoming.Dissipation.log": 2.325,
-      "Becoming.Locality.log": 1.065,
-      "Becoming.Roles.log": 1.582,
-      "Becoming.Reserve.log": 1.498,
-      "Becoming.InAmounts.log": 1.512,
-      "Becoming.Space.log": 1.278,
-      "Becoming.Admission.log": 1.142,
-      "Becoming.Regions.log": 1.322,
-      "Becoming.Retaining.log": 1.202,
-      "Becoming.Continuation.log": 1.606,
-      "Becoming.Clearing.log": 1.139,
-      "Becoming.Metaethics.log": 0.868,
-      "Becoming.EvaluativeIndependence.log": 1.645,
-      "Becoming.Significance.log": 0.801,
-      "OperationalSpace.RealScale.log": 4.252,
-      "OperationalSpace.Base.log": 8.24,
-      "OperationalSpace.Classicality.log": 8.184,
-      "QuantumOperatorLayer.QuantumOperatorBase.log": 18.578,
-      "FiniteProbKrylov.log": 19.242,
-      "Becoming.Recurrence.log": 0.938,
-      "Becoming.Labelled.log": 0.978,
-      "Becoming.Laws.log": 0.718,
-      "Becoming.Joint.log": 0.931,
-      "Becoming.Experiment.log": 1.093,
-      "Becoming.Mechanism.log": 1.633,
-      "Becoming.Unfolding.log": 0.689,
-      "Becoming.Attraction.log": 1.058,
-      "Becoming.Capture.log": 0.624,
-      "Becoming.Branching.log": 1.816,
-      "Becoming.Kernel.Diagonal.log": 0.453,
-      "Becoming.Kernel.FiniteCounting.log": 0.571,
-      "Becoming.Diagonal.log": 0.948,
-      "Becoming.Context.log": 0.717,
-      "Becoming.LevelsRelated.log": 0.617,
-      "Becoming.Interdependence.log": 1.258,
-      "Becoming.Feedback.log": 1.633,
-      "Becoming.Testing.log": 1.538,
-      "Becoming.Selection.log": 1.124,
-      "Becoming.FinitePrefixFirewall.log": 0.634,
-      "Becoming.Learning.log": 1.694,
-      "Becoming.Description.log": 0.947,
-      "Becoming.Decidedness.log": 1.576,
-      "Becoming.Refinement.log": 0.924,
-      "Becoming.Identification.log": 9.837,
-      "Becoming.PaceCore.log": 0.859,
+      "version.log": 0.049,
+      "QuantumMultiBody.HeisenbergWeyl.log": 14.801,
+      "QuantumMultiBody.MultiQubitPauli.log": 22.44,
+      "Becoming.Prelude.log": 1.579,
+      "Becoming.Grammar.log": 1.17,
+      "Becoming.GrammarMap.log": 0.679,
+      "Becoming.GrammarLaws.log": 1.772,
+      "GenerativeCore.log": 1.22,
+      "Becoming.Kernel.Modal.log": 1.105,
+      "Becoming.Frame.log": 0.815,
+      "Becoming.PredicateIteration.log": 0.606,
+      "Becoming.CommonResponse.log": 1.384,
+      "Becoming.CoreHelpers.log": 0.67,
+      "Becoming.Kernel.DissipativeOpen.log": 1.354,
+      "Becoming.Kernel.Enriched.log": 1.79,
+      "Becoming.Viability.log": 1.467,
+      "RelationalRenewal.log": 1.002,
+      "Becoming.Amounts.log": 0.825,
+      "Becoming.Renewal.log": 0.472,
+      "Becoming.World.log": 0.845,
+      "Becoming.Witnesses.log": 0.864,
+      "Becoming.Dependence.log": 1.984,
+      "Becoming.Restoration.log": 1.302,
+      "Becoming.Arising.log": 1.395,
+      "Becoming.Flow.log": 1.719,
+      "Becoming.Change.log": 1.822,
+      "Becoming.Evolution.log": 2.583,
+      "Becoming.Population.log": 2.958,
+      "Becoming.Dissipation.log": 2.459,
+      "Becoming.Locality.log": 1.247,
+      "Becoming.Roles.log": 1.596,
+      "Becoming.Reserve.log": 1.661,
+      "Becoming.InAmounts.log": 1.729,
+      "Becoming.Space.log": 1.727,
+      "Becoming.Admission.log": 1.404,
+      "Becoming.Regions.log": 1.218,
+      "Becoming.Retaining.log": 2.265,
+      "Becoming.Continuation.log": 1.717,
+      "Becoming.Clearing.log": 1.129,
+      "Becoming.Metaethics.log": 1.162,
+      "Becoming.EvaluativeIndependence.log": 1.766,
+      "Becoming.Significance.log": 0.756,
+      "OperationalSpace.RealScale.log": 4.221,
+      "OperationalSpace.Base.log": 5.433,
+      "OperationalSpace.Classicality.log": 7.376,
+      "QuantumOperatorLayer.QuantumOperatorBase.log": 22.186,
+      "FiniteProbKrylov.log": 22.472,
+      "Becoming.Recurrence.log": 1.043,
+      "Becoming.Labelled.log": 1.648,
+      "Becoming.Laws.log": 0.881,
+      "Becoming.Joint.log": 2.681,
+      "Becoming.Experiment.log": 1.524,
+      "Becoming.Mechanism.log": 1.252,
+      "Becoming.Unfolding.log": 1.077,
+      "Becoming.Attraction.log": 1.349,
+      "Becoming.Capture.log": 0.78,
+      "Becoming.Branching.log": 1.585,
+      "Becoming.Kernel.Diagonal.log": 0.478,
+      "Becoming.Kernel.FiniteCounting.log": 0.653,
+      "Becoming.Diagonal.log": 1.921,
+      "Becoming.Context.log": 0.677,
+      "Becoming.LevelsRelated.log": 1.551,
+      "Becoming.Interdependence.log": 1.543,
+      "Becoming.Feedback.log": 3.976,
+      "Becoming.Testing.log": 1.914,
+      "Becoming.Selection.log": 1.451,
+      "Becoming.FinitePrefixFirewall.log": 0.817,
+      "Becoming.Learning.log": 1.432,
+      "Becoming.Description.log": 1.126,
+      "Becoming.Decidedness.log": 1.467,
+      "Becoming.Refinement.log": 1.096,
+      "Becoming.Identification.log": 12.499,
+      "Becoming.PaceCore.log": 1.052,
       "Becoming.Pace.log": 0.85,
-      "Becoming.Premises.log": 1.904,
-      "Becoming.Sampling.log": 1.185,
-      "Becoming.Histories.log": 1.88,
-      "Becoming.Likeness.log": 3.591,
-      "Becoming.Joining.log": 1.552,
-      "Becoming.Segmentation.log": 0.864,
-      "Becoming.Granularity.log": 1.601,
-      "InquirySufficiency.log": 0.968,
-      "Becoming.Keeping.log": 1.622,
-      "Becoming.JointKeeping.log": 0.757,
-      "Becoming.Lasting.log": 1.697,
-      "Becoming.Seeking.log": 0.547,
-      "Becoming.SeekingRuns.log": 0.799,
-      "Becoming.Enough.log": 1.094,
-      "Becoming.Settling.log": 1.318,
-      "Becoming.LastChange.log": 0.916,
-      "Becoming.BandRest.log": 0.645,
-      "Becoming.RegimeMargin.log": 2.977,
-      "Becoming.WayStepCore.log": 0.841,
-      "Becoming.MultiScaleViability.log": 2.518,
-      "Becoming.PacedStock.log": 1.957,
-      "Becoming.Weighted.log": 0.997,
-      "Becoming.Typicality.log": 0.83,
-      "Becoming.ConditionalWeights.log": 1.003,
-      "Becoming.Blanket.log": 1.086,
-      "Becoming.Inquiry.log": 0.879,
-      "Becoming.Narrowing.log": 1.344,
-      "Becoming.ShownOrder.log": 0.56,
-      "Becoming.ReadingLoop.log": 1.231,
-      "Becoming.Ideals.log": 1.268,
-      "Becoming.RuleCapture.log": 1.154,
-      "Becoming.LumpingCore.log": 0.428,
-      "Becoming.ClosedCapture.log": 1.357,
-      "Becoming.SelectionTerm.log": 1.738,
-      "Becoming.Integers.log": 0.554,
-      "Becoming.Reproduction.log": 1.53,
-      "Becoming.SelectionLevels.log": 1.721,
-      "Becoming.RuleShaping.log": 1.442,
-      "Becoming.PoolFromCourse.log": 0.866,
-      "Becoming.Response.log": 1.204,
-      "Becoming.Counterfactual.log": 1.115,
-      "Becoming.SelectionGap.log": 0.722,
-      "Becoming.SelectionPoolCore.log": 0.77,
-      "Becoming.SelectionPool.log": 0.976,
-      "Becoming.Openness.log": 1.443,
-      "Becoming.Resolution.log": 2.666,
-      "Becoming.Entropy.log": 2.348,
-      "Becoming.SelectionReach.log": 0.867,
-      "Becoming.DrawnBeyond.log": 1.064,
-      "Becoming.Lexical.log": 1.145,
-      "Becoming.Frontier.log": 0.768,
-      "Becoming.Optimum.log": 6.287,
-      "Becoming.CoupledDrawers.log": 0.947,
-      "Becoming.Horizon.log": 0.916,
-      "Becoming.Distinguishing.log": 0.692,
-      "Becoming.Parting.log": 0.87,
-      "Becoming.Onward.log": 0.562,
-      "Becoming.LawAlongRun.log": 1.032,
-      "Becoming.Extension.log": 1.102,
-      "Becoming.Bundles.log": 1.104,
-      "Becoming.Identity.log": 2.626,
-      "Becoming.Persistence.log": 1.609,
-      "Becoming.ContinuedClasses.log": 1.513,
-      "Becoming.EventualWidening.log": 1.118,
-      "Becoming.ReachableRanges.log": 1.523,
-      "Becoming.TimedResponse.log": 0.728,
-      "Becoming.Undecided.log": 0.915,
-      "Becoming.Junctures.log": 1.261,
-      "Becoming.Learnable.log": 0.554,
-      "Becoming.HistoryLanguages.log": 1.077,
-      "Becoming.HistoryIdeals.log": 1.648,
-      "Becoming.Verification.log": 1.257,
-      "Becoming.LimitVerification.log": 1.406,
-      "Becoming.LearnableRuns.log": 0.687,
-      "Becoming.LearningRuns.log": 0.967,
-      "Becoming.Commuting.log": 0.603,
-      "Becoming.JointPlans.log": 0.411,
-      "Becoming.Exclusion.log": 0.9,
-      "Becoming.Propagation.log": 1.275,
-      "Becoming.Regulation.log": 2.15,
-      "Becoming.SetPointOptimum.log": 1.195,
-      "Becoming.FreeEnergyGuarantees.log": 1.075,
-      "Becoming.Composition.log": 0.977,
-      "Becoming.OpenComposition.log": 3.387,
-      "Becoming.AdaptiveLoops.log": 3.635,
-      "AlignmentReals.log": 9.24,
-      "Becoming.RelSpan.log": 1.613,
-      "Becoming.OplaxHistory.log": 1.467,
-      "Becoming.Readout.log": 0.774,
-      "Becoming.ProjectedLaws.log": 0.713,
-      "Becoming.CausalAbstraction.log": 2.361,
-      "Becoming.PolyCompositionCore.log": 1.682,
-      "Becoming.ContingentPlans.log": 0.605,
-      "Becoming.Actuation.log": 1.972,
-      "Becoming.TreeSearch.log": 1.025,
-      "Becoming.FaultEnvelopes.log": 0.412,
-      "Becoming.Transactions.log": 1.602,
-      "Becoming.Reconfiguration.log": 1.488,
-      "Becoming.PolyComposition.log": 6.044,
-      "Becoming.OplaxHistoryBridges.log": 0.96,
-      "ObservationalFidelity.log": 5.243,
-      "QuantumOperatorLayer.IncompatibleObservables.log": 10.05,
-      "QuantumOperatorLayer.SubalgebraBoundary.log": 18.353,
-      "QuantumOperatorLayer.BellBlindness.log": 12.41,
-      "QuantumOperatorLayer.PetzRecovery.log": 18.245,
-      "QuantumOperatorLayer.QuantumCommutativeBridge.log": 3.675,
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": 7.476,
-      "QuantumOperatorLayer.log": 2.776,
-      "OperationalSpace.PureMarginalFactorization.log": 6.727,
-      "Becoming.RevisionRoutes.log": 0.45,
-      "Becoming.RevisionPlans.log": 0.793,
-      "Becoming.HeldForReading.log": 1.033,
-      "Becoming.ValuationFrames.log": 0.759,
-      "Becoming.Correspondence.log": 0.834,
-      "Becoming.Descent.log": 0.819,
-      "Becoming.Standpoints.log": 0.697,
-      "Becoming.PremiseRecognition.log": 1.103,
-      "Becoming.HandoffOptionEntry.log": 1.17,
-      "OperationalSpace.Models.ClassicalL2.log": 9.636,
-      "OperationalSpace.Models.QuantumL3.log": 6.9,
-      "QuantumMultiBody.OperationalBridge.log": 3.7,
-      "QuantumMultiBody.log": 3.757,
-      "QuantumMultiBodyHeisenbergWeylAxiomAudit.log": 8.772,
-      "QuantumMultiBodyMultiQubitPauliAxiomAudit.log": 5.96,
-      "QuantumMultiBodyOperationalBridgeAxiomAudit.log": 3.817,
-      "QuantumMultiBodyAxiomAudit.log": 3.437,
-      "QuantumMultiBodyHeisenbergWeylSignatures.log": 8.378,
-      "QuantumMultiBodyMultiQubitPauliSignatures.log": 5.963,
-      "QuantumMultiBodyOperationalBridgeSignatures.log": 3.831,
-      "QuantumMultiBodySignatures.log": 3.437,
-      "QuantumMultiBodyHeisenbergWeylEnvAudit.log": 7.541,
-      "QuantumMultiBodyMultiQubitPauliEnvAudit.log": 6.457,
-      "QuantumMultiBodyOperationalBridgeEnvAudit.log": 4.21,
-      "QuantumMultiBodyEnvAudit.log": 3.858
+      "Becoming.Premises.log": 3.034,
+      "Becoming.Sampling.log": 1.316,
+      "Becoming.Histories.log": 2.602,
+      "Becoming.Likeness.log": 5.28,
+      "Becoming.Joining.log": 1.971,
+      "Becoming.Segmentation.log": 0.891,
+      "Becoming.Granularity.log": 1.626,
+      "InquirySufficiency.log": 0.904,
+      "Becoming.Keeping.log": 1.63,
+      "Becoming.JointKeeping.log": 1.265,
+      "Becoming.Lasting.log": 2.393,
+      "Becoming.Seeking.log": 0.787,
+      "Becoming.SeekingRuns.log": 1.072,
+      "Becoming.Enough.log": 1.129,
+      "Becoming.Settling.log": 1.409,
+      "Becoming.LastChange.log": 0.767,
+      "Becoming.BandRest.log": 0.759,
+      "Becoming.RegimeMargin.log": 3.026,
+      "Becoming.WayStepCore.log": 1.157,
+      "Becoming.MultiScaleViability.log": 2.699,
+      "Becoming.PacedStock.log": 2.281,
+      "Becoming.Weighted.log": 1.593,
+      "Becoming.Typicality.log": 1.271,
+      "Becoming.ConditionalWeights.log": 1.329,
+      "Becoming.Blanket.log": 1.016,
+      "Becoming.Inquiry.log": 0.828,
+      "Becoming.Narrowing.log": 1.265,
+      "Becoming.ShownOrder.log": 0.603,
+      "Becoming.ReadingLoop.log": 1.442,
+      "Becoming.Ideals.log": 1.329,
+      "Becoming.RuleCapture.log": 1.416,
+      "Becoming.LumpingCore.log": 0.689,
+      "Becoming.ClosedCapture.log": 0.992,
+      "Becoming.SelectionTerm.log": 1.795,
+      "Becoming.Integers.log": 0.567,
+      "Becoming.Reproduction.log": 1.778,
+      "Becoming.SelectionLevels.log": 2.473,
+      "Becoming.RuleShaping.log": 1.624,
+      "Becoming.PoolFromCourse.log": 0.978,
+      "Becoming.Response.log": 1.169,
+      "Becoming.Counterfactual.log": 1.1,
+      "Becoming.SelectionGap.log": 1.137,
+      "Becoming.SelectionPoolCore.log": 0.896,
+      "Becoming.SelectionPool.log": 0.853,
+      "Becoming.Openness.log": 1.993,
+      "Becoming.Resolution.log": 4.364,
+      "Becoming.Entropy.log": 2.003,
+      "Becoming.SelectionReach.log": 1.035,
+      "Becoming.DrawnBeyond.log": 1.315,
+      "Becoming.Lexical.log": 1.157,
+      "Becoming.Frontier.log": 1.213,
+      "Becoming.Optimum.log": 7.294,
+      "Becoming.CoupledDrawers.log": 1.553,
+      "Becoming.Horizon.log": 1.366,
+      "Becoming.Distinguishing.log": 0.858,
+      "Becoming.Parting.log": 1.012,
+      "Becoming.Onward.log": 0.827,
+      "Becoming.LawAlongRun.log": 1.325,
+      "Becoming.Extension.log": 0.629,
+      "Becoming.Bundles.log": 1.106,
+      "Becoming.Identity.log": 3.514,
+      "Becoming.Persistence.log": 3.485,
+      "Becoming.ContinuedClasses.log": 1.131,
+      "Becoming.EventualWidening.log": 0.965,
+      "Becoming.ReachableRanges.log": 1.819,
+      "Becoming.TimedResponse.log": 0.968,
+      "Becoming.Undecided.log": 1.228,
+      "Becoming.Junctures.log": 1.02,
+      "Becoming.Learnable.log": 0.69,
+      "Becoming.HistoryLanguages.log": 1.06,
+      "Becoming.HistoryIdeals.log": 1.68,
+      "Becoming.Verification.log": 0.982,
+      "Becoming.LimitVerification.log": 1.352,
+      "Becoming.LearnableRuns.log": 0.758,
+      "Becoming.LearningRuns.log": 0.734,
+      "Becoming.Commuting.log": 1.205,
+      "Becoming.JointPlans.log": 0.442,
+      "Becoming.Exclusion.log": 1.047,
+      "Becoming.Propagation.log": 1.336,
+      "Becoming.Regulation.log": 2.079,
+      "Becoming.SetPointOptimum.log": 1.754,
+      "Becoming.FreeEnergyGuarantees.log": 2.035,
+      "Becoming.Composition.log": 0.953,
+      "Becoming.OpenComposition.log": 3.109,
+      "Becoming.AdaptiveLoops.log": 2.382,
+      "AlignmentReals.log": 9.56,
+      "Becoming.RelSpan.log": 2.069,
+      "Becoming.OplaxHistory.log": 1.796,
+      "Becoming.Readout.log": 0.828,
+      "Becoming.ProjectedLaws.log": 0.659,
+      "Becoming.CausalAbstraction.log": 2.962,
+      "Becoming.PolyCompositionCore.log": 1.88,
+      "Becoming.ContingentPlans.log": 0.797,
+      "Becoming.Actuation.log": 3.227,
+      "Becoming.TreeSearch.log": 1.031,
+      "Becoming.FaultEnvelopes.log": 0.567,
+      "Becoming.Transactions.log": 1.296,
+      "Becoming.Reconfiguration.log": 1.87,
+      "Becoming.PolyComposition.log": 6.129,
+      "Becoming.OplaxHistoryBridges.log": 0.825,
+      "ObservationalFidelity.log": 55.343,
+      "QuantumOperatorLayer.IncompatibleObservables.log": 27.349,
+      "QuantumOperatorLayer.SubalgebraBoundary.log": 50.786,
+      "QuantumOperatorLayer.BellBlindness.log": 32.316,
+      "QuantumOperatorLayer.PetzRecovery.log": 50.597,
+      "QuantumOperatorLayer.QuantumCommutativeBridge.log": 9.848,
+      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": 23.649,
+      "QuantumOperatorLayer.log": 5.993,
+      "OperationalSpace.PureMarginalFactorization.log": 20.081,
+      "Becoming.RevisionRoutes.log": 0.61,
+      "Becoming.RevisionPlans.log": 1.299,
+      "Becoming.HeldForReading.log": 1.364,
+      "Becoming.ValuationFrames.log": 0.875,
+      "Becoming.Correspondence.log": 0.956,
+      "Becoming.Descent.log": 0.768,
+      "Becoming.Standpoints.log": 0.8,
+      "Becoming.PremiseRecognition.log": 1.742,
+      "Becoming.HandoffOptionEntry.log": 2.299,
+      "OperationalSpace.Models.ClassicalL2.log": 26.373,
+      "OperationalSpace.Models.QuantumL3.log": 19.651,
+      "QuantumMultiBody.OperationalBridge.log": 19.945,
+      "QuantumMultiBody.HilbertTensor.log": 15.317,
+      "QuantumMultiBody.log": 11.035,
+      "QuantumMultiBodyHeisenbergWeylAxiomAudit.log": 19.852,
+      "QuantumMultiBodyMultiQubitPauliAxiomAudit.log": 6.137,
+      "QuantumMultiBodyOperationalBridgeAxiomAudit.log": 11.698,
+      "QuantumMultiBodyHilbertTensorAxiomAudit.log": 11.092,
+      "QuantumMultiBodyAxiomAudit.log": 4.816,
+      "QuantumMultiBodyHeisenbergWeylSignatures.log": 4.034,
+      "QuantumMultiBodyMultiQubitPauliSignatures.log": 3.968,
+      "QuantumMultiBodyOperationalBridgeSignatures.log": 11.751,
+      "QuantumMultiBodyHilbertTensorSignatures.log": 11.147,
+      "QuantumMultiBodySignatures.log": 4.817,
+      "QuantumMultiBodyHeisenbergWeylEnvAudit.log": 6.33,
+      "QuantumMultiBodyMultiQubitPauliEnvAudit.log": 3.984,
+      "QuantumMultiBodyOperationalBridgeEnvAudit.log": 12.76,
+      "QuantumMultiBodyHilbertTensorEnvAudit.log": 11.7,
+      "QuantumMultiBodyEnvAudit.log": 5.385
     },
-    "wall_seconds": 121.844
+    "wall_seconds": 293.191
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -10085,6 +10102,16 @@
       "Mathlib.Tactic"
     ],
     "QuantumMultiBody.OperationalBridge": [],
+    "QuantumMultiBody.HilbertTensor": [
+      "Mathlib.Analysis.InnerProductSpace.Basic",
+      "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.InnerProductSpace.TensorProduct",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.LinearAlgebra.Matrix.Kronecker",
+      "Mathlib.LinearAlgebra.TensorProduct.Matrix"
+    ],
     "QuantumMultiBody": []
   },
   "not_audited_by_name": {
@@ -10120,6 +10147,16 @@
       "module_constants": 38,
       "source_private_declarations": 0,
       "compiler_private_constants": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "QuantumMultiBody.HilbertTensor": {
+      "module_constants": 67,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 3,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -11025,6 +11062,370 @@
       "kernel_checked": true
     },
     {
+      "module": "QuantumMultiBody.HilbertTensor",
+      "layer": "L3-operator",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorems": 24,
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "QuantumMultiBody.coordHilb"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbONB"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbBasis"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilbBasis_eq_onb_toBasis"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbReindex"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilbReindex_trans"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilbReindex_adjoint"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbTensorMap"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbLeftUnitor"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbRightUnitor"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbAssociator"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbBraiding"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilb_triangle"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilb_pentagon"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilb_braiding_involutive"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilb_braiding_hexagon"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilb_braiding_inv_hexagon"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordMatrixMap"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordMatrixMap_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordMatrixMap_mul"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordMatrixMap_adjoint"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordKroneckerMap"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordKroneckerMap_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordKroneckerMap_comp"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordKroneckerMap_adjoint"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.coordHilbTensorIso"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilbTensorIso_norm"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilbTensorIso_adjoint"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilbTensorIso_toMatrix"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.coordHilbTensorIso_kronecker_naturality"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.kronecker_unitary"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.kronecker_unitary_preserves_baseDist"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.kronecker_unitary_on_prodState"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.pauliWordAppend"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.pauliWordAppend_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.pauliNMat_cast"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.finPowZeroEquiv"
+        },
+        {
+          "kind": "def",
+          "name": "QuantumMultiBody.qubitTensorEquiv"
+        },
+        {
+          "kind": "theorem",
+          "name": "QuantumMultiBody.pauliNMat_append"
+        }
+      ],
+      "axiom_dependencies": {
+        "QuantumMultiBody.coordHilb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbONB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbBasis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbBasis_eq_onb_toBasis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbReindex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbReindex_trans": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbReindex_adjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbTensorMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbLeftUnitor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbRightUnitor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbAssociator": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbBraiding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilb_triangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilb_pentagon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilb_braiding_involutive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilb_braiding_hexagon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilb_braiding_inv_hexagon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordMatrixMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordMatrixMap_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordMatrixMap_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordMatrixMap_adjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordKroneckerMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordKroneckerMap_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordKroneckerMap_comp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordKroneckerMap_adjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbTensorIso": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbTensorIso_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbTensorIso_adjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbTensorIso_toMatrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.coordHilbTensorIso_kronecker_naturality": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.kronecker_unitary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.kronecker_unitary_preserves_baseDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.kronecker_unitary_on_prodState": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.pauliWordAppend": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.pauliWordAppend_zero": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.pauliNMat_cast": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.finPowZeroEquiv": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.qubitTensorEquiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QuantumMultiBody.pauliNMat_append": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 67,
+      "kernel_checked": true
+    },
+    {
       "module": "QuantumMultiBody",
       "layer": "L3-operator",
       "allowed_axioms": [
@@ -11224,11 +11625,13 @@
     "OperationalSpace.RealScale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumMultiBody.HeisenbergWeyl.lean": "2d62bd1d563b1f1034f2c89dc846170e93a07c91d9af5b31cc963573ff5ac87c",
     "QuantumMultiBody.HeisenbergWeyl.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QuantumMultiBody.HilbertTensor.lean": "110a9db13bed46267851c067979d63d9c10ddb5244dae5caaeeab74e4cb7ac27",
+    "QuantumMultiBody.HilbertTensor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumMultiBody.MultiQubitPauli.lean": "366b884c4a544744591ae88352799131673d5c19a759d07647705030100eaaea",
     "QuantumMultiBody.MultiQubitPauli.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumMultiBody.OperationalBridge.lean": "be155a0402f6c79204a8d144716d4f711f6bb1744824affc85b3c18a30ebd431",
     "QuantumMultiBody.OperationalBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "QuantumMultiBody.lean": "5a29233c7f1280ed4aecb4ac3241cccf44c7dbcd8b4f410d0e2df3e178181260",
+    "QuantumMultiBody.lean": "8e0a3cde5373e419fde2b13a27370567711efef3655a8dca95d3d253da6be370",
     "QuantumMultiBody.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumMultiBodyAxiomAudit.lean": "72bae26846b752bc7bdf3d738583e3a931ab7fc4236dbfebac51d751525e44aa",
     "QuantumMultiBodyAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11240,6 +11643,12 @@
     "QuantumMultiBodyHeisenbergWeylEnvAudit.log": "23385d06e1e837d04fe911b6e8c0b262260a30c5c69ad6cfd2627c1539784814",
     "QuantumMultiBodyHeisenbergWeylSignatures.lean": "58533594bab6f90b7d3bfc030f002f41925772aa3b7cc61cf2650633d981de0c",
     "QuantumMultiBodyHeisenbergWeylSignatures.log": "0875712c8a2a9302fbeaba9fd78cc290ac566efc021b5485ace19cd432aa72d8",
+    "QuantumMultiBodyHilbertTensorAxiomAudit.lean": "b3340d444614a5d689a72dfe16860293290d2d75b80dd9381bbd1bab06a18eb7",
+    "QuantumMultiBodyHilbertTensorAxiomAudit.log": "a6aa2e6bb31a0bd44cc5c6998fadb3ef5cd880b96c6abe00ed4d50bbf7eb2d4d",
+    "QuantumMultiBodyHilbertTensorEnvAudit.lean": "0e35c1757939036bb2356edd5457023e7665a89059b1ddf5c40ae191984b661b",
+    "QuantumMultiBodyHilbertTensorEnvAudit.log": "09d5669ad98070bda4fd9f77e1d242cae874a207adf8299ae35614bbf0cbd3d0",
+    "QuantumMultiBodyHilbertTensorSignatures.lean": "b2d608783865977420019456cef0f3e70a64fdee5267faec9b6ce69df85b1d4d",
+    "QuantumMultiBodyHilbertTensorSignatures.log": "7b6689f4806c5d139eb622b4e68e830aab6b54ef730cd76dcece10fcdc1ee5b7",
     "QuantumMultiBodyMultiQubitPauliAxiomAudit.lean": "f2eba3f388866663f0d5a7de36ae63a198d61b0f36d094bd67fe57f1b3266ab6",
     "QuantumMultiBodyMultiQubitPauliAxiomAudit.log": "fc28977a3aa4865a5a52ca3e3a882cfb28e7ac6d3fdea61708d25086910533bf",
     "QuantumMultiBodyMultiQubitPauliEnvAudit.lean": "aa101366011f80bca944a0cbf0182f38399509a688b3d36854e6204b9c0853e6",
@@ -11263,7 +11672,7 @@
     "QuantumOperatorLayer.SubalgebraBoundary.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_quantum_multi_body.py": "8ff347ef9ba51a903bee674ddad5af0a782fa8f5a2ed31fb6bc794f9c415a113",
+    "check_quantum_multi_body.py": "295b3073ea0188051a245bcf10c8e9bebb4fb8100b73699c44ef59399d39d09f",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

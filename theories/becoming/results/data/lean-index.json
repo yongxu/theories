@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2536,
-    "distinct_byte_contents": 2154,
+    "lean_paths": 2537,
+    "distinct_byte_contents": 2155,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1347
+      "working-source": 1348
     },
-    "working_named_theorem_lemma_occurrences": 43571,
-    "working_explicit_named_declaration_occurrences": 64735,
+    "working_named_theorem_lemma_occurrences": 43607,
+    "working_explicit_named_declaration_occurrences": 64792,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 133,
+      "becoming-periphery": 134,
       "becoming-ring": 19,
       "concern": 15,
       "core": 151,
@@ -21407,7 +21407,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
-      "sha256": "ff346b144dc403e694093846d7cc65fcfb120a191dfa31b340ad32ec44eb831b",
+      "sha256": "1af91a90edf248f3af81bba6a5f75de19666fa11adbd0ad6b80380d9bf201ed6",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21551,7 +21551,19 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody.lean",
-      "sha256": "5a29233c7f1280ed4aecb4ac3241cccf44c7dbcd8b4f410d0e2df3e178181260",
+      "sha256": "8e0a3cde5373e419fde2b13a27370567711efef3655a8dca95d3d253da6be370",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean",
+      "sha256": "2d62bd1d563b1f1034f2c89dc846170e93a07c91d9af5b31cc963573ff5ac87c",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21559,8 +21571,8 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean",
-      "sha256": "2d62bd1d563b1f1034f2c89dc846170e93a07c91d9af5b31cc963573ff5ac87c",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean",
+      "sha256": "110a9db13bed46267851c067979d63d9c10ddb5244dae5caaeeab74e4cb7ac27",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -67950,6 +67962,272 @@
       },
       "print_axioms_commands": 0
     },
+    "110a9db13bed46267851c067979d63d9c10ddb5244dae5caaeeab74e4cb7ac27": {
+      "byte_size": 27133,
+      "line_count": 553,
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.InnerProductSpace.TensorProduct",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        "Mathlib.LinearAlgebra.TensorProduct.Matrix",
+        "QuantumMultiBody.MultiQubitPauli",
+        "QuantumMultiBody.OperationalBridge",
+        "OperationalSpace.Models.QuantumL3"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "coordHilb",
+          "qualified_name_hint": "QuantumMultiBody.coordHilb",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbONB",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbONB",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbBasis",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbBasis",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilbBasis_eq_onb_toBasis",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbBasis_eq_onb_toBasis",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbReindex",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbReindex",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilbReindex_trans",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbReindex_trans",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilbReindex_adjoint",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbReindex_adjoint",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbTensorMap",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbTensorMap",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbLeftUnitor",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbLeftUnitor",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbRightUnitor",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbRightUnitor",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbAssociator",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbAssociator",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbBraiding",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbBraiding",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilb_triangle",
+          "qualified_name_hint": "QuantumMultiBody.coordHilb_triangle",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilb_pentagon",
+          "qualified_name_hint": "QuantumMultiBody.coordHilb_pentagon",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilb_braiding_involutive",
+          "qualified_name_hint": "QuantumMultiBody.coordHilb_braiding_involutive",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilb_braiding_hexagon",
+          "qualified_name_hint": "QuantumMultiBody.coordHilb_braiding_hexagon",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilb_braiding_inv_hexagon",
+          "qualified_name_hint": "QuantumMultiBody.coordHilb_braiding_inv_hexagon",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "coordMatrixMap",
+          "qualified_name_hint": "QuantumMultiBody.coordMatrixMap",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "coordMatrixMap_one",
+          "qualified_name_hint": "QuantumMultiBody.coordMatrixMap_one",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "coordMatrixMap_mul",
+          "qualified_name_hint": "QuantumMultiBody.coordMatrixMap_mul",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "coordMatrixMap_adjoint",
+          "qualified_name_hint": "QuantumMultiBody.coordMatrixMap_adjoint",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "coordKroneckerMap",
+          "qualified_name_hint": "QuantumMultiBody.coordKroneckerMap",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "coordKroneckerMap_one",
+          "qualified_name_hint": "QuantumMultiBody.coordKroneckerMap_one",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "coordKroneckerMap_comp",
+          "qualified_name_hint": "QuantumMultiBody.coordKroneckerMap_comp",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "coordKroneckerMap_adjoint",
+          "qualified_name_hint": "QuantumMultiBody.coordKroneckerMap_adjoint",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "coordHilbTensorIso",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbTensorIso",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilbTensorIso_norm",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbTensorIso_norm",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilbTensorIso_adjoint",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbTensorIso_adjoint",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilbTensorIso_toMatrix",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbTensorIso_toMatrix",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "coordHilbTensorIso_kronecker_naturality",
+          "qualified_name_hint": "QuantumMultiBody.coordHilbTensorIso_kronecker_naturality",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_unitary",
+          "qualified_name_hint": "QuantumMultiBody.kronecker_unitary",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_unitary_preserves_baseDist",
+          "qualified_name_hint": "QuantumMultiBody.kronecker_unitary_preserves_baseDist",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_unitary_on_prodState",
+          "qualified_name_hint": "QuantumMultiBody.kronecker_unitary_on_prodState",
+          "line": 410
+        },
+        {
+          "kind": "def",
+          "name": "pauliWordAppend",
+          "qualified_name_hint": "QuantumMultiBody.pauliWordAppend",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliWordAppend_zero",
+          "qualified_name_hint": "QuantumMultiBody.pauliWordAppend_zero",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_cast",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_cast",
+          "line": 445
+        },
+        {
+          "kind": "def",
+          "name": "finPowZeroEquiv",
+          "qualified_name_hint": "QuantumMultiBody.finPowZeroEquiv",
+          "line": 457
+        },
+        {
+          "kind": "def",
+          "name": "qubitTensorEquiv",
+          "qualified_name_hint": "QuantumMultiBody.qubitTensorEquiv",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_append",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_append",
+          "line": 481
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 14,
+        "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1125884f641e0fc81b29a854c8e5625120126357be414de1b07363193f9285a9": {
       "byte_size": 28495,
       "line_count": 535,
@@ -94764,6 +95042,285 @@
       ],
       "declaration_counts": {
         "def": 1,
+        "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1af91a90edf248f3af81bba6a5f75de19666fa11adbd0ad6b80380d9bf201ed6": {
+      "byte_size": 38832,
+      "line_count": 705,
+      "imports": [
+        "OverlappingBoundaries.StoppingConflictCore",
+        "Becoming.Kernel.Modal",
+        "GenerativeViability.HoldBeforeSteering",
+        "GenerativeViability.NonPossessiveSupport",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "mindreading_verdict_refuted_on_agreeing_observables",
+          "qualified_name_hint": "OverlappingBoundaries.mindreading_verdict_refuted_on_agreeing_observables",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "observableCoherenceLaw",
+          "qualified_name_hint": "OverlappingBoundaries.observableCoherenceLaw",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_consistency_not_entails_truth",
+          "qualified_name_hint": "OverlappingBoundaries.observable_consistency_not_entails_truth",
+          "line": 102
+        },
+        {
+          "kind": "inductive",
+          "name": "InquiryMode",
+          "qualified_name_hint": "OverlappingBoundaries.InquiryMode",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "alignedTarget",
+          "qualified_name_hint": "OverlappingBoundaries.alignedTarget",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "verdictEscalationStep",
+          "qualified_name_hint": "OverlappingBoundaries.verdictEscalationStep",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "verdictEscalationProcess",
+          "qualified_name_hint": "OverlappingBoundaries.verdictEscalationProcess",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "verdictStaticGuard",
+          "qualified_name_hint": "OverlappingBoundaries.verdictStaticGuard",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "verdictEscalation_guard_inv",
+          "qualified_name_hint": "OverlappingBoundaries.verdictEscalation_guard_inv",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "permanentBreak_absorbing",
+          "qualified_name_hint": "OverlappingBoundaries.permanentBreak_absorbing",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "verdict_escalation_loses_openFuture",
+          "qualified_name_hint": "OverlappingBoundaries.verdict_escalation_loses_openFuture",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "inquiryHoldStep",
+          "qualified_name_hint": "OverlappingBoundaries.inquiryHoldStep",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "inquiryHoldProcess",
+          "qualified_name_hint": "OverlappingBoundaries.inquiryHoldProcess",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "inquiryHold_never_break",
+          "qualified_name_hint": "OverlappingBoundaries.inquiryHold_never_break",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "inquiry_hold_preserves_openFuture",
+          "qualified_name_hint": "OverlappingBoundaries.inquiry_hold_preserves_openFuture",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "inquiry_pause_widens_headroom_over_verdict",
+          "qualified_name_hint": "OverlappingBoundaries.inquiry_pause_widens_headroom_over_verdict",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "anti_mindreading_observable_inquiry_synthesis",
+          "qualified_name_hint": "OverlappingBoundaries.anti_mindreading_observable_inquiry_synthesis",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "IsFriendEnemyBinary",
+          "qualified_name_hint": "OverlappingBoundaries.IsFriendEnemyBinary",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "grimTriggerWar_isFriendEnemyBinary",
+          "qualified_name_hint": "OverlappingBoundaries.grimTriggerWar_isFriendEnemyBinary",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "friend_enemy_binary_closes_reopening_middle",
+          "qualified_name_hint": "OverlappingBoundaries.friend_enemy_binary_closes_reopening_middle",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "exception_puncture_breaks_symmetric_viability",
+          "qualified_name_hint": "OverlappingBoundaries.exception_puncture_breaks_symmetric_viability",
+          "line": 340
+        },
+        {
+          "kind": "def",
+          "name": "antiSchmittDynamicsLaw",
+          "qualified_name_hint": "OverlappingBoundaries.antiSchmittDynamicsLaw",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "anti_schmitt_dynamics_not_entails_normative",
+          "qualified_name_hint": "OverlappingBoundaries.anti_schmitt_dynamics_not_entails_normative",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_inquiry_and_anti_schmitt_synthesis",
+          "qualified_name_hint": "OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis",
+          "line": 389
+        },
+        {
+          "kind": "def",
+          "name": "boolMatchBit",
+          "qualified_name_hint": "OverlappingBoundaries.boolMatchBit",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "boolMatchBit_le_one",
+          "qualified_name_hint": "OverlappingBoundaries.boolMatchBit_le_one",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "boolMatchBit_eq_one_iff",
+          "qualified_name_hint": "OverlappingBoundaries.boolMatchBit_eq_one_iff",
+          "line": 439
+        },
+        {
+          "kind": "def",
+          "name": "observableMatchCount",
+          "qualified_name_hint": "OverlappingBoundaries.observableMatchCount",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "observableMatchCount_le",
+          "qualified_name_hint": "OverlappingBoundaries.observableMatchCount_le",
+          "line": 453
+        },
+        {
+          "kind": "theorem",
+          "name": "observableMatchCount_eq_iff_pointwise",
+          "qualified_name_hint": "OverlappingBoundaries.observableMatchCount_eq_iff_pointwise",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "asymptotic_cultivation_monotone_never_perfect",
+          "qualified_name_hint": "OverlappingBoundaries.asymptotic_cultivation_monotone_never_perfect",
+          "line": 499
+        },
+        {
+          "kind": "structure",
+          "name": "ConsentGatedBoundary",
+          "qualified_name_hint": "OverlappingBoundaries.ConsentGatedBoundary",
+          "line": 530
+        },
+        {
+          "kind": "theorem",
+          "name": "unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy",
+          "qualified_name_hint": "OverlappingBoundaries.unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy",
+          "line": 540
+        },
+        {
+          "kind": "def",
+          "name": "IsDecisionistAsymmetry",
+          "qualified_name_hint": "OverlappingBoundaries.IsDecisionistAsymmetry",
+          "line": 578
+        },
+        {
+          "kind": "def",
+          "name": "IsStateOfException",
+          "qualified_name_hint": "OverlappingBoundaries.IsStateOfException",
+          "line": 583
+        },
+        {
+          "kind": "theorem",
+          "name": "schmitt_three_pillars_break_symmetric_open_order",
+          "qualified_name_hint": "OverlappingBoundaries.schmitt_three_pillars_break_symmetric_open_order",
+          "line": 593
+        },
+        {
+          "kind": "def",
+          "name": "partisanWarOrbit",
+          "qualified_name_hint": "OverlappingBoundaries.partisanWarOrbit",
+          "line": 621
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_sub_right_zero_ax",
+          "qualified_name_hint": "OverlappingBoundaries.sub_le_sub_right_zero_ax",
+          "line": 627
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_le_pred",
+          "qualified_name_hint": "OverlappingBoundaries.nat_add_sub_le_pred",
+          "line": 635
+        },
+        {
+          "kind": "theorem",
+          "name": "partisanWarOrbit_le",
+          "qualified_name_hint": "OverlappingBoundaries.partisanWarOrbit_le",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "partisan_total_war_collapses_both_sides",
+          "qualified_name_hint": "OverlappingBoundaries.partisan_total_war_collapses_both_sides",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "plural_coexistence_separates_from_uniform_capture",
+          "qualified_name_hint": "OverlappingBoundaries.plural_coexistence_separates_from_uniform_capture",
+          "line": 686
+        }
+      ],
+      "declaration_counts": {
+        "def": 14,
+        "inductive": 1,
+        "structure": 1,
         "theorem": 26
       },
       "textual_markers": {
@@ -255416,25 +255973,6 @@
       },
       "print_axioms_commands": 0
     },
-    "5a29233c7f1280ed4aecb4ac3241cccf44c7dbcd8b4f410d0e2df3e178181260": {
-      "byte_size": 1088,
-      "line_count": 18,
-      "imports": [
-        "QuantumMultiBody.HeisenbergWeyl",
-        "QuantumMultiBody.MultiQubitPauli",
-        "QuantumMultiBody.OperationalBridge"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "5a2eb657adafff06e418af7ebc30a62f274465dacf023fa125b75facddee3941": {
       "byte_size": 24277,
       "line_count": 473,
@@ -397565,6 +398103,26 @@
       "declaration_counts": {
         "theorem": 1
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8e0a3cde5373e419fde2b13a27370567711efef3655a8dca95d3d253da6be370": {
+      "byte_size": 1579,
+      "line_count": 24,
+      "imports": [
+        "QuantumMultiBody.HeisenbergWeyl",
+        "QuantumMultiBody.MultiQubitPauli",
+        "QuantumMultiBody.OperationalBridge",
+        "QuantumMultiBody.HilbertTensor"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -698124,176 +698682,6 @@
         "inductive": 4,
         "structure": 3,
         "theorem": 47
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "ff346b144dc403e694093846d7cc65fcfb120a191dfa31b340ad32ec44eb831b": {
-      "byte_size": 22701,
-      "line_count": 412,
-      "imports": [
-        "OverlappingBoundaries.StoppingConflictCore",
-        "Becoming.Kernel.Modal",
-        "GenerativeViability.HoldBeforeSteering",
-        "GenerativeViability.NonPossessiveSupport",
-        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "mindreading_verdict_refuted_on_agreeing_observables",
-          "qualified_name_hint": "OverlappingBoundaries.mindreading_verdict_refuted_on_agreeing_observables",
-          "line": 67
-        },
-        {
-          "kind": "def",
-          "name": "observableCoherenceLaw",
-          "qualified_name_hint": "OverlappingBoundaries.observableCoherenceLaw",
-          "line": 79
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_consistency_not_entails_truth",
-          "qualified_name_hint": "OverlappingBoundaries.observable_consistency_not_entails_truth",
-          "line": 87
-        },
-        {
-          "kind": "inductive",
-          "name": "InquiryMode",
-          "qualified_name_hint": "OverlappingBoundaries.InquiryMode",
-          "line": 105
-        },
-        {
-          "kind": "def",
-          "name": "alignedTarget",
-          "qualified_name_hint": "OverlappingBoundaries.alignedTarget",
-          "line": 111
-        },
-        {
-          "kind": "def",
-          "name": "verdictEscalationStep",
-          "qualified_name_hint": "OverlappingBoundaries.verdictEscalationStep",
-          "line": 116
-        },
-        {
-          "kind": "def",
-          "name": "verdictEscalationProcess",
-          "qualified_name_hint": "OverlappingBoundaries.verdictEscalationProcess",
-          "line": 128
-        },
-        {
-          "kind": "def",
-          "name": "verdictStaticGuard",
-          "qualified_name_hint": "OverlappingBoundaries.verdictStaticGuard",
-          "line": 132
-        },
-        {
-          "kind": "theorem",
-          "name": "verdictEscalation_guard_inv",
-          "qualified_name_hint": "OverlappingBoundaries.verdictEscalation_guard_inv",
-          "line": 137
-        },
-        {
-          "kind": "theorem",
-          "name": "permanentBreak_absorbing",
-          "qualified_name_hint": "OverlappingBoundaries.permanentBreak_absorbing",
-          "line": 143
-        },
-        {
-          "kind": "theorem",
-          "name": "verdict_escalation_loses_openFuture",
-          "qualified_name_hint": "OverlappingBoundaries.verdict_escalation_loses_openFuture",
-          "line": 158
-        },
-        {
-          "kind": "def",
-          "name": "inquiryHoldStep",
-          "qualified_name_hint": "OverlappingBoundaries.inquiryHoldStep",
-          "line": 170
-        },
-        {
-          "kind": "def",
-          "name": "inquiryHoldProcess",
-          "qualified_name_hint": "OverlappingBoundaries.inquiryHoldProcess",
-          "line": 185
-        },
-        {
-          "kind": "theorem",
-          "name": "inquiryHold_never_break",
-          "qualified_name_hint": "OverlappingBoundaries.inquiryHold_never_break",
-          "line": 188
-        },
-        {
-          "kind": "theorem",
-          "name": "inquiry_hold_preserves_openFuture",
-          "qualified_name_hint": "OverlappingBoundaries.inquiry_hold_preserves_openFuture",
-          "line": 210
-        },
-        {
-          "kind": "theorem",
-          "name": "inquiry_pause_widens_headroom_over_verdict",
-          "qualified_name_hint": "OverlappingBoundaries.inquiry_pause_widens_headroom_over_verdict",
-          "line": 230
-        },
-        {
-          "kind": "theorem",
-          "name": "anti_mindreading_observable_inquiry_synthesis",
-          "qualified_name_hint": "OverlappingBoundaries.anti_mindreading_observable_inquiry_synthesis",
-          "line": 254
-        },
-        {
-          "kind": "def",
-          "name": "IsFriendEnemyBinary",
-          "qualified_name_hint": "OverlappingBoundaries.IsFriendEnemyBinary",
-          "line": 297
-        },
-        {
-          "kind": "theorem",
-          "name": "grimTriggerWar_isFriendEnemyBinary",
-          "qualified_name_hint": "OverlappingBoundaries.grimTriggerWar_isFriendEnemyBinary",
-          "line": 302
-        },
-        {
-          "kind": "theorem",
-          "name": "friend_enemy_binary_closes_reopening_middle",
-          "qualified_name_hint": "OverlappingBoundaries.friend_enemy_binary_closes_reopening_middle",
-          "line": 308
-        },
-        {
-          "kind": "theorem",
-          "name": "exception_puncture_breaks_symmetric_viability",
-          "qualified_name_hint": "OverlappingBoundaries.exception_puncture_breaks_symmetric_viability",
-          "line": 325
-        },
-        {
-          "kind": "def",
-          "name": "antiSchmittDynamicsLaw",
-          "qualified_name_hint": "OverlappingBoundaries.antiSchmittDynamicsLaw",
-          "line": 349
-        },
-        {
-          "kind": "theorem",
-          "name": "anti_schmitt_dynamics_not_entails_normative",
-          "qualified_name_hint": "OverlappingBoundaries.anti_schmitt_dynamics_not_entails_normative",
-          "line": 356
-        },
-        {
-          "kind": "theorem",
-          "name": "observable_inquiry_and_anti_schmitt_synthesis",
-          "qualified_name_hint": "OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis",
-          "line": 374
-        }
-      ],
-      "declaration_counts": {
-        "def": 9,
-        "inductive": 1,
-        "theorem": 14
       },
       "textual_markers": {
         "sorry": [],

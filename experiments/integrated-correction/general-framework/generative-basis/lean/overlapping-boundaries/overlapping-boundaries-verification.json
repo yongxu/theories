@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "utc": "20261202T192431.298347Z",
+  "utc": "20261202T204237.469552Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L1/L2-overlapping-boundaries",
   "package": "OverlappingBoundaries",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192431.298347Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T204237.469552Z",
   "target_module": "OverlappingBoundaries",
   "bridge_module": "OverlappingBoundaries",
   "overlapping_boundaries_modules": [
@@ -715,969 +715,321 @@
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "fa01d1613f9580f4f5c9742b8e5c10a0f82c1fd71cc2c3b94ce767f0b93faedd",
     "OverlappingBoundaries.StoppingConflictCore": "1a2f2a15d7e1243136ae4441966f4fc09f869347ba7c13411fa0e8035017134c",
     "OverlappingBoundaries.StoppingConflictDynamics": "aa4dac6727b064d315f5aa753bfba510fca357b2b4461c23d5a37fc7feb25dd6",
-    "OverlappingBoundaries.ObservableInquiryAndException": "ff346b144dc403e694093846d7cc65fcfb120a191dfa31b340ad32ec44eb831b",
+    "OverlappingBoundaries.ObservableInquiryAndException": "1af91a90edf248f3af81bba6a5f75de19666fa11adbd0ad6b80380d9bf201ed6",
     "OverlappingBoundaries": "9baa80fa42b576825d5b9b12ff2ac677aab97d362301f4177860c5aae0cee6d5"
   },
   "checker_sha256": {
-    "check_overlapping_boundaries.py": "657859d6da2d34aea87e305c81349d185cab0117567c70238cbde1b3bbf416e9",
+    "check_overlapping_boundaries.py": "817432b4870ce12d44cc912d13dc73031801524b42a3d332f6576eacbb819102",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
     "check_becoming.py": "04ef96474ca332834fdbcab810cded475fe3d982478ef52f7623d4426bb0fc16",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "680dd0b68965f5d1e2e2862baec4baf0863595441b6faa25d8d160bc935d7d17",
+  "runner_sha256": "2468c0d27092a1506ef2ef112a8e332cb9fd66a4b15e273aed271116e4eb0c98",
   "source_commit": {
-    "main": "55ce75163789ad33e1f705154941c9c4304c786e",
+    "main": "9c101f80f40b691f2118a3f5f63d08dfa8eb6aa1",
     "copied": [
       "OverlappingBoundaries.ObservableInquiryAndException.lean",
       "OverlappingBoundaries.lean",
       "check_overlapping_boundaries.py"
     ]
   },
-  "scope": "OverlappingBoundaries (Rows OB1 + OB2 + SB1, L1/L2 join): OverlappingBoundaries.Core (0-axiom Init L1: perceived vs. sustenance boundaries, blind sustenance overlap drain via Becoming.Flow.joint_excess_ends, over-wide symbolic code imposition vs. plurality, overlap feasibility & dimensional widening via DivisionAcrossConditions, relative-position zero-sum trap vs. jointly rising absolute viability, and floor-gated open interfaces vs. predation); OverlappingBoundaries.DynamicsAndRegimes (Mathlib L2: pushback gain k/(1+mu), friction separation, causal pass-through lowering gc2DeltaCrit and flipping cooperation, 4-regime synthesis); OverlappingBoundaries.StoppingConflictCore (0-axiom Init L1 zhige: 3-way separation of unguarded vs. grim-trigger vs. reopening defense, security dilemma indistinguishability vs. legible defensiveness, inhibitory-hold de-escalation & revocable off-ramps, and asymmetric-power coalition/complementarity + Clearing Firewall-2 wall); OverlappingBoundaries.StoppingConflictDynamics (Mathlib L2 zhige: saturated deadband zhigePush eternal Viability.Kernel even when 1 < k1*k2, 1-step forgiving reopening APS equilibrium zhigeHoldVec above delta >= g/(1-gamma), and unified zhige synthesis); OverlappingBoundaries.ObservableInquiryAndException (0-axiom Init L1 SB1 harvest: observable-only adjudication via agree_refutes_closed_cert, consistency vs. truth Firewall 2, inquiry-hold vs. verdict escalation OpenFuture, friend-enemy binary & exception-puncture walls, and Firewall-2 normative independence); and the import-only root OverlappingBoundaries.",
+  "scope": "OverlappingBoundaries (Rows OB1 + OB2 + SB1, L1/L2 join): OverlappingBoundaries.Core (0-axiom Init L1: perceived vs. sustenance boundaries, blind sustenance overlap drain via Becoming.Flow.joint_excess_ends, over-wide symbolic code imposition vs. plurality, overlap feasibility & dimensional widening via DivisionAcrossConditions, relative-position zero-sum trap vs. jointly rising absolute viability, and floor-gated open interfaces vs. predation); OverlappingBoundaries.DynamicsAndRegimes (Mathlib L2: pushback gain k/(1+mu), friction separation, causal pass-through lowering gc2DeltaCrit and flipping cooperation, 4-regime synthesis); OverlappingBoundaries.StoppingConflictCore (0-axiom Init L1 zhige: 3-way separation of unguarded vs. grim-trigger vs. reopening defense, security dilemma indistinguishability vs. legible defensiveness, inhibitory-hold de-escalation & revocable off-ramps, and asymmetric-power coalition/complementarity + Clearing Firewall-2 wall); OverlappingBoundaries.StoppingConflictDynamics (Mathlib L2 zhige: saturated deadband zhigePush eternal Viability.Kernel even when 1 < k1*k2, 1-step forgiving reopening APS equilibrium zhigeHoldVec above delta >= g/(1-gamma), and unified zhige synthesis); OverlappingBoundaries.ObservableInquiryAndException (0-axiom Init L1 SB1 harvest: observable-only adjudication via agree_refutes_closed_cert, consistency vs. truth Firewall 2, inquiry-hold vs. verdict escalation OpenFuture, graded T-E alignment & asymptotic cultivation, consent sovereignty, Schmitt 3-pillar unification = Moloch enabler, partisan total-war dual collapse, plural middle vs. uniform capture, and Firewall-2 normative independence); and the import-only root OverlappingBoundaries.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
       "version.log",
+      "Becoming.Prelude.log",
+      "Becoming.Grammar.log",
+      "Becoming.GrammarMap.log",
+      "Becoming.GrammarLaws.log",
+      "GenerativeCore.log",
+      "Becoming.Kernel.Modal.log",
+      "Becoming.Frame.log",
+      "Becoming.PredicateIteration.log",
+      "Becoming.CommonResponse.log",
+      "Becoming.CoreHelpers.log",
+      "Becoming.Kernel.DissipativeOpen.log",
+      "Becoming.Kernel.Enriched.log",
+      "Becoming.Viability.log",
+      "RelationalRenewal.log",
+      "Becoming.Amounts.log",
+      "Becoming.Renewal.log",
+      "Becoming.World.log",
+      "Becoming.Witnesses.log",
+      "Becoming.Dependence.log",
+      "Becoming.Restoration.log",
+      "Becoming.Arising.log",
+      "Becoming.Flow.log",
+      "Becoming.Change.log",
+      "Becoming.Population.log",
+      "Becoming.Dissipation.log",
+      "Becoming.Locality.log",
+      "Becoming.Roles.log",
+      "Becoming.Continuation.log",
+      "Becoming.Evolution.log",
+      "Becoming.Reserve.log",
+      "Becoming.InAmounts.log",
+      "Becoming.Space.log",
+      "Becoming.Admission.log",
+      "Becoming.JointPlans.log",
+      "Becoming.Exclusion.log",
+      "Becoming.Weighted.log",
+      "Becoming.Decidedness.log",
+      "Becoming.ListFootprints.log",
+      "Becoming.DivisionAcrossConditions.log",
+      "Becoming.Regions.log",
+      "Becoming.Retaining.log",
+      "Becoming.Clearing.log",
+      "Becoming.Metaethics.log",
+      "Becoming.EvaluativeIndependence.log",
+      "Becoming.Significance.log",
+      "Becoming.RelativePosition.log",
+      "Becoming.Recurrence.log",
+      "Becoming.Labelled.log",
+      "Becoming.Laws.log",
+      "Becoming.Joint.log",
+      "Becoming.Experiment.log",
+      "Becoming.Mechanism.log",
+      "Becoming.Unfolding.log",
+      "Becoming.Attraction.log",
+      "Becoming.Capture.log",
+      "Becoming.Branching.log",
+      "Becoming.Ideals.log",
+      "Becoming.Horizon.log",
+      "Becoming.Kernel.Diagonal.log",
+      "Becoming.Kernel.FiniteCounting.log",
+      "Becoming.Diagonal.log",
+      "Becoming.Context.log",
+      "Becoming.LevelsRelated.log",
+      "Becoming.Interdependence.log",
+      "Becoming.Feedback.log",
+      "Becoming.Testing.log",
+      "Becoming.Selection.log",
+      "Becoming.FinitePrefixFirewall.log",
+      "Becoming.Learning.log",
+      "Becoming.Description.log",
+      "Becoming.Refinement.log",
+      "Becoming.Identification.log",
+      "Becoming.Histories.log",
+      "Becoming.Likeness.log",
+      "Becoming.Distinguishing.log",
+      "Becoming.Lasting.log",
+      "Becoming.Parting.log",
+      "Becoming.Onward.log",
+      "Becoming.LawAlongRun.log",
+      "Becoming.Extension.log",
+      "Becoming.Lexical.log",
+      "Becoming.Bundles.log",
+      "Becoming.Identity.log",
+      "Becoming.Persistence.log",
+      "Becoming.ContinuedClasses.log",
+      "Becoming.EventualWidening.log",
+      "Becoming.ReachableRanges.log",
+      "Becoming.Response.log",
+      "Becoming.TimedResponse.log",
+      "Becoming.Undecided.log",
+      "Becoming.Junctures.log",
+      "Becoming.Seeking.log",
+      "Becoming.Learnable.log",
+      "Becoming.HistoryLanguages.log",
+      "Becoming.HistoryIdeals.log",
+      "Becoming.Verification.log",
+      "Becoming.PaceCore.log",
+      "Becoming.SeekingRuns.log",
+      "Becoming.Enough.log",
+      "Becoming.LimitVerification.log",
+      "Becoming.LearnableRuns.log",
+      "Becoming.LumpingCore.log",
+      "Becoming.LearningRuns.log",
+      "Becoming.Commuting.log",
+      "Becoming.Segmentation.log",
+      "Becoming.CrossSituational.log",
+      "InquirySufficiency.log",
+      "Becoming.Inquiry.log",
+      "Becoming.Assurance.log",
+      "Becoming.Countdown.log",
+      "Becoming.Retrodiction.log",
+      "Becoming.Gated.log",
+      "Becoming.Copying.log",
+      "Becoming.Readout.log",
+      "Becoming.Courses.log",
+      "Becoming.Premises.log",
+      "Becoming.Openness.log",
+      "Becoming.Resolution.log",
+      "Becoming.Entropy.log",
+      "Becoming.Imbalance.log",
+      "Becoming.OpeningCarrier.log",
+      "Becoming.Novelty.log",
+      "Becoming.Gain.log",
+      "Becoming.IdentificationRuns.log",
+      "Becoming.SharedCodes.log",
+      "Becoming.Settling.log",
+      "Becoming.LastChange.log",
+      "Becoming.BandRest.log",
+      "Becoming.RegimeMargin.log",
+      "Becoming.Sampling.log",
+      "Becoming.MultiScaleViability.log",
+      "Becoming.OpenComposition.log",
+      "Becoming.BoundedSignificance.log",
+      "Becoming.ValuationFrames.log",
+      "Becoming.Correspondence.log",
+      "Becoming.Descent.log",
+      "Becoming.Standpoints.log",
+      "Becoming.Boundaries.log",
+      "Becoming.SelectionTerm.log",
+      "Becoming.Integers.log",
+      "Becoming.Reproduction.log",
+      "Becoming.SelectionLevels.log",
+      "Becoming.GroupEnding.log",
+      "Becoming.Weightings.log",
+      "Becoming.StrainWorldCore.log",
+      "Becoming.Counterfactual.log",
+      "Becoming.ProjectedLaws.log",
+      "Becoming.RelSpan.log",
+      "Becoming.CausalAbstraction.log",
+      "Becoming.OplaxHistory.log",
+      "Becoming.DownstreamFirewall.log",
+      "Becoming.CausalConeDownstream.log",
+      "Becoming.StrainWorldConeBridge.log",
+      "Becoming.RuleCapture.log",
+      "Becoming.ClosedCapture.log",
+      "Becoming.Pace.log",
+      "Becoming.Joining.log",
+      "Becoming.Granularity.log",
+      "Becoming.Keeping.log",
+      "Becoming.JointKeeping.log",
+      "Becoming.WayStepCore.log",
+      "Becoming.PacedStock.log",
+      "Becoming.EndogenousDetectionRace.log",
+      "Becoming.EndogenousHeadroomDP.log",
+      "Becoming.ShownOrder.log",
+      "Becoming.Typicality.log",
+      "Becoming.ConditionalWeights.log",
+      "Becoming.Blanket.log",
+      "Becoming.Narrowing.log",
+      "Becoming.ReadingLoop.log",
+      "Becoming.RevisionRoutes.log",
+      "Becoming.RevisionPlans.log",
+      "Becoming.HeldForReading.log",
+      "Becoming.PremiseRecognition.log",
+      "Becoming.HandoffOptionEntry.log",
+      "Becoming.PolyCompositionCore.log",
+      "Becoming.OpenEndedComposition.log",
+      "Becoming.PulseSiteCapDiscovery.log",
+      "Becoming.DynamicSiteCapDiscovery.log",
+      "Becoming.IntegerOrder.log",
+      "Becoming.Acceptance.log",
+      "Becoming.ControlKernel.log",
+      "Becoming.GuardHorizon.log",
+      "Becoming.Stock.log",
+      "Becoming.Revision.log",
+      "Becoming.OpenedCorrection.log",
+      "GenerativeViability.Core.log",
+      "Becoming.Frontier.log",
+      "Becoming.FrontierWorlds.log",
+      "GenerativeViability.NonPossessiveSupport.log",
+      "OverlappingBoundaries.Core.log",
+      "OperationalSpace.RealScale.log",
+      "OperationalSpace.WillemsDissipative.log",
+      "FiniteProbKrylov.log",
+      "Becoming.RuleShaping.log",
+      "Becoming.PoolFromCourse.log",
+      "Becoming.SelectionGap.log",
+      "Becoming.SelectionPoolCore.log",
+      "Becoming.SelectionPool.log",
+      "Becoming.SelectionReach.log",
+      "Becoming.DrawnBeyond.log",
+      "Becoming.Optimum.log",
+      "Becoming.CoupledDrawers.log",
+      "Becoming.Propagation.log",
+      "Becoming.Regulation.log",
+      "Becoming.SetPointOptimum.log",
+      "Becoming.FreeEnergyGuarantees.log",
+      "Becoming.Composition.log",
+      "Becoming.AdaptiveLoops.log",
+      "AlignmentReals.log",
+      "Becoming.ContingentPlans.log",
+      "Becoming.Actuation.log",
+      "Becoming.TreeSearch.log",
+      "Becoming.FaultEnvelopes.log",
+      "Becoming.Transactions.log",
+      "Becoming.Reconfiguration.log",
+      "Becoming.PolyComposition.log",
+      "Becoming.OplaxHistoryBridges.log",
       "ObservationalFidelity.log",
       "ConstructiveSynthesis.APSSelfGeneration.log",
-      "OverlappingBoundaries.DynamicsAndRegimes.log",
-      "OverlappingBoundaries.StoppingConflictDynamics.log",
+      "Becoming.ReadingSchedule.log",
+      "Becoming.ChoiceCountCapture.log",
+      "GenerativeViability.ReserveCoupledReading.log",
+      "GenerativeViability.HoldBeforeSteering.log",
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log",
+      "OverlappingBoundaries.StoppingConflictCore.log",
       "OverlappingBoundaries.ObservableInquiryAndException.log",
       "OverlappingBoundaries.log",
-      "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log",
-      "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log",
       "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.log",
       "OverlappingBoundariesAxiomAudit.log",
-      "OverlappingBoundariesDynamicsAndRegimesSignatures.log",
-      "OverlappingBoundariesStoppingConflictDynamicsSignatures.log",
       "OverlappingBoundariesObservableInquiryAndExceptionSignatures.log",
       "OverlappingBoundariesSignatures.log",
-      "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log",
-      "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log",
       "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.log",
       "OverlappingBoundariesEnvAudit.log"
     ],
     "reused": {
-      "Becoming.Prelude.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Grammar.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.GrammarMap.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.GrammarLaws.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "GenerativeCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Kernel.Modal.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Frame.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PredicateIteration.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.CommonResponse.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.CoreHelpers.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Kernel.Enriched.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Viability.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "RelationalRenewal.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Amounts.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Renewal.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.World.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Witnesses.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Dependence.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Restoration.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Arising.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Flow.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Change.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Population.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Dissipation.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Locality.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Roles.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Continuation.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Evolution.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Reserve.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.InAmounts.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Space.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Admission.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.JointPlans.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Exclusion.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Weighted.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Decidedness.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ListFootprints.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.DivisionAcrossConditions.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Regions.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Retaining.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Clearing.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Metaethics.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.EvaluativeIndependence.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Significance.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.RelativePosition.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Recurrence.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Labelled.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Laws.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Joint.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Experiment.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Mechanism.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Unfolding.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Attraction.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Capture.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Branching.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Ideals.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Horizon.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Kernel.Diagonal.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Diagonal.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Context.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.LevelsRelated.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Interdependence.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Feedback.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Testing.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Selection.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.FinitePrefixFirewall.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Learning.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Description.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Refinement.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Identification.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Histories.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Likeness.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Distinguishing.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Lasting.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Parting.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Onward.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.LawAlongRun.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Extension.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Lexical.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Bundles.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Identity.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Persistence.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ContinuedClasses.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.EventualWidening.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ReachableRanges.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Response.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.TimedResponse.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Undecided.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Junctures.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Seeking.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Learnable.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.HistoryLanguages.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.HistoryIdeals.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Verification.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PaceCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SeekingRuns.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Enough.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.LimitVerification.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.LearnableRuns.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.LumpingCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.LearningRuns.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Commuting.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Segmentation.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.CrossSituational.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "InquirySufficiency.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Inquiry.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Assurance.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Countdown.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Retrodiction.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Gated.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Copying.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Readout.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Courses.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Premises.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Openness.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Resolution.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Entropy.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Imbalance.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.OpeningCarrier.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Novelty.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Gain.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.IdentificationRuns.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SharedCodes.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Settling.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.LastChange.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.BandRest.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.RegimeMargin.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Sampling.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.MultiScaleViability.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.OpenComposition.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.BoundedSignificance.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ValuationFrames.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Correspondence.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Descent.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Standpoints.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Boundaries.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SelectionTerm.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Integers.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Reproduction.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SelectionLevels.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.GroupEnding.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Weightings.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.StrainWorldCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Counterfactual.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ProjectedLaws.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.RelSpan.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.CausalAbstraction.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.OplaxHistory.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.DownstreamFirewall.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.CausalConeDownstream.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.StrainWorldConeBridge.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.RuleCapture.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ClosedCapture.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Pace.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Joining.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Granularity.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Keeping.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.JointKeeping.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.WayStepCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PacedStock.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.EndogenousDetectionRace.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.EndogenousHeadroomDP.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ShownOrder.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Typicality.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ConditionalWeights.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Blanket.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Narrowing.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ReadingLoop.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.RevisionRoutes.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.RevisionPlans.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.HeldForReading.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PremiseRecognition.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.HandoffOptionEntry.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PolyCompositionCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.OpenEndedComposition.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PulseSiteCapDiscovery.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.DynamicSiteCapDiscovery.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.IntegerOrder.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Acceptance.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ControlKernel.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.GuardHorizon.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Stock.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Revision.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.OpenedCorrection.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "GenerativeViability.Core.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Frontier.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.FrontierWorlds.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "GenerativeViability.NonPossessiveSupport.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "OverlappingBoundaries.Core.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "OperationalSpace.RealScale.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "OperationalSpace.WillemsDissipative.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "FiniteProbKrylov.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.RuleShaping.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PoolFromCourse.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SelectionGap.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SelectionPoolCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SelectionPool.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SelectionReach.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.DrawnBeyond.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Optimum.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.CoupledDrawers.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Propagation.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Regulation.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.SetPointOptimum.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.FreeEnergyGuarantees.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Composition.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.AdaptiveLoops.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "AlignmentReals.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ContingentPlans.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Actuation.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.TreeSearch.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.FaultEnvelopes.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Transactions.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.Reconfiguration.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.PolyComposition.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.OplaxHistoryBridges.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ReadingSchedule.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "Becoming.ChoiceCountCapture.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "GenerativeViability.ReserveCoupledReading.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "GenerativeViability.HoldBeforeSteering.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
-      },
-      "OverlappingBoundaries.StoppingConflictCore.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
+      "OverlappingBoundaries.DynamicsAndRegimes.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
+      },
+      "OverlappingBoundaries.StoppingConflictDynamics.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
       },
       "OverlappingBoundariesCoreAxiomAudit.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
+      },
+      "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
       },
       "OverlappingBoundariesStoppingConflictCoreAxiomAudit.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
+      },
+      "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
       },
       "OverlappingBoundariesCoreSignatures.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
+      },
+      "OverlappingBoundariesDynamicsAndRegimesSignatures.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
       },
       "OverlappingBoundariesStoppingConflictCoreSignatures.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
+      },
+      "OverlappingBoundariesStoppingConflictDynamicsSignatures.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
       },
       "OverlappingBoundariesCoreEnvAudit.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
+      },
+      "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
       },
       "OverlappingBoundariesStoppingConflictCoreEnvAudit.log": {
-        "utc": "20261202T192051.261987Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192051.261987Z"
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
+      },
+      "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log": {
+        "utc": "20261202T203506.261325Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T203506.261325Z"
       }
     },
     "keys": {
@@ -1909,49 +1261,265 @@
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": "2d2513c834ef30715ece5fdf2dc5275a7f639eba10778f001bcc06206bdd5c01",
       "OverlappingBoundaries.StoppingConflictCore.log": "7c8451de60c8fb5b9d32ae158702d968954b466fa957aedb1950bd64ad40fd63",
       "OverlappingBoundaries.StoppingConflictDynamics.log": "fad20cee12661756c61edf5c88bb1807e8466f0ccfe88a21f0794952c504c13c",
-      "OverlappingBoundaries.ObservableInquiryAndException.log": "e1ef0ccaa4c90276d0155e1499577aedb1a8963afded4420a51a13b1f753b08b",
-      "OverlappingBoundaries.log": "55592766d7d56c049bc54eef9e4331f09de09bed9cef89bbaa6a29dcbdfb32b4",
+      "OverlappingBoundaries.ObservableInquiryAndException.log": "09e1b639a4f5d2148c6e2e07c16b8c014d43be3390ffe89714d3b699d4bd41e1",
+      "OverlappingBoundaries.log": "c7a1408dfbee35e6e2dc490dfe9e719b39f8a9fcf378ba3fc196beb68ed17374",
       "OverlappingBoundariesCoreAxiomAudit.log": "65d5e1766e85b581b4b0436a1d660461859c7be2f3e2e029ff95d708528940e9",
       "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log": "a215bb3677052d32b159722c6d4168662e90ce60df050ed31263a1fd7ccfb9a1",
       "OverlappingBoundariesStoppingConflictCoreAxiomAudit.log": "d8ec6c8a81082ed0fa964c8f7b49d9476404656dd657887c34df52bcd25f862a",
       "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log": "3de5110ed20597377290dbadb4bcaaa09bc625b2fda36eef12be17a61cd2f4e2",
-      "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.log": "4f47600f64ccc5bd95194fe5fa608e78438b9fd5dbc7656516ff31ef230241fa",
-      "OverlappingBoundariesAxiomAudit.log": "e9e64f388435cc51210e72aca5cacaf7df4c115661dd4b52b2ed5e90650cc2b9",
+      "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.log": "153a4fa8b6f94bdc0f6c3dea43d2286735b83f85be2b0bef78004b41a7197c8e",
+      "OverlappingBoundariesAxiomAudit.log": "af72d982417b99827e23d8e7bf9fd6e5986954164ea325e1a6f50e84d1606b83",
       "OverlappingBoundariesCoreSignatures.log": "e21a07c1570f465d2e1757705c009274894846816579b59e21aca41c8cbfeb31",
       "OverlappingBoundariesDynamicsAndRegimesSignatures.log": "0c5899e8848b3d2e128a9fcc8ca913ee9520c9b22de1b25a761708b68691d8f4",
       "OverlappingBoundariesStoppingConflictCoreSignatures.log": "32b29ddd90a24ce48c25f1a06308570bc89dc3bec085cae394a13b5a1acf45d9",
       "OverlappingBoundariesStoppingConflictDynamicsSignatures.log": "13351f738e1828931b93f81c4ea473be6b8de743d98acd3f04bd161e4779d00c",
-      "OverlappingBoundariesObservableInquiryAndExceptionSignatures.log": "f98c3f6e2b1174afdda0ee9f3a58d3c58c0f6f12f1f2909cbddff594c41f82ad",
-      "OverlappingBoundariesSignatures.log": "e435dd203cbe842db58660976d4a0ed62e7b16aa10e264ef9bcdcd055b483ec9",
+      "OverlappingBoundariesObservableInquiryAndExceptionSignatures.log": "fb13e91edbaba844764743c0eda4a7e9874b28119ca3889c2815d6ff825e649b",
+      "OverlappingBoundariesSignatures.log": "cf590f87a7190f34425743c7088763bb4b14092f46b8770bb6dec3d55f94c54e",
       "OverlappingBoundariesCoreEnvAudit.log": "97edca779477588518e77721c59c78c873f34de8b429a1d442703a3c00ff4a26",
       "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log": "94923f2220241706956ca3965b1ee34e9c0d162ade6f4b2efb787b2d7036786c",
       "OverlappingBoundariesStoppingConflictCoreEnvAudit.log": "a34fdee0a37ed66aff2382c6f95f7ce61d1c4b377d10421d5c9f46ac4d17b382",
       "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log": "388722039d24c43efe19de168bc2e119880f92bd22e1ce0bcf607288b3e2748d",
-      "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.log": "47cdeb762f2c270468b33d4cc8a8170d67f11a33c357219f97a2f2b8655a86bf",
-      "OverlappingBoundariesEnvAudit.log": "c644ccf5d60f8fc92aafd043fda67fd6a4c8d8bc805cc7cfb0c9c631d805273d"
+      "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.log": "cc75b032dffd52ab462842f742884d44bc71c5d0746f75a64ac05c24d8e057aa",
+      "OverlappingBoundariesEnvAudit.log": "56392b865b0f7e0e13e0a43fce1858d67924b79ada51fbe17e5bbcc2def5698e"
     },
     "seconds": {
-      "version.log": 0.269,
-      "ObservationalFidelity.log": 17.206,
-      "ConstructiveSynthesis.APSSelfGeneration.log": 5.375,
-      "OverlappingBoundaries.DynamicsAndRegimes.log": 3.901,
-      "OverlappingBoundaries.StoppingConflictDynamics.log": 17.731,
-      "OverlappingBoundaries.ObservableInquiryAndException.log": 3.164,
-      "OverlappingBoundaries.log": 5.293,
-      "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log": 16.327,
-      "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log": 5.326,
-      "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.log": 0.636,
-      "OverlappingBoundariesAxiomAudit.log": 3.5,
-      "OverlappingBoundariesDynamicsAndRegimesSignatures.log": 16.389,
-      "OverlappingBoundariesStoppingConflictDynamicsSignatures.log": 5.346,
-      "OverlappingBoundariesObservableInquiryAndExceptionSignatures.log": 0.664,
-      "OverlappingBoundariesSignatures.log": 3.501,
-      "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log": 17.336,
-      "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log": 6.149,
-      "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.log": 3.428,
-      "OverlappingBoundariesEnvAudit.log": 3.888
+      "version.log": 0.122,
+      "Becoming.Prelude.log": 1.423,
+      "Becoming.Grammar.log": 1.064,
+      "Becoming.GrammarMap.log": 0.727,
+      "Becoming.GrammarLaws.log": 2.35,
+      "GenerativeCore.log": 1.111,
+      "Becoming.Kernel.Modal.log": 1.425,
+      "Becoming.Frame.log": 1.405,
+      "Becoming.PredicateIteration.log": 0.718,
+      "Becoming.CommonResponse.log": 1.067,
+      "Becoming.CoreHelpers.log": 0.779,
+      "Becoming.Kernel.DissipativeOpen.log": 1.855,
+      "Becoming.Kernel.Enriched.log": 1.161,
+      "Becoming.Viability.log": 1.165,
+      "RelationalRenewal.log": 0.896,
+      "Becoming.Amounts.log": 1.237,
+      "Becoming.Renewal.log": 0.746,
+      "Becoming.World.log": 0.858,
+      "Becoming.Witnesses.log": 0.73,
+      "Becoming.Dependence.log": 1.441,
+      "Becoming.Restoration.log": 0.915,
+      "Becoming.Arising.log": 1.508,
+      "Becoming.Flow.log": 1.491,
+      "Becoming.Change.log": 1.444,
+      "Becoming.Population.log": 2.38,
+      "Becoming.Dissipation.log": 2.201,
+      "Becoming.Locality.log": 1.218,
+      "Becoming.Roles.log": 2.364,
+      "Becoming.Continuation.log": 2.111,
+      "Becoming.Evolution.log": 2.046,
+      "Becoming.Reserve.log": 1.99,
+      "Becoming.InAmounts.log": 1.968,
+      "Becoming.Space.log": 1.234,
+      "Becoming.Admission.log": 1.604,
+      "Becoming.JointPlans.log": 0.84,
+      "Becoming.Exclusion.log": 1.332,
+      "Becoming.Weighted.log": 1.381,
+      "Becoming.Decidedness.log": 1.565,
+      "Becoming.ListFootprints.log": 1.079,
+      "Becoming.DivisionAcrossConditions.log": 3.091,
+      "Becoming.Regions.log": 0.966,
+      "Becoming.Retaining.log": 1.194,
+      "Becoming.Clearing.log": 1.068,
+      "Becoming.Metaethics.log": 1.003,
+      "Becoming.EvaluativeIndependence.log": 1.682,
+      "Becoming.Significance.log": 0.939,
+      "Becoming.RelativePosition.log": 1.843,
+      "Becoming.Recurrence.log": 1.21,
+      "Becoming.Labelled.log": 1.362,
+      "Becoming.Laws.log": 0.803,
+      "Becoming.Joint.log": 1.447,
+      "Becoming.Experiment.log": 1.6,
+      "Becoming.Mechanism.log": 0.842,
+      "Becoming.Unfolding.log": 1.128,
+      "Becoming.Attraction.log": 0.895,
+      "Becoming.Capture.log": 0.917,
+      "Becoming.Branching.log": 1.363,
+      "Becoming.Ideals.log": 1.215,
+      "Becoming.Horizon.log": 1.167,
+      "Becoming.Kernel.Diagonal.log": 0.718,
+      "Becoming.Kernel.FiniteCounting.log": 1.116,
+      "Becoming.Diagonal.log": 0.987,
+      "Becoming.Context.log": 1.264,
+      "Becoming.LevelsRelated.log": 1.05,
+      "Becoming.Interdependence.log": 0.892,
+      "Becoming.Feedback.log": 1.471,
+      "Becoming.Testing.log": 1.478,
+      "Becoming.Selection.log": 2.349,
+      "Becoming.FinitePrefixFirewall.log": 0.97,
+      "Becoming.Learning.log": 2.715,
+      "Becoming.Description.log": 1.488,
+      "Becoming.Refinement.log": 0.92,
+      "Becoming.Identification.log": 14.74,
+      "Becoming.Histories.log": 1.501,
+      "Becoming.Likeness.log": 3.294,
+      "Becoming.Distinguishing.log": 1.475,
+      "Becoming.Lasting.log": 1.499,
+      "Becoming.Parting.log": 2.333,
+      "Becoming.Onward.log": 1.287,
+      "Becoming.LawAlongRun.log": 2.304,
+      "Becoming.Extension.log": 0.907,
+      "Becoming.Lexical.log": 1.074,
+      "Becoming.Bundles.log": 0.768,
+      "Becoming.Identity.log": 3.128,
+      "Becoming.Persistence.log": 1.611,
+      "Becoming.ContinuedClasses.log": 1.403,
+      "Becoming.EventualWidening.log": 0.876,
+      "Becoming.ReachableRanges.log": 1.837,
+      "Becoming.Response.log": 1.561,
+      "Becoming.TimedResponse.log": 1.857,
+      "Becoming.Undecided.log": 1.415,
+      "Becoming.Junctures.log": 0.913,
+      "Becoming.Seeking.log": 0.92,
+      "Becoming.Learnable.log": 1.415,
+      "Becoming.HistoryLanguages.log": 1.066,
+      "Becoming.HistoryIdeals.log": 1.344,
+      "Becoming.Verification.log": 1.128,
+      "Becoming.PaceCore.log": 1.585,
+      "Becoming.SeekingRuns.log": 0.771,
+      "Becoming.Enough.log": 0.936,
+      "Becoming.LimitVerification.log": 2.301,
+      "Becoming.LearnableRuns.log": 1.211,
+      "Becoming.LumpingCore.log": 1.16,
+      "Becoming.LearningRuns.log": 0.679,
+      "Becoming.Commuting.log": 0.806,
+      "Becoming.Segmentation.log": 0.819,
+      "Becoming.CrossSituational.log": 0.858,
+      "InquirySufficiency.log": 0.901,
+      "Becoming.Inquiry.log": 0.755,
+      "Becoming.Assurance.log": 0.757,
+      "Becoming.Countdown.log": 0.933,
+      "Becoming.Retrodiction.log": 1.11,
+      "Becoming.Gated.log": 0.834,
+      "Becoming.Copying.log": 1.796,
+      "Becoming.Readout.log": 1.371,
+      "Becoming.Courses.log": 1.691,
+      "Becoming.Premises.log": 1.958,
+      "Becoming.Openness.log": 1.151,
+      "Becoming.Resolution.log": 2.77,
+      "Becoming.Entropy.log": 2.104,
+      "Becoming.Imbalance.log": 1.382,
+      "Becoming.OpeningCarrier.log": 0.7,
+      "Becoming.Novelty.log": 0.957,
+      "Becoming.Gain.log": 0.979,
+      "Becoming.IdentificationRuns.log": 0.973,
+      "Becoming.SharedCodes.log": 1.639,
+      "Becoming.Settling.log": 1.01,
+      "Becoming.LastChange.log": 1.076,
+      "Becoming.BandRest.log": 0.606,
+      "Becoming.RegimeMargin.log": 5.118,
+      "Becoming.Sampling.log": 1.491,
+      "Becoming.MultiScaleViability.log": 3.329,
+      "Becoming.OpenComposition.log": 6.039,
+      "Becoming.BoundedSignificance.log": 0.799,
+      "Becoming.ValuationFrames.log": 0.738,
+      "Becoming.Correspondence.log": 1.119,
+      "Becoming.Descent.log": 0.891,
+      "Becoming.Standpoints.log": 1.75,
+      "Becoming.Boundaries.log": 1.882,
+      "Becoming.SelectionTerm.log": 1.414,
+      "Becoming.Integers.log": 0.974,
+      "Becoming.Reproduction.log": 1.936,
+      "Becoming.SelectionLevels.log": 2.652,
+      "Becoming.GroupEnding.log": 1.251,
+      "Becoming.Weightings.log": 7.14,
+      "Becoming.StrainWorldCore.log": 1.812,
+      "Becoming.Counterfactual.log": 1.726,
+      "Becoming.ProjectedLaws.log": 1.255,
+      "Becoming.RelSpan.log": 2.725,
+      "Becoming.CausalAbstraction.log": 3.933,
+      "Becoming.OplaxHistory.log": 1.655,
+      "Becoming.DownstreamFirewall.log": 1.159,
+      "Becoming.CausalConeDownstream.log": 1.557,
+      "Becoming.StrainWorldConeBridge.log": 0.826,
+      "Becoming.RuleCapture.log": 1.474,
+      "Becoming.ClosedCapture.log": 2.369,
+      "Becoming.Pace.log": 1.498,
+      "Becoming.Joining.log": 2.301,
+      "Becoming.Granularity.log": 2.487,
+      "Becoming.Keeping.log": 1.525,
+      "Becoming.JointKeeping.log": 1.323,
+      "Becoming.WayStepCore.log": 1.039,
+      "Becoming.PacedStock.log": 3.481,
+      "Becoming.EndogenousDetectionRace.log": 3.427,
+      "Becoming.EndogenousHeadroomDP.log": 1.198,
+      "Becoming.ShownOrder.log": 0.56,
+      "Becoming.Typicality.log": 1.492,
+      "Becoming.ConditionalWeights.log": 1.253,
+      "Becoming.Blanket.log": 1.317,
+      "Becoming.Narrowing.log": 1.223,
+      "Becoming.ReadingLoop.log": 1.518,
+      "Becoming.RevisionRoutes.log": 0.796,
+      "Becoming.RevisionPlans.log": 1.068,
+      "Becoming.HeldForReading.log": 1.711,
+      "Becoming.PremiseRecognition.log": 1.606,
+      "Becoming.HandoffOptionEntry.log": 1.751,
+      "Becoming.PolyCompositionCore.log": 2.167,
+      "Becoming.OpenEndedComposition.log": 2.235,
+      "Becoming.PulseSiteCapDiscovery.log": 1.348,
+      "Becoming.DynamicSiteCapDiscovery.log": 1.53,
+      "Becoming.IntegerOrder.log": 0.765,
+      "Becoming.Acceptance.log": 1.054,
+      "Becoming.ControlKernel.log": 1.122,
+      "Becoming.GuardHorizon.log": 1.655,
+      "Becoming.Stock.log": 1.244,
+      "Becoming.Revision.log": 1.091,
+      "Becoming.OpenedCorrection.log": 0.742,
+      "GenerativeViability.Core.log": 2.384,
+      "Becoming.Frontier.log": 1.498,
+      "Becoming.FrontierWorlds.log": 1.184,
+      "GenerativeViability.NonPossessiveSupport.log": 1.127,
+      "OverlappingBoundaries.Core.log": 0.711,
+      "OperationalSpace.RealScale.log": 4.433,
+      "OperationalSpace.WillemsDissipative.log": 6.263,
+      "FiniteProbKrylov.log": 26.711,
+      "Becoming.RuleShaping.log": 1.206,
+      "Becoming.PoolFromCourse.log": 1.679,
+      "Becoming.SelectionGap.log": 0.974,
+      "Becoming.SelectionPoolCore.log": 0.663,
+      "Becoming.SelectionPool.log": 1.036,
+      "Becoming.SelectionReach.log": 1.181,
+      "Becoming.DrawnBeyond.log": 1.554,
+      "Becoming.Optimum.log": 7.967,
+      "Becoming.CoupledDrawers.log": 1.326,
+      "Becoming.Propagation.log": 2.087,
+      "Becoming.Regulation.log": 2.303,
+      "Becoming.SetPointOptimum.log": 1.378,
+      "Becoming.FreeEnergyGuarantees.log": 1.388,
+      "Becoming.Composition.log": 1.129,
+      "Becoming.AdaptiveLoops.log": 2.234,
+      "AlignmentReals.log": 20.21,
+      "Becoming.ContingentPlans.log": 0.799,
+      "Becoming.Actuation.log": 3.04,
+      "Becoming.TreeSearch.log": 1.081,
+      "Becoming.FaultEnvelopes.log": 0.715,
+      "Becoming.Transactions.log": 1.325,
+      "Becoming.Reconfiguration.log": 2.016,
+      "Becoming.PolyComposition.log": 5.086,
+      "Becoming.OplaxHistoryBridges.log": 0.702,
+      "ObservationalFidelity.log": 5.586,
+      "ConstructiveSynthesis.APSSelfGeneration.log": 5.03,
+      "Becoming.ReadingSchedule.log": 2.188,
+      "Becoming.ChoiceCountCapture.log": 0.767,
+      "GenerativeViability.ReserveCoupledReading.log": 1.246,
+      "GenerativeViability.HoldBeforeSteering.log": 1.404,
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": 1.53,
+      "OverlappingBoundaries.StoppingConflictCore.log": 0.611,
+      "OverlappingBoundaries.ObservableInquiryAndException.log": 0.695,
+      "OverlappingBoundaries.log": 2.942,
+      "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.log": 0.619,
+      "OverlappingBoundariesAxiomAudit.log": 3.721,
+      "OverlappingBoundariesObservableInquiryAndExceptionSignatures.log": 0.652,
+      "OverlappingBoundariesSignatures.log": 3.72,
+      "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.log": 1.341,
+      "OverlappingBoundariesEnvAudit.log": 4.135
     },
-    "wall_seconds": 55.495
+    "wall_seconds": 109.064
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -1998,6 +1566,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2054,6 +1623,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2110,6 +1680,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2166,6 +1737,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2358,6 +1930,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2471,6 +2044,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2527,6 +2101,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2578,6 +2153,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2627,6 +2203,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2682,6 +2259,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2738,6 +2316,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2788,6 +2367,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2837,6 +2417,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2930,6 +2511,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -2996,6 +2578,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3055,6 +2638,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3114,6 +2698,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3169,6 +2754,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3228,6 +2814,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3287,6 +2874,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3346,6 +2934,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3401,6 +2990,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3458,6 +3048,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3515,6 +3106,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3572,6 +3164,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3629,6 +3222,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3686,6 +3280,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3738,6 +3333,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -3796,6 +3392,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3859,6 +3456,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3912,6 +3510,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -3969,6 +3568,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4029,6 +3629,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -4080,6 +3681,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -4124,6 +3726,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -4172,6 +3775,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -4216,6 +3820,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4283,6 +3888,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -4332,6 +3938,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -4385,6 +3992,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -4421,6 +4029,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -4447,6 +4056,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -4474,6 +4084,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -4525,6 +4136,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4579,6 +4191,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4627,6 +4240,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4680,6 +4294,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4736,6 +4351,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4788,6 +4404,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4842,6 +4459,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4891,6 +4509,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -4948,6 +4567,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -5006,6 +4626,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -5057,6 +4678,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5099,6 +4721,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5143,6 +4766,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5188,6 +4812,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -5236,6 +4861,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5288,6 +4914,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5336,6 +4963,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5389,6 +5017,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5438,6 +5067,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5487,6 +5117,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5543,6 +5174,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5593,6 +5225,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5639,6 +5272,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5684,6 +5318,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5728,6 +5363,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -5779,6 +5415,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5829,6 +5466,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -5877,6 +5515,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -5930,6 +5569,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -5978,6 +5618,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -6025,6 +5666,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6065,6 +5707,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6104,6 +5747,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6150,6 +5794,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6196,6 +5841,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6240,6 +5886,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6286,6 +5933,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6329,6 +5977,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6368,6 +6017,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6411,6 +6061,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6454,6 +6105,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6500,6 +6152,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6546,6 +6199,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6587,6 +6241,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6631,6 +6286,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6678,6 +6334,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -6721,6 +6378,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6765,6 +6423,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6804,6 +6463,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6842,6 +6502,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -6883,6 +6544,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -6928,6 +6590,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -6979,6 +6642,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -7026,6 +6690,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7070,6 +6735,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7109,6 +6775,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7148,6 +6815,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7192,6 +6860,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7246,6 +6915,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7367,6 +7037,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7446,6 +7117,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7539,6 +7211,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7594,6 +7267,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7641,6 +7315,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7685,6 +7360,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7728,6 +7404,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -7817,6 +7494,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -7866,6 +7544,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -7910,6 +7589,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -7954,6 +7634,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
@@ -8002,6 +7683,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8045,6 +7727,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8083,6 +7766,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8135,6 +7819,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -8167,6 +7852,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -8198,6 +7884,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -8228,6 +7915,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -8285,6 +7973,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8328,6 +8017,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8370,6 +8060,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8408,6 +8099,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8491,6 +8183,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8528,6 +8221,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8564,6 +8258,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8600,6 +8295,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8635,6 +8331,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8709,6 +8406,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8747,6 +8445,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8788,6 +8487,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8833,6 +8533,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8874,6 +8575,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8916,6 +8618,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8958,6 +8661,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -8999,6 +8703,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9040,6 +8745,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9105,6 +8811,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9154,6 +8861,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9195,6 +8903,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9238,6 +8947,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9280,6 +8990,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9318,6 +9029,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9352,6 +9064,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -9382,6 +9095,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -9408,6 +9122,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -9434,6 +9149,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -9460,6 +9176,7 @@
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -9491,6 +9208,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9688,6 +9406,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9732,6 +9451,7 @@
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "pass-through/pass-through-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
@@ -9776,6 +9496,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9818,6 +9539,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9859,6 +9581,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9907,6 +9630,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9945,6 +9669,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -9982,6 +9707,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10026,6 +9752,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10065,6 +9792,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10103,6 +9831,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10144,6 +9873,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10188,6 +9918,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10234,6 +9965,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10278,6 +10010,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10322,6 +10055,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10364,6 +10098,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10401,6 +10136,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10437,6 +10173,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10477,6 +10214,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10518,6 +10256,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10559,6 +10298,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10600,6 +10340,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10642,6 +10383,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10677,6 +10419,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10711,6 +10454,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10745,6 +10489,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10778,6 +10523,7 @@
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-multi-body/quantum-multi-body-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -10858,10 +10604,13 @@
       ]
     },
     "OverlappingBoundaries.ObservableInquiryAndException": {
-      "module_constants": 45,
+      "module_constants": 96,
       "source_private_declarations": 0,
       "compiler_private_constants": 0,
-      "axioms": []
+      "axioms": [],
+      "compiler_inj_eq_propext": [
+        "OverlappingBoundaries.ConsentGatedBoundary.mk.injEq"
+      ]
     },
     "OverlappingBoundaries": {
       "module_constants": 0,
@@ -11344,7 +11093,7 @@
       "module": "OverlappingBoundaries.ObservableInquiryAndException",
       "layer": "L1-zero-axiom",
       "allowed_axioms": [],
-      "theorems": 14,
+      "theorems": 26,
       "declarations": [
         {
           "kind": "theorem",
@@ -11441,6 +11190,78 @@
         {
           "kind": "theorem",
           "name": "OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.boolMatchBit"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.boolMatchBit_le_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.boolMatchBit_eq_one_iff"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.observableMatchCount"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.observableMatchCount_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.observableMatchCount_eq_iff_pointwise"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.asymptotic_cultivation_monotone_never_perfect"
+        },
+        {
+          "kind": "structure",
+          "name": "OverlappingBoundaries.ConsentGatedBoundary"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.IsDecisionistAsymmetry"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.IsStateOfException"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.schmitt_three_pillars_break_symmetric_open_order"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.partisanWarOrbit"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.sub_le_sub_right_zero_ax"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.nat_add_sub_le_pred"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.partisanWarOrbit_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.partisan_total_war_collapses_both_sides"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.plural_coexistence_separates_from_uniform_capture"
         }
       ],
       "axiom_dependencies": {
@@ -11467,9 +11288,27 @@
         "OverlappingBoundaries.exception_puncture_breaks_symmetric_viability": [],
         "OverlappingBoundaries.antiSchmittDynamicsLaw": [],
         "OverlappingBoundaries.anti_schmitt_dynamics_not_entails_normative": [],
-        "OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis": []
+        "OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis": [],
+        "OverlappingBoundaries.boolMatchBit": [],
+        "OverlappingBoundaries.boolMatchBit_le_one": [],
+        "OverlappingBoundaries.boolMatchBit_eq_one_iff": [],
+        "OverlappingBoundaries.observableMatchCount": [],
+        "OverlappingBoundaries.observableMatchCount_le": [],
+        "OverlappingBoundaries.observableMatchCount_eq_iff_pointwise": [],
+        "OverlappingBoundaries.asymptotic_cultivation_monotone_never_perfect": [],
+        "OverlappingBoundaries.ConsentGatedBoundary": [],
+        "OverlappingBoundaries.unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy": [],
+        "OverlappingBoundaries.IsDecisionistAsymmetry": [],
+        "OverlappingBoundaries.IsStateOfException": [],
+        "OverlappingBoundaries.schmitt_three_pillars_break_symmetric_open_order": [],
+        "OverlappingBoundaries.partisanWarOrbit": [],
+        "OverlappingBoundaries.sub_le_sub_right_zero_ax": [],
+        "OverlappingBoundaries.nat_add_sub_le_pred": [],
+        "OverlappingBoundaries.partisanWarOrbit_le": [],
+        "OverlappingBoundaries.partisan_total_war_collapses_both_sides": [],
+        "OverlappingBoundaries.plural_coexistence_separates_from_uniform_capture": []
       },
-      "environment_constants": 45,
+      "environment_constants": 96,
       "kernel_checked": true
     },
     {
@@ -11713,7 +11552,7 @@
     "OperationalSpace.WillemsDissipative.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OverlappingBoundaries.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OverlappingBoundaries.DynamicsAndRegimes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OverlappingBoundaries.ObservableInquiryAndException.lean": "ff346b144dc403e694093846d7cc65fcfb120a191dfa31b340ad32ec44eb831b",
+    "OverlappingBoundaries.ObservableInquiryAndException.lean": "1af91a90edf248f3af81bba6a5f75de19666fa11adbd0ad6b80380d9bf201ed6",
     "OverlappingBoundaries.ObservableInquiryAndException.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OverlappingBoundaries.StoppingConflictCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OverlappingBoundaries.StoppingConflictDynamics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11735,12 +11574,12 @@
     "OverlappingBoundariesDynamicsAndRegimesSignatures.log": "6c2dcb81a99f3dd3749f31e69bf51282747a2ca74eb5844c3ed199d54f9110eb",
     "OverlappingBoundariesEnvAudit.lean": "fc0342fb7de6fda8f2a3d05226ea22d2a92fd10ec42d1fa72dea13dec95d2a52",
     "OverlappingBoundariesEnvAudit.log": "370906f9ca2db1054638bdfec64c3622d9fccb9328ede93e7ad69c45c2c9d1fa",
-    "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.lean": "07095de7a98b96b60d75a29b36d605828eea853b63d84a01429dd51842af45fb",
-    "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.log": "4fa5db7f4ff16158bd9d711c6d5fcdecf9eb2c7f841f2f8e348bdac72b8633bc",
+    "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.lean": "d559ae9cb5c7dd6c77d8111d7f3f95047f671fd2e1cff4440a9512e7e5040226",
+    "OverlappingBoundariesObservableInquiryAndExceptionAxiomAudit.log": "448a5f1f16a0ef05644756f3d24fa392bb1f95dfca28a1ccd7ac41b9b74a94f2",
     "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.lean": "230f81c34ba764eabfb90b439a96df5fdaf119c6234eb6f60488f65ce483f02e",
-    "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.log": "84fc9cf7ab50885c5686960595b750c3f3e2dfed29385d2d5484d68de30f2e97",
-    "OverlappingBoundariesObservableInquiryAndExceptionSignatures.lean": "bfefaa7bbe96db426551f0f9f6d885a79fd93aea83a247d46b8c6963fd3bbd10",
-    "OverlappingBoundariesObservableInquiryAndExceptionSignatures.log": "8b666f96d1d5da7cd4c063063cae5de6cd72f8a03291cb5772e495d8512e42ce",
+    "OverlappingBoundariesObservableInquiryAndExceptionEnvAudit.log": "4bff50b98cdd5f9525dd35e7aa0214689f578cf8e8c52d4857bdd93fc3be1bc0",
+    "OverlappingBoundariesObservableInquiryAndExceptionSignatures.lean": "0487bbabda5515a3f3432c0e3f7f1171afd3030dfb0e155c3a3c01d468cb791b",
+    "OverlappingBoundariesObservableInquiryAndExceptionSignatures.log": "8988830fc28ad33ee22ca53ba3a37d769edefba2c9cddfbe7af98b9190a209ab",
     "OverlappingBoundariesSignatures.lean": "4db4611a49454d1a39822489434eee9f18d1826228221d04065f6e875a1542b6",
     "OverlappingBoundariesSignatures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OverlappingBoundariesStoppingConflictCoreAxiomAudit.lean": "9a114219c73d22461c2220d46db72e206e98fca8c9205ce9457aebb1eb2b4be3",
@@ -11756,7 +11595,7 @@
     "OverlappingBoundariesStoppingConflictDynamicsSignatures.lean": "7c2b469ccc1efe24f0f608f27915f1a955b250c6b977558cd61e75fe9be65ce4",
     "OverlappingBoundariesStoppingConflictDynamicsSignatures.log": "884ba67d8a5f31419fee2890f19970efa5e6f4ac3eb2135b8c92d9ab50a3ff8c",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_overlapping_boundaries.py": "657859d6da2d34aea87e305c81349d185cab0117567c70238cbde1b3bbf416e9",
+    "check_overlapping_boundaries.py": "817432b4870ce12d44cc912d13dc73031801524b42a3d332f6576eacbb819102",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
