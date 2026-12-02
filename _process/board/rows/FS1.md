@@ -1,5 +1,0 @@
----
-item: FS1
-order: 84
----
-| **FS1: ordered-semiring asymptotic resource spectrum & multi-party shared-observation geometry** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec, inspired by OpenAI's Nov 24 tensor-spectrum paper and Carr's multi-marginal OT analysis, to advance Stratum 1 (a join in the map + constructive compositional theory): `ResourceSpectrum.*` (`ResourceSpectrum.AsymptoticSpectrum` and `ResourceSpectrum.SharedObservationGeometry`) over pinned Mathlib (`ea11ccc`), joining `Becoming.Kernel.DissipativeOpen.OrderedScale`, `OperationalSpace.Base`, `OperationalSpace.DonskerVaradhan`, and `OperationalSpace.WillemsDissipative` by proof term, proving Strassen–Fritz strict spectral comparison, Eq. (2.3) branching bound, Prop 5.2 submodularity, zero-marginal-cost convex-hull interior observers, Behrend 3-AP half-perimeter bound, and exact `3/2 < sqrt(3)` coded-vs-Steiner separation. Zero edits to `OperationalSpace/*` (`12` modules) or `Becoming/Kernel/*`. | `antigravity/fs1-resource-spectrum-20261202` (worktree `.claude/worktrees/fs1-resource-spectrum`) | Stratum 1 Core Kernel II join (`ResourceSpectrum.*`) |

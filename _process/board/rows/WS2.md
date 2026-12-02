@@ -1,0 +1,5 @@
+---
+item: WS2
+order: 97
+---
+| **WS2: Priority 1 wisdom store/tooling/Wave-4 IR completion, FD consolidation draft, cold-read kit audit, and NS soak** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec to execute Priority 1 (`theories/becoming/results/wisdom/`, `tools/research/wisdom.py`, `wisdom-ir.json` + compiled `WISDOM-KERNEL(.zh).md`/`DAOLI-ROSETTA(.zh).md`/`BREAKAGE-ATLAS(.zh).md`), Priority 3 non-empirical (`FD` bilingual consolidation draft/inventory + frozen human cold-read kit audit, without touching live front pages on `main`), and `NS` one-week soak audit, in strict synergy with active peer sessions `S1A`–`S1D` / next Lean train (`69b350cb`), Path A empirical (`f9e0d4dc`), and `PP1` (`33e5f295`). Zero `.lean` edits, zero `experiments/` edits, zero `papers/` edits, zero external downloads (Rule 7). | `antigravity/p1-p3-synergy-20261202` (worktree `.claude/worktrees/p1-p3-synergy`) | `wisdom.py`, `results/wisdom/`, `wisdom-ir.json`, `fd-front-consolidation-2026-12-02/`, `ns/SOAK-REPORT-2026-12-02.md` |

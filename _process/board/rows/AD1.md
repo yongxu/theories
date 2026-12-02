@@ -1,0 +1,5 @@
+---
+item: AD1
+order: 97
+---
+| **AD1: pre-registered AgentDojo causal-interface pre-commit oversight (Path A)** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec for Path A: pre-registered, externally authored real-agent oversight benchmark on the 320 archived AgentDojo GPT-4o banking trajectories (`sources/28-agentdojo-evidence-2026-10-06/`, deterministic state machine via `experiments/agentdojo-evidence-boundary/replay.py`). Strict blinding (`60 dev` / `120 doubly-unseen heldout_primary` / `140 singly-unseen heldout_secondary`). Compares causal-fiber 3-tier gating (`DAOLI_auto_strict`, `DAOLI_auto_permissive_file`, `DAOLI_hitl_three_way`) against equally informed baselines (`B0`–`B5c`) on identical pre-commit observable prefixes with zero attack-template regexes or hardcoded attacker IBANs. Zero edits to `.lean`, `experiments/agentdojo-evidence-boundary/`, or other rows. | `.claude/worktrees/ad1-agentdojo-oversight` (`antigravity/ad1-agentdojo-oversight-20261202`) | `experiments/agentdojo-causal-oversight/` → `TESTS.md`, Engineering & Alignment Researcher gates |

@@ -262,7 +262,7 @@
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "4f2529beec2958b802e8517d8a8deb81f690c92ba2c2547660ea5d69d461e5b3",
+      "sha256": "9f68e03b163848c539cb5b7e59f8aeeadc7afde98855f97ec174d4b977dc6c4e",
       "declarations": []
     },
     {
@@ -322,7 +322,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "436f5c058b0f886274fe8d37febddcdd80d62012a3f68aed6179a82314fc2f9c",
+      "sha256": "c3b3874d729f6382bffce58824cef655dbe0365beaa5d8d2add0b87f12e85d88",
       "declarations": []
     }
   ],
