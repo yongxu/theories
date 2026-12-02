@@ -36,6 +36,17 @@ for _p in (str(RUNTIME_DIR), str(REPO_ROOT)):
         sys.path.insert(0, _p)
 
 from guarded_alignment.cli import main as guarded_cli_main  # noqa: E402
+from guarded_alignment.colearning_audit import (  # noqa: E402
+    COLEARNING_PRESETS,
+    CoLearningAuditReport,
+    collect_colearning_lean_anchors,
+    evaluate_colearning_spec,
+    format_colearning_report_text,
+    get_colearning_preset,
+    is_colearning_spec,
+    load_lab_summary,
+    render_colearning_guide_zh,
+)
 from guarded_alignment.diagnostics import (  # noqa: E402
     DiagnosticReport,
     collect_report_lean_anchors,
@@ -85,6 +96,32 @@ def _format_diag_item(
         data["lean_anchor_verification"] = ver
     text = format_diagnosis_text(rep, anchor_verification=ver)
     return data, text, missing
+
+
+def _format_colearning_item(
+    rep: CoLearningAuditReport,
+    *,
+    verify_lean: bool,
+    repo_root: Path,
+    anchor_index: dict[str, Any] | None = None,
+    source_cache: dict[str, str] | None = None,
+) -> tuple[dict[str, Any], str, bool, dict[str, Any] | None]:
+    ver: dict[str, Any] | None = None
+    missing = False
+    if verify_lean:
+        anchors = collect_colearning_lean_anchors(rep)
+        ver = verify_lean_anchors_detailed(
+            anchors,
+            repo_root=repo_root,
+            anchor_index=anchor_index,
+            source_cache=source_cache,
+        )
+        missing = bool(ver["missing"])
+    data = rep.to_dict()
+    if ver is not None:
+        data["lean_anchor_verification"] = ver
+    text = format_colearning_report_text(rep, anchor_verification=ver)
+    return data, text, missing, ver
 
 
 def _format_pipeline_item(
@@ -185,6 +222,13 @@ def _handle_check(args: argparse.Namespace, repo_root: Path) -> int:
             diag = diagnose_case(data)
             payload, text, missing = _format_diag_item(
                 diag,
+                verify_lean=args.verify_lean,
+                repo_root=repo_root,
+            )
+        elif is_colearning_spec(data):
+            colearn_rep = evaluate_colearning_spec(data)
+            payload, text, missing, _ = _format_colearning_item(
+                colearn_rep,
                 verify_lean=args.verify_lean,
                 repo_root=repo_root,
             )
@@ -374,6 +418,181 @@ def _handle_diagnose(args: argparse.Namespace, repo_root: Path) -> int:
     return 2
 
 
+def _all_colearning_preset_reports() -> list[CoLearningAuditReport]:
+    return [evaluate_colearning_spec(get_colearning_preset(pid)) for pid in COLEARNING_PRESETS]
+
+
+def _verify_colearning_reports_anchors(
+    reports: Sequence[CoLearningAuditReport],
+    repo_root: Path,
+) -> dict[str, Any]:
+    anchors: list[str] = []
+    for rep in reports:
+        anchors.extend(collect_colearning_lean_anchors(rep))
+    unique = list(dict.fromkeys(anchors))
+    return verify_lean_anchors_detailed(unique, repo_root=repo_root)
+
+
+def _write_or_print(text: str, out_path: str | None) -> None:
+    normalized = text.rstrip("\n") + "\n"
+    if out_path:
+        dest = Path(out_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(normalized, encoding="utf-8")
+    else:
+        sys.stdout.write(normalized)
+
+
+def _handle_colearning(args: argparse.Namespace, repo_root: Path) -> int:
+    subcmd = args.colearn_cmd
+
+    if subcmd == "list":
+        items = [
+            {
+                "case_id": pid,
+                "title": spec["title"],
+                "title_zh": spec["title_zh"],
+            }
+            for pid, spec in COLEARNING_PRESETS.items()
+        ]
+        if args.as_json:
+            print(json.dumps({"colearning_presets": items}, indent=2, ensure_ascii=False))
+        else:
+            print(f"Anti-alienation co-learning presets ({len(items)}):")
+            for it in items:
+                print(f"  {it['case_id']:32s} | {it['title_zh']}")
+        return 0
+
+    if subcmd == "dump-preset":
+        pid = args.preset_id
+        if pid not in COLEARNING_PRESETS:
+            print(
+                f"Unknown colearning preset {pid!r}. Available: {', '.join(COLEARNING_PRESETS)}",
+                file=sys.stderr,
+            )
+            return 2
+        print(json.dumps(get_colearning_preset(pid), indent=2, ensure_ascii=False))
+        return 0
+
+    if subcmd == "diagnose":
+        target = args.target
+        anchor_index = load_verified_anchor_index(repo_root) if args.verify_lean else None
+        source_cache: dict[str, str] = {}
+        if target == "all":
+            dicts: list[dict[str, Any]] = []
+            texts: list[str] = []
+            any_missing = False
+            for rep in _all_colearning_preset_reports():
+                d, t, miss, _ = _format_colearning_item(
+                    rep,
+                    verify_lean=args.verify_lean,
+                    repo_root=repo_root,
+                    anchor_index=anchor_index,
+                    source_cache=source_cache,
+                )
+                dicts.append(d)
+                texts.append(t)
+                if miss:
+                    any_missing = True
+            if args.as_json:
+                print(json.dumps({"colearning_presets": dicts}, indent=2, ensure_ascii=False))
+            else:
+                print("\n\n".join(texts))
+            return 1 if any_missing else 0
+
+        if target in COLEARNING_PRESETS:
+            rep = evaluate_colearning_spec(get_colearning_preset(target))
+            d, t, miss, _ = _format_colearning_item(
+                rep,
+                verify_lean=args.verify_lean,
+                repo_root=repo_root,
+                anchor_index=anchor_index,
+                source_cache=source_cache,
+            )
+            if args.as_json:
+                print(json.dumps(d, indent=2, ensure_ascii=False))
+            else:
+                print(t)
+            return 1 if miss else 0
+
+        print(
+            f"Unknown colearning preset {target!r}. Use 'all' or one of: {', '.join(COLEARNING_PRESETS)}",
+            file=sys.stderr,
+        )
+        return 2
+
+    if subcmd == "check":
+        path = Path(args.spec_path)
+        try:
+            data = load_exact_json_file(path)
+            if not isinstance(data, dict):
+                raise ValueError(f"Spec {path} must be a JSON object, got {type(data).__name__}")
+            rep = evaluate_colearning_spec(data)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"Co-learning spec check failed for {path}: {exc}", file=sys.stderr)
+            return 2
+
+        if args.guide and args.as_json:
+            print("Cannot combine --guide and --json on colearning check.", file=sys.stderr)
+            return 2
+
+        if args.guide:
+            presets = _all_colearning_preset_reports()
+            ver = _verify_colearning_reports_anchors([rep, *presets], repo_root) if args.verify_lean else None
+            missing = bool(ver and ver["missing"])
+            guide_md = render_colearning_guide_zh(
+                presets,
+                target_report=rep,
+                anchor_verification=ver,
+                lab_summary=load_lab_summary(repo_root),
+            )
+            _write_or_print(guide_md, args.out)
+            if missing:
+                return 1
+            return 3 if rep.overall_structural_status == "OBSTRUCTED" else 0
+
+        payload, text, missing, _ = _format_colearning_item(
+            rep,
+            verify_lean=args.verify_lean,
+            repo_root=repo_root,
+        )
+        if args.as_json:
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+        else:
+            print(text)
+        if missing:
+            return 1
+        return 3 if rep.overall_structural_status == "OBSTRUCTED" else 0
+
+    if subcmd == "guide":
+        target_rep: CoLearningAuditReport | None = None
+        if args.spec:
+            spec_path = Path(args.spec)
+            try:
+                data = load_exact_json_file(spec_path)
+                if not isinstance(data, dict):
+                    raise ValueError(f"Spec {spec_path} must be a JSON object")
+                target_rep = evaluate_colearning_spec(data)
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                print(f"Failed to load --spec {spec_path}: {exc}", file=sys.stderr)
+                return 2
+
+        presets = _all_colearning_preset_reports()
+        all_reps = [target_rep, *presets] if target_rep is not None else presets
+        ver = _verify_colearning_reports_anchors(all_reps, repo_root) if args.verify_lean else None
+        missing = bool(ver and ver["missing"])
+        guide_md = render_colearning_guide_zh(
+            presets,
+            target_report=target_rep,
+            anchor_verification=ver,
+            lab_summary=load_lab_summary(repo_root),
+        )
+        _write_or_print(guide_md, args.out)
+        return 1 if missing else 0
+
+    return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="daoli",
@@ -409,6 +628,35 @@ def build_parser() -> argparse.ArgumentParser:
     p_diag.add_argument("--verify-lean", action="store_true", help="Verify Lean anchors against passed receipts.")
     p_diag.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
 
+    p_col = sub.add_parser(
+        "colearning",
+        help="Anti-alienation Human-AI co-learning runtime diagnostics and dynamic 5-minute Chinese SA guide.",
+    )
+    col_sub = p_col.add_subparsers(dest="colearn_cmd", required=True)
+
+    p_col_list = col_sub.add_parser("list", help="List built-in co-learning workflow presets.")
+    p_col_list.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_col_dump = col_sub.add_parser("dump-preset", help="Print a preset JSON spec to stdout as an editable template.")
+    p_col_dump.add_argument("preset_id", help="Preset ID from `colearning list`.")
+
+    p_col_diag = col_sub.add_parser("diagnose", help="Audit built-in co-learning presets ('all' or preset ID).")
+    p_col_diag.add_argument("target", nargs="?", default="all", help="Preset ID or 'all' (default: all).")
+    p_col_diag.add_argument("--verify-lean", action="store_true", help="Verify Lean anchors against passed receipts.")
+    p_col_diag.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_col_chk = col_sub.add_parser("check", help="Audit a custom `colearning_audit` JSON workflow spec.")
+    p_col_chk.add_argument("spec_path", help="Path to `colearning_audit` JSON file.")
+    p_col_chk.add_argument("--verify-lean", action="store_true", help="Verify Lean anchors against passed receipts.")
+    p_col_chk.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    p_col_chk.add_argument("--guide", action="store_true", help="Render tailored 5-minute Chinese SA guide for this spec.")
+    p_col_chk.add_argument("--out", help="Write output guide Markdown to path instead of stdout (with --guide).")
+
+    p_col_guide = col_sub.add_parser("guide", help="Generate the dynamic 5-minute Chinese SA & educator guide.")
+    p_col_guide.add_argument("--spec", help="Optional custom `colearning_audit` JSON spec to foreground in the guide.")
+    p_col_guide.add_argument("--verify-lean", action="store_true", help="Attach live SHA-256 Lean receipt table.")
+    p_col_guide.add_argument("--out", help="Write generated Markdown to file path instead of stdout.")
+
     sub.add_parser("audit-trajectory", add_help=False, help="Delegate to guarded_alignment audit-trajectory.")
     sub.add_parser("audit-demo", add_help=False, help="Delegate to guarded_alignment audit-demo.")
     sub.add_parser("audit-real", add_help=False, help="Delegate to guarded_alignment audit-real.")
@@ -433,6 +681,8 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
         return _handle_check(args, repo_root)
     if args.command == "diagnose":
         return _handle_diagnose(args, repo_root)
+    if args.command == "colearning":
+        return _handle_colearning(args, repo_root)
     return 2
 
 
