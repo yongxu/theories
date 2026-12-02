@@ -51,6 +51,7 @@ import secrets
 import shutil
 import subprocess
 import tempfile
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -917,7 +918,16 @@ def _daoli_check_unexp (nm : String) (unexpDecl targetGlyph : _root_.Lean.Name)
       | none =>
         _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:missing_nat_decl"
 
-  -- 4. Direct semantic round-trip execution of ALL @[app_unexpander] definitions
+  -- 4. Exact appUnexpanderAttribute registration pairs contributed by `{mod_name}` ALONE
+  let modUnexpRegs := _root_.Lean.PrettyPrinter.Delaborator.appUnexpanderAttribute.ext.ext.getModuleEntries env targetIdx
+  for reg in modUnexpRegs do
+    match reg with
+    | .global e =>
+      _root_.IO.println s!"{nonce}:UNEXP_REG:GLOBAL:{{e.key}}=>{{e.declName}}"
+    | .scoped ns e =>
+      _root_.IO.println s!"{nonce}:UNEXP_REG:SCOPED({{ns}}):{{e.key}}=>{{e.declName}}"
+
+  -- 5. Direct semantic round-trip execution of ALL @[app_unexpander] definitions
 {rt_calls}
 
   _root_.IO.println "{nonce}:END"
@@ -1077,6 +1087,7 @@ def verify_single_file(
     mirror_ok: set[str] = set()
     mirror_errs: list[str] = []
     unexp_rt_ok: set[str] = set()
+    unexp_regs_actual: list[str] = []
 
     for ln in audit_lines:
         if not ln.startswith(prefix):
@@ -1100,6 +1111,8 @@ def verify_single_file(
             mirror_errs.append(payload)
         elif tag == "UNEXP_RT_OK":
             unexp_rt_ok.add(payload)
+        elif tag == "UNEXP_REG":
+            unexp_regs_actual.append(payload)
 
     if env_axioms:
         errors.append(f"{rel_path}: Lean env authored custom axiom(s): {sorted(env_axioms)}")
@@ -1110,6 +1123,21 @@ def verify_single_file(
             f"{rel_path}: unexpander round-trip mismatch: "
             f"missing={sorted(set(expected_unexpanders) - unexp_rt_ok)}, "
             f"extra={sorted(unexp_rt_ok - set(expected_unexpanders))}"
+        )
+    ns_underscored_reg = ns_prefix.replace(".", "_")
+    expected_unexp_regs = (
+        [f"GLOBAL:{ns_prefix}.«{glyph}»=>{ns_prefix}.{nm}" for nm, glyph, _, _ in unexp_roundtrips]
+        + [
+            f"SCOPED({ns_prefix}):{ns_prefix}.«{glyph}»=>{ns_prefix}.«_aux_{mod_name}___unexpand_{ns_underscored_reg}_{glyph}_1»"
+            for _, glyph, _, _ in unexp_roundtrips
+        ]
+    )
+    if Counter(unexp_regs_actual) != Counter(expected_unexp_regs):
+        extra_regs = list((Counter(unexp_regs_actual) - Counter(expected_unexp_regs)).elements())
+        missing_regs = list((Counter(expected_unexp_regs) - Counter(unexp_regs_actual)).elements())
+        errors.append(
+            f"{rel_path}: module appUnexpanderAttribute registrations != exact expected pairs: "
+            f"extra={sorted(extra_regs)}, missing={sorted(missing_regs)}"
         )
 
     # Exact candidate-only transitive import boundary check for 0-axiom Core (even `Lean` is forbidden!)
