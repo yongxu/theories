@@ -1,6 +1,5 @@
 import Becoming.CatalyticBlockViability
 import Becoming.OpenLaxComposition
-import Becoming.StridedLaxComposition
 
 /-!
 # Coupled Open-Component Stride ≥ 2 Catalytic Composition (`Becoming.CatalyticOpenComposition`)
@@ -12,20 +11,26 @@ components whose individual 1-step draws may exceed 1-step supply mid-block (`0`
 
 Formalizes:
 1. **Coupled Open-Component Catalytic Block Return & `Gfp` Viability:**
+   - `StrideGeTwo`, `strideGeTwo_strict`, `strideTwo_ge_two`
    - `coupledScalePair`, `coupledOpenNetwork`, `listDissipative`, `listOpenNetwork`
    - `coupled_open_catalytic_block_return`, `coupled_open_catalytic_block_excursion`
-   - `coupled_open_catalytic_gfp_viability`
+   - `coupled_open_catalytic_gfp_viability`, `coupled_open_catalytic_stride_ge_two_gfp_viability`
    - `list_open_catalytic_gfp_viability`
    Over any interchange, right-cancellative `OrderedScale V`, pooled block-boundary return
    (`M.sum w d ≤ M.sum w s`) plus an in-block borrow bound `B` certifies `Modal.Closed`, eternal
-   `Modal.Gfp`, and `Viability.Kernel` over arbitrary strict schedules `σ` (including stride `≥ 2`)
+   `Modal.Gfp`, and `Viability.Kernel` over arbitrary strict schedules `σ` (`Strict σ` allows
+   stride `1` as well as every stride-`≥ 2` schedule `StrideGeTwo σ`, `∀ k, 2 ≤ σ (k + 1) - σ k`)
    via `CatalyticBlockViability.network_catalytic_block_gfp_viability`.
-2. **Bridge to `PathLaxSim` / `LaxSim` (`catalytic_to_pathLaxSim`, `coupled_catalytic_to_pathLaxSim`,
-   `coupled_catalytic_path_kernel`, `list_catalytic_to_pathLaxSim`, `list_catalytic_path_kernel`):**
+2. **Bridge to `PathLaxSim` / `LaxSim` (`catalytic_to_pathLaxSim`, `catalytic_macro_epoch_live`,
+   `coupled_catalytic_to_pathLaxSim`, `coupled_catalytic_path_kernel`,
+   `coupled_catalytic_to_laxSim`, `coupled_catalytic_lax_kernel`,
+   `list_catalytic_to_pathLaxSim`, `list_catalytic_path_kernel`):**
    Constructs a genuine stride-`≥ 2` `PathLaxSim` (and `LaxSim`) onto any block-boundary macro
    process `R_macro` (including `closedMacroProcess RX (listPortProcess R head tail) drawQ` and
-   `staticNatProcess`) over `SlackDist.pullback storQ SlackDist.rise` and certifies `Viability.Kernel`
-   directly via `path_lax_kernel_of_certificate` / `lax_kernel_of_certificate`.
+   `staticNatProcess`) over `SlackDist.pullback storQ SlackDist.rise` with an explicit start
+   witness `∃ q₀, EpochQ 0 q₀` guarding against vacuous `EpochQ := fun _ _ => False`, and
+   certifies `Viability.Kernel` directly via `path_lax_kernel_of_certificate` /
+   `lax_kernel_of_certificate`.
 3. **Strict Coupled Unit-Stride Separation Witness (`coupled_open_stride_two_strict_separation`):**
    A concrete coupled pair of open buffers (`catBuf B`, `catBuf B`) coupled to a shared substrate
    (`natBufferComponent`) under cyclic feedback `coupledCatAllowed B` at block stride `2` proves:
@@ -33,10 +38,12 @@ Formalizes:
    (2) NO pooled storage sublevel is 1-step closed,
    (3) NO autonomous (time-free storage-only `Epoch`) unit-stride `LaxSim` onto a non-increasing
        `Nat` macro absorbs at any `Δ`, and
-   (4) stride-2 catalytic open composition certifies `Modal.Closed`, eternal `Modal.Gfp`, and
-       `Viability.Kernel` (via both `coupled_open_catalytic_gfp_viability` and
-       `coupled_catalytic_path_kernel`), witnessed by the live infinite oscillating run
-       `coupledOscRun R B`.
+   (4) stride-2 catalytic open composition certifies `Modal.Closed`, eternal `Modal.Gfp`,
+       `coupledCat_stride_two_symmetric_kernel` (using the **exact same** symmetric
+       `SlackDist.nat`, time-free storage-only `Epoch := fun _ _ => True`, and `staticNatProcess`
+       as Clause 3, isolating stride `1` vs. stride `2` alone), `coupled_catalytic_path_kernel`
+       (with inhabited `EpochQ := fun _ q => q ≤ R` and live self-loop on `staticNatProcess`), and
+       the live infinite oscillating run `coupledOscRun R B`.
 -/
 
 namespace Becoming.CatalyticOpenComposition
@@ -51,7 +58,22 @@ open Becoming.PolyComposition
 
 universe u v w z q v₀ w₀ z₀ v₁ w₁ z₁ v₂ w₂ z₂
 
-/-! ## 1. Coupled Open-Component & `N`-List Networks over Shared Substrates -/
+/-! ## 1. Stride-≥ 2 Schedules & Coupled Open-Component Networks over Shared Substrates -/
+
+/-- Sampling schedules whose block stride is at least `2` at every block (`2 ≤ σ (k + 1) - σ k`). -/
+def StrideGeTwo (σ : Nat → Nat) : Prop :=
+  ∀ k, 2 ≤ σ (k + 1) - σ k
+
+/-- Every stride-`≥ 2` schedule is `Becoming.Strict`. -/
+theorem strideGeTwo_strict {σ : Nat → Nat} (hStride : StrideGeTwo σ) : Strict σ :=
+  fun k => Nat.lt_of_not_le fun hle =>
+    absurd (sub_eq_zero_of_le hle ▸ hStride k) (Nat.not_succ_le_zero 1)
+
+theorem strideTwo_ge_two : StrideGeTwo strideTwo :=
+  fun k => by
+    unfold strideTwo
+    rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
+    exact Nat.le_refl 2
 
 /-- Carrier-polymorphic two-component dissipative composition over any interchange `OrderedScale`. -/
 def coupledScalePair {V : Type u} {M : DissipativeOpen.OrderedScale V}
@@ -351,9 +373,9 @@ theorem coupled_open_catalytic_block_excursion {V : Type u} {M : DissipativeOpen
 
 /-- **Coupled Open-Component Catalytic `Gfp` Viability (`coupled_open_catalytic_gfp_viability`, `0` axioms):**
 For a shared substrate `DX` and two open components `D₁, D₂` coupled under `Allowed` over any
-strict schedule `σ` (in particular stride `≥ 2`), pooled block-boundary return (`hReturn`) plus an
-in-block borrow bound `B` (`hBorrow`) certifies `Modal.Closed`, eternal `Modal.Gfp`, and
-`Viability.Kernel` for `guard`. -/
+`Strict σ` (which allows stride `1` as well as every stride-`≥ 2` schedule `StrideGeTwo σ`), pooled
+block-boundary return (`hReturn`) plus an in-block borrow bound `B` (`hBorrow`) certifies
+`Modal.Closed`, eternal `Modal.Gfp`, and `Viability.Kernel` for `guard`. -/
 theorem coupled_open_catalytic_gfp_viability {V : Type u} {M : DissipativeOpen.OrderedScale V}
     (hI : DissipativeOpen.Interchange M) (hCancel : RightCancellative M)
     {X₀ : Type v₀} {U₀ : Type w₀} {Y₀ : Type z₀}
@@ -405,6 +427,57 @@ theorem coupled_open_catalytic_gfp_viability {V : Type u} {M : DissipativeOpen.O
     (coupled_pooled_supply_le hI DX D₁ D₂ hs₀ hs₁ hs₂)
     (coupled_pooled_draw_le hI DX D₁ D₂ hd₀ hd₁ hd₂)
     R B hReturn hBorrow hSound hEp₀ hSub₀
+
+/-- Stride-`≥ 2` specialization of `coupled_open_catalytic_gfp_viability` taking
+`hStride : StrideGeTwo σ` (`∀ k, 2 ≤ σ (k + 1) - σ k`) explicitly. -/
+theorem coupled_open_catalytic_stride_ge_two_gfp_viability
+    {V : Type u} {M : DissipativeOpen.OrderedScale V}
+    (hI : DissipativeOpen.Interchange M) (hCancel : RightCancellative M)
+    {X₀ : Type v₀} {U₀ : Type w₀} {Y₀ : Type z₀}
+    {X₁ : Type v₁} {U₁ : Type w₁} {Y₁ : Type z₁}
+    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (DX : DiscreteDissipative V M X₀ U₀ Y₀)
+    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁)
+    (D₂ : DiscreteDissipative V M X₂ U₂ Y₂)
+    (Allowed : (X₀ × (X₁ × X₂)) → (U₀ × (U₁ × U₂)) → Prop)
+    {σ : Nat → Nat} (hStride : StrideGeTwo σ)
+    {Epoch : Nat → (X₀ × (X₁ × X₂)) → Prop}
+    (hEpochStep : ∀ t p u p', Epoch t p →
+      ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
+      Epoch (t + 1) p')
+    (s₀ : U₀ → V) (s₁ : U₁ → V) (s₂ : U₂ → V)
+    (d₀ : U₀ → V) (d₁ : U₁ → V) (d₂ : U₂ → V)
+    (hs₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
+      M.le (s₀ u.1) (DX.supply u.1 (DX.out p.1 u.1)))
+    (hs₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
+      M.le (s₁ u.2.1) (D₁.supply u.2.1 (D₁.out p.2.1 u.2.1)))
+    (hs₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
+      M.le (s₂ u.2.2) (D₂.supply u.2.2 (D₂.out p.2.2 u.2.2)))
+    (hd₀ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
+      M.le (DX.draw u.1 (DX.out p.1 u.1)) (d₀ u.1))
+    (hd₁ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
+      M.le (D₁.draw u.2.1 (D₁.out p.2.1 u.2.1)) (d₁ u.2.1))
+    (hd₂ : ∀ p u p', ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed).step p u p' →
+      M.le (D₂.draw u.2.2 (D₂.out p.2.2 u.2.2)) (d₂ u.2.2))
+    (R B : V)
+    (hReturn : ∀ k p₀ w p', Epoch (σ k) p₀ → w.length = σ (k + 1) - σ k →
+      Trace ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed) p₀ w p' →
+      M.le (M.sum w (fun u => M.add (d₀ u.1) (M.add (d₁ u.2.1) (d₂ u.2.2))))
+        (M.sum w (fun u => M.add (s₀ u.1) (M.add (s₁ u.2.1) (s₂ u.2.2)))))
+    (hBorrow : ∀ k p₀ w u, Epoch (σ k) p₀ → w.length < σ (k + 1) - σ k →
+      Trace ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed) p₀ w u →
+      M.le (M.sum w (fun a => M.add (d₀ a.1) (M.add (d₁ a.2.1) (d₂ a.2.2))))
+        (M.add B (M.sum w (fun a => M.add (s₀ a.1) (M.add (s₁ a.2.1) (s₂ a.2.2))))))
+    {guard : (X₀ × (X₁ × X₂)) → Prop}
+    (hSound : ∀ p, ((coupledOpenNetwork DX D₁ D₂).pooled hI).sublevel (M.add R B) p → guard p)
+    {p₀ : X₀ × (X₁ × X₂)} (hEp₀ : Epoch (σ 0) p₀)
+    (hSub₀ : ((coupledOpenNetwork DX D₁ D₂).pooled hI).sublevel R p₀) :
+    Closed (((coupledOpenNetwork DX D₁ D₂).pooled hI).allowedStepRel Allowed)
+      (catalyticBlockSet ((coupledOpenNetwork DX D₁ D₂).pooled hI) Allowed σ Epoch R) ∧
+    Gfp (guardBoxOp (((coupledOpenNetwork DX D₁ D₂).pooled hI).allowedStepRel Allowed) guard) p₀ ∧
+    Viability.Kernel ((coupledOpenNetwork DX D₁ D₂).pooled hI |>.toProcess Allowed) guard p₀ :=
+  coupled_open_catalytic_gfp_viability hI hCancel DX D₁ D₂ Allowed (strideGeTwo_strict hStride)
+    hEpochStep s₀ s₁ s₂ d₀ d₁ d₂ hs₀ hs₁ hs₂ hd₀ hd₁ hd₂ R B hReturn hBorrow hSound hEp₀ hSub₀
 
 /-- **`N`-Component List Open Catalytic `Gfp` Viability (`list_open_catalytic_gfp_viability`, `0` axioms):**
 Over a shared substrate `DX` and `N` open components `D : α → DiscreteDissipative V M S U Y`
@@ -479,6 +552,7 @@ def catalytic_to_pathLaxSim {X : Type v} {U : Type w} {Y : Type z} {Q : Type} {B
     (R_macro : Process Q B_macro) (π : X → Q) (storQ : Q → Nat)
     (hStor : ∀ x, storQ (π x) = D.storage x)
     (EpochQ : Nat → Q → Prop)
+    (_hStartQ : ∃ q₀, EpochQ 0 q₀)
     (hMacroStep : ∀ k q, EpochQ k q →
       ∃ b q', R_macro.step q b q' ∧ EpochQ (k + 1) q' ∧ storQ q ≤ storQ q')
     (mid : Q → Nat → Q)
@@ -532,6 +606,23 @@ def catalytic_to_pathLaxSim {X : Type v} {U : Type w} {Y : Type z} {Q : Type} {B
     rw [hStor u]
     exact Naturals.sub_le_of_le_add hBound
 
+/-- Non-vacuity witness for `EpochQ`: starting from `hStartQ : ∃ q₀, EpochQ 0 q₀`, `hMacroStep`
+yields an inhabited `EpochQ k` state and a live `R_macro` transition at every block index `k`. -/
+theorem catalytic_macro_epoch_live {Q B_macro : Type}
+    (R_macro : Process Q B_macro) (storQ : Q → Nat) (EpochQ : Nat → Q → Prop)
+    (hStartQ : ∃ q₀, EpochQ 0 q₀)
+    (hMacroStep : ∀ k q, EpochQ k q →
+      ∃ b q', R_macro.step q b q' ∧ EpochQ (k + 1) q' ∧ storQ q ≤ storQ q') :
+    ∀ k : Nat, ∃ q, EpochQ k q ∧ ∃ b q', R_macro.step q b q' ∧ EpochQ (k + 1) q'
+  | 0 =>
+    let ⟨q₀, hq₀⟩ := hStartQ
+    let ⟨b, q', hStep, hq', _⟩ := hMacroStep 0 q₀ hq₀
+    ⟨q₀, hq₀, b, q', hStep, hq'⟩
+  | k + 1 =>
+    let ⟨_, _, _, q₁, _, hq₁⟩ := catalytic_macro_epoch_live R_macro storQ EpochQ hStartQ hMacroStep k
+    let ⟨b, q₂, hStep, hq₂, _⟩ := hMacroStep (k + 1) q₁ hq₁
+    ⟨q₁, hq₁, b, q₂, hStep, hq₂⟩
+
 /-- **Generic Catalytic `PathLaxSim` Kernel Transfer (`catalytic_path_kernel`, `0` axioms):**
 Shared `path_lax_kernel_of_certificate` transfer at `Δ = 0` for any `DiscreteDissipative`
 component over `natOrderedScale`. -/
@@ -565,7 +656,7 @@ theorem catalytic_path_kernel
     Viability.Kernel (D.toProcess Allowed) guard x₀ :=
   path_lax_kernel_of_certificate
     (catalytic_to_pathLaxSim D σ hStrict Epoch hEpochStep s d hs hd B hReturn hBorrow
-      R_macro π storQ hStor EpochQ hMacroStep mid (fun q i => (hMid q i).1))
+      R_macro π storQ hStor EpochQ ⟨π x₀, hEpQ₀⟩ hMacroStep mid (fun q i => (hMid q i).1))
     certQ 0 (Nat.le_refl 0)
     (fun q i u hq _ hDist => by
       have hDist' : storQ (π u) - storQ (mid q i) ≤ B :=
@@ -626,6 +717,7 @@ def coupled_catalytic_to_pathLaxSim
     (hStor : ∀ p, storQ (π p) =
       ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange).storage p)
     (EpochQ : Nat → Q → Prop)
+    (_hStartQ : ∃ q₀, EpochQ 0 q₀)
     (hMacroStep : ∀ k q, EpochQ k q →
       ∃ b q', R_macro.step q b q' ∧ EpochQ (k + 1) q' ∧ storQ q ≤ storQ q')
     (mid : Q → Nat → Q)
@@ -640,7 +732,7 @@ def coupled_catalytic_to_pathLaxSim
     (fun u => d₀ u.1 + (d₁ u.2.1 + d₂ u.2.2))
     (coupled_pooled_supply_le DissipativeOpen.natOrderedScale_interchange DX D₁ D₂ hs₀ hs₁ hs₂)
     (coupled_pooled_draw_le DissipativeOpen.natOrderedScale_interchange DX D₁ D₂ hd₀ hd₁ hd₂)
-    B hReturn hBorrow R_macro π storQ hStor EpochQ hMacroStep mid hMid
+    B hReturn hBorrow R_macro π storQ hStor EpochQ _hStartQ hMacroStep mid hMid
 
 /-- **Coupled Open-Component Kernel via `path_lax_kernel_of_certificate` (`coupled_catalytic_path_kernel`, `0` axioms):**
 Certifies `Viability.Kernel` directly at `Δ = 0` from `coupled_catalytic_to_pathLaxSim` and a macro
@@ -756,6 +848,7 @@ def coupled_catalytic_to_laxSim
     (hStor : ∀ p, storQ (π p) =
       ((coupledOpenNetwork DX D₁ D₂).pooled DissipativeOpen.natOrderedScale_interchange).storage p)
     (EpochQ : Nat → Q → Prop)
+    (_hStartQ : ∃ q₀, EpochQ 0 q₀)
     (hEpochProj : ∀ k p, Epoch (σ k) p → EpochQ k (π p))
     (hMacroStep : ∀ k q, EpochQ k q →
       ∃ b q', R_macro.step q b q' ∧ EpochQ (k + 1) q' ∧ storQ q ≤ storQ q') :
@@ -764,7 +857,7 @@ def coupled_catalytic_to_laxSim
       R_macro π σ (SlackDist.pullback storQ SlackDist.rise) :=
   let ps := coupled_catalytic_to_pathLaxSim DX D₁ D₂ σ hStrict Epoch hEpochStep
     s₀ s₁ s₂ d₀ d₁ d₂ hs₀ hs₁ hs₂ hd₀ hd₁ hd₂ B hReturn hBorrow
-    R_macro π storQ hStor EpochQ hMacroStep (fun q _ => q) (fun q _ => Nat.le_refl (storQ q))
+    R_macro π storQ hStor EpochQ _hStartQ hMacroStep (fun q _ => q) (fun q _ => Nat.le_refl (storQ q))
   { strict := ps.strict
     Epoch := ps.Epoch
     EpochQ := ps.EpochQ
@@ -840,7 +933,7 @@ theorem coupled_catalytic_lax_kernel
   lax_kernel_of_certificate
     (coupled_catalytic_to_laxSim DX D₁ D₂ σ hStrict Epoch hEpochStep
       s₀ s₁ s₂ d₀ d₁ d₂ hs₀ hs₁ hs₂ hd₀ hd₁ hd₂ B hReturn hBorrow
-      R_macro π storQ hStor EpochQ hEpochProj hMacroStep)
+      R_macro π storQ hStor EpochQ ⟨π p₀, hEpochProj 0 p₀ hEp₀⟩ hEpochProj hMacroStep)
     certQ 0 (Nat.le_refl 0)
     (fun q u hq hDist => by
       have hDist' : storQ (π u) - storQ q ≤ B :=
@@ -900,6 +993,7 @@ def list_catalytic_to_pathLaxSim
       ((listOpenNetwork DissipativeOpen.natOrderedScale_interchange DX D head tail).pooled
         DissipativeOpen.natOrderedScale_interchange).storage p)
     (EpochQ : Nat → (QX × OpenComposition.ListCarrier Q tail) → Prop)
+    (_hStartQ : ∃ q₀, EpochQ 0 q₀)
     (hMacroStep : ∀ k q, EpochQ k q →
       ∃ b q', (closedMacroProcess RX (listPortProcess R head tail)
         (composeListDrawQ drawQ head tail)).step q b q' ∧ EpochQ (k + 1) q' ∧ storQ q ≤ storQ q')
@@ -920,7 +1014,7 @@ def list_catalytic_to_pathLaxSim
     (list_pooled_draw_le DissipativeOpen.natOrderedScale_interchange DX D head tail hd₀ hd)
     B hReturn hBorrow
     (closedMacroProcess RX (listPortProcess R head tail) (composeListDrawQ drawQ head tail))
-    π storQ hStor EpochQ hMacroStep mid hMid
+    π storQ hStor EpochQ _hStartQ hMacroStep mid hMid
 
 /-- **`N`-Component List Kernel via `path_lax_kernel_of_certificate` (`list_catalytic_path_kernel`, `0` axioms):** -/
 theorem list_catalytic_path_kernel
@@ -1218,6 +1312,243 @@ theorem coupledCat_autonomous_epoch_ladder {R B : Nat} {σ : Nat → Nat}
         _ = R + (k + 1) * (3 * B) := congrArg (R + ·) (Nat.succ_mul k (3 * B)).symm
     hStorageOnly (σ 0) _ _ hEqStorage hNext
 
+/-- Any legal 2-step trace of `(coupledCatD B).toProcess (coupledCatAllowed B)` from any reachable
+state returns to the exact starting pooled storage (`(coupledCatD B).storage p' = (coupledCatD B).storage p₀`). -/
+theorem coupledCat_two_step_exact_return (B : Nat) :
+    ∀ (p₀ : Nat × ((Nat × Bool) × (Nat × Bool)))
+      (w : List ((Nat × Nat) × (Bool × Bool)))
+      (p' : Nat × ((Nat × Bool) × (Nat × Bool))),
+      w.length = 2 →
+      Trace ((coupledCatD B).toProcess (coupledCatAllowed B)) p₀ w p' →
+      (coupledCatD B).storage p' = (coupledCatD B).storage p₀ := by
+  intro p₀ w p' hLen hTr
+  cases hTr with
+  | nil => exact absurd hLen (Naturals.succ_ne_zero 1).symm
+  | cons h₀ rest₁ =>
+    cases rest₁ with
+    | nil => exact absurd (Nat.succ.inj hLen) (Naturals.succ_ne_zero 0).symm
+    | cons h₁ rest₂ =>
+      cases rest₂ with
+      | nil =>
+        have hSync : p₀.2.1.2 = p₀.2.2.2 := h₀.1.1
+        cases hPh : p₀.2.1.2 with
+        | false =>
+          have hPh2 : p₀.2.2.2 = false := hSync.symm.trans hPh
+          have hu₀1 : _ = false := h₀.1.2.1.trans hPh
+          have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh2
+          have hu₀0 := h₀.1.2.2.2
+          rw [hu₀1, hu₀2] at hu₀0
+          have hs₀0 := h₀.2.1
+          have hs₀1 := h₀.2.2.1
+          have hs₀2 := h₀.2.2.2
+          rw [hu₀0] at hs₀0
+          rw [hu₀1] at hs₀1
+          rw [hu₀2] at hs₀2
+          have hu₁1 : _ = true := h₁.1.2.1.trans hs₀1.2
+          have hu₁2 : _ = true := h₁.1.2.2.1.trans hs₀2.2
+          have hu₁0 := h₁.1.2.2.2
+          rw [hu₁1, hu₁2] at hu₁0
+          have hs₁0 := h₁.2.1
+          have hs₁1 := h₁.2.2.1
+          have hs₁2 := h₁.2.2.2
+          rw [hu₁0] at hs₁0
+          rw [hu₁1] at hs₁1
+          rw [hu₁2] at hs₁2
+          have hEq0 : p'.1 = p₀.1 :=
+            add_right_cancel B ((hs₁0.trans (Nat.add_zero _)).trans (hs₀0.trans (Nat.add_zero _)))
+          have hEq1 : p'.2.1.1 = p₀.2.1.1 := add_right_cancel B (hs₁1.1.trans hs₀1.1)
+          have hEq2 : p'.2.2.1 = p₀.2.2.1 := add_right_cancel B (hs₁2.1.trans hs₀2.1)
+          rw [coupledCat_storage_eq, coupledCat_storage_eq, hEq0, hEq1, hEq2]
+        | true =>
+          have hPh2 : p₀.2.2.2 = true := hSync.symm.trans hPh
+          have hu₀1 : _ = true := h₀.1.2.1.trans hPh
+          have hu₀2 : _ = true := h₀.1.2.2.1.trans hPh2
+          have hu₀0 := h₀.1.2.2.2
+          rw [hu₀1, hu₀2] at hu₀0
+          have hs₀0 := h₀.2.1
+          have hs₀1 := h₀.2.2.1
+          have hs₀2 := h₀.2.2.2
+          rw [hu₀0] at hs₀0
+          rw [hu₀1] at hs₀1
+          rw [hu₀2] at hs₀2
+          have hu₁1 : _ = false := h₁.1.2.1.trans hs₀1.2
+          have hu₁2 : _ = false := h₁.1.2.2.1.trans hs₀2.2
+          have hu₁0 := h₁.1.2.2.2
+          rw [hu₁1, hu₁2] at hu₁0
+          have hs₁0 := h₁.2.1
+          have hs₁1 := h₁.2.2.1
+          have hs₁2 := h₁.2.2.2
+          rw [hu₁0] at hs₁0
+          rw [hu₁1] at hs₁1
+          rw [hu₁2] at hs₁2
+          have hEq0 : p'.1 = p₀.1 :=
+            (Nat.add_zero p'.1).symm.trans (hs₁0.trans (hs₀0.trans (Nat.add_zero p₀.1)))
+          have hEq1 : p'.2.1.1 = p₀.2.1.1 := hs₁1.1.trans hs₀1.1
+          have hEq2 : p'.2.2.1 = p₀.2.2.1 := hs₁2.1.trans hs₀2.1
+          rw [coupledCat_storage_eq, coupledCat_storage_eq, hEq0, hEq1, hEq2]
+      | cons _ _ =>
+        exact absurd (Nat.succ.inj (Nat.succ.inj hLen)) (Naturals.succ_ne_zero _)
+
+theorem add_three_shift (a b c B : Nat) :
+    a + B + (b + B + (c + B)) = a + (b + c) + (B + (B + B)) :=
+  (congrArg ((a + B) + ·) (Nat.add_add_add_comm b B c B)).trans
+    (Nat.add_add_add_comm a B (b + c) (B + B))
+
+/-- Any legal prefix of length `< 2` of `(coupledCatD B).toProcess (coupledCatAllowed B)` stays
+within symmetric distance `3 * B` of starting pooled storage. -/
+theorem coupledCat_two_step_excursion (B : Nat) :
+    ∀ (p₀ : Nat × ((Nat × Bool) × (Nat × Bool)))
+      (w : List ((Nat × Nat) × (Bool × Bool)))
+      (u : Nat × ((Nat × Bool) × (Nat × Bool))),
+      w.length < 2 →
+      Trace ((coupledCatD B).toProcess (coupledCatAllowed B)) p₀ w u →
+      distNat ((coupledCatD B).storage u) ((coupledCatD B).storage p₀) ≤ 3 * B := by
+  intro p₀ w u hLt hTr
+  cases hTr with
+  | nil =>
+    rw [distNat_self]
+    exact Nat.zero_le (3 * B)
+  | cons h₀ rest₁ =>
+    cases rest₁ with
+    | nil =>
+      have hSync : p₀.2.1.2 = p₀.2.2.2 := h₀.1.1
+      cases hPh : p₀.2.1.2 with
+      | false =>
+        have hPh2 : p₀.2.2.2 = false := hSync.symm.trans hPh
+        have hu₀1 : _ = false := h₀.1.2.1.trans hPh
+        have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh2
+        have hu₀0 := h₀.1.2.2.2
+        rw [hu₀1, hu₀2] at hu₀0
+        have hs₀0 := h₀.2.1
+        have hs₀1 := h₀.2.2.1
+        have hs₀2 := h₀.2.2.2
+        rw [hu₀0] at hs₀0
+        rw [hu₀1] at hs₀1
+        rw [hu₀2] at hs₀2
+        change u.1 + 0 = p₀.1 + B at hs₀0
+        have hStorU : (coupledCatD B).storage u = (coupledCatD B).storage p₀ + 3 * B := by
+          rw [coupledCat_storage_eq, coupledCat_storage_eq,
+            (Nat.add_zero u.1).symm.trans hs₀0, hs₀1.1, hs₀2.1, three_mul_eq_add B]
+          exact add_three_shift p₀.1 p₀.2.1.1 p₀.2.2.1 B
+        rw [hStorU]
+        unfold distNat
+        rw [sub_eq_zero_of_le (Nat.le_add_right _ (3 * B)), Nat.add_zero,
+          Naturals.add_sub_cancel_left]
+        exact Nat.le_refl (3 * B)
+      | true =>
+        have hPh2 : p₀.2.2.2 = true := hSync.symm.trans hPh
+        have hu₀1 : _ = true := h₀.1.2.1.trans hPh
+        have hu₀2 : _ = true := h₀.1.2.2.1.trans hPh2
+        have hu₀0 := h₀.1.2.2.2
+        rw [hu₀1, hu₀2] at hu₀0
+        have hs₀0 := h₀.2.1
+        have hs₀1 := h₀.2.2.1
+        have hs₀2 := h₀.2.2.2
+        rw [hu₀0] at hs₀0
+        rw [hu₀1] at hs₀1
+        rw [hu₀2] at hs₀2
+        change u.1 + B = p₀.1 + 0 at hs₀0
+        have hStorP : (coupledCatD B).storage u + 3 * B = (coupledCatD B).storage p₀ := by
+          rw [coupledCat_storage_eq, coupledCat_storage_eq,
+            (Nat.add_zero p₀.1).symm.trans hs₀0.symm, hs₀1.1.symm, hs₀2.1.symm, three_mul_eq_add B]
+          exact (add_three_shift u.1 u.2.1.1 u.2.2.1 B).symm
+        have hLe : (coupledCatD B).storage u ≤ (coupledCatD B).storage p₀ :=
+          Nat.le_trans (Nat.le_add_right _ (3 * B)) (Nat.le_of_eq hStorP)
+        unfold distNat
+        rw [sub_eq_zero_of_le hLe, Nat.zero_add, ← hStorP, Naturals.add_sub_cancel_left]
+        exact Nat.le_refl (3 * B)
+    | cons _ _ =>
+      exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLt))
+        (Nat.not_succ_le_zero _)
+
+/-- Pure-stride `LaxSim` for `coupledCatD B` using the **exact same** symmetric `SlackDist.nat`,
+**exact same** time-free storage-only `Epoch := fun _ _ => True`, and **exact same**
+`staticNatProcess` as Clause (3) of `coupled_open_stride_two_strict_separation`, isolating stride `1`
+vs. stride `2` alone. -/
+def coupledCat_stride_two_symmetric_laxSim (B : Nat) :
+    LaxSim ((coupledCatD B).toProcess (coupledCatAllowed B)) staticNatProcess
+      (coupledCatD B).storage strideTwo SlackDist.nat where
+  strict := strideTwo_strict
+  Epoch := fun _ _ => True
+  EpochQ := fun _ _ => True
+  epoch_step := fun _ _ _ _ _ _ => trivial
+  epoch_proj := fun _ _ _ => trivial
+  α := id
+  β := id
+  α_mono := fun h => h
+  β_mono := fun h => h
+  β_ge_id := fun _ => Nat.le_refl _
+  ε := 0
+  η := 3 * B
+  sim_block k p₀ q r w p' _ _ hDist hLen hTr :=
+    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
+      unfold strideTwo
+      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
+    have hRet : (coupledCatD B).storage p' = (coupledCatD B).storage p₀ :=
+      coupledCat_two_step_exact_return B p₀ w p' (hLen.trans hTwo) hTr
+    ⟨(), q, rfl, trivial, by
+      show distNat ((coupledCatD B).storage p') q ≤ r + 0
+      rw [hRet, Nat.add_zero]
+      exact hDist⟩
+  excursion k p₀ q r w₁ u _ _ hDist hLt hTr :=
+    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
+      unfold strideTwo
+      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
+    have hExc : distNat ((coupledCatD B).storage u) ((coupledCatD B).storage p₀) ≤ 3 * B :=
+      coupledCat_two_step_excursion B p₀ w₁ u (hTwo ▸ hLt) hTr
+    Nat.le_trans (distNat_tri ((coupledCatD B).storage u) ((coupledCatD B).storage p₀) q)
+      (Nat.le_trans (Nat.add_le_add hExc hDist) (Nat.le_of_eq (Nat.add_comm (3 * B) r)))
+
+/-- Pure-stride `Viability.Kernel` certificate via `lax_kernel_of_certificate` at `Δ = 0` on
+`coupledCat_stride_two_symmetric_laxSim B` for any initial state with `(coupledCatD B).storage p₀ ≤ R`. -/
+theorem coupledCat_stride_two_symmetric_kernel (R B : Nat)
+    {p₀ : Nat × ((Nat × Bool) × (Nat × Bool))}
+    (hSub₀ : (coupledCatD B).storage p₀ ≤ R) :
+    Viability.Kernel ((coupledCatD B).toProcess (coupledCatAllowed B))
+      (fun p => (coupledCatD B).storage p ≤ R + 3 * B) p₀ :=
+  lax_kernel_of_certificate
+    (coupledCat_stride_two_symmetric_laxSim B)
+    (staticNatProcess_certificate R) 0 (Nat.le_refl 0)
+    (fun q u hq hDist => by
+      have hDist' : distNat ((coupledCatD B).storage u) q ≤ 3 * B :=
+        Nat.le_trans hDist (Nat.le_of_eq (Nat.zero_add (3 * B)))
+      have hDiff : (coupledCatD B).storage u - q ≤ 3 * B :=
+        Nat.le_trans (Nat.le_add_right _ _) hDist'
+      have hLe : (coupledCatD B).storage u ≤ q + 3 * B :=
+        Nat.le_trans (CoreHelpers.le_sub_add_nat ((coupledCatD B).storage u) q)
+          (Nat.add_comm ((coupledCatD B).storage u - q) q ▸ Nat.add_le_add_left hDiff q)
+      exact Nat.le_trans hLe (Nat.add_le_add_right hq (3 * B)))
+    trivial hSub₀
+
+/-- `PathLaxSim` kernel for `coupledCatD B` onto `staticNatProcess` with inhabited `EpochQ := fun _ q => q ≤ R`
+and live self-loop `staticNatProcess.step R () R`, proved via `coupled_catalytic_path_kernel`. -/
+theorem coupledCat_stride_two_path_kernel (R B : Nat) :
+    staticNatProcess.step R () R ∧
+    Viability.Kernel ((coupledCatD B).toProcess (coupledCatAllowed B))
+      (fun p => (coupledCatD B).storage p ≤ R + 3 * B) (R, ((0, false), (0, false))) :=
+  have hEp₀ : coupledCatEpoch (strideTwo 0) (R, ((0, false), (0, false))) := .inl ⟨rfl, rfl, rfl⟩
+  have hSub₀ : (coupledCatD B).sublevel R (R, ((0, false), (0, false))) := Nat.le_refl R
+  ⟨rfl,
+   coupled_catalytic_path_kernel
+      DissipativeOpen.natBufferComponent (catBuf B) (catBuf B)
+      strideTwo strideTwo_strict coupledCatEpoch (coupledCatEpoch_step B)
+      (fun u => DissipativeOpen.natBufferComponent.supply u 0)
+      (fun u => (catBuf B).supply u 0)
+      (fun u => (catBuf B).supply u 0)
+      (fun u => DissipativeOpen.natBufferComponent.draw u 0)
+      (fun u => (catBuf B).draw u 0)
+      (fun u => (catBuf B).draw u 0)
+      (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
+      (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
+      (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
+      (3 * B) 0 R (coupledCat_block_return B) (coupledCat_block_borrow B)
+      staticNatProcess (coupledCatD B).storage id (fun _ => rfl)
+      (fun _ q => q ≤ R) (fun _ q hq => ⟨(), q, rfl, hq, Nat.le_refl q⟩)
+      (fun q _ => q) (fun q _ => ⟨Nat.le_refl q, Nat.le_refl q⟩)
+      (staticNatProcess_certificate R) (fun _ hq => hq)
+      (guard := fun p => (coupledCatD B).storage p ≤ R + 3 * B)
+      (fun _ hp => (Nat.zero_add (3 * B)).symm ▸ hp) hEp₀ (Nat.le_refl R) hSub₀⟩
+
 /-- **Strict Coupled Unit-Stride Separation Witness (`coupled_open_stride_two_strict_separation`, `0` axioms):**
 For all `R, B : Nat` with `0 < B`, on `D := coupledCatD B` under `Allowed := coupledCatAllowed B`,
 taking `guard p := D.storage p ≤ R + 3 * B` and `p₀ := (R, ((0, false), (0, false)))`:
@@ -1225,10 +1556,13 @@ taking `guard p := D.storage p ≤ R + 3 * B` and `p₀ := (R, ((0, false), (0, 
 2. NO pooled storage sublevel `D.sublevel R'` is 1-step closed.
 3. NO autonomous (time-free storage-only `Epoch`) unit-stride `LaxSim` onto a non-increasing
    `Nat` macro absorbs at any `Δ`.
-4. Stride-2 catalytic open composition (`coupled_open_catalytic_gfp_viability` and
-   `coupled_catalytic_path_kernel` via `path_lax_kernel_of_certificate`) certifies `Modal.Closed`,
-   eternal `Modal.Gfp`, and `Viability.Kernel` from `p₀`, with `coupledOscRun R B` witnessing a
-   live infinite run oscillating pooled storage `R ↔ R + 3 * B`. -/
+4. Stride-2 catalytic open composition certifies `StrideGeTwo strideTwo`, `Modal.Closed`, eternal
+   `Modal.Gfp`, `coupledCat_stride_two_symmetric_kernel` (with `coupledCat_stride_two_symmetric_laxSim`
+   absorbing at `Δ = 0` over the **exact same** symmetric `SlackDist.nat`, time-free storage-only
+   `Epoch := fun _ _ => True`, and `staticNatProcess` as Clause 3, isolating stride `1` vs.
+   stride `2` alone), `coupledCat_stride_two_path_kernel` (with inhabited `EpochQ := fun _ q => q ≤ R`
+   and live self-loop `staticNatProcess.step R () R`), and `coupledOscRun R B` oscillating
+   `R ↔ R + 3 * B`. -/
 theorem coupled_open_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
     let D := coupledCatD B
     let Allowed := coupledCatAllowed B
@@ -1247,10 +1581,14 @@ theorem coupled_open_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
       (∀ t x y, D.storage x = D.storage y → sim.Epoch t x → sim.Epoch t y) →
       sim.Epoch (σ 0) p₀ →
       ∀ Δ : Nat, ¬ (sim.α Δ + sim.ε ≤ Δ)) ∧
-    -- (4) Eternal `Gfp` + `PathLaxSim` `Viability.Kernel` + live infinite oscillating run
-    (Closed (D.allowedStepRel Allowed)
+    -- (4) Stride ≥ 2 + Eternal `Gfp` + symmetric `SlackDist.nat` `Viability.Kernel` + live macro self-loop + live infinite oscillating run
+    (StrideGeTwo strideTwo ∧
+      Closed (D.allowedStepRel Allowed)
         (catalyticBlockSet D Allowed strideTwo coupledCatEpoch R) ∧
       Gfp (guardBoxOp (D.allowedStepRel Allowed) guard) p₀ ∧
+      ((coupledCat_stride_two_symmetric_laxSim B).α 0 +
+        (coupledCat_stride_two_symmetric_laxSim B).ε ≤ 0) ∧
+      staticNatProcess.step R () R ∧
       Viability.Kernel (D.toProcess Allowed) guard p₀ ∧
       (∀ k, (coupledOscRun R B).state (2 * k) = (R, ((0, false), (0, false))) ∧
             (coupledOscRun R B).state (2 * k + 1) = (R + B, ((B, true), (B, true))) ∧
@@ -1338,11 +1676,11 @@ theorem coupled_open_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
     have hEp₀ : coupledCatEpoch (strideTwo 0) (R, ((0, false), (0, false))) := .inl ⟨rfl, rfl, rfl⟩
     have hSub₀ : (coupledCatD B).sublevel R (R, ((0, false), (0, false))) :=
       Nat.le_refl R
-    have hViab := coupled_open_catalytic_gfp_viability
+    have hViab := coupled_open_catalytic_stride_ge_two_gfp_viability
       DissipativeOpen.natOrderedScale_interchange
       DissipativeOpen.natOrderedScale_rightCancellative
       DissipativeOpen.natBufferComponent (catBuf B) (catBuf B)
-      (coupledCatAllowed B) strideTwo_strict (coupledCatEpoch_step B)
+      (coupledCatAllowed B) strideTwo_ge_two (coupledCatEpoch_step B)
       (fun u => DissipativeOpen.natBufferComponent.supply u 0)
       (fun u => (catBuf B).supply u 0)
       (fun u => (catBuf B).supply u 0)
@@ -1355,26 +1693,9 @@ theorem coupled_open_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
       R (3 * B) (coupledCat_block_return B) (coupledCat_block_borrow B)
       (guard := fun p => (coupledCatD B).storage p ≤ R + 3 * B)
       (fun _ hx => hx) hEp₀ hSub₀
-    have hPathKern := coupled_catalytic_path_kernel
-      DissipativeOpen.natBufferComponent (catBuf B) (catBuf B)
-      strideTwo strideTwo_strict coupledCatEpoch (coupledCatEpoch_step B)
-      (fun u => DissipativeOpen.natBufferComponent.supply u 0)
-      (fun u => (catBuf B).supply u 0)
-      (fun u => (catBuf B).supply u 0)
-      (fun u => DissipativeOpen.natBufferComponent.draw u 0)
-      (fun u => (catBuf B).draw u 0)
-      (fun u => (catBuf B).draw u 0)
-      (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
-      (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
-      (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
-      (3 * B) 0 R (coupledCat_block_return B) (coupledCat_block_borrow B)
-      staticNatProcess (coupledCatD B).storage id (fun _ => rfl)
-      (fun _ _ => True) (fun _ q _ => ⟨(), q, rfl, trivial, Nat.le_refl q⟩)
-      (fun q _ => q) (fun q _ => ⟨Nat.le_refl q, Nat.le_refl q⟩)
-      (staticNatProcess_certificate R) (fun _ hq => hq)
-      (guard := fun p => (coupledCatD B).storage p ≤ R + 3 * B)
-      (fun _ hp => (Nat.zero_add (3 * B)).symm ▸ hp) hEp₀ trivial hSub₀
-    refine ⟨hViab.1, hViab.2.1, hPathKern, fun k => ?_⟩
+    have hSymKern := coupledCat_stride_two_symmetric_kernel R B hSub₀
+    have hPath := coupledCat_stride_two_path_kernel R B
+    refine ⟨strideTwo_ge_two, hViab.1, hViab.2.1, Nat.le_refl 0, hPath.1, hSymKern, fun k => ?_⟩
     have hBeq0 : Nat.beq ((2 * k) % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr (two_mul_mod2 k)
     have h1 : (2 * k + 1) % 2 = 1 := succ_mod2_eq_one (two_mul_mod2 k)
     have hBeq1 : Nat.beq ((2 * k + 1) % 2) 0 = false := by
