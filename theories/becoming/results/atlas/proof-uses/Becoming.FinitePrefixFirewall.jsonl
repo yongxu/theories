@@ -1,0 +1,6 @@
+{"name": "Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert"]}
+{"name": "Becoming.FinitePrefixFirewall.prefix_factored_closed", "uses": []}
+{"name": "Becoming.FinitePrefixFirewall.prefix_split_not_both_right", "uses": ["Becoming.Kernel.Modal.merged_reads_alike"]}
+{"name": "Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad", "uses": ["Becoming.FinitePrefixFirewall.prefix_factored_closed"]}
+{"name": "Becoming.FinitePrefixFirewall.through_closed", "uses": []}
+{"name": "Becoming.FinitePrefixFirewall.unselected_beyond_agree", "uses": ["Becoming.FinitePrefixFirewall.through_closed"]}

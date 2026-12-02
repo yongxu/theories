@@ -388,18 +388,18 @@
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
-      "sha256": "8e5b89e72c218d5cf4afe009efdc53ce2c45bc6a0b5bea7ef6efee0f649deef9"
+      "sha256": "369a8706ec531f1a81594cfc5390dd9e842969dcd02b52f3062718ddcff73bcf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6dc064a53abb65d1b1149e19a50545d2129d9728650eac6a887bd0f11cb46bfa",
+      "sha256": "afbd7d4e7689f07febb95045d4f29d5044c26abc4fa1a657aa8d1779b708d6d7",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/cells-under-noise-verification.json",
       "role": "receipt",
-      "sha256": "9459116a8a797c5c8afd82bc1e9fedc733c67dba1a5439962d73f6cb0acd7839",
+      "sha256": "ec879ca131e2b5f516a95f2cd69cbfd2b39620b0f46143407643d5dcadf37cc2",
       "declarations": []
     }
   ],

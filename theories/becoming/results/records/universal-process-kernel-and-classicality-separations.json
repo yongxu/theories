@@ -340,7 +340,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "6e21b877cda5f3b33efe79ec7310d11b8accf5d0d0c19b0777f8be7a488d9ef6",
+      "sha256": "b9d8454d2365fbc602033300acf64e9fcd9556dc38e7045f0847183127d46193",
       "declarations": []
     },
     {
@@ -358,7 +358,7 @@
       "declarations": [
         "OperationalSpace.Quantum.commuting_density_broadcastable"
       ],
-      "sha256": "403567a038ea341f172c227df677b6e81fa0498460e400db988405fd94c798a2"
+      "sha256": "488d7d3614be9c98a6862662b5b96b68b174399f31375a920e8ba34bbf826578"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
@@ -368,7 +368,7 @@
         "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
         "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
       ],
-      "sha256": "41c098507dc5d89795a0024c5f55c1b7552c5c83190629eb472f77730879c985"
+      "sha256": "8b4334ac740a82e7c5c7c62377ba5c2433a030da2415540848dc22982c788778"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
@@ -387,7 +387,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "00d0b1fb82f62137a64037c28012a55dc8b8270071c23ee729cef5c2b182d6f3"
+      "sha256": "feaa1848fc94f769387ecb09449d4707ee0f30aef5584995989d09779a218e3f"
     }
   ],
   "proof_bindings": [
