@@ -62,7 +62,7 @@ class PaperCollectionTests(unittest.TestCase):
                 0,
                 msg=f"verify_citations.py {flag} failed:\n{proc.stdout}\n{proc.stderr}",
             )
-            self.assertIn("Verified decls    : 69", proc.stdout)
+            self.assertIn("Verified decls    : 72", proc.stdout)
 
     def test_paper7_sync_is_idempotent(self) -> None:
         proc = subprocess.run(

@@ -88,30 +88,68 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
 
 def extract_header_signature(lines: list[str], start_line: int) -> str:
-    """Extract normalized declaration header from `start_line` up to top-level `:=` or `where`."""
+    """Extract normalized declaration header from `start_line` up to definition body."""
     chunk = lines[start_line - 1 : min(len(lines), start_line + 120)]
     stripped = strip_lean_comments_and_strings("\n".join(chunk))
     depth = 0
+    let_pending = 0
+    seen_newline = False
+    at_line_start = False
     i = 0
     n = len(stripped)
     end_idx = n
     while i < n:
         ch = stripped[i]
+        if ch == "\n":
+            seen_newline = True
+            at_line_start = True
+            i += 1
+            continue
+        if at_line_start and ch in (" ", "\t"):
+            i += 1
+            continue
         if ch in "([{⦃":
             depth += 1
+            at_line_start = False
         elif ch in ")]}⦄":
             depth = max(0, depth - 1)
+            at_line_start = False
         elif depth == 0:
-            if stripped.startswith(":=", i):
-                end_idx = i
-                break
             if (
-                stripped.startswith("where", i)
-                and (i == 0 or not stripped[i - 1].isalnum())
-                and (i + 5 == n or not stripped[i + 5].isalnum())
+                let_pending == 0
+                and seen_newline
+                and at_line_start
+                and ch == "|"
+                and not stripped.startswith("||", i)
             ):
                 end_idx = i
                 break
+            at_line_start = False
+            if (
+                stripped.startswith("let", i)
+                and (i == 0 or not (stripped[i - 1].isalnum() or stripped[i - 1] == "_"))
+                and (i + 3 == n or not (stripped[i + 3].isalnum() or stripped[i + 3] == "_"))
+            ):
+                let_pending += 1
+                i += 3
+                continue
+            if stripped.startswith(":=", i):
+                if let_pending > 0:
+                    let_pending -= 1
+                    i += 2
+                    continue
+                end_idx = i
+                break
+            if (
+                let_pending == 0
+                and stripped.startswith("where", i)
+                and (i == 0 or not (stripped[i - 1].isalnum() or stripped[i - 1] == "_"))
+                and (i + 5 == n or not (stripped[i + 5].isalnum() or stripped[i + 5] == "_"))
+            ):
+                end_idx = i
+                break
+        else:
+            at_line_start = False
         i += 1
     return " ".join(stripped[:end_idx].split())
 
@@ -399,8 +437,8 @@ def verify_paper(
             "`x + f(x)` must be explicitly labeled as a `结构类比` (not a Lean theorem)"
         )
 
-    if "0/19" not in text:
-        errors.append("Missing candid `0/19` disclosure for `THEWAY.md`")
+    if "0/19" not in text and "0/21" not in text:
+        errors.append("Missing candid `0/19` or `0/21` disclosure for `THEWAY.md`")
 
     if "BoundedLinearReserve 1" not in text or "PlantPremise" not in text:
         errors.append(
@@ -466,7 +504,7 @@ def sync_citations(citations: list[dict]) -> int:
         PAPER_PATH.write_text(paper_text, encoding="utf-8")
         print(f"[SYNC] Updated {updated} citation location(s).")
     else:
-        print("[SYNC] All 69 citations already match live line numbers.")
+        print(f"[SYNC] All {len(citations)} citations already match live line numbers.")
     return 0
 
 

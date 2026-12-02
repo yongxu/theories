@@ -121,7 +121,7 @@
       "manifest_kind": "paper7_citations_json",
       "manifest": "papers/evolutionary-blueprint-maya-liangzhi/citations.json",
       "verifier": "papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py",
-      "notes": "First standalone Chinese interdisciplinary paper (PP4); 69 main-verified Lean 4 declarations across 12 SHA-256 receipts."
+      "notes": "First standalone Chinese interdisciplinary paper (PP4); 72 main-verified Lean 4 declarations across 12 SHA-256 receipts + EL1 stress lab + two-family peer review."
     }
   ]
 }

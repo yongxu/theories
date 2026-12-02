@@ -115,7 +115,7 @@
       "propext"
     ],
     "receipt": "internal-model/robust-internal-model-verification.json",
-    "header_signature": "theorem resonant_loop_wall : let I : Module.End 𝕜 𝕜"
+    "header_signature": "theorem resonant_loop_wall : let I : Module.End 𝕜 𝕜 := 1 let L : Loop 𝕜 𝕜 𝕜 𝕜 𝕜 := ⟨I, 0, 0, I, I, 0⟩ CarriesInternalModel L.F L.G I ∧ (∀ D, ¬ Regulates L I I D) ∧ ¬ Nonresonant (loopStep L) I"
   },
   {
     "audit_id": "P1.10",
@@ -143,7 +143,7 @@
       "propext"
     ],
     "receipt": "internal-model/learned-internal-model-verification.json",
-    "header_signature": "theorem delayed_impulse_wall (b : 𝕜[X]) (hm : b.Monic) (N : ℕ) : let o : ℕ → 𝕜"
+    "header_signature": "theorem delayed_impulse_wall (b : 𝕜[X]) (hm : b.Monic) (N : ℕ) : let o : ℕ → 𝕜 := fun n => if n = N + b.natDegree then 1 else 0 (∀ t < N, (b ⋆ o) t = 0) ∧ (b ⋆ o) N = 1 ∧ b ⋆ o ≠ 0"
   },
   {
     "audit_id": "P1.12",
@@ -283,7 +283,7 @@
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
-    "header_signature": "theorem clocked_course (x : ρ → Nat → α) (r : ρ) : ∀ n, (clocked x).course ⟨x r 0, x r 1, (), (r, 0)⟩ n = ⟨x r n, x r (n + 1), (), (r, n)⟩ | 0 => rfl | n + 1 => congrArg (clocked x).step (clocked_course x r n) theorem clocked_consistent (x : ρ → Nat → α) : BlanketConsistentFamily (fun (h : Nat → Parts α α Unit (ρ × Nat)) (_ : Nat → Unit) => ∃ r, ∀ n, h n = ⟨x r n, x r (n + 1), (), (r, n)⟩)"
+    "header_signature": "theorem clocked_course (x : ρ → Nat → α) (r : ρ) : ∀ n, (clocked x).course ⟨x r 0, x r 1, (), (r, 0)⟩ n = ⟨x r n, x r (n + 1), (), (r, n)⟩"
   },
   {
     "audit_id": "P1.24",
@@ -359,7 +359,49 @@
       "propext"
     ],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
-    "header_signature": "theorem coexistence_preserves_not_entails (P : GuardedCommons2Spec) (hth : (1 - P.δ) * P.g ≤ P.δ * (1 - P.γ)) : let law : GuardedCommons2Spec → (Fin 2 → ℝ) → Prop"
+    "header_signature": "theorem coexistence_preserves_not_entails (P : GuardedCommons2Spec) (hth : (1 - P.δ) * P.g ≤ P.δ * (1 - P.γ)) : let law : GuardedCommons2Spec → (Fin 2 → ℝ) → Prop := fun Q _ => gc2CoopVec Q ∈ SelfGenSet (gc2Game Q) 1 ∧ gc2DefectVec Q ∈ SelfGenSet (gc2Game Q) 1 (gc2CoopVec P ∈ SelfGenSet (gc2Game P) 1 ∧ gc2DefectVec P ∈ SelfGenSet (gc2Game P) 1) ∧ (∃ σC VC, VC [] = gc2CoopVec P ∧ IsPublicPerfectEq (gc2Game P) σC VC) ∧ (∃ σD VD, VD [] = gc2DefectVec P ∧ IsPublicPerfectEq (gc2Game P) σD VD) ∧ Becoming.EvaluativeIndependence.Independent law ∧ ¬ (∀ Q v, law Q v → (∃ hv, (⟨v, hv⟩ : BoxVec 2 (gc2Game Q).bound) ∈ SelfGenSet (gc2Game Q) 1) → v = fun _ => 1) ∧ ¬ (∀ Q v, law Q v → (∃ hv, (⟨v, hv⟩ : BoxVec 2 (gc2Game Q).bound) ∈ SelfGenSet (gc2Game Q) 1) → v = fun _ => 0)"
+  },
+  {
+    "audit_id": "P1.30",
+    "declaration": "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
+    "file": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+    "line": 795,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem finite_exec_synthesis {X : Type u} {Act : Type v} {Obs : Type w} [Fintype X] [DecidableEq X] [Fintype Act] [Fintype Obs] [DecidableEq Obs] (G : POGame X Act Obs) [DecidablePred G.Guard] [∀ x a x', Decidable (G.Step x a x')] {acts : List Act} (hacts : ∀ a : Act, a ∈ acts) (fallback : Act) (B₀ : Finset X) : (B₀ : Set X) ∈ WinningBelief G → B₀ ∈ finWinningBelief G ∧ SafeFrom G (B₀ : Set X) (execSynthPolicy G acts fallback B₀)"
+  },
+  {
+    "audit_id": "P1.31",
+    "declaration": "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+    "file": "scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
+    "line": 179,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
+    "header_signature": "theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) {ε : ℝ} (hεHalf : ε < 1 / 2) {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q) (hCover : ∀ w, w ∈ allWords k m → q w ∈ codes) (hApprox : ApproxSummary (catalyticRateMargin k m) q ε) : (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ)"
+  },
+  {
+    "audit_id": "P1.32",
+    "declaration": "ConstructiveSynthesis.APS.one_shot_deviation_principle",
+    "file": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "line": 586,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+    "header_signature": "theorem one_shot_deviation_principle {n : ℕ} {A : Fin n → Type} {Y : Type} [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y] (G : PublicGame n A Y) (σ σ' : PublicStrategy G) (V : List Y → BoxVec n G.bound) (hPPE : IsPublicPerfectEq G σ V) (i : Fin n) (hdev : ∀ h j, j ≠ i → σ' h j = σ h j) (h : List Y) (v' : Fin n → ℝ) (hInf' : InfiniteReturn G σ' h v') : v' i ≤ (V h).1 i"
   },
   {
     "audit_id": "P2.1",
@@ -477,7 +519,7 @@
     "kind": "theorem",
     "axioms": [],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
-    "header_signature": "theorem stateful_downward_perturbation_not_reabsorbed : let f : Nat → Nat → Nat"
+    "header_signature": "theorem stateful_downward_perturbation_not_reabsorbed : let f : Nat → Nat → Nat := fun x _ => x let h : Nat → Nat → Nat := fun x g => x + g let fav : Nat → Prop := fun g => 1 ≤ g let reads : Nat → Bool := fun _ => true RuleCapture.Raises natPreorder fav f ∧ StatefulReadsShare natPreorder natPreorder h ∧ RuleCapture.Locked natPreorder fav h (0, 10) ∧ fav 1 ∧ ¬ natPreorder.le 10 (Pace.paced f h reads (0, 1) 1).2"
   },
   {
     "audit_id": "P2.12",
@@ -487,7 +529,7 @@
     "kind": "theorem",
     "axioms": [],
     "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
-    "header_signature": "theorem active_self_blinding_rewrite_witness : let q₀"
+    "header_signature": "theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))"
   },
   {
     "audit_id": "P2.13",
@@ -577,7 +619,7 @@
     "kind": "theorem",
     "axioms": [],
     "receipt": "becoming/becoming-verification.json",
-    "header_signature": "theorem recognition_backedge_witness : let s₀"
+    "header_signature": "theorem recognition_backedge_witness : let s₀ := PerformativeRecognition.initPlant 6 let mFast := stepViolationMonitor 1 let PlantPremise : (Nat → PerformativeRecognition.PlantState) → Prop := fun tr => ∀ t, 1 ≤ (tr t).sub ((rawDrainOrbit sharedFacadePlant s₀ 3).sub = 0 ∧ (monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ 2).2.1 = true ∧ ∀ t, 1 ≤ (monitorControlledOrbit sharedFacadePlant (fun s => s.sub) mFast s₀ t).1.sub) ∧ (∀ m₂ : PremiseMonitor Nat, MonitorSound PlantPremise (fun s => s.obs) m₂ → (∀ t, t ≤ 3 → monitorVerdict m₂ (tracePrefix (upStreamOf (fun s => s.obs) (rawDrainOrbit sharedFacadePlant s₀)) t) = .u) ∧ (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).2.1 = false ∧ (monitorControlledOrbit sharedFacadePlant (fun s => s.obs) m₂ s₀ 3).1.sub = 0) ∧ OplaxHistory.FiberViabilitySplit (PerformativeRecognition.obsPrefix 3) PerformativeRecognition.historyViable"
   },
   {
     "audit_id": "P3.1",
@@ -597,7 +639,7 @@
     "kind": "theorem",
     "axioms": [],
     "receipt": "concern-emergence/concern-emergence-verification.json",
-    "header_signature": "theorem open_concern_universal_non_sealing (C : ConcernStage.{u}) (s₀ : C.base.State) (hKern : Viability.Kernel C.base.proc C.base.fullGuard s₀) (hHeadroom : ∃ a : C.base.Act, C.base.floor s₀ + C.base.stepDraw s₀ a + C.base.ifaceDraw s₀ ≤ C.base.reserve s₀) : let C'"
+    "header_signature": "theorem open_concern_universal_non_sealing (C : ConcernStage.{u}) (s₀ : C.base.State) (hKern : Viability.Kernel C.base.proc C.base.fullGuard s₀) (hHeadroom : ∃ a : C.base.Act, C.base.floor s₀ + C.base.stepDraw s₀ a + C.base.ifaceDraw s₀ ≤ C.base.reserve s₀) : let C' := adjoinConcernStage C s₀ let ext := OpenOntology.nonSealingExtensionRefining C.base s₀ ∃ h : ConcernHandoff C C' s₀ (.inl s₀) 0, h.pullback = adjoinConcernPullback C s₀ ∧ ¬ SealingConstraint ext ∧ ¬ ConcernSealing h.pullback ∧ NonConstantHarmPredicate C' (.inr PUnit.unit) ∧ Reach C'.base.proc (.inl s₀) (.inr PUnit.unit) ∧ Viability.Kernel C'.base.proc C'.base.fullGuard (.inl s₀) ∧ Viability.Kernel C'.base.proc C'.base.fullGuard (.inr PUnit.unit) ∧ C.base.anchorGuard (h.pullback.basePullback.projState (.inl s₀)) ∧ C.base.anchorGuard (h.pullback.basePullback.projState (.inr PUnit.unit))"
   },
   {
     "audit_id": "P3.3",
