@@ -90,6 +90,11 @@ CORE_EXPECTED_PARSERS = (
     "term几[_]", "term解锁[_]_", "term外补[_,_](_)", "term尽[_]_", "term自证[_,_]_",
     "term不封[_]", "term互逆[_,_]",
 )
+CORE_NOTATION_TARGETS = (
+    "闭", "同", "界同", "细", "保序", "核", "守步", "及", "所闭", "拟确",
+    "独", "遗", "言", "全移", "全序", "储", "补", "耗", "窗同", "返",
+    "几", "解锁", "外补", "尽", "自证", "不封", "互逆",
+)
 PERIPH_PINNED_ABBREVS = (
     "距", "渠", "易", "挽", "熵", "潜", "险", "势", "倾", "缓", "维", "交耦", "耦储",
 )
@@ -104,6 +109,7 @@ PERIPH_EXPECTED_PARSERS = (
     "term潜[_](_,_)", "term险[_,_,_](_)", "term势[_,_,_](_,_)", "term倾[_,_,_,_]",
     "term缓[_,_]", "term维[_,_]_", "term交耦[_,_]", "term耦储[_,_,_,_](_)",
 )
+PERIPH_NOTATION_TARGETS = PERIPH_PINNED_ABBREVS
 SYNTH_PINNED_ABBREVS = (
     "信核", "守策", "自复", "共衡", "折限", "阶率", "穿障", "止时", "误熵", "极熵", "步缩", "追核",
 )
@@ -117,6 +123,7 @@ SYNTH_EXPECTED_PARSERS = (
     "term阶率[_,_](_,_)", "term穿障[_,_]", "term止时[_,_,_]", "term误熵(_,_)",
     "term极熵(_,_)", "term步缩(_,_,_)", "term追核[_,_,_,_,_]_",
 )
+SYNTH_NOTATION_TARGETS = SYNTH_PINNED_ABBREVS
 # Exact Core transitive allowlist — note `Lean` is NOT allowed because BFS isolates candidate imports!
 ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "Becoming.",
@@ -335,6 +342,41 @@ example :
         O.anchorGuard (h.pullback.projState (.inr PUnit.unit))) :=
   @_root_.Daoli.Native.«通而不封»
 
+-- 3. ALL 27/27 Core `scoped notation` elaboration checks (verifies notation elaborates to exact pinned abbrev)
+section
+open _root_.Daoli.Native
+example {S : Type u} (R : S → S → Prop) (P : S → Prop) : (闭[R] P) = _root_.Daoli.Native.«闭» R P := rfl
+example {U : Type u} (R : U → U → Prop) (u₁ u₂ : U) : (同[R] u₁ u₂) = _root_.Daoli.Native.«同» R u₁ u₂ := rfl
+example {C : Type u} {S : Type v} (L : C → S → Prop) (s t : S) : (界同[L] s t) = _root_.Daoli.Native.«界同» L s t := rfl
+example {U : Type u} (R' R : U → U → Prop) : (细[R', R]) = _root_.Daoli.Native.«细» R' R := rfl
+example {S : Type u} (F : (S → Prop) → (S → Prop)) : (保序[F]) = _root_.Daoli.Native.«保序» F := rfl
+example {S : Type u} (F : (S → Prop) → (S → Prop)) (x : S) : (核[F] x) = _root_.Daoli.Native.«核» F x := rfl
+example {S : Type u} (R : S → S → Prop) (G : S → Prop) : (守步[R, G]) = _root_.Daoli.Native.«守步» R G := rfl
+example {S : Type u} (R : S → S → Prop) (x y : S) : (及[R] x y) = _root_.Daoli.Native.«及» R x y := rfl
+example {S : Type u} (R : S → S → Prop) (x y : S) : (所闭[R] x y) = _root_.Daoli.Native.«所闭» R x y := rfl
+example {C : Type u} {S : Type v} {Q : Type w} (L : C → S → Prop) (q : S → Q) : (拟确[L, q]) = _root_.Daoli.Native.«拟确» L q := rfl
+example {D : Type u} {V : Type v} (law : D → V → Prop) : (独[law]) = _root_.Daoli.Native.«独» law := rfl
+example {A : Type u} {B : Type v} (f : B → B) (ψ : A → A → B) : (遗[f, ψ]) = _root_.Daoli.Native.«遗» f ψ := rfl
+example {A : Type u} {B : Type v} (E : B → B → Prop) (ψ : A → A → B) (g : A → B) : (言[E, ψ] g) = _root_.Daoli.Native.«言» E ψ g := rfl
+example {B : Type v} (E : B → B → Prop) (f : B → B) : (全移[E, f]) = _root_.Daoli.Native.«全移» E f := rfl
+example {S : Type u} (LE : S → S → Prop) : (全序[LE]) = _root_.Daoli.Native.«全序» LE := rfl
+example {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
+    (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (x : X) : (储[D](x)) = _root_.Daoli.Native.«储» D x := rfl
+example {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
+    (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) : (补[D](u, y)) = _root_.Daoli.Native.«补» D u y := rfl
+example {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
+    (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) : (耗[D](u, y)) = _root_.Daoli.Native.«耗» D u y := rfl
+example {S : Type u} (T : Nat) (tr₁ tr₂ : Nat → S) : (窗同[T] tr₁ tr₂) = _root_.Daoli.Native.«窗同» T tr₁ tr₂ := rfl
+example {S : Type u} {A : Type v} (P : _root_.Generative.Process S A) (T : (S → Prop) → Prop) (s : S) : (返[P, T] s) = _root_.Daoli.Native.«返» P T s := rfl
+example (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks) : (几[C]) = _root_.Daoli.Native.«几» C := rfl
+example (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks) (π : _root_.ConstructiveSynthesis.ReflectiveCapture.CausalPolicy) : (解锁[C] π) = _root_.Daoli.Native.«解锁» C π := rfl
+example {F C : Type} (L : _root_.Becoming.Flow F C) (ds : List C) (t : Nat) : (外补[L, ds](t)) = _root_.Daoli.Native.«外补» L ds t := rfl
+example {S : Type u} (R : S → S → Prop) (x : S) : (尽[R] x) = _root_.Daoli.Native.«尽» R x := rfl
+example {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : (自证[R, P] x) = _root_.Daoli.Native.«自证» R P x := rfl
+example {O O' : _root_.OpenOntology.OntologyStage.{u}} (ext : _root_.OpenOntology.RefiningExtension O O') : (不封[ext]) = _root_.Daoli.Native.«不封» ext := rfl
+example {A : Type u} {B : Type v} (f : A → B) (g : B → A) : (互逆[f, g]) = _root_.Daoli.Native.«互逆» f g := rfl
+end
+
 end
 """
 
@@ -381,6 +423,41 @@ example : ∀ {V₁ : Type u} {V₂ : Type v}
     _root_.OperationalSpace.BaseNormSpace.baseDist B₂ (Φ.applyState ρ).val (Φ.applyState σ).val ≤
       _root_.OperationalSpace.BaseNormSpace.baseDist B₁ ρ.val σ.val :=
   @_root_.Daoli.NativePeriphery.«正渠不增距»
+
+-- 3. ALL 13/13 Periphery `scoped notation` elaboration checks
+section
+open _root_.Daoli.NativePeriphery
+example {V : Type u} [AddCommGroup V] [Module _root_.Real V] (B : _root_.OperationalSpace.BaseNormSpace V) (x y : V) :
+    (距[B](x, y)) = _root_.Daoli.NativePeriphery.«距» B x y := rfl
+example {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
+    {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
+    (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) :
+    (渠[Φ](ρ)) = _root_.Daoli.NativePeriphery.«渠» Φ ρ := rfl
+example {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) :
+    (易[A, B]) = _root_.Daoli.NativePeriphery.«易» A B := rfl
+example {X : Type u} {Y : Type v} [_root_.Fintype X] [_root_.Fintype Y]
+    (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y) :
+    (挽[q, K](p)) = _root_.Daoli.NativePeriphery.«挽» q K p := rfl
+example {ι : Type u} (S : _root_.Finset ι) (q p : ι → _root_.Real) :
+    (熵[S](q, p)) = _root_.Daoli.NativePeriphery.«熵» S q p := rfl
+example {ι : Type u} (S : _root_.Finset ι) (q p : ι → _root_.Real) :
+    (潜[S](q, p)) = _root_.Daoli.NativePeriphery.«潜» S q p := rfl
+example {U : Type u} (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real) :
+    (险[S, π, ℓ](θ)) = _root_.Daoli.NativePeriphery.«险» S π ℓ θ := rfl
+example {U : Type u} (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real) (q : U → _root_.Real) :
+    (势[S, π, ℓ](θ, q)) = _root_.Daoli.NativePeriphery.«势» S π ℓ θ q := rfl
+example {U : Type u} (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real) :
+    (倾[S, π, ℓ, θ]) = _root_.Daoli.NativePeriphery.«倾» S π ℓ θ := rfl
+example (a s : _root_.Real) : (缓[a, s]) = _root_.Daoli.NativePeriphery.«缓» a s := rfl
+example {S : Type u} {A : Type v} (P : _root_.Generative.Process S A) (G : S → Prop) (s : S) :
+    (维[P, G] s) = _root_.Daoli.NativePeriphery.«维» P G s := rfl
+example {X₁ X₂ : Type u} (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real)
+    (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real) :
+    (交耦[C₁, C₂]) = _root_.Daoli.NativePeriphery.«交耦» C₁ C₂ := rfl
+example {X₁ X₂ : Type u} (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real)
+    (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real) (γ₁ γ₂ : _root_.Real) (x : X₁ × X₂) :
+    (耦储[C₁, C₂, γ₁, γ₂](x)) = _root_.Daoli.NativePeriphery.«耦储» C₁ C₂ γ₁ γ₂ x := rfl
+end
 
 end
 """
@@ -432,21 +509,55 @@ example : ∀ {Obs : Type u} [_root_.Fintype Obs]
     ∀ (T : Nat), _root_.ConstructiveSynthesis.Ville.treeProb K (_root_.ConstructiveSynthesis.Ville.crossed M (1 / α)) [] T ≤ α :=
   @_root_.Daoli.NativeSynthesis.«正鞅随限误»
 
+-- 3. ALL 12/12 Synthesis `scoped notation` elaboration checks
+section
+open _root_.Daoli.NativeSynthesis
+example {X : Type u} {Act : Type v} {Obs : Type w} (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs) :
+    (信核[G]) = _root_.Daoli.NativeSynthesis.«信核» G := rfl
+example {X : Type u} {Act : Type v} {Obs : Type w} (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs)
+    (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act) :
+    (守策[G, B₀] π) = _root_.Daoli.NativeSynthesis.«守策» G B₀ π := rfl
+example {n : Nat} {A : Fin n → Type} {Y : Type} [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y]
+    (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat) :
+    (自复[G, k]) = _root_.Daoli.NativeSynthesis.«自复» G k := rfl
+example {n : Nat} {A : Fin n → Type} {Y : Type} [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y]
+    (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G)
+    (V : List Y → _root_.ConstructiveSynthesis.APS.BoxVec n G.bound) :
+    (共衡[G](σ, V)) = _root_.Daoli.NativeSynthesis.«共衡» G σ V := rfl
+example (g γ : _root_.Real) : (折限(g, γ)) = _root_.Daoli.NativeSynthesis.«折限» g γ := rfl
+example {Obs : Type u} [_root_.Fintype Obs] (K : List Obs → _root_.ObservationalFidelity.FinDist Obs)
+    (E : List Obs → Prop) (h : List Obs) (T : Nat) :
+    (阶率[K, T](E, h)) = _root_.Daoli.NativeSynthesis.«阶率» K E h T := rfl
+example {Obs : Type u} (M : List Obs → _root_.Real) (U : _root_.Real) :
+    (穿障[M, U]) = _root_.Daoli.NativeSynthesis.«穿障» M U := rfl
+example {Act Obs : Type} [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs]
+    (P : Act → _root_.ObservationalFidelity.FinDist Obs) (test : _root_.ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : Nat) :
+    (止时[P, test, T]) = _root_.Daoli.NativeSynthesis.«止时» P test [] T := rfl
+example (p q : _root_.Real) : (误熵(p, q)) = _root_.Daoli.NativeSynthesis.«误熵» p q := rfl
+example {Act Obs : Type} [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs]
+    (P₁ P₀ : Act → _root_.ObservationalFidelity.FinDist Obs) :
+    (极熵(P₁, P₀)) = _root_.Daoli.NativeSynthesis.«极熵» P₁ P₀ := rfl
+example (μ L η : _root_.Real) : (步缩(μ, L, η)) = _root_.Daoli.NativeSynthesis.«步缩» μ L η := rfl
+example {d : Nat} (gradAt : (Fin d → _root_.Real) → (Fin d → _root_.Real) → (Fin d → _root_.Real))
+    (η b δ R : _root_.Real) (s : (Fin d → _root_.Real) × (Fin d → _root_.Real)) :
+    (追核[gradAt, η, b, δ, R] s) = _root_.Daoli.NativeSynthesis.«追核» gradAt η b δ R s := rfl
+end
+
 end
 """
 
 FILE_SPECS = [
     (
         "daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero",
-        CORE_TYPE_PINS, CORE_PINNED_ABBREVS, CORE_EXPECTED_UNEXPANDERS, CORE_EXPECTED_PARSERS, 14,
+        CORE_TYPE_PINS, CORE_PINNED_ABBREVS, CORE_EXPECTED_UNEXPANDERS, CORE_EXPECTED_PARSERS, CORE_NOTATION_TARGETS, 14,
     ),
     (
         "daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard",
-        PERIPH_TYPE_PINS, PERIPH_PINNED_ABBREVS, PERIPH_EXPECTED_UNEXPANDERS, PERIPH_EXPECTED_PARSERS, 1,
+        PERIPH_TYPE_PINS, PERIPH_PINNED_ABBREVS, PERIPH_EXPECTED_UNEXPANDERS, PERIPH_EXPECTED_PARSERS, PERIPH_NOTATION_TARGETS, 1,
     ),
     (
         "daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard",
-        SYNTH_TYPE_PINS, SYNTH_PINNED_ABBREVS, SYNTH_EXPECTED_UNEXPANDERS, SYNTH_EXPECTED_PARSERS, 2,
+        SYNTH_TYPE_PINS, SYNTH_PINNED_ABBREVS, SYNTH_EXPECTED_UNEXPANDERS, SYNTH_EXPECTED_PARSERS, SYNTH_NOTATION_TARGETS, 2,
     ),
 ]
 
@@ -455,10 +566,12 @@ def _is_id_continue(ch: str) -> bool:
     return bool(ch) and (ch.isalnum() or ch in "_'»₀₁₂₃₄₅₆₇₈₉")
 
 
-def strip_lean_comments_and_strings(src: str) -> str:
+def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
     """Lexer-aware Lean 4 stripper handling nested `/- -/`, `--`, guillemets `«...»`,
-    character literals (`'"'`, `'\\''`, `'\\x22'`), raw strings (`r#\"...\"#`), and `\"...\"`."""
+    character literals, and `\"...\"`, while explicitly rejecting interpolated (`!\"`)
+    and raw (`r#*\"`) string literals and unclosed tokens."""
     out: list[str] = []
+    lex_errors: list[str] = []
     i = 0
     n = len(src)
     block_depth = 0
@@ -497,19 +610,29 @@ def strip_lean_comments_and_strings(src: str) -> str:
                 out.append("\n")
             i += 1
             continue
-        # Guillemet identifier `«...»` (prevents `"` inside guillemets from opening a string)
+        # Reject interpolated string syntax (`s!"..."`, `m!"..."`, any `!"` outside comments/strings)
+        if ch == "!" and nxt == '"':
+            lex_errors.append("forbidden interpolated string literal ('!\"')")
+            i += 2
+            continue
+        # Guillemet identifier `«...»`
         if ch == "«":
             end_g = src.find("»", i + 1)
-            if end_g != -1:
-                out.append(src[i : end_g + 1])
-                i = end_g + 1
-                continue
+            if end_g == -1:
+                lex_errors.append("unclosed guillemet identifier '«'")
+                break
+            out.append(src[i : end_g + 1])
+            i = end_g + 1
+            continue
         # Lean character literal `'...'` (prevents `'"'` from opening a string)
         if ch == "'" and (i == 0 or not _is_id_continue(src[i - 1])):
             if nxt == "\\" and i + 2 < n:
                 j = i + 2
                 if src[j] == "x":
                     j += 3
+                elif src[j] == "u" and j + 1 < n and src[j + 1] == "{":
+                    end_u = src.find("}", j + 2)
+                    j = (end_u + 1) if end_u != -1 else n
                 elif src[j] == "u":
                     j += 5
                 else:
@@ -522,20 +645,15 @@ def strip_lean_comments_and_strings(src: str) -> str:
                 out.append(" ")
                 i += 3
                 continue
-        # Lean raw string literal `r#"..."#` / `r"..."`
+        # Reject raw string literals (`r#"..."#` / `r"..."`) outside comments/strings
         if ch == "r" and (i == 0 or not _is_id_continue(src[i - 1])):
             j = i + 1
             while j < n and src[j] == "#":
                 j += 1
             if j < n and src[j] == '"':
-                hashes = j - (i + 1)
-                close_seq = '"' + ("#" * hashes)
-                end_r = src.find(close_seq, j + 1)
-                if end_r != -1:
-                    nl_count = src.count("\n", j + 1, end_r)
-                    out.append(" " + ("\n" * nl_count))
-                    i = end_r + len(close_seq)
-                    continue
+                lex_errors.append("forbidden raw string literal ('r#*\"')")
+                i = j + 1
+                continue
         if ch == '"':
             in_str = True
             out.append(" ")
@@ -551,7 +669,11 @@ def strip_lean_comments_and_strings(src: str) -> str:
             continue
         out.append(ch)
         i += 1
-    return "".join(out)
+    if in_str:
+        lex_errors.append("unclosed string literal")
+    if block_depth > 0:
+        lex_errors.append("unclosed block comment")
+    return "".join(out), lex_errors
 
 
 def build_mirror_rfl_pins(ns_prefix: str, en_ns: str, bindings: list[dict]) -> str:
@@ -734,6 +856,7 @@ def verify_single_file(
     expected_pinned_abbrevs: tuple[str, ...],
     expected_unexpanders: tuple[str, ...],
     expected_parsers: tuple[str, ...],
+    expected_notation_targets: tuple[str, ...],
     theorems_type_pinned: int,
     file_bindings: list[dict],
     lean_bin: str,
@@ -743,9 +866,11 @@ def verify_single_file(
     if not fp.is_file():
         return [f"Missing Lean source: {rel_path}"], None
 
-    # Pre-check 1: Reject forbidden metaprogram / initializer / sorry / axiom tokens directly inside verifier
+    # Pre-check 1: Reject interpolated/raw strings and forbidden metaprogram/initializer/sorry/axiom tokens
     src_txt = fp.read_text(encoding="utf-8")
-    code_no_str = strip_lean_comments_and_strings(src_txt)
+    code_no_str, lex_errors = strip_lean_comments_and_strings(src_txt)
+    if lex_errors:
+        return [f"{rel_path}: {e}" for e in lex_errors], None
     bad_tok = FORBIDDEN_SOURCE_TOKENS_RE.search(code_no_str)
     if bad_tok:
         return [f"{rel_path}: forbidden token '{bad_tok.group(0)}' rejected before Lean compilation"], None
@@ -847,7 +972,7 @@ def verify_single_file(
         if bad_mods:
             errors.append(f"{rel_path}: candidate transitive imports include forbidden core modules: {bad_mods}")
 
-    # 100% closed accounting of EVERY constant in `md.constNames` (ZERO unverified exemptions!)
+    # 100% closed accounting of EVERY constant in `md.constNames` (ZERO prefix wildcards!)
     en_prefix = en_ns + "."
     expected_thms = [b["theorem"] for b in file_bindings]
     expected_thm_fqns = {f"{ns_prefix}.«{t}»" for t in expected_thms}
@@ -856,8 +981,12 @@ def verify_single_file(
     expected_unexp_fqns = {f"{ns_prefix}.{u}" for u in expected_unexpanders}
     expected_parser_fqns = {f"{ns_prefix}.«{p}»" for p in expected_parsers}
     ns_underscored = ns_prefix.replace(".", "_")
-    aux_macro_prefix = f"{ns_prefix}.«_aux_{mod_name}___macroRules_{ns_underscored}_"
-    aux_unexp_prefix = f"{ns_prefix}.«_aux_{mod_name}___unexpand_{ns_underscored}_"
+    expected_aux_macro_fqns = {
+        f"{ns_prefix}.«_aux_{mod_name}___macroRules_{ns_underscored}_{p}_1»" for p in expected_parsers
+    }
+    expected_aux_unexp_fqns = {
+        f"{ns_prefix}.«_aux_{mod_name}___unexpand_{ns_underscored}_{t}_1»" for t in expected_notation_targets
+    }
 
     authored_en_mirrors = {
         d[len(en_prefix):] for d in env_decls if d.startswith(en_prefix) and "." not in d[len(en_prefix):]
@@ -873,7 +1002,9 @@ def verify_single_file(
     authored_non_syntax_defs: set[str] = set()
     authored_thms_actual: set[str] = set()
     authored_unexps_actual: set[str] = set()
+    authored_aux_unexps_actual: set[str] = set()
     authored_parsers_actual: set[str] = set()
+    authored_macros_actual: set[str] = set()
     for decl_fqn, kind_tag in sorted(env_decls.items()):
         s3 = sorted(set(decl_fqn) & STRATUM3_GLYPHS)
         if s3:
@@ -887,16 +1018,16 @@ def verify_single_file(
                 errors.append(f"{rel_path}: unexpected compiler matcher '{decl_fqn}'")
             continue
         if kind_tag == "UNEXPANDER":
-            if decl_fqn.startswith(aux_unexp_prefix):
-                continue
-            authored_unexps_actual.add(decl_fqn)
+            if decl_fqn in expected_aux_unexp_fqns:
+                authored_aux_unexps_actual.add(decl_fqn)
+            else:
+                authored_unexps_actual.add(decl_fqn)
             continue
         if kind_tag == "PARSER":
             authored_parsers_actual.add(decl_fqn)
             continue
         if kind_tag == "MACRO":
-            if not decl_fqn.startswith(aux_macro_prefix):
-                errors.append(f"{rel_path}: unexpected authored Macro constant '{decl_fqn}'")
+            authored_macros_actual.add(decl_fqn)
             continue
         if kind_tag == "THM":
             authored_thms_actual.add(decl_fqn)
@@ -924,11 +1055,23 @@ def verify_single_file(
             f"extra={sorted(authored_unexps_actual - expected_unexp_fqns)}, "
             f"missing={sorted(expected_unexp_fqns - authored_unexps_actual)}"
         )
+    if authored_aux_unexps_actual != expected_aux_unexp_fqns:
+        errors.append(
+            f"{rel_path}: auto-generated Unexpander helpers != exact expected set: "
+            f"extra={sorted(authored_aux_unexps_actual - expected_aux_unexp_fqns)}, "
+            f"missing={sorted(expected_aux_unexp_fqns - authored_aux_unexps_actual)}"
+        )
     if authored_parsers_actual != expected_parser_fqns:
         errors.append(
             f"{rel_path}: authored ParserDescr constants != exact expected parsers: "
             f"extra={sorted(authored_parsers_actual - expected_parser_fqns)}, "
             f"missing={sorted(expected_parser_fqns - authored_parsers_actual)}"
+        )
+    if authored_macros_actual != expected_aux_macro_fqns:
+        errors.append(
+            f"{rel_path}: authored Macro helpers != exact expected notation macros: "
+            f"extra={sorted(authored_macros_actual - expected_aux_macro_fqns)}, "
+            f"missing={sorted(expected_aux_macro_fqns - authored_macros_actual)}"
         )
 
     thm_axioms: dict[str, list[str]] = {}
@@ -983,7 +1126,7 @@ def run_check(write_receipt: bool) -> int:
 
     for (
         rel_path, ns_prefix, en_ns, expected_profile, pin_snippet,
-        expected_abbrevs, expected_unexps, expected_parsers, thms_pinned,
+        expected_abbrevs, expected_unexps, expected_parsers, expected_not_targets, thms_pinned,
     ) in FILE_SPECS:
         fp = LEAN_DIR / rel_path
         file_errs, rep = verify_single_file(
@@ -996,6 +1139,7 @@ def run_check(write_receipt: bool) -> int:
             expected_pinned_abbrevs=expected_abbrevs,
             expected_unexpanders=expected_unexps,
             expected_parsers=expected_parsers,
+            expected_notation_targets=expected_not_targets,
             theorems_type_pinned=thms_pinned,
             file_bindings=by_file.get(rel_path, []),
             lean_bin=lean_bin,

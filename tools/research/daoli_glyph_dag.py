@@ -115,10 +115,11 @@ def _is_lean_id_continue(ch: str) -> bool:
     return bool(ch) and (ch.isalnum() or ch in "_'»₀₁₂₃₄₅₆₇₈₉")
 
 
-def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
+def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[str] | None = None) -> str:
     """Lexer-aware Lean 4 comment stripper handling nested `/- ... -/`, `-- ...`,
-    guillemet identifiers `«...»`, character literals (`'"'`, `'\\''`), raw strings
-    (`r#\"...\"#`), and string literals."""
+    guillemet identifiers `«...»`, character literals (`'"'`, `'\\''`), and `\"...\"`.
+    When `lex_errors` is provided, explicitly flags interpolated (`!\"`) and raw (`r#*\"`)
+    string literals and unclosed tokens."""
     out: list[str] = []
     i = 0
     n = len(src)
@@ -167,6 +168,12 @@ def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
                 out.append("\n")
             i += 1
             continue
+        # Reject interpolated string syntax (`s!"..."`, `m!"..."`, any `!"`) when auditing native modules
+        if ch == "!" and nxt == '"':
+            if lex_errors is not None:
+                lex_errors.append("forbidden interpolated string literal ('!\"')")
+                i += 2
+                continue
         # Guillemet identifier `«...»`
         if ch == "«":
             end_g = src.find("»", i + 1)
@@ -174,12 +181,18 @@ def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
                 out.append(src[i : end_g + 1])
                 i = end_g + 1
                 continue
+            if lex_errors is not None:
+                lex_errors.append("unclosed guillemet identifier '«'")
+                break
         # Lean character literal `'...'` (prevents `'"'` from opening a string)
         if ch == "'" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
             if nxt == "\\" and i + 2 < n:
                 j = i + 2
                 if src[j] == "x":
                     j += 3
+                elif src[j] == "u" and j + 1 < n and src[j + 1] == "{":
+                    end_u = src.find("}", j + 2)
+                    j = (end_u + 1) if end_u != -1 else n
                 elif src[j] == "u":
                     j += 5
                 else:
@@ -198,6 +211,10 @@ def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
             while j < n and src[j] == "#":
                 j += 1
             if j < n and src[j] == '"':
+                if lex_errors is not None:
+                    lex_errors.append("forbidden raw string literal ('r#*\"')")
+                    i = j + 1
+                    continue
                 hashes = j - (i + 1)
                 close_seq = '"' + ("#" * hashes)
                 end_r = src.find(close_seq, j + 1)
@@ -227,6 +244,11 @@ def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
             continue
         out.append(ch)
         i += 1
+    if lex_errors is not None:
+        if in_string:
+            lex_errors.append("unclosed string literal")
+        if block_depth > 0:
+            lex_errors.append("unclosed block comment")
     return "".join(out)
 
 
@@ -1014,7 +1036,10 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         txt = raw_bytes.decode("utf-8")
         actual_sha = hashlib.sha256(raw_bytes).hexdigest()
         code_no_comments = strip_lean_comments(txt, strip_strings=False)
-        code_no_str = strip_lean_comments(txt, strip_strings=True)
+        lex_errs: list[str] = []
+        code_no_str = strip_lean_comments(txt, strip_strings=True, lex_errors=lex_errs)
+        for le in lex_errs:
+            errors.append(f"{rel_path} lexical restriction violation: {le}")
 
         # SHA-256 receipt parity (guarantees Lean elaboration, -DwarningAsError, type pins, and actual #print axioms output)
         rec_entry = receipt_files.get(rel_path)
