@@ -1,7 +1,6 @@
 import Becoming.EndogenousDetectionRace
 import Becoming.PerformativeRecognition
 import Becoming.HandoffOptionEntry
-import Becoming.DeadlineCore
 
 /-!
 # Recognition & Handoff Bridges onto `Becoming.EndogenousDetectionRace` (`Becoming.RecognitionRaceBridges`)
@@ -480,39 +479,21 @@ theorem xor_operational_deadline_separation :
           ((EndogenousDetectionRace.s20, (0, false)), RuleCapture.CarrierCounts.hi) (3 + k)).2)) := by
   refine ⟨rfl, rfl, rfl, fun policy => ?_, fun w => ?_, fun S_A S_B L_A L_B dD dS T alarmA alarmB => ?_,
     fun dD dS hd0 hd1 hsafe θ k => ?_⟩
-  · have hFail : ∃ w : Bool × Bool, (xorClosedProc false false policy w).step .obs () .failed := by
-      cases hg : policy (none, none) with
-      | false =>
-        refine ⟨(false, true), ?_⟩
+  · cases hg : policy (none, none) with
+    | false =>
+      refine ⟨(false, true), fun hKern => ?_⟩
+      have hStep : (xorClosedProc false false policy (false, true)).step .obs () .failed := by
         show XorPhase.failed = cond (CoreHelpers.boolEq (policy (none, none)) true) .viable .failed
-        rw [hg]; rfl
-      | true =>
-        refine ⟨(false, false), ?_⟩
+        rw [hg]
+        rfl
+      exact hKern .failed (Reach.of_step hStep)
+    | true =>
+      refine ⟨(false, false), fun hKern => ?_⟩
+      have hStep : (xorClosedProc false false policy (false, false)).step .obs () .failed := by
         show XorPhase.failed = cond (CoreHelpers.boolEq (policy (none, none)) false) .viable .failed
-        rw [hg]; rfl
-    obtain ⟨w, hStep⟩ := hFail
-    refine ⟨w, fun hKern => ?_⟩
-    let x : Nat → XorPhase := fun | 0 => .obs | _ + 1 => .failed
-    let feasible : (Nat → XorPhase) → Prop := fun x' => ∀ t, x' t = .failed → x' (t + 1) = .failed
-    let keeps : (Nat → XorPhase) → Prop := fun x' => ∀ t, xorDeadlineGuard (x' t)
-    have hPoint : TraceNoReturnAt feasible keeps x 1 := by
-      refine ⟨fun ⟨x', _, hAg, hKeep⟩ => ?_, fun n hn => ?_⟩
-      · have h1 : x' 1 = .failed := hAg 1 (Nat.le_refl 1)
-        have hg1 := hKeep 1
-        rw [h1] at hg1
-        exact hg1
-      · have hn0 : n = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hn)
-        subst hn0
-        refine ⟨fun _ => .obs, (fun _ h => nomatch h), (fun t ht => ?_), fun _ => trivial⟩
-        have ht0 : t = 0 := Nat.eq_zero_of_le_zero ht
-        subst ht0; rfl
-    have hFeas : feasible x
-      | 0, ht => nomatch ht
-      | _ + 1, _ => rfl
-    have hReach : ∀ t, Reach (xorClosedProc false false policy w) .obs (x t)
-      | 0 => Reach.refl _ _
-      | _ + 1 => Reach.of_step hStep
-    exact hPoint.past_fails hFeas (Nat.le_refl 1) fun t => hKern (x t) (hReach t)
+        rw [hg]
+        rfl
+      exact hKern .failed (Reach.of_step hStep)
   · intro st ⟨plan, tr⟩
     cases plan with
     | nil =>

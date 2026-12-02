@@ -1,6 +1,5 @@
 import Becoming.Continuation
 import Becoming.WayStepCore
-import Becoming.Kernel.DissipativeOpen
 
 /-!
 # StockFlowCore: unclamped unit-stock Web/Flow carrier and finite-horizon pre-overdraw bridges
@@ -134,32 +133,8 @@ theorem list_clampedStep_imbalance_eq_sum_overdraw {Site : Type}
     ∀ ks : List Site,
       total ks (fun k => x' k + d k) =
         total ks (fun k => x k + u k) + total ks (fun k => d k - x k) := fun ks =>
-  let net : Kernel.DissipativeOpen.Network Nat Kernel.DissipativeOpen.natEqScale Site (Site → Nat) Unit :=
-    { nodes := ks
-      step := fun s _ s' => s = x ∧ s' = x'
-      storage := fun k s => s k
-      draw := fun k _ _ => u k + (d k - x k)
-      supply := fun k _ _ => d k
-      dissipative := fun k _ s _ s' ⟨hs, hs'⟩ => by
-        rw [hs, hs']
-        exact (clampedStep_balance_discrepancy (step_eq k)).trans
-          (Nat.add_assoc (x k) (u k) (d k - x k)) }
-  have pooled := net.pooled_le Kernel.DissipativeOpen.natEqScale_interchange (x := x) (x' := x') (u := ()) ⟨rfl, rfl⟩
-  have hL : total ks (fun k => x' k + d k) =
-      Kernel.DissipativeOpen.natEqScale.sum ks x' + Kernel.DissipativeOpen.natEqScale.sum ks d :=
-    (total_add x' d ks).trans (Naturals.add_congr
-      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) x' ks).symm
-      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) d ks).symm)
-  have hR : Kernel.DissipativeOpen.natEqScale.sum ks x +
-        Kernel.DissipativeOpen.natEqScale.sum ks (fun k => u k + (d k - x k)) =
-      total ks (fun k => x k + u k) + total ks (fun k => d k - x k) :=
-    (Naturals.add_congr
-      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) x ks)
-      ((Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl)
-        (fun k => u k + (d k - x k)) ks).trans (total_add u (fun k => d k - x k) ks))).trans
-      ((Nat.add_assoc (total ks x) (total ks u) (total ks fun k => d k - x k)).symm.trans
-        (congrArg (· + total ks fun k => d k - x k) (total_add x u ks).symm))
-  hL.trans (pooled.trans hR)
+  (total_congr (fun k => clampedStep_balance_discrepancy (step_eq k)) ks).trans
+    (total_add (fun k => x k + u k) (fun k => d k - x k) ks)
 
 /-- Exact aggregate conservation on a finite list `ks` holds if and only if every listed site
 is covered (`d k ≤ x k`), derived solely from `list_clampedStep_imbalance_eq_sum_overdraw`. -/

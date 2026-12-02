@@ -5,7 +5,6 @@ import Becoming.SelectionShift
 import Becoming.UnifiedDrawdown
 import Becoming.Exclusion
 import Becoming.OrderNormal
-import Becoming.DeadlineCore
 
 /-!
 # Selection horizon: what a selection favours depends on the horizon and the system one is in
@@ -1266,39 +1265,9 @@ theorem DrawingCourse.first_crossing (course : DrawingCourse L W G kind c S m d 
     (by rw [Nat.zero_add]; exact Nat.lt_succ_self _) (decide_eq_true low)
   have before : ∀ i, i < firstWhere test 0 (B + 1) → m ≤ W.level (S + i) c := fun i lt =>
     Nat.le_of_not_gt (of_decide_eq_false (firstWhere_before test 0 (B + 1) i (Nat.zero_le _) lt))
-  let n := crossingStep W G kind c S m d R loss
-  let x : Nat → Nat := fun t => W.level (S + t) c
-  let feasible : (Nat → Nat) → Prop := fun x' => ∀ i, x' i < m → ∀ k, x' (i + k) < m
-  have hFeas : feasible x := fun i hlt k => by
-    show W.level (S + (i + k)) c < m
-    rw [← Nat.add_assoc S i k]
-    exact Flow.stays_below balances acting dependent gated hlt k
-  have hBelow : ∀ k, W.level (S + n + k) c < m := fun k => by
-    let keeps : (Nat → Nat) → Prop := fun x' => m ≤ x' (n + k)
-    have hPoint : TraceNoReturnAt feasible keeps x n := by
-      refine ⟨fun ⟨x', hF, hAg, hKeep⟩ => ?_, fun i hi => ?_⟩
-      · have hlt_n : x' n < m := by
-          rw [hAg n (Nat.le_refl n)]
-          exact of_decide_eq_true found.2
-        exact Nat.not_le_of_gt (hF n hlt_n k) hKeep
-      · let x' : Nat → Nat := fun t => if Nat.ble t i then x t else m
-        have hxGe : ∀ t, m ≤ x' t := fun t => by
-          cases hble : Nat.ble t i with
-          | true =>
-            have hti : t ≤ i := Nat.le_of_ble_eq_true hble
-            rw [show x' t = x t from if_pos (by rw [hble])]
-            exact before t (Nat.lt_of_le_of_lt hti hi)
-          | false =>
-            rw [show x' t = m from if_neg (by rw [hble]; exact Bool.noConfusion)]
-            exact Nat.le_refl m
-        exact ⟨x', fun j hj => absurd hj (Nat.not_lt_of_ge (hxGe j)),
-          fun t ht => if_pos (by rw [Nat.ble_eq_true_of_le ht]), hxGe (n + k)⟩
-    have hNot : ¬ m ≤ x (n + k) := hPoint.past_fails hFeas (Nat.le_refl n)
-    show W.level (S + n + k) c < m
-    rw [Nat.add_assoc S n k]
-    exact Nat.lt_of_not_le hNot
   exact ⟨found.1, before, fun i le => course.count_through i
-    (fun j lt => before j (Nat.lt_of_lt_of_le lt le)), hBelow⟩
+    (fun j lt => before j (Nat.lt_of_lt_of_le lt le)),
+    Flow.stays_below balances acting dependent gated (of_decide_eq_true found.2)⟩
 
 /-- A comparison group in the generation contains every counted drawer and at least one
 holder. Each of its holders leaves fewer offspring than each of its drawers. -/

@@ -1,7 +1,6 @@
 import Becoming.StrainWorldConeBridge
 import Becoming.ClosedCapture
 import Becoming.PacedStock
-import Becoming.DeadlineCore
 
 /-!
 # Endogenous detection before capture lock, split evidence, and world-free stationary-contradiction watch
@@ -3706,112 +3705,7 @@ theorem watch_thin_too_late :
     rw [plateauWorld_snd_eq_stationary bPlat L' 13 t]
     exact hRep bPlat t
   have hCollapse := thin_strain_band_universal_collapse L' hPlatAct
-  have hNoKern : ¬ Viability.Kernel (loopProcess wThinStrain L') (viableStockGuard wThinStrain) (13, L'.init) := by
-    let x : Nat → Nat := fun t => (closedOrbit wThinStrain L' 13 t).1
-    let feasible : (Nat → Nat) → Prop := fun x' =>
-      ∀ t, x' t < wThinStrain.xCrit → x' (t + 1) < wThinStrain.xCrit
-    let keeps : (Nat → Nat) → Prop := fun x' => ∀ t, wThinStrain.xCrit ≤ x' t
-    have hFeas : feasible x := fun t hlt => by
-      have hStep : x (t + 1) = wThinStrain.stepStock (x t) (L'.act (closedOrbit wThinStrain L' 13 t).2) := rfl
-      have hblt : Nat.blt (x t) 6 = true := Nat.ble_eq_true_of_le (Nat.succ_le_of_lt hlt)
-      have hZero : wThinStrain.stepStock (x t) (L'.act (closedOrbit wThinStrain L' 13 t).2) = 0 :=
-        if_pos hblt
-      rw [hStep, hZero]
-      exact by decide
-    have hEarlyStock : ∀ t,
-        (closedOrbit wThinStrain L' 13 t).1 = (loopOrbit (upstreamOfStrain wThinStrain) L' 13 t).1 ∧
-        (closedOrbit wThinStrain L' 13 t).2 = (loopOrbit (upstreamOfStrain wThinStrain) L' 13 t).2 := by
-      intro t
-      induction t with
-      | zero => exact ⟨rfl, rfl⟩
-      | succ k ih =>
-        obtain ⟨ih1, ih2⟩ := ih
-        have hstep1 : (closedOrbit wThinStrain L' 13 (k + 1)).1 =
-            wThinStrain.stepStock (closedOrbit wThinStrain L' 13 k).1
-              (L'.act (closedOrbit wThinStrain L' 13 k).2) := rfl
-        have hstep2 : (loopOrbit (upstreamOfStrain wThinStrain) L' 13 (k + 1)).1 =
-            wThinStrain.stepStock (loopOrbit (upstreamOfStrain wThinStrain) L' 13 k).1
-              (L'.act (loopOrbit (upstreamOfStrain wThinStrain) L' 13 k).2) := rfl
-        have hup1 : (closedOrbit wThinStrain L' 13 (k + 1)).2 =
-            L'.update (closedOrbit wThinStrain L' 13 k).2
-              (wThinStrain.sense (closedOrbit wThinStrain L' 13 (k + 1)).1
-                (L'.act (closedOrbit wThinStrain L' 13 k).2)) := rfl
-        have hup2 : (loopOrbit (upstreamOfStrain wThinStrain) L' 13 (k + 1)).2 =
-            L'.update (loopOrbit (upstreamOfStrain wThinStrain) L' 13 k).2
-              (wThinStrain.sense (loopOrbit (upstreamOfStrain wThinStrain) L' 13 (k + 1)).1
-                (L'.act (loopOrbit (upstreamOfStrain wThinStrain) L' 13 k).2)) := rfl
-        have hFst : (closedOrbit wThinStrain L' 13 (k + 1)).1 =
-            (loopOrbit (upstreamOfStrain wThinStrain) L' 13 (k + 1)).1 := by
-          rw [hstep1, hstep2, ih1, ih2]
-        refine ⟨hFst, ?_⟩
-        rw [hup1, hup2, ih2, hFst]
-    have hGe6 : ∀ n, n < 4 → 6 ≤ x n := fun n hn => by
-      have heq := (hEarlyStock n).1
-      show 6 ≤ (closedOrbit wThinStrain L' 13 n).1
-      rw [heq]
-      match n with
-      | 0 => show 6 ≤ 13; decide
-      | 1 =>
-        have ha0 := (hEarly.1 0 (by decide)).1
-        show 6 ≤ wThinStrain.stepStock 13 (loopAct (upstreamOfStrain wThinStrain) L' 13 0)
-        rw [ha0]; exact by decide
-      | 2 =>
-        have ha0 := (hEarly.1 0 (by decide)).1
-        have ha1 := (hEarly.1 1 (by decide)).1
-        have hs1 : (loopOrbit (upstreamOfStrain wThinStrain) L' 13 1).1 = 11 := by
-          show wThinStrain.stepStock 13 (loopAct (upstreamOfStrain wThinStrain) L' 13 0) = 11
-          rw [ha0]; rfl
-        show 6 ≤ wThinStrain.stepStock (loopOrbit (upstreamOfStrain wThinStrain) L' 13 1).1
-            (loopAct (upstreamOfStrain wThinStrain) L' 13 1)
-        rw [hs1, ha1]; exact by decide
-      | 3 =>
-        have ha0 := (hEarly.1 0 (by decide)).1
-        have ha1 := (hEarly.1 1 (by decide)).1
-        have ha2 := (hEarly.1 2 (by decide)).1
-        have hs1 : (loopOrbit (upstreamOfStrain wThinStrain) L' 13 1).1 = 11 := by
-          show wThinStrain.stepStock 13 (loopAct (upstreamOfStrain wThinStrain) L' 13 0) = 11
-          rw [ha0]; rfl
-        have hs2 : (loopOrbit (upstreamOfStrain wThinStrain) L' 13 2).1 = 9 := by
-          show wThinStrain.stepStock (loopOrbit (upstreamOfStrain wThinStrain) L' 13 1).1
-              (loopAct (upstreamOfStrain wThinStrain) L' 13 1) = 9
-          rw [hs1, ha1]; rfl
-        show 6 ≤ wThinStrain.stepStock (loopOrbit (upstreamOfStrain wThinStrain) L' 13 2).1
-            (loopAct (upstreamOfStrain wThinStrain) L' 13 2)
-        rw [hs2, ha2]; exact by decide
-      | k + 4 => exact absurd hn (Nat.not_lt_of_ge (Nat.le_add_left 4 k))
-    have hPoint : TraceNoReturnAt feasible keeps x 4 := by
-      refine ⟨fun ⟨x', _, hAg, hKeep⟩ => ?_, fun n hn => ?_⟩
-      · have h4 : x' 4 = 4 := (hAg 4 (Nat.le_refl 4)).trans hCollapse.2.1
-        have hk4 : 6 ≤ x' 4 := hKeep 4
-        rw [h4] at hk4
-        exact absurd hk4 (by decide)
-      · let x' : Nat → Nat := fun k => if Nat.ble k n then x k else 6
-        refine ⟨x', fun t hlt => ?_, fun t ht => ?_, fun t => ?_⟩
-        · have hge : 6 ≤ x' t := by
-            cases hble : Nat.ble t n with
-            | true =>
-              have htn : t ≤ n := Nat.le_of_ble_eq_true hble
-              have hxn : x' t = x t := if_pos (by rw [hble])
-              rw [hxn]
-              exact hGe6 t (Nat.lt_of_le_of_lt htn hn)
-            | false =>
-              have hxn : x' t = 6 := if_neg (by rw [hble]; exact Bool.noConfusion)
-              rw [hxn]; exact Nat.le_refl 6
-          exact absurd hlt (Nat.not_lt_of_ge hge)
-        · exact if_pos (by rw [Nat.ble_eq_true_of_le ht])
-        · cases hble : Nat.ble t n with
-          | true =>
-            have htn : t ≤ n := Nat.le_of_ble_eq_true hble
-            have hxn : x' t = x t := if_pos (by rw [hble])
-            rw [hxn]
-            exact hGe6 t (Nat.lt_of_le_of_lt htn hn)
-          | false =>
-            have hxn : x' t = 6 := if_neg (by rw [hble]; exact Bool.noConfusion)
-            rw [hxn]; exact Nat.le_refl 6
-    intro hKern
-    exact hPoint.past_fails hFeas (Nat.le_refl 4) fun t =>
-      reach_closedOrbit wThinStrain L' 13 t |> fun hr => hKern _ hr
-  exact ⟨hEarly.1, hEarly.2, hNoKern⟩
+  exact ⟨hEarly.1, hEarly.2, hCollapse.2.2.2⟩
 
 /-- Shared state-identity for `extractUnguided (clockMech α)` derived from `CausalConeDownstream.upOrbit_clockMech_snd`. -/
 theorem extractClock_snd {U Obs Act : Type} (Lw : UpstreamLaw U Obs Act)

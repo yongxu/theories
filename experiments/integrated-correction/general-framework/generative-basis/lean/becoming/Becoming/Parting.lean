@@ -1,6 +1,5 @@
 import Becoming.Distinguishing
 import Becoming.Lasting
-import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 
 /-!
