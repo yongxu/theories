@@ -37,3 +37,13 @@ After reviewing the completed `MC2` (`79` Lean theorems, `0`-axiom `Core` & `Lea
 > 直接进入 Phase 3 & Phase 4：把现有的 79 条 Lean 定理 + 这套 5/9 诚实留壁的仿真结果收拢，起草 Paper 6（英文学术主稿 + 字 × 数学/逻辑 双生内核版 + 机检伴随套件） 并在本地做跨模型审稿。
 
 Reading (AI-written): Authorizes Rows `MC1` (`MultiLevelCodes`), `MC2` (`MultiLevelCodes.Learning` + `DL2` 30-root glyph alignment), `MC3` (`experiments/multi-level-codes-lab/` pre-registered simulation lab), and `PP3` (Paper 6 English manuscript, `字 × 数学/逻辑` Chinese twin, companion `-O` verifier, and local cross-model peer review) in worktree `.claude/worktrees/mc1-multilevel-codes`.
+
+After reviewing the three `MC3` empirical failure walls (`P-B1`/`P-B2` unstructured random atom dropout, `P-C3` probe strength below $2b$, and `P-C2` discrete boundary tie at $b = 1/4$), Ren directed formalizing the atomic-nucleus primer guarantee and the $\kappa \ge 2b$ probe threshold theorem in Lean + running a second verification round, then completing and merging the full work locally:
+
+> 先顺着这三个仿真发现把理论补得更实：比如在内核/实验里补上「原子基核覆写保障（为什么需要启蒙字表/基础规范）」和「探针强度 >= 2b 门槛定理」再做一轮补充验证；
+>
+> 你来做这部分，先想一想
+
+> 好的，看一下现在的进度，优雅的把你的完整的工作完成并且merge进去
+
+Reading (AI-written): Authorizes Row `MC4` (`atomic_homonym_ratchet`, `shared_nucleus_vs_position_specific_primer`, `random_sampling_survival_decays_geometrically`, full three-regime `ProbedCSPartition` theorem at $\kappa = 2b - 1/2$ and $\kappa = 2b$, discrete $G$-point knife-edge theorem, pre-registered Round-2 simulation `MC3-R2`, Paper 6 / companion sync, and clean local `MC-TRAIN` merge onto `main` under Rule 7).
