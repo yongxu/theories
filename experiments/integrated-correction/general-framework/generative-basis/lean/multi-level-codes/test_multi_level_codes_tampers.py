@@ -67,11 +67,14 @@ class TestMultiLevelCodesReceiptAndHygiene(unittest.TestCase):
         self.assertEqual(data.get("status"), "passed")
         mods = {m["module"]: m for m in data.get("modules", [])}
         self.assertIn("MultiLevelCodes.Core", mods)
+        self.assertIn("MultiLevelCodes.Learning", mods)
         self.assertIn("MultiLevelCodes.Dynamics", mods)
         self.assertGreater(mods["MultiLevelCodes.Core"]["theorems"], 0)
+        self.assertGreater(mods["MultiLevelCodes.Learning"]["theorems"], 0)
         self.assertGreater(mods["MultiLevelCodes.Dynamics"]["theorems"], 0)
-        for dname, axs in mods["MultiLevelCodes.Core"]["axiom_dependencies"].items():
-            self.assertEqual(axs, [], f"Non-empty axioms on Core decl {dname}: {axs}")
+        for modname in ("MultiLevelCodes.Core", "MultiLevelCodes.Learning"):
+            for dname, axs in mods[modname]["axiom_dependencies"].items():
+                self.assertEqual(axs, [], f"Non-empty axioms on {modname} decl {dname}: {axs}")
 
     def test_import_isolation_and_scanner_tampers(self) -> None:
         index = cmc.module_index(require_all=True)
@@ -143,6 +146,17 @@ class TestMultiLevelCodesSemanticTampers(unittest.TestCase):
             "  exact absurd h (by decide)\n"
         )
         self.assertNotEqual(tamper_drift.returncode, 0)
+
+
+        # Tamper 4: drop seen.length + 1 < (m + 1)^k from memorizer_blind_on_unseen_combination -> exact at full coverage
+        tamper_memo = self._run_snippet(
+            "import MultiLevelCodes.Learning\n"
+            "open MultiLevelCodes.Core MultiLevelCodes.Learning Becoming.ScaleIrreducibility\n"
+            "example : ¬ Becoming.Kernel.Modal.ExactSummary (levelLive 2) (memoCode (allWords 2 1) id []) := by\n"
+            "  have h := memorizer_blind_on_unseen_combination 1 2 (allWords 2 1) id [] (by decide)\n"
+            "  exact h\n"
+        )
+        self.assertNotEqual(tamper_memo.returncode, 0)
 
 
 if __name__ == "__main__":

@@ -44,10 +44,11 @@ import module_checker as mc  # noqa: E402
 TARGET = "MultiLevelCodes"
 SUBMODULES = [
     "MultiLevelCodes.Core",
+    "MultiLevelCodes.Learning",
     "MultiLevelCodes.Dynamics",
 ]
 MC_MODULES = SUBMODULES + [TARGET]
-ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core"})
+ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
 FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "Mathlib",
     "OperationalSpace",
@@ -103,13 +104,16 @@ CTOR_DR_SUFFIXES = ("", ".elim", ".noConfusion")
 CTOR_AUX_SUFFIXES = ("", ".elim", ".noConfusion", "._flat_ctor", ".inj", ".injEq", ".sizeOf_spec")
 
 SCOPE = (
-    "MultiLevelCodes (Row MC1, L1/L2 join): "
+    "MultiLevelCodes (Rows MC1 + MC2, L1/L2 join): "
     "MultiLevelCodes.Core (0-axiom Init L1: minimal canonical quotient universal property & "
     "communication sweet-spot sandwich, exponential flat-vocabulary capacity wall vs. "
     "CompEncoder compositional nucleus lifting concatJoining, semantic-decoupling phase transition "
     "& critical frequency threshold, evolutionary lock-in & over-coarse imposition via SharedCodes, "
     "discrete State3 Crawford-Sobel cheap-talk collapse, active private probe recovery via "
     "PerformativeRecognition, open non-sealing via OpenOntology.Core, and Firewall-2 ParamIndep); "
+    "MultiLevelCodes.Learning (0-axiom Init L1: true compositional understanding vs. memorization "
+    "zero-shot separation, Kirby iterated-learning bottleneck persistence vs. flat collapse, and "
+    "reflective symbol refinement via widening_refines_separates + non-sealing); "
     "MultiLevelCodes.Dynamics (Mathlib L2: real decoupling critical rate critLambdaR, base-2 "
     "logarithmic bit separation, and exact continuous Crawford-Sobel 1982 partition ceiling with "
     "1/4 <= b babbling collapse and 0 < b < 1/4 constructive 2-interval improvement); and the "
