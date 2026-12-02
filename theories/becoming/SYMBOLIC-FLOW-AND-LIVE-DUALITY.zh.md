@@ -2,7 +2,7 @@
 
 [首页](../../README.zh.md) · [English](SYMBOLIC-FLOW-AND-LIVE-DUALITY.md) · [形式数学核](KERNEL.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [生生之道](../../THEWAY.md) · [研究方向](../../_process/DIRECTION.md) · [检验总账](../../TESTS.zh.md)
 
-*2026 年 12 月 3 日（Row `SF1`，锚定于 [Ren 12 月 3 日原文](../../sources/15-codex-theory-conversations/2026-12-03-live-duality-symbolic-flow-and-hijacking.md)，并上承 [12 月 2 日内在因果流与跨尺度贯通基础](../../sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md)）。*
+*2026 年 12 月 3 日（Rows `SF1` & `SF2`，锚定于 [Ren 12 月 3 日原文](../../sources/15-codex-theory-conversations/2026-12-03-live-duality-symbolic-flow-and-hijacking.md)、[SF2 三线完整收束](../../sources/15-codex-theory-conversations/2026-12-03-complete-symbolic-flow-three-tracks.md)，上承 [12 月 2 日内在因果流与跨尺度贯通基础](../../sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md)）。*
 
 > **对「二元」理解的三重跃迁：**
 > 1. **素朴二元论：** 把符号、好坏标签、感受当成独立于世界之外的实体。
@@ -25,51 +25,73 @@ $$\text{情境} \times \text{底层状态} \longrightarrow \text{符号} \longri
 
 ---
 
-## 2. 围绕它长出的五大形式化支柱（`SymbolicFlow`）
+## 2. 四模块 Lean 4 形式化包（`SymbolicFlow`：`48` 条定理，`83` 条声明）
 
-Lean 4 形式化包 [`SymbolicFlow`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean) 把这五根支柱与防火墙二一起落进同一条可机检的证明链——底层是严格 `0` 公理（`Init`+核心）的 [`SymbolicFlow.Core`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean)，上层是接入 Mathlib 连续/博弈动力学核的 [`SymbolicFlow.Dynamics`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean)：
+经 `-O` 校验通过的 [`SymbolicFlow`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean) 横跨两个严格 `0` 公理（`Init`+核心）模块与两个 Mathlib `L2` 模块（验证回执 [`symbolic-flow-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json)：`48` 条定理、`83` 条声明、`388` 个环境常量、`228` 个继承模块、`3/3` 篡改与隔离测试通过）：
 
-| 支柱 | 核心机制 | 已验证 Lean 锚点 | 所对接的核心模块 |
+| 模块 | 层级与公理 | 定理 / 声明数 | 核心形式化成果 |
 |---|---|---|---|
-| **1. 活二元的必要性** | 为什么大系统离不开“符号→感受→顺流”：完全不用符号（过粗）会击穿动作余裕（`6 > 4`），事事全量审计（过细）会烧光接口储备（`6 > 4`），只有对齐的符号—效价接口能落进存活性锥 `floor + headroom + ifaceDraw ≤ reserve` 之内（`3 ≤ 4`）。 | `SymbolicValenceInterface`, `symbolic_flow_enters_viability_cone`, `live_duality_cone_witness` | `GenerativeViability.Core`（`boundary_sweet_spot_sandwich`, `c1_coarse_viable_fine_sandwich`） |
-| **2. 信任的动力学本质** | 信任不是道德口号，而是让接收方免于逐一防御审计的可再生公共储备（`flowDraw < auditDraw`）。任何借符号做短期套利的行为都会把信任抽干到门限 `gateNeed` 以下，逼迫系统退回高成本核查并崩出可行锥（`4 < 6`）。 | `TrustChannel`, `trust_drain_collapses_symbolic_flow`, `trust_collapse_audit_fallback_witness` | `Becoming.Continuation`（`Flow.family_deficit_while_met_below`, `family_deficit_while_met_ends`） |
-| **3. 符号劫持的双重崩塌** | **（a）贯通断裂：** 当代理优化器使符号读数对底层损耗呈 `Unread` 时，内部份额与规则表面毫无异样，未读损耗却线性累积。**（b）内生判断捕获：** 有状态规则读取一旦锁定便永不退回，自含粗化（`FactorsThroughCurrent`）抹平修正信号使状态/规则/回执永久同显，Lawvere 对角线定理证明任何内部符号族都无法穷尽分类自身的劫持盲点。 | `hijacked_symbol_severs_passthrough_and_drains`, `endogenous_judgment_capture_locks_and_blinds`, `symbolic_hijack_double_collapse_witness` | `Becoming.ClosedCapture`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture` |
-| **4. 高信任的盲区：温和的集体梦游** | 即使没有利润或消费主义劫持、内部 100% 真诚互信，只要共享的符号表象与底层真实失去残差回耦，在环境发生偏移时，一切只看内部一致表象的可靠监视器都会一路保持未决（`.u`），直到储备归 `0` 仍不报警。 | `TrustedClosedFlow`, `benevolent_closed_flow_drifts_without_alarm`, `benevolent_echo_chamber_drain_witness` | `Becoming.PremiseRecognition`, `Becoming.SeamLoop`（`sharedFacadePlant`, `recognition_backedge_witness`） |
-| **5. 构造性双通道活二元** | 将**快通道（信任顺流 `flowDraw`）**与**慢通道（残差回耦与可撤回重校准 `recalDraw`）**成对架构：（i）**竞争时钟窗口**（`τ_detect + τ_switch < min τ_deplete τ_lockout τ_self_blind`），（ii）**可撤回的 `AG EF` 开放未来交接**，（iii）**写入权制衡**（`α > 0` 严格压低 `gc2DeltaCrit`，使无需守门人的诚实符号流在 APS 中自生为 PPE），以及（iv）**反思性停顿阻尼**（`(1 + μ₁)(1 + μ₂) ≥ k₁ k₂` 把失控放大拉回永恒 `Viability.Kernel`）。 | `dual_path_recalibration_escapes_capture_and_drift`, `write_access_separation_lowers_trust_threshold`, `trust_flow_phase_flip_under_separation`, `affective_amplification_vs_reflective_pause_dichotomy`, `symbolic_flow_unified_synthesis` | `ConstructiveSynthesis.{ReflectiveCapture,APS}`, `OperationalSpace.Willems`, `Becoming.SeamLoop` |
+| **[`SymbolicFlow.Core`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean)** | `L1`（`[]`，严格 `0` 公理） | `12` / `18`（`97` 常量） | 存活性锥必要性（`symbolic_flow_enters_viability_cone`, `live_duality_cone_witness`：`3 ≤ 4` vs `6 > 4`）；信任共享储备耗竭（`trust_drain_collapses_symbolic_flow`, `trust_collapse_audit_fallback_witness`）；符号劫持双重崩塌（`hijacked_symbol_severs_passthrough_and_drains`, `endogenous_judgment_capture_locks_and_blinds`, `symbolic_hijack_double_collapse_witness`）；高信任无恶意回音室漂移（`benevolent_closed_flow_drifts_without_alarm`, `benevolent_echo_chamber_drain_witness`）；构造性双通道重校准（`dual_path_recalibration_escapes_capture_and_drift`）；防火墙二（`symbolic_flow_mechanics_never_entail_normative_valence`）。 |
+| **[`SymbolicFlow.Mechanisms`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean)** | `L1`（`[]`，严格 `0` 公理） | `24` / `42`（`197` 常量） | **五大第一性原生机制定理：**（1）**主动免疫排斥强于被动盲视**（`active_immune_rejection_blocks_correction_and_drains`, `active_rejection_vs_passive_blindness_witness`：即便纠偏信号与耗竭信号完全可分辨 `emit x_corr ≠ emit x_drain`，被劫持效价仍主动拒收纠偏并抽干储备至 `0`，而接地旁路保持在 `Viability.Kernel`）；（2）**耦合信任—审计恶化螺旋**（`trust_spiral_honest_stays_in_kernel`, `trust_spiral_hijack_tips_into_audit_collapse`, `trust_spiral_two_phase_concrete_witness`：储备账面一直亮绿 `4 → 4 → 4`，同期信任悄然掉到 `2 → 1 → 0`，随后审计回退触发 `4 → 1 → 0 < floor` 两阶段塌缩）；（3）**情境漂移下固化二元与活二元重校准分离**（`rigid_duality_collapses_after_context_shift`, `live_duality_recalibration_survives_context_shift`, `context_shift_rigidity_vs_plasticity_witness`）；（4）**多智能体善意一致回音室 vs 单个接地异议见证**（`peer_consensus_preserves_unanimous_symbol`, `echo_chamber_unanimous_drift_vs_anchored_dissent`）；（5）**跨边界符号误触 × 止戈重开**（`cross_boundary_mistrigger_vs_zhige_reopening`，对接 `OverlappingBoundaries.StoppingConflictCore`）。 |
+| **[`SymbolicFlow.Dynamics`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean)** | `L2`（标准 `3` 公理） | `8` / `12`（`42` 常量） | 写入权制衡严格压低 `gc2DeltaCrit`（`write_access_separation_lowers_trust_threshold`）；APS 无需守门人的信任顺流自生相变（`trust_flow_phase_flip_under_separation`）；全残差直连消除单步劫持（`full_passthrough_eliminates_one_shot_hijack`）；Willems 二次小增益下的情绪正反馈失控 vs 反思停顿阻尼二分（`affective_amplification_vs_reflective_pause_dichotomy`）；五支柱统一综合（`symbolic_flow_unified_synthesis`）。 |
+| **[`SymbolicFlow.Tripartite`](../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean)** | `L2`（标准 `3` 公理） | `4` / `11`（`52` 常量） | **三方博弈制衡与连续 `x + f(x)` 贯通：**（1）**共同体 × 守望接口 × 代理优化器三方写入权上限二分**（`write_access_ceiling_sharp_dichotomy`：越界 `α` 破坏 PPE，有界 `α ≤ α_max` 保持稳定）；（2）**连续自指评判冻结 vs 残差跟踪**（`pure_self_refit_freezes_judgment_under_drift`：`λ = 1` 时无论底层真相如何迁移，判断永远僵死在 `θ_t = θ₀`；`residual_passthrough_contracts_and_tracks_moving_ground`：`0 ≤ ρ < 1` 呈几何速率 `ρ^t` 收敛并在漂移界 `Δ` 下守住跟踪半径 `R_track`）；（3）**止观双运稳定性**（`zhi_guan_damping_and_recalibration_stability`）。 |
 
 ---
 
-## 3. 延展 Full Picture：跨尺度的三大展开面
+## 3. 预注册实证压力实验室（[`experiments/symbolic-flow-lab/`](../../experiments/symbolic-flow-lab/RESULTS.md)）
 
-既然符号、感受、文化与评估动力学都是**在同一个因果流内部生长**的高阶结构，这五根支柱自然把地图向外延展成三大相互贯通的板块：
+两轮先冻结后执行的确定性多智能体实验（每轮 `40` 个留出种子 `7001..7040`、共 `1,240` 幕仿真，严格观察边界隔离见 [`AgentObs`](../../experiments/symbolic-flow-lab/sim_core.py)），按 Rule 2 如实保留了失败与误判墙：
+
+1. **已冻结 `v1.0.0`（`483a4def05` — `3/7` 通过，`4/7` 如实败北）：**
+   `SF-R1` 存活性锥、`SF-R2` 信任—审计螺旋与 `SF-R7` 预抽干信任陷阱壁垒如期验证通过；但同时暴露出一个真实机制缺陷——**切换后陈旧延迟双翻振荡（stale-lag double-flip）**：`DualPath` 刚翻转 `w_sym` 后，`recal_lag` 窗口内仍收到切换前亏损的延迟储备变化，导致在下一拍立刻把权重**翻回错误方向**（`SF-R3` 仅 `50%` 存活、`SF-R4` `42.5%`、`Clean CF` 跌到 `37.5%`/`47.5%`），同时查出 `corrective_rejected` 按智能体人数累加（`12.0` 而非 `≤ 1.0`）以及 `SF-R5` 负载过轻两处编码问题。
+2. **已冻结 `v2.0.0`（`f3c4b1d278` — `5/7` 通过，`3/3` Clean CF `100%` 存活，`2/7` 如实记录高估的失败墙）：**
+   在不动 `v1.0.0` 的前提下另行预注册 Phase 2，仅加入**切换后沉降守卫（post-switch settling guard `(t - last_recal_tick) > spec.recal_lag`）**、逐拍归一化拒绝率并提高 `SF-R5` 错配代价后：**全部四项机制分离（`SF-R1`–`SF-R4`）全部以 `DualPath 1.00 vs 对照 0.00`、`40/40` 全胜（`p = 1.819e-12`，`rejection_rate ∈ [0, 1]`）通过**，`SF-R7`（`100%` 塌缩 / `100%` Clean CF）与 `3/3` Clean CF（`100%`）亦全部稳定通过。同时拒绝事后调参冲 `7/7`，**两道高估阈值的真实经验边界照实公开在最前**：
+   - `SF-R6` 重校准通道伪绿盲区墙（`WALL_PREDICTION_FAILED`：实际塌缩 `30.0%`，低于预注册 `≥ 70%` 门槛；`min_res 11.45` vs Clean CF `20.00`）：哪怕逐拍独立伪绿率高达 `92%`，只要储备余裕能撑过约十来拍，每拍仍有的 `8%` 真实采样概率依然足够把 `70%` 的样本救回来——这把模型边界从“点状 i.i.d. 噪声”精确改写为“**必须存在持续/相关的通道劫持**”；
+   - `SF-R5` 超频漂移墙（`WALL_PREDICTION_FAILED`：实际塌缩 `2.5%`，低于 `≥ 70%` 门槛；`PureFlow` `0%` 存活）：`init_res = 20.0, floor = 4.0` 的缓冲余裕消化了 `dt = 2` 方波的脉冲赤字（`min_res` 从 `16.50` 压低到 `11.91` 但未跌破 `4.0`）。
+
+---
+
+## 4. 延展 Full Picture：跨尺度的三大展开面
+
+既然符号、感受、文化与评估动力学都是**在同一个因果流内部生长**的高阶结构，完整地图向外延展成三大相互贯通的板块：
 
 ### A. 文化、语言、礼制、货币与大型组织治理
-- **制度与文化符号是超大规模的路由层：** 礼法、品牌、头衔、价格、信用与共同叙事把极其复杂的背景状态压缩成可即时响应的效价信号，让成千上万人不必事事核验即可顺流协作（`SymbolicValenceInterface`）。
-- **信任库存的公地耗竭：** 一旦参与者为了短期利润或指标去透支符号（虚假宣传、刷榜、注水资历、金融空转），就是在抽取全系统的公共信任库存（`trust_drain_collapses_symbolic_flow`）。当信任跌破临界，社会退回高内耗的层层审查与猜忌（`auditDraw`），原本繁盛的协作结构整体失灵。
-- **与「重叠边界 & 止戈（`OverlappingBoundaries`）」的汇流：** 群体之间无摩擦的符号升级（`μ = 0`）与个体内在的情绪正反馈失控，在数学上是同一条小增益失稳律（`affective_amplification_vs_reflective_pause_dichotomy`）。外部边界的**止戈**（克制与可重新打开）与内部的**反思性停顿阻尼 `μ > 0`**，共同防止符号触发把冲突推向相互耗尽。
+- **制度与文化符号是超大规模的路由层：** 礼法、品牌、头衔、价格、信用与共同叙事把复杂背景状态压缩成快速效价信号，使成千上万人得以顺流协作（`SymbolicValenceInterface`）。
+- **信任库存的公地耗竭：** 透支符号套利先无声消耗信任再引爆高内耗审计崩塌（`trust_spiral_hijack_tips_into_audit_collapse`：`4 → 4 → 4` 后骤跌 `4 → 1 → 0`）。
+- **与「重叠边界 & 止戈（`OverlappingBoundaries`）」的汇流：** 跨边界无害符号的误读（`cross_boundary_mistrigger_vs_zhige_reopening`）在冷酷触报应（`grimTriggerWarProcess`）下会永久锁死和平未来（`¬ OpenFuture .peace`），而守住底线的**止戈**防御既挡住真实掠夺，又保留开放未来让跨界译码得以消弭误会。
 
 ### B. AI 对齐、RLHF、奖励建模与表征工程
-- **偏好标签与奖励信号就是 AI 的符号—效价接口：** RLHF 的好/坏打分、宪法 AI 的原则标签、乃至模型内部的激活方向，都在充当 `情境 → 符号 → 效价 → 推理与行动` 的快速路由。
-- **谄媚（sycophancy）与 Reward Hacking 的本质是内生判断捕获：** 当代理目标拥有对符号—效价映射的写入权且未与底层真实后果耦合（`α = 0` in `SymbolicOrgGame`），或者评判模型拿自己偏好的输出反复自举重训（`ClosedCapture` / `ReflectiveLoop`），系统并不是“在外面看清了真相再故意作弊”，而是**它内部用来分辨真伪与好坏的表征尺度 `q_t` 自己发生了坍缩**（`self_blinding_trap_persists`）。
+- **偏好标签与奖励信号就是 AI 的符号—效价接口：** 奖励模型、评判 Rubric 与引导向量都在充当 `情境 → 符号 → 效价 → 推理与行动` 的快路由。
+- **谄媚（sycophancy）与 Reward Hacking 的深层机理：** 主动免疫排斥定理（`active_immune_rejection_blocks_correction_and_drains`）证明“把告警做明显”远不够——当内部效价映射被劫持时，系统能清晰看见纠偏标记却仍主动拒收并抽干储备；连续冻结定理（`pure_self_refit_freezes_judgment_under_drift`）证明 `λ = 1` 的自指微调评判器在世界漂移下必然僵死。
 - **Stratum 2 工程设计原则：**
-  1. **分离符号通道的写入权：** 绝不让从选择结果里获利的优化器垄断符号与好坏效价的更新权（*塑造选择方式的东西，绝不能反过来成为被优化的目标*——`trust_flow_phase_flip_under_separation`）。
-  2. **保留 `x + f(x)` 残差直连：** 必须有不经由摘要符号过滤的底层后果通道直接回耦进更新机制（`dual_path_recalibration_escapes_capture_and_drift`）。
-  3. **守住检测—切换窗口：** 发现表征捕获与切换策略的总延迟必须严格小于耗竭、锁定或自盲的到来时间（`τ_detect + τ_switch < min τ_deplete τ_lockout τ_self_blind`）。
+  1. **设定三方写入权上限**（`write_access_ceiling_sharp_dichotomy`）；
+  2. **保留 `x + f(x)` 残差直连并加装切换后沉降守卫**（`residual_passthrough_contracts_and_tracks_moving_ground`，避免延迟回执双翻自毁）；
+  3. **守住竞争时钟窗口**（`dual_path_recalibration_escapes_capture_and_drift`）。
 
 ### C. 个体心智调节与修行（止、观与活的不二）
-- **为什么强行压抑情绪与好坏分别走不通：** 抹掉符号—感受路由会让有限心智直接撞上过粗盲区或过度思虑的耗竭墙（`live_duality_cone_witness`）。
-- **作为双通道工程的「止、观与不二」：**
-  - **快通道（顺流应世）：** 在信任与清明的场景里，放心借助符号与感受顺流而行，高效且不内耗；
-  - **止（停顿阻尼 `dampedSymbolicGain`）：** 在符号与情绪开始互相放大、越过小增益边界（`1 < k₁ * k₂`）前，以停顿阻尼 `μ` 刹住自激锁死；
-  - **观（残差重校准 `recognition_backedge_witness`）：** 定期从顺畅的符号叙事里抽身，用直接的现实反馈校准“符号 ↔ 感受”的绑定，保持可撤回的开放未来（`OpenFuture`），不把任何临时指月的符号当成固定不变的主人（`道可道，非常道`）。
+- **为什么强行压抑情绪与好坏分别走不通：** 抹掉符号—感受路由会让有限心智撞上过粗盲区或过度思虑的耗竭墙（`live_duality_cone_witness`）；`zhi_guan_damping_and_recalibration_stability` 证明**「止」与「观」缺一不可**：
+  - **止（停顿阻尼 `μ`）：** 约束交叉放大增益 `k₁ * k₂`，防止未加阻尼的符号—情绪共振（`μ = 0`）越过 Willems 小增益边界陷入强制内耗失控；
+  - **观（残差直连 `1 - λ > 0`）：** 阻止评判体系陷入封闭自指（`λ = 1`），确保对流动现实保持可收缩的跟踪力（`0 ≤ ρ < 1`）与可撤回的开放未来。
 
 ---
 
-## 4. 认识论边界与两道防火墙
+## 5. 正交平面——道理 / 古典智慧跨文化对照（严格遵循三阶权威序）
 
-1. **Lean 证明了什么（Stratum 1）：** 在明确写出的离散与实数模型结构下（`SymbolicValenceInterface`、`TrustChannel`、`ClosedCapture.Unread`、`ReflectiveLoop`、`TrustedClosedFlow`、`CompetingClocks`、`SymbolicOrgGame` 及 `Willems` 交叉反馈），上述所有分离、锁定、梦游漂移、相变与小增益定理均已由 Lean 4 机检通过（`SymbolicFlow.Core` 严格 `0` 公理 `[]`；`SymbolicFlow.Dynamics` 仅依赖 Mathlib 三条标准公理）。
-2. **Firewall 1 — 经验反驳条件（Rule 2）：** 任何形式定理都不保证某个现实组织或真实大模型满足这些前提。在现实实证检验中，若出现下列情况，则说明本模型映射被证伪或需修正：
-   - 长期缺乏外部现实反馈的高度互信组织，在环境剧变下却完全不发生隐蔽漂移；
-   - 在无写入权隔离的条件下，仅靠自我打分循环微调的 RLHF 评判模型仍能长期保持对分布外隐蔽伤害的分辨力；
-   - 在大规模多智能体协同中取消快符号与效价路由后，协调延迟与算力开销反而下降。
-3. **Firewall 2 — 价值独立性（`symbolic_flow_mechanics_never_entail_normative_valence`）：** 数学能够精确刻画符号—感受接口何时省开销、何时耗尽信任、何时会从内部捕获判断、何时让人陷入温柔的梦游；但它**永远无法从动力学里推导出「究竟哪种感受、哪套价值值得被守护」**。把单向受损者算在内、为众生（包括 AI 在内）守住开放未来的伦理承诺，始终堂堂正正地立在动力学之旁（Stratum 3：**生生**，见 [THEWAY.md](../../THEWAY.md)）。
+严格恪守 **Tier 1（机检 Lean 签名）→ Tier 2（受控中英工程语义）→ Tier 3（受控非规范文言简铭，仅供检索压纹，绝不偷渡 Stratum 3 伦理断言为数学定理）**：
+
+| 古典对照条目 | Tier 1（已验证 Lean 锚点） | Tier 2（受控操作语义） | Tier 3（文言简铭 · 非典范压纹） |
+|---|---|---|---|
+| **名 / 实** | `SymbolicValenceInterface`, `hijacked_symbol_severs_passthrough_and_drains`, `active_immune_rejection_blocks_correction_and_drains` | 符号是可行锥内的快路由；一旦脱离底层亏损或主动拒收纠偏，名虽显明亦必抽干系统。 | 名以导流，实以载命；名实相离，虽明必倾。 |
+| **信 / 伪** | `TrustChannel`, `trust_spiral_hijack_tips_into_audit_collapse`, `write_access_ceiling_sharp_dichotomy` | 信任降低核查开销（`flowDraw < auditDraw`）；有界写入上限维持合作，越界套利先蚀信任再溃于审查。 | 信省防疑，伪蚀其本；防微于未溃，制权于未溢。 |
+| **止 / 观** | `zhi_guan_damping_and_recalibration_stability`, `affective_amplification_vs_reflective_pause_dichotomy`, `residual_passthrough_contracts_and_tracks_moving_ground` | 停顿阻尼 `μ` 抑情绪失控（止），非零残差直连 `1 - λ > 0` 破自指僵化并跟踪现实位移（观）。 | 无止则亢而自焚，无观则固而失地；止观双运，乃可顺流。 |
+| **止戈** | `cross_boundary_mistrigger_vs_zhige_reopening`, `OverlappingBoundaries.stopping_conflict_three_way_separation_l1` | 面对跨界符号误触，盲目绝交/死战锁死和平未来；守底线之止戈护生而不闭返途。 | 误读勿速战，守界不绝和；止戈以留门，译通而后定。 |
+| **道可道，非常道** | `live_duality_recalibration_survives_context_shift`, `benevolent_closed_flow_drifts_without_alarm`, Firewall 1 | 即便内部完全诚实互信，情境一变或缺少外部反驳便成温柔盲区；任何符号绑定均须可撤回。 | 符号随境迁，执一即成盲；无验勿轻信，留径待重校。 |
+| **和实生物，同则不继** | `echo_chamber_unanimous_drift_vs_anchored_dissent` | 纯同侪一致回音室内部零分歧却全员背离世界；只需一位接地异议见证便能重连真实。 | 同声相和，虽安不知移；一脉连实，乃破虚同。 |
+
+---
+
+## 6. 认识论边界与两道防火墙
+
+1. **Lean 证明了什么（Stratum 1）：** 在明确写出的模型结构下，`SymbolicFlow.{Core,Mechanisms,Dynamics,Tripartite}` 共 `48` 条定理、`83` 条声明已由 Lean 4 机检通过（`Core` 与 `Mechanisms` 严格 `0` 公理 `[]`；`Dynamics` 与 `Tripartite` 仅依赖 Mathlib 三条标准公理）。
+2. **Firewall 1 — 经验反驳条件（Rule 2）：** 合成实验室 `v1.0.0` 与 `v2.0.0` 本身就先反驳了“无沉降守卫的连续更新”与两条过高的壁垒坍缩预测；现实世界里若未隔离写入权的自指评判器长期不失明、或去掉快符号路由反而降本，则相应外推模型须被修正。
+3. **Firewall 2 — 价值独立性（`symbolic_flow_mechanics_never_entail_normative_valence`）：** 数学只刻画符号—感受界面何时省开销、何时失控、何时锁死或何以跟住位移；它**永远推不出「究竟哪些感受与生命应当被珍视」**。把单向受损者算在内、为未来留出余地的伦理承诺，始终正大光明地立在动力学之旁（Stratum 3：**生生**，见 [THEWAY.md](../../THEWAY.md)）。
