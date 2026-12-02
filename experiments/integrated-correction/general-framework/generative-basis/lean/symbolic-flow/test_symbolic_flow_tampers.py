@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """`SymbolicFlow` semantic tamper, hygiene & import-isolation test suite.
 
-AI-written (Row SF1 tamper suite, 3 December 2026) under `-O`-safe `unittest`.
+AI-written (Rows SF1 + SF2 tamper suite, 3 December 2026) under `-O`-safe `unittest`.
 Verifies:
-1. Import isolation (`SymbolicFlow.Core` never imports Mathlib, `OperationalSpace`,
-   `ConstructiveSynthesis.APSSelfGeneration`, or `SymbolicFlow.Dynamics`; frozen `Becoming`
-   never imports `SymbolicFlow`) and source hygiene across all modules.
+1. Import isolation (`SymbolicFlow.Core` and `SymbolicFlow.Mechanisms` never import Mathlib,
+   `OperationalSpace`, `ConstructiveSynthesis.APSSelfGeneration`, `OverlappingBoundaries.Dynamics*`,
+   or `SymbolicFlow.{Dynamics,Tripartite}`; frozen `Becoming` never imports `SymbolicFlow`) and
+   source hygiene across all modules.
 2. Source-scanner & import-isolation tamper detection:
-   - injecting `sorry` or an `axiom` into `SymbolicFlow.Core` fails verification,
-   - injecting a forbidden `Mathlib` import into `SymbolicFlow.Core` fails import isolation,
+   - injecting `sorry` or an `axiom` fails verification,
+   - injecting a forbidden `Mathlib` import into `SymbolicFlow.Core` or `SymbolicFlow.Mechanisms`
+     fails zero-axiom import isolation,
    - injecting a banned `MARKET_WORDS` declaration name (`def profitLeak`) fails `MARKET_WORDS`.
-3. Semantic negative Lean kernel tampers:
-   - claiming trust fallback (`auditDraw = 4`) still fits inside `reserve = 4` fails Lean,
-   - claiming uncoupled proxy write-access (`α = 0`) allows `gc2CoopVec ∈ SelfGenSet` below threshold fails Lean.
+3. Semantic negative Lean kernel tampers across Core, Mechanisms, Dynamics, and Tripartite:
+   - claiming fallback `auditDraw = 4` still fits inside `reserve = 4` fails Lean,
+   - claiming Firewall 2 allows `FlowLaw` to entail `v = true` fails Lean,
+   - claiming rigid duality survives context shift (`reserve = 1` at `t = 6`) fails Lean,
+   - claiming pure self-refit (`λ = 1`) moves `judgeStationaryOrbit` from `θ₀` to `θ*` fails Lean.
 """
 from __future__ import annotations
 
@@ -75,14 +79,15 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "def profitLeak : Nat := 1\n").encode())
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "private def hidden : Nat := 1\n").encode())
 
-        # Verify zero-axiom isolation rejects a Mathlib import inside SymbolicFlow.Core
-        with tempfile.TemporaryDirectory(prefix="sf-iso-tamper-") as tmp:
-            fake_core = Path(tmp) / "Core.lean"
-            fake_core.write_text("import Mathlib.Data.Real.Basic\n", encoding="utf-8")
-            index = csf.module_index(require_all=True)
-            tampered_index = dict(index)
-            tampered_index["SymbolicFlow.Core"] = [fake_core]
-            self.assertRaises(RuntimeError, csf.check_zero_axiom_isolation, tampered_index)
+        # Verify zero-axiom isolation rejects a Mathlib import inside Core AND Mechanisms
+        for target_mod in ("SymbolicFlow.Core", "SymbolicFlow.Mechanisms"):
+            with tempfile.TemporaryDirectory(prefix="sf-iso-tamper-") as tmp:
+                fake = Path(tmp) / "Tampered.lean"
+                fake.write_text("import Mathlib.Data.Real.Basic\n", encoding="utf-8")
+                index = csf.module_index(require_all=True)
+                tampered_index = dict(index)
+                tampered_index[target_mod] = [fake]
+                self.assertRaises(RuntimeError, csf.check_zero_axiom_isolation, tampered_index)
 
 
 class TestSymbolicFlowSemanticTampers(unittest.TestCase):
@@ -102,11 +107,14 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
         ok = self._run_snippet(
             "import SymbolicFlow\n"
             "#check @SymbolicFlow.live_duality_cone_witness\n"
-            "#check @SymbolicFlow.trust_drain_collapses_symbolic_flow\n"
-            "#check @SymbolicFlow.symbolic_hijack_double_collapse_witness\n"
-            "#check @SymbolicFlow.benevolent_echo_chamber_drain_witness\n"
-            "#check @SymbolicFlow.dual_path_recalibration_escapes_capture_and_drift\n"
-            "#check @SymbolicFlow.symbolic_flow_unified_synthesis\n"
+            "#check @SymbolicFlow.active_immune_rejection_blocks_correction_and_drains\n"
+            "#check @SymbolicFlow.trust_spiral_hijack_tips_into_audit_collapse\n"
+            "#check @SymbolicFlow.context_shift_rigidity_vs_plasticity_witness\n"
+            "#check @SymbolicFlow.echo_chamber_unanimous_drift_vs_anchored_dissent\n"
+            "#check @SymbolicFlow.cross_boundary_mistrigger_vs_zhige_reopening\n"
+            "#check @SymbolicFlow.write_access_ceiling_sharp_dichotomy\n"
+            "#check @SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground\n"
+            "#check @SymbolicFlow.zhi_guan_damping_and_recalibration_stability\n"
         )
         self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
 
@@ -128,6 +136,24 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
             "  cases v <;> rfl\n"
         )
         self.assertNotEqual(bad_firewall.returncode, 0)
+
+        # Tamper 3: claim rigid duality stays viable at t = 6 in context-shift witness
+        bad_rigid = self._run_snippet(
+            "import SymbolicFlow.Mechanisms\n"
+            "example : 1 ≤ (SymbolicFlow.rigidOrbit ⟨2, 1, 1, 2, 1, 1, by decide, by decide⟩ ⟨0, 4, false⟩ 6).reserve := by\n"
+            "  have h := SymbolicFlow.context_shift_rigidity_vs_plasticity_witness.1\n"
+            "  rw [h]; decide\n"
+        )
+        self.assertNotEqual(bad_rigid.returncode, 0)
+
+        # Tamper 4: claim pure self-refit (λ = 1) shrinks error from 1 to 0 at step 1
+        bad_self_refit = self._run_snippet(
+            "import SymbolicFlow.Tripartite\n"
+            "example : SymbolicFlow.judgeStationaryOrbit 0.5 1 0 1 1 = 1 := by\n"
+            "  have h := (SymbolicFlow.pure_self_refit_freezes_judgment_under_drift 0.5 0 1 (fun _ => 1)).1 1\n"
+            "  linarith [h.1]\n"
+        )
+        self.assertNotEqual(bad_self_refit.returncode, 0)
 
 
 if __name__ == "__main__":

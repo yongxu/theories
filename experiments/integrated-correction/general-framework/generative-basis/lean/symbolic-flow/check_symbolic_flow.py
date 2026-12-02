@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Check the `SymbolicFlow` package (`Core` 0-axiom L1 + `Dynamics` Mathlib L2 + root).
+"""Check the `SymbolicFlow` package (`Core` & `Mechanisms` 0-axiom L1 + `Dynamics` & `Tripartite` Mathlib L2 + root).
 
-AI-written (Row SF1 package checker, 3 December 2026).
+AI-written (Row SF1/SF2 package checker, 3 December 2026).
 
 This checker is strictly `-O`-safe (zero bare `assert` statements; every verification invariant
 uses explicit runtime `require(...)`). It enforces:
-- Pure `0` axioms (`[]`) on EVERY declaration in `SymbolicFlow.Core`, plus strict import isolation
-  from Mathlib / L2 / L3 / `OperationalSpace` / `ConstructiveSynthesis.APSSelfGeneration` /
-  `SymbolicFlow.Dynamics`.
+- Pure `0` axioms (`[]`) on EVERY declaration in `SymbolicFlow.Core` and `SymbolicFlow.Mechanisms`,
+  plus strict import isolation from Mathlib / L2 / L3 / `OperationalSpace` /
+  `ConstructiveSynthesis.APSSelfGeneration` / `SymbolicFlow.Dynamics` / `SymbolicFlow.Tripartite`.
 - Standard Mathlib axioms (`{"propext", "Classical.choice", "Quot.sound"}`) on
-  `SymbolicFlow.Dynamics` and `SymbolicFlow`.
+  `SymbolicFlow.Dynamics`, `SymbolicFlow.Tripartite`, and `SymbolicFlow`.
 - Frozen `Becoming` core never imports any `SymbolicFlow` module.
 - Every transitive inherited module matches a passed receipt under `lean/` via `core.passed_receipts`.
 - Full `module_checker.strict_scan`, legacy-scanner cross-check, `MARKET_WORDS` compliance,
@@ -44,11 +44,14 @@ import module_checker as mc  # noqa: E402
 TARGET = "SymbolicFlow"
 SUBMODULES = [
     "SymbolicFlow.Core",
+    "SymbolicFlow.Mechanisms",
     "SymbolicFlow.Dynamics",
+    "SymbolicFlow.Tripartite",
 ]
 SF_MODULES = SUBMODULES + [TARGET]
 ZERO_AXIOM_MODULES = frozenset({
     "SymbolicFlow.Core",
+    "SymbolicFlow.Mechanisms",
 })
 FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "Mathlib",
@@ -68,7 +71,10 @@ FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "ConstructiveSynthesis.ControlBridge",
     "ConstructiveSynthesis.GfpBridge",
     "ScaleIrreducibility",
+    "OverlappingBoundaries.DynamicsAndRegimes",
+    "OverlappingBoundaries.StoppingConflictDynamics",
     "SymbolicFlow.Dynamics",
+    "SymbolicFlow.Tripartite",
 )
 
 RECEIPT = HERE / "symbolic-flow-verification.json"
@@ -101,18 +107,18 @@ CTOR_DR_SUFFIXES = ("", ".elim", ".noConfusion")
 CTOR_AUX_SUFFIXES = ("", ".elim", ".noConfusion", "._flat_ctor", ".inj", ".injEq", ".sizeOf_spec")
 
 SCOPE = (
-    "SymbolicFlow (Row SF1, L1/L2 join): "
-    "SymbolicFlow.Core (0-axiom Init L1: live duality symbolic-valence interface inside viability cone "
-    "via GenerativeViability.boundary_sweet_spot_sandwich and c1_coarse_viable_fine_sandwich; trust as a "
-    "renewable shared reserve via Becoming.Continuation.Flow.family_deficit_while_met_below/ends; double "
-    "collapse under symbolic hijacking via ClosedCapture pass-through severance and ReflectiveCapture "
-    "endogenous judgment capture + Lawvere blind spot; benevolent high-trust echo-chamber drift via "
-    "PremiseRecognition.no_green_light_from_agreement and SeamLoop.recognition_backedge_witness; constructive "
-    "dual-path recalibration via competing clocks + OpenFuture revocable handoff + ground-contact rescue; "
-    "and Firewall 2 evaluative independence via Becoming.EvaluativeIndependence); "
-    "SymbolicFlow.Dynamics (Mathlib L2: write-access separation lowering gc2DeltaCrit and flipping "
-    "guardian-free APS trust-flow PPE, reflective-pause small-gain damping vs. affective amplification "
-    "runaway via OperationalSpace.Willems, and unified 5-pillar synthesis); and import-only root SymbolicFlow."
+    "SymbolicFlow (Row SF1/SF2, L1/L2 join across 4 submodules + root): "
+    "SymbolicFlow.Core (0-axiom Init L1: live duality symbolic-valence interface inside viability cone, "
+    "trust as renewable shared reserve, double collapse under hijacking, high-trust echo-chamber drift, "
+    "dual-path recalibration, Firewall 2 evaluative independence); "
+    "SymbolicFlow.Mechanisms (0-axiom Init L1: active immune rejection strictly beyond passive blindness, "
+    "coupled trust-audit spiral, context-shift rigidity vs. live-duality plasticity, peer echo-chamber drift, "
+    "cross-boundary mis-trigger vs. zhige reopening); "
+    "SymbolicFlow.Dynamics (Mathlib L2: write-access separation on gc2DeltaCrit & APS trust-flow PPE, "
+    "reflective-pause small-gain damping vs. affective amplification runaway, unified synthesis); "
+    "SymbolicFlow.Tripartite (Mathlib L2: Community x Steward x ProxyOptimizer write-access ceiling dichotomy, "
+    "continuous x+f(x) pass-through contraction vs. lambda=1 self-refit freeze, coupled Zhi/Guan stability); "
+    "and import-only root SymbolicFlow."
 )
 
 
