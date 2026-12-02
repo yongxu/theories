@@ -118,6 +118,13 @@ Both Round-4 confirmation audits confirmed **ZERO CRITICAL FINDINGS** (`0` Criti
 
 ---
 
-## 6. Round 6 — Codex Confirmation Receipt
+## 6. Round 6 — Codex Confirmation Receipt at Commit `49ed04b9d0`
 
-*(Populated after Round-6 `cx -r 01a238c4-1a7c-7792-a040-cd8a935b35ce` confirms final `ACCEPT`.)*
+- **Codex (`cx -r 01a238c4-1a7c-7792-a040-cd8a935b35ce`, `123s`) — `0` CRITICAL, `0` MODERATE, `1` MINOR (`REVISE`):** Confirmed `check_symbolic_flow.py` `imports_of_bytes` parses `import«Std»`, `import«Becoming».Frame`, and `import all«Std»` accurately, `sf_module_keys` / `sf_step_key` invalidate parent & driver cache keys, `REFEREE-AUDIT-LOG.md` lines `89` and `104` are accurate, and `symbolic-flow-verification.json` (`249` steps run, `0` reused, `57/97/407`, `69/69` `[]`) matches recomputed hashes (`233` sources, `248` keys, `270` retained artifacts). Flagged 1 Minor regression-fixture gap: adding `"import all«Std»\n"` explicitly to `test_symbolic_flow_tampers.py:85`.
+- **Resolution:** Added `"import all«Std»\n"` to `test_symbolic_flow_tampers.py` and re-verified `test_symbolic_flow_tampers.py -v` (`3/3 OK`).
+
+---
+
+## 7. Round 7 — Final Codex Confirmation Receipt
+
+*(Populated after final `cx -r 01a238c4-1a7c-7792-a040-cd8a935b35ce` confirms `ACCEPT`.)*

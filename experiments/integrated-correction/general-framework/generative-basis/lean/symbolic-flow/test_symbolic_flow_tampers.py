@@ -90,6 +90,7 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
                 "import Init.Prelude import Std\n",
                 "import «Std»\n",
                 "import«Std»\n",
+                "import all«Std»\n",
                 "import «Std».Data.HashMap\n",
                 "import Std.Data.HashMap\n",
             ):
