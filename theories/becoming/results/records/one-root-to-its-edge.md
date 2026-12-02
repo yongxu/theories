@@ -18,7 +18,7 @@
 <a id="standings-on-the-edge"></a>
 ## Places on the edge
 
-**Counts** of the 117 central declarations: on the edge 12 (derived 11, under a stated hypothesis 1); below the grammar 6; distances 99 (connected 22, balance in its statement 32, amounts 18, at a represented model 16, own carrier 6, at its model 2, free significance 3); unplaced 0.
+**Counts** of the 117 central declarations: on the edge 12 (derived 11, under a stated hypothesis 1); below the grammar 6; distances 99 (connected 23, balance in its statement 32, amounts 18, at a represented model 15, own carrier 6, at its model 2, free significance 3); unplaced 0.
 
 **Hypotheses the ranking results take**, each only where a theorem takes it:
 
@@ -65,6 +65,7 @@
 - `Becoming.RuleCapture.favouring_locks`: connected (by the rule).
 - `Becoming.RuleCapture.uniform_locks`: connected (by the rule).
 - `Becoming.Valuation.significant_iff`: connected (by the rule).
+- `Becoming.Viability.kernel_and_iff`: connected (by the rule).
 - `Becoming.Web.Carries.active_not_recurring`: connected (by the rule).
 - `Becoming.Web.Unceasing.activeRenewer_recurs`: connected (by the rule).
 - `Becoming.Web.Unceasing.rises`: connected (by the rule).
@@ -130,7 +131,6 @@
 - `Becoming.Renewable.no_exact_finite_reading`: at a represented model (by the rule).
 - `Becoming.Run.not_fixes_of_untaken`: at a represented model (by the rule).
 - `Becoming.SharedCodes.run_agrees_every_start_iff`: at a represented model (by the rule).
-- `Becoming.Viability.kernel_and_iff`: at a represented model (by the rule).
 - `Becoming.Web.living_on_reaches`: at a represented model (by the rule).
 - `Becoming.Web.optimum_broken_iff`: at a represented model (by the rule).
 - `Becoming.Web.renewingAt_iff_over_all`: at a represented model (by the rule).

@@ -11,6 +11,55 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 10 of 10
 
+<a id="module-907d8b03c01c"></a>
+
+<details>
+<summary>TimedResponse.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean`
+
+Imports: `Becoming.Response`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TimedResponse.coupledIntoAt_coupledInto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L29) | 29 |
+| [Becoming.TimedResponse.not_spread_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L52) | 52 |
+| [Becoming.TimedResponse.Spread.has_earlier_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L56) | 56 |
+| [Becoming.TimedResponse.not_reached_before_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L67) | 67 |
+| [Becoming.TimedResponse.reachedBy_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L73) | 73 |
+| [Becoming.TimedResponse.coupling_of_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L80) | 80 |
+| [Becoming.TimedResponse.levels_alike_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L91) | 91 |
+| [Becoming.TimedResponse.coupling_alike_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L147) | 147 |
+| [Becoming.TimedResponse.answer_alike_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L155) | 155 |
+| [Becoming.TimedResponse.different_answers_not_unreached](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L162) | 162 |
+| [Becoming.TimedResponse.different_answers_require_reached](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L170) | 170 |
+| [Becoming.TimedResponse.touches_coupled_edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L182) | 182 |
+| [Becoming.TimedResponse.Spread.within_response](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L192) | 192 |
+| [Becoming.TimedResponse.reachedBy_within_response](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L207) | 207 |
+| [Becoming.TimedResponse.Delayed.balanced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L239) | 239 |
+| [Becoming.TimedResponse.Delayed.responds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L247) | 247 |
+| [Becoming.TimedResponse.Delayed.read_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L261) | 261 |
+| [Becoming.TimedResponse.Delayed.structurally_connected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L265) | 265 |
+| [Becoming.TimedResponse.Delayed.not_reached_at_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L269) | 269 |
+| [Becoming.TimedResponse.Delayed.reached_at_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L274) | 274 |
+| [Becoming.TimedResponse.Delayed.answers_before_and_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L280) | 280 |
+| [Becoming.TimedResponse.Delayed.constant_read_ignores](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L286) | 286 |
+
+Definitions and types:
+
+- `def` [Becoming.TimedResponse.TouchesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L19) (L19)
+- `def` [Becoming.TimedResponse.CoupledIntoAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L26) (L26)
+- `inductive` [Becoming.TimedResponse.Spread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L35) (L35)
+- `def` [Becoming.TimedResponse.ReachedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L45) (L45)
+- `def` [Becoming.TimedResponse.Delayed.web](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L218) (L218)
+- `def` [Becoming.TimedResponse.Delayed.flow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L228) (L228)
+- `def` [Becoming.TimedResponse.Delayed.sourceAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L235) (L235)
+- `def` [Becoming.TimedResponse.Delayed.readAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean#L237) (L237)
+
+</details>
+
 <a id="module-5bbb21d1eaf8"></a>
 
 <details>
