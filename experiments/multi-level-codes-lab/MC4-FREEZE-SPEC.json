@@ -1,0 +1,131 @@
+{
+  "spec_version": "1.0.0",
+  "row": "MC4",
+  "title": "Pre-Registered Intervention Closure (MC3 Follow-up) & Cross-Domain Real-World Benchmark Suite",
+  "created_utc": "2026-12-02T20:05:00Z",
+  "rule2_note": "Frozen and committed BEFORE writing mc4_core.py / run_mc4_interventions.py. All PASS and FAIL verdicts are preserved verbatim.",
+  "seeds": {
+    "start": 0,
+    "count": 20
+  },
+  "real_datasets": {
+    "unihan_variants": {
+      "path": "sources/standards-2026-11-30/Unihan_Variants.txt",
+      "sha256": "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2"
+    },
+    "iso_639_3": {
+      "path": "sources/standards-2026-11-30/iso-639-3.tab",
+      "sha256": "07ce5fed94472312bdd1a4bd7f297c83e7cd4ac4ff335dfbed0824a270f482ed"
+    },
+    "iso_15924": {
+      "path": "sources/standards-2026-11-30/iso15924.txt",
+      "sha256": "98a9be293c706f7e6302e9a54ed959c36f15f53e4ca618356d80c10be2928426"
+    }
+  },
+  "experiments": {
+    "exp_b_coverage_intervention": {
+      "depth_k": 3,
+      "alphabet_m_plus_1": 3,
+      "generations": 40,
+      "sample_cap": 9,
+      "canonical_anchors": [[0, 0, 0], [1, 1, 1], [2, 2, 2]],
+      "noise_rates": [0.0, 0.02, 0.05, 0.15, 0.30],
+      "mc3_baseline_comp_full_noise005": 0.064815
+    },
+    "exp_c_probe_sweep_and_escape": {
+      "grid_size": 100,
+      "num_symbols": 8,
+      "max_iters": 120,
+      "bias": 0.35,
+      "probe_eff_sweep": [0.0, 0.25, 0.50, 0.70, 0.90],
+      "trap_escape_eps": 0.10,
+      "trap_test_probe_eff": 0.90
+    },
+    "real_bio_genetic_code": {
+      "null_permutations": 2000,
+      "chemical_groups": {
+        "hydrophobic": ["A", "V", "L", "I", "M", "F", "W", "P"],
+        "polar_uncharged": ["G", "S", "T", "C", "Y", "N", "Q"],
+        "charged": ["D", "E", "K", "R", "H"],
+        "stop": ["*"]
+      }
+    },
+    "real_unicode_cjk_quotient": {
+      "variant_fields": [
+        "kSimplifiedVariant",
+        "kTraditionalVariant",
+        "kSemanticVariant",
+        "kSpecializedSemanticVariant",
+        "kZVariant",
+        "kJapaneseNewVariant",
+        "kJapaneseOldVariant",
+        "kSpoofingVariant"
+      ]
+    },
+    "real_ai_rl_compositional": {
+      "num_values": 3,
+      "train_pairs": [[0, 0], [0, 1], [1, 0], [1, 2], [2, 1], [2, 2]],
+      "test_pairs": [[0, 2], [1, 1], [2, 0]],
+      "episodes": 800,
+      "lr": 0.12
+    },
+    "real_ai_rl_biased_cheaptalk": {
+      "num_bins": 6,
+      "num_messages": 6,
+      "bias": 0.35,
+      "probe_eff": 0.90,
+      "episodes": 1200,
+      "lr": 0.08
+    }
+  },
+  "predictions": [
+    {
+      "id": "P-B4",
+      "experiment": "exp_b_coverage_intervention",
+      "claim": "Atomic-basis coverage (3 canonical orthogonal anchors + 6 random draws = cap 9, noise = 0.0) restores gen-40 comp_full > 0.95 and atomic injectivity > 0.95.",
+      "criterion": "comp_full_covered(9, 0.0) > 0.95 and comp_injectivity_covered(9, 0.0) > 0.95"
+    },
+    {
+      "id": "P-B5",
+      "experiment": "exp_b_coverage_intervention",
+      "claim": "Under mild channel noise = 0.05 at cap = 9, atomic-basis coverage raises gen-40 comp_full by > 0.50 over MC3 baseline (0.0648 -> > 0.5648).",
+      "criterion": "comp_full_covered(9, 0.05) - 0.064815 > 0.50"
+    },
+    {
+      "id": "P-C4",
+      "experiment": "exp_c_probe_sweep_and_escape",
+      "claim": "At bias = 0.35 (random init), raising probe strength above 2b = 0.70 to p_eff = 0.90 recovers high resolution: active >= 4.0 and probed_mse < 0.015.",
+      "criterion": "probed_active(p_eff=0.90) >= 4.0 and probed_mse(p_eff=0.90) < 0.015"
+    },
+    {
+      "id": "P-C5",
+      "experiment": "exp_c_probe_sweep_and_escape",
+      "claim": "Starting from a pooled 1-message absorbing state at bias = 0.35, p_eff = 0.90, pure deterministic best response remains trapped (active <= 1.1) while exploration perturbation eps = 0.10 escapes (active >= 3.0).",
+      "criterion": "trapped_active <= 1.1 and escaped_active >= 3.0"
+    },
+    {
+      "id": "P-R1",
+      "experiment": "real_bio_genetic_code",
+      "claim": "Standard IUPAC 64-codon genetic code chemical-group single-base preservation strictly exceeds the 98th percentile across 2,000 degeneracy-preserving random genetic codes.",
+      "criterion": "preservation_percentile > 98.0"
+    },
+    {
+      "id": "P-R2",
+      "experiment": "real_unicode_cjk_quotient",
+      "claim": "Official Unicode 18.0 Unihan_Variants quotient compression exceeds 0.15 and living ISO 639-3 languages exceed ISO 15924 scripts by > 20x.",
+      "criterion": "variant_compression_ratio > 0.15 and living_lang_to_script_ratio > 20.0"
+    },
+    {
+      "id": "P-R3",
+      "experiment": "real_ai_rl_compositional",
+      "claim": "Factored compositional REINFORCE agents trained on 6/9 pairs outperform flat 9-action REINFORCE agents on the 3 held-out unseen combinations by > 0.40 accuracy.",
+      "criterion": "comp_unseen_acc - flat_unseen_acc > 0.40"
+    },
+    {
+      "id": "P-R4",
+      "experiment": "real_ai_rl_biased_cheaptalk",
+      "claim": "REINFORCE biased cheap-talk agents (bias = 0.35) collapse unprobed (mse > 0.065), and adding p_eff = 0.90 (> 2b) probe penalty lowers MSE by > 0.030.",
+      "criterion": "unprobed_mse > 0.065 and (unprobed_mse - probed_mse) > 0.030"
+    }
+  ]
+}

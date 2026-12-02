@@ -640,7 +640,60 @@ theorem symbol_refinement_repairs_blind_split
    match living_symbol_system_cannot_seal O₁ s₀ hKern hHeadroom with
    | ⟨h, hp, hns, hr, hk1, hk2, _, _⟩ => ⟨h, hp, hns, hr, hk1, hk2⟩⟩
 
-/-! ## Section 4: Atomic Homonym Ratchet & Shared-Nucleus Primer Coverage (Row MC4) -/
+/-- Constructive observation-splitting ontology stage extending `O.obs` with a binary
+discriminator `dist : O.State → Bool`. -/
+def splitObsStage (O : OpenOntology.OntologyStage.{u}) (dist : O.State → Bool) :
+    OpenOntology.OntologyStage.{u} where
+  State := O.State
+  Act := O.Act
+  Obs := O.Obs × Bool
+  Ctx := O.Ctx
+  proc := O.proc
+  obs s := (O.obs s, dist s)
+  anchorGuard := O.anchorGuard
+  localGuard := O.localGuard
+  reserve := O.reserve
+  floor := O.floor
+  ifaceDraw := O.ifaceDraw
+  stepDraw := O.stepDraw
+  live := O.live
+  anchor_implies_floor := O.anchor_implies_floor
+
+def splitObsRefining (O : OpenOntology.OntologyStage.{u}) (dist : O.State → Bool) :
+    OpenOntology.RefiningExtension O (splitObsStage O dist) where
+  pullback := ⟨fun s => s, fun _ h => h, fun _ => Nat.le_refl _⟩
+  obs_refines _ _ h := (Prod.mk.inj h).1
+  embedCtx c := c
+  ctx_faithful _ _ := Iff.rfl
+
+/-- **Constructive Discovery of a Blind-Pair Refinement (`open_refinement_discovers_blind_pair`):**
+Whenever an empirical or probing boolean discriminator `dist` separates a legacy-merged context split
+`(s₁, s₂)` (`O.obs s₁ = O.obs s₂`, `O.live c s₁ ∧ ¬ O.live c s₂`), explicitly pairing `O.obs` with
+`dist` constructs a concrete `RefiningExtension` that splits `(s₁, s₂)`, breaks `SealingConstraint`,
+and preserves every legacy closed certificate (`0` axioms). -/
+theorem open_refinement_discovers_blind_pair (O : OpenOntology.OntologyStage.{u})
+    (dist : O.State → Bool) {c : O.Ctx} {s₁ s₂ : O.State}
+    (hBlur : O.obs s₁ = O.obs s₂)
+    (hLive1 : O.live c s₁) (hLive2 : ¬ O.live c s₂)
+    (hSep : dist s₁ ≠ dist s₂) :
+    (splitObsStage O dist).obs s₁ ≠ (splitObsStage O dist).obs s₂ ∧
+    ¬ OpenOntology.SealingConstraint (splitObsRefining O dist) ∧
+    (∀ cert : O.State → Prop,
+      Closed (fun x y => O.obs x = O.obs y) cert →
+      Closed (fun x y => (splitObsStage O dist).obs x = (splitObsStage O dist).obs y) cert) ∧
+    (¬ ∃ cert : O.State → Prop,
+      Closed (fun x y => O.obs x = O.obs y) cert ∧ ∀ s, cert s ↔ O.live c s) :=
+  have hObsNe : (splitObsStage O dist).obs s₁ ≠ (splitObsStage O dist).obs s₂ :=
+    fun hEq => hSep (Prod.mk.inj hEq).2
+  have hUnsealed : ¬ OpenOntology.SealingConstraint (splitObsRefining O dist) :=
+    fun hSeal => hObsNe (hSeal s₁ s₂ hBlur)
+  ⟨hObsNe,
+   hUnsealed,
+   fun _ hC x hX y hO => hC x hX y (Prod.mk.inj hO).1,
+   fun ⟨_, hC, hIff⟩ =>
+     hLive2 ((hIff s₂).mp (hC s₁ ((hIff s₁).mpr hLive1) s₂ hBlur))⟩
+
+/-! ## Section 5: Atomic Homonym Ratchet & Shared-Nucleus Primer Coverage (Row MC5) -/
 
 /-- Constructive constant word `repVal n v` of length `n` (`0` axioms). -/
 def repVal : Nat → Nat → List Nat

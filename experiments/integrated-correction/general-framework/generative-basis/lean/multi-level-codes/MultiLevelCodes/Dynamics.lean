@@ -359,7 +359,225 @@ theorem probed_effective_bias_below_quarter_iff (b pEff : ℝ) :
     b - pEff / 2 < (1 : ℝ) / 4 ↔ 2 * (b - (1 : ℝ) / 4) < pEff := by
   constructor <;> intro h <;> linarith
 
-/-! ## Section 5: Geometric Survival Decay of Unstructured Random Sampling (Row MC4) -/
+/-- Symmetric absolute-deviation probed sender loss matching `mc4_core.py` (`(a - (s + b))^2 + pEff * |a - s|`). -/
+noncomputable def probedAbsSenderLoss (s a b pEff : ℝ) : ℝ :=
+  (a - (s + b)) ^ 2 + pEff * |a - s|
+
+/-- **Global Truthful Weak Optimality Under Absolute Probes (`probed_abs_truthful_global_min`):**
+For ALL `a : ℝ` (both `s ≤ a` and `a < s`), when `0 ≤ b`, `0 ≤ pEff`, and `2 * b ≤ pEff`, truthful
+action `a = s` weakly minimizes `probedAbsSenderLoss` (`probedAbsSenderLoss s s b pEff ≤ probedAbsSenderLoss s a b pEff`). -/
+theorem probed_abs_truthful_global_min (s a b pEff : ℝ)
+    (hb : 0 ≤ b) (hp : 0 ≤ pEff) (hThreshold : 2 * b ≤ pEff) :
+    probedAbsSenderLoss s s b pEff ≤ probedAbsSenderLoss s a b pEff := by
+  dsimp only [probedAbsSenderLoss]
+  rw [sub_self, abs_zero, mul_zero, add_zero]
+  rcases le_or_gt s a with hGe | hLt
+  · have hEqAbs : |a - s| = a - s := abs_of_nonneg (sub_nonneg.mpr hGe)
+    rw [hEqAbs]
+    have hBase := probed_truthful_once_double_bias s a b pEff hGe hThreshold
+    dsimp only [probedSenderLoss] at hBase
+    have hZ : (s - (s + b)) ^ 2 + pEff * (s - s) = (s - (s + b)) ^ 2 := by ring
+    linarith
+  · have hEqAbs : |a - s| = -(a - s) := abs_of_neg (sub_neg.mpr hLt)
+    rw [hEqAbs]
+    have hDiffPos : 0 < s - a := sub_pos.mpr hLt
+    have hAlg :
+        (a - (s + b)) ^ 2 + pEff * (s - a) - (s - (s + b)) ^ 2 =
+          (s - a) ^ 2 + (2 * b + pEff) * (s - a) := by ring
+    have hLin : 0 ≤ (2 * b + pEff) * (s - a) := mul_nonneg (by linarith) (le_of_lt hDiffPos)
+    have hSq : 0 ≤ (s - a) ^ 2 := sq_nonneg _
+    linarith
+
+/-! ## Section 5: Monotone `N`-Interval Partition Equilibria ↔ `CSPartition` -/
+
+/-- Posterior-mean action of cell `i` (`[a i, a (i + 1)]`) under Uniform[0, 1]. -/
+noncomputable def cellMidpoint (a : Nat → ℝ) (i : Nat) : ℝ :=
+  (a i + a (i + 1)) / 2
+
+/-- **General `N`-Interval Receiver Posterior-Mean Optimality (`csPartition_receiver_best_response`):**
+For ANY `CSPartition b N a` and ANY cell `i < N`, `cellMidpoint a i` weakly minimizes Uniform[0, 1]
+quadratic loss over `[a i, a (i + 1)]`, achieving exact **integrated cell loss**
+`(a (i + 1) - a i)^3 / 12` (corresponding to conditional cell MSE `(a (i + 1) - a i)^2 / 12`). -/
+theorem csPartition_receiver_best_response {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) (i : Nat) (hi : i < N) :
+    (∀ act : ℝ,
+      quadAntideriv (cellMidpoint a i) (a (i + 1)) - quadAntideriv (cellMidpoint a i) (a i) ≤
+        quadAntideriv act (a (i + 1)) - quadAntideriv act (a i)) ∧
+    quadAntideriv (cellMidpoint a i) (a (i + 1)) - quadAntideriv (cellMidpoint a i) (a i) =
+      (a (i + 1) - a i) ^ 3 / 12 := by
+  have hDiff : 0 ≤ a (i + 1) - a i := sub_nonneg.mpr (le_of_lt (P.hMono i hi))
+  refine ⟨fun act => ?_, ?_⟩
+  · rw [quadIntervalLoss_eq_midpoint_plus_variance (cellMidpoint a i) (a i) (a (i + 1)),
+        quadIntervalLoss_eq_midpoint_plus_variance act (a i) (a (i + 1))]
+    have hZ : (a i + a (i + 1)) / 2 - cellMidpoint a i = 0 := by
+      dsimp only [cellMidpoint]
+      ring
+    rw [hZ]
+    have hSq : 0 ≤ (a (i + 1) - a i) * ((a i + a (i + 1)) / 2 - act) ^ 2 :=
+      mul_nonneg hDiff (sq_nonneg _)
+    linarith
+  · rw [quadIntervalLoss_eq_midpoint_plus_variance (cellMidpoint a i) (a i) (a (i + 1))]
+    dsimp only [cellMidpoint]
+    ring
+
+/-- **General `N`-Interval Sender Incentive Compatibility (`csPartition_sender_incentive_compatible`):**
+For ANY `CSPartition b N a` and ANY interior boundary `a (i + 1)` (`i + 2 ≤ N`),
+`senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) = (a (i + 2) - a i) * (s - a (i + 1))`,
+so every type strictly prefers its own interval cell and interior boundaries are exact indifference points. -/
+theorem csPartition_sender_incentive_compatible {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) (i : Nat) (hi : i + 2 ≤ N) (s : ℝ) :
+    senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) =
+      (a (i + 2) - a i) * (s - a (i + 1)) ∧
+    (s = a (i + 1) →
+      senderQuadLoss b s (cellMidpoint a i) = senderQuadLoss b s (cellMidpoint a (i + 1))) ∧
+    (s < a (i + 1) →
+      senderQuadLoss b s (cellMidpoint a i) < senderQuadLoss b s (cellMidpoint a (i + 1))) ∧
+    (a (i + 1) < s →
+      senderQuadLoss b s (cellMidpoint a (i + 1)) < senderQuadLoss b s (cellMidpoint a i)) := by
+  have hStep := P.hIndiff i hi
+  have hAlg :
+      senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) -
+        (a (i + 2) - a i) * (s - a (i + 1)) =
+        -((a (i + 2) - a i) / 4) * ((a (i + 2) - a (i + 1)) - ((a (i + 1) - a i) + 4 * b)) := by
+    dsimp only [senderQuadLoss, cellMidpoint]
+    rw [show i + 1 + 1 = i + 2 from rfl]
+    ring
+  have hId :
+      senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) =
+        (a (i + 2) - a i) * (s - a (i + 1)) := by
+    linear_combination hAlg - ((a (i + 2) - a i) / 4) * hStep
+  have hGapPos : 0 < a (i + 2) - a i := by
+    have h1 : a i < a (i + 1) := P.hMono i (Nat.lt_of_lt_of_le (Nat.lt_succ_of_lt (Nat.lt_succ_self i)) hi)
+    have h2 : a (i + 1) < a (i + 2) := P.hMono (i + 1) (Nat.lt_of_lt_of_le (Nat.lt_succ_self (i + 1)) hi)
+    linarith
+  refine ⟨hId, fun hEq => ?_, fun hLt => ?_, fun hGt => ?_⟩
+  · have hZ : senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) = 0 := by
+      rw [hId, hEq, sub_self, mul_zero]
+    exact sub_eq_zero.mp hZ
+  · have hNeg : (a (i + 2) - a i) * (s - a (i + 1)) < 0 :=
+      mul_neg_of_pos_of_neg hGapPos (sub_neg.mpr hLt)
+    linarith
+  · have hPos : 0 < (a (i + 2) - a i) * (s - a (i + 1)) :=
+      mul_pos hGapPos (sub_pos.mpr hGt)
+    linarith
+
+/-- **Converse Bayes–Nash Equilibrium → `CSPartition` Bridge (`monotone_equilibrium_implies_csPartition`):**
+Any strictly increasing Uniform[0, 1] boundary sequence `0 = a 0 < ... < a N = 1` whose interior
+boundaries satisfy sender indifference between adjacent posterior midpoints `cellMidpoint a i` and
+`cellMidpoint a (i + 1)` necessarily obeys the `4 * b` difference equation and forms a `CSPartition`. -/
+theorem monotone_equilibrium_implies_csPartition {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (hb : 0 < b) (h0 : a 0 = 0) (hN : a N = 1)
+    (hMono : ∀ i, i < N → a i < a (i + 1))
+    (hIndiffEq : ∀ i, i + 2 ≤ N →
+      senderQuadLoss b (a (i + 1)) (cellMidpoint a i) =
+        senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1))) :
+    Nonempty (CSPartition b N a) := by
+  refine ⟨⟨hb, h0, hN, hMono, ?_⟩⟩
+  intro i hi
+  have h1 : a i < a (i + 1) := hMono i (Nat.lt_of_lt_of_le (Nat.lt_succ_of_lt (Nat.lt_succ_self i)) hi)
+  have h2 : a (i + 1) < a (i + 2) := hMono (i + 1) (Nat.lt_of_lt_of_le (Nat.lt_succ_self (i + 1)) hi)
+  have hGapNe : a (i + 2) - a i ≠ 0 := ne_of_gt (by linarith)
+  have hZero :
+      senderQuadLoss b (a (i + 1)) (cellMidpoint a i) -
+        senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1)) = 0 :=
+    sub_eq_zero.mpr (hIndiffEq i hi)
+  have hProd : (a (i + 2) - a i) * ((a (i + 2) - a (i + 1)) - ((a (i + 1) - a i) + 4 * b)) = 0 := by
+    have hAlg :
+        (a (i + 2) - a i) * ((a (i + 2) - a (i + 1)) - ((a (i + 1) - a i) + 4 * b)) =
+          -4 * (senderQuadLoss b (a (i + 1)) (cellMidpoint a i) -
+            senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1))) := by
+      dsimp only [senderQuadLoss, cellMidpoint]
+      rw [show i + 1 + 1 = i + 2 from rfl]
+      ring
+    linarith
+  rcases mul_eq_zero.mp hProd with hL | hR
+  · exact absurd hL hGapNe
+  · linarith
+
+/-- **General Monotone Equilibrium Quarter-Bias Babbling (`monotone_equilibrium_quarter_bias_babbling`):**
+Direct corollary uniting equilibrium indifference and `crawford_sobel_quarter_bias_forces_babbling`:
+NO monotone Uniform[0, 1] cheap-talk interval equilibrium with `2 ≤ N` exists whenever `1 / 4 ≤ b`. -/
+theorem monotone_equilibrium_quarter_bias_babbling {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (hb : (1 : ℝ) / 4 ≤ b) (hN : 2 ≤ N)
+    (h0 : a 0 = 0) (hN1 : a N = 1)
+    (hMono : ∀ i, i < N → a i < a (i + 1))
+    (hIndiffEq : ∀ i, i + 2 ≤ N →
+      senderQuadLoss b (a (i + 1)) (cellMidpoint a i) =
+        senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1))) :
+    False :=
+  have ⟨P⟩ := monotone_equilibrium_implies_csPartition
+    (lt_of_lt_of_le (by norm_num) hb) h0 hN1 hMono hIndiffEq
+  crawford_sobel_quarter_bias_forces_babbling hb hN P
+
+theorem csPartition_mono_le {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) : ∀ {m n : Nat}, m ≤ n → n ≤ N → a m ≤ a n
+  | m, 0, hmn, _ => by
+    have hm0 : m = 0 := Nat.le_zero.mp hmn
+    rw [hm0]
+  | m, n + 1, hmn, hnN => by
+    rcases Nat.eq_or_lt_of_le hmn with rfl | hLt
+    · exact le_refl _
+    · have hmn' : m ≤ n := Nat.le_of_lt_succ hLt
+      have hStep : a n < a (n + 1) := P.hMono n (Nat.lt_of_lt_of_le (Nat.lt_succ_self n) hnN)
+      exact le_trans (csPartition_mono_le P hmn' (Nat.le_trans (Nat.le_succ n) hnN)) (le_of_lt hStep)
+
+theorem csPartition_sender_step_right {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) {i : Nat} (s : ℝ) :
+    ∀ k, i ≤ k → k < N → s ≤ a (i + 1) →
+      senderQuadLoss b s (cellMidpoint a i) ≤ senderQuadLoss b s (cellMidpoint a k)
+  | 0, hik, _, _ => by
+    have hi0 : i = 0 := Nat.le_zero.mp hik
+    rw [hi0]
+  | k + 1, hik, hkN, hs => by
+    rcases Nat.eq_or_lt_of_le hik with rfl | hLt
+    · exact le_refl _
+    · have hik' : i ≤ k := Nat.le_of_lt_succ hLt
+      have hkN0 : k < N := Nat.lt_trans (Nat.lt_succ_self k) hkN
+      have ih := csPartition_sender_step_right P s k hik' hkN0 hs
+      have hLeIndiff : a (i + 1) ≤ a (k + 1) :=
+        csPartition_mono_le P (Nat.succ_le_succ hik') (le_of_lt hkN)
+      have hsLe : s ≤ a (k + 1) := le_trans hs hLeIndiff
+      have hIC := csPartition_sender_incentive_compatible P k hkN s
+      have hStepLe : senderQuadLoss b s (cellMidpoint a k) ≤ senderQuadLoss b s (cellMidpoint a (k + 1)) := by
+        rcases eq_or_lt_of_le hsLe with hEq | hStrict
+        · exact le_of_eq (hIC.2.1 hEq)
+        · exact le_of_lt (hIC.2.2.1 hStrict)
+      exact le_trans ih hStepLe
+
+theorem csPartition_sender_step_left {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) {j : Nat} (s : ℝ) :
+    ∀ i, j ≤ i → i < N → a i ≤ s →
+      senderQuadLoss b s (cellMidpoint a i) ≤ senderQuadLoss b s (cellMidpoint a j)
+  | 0, hji, _, _ => by
+    have hj0 : j = 0 := Nat.le_zero.mp hji
+    rw [hj0]
+  | k + 1, hji, hkN, hs => by
+    rcases Nat.eq_or_lt_of_le hji with rfl | hLt
+    · exact le_refl _
+    · have hjk : j ≤ k := Nat.le_of_lt_succ hLt
+      have hkN0 : k < N := Nat.lt_trans (Nat.lt_succ_self k) hkN
+      have haMono : a k < a (k + 1) := P.hMono k hkN0
+      have ih := csPartition_sender_step_left P s k hjk hkN0 (le_trans (le_of_lt haMono) hs)
+      have hIC := csPartition_sender_incentive_compatible P k hkN s
+      have hStepLe : senderQuadLoss b s (cellMidpoint a (k + 1)) ≤ senderQuadLoss b s (cellMidpoint a k) := by
+        rcases eq_or_lt_of_le hs with hEq | hStrict
+        · exact le_of_eq (hIC.2.1 hEq.symm).symm
+        · exact le_of_lt (hIC.2.2.2 hStrict)
+      exact le_trans hStepLe ih
+
+/-- **All-Cell Global Sender Incentive Compatibility (`csPartition_sender_all_cells_best`):**
+Any type `s ∈ [a i, a (i + 1)]` weakly prefers `cellMidpoint a i` over EVERY cell `j < N`
+(both left `j ≤ i` and right `i ≤ j`), strengthening adjacent indifference to all-message deviations. -/
+theorem csPartition_sender_all_cells_best {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) (i : Nat) (hi : i < N) (s : ℝ)
+    (hLow : a i ≤ s) (hHigh : s ≤ a (i + 1)) :
+    ∀ j, j < N → senderQuadLoss b s (cellMidpoint a i) ≤ senderQuadLoss b s (cellMidpoint a j) := by
+  intro j hjN
+  rcases le_or_gt i j with hij | hji
+  · exact csPartition_sender_step_right P s j hij hjN hHigh
+  · exact csPartition_sender_step_left P s i (le_of_lt hji) hi hLow
+
+/-! ## Section 6: Geometric Survival Decay, 3-Regime Probes, & Grid Knife-Edge (Row MC5) -/
 
 /-- Single-generation miss probability `(m / (m + 1)) ^ N` of missing a given atom under `N`
 i.i.d. uniform draws from an `m + 1`-symbol alphabet. -/

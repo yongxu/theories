@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hardened -O-safe verifier for Paper 6 (The Universal Grammar of Multi-Level Codes, row PP3).
 
-Stdlib-only, zero bare `assert`s. Separates two explicit checks:
+Stdlib + pypdf (for strict PDF object/stream validation), zero bare `assert`s. Separates two explicit checks:
 - Layer A (Receipt Consistency, Source-Declaration Reconciliation, SHA-256, & MC3 Blob Integrity):
   *Important scope note:* Layer A verifies strict consistency against the passed Lean receipt
   (`multi-level-codes-verification.json`) and on-disk `.lean` sources; to re-run the Lean 4
@@ -43,8 +43,18 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
+import pypdf
 
 sys.dont_write_bytecode = True
+
+EXPECTED_PUB_ARTIFACTS = frozenset({
+    "papers/multilevel-optimal-codes/figures/fig1_decoupling_phase_and_lockin.svg",
+    "papers/multilevel-optimal-codes/figures/fig2_bottleneck_mc3_vs_mc4_coverage.svg",
+    "papers/multilevel-optimal-codes/figures/fig3_crawford_sobel_probes_and_rl.svg",
+    "papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.tex",
+    "papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.pdf",
+})
 
 APPROVED_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
 ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
@@ -83,6 +93,120 @@ REQUIRED_EMPIRICAL_LITERALS = (
     "0.081840",
     "0.073725",
 )
+
+
+REQUIRED_MC4_LITERALS = (
+    "0.1444",
+    "0.2148",
+    "0.0926",
+    "0.027511",
+    "96.03",
+    "0.5510",
+    "31.07",
+)
+
+REQUIRED_MC3_R2_LITERALS = (
+    "0.035180",
+    "0.027509",
+    "0.044850",
+    "0.1241",
+)
+
+
+def recompute_mc3_r2_verdicts(r2_data: dict) -> list[dict[str, object]]:
+    """Independently recompute all 8 MC3-R2 verdicts from raw `results_r2.json` tables."""
+    b_lk = r2_data["exp_b2_primer"]["lookup"]
+    p_lk = r2_data["exp_c2_probe_regimes"]["probe_sweep"]["lookup"]
+    k_lk = r2_data["exp_c2_probe_regimes"]["knife_edge"]["lookup"]
+    b0, b05 = b_lk["0.0"], b_lk["0.05"]
+    k0, k15, k25, k60, k70, k90 = (
+        p_lk["0.0"],
+        p_lk["0.15"],
+        p_lk["0.25"],
+        p_lk["0.6"],
+        p_lk["0.7"],
+        p_lk["0.9"],
+    )
+    b25, b26, b35 = k_lk["0.25"], k_lk["0.26"], k_lk["0.35"]
+    return [
+        {
+            "id": "P-B2-1",
+            "pass": bool(
+                b0["comp_pos_primer_full_mean"] > 0.99
+                and b0["comp_pos_primer_unseen_mean"] > 0.99
+                and b0["comp_pos_random_full_mean"] < 0.40
+            ),
+        },
+        {
+            "id": "P-B2-2",
+            "pass": bool(
+                b05["comp_shared_primer_full_mean"] > 0.90
+                and b05["comp_shared_primer_unseen_mean"] > 0.90
+                and b05["comp_pos_random_full_mean"] < 0.25
+            ),
+        },
+        {
+            "id": "P-B2-3",
+            "pass": bool((b05["comp_shared_primer_full_mean"] - b05["comp_pos_primer_full_mean"]) > 0.15),
+        },
+        {
+            "id": "P-C2-1",
+            "pass": bool(
+                k0["active_mean"] < 1.2
+                and k0["mse_mean"] > 0.080
+                and k15["active_mean"] < 1.2
+                and k15["mse_mean"] > 0.080
+            ),
+        },
+        {
+            "id": "P-C2-2",
+            "pass": bool(1.8 <= k25["active_mean"] <= 2.1 and abs(k25["mse_mean"] - 0.075278) < 0.005),
+        },
+        {"id": "P-C2-3", "pass": bool(k60["active_mean"] <= 3.1 and k60["mse_mean"] < 0.045)},
+        {
+            "id": "P-C2-4",
+            "pass": bool(
+                k70["active_mean"] >= 6.0
+                and k70["mse_mean"] < 0.005
+                and k90["active_mean"] >= 6.0
+                and k90["mse_mean"] < 0.005
+            ),
+        },
+        {
+            "id": "P-C2-5",
+            "pass": bool(
+                b25["active_mean"] > 1.20
+                and b26["active_mean"] <= 1.05
+                and b26["mse_mean"] > 0.082
+                and b35["active_mean"] <= 1.05
+                and b35["mse_mean"] > 0.082
+            ),
+        },
+    ]
+
+
+def recompute_mc4_verdicts(mc4_data: dict) -> list[dict[str, object]]:
+    """Independently recompute all 8 MC4 verdicts from raw `mc4_results.json` tables."""
+    b_lk = mc4_data["exp_b_coverage_intervention"]["lookup"]
+    c_lk = mc4_data["exp_c_probe_sweep_and_escape"]["lookup"]
+    trap = mc4_data["exp_c_probe_sweep_and_escape"]["trap_test"]
+    bio = mc4_data["real_bio_genetic_code"]
+    uni = mc4_data["real_unicode_cjk_quotient"]
+    rlc = mc4_data["real_ai_rl_compositional"]
+    rlb = mc4_data["real_ai_rl_biased_cheaptalk"]
+
+    b0, b005 = b_lk["0.0"], b_lk["0.05"]
+    c90 = c_lk["0.90"]
+    return [
+        {"id": "P-B4", "pass": bool(b0["covered_comp_full_mean"] > 0.95 and b0["covered_injectivity_mean"] > 0.95)},
+        {"id": "P-B5", "pass": bool(b005["covered_comp_full_mean"] - 0.064815 > 0.50)},
+        {"id": "P-C4", "pass": bool(c90["probed_active_mean"] >= 4.0 and c90["probed_mse_mean"] < 0.015)},
+        {"id": "P-C5", "pass": bool(trap["trapped_active_mean"] <= 1.1 and trap["escaped_active_mean"] >= 3.0)},
+        {"id": "P-R1", "pass": bool(bio["preservation_percentile"] > 98.0)},
+        {"id": "P-R2", "pass": bool(uni["variant_compression_ratio"] > 0.15 and uni["living_lang_to_script_ratio"] > 20.0)},
+        {"id": "P-R3", "pass": bool(rlc["unseen_gain"] > 0.40)},
+        {"id": "P-R4", "pass": bool(rlb["unprobed_mse_mean"] > 0.065 and rlb["mse_reduction"] > 0.030)},
+    ]
 
 
 def strip_lean_comments_and_strings(source: str) -> str:
@@ -361,19 +485,118 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
         if pass_count != emp["passed"] or len(recomputed) != emp["total"]:
             errors.append(f"Layer A: Recomputed MC3 scoreboard {pass_count}/{len(recomputed)} != manifest {emp['passed']}/{emp['total']}")
 
+    # Verify MC4 freeze SHA, recomputed verdicts, and publication SVG/TeX/PDF artifacts
+    emp4 = manifest.get("mc4_empirical", {})
+    if not emp4:
+        errors.append("Layer A: Manifest missing mc4_empirical block")
+    else:
+        f4_path = root / emp4["freeze_spec_path"]
+        r4_path = root / emp4["results_path"]
+        if not f4_path.is_file() or not r4_path.is_file():
+            errors.append("Layer A: Missing MC4-FREEZE-SPEC.json or mc4_results.json")
+        else:
+            sha4 = hashlib.sha256(f4_path.read_bytes()).hexdigest()
+            mc4_data = json.loads(r4_path.read_text(encoding="utf-8"))
+            if sha4 != emp4["freeze_spec_sha256"] or mc4_data.get("freeze_spec_sha256") != sha4:
+                errors.append("Layer A: MC4-FREEZE-SPEC SHA-256 mismatch")
+            if mc4_data.get("prediction_verdicts") != emp4["verdicts"]:
+                errors.append("Layer A: MC4 prediction verdicts mismatch between manifest and mc4_results.json")
+            recomp4 = recompute_mc4_verdicts(mc4_data)
+            stored4 = [{"id": v["id"], "pass": bool(v["pass"])} for v in mc4_data.get("prediction_verdicts", [])]
+            if recomp4 != stored4:
+                errors.append("Layer A: Recomputed MC4 verdicts differ from stored mc4_results.json verdicts")
+            p4_count = sum(1 for v in recomp4 if v["pass"])
+            if p4_count != emp4["passed"] or len(recomp4) != emp4["total"]:
+                errors.append(f"Layer A: Recomputed MC4 scoreboard {p4_count}/{len(recomp4)} != manifest {emp4['passed']}/{emp4['total']}")
+
+    # Verify MC3-R2 freeze SHA and recomputed 7/8 verdicts
+    emp_r2 = manifest.get("mc3_r2_empirical", {})
+    if not emp_r2:
+        errors.append("Layer A: Manifest missing mc3_r2_empirical block")
+    else:
+        fr2_path = root / emp_r2["freeze_spec_path"]
+        rr2_path = root / emp_r2["results_path"]
+        if not fr2_path.is_file() or not rr2_path.is_file():
+            errors.append("Layer A: Missing MC3-R2 FREEZE-SPEC-R2.json or results_r2.json")
+        else:
+            sha_r2 = hashlib.sha256(fr2_path.read_bytes()).hexdigest()
+            r2_data = json.loads(rr2_path.read_text(encoding="utf-8"))
+            if sha_r2 != emp_r2["freeze_spec_sha256"] or r2_data.get("freeze_spec_sha256") != sha_r2:
+                errors.append("Layer A: FREEZE-SPEC-R2 SHA-256 mismatch")
+            if "verdicts" in emp_r2 and r2_data.get("prediction_verdicts") != emp_r2["verdicts"]:
+                errors.append("Layer A: MC3-R2 prediction verdicts mismatch between manifest and results_r2.json")
+            recomp_r2 = recompute_mc3_r2_verdicts(r2_data)
+            stored_r2 = [{"id": v["id"], "pass": bool(v["pass"])} for v in r2_data.get("prediction_verdicts", [])]
+            if recomp_r2 != stored_r2:
+                errors.append("Layer A: Recomputed MC3-R2 verdicts differ from stored results_r2.json verdicts")
+            pr2_count = sum(1 for v in recomp_r2 if v["pass"])
+            if pr2_count != emp_r2["passed"] or len(recomp_r2) != emp_r2["total"]:
+                errors.append(f"Layer A: Recomputed MC3-R2 scoreboard {pr2_count}/{len(recomp_r2)} != manifest {emp_r2['passed']}/{emp_r2['total']}")
+
+    pub_arts = manifest.get("publication_artifacts", [])
+    if len(pub_arts) != len(set(pub_arts)) or set(pub_arts) != EXPECTED_PUB_ARTIFACTS:
+        errors.append(f"Layer A: Manifest publication_artifacts must be exact 5 unique expected paths (got {pub_arts!r})")
+    for rel_art in pub_arts:
+        ap = root / rel_art
+        if not ap.is_file() or ap.stat().st_size == 0:
+            errors.append(f"Layer A: Missing or empty publication artifact {rel_art}")
+            continue
+        if rel_art.endswith(".svg"):
+            try:
+                svg_root = ET.fromstring(ap.read_text(encoding="utf-8"))
+                if not svg_root.tag.endswith("svg"):
+                    errors.append(f"Layer A: Unexpected SVG root tag {svg_root.tag!r} in {rel_art}")
+            except ET.ParseError as exc:
+                errors.append(f"Layer A: Invalid SVG XML in {rel_art}: {exc}")
+        if rel_art.endswith(".pdf"):
+            raw_pdf = ap.read_bytes()
+            if len(raw_pdf) < 3000 or not raw_pdf.startswith(b"%PDF-") or not raw_pdf.rstrip().endswith(b"%%EOF") or b"/Type /Page" not in raw_pdf:
+                errors.append(f"Layer A: Truncated or malformed PDF artifact {rel_art}")
+                continue
+            try:
+                reader = pypdf.PdfReader(str(ap), strict=True)
+                if len(reader.pages) < 2:
+                    errors.append(f"Layer A: Expected >= 2 PDF pages in {rel_art}, got {len(reader.pages)}")
+                else:
+                    extracted = "\n".join((page.extract_text() or "") for page in reader.pages)
+                    if (
+                        "The Universal Grammar of Multi-Level Codes" not in extracted
+                        or "Real-World Cross-Domain Empirical Benchmarks" not in extracted
+                    ):
+                        errors.append(f"Layer A: PDF extracted text missing Paper 6 headings in {rel_art}")
+            except Exception as exc:
+                errors.append(f"Layer A: Strict pypdf parse failed on {rel_art}: {exc}")
+
     if not skip_git:
         commits = manifest["mc_provenance"]["commits"]
+        full_shas: dict[str, str] = {}
         for label, sha in commits.items():
             proc = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", sha], capture_output=True, text=True)
             if proc.returncode != 0:
                 errors.append(f"Layer A: Git commit {sha} ({label}) not found in {root}")
-        anc = subprocess.run(
-            ["git", "-C", str(root), "merge-base", "--is-ancestor", commits["mc3_freeze"], commits["mc3_results"]],
-            capture_output=True,
-            text=True,
-        )
-        if anc.returncode != 0:
-            errors.append("Layer A: MC3 freeze commit is not an ancestor of MC3 results commit")
+            else:
+                full_shas[label] = proc.stdout.strip()
+        for f_k, r_k, forbidden_code in (
+            ("mc3_freeze", "mc3_results", "experiments/multi-level-codes-lab/sim_core.py"),
+            ("mc3_r2_freeze", "mc3_r2_results", "experiments/multi-level-codes-lab/sim_core_r2.py"),
+            ("mc4_freeze", "mc4_results", "experiments/multi-level-codes-lab/mc4_core.py"),
+        ):
+            if full_shas.get(f_k) and full_shas.get(r_k) and full_shas[f_k] == full_shas[r_k]:
+                errors.append(f"Layer A: {f_k} commit must be strictly distinct from {r_k} commit")
+            anc = subprocess.run(
+                ["git", "-C", str(root), "merge-base", "--is-ancestor", commits[f_k], commits[r_k]],
+                capture_output=True,
+                text=True,
+            )
+            if anc.returncode != 0:
+                errors.append(f"Layer A: {f_k} commit is not an ancestor of {r_k} commit")
+            code_in_freeze = subprocess.run(
+                ["git", "-C", str(root), "cat-file", "-e", f"{commits[f_k]}:{forbidden_code}"],
+                capture_output=True,
+                text=True,
+            )
+            if code_in_freeze.returncode == 0:
+                errors.append(f"Layer A: Implementation {forbidden_code} already exists in freeze commit {commits[f_k]}")
         for commit_key, rel_list in (
             ("mc3_freeze", ["experiments/multi-level-codes-lab/FREEZE-SPEC.json"]),
             (
@@ -383,6 +606,26 @@ def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
                     "experiments/multi-level-codes-lab/sim_core.py",
                     "experiments/multi-level-codes-lab/results.json",
                     "experiments/multi-level-codes-lab/RESULTS.md",
+                ],
+            ),
+            ("mc3_r2_freeze", ["experiments/multi-level-codes-lab/FREEZE-SPEC-R2.json"]),
+            (
+                "mc3_r2_results",
+                [
+                    "experiments/multi-level-codes-lab/FREEZE-SPEC-R2.json",
+                    "experiments/multi-level-codes-lab/sim_core_r2.py",
+                    "experiments/multi-level-codes-lab/results_r2.json",
+                    "experiments/multi-level-codes-lab/RESULTS-R2.md",
+                ],
+            ),
+            ("mc4_freeze", ["experiments/multi-level-codes-lab/MC4-FREEZE-SPEC.json"]),
+            (
+                "mc4_results",
+                [
+                    "experiments/multi-level-codes-lab/MC4-FREEZE-SPEC.json",
+                    "experiments/multi-level-codes-lab/mc4_core.py",
+                    "experiments/multi-level-codes-lab/mc4_results.json",
+                    "experiments/multi-level-codes-lab/MC4-RESULTS.md",
                 ],
             ),
         ):
@@ -462,8 +705,13 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
         if not rows:
             errors.append("Layer B: Empty or missing §8 Premise-to-Claim Audit Table in Paper 6")
         covered_theorems: set[str] = set()
+        seen_audit_ids: set[str] = set()
         for idx, r in enumerate(rows, 1):
             qid = r["qualified_id"]
+            if qid in seen_audit_ids:
+                errors.append(f"Layer B: Duplicate Audit Table row for `{qid}` at row {idx}")
+                continue
+            seen_audit_ids.add(qid)
             if qid not in manifest_map:
                 errors.append(f"Layer B: Audit Table row {idx} cites unknown ID `{qid}`")
                 continue
@@ -480,36 +728,125 @@ def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple
                 if "0 axioms" not in scope_low and "[]" not in scope_low:
                     errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits `0 axioms`/`[]` attribution")
             else:
-                if "mathlib" not in scope_low and "classical.choice" not in scope_low:
-                    errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits Mathlib axiom attribution")
+                missing_axs = [ax for ax in d["axioms"] if ax.lower() not in scope_low]
+                if missing_axs:
+                    errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits required axioms {missing_axs}")
             if d["kind"] == "theorem":
                 covered_theorems.add(qid)
+        if rows and len(rows) != len(theorem_ids):
+            errors.append(f"Layer B: Audit Table row count {len(rows)} != verified theorem count {len(theorem_ids)}")
         missing_thms = sorted(theorem_ids - covered_theorems)
         if missing_thms:
             errors.append(f"Layer B: Audit Table omits {len(missing_thms)} verified theorems: {missing_thms[:5]}")
         stats["covered_theorems"] = len(covered_theorems)
 
-        if re.search(r"9\s*/\s*9\s+PASS|all\s+9\s+predictions\s+passed", ptxt, re.I):
-            errors.append("Layer B: Paper 6 misreports 5/9 empirical scoreboard as 9/9 PASS")
-        for req_tok in ("5 / 9", "P-B1", "P-B2", "P-C2", "P-C3", "symbol_optimality_never_entails_worth"):
+        total_thms = manifest["generated_from_receipt"]["total_theorems"]
+        total_decls = manifest["generated_from_receipt"]["total_declarations"]
+        if str(total_thms) not in ptxt or str(total_decls) not in ptxt:
+            errors.append(f"Layer B: Paper 6 missing verified totals ({total_thms} theorems / {total_decls} decls)")
+
+        # Extract Abstract, §6, and §7 so localized edits cannot be masked elsewhere in the manuscript
+        abs_m = re.search(r"^##\s+Abstract\b(.*?)(?=^##\s+1\.)", ptxt, re.M | re.S)
+        sec6_m = re.search(r"^##\s+6\.\s+Pre-Registered Empirical Suites\b(.*?)(?=^##\s+7\.)", ptxt, re.M | re.S)
+        sec7_m = re.search(r"^##\s+7\.\s+Real-World Cross-Domain Empirical Benchmarks\b(.*?)(?=^##\s+8\.)", ptxt, re.M | re.S)
+
+        if not abs_m:
+            errors.append("Layer B: Paper 6 missing ## Abstract section")
+        else:
+            abs_txt = abs_m.group(1)
+            for ctx_pat, desc in (
+                (r"P-B1[^\n]*0\.2037", "Abstract P-B1 0.2037"),
+                (r"P-B2[^\n]*0\.0648", "Abstract P-B2 0.0648"),
+                (r"P-B4[^\n]*1\.0000", "Abstract P-B4 1.0000"),
+                (r"P-B5[^\n]*0\.1444[^\n]*0\.2148", "Abstract P-B5 0.1444 & 0.2148"),
+                (r"P-C4[^\n]*0\.027511", "Abstract P-C4 0.027511"),
+                (r"96\.03%", "Abstract P-R1 96.03%"),
+                (r"0\.5510", "Abstract P-R2 0.5510"),
+                (r"31\.07x", "Abstract P-R2 31.07x"),
+            ):
+                if not re.search(ctx_pat, abs_txt):
+                    errors.append(f"Layer B: Abstract contextual check failed for {desc}")
+
+        if not sec6_m:
+            errors.append("Layer B: Paper 6 missing ## 6. Pre-Registered Empirical Suites section")
+        else:
+            sec6_txt = sec6_m.group(1)
+            for mc3_pat, mc3_desc in (
+                (r"\|\s*`P-A1\.\.A3`\s*\|\s*\*\*3/3 PASS\*\*", "§6 MC3 P-A1..A3 verdict"),
+                (r"\|\s*`P-B1,\s*P-B2`\s*\|\s*\*\*FAIL\*\*", "§6 MC3 P-B1/P-B2 verdict"),
+                (r"\|\s*`P-C1`\s*\|\s*\*\*PASS\*\*", "§6 MC3 P-C1 verdict"),
+                (r"\|\s*`P-C2,\s*P-C3`\s*\|\s*\*\*FAIL\*\*", "§6 MC3 P-C2/P-C3 verdict"),
+            ):
+                if not re.search(mc3_pat, sec6_txt):
+                    errors.append(f"Layer B: Missing or flipped {mc3_desc}")
+            for mc4_pat, mc4_desc in (
+                (r"\*\*`P-B4`\s+PASS\*\*", "§6.2 P-B4 PASS"),
+                (r"\*\*`P-B5`\s+FAILS?\*\*", "§6.2 P-B5 FAIL"),
+                (r"\*\*`P-C4`\s+FAILS?\*\*", "§6.2 P-C4 FAIL"),
+                (r"\*\*`P-C5`\s+PASS\*\*", "§6.2 P-C5 PASS"),
+            ):
+                if not re.search(mc4_pat, sec6_txt):
+                    errors.append(f"Layer B: Missing or flipped {mc4_desc}")
+            for forbid_pat, forbid_desc in (
+                (r"\*\*`P-B4`\s+FAILS?\*\*", "§6.2 flipped P-B4 FAIL"),
+                (r"\*\*`P-B5`\s+PASS\*\*", "§6.2 flipped P-B5 PASS"),
+                (r"\*\*`P-C4`\s+PASS\*\*", "§6.2 flipped P-C4 PASS"),
+                (r"\*\*`P-C5`\s+FAILS?\*\*", "§6.2 flipped P-C5 FAIL"),
+            ):
+                if re.search(forbid_pat, sec6_txt):
+                    errors.append(f"Layer B: Detected contradiction {forbid_desc}")
+
+        if not sec7_m:
+            errors.append("Layer B: Paper 6 missing ## 7. Real-World Cross-Domain Empirical Benchmarks section")
+        else:
+            sec7_txt = sec7_m.group(1)
+            for pid, expected_verdict in (
+                ("P-R1", "FAIL"),
+                ("P-R2", "PASS"),
+                ("P-R3", "PASS"),
+                ("P-R4", "FAIL"),
+            ):
+                row_re = re.compile(rf"\|\s*\*\*`[^`]*`\s*\(`{pid}`\)\*\*.*?\|\s*\*\*{expected_verdict}\b")
+                if not row_re.search(sec7_txt):
+                    errors.append(f"Layer B: Paper 6 §7 table missing or flipped verdict for `{pid}` (expected {expected_verdict})")
+
+        if "0.2056" in ptxt:
+            errors.append("Layer B: Paper 6 contains stale uncovered control value 0.2056 (expected 0.2148)")
+        if re.search(r"9\s*/\s*9\s+PASS|all\s+9\s+predictions\s+passed|8\s*/\s*8\s+PASS", ptxt, re.I):
+            errors.append("Layer B: Paper 6 misreports 5/9, 7/8, or 4/8 empirical scoreboard")
+        for req_tok in ("5 / 9", "7 / 8", "4 / 8", "P-B1", "P-B2", "P-C2", "P-C3", "P-C2-4", "P-B4", "P-B5", "P-C4", "P-C5", "P-R1", "P-R2", "P-R3", "P-R4", "symbol_optimality_never_entails_worth"):
             if req_tok not in ptxt and req_tok.replace(" / ", "/") not in ptxt:
                 errors.append(f"Layer B: Paper 6 missing required Rule-2 / Firewall-2 marker {req_tok!r}")
-        for lit in REQUIRED_EMPIRICAL_LITERALS:
+        for lit in REQUIRED_EMPIRICAL_LITERALS + REQUIRED_MC3_R2_LITERALS + REQUIRED_MC4_LITERALS:
             if lit not in ptxt:
-                errors.append(f"Layer B: Paper 6 missing verified MC3 empirical literal {lit!r}")
+                errors.append(f"Layer B: Paper 6 missing verified MC3/MC3-R2/MC4 empirical literal {lit!r}")
         if re.search(r"\bproves\s+(?:cultural|moral|normative)\s+superiority\b", ptxt, re.I):
             errors.append("Layer B: Paper 6 syntactic Firewall-2 violation detected")
 
     if twin_path.is_file():
         ttxt = twin_path.read_text(encoding="utf-8")
-        if re.search(r"9\s*/\s*9\s+PASS", ttxt, re.I):
-            errors.append("Layer B: Glyph twin misreports 5/9 empirical scoreboard as 9/9 PASS")
-        for req_tok in ("5/9", "P-B1", "P-B2", "P-C2", "P-C3", "symbol_optimality_never_entails_worth"):
+        for pid, expected_verdict in (
+            ("P-B4", "PASS"),
+            ("P-B5", "FAIL"),
+            ("P-C4", "FAIL"),
+            ("P-C5", "PASS"),
+            ("P-R1", "FAIL"),
+            ("P-R2", "PASS"),
+            ("P-R3", "PASS"),
+            ("P-R4", "FAIL"),
+        ):
+            if not re.search(rf"\|\s*\*\*`{pid}`[^|]*\|\s*\*\*{expected_verdict}\*\*", ttxt):
+                errors.append(f"Layer B: Glyph twin table missing or flipped verdict for `{pid}` (expected {expected_verdict})")
+        if re.search(r"9\s*/\s*9\s+PASS|8\s*/\s*8\s+PASS", ttxt, re.I):
+            errors.append("Layer B: Glyph twin misreports 5/9 or 4/8 empirical scoreboard")
+        for req_tok in ("5/9", "7/8", "4/8", "P-B1", "P-B2", "P-C2", "P-C3", "P-C2-4", "P-B4", "P-B5", "P-C4", "P-C5", "P-R1", "P-R2", "P-R3", "P-R4", "symbol_optimality_never_entails_worth"):
             if req_tok not in ttxt and req_tok.replace("/", " / ") not in ttxt:
                 errors.append(f"Layer B: Glyph twin missing required Rule-2 / Firewall-2 marker {req_tok!r}")
-        for lit in REQUIRED_EMPIRICAL_LITERALS:
+        for lit in REQUIRED_EMPIRICAL_LITERALS + REQUIRED_MC3_R2_LITERALS + REQUIRED_MC4_LITERALS:
             if lit not in ttxt:
-                errors.append(f"Layer B: Glyph twin missing verified MC3 empirical literal {lit!r}")
+                errors.append(f"Layer B: Glyph twin missing verified MC3/MC3-R2/MC4 empirical literal {lit!r}")
+        if "0.2056" in ttxt:
+            errors.append("Layer B: Glyph twin contains stale uncovered control value 0.2056 (expected 0.2148)")
 
     return errors, stats
 
@@ -544,6 +881,8 @@ def main() -> int:
         "declarations_verified": len(manifest["declarations"]),
         "external_anchors_verified": len(manifest.get("external_anchors", [])),
         "mc3_scoreboard": f"{manifest['mc3_empirical']['passed']}/{manifest['mc3_empirical']['total']}",
+        "mc3_r2_scoreboard": f"{manifest['mc3_r2_empirical']['passed']}/{manifest['mc3_r2_empirical']['total']}",
+        "mc4_scoreboard": f"{manifest['mc4_empirical']['passed']}/{manifest['mc4_empirical']['total']}",
         "stats": stats,
         "errors": all_errors,
     }
