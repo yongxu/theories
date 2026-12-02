@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2514,
-    "distinct_byte_contents": 2132,
+    "lean_paths": 2519,
+    "distinct_byte_contents": 2137,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1325
+      "working-source": 1330
     },
-    "working_named_theorem_lemma_occurrences": 43036,
-    "working_explicit_named_declaration_occurrences": 63947,
+    "working_named_theorem_lemma_occurrences": 43244,
+    "working_explicit_named_declaration_occurrences": 64243,
     "working_groups": {
       "abstraction": 45,
-      "becoming-core": 580,
-      "becoming-periphery": 117,
+      "becoming-core": 582,
+      "becoming-periphery": 120,
       "becoming-ring": 19,
       "concern": 15,
       "core": 151,
@@ -7939,7 +7939,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
-      "sha256": "1830326508df368d872d3b1aaa9df856eee8d0ee6e9c29ccd12b65d33c0b2ab5",
+      "sha256": "652b8f21e469276f002e80b7720f6fefe21d6731a67f860cb6a3e1717c5a6abb",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -8506,6 +8506,28 @@
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticBlockViability.lean",
+      "sha256": "3960bbc8f3e37fb77836a936737bb68535d72cddd775705510de7145e76df737",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticDiagonal.lean",
+      "sha256": "fbc1e4c295215b93aac3f39c403c7ffade6ba76119a0240e11eaee48c6c42b49",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -21546,6 +21568,36 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp4-next-step-2026-11-30/lanes/perron2/REPORT.md",
         "theories/becoming/chapters/08-METHOD.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum.lean",
+      "sha256": "bbcb20b090507d2aeebf8e80b97fbe7447b5c63297c3c849b8a4f92c02369917",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean",
+      "sha256": "2e2758b08018367fbde6a01cf101b4f96566e209e9d3a1ec1d31a8772c9f4ffd",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/SharedObservationGeometry.lean",
+      "sha256": "c0a17a4961d69eb15d116d5e0b89435edc7a42c421773726ca8de647def73111",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -86806,617 +86858,6 @@
       },
       "print_axioms_commands": 0
     },
-    "1830326508df368d872d3b1aaa9df856eee8d0ee6e9c29ccd12b65d33c0b2ab5": {
-      "byte_size": 550813,
-      "line_count": 5892,
-      "imports": [
-        "Becoming.Grammar",
-        "Becoming.GrammarReadings",
-        "Becoming.GrammarMap",
-        "Becoming.GrammarTesting",
-        "Becoming.GrammarCandidates",
-        "Becoming.MapInstances",
-        "Becoming.MapRegions",
-        "Becoming.GrammarLaws",
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.DissipativeOpen",
-        "Becoming.Kernel.Enriched",
-        "Becoming.Kernel.Diagonal",
-        "Becoming.Kernel.FiniteCounting",
-        "Becoming.GrammarConditionals",
-        "Becoming.CommonResponse",
-        "Becoming.GrammarTransport",
-        "Becoming.ShownOrder",
-        "Becoming.World",
-        "Becoming.Witnesses",
-        "Becoming.Frame",
-        "Becoming.Laws",
-        "Becoming.Labelled",
-        "Becoming.Inquiry",
-        "Becoming.Derivation",
-        "Becoming.ClassifiedBeliefProcesses",
-        "Becoming.MoveOutcomeProcesses",
-        "Becoming.Recurrence",
-        "Becoming.Diagonal",
-        "Becoming.Context",
-        "Becoming.ContextArrivalTraces",
-        "Becoming.Quantum",
-        "Becoming.Renewal",
-        "Becoming.Dependence",
-        "Becoming.Restoration",
-        "Becoming.Horizon",
-        "Becoming.Joint",
-        "Becoming.Experiment",
-        "Becoming.Mechanism",
-        "Becoming.Unfolding",
-        "Becoming.LawAlongRun",
-        "Becoming.Irreversibility",
-        "Becoming.Histories",
-        "Becoming.Branching",
-        "Becoming.Listing",
-        "Becoming.Stuttering",
-        "Becoming.Reordering",
-        "Becoming.IdleRemoval",
-        "Becoming.OrderNormal",
-        "Becoming.OneStep",
-        "Becoming.Weighted",
-        "Becoming.Transmission",
-        "Becoming.Succession",
-        "Becoming.Attraction",
-        "Becoming.Substitution",
-        "Becoming.Arising",
-        "Becoming.Flow",
-        "Becoming.LevelsRelated",
-        "Becoming.Stock",
-        "Becoming.Change",
-        "Becoming.Population",
-        "Becoming.Identity",
-        "Becoming.Persistence",
-        "Becoming.ContinuedClasses",
-        "Becoming.RelationalIdentity",
-        "Becoming.WorldRepresentation",
-        "Becoming.Wholes",
-        "Becoming.Dissipation",
-        "Becoming.Locality",
-        "Becoming.Seeking",
-        "Becoming.Roles",
-        "Becoming.LabelledRoles",
-        "Becoming.Reserve",
-        "Becoming.Evolution",
-        "Becoming.Capture",
-        "Becoming.SelectionTerm",
-        "Becoming.Reproduction",
-        "Becoming.SelectionLevels",
-        "Becoming.GroupEnding",
-        "Becoming.RootForms",
-        "Becoming.Founding",
-        "Becoming.Drift",
-        "Becoming.Space",
-        "Becoming.Premises",
-        "Becoming.Sampling",
-        "Becoming.Tower",
-        "Becoming.Openness",
-        "Becoming.Decidedness",
-        "Becoming.Refinement",
-        "Becoming.PredicateIteration",
-        "Becoming.RisingIteration",
-        "Becoming.CensusTable",
-        "Becoming.Counting",
-        "Becoming.Standing",
-        "Becoming.Resolution",
-        "Becoming.Amounts",
-        "Becoming.LeastLoss",
-        "Becoming.WholeAmounts",
-        "Becoming.InAmounts",
-        "Becoming.Entropy",
-        "Becoming.SelectionPace",
-        "Becoming.Units",
-        "Becoming.Imbalance",
-        "Becoming.Continuity",
-        "Becoming.Continuation",
-        "Becoming.RenewalFlow",
-        "Becoming.Admission",
-        "Becoming.Exclusion",
-        "Becoming.Exhaustion",
-        "Becoming.Regions",
-        "Becoming.EventualWidening",
-        "Becoming.ReachableRanges",
-        "Becoming.HeldPossible",
-        "Becoming.Tasks",
-        "Becoming.CausalGrowth",
-        "Becoming.Presence",
-        "Becoming.ReorderingGrowth",
-        "Becoming.FreeEnergyGuarantees",
-        "Becoming.Blanket",
-        "Becoming.BlanketWeights",
-        "Becoming.BlanketCouplings",
-        "Becoming.LumpedSeeking",
-        "Becoming.FreeEnergyCounting",
-        "Becoming.ModelStatements",
-        "Becoming.Growth",
-        "Becoming.Retaining",
-        "Becoming.OwnWidening",
-        "Becoming.Clearing",
-        "Becoming.Extension",
-        "Becoming.Metaethics",
-        "Becoming.Lifting",
-        "Becoming.Ranking",
-        "Becoming.ActiveReading",
-        "Becoming.LossMatching",
-        "Becoming.StrictTransport",
-        "Becoming.MatchedCourses",
-        "Becoming.Correspondence",
-        "Becoming.Descent",
-        "Becoming.Standpoints",
-        "Becoming.EvaluativeIndependence",
-        "Becoming.Significance",
-        "Becoming.ValuationFrames",
-        "Becoming.RelativePosition",
-        "Becoming.PositionTerms",
-        "Becoming.Interdependence",
-        "Becoming.Feeding",
-        "Becoming.Feedback",
-        "Becoming.BoundedSignificance",
-        "Becoming.Cuts",
-        "Becoming.EdgeClosure",
-        "Becoming.SeedReach",
-        "Becoming.ScopedReach",
-        "Becoming.Boundaries",
-        "Becoming.ConveyanceBoundaries",
-        "Becoming.BalanceRegions",
-        "Becoming.Weightings",
-        "Becoming.Relevance",
-        "Becoming.Testing",
-        "Becoming.Runaway",
-        "Becoming.Response",
-        "Becoming.TimedResponse",
-        "Becoming.CensusFirewall",
-        "Becoming.Latency",
-        "Becoming.FiniteCycles",
-        "Becoming.Centers",
-        "Becoming.Counterfactual",
-        "Becoming.Regrouping",
-        "Becoming.Selection",
-        "Becoming.Learning",
-        "Becoming.Unread",
-        "Becoming.Cascade",
-        "Becoming.ReachedCascade",
-        "Becoming.RevisionRoutes",
-        "Becoming.ReadStages",
-        "Becoming.PropositionIdentity",
-        "Becoming.Hexagrams",
-        "Becoming.HexagramPlaces",
-        "Becoming.HexagramLaws",
-        "Becoming.HexagramSites",
-        "Becoming.HexagramSequences",
-        "Becoming.Withholding",
-        "Becoming.LoopReturn",
-        "Becoming.Pace",
-        "Becoming.RuleCapture",
-        "Becoming.ClosedCapture",
-        "Becoming.RuleShaping",
-        "Becoming.ChoiceCountCapture",
-        "Becoming.DrawnShaping",
-        "Becoming.DrawnReplacement",
-        "Becoming.ReadInTime",
-        "Becoming.PoolFromCourse",
-        "Becoming.PatternPassing",
-        "Becoming.JointKeeping",
-        "Becoming.KeepableStep",
-        "Becoming.Undecided",
-        "Becoming.Junctures",
-        "Becoming.Commuting",
-        "Becoming.WeightedCommuting",
-        "Becoming.HexagramCommuting",
-        "Becoming.Tolerance",
-        "Becoming.Revision",
-        "Becoming.Contacts",
-        "Becoming.RegroupingSelection",
-        "Becoming.ReferencePlan",
-        "Becoming.ContinuingRevision",
-        "Becoming.Description",
-        "Becoming.Identification",
-        "Becoming.Learnable",
-        "Becoming.Assurance",
-        "Becoming.AssurancePlans",
-        "Becoming.Integers",
-        "Becoming.Segmentation",
-        "Becoming.Readout",
-        "Becoming.Dephasing",
-        "Becoming.ProjectedLaws",
-        "Becoming.JointPhase",
-        "Becoming.SummaryFutures",
-        "Becoming.Gated",
-        "Becoming.Viability",
-        "Becoming.Keeping",
-        "Becoming.ReflexivePrediction",
-        "Becoming.Prelude",
-        "Becoming.CoreHelpers",
-        "Becoming.Ideals",
-        "Becoming.ContingentPlans",
-        "Becoming.Actuation",
-        "Becoming.TreeSearch",
-        "Becoming.Dispatch",
-        "Becoming.FaultEnvelopes",
-        "Becoming.Transactions",
-        "Becoming.Reconfiguration",
-        "Becoming.PooledEnvelopes",
-        "Becoming.WitnessRefinement",
-        "Becoming.WitnessRefinementRuns",
-        "Becoming.ChanceFloors",
-        "Becoming.IntegerOrder",
-        "Becoming.Acceptance",
-        "Becoming.ControlKernel",
-        "Becoming.ObservedControl",
-        "Becoming.GuardHorizon",
-        "Becoming.OpenedCorrection",
-        "Becoming.Countdown",
-        "Becoming.Lasting",
-        "Becoming.Copying",
-        "Becoming.Retrodiction",
-        "Becoming.CrossSituational",
-        "Becoming.Likeness",
-        "Becoming.Distinguishing",
-        "Becoming.JointPlans",
-        "Becoming.Composition",
-        "Becoming.Joining",
-        "Becoming.Granularity",
-        "Becoming.HistoryLanguages",
-        "Becoming.HistoryIdeals",
-        "Becoming.HistoryIdealsTraces",
-        "Becoming.Verification",
-        "Becoming.RecordExtension",
-        "Becoming.EventualWideningInstances",
-        "Becoming.ComparingCourses",
-        "Becoming.WideningOrder",
-        "Becoming.Coverage",
-        "Becoming.Presentations",
-        "Becoming.Carriers",
-        "Becoming.BranchingCorrespondence",
-        "Becoming.JointCorrespondence",
-        "Becoming.ListFootprints",
-        "Becoming.Fragments",
-        "Becoming.LocalUnits",
-        "Becoming.JoiningContexts",
-        "Becoming.JoiningCodes",
-        "Becoming.JoiningRoles",
-        "Becoming.Postponement",
-        "Becoming.OpeningCarrier",
-        "Becoming.Novelty",
-        "Becoming.Reading",
-        "Becoming.PlaceTransitionNets",
-        "Becoming.SharedCodes",
-        "Becoming.CountedCodes",
-        "Becoming.ExchangePremises",
-        "Becoming.OverExchange",
-        "Becoming.Readings",
-        "Becoming.MoveFormation",
-        "Becoming.Sensitivity",
-        "Becoming.Tail",
-        "Becoming.Courses",
-        "Becoming.Parting",
-        "Becoming.Onward",
-        "Becoming.Typicality",
-        "Becoming.ConditionalWeights",
-        "Becoming.BalancedRuin",
-        "Becoming.Situations",
-        "Becoming.Propagation",
-        "Becoming.Regulation",
-        "Becoming.ReadingAge",
-        "Becoming.FixedShareReading",
-        "Becoming.ReadingNoise",
-        "Becoming.ReadingWindow",
-        "Becoming.ReadingSchedule",
-        "Becoming.BandRest",
-        "Becoming.RegimeMargin",
-        "Becoming.RunTurns",
-        "Becoming.LeftOfRenewal",
-        "Becoming.TurnsBothWays",
-        "Becoming.RingTurns",
-        "Becoming.DrawHistory",
-        "Becoming.RoomNet",
-        "Becoming.RoomRuns",
-        "Becoming.ReaderRebuilding",
-        "Becoming.RuleRebuilding",
-        "Becoming.ListingRefutations",
-        "Becoming.Loops",
-        "Becoming.Remainder",
-        "Becoming.Routes",
-        "Becoming.Closing",
-        "Becoming.Thresholds",
-        "Becoming.Observation",
-        "Becoming.Frequency",
-        "Becoming.MutualDependence",
-        "Becoming.Gain",
-        "Becoming.KeepingWidening",
-        "Becoming.RenewalOpening",
-        "Becoming.SelectionShift",
-        "Becoming.LineageRegions",
-        "Becoming.LineageRegimes",
-        "Becoming.LineageDrawdown",
-        "Becoming.WideningOnTheMap",
-        "Becoming.Gluing",
-        "Becoming.Runs",
-        "Becoming.CourseWorlds",
-        "Becoming.LearnableRuns",
-        "Becoming.PartialReadout",
-        "Becoming.CodeAcquisition",
-        "Becoming.RouteFormation",
-        "Becoming.ResponseLearning",
-        "Becoming.LearnedGrouping",
-        "Becoming.ParityReadings",
-        "Becoming.FinerTraces",
-        "Becoming.HistorySums",
-        "Becoming.FormedLoops",
-        "Becoming.AttractionRuns",
-        "Becoming.ContactCourses",
-        "Becoming.ContextualRuns",
-        "Becoming.ContinuingRuns",
-        "Becoming.CopyCourses",
-        "Becoming.CounterfactualRuns",
-        "Becoming.CouplingTraces",
-        "Becoming.CourseRoles",
-        "Becoming.HorizonWebs",
-        "Becoming.IdentificationRuns",
-        "Becoming.LastingRuns",
-        "Becoming.LearningRuns",
-        "Becoming.ListedWebs",
-        "Becoming.ReferencePlanTraces",
-        "Becoming.RouteTraces",
-        "Becoming.SeekingRuns",
-        "Becoming.SelectionRuns",
-        "Becoming.SensitivityWebs",
-        "Becoming.SituationTraces",
-        "Becoming.StrengthFlows",
-        "Becoming.TypicalRuns",
-        "Becoming.WeightedTraces",
-        "Becoming.LevelCoupling",
-        "Becoming.Interleavings",
-        "Becoming.CensusCounts",
-        "Becoming.CensusBinding",
-        "Becoming.Unrolling",
-        "Becoming.Labels",
-        "Becoming.Enough",
-        "Becoming.Settling",
-        "Becoming.LastChange",
-        "Becoming.LimitVerification",
-        "Becoming.SelectionGap",
-        "Becoming.SelectionReach",
-        "Becoming.UnitMatchings",
-        "Becoming.UnreadStandings",
-        "Becoming.UnreadUnderExchange",
-        "Becoming.DrawnBeyond",
-        "Becoming.ExcessElsewhere",
-        "Becoming.WindowedWaiting",
-        "Becoming.PairSelection",
-        "Becoming.PairFlow",
-        "Becoming.PairChance",
-        "Becoming.JointDraw",
-        "Becoming.Optimum",
-        "Becoming.OptimumSeason",
-        "Becoming.CoupledDrawers",
-        "Becoming.SetPointOptimum",
-        "Becoming.SelectionPool",
-        "Becoming.SampledSelection",
-        "Becoming.PoolResponse",
-        "Becoming.Training",
-        "Becoming.PoolCourse",
-        "Becoming.Rejoining",
-        "Becoming.Lexical",
-        "Becoming.Frontier",
-        "Becoming.FrontierFrames",
-        "Becoming.FrontierWorlds",
-        "Becoming.Direction",
-        "Becoming.ScoreRepresentation",
-        "Becoming.Alternatives",
-        "Becoming.Bundles",
-        "Becoming.ActivationCapacity",
-        "Becoming.Narrowing",
-        "Becoming.NarrowingRuns",
-        "Becoming.SurvivingDraws",
-        "Becoming.UnseenOnAverage",
-        "Becoming.FreeMass",
-        "Becoming.SeekingOffSupport",
-        "Becoming.VotedElimination",
-        "Becoming.ReadingLoop",
-        "Becoming.RevisionPlans",
-        "Becoming.HeldForReading",
-        "Becoming.RuleAndWeighing",
-        "Becoming.ListingValuation",
-        "Becoming.SecuredContent",
-        "Becoming.ProfileReach",
-        "Becoming.RenewalBound",
-        "Becoming.Handoff",
-        "Becoming.RuleHandoff",
-        "Becoming.GrammarCourse",
-        "Becoming.GrammarRegularity",
-        "Becoming.ProcessRepresentation",
-        "Becoming.GrammarScope",
-        "Becoming.GrammarCases",
-        "Becoming.GrammarCrossing",
-        "Becoming.PremiseWitnesses",
-        "Becoming.PremisesTogether",
-        "Becoming.GrammarPath",
-        "Becoming.GuardedStep",
-        "Becoming.RoutesToC",
-        "Becoming.FlowCenters",
-        "Becoming.PersistingChoices",
-        "Becoming.BeyondCoupling",
-        "Becoming.OwnClass",
-        "Becoming.ConditionInTime",
-        "Becoming.ReadingsPersist",
-        "Becoming.FromTheDynamics",
-        "Becoming.ReadOffInTime",
-        "Becoming.TurningInTime",
-        "Becoming.LevelAlone",
-        "Becoming.WayUnderARule",
-        "Becoming.LineOnAStock",
-        "Becoming.WayOfUnits",
-        "Becoming.LineOnAStockCases",
-        "Becoming.ReadingsSpread",
-        "Becoming.SignificanceStatements",
-        "Becoming.AdaptiveLoops",
-        "Becoming.PacedStock",
-        "Becoming.MultiScaleViability",
-        "Becoming.OpenComposition",
-        "Becoming.PolyComposition",
-        "Becoming.CausalAbstraction",
-        "Becoming.ActiveInquiryLoop",
-        "Becoming.TransformativeViability",
-        "Becoming.StockFlowBridge",
-        "Becoming.EndogenousTurning",
-        "Becoming.UnifiedDrawdown",
-        "Becoming.SelectionHorizon",
-        "Becoming.WholeFlows",
-        "Becoming.WhatLasts",
-        "Becoming.MovingWholes",
-        "Becoming.JoinedInTime",
-        "Becoming.WholesLasting",
-        "Becoming.WholesLastingChecks",
-        "Becoming.FoundedWholes",
-        "Becoming.FoundedWholesEnding",
-        "Becoming.NeededParts",
-        "Becoming.FoundedWholesCases",
-        "Becoming.FoundedWholesLimits",
-        "Becoming.UnitsOfSelection",
-        "Becoming.GroupMixing",
-        "Becoming.GroupReturns",
-        "Becoming.NormalEquations",
-        "Becoming.CovariationUnits",
-        "Becoming.SampledGenerations",
-        "Becoming.SampledFixation",
-        "Becoming.LineageInflow",
-        "Becoming.LineageInflowCases",
-        "Becoming.SelectionPaceCarriers",
-        "Becoming.StepsAhead",
-        "Becoming.ReadingsSelected",
-        "Becoming.EvolutionaryDrawdown",
-        "Becoming.ScopeDynamics",
-        "Becoming.EndogenousOrder",
-        "Becoming.AlignmentSpine",
-        "Becoming.LockedReserve",
-        "Becoming.LockedReserveCases",
-        "Becoming.SpineLockedReserve",
-        "Becoming.MasterSpine",
-        "Becoming.RelSpan",
-        "Becoming.OplaxHistory",
-        "Becoming.DoubleKernel",
-        "Becoming.EndogenousEmergence",
-        "Becoming.EndogenousDetectionRace",
-        "Becoming.OpenEndedComposition",
-        "Becoming.PremiseRecognition",
-        "Becoming.PerformativeRecognition",
-        "Becoming.CausalConeDownstream",
-        "Becoming.HandoffOptionEntry",
-        "Becoming.SeamLoop",
-        "Becoming.SeamLoopSwitchoverBridge",
-        "Becoming.EndogenousHeadroomDP",
-        "Becoming.PulseSiteCapDiscovery",
-        "Becoming.AffectedPartyVerification",
-        "Becoming.DynamicSiteCapDiscovery",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.EvaluativeBridge",
-        "Becoming.MultiScaleTowerBridge",
-        "Becoming.LaxChain",
-        "Becoming.LaxChainWitness",
-        "Becoming.OplaxHistoryBridges",
-        "Becoming.PolyCompositionCore",
-        "Becoming.OpenLaxComposition",
-        "Becoming.SealedLaxComposition",
-        "Becoming.StridedLaxComposition",
-        "Becoming.LaxCoarsening",
-        "Becoming.StrideTube",
-        "Becoming.FamilyLaxViability",
-        "Becoming.OpenEndedTransformBridge",
-        "Becoming.UnifiedDrawdownBridges",
-        "Becoming.RecognitionRaceBridges",
-        "Becoming.StrainWorldConeBridge",
-        "Becoming.DownstreamFirewall",
-        "Becoming.CausalConeScopeBridge",
-        "Becoming.StrainWorldCore",
-        "Becoming.PaceCore",
-        "Becoming.LumpingCore",
-        "Becoming.WayStepCore",
-        "Becoming.StockFlowCore",
-        "Becoming.SelectionPoolCore",
-        "Becoming.DeadlineCore",
-        "Becoming.FormedKinds",
-        "Becoming.ExtensionOverExchange",
-        "Becoming.RuinAndTime",
-        "Becoming.PooledDraws",
-        "Becoming.JudgingTogether",
-        "Becoming.CascadeError",
-        "Becoming.ArrowAggregation",
-        "Becoming.Reversal",
-        "Becoming.Measure",
-        "Becoming.PairForgiveness",
-        "Becoming.AnsweredBreach",
-        "Becoming.PassingOn",
-        "Becoming.KeptAllAlong",
-        "Becoming.Soundness",
-        "Becoming.DivisionAcrossConditions",
-        "Becoming.StandpointReports",
-        "Becoming.OneEndWhateverOrder",
-        "Becoming.SinkTriangleFirings",
-        "Becoming.NamesLostInATotal",
-        "Becoming.TwoCycles",
-        "Becoming.DeliveryThroughBranches",
-        "Becoming.LobFrame",
-        "Becoming.LobDerivability",
-        "Becoming.ModalAgents",
-        "Becoming.StrategyProof",
-        "Becoming.RightsAndUnanimity",
-        "Becoming.ScaleTypes",
-        "Becoming.LevelComparability",
-        "Becoming.PooledShares",
-        "Becoming.PooledSelection",
-        "Becoming.Unilateral",
-        "Becoming.Equilibria",
-        "Becoming.RequisiteVariety",
-        "Becoming.ShareMixing",
-        "Becoming.Hysteresis",
-        "Becoming.Correlation",
-        "Becoming.WebEnsembles",
-        "Becoming.OpenGames",
-        "Becoming.OpenGamesOneShot",
-        "Becoming.PerfectInTurn",
-        "Becoming.PerfectStopping",
-        "Becoming.RobustReading",
-        "Becoming.ShortDescriptions",
-        "Becoming.LinearGluing",
-        "Becoming.FieldElimination",
-        "Becoming.LinearGluingCases",
-        "Becoming.CircleAggregation",
-        "Becoming.ConleySplit",
-        "Becoming.NoFreeSearch",
-        "Becoming.InternalModel",
-        "Becoming.ConleyResolution",
-        "Becoming.TreeThreshold",
-        "Becoming.GridFixedPoint",
-        "Becoming.DescriptionComplexity",
-        "Becoming.InternalModelSufficiency",
-        "Becoming.ListedReadings",
-        "Becoming.ConleyListed",
-        "Becoming.TreeSubcritical",
-        "Becoming.GridSperner",
-        "Becoming.DescriptionPairing",
-        "Becoming.HaltingGap",
-        "Becoming.SchemeFamily",
-        "Becoming.SchemeUniversal",
-        "Becoming.WebSubcritical",
-        "Becoming.TreeWeb"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "18318193778d1af554eefd612f3e2e9bfa0f299c9f1e41a497067daee7132873": {
       "byte_size": 17742,
       "line_count": 386,
@@ -136508,6 +135949,827 @@
       },
       "print_axioms_commands": 0
     },
+    "2e2758b08018367fbde6a01cf101b4f96566e209e9d3a1ec1d31a8772c9f4ffd": {
+      "byte_size": 143084,
+      "line_count": 2780,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Order.Zorn",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Tactic",
+        "Becoming.Kernel.DissipativeOpen",
+        "OperationalSpace.DonskerVaradhan",
+        "OperationalSpace.WillemsDissipative"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ResourceOrder",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "ResourceOrder.nsmul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "ResourceOrder.ofNat",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.ofNat",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "ResourceOrder.npow",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.npow",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.le_of_eq",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.le_of_eq",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.add_left_comm",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.add_left_comm",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.add_four",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.add_four",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.ofNat_eq_rec",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.ofNat_eq_rec",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_zero",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_zero",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_add",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_add_arg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_add_arg",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_mul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_mul",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.mul_nsmul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.mul_nsmul",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_mul_left",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_mul_left",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_eq_mul_ofNat",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_eq_mul_ofNat",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_le_nsmul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_le_nsmul",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_le_nsmul_of_le",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_le_nsmul_of_le",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.le_nsmul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.le_nsmul",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "ResourceOrder.NonCollapsing",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.NonCollapsing",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.collapsing_le_all",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.collapsing_le_all",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nonCollapsing_ofNat_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nonCollapsing_ofNat_add",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "ResourceOrder.toMulOrderedScale",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.toMulOrderedScale",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "toMulOrderedScale_interchange",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.toMulOrderedScale_interchange",
+          "line": 234
+        },
+        {
+          "kind": "structure",
+          "name": "SpectralPoint",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralPoint.ext",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.ext",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralPoint.eval_nonneg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_nonneg",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralPoint.eval_nsmul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_nsmul",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralPoint.eval_ofNat",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_ofNat",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralPoint.eval_npow",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_npow",
+          "line": 276
+        },
+        {
+          "kind": "def",
+          "name": "natLogRate",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.natLogRate",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "logRate",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.logRate",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "AsymptoticLe",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.AsymptoticLe",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "asymptoticLe_implies_spectral_le",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.asymptoticLe_implies_spectral_le",
+          "line": 299
+        },
+        {
+          "kind": "def",
+          "name": "spectralSet",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.spectralSet",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralPoint.eval_mem_spectralSet",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_mem_spectralSet",
+          "line": 348
+        },
+        {
+          "kind": "def",
+          "name": "SpectralPoint.ofMem",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.ofMem",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "isCompact_spectralSet",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.isCompact_spectralSet",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "LocRaw",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.LocRaw",
+          "line": 408
+        },
+        {
+          "kind": "def",
+          "name": "locRawLe",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "locRawLe_refl",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe_refl",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "locRawLe_trans",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe_trans",
+          "line": 422
+        },
+        {
+          "kind": "def",
+          "name": "locRawEquiv",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawEquiv",
+          "line": 458
+        },
+        {
+          "kind": "def",
+          "name": "locSetoid",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSetoid",
+          "line": 462
+        },
+        {
+          "kind": "def",
+          "name": "LocFrac",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.LocFrac",
+          "line": 471
+        },
+        {
+          "kind": "def",
+          "name": "locOf",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locOf",
+          "line": 475
+        },
+        {
+          "kind": "def",
+          "name": "locZero",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locZero",
+          "line": 479
+        },
+        {
+          "kind": "def",
+          "name": "locOne",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locOne",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "locRawLe_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe_add",
+          "line": 486
+        },
+        {
+          "kind": "def",
+          "name": "locAdd",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locAdd",
+          "line": 524
+        },
+        {
+          "kind": "theorem",
+          "name": "locRawLe_neg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe_neg",
+          "line": 533
+        },
+        {
+          "kind": "def",
+          "name": "locNeg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locNeg",
+          "line": 543
+        },
+        {
+          "kind": "def",
+          "name": "locSub",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSub",
+          "line": 549
+        },
+        {
+          "kind": "theorem",
+          "name": "locRawLe_smulNat",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe_smulNat",
+          "line": 552
+        },
+        {
+          "kind": "def",
+          "name": "locSmul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul",
+          "line": 565
+        },
+        {
+          "kind": "theorem",
+          "name": "locRawLe_mul_left",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe_mul_left",
+          "line": 618
+        },
+        {
+          "kind": "theorem",
+          "name": "locRawLe_mul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locRawLe_mul",
+          "line": 644
+        },
+        {
+          "kind": "def",
+          "name": "locMul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locMul",
+          "line": 706
+        },
+        {
+          "kind": "def",
+          "name": "locLe",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locLe",
+          "line": 715
+        },
+        {
+          "kind": "def",
+          "name": "locCone",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locCone",
+          "line": 722
+        },
+        {
+          "kind": "theorem",
+          "name": "locAdd_comm",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locAdd_comm",
+          "line": 725
+        },
+        {
+          "kind": "theorem",
+          "name": "locAdd_assoc",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locAdd_assoc",
+          "line": 736
+        },
+        {
+          "kind": "theorem",
+          "name": "locZero_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locZero_add",
+          "line": 800
+        },
+        {
+          "kind": "theorem",
+          "name": "locAdd_zero",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locAdd_zero",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "locAdd_neg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locAdd_neg",
+          "line": 812
+        },
+        {
+          "kind": "theorem",
+          "name": "locNeg_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locNeg_add",
+          "line": 828
+        },
+        {
+          "kind": "theorem",
+          "name": "locSub_self",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSub_self",
+          "line": 832
+        },
+        {
+          "kind": "theorem",
+          "name": "locNeg_neg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locNeg_neg",
+          "line": 836
+        },
+        {
+          "kind": "theorem",
+          "name": "locNeg_add_distrib",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locNeg_add_distrib",
+          "line": 843
+        },
+        {
+          "kind": "theorem",
+          "name": "locOf_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locOf_add",
+          "line": 852
+        },
+        {
+          "kind": "theorem",
+          "name": "locOf_mul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locOf_mul",
+          "line": 858
+        },
+        {
+          "kind": "theorem",
+          "name": "locMul_comm",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locMul_comm",
+          "line": 864
+        },
+        {
+          "kind": "theorem",
+          "name": "locMul_one",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locMul_one",
+          "line": 875
+        },
+        {
+          "kind": "theorem",
+          "name": "locOne_mul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locOne_mul",
+          "line": 883
+        },
+        {
+          "kind": "theorem",
+          "name": "locMul_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locMul_add",
+          "line": 887
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_nat_div",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_nat_div",
+          "line": 921
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_zero",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_zero",
+          "line": 969
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_right_zero",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_right_zero",
+          "line": 980
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_one",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_one",
+          "line": 987
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_neg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_neg",
+          "line": 997
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_nat_div_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_nat_div_add",
+          "line": 1029
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_sub_nat_div",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_sub_nat_div",
+          "line": 1053
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_add_left",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_add_left",
+          "line": 1112
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_add_right",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_add_right",
+          "line": 1164
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_mul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_mul",
+          "line": 1218
+        },
+        {
+          "kind": "theorem",
+          "name": "locMul_smul_right",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locMul_smul_right",
+          "line": 1300
+        },
+        {
+          "kind": "theorem",
+          "name": "locSmul_ofNat_one",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locSmul_ofNat_one",
+          "line": 1354
+        },
+        {
+          "kind": "theorem",
+          "name": "locCone_zero",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locCone_zero",
+          "line": 1364
+        },
+        {
+          "kind": "theorem",
+          "name": "locCone_one",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locCone_one",
+          "line": 1368
+        },
+        {
+          "kind": "theorem",
+          "name": "locCone_add",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locCone_add",
+          "line": 1374
+        },
+        {
+          "kind": "theorem",
+          "name": "locCone_smul_nonneg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locCone_smul_nonneg",
+          "line": 1385
+        },
+        {
+          "kind": "theorem",
+          "name": "locCone_mul",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locCone_mul",
+          "line": 1408
+        },
+        {
+          "kind": "theorem",
+          "name": "locLe_iff_sub_mem_locCone",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locLe_iff_sub_mem_locCone",
+          "line": 1431
+        },
+        {
+          "kind": "theorem",
+          "name": "locOf_mono",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locOf_mono",
+          "line": 1453
+        },
+        {
+          "kind": "theorem",
+          "name": "locCone_not_neg_one",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locCone_not_neg_one",
+          "line": 1459
+        },
+        {
+          "kind": "theorem",
+          "name": "locFrac_archimedean",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.locFrac_archimedean",
+          "line": 1468
+        },
+        {
+          "kind": "structure",
+          "name": "PartialRatFun",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.PartialRatFun",
+          "line": 1493
+        },
+        {
+          "kind": "theorem",
+          "name": "PartialRatFun.val_zero",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_zero",
+          "line": 1503
+        },
+        {
+          "kind": "theorem",
+          "name": "PartialRatFun.val_neg",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_neg",
+          "line": 1509
+        },
+        {
+          "kind": "theorem",
+          "name": "PartialRatFun.neg_mem",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.neg_mem",
+          "line": 1515
+        },
+        {
+          "kind": "theorem",
+          "name": "PartialRatFun.sub_mem",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.sub_mem",
+          "line": 1519
+        },
+        {
+          "kind": "theorem",
+          "name": "PartialRatFun.val_sub",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_sub",
+          "line": 1523
+        },
+        {
+          "kind": "theorem",
+          "name": "PartialRatFun.val_mono",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_mono",
+          "line": 1530
+        },
+        {
+          "kind": "def",
+          "name": "partialRatFun_extend_step",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.partialRatFun_extend_step",
+          "line": 1541
+        },
+        {
+          "kind": "theorem",
+          "name": "riesz_extension_rat",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.riesz_extension_rat",
+          "line": 1713
+        },
+        {
+          "kind": "def",
+          "name": "dualConeSet",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.dualConeSet",
+          "line": 1839
+        },
+        {
+          "kind": "theorem",
+          "name": "dualConeSet_mono",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.dualConeSet_mono",
+          "line": 1845
+        },
+        {
+          "kind": "theorem",
+          "name": "isCompact_dualConeSet",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.isCompact_dualConeSet",
+          "line": 1859
+        },
+        {
+          "kind": "def",
+          "name": "IsExtremeFace",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.IsExtremeFace",
+          "line": 1907
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_multiplicative_in_face",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.exists_multiplicative_in_face",
+          "line": 1914
+        },
+        {
+          "kind": "def",
+          "name": "partialRatFunOne",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne",
+          "line": 2164
+        },
+        {
+          "kind": "theorem",
+          "name": "partialRatFunOne_one_mem",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne_one_mem",
+          "line": 2231
+        },
+        {
+          "kind": "theorem",
+          "name": "partialRatFunOne_val_one",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne_val_one",
+          "line": 2235
+        },
+        {
+          "kind": "theorem",
+          "name": "partialRatFunOne_val_smul_one",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne_val_smul_one",
+          "line": 2255
+        },
+        {
+          "kind": "theorem",
+          "name": "spectrum_nonempty_iff",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.spectrum_nonempty_iff",
+          "line": 2263
+        },
+        {
+          "kind": "theorem",
+          "name": "collapsing_spectrum_empty",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.collapsing_spectrum_empty",
+          "line": 2301
+        },
+        {
+          "kind": "theorem",
+          "name": "ResourceOrder.nsmul_npow_le_of_nsmul_le",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder.nsmul_npow_le_of_nsmul_le",
+          "line": 2310
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_comparison_integer_multiple",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.strict_comparison_integer_multiple",
+          "line": 2335
+        },
+        {
+          "kind": "theorem",
+          "name": "strassen_fritz_strict_comparison",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison",
+          "line": 2516
+        },
+        {
+          "kind": "def",
+          "name": "unifPrior",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.unifPrior",
+          "line": 2531
+        },
+        {
+          "kind": "theorem",
+          "name": "unifPrior_isFullSupportPrior",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.unifPrior_isFullSupportPrior",
+          "line": 2535
+        },
+        {
+          "kind": "theorem",
+          "name": "scaled_logSumExp_eq_dv_add_log_card",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.scaled_logSumExp_eq_dv_add_log_card",
+          "line": 2545
+        },
+        {
+          "kind": "theorem",
+          "name": "spectral_sum_branch_bound",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.spectral_sum_branch_bound",
+          "line": 2567
+        },
+        {
+          "kind": "def",
+          "name": "resourceSum",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.resourceSum",
+          "line": 2578
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralPoint.eval_resourceSum",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_resourceSum",
+          "line": 2581
+        },
+        {
+          "kind": "theorem",
+          "name": "spectral_directSum_branch_bound",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.spectral_directSum_branch_bound",
+          "line": 2597
+        },
+        {
+          "kind": "theorem",
+          "name": "scaled_logSumExp_variational_sSup",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.scaled_logSumExp_variational_sSup",
+          "line": 2628
+        },
+        {
+          "kind": "def",
+          "name": "spectralReductionToWillems",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.spectralReductionToWillems",
+          "line": 2644
+        },
+        {
+          "kind": "theorem",
+          "name": "spectralReduction_sublevel_certifies_kernel",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.spectralReduction_sublevel_certifies_kernel",
+          "line": 2671
+        },
+        {
+          "kind": "def",
+          "name": "finNatResourceOrder",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.finNatResourceOrder",
+          "line": 2699
+        },
+        {
+          "kind": "def",
+          "name": "finNatCoordSpectralPoint",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.finNatCoordSpectralPoint",
+          "line": 2742
+        },
+        {
+          "kind": "theorem",
+          "name": "finNatResourceOrder_nonCollapsing",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.finNatResourceOrder_nonCollapsing",
+          "line": 2752
+        },
+        {
+          "kind": "theorem",
+          "name": "finNatResourceOrder_strict_witness",
+          "qualified_name_hint": "ResourceSpectrum.AsymptoticSpectrum.finNatResourceOrder_strict_witness",
+          "line": 2762
+        }
+      ],
+      "declaration_counts": {
+        "def": 34,
+        "structure": 3,
+        "theorem": 95
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "2e2f7429076db1dec4f6667d3c4346886665601f1bd5fac3bca2cf5520793a45": {
       "byte_size": 5236,
       "line_count": 99,
@@ -162075,6 +162337,373 @@
       ],
       "declaration_counts": {
         "def": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3960bbc8f3e37fb77836a936737bb68535d72cddd775705510de7145e76df737": {
+      "byte_size": 54590,
+      "line_count": 1069,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.MultiScaleViability"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "trace_epoch",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.trace_epoch",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_block_return",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalytic_block_return",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_block_excursion",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalytic_block_excursion",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "catalyticBlockSet",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalyticBlockSet",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_or_eq_of_le_nat",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.lt_or_eq_of_le_nat",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "catalyticBlockSet_closed",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalyticBlockSet_closed",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_block_gfp_viability",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalytic_block_gfp_viability",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "network_catalytic_block_gfp_viability",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.network_catalytic_block_gfp_viability",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "_root_.Becoming.SlackDist.rise",
+          "qualified_name_hint": "Becoming.SlackDist.rise",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "staticNatProcess",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.staticNatProcess",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "staticNatProcess_certificate",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.staticNatProcess_certificate",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "catalytic_block_to_laxSim",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalytic_block_to_laxSim",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_block_lax_kernel",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalytic_block_lax_kernel",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "catBuf",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf",
+          "line": 334
+        },
+        {
+          "kind": "def",
+          "name": "catAllowed",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catAllowed",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "strideTwo",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.strideTwo",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "strideTwo_strict",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.strideTwo_strict",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "mod2_add2",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mod2_add2",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_mod2",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.two_mul_mod2",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "mul2_add1_mod2",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mul2_add1_mod2",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "mul2_mod2",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mul2_mod2",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "succ_mod2_eq_one",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.succ_mod2_eq_one",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "succ_mod2_eq_zero",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.succ_mod2_eq_zero",
+          "line": 387
+        },
+        {
+          "kind": "theorem",
+          "name": "mod2_cases",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mod2_cases",
+          "line": 397
+        },
+        {
+          "kind": "def",
+          "name": "catEpoch",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catEpoch",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "catEpoch_step",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catEpoch_step",
+          "line": 408
+        },
+        {
+          "kind": "theorem",
+          "name": "catBuf_block_return",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf_block_return",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "catBuf_block_borrow",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf_block_borrow",
+          "line": 453
+        },
+        {
+          "kind": "def",
+          "name": "oscRun",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.oscRun",
+          "line": 480
+        },
+        {
+          "kind": "theorem",
+          "name": "catBuf_autonomous_epoch_ladder",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf_autonomous_epoch_ladder",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "catBuf_two_step_exact_return",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf_two_step_exact_return",
+          "line": 536
+        },
+        {
+          "kind": "theorem",
+          "name": "catBuf_two_step_excursion",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf_two_step_excursion",
+          "line": 572
+        },
+        {
+          "kind": "def",
+          "name": "catBuf_stride_two_symmetric_laxSim",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf_stride_two_symmetric_laxSim",
+          "line": 610
+        },
+        {
+          "kind": "theorem",
+          "name": "catBuf_stride_two_symmetric_kernel",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catBuf_stride_two_symmetric_kernel",
+          "line": 646
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_stride_two_strict_separation",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalytic_stride_two_strict_separation",
+          "line": 674
+        },
+        {
+          "kind": "inductive",
+          "name": "Phase3",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.Phase3",
+          "line": 794
+        },
+        {
+          "kind": "def",
+          "name": "handoffNet",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoffNet",
+          "line": 802
+        },
+        {
+          "kind": "def",
+          "name": "handoffAllowed",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoffAllowed",
+          "line": 834
+        },
+        {
+          "kind": "def",
+          "name": "strideThree",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.strideThree",
+          "line": 837
+        },
+        {
+          "kind": "theorem",
+          "name": "strideThree_strict",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.strideThree_strict",
+          "line": 839
+        },
+        {
+          "kind": "theorem",
+          "name": "mod3_add3",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mod3_add3",
+          "line": 845
+        },
+        {
+          "kind": "theorem",
+          "name": "three_mul_mod3",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.three_mul_mod3",
+          "line": 848
+        },
+        {
+          "kind": "theorem",
+          "name": "mul3_add1_mod3",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mul3_add1_mod3",
+          "line": 854
+        },
+        {
+          "kind": "theorem",
+          "name": "mul3_add2_mod3",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mul3_add2_mod3",
+          "line": 861
+        },
+        {
+          "kind": "theorem",
+          "name": "mul3_mod3",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.mul3_mod3",
+          "line": 868
+        },
+        {
+          "kind": "theorem",
+          "name": "succ_mod3_of_zero",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.succ_mod3_of_zero",
+          "line": 872
+        },
+        {
+          "kind": "theorem",
+          "name": "succ_mod3_of_one",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.succ_mod3_of_one",
+          "line": 877
+        },
+        {
+          "kind": "theorem",
+          "name": "succ_mod3_of_two",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.succ_mod3_of_two",
+          "line": 882
+        },
+        {
+          "kind": "def",
+          "name": "handoffEpoch",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoffEpoch",
+          "line": 892
+        },
+        {
+          "kind": "theorem",
+          "name": "handoffEpoch_step",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoffEpoch_step",
+          "line": 895
+        },
+        {
+          "kind": "def",
+          "name": "handoffPoolDraw",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoffPoolDraw",
+          "line": 914
+        },
+        {
+          "kind": "def",
+          "name": "handoffPoolSupply",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoffPoolSupply",
+          "line": 919
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_pool_draw_eq",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoff_pool_draw_eq",
+          "line": 924
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_pool_supply_eq",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoff_pool_supply_eq",
+          "line": 931
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_block_return",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoff_block_return",
+          "line": 938
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_block_borrow",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.handoff_block_borrow",
+          "line": 978
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_handoff_network_strict_separation",
+          "qualified_name_hint": "Becoming.CatalyticBlockViability.catalytic_handoff_network_strict_separation",
+          "line": 1024
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "inductive": 1,
+        "theorem": 40
       },
       "textual_markers": {
         "sorry": [],
@@ -285472,6 +286101,619 @@
         "def": 9,
         "theorem": 24
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "652b8f21e469276f002e80b7720f6fefe21d6731a67f860cb6a3e1717c5a6abb": {
+      "byte_size": 551633,
+      "line_count": 5896,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.GrammarReadings",
+        "Becoming.GrammarMap",
+        "Becoming.GrammarTesting",
+        "Becoming.GrammarCandidates",
+        "Becoming.MapInstances",
+        "Becoming.MapRegions",
+        "Becoming.GrammarLaws",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.GrammarConditionals",
+        "Becoming.CommonResponse",
+        "Becoming.GrammarTransport",
+        "Becoming.ShownOrder",
+        "Becoming.World",
+        "Becoming.Witnesses",
+        "Becoming.Frame",
+        "Becoming.Laws",
+        "Becoming.Labelled",
+        "Becoming.Inquiry",
+        "Becoming.Derivation",
+        "Becoming.ClassifiedBeliefProcesses",
+        "Becoming.MoveOutcomeProcesses",
+        "Becoming.Recurrence",
+        "Becoming.Diagonal",
+        "Becoming.Context",
+        "Becoming.ContextArrivalTraces",
+        "Becoming.Quantum",
+        "Becoming.Renewal",
+        "Becoming.Dependence",
+        "Becoming.Restoration",
+        "Becoming.Horizon",
+        "Becoming.Joint",
+        "Becoming.Experiment",
+        "Becoming.Mechanism",
+        "Becoming.Unfolding",
+        "Becoming.LawAlongRun",
+        "Becoming.Irreversibility",
+        "Becoming.Histories",
+        "Becoming.Branching",
+        "Becoming.Listing",
+        "Becoming.Stuttering",
+        "Becoming.Reordering",
+        "Becoming.IdleRemoval",
+        "Becoming.OrderNormal",
+        "Becoming.OneStep",
+        "Becoming.Weighted",
+        "Becoming.Transmission",
+        "Becoming.Succession",
+        "Becoming.Attraction",
+        "Becoming.Substitution",
+        "Becoming.Arising",
+        "Becoming.Flow",
+        "Becoming.LevelsRelated",
+        "Becoming.Stock",
+        "Becoming.Change",
+        "Becoming.Population",
+        "Becoming.Identity",
+        "Becoming.Persistence",
+        "Becoming.ContinuedClasses",
+        "Becoming.RelationalIdentity",
+        "Becoming.WorldRepresentation",
+        "Becoming.Wholes",
+        "Becoming.Dissipation",
+        "Becoming.Locality",
+        "Becoming.Seeking",
+        "Becoming.Roles",
+        "Becoming.LabelledRoles",
+        "Becoming.Reserve",
+        "Becoming.Evolution",
+        "Becoming.Capture",
+        "Becoming.SelectionTerm",
+        "Becoming.Reproduction",
+        "Becoming.SelectionLevels",
+        "Becoming.GroupEnding",
+        "Becoming.RootForms",
+        "Becoming.Founding",
+        "Becoming.Drift",
+        "Becoming.Space",
+        "Becoming.Premises",
+        "Becoming.Sampling",
+        "Becoming.Tower",
+        "Becoming.Openness",
+        "Becoming.Decidedness",
+        "Becoming.Refinement",
+        "Becoming.PredicateIteration",
+        "Becoming.RisingIteration",
+        "Becoming.CensusTable",
+        "Becoming.Counting",
+        "Becoming.Standing",
+        "Becoming.Resolution",
+        "Becoming.Amounts",
+        "Becoming.LeastLoss",
+        "Becoming.WholeAmounts",
+        "Becoming.InAmounts",
+        "Becoming.Entropy",
+        "Becoming.SelectionPace",
+        "Becoming.Units",
+        "Becoming.Imbalance",
+        "Becoming.Continuity",
+        "Becoming.Continuation",
+        "Becoming.RenewalFlow",
+        "Becoming.Admission",
+        "Becoming.Exclusion",
+        "Becoming.Exhaustion",
+        "Becoming.Regions",
+        "Becoming.EventualWidening",
+        "Becoming.ReachableRanges",
+        "Becoming.HeldPossible",
+        "Becoming.Tasks",
+        "Becoming.CausalGrowth",
+        "Becoming.Presence",
+        "Becoming.ReorderingGrowth",
+        "Becoming.FreeEnergyGuarantees",
+        "Becoming.Blanket",
+        "Becoming.BlanketWeights",
+        "Becoming.BlanketCouplings",
+        "Becoming.LumpedSeeking",
+        "Becoming.FreeEnergyCounting",
+        "Becoming.ModelStatements",
+        "Becoming.Growth",
+        "Becoming.Retaining",
+        "Becoming.OwnWidening",
+        "Becoming.Clearing",
+        "Becoming.Extension",
+        "Becoming.Metaethics",
+        "Becoming.Lifting",
+        "Becoming.Ranking",
+        "Becoming.ActiveReading",
+        "Becoming.LossMatching",
+        "Becoming.StrictTransport",
+        "Becoming.MatchedCourses",
+        "Becoming.Correspondence",
+        "Becoming.Descent",
+        "Becoming.Standpoints",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Significance",
+        "Becoming.ValuationFrames",
+        "Becoming.RelativePosition",
+        "Becoming.PositionTerms",
+        "Becoming.Interdependence",
+        "Becoming.Feeding",
+        "Becoming.Feedback",
+        "Becoming.BoundedSignificance",
+        "Becoming.Cuts",
+        "Becoming.EdgeClosure",
+        "Becoming.SeedReach",
+        "Becoming.ScopedReach",
+        "Becoming.Boundaries",
+        "Becoming.ConveyanceBoundaries",
+        "Becoming.BalanceRegions",
+        "Becoming.Weightings",
+        "Becoming.Relevance",
+        "Becoming.Testing",
+        "Becoming.Runaway",
+        "Becoming.Response",
+        "Becoming.TimedResponse",
+        "Becoming.CensusFirewall",
+        "Becoming.Latency",
+        "Becoming.FiniteCycles",
+        "Becoming.Centers",
+        "Becoming.Counterfactual",
+        "Becoming.Regrouping",
+        "Becoming.Selection",
+        "Becoming.Learning",
+        "Becoming.Unread",
+        "Becoming.Cascade",
+        "Becoming.ReachedCascade",
+        "Becoming.RevisionRoutes",
+        "Becoming.ReadStages",
+        "Becoming.PropositionIdentity",
+        "Becoming.Hexagrams",
+        "Becoming.HexagramPlaces",
+        "Becoming.HexagramLaws",
+        "Becoming.HexagramSites",
+        "Becoming.HexagramSequences",
+        "Becoming.Withholding",
+        "Becoming.LoopReturn",
+        "Becoming.Pace",
+        "Becoming.RuleCapture",
+        "Becoming.ClosedCapture",
+        "Becoming.RuleShaping",
+        "Becoming.ChoiceCountCapture",
+        "Becoming.DrawnShaping",
+        "Becoming.DrawnReplacement",
+        "Becoming.ReadInTime",
+        "Becoming.PoolFromCourse",
+        "Becoming.PatternPassing",
+        "Becoming.JointKeeping",
+        "Becoming.KeepableStep",
+        "Becoming.Undecided",
+        "Becoming.Junctures",
+        "Becoming.Commuting",
+        "Becoming.WeightedCommuting",
+        "Becoming.HexagramCommuting",
+        "Becoming.Tolerance",
+        "Becoming.Revision",
+        "Becoming.Contacts",
+        "Becoming.RegroupingSelection",
+        "Becoming.ReferencePlan",
+        "Becoming.ContinuingRevision",
+        "Becoming.Description",
+        "Becoming.Identification",
+        "Becoming.Learnable",
+        "Becoming.Assurance",
+        "Becoming.AssurancePlans",
+        "Becoming.Integers",
+        "Becoming.Segmentation",
+        "Becoming.Readout",
+        "Becoming.Dephasing",
+        "Becoming.ProjectedLaws",
+        "Becoming.JointPhase",
+        "Becoming.SummaryFutures",
+        "Becoming.Gated",
+        "Becoming.Viability",
+        "Becoming.Keeping",
+        "Becoming.ReflexivePrediction",
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Ideals",
+        "Becoming.ContingentPlans",
+        "Becoming.Actuation",
+        "Becoming.TreeSearch",
+        "Becoming.Dispatch",
+        "Becoming.FaultEnvelopes",
+        "Becoming.Transactions",
+        "Becoming.Reconfiguration",
+        "Becoming.PooledEnvelopes",
+        "Becoming.WitnessRefinement",
+        "Becoming.WitnessRefinementRuns",
+        "Becoming.ChanceFloors",
+        "Becoming.IntegerOrder",
+        "Becoming.Acceptance",
+        "Becoming.ControlKernel",
+        "Becoming.ObservedControl",
+        "Becoming.GuardHorizon",
+        "Becoming.OpenedCorrection",
+        "Becoming.Countdown",
+        "Becoming.Lasting",
+        "Becoming.Copying",
+        "Becoming.Retrodiction",
+        "Becoming.CrossSituational",
+        "Becoming.Likeness",
+        "Becoming.Distinguishing",
+        "Becoming.JointPlans",
+        "Becoming.Composition",
+        "Becoming.Joining",
+        "Becoming.Granularity",
+        "Becoming.HistoryLanguages",
+        "Becoming.HistoryIdeals",
+        "Becoming.HistoryIdealsTraces",
+        "Becoming.Verification",
+        "Becoming.RecordExtension",
+        "Becoming.EventualWideningInstances",
+        "Becoming.ComparingCourses",
+        "Becoming.WideningOrder",
+        "Becoming.Coverage",
+        "Becoming.Presentations",
+        "Becoming.Carriers",
+        "Becoming.BranchingCorrespondence",
+        "Becoming.JointCorrespondence",
+        "Becoming.ListFootprints",
+        "Becoming.Fragments",
+        "Becoming.LocalUnits",
+        "Becoming.JoiningContexts",
+        "Becoming.JoiningCodes",
+        "Becoming.JoiningRoles",
+        "Becoming.Postponement",
+        "Becoming.OpeningCarrier",
+        "Becoming.Novelty",
+        "Becoming.Reading",
+        "Becoming.PlaceTransitionNets",
+        "Becoming.SharedCodes",
+        "Becoming.CountedCodes",
+        "Becoming.ExchangePremises",
+        "Becoming.OverExchange",
+        "Becoming.Readings",
+        "Becoming.MoveFormation",
+        "Becoming.Sensitivity",
+        "Becoming.Tail",
+        "Becoming.Courses",
+        "Becoming.Parting",
+        "Becoming.Onward",
+        "Becoming.Typicality",
+        "Becoming.ConditionalWeights",
+        "Becoming.BalancedRuin",
+        "Becoming.Situations",
+        "Becoming.Propagation",
+        "Becoming.Regulation",
+        "Becoming.ReadingAge",
+        "Becoming.FixedShareReading",
+        "Becoming.ReadingNoise",
+        "Becoming.ReadingWindow",
+        "Becoming.ReadingSchedule",
+        "Becoming.BandRest",
+        "Becoming.RegimeMargin",
+        "Becoming.RunTurns",
+        "Becoming.LeftOfRenewal",
+        "Becoming.TurnsBothWays",
+        "Becoming.RingTurns",
+        "Becoming.DrawHistory",
+        "Becoming.RoomNet",
+        "Becoming.RoomRuns",
+        "Becoming.ReaderRebuilding",
+        "Becoming.RuleRebuilding",
+        "Becoming.ListingRefutations",
+        "Becoming.Loops",
+        "Becoming.Remainder",
+        "Becoming.Routes",
+        "Becoming.Closing",
+        "Becoming.Thresholds",
+        "Becoming.Observation",
+        "Becoming.Frequency",
+        "Becoming.MutualDependence",
+        "Becoming.Gain",
+        "Becoming.KeepingWidening",
+        "Becoming.RenewalOpening",
+        "Becoming.SelectionShift",
+        "Becoming.LineageRegions",
+        "Becoming.LineageRegimes",
+        "Becoming.LineageDrawdown",
+        "Becoming.WideningOnTheMap",
+        "Becoming.Gluing",
+        "Becoming.Runs",
+        "Becoming.CourseWorlds",
+        "Becoming.LearnableRuns",
+        "Becoming.PartialReadout",
+        "Becoming.CodeAcquisition",
+        "Becoming.RouteFormation",
+        "Becoming.ResponseLearning",
+        "Becoming.LearnedGrouping",
+        "Becoming.ParityReadings",
+        "Becoming.FinerTraces",
+        "Becoming.HistorySums",
+        "Becoming.FormedLoops",
+        "Becoming.AttractionRuns",
+        "Becoming.ContactCourses",
+        "Becoming.ContextualRuns",
+        "Becoming.ContinuingRuns",
+        "Becoming.CopyCourses",
+        "Becoming.CounterfactualRuns",
+        "Becoming.CouplingTraces",
+        "Becoming.CourseRoles",
+        "Becoming.HorizonWebs",
+        "Becoming.IdentificationRuns",
+        "Becoming.LastingRuns",
+        "Becoming.LearningRuns",
+        "Becoming.ListedWebs",
+        "Becoming.ReferencePlanTraces",
+        "Becoming.RouteTraces",
+        "Becoming.SeekingRuns",
+        "Becoming.SelectionRuns",
+        "Becoming.SensitivityWebs",
+        "Becoming.SituationTraces",
+        "Becoming.StrengthFlows",
+        "Becoming.TypicalRuns",
+        "Becoming.WeightedTraces",
+        "Becoming.LevelCoupling",
+        "Becoming.Interleavings",
+        "Becoming.CensusCounts",
+        "Becoming.CensusBinding",
+        "Becoming.Unrolling",
+        "Becoming.Labels",
+        "Becoming.Enough",
+        "Becoming.Settling",
+        "Becoming.LastChange",
+        "Becoming.LimitVerification",
+        "Becoming.SelectionGap",
+        "Becoming.SelectionReach",
+        "Becoming.UnitMatchings",
+        "Becoming.UnreadStandings",
+        "Becoming.UnreadUnderExchange",
+        "Becoming.DrawnBeyond",
+        "Becoming.ExcessElsewhere",
+        "Becoming.WindowedWaiting",
+        "Becoming.PairSelection",
+        "Becoming.PairFlow",
+        "Becoming.PairChance",
+        "Becoming.JointDraw",
+        "Becoming.Optimum",
+        "Becoming.OptimumSeason",
+        "Becoming.CoupledDrawers",
+        "Becoming.SetPointOptimum",
+        "Becoming.SelectionPool",
+        "Becoming.SampledSelection",
+        "Becoming.PoolResponse",
+        "Becoming.Training",
+        "Becoming.PoolCourse",
+        "Becoming.Rejoining",
+        "Becoming.Lexical",
+        "Becoming.Frontier",
+        "Becoming.FrontierFrames",
+        "Becoming.FrontierWorlds",
+        "Becoming.Direction",
+        "Becoming.ScoreRepresentation",
+        "Becoming.Alternatives",
+        "Becoming.Bundles",
+        "Becoming.ActivationCapacity",
+        "Becoming.Narrowing",
+        "Becoming.NarrowingRuns",
+        "Becoming.SurvivingDraws",
+        "Becoming.UnseenOnAverage",
+        "Becoming.FreeMass",
+        "Becoming.SeekingOffSupport",
+        "Becoming.VotedElimination",
+        "Becoming.ReadingLoop",
+        "Becoming.RevisionPlans",
+        "Becoming.HeldForReading",
+        "Becoming.RuleAndWeighing",
+        "Becoming.ListingValuation",
+        "Becoming.SecuredContent",
+        "Becoming.ProfileReach",
+        "Becoming.RenewalBound",
+        "Becoming.Handoff",
+        "Becoming.RuleHandoff",
+        "Becoming.GrammarCourse",
+        "Becoming.GrammarRegularity",
+        "Becoming.ProcessRepresentation",
+        "Becoming.GrammarScope",
+        "Becoming.GrammarCases",
+        "Becoming.GrammarCrossing",
+        "Becoming.PremiseWitnesses",
+        "Becoming.PremisesTogether",
+        "Becoming.GrammarPath",
+        "Becoming.GuardedStep",
+        "Becoming.RoutesToC",
+        "Becoming.FlowCenters",
+        "Becoming.PersistingChoices",
+        "Becoming.BeyondCoupling",
+        "Becoming.OwnClass",
+        "Becoming.ConditionInTime",
+        "Becoming.ReadingsPersist",
+        "Becoming.FromTheDynamics",
+        "Becoming.ReadOffInTime",
+        "Becoming.TurningInTime",
+        "Becoming.LevelAlone",
+        "Becoming.WayUnderARule",
+        "Becoming.LineOnAStock",
+        "Becoming.WayOfUnits",
+        "Becoming.LineOnAStockCases",
+        "Becoming.ReadingsSpread",
+        "Becoming.SignificanceStatements",
+        "Becoming.AdaptiveLoops",
+        "Becoming.PacedStock",
+        "Becoming.MultiScaleViability",
+        "Becoming.OpenComposition",
+        "Becoming.PolyComposition",
+        "Becoming.CausalAbstraction",
+        "Becoming.ActiveInquiryLoop",
+        "Becoming.TransformativeViability",
+        "Becoming.StockFlowBridge",
+        "Becoming.EndogenousTurning",
+        "Becoming.UnifiedDrawdown",
+        "Becoming.SelectionHorizon",
+        "Becoming.WholeFlows",
+        "Becoming.WhatLasts",
+        "Becoming.MovingWholes",
+        "Becoming.JoinedInTime",
+        "Becoming.WholesLasting",
+        "Becoming.WholesLastingChecks",
+        "Becoming.FoundedWholes",
+        "Becoming.FoundedWholesEnding",
+        "Becoming.NeededParts",
+        "Becoming.FoundedWholesCases",
+        "Becoming.FoundedWholesLimits",
+        "Becoming.UnitsOfSelection",
+        "Becoming.GroupMixing",
+        "Becoming.GroupReturns",
+        "Becoming.NormalEquations",
+        "Becoming.CovariationUnits",
+        "Becoming.SampledGenerations",
+        "Becoming.SampledFixation",
+        "Becoming.LineageInflow",
+        "Becoming.LineageInflowCases",
+        "Becoming.SelectionPaceCarriers",
+        "Becoming.StepsAhead",
+        "Becoming.ReadingsSelected",
+        "Becoming.CatalyticDiagonal",
+        "Becoming.CatalyticBlockViability",
+        "Becoming.EvolutionaryDrawdown",
+        "Becoming.ScopeDynamics",
+        "Becoming.EndogenousOrder",
+        "Becoming.AlignmentSpine",
+        "Becoming.LockedReserve",
+        "Becoming.LockedReserveCases",
+        "Becoming.SpineLockedReserve",
+        "Becoming.MasterSpine",
+        "Becoming.RelSpan",
+        "Becoming.OplaxHistory",
+        "Becoming.DoubleKernel",
+        "Becoming.EndogenousEmergence",
+        "Becoming.EndogenousDetectionRace",
+        "Becoming.OpenEndedComposition",
+        "Becoming.PremiseRecognition",
+        "Becoming.PerformativeRecognition",
+        "Becoming.CausalConeDownstream",
+        "Becoming.HandoffOptionEntry",
+        "Becoming.SeamLoop",
+        "Becoming.SeamLoopSwitchoverBridge",
+        "Becoming.EndogenousHeadroomDP",
+        "Becoming.PulseSiteCapDiscovery",
+        "Becoming.AffectedPartyVerification",
+        "Becoming.DynamicSiteCapDiscovery",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.EvaluativeBridge",
+        "Becoming.MultiScaleTowerBridge",
+        "Becoming.LaxChain",
+        "Becoming.LaxChainWitness",
+        "Becoming.OplaxHistoryBridges",
+        "Becoming.PolyCompositionCore",
+        "Becoming.OpenLaxComposition",
+        "Becoming.SealedLaxComposition",
+        "Becoming.StridedLaxComposition",
+        "Becoming.LaxCoarsening",
+        "Becoming.StrideTube",
+        "Becoming.FamilyLaxViability",
+        "Becoming.OpenEndedTransformBridge",
+        "Becoming.UnifiedDrawdownBridges",
+        "Becoming.RecognitionRaceBridges",
+        "Becoming.StrainWorldConeBridge",
+        "Becoming.DownstreamFirewall",
+        "Becoming.CausalConeScopeBridge",
+        "Becoming.StrainWorldCore",
+        "Becoming.PaceCore",
+        "Becoming.LumpingCore",
+        "Becoming.WayStepCore",
+        "Becoming.StockFlowCore",
+        "Becoming.SelectionPoolCore",
+        "Becoming.DeadlineCore",
+        "Becoming.FormedKinds",
+        "Becoming.ExtensionOverExchange",
+        "Becoming.RuinAndTime",
+        "Becoming.PooledDraws",
+        "Becoming.JudgingTogether",
+        "Becoming.CascadeError",
+        "Becoming.ArrowAggregation",
+        "Becoming.Reversal",
+        "Becoming.Measure",
+        "Becoming.PairForgiveness",
+        "Becoming.AnsweredBreach",
+        "Becoming.PassingOn",
+        "Becoming.KeptAllAlong",
+        "Becoming.Soundness",
+        "Becoming.DivisionAcrossConditions",
+        "Becoming.StandpointReports",
+        "Becoming.OneEndWhateverOrder",
+        "Becoming.SinkTriangleFirings",
+        "Becoming.NamesLostInATotal",
+        "Becoming.TwoCycles",
+        "Becoming.DeliveryThroughBranches",
+        "Becoming.LobFrame",
+        "Becoming.LobDerivability",
+        "Becoming.ModalAgents",
+        "Becoming.StrategyProof",
+        "Becoming.RightsAndUnanimity",
+        "Becoming.ScaleTypes",
+        "Becoming.LevelComparability",
+        "Becoming.PooledShares",
+        "Becoming.PooledSelection",
+        "Becoming.Unilateral",
+        "Becoming.Equilibria",
+        "Becoming.RequisiteVariety",
+        "Becoming.ShareMixing",
+        "Becoming.Hysteresis",
+        "Becoming.Correlation",
+        "Becoming.WebEnsembles",
+        "Becoming.OpenGames",
+        "Becoming.OpenGamesOneShot",
+        "Becoming.PerfectInTurn",
+        "Becoming.PerfectStopping",
+        "Becoming.RobustReading",
+        "Becoming.ShortDescriptions",
+        "Becoming.LinearGluing",
+        "Becoming.FieldElimination",
+        "Becoming.LinearGluingCases",
+        "Becoming.CircleAggregation",
+        "Becoming.ConleySplit",
+        "Becoming.NoFreeSearch",
+        "Becoming.InternalModel",
+        "Becoming.ConleyResolution",
+        "Becoming.TreeThreshold",
+        "Becoming.GridFixedPoint",
+        "Becoming.DescriptionComplexity",
+        "Becoming.InternalModelSufficiency",
+        "Becoming.ListedReadings",
+        "Becoming.ConleyListed",
+        "Becoming.TreeSubcritical",
+        "Becoming.GridSperner",
+        "Becoming.DescriptionPairing",
+        "Becoming.HaltingGap",
+        "Becoming.SchemeFamily",
+        "Becoming.SchemeUniversal",
+        "Becoming.WebSubcritical",
+        "Becoming.TreeWeb"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -509713,6 +510955,24 @@
       },
       "print_axioms_commands": 0
     },
+    "bbcb20b090507d2aeebf8e80b97fbe7447b5c63297c3c849b8a4f92c02369917": {
+      "byte_size": 93,
+      "line_count": 2,
+      "imports": [
+        "ResourceSpectrum.AsymptoticSpectrum",
+        "ResourceSpectrum.SharedObservationGeometry"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "bbcfe77067ee2fa542bcc05d76efb60cb1587da0f44b16e96dde6f284b6df86a": {
       "byte_size": 23347,
       "line_count": 478,
@@ -522252,6 +523512,478 @@
         "unsafe": []
       },
       "print_axioms_commands": 3
+    },
+    "c0a17a4961d69eb15d116d5e0b89435edc7a42c421773726ca8de647def73111": {
+      "byte_size": 93269,
+      "line_count": 1711,
+      "imports": [
+        "ResourceSpectrum.AsymptoticSpectrum",
+        "OperationalSpace.Base",
+        "OperationalSpace.RealScale",
+        "OperationalSpace.WillemsDissipative",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Viability",
+        "Mathlib.Combinatorics.Additive.AP.Three.Behrend",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "SharedLabelSystem",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SharedLabelSystem",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "SharedLabelSystem.wire",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SharedLabelSystem.wire",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "sharedDraw",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.sharedDraw",
+          "line": 75
+        },
+        {
+          "kind": "structure",
+          "name": "SpectralLabelSystem",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SpectralLabelSystem",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralLabelSystem.eval_diag_pow",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SpectralLabelSystem.eval_diag_pow",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "spectral_diag_log_scaling",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.spectral_diag_log_scaling",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "SpectralLabelSystem.toSharedLabelSystem",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SpectralLabelSystem.toSharedLabelSystem",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "SharedLabelSystem.wire_self",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SharedLabelSystem.wire_self",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "SharedLabelSystem.wire_symm",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SharedLabelSystem.wire_symm",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "SharedLabelSystem.wire_nonneg",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SharedLabelSystem.wire_nonneg",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "SharedLabelSystem.wire_triangle",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SharedLabelSystem.wire_triangle",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "SharedLabelSystem.sharedDraw_nonneg",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SharedLabelSystem.sharedDraw_nonneg",
+          "line": 306
+        },
+        {
+          "kind": "def",
+          "name": "wireDistinguishability",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.wireDistinguishability",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "wireDistinguishability_toQuasiDist_eq",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.wireDistinguishability_toQuasiDist_eq",
+          "line": 325
+        },
+        {
+          "kind": "inductive",
+          "name": "GluingTree",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.GluingTree",
+          "line": 334
+        },
+        {
+          "kind": "def",
+          "name": "GluingTree.root",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.GluingTree.root",
+          "line": 338
+        },
+        {
+          "kind": "def",
+          "name": "GluingTree.verts",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.GluingTree.verts",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "GluingTree.root_mem_verts",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.GluingTree.root_mem_verts",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "GluingTree.totalWire",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.GluingTree.totalWire",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "diam_le_sharedDraw",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.diam_le_sharedDraw",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "sharedDraw_gluingTree_verts",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.sharedDraw_gluingTree_verts",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "sharedDraw_le_gluingTree",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.sharedDraw_le_gluingTree",
+          "line": 408
+        },
+        {
+          "kind": "structure",
+          "name": "HasCopyingBound",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.HasCopyingBound",
+          "line": 419
+        },
+        {
+          "kind": "theorem",
+          "name": "sharedDraw_submodular_of_copying",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.sharedDraw_submodular_of_copying",
+          "line": 431
+        },
+        {
+          "kind": "def",
+          "name": "cutCrosses",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.cutCrosses",
+          "line": 443
+        },
+        {
+          "kind": "def",
+          "name": "cutIndicator",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.cutIndicator",
+          "line": 446
+        },
+        {
+          "kind": "def",
+          "name": "cutLabelSystem",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.cutLabelSystem",
+          "line": 451
+        },
+        {
+          "kind": "def",
+          "name": "cutLabelSystem_copyingBound",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.cutLabelSystem_copyingBound",
+          "line": 522
+        },
+        {
+          "kind": "theorem",
+          "name": "cutLabelSystem_submodular",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.cutLabelSystem_submodular",
+          "line": 583
+        },
+        {
+          "kind": "def",
+          "name": "euclidDist",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDist",
+          "line": 595
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDist_nonneg",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDist_nonneg",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDist_self",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDist_self",
+          "line": 601
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDist_symm",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDist_symm",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDist_triangle",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDist_triangle",
+          "line": 609
+        },
+        {
+          "kind": "def",
+          "name": "projEval",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.projEval",
+          "line": 635
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_projEval",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.continuous_projEval",
+          "line": 638
+        },
+        {
+          "kind": "def",
+          "name": "projSpan",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.projSpan",
+          "line": 642
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_projSpan",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.continuous_projSpan",
+          "line": 647
+        },
+        {
+          "kind": "def",
+          "name": "projWidth",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.projWidth",
+          "line": 688
+        },
+        {
+          "kind": "theorem",
+          "name": "projWidth_submodular",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.projWidth_submodular",
+          "line": 691
+        },
+        {
+          "kind": "theorem",
+          "name": "projWidth_insert_convexComb_eq",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.projWidth_insert_convexComb_eq",
+          "line": 745
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_abs_cos_two_pi",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.integral_abs_cos_two_pi",
+          "line": 785
+        },
+        {
+          "kind": "theorem",
+          "name": "quarter_integral_abs_projDiff",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.quarter_integral_abs_projDiff",
+          "line": 836
+        },
+        {
+          "kind": "theorem",
+          "name": "three_real_span_eq_half_perimeter",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.three_real_span_eq_half_perimeter",
+          "line": 900
+        },
+        {
+          "kind": "theorem",
+          "name": "projWidth_triple_eq_half_perimeter",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.projWidth_triple_eq_half_perimeter",
+          "line": 910
+        },
+        {
+          "kind": "def",
+          "name": "threeAPTriple",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.threeAPTriple",
+          "line": 952
+        },
+        {
+          "kind": "theorem",
+          "name": "threeAP_triangle_local_bijection",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.threeAP_triangle_local_bijection",
+          "line": 962
+        },
+        {
+          "kind": "def",
+          "name": "HasThreeAPTriangleBound",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.HasThreeAPTriangleBound",
+          "line": 1007
+        },
+        {
+          "kind": "theorem",
+          "name": "sharedDraw_triple_le_half_perimeter",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.sharedDraw_triple_le_half_perimeter",
+          "line": 1019
+        },
+        {
+          "kind": "def",
+          "name": "HasSemiringThreeAPRestriction",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.HasSemiringThreeAPRestriction",
+          "line": 1180
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralLabelSystem.hasThreeAPTriangleBound_of_semiring",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SpectralLabelSystem.hasThreeAPTriangleBound_of_semiring",
+          "line": 1194
+        },
+        {
+          "kind": "theorem",
+          "name": "SpectralLabelSystem.sharedDraw_triple_le_half_perimeter_of_semiring",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.SpectralLabelSystem.sharedDraw_triple_le_half_perimeter_of_semiring",
+          "line": 1275
+        },
+        {
+          "kind": "def",
+          "name": "treeExpLabelSystem",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.treeExpLabelSystem",
+          "line": 1288
+        },
+        {
+          "kind": "theorem",
+          "name": "treeExpLabelSystem_wire_eq_one",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.treeExpLabelSystem_wire_eq_one",
+          "line": 1321
+        },
+        {
+          "kind": "theorem",
+          "name": "treeExpLabelSystem_triple_eq_two",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.treeExpLabelSystem_triple_eq_two",
+          "line": 1330
+        },
+        {
+          "kind": "theorem",
+          "name": "treeExpLabelSystem_not_threeAPRestriction",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.treeExpLabelSystem_not_threeAPRestriction",
+          "line": 1349
+        },
+        {
+          "kind": "def",
+          "name": "eqTriV₁",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.eqTriV₁",
+          "line": 1369
+        },
+        {
+          "kind": "def",
+          "name": "eqTriV₂",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.eqTriV₂",
+          "line": 1372
+        },
+        {
+          "kind": "def",
+          "name": "eqTriV₃",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.eqTriV₃",
+          "line": 1375
+        },
+        {
+          "kind": "def",
+          "name": "eqTriFermat",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.eqTriFermat",
+          "line": 1378
+        },
+        {
+          "kind": "theorem",
+          "name": "eqTri_side_12",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.eqTri_side_12",
+          "line": 1380
+        },
+        {
+          "kind": "theorem",
+          "name": "eqTri_side_23",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.eqTri_side_23",
+          "line": 1383
+        },
+        {
+          "kind": "theorem",
+          "name": "eqTri_side_13",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.eqTri_side_13",
+          "line": 1390
+        },
+        {
+          "kind": "theorem",
+          "name": "equilateral_steiner_ge_sqrt_three",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.equilateral_steiner_ge_sqrt_three",
+          "line": 1400
+        },
+        {
+          "kind": "theorem",
+          "name": "equilateral_steiner_attained",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.equilateral_steiner_attained",
+          "line": 1431
+        },
+        {
+          "kind": "theorem",
+          "name": "coded_vs_steiner_strict_separation",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.coded_vs_steiner_strict_separation",
+          "line": 1466
+        },
+        {
+          "kind": "theorem",
+          "name": "coded_viable_where_steiner_breaches_floor",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.coded_viable_where_steiner_breaches_floor",
+          "line": 1498
+        },
+        {
+          "kind": "def",
+          "name": "euclidDiam",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDiam",
+          "line": 1533
+        },
+        {
+          "kind": "def",
+          "name": "euclidDiamLabelSystem",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDiamLabelSystem",
+          "line": 1539
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDiamLabelSystem_wire",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDiamLabelSystem_wire",
+          "line": 1627
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDiam_eqTri_eq_one",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDiam_eqTri_eq_one",
+          "line": 1652
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDiam_eqTri_lt_three_halves",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDiam_eqTri_lt_three_halves",
+          "line": 1683
+        },
+        {
+          "kind": "theorem",
+          "name": "euclidDiamLabelSystem_threeAPTriangleBound",
+          "qualified_name_hint": "ResourceSpectrum.SharedObservationGeometry.euclidDiamLabelSystem_threeAPTriangleBound",
+          "line": 1691
+        }
+      ],
+      "declaration_counts": {
+        "def": 25,
+        "inductive": 1,
+        "structure": 3,
+        "theorem": 44
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "c0caa66c5bd4fd14dc6997511362e19dec1a127837f88b60ab21ebd37713f6a9": {
       "byte_size": 138401,
@@ -678853,6 +680585,236 @@
       "declaration_counts": {
         "def": 3,
         "theorem": 38
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "fbc1e4c295215b93aac3f39c403c7ffade6ba76119a0240e11eaee48c6c42b49": {
+      "byte_size": 34574,
+      "line_count": 639,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.MultiScaleViability"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "stock_unheld_rel",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.stock_unheld_rel",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "add_comm_of_interchange",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.add_comm_of_interchange",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "approx",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.approx",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_says_congr",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.approx_says_congr",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "dpi_lifts_moves",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.dpi_lifts_moves",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_compression_diagonal",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.catalytic_compression_diagonal",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_gaps_far_slack",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.approx_gaps_far_slack",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_gaps_far",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.approx_gaps_far",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_unfolding_unheld_slack",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.approx_unfolding_unheld_slack",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_unfolding_unheld",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.approx_unfolding_unheld",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "natQuasiDist",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natQuasiDist",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_load_step_far",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.catalytic_load_step_far",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "catalytic_load_moves",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.catalytic_load_moves",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "dissipative_drain_step_far",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.dissipative_drain_step_far",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "dissipative_drain_trace_fuel",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.dissipative_drain_trace_fuel",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "_root_.Becoming.Kernel.Enriched.BoundaryCone.no_self_tracking_catalytic",
+          "qualified_name_hint": "Becoming.Kernel.Enriched.BoundaryCone.no_self_tracking_catalytic",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "_root_.Becoming.Kernel.Enriched.VSimulation.no_catalytic_self_sim",
+          "qualified_name_hint": "Becoming.Kernel.Enriched.VSimulation.no_catalytic_self_sim",
+          "line": 372
+        },
+        {
+          "kind": "def",
+          "name": "flipδ",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.flipδ",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "flipδ_dist",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.flipδ_dist",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "flipδ_moves",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.flipδ_moves",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "natBuffer_flip_witness",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natBuffer_flip_witness",
+          "line": 425
+        },
+        {
+          "kind": "def",
+          "name": "drainTraceInputs",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.drainTraceInputs",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "drainTraceInputs_length",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.drainTraceInputs_length",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "natBuffer_drain_trace",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natBuffer_drain_trace",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "natBuffer_drain_witness",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natBuffer_drain_witness",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "natUnfolding",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natUnfolding",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "natUnfolding_fresh",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natUnfolding_fresh",
+          "line": 493
+        },
+        {
+          "kind": "theorem",
+          "name": "natUnfolding_zero",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natUnfolding_zero",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "natUnfolding_unfolds",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natUnfolding_unfolds",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "natUnfolding_values",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natUnfolding_values",
+          "line": 521
+        },
+        {
+          "kind": "theorem",
+          "name": "natUnfolding_gap_values",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.natUnfolding_gap_values",
+          "line": 554
+        },
+        {
+          "kind": "theorem",
+          "name": "single_stage_sharpness",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.single_stage_sharpness",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "packing_sharpness",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.packing_sharpness",
+          "line": 587
+        },
+        {
+          "kind": "theorem",
+          "name": "packing_sharpness_iff",
+          "qualified_name_hint": "Becoming.CatalyticDiagonal.packing_sharpness_iff",
+          "line": 628
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "theorem": 29
       },
       "textual_markers": {
         "sorry": [],

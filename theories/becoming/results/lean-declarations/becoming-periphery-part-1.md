@@ -3503,5 +3503,231 @@ Contains 17 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-bf924997fdb5"></a>
+
+<details>
+<summary>ContextJoin.lean — 72 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean`
+
+Imports: `Becoming.Context`, `Becoming.Quantum`, `OperationalSpace.Models.QuantumL3`, `ObservationalFidelity`, `LayerJoins.SharpCompatibility`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.readoutWorld_glues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L56) | 56 |
+| [LayerJoins.classical_respects_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L63) | 63 |
+| [LayerJoins.classical_not_sure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L72) | 72 |
+| [LayerJoins.classical_some_context_unsure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L99) | 99 |
+| [LayerJoins.classical_no_square](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L119) | 119 |
+| [LayerJoins.toComplex_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L147) | 147 |
+| [LayerJoins.toComplex_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L157) | 157 |
+| [LayerJoins.toComplex_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L163) | 163 |
+| [LayerJoins.toComplex_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L169) | 169 |
+| [LayerJoins.quantum_square_lines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L183) | 183 |
+| [LayerJoins.cobs_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L194) | 194 |
+| [LayerJoins.cobs_line_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L200) | 200 |
+| [LayerJoins.cobs_off_line_anticommute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L207) | 207 |
+| [LayerJoins.obs_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L215) | 215 |
+| [LayerJoins.cobs_hermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L220) | 220 |
+| [LayerJoins.sign_false_complex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L231) | 231 |
+| [LayerJoins.sign_true_complex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L233) | 233 |
+| [LayerJoins.specProj_hermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L240) | 240 |
+| [LayerJoins.specProj_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L247) | 247 |
+| [LayerJoins.specProj_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L255) | 255 |
+| [LayerJoins.specProj_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L260) | 260 |
+| [LayerJoins.commute_specProj_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L268) | 268 |
+| [LayerJoins.commute_specProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L272) | 272 |
+| [LayerJoins.specProj_orth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L276) | 276 |
+| [LayerJoins.cproj_hermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L293) | 293 |
+| [LayerJoins.cproj_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L296) | 296 |
+| [LayerJoins.cproj_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L299) | 299 |
+| [LayerJoins.cproj_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L301) | 301 |
+| [LayerJoins.cobs_mul_cproj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L304) | 304 |
+| [LayerJoins.cobs_cproj_line_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L309) | 309 |
+| [LayerJoins.cproj_line_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L314) | 314 |
+| [LayerJoins.cproj_orth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L319) | 319 |
+| [LayerJoins.lineProj_hermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L328) | 328 |
+| [LayerJoins.lineProj_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L337) | 337 |
+| [LayerJoins.lineProj_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L346) | 346 |
+| [LayerJoins.sum_fin3_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L357) | 357 |
+| [LayerJoins.lineProj_vec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L362) | 362 |
+| [LayerJoins.vec_i0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L365) | 365 |
+| [LayerJoins.vec_i1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L366) | 366 |
+| [LayerJoins.vec_i2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L367) | 367 |
+| [LayerJoins.lineProj_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L370) | 370 |
+| [LayerJoins.lineProj_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L376) | 376 |
+| [LayerJoins.mul_rearrange3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L385) | 385 |
+| [LayerJoins.lineProj_orth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L394) | 394 |
+| [LayerJoins.lineProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L410) | 410 |
+| [LayerJoins.clineProduct_mul_lineProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L416) | 416 |
+| [LayerJoins.sign_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L444) | 444 |
+| [LayerJoins.eq_zero_of_sign_smul_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L449) | 449 |
+| [LayerJoins.lineProj_eq_zero_of_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L466) | 466 |
+| [LayerJoins.lineProj_eq_zero_of_not_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L478) | 478 |
+| [LayerJoins.lineDist_eq_zero_of_not_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L502) | 502 |
+| [LayerJoins.quantum_line_sure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L511) | 511 |
+| [LayerJoins.lineDist_eq_orthoProjDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L521) | 521 |
+| [LayerJoins.lineDist_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L529) | 529 |
+| [LayerJoins.lineDist_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L538) | 538 |
+| [LayerJoins.cobs_eq_of_cproj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L553) | 553 |
+| [LayerJoins.square_joint_iff_commute_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L562) | 562 |
+| [LayerJoins.square_on_line_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L580) | 580 |
+| [LayerJoins.not_commute_of_anticommute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L586) | 586 |
+| [LayerJoins.square_off_line_not_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L604) | 604 |
+| [LayerJoins.square_joint_iff_same_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L612) | 612 |
+| [LayerJoins.square_not_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L632) | 632 |
+
+Definitions and types:
+
+- `def` [LayerJoins.readoutWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L50) (L50)
+- `def` [LayerJoins.toComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L143) (L143)
+- `def` [LayerJoins.cobs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L174) (L174)
+- `def` [LayerJoins.clineProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L177) (L177)
+- `def` [LayerJoins.specProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L237) (L237)
+- `def` [LayerJoins.cproj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L291) (L291)
+- `def` [LayerJoins.lineProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L325) (L325)
+- `def` [LayerJoins.boolTripleEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L351) (L351)
+- `def` [LayerJoins.lineDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L492) (L492)
+- `def` [LayerJoins.cprojEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L547) (L547)
+
+Contains 28 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-8f6489c900eb"></a>
+
+<details>
+<summary>Dephasing.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean`
+
+Imports: `Becoming.Dephasing`, `LayerJoins.ClassicalFamilies`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.pinch_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L27) | 27 |
+| [LayerJoins.pinch_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L37) | 37 |
+| [LayerJoins.pinch_range](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L47) | 47 |
+| [LayerJoins.pinch_traceDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L59) | 59 |
+| [LayerJoins.riesz_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L66) | 66 |
+| [LayerJoins.pinch_pullback_matrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L76) | 76 |
+| [LayerJoins.pinched_effects_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L84) | 84 |
+| [LayerJoins.recording_reduces_to_pinch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L97) | 97 |
+| [LayerJoins.partial_same_diag_distance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L120) | 120 |
+| [LayerJoins.partialPinch_pullback_matrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L131) | 131 |
+| [LayerJoins.partialPinch_zx_joint_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L143) | 143 |
+
+Definitions and types:
+
+- `def` [LayerJoins.pinch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L23) (L23)
+- `def` [LayerJoins.controlMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L91) (L91)
+- `def` [LayerJoins.partialPinch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L105) (L105)
+
+Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-962527c0a7bc"></a>
+
+<details>
+<summary>DiagonalImage.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean`
+
+Imports: `OperationalSpace.Models.QuantumL3`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.diagonal_iff_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean#L31) | 31 |
+| [LayerJoins.commute_basisProj_iff_offDiag_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean#L56) | 56 |
+| [LayerJoins.commutes_with_diagonals_iff_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean#L74) | 74 |
+| [LayerJoins.diagState_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean#L81) | 81 |
+
+Definitions and types:
+
+- `def` [LayerJoins.diagDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean#L19) (L19)
+- `def` [LayerJoins.basisProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean#L50) (L50)
+
+Contains 4 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-52bf082efb92"></a>
+
+<details>
+<summary>DiscCone.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean`
+
+Imports: `LayerJoins.ClosedCones`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.disc_inner_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L32) | 32 |
+| [LayerJoins.disc_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L83) | 83 |
+| [LayerJoins.vec3_apply_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L87) | 87 |
+| [LayerJoins.disc_unit_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L90) | 90 |
+| [LayerJoins.disc_abs_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L93) | 93 |
+| [LayerJoins.disc_pos_functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L100) | 100 |
+| [LayerJoins.disc_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L109) | 109 |
+| [LayerJoins.disc_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L141) | 141 |
+| [LayerJoins.disc_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L202) | 202 |
+| [LayerJoins.disc_not_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L247) | 247 |
+| [LayerJoins.disc_boundary_face](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L260) | 260 |
+| [LayerJoins.disc_generator_on_ray](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L284) | 284 |
+| [LayerJoins.disc_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L351) | 351 |
+| [LayerJoins.disc_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L379) | 379 |
+
+Definitions and types:
+
+- `def` [LayerJoins.discBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L45) (L45)
+- `def` [LayerJoins.discFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L170) (L170)
+- `def` [LayerJoins.discSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L184) (L184)
+- `def` [LayerJoins.discRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean#L279) (L279)
+
+Contains 6 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-1117a2caf028"></a>
+
+<details>
+<summary>DualClosed.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean`
+
+Imports: `LayerJoins.FinitelyGeneratedCones`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.strictUnit_of_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L59) | 59 |
+| [LayerJoins.unit_ne_zero_of_nontrivial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L75) | 75 |
+| [LayerJoins.exists_dominating_vector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L95) | 95 |
+| [LayerJoins.exists_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L116) | 116 |
+| [LayerJoins.exists_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L217) | 217 |
+| [LayerJoins.exists_maximizing_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L236) | 236 |
+
+Definitions and types:
+
+- `def` [LayerJoins.PosFunctional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L33) (L33)
+- `def` [LayerJoins.DualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L38) (L38)
+- `def` [LayerJoins.BoundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L42) (L42)
+- `def` [LayerJoins.IsAtom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L47) (L47)
+- `def` [LayerJoins.AllPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean#L52) (L52)
+
+Contains 6 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

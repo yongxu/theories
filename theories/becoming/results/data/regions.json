@@ -6983,6 +6983,16 @@
       "region": "life",
       "base": "general",
       "note": "row EV29: given positive starts, exact multiplication, positive competitor offspring and shared injective enactment, if the follower agrees with the enforced verdict on the course, a bound on the competitor’s multiplier at departures makes follower outgrowth equivalent to arbitrarily late competitor departures"
+    },
+    "Becoming.CatalyticDiagonal": {
+      "region": "knowing",
+      "base": "general",
+      "note": "row FS2: 0-axiom catalytic compression/load diagonal, no catalytic self-simulation, dissipative drain, and exact parity-free packing threshold 2 * r < delta"
+    },
+    "Becoming.CatalyticBlockViability": {
+      "region": "map",
+      "base": "general",
+      "note": "row FS2: 0-axiom catalytic block return into Gfp viability and LaxSim kernels with pure stride-1 vs. stride-2 separation on symmetric SlackDist.nat"
     }
   }
 }

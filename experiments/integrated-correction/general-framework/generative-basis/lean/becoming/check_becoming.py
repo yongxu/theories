@@ -136,7 +136,7 @@ CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "
         "Becoming.FoundedWholesLimits", "Becoming.UnitsOfSelection", "Becoming.GroupMixing", "Becoming.GroupReturns",
         "Becoming.NormalEquations", "Becoming.CovariationUnits", "Becoming.SampledGenerations", "Becoming.SampledFixation",
         "Becoming.LineageInflow", "Becoming.LineageInflowCases", "Becoming.SelectionPaceCarriers", "Becoming.StepsAhead",
-        "Becoming.ReadingsSelected",
+        "Becoming.ReadingsSelected", "Becoming.CatalyticDiagonal", "Becoming.CatalyticBlockViability",
         "Becoming"]
 # The instance and applications ring (R35b, 20 October 2026). Instances read general laws of the core
 # on one named carrier (the Changes, place/transition nets, rooms tested by a window, readers by where
@@ -829,6 +829,12 @@ SCOPE = (
     "ReadingsSelected: given positive starts, exact counts, positive competitor offspring and common "
     "injective enactment, a follower of the enforced verdict outgrows the competitor exactly when the "
     "competitor departs arbitrarily late, provided its multipliers are bounded at departures. "
+    "CatalyticDiagonal: a reversible catalytic auxiliary buffer obeys an exact diagonal impossibility against "
+    "unheld updates (catalytic_compression_diagonal, VSimulation.no_catalytic_self_sim), forces step-wise "
+    "dissipative drain (dissipative_drain_step_far), and yields an exact parity-free packing threshold 2 * r < δ. "
+    "CatalyticBlockViability: multi-step catalytic return secures coinductive Gfp and LaxSim block viability "
+    "(catalytic_block_gfp_viability, network_catalytic_block_gfp_viability) and isolates pure stride-1 vs. "
+    "stride-2 separation on identical symmetric SlackDist.nat. "
     "Centers: two formations lie in one loop where each can affect the other at some remove; a "
     "formation's acts return exactly where its loop is closed under affecting, and then all it acts on "
     "lies within what it can represent, exactly with coupling by threshold only; loops only merge as "

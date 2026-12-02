@@ -830,6 +830,20 @@
       "receipt": "probabilistic-learning/posterior-concentration-verification.json",
       "checker": "probabilistic-learning/check_posterior_concentration.py",
       "record": "support-and-posterior-concentration"
+    },
+    {
+      "module": "ResourceSpectrum",
+      "region": "knowing",
+      "layer": "L2-continuous",
+      "package": "BecomingMath",
+      "role": "core-math-extension",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "resource-spectrum/ResourceSpectrum.lean",
+      "receipt": "resource-spectrum/resource-spectrum-verification.json",
+      "checker": "resource-spectrum/check_resource_spectrum.py",
+      "record": "universal-process-kernel-and-classicality-separations"
     }
   ]
 }

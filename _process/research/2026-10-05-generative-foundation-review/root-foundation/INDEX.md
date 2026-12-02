@@ -93,7 +93,7 @@ Every file of the study, by kind. The study's [overview](README.md) is the gener
 
 | Folder | Files |
 |---|---:|
-| `development/` | 11905 |
+| `development/` | 11909 |
 | `mirror/` | 680 |
 | `reason-action-evidence/` | 1 |
 | `twentieth-review/` | 39 |
