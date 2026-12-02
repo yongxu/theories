@@ -1,33 +1,41 @@
 #!/usr/bin/env python3
-"""Isolated two-process Lean 4 verifier, `Lean.collectAxioms` kernel axiom auditor,
-100% (58/58) glyph-abbreviation `rfl` pinner, 17-theorem raw-type pinner, 100% (61/61)
-ASCII mirror equality pinner, and SHA-256 receipt generator for the Native
+"""Separate-input two-process Lean 4 verifier, `Lean.collectAxioms` kernel axiom auditor,
+exact-set 100% (58/58) glyph-abbreviation `rfl` pinner, 17-theorem raw-type pinner,
+100% (61/61) ASCII mirror equality pinner, and SHA-256 receipt generator for the Native
 `字 × 数学` Spine (`daoli-l2/`).
 
 Pure stdlib Python (`-O`-safe). For each native module (`DaoliNativeKernel.lean`,
 `DaoliNativePeriphery.lean`, `DaoliNativeSynthesis.lean`):
-  Process 1 (Isolated compilation to temporary `.olean`, `-DwarningAsError=true`):
+  Pre-check (inside this verifier, before invoking Lean):
+    - Strips Lean comments/strings and rejects forbidden metaprogram/escape tokens
+      (`sorry`, `sorryAx`, `admit`, `axiom`, `unsafe`, `implemented_by`, `initialize`,
+      `builtin_initialize`, `run_cmd`, `#eval`, `#guard_msgs`).
+    - Self-checks that every name in `EXPECTED_PINNED_ABBREVS` has an explicit `:= rfl`
+      pin in the verifier's own pin snippet.
+  Process 1 (Separate compilation input to temporary `.olean`, `-DwarningAsError=true`):
     - Copies the candidate `.lean` source into an isolated temporary directory and compiles
       it directly with `lean -DwarningAsError=true -R <tmp> -o <tmp>/DaoliAuditTarget.olean`.
-    - No verifier code or nonce is concatenated into the candidate file, so candidate
-      metaprograms (`Lean.getFileMap`, `#eval`, etc.) have zero access to the verifier.
-  Process 2 (Separate Lean process importing `DaoliAuditTarget.olean`):
-    - Imports `Lean.Elab.Command` and `DaoliAuditTarget` cleanly in a separate process
-      (`#eval`/`#print` commands in the candidate are never executed on `.olean` import).
+    - No verifier code or sentinel is concatenated into the candidate source file, so the
+      candidate has no shared `FileMap`/input buffer with the verifier.
+  Process 2 (Separate Lean invocation importing `DaoliAuditTarget.olean`):
+    - Imports `Lean.Elab.Command` and `DaoliAuditTarget` in a separate process (note: uses
+      Lean's standard frontend `.olean` importer, paired with the pre-check forbidding
+      `initialize`/`#eval`/`run_cmd`, rather than a custom extension-disabled loader).
     - Pins ALL 58/58 glyph `abbrev` definitions (`33` Core + `13` Periphery + `12` Synthesis)
       directly against raw `Init`/`Becoming`/`OperationalSpace`/`ConstructiveSynthesis`
-      definitions by `rfl` (so mutating `«互逆»`, `«全序»`, `«窗同»`, `«独»`, etc. fails).
+      definitions by `rfl`.
     - Pins 17 critical/flagship/firewall/anti-ranking theorem types (`14` Core + `1` Periphery
       + `2` Synthesis) using RAW imported/Init definitions (ZERO local notations/abbrevs).
     - Pins ALL 61/61 `Daoli.EN.*` ASCII mirrors against their native theorems via `:= rfl`.
     - Inspects `env.header.moduleData[modIdx]` directly:
       * BFS-computes the exact transitive import closure of `DaoliAuditTarget` ALONE
-        (excluding `Lean.Elab.Command`) and verifies the strict Core allowlist (rejecting
-        even `Lean`, `Mathlib`, `OperationalSpace`, etc. in Core).
-      * Audits EVERY constant in `md.constNames` with ZERO namespace exemptions (zero custom
-        `.axiomInfo`, zero Stratum-3 glyphs `生/计/愿`, zero reserved-prefix hijacks, exact
-        `Daoli.EN.*` mirror set, exact `.thmInfo` kind, exact canonical `Expr`/`levelParams`
-        type equality for all 61/61 mirrors).
+        (excluding `Lean.Elab.Command`) and enforces the strict Core allowlist (rejecting
+        `Lean`, `Mathlib`, `OperationalSpace`, etc. in Core).
+      * Audits EVERY constant in `md.constNames` with ZERO namespace exemptions and enforces
+        exact closure of authored constants: every non-syntax (`Unexpander`/`ParserDescr`/
+        `Macro`) and non-`.match_*` constant MUST belong to the exact pinned sets
+        (`expected_thms`, `expected_mirrors`, or `expected_pinned_abbrevs`), blocking any
+        unpinned `abbrev`/`def`/`theorem` (including qualified names like `Daoli.Native.«界核»`).
       * Collects axioms directly from Lean's kernel via `Lean.collectAxioms` for all 61/61
         theorems (`[]` for all 41 Core theorems; subset of standard 3 axioms for Periphery
         and Synthesis).
@@ -38,6 +46,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -54,6 +63,22 @@ RECEIPT_PATH = HERE / "daoli-native-verification.json"
 STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 FORBIDDEN_HIJACK_PREFIXES = ("Lean.", "Init.", "IO.", "Std.", "System.")
+FORBIDDEN_SOURCE_TOKENS_RE = re.compile(
+    r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by|initialize|builtin_initialize|run_cmd)\b|#eval\b|#guard_msgs\b"
+)
+MATCH_AUX_RE = re.compile(r"^(.+)\.match_\d+(?:_\d+)?$")
+CORE_PINNED_ABBREVS = (
+    "际", "闭", "同", "界同", "细", "保序", "核", "守步", "及", "所闭",
+    "拟确", "独", "同际", "遗", "言", "全移", "全序", "储", "补", "耗",
+    "窗同", "返", "几", "解锁", "可撤", "升标", "外补", "尽", "自证", "无全合",
+    "借复", "不封", "互逆",
+)
+PERIPH_PINNED_ABBREVS = (
+    "距", "渠", "易", "挽", "熵", "潜", "险", "势", "倾", "缓", "维", "交耦", "耦储",
+)
+SYNTH_PINNED_ABBREVS = (
+    "信核", "守策", "自复", "共衡", "折限", "阶率", "穿障", "止时", "误熵", "极熵", "步缩", "追核",
+)
 # Exact Core transitive allowlist — note `Lean` is NOT allowed because BFS isolates candidate imports!
 ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "Becoming.",
@@ -373,10 +398,69 @@ end
 """
 
 FILE_SPECS = [
-    ("daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero", CORE_TYPE_PINS, 33, 14),
-    ("daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard", PERIPH_TYPE_PINS, 13, 1),
-    ("daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard", SYNTH_TYPE_PINS, 12, 2),
+    ("daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero", CORE_TYPE_PINS, CORE_PINNED_ABBREVS, 14),
+    ("daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard", PERIPH_TYPE_PINS, PERIPH_PINNED_ABBREVS, 1),
+    ("daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard", SYNTH_TYPE_PINS, SYNTH_PINNED_ABBREVS, 2),
 ]
+
+
+def strip_lean_comments_and_strings(src: str) -> str:
+    """Lexer-aware Lean 4 comment/string stripper (block comments collapse to space)."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    block_depth = 0
+    in_line = False
+    in_str = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if in_line:
+            if ch == "\n":
+                in_line = False
+                out.append("\n")
+            i += 1
+            continue
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                if block_depth == 0:
+                    out.append(" ")
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            elif ch == "\n":
+                out.append("\n")
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            out.append(" ")
+            i += 1
+            continue
+        if ch == "-" and nxt == "-":
+            in_line = True
+            i += 2
+            continue
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
 
 
 def build_mirror_rfl_pins(ns_prefix: str, en_ns: str, bindings: list[dict]) -> str:
@@ -430,12 +514,25 @@ import {mod_name}
           if !visited.contains imp.module then
             queue := imp.module :: queue
 
-  -- 2. Every constant authored in `{mod_name}` ALONE (zero exemptions)
+  -- 2. Every constant authored in `{mod_name}` ALONE (zero exemptions + exact kind/type tag)
   let mut targetConstSet : _root_.Std.HashSet _root_.Lean.Name := {{}}
   for n in md.constNames do
     targetConstSet := targetConstSet.insert n
-    _root_.IO.println s!"{nonce}:DECL:{{n}}"
-    if let some (.axiomInfo _) := env.find? n then
+    let kindTag := match env.find? n with
+      | some (.thmInfo _) => "THM"
+      | some (.axiomInfo _) => "AXIOM"
+      | some (.defnInfo dVal) =>
+        match dVal.type.getAppFn with
+        | .const tyName _ =>
+          if tyName == `Lean.PrettyPrinter.Unexpander || tyName == `Lean.ParserDescr || tyName == `Lean.Macro then
+            "SYNTAX_DEF"
+          else
+            "DEF"
+        | _ => "DEF"
+      | some _ => "OTHER"
+      | none => "NONE"
+    _root_.IO.println s!"{nonce}:DECL:{{kindTag}}:{{n}}"
+    if kindTag == "AXIOM" then
       _root_.IO.println s!"{nonce}:CUSTOM_AXIOM:{{n}}"
 
   -- 3. Kernel-direct `Lean.collectAxioms` + exact mirror `levelParams` & `Expr` type equality
@@ -537,7 +634,7 @@ def verify_single_file(
     en_ns: str,
     expected_profile: str,
     pin_snippet: str,
-    abbrevs_pinned: int,
+    expected_pinned_abbrevs: tuple[str, ...],
     theorems_type_pinned: int,
     file_bindings: list[dict],
     lean_bin: str,
@@ -546,6 +643,21 @@ def verify_single_file(
     errors: list[str] = []
     if not fp.is_file():
         return [f"Missing Lean source: {rel_path}"], None
+
+    # Pre-check 1: Reject forbidden metaprogram / initializer / sorry / axiom tokens directly inside verifier
+    src_txt = fp.read_text(encoding="utf-8")
+    code_no_str = strip_lean_comments_and_strings(src_txt)
+    bad_tok = FORBIDDEN_SOURCE_TOKENS_RE.search(code_no_str)
+    if bad_tok:
+        return [f"{rel_path}: forbidden token '{bad_tok.group(0)}' rejected before Lean compilation"], None
+
+    # Pre-check 2: Verify pin_snippet explicitly `rfl`-pins EVERY listed expected abbreviation
+    for ab in expected_pinned_abbrevs:
+        needle = f"example : @_root_.{ns_prefix}.«{ab}»"
+        if needle not in pin_snippet:
+            errors.append(f"{rel_path}: internal pin_snippet missing rfl pin for abbrev «{ab}»")
+    if errors:
+        return errors, None
 
     mod_name = "DaoliAuditTarget"
     with tempfile.TemporaryDirectory(prefix="daoli_verify_") as tmp:
@@ -557,7 +669,7 @@ def verify_single_file(
         env = os.environ.copy()
         env["LEAN_PATH"] = f"{tmp_p}:{lake_lean_path}"
 
-        # Process 1: Isolated candidate compilation (-DwarningAsError=true) to .olean
+        # Process 1: Separate compilation input (-DwarningAsError=true) to .olean
         p1 = subprocess.run(
             [lean_bin, "-DwarningAsError=true", "-R", str(tmp_p), "-o", str(olean_p), str(src_copy)],
             cwd=str(tmp_p),
@@ -567,12 +679,12 @@ def verify_single_file(
         )
         if p1.returncode != 0 or not olean_p.is_file():
             errors.append(
-                f"Isolated .olean compilation failed for {rel_path} (exit {p1.returncode}):\n"
+                f"Separate-input .olean compilation failed for {rel_path} (exit {p1.returncode}):\n"
                 f"{p1.stdout}\n{p1.stderr}"
             )
             return errors, None
 
-        # Process 2: Separate Lean verifier importing the compiled .olean (zero FileMap/eval sharing)
+        # Process 2: Separate Lean invocation importing the compiled .olean (no shared FileMap/input buffer)
         nonce = f"DAOLI_AUDIT_{secrets.token_hex(16)}"
         verifier_src = build_isolated_verifier(mod_name, nonce, ns_prefix, en_ns, file_bindings, pin_snippet)
         p2 = subprocess.run(
@@ -585,19 +697,19 @@ def verify_single_file(
         )
         if p2.returncode != 0:
             errors.append(
-                f"Isolated verifier/pinning failed for {rel_path} (exit {p2.returncode}):\n"
+                f"Separate-process verifier/pinning failed for {rel_path} (exit {p2.returncode}):\n"
                 f"{p2.stdout}\n{p2.stderr}"
             )
             return errors, None
 
     ok_frame, audit_lines = parse_nonce_section(p2.stdout, nonce)
     if not ok_frame:
-        errors.append(f"{rel_path}: missing or corrupted isolated audit frame")
+        errors.append(f"{rel_path}: missing or corrupted verifier audit frame")
         return errors, None
 
     prefix = f"{nonce}:"
     env_mods: set[str] = set()
-    env_decls: set[str] = set()
+    env_decls: dict[str, str] = {}
     env_axioms: set[str] = set()
     kernel_ax_map: dict[str, list[str]] = {}
     mirror_ok: set[str] = set()
@@ -611,7 +723,8 @@ def verify_single_file(
         if tag == "MODULE":
             env_mods.add(payload)
         elif tag == "DECL":
-            env_decls.add(payload)
+            kind_tag, _, decl_fqn = payload.partition(":")
+            env_decls[decl_fqn] = kind_tag
         elif tag == "CUSTOM_AXIOM":
             env_axioms.add(payload)
         elif tag == "AXIOMS":
@@ -634,8 +747,13 @@ def verify_single_file(
         if bad_mods:
             errors.append(f"{rel_path}: candidate transitive imports include forbidden core modules: {bad_mods}")
 
-    # ZERO prefix exemptions: check EVERY constant authored in `DaoliAuditTarget.olean`
+    # Exact closure of ALL authored constants in `DaoliAuditTarget.olean` (ZERO namespace exemptions!)
     en_prefix = en_ns + "."
+    expected_thms = [b["theorem"] for b in file_bindings]
+    expected_thm_fqns = {f"{ns_prefix}.«{t}»" for t in expected_thms}
+    expected_mirror_fqns = {f"{en_prefix}{b['ascii_mirror']}" for b in file_bindings}
+    expected_abbrev_fqns = {f"{ns_prefix}.«{a}»" for a in expected_pinned_abbrevs}
+
     authored_en_mirrors = {
         d[len(en_prefix):] for d in env_decls if d.startswith(en_prefix) and "." not in d[len(en_prefix):]
     }
@@ -646,14 +764,41 @@ def verify_single_file(
             f"extra={sorted(authored_en_mirrors - expected_mirrors)}, "
             f"missing={sorted(expected_mirrors - authored_en_mirrors)}"
         )
-    for decl_fqn in sorted(env_decls):
+
+    authored_non_syntax_defs: set[str] = set()
+    authored_thms_actual: set[str] = set()
+    for decl_fqn, kind_tag in sorted(env_decls.items()):
         s3 = sorted(set(decl_fqn) & STRATUM3_GLYPHS)
         if s3:
             errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' contains Stratum-3 {s3}")
         if decl_fqn.startswith(FORBIDDEN_HIJACK_PREFIXES):
             errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' hijacks reserved prefix")
+        if kind_tag == "SYNTAX_DEF":
+            continue
+        m_aux = MATCH_AUX_RE.match(decl_fqn)
+        if m_aux and m_aux.group(1) in expected_thm_fqns:
+            continue
+        if kind_tag == "THM":
+            authored_thms_actual.add(decl_fqn)
+        elif kind_tag == "DEF":
+            if decl_fqn not in expected_mirror_fqns:
+                authored_non_syntax_defs.add(decl_fqn)
+        else:
+            errors.append(f"{rel_path}: unexpected authored constant kind {kind_tag} for '{decl_fqn}'")
 
-    expected_thms = [b["theorem"] for b in file_bindings]
+    if authored_non_syntax_defs != expected_abbrev_fqns:
+        errors.append(
+            f"{rel_path}: authored non-syntax definitions != exact pinned abbrev set: "
+            f"extra={sorted(authored_non_syntax_defs - expected_abbrev_fqns)}, "
+            f"missing={sorted(expected_abbrev_fqns - authored_non_syntax_defs)}"
+        )
+    if authored_thms_actual != expected_thm_fqns:
+        errors.append(
+            f"{rel_path}: authored theorems != expected bindings: "
+            f"extra={sorted(authored_thms_actual - expected_thm_fqns)}, "
+            f"missing={sorted(expected_thm_fqns - authored_thms_actual)}"
+        )
+
     thm_axioms: dict[str, list[str]] = {}
     for thm in expected_thms:
         if thm not in mirror_ok:
@@ -675,12 +820,14 @@ def verify_single_file(
         "namespace": ns_prefix,
         "expected_axiom_profile": expected_profile,
         "theorem_count": len(expected_thms),
-        "abbrevs_pinned": abbrevs_pinned,
+        "abbrevs_pinned": len(expected_pinned_abbrevs),
+        "pinned_abbrev_names": sorted(expected_pinned_abbrevs),
         "theorems_type_pinned": theorems_type_pinned,
         "mirrors_verified": len(mirror_ok),
         "env_modules_count": len(env_mods),
         "env_decls_audited": len(env_decls),
-        "isolated_olean_audit": True,
+        "authored_defs_closed": True,
+        "separate_input_olean_audit": True,
         "env_audit_passed": True,
         "kernel_collect_axioms": True,
         "type_pins_verified": True,
@@ -702,7 +849,7 @@ def run_check(write_receipt: bool) -> int:
     files_report: dict[str, dict] = {}
     errors: list[str] = []
 
-    for rel_path, ns_prefix, en_ns, expected_profile, pin_snippet, abbrevs_pinned, thms_pinned in FILE_SPECS:
+    for rel_path, ns_prefix, en_ns, expected_profile, pin_snippet, expected_abbrevs, thms_pinned in FILE_SPECS:
         fp = LEAN_DIR / rel_path
         file_errs, rep = verify_single_file(
             fp=fp,
@@ -711,7 +858,7 @@ def run_check(write_receipt: bool) -> int:
             en_ns=en_ns,
             expected_profile=expected_profile,
             pin_snippet=pin_snippet,
-            abbrevs_pinned=abbrevs_pinned,
+            expected_pinned_abbrevs=expected_abbrevs,
             theorems_type_pinned=thms_pinned,
             file_bindings=by_file.get(rel_path, []),
             lean_bin=lean_bin,
@@ -721,9 +868,9 @@ def run_check(write_receipt: bool) -> int:
         if rep is not None and not file_errs:
             files_report[rel_path] = rep
             print(
-                f"OK {rel_path}: {rep['theorem_count']} thms (isolated .olean, Lean.collectAxioms, "
-                f"{rep['abbrevs_pinned']} abbrevs pinned, {rep['theorems_type_pinned']} raw thm pins, "
-                f"{rep['mirrors_verified']}/{rep['theorem_count']} mirrors exact), "
+                f"OK {rel_path}: {rep['theorem_count']} thms (separate-input .olean, Lean.collectAxioms, "
+                f"{rep['abbrevs_pinned']}/{rep['abbrevs_pinned']} exact abbrevs closed & pinned, "
+                f"{rep['theorems_type_pinned']} raw thm pins, {rep['mirrors_verified']}/{rep['theorem_count']} mirrors exact), "
                 f"profile={expected_profile}, candidate_mods={rep['env_modules_count']}, decls={rep['env_decls_audited']}"
             )
 
@@ -734,7 +881,7 @@ def run_check(write_receipt: bool) -> int:
         return 1
 
     receipt = {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
         "status": "passed",
         "verified_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

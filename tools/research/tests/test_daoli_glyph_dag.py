@@ -314,6 +314,10 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_eval = run_with_mutated_core(lambda s: s + '\n#eval IO.println "spoof"\n')
         self.assertTrue(any("forbidden token '#eval'" in e for e in errs_eval), errs_eval)
 
+        # 15. Qualified unpinned glyph abbrev `abbrev Daoli.Native.«界核» : Prop := True` must be caught
+        errs_qabb = run_with_mutated_core(lambda s: s + "\nabbrev Daoli.Native.«界核» : Prop := True\n")
+        self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_qabb), errs_qabb)
+
 
 if __name__ == "__main__":
     unittest.main()
