@@ -1,0 +1,5 @@
+---
+item: PP2
+order: 98
+---
+| **PP2: parallel peer-reviewed manuscripts — Paper 4 (*Stopping Conflict From Within / 止戈* on `OB1+OB2`) and Paper 5 (*Beyond Prestated Frames* on `FS1–FS3 + PT1/PT2 + S1A–S1D + AD1`) + Referee Companions** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec at Ren's instruction for parallel execution across the next two frontier papers without colliding with active trains (`OB-TRAIN`, `PT-TRAIN`, `S1A–S1D`, `AD1`, `WS2`): (1) `papers/stopping-conflict-zhige/` (**Paper 4** on `OB1+OB2` `OverlappingBoundaries` + 止戈 + `verify_paper4_claims.py` + `CITATION-MANIFEST.json` + cross-model audit); (2) `papers/beyond-prestated-frames/` (**Paper 5** synthesizing `FS1–FS3`, `PT1/PT2`, `S1A–S1D`, and `AD1` + `verify_paper5_claims.py` + `CITATION-MANIFEST.json` + cross-model audit). Strictly non-Lean / non-experiment (`papers/` only until landing); zero edits to `.lean`, `experiments/`, `PP1` (`papers/knowing-from-within/`), or `FD` fronts. | `antigravity/pp2-frontier-papers-20261202` (worktree `.claude/worktrees/pp2-frontier-papers`) | `papers/stopping-conflict-zhige/`, `papers/beyond-prestated-frames/` (strictly local per Rule 7) |

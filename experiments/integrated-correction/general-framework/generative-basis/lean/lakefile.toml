@@ -164,6 +164,11 @@ name = "LayerJoins"
 srcDir = "layer-joins"
 roots = ["LayerJoins"]
 
+[[lean_lib]]
+name = "PassThrough"
+srcDir = "pass-through"
+roots = ["PassThrough"]
+
 # --- Constructive Cross-Layer Generative Core (L1 0-axiom + L2/L3 Mathlib) ---
 
 [[lean_lib]]

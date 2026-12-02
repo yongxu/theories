@@ -293,7 +293,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c3b3874d729f6382bffce58824cef655dbe0365beaa5d8d2add0b87f12e85d88",
+      "sha256": "6dc064a53abb65d1b1149e19a50545d2129d9728650eac6a887bd0f11cb46bfa",
       "declarations": []
     }
   ],

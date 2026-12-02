@@ -6993,6 +6993,11 @@
       "region": "map",
       "base": "general",
       "note": "row FS2: 0-axiom catalytic block return into Gfp viability and LaxSim kernels with pure stride-1 vs. stride-2 separation on symmetric SlackDist.nat"
+    },
+    "Becoming.PassThroughDiscovery": {
+      "region": "knowing",
+      "base": "general",
+      "note": "row PT1: 0-axiom bottleneck vs. residual bypass dichotomy and stateful history-dependent probe discovery / handoff headroom cliff"
     }
   }
 }
