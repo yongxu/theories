@@ -13,7 +13,7 @@
 - **Stratum 2 (Empirical & Alignment Engineering):** Unified `tools/daoli.py` runtime (`83` `-O` tests), neural stress walls, and frozen empirical tests.
 - **Firewall 2 (`not_entails`):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.
 - **Stratum 3 (Open Normative Offer `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.
-- **Orthogonal Plane (Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K10` are translation slots; axiom badges come from receipts).
+- **Orthogonal Plane (Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K12` are translation slots; axiom badges come from receipts).
 
 ## Minimal Invariants
 
@@ -29,6 +29,8 @@
 | `K8` | Guardian-Free Repeated-Game Self-Generation (APS) | Self-generating PPE sustains cooperation at/above patience threshold; 2-player k=1 all-defect coexists. | `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (Mathlib [Classical.choice, Quot.sound, propext]) | 若折现达阈，无守门人亦可自生协作；二人一阶全背常并存。 |
 | `K9` | Anytime-Valid Ville Audits & Active Private Probes | Zero-KL passive watching stays blind; nonnegative supermartingales give anytime error bounds; private probes split facades. | `ConstructiveSynthesis.Ville.anytime_ville_inequality` (Mathlib [Classical.choice, Quot.sound, propext]) | 若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。 |
 | `K10` | Exponential Supermartingale Barrier Bound & Non-Stationary SGD Tracking | Nonpositive DV objective before crossing bounds P(crossing U) by exp(-β(U-V₀)) at every horizon; star-cocoercive SGD tracks for 0<η<2/L; overshoot (>2/L) & excess drift have escape witnesses. | `ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective` (Mathlib [Classical.choice, Quot.sound, propext]) | 若势障满支，指数抑逸；星协强制且步、扰、初态合界，可守追踪；逾步或过漂有例可逸。 |
+| `K11` | Catalytic Block Viability & Asymptotic Resource Spectrum | Block-return + bounded borrow certify eternal Gfp across stride >= 2 where stride-1 fails; strict spectral comparison gives asymptotic resource dominance; coded routing fits where geometric Steiner fails. | `Becoming.CatalyticBlockViability.catalytic_block_gfp_viability` (0 axioms (Init)) | 若段内有界借而段末还，则多步核存；若谱严胜而编码省，则稳越费线。 |
+| `K12` | Separable Linear Gluing, Löb Frame & Open-Ontology Non-Sealing | Contradicting additive context witnesses block global realization; Löb's axiom holds iff triangles are transitive and branches end; open stages with headroom extend without sealing while affordable W3 observations decode open futures. | `Becoming.LinearSystem.contradicts_noGlobal` (0 axioms (Init)) | 若线性证悖，则莫能全局合；若且递且尽，则 Löb 乃立；若余裕足，则开界无封。 |
 
 ## Normative Horizon (Stratum 3 · Zero `lean_anchors`)
 

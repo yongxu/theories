@@ -366,6 +366,71 @@
       "tier2_zh": "估算局部光滑常数 `L`、星曲率 `μ`（`0 < μ ≤ L`）、噪声界 `b_noise` 与目标漂移 `δ_drift`；严格约束 `0 < η < 2/L` 与 `R ≥ (η * b_noise + δ_drift) / (1 - q)`，并核验满支集指数势障深度 `β * (U - V₀)` 以控罕见越界风险。",
       "crosswalk_en": "Named without a crosswalk entry: Ville's maximal inequality on an exponential supermartingale, a Cramér–Lundberg (gambler's-ruin) type upper bound on crossing the barrier, the same at every finite horizon, with the premise checked through Donsker–Varadhan; Kramers (1940) and Freidlin–Wentzell exit-time asymptotics are continuous-time relatives that this bound does not give; Polyak–Łojasiewicz / star-cocoercive non-convex optimization and trust-region online alignment (`NASL-B5` remediated high-LR overshoot while revealing structural walls under telemetry lag and aliasing); classical Chinese balance of measured pace (`过犹不及`, avoiding both sluggish drift lag and violent overshoot).",
       "crosswalk_zh": "未立对照条目：指数上鞅上的 Ville 极大不等式，即 Cramér–Lundberg（赌徒破产）型的越障概率上界，其前提经 Donsker–Varadhan 核验；Kramers（1940）与 Freidlin–Wentzell 的逃逸时间渐近律是连续时间的近亲，此上界并不给出；Polyak–Łojasiewicz 与星协强制非凸优化及在线信赖域对齐（`NASL-B5` 以信赖域修复高步长过冲，同时显出滞后与混叠硬墙）；传统「过犹不及」之度（既防迟缓失追，亦防躁进发散）。"
+    },
+    {
+      "id": "K11-catalytic-block-and-spectrum",
+      "kernel_slot": "K11",
+      "en_name": "Catalytic Block Viability & Asymptotic Resource Spectrum",
+      "zh_name": "催化块存活性与渐近资源谱",
+      "brief_en": "Block-return + bounded borrow certify eternal Gfp across stride >= 2 where stride-1 fails; strict spectral comparison gives asymptotic resource dominance; coded routing fits where geometric Steiner fails.",
+      "brief_zh": "段末归还且段内借用有界即在步距≥2 上认证永恒 Gfp（步距 1 在此失效）；严格资源谱序蕴含渐近资源支配；几何 Steiner 穿底时共享编码路由仍可保底。",
+      "plain_en": "Over any `Interchange` and `RightCancellative` `OrderedScale`, block-boundary draw return (`sum d <= sum s`) plus an in-block borrow bound `B` certify `Modal.Closed`, eternal `Gfp`, and all-traces guard preservation (`catalytic_block_gfp_viability`, 0 axioms); on `catBuf B`, no 1-step storage sublevel or autonomous storage-only unit-stride `LaxSim` closes while stride-2 certifies `Viability.Kernel` (`catalytic_stride_two_strict_separation`, 0 axioms), and `DPI`-respecting approximate self-maps meet a quantitative diagonal gap (`catalytic_compression_diagonal`). Over `ℝ`/Mathlib, strict evaluation across the Strassen–Fritz `spectralSet R` yields `AsymptoticLe R X Y` and bounded-multiple power dominance (`strassen_fritz_strict_comparison`), while on the equilateral triangle with `ThreeAPTriangleBound`, shared coded routing keeps `floor <= res - 3/2` viable inside `floor + 3/2 <= res < floor + sqrt 3` where every geometric Steiner hub falls below `floor` (`coded_viable_where_steiner_breaches_floor`).",
+      "plain_zh": "在具交换律与右消去律的序尺度上，段边界净归还（`sum d <= sum s`）配合段内借用界 `B` 在零公理下认证 `Modal.Closed`、永恒 `Gfp` 与全迹守卫保持（`catalytic_block_gfp_viability`）；在 `catBuf B` 上，一切单步储量子水平集与自治唯储量单步 `LaxSim` 皆失败，而步距 2 认证存活核（`catalytic_stride_two_strict_separation`），且保非扩张的近似自映射受定量对角盲隙约束（`catalytic_compression_diagonal`）。在实数/Mathlib 侧，沿 Strassen–Fritz 谱集 `spectralSet R` 的严格占优蕴含渐近资源序与有限倍幂支配（`strassen_fritz_strict_comparison`）；在满足三元等差三角界的等边三角形上，当 `floor + 3/2 <= res < floor + sqrt 3` 时，共享编码路由仍守住存活核而任何几何 Steiner 枢纽必跌破底线（`coded_viable_where_steiner_breaches_floor`）。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "Catalytic block viability requires exact block-boundary return (`sum d <= sum s`), bounded in-block borrow `B`, and known strict schedule `σ`; Strassen–Fritz spectral comparison requires a non-collapsing `ResourceOrder` and strict separation across every spectral point, and coded vs. Steiner separation applies within the `[floor + 3/2, floor + sqrt 3)` reserve window under `HasThreeAPTriangleBound`.",
+      "rule2_empirical_caveat_zh": "催化块存活性要求精确的段边界归还（`sum d <= sum s`）、有界段内借用 `B` 与已知严格步表 `σ`；Strassen–Fritz 谱比较要求非坍缩 `ResourceOrder` 且在全体谱点严格分离；编码与 Steiner 分离仅在 `HasThreeAPTriangleBound` 及 `[floor + 3/2, floor + sqrt 3)` 余裕窗内成立。",
+      "lean_anchors": [
+        "Becoming.CatalyticBlockViability.catalytic_block_gfp_viability",
+        "Becoming.CatalyticBlockViability.catalytic_stride_two_strict_separation",
+        "Becoming.CatalyticDiagonal.catalytic_compression_diagonal",
+        "ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison",
+        "ResourceSpectrum.SharedObservationGeometry.coded_viable_where_steiner_breaches_floor"
+      ],
+      "test_ids": [],
+      "crest": {
+        "text": "若段内有界借而段末还，则多步核存；若谱严胜而编码省，则稳越费线。",
+        "canonical": false
+      },
+      "tier1_en": "Do not reject transient borrow loops simply because single-step invariants fail; check full-cycle boundary return, peak excursion reserve, and shared coded coordination before defaulting to uncoded hubs.",
+      "tier2_en": "Verify `sum d <= sum s` over the strict block schedule `σ`, bound peak excursion `R + B <= guard`, check `ResourceOrder.NonCollapsing` across `spectralSet`, and size shared interfaces inside the coded-viable margin.",
+      "tier1_zh": "莫因单步不变式失效而否定催化周转循环；先核验整周期边界归还、峰值借用余裕与共享编码协同。",
+      "tier2_zh": "沿严格步表 `σ` 核验 `sum d <= sum s` 与峰值借用 `R + B` 守卫包含，核验 `ResourceOrder.NonCollapsing` 谱集分离，并在编码可行余裕窗内配置共享接口。",
+      "crosswalk_en": "Named without a crosswalk entry: Strassen (1988) & Fritz (2017) asymptotic resource spectrum; Behrend 3-AP-free coded routing vs. Euclidean Steiner minimum; catalytic debt-and-return cycles in metabolism and distributed consensus.",
+      "crosswalk_zh": "未立对照条目：Strassen（1988）与 Fritz（2017）渐近资源谱；Behrend 无三项等差编码路由对照欧氏 Steiner 最短网络；代谢与分布式共识中的催化借还循环。"
+    },
+    {
+      "id": "K12-gluing-lob-and-open-ontology",
+      "kernel_slot": "K12",
+      "en_name": "Separable Linear Gluing, Löb Frame & Open-Ontology Non-Sealing",
+      "zh_name": "线性黏合、Löb 框与开界不封闭",
+      "brief_en": "Contradicting additive context witnesses block global realization; Löb's axiom holds iff triangles are transitive and branches end; open stages with headroom extend without sealing while affordable W3 observations decode open futures.",
+      "brief_zh": "可加语境消去见证阻断全局实现；框上 Löb 公理成立当且仅当三角形传递且全部分支有尽；具余裕的开放本体可不封闭扩展，且 W3 可负担观测精确解码开放未来。",
+      "plain_en": "In any `LinearSystem` over commutative `Amounts`, an annihilating witness whose read totals fail to vanish rules out any global section (`contradicts_noGlobal`, 0 axioms). On the kernel box, `LobAt R P x` holds for all `P` iff `R` is transitive on triangles from `x` and `x` ends on every branch (`lobAt_iff`, 0 axioms), while unproved self-trust blocks diagonal representability (`diagonal_unrepresentable`, 0 axioms). Any viable `OntologyStage` with one-step headroom admits an anchored, kernel-preserving, non-sealing extension (`open_ontology_universal_non_sealing`, 0 axioms), and on `W3` (`OpenConcern`), the 3-block harm condensation matches micro `OpenFuture` across all targets while fitting reserve (`w3_affordable_observation_decodes_open_futures`, Mathlib 3 axioms).",
+      "plain_zh": "在任意交换量上的线性系统 `LinearSystem` 中，使各主张贡献相消而要求总和未消的见证即排除一切全局实现（`contradicts_noGlobal`，零公理）。在核模态框上，点 `x` 处对一切谓词满足 `LobAt R P x` 当且仅当 `R` 在从 `x` 出发的三角形上传递且 `x` 在一切分支有尽（`lobAt_iff`，零公理），而对未证命题的自我信赖阻塞对角可表示性（`diagonal_unrepresentable`，零公理）。凡具单步余裕的可存活 `OntologyStage` 皆存在保持锚点与核的不封闭扩展（`open_ontology_universal_non_sealing`，零公理）；在 `W3`（`OpenConcern`）上，三块伤害凝聚在预算内与微尺度全目标开放未来 `OpenFuture` 精确一致（`w3_affordable_observation_decodes_open_futures`，Mathlib 三公理）。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "Linear gluing obstruction applies to separable additive constraint systems (non-additive offsets require separate witnesses); Löb's frame condition requires triangle transitivity and inductive well-foundedness (`«尽»`); open-ontology non-sealing requires genuine anchor pullback (`proj_source`) and additive switchover affordability, and `OpenConcern` `W3` decoding is verified on the 4-state `dom4` model (empirical stress labs `OO1–OO6` and `CE1–CE6` remain synthetic).",
+      "rule2_empirical_caveat_zh": "线性黏合障碍适用于可分离可加约束系统（非可加偏置需另作见证）；Löb 框条件要求三角形传递与归纳有尽（`«尽»`）；开界不封闭延伸要求真实锚点拉回与可加切换预算；`OpenConcern` `W3` 解码在四态 `dom4` 模型核验（经验室 `OO1–OO6` 与 `CE1–CE6` 仍为合成实验）。",
+      "lean_anchors": [
+        "Becoming.LinearSystem.contradicts_noGlobal",
+        "Becoming.LobFrame.lobAt_iff",
+        "Becoming.LobDerivability.diagonal_unrepresentable",
+        "OpenOntology.open_ontology_universal_non_sealing",
+        "OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures"
+      ],
+      "test_ids": [
+        "OO1-OO6",
+        "CE1-CE6"
+      ],
+      "crest": {
+        "text": "若线性证悖，则莫能全局合；若且递且尽，则 Löb 乃立；若余裕足，则开界无封。",
+        "canonical": false
+      },
+      "tier1_en": "Check local consistency patches for global gluing obstructions, distrust self-endorsed safety loops without well-founded grounding, and reserve headroom for non-sealing ontology upgrades.",
+      "tier2_en": "Test `LinearSystem.Contradicts` before assuming multi-context coherence, verify `«尽»` + triangle transitivity rather than ungrounded self-trust (`LobDerivability`), and enforce `AnchorPullback` + `floor + stepDraw + ifaceDraw <= reserve` before extending stage vocabularies (`OpenOntology`, `OpenConcern`).",
+      "tier1_zh": "多语境拼合前先查线性相消矛盾，切忌轻信无良基锚定的自证环，并为不封闭的概念升级预留切换余裕。",
+      "tier2_zh": "先检验 `LinearSystem.Contradicts` 以防局部相容掩盖全局无解；用良基有尽（`«尽»`）与三角形传递取代无锚自任（`LobDerivability`）；并在扩展阶段词汇表前强制满足 `AnchorPullback` 与 `floor + stepDraw + ifaceDraw <= reserve`。",
+      "crosswalk_en": "Named without a crosswalk entry: Abramsky et al. cohomological contextuality (`all-versus-nothing`); Segerberg/van Benthem GL modal correspondence & Löb's theorem (1955); open-ended ontology refinement & harm-aware Moore condensation.",
+      "crosswalk_zh": "未立对照条目：Abramsky 等人上同调语境性（全对无矛盾）；Segerberg/van Benthem 可证性逻辑 GL 模态对应与 Löb 定理（1955）；开放本体精化与害觉察 Moore 凝聚。"
     }
   ],
   "firewalls": [
