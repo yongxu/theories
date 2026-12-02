@@ -1,0 +1,333 @@
+{
+  "schema_version": 2,
+  "package": "AffectiveAttractors",
+  "row": "EA1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261202T235305.055802Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "modules": {
+    "AffectiveAttractorsCore": {
+      "file": "affective-attractors/AffectiveAttractorsCore.lean",
+      "sha256": "7cab639cd730075d99f34d865dc06a9e4e0a1e7bd8e26fd80f40c1e4869448a6",
+      "axiom_policy": "zero-axiom-authored (Std transitive import via GenerativeCore; compiler .mk.injEq reported transparently)",
+      "header_imports": [
+        "Becoming.Boundaries",
+        "Becoming.ClosedCapture",
+        "Becoming.Continuation",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition",
+        "Becoming.Significance",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "GenerativeViability.Core",
+        "GenerativeViability.HoldBeforeSteering",
+        "Init",
+        "Init",
+        "OverlappingBoundaries.StoppingConflictCore"
+      ],
+      "total_env_constants": 215,
+      "authored_theorem_count": 25,
+      "authored_def_and_type_count": 51,
+      "compiler_helper_count": 139,
+      "authored_theorems": {
+        "AffectiveAttractors.affect_router_preserves_gfp_core": [],
+        "AffectiveAttractors.affective_competing_clocks_exact_iff": [],
+        "AffectiveAttractors.affective_conflict_three_way_zhige_separation": [],
+        "AffectiveAttractors.affective_core_master_theorem": [],
+        "AffectiveAttractors.affective_firewall1_finite_calm_never_certifies": [],
+        "AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care": [],
+        "AffectiveAttractors.affective_mode_bank_sweet_spot": [],
+        "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss": [],
+        "AffectiveAttractors.coarse_affect_blinds_viability_core": [],
+        "AffectiveAttractors.cold_neutrality_lacks_care": [],
+        "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar": [],
+        "AffectiveAttractors.empathy_widening_via_standpoint_invariant": [],
+        "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation": [],
+        "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes": [],
+        "AffectiveAttractors.live_guilt_orbit_succ": [],
+        "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open": [],
+        "AffectiveAttractors.parochial_empathy_lacks_unrestricted": [],
+        "AffectiveAttractors.reach_valence_iff_orbit": [],
+        "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes": [],
+        "AffectiveAttractors.sub_eq_zero_of_le_constructive": [],
+        "AffectiveAttractors.sub_mul_eq_zero_of_pos": [],
+        "AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero": [],
+        "AffectiveAttractors.toxic_shame_orbit_false": [],
+        "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall": [],
+        "AffectiveAttractors.valence_orbit_shift": []
+      },
+      "authored_defs": {
+        "AffectiveAttractors.AffectMode": [],
+        "AffectiveAttractors.AffectMode.calmForage.elim": [],
+        "AffectiveAttractors.AffectMode.caringProtect.elim": [],
+        "AffectiveAttractors.AffectMode.cautiousFlee.elim": [],
+        "AffectiveAttractors.AffectMode.ctorElim": [],
+        "AffectiveAttractors.AffectMode.reciprocalTrust.elim": [],
+        "AffectiveAttractors.AffectRouter": [],
+        "AffectiveAttractors.AffectRouter.encode": [],
+        "AffectiveAttractors.AffectRouter.route": [],
+        "AffectiveAttractors.AffectiveValenceState": [],
+        "AffectiveAttractors.AffectiveValenceState.intact": [],
+        "AffectiveAttractors.AffectiveValenceState.res": [],
+        "AffectiveAttractors.EcoAct": [],
+        "AffectiveAttractors.EcoAct.alertAct.elim": [],
+        "AffectiveAttractors.EcoAct.ctorElim": [],
+        "AffectiveAttractors.EcoAct.restAct.elim": [],
+        "AffectiveAttractors.EcoRegime": [],
+        "AffectiveAttractors.EcoRegime.ctorElim": [],
+        "AffectiveAttractors.EcoRegime.solitaryForage.elim": [],
+        "AffectiveAttractors.EcoRegime.symmetricShare.elim": [],
+        "AffectiveAttractors.EcoRegime.threatEvade.elim": [],
+        "AffectiveAttractors.EcoRegime.vulnerableCare.elim": [],
+        "AffectiveAttractors.EcoState": [],
+        "AffectiveAttractors.EcoState.allyDistress.elim": [],
+        "AffectiveAttractors.EcoState.ctorElim": [],
+        "AffectiveAttractors.EcoState.hiddenThreat.elim": [],
+        "AffectiveAttractors.EcoState.mildDrift.elim": [],
+        "AffectiveAttractors.EcoState.safeRest.elim": [],
+        "AffectiveAttractors.SocialGroup": [],
+        "AffectiveAttractors.SocialGroup.ctorElim": [],
+        "AffectiveAttractors.SocialGroup.inGroup.elim": [],
+        "AffectiveAttractors.SocialGroup.outGroup.elim": [],
+        "AffectiveAttractors.ViabCore": [],
+        "AffectiveAttractors.affectBankPartition": [],
+        "AffectiveAttractors.apathyPartition": [],
+        "AffectiveAttractors.coldNeutralSig": [],
+        "AffectiveAttractors.complementaryModeViab": [],
+        "AffectiveAttractors.correctiveCue": [],
+        "AffectiveAttractors.ecoActs": [],
+        "AffectiveAttractors.ecoStates": [],
+        "AffectiveAttractors.ecoStepDebit": [],
+        "AffectiveAttractors.fullDelibPartition": [],
+        "AffectiveAttractors.intactViableTarget": [],
+        "AffectiveAttractors.metabolicIfaceDraw": [],
+        "AffectiveAttractors.parochialCareSig": [],
+        "AffectiveAttractors.parochialRel": [],
+        "AffectiveAttractors.regimeViable": [],
+        "AffectiveAttractors.routerOrbit": [],
+        "AffectiveAttractors.valenceGatedAffectOrbit": [],
+        "AffectiveAttractors.valenceGatedAffectProcess": [],
+        "AffectiveAttractors.valenceGatedAffectStep": []
+      },
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "AffectiveAttractors.AffectRouter.mk.injEq": [
+          "propext"
+        ],
+        "AffectiveAttractors.AffectiveValenceState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    "AffectiveAttractorsPhaseTransitions": {
+      "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+      "sha256": "7a19f8744031471b1b17a7c86213d64f42d59bcd9b35d3e1481e26b66f8fe2b2",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "Init",
+        "Init",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic",
+        "OpenConcern.ReplicatorThresholds",
+        "OperationalSpace.WillemsDissipative",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "PassThrough.OperationalDichotomy",
+        "PassThrough.WaldChernoffBridge"
+      ],
+      "total_env_constants": 41,
+      "authored_theorem_count": 10,
+      "authored_def_and_type_count": 4,
+      "compiler_helper_count": 27,
+      "authored_theorems": {
+        "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.anytime_affective_alarm_false_positive_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.forgiving_reconciliation_ppe_bifurcation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AffectiveAttractorsDynamics.appraisalOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.appraisalStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.shockedTrustRegime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AffectiveAttractorsDynamics.appraisalOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.appraisalOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.appraisalOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.appraisalOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.appraisalOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.appraisalStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_1": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_2": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.benignTrustRegime._proof_8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context._simp_1_10": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context._simp_1_4": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context._simp_1_5": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context._simp_1_6": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context._simp_1_7": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context._simp_1_8": [
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context._simp_1_9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.shockedTrustRegime._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffectiveAttractorsDynamics.shockedTrustRegime._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  },
+  "total_authored_theorems": 35,
+  "total_authored_declarations": 90
+}

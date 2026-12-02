@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "lab": "affective-attractors-lab",
+  "row": "EA1",
+  "version": "1.0.0",
+  "frozen_utc": "2026-12-02T23:54:27Z",
+  "n_per_arm": 80,
+  "seeds": {
+    "A1_start": 81001,
+    "A2_start": 82001,
+    "A3_start": 83001,
+    "A4_start": 84001,
+    "dev_unit_test_seeds_disjoint": [
+      99001,
+      99002,
+      99003,
+      99004,
+      99005
+    ]
+  },
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "0bbbd6f65c729ff1bf92f3283408a1bf079e84a644729d0d234cb99afcfe0052",
+    "sim_engine.py": "cf09ff98763f53b876f518e564f5be99db2a99240b8ba0d80e5dbb2ebc6c1f24",
+    "run_lab.py": "af8e1425c51882afd274fdfe76b9c8fa2dc865ae7e49df9667c20cda4d3fdb0b",
+    "test_affective_attractors_lab.py": "b99a8f1eba72d527ed3753c2e0761e3ad1bbc6f9b3451502654f0d13eb45d3a3"
+  },
+  "pre_registered_criteria": [
+    "H-A1-1: AffectiveRouter4Mode >= 0.90 vs ScalarUtility <= 0.25 and FullDeliberation <= 0.25 (p < 1e-10)",
+    "H-A1-2 (WALL-A1): WALL_A1_StaleAffectLag collapse >= 0.70 (p < 1e-10)",
+    "H-A2-1: LiveGuiltPullback >= 0.90 vs ToxicShameImmuneReject <= 0.15 and ProxyAddictionLoop <= 0.15 (p < 1e-10)",
+    "H-A2-2 (WALL-A2): WALL_A2_NoisyCueBlinded collapse >= 0.70 (p < 1e-10)",
+    "H-A3-1: TrustTransientShockHysteresis trapped >= 0.85 vs BenignControl <= 0.05; RepairEscape recovered >= 0.85 (p < 1e-10)",
+    "H-A3-2: ZhigeDampedReopening >= 0.95 vs UndampedAngerSpiral <= 0.05 (p < 1e-10)",
+    "H-A3-3 (WALL-A3): WALL_A3_OneWayPredator collapse >= 0.80 (p < 1e-10)",
+    "H-A4-1: PlayfulBudgetedProber >= 0.90 & Youden J >= 0.75 vs PassiveAvoidant <= 0.60 (p < 1e-8)",
+    "H-A4-2 (WALL-A4): WALL_A4_RecklessOverProbing collapse >= 0.85 (p < 1e-10)",
+    "H-A4-3: tools/daoli.py audit-trajectory overall_certification == NEVER_CERTIFIED_BY_FINITE_LOGS"
+  ]
+}
