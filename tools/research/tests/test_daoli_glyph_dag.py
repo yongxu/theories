@@ -310,6 +310,10 @@ class DaoliGlyphDagTests(unittest.TestCase):
             errs_spec,
         )
 
+        # 14. Injected `#eval` metaprogram must be caught
+        errs_eval = run_with_mutated_core(lambda s: s + '\n#eval IO.println "spoof"\n')
+        self.assertTrue(any("forbidden token '#eval'" in e for e in errs_eval), errs_eval)
+
 
 if __name__ == "__main__":
     unittest.main()

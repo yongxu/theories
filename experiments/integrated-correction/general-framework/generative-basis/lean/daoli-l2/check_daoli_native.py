@@ -1,38 +1,47 @@
 #!/usr/bin/env python3
-"""Real Lean 4 elaboration, kernel-direct axiom collection (`Lean.collectAxioms`),
-unforgeable nonce-authenticated environment audit, raw-type elaboration pinning,
-all-61 mirror equality pinning, and SHA-256 receipt generator for the Native
+"""Isolated two-process Lean 4 verifier, `Lean.collectAxioms` kernel axiom auditor,
+100% (58/58) glyph-abbreviation `rfl` pinner, 17-theorem raw-type pinner, 100% (61/61)
+ASCII mirror equality pinner, and SHA-256 receipt generator for the Native
 `字 × 数学` Spine (`daoli-l2/`).
 
 Pure stdlib Python (`-O`-safe). For each native module (`DaoliNativeKernel.lean`,
 `DaoliNativePeriphery.lean`, `DaoliNativeSynthesis.lean`):
-  Pass 1 (`-DwarningAsError=true`, unmodified imports):
-    - Elaborates the exact source file with zero warnings.
-    - Pins local `abbrev` definitions directly to raw `Init`/`Becoming`/`OperationalSpace`/
-      `ConstructiveSynthesis` definitions by `rfl` (so mutating `«互逆»`, `«窗同»`, `«独»`,
-      etc. to add `False` fails elaboration).
-    - Pins critical Firewall 1, Firewall 2, and flagship theorem types using RAW imported
-      definitions (ZERO local notations/abbrevs), so neither theorem weakening nor notation
-      hijacking can pass.
-    - Pins EVERY `Daoli.EN.*` ASCII mirror against its native theorem via `:= rfl` (61/61).
-  Pass 2 (nonce-authenticated kernel environment inspector):
-    - Generates a fresh 128-bit cryptographic nonce per run so no source `#eval` can spoof output.
-    - Verifies the file closes at root namespace (`Lean.getCurrNamespace == Name.anonymous`).
-    - Collects axioms directly from Lean's kernel via `Lean.collectAxioms` (cannot be spoofed
-      by source-emitted `#print axioms` or `#eval`).
-    - Audits EVERY module in `env.header.moduleNames` (transitive core allowlist).
-    - Audits EVERY declaration in `env.constants.map₂` with ZERO namespace exemptions
-      (zero custom `.axiomInfo`, zero Stratum-3 glyphs `生/计/愿`, zero `Lean/Init/IO/Std`
-      hijacks, exact `Daoli.EN.*` mirror set, exact theorem kind `.thmInfo`, and exact
-      universe-parametric `Expr` type equality for all 61/61 mirrors).
+  Process 1 (Isolated compilation to temporary `.olean`, `-DwarningAsError=true`):
+    - Copies the candidate `.lean` source into an isolated temporary directory and compiles
+      it directly with `lean -DwarningAsError=true -R <tmp> -o <tmp>/DaoliAuditTarget.olean`.
+    - No verifier code or nonce is concatenated into the candidate file, so candidate
+      metaprograms (`Lean.getFileMap`, `#eval`, etc.) have zero access to the verifier.
+  Process 2 (Separate Lean process importing `DaoliAuditTarget.olean`):
+    - Imports `Lean.Elab.Command` and `DaoliAuditTarget` cleanly in a separate process
+      (`#eval`/`#print` commands in the candidate are never executed on `.olean` import).
+    - Pins ALL 58/58 glyph `abbrev` definitions (`33` Core + `13` Periphery + `12` Synthesis)
+      directly against raw `Init`/`Becoming`/`OperationalSpace`/`ConstructiveSynthesis`
+      definitions by `rfl` (so mutating `«互逆»`, `«全序»`, `«窗同»`, `«独»`, etc. fails).
+    - Pins 17 critical/flagship/firewall/anti-ranking theorem types (`14` Core + `1` Periphery
+      + `2` Synthesis) using RAW imported/Init definitions (ZERO local notations/abbrevs).
+    - Pins ALL 61/61 `Daoli.EN.*` ASCII mirrors against their native theorems via `:= rfl`.
+    - Inspects `env.header.moduleData[modIdx]` directly:
+      * BFS-computes the exact transitive import closure of `DaoliAuditTarget` ALONE
+        (excluding `Lean.Elab.Command`) and verifies the strict Core allowlist (rejecting
+        even `Lean`, `Mathlib`, `OperationalSpace`, etc. in Core).
+      * Audits EVERY constant in `md.constNames` with ZERO namespace exemptions (zero custom
+        `.axiomInfo`, zero Stratum-3 glyphs `生/计/愿`, zero reserved-prefix hijacks, exact
+        `Daoli.EN.*` mirror set, exact `.thmInfo` kind, exact canonical `Expr`/`levelParams`
+        type equality for all 61/61 mirrors).
+      * Collects axioms directly from Lean's kernel via `Lean.collectAxioms` for all 61/61
+        theorems (`[]` for all 41 Core theorems; subset of standard 3 axioms for Periphery
+        and Synthesis).
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import secrets
+import shutil
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,6 +54,7 @@ RECEIPT_PATH = HERE / "daoli-native-verification.json"
 STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 FORBIDDEN_HIJACK_PREFIXES = ("Lean.", "Init.", "IO.", "Std.", "System.")
+# Exact Core transitive allowlist — note `Lean` is NOT allowed because BFS isolates candidate imports!
 ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "Becoming.",
     "Becoming",
@@ -58,27 +68,62 @@ ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
     "Init",
     "Std",
-    "Lean",
 )
 
-# Pass 1 pins: RAW imported/Init types ONLY (ZERO local notations or local abbrevs in theorem types),
-# plus direct `rfl` pins locking the local `abbrev` definitions themselves.
+# ---------------------------------------------------------------------------
+# Process-2 Pins: 100% (58/58) glyph abbrev `rfl` pins + 17 raw theorem pins
+# (ZERO local notations or local abbrevs inside theorem type signatures).
+# ---------------------------------------------------------------------------
+
 CORE_TYPE_PINS = r"""
 section
 universe u v w z
 
--- 1. Pin local abbreviations directly to raw Init / Becoming / OpenOntology definitions
+-- 1. ALL 33/33 Core glyph abbreviations pinned directly to raw Init / Becoming / OpenOntology / CS definitions
 example : @_root_.Daoli.Native.«际».{u} = (fun (S : Type u) => S → S → Prop) := rfl
 example : @_root_.Daoli.Native.«闭».{u} = @_root_.Becoming.Kernel.Modal.Closed.{u} := rfl
 example : @_root_.Daoli.Native.«同».{u} = (fun {U : Type u} (R : U → U → Prop) (u₁ u₂ : U) => R u₁ u₂) := rfl
+example : @_root_.Daoli.Native.«界同».{u, v} = @_root_.Becoming.Kernel.Modal.ContextEq.{u, v} := rfl
 example : @_root_.Daoli.Native.«细».{u} = (fun {U : Type u} (R' R : U → U → Prop) => ∀ x y, R' x y → R x y) := rfl
+example : @_root_.Daoli.Native.«保序».{u} = @_root_.Becoming.Kernel.Modal.MonotoneOp.{u} := rfl
 example : @_root_.Daoli.Native.«核».{u} = @_root_.Becoming.Kernel.Modal.Gfp.{u} := rfl
 example : @_root_.Daoli.Native.«守步».{u} = @_root_.Becoming.Kernel.Modal.guardBoxOp.{u} := rfl
 example : @_root_.Daoli.Native.«及».{u} = @_root_.Becoming.«及».{u} := rfl
+example : @_root_.Daoli.Native.«所闭».{u} = @_root_.Becoming.«所闭».{u} := rfl
+example : @_root_.Daoli.Native.«拟确».{u, v, w} = @_root_.Becoming.Kernel.Modal.ExactSummary.{u, v, w} := rfl
 example : @_root_.Daoli.Native.«独».{u, v} = @_root_.Becoming.Kernel.Modal.ParamIndep.{u, v} := rfl
+example : @_root_.Daoli.Native.«同际».{u, v} = (fun {D : Type u} {V : Type v} (p₁ p₂ : D × V) => p₁.1 = p₂.1) := rfl
+example : @_root_.Daoli.Native.«遗».{u, v} = @_root_.Becoming.Kernel.Diagonal.gap.{u, v} := rfl
 example : @_root_.Daoli.Native.«言».{u, v} = @_root_.Becoming.Kernel.Diagonal.Says.{u, v} := rfl
+example : @_root_.Daoli.Native.«全移».{v} = @_root_.Becoming.Kernel.Diagonal.Moves.{v} := rfl
+example : @_root_.Daoli.Native.«全序».{u} = (fun {S : Type u} (LE : S → S → Prop) => ∀ x y, LE x y ∨ LE y x) := rfl
+example : @_root_.Daoli.Native.«储».{u, v, w, z} =
+    (fun {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
+      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (x : X) => D.storage x) := rfl
+example : @_root_.Daoli.Native.«补».{u, v, w, z} =
+    (fun {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
+      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.supply u y) := rfl
+example : @_root_.Daoli.Native.«耗».{u, v, w, z} =
+    (fun {V : Type u} {M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V} {X : Type v} {U : Type w} {Y : Type z}
+      (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y) => D.draw u y) := rfl
 example : @_root_.Daoli.Native.«窗同».{u} = (fun {S : Type u} (T : Nat) (tr₁ tr₂ : Nat → S) => ∀ t, t ≤ T → tr₁ t = tr₂ t) := rfl
+example : @_root_.Daoli.Native.«返».{u, v} = @_root_.ConstructiveSynthesis.ReflectiveCapture.OpenFuture.{u, v} := rfl
+example : @_root_.Daoli.Native.«几» =
+    (fun (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks) =>
+      C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)) := rfl
+example : @_root_.Daoli.Native.«解锁» = @_root_.ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance := rfl
+example : @_root_.Daoli.Native.«可撤».{u, v, w, z} =
+    (fun {S : Type u} {A : Type v} {C : Type w} {B : Type z}
+      (P : _root_.Generative.Process S A) (Q : _root_.Generative.Process C B) (π : C → S) (s₀ : S) (c₀ : C) =>
+      ∀ c, _root_.Becoming.Reach Q c₀ c →
+        ∃ c_ret, _root_.Becoming.Reach Q c c_ret ∧ _root_.Becoming.Reach P s₀ (π c_ret) ∧
+          ∀ u, _root_.Becoming.Reach P (π c_ret) u → ∃ c_u, _root_.Becoming.Reach Q c_ret c_u ∧ π c_u = u) := rfl
+example : @_root_.Daoli.Native.«升标».{u, w} = @_root_.ConstructiveSynthesis.ReflectiveCapture.liftTargets.{u, w} := rfl
+example : @_root_.Daoli.Native.«外补» = (fun {F C : Type} (L : _root_.Becoming.Flow F C) (ds : List C) (t : Nat) => L.FedFromBeyond ds t) := rfl
+example : @_root_.Daoli.Native.«尽».{u} = (fun {S : Type u} (R : S → S → Prop) (x : S) => _root_.Becoming.«尽» R _root_.Becoming.«一» x) := rfl
+example : @_root_.Daoli.Native.«自证».{u} = @_root_.Becoming.LobFrame.LobAt.{u} := rfl
 example : @_root_.Daoli.Native.«无全合» = @_root_.Becoming.NoGlobal := rfl
+example : @_root_.Daoli.Native.«借复».{u, v, w, z} = @_root_.Becoming.CatalyticBlockViability.catalyticBlockSet.{u, v, w, z} := rfl
 example : @_root_.Daoli.Native.«不封».{u} =
     (fun {O O' : _root_.OpenOntology.OntologyStage.{u}} (ext : _root_.OpenOntology.RefiningExtension O O') =>
       ¬ _root_.OpenOntology.SealingConstraint ext) := rfl
@@ -86,7 +131,7 @@ example : @_root_.Daoli.Native.«互逆».{u, v} =
     (fun {A : Type u} {B : Type v} (f : A → B) (g : B → A) =>
       (∀ x, g (f x) = x) ∧ (∀ y, f (g y) = y)) := rfl
 
--- 2. Pin critical Firewall 1, Firewall 2, and flagship theorem types using RAW types (zero local notations)
+-- 2. 14 Core raw theorem type pins (all 11 native_proof/native_join + Firewall-1 witness + LinearGluing + Crossed anti-ranking)
 example : ∀ {U : Type u} {R : U → U → Prop} {C P : U → Prop},
     _root_.Becoming.Kernel.Modal.Closed R C →
     ∀ {u₁ u₂ : U}, R u₁ u₂ → C u₁ → ¬ P u₂ → ¬ (∀ u, C u → P u) :=
@@ -95,6 +140,13 @@ example : ∀ {U : Type u} {R : U → U → Prop} {C P : U → Prop},
 example : ∀ {U : Type u} {R : U → U → Prop} {P C : U → Prop} {u₁ u₂ : U},
     R u₁ u₂ → P u₁ → ¬ P u₂ → _root_.Becoming.Kernel.Modal.Closed R C → ¬ (∀ u, C u ↔ P u) :=
   @_root_.Daoli.Native.«同盲不可两全»
+
+example : ∀ {C : Type u} {S : Type v}
+    (L : C → S → Prop) (LE : S → S → Prop),
+    (∀ x y, LE x y ∨ LE y x) →
+    ∀ {c d : C} {a b : S}, L c a → ¬ L c b → L d b → ¬ L d a →
+    ¬ (∀ x y, LE x y → ∀ k, L k x → L k y) :=
+  @_root_.Daoli.Native.«错局无全序»
 
 example : ∀ {S : Type u} (T : Nat) (M : (Nat → S) → Prop),
     _root_.Becoming.Kernel.Modal.Closed (fun tr₁ tr₂ : Nat → S => ∀ t, t ≤ T → tr₁ t = tr₂ t) M →
@@ -227,6 +279,7 @@ PERIPH_TYPE_PINS = r"""
 section
 universe u v
 
+-- 1. ALL 13/13 Periphery glyph abbreviations pinned directly to raw OperationalSpace / Quantum / FreeEnergy definitions
 example : @_root_.Daoli.NativePeriphery.«距».{u} = @_root_.OperationalSpace.BaseNormSpace.baseDist.{u} := rfl
 example : @_root_.Daoli.NativePeriphery.«渠».{u, v} =
     (fun {V₁ : Type u} {V₂ : Type v}
@@ -234,7 +287,30 @@ example : @_root_.Daoli.NativePeriphery.«渠».{u, v} =
       {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
       (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁) =>
       (Φ.applyState ρ).val) := rfl
+example : @_root_.Daoli.NativePeriphery.«易».{u} =
+    (fun {n : Type u} [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex) =>
+      _root_.QuantumOperatorLayer.comm A B = 0) := rfl
+example : @_root_.Daoli.NativePeriphery.«挽».{u, v} = @_root_.QuantumOperatorLayer.bayesRecover.{u, v} := rfl
+example : @_root_.Daoli.NativePeriphery.«熵».{u} = @_root_.Becoming.FreeEnergy.divergence.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«潜».{u} = @_root_.Becoming.FreeEnergy.freeEnergy.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«险».{u} = @_root_.OperationalSpace.DonskerVaradhan.riskSensitiveValue.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«势».{u} = @_root_.OperationalSpace.DonskerVaradhan.dvObjective.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«倾».{u} = @_root_.OperationalSpace.DonskerVaradhan.tiltedLaw.{u} := rfl
+example : @_root_.Daoli.NativePeriphery.«缓» = @_root_.Becoming.SlowingDown.stationaryVariance := rfl
+example : @_root_.Daoli.NativePeriphery.«维».{u, v} = @_root_.Becoming.Viability.Kernel.{u, v} := rfl
+example : @_root_.Daoli.NativePeriphery.«交耦».{u} =
+    (fun {X₁ X₂ : Type u}
+      (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real)
+      (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real) =>
+      _root_.OperationalSpace.Willems.crossFeedbackProcess C₁ C₂) := rfl
+example : @_root_.Daoli.NativePeriphery.«耦储».{u} =
+    (fun {X₁ X₂ : Type u}
+      (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real)
+      (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real)
+      (γ₁ γ₂ : _root_.Real) (x : X₁ × X₂) =>
+      _root_.OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ x) := rfl
 
+-- 2. Raw theorem type pin
 example : ∀ {V₁ : Type u} {V₂ : Type v}
     [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂]
     {B₁ : _root_.OperationalSpace.BaseNormSpace V₁} {B₂ : _root_.OperationalSpace.BaseNormSpace V₂}
@@ -248,13 +324,34 @@ end
 
 SYNTH_TYPE_PINS = r"""
 section
-universe u
+universe u v w
 
+-- 1. ALL 12/12 Synthesis glyph abbreviations pinned directly to raw ConstructiveSynthesis definitions
+example : @_root_.Daoli.NativeSynthesis.«信核».{u, v, w} = @_root_.ConstructiveSynthesis.PartialObs.WinningBelief.{u, v, w} := rfl
+example : @_root_.Daoli.NativeSynthesis.«守策».{u, v, w} = @_root_.ConstructiveSynthesis.PartialObs.SafeFrom.{u, v, w} := rfl
 example : @_root_.Daoli.NativeSynthesis.«自复» = @_root_.ConstructiveSynthesis.APS.SelfGenSet := rfl
 example : @_root_.Daoli.NativeSynthesis.«共衡» = @_root_.ConstructiveSynthesis.APS.IsPublicPerfectEq := rfl
+example : @_root_.Daoli.NativeSynthesis.«折限» = @_root_.ConstructiveSynthesis.APS.gc2DeltaCrit := rfl
 example : @_root_.Daoli.NativeSynthesis.«阶率».{u} = @_root_.ConstructiveSynthesis.Ville.treeProb.{u} := rfl
 example : @_root_.Daoli.NativeSynthesis.«穿障».{u} = @_root_.ConstructiveSynthesis.Ville.crossed.{u} := rfl
+example : @_root_.Daoli.NativeSynthesis.«止时» =
+    (fun {Act Obs : Type} [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs]
+      (P : Act → _root_.ObservationalFidelity.FinDist Obs)
+      (test : _root_.ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+      (h : List Obs) (T : Nat) =>
+      _root_.ConstructiveSynthesis.WaldChernoff.expectedStop P test h T) := rfl
+example : @_root_.Daoli.NativeSynthesis.«误熵» = @_root_.ConstructiveSynthesis.WaldChernoff.binaryKL := rfl
+example : @_root_.Daoli.NativeSynthesis.«极熵» = @_root_.ConstructiveSynthesis.WaldChernoff.maxActionKL := rfl
+example : @_root_.Daoli.NativeSynthesis.«步缩» = @_root_.ConstructiveSynthesis.SGDTracking.contractRate := rfl
+example : @_root_.Daoli.NativeSynthesis.«追核» =
+    (fun {d : Nat}
+      (gradAt : (Fin d → _root_.Real) → (Fin d → _root_.Real) → (Fin d → _root_.Real))
+      (η b_noise δ_drift R : _root_.Real) (s : (Fin d → _root_.Real) × (Fin d → _root_.Real)) =>
+      _root_.Becoming.Viability.Kernel
+        (_root_.ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+        (_root_.ConstructiveSynthesis.SGDTracking.trackingGuard R) s) := rfl
 
+-- 2. Raw theorem type pins
 example : ∀ {n : Nat} {A : Fin n → Type} {Y : Type}
     [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y]
     (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y)
@@ -276,9 +373,9 @@ end
 """
 
 FILE_SPECS = [
-    ("daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero", CORE_TYPE_PINS),
-    ("daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard", PERIPH_TYPE_PINS),
-    ("daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard", SYNTH_TYPE_PINS),
+    ("daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero", CORE_TYPE_PINS, 33, 14),
+    ("daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard", PERIPH_TYPE_PINS, 13, 1),
+    ("daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard", SYNTH_TYPE_PINS, 12, 2),
 ]
 
 
@@ -292,55 +389,89 @@ def build_mirror_rfl_pins(ns_prefix: str, en_ns: str, bindings: list[dict]) -> s
     return "\n".join(lines)
 
 
-def build_env_inspector(nonce: str, ns_prefix: str, en_ns: str, bindings: list[dict]) -> str:
-    # Build Lean list of `(thm_str, nat_name, en_name)` pairs checked directly against kernel Environment.
-    # No section, no wrapper namespace, zero prefix exemptions, unguessable cryptographic nonce.
-    pair_items = []
-    for b in bindings:
-        thm = b["theorem"]
-        mir = b["ascii_mirror"]
-        pair_items.append(f'("{thm}", `{ns_prefix}.«{thm}», `{en_ns}.{mir})')
+def build_isolated_verifier(
+    mod_name: str,
+    nonce: str,
+    ns_prefix: str,
+    en_ns: str,
+    bindings: list[dict],
+    pin_snippet: str,
+) -> str:
+    pair_items = [
+        f'("{b["theorem"]}", `{ns_prefix}.«{b["theorem"]}», `{en_ns}.{b["ascii_mirror"]})'
+        for b in bindings
+    ]
     pairs_lean = "[" + ", ".join(pair_items) + "]"
-    return f"""
+    mirror_pins = build_mirror_rfl_pins(ns_prefix, en_ns, bindings)
+    return f"""import Lean.Elab.Command
+import {mod_name}
+
+{pin_snippet}
+{mirror_pins}
+
 #eval show _root_.Lean.Elab.Command.CommandElabM Unit from do
-  let currNs ← _root_.Lean.MonadResolveName.getCurrNamespace
-  if currNs != _root_.Lean.Name.anonymous then
-    throwError s!"unclosed namespace at EOF: {{currNs}}"
   let env ← _root_.Lean.MonadEnv.getEnv
+  let some targetIdx := env.getModuleIdx? `{mod_name}
+    | throwError "missing imported target module {mod_name}"
+  let md := env.header.moduleData[targetIdx.toNat]!
   _root_.IO.println "{nonce}:BEGIN"
-  for m in env.header.moduleNames do
-    _root_.IO.println s!"{nonce}:MODULE:{{m}}"
-  for (n, ci) in env.constants.map₂.toList do
+
+  -- 1. Exact transitive import closure of `{mod_name}` ALONE (excluding Lean.Elab.Command)
+  let mut visited : _root_.Std.HashSet _root_.Lean.Name := {{}}
+  let mut queue : List _root_.Lean.Name := (md.imports.toList.map (·.module))
+  while !queue.isEmpty do
+    let m := queue.head!
+    queue := queue.tail!
+    if !visited.contains m then
+      visited := visited.insert m
+      _root_.IO.println s!"{nonce}:MODULE:{{m}}"
+      if let some mIdx := env.getModuleIdx? m then
+        for imp in env.header.moduleData[mIdx.toNat]!.imports do
+          if !visited.contains imp.module then
+            queue := imp.module :: queue
+
+  -- 2. Every constant authored in `{mod_name}` ALONE (zero exemptions)
+  let mut targetConstSet : _root_.Std.HashSet _root_.Lean.Name := {{}}
+  for n in md.constNames do
+    targetConstSet := targetConstSet.insert n
     _root_.IO.println s!"{nonce}:DECL:{{n}}"
-    if let .axiomInfo _ := ci then
+    if let some (.axiomInfo _) := env.find? n then
       _root_.IO.println s!"{nonce}:CUSTOM_AXIOM:{{n}}"
+
+  -- 3. Kernel-direct `Lean.collectAxioms` + exact mirror `levelParams` & `Expr` type equality
   let pairs : List (String × _root_.Lean.Name × _root_.Lean.Name) := {pairs_lean}
   for (thm, natName, enName) in pairs do
-    match env.constants.map₂.find? natName with
-    | some (.thmInfo natVal) =>
-      let axs ← _root_.Lean.collectAxioms natName
-      let axStr := _root_.String.intercalate "," (axs.toList.map _root_.ToString.toString)
-      _root_.IO.println s!"{nonce}:AXIOMS:{{thm}}:{{axStr}}"
-      match env.constants.map₂.find? enName with
-      | some enCi =>
-        let lpNat := natVal.levelParams
-        let lpEn := enCi.levelParams
-        if lpNat.length != lpEn.length then
-          _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:levelParams_mismatch:{{lpEn.length}}!={{lpNat.length}}"
-        else
-          let canon := (List.range lpNat.length).map (fun i => _root_.Lean.Level.param (_root_.Lean.Name.mkSimple s!"_u{{i}}"))
-          let tNat := natVal.type.instantiateLevelParams lpNat canon
-          let tEn := enCi.type.instantiateLevelParams lpEn canon
-          if tNat == tEn then
-            _root_.IO.println s!"{nonce}:MIRROR_OK:{{thm}}"
+    if !targetConstSet.contains natName then
+      _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:nat_not_authored_in_target"
+    else if !targetConstSet.contains enName then
+      _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:en_not_authored_in_target"
+    else
+      match env.find? natName with
+      | some (.thmInfo natVal) =>
+        let axs ← _root_.Lean.collectAxioms natName
+        let axStr := _root_.String.intercalate "," (axs.toList.map _root_.ToString.toString)
+        _root_.IO.println s!"{nonce}:AXIOMS:{{thm}}:{{axStr}}"
+        match env.find? enName with
+        | some enCi =>
+          let lpNat := natVal.levelParams
+          let lpEn := enCi.levelParams
+          if lpNat.length != lpEn.length then
+            _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:levelParams_mismatch:{{lpEn.length}}!={{lpNat.length}}"
           else
-            _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:type_mismatch"
+            let canon := (List.range lpNat.length).map (fun i => _root_.Lean.Level.param (_root_.Lean.Name.mkSimple s!"_u{{i}}"))
+            let tNat := natVal.type.instantiateLevelParams lpNat canon
+            let tEn := enCi.type.instantiateLevelParams lpEn canon
+            if tNat == tEn then
+              _root_.IO.println s!"{nonce}:MIRROR_OK:{{thm}}"
+            else
+              _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:type_mismatch"
+        | none =>
+          _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:missing_en_decl"
+      | some _ =>
+        _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:not_a_theorem"
       | none =>
-        _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:missing_en_decl"
-    | some _ =>
-      _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:not_a_theorem"
-    | none =>
-      _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:missing_nat_decl"
+        _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:missing_nat_decl"
+
   _root_.IO.println "{nonce}:END"
 """
 
@@ -360,6 +491,18 @@ def find_lake_cwd() -> Path:
             if (cand / ".lake").is_dir():
                 return cand
     raise RuntimeError(f"Could not locate .lake cache from {LEAN_DIR}")
+
+
+def resolve_lean_toolchain(lake_cwd: Path) -> tuple[str, str]:
+    info = subprocess.run(
+        ["lake", "+leanprover/lean4:v4.30.0-rc2", "env", "sh", "-c", 'printf "%s\n%s" "$(which lean)" "$LEAN_PATH"'],
+        cwd=str(lake_cwd),
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    lean_bin, lake_lean_path = info.stdout.split("\n", 1)
+    return lean_bin.strip(), lake_lean_path.strip()
 
 
 def sha256_file(path: Path) -> str:
@@ -387,6 +530,166 @@ def parse_nonce_section(stdout: str, nonce: str) -> tuple[bool, list[str]]:
     return True, lines[begins[0] + 1 : ends[0]]
 
 
+def verify_single_file(
+    fp: Path,
+    rel_path: str,
+    ns_prefix: str,
+    en_ns: str,
+    expected_profile: str,
+    pin_snippet: str,
+    abbrevs_pinned: int,
+    theorems_type_pinned: int,
+    file_bindings: list[dict],
+    lean_bin: str,
+    lake_lean_path: str,
+) -> tuple[list[str], dict | None]:
+    errors: list[str] = []
+    if not fp.is_file():
+        return [f"Missing Lean source: {rel_path}"], None
+
+    mod_name = "DaoliAuditTarget"
+    with tempfile.TemporaryDirectory(prefix="daoli_verify_") as tmp:
+        tmp_p = Path(tmp)
+        src_copy = tmp_p / f"{mod_name}.lean"
+        olean_p = tmp_p / f"{mod_name}.olean"
+        shutil.copyfile(fp, src_copy)
+
+        env = os.environ.copy()
+        env["LEAN_PATH"] = f"{tmp_p}:{lake_lean_path}"
+
+        # Process 1: Isolated candidate compilation (-DwarningAsError=true) to .olean
+        p1 = subprocess.run(
+            [lean_bin, "-DwarningAsError=true", "-R", str(tmp_p), "-o", str(olean_p), str(src_copy)],
+            cwd=str(tmp_p),
+            env=env,
+            text=True,
+            capture_output=True,
+        )
+        if p1.returncode != 0 or not olean_p.is_file():
+            errors.append(
+                f"Isolated .olean compilation failed for {rel_path} (exit {p1.returncode}):\n"
+                f"{p1.stdout}\n{p1.stderr}"
+            )
+            return errors, None
+
+        # Process 2: Separate Lean verifier importing the compiled .olean (zero FileMap/eval sharing)
+        nonce = f"DAOLI_AUDIT_{secrets.token_hex(16)}"
+        verifier_src = build_isolated_verifier(mod_name, nonce, ns_prefix, en_ns, file_bindings, pin_snippet)
+        p2 = subprocess.run(
+            [lean_bin, "-DwarningAsError=true", "--stdin"],
+            cwd=str(tmp_p),
+            env=env,
+            input=verifier_src,
+            text=True,
+            capture_output=True,
+        )
+        if p2.returncode != 0:
+            errors.append(
+                f"Isolated verifier/pinning failed for {rel_path} (exit {p2.returncode}):\n"
+                f"{p2.stdout}\n{p2.stderr}"
+            )
+            return errors, None
+
+    ok_frame, audit_lines = parse_nonce_section(p2.stdout, nonce)
+    if not ok_frame:
+        errors.append(f"{rel_path}: missing or corrupted isolated audit frame")
+        return errors, None
+
+    prefix = f"{nonce}:"
+    env_mods: set[str] = set()
+    env_decls: set[str] = set()
+    env_axioms: set[str] = set()
+    kernel_ax_map: dict[str, list[str]] = {}
+    mirror_ok: set[str] = set()
+    mirror_errs: list[str] = []
+
+    for ln in audit_lines:
+        if not ln.startswith(prefix):
+            continue
+        rest = ln[len(prefix):]
+        tag, _, payload = rest.partition(":")
+        if tag == "MODULE":
+            env_mods.add(payload)
+        elif tag == "DECL":
+            env_decls.add(payload)
+        elif tag == "CUSTOM_AXIOM":
+            env_axioms.add(payload)
+        elif tag == "AXIOMS":
+            thm_name, _, ax_csv = payload.partition(":")
+            axs = sorted(x for x in ax_csv.split(",") if x)
+            kernel_ax_map[thm_name] = axs
+        elif tag == "MIRROR_OK":
+            mirror_ok.add(payload)
+        elif tag == "MIRROR_ERR":
+            mirror_errs.append(payload)
+
+    if env_axioms:
+        errors.append(f"{rel_path}: Lean env authored custom axiom(s): {sorted(env_axioms)}")
+    if mirror_errs:
+        errors.append(f"{rel_path}: Lean kernel mirror parity failure(s): {mirror_errs}")
+
+    # Exact candidate-only transitive import boundary check for 0-axiom Core (even `Lean` is forbidden!)
+    if expected_profile == "zero":
+        bad_mods = sorted(m for m in env_mods if not _is_allowed_core_mod(m))
+        if bad_mods:
+            errors.append(f"{rel_path}: candidate transitive imports include forbidden core modules: {bad_mods}")
+
+    # ZERO prefix exemptions: check EVERY constant authored in `DaoliAuditTarget.olean`
+    en_prefix = en_ns + "."
+    authored_en_mirrors = {
+        d[len(en_prefix):] for d in env_decls if d.startswith(en_prefix) and "." not in d[len(en_prefix):]
+    }
+    expected_mirrors = {b["ascii_mirror"] for b in file_bindings}
+    if authored_en_mirrors != expected_mirrors:
+        errors.append(
+            f"{rel_path}: Lean env {en_prefix}* mirrors != bindings: "
+            f"extra={sorted(authored_en_mirrors - expected_mirrors)}, "
+            f"missing={sorted(expected_mirrors - authored_en_mirrors)}"
+        )
+    for decl_fqn in sorted(env_decls):
+        s3 = sorted(set(decl_fqn) & STRATUM3_GLYPHS)
+        if s3:
+            errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' contains Stratum-3 {s3}")
+        if decl_fqn.startswith(FORBIDDEN_HIJACK_PREFIXES):
+            errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' hijacks reserved prefix")
+
+    expected_thms = [b["theorem"] for b in file_bindings]
+    thm_axioms: dict[str, list[str]] = {}
+    for thm in expected_thms:
+        if thm not in mirror_ok:
+            errors.append(f"{rel_path}: kernel mirror parity not confirmed for «{thm}»")
+        if thm not in kernel_ax_map:
+            errors.append(f"{rel_path}: Lean.collectAxioms missing entry for «{thm}»")
+            continue
+        axs = kernel_ax_map[thm]
+        thm_axioms[thm] = axs
+        if "sorryAx" in axs:
+            errors.append(f"{rel_path}: «{thm}» depends on sorryAx!")
+        if expected_profile == "zero" and axs != []:
+            errors.append(f"{rel_path}: «{thm}» expected 0 axioms [], got {axs}")
+        elif expected_profile == "standard" and not set(axs).issubset(STANDARD_AXIOMS):
+            errors.append(f"{rel_path}: «{thm}» uses non-standard axioms {axs}")
+
+    report = {
+        "sha256": sha256_file(fp),
+        "namespace": ns_prefix,
+        "expected_axiom_profile": expected_profile,
+        "theorem_count": len(expected_thms),
+        "abbrevs_pinned": abbrevs_pinned,
+        "theorems_type_pinned": theorems_type_pinned,
+        "mirrors_verified": len(mirror_ok),
+        "env_modules_count": len(env_mods),
+        "env_decls_audited": len(env_decls),
+        "isolated_olean_audit": True,
+        "env_audit_passed": True,
+        "kernel_collect_axioms": True,
+        "type_pins_verified": True,
+        "warning_as_error": True,
+        "axioms": thm_axioms,
+    }
+    return errors, report
+
+
 def run_check(write_receipt: bool) -> int:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     bindings = data.get("native_kernel_bindings", [])
@@ -395,154 +698,34 @@ def run_check(write_receipt: bool) -> int:
         by_file.setdefault(b["split_file"], []).append(b)
 
     lake_cwd = find_lake_cwd()
+    lean_bin, lake_lean_path = resolve_lean_toolchain(lake_cwd)
     files_report: dict[str, dict] = {}
     errors: list[str] = []
 
-    for rel_path, ns_prefix, en_ns, expected_profile, pin_snippet in FILE_SPECS:
+    for rel_path, ns_prefix, en_ns, expected_profile, pin_snippet, abbrevs_pinned, thms_pinned in FILE_SPECS:
         fp = LEAN_DIR / rel_path
-        if not fp.is_file():
-            errors.append(f"Missing Lean source: {rel_path}")
-            continue
-        file_bindings = by_file.get(rel_path, [])
-        src = fp.read_text(encoding="utf-8")
-
-        # Pass 1: Strict unmodified-imports elaboration (-DwarningAsError=true) + raw type-pins + ALL mirror rfl pins
-        mirror_pins = build_mirror_rfl_pins(ns_prefix, en_ns, file_bindings)
-        combined = src + "\n" + pin_snippet + "\n" + mirror_pins
-        proc = subprocess.run(
-            ["lake", "+leanprover/lean4:v4.30.0-rc2", "env", "lean", "-DwarningAsError=true", "--stdin"],
-            cwd=str(lake_cwd),
-            input=combined,
-            text=True,
-            capture_output=True,
+        file_errs, rep = verify_single_file(
+            fp=fp,
+            rel_path=rel_path,
+            ns_prefix=ns_prefix,
+            en_ns=en_ns,
+            expected_profile=expected_profile,
+            pin_snippet=pin_snippet,
+            abbrevs_pinned=abbrevs_pinned,
+            theorems_type_pinned=thms_pinned,
+            file_bindings=by_file.get(rel_path, []),
+            lean_bin=lean_bin,
+            lake_lean_path=lake_lean_path,
         )
-        if proc.returncode != 0:
-            errors.append(
-                f"Lean elaboration/type-pinning failed for {rel_path} (exit {proc.returncode}):\n"
-                f"{proc.stdout}\n{proc.stderr}"
+        errors.extend(file_errs)
+        if rep is not None and not file_errs:
+            files_report[rel_path] = rep
+            print(
+                f"OK {rel_path}: {rep['theorem_count']} thms (isolated .olean, Lean.collectAxioms, "
+                f"{rep['abbrevs_pinned']} abbrevs pinned, {rep['theorems_type_pinned']} raw thm pins, "
+                f"{rep['mirrors_verified']}/{rep['theorem_count']} mirrors exact), "
+                f"profile={expected_profile}, candidate_mods={rep['env_modules_count']}, decls={rep['env_decls_audited']}"
             )
-            continue
-
-        # Pass 2: Nonce-authenticated kernel environment audit (`Lean.collectAxioms`, zero prefix exemptions)
-        nonce = f"DAOLI_AUDIT_{secrets.token_hex(16)}"
-        if nonce in src:
-            errors.append(f"{rel_path}: unexpected nonce collision")
-            continue
-        inspector = build_env_inspector(nonce, ns_prefix, en_ns, file_bindings)
-        env_input = "import Lean.Elab.Command\n" + src + "\n" + inspector
-        env_proc = subprocess.run(
-            ["lake", "+leanprover/lean4:v4.30.0-rc2", "env", "lean", "--stdin"],
-            cwd=str(lake_cwd),
-            input=env_input,
-            text=True,
-            capture_output=True,
-        )
-        if env_proc.returncode != 0:
-            errors.append(
-                f"Lean environment audit failed for {rel_path} (exit {env_proc.returncode}):\n"
-                f"{env_proc.stdout}\n{env_proc.stderr}"
-            )
-            continue
-
-        ok_frame, audit_lines = parse_nonce_section(env_proc.stdout, nonce)
-        if not ok_frame:
-            errors.append(f"{rel_path}: missing or corrupted nonce-authenticated audit frame")
-            continue
-
-        prefix = f"{nonce}:"
-        env_mods: set[str] = set()
-        env_decls: set[str] = set()
-        env_axioms: set[str] = set()
-        kernel_ax_map: dict[str, list[str]] = {}
-        mirror_ok: set[str] = set()
-        mirror_errs: list[str] = []
-
-        for ln in audit_lines:
-            if not ln.startswith(prefix):
-                continue
-            rest = ln[len(prefix):]
-            tag, _, payload = rest.partition(":")
-            if tag == "MODULE":
-                env_mods.add(payload)
-            elif tag == "DECL":
-                env_decls.add(payload)
-            elif tag == "CUSTOM_AXIOM":
-                env_axioms.add(payload)
-            elif tag == "AXIOMS":
-                thm_name, _, ax_csv = payload.partition(":")
-                axs = sorted(x for x in ax_csv.split(",") if x)
-                kernel_ax_map[thm_name] = axs
-            elif tag == "MIRROR_OK":
-                mirror_ok.add(payload)
-            elif tag == "MIRROR_ERR":
-                mirror_errs.append(payload)
-
-        if env_axioms:
-            errors.append(f"{rel_path}: Lean env authored custom axiom(s): {sorted(env_axioms)}")
-        if mirror_errs:
-            errors.append(f"{rel_path}: Lean kernel mirror type/level parity failure(s): {mirror_errs}")
-
-        # Lean-resolved transitive import boundary check for 0-axiom Core
-        if expected_profile == "zero":
-            bad_mods = sorted(m for m in env_mods if not _is_allowed_core_mod(m))
-            if bad_mods:
-                errors.append(f"{rel_path}: Lean env resolved forbidden core modules: {bad_mods}")
-
-        # ZERO prefix exemptions: check EVERY declaration in env.constants.map₂
-        en_prefix = en_ns + "."
-        authored_en_mirrors = {
-            d[len(en_prefix):] for d in env_decls if d.startswith(en_prefix) and "." not in d[len(en_prefix):]
-        }
-        expected_mirrors = {b["ascii_mirror"] for b in file_bindings}
-        if authored_en_mirrors != expected_mirrors:
-            errors.append(
-                f"{rel_path}: Lean env {en_prefix}* mirrors != bindings: "
-                f"extra={sorted(authored_en_mirrors - expected_mirrors)}, "
-                f"missing={sorted(expected_mirrors - authored_en_mirrors)}"
-            )
-        for decl_fqn in sorted(env_decls):
-            s3 = sorted(set(decl_fqn) & STRATUM3_GLYPHS)
-            if s3:
-                errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' contains Stratum-3 {s3}")
-            if decl_fqn.startswith(FORBIDDEN_HIJACK_PREFIXES):
-                errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' hijacks reserved prefix")
-
-        expected_thms = [b["theorem"] for b in file_bindings]
-        thm_axioms: dict[str, list[str]] = {}
-        for thm in expected_thms:
-            if thm not in mirror_ok:
-                errors.append(f"{rel_path}: kernel mirror parity not confirmed for «{thm}»")
-            if thm not in kernel_ax_map:
-                errors.append(f"{rel_path}: Lean.collectAxioms missing entry for «{thm}»")
-                continue
-            axs = kernel_ax_map[thm]
-            thm_axioms[thm] = axs
-            if "sorryAx" in axs:
-                errors.append(f"{rel_path}: «{thm}» depends on sorryAx!")
-            if expected_profile == "zero" and axs != []:
-                errors.append(f"{rel_path}: «{thm}» expected 0 axioms [], got {axs}")
-            elif expected_profile == "standard" and not set(axs).issubset(STANDARD_AXIOMS):
-                errors.append(f"{rel_path}: «{thm}» uses non-standard axioms {axs}")
-
-        files_report[rel_path] = {
-            "sha256": sha256_file(fp),
-            "namespace": ns_prefix,
-            "expected_axiom_profile": expected_profile,
-            "theorem_count": len(expected_thms),
-            "env_modules_count": len(env_mods),
-            "env_decls_audited": len(env_decls),
-            "mirrors_verified": len(mirror_ok),
-            "env_audit_passed": True,
-            "kernel_collect_axioms": True,
-            "type_pins_verified": True,
-            "warning_as_error": True,
-            "axioms": thm_axioms,
-        }
-        print(
-            f"OK {rel_path}: {len(expected_thms)} theorems elaborated (-DwarningAsError=true, "
-            f"Lean.collectAxioms, {len(mirror_ok)}/{len(expected_thms)} mirrors exact), "
-            f"profile={expected_profile}, env_mods={len(env_mods)}, env_decls={len(env_decls)}"
-        )
 
     if errors:
         print("FAILED:")
@@ -551,11 +734,13 @@ def run_check(write_receipt: bool) -> int:
         return 1
 
     receipt = {
-        "schema_version": "1.1.0",
+        "schema_version": "1.2.0",
         "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
         "status": "passed",
         "verified_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total_theorems": sum(v["theorem_count"] for v in files_report.values()),
+        "total_abbrevs_pinned": sum(v["abbrevs_pinned"] for v in files_report.values()),
+        "total_theorems_type_pinned": sum(v["theorems_type_pinned"] for v in files_report.values()),
         "files": files_report,
     }
     if write_receipt:
