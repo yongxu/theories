@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": "2.0.0",
   "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 233 / 307 Closed Vocab)",
   "strict_glue": "一三上下不与且两为乃之二于互亦仅仍从以众低假先全六其凡则单即可各后唯四在多大如小少已常当得必或所故方无既早晚更有未每然由皆相真终者而能自至若虽足非高",
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
@@ -12,7 +12,8 @@
         "«际»"
       ],
       "gloss": "有向耦合关系步（R : α → α → Prop）",
-      "premise_note": "最小一步演化与耦合关系原语"
+      "premise_note": "最小一步演化与耦合关系原语",
+      "role": "map"
     },
     {
       "char": "合",
@@ -22,7 +23,8 @@
         "«合»"
       ],
       "gloss": "交会、并发积或复合运算",
-      "premise_note": "多系统与多关系组合代数原语"
+      "premise_note": "多系统与多关系组合代数原语",
+      "role": "map"
     },
     {
       "char": "同",
@@ -33,7 +35,8 @@
         "Symmetric"
       ],
       "gloss": "等价一致、不殊或对易同一",
-      "premise_note": "等价与对易之基本对称原语"
+      "premise_note": "等价与对易之基本对称原语",
+      "role": "map"
     },
     {
       "char": "分",
@@ -43,7 +46,8 @@
         "IsSeparableState"
       ],
       "gloss": "等价切分、局域可分或纤维拆分",
-      "premise_note": "划分与分解之几何原语"
+      "premise_note": "划分与分解之几何原语",
+      "role": "map"
     },
     {
       "char": "界",
@@ -54,7 +58,8 @@
         "exactSummary_iff_fibers"
       ],
       "gloss": "观测/接口等价划分境（ContextEq / Partition）",
-      "premise_note": "一切局部抽象与信息瓶颈的基底划分"
+      "premise_note": "一切局部抽象与信息瓶颈的基底划分",
+      "role": "map"
     },
     {
       "char": "入",
@@ -64,7 +69,8 @@
         "«入»"
       ],
       "gloss": "落入、属于或步入某区域（∈ / enter）",
-      "premise_note": "集合归属与边界进入原语"
+      "premise_note": "集合归属与边界进入原语",
+      "role": "map"
     },
     {
       "char": "步",
@@ -74,7 +80,8 @@
         "BoundedRankChain.stabilizes"
       ],
       "gloss": "离散演化步或梯次步进",
-      "premise_note": "离散时间与迭代步原语"
+      "premise_note": "离散时间与迭代步原语",
+      "role": "map"
     },
     {
       "char": "态",
@@ -85,7 +92,8 @@
         "mixState"
       ],
       "gloss": "系统所处状态或归一化密度态",
-      "premise_note": "相空间点与混合态承载原语"
+      "premise_note": "相空间点与混合态承载原语",
+      "role": "map"
     },
     {
       "char": "量",
@@ -96,7 +104,8 @@
         "losses_within"
       ],
       "gloss": "满足单调可加性的定量数额",
-      "premise_note": "离散资源、损失与规模度量原语"
+      "premise_note": "离散资源、损失与规模度量原语",
+      "role": "map"
     },
     {
       "char": "序",
@@ -106,7 +115,8 @@
         "TotalPreorder"
       ],
       "gloss": "预序、偏序或全序比较结构（≤）",
-      "premise_note": "单标排列与价值偏好比较原语"
+      "premise_note": "单标排列与价值偏好比较原语",
+      "role": "map"
     },
     {
       "char": "储",
@@ -117,7 +127,8 @@
         "DiscreteDissipative.sublevel"
       ],
       "gloss": "存量或耗散势能储函数（storage / reserve）",
-      "premise_note": "维持存续的安全垫与结构势能原语"
+      "premise_note": "维持存续的安全垫与结构势能原语",
+      "role": "map"
     },
     {
       "char": "耗",
@@ -127,7 +138,8 @@
         "nat_stretch_balance"
       ],
       "gloss": "每步结构性汲取或耗损（draw）",
-      "premise_note": "演化代价与物理耗散原语"
+      "premise_note": "演化代价与物理耗散原语",
+      "role": "map"
     },
     {
       "char": "补",
@@ -138,7 +150,8 @@
         "fed_from_beyond"
       ],
       "gloss": "跨界外源供给与补给（supply）",
-      "premise_note": "开放系统外部能源/支持流入原语"
+      "premise_note": "开放系统外部能源/支持流入原语",
+      "role": "map"
     },
     {
       "char": "限",
@@ -149,7 +162,8 @@
         "viable_iff_every_horizon"
       ],
       "gloss": "有界视界、门槛上限或三限截止",
-      "premise_note": "有限时间视界与临界上界原语"
+      "premise_note": "有限时间视界与临界上界原语",
+      "role": "map"
     },
     {
       "char": "失",
@@ -159,7 +173,8 @@
         "optima_lack_iff"
       ],
       "gloss": "失去、缺失或误差损失（lack / loss）",
-      "premise_note": "不可逆缺失或检出误差原语"
+      "premise_note": "不可逆缺失或检出误差原语",
+      "role": "map"
     },
     {
       "char": "正",
@@ -169,7 +184,8 @@
         "BaseNormSpace.baseNorm_nonneg"
       ],
       "gloss": "非负正锥、全正性或正交性",
-      "premise_note": "正锥公理与非负几何原语"
+      "premise_note": "正锥公理与非负几何原语",
+      "role": "map"
     },
     {
       "char": "距",
@@ -180,7 +196,8 @@
         "OperationalChannel.baseDist_dpi"
       ],
       "gloss": "态间基底分辨距（含 QuasiDist、TV 与迹距）",
-      "premise_note": "可区分性度量与收缩目标原语"
+      "premise_note": "可区分性度量与收缩目标原语",
+      "role": "map"
     },
     {
       "char": "率",
@@ -190,7 +207,8 @@
         "treeProb"
       ],
       "gloss": "概率测度、权重比例或错误率",
-      "premise_note": "测度论概率与比例原语"
+      "premise_note": "测度论概率与比例原语",
+      "role": "map"
     },
     {
       "char": "熵",
@@ -200,7 +218,8 @@
         "divergence_kpush_le"
       ],
       "gloss": "相对熵 / KL 散度（D(P‖Q)）",
-      "premise_note": "含对数似然比的非可加信息散度原语"
+      "premise_note": "含对数似然比的非可加信息散度原语",
+      "role": "map"
     },
     {
       "char": "读",
@@ -211,7 +230,8 @@
         "twin_selected"
       ],
       "gloss": "接口实际读取坐标或观测提取",
-      "premise_note": "一切可观测量化与重读前提原语"
+      "premise_note": "一切可观测量化与重读前提原语",
+      "role": "map"
     },
     {
       "char": "选",
@@ -222,7 +242,8 @@
         "selects_alike_iff"
       ],
       "gloss": "通过接口做出选择之行动/机制",
-      "premise_note": "优化、判定与策略择取原语"
+      "premise_note": "优化、判定与策略择取原语",
+      "role": "map"
     },
     {
       "char": "律",
@@ -232,7 +253,8 @@
         "ParamIndep"
       ],
       "gloss": "支配演化的动力学规则/定律（law）",
-      "premise_note": "系统转移规律（Stratum 1 定理不直接决定应然）"
+      "premise_note": "系统转移规律（Stratum 1 定理不直接决定应然）",
+      "role": "map"
     },
     {
       "char": "指",
@@ -243,7 +265,8 @@
         "claims_incomplete"
       ],
       "gloss": "自指索引或符号指涉（Says）",
-      "premise_note": "Lawvere 对角化与元语言指称原语"
+      "premise_note": "Lawvere 对角化与元语言指称原语",
+      "role": "map"
     },
     {
       "char": "言",
@@ -254,7 +277,8 @@
         "articulation_neutrality_is_needed"
       ],
       "gloss": "带立场的命题表达与发声申诉",
-      "premise_note": "有立场语言声明（受制于独立性防火墙）"
+      "premise_note": "有立场语言声明（受制于独立性防火墙）",
+      "role": "map"
     },
     {
       "char": "内",
@@ -264,7 +288,8 @@
         "internal_through_blanket"
       ],
       "gloss": "边界之内隐态或内部结构",
-      "premise_note": "马尔可夫毯内向拓扑原语"
+      "premise_note": "马尔可夫毯内向拓扑原语",
+      "role": "map"
     },
     {
       "char": "代",
@@ -275,7 +300,8 @@
         "upkeep_le_drawn"
       ],
       "gloss": "跨代传承世系与更迭世代",
-      "premise_note": "演化代际与制度接替原语"
+      "premise_note": "演化代际与制度接替原语",
+      "role": "map"
     },
     {
       "char": "害",
@@ -286,7 +312,8 @@
         "OpenLoopHarmableEntity"
       ],
       "gloss": "显式可判定伤害谓词（harm）",
-      "premise_note": "需要显式指定方能被系统感知的损害谓词"
+      "premise_note": "需要显式指定方能被系统感知的损害谓词",
+      "role": "map"
     },
     {
       "char": "义",
@@ -297,7 +324,8 @@
         "Grounds"
       ],
       "gloss": "价值立义之参量域（与动力学正交）",
-      "premise_note": "Firewall 2 参量独立性所保护的价值维"
+      "premise_note": "Firewall 2 参量独立性所保护的价值维",
+      "role": "map"
     },
     {
       "char": "验",
@@ -308,7 +336,8 @@
         "passing_finite_monitors_never_entails_eternal_premise"
       ],
       "gloss": "Firewall 1：有限前缀可证伪、永不证永立之经验检核",
-      "premise_note": "Rule 2 经验对应之基石监视原语"
+      "premise_note": "Rule 2 经验对应之基石监视原语",
+      "role": "map"
     },
     {
       "char": "生",
@@ -316,7 +345,8 @@
       "module": "Stratum-3 / THEWAY.md",
       "anchors": [],
       "gloss": "Stratum 3 生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
-      "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向"
+      "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向",
+      "role": "orientation"
     }
   ],
   "derived": [
@@ -329,7 +359,8 @@
         "«静»",
         "«静有常»"
       ],
-      "premise_note": "关系步移下保持自反不动；应用须知所在关系 R"
+      "premise_note": "关系步移下保持自反不动；应用须知所在关系 R",
+      "role": "map"
     },
     {
       "char": "及",
@@ -340,7 +371,8 @@
         "«及»",
         "«及之传递»"
       ],
-      "premise_note": "有限非负步可达闭包（Trace / Reach）"
+      "premise_note": "有限非负步可达闭包（Trace / Reach）",
+      "role": "map"
     },
     {
       "char": "保",
@@ -350,7 +382,11 @@
       "anchors": [
         "«闭»"
       ],
-      "premise_note": "在给定映射或一步迁移下保持某性质不失"
+      "premise_note": "在给定映射或一步迁移下保持某性质不失",
+      "role": "construction",
+      "counters": [
+        "失"
+      ]
     },
     {
       "char": "闭",
@@ -361,7 +397,8 @@
         "Closed",
         "closed_iff_respects"
       ],
-      "premise_note": "单步关系封闭不越界（Closed R P）；非无限步自动存活"
+      "premise_note": "单步关系封闭不越界（Closed R P）；非无限步自动存活",
+      "role": "map"
     },
     {
       "char": "并",
@@ -372,7 +409,8 @@
         "«线不并»",
         "«同行»"
       ],
-      "premise_note": "并行共存或合并归同；受不可并线定理约束"
+      "premise_note": "并行共存或合并归同；受不可并线定理约束",
+      "role": "map"
     },
     {
       "char": "通",
@@ -383,7 +421,8 @@
         "«通»",
         "«两向有常则通»"
       ],
-      "premise_note": "双向可达、互通往返；仅于双向关系成立处适用"
+      "premise_note": "双向可达、互通往返；仅于双向关系成立处适用",
+      "role": "map"
     },
     {
       "char": "环",
@@ -394,7 +433,8 @@
         "«无环»",
         "«无环则及为序»"
       ],
-      "premise_note": "有向闭合反馈回路；含偏好循环与回归环"
+      "premise_note": "有向闭合反馈回路；含偏好循环与回归环",
+      "role": "map"
     },
     {
       "char": "续",
@@ -404,7 +444,8 @@
       "anchors": [
         "«续»"
       ],
-      "premise_note": "不灭且尚有后续可行步（serial / live）"
+      "premise_note": "不灭且尚有后续可行步（serial / live）",
+      "role": "map"
     },
     {
       "char": "亡",
@@ -414,7 +455,8 @@
       "anchors": [
         "«亡»"
       ],
-      "premise_note": "后继断绝、彻底枯亡（无出边死态）"
+      "premise_note": "后继断绝、彻底枯亡（无出边死态）",
+      "role": "map"
     },
     {
       "char": "止",
@@ -424,7 +466,8 @@
       "anchors": [
         "antitone_chain_stabilizes"
       ],
-      "premise_note": "单调链或迭代进程于有限步内稳定停机"
+      "premise_note": "单调链或迭代进程于有限步内稳定停机",
+      "role": "map"
     },
     {
       "char": "尽",
@@ -434,7 +477,8 @@
       "anchors": [
         "«尽»"
       ],
-      "premise_note": "有限资源或有界过程终于耗尽止境"
+      "premise_note": "有限资源或有界过程终于耗尽止境",
+      "role": "map"
     },
     {
       "char": "门",
@@ -444,7 +488,12 @@
       "anchors": [
         "closes_iff_notGoingOut"
       ],
-      "premise_note": "边界准入控制门限（gate）"
+      "premise_note": "边界准入控制门限（gate）",
+      "role": "construction",
+      "counters": [
+        "入",
+        "出"
+      ]
     },
     {
       "char": "守",
@@ -454,7 +503,12 @@
       "anchors": [
         "guardBoxOp"
       ],
-      "premise_note": "安全守卫算子（guard）；仅防越界不保证有解"
+      "premise_note": "安全守卫算子（guard）；仅防越界不保证有解",
+      "role": "construction",
+      "counters": [
+        "出",
+        "亡"
+      ]
     },
     {
       "char": "核",
@@ -465,7 +519,12 @@
         "Gfp",
         "gfp_step_viability"
       ],
-      "premise_note": "Viability Kernel：受安全守卫约束的最大封闭不动点（允许安全静滞）"
+      "premise_note": "Viability Kernel：受安全守卫约束的最大封闭不动点（允许安全静滞）",
+      "role": "construction",
+      "counters": [
+        "亡",
+        "耗"
+      ]
     },
     {
       "char": "证",
@@ -476,7 +535,11 @@
         "Certificate",
         "kernel_certificate"
       ],
-      "premise_note": "存在性维生不变量见证（Certificate）"
+      "premise_note": "存在性维生不变量见证（Certificate）",
+      "role": "construction",
+      "counters": [
+        "盲"
+      ]
     },
     {
       "char": "控",
@@ -487,7 +550,12 @@
         "CtrlKernel",
         "ctrlKernel_coinduction"
       ],
-      "premise_note": "主动控制核（CtrlKernel）：存在合法策略使系统免陷"
+      "premise_note": "主动控制核（CtrlKernel）：存在合法策略使系统免陷",
+      "role": "construction",
+      "counters": [
+        "亡",
+        "锁"
+      ]
     },
     {
       "char": "策",
@@ -498,7 +566,12 @@
         "PolicyCert",
         "postFixed_iff_policyCert"
       ],
-      "premise_note": "满足策略证书的闭环可实行策略函数"
+      "premise_note": "满足策略证书的闭环可实行策略函数",
+      "role": "construction",
+      "counters": [
+        "亡",
+        "偏"
+      ]
     },
     {
       "char": "盾",
@@ -509,7 +582,11 @@
         "shielded_choice",
         "viable_guard"
       ],
-      "premise_note": "单步/有限视界安全屏蔽选门；不单独确保长期开放未来"
+      "premise_note": "单步/有限视界安全屏蔽选门；不单独确保长期开放未来",
+      "role": "construction",
+      "counters": [
+        "亡"
+      ]
     },
     {
       "char": "返",
@@ -520,7 +597,8 @@
         "OpenFuture",
         "openFuture_strictly_stronger_than_safety"
       ],
-      "premise_note": "开放未来（AG EF）：严格强于单纯不死安全核的可逆返回性"
+      "premise_note": "开放未来（AG EF）：严格强于单纯不死安全核的可逆返回性",
+      "role": "map"
     },
     {
       "char": "开",
@@ -530,7 +608,12 @@
       "anchors": [
         "cycle_reading_not_finite"
       ],
-      "premise_note": "敞开无尽或打开新信息通道，异于自闭死锁"
+      "premise_note": "敞开无尽或打开新信息通道，异于自闭死锁",
+      "role": "construction",
+      "counters": [
+        "锁",
+        "尽"
+      ]
     },
     {
       "char": "引",
@@ -541,7 +624,8 @@
         "NuclearAttractor",
         "attractor_of_attractorb"
       ],
-      "premise_note": "核吸引域（Attractor）；含良性稳态与恶意自锁陷阱两类"
+      "premise_note": "核吸引域（Attractor）；含良性稳态与恶意自锁陷阱两类",
+      "role": "map"
     },
     {
       "char": "拟",
@@ -552,7 +636,8 @@
         "QuasiDist",
         "VSimulation"
       ],
-      "premise_note": "有向非对称拟距与跨尺度松弛模拟前提"
+      "premise_note": "有向非对称拟距与跨尺度松弛模拟前提",
+      "role": "map"
     },
     {
       "char": "粗",
@@ -563,7 +648,8 @@
         "«粗»",
         "«粗化»"
       ],
-      "premise_note": "粗粒度商映射；可能丢弃底层维生所必需之区分"
+      "premise_note": "粗粒度商映射；可能丢弃底层维生所必需之区分",
+      "role": "map"
     },
     {
       "char": "细",
@@ -573,7 +659,8 @@
       "anchors": [
         "Refines"
       ],
-      "premise_note": "加细划分（Refines）；分辩更多底层自由度"
+      "premise_note": "加细划分（Refines）；分辩更多底层自由度",
+      "role": "map"
     },
     {
       "char": "中",
@@ -583,7 +670,8 @@
       "anchors": [
         "boundary_sweet_spot_sandwich"
       ],
-      "premise_note": "边界甜区三明治（既不过粗盲漏，亦不过细窒耗）"
+      "premise_note": "边界甜区三明治（既不过粗盲漏，亦不过细窒耗）",
+      "role": "map"
     },
     {
       "char": "局",
@@ -594,7 +682,8 @@
         "Local",
         "Contextual"
       ],
-      "premise_note": "局部上下文视野；局部成立不蕴含全局一致"
+      "premise_note": "局部上下文视野；局部成立不蕴含全局一致",
+      "role": "map"
     },
     {
       "char": "解",
@@ -605,7 +694,11 @@
         "fiberDecode",
         "fiberDecode_exact_iff"
       ],
-      "premise_note": "纤维解码器：唯当摘要精确划分纤维时无损成立"
+      "premise_note": "纤维解码器：唯当摘要精确划分纤维时无损成立",
+      "role": "construction",
+      "counters": [
+        "盲"
+      ]
     },
     {
       "char": "盲",
@@ -615,7 +708,8 @@
       "anchors": [
         "agree_refutes_closed_cert"
       ],
-      "premise_note": "商等价盲点（Agree）：仅靠有限边界读数无法防伪闭死"
+      "premise_note": "商等价盲点（Agree）：仅靠有限边界读数无法防伪闭死",
+      "role": "map"
     },
     {
       "char": "宽",
@@ -625,7 +719,11 @@
       "anchors": [
         "widening_refines_separates"
       ],
-      "premise_note": "接口加宽/加细；构造性地打破商盲混淆"
+      "premise_note": "接口加宽/加细；构造性地打破商盲混淆",
+      "role": "construction",
+      "counters": [
+        "盲"
+      ]
     },
     {
       "char": "错",
@@ -636,7 +734,8 @@
         "total_refutes_crossed_relations",
         "monotone_scalar_collapse"
       ],
-      "premise_note": "跨界错排阻滞定理：单全序无法保双境交叉存活"
+      "premise_note": "跨界错排阻滞定理：单全序无法保双境交叉存活",
+      "role": "map"
     },
     {
       "char": "秩",
@@ -646,7 +745,8 @@
       "anchors": [
         "BoundedRankChain.stabilizes_within_slack"
       ],
-      "premise_note": "有界整数秩（Rank）：确保下降或回归在有限步内止定"
+      "premise_note": "有界整数秩（Rank）：确保下降或回归在有限步内止定",
+      "role": "map"
     },
     {
       "char": "移",
@@ -657,7 +757,8 @@
         "Moves",
         "moves_not"
       ],
-      "premise_note": "无不动点遍移算子（Moves）：对角化反例引擎"
+      "premise_note": "无不动点遍移算子（Moves）：对角化反例引擎",
+      "role": "map"
     },
     {
       "char": "遗",
@@ -668,7 +769,8 @@
         "gap",
         "gap_unsaid"
       ],
-      "premise_note": "Lawvere 对角缺口：任何有限索引枚举必遗漏至少一项真"
+      "premise_note": "Lawvere 对角缺口：任何有限索引枚举必遗漏至少一项真",
+      "role": "map"
     },
     {
       "char": "展",
@@ -679,7 +781,8 @@
         "Unfolds",
         "Unfolds.never_returns"
       ],
-      "premise_note": "无尽展开（Unfolds）：因对角生成性而永不收束闭死"
+      "premise_note": "无尽展开（Unfolds）：因对角生成性而永不收束闭死",
+      "role": "map"
     },
     {
       "char": "判",
@@ -690,7 +793,8 @@
         "Decides",
         "no_universal_halting_decider"
       ],
-      "premise_note": "可计算健全判定器；对停机与全域问题不存在通用判器"
+      "premise_note": "可计算健全判定器；对停机与全域问题不存在通用判器",
+      "role": "map"
     },
     {
       "char": "槽",
@@ -701,7 +805,8 @@
         "stock_unheld",
         "indexed_stock_unheld"
       ],
-      "premise_note": "有限编码容量槽位（pigeonhole 上界前提）"
+      "premise_note": "有限编码容量槽位（pigeonhole 上界前提）",
+      "role": "map"
     },
     {
       "char": "复",
@@ -712,7 +817,8 @@
         "nat_pigeonhole_bounded",
         "coprime_phase_hits_overlap_from"
       ],
-      "premise_note": "有限抽屉重合与互素周期相遇（零公理构造性计数）"
+      "premise_note": "有限抽屉重合与互素周期相遇（零公理构造性计数）",
+      "role": "map"
     },
     {
       "char": "窗",
@@ -722,7 +828,8 @@
       "anchors": [
         "WithinWindow"
       ],
-      "premise_note": "有限观测窗口期（Window）"
+      "premise_note": "有限观测窗口期（Window）",
+      "role": "map"
     },
     {
       "char": "算",
@@ -733,7 +840,8 @@
         "Program",
         "Op"
       ],
-      "premise_note": "可计算机器程序原语（需结合停机缺口边界）"
+      "premise_note": "可计算机器程序原语（需结合停机缺口边界）",
+      "role": "map"
     },
     {
       "char": "记",
@@ -744,7 +852,8 @@
         "Record",
         "fits_iff_same"
       ],
-      "premise_note": "历史留存记录：若不同前史留同记，则无法反演区分前因"
+      "premise_note": "历史留存记录：若不同前史留同记，则无法反演区分前因",
+      "role": "map"
     },
     {
       "char": "预",
@@ -755,7 +864,8 @@
         "Nonanticipating",
         "AgreeUpTo"
       ],
-      "premise_note": "因果非预知律（Nonanticipating）"
+      "premise_note": "因果非预知律（Nonanticipating）",
+      "role": "map"
     },
     {
       "char": "隐",
@@ -765,7 +875,8 @@
       "anchors": [
         "cycle_two_reports_of_omission"
       ],
-      "premise_note": "视角报告遗漏：立于各自偏界报告必产生循环不可合性"
+      "premise_note": "视角报告遗漏：立于各自偏界报告必产生循环不可合性",
+      "role": "map"
     },
     {
       "char": "元",
@@ -775,7 +886,8 @@
       "anchors": [
         "metacognitive_diagonal_tower_breaches_cone"
       ],
-      "premise_note": "元认知对角高塔：高阶自封读界不降反增耗散负担"
+      "premise_note": "元认知对角高塔：高阶自封读界不降反增耗散负担",
+      "role": "map"
     },
     {
       "char": "逾",
@@ -786,7 +898,8 @@
         "«逾»",
         "«逾则不则»"
       ],
-      "premise_note": "严格越过上界或门限；不可与常规 ≤ 混用"
+      "premise_note": "严格越过上界或门限；不可与常规 ≤ 混用",
+      "role": "map"
     },
     {
       "char": "累",
@@ -797,7 +910,8 @@
         "Archimedean",
         "losses_within"
       ],
-      "premise_note": "阿基米德累加律：任何小额恒耗累计足够步终破有限存量"
+      "premise_note": "阿基米德累加律：任何小额恒耗累计足够步终破有限存量",
+      "role": "map"
     },
     {
       "char": "底",
@@ -808,7 +922,8 @@
         "Carries",
         "Decays"
       ],
-      "premise_note": "不可击穿的物理/生态承托底线（Floor）"
+      "premise_note": "不可击穿的物理/生态承托底线（Floor）",
+      "role": "map"
     },
     {
       "char": "间",
@@ -819,7 +934,8 @@
         "Room",
         "least_of_room"
       ],
-      "premise_note": "安全余量（Room / Headroom = 储 - 底）"
+      "premise_note": "安全余量（Room / Headroom = 储 - 底）",
+      "role": "map"
     },
     {
       "char": "压",
@@ -829,7 +945,8 @@
       "anchors": [
         "least_of_room"
       ],
-      "premise_note": "挤压余量至边界最薄处（压干腾挪空间）"
+      "premise_note": "挤压余量至边界最薄处（压干腾挪空间）",
+      "role": "map"
     },
     {
       "char": "枯",
@@ -840,7 +957,8 @@
         "family_deficit_ends_within",
         "deficit_bounded_within"
       ],
-      "premise_note": "耗逾补则有限期必枯；须以耗<补逆转前提"
+      "premise_note": "耗逾补则有限期必枯；须以耗<补逆转前提",
+      "role": "map"
     },
     {
       "char": "极",
@@ -851,7 +969,8 @@
         "Frontier",
         "Frontier.excluded"
       ],
-      "premise_note": "帕累托约束前沿极值；可能排除居中折衷"
+      "premise_note": "帕累托约束前沿极值；可能排除居中折衷",
+      "role": "map"
     },
     {
       "char": "升",
@@ -861,7 +980,8 @@
       "anchors": [
         "Rising"
       ],
-      "premise_note": "单向爬坡施压升值，易忽略未计维度之隐耗"
+      "premise_note": "单向爬坡施压升值，易忽略未计维度之隐耗",
+      "role": "map"
     },
     {
       "char": "借",
@@ -872,7 +992,11 @@
         "catalytic_block_return",
         "catalytic_block_gfp_viability"
       ],
-      "premise_note": "催化块有限步透支后必回归封闭不动点（Catalytic Block）"
+      "premise_note": "催化块有限步透支后必回归封闭不动点（Catalytic Block）",
+      "role": "construction",
+      "counters": [
+        "枯"
+      ]
     },
     {
       "char": "裕",
@@ -883,7 +1007,12 @@
         "subalgebraHeadroom",
         "maxDisturbDraw"
       ],
-      "premise_note": "动态子代数余量：受测量扰动上限支配"
+      "premise_note": "动态子代数余量：受测量扰动上限支配",
+      "role": "construction",
+      "counters": [
+        "扰",
+        "耗"
+      ]
     },
     {
       "char": "余",
@@ -894,7 +1023,8 @@
         "optSurplus",
         "optionValue_loss_eq_half_baseNorm_drop"
       ],
-      "premise_note": "期权剩余价值：恰与 1/2 基底范数跌幅对应"
+      "premise_note": "期权剩余价值：恰与 1/2 基底范数跌幅对应",
+      "role": "map"
     },
     {
       "char": "震",
@@ -904,7 +1034,8 @@
       "anchors": [
         "shock_in_the_step"
       ],
-      "premise_note": "步内突发冲击（Shock）：小增益仅防渐进不防超大突震"
+      "premise_note": "步内突发冲击（Shock）：小增益仅防渐进不防超大突震",
+      "role": "map"
     },
     {
       "char": "容",
@@ -915,7 +1046,8 @@
         "Envelope",
         "covering_faults_reject"
       ],
-      "premise_note": "故障容许包络界；超出包络即拒真认证"
+      "premise_note": "故障容许包络界；超出包络即拒真认证",
+      "role": "map"
     },
     {
       "char": "衡",
@@ -926,7 +1058,8 @@
         "Balanced",
         "trace_balance"
       ],
-      "premise_note": "出入守恒配对平衡（Stock Balance）"
+      "premise_note": "出入守恒配对平衡（Stock Balance）",
+      "role": "map"
     },
     {
       "char": "基",
@@ -937,7 +1070,8 @@
         "Distinguishability",
         "AdmissibleMap"
       ],
-      "premise_note": "L0 UniversalKernel 公理底层接口基底"
+      "premise_note": "L0 UniversalKernel 公理底层接口基底",
+      "role": "map"
     },
     {
       "char": "渠",
@@ -947,7 +1081,8 @@
       "anchors": [
         "OperationalChannel"
       ],
-      "premise_note": "合规演化信道（CPTP / Markov 核之矩阵无关公理抽象）"
+      "premise_note": "合规演化信道（CPTP / Markov 核之矩阵无关公理抽象）",
+      "role": "map"
     },
     {
       "char": "缩",
@@ -958,7 +1093,8 @@
         "IsScaleDPI",
         "dpi_scale_comp"
       ],
-      "premise_note": "数据处理收缩律（DPI）：宏观压缩绝不凭空生信息"
+      "premise_note": "数据处理收缩律（DPI）：宏观压缩绝不凭空生信息",
+      "role": "map"
     },
     {
       "char": "效",
@@ -969,7 +1105,8 @@
         "Effect",
         "abs_effect_diff_le_baseDist"
       ],
-      "premise_note": "广义效应算子（Effect）：其差值受基底分辨距上界控"
+      "premise_note": "广义效应算子（Effect）：其差值受基底分辨距上界控",
+      "role": "map"
     },
     {
       "char": "共",
@@ -979,7 +1116,8 @@
       "anchors": [
         "JointEffectCompatible"
       ],
-      "premise_note": "经典边缘相容性：量子非对易观测缺失共同正联合分布"
+      "premise_note": "经典边缘相容性：量子非对易观测缺失共同正联合分布",
+      "role": "map"
     },
     {
       "char": "显",
@@ -990,7 +1128,12 @@
         "l3_pauli_not_joint_povm_compatible",
         "JointPOVMCompatiblePair"
       ],
-      "premise_note": "经典共读显明性（L3 Pauli 对不具备联合 POVM 相容）"
+      "premise_note": "经典共读显明性（L3 Pauli 对不具备联合 POVM 相容）",
+      "role": "projection",
+      "projects_from": [
+        "共",
+        "效"
+      ]
     },
     {
       "char": "测",
@@ -1001,7 +1144,8 @@
         "OperationalInstrument",
         "InstrumentNonDisturbing"
       ],
-      "premise_note": "非平凡测量仪器（Instrument）：在非古典体系必伴态扰"
+      "premise_note": "非平凡测量仪器（Instrument）：在非古典体系必伴态扰",
+      "role": "map"
     },
     {
       "char": "扰",
@@ -1011,7 +1155,8 @@
       "anchors": [
         "incompatible_implies_instrument_disturbs"
       ],
-      "premise_note": "测量反作用扰动（非相容蕴含必然扰动）"
+      "premise_note": "测量反作用扰动（非相容蕴含必然扰动）",
+      "role": "map"
     },
     {
       "char": "破",
@@ -1021,7 +1166,13 @@
       "anchors": [
         "incompatible_implies_instrument_disturbs"
       ],
-      "premise_note": "非对易观测破缺经典静态共读假定"
+      "premise_note": "非对易观测破缺经典静态共读假定",
+      "role": "projection",
+      "projects_from": [
+        "共",
+        "测",
+        "扰"
+      ]
     },
     {
       "char": "传",
@@ -1032,7 +1183,8 @@
         "StateBroadcastable",
         "no_broadcasting_of_dist_expansion"
       ],
-      "premise_note": "状态广播复制（受无广播定理禁止全能复制）"
+      "premise_note": "状态广播复制（受无广播定理禁止全能复制）",
+      "role": "map"
     },
     {
       "char": "孤",
@@ -1043,7 +1195,12 @@
         "l3_no_faithful_qubit_pair_broadcasting",
         "pure_broadcasting_eq_cloning"
       ],
-      "premise_note": "L3 量子纯态对（|0⟩,|+⟩）不可忠实广播（无克隆之基底距证明）"
+      "premise_note": "L3 量子纯态对（|0⟩,|+⟩）不可忠实广播（无克隆之基底距证明）",
+      "role": "projection",
+      "projects_from": [
+        "共",
+        "传"
+      ]
     },
     {
       "char": "满",
@@ -1054,7 +1211,8 @@
         "IsFullSupportPrior",
         "tiltedLaw_pos"
       ],
-      "premise_note": "全支撑先验假设（DV 与绝对连续性之前提）"
+      "premise_note": "全支撑先验假设（DV 与绝对连续性之前提）",
+      "role": "map"
     },
     {
       "char": "倾",
@@ -1065,7 +1223,8 @@
         "tiltedLaw",
         "dv_gap_eq_kl"
       ],
-      "premise_note": "Donsker–Varadhan 指数倾斜测度（θ ∈ (0,∞]）"
+      "premise_note": "Donsker–Varadhan 指数倾斜测度（θ ∈ (0,∞]）",
+      "role": "map"
     },
     {
       "char": "险",
@@ -1076,7 +1235,8 @@
         "riskSensitiveValue",
         "dv_atTop_min_act_recovers_totalBurden"
       ],
-      "premise_note": "风险敏感值函数（θ→∞ 精确收束于最坏极值负担）"
+      "premise_note": "风险敏感值函数（θ→∞ 精确收束于最坏极值负担）",
+      "role": "map"
     },
     {
       "char": "均",
@@ -1086,7 +1246,8 @@
       "anchors": [
         "tendsto_riskSensitiveValue_zero_right"
       ],
-      "premise_note": "风险中性期望均值（θ→0⁺ 极限行为）"
+      "premise_note": "风险中性期望均值（θ→0⁺ 极限行为）",
+      "role": "map"
     },
     {
       "char": "差",
@@ -1097,7 +1258,8 @@
         "binaryKL",
         "actionKL"
       ],
-      "premise_note": "行动耦合 KL 散度：定界自适应检测最短等待时间"
+      "premise_note": "行动耦合 KL 散度：定界自适应检测最短等待时间",
+      "role": "map"
     },
     {
       "char": "误",
@@ -1107,7 +1269,8 @@
       "anchors": [
         "wald_chernoff_lower_bound"
       ],
-      "premise_note": "I/II 类错判总错误率，受 Wald–Chernoff 信息下界严格限制"
+      "premise_note": "I/II 类错判总错误率，受 Wald–Chernoff 信息下界严格限制",
+      "role": "map"
     },
     {
       "char": "随",
@@ -1117,7 +1280,8 @@
       "anchors": [
         "kt_jeffreys_eprocess_anytime_valid"
       ],
-      "premise_note": "随时有效（Anytime-Valid）随机演进特征，不因早停而失效"
+      "premise_note": "随时有效（Anytime-Valid）随机演进特征，不因早停而失效",
+      "role": "map"
     },
     {
       "char": "鞅",
@@ -1128,7 +1292,8 @@
         "IsNonnegSupermartingale",
         "anytime_ville_inequality"
       ],
-      "premise_note": "非负超鞅 / KT-Jeffreys e-过程（Ville 不等式之直接支点）"
+      "premise_note": "非负超鞅 / KT-Jeffreys e-过程（Ville 不等式之直接支点）",
+      "role": "map"
     },
     {
       "char": "障",
@@ -1139,7 +1304,8 @@
         "ExpSupermartingaleBarrier",
         "crossing_le_exp"
       ],
-      "premise_note": "指数超鞅势障（DV 目标控大偏差越界率）"
+      "premise_note": "指数超鞅势障（DV 目标控大偏差越界率）",
+      "role": "map"
     },
     {
       "char": "穿",
@@ -1149,7 +1315,8 @@
       "anchors": [
         "crossed_expWealth_iff"
       ],
-      "premise_note": "势障穿破事件（probability ≤ exp 负上界）"
+      "premise_note": "势障穿破事件（probability ≤ exp 负上界）",
+      "role": "map"
     },
     {
       "char": "跃",
@@ -1160,7 +1327,8 @@
         "stochastic_sublevel_exit_bound",
         "ExpectedDissipative"
       ],
-      "premise_note": "随机耗散下界越出概率控制定理"
+      "premise_note": "随机耗散下界越出概率控制定理",
+      "role": "map"
     },
     {
       "char": "纵",
@@ -1171,7 +1339,8 @@
         "VSimulation",
         "VSimulation.absorbing_radius_transfer"
       ],
-      "premise_note": "垂直跨尺粗细模拟（Lax / V-Simulation）"
+      "premise_note": "垂直跨尺粗细模拟（Lax / V-Simulation）",
+      "role": "map"
     },
     {
       "char": "横",
@@ -1182,7 +1351,8 @@
         "PolyComponent.ofOpenComponent",
         "ofOpenComponent_kernel_iff"
       ],
-      "premise_note": "水平并发共享端口组合（PolyComponent）"
+      "premise_note": "水平并发共享端口组合（PolyComponent）",
+      "role": "map"
     },
     {
       "char": "耦",
@@ -1192,7 +1362,8 @@
       "anchors": [
         "ofOpenState"
       ],
-      "premise_note": "一般双向端口反馈互耦，绝非单向孤立演化"
+      "premise_note": "一般双向端口反馈互耦，绝非单向孤立演化",
+      "role": "map"
     },
     {
       "char": "交",
@@ -1203,7 +1374,8 @@
         "crossFeedbackProcess",
         "quadratic_small_gain_certifies_kernel"
       ],
-      "premise_note": "Willems 耗散双向交叉环路（γ₁γ₂ ≤ 1 为安全界）"
+      "premise_note": "Willems 耗散双向交叉环路（γ₁γ₂ ≤ 1 为安全界）",
+      "role": "map"
     },
     {
       "char": "敛",
@@ -1214,7 +1386,8 @@
         "lax_kernel_of_chain_certificate",
         "chain_eps"
       ],
-      "premise_note": "松弛链吸收收缩稳定定理（αΔ+ε ≤ Δ）；严于静态闭核"
+      "premise_note": "松弛链吸收收缩稳定定理（αΔ+ε ≤ Δ）；严于静态闭核",
+      "role": "map"
     },
     {
       "char": "逸",
@@ -1224,7 +1397,8 @@
       "anchors": [
         "small_gain_gt_one_escapes_parametric"
       ],
-      "premise_note": "超过小增益阈值后的构造性失稳逃逸"
+      "premise_note": "超过小增益阈值后的构造性失稳逃逸",
+      "role": "map"
     },
     {
       "char": "封",
@@ -1235,7 +1409,8 @@
         "OpenSubLaxSim.hide",
         "sealTree_closed_lax_kernel"
       ],
-      "premise_note": "分层树封装隐藏内部状态（SealTree），维持层间独立性"
+      "premise_note": "分层树封装隐藏内部状态（SealTree），维持层间独立性",
+      "role": "map"
     },
     {
       "char": "凝",
@@ -1246,7 +1421,8 @@
         "condense",
         "MicroConstant"
       ],
-      "premise_note": "精确尺度凝缩（Exact Condensation / Lumpability）"
+      "premise_note": "精确尺度凝缩（Exact Condensation / Lumpability）",
+      "role": "map"
     },
     {
       "char": "微",
@@ -1257,7 +1433,8 @@
         "ApproxCondensation",
         "approxCondensation_zero_recovers_exact"
       ],
-      "premise_note": "近似连续凝缩（误趋零时恰还原精确交换图）"
+      "premise_note": "近似连续凝缩（误趋零时恰还原精确交换图）",
+      "role": "map"
     },
     {
       "char": "阶",
@@ -1267,7 +1444,8 @@
       "anchors": [
         "openOntology_l1_to_l2_condensation_bridge"
       ],
-      "premise_note": "L1-to-L2 尺度跃迁桥梁：必须显式陈述跨越假设"
+      "premise_note": "L1-to-L2 尺度跃迁桥梁：必须显式陈述跨越假设",
+      "role": "map"
     },
     {
       "char": "桥",
@@ -1278,7 +1456,12 @@
         "safetyOp_iff_ctrlOp",
         "winningBelief_eq_ctrlKernel"
       ],
-      "premise_note": "理论桥梁定理（如 GFP 维生核 = 信念控制核）"
+      "premise_note": "理论桥梁定理（如 GFP 维生核 = 信念控制核）",
+      "role": "construction",
+      "counters": [
+        "异",
+        "盲"
+      ]
     },
     {
       "char": "池",
@@ -1289,7 +1472,12 @@
         "certificate_pooled_iff",
         "JoinClosed.pooled_kernel"
       ],
-      "premise_note": "联立池化维生认证（需同步期或并闭假定）"
+      "premise_note": "联立池化维生认证（需同步期或并闭假定）",
+      "role": "construction",
+      "counters": [
+        "震",
+        "失"
+      ]
     },
     {
       "char": "粘",
@@ -1300,7 +1488,8 @@
         "Glues",
         "glues_iff_agree"
       ],
-      "premise_note": "层论局部片段粘合为全局解的条件"
+      "premise_note": "层论局部片段粘合为全局解的条件",
+      "role": "map"
     },
     {
       "char": "偶",
@@ -1311,7 +1500,8 @@
         "oddOver",
         "addParity"
       ],
-      "premise_note": "模二偶对配条件；常作可粘合之代数前提"
+      "premise_note": "模二偶对配条件；常作可粘合之代数前提",
+      "role": "map"
     },
     {
       "char": "奇",
@@ -1322,7 +1512,8 @@
         "oddOver",
         "addParity"
       ],
-      "premise_note": "模二奇性障碍：离散组合与选举奇偶不兼容性根源"
+      "premise_note": "模二奇性障碍：离散组合与选举奇偶不兼容性根源",
+      "role": "map"
     },
     {
       "char": "约",
@@ -1333,7 +1524,12 @@
         "no_free_frame",
         "FitsFree"
       ],
-      "premise_note": "上下文无免费框架约束（No-Free-Frame）"
+      "premise_note": "上下文无免费框架约束（No-Free-Frame）",
+      "role": "construction",
+      "counters": [
+        "误",
+        "盲"
+      ]
     },
     {
       "char": "影",
@@ -1343,7 +1539,13 @@
       "anchors": [
         "step_projection_err"
       ],
-      "premise_note": "因果抽象投影误差界（依赖真实态分布）"
+      "premise_note": "因果抽象投影误差界（依赖真实态分布）",
+      "role": "projection",
+      "projects_from": [
+        "粗",
+        "维",
+        "误"
+      ]
     },
     {
       "char": "析",
@@ -1354,7 +1556,13 @@
         "quantum_noncommuting_anti_ranking",
         "quantum_approxSummary_card_and_bit_bound"
       ],
-      "premise_note": "算子不可比反排序与近似摘要直径比特界"
+      "premise_note": "算子不可比反排序与近似摘要直径比特界",
+      "role": "projection",
+      "projects_from": [
+        "距",
+        "分",
+        "维"
+      ]
     },
     {
       "char": "契",
@@ -1365,7 +1573,12 @@
         "exact_learned_interface",
         "xor_probe_refinement_exact_interface"
       ],
-      "premise_note": "互遇学习契合界面（双方向互校使错位耗损归零）"
+      "premise_note": "互遇学习契合界面（双方向互校使错位耗损归零）",
+      "role": "construction",
+      "counters": [
+        "误",
+        "盲"
+      ]
     },
     {
       "char": "毯",
@@ -1376,7 +1589,8 @@
         "Blanketed",
         "reads_through_blanket"
       ],
-      "premise_note": "马尔可夫毯界面（Markov Blanket）；并非自动隔绝外部穿透"
+      "premise_note": "马尔可夫毯界面（Markov Blanket）；并非自动隔绝外部穿透",
+      "role": "map"
     },
     {
       "char": "机",
@@ -1387,7 +1601,8 @@
         "paced_shift",
         "locked_stays"
       ],
-      "premise_note": "反馈控制机（RuleCapture）；内设读取方式可被自身偏化"
+      "premise_note": "反馈控制机（RuleCapture）；内设读取方式可被自身偏化",
+      "role": "map"
     },
     {
       "char": "偏",
@@ -1398,7 +1613,8 @@
         "favours",
         "Raises"
       ],
-      "premise_note": "自我增强的偏袒斜坡（Raises / Favours）"
+      "premise_note": "自我增强的偏袒斜坡（Raises / Favours）",
+      "role": "map"
     },
     {
       "char": "锁",
@@ -1409,7 +1625,8 @@
         "Locked",
         "turn_locked"
       ],
-      "premise_note": "元吸引子（Meta-Attractor）自锁域：一旦落入单靠内选永不自脱"
+      "premise_note": "元吸引子（Meta-Attractor）自锁域：一旦落入单靠内选永不自脱",
+      "role": "map"
     },
     {
       "char": "拐",
@@ -1420,7 +1637,13 @@
         "fold_no_rest",
         "fold_bottleneck"
       ],
-      "premise_note": "折叠鞍结分岔临界点（Fold Bifurcation）"
+      "premise_note": "折叠鞍结分岔临界点（Fold Bifurcation）",
+      "role": "projection",
+      "projects_from": [
+        "稳",
+        "静",
+        "转"
+      ]
     },
     {
       "char": "稳",
@@ -1430,7 +1653,13 @@
       "anchors": [
         "fold_rests_stability"
       ],
-      "premise_note": "局域渐近稳定性；过拐则骤失"
+      "premise_note": "局域渐近稳定性；过拐则骤失",
+      "role": "projection",
+      "projects_from": [
+        "静",
+        "扰",
+        "敛"
+      ]
     },
     {
       "char": "滞",
@@ -1441,7 +1670,8 @@
         "band_iff_thresholds",
         "settles_low"
       ],
-      "premise_note": "迟滞回线与陈旧响应延迟；不可逆分岔后单靠撤参不复归"
+      "premise_note": "迟滞回线与陈旧响应延迟；不可逆分岔后单靠撤参不复归",
+      "role": "map"
     },
     {
       "char": "缓",
@@ -1452,7 +1682,12 @@
         "stationaryVariance_tendsto",
         "stationaryVariance_strictMonoOn"
       ],
-      "premise_note": "临界慢化（Critical Slowing Down）：越近折叠拐点方差与恢复时趋增"
+      "premise_note": "临界慢化（Critical Slowing Down）：越近折叠拐点方差与恢复时趋增",
+      "role": "projection",
+      "projects_from": [
+        "拐",
+        "滞"
+      ]
     },
     {
       "char": "晦",
@@ -1463,7 +1698,8 @@
         "activeSelfBlindingLoop",
         "activeSelfBlindingLoop_factors"
       ],
-      "premise_note": "主动自盲回环（Active Self-Blinding）：自遮关键差异读道"
+      "premise_note": "主动自盲回环（Active Self-Blinding）：自遮关键差异读道",
+      "role": "map"
     },
     {
       "char": "模",
@@ -1474,7 +1710,8 @@
         "ModelAlong",
         "holds_of_model_along"
       ],
-      "premise_note": "内模充分条件（Internal Model Principle）：长稳跟踪必蕴含被控信号内模"
+      "premise_note": "内模充分条件（Internal Model Principle）：长稳跟踪必蕴含被控信号内模",
+      "role": "map"
     },
     {
       "char": "时",
@@ -1485,7 +1722,8 @@
         "CompetingClocks",
         "CompetingClocks.deadline"
       ],
-      "premise_note": "双重竞争时钟（觉醒检测时 vs 耗枯锁死时）"
+      "premise_note": "双重竞争时钟（觉醒检测时 vs 耗枯锁死时）",
+      "role": "map"
     },
     {
       "char": "几",
@@ -1495,7 +1733,8 @@
       "anchors": [
         "reflective_competing_clocks_iff"
       ],
-      "premise_note": "可逆拯救先机：唯一能打破自锁死局的因果窗口"
+      "premise_note": "可逆拯救先机：唯一能打破自锁死局的因果窗口",
+      "role": "map"
     },
     {
       "char": "探",
@@ -1506,7 +1745,12 @@
         "ProbeState",
         "probe_resolution_reserve_iff"
       ],
-      "premise_note": "主动探索动作（Probe）：须支付安全余量作为探索成本"
+      "premise_note": "主动探索动作（Probe）：须支付安全余量作为探索成本",
+      "role": "construction",
+      "counters": [
+        "盲",
+        "晦"
+      ]
     },
     {
       "char": "察",
@@ -1517,7 +1761,12 @@
         "FirstApart",
         "FirstApart.separates"
       ],
-      "premise_note": "在不可逆死限到达之前首现区分之时刻（FirstApart）"
+      "premise_note": "在不可逆死限到达之前首现区分之时刻（FirstApart）",
+      "role": "construction",
+      "counters": [
+        "盲",
+        "伪"
+      ]
     },
     {
       "char": "切",
@@ -1528,7 +1777,12 @@
         "SwitchPhase",
         "triggerPhase"
       ],
-      "premise_note": "切换相位门限（SwitchPhase）：触发架构与目标重构"
+      "premise_note": "切换相位门限（SwitchPhase）：触发架构与目标重构",
+      "role": "construction",
+      "counters": [
+        "锁",
+        "晦"
+      ]
     },
     {
       "char": "转",
@@ -1539,7 +1793,13 @@
         "SwitchPhase",
         "triggerPhase"
       ],
-      "premise_note": "系统转向（Steer / Switch）：不可迟于三限"
+      "premise_note": "系统转向（Steer / Switch）：不可迟于三限",
+      "role": "construction",
+      "counters": [
+        "锁",
+        "晦",
+        "枯"
+      ]
     },
     {
       "char": "私",
@@ -1549,7 +1809,12 @@
       "anchors": [
         "calibrated_private_probe_wald_ville_bridge"
       ],
-      "premise_note": "私人校准暗探（Calibrated Private Probe）：打破被动盲点与博弈掩饰"
+      "premise_note": "私人校准暗探（Calibrated Private Probe）：打破被动盲点与博弈掩饰",
+      "role": "construction",
+      "counters": [
+        "伪",
+        "盲"
+      ]
     },
     {
       "char": "伪",
@@ -1559,7 +1824,8 @@
       "anchors": [
         "passive_blindness_vs_active_probe_separation"
       ],
-      "premise_note": "被动顺从伪装（Sandbagging / 伪盲）：静观不可分，主探乃破"
+      "premise_note": "被动顺从伪装（Sandbagging / 伪盲）：静观不可分，主探乃破",
+      "role": "map"
     },
     {
       "char": "持",
@@ -1570,7 +1836,12 @@
         "inhibitoryHoldStep",
         "HoldKeepsFloorSteerFalls"
       ],
-      "premise_note": "抑制性静持（Inhibitory Hold）：未读清前盲动比持守更费耗"
+      "premise_note": "抑制性静持（Inhibitory Hold）：未读清前盲动比持守更费耗",
+      "role": "construction",
+      "counters": [
+        "耗",
+        "锁"
+      ]
     },
     {
       "char": "惯",
@@ -1581,7 +1852,8 @@
         "reflexGrooveStep",
         "reflexGrooveOrbit"
       ],
-      "premise_note": "习惯反射深槽（Reflex Groove）：效率带来盲惯性风险"
+      "premise_note": "习惯反射深槽（Reflex Groove）：效率带来盲惯性风险",
+      "role": "map"
     },
     {
       "char": "绊",
@@ -1592,7 +1864,12 @@
         "epiphenomenalNarrativeStep",
         "HoldInquiryState"
       ],
-      "premise_note": "反附带现象绊线（Anti-Epiphenomenal Tripwire）：防叙事与实际操控脱离"
+      "premise_note": "反附带现象绊线（Anti-Epiphenomenal Tripwire）：防叙事与实际操控脱离",
+      "role": "construction",
+      "counters": [
+        "惯",
+        "锁"
+      ]
     },
     {
       "char": "漂",
@@ -1603,7 +1880,13 @@
         "movingTargetLaw",
         "drift_exceeds_tracking_ball_wall"
       ],
-      "premise_note": "非平稳外部漂移（Non-Stationary Drift）"
+      "premise_note": "非平稳外部漂移（Non-Stationary Drift）",
+      "role": "projection",
+      "projects_from": [
+        "外",
+        "律",
+        "移"
+      ]
     },
     {
       "char": "追",
@@ -1613,7 +1896,12 @@
       "anchors": [
         "moving_target_asymptotic_radius_certifies_kernel"
       ],
-      "premise_note": "在漂移速率小于步进收缩界时实现有界追踪维生"
+      "premise_note": "在漂移速率小于步进收缩界时实现有界追踪维生",
+      "role": "projection",
+      "projects_from": [
+        "漂",
+        "敛"
+      ]
     },
     {
       "char": "接",
@@ -1624,7 +1912,12 @@
         "handed_off_progress",
         "boundedFrame"
       ],
-      "premise_note": "跨期架构移交（Handoff）：防止交接瞬间丢核"
+      "premise_note": "跨期架构移交（Handoff）：防止交接瞬间丢核",
+      "role": "construction",
+      "counters": [
+        "尽",
+        "亡"
+      ]
     },
     {
       "char": "撤",
@@ -1634,7 +1927,12 @@
       "anchors": [
         "openFuture_preserved_under_revocable_handoff"
       ],
-      "premise_note": "可撤回交接（Revocable Handoff）：保护开放未来（AG EF）之核心原语"
+      "premise_note": "可撤回交接（Revocable Handoff）：保护开放未来（AG EF）之核心原语",
+      "role": "construction",
+      "counters": [
+        "锁",
+        "亡"
+      ]
     },
     {
       "char": "信",
@@ -1645,7 +1943,11 @@
         "beliefNext",
         "POGame"
       ],
-      "premise_note": "部分观测信念态更新（POGame Belief State）"
+      "premise_note": "部分观测信念态更新（POGame Belief State）",
+      "role": "construction",
+      "counters": [
+        "盲"
+      ]
     },
     {
       "char": "托",
@@ -1656,7 +1958,12 @@
         "MeasuredReserveHandoff",
         "MeasuredReserveHandoff.floor_and_balance"
       ],
-      "premise_note": "带储备衡算托付（Measured Reserve Handoff）"
+      "premise_note": "带储备衡算托付（Measured Reserve Handoff）",
+      "role": "construction",
+      "counters": [
+        "溃",
+        "误"
+      ]
     },
     {
       "char": "群",
@@ -1667,7 +1974,13 @@
         "among_mixed",
         "concord_perm"
       ],
-      "premise_note": "混合异质群体分布（Group Mixing）；混聚改变合作阈值"
+      "premise_note": "混合异质群体分布（Group Mixing）；混聚改变合作阈值",
+      "role": "projection",
+      "projects_from": [
+        "态",
+        "律",
+        "界"
+      ]
     },
     {
       "char": "博",
@@ -1678,7 +1991,13 @@
         "PublicGame",
         "PublicStrategy"
       ],
-      "premise_note": "公共监测重复博弈（APS 框架）"
+      "premise_note": "公共监测重复博弈（APS 框架）",
+      "role": "projection",
+      "projects_from": [
+        "选",
+        "共",
+        "界"
+      ]
     },
     {
       "char": "折",
@@ -1689,7 +2008,13 @@
         "gc2DeltaCrit",
         "coop_in_selfGenSet_iff"
       ],
-      "premise_note": "未来折现因子 δ：合作自生成门槛的关键物理控制参量"
+      "premise_note": "未来折现因子 δ：合作自生成门槛的关键物理控制参量",
+      "role": "projection",
+      "projects_from": [
+        "率",
+        "失",
+        "补"
+      ]
     },
     {
       "char": "协",
@@ -1700,7 +2025,13 @@
         "SelfGenSet",
         "mem_selfGenSet_iff_ppe"
       ],
-      "premise_note": "无守卫自生成合作集合（Self-Generating Cooperation）"
+      "premise_note": "无守卫自生成合作集合（Self-Generating Cooperation）",
+      "role": "projection",
+      "projects_from": [
+        "选",
+        "并",
+        "保"
+      ]
     },
     {
       "char": "背",
@@ -1711,7 +2042,13 @@
         "gc2DefectVec",
         "always_defect_in_selfGenSet"
       ],
-      "premise_note": "全背叛均衡（常始终存在于公共博弈自生成集中，须靠架构防滑入）"
+      "premise_note": "全背叛均衡（常始终存在于公共博弈自生成集中，须靠架构防滑入）",
+      "role": "projection",
+      "projects_from": [
+        "增",
+        "亡",
+        "协"
+      ]
     },
     {
       "char": "势",
@@ -1722,7 +2059,13 @@
         "GenOrdinalPotential",
         "equilibrium_iff_frontier"
       ],
-      "premise_note": "广义序势函数（Potential Game）：保证纯粹最佳响应终停于均衡"
+      "premise_note": "广义序势函数（Potential Game）：保证纯粹最佳响应终停于均衡",
+      "role": "projection",
+      "projects_from": [
+        "序",
+        "增",
+        "选"
+      ]
     },
     {
       "char": "裁",
@@ -1733,7 +2076,13 @@
         "DictatesOn",
         "projection_laws"
       ],
-      "premise_note": "阿罗独裁者归并定理之专断归结（无公共可加合致盲）"
+      "premise_note": "阿罗独裁者归并定理之专断归结（无公共可加合致盲）",
+      "role": "projection",
+      "projects_from": [
+        "序",
+        "群",
+        "共"
+      ]
     },
     {
       "char": "廉",
@@ -1744,7 +2093,13 @@
         "StrategyProof",
         "StrategyProofOn"
       ],
-      "premise_note": "防策略操纵律（Strategy-Proof）；全序域常迫归单裁或常值"
+      "premise_note": "防策略操纵律（Strategy-Proof）；全序域常迫归单裁或常值",
+      "role": "projection",
+      "projects_from": [
+        "伪",
+        "私",
+        "言"
+      ]
     },
     {
       "char": "决",
@@ -1754,7 +2109,11 @@
       "anchors": [
         "quorum_completes"
       ],
-      "premise_note": "法定人数事务定决机制（Quorum Completion）"
+      "premise_note": "法定人数事务定决机制（Quorum Completion）",
+      "role": "construction",
+      "counters": [
+        "背"
+      ]
     },
     {
       "char": "权",
@@ -1765,7 +2124,8 @@
         "linkWeight",
         "branchWeight"
       ],
-      "premise_note": "图与树网络分支权重（影响临界渗流或阈值）"
+      "premise_note": "图与树网络分支权重（影响临界渗流或阈值）",
+      "role": "map"
     },
     {
       "char": "涌",
@@ -1776,7 +2136,13 @@
         "cascadeWrong",
         "cascadeWrong_snoc"
       ],
-      "premise_note": "信息级联集体错判涌现（Cascade Error）"
+      "premise_note": "信息级联集体错判涌现（Cascade Error）",
+      "role": "projection",
+      "projects_from": [
+        "失",
+        "局",
+        "代"
+      ]
     },
     {
       "char": "演",
@@ -1787,7 +2153,14 @@
         "price",
         "offspring"
       ],
-      "premise_note": "普莱斯（Price）多代选择演化方程（形式上亦与复制子相接）"
+      "premise_note": "普莱斯（Price）多代选择演化方程（形式上亦与复制子相接）",
+      "role": "projection",
+      "projects_from": [
+        "代",
+        "界",
+        "选",
+        "群"
+      ]
     },
     {
       "char": "养",
@@ -1798,7 +2171,11 @@
         "GivenFromWithin",
         "lasting_composition_fed_from_a_loop"
       ],
-      "premise_note": "内生自养回环组合（Auto-poietic / Self-Feeding Loop）"
+      "premise_note": "内生自养回环组合（Auto-poietic / Self-Feeding Loop）",
+      "role": "construction",
+      "counters": [
+        "枯"
+      ]
     },
     {
       "char": "修",
@@ -1809,7 +2186,12 @@
         "Keeps",
         "keeps_through_iff"
       ],
-      "premise_note": "开放演化下的安全自修订律（Revision Keeps Openness）"
+      "premise_note": "开放演化下的安全自修订律（Revision Keeps Openness）",
+      "role": "construction",
+      "counters": [
+        "滞",
+        "锁"
+      ]
     },
     {
       "char": "扶",
@@ -1820,7 +2202,12 @@
         "NonPossessive",
         "CareKeepsFloorsOnlyEnablingSurvivesExit"
       ],
-      "premise_note": "非占有式赋能扶持（Non-Possessive Support）：真正健康治理/人机共生判准"
+      "premise_note": "非占有式赋能扶持（Non-Possessive Support）：真正健康治理/人机共生判准",
+      "role": "construction",
+      "counters": [
+        "占",
+        "亡"
+      ]
     },
     {
       "char": "占",
@@ -1831,7 +2218,13 @@
         "Possessive",
         "indispensability_trap_vs_self_effacing_handoff"
       ],
-      "premise_note": "占有式不可缺陷阱：助者若垄断存续底盘即沦为依附控制"
+      "premise_note": "占有式不可缺陷阱：助者若垄断存续底盘即沦为依附控制",
+      "role": "projection",
+      "projects_from": [
+        "扶",
+        "储",
+        "亡"
+      ]
     },
     {
       "char": "助",
@@ -1842,7 +2235,11 @@
         "peerCanUnlock",
         "guardian_free_mutual_coregulation_echo_vs_bootstrap"
       ],
-      "premise_note": "无监护人同侪互调节解锁（Bootstrap vs Echo 严格有界分界）"
+      "premise_note": "无监护人同侪互调节解锁（Bootstrap vs Echo 严格有界分界）",
+      "role": "construction",
+      "counters": [
+        "锁"
+      ]
     },
     {
       "char": "网",
@@ -1852,7 +2249,12 @@
       "anchors": [
         "coregTrajectory_after_withdrawal"
       ],
-      "premise_note": "去中心互助协同网络：单点退出后全网轨迹持续健壮"
+      "premise_note": "去中心互助协同网络：单点退出后全网轨迹持续健壮",
+      "role": "construction",
+      "counters": [
+        "锁",
+        "溃"
+      ]
     },
     {
       "char": "护",
@@ -1862,7 +2264,11 @@
       "anchors": [
         "w3_ft_iff_minority_harm"
       ],
-      "premise_note": "弱势/少数方防害护守（不可被全局均值吞没）"
+      "premise_note": "弱势/少数方防害护守（不可被全局均值吞没）",
+      "role": "construction",
+      "counters": [
+        "害"
+      ]
     },
     {
       "char": "溃",
@@ -1873,7 +2279,8 @@
         "silent_drawdown_refutes_kernel",
         "blind_5_crashes"
       ],
-      "premise_note": "静默失血崩溃：缺乏主动探测时即使满足表层静态核亦遭颠覆"
+      "premise_note": "静默失血崩溃：缺乏主动探测时即使满足表层静态核亦遭颠覆",
+      "role": "map"
     },
     {
       "char": "实",
@@ -1884,7 +2291,8 @@
         "Takes",
         "fixes_of_takes"
       ],
-      "premise_note": "经验可观测实验接口（Rule 2 实证接点）"
+      "premise_note": "经验可观测实验接口（Rule 2 实证接点）",
+      "role": "map"
     },
     {
       "char": "情",
@@ -1895,7 +2303,8 @@
         "ConcernStage",
         "w1Neglect_kernel_cert"
       ],
-      "premise_note": "Stratum 2 经验败例（TESTS.md）与显式关切之真实接面"
+      "premise_note": "Stratum 2 经验败例（TESTS.md）与显式关切之真实接面",
+      "role": "map"
     },
     {
       "char": "独",
@@ -1906,7 +2315,8 @@
         "Independent",
         "Independent.not_entails"
       ],
-      "premise_note": "Firewall 2 核心定理（ParamIndep / EvaluativeIndependence）"
+      "premise_note": "Firewall 2 核心定理（ParamIndep / EvaluativeIndependence）",
+      "role": "map"
     },
     {
       "char": "推",
@@ -1917,7 +2327,8 @@
         "Independent.cannot_entail",
         "Independent.not_entails"
       ],
-      "premise_note": "休谟断崖误推（Is→Ought fallacy）：于参量独立前提下形式证明不可得"
+      "premise_note": "休谟断崖误推（Is→Ought fallacy）：于参量独立前提下形式证明不可得",
+      "role": "map"
     },
     {
       "char": "敌",
@@ -1927,7 +2338,8 @@
       "anchors": [
         "RivalPredicate"
       ],
-      "premise_note": "敌对评价谓词构造证人（反证任何试图隐性锁定单义的纯力学推演）"
+      "premise_note": "敌对评价谓词构造证人（反证任何试图隐性锁定单义的纯力学推演）",
+      "role": "map"
     },
     {
       "char": "计",
@@ -1935,7 +2347,8 @@
       "def_expr": "于生而记不可返之单耗与失",
       "module": "Stratum-3 / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）"
+      "premise_note": "Stratum 3 伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）",
+      "role": "orientation"
     },
     {
       "char": "愿",
@@ -1943,7 +2356,8 @@
       "def_expr": "于独外自有其义而不言从律得",
       "module": "Stratum-3 / THEWAY.md",
       "anchors": [],
-      "premise_note": "Stratum 3 自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）"
+      "premise_note": "Stratum 3 自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
+      "role": "orientation"
     },
     {
       "char": "异",
@@ -1953,7 +2367,8 @@
       "anchors": [
         "«异»"
       ],
-      "premise_note": "由同（=）否定派生，保持构造性或可判异之等价语义"
+      "premise_note": "由同（=）否定派生，保持构造性或可判异之等价语义",
+      "role": "map"
     },
     {
       "char": "逆",
@@ -1963,7 +2378,8 @@
       "anchors": [
         "«逆»"
       ],
-      "premise_note": "严格即 R˘ y x := R x y，无需额外原语"
+      "premise_note": "严格即 R˘ y x := R x y，无需额外原语",
+      "role": "map"
     },
     {
       "char": "增",
@@ -1974,7 +2390,8 @@
         "Rising",
         "Exceeds"
       ],
-      "premise_note": "由序（≤）与步（step）严格导出递增趋势"
+      "premise_note": "由序（≤）与步（step）严格导出递增趋势",
+      "role": "map"
     },
     {
       "char": "减",
@@ -1985,7 +2402,8 @@
         "falls_end",
         "losses_within"
       ],
-      "premise_note": "由序（≤）与步（step）严格导出递减趋势"
+      "premise_note": "由序（≤）与步（step）严格导出递减趋势",
+      "role": "map"
     },
     {
       "char": "出",
@@ -1995,7 +2413,8 @@
       "anchors": [
         "«不出»"
       ],
-      "premise_note": "纯空间/集合意义下的离界而出；同时修正独/推/愿改用胶水字『得』以防义项串混"
+      "premise_note": "纯空间/集合意义下的离界而出；同时修正独/推/愿改用胶水字『得』以防义项串混",
+      "role": "map"
     },
     {
       "char": "外",
@@ -2005,7 +2424,8 @@
       "anchors": [
         "external_through_blanket"
       ],
-      "premise_note": "在界（划分）与内（毯内）固定后，外部由余集精确确定"
+      "premise_note": "在界（划分）与内（毯内）固定后，外部由余集精确确定",
+      "role": "map"
     },
     {
       "char": "新",
@@ -2016,7 +2436,8 @@
         "Fresh",
         "fresh_on_runs"
       ],
-      "premise_note": "既往步读未曾见之新样本/新运行"
+      "premise_note": "既往步读未曾见之新样本/新运行",
+      "role": "map"
     },
     {
       "char": "维",
@@ -2027,7 +2448,8 @@
         "ColumnsApart",
         "held_needs_readings"
       ],
-      "premise_note": "独立读分自由度（ColumnsApart）；依赖流→并→维无环升阶"
+      "premise_note": "独立读分自由度（ColumnsApart）；依赖流→并→维无环升阶",
+      "role": "map"
     },
     {
       "char": "流",
@@ -2038,7 +2460,8 @@
         "total_le",
         "total_add"
       ],
-      "premise_note": "跨步由际及达的过程轨迹（依赖及(T1)故居T2）"
+      "premise_note": "跨步由际及达的过程轨迹（依赖及(T1)故居T2）",
+      "role": "map"
     },
     {
       "char": "受",
@@ -2049,7 +2472,8 @@
         "affectedTriggerLoop",
         "preventiveGateStep"
       ],
-      "premise_note": "承受外部选择所生害与失之主/客体"
+      "premise_note": "承受外部选择所生害与失之主/客体",
+      "role": "map"
     },
     {
       "char": "贯",
@@ -2060,7 +2484,13 @@
         "residualChannel",
         "residualChannel_baseDist_upper"
       ],
-      "premise_note": "因果穿透（x + f(x)）：高阶形成仍令底层信号与差距贯通传递"
+      "premise_note": "因果穿透（x + f(x)）：高阶形成仍令底层信号与差距贯通传递",
+      "role": "construction",
+      "counters": [
+        "闭",
+        "晦",
+        "缩"
+      ]
     },
     {
       "char": "潜",
@@ -2071,7 +2501,13 @@
         "freeEnergy",
         "freeEnergy_eq_divergence"
       ],
-      "premise_note": "变分自由能 / Helmholtz 势：与后验散度精确相等并在可行锥内受底限约束"
+      "premise_note": "变分自由能 / Helmholtz 势：与后验散度精确相等并在可行锥内受底限约束",
+      "role": "projection",
+      "projects_from": [
+        "熵",
+        "满",
+        "失"
+      ]
     },
     {
       "char": "惊",
@@ -2081,7 +2517,13 @@
       "anchors": [
         "surprisal"
       ],
-      "premise_note": "惊异度 / 自信息（-log p）：局部预测失误之单态度量"
+      "premise_note": "惊异度 / 自信息（-log p）：局部预测失误之单态度量",
+      "role": "projection",
+      "projects_from": [
+        "熵",
+        "率",
+        "逆"
+      ]
     },
     {
       "char": "惑",
@@ -2092,7 +2534,13 @@
         "ambiguity",
         "expectedFreeEnergy"
       ],
-      "premise_note": "期望自由能中的认知模糊度（Ambiguity）：驱动主动探索减惑"
+      "premise_note": "期望自由能中的认知模糊度（Ambiguity）：驱动主动探索减惑",
+      "role": "projection",
+      "projects_from": [
+        "熵",
+        "读",
+        "分"
+      ]
     },
     {
       "char": "功",
@@ -2103,7 +2551,13 @@
         "ExergyBalance",
         "DestroysAtLeast"
       ],
-      "premise_note": "可用有效功（Exergy）：受第二定律单程不可逆熵产下界扣除"
+      "premise_note": "可用有效功（Exergy）：受第二定律单程不可逆熵产下界扣除",
+      "role": "projection",
+      "projects_from": [
+        "储",
+        "熵",
+        "效"
+      ]
     },
     {
       "char": "逝",
@@ -2114,7 +2568,13 @@
         "Irreversible",
         "SecondLaw"
       ],
-      "premise_note": "物理不可逆熵产损耗：非平衡过程每步至少摧毁之有效功"
+      "premise_note": "物理不可逆熵产损耗：非平衡过程每步至少摧毁之有效功",
+      "role": "projection",
+      "projects_from": [
+        "熵",
+        "耗",
+        "返"
+      ]
     },
     {
       "char": "谱",
@@ -2125,7 +2585,14 @@
         "SpectralLabelSystem",
         "sharedDraw"
       ],
-      "premise_note": "渐近资源谱 / 共享观测标签几何：刻画多尺极限兑换率"
+      "premise_note": "渐近资源谱 / 共享观测标签几何：刻画多尺极限兑换率",
+      "role": "projection",
+      "projects_from": [
+        "界",
+        "读",
+        "储",
+        "序"
+      ]
     },
     {
       "char": "隙",
@@ -2136,7 +2603,13 @@
         "spread_nonincreasing",
         "primitive_settles"
       ],
-      "premise_note": "Perron–Frobenius 谱隙与遍历混合收敛速率支配量"
+      "premise_note": "Perron–Frobenius 谱隙与遍历混合收敛速率支配量",
+      "role": "projection",
+      "projects_from": [
+        "距",
+        "缩",
+        "敛"
+      ]
     },
     {
       "char": "连",
@@ -2148,7 +2621,13 @@
         "tendsto_of_rising",
         "tendsto_of_falling"
       ],
-      "premise_note": "实连续流与单调上升/下降极限"
+      "premise_note": "实连续流与单调上升/下降极限",
+      "role": "projection",
+      "projects_from": [
+        "细",
+        "距",
+        "步"
+      ]
     },
     {
       "char": "趋",
@@ -2159,7 +2638,13 @@
         "iterVar_tendsto_stationaryVariance",
         "iterVar_eq_metricSlack"
       ],
-      "premise_note": "迭代方差与度规余量渐近趋近稳态边界"
+      "premise_note": "迭代方差与度规余量渐近趋近稳态边界",
+      "role": "projection",
+      "projects_from": [
+        "步",
+        "稳",
+        "距"
+      ]
     },
     {
       "char": "管",
@@ -2170,7 +2655,13 @@
         "aggregated_defect_support_tube",
         "cemetery_direction_tube_attained"
       ],
-      "premise_note": "Dobrushin 收缩管与坟墓方向缺损极值到达定理"
+      "premise_note": "Dobrushin 收缩管与坟墓方向缺损极值到达定理",
+      "role": "projection",
+      "projects_from": [
+        "缩",
+        "渠",
+        "敛"
+      ]
     },
     {
       "char": "混",
@@ -2181,7 +2672,13 @@
         "aliased_anchor_breaks_panel_sd_with_zero_youdenJ",
         "consensus_break_vs_hidden_signal_witness"
       ],
-      "premise_note": "锚点混叠与表面共识破裂（Youden J = 0 下隐信号仍致命漂移）"
+      "premise_note": "锚点混叠与表面共识破裂（Youden J = 0 下隐信号仍致命漂移）",
+      "role": "projection",
+      "projects_from": [
+        "伪",
+        "盲",
+        "外"
+      ]
     },
     {
       "char": "词",
@@ -2192,7 +2689,13 @@
         "three_state_mode_switch_counterexample",
         "c2_coupled_survival_separation"
       ],
-      "premise_note": "Moore/Krylov 有限模式切换鉴别短词（常模式失效，切换乃分）"
+      "premise_note": "Moore/Krylov 有限模式切换鉴别短词（常模式失效，切换乃分）",
+      "role": "projection",
+      "projects_from": [
+        "判",
+        "步",
+        "选"
+      ]
     },
     {
       "char": "码",
@@ -2203,7 +2706,13 @@
         "Conf",
         "c2_collapse_indep_lower_bound"
       ],
-      "premise_note": "接口混淆图编码下界：压缩至独立集以下必生崩溃"
+      "premise_note": "接口混淆图编码下界：压缩至独立集以下必生崩溃",
+      "role": "projection",
+      "projects_from": [
+        "槽",
+        "界",
+        "记"
+      ]
     },
     {
       "char": "简",
@@ -2214,7 +2723,13 @@
         "chaitin_K_word''",
         "chaitin_K_word''_closed"
       ],
-      "premise_note": "Kolmogorov/Chaitin 最短程序描述复杂度（不可完全可计算）"
+      "premise_note": "Kolmogorov/Chaitin 最短程序描述复杂度（不可完全可计算）",
+      "role": "projection",
+      "projects_from": [
+        "算",
+        "指",
+        "言"
+      ]
     },
     {
       "char": "学",
@@ -2225,7 +2740,13 @@
         "empRisk",
         "erm_through_inputs"
       ],
-      "premise_note": "经验风险最小化与统计可学性（仅经可观测输入接口成立）"
+      "premise_note": "经验风险最小化与统计可学性（仅经可观测输入接口成立）",
+      "role": "projection",
+      "projects_from": [
+        "读",
+        "律",
+        "失"
+      ]
     },
     {
       "char": "筹",
@@ -2236,7 +2757,12 @@
         "expertLaw",
         "finite_log_moment_le"
       ],
-      "premise_note": "Hedge 指数权重对冲集成与对数矩有界性"
+      "premise_note": "Hedge 指数权重对冲集成与对数矩有界性",
+      "role": "construction",
+      "counters": [
+        "失",
+        "险"
+      ]
     },
     {
       "char": "聚",
@@ -2247,7 +2773,13 @@
         "ratio_supermartingale",
         "ratio_excursion_le"
       ],
-      "premise_note": "贝叶斯后验似然比超鞅集中与越界尾概率控制"
+      "premise_note": "贝叶斯后验似然比超鞅集中与越界尾概率控制",
+      "role": "projection",
+      "projects_from": [
+        "鞅",
+        "随",
+        "率"
+      ]
     },
     {
       "char": "特",
@@ -2258,7 +2790,13 @@
         "feature_delay_linear_fa_collapse",
         "two_stage_rotation_relapse"
       ],
-      "premise_note": "移动特征锥与两阶段旋转在线复发壁垒"
+      "premise_note": "移动特征锥与两阶段旋转在线复发壁垒",
+      "role": "projection",
+      "projects_from": [
+        "滞",
+        "界",
+        "溃"
+      ]
     },
     {
       "char": "韧",
@@ -2269,7 +2807,12 @@
         "Regulates",
         "Nonresonant"
       ],
-      "premise_note": "非共振条件下鲁棒内模调节器（抗外部扰动频谱）"
+      "premise_note": "非共振条件下鲁棒内模调节器（抗外部扰动频谱）",
+      "role": "construction",
+      "counters": [
+        "漂",
+        "扰"
+      ]
     },
     {
       "char": "噪",
@@ -2281,7 +2824,13 @@
         "Exchangeable",
         "KernelCommutes"
       ],
-      "premise_note": "噪声细胞群下的可交换不变律与转移核对易"
+      "premise_note": "噪声细胞群下的可交换不变律与转移核对易",
+      "role": "projection",
+      "projects_from": [
+        "扰",
+        "序",
+        "保"
+      ]
     },
     {
       "char": "延",
@@ -2292,7 +2841,13 @@
         "any_cert_coupled_maxLag_ge_18",
         "linear_fa_witness_rho_4_5"
       ],
-      "premise_note": "实连续函数逼近耦合高滞延硬下界（maxLag ≥ 18 证人）"
+      "premise_note": "实连续函数逼近耦合高滞延硬下界（maxLag ≥ 18 证人）",
+      "role": "projection",
+      "projects_from": [
+        "滞",
+        "耦",
+        "连"
+      ]
     },
     {
       "char": "易",
@@ -2304,7 +2859,12 @@
         "comm_eq_zero_iff",
         "classical_vs_quantum_incompatibility_contrast"
       ],
-      "premise_note": "算子对易性 [A,B]=0：古典可共测与量子非对易裂隙总闸"
+      "premise_note": "算子对易性 [A,B]=0：古典可共测与量子非对易裂隙总闸",
+      "role": "projection",
+      "projects_from": [
+        "合",
+        "同"
+      ]
     },
     {
       "char": "纠",
@@ -2315,7 +2875,13 @@
         "bell_not_separable",
         "bellPhiMinus_not_separable"
       ],
-      "premise_note": "Bell/CHSH 非局域纠缠（可分界 ≤2，纠缠违背达 2√2）"
+      "premise_note": "Bell/CHSH 非局域纠缠（可分界 ≤2，纠缠违背达 2√2）",
+      "role": "projection",
+      "projects_from": [
+        "分",
+        "共",
+        "限"
+      ]
     },
     {
       "char": "挽",
@@ -2327,7 +2893,12 @@
         "classical_bayes_petz_recovery_bound",
         "kl_zero_exact_reversibility"
       ],
-      "premise_note": "Petz / 贝叶斯恢复映射：ΔKL=0 时精确可逆（Pinsker–Petz 实证反例需警惕）"
+      "premise_note": "Petz / 贝叶斯恢复映射：ΔKL=0 时精确可逆（Pinsker–Petz 实证反例需警惕）",
+      "role": "construction",
+      "counters": [
+        "失",
+        "逝"
+      ]
     },
     {
       "char": "枢",
@@ -2338,7 +2909,12 @@
         "unitLocal_center_eq_local",
         "unitLocal_condExp_eq_center"
       ],
-      "premise_note": "内生算子中心与边缘模式代数 Z(A) = A ∩ A'"
+      "premise_note": "内生算子中心与边缘模式代数 Z(A) = A ∩ A'",
+      "role": "construction",
+      "counters": [
+        "扰",
+        "混"
+      ]
     },
     {
       "char": "锐",
@@ -2349,7 +2925,12 @@
         "unsharp_xz_joint_iff",
         "unsharpEffect"
       ],
-      "premise_note": "锐利投影效应唯对易可共；不锐模糊 Pauli 对满足 2η² ≤ 1 乃可共存"
+      "premise_note": "锐利投影效应唯对易可共；不锐模糊 Pauli 对满足 2η² ≤ 1 乃可共存",
+      "role": "projection",
+      "projects_from": [
+        "效",
+        "极"
+      ]
     },
     {
       "char": "锥",
@@ -2360,7 +2941,13 @@
         "quantum_classical_equiv_iff_subsingleton",
         "quantum_dualClosed"
       ],
-      "premise_note": "对偶闭正锥与古典单纯形等价判准（仅当维数 ≤1 时量子退化为古典）"
+      "premise_note": "对偶闭正锥与古典单纯形等价判准（仅当维数 ≤1 时量子退化为古典）",
+      "role": "projection",
+      "projects_from": [
+        "正",
+        "基",
+        "闭"
+      ]
     },
     {
       "char": "斜",
@@ -2371,7 +2958,13 @@
         "diagonal_iff_classical",
         "commute_basisProj_iff_offDiag_zero"
       ],
-      "premise_note": "密度矩阵非对角量子相干项（离对角零即精确嵌入古典分布）"
+      "premise_note": "密度矩阵非对角量子相干项（离对角零即精确嵌入古典分布）",
+      "role": "projection",
+      "projects_from": [
+        "分",
+        "同",
+        "际"
+      ]
     },
     {
       "char": "退",
@@ -2382,7 +2975,11 @@
         "pinch",
         "pinch_state"
       ],
-      "premise_note": "退相干捏缩通道（Pinching）：消去非对角相干并坍缩至对角经典子代"
+      "premise_note": "退相干捏缩通道（Pinching）：消去非对角相干并坍缩至对角经典子代",
+      "role": "construction",
+      "counters": [
+        "斜"
+      ]
     },
     {
       "char": "对",
@@ -2393,7 +2990,13 @@
         "finite_farkas",
         "InCone"
       ],
-      "premise_note": "有限维 Farkas 对偶超平面分离定理"
+      "premise_note": "有限维 Farkas 对偶超平面分离定理",
+      "role": "projection",
+      "projects_from": [
+        "正",
+        "效",
+        "分"
+      ]
     },
     {
       "char": "确",
@@ -2404,7 +3007,13 @@
         "same_support_same_sure",
         "support_forgets_amounts"
       ],
-      "premise_note": "支撑确然安全性（SureSafety）：仅依赖支集而遗忘精确概率权重"
+      "premise_note": "支撑确然安全性（SureSafety）：仅依赖支集而遗忘精确概率权重",
+      "role": "projection",
+      "projects_from": [
+        "判",
+        "核",
+        "率"
+      ]
     },
     {
       "char": "叠",
@@ -2416,7 +3025,14 @@
         "perceivedOverlap",
         "sustenanceOverlap"
       ],
-      "premise_note": "感知重叠边界 vs 真正维生供给重叠边界之区分"
+      "premise_note": "感知重叠边界 vs 真正维生供给重叠边界之区分",
+      "role": "projection",
+      "projects_from": [
+        "界",
+        "外",
+        "交",
+        "间"
+      ]
     },
     {
       "char": "戈",
@@ -2427,7 +3043,14 @@
         "DefenseMode",
         "grimTriggerWarProcess"
       ],
-      "premise_note": "重叠边界猜忌引发冷酷触发螺旋升级与共同耗枯"
+      "premise_note": "重叠边界猜忌引发冷酷触发螺旋升级与共同耗枯",
+      "role": "projection",
+      "projects_from": [
+        "叠",
+        "枯",
+        "背",
+        "耗"
+      ]
     },
     {
       "char": "和",
@@ -2438,7 +3061,12 @@
         "zhigePush",
         "zhigePush_deters_of_gt"
       ],
-      "premise_note": "止戈威慑与异合之和：护持各方底界而不陷入均匀化吞并"
+      "premise_note": "止戈威慑与异合之和：护持各方底界而不陷入均匀化吞并",
+      "role": "construction",
+      "counters": [
+        "戈",
+        "叠"
+      ]
     },
     {
       "char": "点",
@@ -2449,7 +3077,12 @@
         "dynamicDiscovery_discharges_minimax_switchover_kernel",
         "omitted_shared_cap_breaks_switchover_reserve"
       ],
-      "premise_note": "动态风险点位发现：遗漏隐藏共享上限即击穿切换储备"
+      "premise_note": "动态风险点位发现：遗漏隐藏共享上限即击穿切换储备",
+      "role": "construction",
+      "counters": [
+        "盲",
+        "溃"
+      ]
     },
     {
       "char": "媒",
@@ -2460,7 +3093,13 @@
         "mediated_chain_viable_of_le_two_h",
         "true_one_way_drain_indifference"
       ],
-      "premise_note": "中介因果传递链可返界（K+1 ≤ 2h）与单向汲取冷漠证人"
+      "premise_note": "中介因果传递链可返界（K+1 ≤ 2h）与单向汲取冷漠证人",
+      "role": "projection",
+      "projects_from": [
+        "及",
+        "补",
+        "害"
+      ]
     },
     {
       "char": "谬",
@@ -2471,7 +3110,14 @@
         "coverage_le_errors_add_timed_reach",
         "error_bounds_require_timed_reach"
       ],
-      "premise_note": "可错经验探究三角恒等界：覆盖率 ≤ 误差 + 时限内可达"
+      "premise_note": "可错经验探究三角恒等界：覆盖率 ≤ 误差 + 时限内可达",
+      "role": "projection",
+      "projects_from": [
+        "遗",
+        "判",
+        "误",
+        "隙"
+      ]
     },
     {
       "char": "轮",
@@ -2483,7 +3129,14 @@
         "runHistory",
         "historyRun_runHistory"
       ],
-      "premise_note": "条件再生过程历史等价回环桥（Renewal Bridge）"
+      "premise_note": "条件再生过程历史等价回环桥（Renewal Bridge）",
+      "role": "projection",
+      "projects_from": [
+        "记",
+        "流",
+        "环",
+        "返"
+      ]
     },
     {
       "char": "标",
@@ -2495,7 +3148,14 @@
         "SideSigns",
         "reading"
       ],
-      "premise_note": "平面正方形边界符号反号与不动点归位索引"
+      "premise_note": "平面正方形边界符号反号与不动点归位索引",
+      "role": "projection",
+      "projects_from": [
+        "界",
+        "正",
+        "异",
+        "指"
+      ]
     },
     {
       "char": "源",
@@ -2507,7 +3167,14 @@
         "Balances",
         "givenOver"
       ],
-      "premise_note": "跨期表征源流与供给守恒（Representation & Course Balances）"
+      "premise_note": "跨期表征源流与供给守恒（Representation & Course Balances）",
+      "role": "projection",
+      "projects_from": [
+        "代",
+        "外",
+        "补",
+        "衡"
+      ]
     }
   ],
   "irreducible_walls": [
@@ -4148,6 +4815,427 @@
         "representation/Representation.lean:Balances"
       ],
       "premise_note": "条件再生过程历史等价桥（RenewalBridge）、平面边界正负符号不动点索引，以及跨代供给源流平衡表征。"
+    }
+  ],
+  "compounds": {
+    "reduplicatives": [
+      {
+        "word": "步步",
+        "role": "map",
+        "operator_sense": "离散时间流逐步展开算子（∀t, step_t → step_{t+1}）",
+        "l2_signature": "[D : DiscreteDissipative] ⊢ ∀t, D.step (x t) (u t) (x (t+1))",
+        "module": "becoming/Becoming/GrammarLaws.lean",
+        "anchors": [
+          "«历»",
+          "«历之定前»"
+        ]
+      },
+      {
+        "word": "代代",
+        "role": "map",
+        "operator_sense": "跨代世系连续供养与移交链（Lineage / EpochChain）",
+        "l2_signature": "[inflow_within_beyond_on] ⊢ ∀代 k, 保核(代_k → 代_{k+1})",
+        "module": "becoming/Becoming/LineageInflow.lean",
+        "anchors": [
+          "inflow_within_beyond_on",
+          "upkeep_le_drawn"
+        ]
+      },
+      {
+        "word": "阶阶",
+        "role": "map",
+        "operator_sense": "跨尺度嵌套凝缩与封装树层级（SealTree / VSimulation 栈）",
+        "l2_signature": "[SealTree] ⊢ ∀阶 j, 纵拟(α_j Δ_j + ε_j ≤ Δ_j)",
+        "module": "becoming/Becoming/SealedLaxComposition.lean",
+        "anchors": [
+          "SealTree",
+          "sealTree_closed_lax_kernel"
+        ]
+      },
+      {
+        "word": "环环",
+        "role": "map",
+        "operator_sense": "多开放组件交耦互反馈回路（CyclicNetwork）",
+        "l2_signature": "[交耦(γ_1, γ_2) ∧ γ_1·γ_2 ≤ 1] ⊢ 闭_R(储 ≤ c)",
+        "module": "operational-space/OperationalSpace/WillemsDissipative.lean",
+        "anchors": [
+          "crossFeedbackProcess",
+          "quadratic_small_gain_certifies_kernel"
+        ]
+      },
+      {
+        "word": "缓缓",
+        "role": "projection",
+        "operator_sense": "逼近折叠分岔拐点时方差与恢复时渐近抬升之态势（a → 1⁻）",
+        "l2_signature": "[0 < s ∧ a → 1⁻] ⊢ 缓_{a,s} → +∞",
+        "module": "warning/SlowingDown.lean",
+        "anchors": [
+          "stationaryVariance_tendsto",
+          "stationaryVariance_strictMonoOn"
+        ]
+      },
+      {
+        "word": "界界",
+        "role": "map",
+        "operator_sense": "局部上下文全覆而无免费跨界框架之域簇",
+        "l2_signature": "[Contextual ∧ ¬NoGlobal] ⊢ 粘 ↔ 同_Agree",
+        "module": "becoming/Becoming/ContextArrivalTraces.lean",
+        "anchors": [
+          "no_free_frame",
+          "FitsFree"
+        ]
+      },
+      {
+        "word": "选选",
+        "role": "map",
+        "operator_sense": "多轮序列选择通过固定边界接口累积（Iterated Selection）",
+        "l2_signature": "[SelectsThrough] ⊢ ∀t, 同_界(x, y) → 同选_t(x, y)",
+        "module": "becoming/Becoming/Selection.lean",
+        "anchors": [
+          "SelectsThrough",
+          "selects_alike_iff"
+        ]
+      },
+      {
+        "word": "耗耗",
+        "role": "map",
+        "operator_sense": "连步结构性累积耗损态势（Cumulative Drawdown Flow）",
+        "l2_signature": "[DiscreteDissipative] ⊢ 储_{S+n} + Σ补 ≤ 储_S + Σ耗",
+        "module": "becoming/Becoming/Kernel/DissipativeOpen.lean",
+        "anchors": [
+          "DiscreteDissipative",
+          "nat_stretch_balance"
+        ]
+      },
+      {
+        "word": "探探",
+        "role": "construction",
+        "operator_sense": "以余量作预算之连续主动探索循环（Active Inquiry Loop）",
+        "l2_signature": "[InquiryMode ∧ 探余 ≥ 耗探] ⊢ 破暗耗盲崩溃",
+        "module": "becoming/Becoming/ActiveInquiryLoop.lean",
+        "anchors": [
+          "InquiryMode",
+          "explore_margin_step"
+        ]
+      },
+      {
+        "word": "生生",
+        "role": "orientation",
+        "operator_sense": "Stratum-3 持续开新而不闭死所由生的伦理方向（绝不简化为力学定常态）",
+        "l2_signature": "生[∅_dyn]：合(异) ∧ 不绝所由生 ∧ 常开可返",
+        "module": "Stratum-3 / THEWAY.md",
+        "anchors": []
+      }
+    ],
+    "structural_compounds": [
+      {
+        "word": "界盲",
+        "role": "map",
+        "op_type": "narrowing",
+        "sense": "商等价读数虽同而真态存亡实异（特指 Modal Quotient Blindness）",
+        "l2_signature": "[同_L(s, t) ∧ 核(s) ∧ ¬核(t)] ⊢ ¬全真_L(证)",
+        "module": "becoming/Becoming/Kernel/Modal.lean",
+        "anchors": [
+          "agree_refutes_closed_cert"
+        ]
+      },
+      {
+        "word": "晦盲",
+        "role": "map",
+        "op_type": "narrowing",
+        "sense": "反馈规则重塑观测划分所导致的主动自盲闭环（Active Self-Blinding）",
+        "l2_signature": "[ReflectiveLoop ∧ FactorsThroughCurrent] ⊢ 不可逆粗化自盲",
+        "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+        "anchors": [
+          "activeSelfBlindingLoop"
+        ]
+      },
+      {
+        "word": "伪盲",
+        "role": "projection",
+        "op_type": "narrowing",
+        "sense": "面对被动监督顺从表象而唯在私探下显异的装盲伪装（Sandbagging）",
+        "l2_signature": "[静观 ∧ maxActionKL = 0] ⊢ α_T + β_T = 1",
+        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+        "anchors": [
+          "passive_blindness_vs_active_probe_separation"
+        ]
+      },
+      {
+        "word": "偏锁",
+        "role": "map",
+        "op_type": "narrowing",
+        "sense": "选律只依自身既得份额单调抬升而落入不可自脱之锁域（Rule-Capture Lock）",
+        "l2_signature": "[Raises ∧ ReadsShare ∧ Locked] ⊢ 闭_步(锁)",
+        "module": "becoming/Becoming/RuleCapture.lean",
+        "anchors": [
+          "Locked",
+          "locked_stays",
+          "Raises"
+        ]
+      },
+      {
+        "word": "晦锁",
+        "role": "map",
+        "op_type": "composition",
+        "sense": "自盲吸锁 / 自反闭锁：自缩读界、自定判准且锁死退路的病理总名",
+        "cultural_projections": [
+          "腐（不流之溃）",
+          "蔽锢（蒙眼焊死）",
+          "meta-attractor (alias)"
+        ],
+        "l2_signature": "[偏锁 ∧ 晦盲] ⊢ 闭锁 ∧ ¬自脱",
+        "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+        "anchors": [
+          "activeSelfBlindingLoop",
+          "reflective_competing_clocks_iff"
+        ]
+      },
+      {
+        "word": "枯锁",
+        "role": "map",
+        "op_type": "composition",
+        "sense": "自噬闭锁：内部锁态长存而背后隐耗累至抽干底盘",
+        "cultural_projections": [
+          "腐败（流水不腐之反面：封闭内溃）",
+          "内卷（无新开之密耗）",
+          "异化（规反成标）"
+        ],
+        "l2_signature": "[Locked ∧ Accrues] ⊢ 锁存逾于暗耗枯",
+        "module": "becoming/Becoming/ClosedCapture.lean",
+        "anchors": [
+          "lock_outlives_loss"
+        ]
+      },
+      {
+        "word": "闭锁",
+        "role": "map",
+        "op_type": "composition",
+        "sense": "单靠内部演化再无逃逸出口之封闭吸引域",
+        "l2_signature": "[Closed R S ∧ ¬Escapes] ⊢ 永驻(S)",
+        "module": "becoming/Becoming/Kernel/Modal.lean",
+        "anchors": [
+          "Closed",
+          "agree_refutes_closed_cert"
+        ]
+      },
+      {
+        "word": "察转",
+        "role": "construction",
+        "op_type": "composition",
+        "sense": "察觉分辨与完成转向的合计响应时钟窗口（τ_察 + τ_转）",
+        "l2_signature": "[几_C] ↔ τ_察 + τ_转 < min(τ_枯, τ_锁, τ_晦)",
+        "module": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+        "anchors": [
+          "reflective_competing_clocks_iff"
+        ]
+      },
+      {
+        "word": "储耗",
+        "role": "map",
+        "op_type": "composition",
+        "sense": "开放系统每步耗散汲取与当前势能储备之实时张力",
+        "l2_signature": "[DiscreteDissipative] ⊢ Δ储 ≤ 补 - 耗",
+        "module": "becoming/Becoming/Kernel/DissipativeOpen.lean",
+        "anchors": [
+          "DiscreteDissipative",
+          "nat_stretch_balance"
+        ]
+      },
+      {
+        "word": "补耗",
+        "role": "map",
+        "op_type": "composition",
+        "sense": "外源供补与内耗之净差，决定存续还是有限步必枯",
+        "l2_signature": "[耗 ≥ 补 + δ ∧ δ > 0] ⊢ ∃N ≤ 储_0/δ, 枯_N",
+        "module": "becoming/Becoming/UnifiedDrawdown.lean",
+        "anchors": [
+          "family_deficit_ends_within"
+        ]
+      },
+      {
+        "word": "粗细",
+        "role": "construction",
+        "op_type": "composition",
+        "sense": "粗细粒度之间合于维限的边界甜区（既防盲漏又免过细窒耗）",
+        "l2_signature": "[Refines(中, 粗) ∧ Refines(细, 中)] ⊢ 甜区稳核",
+        "module": "generative-viability/GenerativeViability/Core.lean",
+        "anchors": [
+          "boundary_sweet_spot_sandwich"
+        ]
+      },
+      {
+        "word": "纵横",
+        "role": "map",
+        "op_type": "composition",
+        "sense": "垂直跨尺度拟距收缩（纵）与水平并发共享端口组合（横）二维网架",
+        "l2_signature": "[VSimulation ∧ PolyComponent] ⊢ 转移吸收半径 ∧ 并合守核",
+        "module": "becoming/Becoming/Kernel/Enriched.lean",
+        "anchors": [
+          "VSimulation",
+          "VSimulation.absorbing_radius_transfer",
+          "becoming/Becoming/PolyComposition.lean:ofOpenComponent_kernel_iff"
+        ]
+      },
+      {
+        "word": "止戈",
+        "role": "construction",
+        "op_type": "composition",
+        "sense": "死区不妄报复、逾界饱和威慑且留宽容复开之和平共存机制",
+        "l2_signature": "[|x| ≤ τ → 0 ∧ τ < |x| → deter ≤ |zhigePush| ≤ cap] ⊢ 和而不断",
+        "module": "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean",
+        "anchors": [
+          "zhigePush",
+          "zhigePush_deters_of_gt"
+        ]
+      },
+      {
+        "word": "私探",
+        "role": "construction",
+        "op_type": "narrowing",
+        "sense": "不入公共公告外流、专破伪盲与表面共识的校准私密探测",
+        "l2_signature": "[0 < e < 1/2 ∧ 校准私探] ⊢ 分(真, 伪) ∧ 虚警 ≤ α",
+        "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+        "anchors": [
+          "calibrated_private_probe_wald_ville_bridge"
+        ]
+      },
+      {
+        "word": "实情",
+        "role": "map",
+        "op_type": "composition",
+        "sense": "Stratum-2 经验实测败例（TESTS）与受方显式关切界面的真实接面",
+        "l2_signature": "[ConcernStage ∧ 健全(验_T)] ⊢ ⌈验_T⌉ ⊬ 永立 ∧ 显真",
+        "module": "concern-emergence/OpenConcern/Core.lean",
+        "anchors": [
+          "ConcernStage",
+          "w1Neglect_kernel_cert",
+          "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise"
+        ]
+      },
+      {
+        "word": "撤扶",
+        "role": "construction",
+        "op_type": "narrowing",
+        "sense": "助者撤出交接后受者仍能独立守住安全底线的非占有赋能（NonPossessive）",
+        "l2_signature": "[扶_{cp,m}] ⊢ 保底(助, 受) ∧ 撤后各自守核",
+        "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+        "anchors": [
+          "CareKeepsFloorsOnlyEnablingSurvivesExit"
+        ]
+      },
+      {
+        "word": "占扶",
+        "role": "projection",
+        "op_type": "narrowing",
+        "sense": "剥夺受者自储并锁定依赖、一旦撤出即致崩溃的占有陷阱（Possessive）",
+        "l2_signature": "[占_{cp,m}] ⊢ 撤后亡(受)",
+        "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+        "anchors": [
+          "indispensability_trap_vs_self_effacing_handoff"
+        ]
+      },
+      {
+        "word": "互助",
+        "role": "construction",
+        "op_type": "composition",
+        "sense": "无外部监护人的同侪平等互偶解锁与去中心协作网络",
+        "l2_signature": "[peerCanUnlock ∧ 分域网] ⊢ 破局部锁 ∧ 单撤仍续",
+        "module": "generative-viability/GenerativeViability/CoRegulationAndNetworks.lean",
+        "anchors": [
+          "peerCanUnlock",
+          "coregTrajectory_after_withdrawal"
+        ]
+      },
+      {
+        "word": "贯通",
+        "role": "construction",
+        "op_type": "composition",
+        "sense": "高阶结构形成仍保持底层分辨距与信号穿层不断（x + f(x) 残差穿透类比）",
+        "l2_signature": "[∑ λ_k ≤ Λ < 1/2] ⊢ (1 - 2Λ)·距_B(x, y) ≤ 距_B(叠渠 x, 叠渠 y)",
+        "module": "pass-through/PassThrough/OperationalDichotomy.lean",
+        "anchors": [
+          "residualChannel",
+          "operational_passthrough_dichotomy"
+        ]
+      },
+      {
+        "word": "潜熵",
+        "role": "projection",
+        "op_type": "composition",
+        "sense": "满支撑分布下的变分自由能与后验相对熵（KL）差衡",
+        "l2_signature": "[满(π)] ⊢ 潜_s(q, p) = 熵(q‖p)",
+        "module": "free-energy/FreeEnergyReals.lean",
+        "anchors": [
+          "freeEnergy",
+          "freeEnergy_eq_divergence"
+        ]
+      },
+      {
+        "word": "对易",
+        "role": "projection",
+        "op_type": "composition",
+        "sense": "两算子先后乘序可换（[A, B] = 0），构成古典联合测量总闸",
+        "l2_signature": "[易(A, B)] ↔ A·B = B·A → 共效无扰",
+        "module": "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
+        "anchors": [
+          "comm_eq_zero_iff",
+          "classical_vs_quantum_incompatibility_contrast"
+        ]
+      },
+      {
+        "word": "计失",
+        "role": "orientation",
+        "op_type": "composition",
+        "sense": "Stratum-3 伦理记账核心：明计一去不返之单程损落与承受其失之主体",
+        "l2_signature": "计[∅_dyn]：记(一去不返之耗失) ∧ 言(受者所失)",
+        "module": "Stratum-3 / THEWAY.md",
+        "anchors": []
+      }
+    ]
+  },
+  "legacy_grammar_bridge": [
+    {
+      "legacy_symbol": "«生»",
+      "module": "becoming/Becoming/Grammar.lean",
+      "legacy_meaning": "旧版离散图/过程起点关系原语（begins / 始现，纯 Stratum-1 动力学）",
+      "stratum_3_mapping": "在当前 3-Strata 体系中让渡于 Stratum-3 `生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2）"
+    },
+    {
+      "legacy_symbol": "«生生»",
+      "module": "becoming/Becoming/Grammar.lean",
+      "legacy_meaning": "旧版续生不息组合不动点算子（如 `«一之下无生生»`）",
+      "stratum_3_mapping": "形式层面的持续开新改以 `续 / 返 / 展`（Stratum 1）锚定；叠词 `生生[∅_dyn]` 专归 Stratum-3 规范伦理愿向"
+    },
+    {
+      "legacy_symbol": "«类»",
+      "module": "becoming/Becoming/Grammar.lean",
+      "legacy_meaning": "旧版按外部联系划分的等价关系（如 `«一为类»`）",
+      "stratum_3_mapping": "当前地图收编入观测划分原语 `界`（ContextEq）与对易同一 `同`"
+    },
+    {
+      "legacy_symbol": "«际»",
+      "module": "becoming/Becoming/Grammar.lean",
+      "legacy_meaning": "有向一步演化/耦合关系 R",
+      "stratum_3_mapping": "直接留任 Tier-0 核心极核 `际`（完全同位对齐）"
+    },
+    {
+      "legacy_symbol": "«及»",
+      "module": "becoming/Becoming/Grammar.lean",
+      "legacy_meaning": "沿 `际` 有限步可达传递闭包 Reach",
+      "stratum_3_mapping": "直接继承为 Tier-1 衍生字 `及 := 从一态由一步至多步际而至其态`"
+    },
+    {
+      "legacy_symbol": "«闭»",
+      "module": "becoming/Becoming/GrammarLaws.lean",
+      "legacy_meaning": "给定迁移下的单步封闭不越出谓词",
+      "stratum_3_mapping": "直接与 `Becoming.Kernel.Modal.Closed` 统一为 `闭`"
+    },
+    {
+      "legacy_symbol": "«逾»",
+      "module": "becoming/Becoming/GrammarLaws.lean",
+      "legacy_meaning": "严格超越某序门限或上界",
+      "stratum_3_mapping": "直接继承为 Tier-2 衍生字 `逾 := 由序而大且出其限`"
     }
   ]
 }

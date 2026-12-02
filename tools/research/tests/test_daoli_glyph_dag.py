@@ -23,6 +23,10 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_clauses"], 40)
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
+        self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
+        self.assertEqual(metrics["reduplicatives_count"], 10)
+        self.assertEqual(metrics["structural_compounds_count"], 22)
+        self.assertEqual(metrics["legacy_bridge_count"], 7)
 
     def test_rendered_atlas_and_treatise_match_generator_on_disk(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
@@ -65,6 +69,27 @@ class DaoliGlyphDagTests(unittest.TestCase):
         bad_decl["derived"][0]["anchors"] = ["NonExistentTheoremName999"]
         errs_bd, _, _ = dgd.verify_data(bad_decl, dgd.ROOT, decl_map)
         self.assertTrue(any("NonExistentTheoremName999" in e for e in errs_bd), errs_bd)
+
+        # 4. Anti-homograph violation (shallow map glyph using construction glyph '解')
+        anti = copy.deepcopy(data)
+        for d in anti["derived"]:
+            if d["char"] == "环":
+                d["def_expr"] = "从一态由解而更至自态"
+        errs_ah, _, _ = dgd.verify_data(anti, dgd.ROOT, decl_map)
+        self.assertTrue(any("Anti-homograph violation" in e for e in errs_ah), errs_ah)
+
+        # 5. Compound Firewall-2 violation (orientation compound with non-empty anchors or missing ∅_dyn)
+        cmp_fw2 = copy.deepcopy(data)
+        cmp_fw2["compounds"]["reduplicatives"][-1]["anchors"] = ["«际»"]
+        cmp_fw2["compounds"]["reduplicatives"][-1]["module"] = "becoming/Becoming/Grammar.lean"
+        errs_cf, _, _ = dgd.verify_data(cmp_fw2, dgd.ROOT, decl_map)
+        self.assertTrue(any("Firewall-2 violation on reduplicative" in e for e in errs_cf), errs_cf)
+
+        # 6. Legacy Grammar.lean bridge check
+        bad_br = copy.deepcopy(data)
+        bad_br["legacy_grammar_bridge"][0]["legacy_symbol"] = "«不存在的词»"
+        errs_br, _, _ = dgd.verify_data(bad_br, dgd.ROOT, decl_map)
+        self.assertTrue(any("Legacy bridge missing" in e for e in errs_br), errs_br)
 
 
 if __name__ == "__main__":

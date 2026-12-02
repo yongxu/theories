@@ -32,6 +32,7 @@ DECL_RE = re.compile(
 
 ALLOWED_TREATISE_PUNCT = set("，。；：")
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
+VALID_ROLES = frozenset({"map", "projection", "construction", "orientation"})
 
 
 def is_cjk(ch: str) -> bool:
@@ -256,6 +257,99 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
     if len(treatise_used_roots) != len(root_chars):
         errors.append(f"Treatise unused Tier-0 roots: {sorted(root_chars - treatise_used_roots)}")
 
+    # Check 9: 4-role classification across all 233 formal glyphs
+    role_map: dict[str, str] = {}
+    role_counts: Counter[str] = Counter()
+    for kind, entries in [("root", roots), ("derived", derived)]:
+        for entry in entries:
+            ch = entry["char"]
+            role = entry.get("role")
+            if role not in VALID_ROLES:
+                errors.append(f"Invalid role on {kind} '{ch}': {role!r}")
+                continue
+            role_map[ch] = role
+            role_counts[role] += 1
+            if (role == "orientation") != (ch in STRATUM3_GLYPHS):
+                errors.append(f"Orientation mismatch on '{ch}': role={role!r}")
+            if role == "projection":
+                pfrom = entry.get("projects_from", [])
+                bad_p = [x for x in pfrom if x not in all_formal]
+                if not pfrom or bad_p:
+                    errors.append(f"Projection '{ch}' invalid projects_from: {pfrom!r}")
+            if role == "construction":
+                ctrs = entry.get("counters", [])
+                bad_c = [x for x in ctrs if x not in all_formal]
+                if not ctrs or bad_c:
+                    errors.append(f"Construction '{ch}' invalid counters: {ctrs!r}")
+
+    # Check 10: Morphology layer (AA reduplicatives & AB structural compounds)
+    compounds_obj = data.get("compounds", {})
+    redups = compounds_obj.get("reduplicatives", [])
+    struct_cmps = compounds_obj.get("structural_compounds", [])
+    if not redups or not struct_cmps:
+        errors.append("Missing compounds.reduplicatives or compounds.structural_compounds")
+    seen_words: set[str] = set()
+    for rw in redups:
+        w = rw["word"]
+        if w in seen_words:
+            errors.append(f"Duplicate compound word: {w}")
+        seen_words.add(w)
+        if len(w) != 2 or w[0] != w[1] or w[0] not in all_formal:
+            errors.append(f"Invalid AA reduplicative: {w!r}")
+        if rw.get("role") not in VALID_ROLES:
+            errors.append(f"Invalid role on reduplicative {w!r}")
+        if rw.get("role") == "orientation" or any(c in STRATUM3_GLYPHS for c in w):
+            if rw.get("role") != "orientation" or rw.get("anchors") or "∅_dyn" not in rw.get("l2_signature", ""):
+                errors.append(f"Firewall-2 violation on reduplicative '{w}'")
+        else:
+            if not rw.get("anchors"):
+                errors.append(f"Missing anchors on reduplicative '{w}'")
+            _check_anchor_spec(f"AA:{w}", rw["module"], rw["anchors"], lean_decl_map, errors, verified_mods, verified_anchors)
+
+    for cw in struct_cmps:
+        w = cw["word"]
+        if w in seen_words:
+            errors.append(f"Duplicate compound word: {w}")
+        seen_words.add(w)
+        if not (2 <= len(w) <= 4) or any(c not in valid_vocab for c in w) or not (set(w) & all_formal):
+            errors.append(f"Invalid or OOV structural compound: {w!r}")
+        if cw.get("op_type") not in {"narrowing", "composition"}:
+            errors.append(f"Invalid op_type on compound '{w}': {cw.get('op_type')!r}")
+        if cw.get("role") not in VALID_ROLES:
+            errors.append(f"Invalid role on compound {w!r}")
+        if cw.get("role") == "orientation" or any(c in STRATUM3_GLYPHS for c in w):
+            if cw.get("role") != "orientation" or cw.get("anchors") or "∅_dyn" not in cw.get("l2_signature", ""):
+                errors.append(f"Firewall-2 violation on structural compound '{w}'")
+        else:
+            if not cw.get("anchors"):
+                errors.append(f"Missing anchors on compound '{w}'")
+            _check_anchor_spec(f"AB:{w}", cw["module"], cw["anchors"], lean_decl_map, errors, verified_mods, verified_anchors)
+
+    # Check 11: Anti-homograph cross-layer guardrail
+    for d in derived:
+        ch = d["char"]
+        if role_map.get(ch) == "map":
+            bad_orient = [x for x in deps[ch] if role_map.get(x) == "orientation"]
+            if bad_orient:
+                errors.append(f"Anti-homograph violation: map '{ch}' depends on orientation {bad_orient}")
+            if depth.get(ch, 99) <= 2:
+                bad_high = [x for x in deps[ch] if role_map.get(x) in {"projection", "construction"}]
+                if bad_high:
+                    errors.append(f"Anti-homograph violation: shallow map '{ch}' (T{depth[ch]}) depends on {bad_high}")
+
+    # Check 12: Legacy Grammar.lean identifier bridge
+    bridge = data.get("legacy_grammar_bridge", [])
+    if not bridge:
+        errors.append("Missing legacy_grammar_bridge")
+    for item in bridge:
+        mod = item["module"]
+        sym = item["legacy_symbol"]
+        if mod not in lean_decl_map or sym not in lean_decl_map[mod]:
+            errors.append(f"Legacy bridge missing Lean decl '{sym}' in '{mod}'")
+        else:
+            verified_mods.add(mod)
+            verified_anchors.add((mod, sym))
+
     metrics = {
         "glue": len(strict_glue),
         "roots": len(roots),
@@ -276,6 +370,10 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "treatise_mods": len(treatise_mods),
         "treatise_anchors": len(treatise_anchors),
         "treatise_stratum3": stratum3_clauses,
+        "role_counts": {r: role_counts[r] for r in ("map", "projection", "construction", "orientation")},
+        "reduplicatives_count": len(redups),
+        "structural_compounds_count": len(struct_cmps),
+        "legacy_bridge_count": len(bridge),
     }
     computed = {"deps": deps, "rev_deps": rev_deps, "depth": depth, "descendants": descendants}
     return errors, metrics, computed
@@ -295,7 +393,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "",
         "> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。",
         "",
-        "## 一、8 重自动化校验 Scorecard",
+        "## 一、12 重自动化校验 Scorecard",
         "",
         "| 校验项目 | 实测指标 | 约束要求 | 状态 |",
         "| :--- | :--- | :--- | :---: |",
@@ -307,6 +405,10 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 6. 极核全活跃 + 防火墙 2 | `30/30` 极核后代 `> 0`；Stratum-3 (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |",
         f"| 7. 实仓 Lean 4 全检 | **`{metrics['verified_mods']}`** 模块 / **`{metrics['verified_anchors']}`** 实名声明 100% 命中 | 直接扫描现仓 `.lean` 源码 | PASS |",
         f"| 8. 定理 + 支柱 + 《道理经》 | **`{metrics['thm_total']}/{metrics['thm_total']}`** 定理、`{metrics['pillars_total']}/{metrics['pillars_total']}` 支柱、`{metrics['treatise_clauses']}/{metrics['treatise_clauses']}` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |",
+        f"| 9. 四重操作角色分类 | `Map={metrics['role_counts']['map']}` · `Projection={metrics['role_counts']['projection']}` · `Construction={metrics['role_counts']['construction']}` · `Orientation={metrics['role_counts']['orientation']}` | 严格区分规律、切面、解法与立向 | PASS |",
+        f"| 10. 叠词/复合词代数层 | `AA` 叠词 **`{metrics['reduplicatives_count']}`** 项 · `AB` 复合词 **`{metrics['structural_compounds_count']}`** 项（`0 OOV`） | `Δ\\|GLYPHS\\|=0` 合词不造新字 | PASS |",
+        f"| 11. 反同形双关跨层警报 | `0` 条 `map` 引用 `orientation` 或浅层引用 `projection/construction` | 机器拦截顺手借字漂移 | PASS |",
+        f"| 12. 旧 `Grammar.lean` 桥接 | **`{metrics['legacy_bridge_count']}`** 条历史标识实名验真与字位让渡明示 | 防旧力学 `«生»` 击穿 Firewall 2 | PASS |",
         "",
         "## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `233` 形式字）",
         "",
@@ -334,14 +436,14 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "",
         "## 四、Tier-0 核心极核（`30` 原子基字，按传递后代影响度排序）",
         "",
-        "| 排名 | 字 | 语义簇 | 直接入度 | 传递后代数 | Lean 4 锚点 | 核心释义（与前提边界） |",
-        "| :---: | :---: | :--- | :---: | :---: | :--- | :--- |",
+        "| 排名 | 字 | 角色 | 语义簇 | 直接入度 | 传递后代数 | Lean 4 锚点 | 核心释义（与前提边界） |",
+        "| :---: | :---: | :---: | :--- | :---: | :---: | :--- | :--- |",
     ])
     ranked = sorted(data["roots"], key=lambda r: (-len(desc[r["char"]]), r["cluster"], r["char"]))
     for i, r in enumerate(ranked, 1):
         ch = r["char"]
         anc = "`—` (Stratum-3 刻意零锚)" if not r["anchors"] else f"`{r['module']}`: `{', '.join(r['anchors'])}`"
-        lines.append(f"| {i} | **{ch}** | {r['cluster']} | {len(rev[ch])} | **{len(desc[ch])}** | {anc} | {r['gloss']}。*{r['premise_note']}* |")
+        lines.append(f"| {i} | **{ch}** | `{r['role']}` | {r['cluster']} | {len(rev[ch])} | **{len(desc[ch])}** | {anc} | {r['gloss']}。*{r['premise_note']}* |")
 
     lines.extend([
         "",
@@ -357,24 +459,69 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "",
         f"## 五、递归衍生字谱（Tier 1 – Tier {max_d}，共 `{metrics['derived']}` 字）",
         "",
-        "> 每一层的 `X := 公式` 仅使用纯语法胶水与**严格更低层**汉字，零循环定义、零生字。",
+        "> 每一层的 `X := 公式` 仅使用纯语法胶水与**严格更低层**汉字，零循环定义、零生字；并标明所属操作角色（`Map` / `Projection` / `Construction` / `Orientation`）。",
         "",
     ])
     for lv in range(1, max_d + 1):
         nodes = sorted((d for d in data["derived"] if depth[d["char"]] == lv), key=lambda x: (x["tag"], x["char"]))
         lines.append(f"### Tier {lv}（本层 `{len(nodes)}` 字）")
         lines.append("")
-        lines.append("| 字 | 域 | 递归定义式（`X := 公式`） | 直接依赖 | 下游被依 | Lean 4 锚点与前提边界 |")
-        lines.append("| :---: | :--- | :--- | :--- | :---: | :--- |")
+        lines.append("| 字 | 角色 | 域 | 递归定义式（`X := 公式`） | 直接依赖 | 下游被依 | Lean 4 锚点与前提边界 |")
+        lines.append("| :---: | :---: | :--- | :--- | :--- | :---: | :--- |")
         for d in nodes:
             ch = d["char"]
+            role_label = d["role"]
+            if role_label == "projection":
+                role_cell = f"`projection` ← `{' '.join(d['projects_from'])}`"
+            elif role_label == "construction":
+                role_cell = f"`construction` ⚔ `{' '.join(d['counters'])}`"
+            else:
+                role_cell = f"`{role_label}`"
             dep_str = " ".join(f"`{x}({depth[x]})`" for x in deps[ch])
             anc = "`—` (Stratum-3 刻意零锚)" if not d["anchors"] else f"`{d['module']}`: `{', '.join(d['anchors'])}`"
-            lines.append(f"| **{ch}** | {d['tag']} | **{ch}** := `{d['def_expr']}` | {dep_str} | {len(rev[ch])} | {anc}；{d['premise_note']} |")
+            lines.append(f"| **{ch}** | {role_cell} | {d['tag']} | **{ch}** := `{d['def_expr']}` | {dep_str} | {len(rev[ch])} | {anc}；{d['premise_note']} |")
         lines.append("")
 
+    cmps = data["compounds"]
     lines.extend([
-        f"## 六、纯语法胶水集（`{metrics['glue']}` 字 `≤ 75`）",
+        f"## 六、中文构词代数层（`AA` 叠词态势 × `AB` 复合词收束与整合，`Δ|GLYPHS| = 0`）",
+        "",
+        "> 在 `233` 形式单字与整句《道理经》之间，中文通过 **叠词（`AA`）** 表达跨步/跨尺度持续态势，通过 **双字复合词（`AB`）** 实现**边界收束（Narrowing）**与**结构整合（Composition）**——零新增单字即可长出精确的态势感知与理性表达词库。",
+        "",
+        f"### 6.1 叠词态势算子（`AA` · 共 `{metrics['reduplicatives_count']}` 项）",
+        "",
+        "| 叠词 | 角色 | 动力学 / 态势含义 | L2 无损形式签名 | Lean 4 实名锚点 |",
+        "| :---: | :---: | :--- | :--- | :--- |",
+    ])
+    for rw in cmps["reduplicatives"]:
+        anc = "`—` (Stratum-3 零动力学锚)" if not rw["anchors"] else f"`{rw['module']}`: `{', '.join(rw['anchors'])}`"
+        lines.append(f"| **{rw['word']}** | `{rw['role']}` | {rw['operator_sense']} | `{rw['l2_signature']}` | {anc} |")
+
+    lines.extend([
+        "",
+        f"### 6.2 复合词结构算子（`AB` · 共 `{metrics['structural_compounds_count']}` 项）",
+        "",
+        "| 复合词 | 构词机制 | 角色 | 理性界定（含自盲吸锁/文化投影映射） | L2 无损形式签名 | Lean 4 实名锚点 |",
+        "| :---: | :---: | :---: | :--- | :--- | :--- |",
+    ])
+    for cw in cmps["structural_compounds"]:
+        cproj = f"；*人文/历史投影*：`{'`、`'.join(cw['cultural_projections'])}`" if cw.get("cultural_projections") else ""
+        anc = "`—` (Stratum-3 零动力学锚)" if not cw["anchors"] else f"`{cw['module']}`: `{', '.join(cw['anchors'])}`"
+        lines.append(f"| **{cw['word']}** | `{cw['op_type']}` | `{cw['role']}` | {cw['sense']}{cproj} | `{cw['l2_signature']}` | {anc} |")
+
+    lines.extend([
+        "",
+        f"## 七、历史词表让渡桥接（`Grammar.lean` · 共 `{metrics['legacy_bridge_count']}` 项）",
+        "",
+        "| 旧 Lean 标识符 | 原文件 | 原动力学/等价用法 | 3-Strata 新谱系对应与防火墙界限 |",
+        "| :---: | :--- | :--- | :--- |",
+    ])
+    for b in data["legacy_grammar_bridge"]:
+        lines.append(f"| `{b['legacy_symbol']}` | `{b['module']}` | {b['legacy_meaning']} | {b['stratum_3_mapping']} |")
+
+    lines.extend([
+        "",
+        f"## 八、纯语法胶水集（`{metrics['glue']}` 字 `≤ 75`）",
         "",
         f"`{' '.join(sorted(data['strict_glue']))}`",
         "",
