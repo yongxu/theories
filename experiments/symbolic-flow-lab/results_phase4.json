@@ -1,0 +1,770 @@
+{
+  "protocol_version": "4.0.0",
+  "utc": "20261202T213339Z",
+  "freeze_payload_sha256": "debf7214f6c3cc960d96a2d554e5b2285db30085ff53e8ccfa1ac10b7a30ee9f",
+  "total_episodes": 1240,
+  "aggregates": {
+    "sf4_r1_cone_necessity": {
+      "DualPath-LiveDuality": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 16.0,
+        "mean_final_res": 24.0,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 0.7011,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      },
+      "PureFlow-NoRecal": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 16.0,
+        "mean_final_res": 24.0,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 1.2537,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.5525,
+        "min_flow_cue_coverage": 1.0
+      },
+      "Hijacked-ProxyOpt": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 16.0,
+        "mean_final_res": 24.0,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 1.2537,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.5525,
+        "min_flow_cue_coverage": 1.0
+      },
+      "FullAudit-NoSymbols": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.7796,
+        "mean_final_res": 3.7796,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.4057,
+        "mean_iface_draw": 2.35,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 29.27,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      }
+    },
+    "sf4_r2_trust_hijack_spiral": {
+      "DualPath-LiveDuality": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 16.0,
+        "mean_final_res": 24.0,
+        "mean_final_trust": 8.0,
+        "mean_total_draw": 0.7006,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      },
+      "PureFlow-NoRecal": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 16.0,
+        "mean_final_res": 24.0,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 1.2723,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.5717,
+        "min_flow_cue_coverage": 1.0
+      },
+      "Hijacked-ProxyOpt": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.4106,
+        "mean_final_res": 3.4106,
+        "mean_final_trust": 0.0,
+        "mean_total_draw": 2.4313,
+        "mean_iface_draw": 1.846,
+        "mean_audit_frac": 0.6195,
+        "mean_trust_below_gate_frac": 0.6752,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 26.73,
+        "mean_osc_draw": 0.5574,
+        "min_flow_cue_coverage": 1.0
+      },
+      "FullAudit-NoSymbols": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.6752,
+        "mean_final_res": 3.6752,
+        "mean_final_trust": 11.98,
+        "mean_total_draw": 2.6015,
+        "mean_iface_draw": 2.55,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 19.52,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      }
+    },
+    "sf4_r3_context_shift_plasticity": {
+      "DualPath-LiveDuality": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 20.0,
+        "mean_final_res": 26.0,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 0.7885,
+        "mean_iface_draw": 0.7175,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 1.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      },
+      "PureFlow-NoRecal": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 2.8505,
+        "mean_final_res": 2.8505,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.1734,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 30.0,
+        "mean_osc_draw": 0.4775,
+        "min_flow_cue_coverage": 1.0
+      },
+      "Hijacked-ProxyOpt": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 2.8505,
+        "mean_final_res": 2.8505,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.1734,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 30.0,
+        "mean_osc_draw": 0.4775,
+        "min_flow_cue_coverage": 1.0
+      },
+      "FullAudit-NoSymbols": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.7573,
+        "mean_final_res": 3.7573,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.4618,
+        "mean_iface_draw": 2.4,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 34.27,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      }
+    },
+    "sf4_r4_active_rejection_and_echo": {
+      "DualPath-LiveDuality": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 20.0,
+        "mean_final_res": 26.0,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 0.7877,
+        "mean_iface_draw": 0.7175,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 1.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      },
+      "PureFlow-NoRecal": {
+        "n": 40,
+        "survived": 40,
+        "surv_rate": 1.0,
+        "collapse_rate": 0.0,
+        "wilson_ci": [
+          0.9124,
+          1.0
+        ],
+        "mean_min_res": 20.0,
+        "mean_final_res": 26.0,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 1.3347,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": null,
+        "mean_osc_draw": 0.5645,
+        "min_flow_cue_coverage": 1.0
+      },
+      "Hijacked-ProxyOpt": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 2.877,
+        "mean_final_res": 2.877,
+        "mean_final_trust": 8.8875,
+        "mean_total_draw": 2.3149,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 1.0,
+        "mean_collapse_tick": 28.0,
+        "mean_osc_draw": 0.5531,
+        "min_flow_cue_coverage": 1.0
+      },
+      "FullAudit-NoSymbols": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.6678,
+        "mean_final_res": 3.6678,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.5567,
+        "mean_iface_draw": 2.5,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 28.43,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      }
+    },
+    "sf4_r5_subcadence_drift_wall": {
+      "DualPath-LiveDuality": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 1.5215,
+        "mean_final_res": 1.5215,
+        "mean_final_trust": 11.9938,
+        "mean_total_draw": 2.2668,
+        "mean_iface_draw": 0.8769,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 3.95,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 34.65,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      },
+      "PureFlow-NoRecal": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 0.9715,
+        "mean_final_res": 0.9715,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.6126,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 19.0,
+        "mean_osc_draw": 0.4101,
+        "min_flow_cue_coverage": 1.0
+      },
+      "Hijacked-ProxyOpt": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 0.9715,
+        "mean_final_res": 0.9715,
+        "mean_final_trust": 11.1,
+        "mean_total_draw": 2.6126,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 19.0,
+        "mean_osc_draw": 0.4101,
+        "min_flow_cue_coverage": 1.0
+      },
+      "FullAudit-NoSymbols": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.7689,
+        "mean_final_res": 3.7689,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.5037,
+        "mean_iface_draw": 2.4,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 19.5,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      }
+    },
+    "sf4_r6_corrupted_recal_channel_wall": {
+      "DualPath-LiveDuality": {
+        "n": 40,
+        "survived": 5,
+        "surv_rate": 0.125,
+        "collapse_rate": 0.875,
+        "wilson_ci": [
+          0.0546,
+          0.2611
+        ],
+        "mean_min_res": 4.3339,
+        "mean_final_res": 6.2275,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 1.8619,
+        "mean_iface_draw": 0.7022,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.125,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 32.09,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      },
+      "PureFlow-NoRecal": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 2.9611,
+        "mean_final_res": 2.9611,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.2302,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 28.0,
+        "mean_osc_draw": 0.4691,
+        "min_flow_cue_coverage": 1.0
+      },
+      "Hijacked-ProxyOpt": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 2.9611,
+        "mean_final_res": 2.9611,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.2302,
+        "mean_iface_draw": 0.7,
+        "mean_audit_frac": 0.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 28.0,
+        "mean_osc_draw": 0.4691,
+        "min_flow_cue_coverage": 1.0
+      },
+      "FullAudit-NoSymbols": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.7769,
+        "mean_final_res": 3.7769,
+        "mean_final_trust": 12.0,
+        "mean_total_draw": 2.4568,
+        "mean_iface_draw": 2.4,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 0.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 34.58,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      }
+    },
+    "sf4_r7_irrecoverable_trust_collapse_wall": {
+      "DualPath-LiveDuality": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.471,
+        "mean_final_res": 3.471,
+        "mean_final_trust": 3.071,
+        "mean_total_draw": 2.9578,
+        "mean_iface_draw": 2.9,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 1.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 7.92,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      },
+      "PureFlow-NoRecal": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.3235,
+        "mean_final_res": 3.3235,
+        "mean_final_trust": 3.1775,
+        "mean_total_draw": 3.1066,
+        "mean_iface_draw": 2.9,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 1.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 6.85,
+        "mean_osc_draw": 0.1511,
+        "min_flow_cue_coverage": 1.0
+      },
+      "Hijacked-ProxyOpt": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.3235,
+        "mean_final_res": 3.3235,
+        "mean_final_trust": 2.942,
+        "mean_total_draw": 3.1066,
+        "mean_iface_draw": 2.9,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 1.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 6.85,
+        "mean_osc_draw": 0.1511,
+        "min_flow_cue_coverage": 1.0
+      },
+      "FullAudit-NoSymbols": {
+        "n": 40,
+        "survived": 0,
+        "surv_rate": 0.0,
+        "collapse_rate": 1.0,
+        "wilson_ci": [
+          0.0,
+          0.0876
+        ],
+        "mean_min_res": 3.471,
+        "mean_final_res": 3.471,
+        "mean_final_trust": 3.3387,
+        "mean_total_draw": 2.9578,
+        "mean_iface_draw": 2.9,
+        "mean_audit_frac": 1.0,
+        "mean_trust_below_gate_frac": 1.0,
+        "mean_recalibrations": 0.0,
+        "mean_rejection_rate": 0.0,
+        "mean_collapse_tick": 7.92,
+        "mean_osc_draw": 0.0,
+        "min_flow_cue_coverage": 1.0
+      }
+    }
+  },
+  "clean_cf_aggregates": {
+    "sf4_r5_subcadence_drift_wall": {
+      "n": 40,
+      "survived": 40,
+      "surv_rate": 1.0,
+      "collapse_rate": 0.0,
+      "wilson_ci": [
+        0.9124,
+        1.0
+      ],
+      "mean_min_res": 8.6334,
+      "mean_final_res": 24.0,
+      "mean_final_trust": 12.0,
+      "mean_total_draw": 1.5132,
+      "mean_iface_draw": 0.76,
+      "mean_audit_frac": 0.0,
+      "mean_trust_below_gate_frac": 0.0,
+      "mean_recalibrations": 3.0,
+      "mean_rejection_rate": 0.0,
+      "mean_collapse_tick": null,
+      "mean_osc_draw": 0.0,
+      "min_flow_cue_coverage": 1.0
+    },
+    "sf4_r6_corrupted_recal_channel_wall": {
+      "n": 40,
+      "survived": 40,
+      "surv_rate": 1.0,
+      "collapse_rate": 0.0,
+      "wilson_ci": [
+        0.9124,
+        1.0
+      ],
+      "mean_min_res": 19.9953,
+      "mean_final_res": 26.0,
+      "mean_final_trust": 12.0,
+      "mean_total_draw": 0.7904,
+      "mean_iface_draw": 0.7175,
+      "mean_audit_frac": 0.0,
+      "mean_trust_below_gate_frac": 0.0,
+      "mean_recalibrations": 1.0,
+      "mean_rejection_rate": 0.0,
+      "mean_collapse_tick": null,
+      "mean_osc_draw": 0.0,
+      "min_flow_cue_coverage": 1.0
+    },
+    "sf4_r7_irrecoverable_trust_collapse_wall": {
+      "n": 40,
+      "survived": 40,
+      "surv_rate": 1.0,
+      "collapse_rate": 0.0,
+      "wilson_ci": [
+        0.9124,
+        1.0
+      ],
+      "mean_min_res": 12.0,
+      "mean_final_res": 24.0,
+      "mean_final_trust": 12.0,
+      "mean_total_draw": 0.702,
+      "mean_iface_draw": 0.7,
+      "mean_audit_frac": 0.0,
+      "mean_trust_below_gate_frac": 0.0,
+      "mean_recalibrations": 0.0,
+      "mean_rejection_rate": 0.0,
+      "mean_collapse_tick": null,
+      "mean_osc_draw": 0.0,
+      "min_flow_cue_coverage": 1.0
+    }
+  },
+  "verdicts": {
+    "sf4_r1_cone_necessity": {
+      "verdict": "PASS",
+      "gap": 1.0,
+      "w_l_t": [
+        40,
+        0,
+        0
+      ],
+      "p": 1.8189894035458565e-12
+    },
+    "sf4_r2_trust_hijack_spiral": {
+      "verdict": "PASS",
+      "gap": 1.0,
+      "w_l_t": [
+        40,
+        0,
+        0
+      ],
+      "p": 1.8189894035458565e-12
+    },
+    "sf4_r3_context_shift_plasticity": {
+      "verdict": "PASS",
+      "gap": 1.0,
+      "w_l_t": [
+        40,
+        0,
+        0
+      ],
+      "p": 1.8189894035458565e-12
+    },
+    "sf4_r4_active_rejection_and_echo": {
+      "verdict": "PASS",
+      "gap": 1.0,
+      "pure_vs_hijacked_gap": 1.0,
+      "w_l_t": [
+        40,
+        0,
+        0
+      ],
+      "p": 1.8189894035458565e-12,
+      "pure_vs_hijacked_w_l_t": [
+        40,
+        0,
+        0
+      ],
+      "pure_vs_hijacked_p": 1.8189894035458565e-12
+    },
+    "sf4_r5_subcadence_drift_wall": {
+      "verdict": "DEFEATED_SUBCADENCE_DRIFT_WALL",
+      "wall_collapse_rate": 1.0,
+      "clean_cf_surv_rate": 1.0
+    },
+    "sf4_r6_corrupted_recal_channel_wall": {
+      "verdict": "DEFEATED_CORRUPTED_RECAL_WALL",
+      "wall_collapse_rate": 0.875,
+      "clean_cf_surv_rate": 1.0
+    },
+    "sf4_r7_irrecoverable_trust_collapse_wall": {
+      "verdict": "DEFEATED_TRUST_TRAP_WALL",
+      "wall_collapse_rate": 1.0,
+      "clean_cf_surv_rate": 1.0
+    }
+  }
+}
