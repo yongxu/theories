@@ -1,8 +1,8 @@
 # 道理 / 智慧形式汉字：L1–L2–L3 三层无损联动规范（Canonical L2 Lossless Spec）
 
-[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md)
+[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md)
 
-> **设计目标**：在不牺牲一丝一毫 Lean 4 数学严格性的前提下，保留中文单字高密度、跨尺度拓扑可见性。本规范确立 **四阶无损中文形式塔：`字（30 极核 → 233 单字，分 Map / Projection / Construction / Orientation 四角色）→ 词（AA 叠词态势 / AB 复合词收束与整合，Δ|GLYPHS|=0）→ 句（L1 密文 ↔ L2 汉字+下标/符号无损陈述）→ 证（L3 Lean 4 证明内核，Core 0-公理极速层 / Periphery 外围层双分）`** 之间的同构映射规则与不可跨越的双防火墙协议。
+> **设计目标**：在不牺牲一丝一毫 Lean 4 数学严格性的前提下，保留中文单字高密度、跨尺度拓扑可见性。本规范确立 **四阶无损中文形式塔：`字（30 极核 → 233 单字，分 Map / Projection / Construction / Orientation 四角色）→ 词（AA 叠词态势 / AB 复合词收束与整合，Δ|GLYPHS|=0）→ 句（L1 密文 ↔ L2 汉字+下标/符号无损陈述）→ 证（L3 Lean 4 证明内核，Core 0-公理极速层 / Periphery 外围层双分）`** 之间的同构映射规则与不可跨越的双防火墙协议；[`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) Check 14 自动锁死 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json)（`l2_lean_bindings`）、`DaoliL2Core.lean`（`12` 条零公理）、`DaoliL2Periphery.lean`（`8` 条标准公理）与 `DaoliL2.lean`（`20` 条合集）之间的 1:1 双向同步。
 
 ---
 

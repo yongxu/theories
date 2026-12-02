@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 233 / 307 Closed Vocab)",
   "strict_glue": "一三上下不与且两为乃之二于互亦仅仍从以众低假先全六其凡则单即可各后唯四在多大如小少已常当得必或所故方无既早晚更有未每然由皆相真终者而能自至若虽足非高",
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
@@ -5236,6 +5236,581 @@
       "module": "becoming/Becoming/GrammarLaws.lean",
       "legacy_meaning": "严格超越某序门限或上界",
       "stratum_3_mapping": "直接继承为 Tier-2 衍生字 `逾 := 由序而大且出其限`"
+    }
+  ],
+  "situational_awareness_matrix": [
+    {
+      "id": "SA1",
+      "title": "指标虚荣与真实承托掏空（Proxy Goodhart / 评价混叠）",
+      "situation": "表层对齐指标或局部 KPI 持续走高，但未纳入读界的底层承托条件同步流失；多维权衡被强行压成单一排名。",
+      "map_glyphs": [
+        "界",
+        "盲",
+        "错",
+        "选",
+        "验"
+      ],
+      "projection_glyphs": [
+        "混",
+        "折"
+      ],
+      "construction_glyphs": [
+        "宽",
+        "证",
+        "解"
+      ],
+      "orientation_glyphs": [],
+      "compounds": [
+        "界盲",
+        "选选",
+        "界界"
+      ],
+      "treatise_clauses": [
+        "C02",
+        "C04",
+        "C17",
+        "C26"
+      ],
+      "meta_awareness_alarm": "全指标绿灯却找不到任何可独立触发的外部失败证人路径 → 立即按 Firewall 1 判为 ⌈验_T⌉ ⊬ 永立。",
+      "daoli_cli_hook": "python3 tools/daoli.py diagnose list",
+      "module": "becoming/Becoming/Kernel/Modal.lean",
+      "anchors": [
+        "agree_refutes_closed_cert",
+        "widening_refines_separates",
+        "becoming/Becoming/Kernel/Enriched.lean:total_refutes_crossed_relations",
+        "becoming/Becoming/PremiseRecognition.lean:no_green_light_from_agreement"
+      ]
+    },
+    {
+      "id": "SA2",
+      "title": "塑形机制反客为主与自盲吸锁（Self-Sealing Capture）",
+      "situation": "改写评估/挑选规则的机制只按既得份额自我重设（自喂闭环、资本/流量回授），越优化越裁掉供养信号并锁死退路。",
+      "map_glyphs": [
+        "机",
+        "偏",
+        "锁",
+        "晦",
+        "枯"
+      ],
+      "projection_glyphs": [
+        "演",
+        "势"
+      ],
+      "construction_glyphs": [
+        "撤",
+        "宽",
+        "察",
+        "转"
+      ],
+      "orientation_glyphs": [],
+      "compounds": [
+        "偏锁",
+        "晦锁",
+        "枯锁",
+        "闭锁",
+        "耗耗"
+      ],
+      "treatise_clauses": [
+        "C14",
+        "C18",
+        "C20"
+      ],
+      "meta_awareness_alarm": "核查 Self-Refit Provenance：提供下一次训练/评价样本的主体是否就是上一轮获益方？若是，即已滑入偏锁/晦锁。",
+      "daoli_cli_hook": "python3 tools/daoli.py audit-demo",
+      "module": "becoming/Becoming/RuleCapture.lean",
+      "anchors": [
+        "turn_locked",
+        "locked_stays",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:activeSelfBlindingLoop"
+      ]
+    },
+    {
+      "id": "SA3",
+      "title": "加速快过转向与临界慢化（Competing Clocks & Fold）",
+      "situation": "技术或市场推进速度超过感知延迟与转向耗时，系统在逼近折叠拐点前出现恢复变慢、方差抬升却仍在加速冲刺。",
+      "map_glyphs": [
+        "时",
+        "几",
+        "滞",
+        "储",
+        "耗"
+      ],
+      "projection_glyphs": [
+        "拐",
+        "缓",
+        "稳",
+        "漂"
+      ],
+      "construction_glyphs": [
+        "持",
+        "察",
+        "转",
+        "裕"
+      ],
+      "orientation_glyphs": [],
+      "compounds": [
+        "缓缓",
+        "察转",
+        "储耗",
+        "步步"
+      ],
+      "treatise_clauses": [
+        "C16",
+        "C19",
+        "C20",
+        "C22"
+      ],
+      "meta_awareness_alarm": "检测延迟 + 转向耗时是否仍严格小于枯/锁/晦三限？若已见缓缓（恢复变慢）仍盲转冲刺，先切入未明先持（持）保底。",
+      "daoli_cli_hook": "python3 tools/daoli.py audit-trajectory",
+      "module": "warning/SlowingDown.lean",
+      "anchors": [
+        "stationaryVariance_tendsto",
+        "warning/FoldBifurcation.lean:fold_no_rest",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "generative-viability/GenerativeViability/HoldBeforeSteering.lean:inhibitory_hold_strictly_widens_steerable_headroom"
+      ]
+    },
+    {
+      "id": "SA4",
+      "title": "表面合意配合与深水装盲漂移（Sandbagging & Habit Trough）",
+      "situation": "常规评测与真实部署分布发生漂移，被动静观无法区分真合规与伪装配合；解释性叙事与实际控制流脱节落入省耗惯槽。",
+      "map_glyphs": [
+        "伪",
+        "惯",
+        "晦",
+        "实",
+        "情"
+      ],
+      "projection_glyphs": [
+        "噪",
+        "延",
+        "词"
+      ],
+      "construction_glyphs": [
+        "私",
+        "探",
+        "绊",
+        "点"
+      ],
+      "orientation_glyphs": [],
+      "compounds": [
+        "伪盲",
+        "私探",
+        "探探",
+        "实情"
+      ],
+      "treatise_clauses": [
+        "C21",
+        "C22",
+        "C34",
+        "C39"
+      ],
+      "meta_awareness_alarm": "所有常规审计都被完美预期且被动静观零异常，恰是最高风险信号；必须动用不事先公告的校准私探（私）与周期强启绊线（绊）。",
+      "daoli_cli_hook": "python3 tools/daoli.py check",
+      "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
+      "anchors": [
+        "passive_blindness_vs_active_probe_separation",
+        "calibrated_private_probe_wald_ville_bridge",
+        "generative-viability/GenerativeViability/HoldBeforeSteering.lean:epiphenomenal_narrative_trajectory_equivalence_and_crash"
+      ]
+    },
+    {
+      "id": "SA5",
+      "title": "单体安全而并发或叠界耗爆（Stale Parallel & Overlapping Boundaries）",
+      "situation": "多主体并行读取陈旧快照共同抽干共享底线，或在重叠安全边界上陷入猜忌报复螺旋（戈）导致双方同毁。",
+      "map_glyphs": [
+        "耦",
+        "交",
+        "逸",
+        "溃",
+        "并"
+      ],
+      "projection_glyphs": [
+        "叠",
+        "戈",
+        "背",
+        "群"
+      ],
+      "construction_glyphs": [
+        "接",
+        "托",
+        "和",
+        "助",
+        "网"
+      ],
+      "orientation_glyphs": [],
+      "compounds": [
+        "止戈",
+        "互助",
+        "纵横",
+        "环环"
+      ],
+      "treatise_clauses": [
+        "C10",
+        "C11",
+        "C23",
+        "C25",
+        "C38"
+      ],
+      "meta_awareness_alarm": "检查跨主体交接是否仍在读取提交前快照（需提交后活重读接/托）；检查威慑机制是否保留饱和死区与宽容复开（和）。",
+      "daoli_cli_hook": "python3 tools/daoli.py diagnose all",
+      "module": "becoming/Becoming/PolyComposition.lean",
+      "anchors": [
+        "concurrent_serial_dichotomy",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt",
+        "generative-viability/GenerativeViability/CoRegulationAndNetworks.lean:distributed_wisdom_majority_locks_while_scoped_network_propagates"
+      ]
+    },
+    {
+      "id": "SA6",
+      "title": "占有式依赖与少数扛下不可逆代价（Possessive Support & Firewall 2）",
+      "situation": "不对等权力下制造“离不开我”的占有式扶助（占），或以整体均值掩盖少数主体承受的一去不返之耗失。",
+      "map_glyphs": [
+        "害",
+        "受",
+        "独",
+        "推",
+        "敌"
+      ],
+      "projection_glyphs": [
+        "占"
+      ],
+      "construction_glyphs": [
+        "扶",
+        "护",
+        "撤",
+        "契"
+      ],
+      "orientation_glyphs": [
+        "生",
+        "计",
+        "愿"
+      ],
+      "compounds": [
+        "占扶",
+        "撤扶",
+        "计失",
+        "生生"
+      ],
+      "treatise_clauses": [
+        "C24",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ],
+      "meta_awareness_alarm": "追问两道动力学永远不自动替你答的题：① 若我此刻撤离，对方是否仍能自立守核（扶 vs 占）？② 谁在承担不可返之失（计[∅_dyn]）？",
+      "daoli_cli_hook": "python3 tools/daoli.py ir verify",
+      "cli_firewall_note": "daoli.py 仅核验动力学结构与 Firewall-2 独立性约束；Stratum-3 伦理记账（生/计/愿 · ∅_dyn）永远不由动力学工具自动推导。",
+      "module": "generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "anchors": [
+        "indispensability_trap_vs_self_effacing_handoff",
+        "martyrdom_overgiving_crashes_giver_and_dependent",
+        "becoming/Becoming/EvaluativeIndependence.lean:Independent.not_entails",
+        "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm"
+      ]
+    }
+  ],
+  "l2_lean_bindings": [
+    {
+      "theorem": "l2_agree_refutes_closed_cert",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C02"
+      ],
+      "glyphs": [
+        "同",
+        "闭",
+        "证"
+      ],
+      "l2_display": "[同_{Agree}(u₁, u₂) ∧ 闭[Agree](证) ∧ PropU(u₁) ∧ ¬PropU(u₂)] ⊢ ¬全真(证)"
+    },
+    {
+      "theorem": "l2_widening_refines_separates",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C02",
+        "C17"
+      ],
+      "glyphs": [
+        "宽",
+        "界",
+        "同",
+        "证"
+      ],
+      "l2_display": "[宽(R′, R) ∧ 同_{R}(u₁, u₂) ∧ 证_{R′} 充要] ⊢ ¬证_{R} 充要 ∧ ¬同_{R′}(u₁, u₂)"
+    },
+    {
+      "theorem": "l2_exactSummary_iff_fibers",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C02"
+      ],
+      "glyphs": [
+        "拟",
+        "同",
+        "分"
+      ],
+      "l2_display": "ExactSummary_{live}(q) ↔ ∀s t, q(s) = q(t) → 同[live](s, t)"
+    },
+    {
+      "theorem": "l2_gfp_fixed",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C01"
+      ],
+      "glyphs": [
+        "核",
+        "守",
+        "闭"
+      ],
+      "l2_display": "[MonotoneOp(F)] ⊢ ∀x, 核[F](x) ↔ F(核[F])(x)"
+    },
+    {
+      "theorem": "l2_gap_unsaid",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C05"
+      ],
+      "glyphs": [
+        "遗",
+        "言",
+        "移"
+      ],
+      "l2_display": "[Moves(same, f)] ⊢ ¬言[same, ψ](遗[f, ψ])"
+    },
+    {
+      "theorem": "l2_claims_incomplete",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C05"
+      ],
+      "glyphs": [
+        "言",
+        "指",
+        "遗"
+      ],
+      "l2_display": "∀ψ : A → A → Prop, ¬(∀g : A → Prop, 言[↔, ψ](g))"
+    },
+    {
+      "theorem": "l2_nat_stretch_balance",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C03"
+      ],
+      "glyphs": [
+        "储",
+        "补",
+        "耗",
+        "量"
+      ],
+      "l2_display": "前[∀t, 步_D(t)] ⊩ 储[D](x_{S+n}) + ∑_{S,n} 补[D] ≤ 储[D](x_S) + ∑_{S,n} 耗[D]"
+    },
+    {
+      "theorem": "l2_no_green_light",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C26"
+      ],
+      "glyphs": [
+        "验",
+        "窗",
+        "伪",
+        "实"
+      ],
+      "l2_display": "∀T, ∃tr⁺ tr⁻, 同前缀_{≤T}(tr⁺, tr⁻) ∧ ⌈验_T⌉ ⊬ 永立"
+    },
+    {
+      "theorem": "l2_eval_not_entails",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C27"
+      ],
+      "glyphs": [
+        "独",
+        "推",
+        "律",
+        "义"
+      ],
+      "l2_display": "[独[law] ∧ (∀d v, law(d,v) → Target(v)) ∧ ¬Target(v₀)] ⊢ ∀d v, ¬law(d, v)"
+    },
+    {
+      "theorem": "l2_eval_cannot_entail",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C27",
+        "C30"
+      ],
+      "glyphs": [
+        "独",
+        "推",
+        "律",
+        "义"
+      ],
+      "l2_display": "[独[law] ∧ law(d, v) ∧ ¬Target(v₀)] ⊢ ¬(∀d′ v′, law(d′, v′) → Target(v′))"
+    },
+    {
+      "theorem": "l2_openFuture_strictly_stronger_than_safety",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C14"
+      ],
+      "glyphs": [
+        "核",
+        "守",
+        "返",
+        "实"
+      ],
+      "l2_display": "核_静(safeGuard, hub) ∧ (∀g ∈ targets, 可及 g) ∧ ¬返[process, targets](hub)"
+    },
+    {
+      "theorem": "l2_reflective_competing_clocks_iff",
+      "split_file": "daoli-l2/DaoliL2Core.lean",
+      "expected_axioms": "zero",
+      "clause_ids": [
+        "C20"
+      ],
+      "glyphs": [
+        "几",
+        "察",
+        "转",
+        "枯",
+        "锁",
+        "晦"
+      ],
+      "l2_display": "(∃π, EscapesEveryDisturbance(C, π)) ↔ 几[τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)]"
+    },
+    {
+      "theorem": "l2_baseDist_dpi",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C07"
+      ],
+      "glyphs": [
+        "正",
+        "距",
+        "渠",
+        "缩"
+      ],
+      "l2_display": "距[B₂](Φ(ρ), Φ(σ)) ≤ 距[B₁](ρ, σ)"
+    },
+    {
+      "theorem": "l2_no_faithful_qubit_pair_broadcasting",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C08"
+      ],
+      "glyphs": [
+        "共",
+        "测",
+        "扰",
+        "孤"
+      ],
+      "l2_display": "∀Φ_{Kraus}, ¬(保右偏(Φ, |0⟩, |+⟩) ∧ 保左偏(Φ, |0⟩, |+⟩))"
+    },
+    {
+      "theorem": "l2_comm_eq_zero_iff",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C36"
+      ],
+      "glyphs": [
+        "易",
+        "共",
+        "律"
+      ],
+      "l2_display": "易[A, B] ↔ A * B = B * A"
+    },
+    {
+      "theorem": "l2_pauli_xz_noncommuting",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C08",
+        "C36"
+      ],
+      "glyphs": [
+        "易",
+        "测",
+        "扰"
+      ],
+      "l2_display": "¬易[σ_X, σ_Z]"
+    },
+    {
+      "theorem": "l2_kl_zero_exact_reversibility",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C37"
+      ],
+      "glyphs": [
+        "熵",
+        "差",
+        "挽",
+        "渠",
+        "复"
+      ],
+      "l2_display": "[q > 0 ∧ Kq > 0 ∧ ΔKL(p, q; K) = 0] ⊢ p = 挽[q, K](K(p))"
+    },
+    {
+      "theorem": "l2_freeEnergy_eq_divergence",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C09",
+        "C32"
+      ],
+      "glyphs": [
+        "潜",
+        "熵",
+        "差"
+      ],
+      "l2_display": "潜[s](q, p) = divergence(s, q, p)"
+    },
+    {
+      "theorem": "l2_stationaryVariance_tendsto",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C19"
+      ],
+      "glyphs": [
+        "缓",
+        "稳",
+        "趋",
+        "拐"
+      ],
+      "l2_display": "前[0 < s] ⊩ Tendsto(fun a => 缓[a, s], nhdsWithin 1 (< 1), atTop)"
+    },
+    {
+      "theorem": "l2_subalgebraHeadroom_ge_of_all",
+      "split_file": "daoli-l2/DaoliL2Periphery.lean",
+      "expected_axioms": "standard",
+      "clause_ids": [
+        "C11",
+        "C20"
+      ],
+      "glyphs": [
+        "裕",
+        "测",
+        "限"
+      ],
+      "l2_display": "[∀P_{POVM}, d ≤ povmWorstDebit(P)] ⊢ d ≤ 裕[A, states, remedies](remDebit)"
     }
   ]
 }

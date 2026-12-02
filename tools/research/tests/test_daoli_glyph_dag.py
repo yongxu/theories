@@ -24,18 +24,25 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
         self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
+        self.assertEqual(data.get("schema_version"), "2.1.0")
         self.assertEqual(metrics["reduplicatives_count"], 10)
         self.assertEqual(metrics["structural_compounds_count"], 22)
         self.assertEqual(metrics["legacy_bridge_count"], 7)
+        self.assertEqual(metrics["sa_rows"], 6)
+        self.assertEqual(metrics["l2_bindings"], 20)
+        self.assertEqual(metrics["l2_core_thms"], 12)
+        self.assertEqual(metrics["l2_periph_thms"], 8)
 
-    def test_rendered_atlas_and_treatise_match_generator_on_disk(self):
+    def test_rendered_atlas_treatise_and_sa_context_match_generator_on_disk(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
         errors, metrics, computed = dgd.verify_data(data, dgd.ROOT)
         self.assertEqual(errors, [])
         self.assertTrue(dgd.OUT_ATLAS.is_file(), "DAOLI-GLYPH-ATLAS.zh.md missing")
         self.assertTrue(dgd.OUT_TREATISE.is_file(), "DAOLI-JING-TRILAYER.zh.md missing")
+        self.assertTrue(dgd.OUT_SA_CONTEXT.is_file(), "DAOLI-SA-CONTEXT.zh.md missing")
         self.assertEqual(dgd.OUT_ATLAS.read_text(encoding="utf-8"), dgd.render_atlas(data, metrics, computed))
-        self.assertEqual(dgd.OUT_TREATISE.read_text(encoding="utf-8"), dgd.render_treatise(data, metrics))
+        self.assertEqual(dgd.OUT_TREATISE.read_text(encoding="utf-8"), dgd.render_treatise(data, metrics, computed))
+        self.assertEqual(dgd.OUT_SA_CONTEXT.read_text(encoding="utf-8"), dgd.render_sa_context(data, metrics, computed))
 
     def test_rejects_oov_cycle_missing_anchor_and_firewall2_violation(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
@@ -90,6 +97,33 @@ class DaoliGlyphDagTests(unittest.TestCase):
         bad_br["legacy_grammar_bridge"][0]["legacy_symbol"] = "«不存在的词»"
         errs_br, _, _ = dgd.verify_data(bad_br, dgd.ROOT, decl_map)
         self.assertTrue(any("Legacy bridge missing" in e for e in errs_br), errs_br)
+
+        # 7. Check 13 tamper rejections (role mismatch, Stratum-3 leak, invalid CLI hook)
+        bad_sa_role = copy.deepcopy(data)
+        bad_sa_role["situational_awareness_matrix"][0]["map_glyphs"].append("混")
+        errs_sa_role, _, _ = dgd.verify_data(bad_sa_role, dgd.ROOT, decl_map)
+        self.assertTrue(any("SA1: glyph '混' in map_glyphs" in e for e in errs_sa_role), errs_sa_role)
+
+        bad_sa_fw2 = copy.deepcopy(data)
+        bad_sa_fw2["situational_awareness_matrix"][0]["construction_glyphs"].append("生")
+        errs_sa_fw2, _, _ = dgd.verify_data(bad_sa_fw2, dgd.ROOT, decl_map)
+        self.assertTrue(any("Firewall-2 violation" in e for e in errs_sa_fw2), errs_sa_fw2)
+
+        bad_sa_cli = copy.deepcopy(data)
+        bad_sa_cli["situational_awareness_matrix"][0]["daoli_cli_hook"] = "python3 tools/daoli.py fake_cmd"
+        errs_sa_cli, _, _ = dgd.verify_data(bad_sa_cli, dgd.ROOT, decl_map)
+        self.assertTrue(any("unknown tools/daoli.py subcommand" in e for e in errs_sa_cli), errs_sa_cli)
+
+        # 8. Check 14 tamper rejections (dropped binding, flipped expected_axioms on Core theorem)
+        bad_l2_drop = copy.deepcopy(data)
+        bad_l2_drop["l2_lean_bindings"] = bad_l2_drop["l2_lean_bindings"][:-1]
+        errs_l2_drop, _, _ = dgd.verify_data(bad_l2_drop, dgd.ROOT, decl_map)
+        self.assertTrue(any("l2_lean_bindings != DaoliL2.lean" in e for e in errs_l2_drop), errs_l2_drop)
+
+        bad_l2_ax = copy.deepcopy(data)
+        bad_l2_ax["l2_lean_bindings"][0]["expected_axioms"] = "standard"
+        errs_l2_ax, _, _ = dgd.verify_data(bad_l2_ax, dgd.ROOT, decl_map)
+        self.assertTrue(any("must expect expected_axioms='zero'" in e for e in errs_l2_ax), errs_l2_ax)
 
 
 if __name__ == "__main__":

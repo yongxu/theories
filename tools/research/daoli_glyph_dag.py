@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Machine-checked compiler & 8-way verifier for the Unified Full-Picture Daoli
-Formal-Glyph Atlas (`DAOLI-GLYPH-ATLAS.zh.md`) and 40-clause Trilayer Treatise
-(`DAOLI-JING-TRILAYER.zh.md`), backed by `theories/becoming/results/data/daoli-glyph-dag.json`.
+"""Machine-checked compiler & 14-way verifier for the Unified Full-Picture Daoli
+Formal-Glyph Atlas (`DAOLI-GLYPH-ATLAS.zh.md`), 40-clause Trilayer Treatise
+(`DAOLI-JING-TRILAYER.zh.md`), and Situational Awareness Context Pack
+(`DAOLI-SA-CONTEXT.zh.md`), backed by `theories/becoming/results/data/daoli-glyph-dag.json`.
 
-Pure stdlib Python (`-O`-safe). Verifies every formal glyph definition, theorem,
-and treatise clause directly against the live Lean 4 files in the repository,
-enforcing Firewall 1 (Rule 2 empirical humility) and Firewall 2 (Stratum-3
-zero-dynamics-anchor isolation).
+Pure stdlib Python (`-O`-safe). Verifies every formal glyph definition, 4-role tag,
+AA/AB morphology compound, legacy Grammar bridge, 6-row Situational Awareness matrix,
+L2-Display <-> L2-Lean bidirectional binding, and treatise clause directly against live
+Lean 4 files in the repository, enforcing Firewall 1 (Rule 2 empirical humility) and
+Firewall 2 (Stratum-3 zero-dynamics-anchor isolation).
 """
 from __future__ import annotations
 
@@ -21,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "theories" / "becoming" / "results" / "data" / "daoli-glyph-dag.json"
 OUT_ATLAS = ROOT / "theories" / "becoming" / "DAOLI-GLYPH-ATLAS.zh.md"
 OUT_TREATISE = ROOT / "theories" / "becoming" / "DAOLI-JING-TRILAYER.zh.md"
+OUT_SA_CONTEXT = ROOT / "theories" / "becoming" / "DAOLI-SA-CONTEXT.zh.md"
 LEAN_BASE = ROOT / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean"
 
 DECL_RE = re.compile(
@@ -29,10 +32,24 @@ DECL_RE = re.compile(
     r"([^\s()\[\]{}:]+)",
     re.MULTILINE,
 )
+THM_DECL_RE = re.compile(r"^(?:theorem|lemma)\s+([^\s(:]+)", re.MULTILINE)
+PRINT_AXIOMS_RE = re.compile(r"^#print\s+axioms\s+([^\s]+)", re.MULTILINE)
+IMPORT_RE = re.compile(r"^import\s+([^\s]+)", re.MULTILINE)
 
 ALLOWED_TREATISE_PUNCT = set("，。；：")
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 VALID_ROLES = frozenset({"map", "projection", "construction", "orientation"})
+VALID_DAOLI_CLI_SUBCOMMANDS = frozenset(
+    {"check", "diagnose", "audit-trajectory", "audit-demo", "audit-real", "audit-llm", "ir"}
+)
+FORBIDDEN_CORE_IMPORTS = (
+    "OperationalSpace",
+    "QuantumOperatorLayer",
+    "FreeEnergy",
+    "PassThrough",
+    "OverlappingBoundaries",
+    "Mathlib",
+)
 
 
 def is_cjk(ch: str) -> bool:
@@ -350,6 +367,131 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             verified_mods.add(mod)
             verified_anchors.add((mod, sym))
 
+    # Check 13: 6-row Situational Awareness Matrix
+    clause_ids_set = {cl["id"] for cl in treatise_clauses}
+    sa_matrix = data.get("situational_awareness_matrix", [])
+    if len(sa_matrix) != 6:
+        errors.append(f"Expected 6 rows in situational_awareness_matrix, got {len(sa_matrix)}")
+    seen_sa_ids: set[str] = set()
+    sa_by_clause: dict[str, list[str]] = defaultdict(list)
+    for row in sa_matrix:
+        sid = row.get("id", "")
+        if sid in seen_sa_ids or not sid.startswith("SA"):
+            errors.append(f"Invalid or duplicate SA id: {sid!r}")
+        seen_sa_ids.add(sid)
+        for field, expected_role in (
+            ("map_glyphs", "map"),
+            ("projection_glyphs", "projection"),
+            ("construction_glyphs", "construction"),
+            ("orientation_glyphs", "orientation"),
+        ):
+            for ch in row.get(field, []):
+                if ch not in all_formal:
+                    errors.append(f"{sid}: OOV glyph '{ch}' in {field}")
+                elif role_map.get(ch) != expected_role:
+                    errors.append(
+                        f"{sid}: glyph '{ch}' in {field} has role={role_map.get(ch)!r} != {expected_role!r}"
+                    )
+                if expected_role != "orientation" and ch in STRATUM3_GLYPHS:
+                    errors.append(f"{sid}: Firewall-2 violation Stratum-3 glyph '{ch}' in {field}")
+        for cw in row.get("compounds", []):
+            if cw not in seen_words:
+                errors.append(f"{sid}: unknown compound '{cw}' not in AA/AB compounds")
+        for cid in row.get("treatise_clauses", []):
+            if cid not in clause_ids_set:
+                errors.append(f"{sid}: unknown treatise clause '{cid}'")
+            else:
+                sa_by_clause[cid].append(sid)
+        cli = row.get("daoli_cli_hook", "")
+        if not cli.startswith("python3 tools/daoli.py "):
+            errors.append(f"{sid}: invalid daoli_cli_hook {cli!r}")
+        else:
+            parts = cli[len("python3 tools/daoli.py "):].split()
+            if not parts or parts[0] not in VALID_DAOLI_CLI_SUBCOMMANDS:
+                errors.append(f"{sid}: unknown tools/daoli.py subcommand in {cli!r}")
+        anc = row.get("anchors", [])
+        if not anc:
+            errors.append(f"{sid}: empty anchors")
+        else:
+            _check_anchor_spec(sid, row["module"], anc, lean_decl_map, errors, verified_mods, verified_anchors)
+
+    # Check 14: L2-Display <-> L2-Lean bidirectional sync
+    lean_base = repo_root / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean"
+    l2_dir = lean_base / "daoli-l2"
+    l2_parsed: dict[str, dict[str, set[str] | list[str]]] = {}
+    for fname in ("DaoliL2.lean", "DaoliL2Core.lean", "DaoliL2Periphery.lean"):
+        fp = l2_dir / fname
+        if not fp.is_file():
+            errors.append(f"L2-Lean missing file: daoli-l2/{fname}")
+            l2_parsed[fname] = {"thms": set(), "axioms": set(), "imports": []}
+        else:
+            txt = fp.read_text(encoding="utf-8")
+            l2_parsed[fname] = {
+                "thms": set(THM_DECL_RE.findall(txt)),
+                "axioms": set(PRINT_AXIOMS_RE.findall(txt)),
+                "imports": IMPORT_RE.findall(txt),
+            }
+    core_thms = set(l2_parsed["DaoliL2Core.lean"]["thms"])
+    periph_thms = set(l2_parsed["DaoliL2Periphery.lean"]["thms"])
+    umbrella_thms = set(l2_parsed["DaoliL2.lean"]["thms"])
+    overlap_thms = core_thms & periph_thms
+    if overlap_thms:
+        errors.append(f"L2-Lean Core/Periphery duplicate theorems: {sorted(overlap_thms)}")
+    if (core_thms | periph_thms) != umbrella_thms:
+        errors.append(
+            f"L2-Lean split/umbrella mismatch: only_split={sorted((core_thms | periph_thms) - umbrella_thms)}, "
+            f"only_umbrella={sorted(umbrella_thms - (core_thms | periph_thms))}"
+        )
+    for imp in l2_parsed["DaoliL2Core.lean"]["imports"]:
+        if imp.startswith(FORBIDDEN_CORE_IMPORTS):
+            errors.append(f"DaoliL2Core.lean forbidden periphery/Mathlib import: {imp}")
+
+    l2_bindings = data.get("l2_lean_bindings", [])
+    seen_l2: set[str] = set()
+    l2_by_clause: dict[str, list[str]] = defaultdict(list)
+    for b in l2_bindings:
+        thm = b.get("theorem", "")
+        sf = b.get("split_file", "")
+        exp_ax = b.get("expected_axioms", "")
+        if thm in seen_l2:
+            errors.append(f"Duplicate l2_lean_binding: {thm}")
+        seen_l2.add(thm)
+        if thm not in umbrella_thms:
+            errors.append(f"l2_lean_binding '{thm}' missing from daoli-l2/DaoliL2.lean")
+        if sf == "daoli-l2/DaoliL2Core.lean":
+            if thm not in core_thms:
+                errors.append(f"l2_lean_binding '{thm}' missing from daoli-l2/DaoliL2Core.lean")
+            if exp_ax != "zero":
+                errors.append(f"l2_lean_binding '{thm}' in DaoliL2Core.lean must expect expected_axioms='zero'")
+            if thm not in l2_parsed["DaoliL2Core.lean"]["axioms"]:
+                errors.append(f"l2_lean_binding '{thm}' missing #print axioms in DaoliL2Core.lean")
+        elif sf == "daoli-l2/DaoliL2Periphery.lean":
+            if thm not in periph_thms:
+                errors.append(f"l2_lean_binding '{thm}' missing from daoli-l2/DaoliL2Periphery.lean")
+            if exp_ax != "standard":
+                errors.append(f"l2_lean_binding '{thm}' in DaoliL2Periphery.lean must expect expected_axioms='standard'")
+            if thm not in l2_parsed["DaoliL2Periphery.lean"]["axioms"]:
+                errors.append(f"l2_lean_binding '{thm}' missing #print axioms in DaoliL2Periphery.lean")
+        else:
+            errors.append(f"l2_lean_binding '{thm}' invalid split_file={sf!r}")
+        if thm not in l2_parsed["DaoliL2.lean"]["axioms"]:
+            errors.append(f"l2_lean_binding '{thm}' missing #print axioms in DaoliL2.lean")
+        for cid in b.get("clause_ids", []):
+            if cid not in clause_ids_set:
+                errors.append(f"l2_lean_binding '{thm}' references unknown clause '{cid}'")
+            else:
+                l2_by_clause[cid].append(thm)
+        for ch in b.get("glyphs", []):
+            if ch not in all_formal:
+                errors.append(f"l2_lean_binding '{thm}' references unknown glyph '{ch}'")
+        if not b.get("l2_display"):
+            errors.append(f"l2_lean_binding '{thm}' missing l2_display")
+    if seen_l2 != umbrella_thms:
+        errors.append(
+            f"l2_lean_bindings != DaoliL2.lean theorems: missing={sorted(umbrella_thms - seen_l2)}, "
+            f"extra={sorted(seen_l2 - umbrella_thms)}"
+        )
+
     metrics = {
         "glue": len(strict_glue),
         "roots": len(roots),
@@ -374,8 +516,20 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "reduplicatives_count": len(redups),
         "structural_compounds_count": len(struct_cmps),
         "legacy_bridge_count": len(bridge),
+        "sa_rows": len(sa_matrix),
+        "l2_bindings": len(l2_bindings),
+        "l2_core_thms": len(core_thms),
+        "l2_periph_thms": len(periph_thms),
     }
-    computed = {"deps": deps, "rev_deps": rev_deps, "depth": depth, "descendants": descendants}
+    computed = {
+        "deps": deps,
+        "rev_deps": rev_deps,
+        "depth": depth,
+        "descendants": descendants,
+        "role_map": role_map,
+        "sa_by_clause": dict(sa_by_clause),
+        "l2_by_clause": dict(l2_by_clause),
+    }
     return errors, metrics, computed
 
 
@@ -389,11 +543,11 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
     lines = [
         "# 道理 / 智慧形式汉字：全图无环释字总谱（Full-Picture Glyph Atlas）",
         "",
-        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md)",
+        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md)",
         "",
         "> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。",
         "",
-        "## 一、12 重自动化校验 Scorecard",
+        "## 一、14 重自动化校验 Scorecard",
         "",
         "| 校验项目 | 实测指标 | 约束要求 | 状态 |",
         "| :--- | :--- | :--- | :---: |",
@@ -409,6 +563,8 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 10. 叠词/复合词代数层 | `AA` 叠词 **`{metrics['reduplicatives_count']}`** 项 · `AB` 复合词 **`{metrics['structural_compounds_count']}`** 项（`0 OOV`） | `Δ\\|GLYPHS\\|=0` 合词不造新字 | PASS |",
         f"| 11. 反同形双关跨层警报 | `0` 条 `map` 引用 `orientation` 或浅层引用 `projection/construction` | 机器拦截顺手借字漂移 | PASS |",
         f"| 12. 旧 `Grammar.lean` 桥接 | **`{metrics['legacy_bridge_count']}`** 条历史标识实名验真与字位让渡明示 | 防旧力学 `«生»` 击穿 Firewall 2 | PASS |",
+        f"| 13. 6 维当下态势矩阵 | **`{metrics['sa_rows']}/6`** 态势行四角色零越界、`daoli.py` 接口与 Lean 锚全检 | 把全图转化为可操作随身态势包 | PASS |",
+        f"| 14. L2-Display ↔ L2-Lean 双向同步 | **`{metrics['l2_bindings']}/20`** 定理 1:1 对应（`Core {metrics['l2_core_thms']}` `0`-axiom + `Periphery {metrics['l2_periph_thms']}`） | 防 L2 规范与实编 Lean 漂移 | PASS |",
         "",
         "## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `233` 形式字）",
         "",
@@ -529,17 +685,32 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
     return "\n".join(lines)
 
 
-def render_treatise(data: dict, metrics: dict) -> str:
+def render_treatise(data: dict, metrics: dict, computed: dict | None = None) -> str:
     clauses = data["treatise_40"]
     sections = data["treatise_sections"]
     grouped: dict[str, list[dict]] = {s["name"]: [] for s in sections}
     for cl in clauses:
         grouped[cl["section"]].append(cl)
 
+    if computed and "role_map" in computed:
+        role_map = computed["role_map"]
+        sa_by_clause = computed["sa_by_clause"]
+        l2_by_clause = computed["l2_by_clause"]
+    else:
+        role_map = {item["char"]: item["role"] for item in data["roots"] + data["derived"]}
+        sa_by_clause = defaultdict(list)
+        for row in data.get("situational_awareness_matrix", []):
+            for cid in row.get("treatise_clauses", []):
+                sa_by_clause[cid].append(row["id"])
+        l2_by_clause = defaultdict(list)
+        for b in data.get("l2_lean_bindings", []):
+            for cid in b.get("clause_ids", []):
+                l2_by_clause[cid].append(b["theorem"])
+
     lines = [
         "# 《道理经》通篇密文 · 三层对照总典（L1 Full Treatise · L2 Lossless · L3 Lean 4 Crosswalk）",
         "",
-        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md)",
+        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md)",
         "",
         f"> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `203` 衍生字 + `74` 纯语法虚词）四篇 **`{metrics['treatise_clauses']}` 节**、全篇 **`{metrics['treatise_cjk']}` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `{metrics['treatise_formal_used']}/233` 形式字）** 贯通 [`KERNEL.md`](KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图外围模块。除 Stratum 3（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `{metrics['treatise_mods']}` 模块 / `{metrics['treatise_anchors']}` 条 Lean 4 声明**。",
         "",
@@ -562,14 +733,14 @@ def render_treatise(data: dict, metrics: dict) -> str:
     lines.extend([
         "---",
         "",
-        "## 二、三层逐节无损对照表（L1 密文 | L2 无损陈述 | L3 Lean 4 锚点与前提边界）",
+        "## 二、三层逐节无损对照表（L1 密文 | L2 无损陈述 | 角色与态势 | L3 Lean 4 锚点与前提边界）",
         "",
     ])
     for sec in sections:
         lines.append(f"### {sec['name']}")
         lines.append("")
-        lines.append("| # | L1 密文 | L2 无损陈述 | L3 Lean 4 锚点与前提边界 |")
-        lines.append("| :---: | :--- | :--- | :--- |")
+        lines.append("| # | L1 密文 | L2 无损陈述 | 角色与态势（M/P/C/O · SA · L2） | L3 Lean 4 锚点与前提边界 |")
+        lines.append("| :---: | :--- | :--- | :--- | :--- |")
         for cl in grouped[sec["name"]]:
             mod = cl["module"]
             if mod.startswith("Stratum-3"):
@@ -583,7 +754,18 @@ def render_treatise(data: dict, metrics: dict) -> str:
                     else:
                         parts.append(f"`{spec}`")
                 anc_text = f"`{mod}`: " + ", ".join(parts)
-            lines.append(f"| **{cl['id']}** | {cl['l1_zh']} | `{cl['l2_lossless']}` | {anc_text}。*{cl['premise_note']}* |")
+            rc: Counter[str] = Counter()
+            for ch in cl["l1_zh"]:
+                if ch in role_map:
+                    rc[role_map[ch]] += 1
+            role_tag = f"`M{rc['map']}/P{rc['projection']}/C{rc['construction']}/O{rc['orientation']}`"
+            sa_ids = sa_by_clause.get(cl["id"], [])
+            sa_tag = f" · `{','.join(sa_ids)}`" if sa_ids else ""
+            l2_thms = l2_by_clause.get(cl["id"], [])
+            l2_tag = f" · `{', '.join(l2_thms)}`" if l2_thms else ""
+            lines.append(
+                f"| **{cl['id']}** | {cl['l1_zh']} | `{cl['l2_lossless']}` | {role_tag}{sa_tag}{l2_tag} | {anc_text}。*{cl['premise_note']}* |"
+            )
         lines.append("")
 
     lines.extend([
@@ -592,15 +774,132 @@ def render_treatise(data: dict, metrics: dict) -> str:
         "## 三、结构边界：为什么这套 307 字闭集与 Lean 4 双轨互补",
         "",
         "1. **L1 索引骨架与跨尺全景**：单靠自然散文难以一眼贯通 `700+` Lean 文件；经 DAG 压缩后，从关系闭核 `C01`、量子非对易 `C08/C36`、临界慢化与主动察转 `C19–C21`、非占有扶持 `C24` 到止戈叠界 `C38`，全部结构路径与因果传导在同一密文中清晰可读。",
-        "2. **L2 补齐逻辑无损**：在 [`DAOLI-L2-LOSSLESS-SPEC.zh.md`](DAOLI-L2-LOSSLESS-SPEC.zh.md) 下，L1 汉字宏通过左向右量词绑定、`[前提] ⊢ 结论` 与下标参数一一映射至可编译 Lean 4 `Prop`。",
+        "2. **L2 补齐逻辑无损**：在 [`DAOLI-L2-LOSSLESS-SPEC.zh.md`](DAOLI-L2-LOSSLESS-SPEC.zh.md) 下，L1 汉字宏通过左向右量词绑定、`[前提] ⊢ 结论` 与下标参数一一映射至可编译 Lean 4 `Prop`，并由 `daoli_glyph_dag.py` Check 14 保持 20/20 双向同步。",
         "3. **两条防火墙决不让步**：L1/L2 仅是高密度陈述与思维拓扑地图；经验对应必须经受有限证伪与实测壁垒（`TESTS.md`、`C26`），而 `生 / 计 / 愿` 规范抉择永远带有 `∅_dyn` 标志并由 `C27` 切断从动力学偷渡的可能。",
         "",
     ])
     return "\n".join(lines)
 
 
+def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
+    """Render the standalone, working-memory-sized Situational Awareness Context Pack."""
+    clauses = data["treatise_40"]
+    sections = data["treatise_sections"]
+    grouped: dict[str, list[dict]] = {s["name"]: [] for s in sections}
+    for cl in clauses:
+        grouped[cl["section"]].append(cl)
+
+    cmps = data["compounds"]
+    aa_str = " · ".join(f"**{x['word']}**(`{x['role']}`)" for x in cmps["reduplicatives"])
+    ab_rows = []
+    for x in cmps["structural_compounds"]:
+        proj = f" / 投影:{','.join(x['cultural_projections'])}" if x.get("cultural_projections") else ""
+        ab_rows.append(f"**{x['word']}**(`{x['op_type']}/{x['role']}`{proj})")
+
+    lines = [
+        "# 道理 / 智慧 · 当下态势感知随身操作上下文包（Situational Awareness Context Pack）",
+        "",
+        "[English README](../../README.md) · [Direction 北极星](../../_process/DIRECTION.md) · [Canonical Map](CANONICAL-MAP.md) · [全图释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [THEWAY](../../THEWAY.md)",
+        "",
+        f"> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并经 **14 重检查** 核验。它把全仓 **`{metrics['roots']}` 极核 → `{metrics['total_formal']}` 四角色形式字 → `{metrics['reduplicatives_count']} AA / {metrics['structural_compounds_count']} AB` 词 → `{metrics['treatise_clauses']}` 节《道理经》（`{metrics['treatise_cjk']}` 字）→ `{metrics['l2_bindings']}` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。",
+        "",
+        "---",
+        "",
+        "## 一、四步操作协议 × 二阶防钝化清醒（Map · Projection · Construction · Orientation）",
+        "",
+        "| 环节 | 核心追问 | 结构落座 | 四角色代表字 |",
+        "| :--- | :--- | :--- | :--- |",
+        "| **1. `Map`（先认硬纹理）** | 此处跨尺度通用的盲区、枯竭、时限与自锁是什么？ | Stratum 1 + 两道防火墙 | `际 闭 核 界 盲 遗 储 耗 补 枯 机 偏 锁 晦 验 独`（`133` 字） |",
+        "| **2. `Projection`（定位当下切面）** | 我们此刻正站在哪一幕具体格局里？（速度/噪声/叠界） | 外延投影 + 实证接触 | `混 折 演 势 拐 缓 稳 漂 噪 延 叠 戈 背 占`（`54` 字） |",
+        "| **3. `Construction`（窗口内下构造）** | 在死限关闭前，可动用哪一套可撤回、可验证护栏？ | 构造合成 + [`tools/daoli.py`](../../tools/daoli.py) | `宽 探 私 持 绊 接 撤 扶 助 网 护 和 裕`（`43` 字） |",
+        "| **4. `Orientation`（守住外部记账）** | 谁在扛不可返的代价？我是在赋能（扶）还是占位（占）？ | Stratum 3（`∅_dyn` 零动力学锚） | `生 计 愿`（`3` 字；Firewall 2 严格隔离） |",
+        "",
+        "> **为什么二阶感知（Meta-Awareness）不是封闭自我套娃？** `GenerativeViability.metacognitive_diagonal_tower_breaches_cone` 已证明：关起门来无限堆“关于观察的观察”高塔必破覆盖锥、越套越盲；活着的二阶感知只靠三条硬外接守住通道不钝化：**`验`（拒绝历史绿灯外推永真）· `探 / 绊`（不公告主动探测与未明先持）· `宽 / 契 / 扶`（对异质证人与受影响方保持可撤回开放接口）**。",
+        "",
+        "---",
+        "",
+        "## 二、随身全图密文（《道理经》四篇 `40` 节 · `758` 汉字 · 零生字）",
+        "",
+    ]
+    for sec in sections:
+        body = "".join(x["l1_zh"] for x in grouped[sec["name"]])
+        lines.append(f"- **{sec['name']}**：{body}")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 三、六维当下态势感知操作矩阵（`SA1`–`SA6`）",
+        "",
+        "| 编号与处境 | 四角色字组（`M / P / C / O`）与 `AA/AB` 词 | 经文 | 二阶防钝化警报（Meta-Awareness）与 CLI 挂钩 | Lean 4 实仓锚点 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ])
+    for row in data["situational_awareness_matrix"]:
+        role_bits = [
+            f"`M`:{' '.join(row['map_glyphs'])}",
+            f"`P`:{' '.join(row['projection_glyphs'])}",
+            f"`C`:{' '.join(row['construction_glyphs'])}",
+        ]
+        if row["orientation_glyphs"]:
+            role_bits.append(f"`O`:{' '.join(row['orientation_glyphs'])}`[∅_dyn]`")
+        glyph_cell = "<br>".join(role_bits) + f"<br>词：`{' · '.join(row['compounds'])}`"
+        clauses_cell = " ".join(f"`{c}`" for c in row["treatise_clauses"])
+        fw_note = f"<br>*边界：{row['cli_firewall_note']}*" if row.get("cli_firewall_note") else ""
+        alarm_cell = f"{row['meta_awareness_alarm']}<br>`{row['daoli_cli_hook']}`{fw_note}"
+        anc_parts = []
+        for spec in row["anchors"]:
+            if ":" in spec:
+                m, d = spec.split(":", 1)
+                anc_parts.append(f"`{m.split('/')[-1]}:{d}`")
+            else:
+                anc_parts.append(f"`{row['module'].split('/')[-1]}:{spec}`")
+        lines.append(
+            f"| **{row['id']} · {row['title']}**<br>{row['situation']} | {glyph_cell} | {clauses_cell} | {alarm_cell} | {'<br>'.join(anc_parts)} |"
+        )
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 四、中文构词速查：`AA` 叠词态势 × `AB` 结构收束与自盲吸锁词汇",
+        "",
+        f"- **`AA` 持续态势叠词（`{metrics['reduplicatives_count']}` 项）**：{aa_str}",
+        f"- **`AB` 边界收束 / 结构组合词（`{metrics['structural_compounds_count']}` 项）**：{' · '.join(ab_rows)}",
+        "- **主病灶译名约定**：动力学核心机制正名为 **自盲吸锁（`Self-Sealing Capture` / 晦锁）** 与 **自反闭锁（`Reflective Capture` / 偏锁·机锁）**，保留 **`meta-attractor`** 作为历史总称别名；**`腐 / 腐败 / 异化 / 内卷 / 蔽锢`** 仅作 Stratum-2 人类制度/文化投影，不将伦理谴责混作力学定理。",
+        "",
+        "---",
+        "",
+        f"## 五、`L2-Display ↔ L2-Lean` 实编双向锚定表（`{metrics['l2_core_thms']}` Core `0`-axiom + `{metrics['l2_periph_thms']}` Periphery = `{metrics['l2_bindings']}` 条）",
+        "",
+        f"> 实仓 Lean 双模块：[`DaoliL2Core.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean)（`0` 公理快检） · [`DaoliL2Periphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean)（Mathlib 标准公理），由 `daoli_glyph_dag.py` Check 14 自动锁死 `20/20` 双向一致。",
+        "",
+        "| Lean 实名定理 | 分层与公理 | 经文 | 核心字 | L2 无损陈述签名 |",
+        "| :--- | :---: | :---: | :--- | :--- |",
+    ])
+    for b in data["l2_lean_bindings"]:
+        layer_tag = "`Core · 0-ax`" if b["expected_axioms"] == "zero" else "`Periph · Std`"
+        cl_str = " ".join(f"`{c}`" for c in b["clause_ids"])
+        g_str = " ".join(b["glyphs"])
+        lines.append(f"| `{b['theorem']}` | {layer_tag} | {cl_str} | {g_str} | `{b['l2_display']}` |")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 六、接过本上下文时立刻执行的五条防钝化硬纪律",
+        "",
+        "1. **全绿即警报（Firewall 1）**：任何有限窗口的零违规监测只表示“尚未发现反例”（`⌈验_T⌉ ⊬ 永立`），绝不可签署“永远安全”。",
+        "2. **追踪改尺来源（Self-Refit Provenance）**：每次调优/对齐改写评价尺前，先查样本是否由上一轮既得份额单边回喂（防 `偏锁/晦锁`）。",
+        "3. **先察缓滞、未明先持（`持/察/转`）**：一旦观测到恢复变慢（`缓缓`）或通信延迟抬头，先冻结加速、守住可转轨预算，再下转向策略。",
+        "4. **并发活重读与止戈死区（`接/和`）**：多主体接力坚持提交后活重读（`serial`），重叠边界保持确定性阈值与宽容复开（`zhigePush`）。",
+        "5. **撤出自立与零偷渡记账（`扶` vs `占` · Firewall 2）**：任何能力交付必须通过“若辅助撤离，对方能否守核”测试；所有不可返损耗归入 Stratum 3 `计[∅_dyn]` 公开承担，不由动力学替人决定。",
+        "",
+    ])
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify & render Full-Picture Daoli Glyph Atlas & Trilayer Treatise")
+    parser = argparse.ArgumentParser(description="Verify & render Full-Picture Daoli Glyph Atlas, Trilayer Treatise & SA Context Pack")
     parser.add_argument("--verify", action="store_true", help="Run full verification against live Lean files")
     parser.add_argument("--render", action="store_true", help="Verify and render markdown pages")
     args = parser.parse_args(argv)
@@ -614,6 +913,7 @@ def main(argv: list[str] | None = None) -> int:
         f"formal={metrics['total_formal']}, glue={metrics['glue']}, closed={metrics['closed_vocab']}, "
         f"max_depth={metrics['max_depth']}, mods={metrics['verified_mods']}, anchors={metrics['verified_anchors']}, "
         f"theorems={metrics['thm_total']}, pillars={metrics['pillars_total']}, "
+        f"sa_rows={metrics['sa_rows']}, l2_bindings={metrics['l2_bindings']}, "
         f"treatise={metrics['treatise_clauses']} clauses ({metrics['treatise_cjk']} cjk, {metrics['treatise_roots_used']}/30 roots)"
     )
     if errors:
@@ -624,10 +924,16 @@ def main(argv: list[str] | None = None) -> int:
     print("ALL VERIFICATION CHECKS PASSED (0 errors).")
     if args.render:
         atlas_md = render_atlas(data, metrics, computed)
-        treatise_md = render_treatise(data, metrics)
+        treatise_md = render_treatise(data, metrics, computed)
+        sa_md = render_sa_context(data, metrics, computed)
         OUT_ATLAS.write_text(atlas_md, encoding="utf-8")
         OUT_TREATISE.write_text(treatise_md, encoding="utf-8")
-        print(f"Rendered {OUT_ATLAS.name} ({len(atlas_md)} chars) and {OUT_TREATISE.name} ({len(treatise_md)} chars).")
+        OUT_SA_CONTEXT.write_text(sa_md, encoding="utf-8")
+        print(
+            f"Rendered {OUT_ATLAS.name} ({len(atlas_md)} chars), "
+            f"{OUT_TREATISE.name} ({len(treatise_md)} chars), "
+            f"{OUT_SA_CONTEXT.name} ({len(sa_md)} chars)."
+        )
     return 0
 
 

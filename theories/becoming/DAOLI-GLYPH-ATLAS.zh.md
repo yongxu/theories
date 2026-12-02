@@ -1,10 +1,10 @@
 # 道理 / 智慧形式汉字：全图无环释字总谱（Full-Picture Glyph Atlas）
 
-[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md)
+[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md)
 
 > **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。
 
-## 一、12 重自动化校验 Scorecard
+## 一、14 重自动化校验 Scorecard
 
 | 校验项目 | 实测指标 | 约束要求 | 状态 |
 | :--- | :--- | :--- | :---: |
@@ -14,12 +14,14 @@
 | 4. 递归定义 `0 OOV` | `203/203` 定义式零未定义字 | 严格落于下层形式字与胶水集 | PASS |
 | 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..14`（`{0: 30, 1: 25, 2: 25, 3: 21, 4: 26, 5: 24, 6: 17, 7: 19, 8: 12, 9: 10, 10: 9, 11: 6, 12: 3, 13: 5, 14: 1}`） | 严格偏序展开 | PASS |
 | 6. 极核全活跃 + 防火墙 2 | `30/30` 极核后代 `> 0`；Stratum-3 (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
-| 7. 实仓 Lean 4 全检 | **`169`** 模块 / **`468`** 实名声明 100% 命中 | 直接扫描现仓 `.lean` 源码 | PASS |
+| 7. 实仓 Lean 4 全检 | **`169`** 模块 / **`473`** 实名声明 100% 命中 | 直接扫描现仓 `.lean` 源码 | PASS |
 | 8. 定理 + 支柱 + 《道理经》 | **`88/88`** 定理、`12/12` 支柱、`40/40` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |
 | 9. 四重操作角色分类 | `Map=133` · `Projection=54` · `Construction=43` · `Orientation=3` | 严格区分规律、切面、解法与立向 | PASS |
 | 10. 叠词/复合词代数层 | `AA` 叠词 **`10`** 项 · `AB` 复合词 **`22`** 项（`0 OOV`） | `Δ\|GLYPHS\|=0` 合词不造新字 | PASS |
 | 11. 反同形双关跨层警报 | `0` 条 `map` 引用 `orientation` 或浅层引用 `projection/construction` | 机器拦截顺手借字漂移 | PASS |
 | 12. 旧 `Grammar.lean` 桥接 | **`7`** 条历史标识实名验真与字位让渡明示 | 防旧力学 `«生»` 击穿 Firewall 2 | PASS |
+| 13. 6 维当下态势矩阵 | **`6/6`** 态势行四角色零越界、`daoli.py` 接口与 Lean 锚全检 | 把全图转化为可操作随身态势包 | PASS |
+| 14. L2-Display ↔ L2-Lean 双向同步 | **`20/20`** 定理 1:1 对应（`Core 12` `0`-axiom + `Periphery 8`） | 防 L2 规范与实编 Lean 漂移 | PASS |
 
 ## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `233` 形式字）
 
