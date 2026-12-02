@@ -182,6 +182,11 @@ srcDir = "concern-emergence"
 roots = ["OpenConcern"]
 
 [[lean_lib]]
+name = "OverlappingBoundaries"
+srcDir = "overlapping-boundaries"
+roots = ["OverlappingBoundaries"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]
