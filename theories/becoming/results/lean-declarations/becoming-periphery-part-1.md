@@ -4138,5 +4138,244 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-e7c1c9e9f35e"></a>
+
+<details>
+<summary>Core.lean — 83 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.JoiningCodes`, `Becoming.SharedCodes`, `Becoming.PerformativeRecognition`, `Becoming.EvaluativeIndependence`, `OpenOntology.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MultiLevelCodes.Core.exactProtocol_alphabet_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L65) | 65 |
+| [MultiLevelCodes.Core.alphabet_too_small_forces_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L80) | 80 |
+| [MultiLevelCodes.Core.minimalCode_universal_factorization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L101) | 101 |
+| [MultiLevelCodes.Core.minimalCodes_unique_up_to_iso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L122) | 122 |
+| [MultiLevelCodes.Core.communication_sweet_spot_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L149) | 149 |
+| [MultiLevelCodes.Core.nat_ne_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L180) | 180 |
+| [MultiLevelCodes.Core.triSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L183) | 183 |
+| [MultiLevelCodes.Core.triExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L201) | 201 |
+| [MultiLevelCodes.Core.sweetSpot_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L206) | 206 |
+| [MultiLevelCodes.Core.triState_sep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L235) | 235 |
+| [MultiLevelCodes.Core.sweetSpot_finite_carrier_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L249) | 249 |
+| [MultiLevelCodes.Core.list_eq_of_getNat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L275) | 275 |
+| [MultiLevelCodes.Core.levelContextEq_implies_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L293) | 293 |
+| [MultiLevelCodes.Core.allWords_context_separated_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L299) | 299 |
+| [MultiLevelCodes.Core.allWords_context_separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L309) | 309 |
+| [MultiLevelCodes.Core.flat_hierarchy_alphabet_exponential_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L318) | 318 |
+| [MultiLevelCodes.Core.lt_two_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L328) | 328 |
+| [MultiLevelCodes.Core.pow_le_pow_left_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L341) | 341 |
+| [MultiLevelCodes.Core.flat_vocabulary_hits_capacity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L349) | 349 |
+| [MultiLevelCodes.Core.CompEncoder.encode_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L369) | 369 |
+| [MultiLevelCodes.Core.CompEncoder.encode_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L374) | 374 |
+| [MultiLevelCodes.Core.CompEncoder.lifts_concatJoining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L389) | 389 |
+| [MultiLevelCodes.Core.CompEncoder.exact_all_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L397) | 397 |
+| [MultiLevelCodes.Core.CompEncoder.encode_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L406) | 406 |
+| [MultiLevelCodes.Core.BoundedCompEncoder.encode_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L421) | 421 |
+| [MultiLevelCodes.Core.BoundedCompEncoder.encode_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L426) | 426 |
+| [MultiLevelCodes.Core.BoundedCompEncoder.encode_inj_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L431) | 431 |
+| [MultiLevelCodes.Core.compositional_code_escapes_exponential_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L475) | 475 |
+| [MultiLevelCodes.Core.bounded_compositional_dictionary_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L492) | 492 |
+| [MultiLevelCodes.Core.compositional_vs_flat_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L515) | 515 |
+| [MultiLevelCodes.Core.boolBounded_separation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L523) | 523 |
+| [MultiLevelCodes.Core.nat_add_lt_add_iff_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L553) | 553 |
+| [MultiLevelCodes.Core.decoupling_phase_transition_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L559) | 559 |
+| [MultiLevelCodes.Core.nat_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L591) | 591 |
+| [MultiLevelCodes.Core.decoupling_critical_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L603) | 603 |
+| [MultiLevelCodes.Core.zero_drift_always_favors_surface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L637) | 637 |
+| [MultiLevelCodes.Core.cross_community_drift_drives_decoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L646) | 646 |
+| [MultiLevelCodes.Core.surface_low_crossfreq_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L668) | 668 |
+| [MultiLevelCodes.Core.decoupled_multidialect_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L672) | 672 |
+| [MultiLevelCodes.Core.shared_code_lockin_preserves_redundancy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L688) | 688 |
+| [MultiLevelCodes.Core.overcoarse_imposition_loses_and_needs_outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L709) | 709 |
+| [MultiLevelCodes.Core.overcoarse_imposition_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L735) | 735 |
+| [MultiLevelCodes.Core.state3_toNat_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L765) | 765 |
+| [MultiLevelCodes.Core.eqState3_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L810) | 810 |
+| [MultiLevelCodes.Core.aligned_full_revelation_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L823) | 823 |
+| [MultiLevelCodes.Core.natDiff_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L831) | 831 |
+| [MultiLevelCodes.Core.natDiff_one_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L835) | 835 |
+| [MultiLevelCodes.Core.natDiff_two_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L840) | 840 |
+| [MultiLevelCodes.Core.sq_lt_succ_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L846) | 846 |
+| [MultiLevelCodes.Core.distSq_one_lt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L854) | 854 |
+| [MultiLevelCodes.Core.distSq_two_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L861) | 861 |
+| [MultiLevelCodes.Core.distSq_two_lt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L872) | 872 |
+| [MultiLevelCodes.Core.fiberLoss3_singleton_best](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L875) | 875 |
+| [MultiLevelCodes.Core.misaligned_breaks_full_revelation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L925) | 925 |
+| [MultiLevelCodes.Core.large_bias_forces_babbling_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L947) | 947 |
+| [MultiLevelCodes.Core.private_probe_restores_honest_resolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L1139) | 1139 |
+| [MultiLevelCodes.Core.living_symbol_system_cannot_seal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L1161) | 1161 |
+| [MultiLevelCodes.Core.symbol_optimality_never_entails_worth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L1183) | 1183 |
+| [MultiLevelCodes.Core.decoupling_never_entails_community_worth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L1192) | 1192 |
+
+Definitions and types:
+
+- `structure` [MultiLevelCodes.Core.MinimalCanonicalCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L90) (L90)
+- `def` [MultiLevelCodes.Core.triLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L178) (L178)
+- `inductive` [MultiLevelCodes.Core.TriState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L225) (L225)
+- `def` [MultiLevelCodes.Core.TriState.coarseBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L230) (L230)
+- `def` [MultiLevelCodes.Core.levelLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L272) (L272)
+- `structure` [MultiLevelCodes.Core.CompEncoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L362) (L362)
+- `def` [MultiLevelCodes.Core.CompEncoder.encode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L366) (L366)
+- `def` [MultiLevelCodes.Core.concatJoining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L386) (L386)
+- `def` [MultiLevelCodes.Core.compGrammarUpkeep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L404) (L404)
+- `structure` [MultiLevelCodes.Core.BoundedCompEncoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L413) (L413)
+- `def` [MultiLevelCodes.Core.BoundedCompEncoder.encode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L417) (L417)
+- `def` [MultiLevelCodes.Core.boolBoundedEncoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L452) (L452)
+- `structure` [MultiLevelCodes.Core.EcologyParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L540) (L540)
+- `def` [MultiLevelCodes.Core.surfaceTotalBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L547) (L547)
+- `def` [MultiLevelCodes.Core.decoupledTotalBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L550) (L550)
+- `inductive` [MultiLevelCodes.Core.RedundantForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L680) (L680)
+- `inductive` [MultiLevelCodes.Core.State3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L755) (L755)
+- `def` [MultiLevelCodes.Core.State3.toNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L760) (L760)
+- `def` [MultiLevelCodes.Core.natDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L777) (L777)
+- `def` [MultiLevelCodes.Core.distSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L780) (L780)
+- `def` [MultiLevelCodes.Core.fiberLoss3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L784) (L784)
+- `def` [MultiLevelCodes.Core.ReceiverBR3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L791) (L791)
+- `def` [MultiLevelCodes.Core.SenderIC3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L796) (L796)
+- `def` [MultiLevelCodes.Core.eqState3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean#L799) (L799)
+
+</details>
+
+<a id="module-f219d779c5e6"></a>
+
+<details>
+<summary>Dynamics.lean — 52 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean`
+
+Imports: `MultiLevelCodes.Core`, `MultiLevelCodes.Learning`, `Mathlib.Data.Real.Basic`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Data.Real.Archimedean`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Positivity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MultiLevelCodes.Dynamics.real_decoupling_critical_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L50) | 50 |
+| [MultiLevelCodes.Dynamics.real_zero_drift_always_favors_surface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L73) | 73 |
+| [MultiLevelCodes.Dynamics.log2_pow_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L86) | 86 |
+| [MultiLevelCodes.Dynamics.log2_ge_one_of_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L92) | 92 |
+| [MultiLevelCodes.Dynamics.flat_hierarchy_log_bits_vs_compositional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L104) | 104 |
+| [MultiLevelCodes.Dynamics.log2_two_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L126) | 126 |
+| [MultiLevelCodes.Dynamics.log_bits_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L132) | 132 |
+| [MultiLevelCodes.Dynamics.crawford_sobel_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L152) | 152 |
+| [MultiLevelCodes.Dynamics.crawford_sobel_partition_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L182) | 182 |
+| [MultiLevelCodes.Dynamics.crawford_sobel_quarter_bias_forces_babbling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L197) | 197 |
+| [MultiLevelCodes.Dynamics.crawford_sobel_two_interval_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L218) | 218 |
+| [MultiLevelCodes.Dynamics.quadIntervalLoss_eq_midpoint_plus_variance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L260) | 260 |
+| [MultiLevelCodes.Dynamics.twoInterval_receiver_best_response](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L268) | 268 |
+| [MultiLevelCodes.Dynamics.twoInterval_sender_incentive_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L312) | 312 |
+| [MultiLevelCodes.Dynamics.probed_quadratic_loss_effective_bias](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L340) | 340 |
+| [MultiLevelCodes.Dynamics.probed_truthful_once_double_bias](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L346) | 346 |
+| [MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L358) | 358 |
+| [MultiLevelCodes.Dynamics.singleGenMissProb_pos_and_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L374) | 374 |
+| [MultiLevelCodes.Dynamics.random_sampling_survival_decays_geometrically](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L395) | 395 |
+| [MultiLevelCodes.Dynamics.random_sampling_vs_primer_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L419) | 419 |
+| [MultiLevelCodes.Dynamics.probed_cs_indifference_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L458) | 458 |
+| [MultiLevelCodes.Dynamics.probed_cs_step_gap_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L475) | 475 |
+| [MultiLevelCodes.Dynamics.probed_cs_step_diff_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L504) | 504 |
+| [MultiLevelCodes.Dynamics.probed_cs_boundary_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L517) | 517 |
+| [MultiLevelCodes.Dynamics.probed_below_two_bias_caps_resolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L535) | 535 |
+| [MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L549) | 549 |
+| [MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L561) | 561 |
+| [MultiLevelCodes.Dynamics.probed_two_interval_exact_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L583) | 583 |
+| [MultiLevelCodes.Dynamics.probed_mc3_two_interval_numbers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L631) | 631 |
+| [MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L643) | 643 |
+| [MultiLevelCodes.Dynamics.probed_global_truthful_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L671) | 671 |
+| [MultiLevelCodes.Dynamics.grid_left_block_sum_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L704) | 704 |
+| [MultiLevelCodes.Dynamics.grid_right_block_sum_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L716) | 716 |
+| [MultiLevelCodes.Dynamics.finite_grid_quarter_bias_knife_edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L733) | 733 |
+
+Definitions and types:
+
+- `def` [MultiLevelCodes.Dynamics.surfaceBurdenR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L37) (L37)
+- `def` [MultiLevelCodes.Dynamics.decoupledBurdenR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L40) (L40)
+- `def` [MultiLevelCodes.Dynamics.critLambdaR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L43) (L43)
+- `def` [MultiLevelCodes.Dynamics.log2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L84) (L84)
+- `structure` [MultiLevelCodes.Dynamics.CSPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L143) (L143)
+- `def` [MultiLevelCodes.Dynamics.twoIntervalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L208) (L208)
+- `def` [MultiLevelCodes.Dynamics.twoIntervalAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L250) (L250)
+- `def` [MultiLevelCodes.Dynamics.quadAntideriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L255) (L255)
+- `def` [MultiLevelCodes.Dynamics.senderQuadLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L306) (L306)
+- `def` [MultiLevelCodes.Dynamics.probedSenderLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L333) (L333)
+- `def` [MultiLevelCodes.Dynamics.singleGenMissProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L366) (L366)
+- `def` [MultiLevelCodes.Dynamics.randomSurvivalProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L371) (L371)
+- `def` [MultiLevelCodes.Dynamics.absProbedSenderLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L439) (L439)
+- `structure` [MultiLevelCodes.Dynamics.ProbedCSPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L444) (L444)
+- `def` [MultiLevelCodes.Dynamics.probedTwoIntervalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L574) (L574)
+- `def` [MultiLevelCodes.Dynamics.gridPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L693) (L693)
+- `def` [MultiLevelCodes.Dynamics.gridLeftMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L697) (L697)
+- `def` [MultiLevelCodes.Dynamics.gridRightMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean#L701) (L701)
+
+</details>
+
+<a id="module-566c076d0c25"></a>
+
+<details>
+<summary>Learning.lean — 47 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean`
+
+Imports: `MultiLevelCodes.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MultiLevelCodes.Learning.listNatEq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L54) | 54 |
+| [MultiLevelCodes.Learning.memListNat_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L95) | 95 |
+| [MultiLevelCodes.Learning.findUnseen_some_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L131) | 131 |
+| [MultiLevelCodes.Learning.findUnseen_none_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L154) | 154 |
+| [MultiLevelCodes.Learning.findUnseen_some_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L176) | 176 |
+| [MultiLevelCodes.Learning.two_unseen_combinations_exist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L193) | 193 |
+| [MultiLevelCodes.Learning.memorizer_blind_on_unseen_combination](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L222) | 222 |
+| [MultiLevelCodes.Learning.compEncoder_agree_of_atom_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L243) | 243 |
+| [MultiLevelCodes.Learning.compositional_understanding_zero_shot_generalization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L262) | 262 |
+| [MultiLevelCodes.Learning.understanding_vs_memorizer_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L313) | 313 |
+| [MultiLevelCodes.Learning.learnAtom_recovers_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L350) | 350 |
+| [MultiLevelCodes.Learning.learnAtom_fallback_of_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L357) | 357 |
+| [MultiLevelCodes.Learning.mem_map_of_mem_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L365) | 365 |
+| [MultiLevelCodes.Learning.atomicExemplars_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L378) | 378 |
+| [MultiLevelCodes.Learning.mem_atomicExemplars_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L382) | 382 |
+| [MultiLevelCodes.Learning.learnCompEncode_agree_of_atom_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L386) | 386 |
+| [MultiLevelCodes.Learning.learnCompEncode_recovers_all_of_atomic_coverage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L402) | 402 |
+| [MultiLevelCodes.Learning.learnCompEncode_collapses_on_two_omitted_atoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L430) | 430 |
+| [MultiLevelCodes.Learning.flat_language_collapses_under_bottleneck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L454) | 454 |
+| [MultiLevelCodes.Learning.sampled_iterated_learning_survives_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L479) | 479 |
+| [MultiLevelCodes.Learning.iteratedCompTrace_preserves_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L516) | 516 |
+| [MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L526) | 526 |
+| [MultiLevelCodes.Learning.two_lt_pow_add_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L538) | 538 |
+| [MultiLevelCodes.Learning.bottleneck_selects_compositional_over_flat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L566) | 566 |
+| [MultiLevelCodes.Learning.bottleneck_separation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L581) | 581 |
+| [MultiLevelCodes.Learning.symbol_refinement_repairs_blind_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L605) | 605 |
+| [MultiLevelCodes.Learning.repVal_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L650) | 650 |
+| [MultiLevelCodes.Learning.recIterEncode_fallback_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L657) | 657 |
+| [MultiLevelCodes.Learning.recIterEncode_fallback_absorbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L671) | 671 |
+| [MultiLevelCodes.Learning.recIterEncode_omitted_atom_locks_to_fallback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L683) | 683 |
+| [MultiLevelCodes.Learning.recIterEncode_succ_cons_eq_of_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L694) | 694 |
+| [MultiLevelCodes.Learning.exists_add_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L719) | 719 |
+| [MultiLevelCodes.Learning.atomic_homonym_ratchet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L737) | 737 |
+| [MultiLevelCodes.Learning.shared_nucleus_vs_position_specific_primer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L784) | 784 |
+| [MultiLevelCodes.Learning.shared_nucleus_witness_k3_m2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L805) | 805 |
+
+Definitions and types:
+
+- `def` [MultiLevelCodes.Learning.listNatEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L45) (L45)
+- `def` [MultiLevelCodes.Learning.memListNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L88) (L88)
+- `def` [MultiLevelCodes.Learning.findUnseen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L123) (L123)
+- `def` [MultiLevelCodes.Learning.memoCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L212) (L212)
+- `def` [MultiLevelCodes.Learning.altBinaryEnc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L276) (L276)
+- `def` [MultiLevelCodes.Learning.learnAtom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L339) (L339)
+- `def` [MultiLevelCodes.Learning.learnCompEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L346) (L346)
+- `def` [MultiLevelCodes.Learning.atomicExemplars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L375) (L375)
+- `def` [MultiLevelCodes.Learning.recIterEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L464) (L464)
+- `structure` [MultiLevelCodes.Learning.IteratedCompTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L512) (L512)
+- `def` [MultiLevelCodes.Learning.repVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L646) (L646)
+- `def` [MultiLevelCodes.Learning.positionSpecificPrimerCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean#L776) (L776)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

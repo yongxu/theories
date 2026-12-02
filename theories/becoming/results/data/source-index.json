@@ -5175,6 +5175,13 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/deeper/README.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HUMAN-AI-COLEARNING-SA.zh.md": {
+      "title": "反异化人–AI 共学与态势感知：5 分钟动态前门指南（`HumanAICoLearning` × `tools/daoli.py`）",
+      "local_links": [
+        "experiments/human-ai-colearning-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/README.md": {
       "title": "inquiry-root",
       "local_links": [
@@ -7409,6 +7416,88 @@
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/history/results-map-2026-11-23/README.md",
         "tools/daoli.py"
+      ]
+    },
+    "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md": {
+      "title": "道理 / 智慧形式汉字：全图无环释字总谱（Full-Picture Glyph Atlas）",
+      "local_links": [
+        "README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
+        "theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md",
+        "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md",
+        "theories/becoming/DAOLI-SA-CONTEXT.zh.md",
+        "theories/becoming/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/KERNEL.md",
+        "tools/research/daoli_glyph_dag.py"
+      ]
+    },
+    "theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md": {
+      "title": "道理 / 智慧形式汉字：L1–L2–L3 三层无损联动规范（Canonical L2 Lossless Spec）",
+      "local_links": [
+        "README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
+        "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md",
+        "theories/becoming/DAOLI-SA-CONTEXT.zh.md",
+        "theories/becoming/DAOLI-WISDOM-LEXICON.zh.md",
+        "tools/research/daoli_glyph_dag.py"
+      ]
+    },
+    "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md": {
+      "title": "道理原生「字 × 数学」形式内核总览（Native Glyph × Math Kernel）",
+      "local_links": [
+        "README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
+        "theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md",
+        "theories/becoming/DAOLI-SA-CONTEXT.zh.md",
+        "theories/becoming/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/KERNEL.md",
+        "tools/research/daoli_glyph_dag.py"
+      ]
+    },
+    "theories/becoming/DAOLI-SA-CONTEXT.zh.md": {
+      "title": "道理 / 智慧 · 当下态势感知随身操作上下文包（Situational Awareness Context Pack）",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2Periphery.lean",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
+        "theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md",
+        "theories/becoming/DAOLI-WISDOM-LEXICON.zh.md",
+        "tools/daoli.py",
+        "tools/research/daoli_glyph_dag.py"
+      ]
+    },
+    "theories/becoming/DAOLI-WISDOM-LEXICON.zh.md": {
+      "title": "道理 / 智慧古典总谱：198 字正交展开与 4D 地图定位（Classical Wisdom Orthogonal Lexicon）",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
+        "theories/becoming/DAOLI-L2-LOSSLESS-SPEC.zh.md",
+        "theories/becoming/DAOLI-ROSETTA.md",
+        "theories/becoming/DAOLI-SA-CONTEXT.zh.md",
+        "tools/research/daoli_glyph_dag.py"
       ]
     },
     "theories/becoming/HUMAN-AUDIT-GUIDE.md": {
