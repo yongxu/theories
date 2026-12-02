@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -129,10 +130,22 @@ class TestSymbolicFlowLab(unittest.TestCase):
         self.assertEqual(ep_audit["corrective_offered"], 0)
         self.assertEqual(ep_audit["flow_cue_coverage"], 1.0)
 
-        # CRN keys depend solely on (crn_group, seed, role)
-        r_a = sim_core_v4.make_shared_rng("sf4_r5", 9001, "env")
-        r_b = sim_core_v4.make_shared_rng("sf4_r5", 9001, "env")
-        self.assertEqual([r_a.random() for _ in range(10)], [r_b.random() for _ in range(10)])
+        # Verify CRN stream sharing directly INSIDE sim_core_v4.run_episode_v4 calls
+        real_make_rng = sim_core_v4.make_shared_rng
+        recorded: dict[str, list[tuple[str, int, str]]] = {}
+        for arch_name in ("DualPath-LiveDuality", "PureFlow-NoRecal"):
+            calls: list[tuple[str, int, str]] = []
+
+            def _wrapped(crn_group: str, seed: int, role: str, _orig=real_make_rng, _log=calls):
+                _log.append((crn_group, seed, role))
+                return _orig(crn_group, seed, role)
+
+            with patch.object(sim_core_v4, "make_shared_rng", side_effect=_wrapped):
+                sim_core_v4.run_episode_v4(r4, arch_name, 9001)
+            recorded[arch_name] = calls
+
+        self.assertEqual(recorded["DualPath-LiveDuality"], recorded["PureFlow-NoRecal"])
+        self.assertEqual(recorded["DualPath-LiveDuality"], [("sf4_r4", 9001, "env"), ("sf4_r4", 9001, "obs")])
 
     def test_agent_obs_boundary_isolation(self) -> None:
         for cls in (sim_core.AgentObs, sim_core_v3.AgentObsV3, sim_core_v4.AgentObsV4):

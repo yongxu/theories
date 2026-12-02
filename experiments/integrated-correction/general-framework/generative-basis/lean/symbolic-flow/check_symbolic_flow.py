@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from contextlib import nullcontext
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -158,13 +159,37 @@ def module_index(require_all: bool = True) -> dict[str, list[Path]]:
 
 
 def imports_of_bytes(data: bytes) -> list[str]:
-    """Parse all Lean imports (including indented and modifier-prefixed imports) after comment/string stripping (-O-safe)."""
+    """Parse every Lean `import` module name (including indented, modifier-prefixed,
+    and multiple `import` clauses on one line such as `import Init.Prelude import Std`) (-O-safe)."""
     code = mc.strict_code_only(data.decode("utf-8"))
     return [
         m.strip()
-        for m in re.findall(r"^\s*(?:(?:public|private|protected|meta)\s+)*import\s+(.+)$", code, re.M)
+        for m in re.findall(r"\bimport\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_.']*)", code)
         if m.strip()
     ]
+
+
+def sf_step_key(context: list[str], label: str, data: bytes, keys: dict[str, str]) -> str:
+    """Cache key using `imports_of_bytes` so indented, modifier-prefixed, and multi-import
+    dependencies always invalidate parent module and driver keys (-O-safe)."""
+    imported = []
+    for name in imports_of_bytes(data):
+        if name not in keys:
+            require(name.split(".")[0] in EXTERNAL, ("Import without key in cache digest", label, name))
+        imported.append(keys.get(name, name))
+    h = hashlib.sha256()
+    for part in [*context, "runner " + core.RUNNER, label, data, *imported]:
+        bpart = part if isinstance(part, bytes) else str(part).encode("utf-8")
+        h.update(len(bpart).to_bytes(8, "big") + bpart)
+    return h.hexdigest()
+
+
+def sf_module_keys(context: list[str], sources: dict[str, bytes], order: list[str]) -> dict[str, str]:
+    """Compute cache keys for modules in topological `order` using `imports_of_bytes`."""
+    keys: dict[str, str] = {}
+    for name in order:
+        keys[name] = sf_step_key(context, "compile " + name, sources[name], keys)
+    return keys
 
 
 def closure(index: dict[str, list[Path]], root: str = TARGET) -> list[str]:
@@ -551,7 +576,7 @@ def main() -> None:
         command, lean_bin, receipt["lean_resolution"] = core.resolve_lean(HERE, TOOLCHAIN, DEFAULT_LEAN)
         receipt["lean_binary_sha256"] = digest(lean_bin.read_bytes())
         context = [TOOLCHAIN, receipt["lean_binary_sha256"], MATHLIB_REVISION]
-        keys = core.module_keys(context, sources, order)
+        keys = sf_module_keys(context, sources, order)
         origin = {"utc": stamp, "retained": str(retained)}
         steps_lock = threading.Lock()
         short_ver = TOOLCHAIN.split(":")[-1].lstrip("v")
@@ -660,7 +685,7 @@ def main() -> None:
                 return lambda: run(
                     [driver],
                     log,
-                    key=core.step_key(context, driver, text.encode(), keys),
+                    key=sf_step_key(context, driver, text.encode(), keys),
                     driver=driver,
                 )
 

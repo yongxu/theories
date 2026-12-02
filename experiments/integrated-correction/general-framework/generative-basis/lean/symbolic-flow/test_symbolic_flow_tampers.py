@@ -12,11 +12,13 @@ Verifies:
    - injecting a forbidden `Mathlib` import into `SymbolicFlow.Core` or `SymbolicFlow.Mechanisms`
      fails zero-axiom import isolation,
    - injecting a banned `MARKET_WORDS` declaration name (`def profitLeak`) fails `MARKET_WORDS`.
-3. Semantic negative Lean kernel tampers across Core, Mechanisms, Dynamics, and Tripartite:
-   - claiming fallback `auditDraw = 4` still fits inside `reserve = 4` fails Lean,
-   - claiming Firewall 2 allows `FlowLaw` to entail `v = true` fails Lean,
-   - claiming rigid duality survives context shift (`reserve = 1` at `t = 6`) fails Lean,
-   - claiming pure self-refit (`λ = 1`) moves `judgeStationaryOrbit` from `θ₀` to `θ*` fails Lean.
+3. Semantic positive typed `example` assertions & 6 negative Lean kernel tampers across Core, Mechanisms, Dynamics, and Tripartite:
+   - Tamper 1 (`Core`): claiming aligned symbolic interface total burden is `.fin 6` when witness proves `.fin 3`,
+   - Tamper 2 (`Core`): claiming Firewall 2 allows `FlowLaw` to entail normative target `v = true`,
+   - Tamper 3 (`Mechanisms`): claiming `valGatedOrbit` under `hijackedVal` stays `>= 1` at step `3`,
+   - Tamper 4 (`Dynamics`): claiming uncoupled `SymbolicOrgGame` lies in cooperative `SelfGenSet`,
+   - Tamper 5 (`Tripartite`): claiming pure self-refit (`λ = 1`) moves `judgeStationaryOrbit` from `0` to `1`,
+   - Tamper 6 (`Tripartite`): claiming `S_bad` (`writeWeight = 1`) matches `S_good` cooperative `SelfGenSet`.
 """
 from __future__ import annotations
 
@@ -79,12 +81,13 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "def profitLeak : Nat := 1\n").encode())
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "private def hidden : Nat := 1\n").encode())
 
-        # Verify zero-axiom isolation rejects column-1, indented, AND modifier-prefixed Mathlib/Std imports
+        # Verify zero-axiom isolation rejects column-1, indented, modifier-prefixed, AND single-line multi-import Mathlib/Std imports
         for target_mod in ("SymbolicFlow.Core", "SymbolicFlow.Mechanisms"):
             for bad_line in (
                 "import Mathlib.Data.Real.Basic\n",
                 "  import Mathlib.Data.Real.Basic\n",
                 "public import Mathlib.Data.Real.Basic\n",
+                "import Init.Prelude import Std\n",
                 "import Std.Data.HashMap\n",
             ):
                 with tempfile.TemporaryDirectory(prefix="sf-iso-tamper-") as tmp:
@@ -94,6 +97,15 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
                     tampered_index = dict(index)
                     tampered_index[target_mod] = [fake]
                     self.assertRaises(RuntimeError, csf.check_zero_axiom_isolation, tampered_index)
+
+        # Verify cache keys (sf_module_keys) invalidate when Becoming.Frame changes under indented OR public import
+        for import_stmt in ("  import Becoming.Frame\n", "public import Becoming.Frame\n"):
+            srcs_a = {"Becoming.Frame": b"def x := 1\n", "Child": (import_stmt + "def y := x\n").encode("utf-8")}
+            srcs_b = {"Becoming.Frame": b"def x := 2\n", "Child": srcs_a["Child"]}
+            keys_a = csf.sf_module_keys(["t"], srcs_a, ["Becoming.Frame", "Child"])
+            keys_b = csf.sf_module_keys(["t"], srcs_b, ["Becoming.Frame", "Child"])
+            self.assertNotEqual(keys_a["Becoming.Frame"], keys_b["Becoming.Frame"])
+            self.assertNotEqual(keys_a["Child"], keys_b["Child"])
 
 
 class TestSymbolicFlowSemanticTampers(unittest.TestCase):
@@ -123,6 +135,15 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
             "  SymbolicFlow.trust_spiral_two_phase_concrete_witness.2.2.2.2.2.2\n"
             "open OverlappingBoundaries ConstructiveSynthesis.ReflectiveCapture in\n"
             "example :\n"
+            "    ∀ {SymA : Type} (M : SymbolicFlow.CrossBoundaryMismatch SymA),\n"
+            "      M.valA M.benignSym ≠ M.valB M.benignSym ∧\n"
+            "      (Becoming.Viability.Kernel (SymbolicFlow.mismatchReactionProcess M false) grimWarStaticGuard .peace ∧\n"
+            "       ¬ OpenFuture (SymbolicFlow.mismatchReactionProcess M false) peaceTarget .peace) ∧\n"
+            "      (Becoming.Viability.Kernel (SymbolicFlow.mismatchReactionProcess M true) (fun m => m = .peace ∨ m = .deterrenceHold) .peace ∧\n"
+            "       OpenFuture (SymbolicFlow.mismatchReactionProcess M true) peaceTarget .peace) :=\n"
+            "  fun M => SymbolicFlow.cross_boundary_mistrigger_vs_zhige_reopening M\n"
+            "open OverlappingBoundaries ConstructiveSynthesis.ReflectiveCapture in\n"
+            "example :\n"
             "    let M : SymbolicFlow.CrossBoundaryMismatch Bool := ⟨true, fun b => b, fun b => !b, rfl, rfl⟩\n"
             "    ¬ OpenFuture (SymbolicFlow.mismatchReactionProcess M false) peaceTarget .peace ∧\n"
             "    OpenFuture (SymbolicFlow.mismatchReactionProcess M true) peaceTarget .peace :=\n"
@@ -137,8 +158,34 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
             "  SymbolicFlow.symbolicOrgGame_concrete_phase_flip_witness.1\n"
             "open ConstructiveSynthesis.APS in\n"
             "example :\n"
+            "    ∀ (S : SymbolicFlow.TripartiteSpec) (T₀ δ γ l : ℝ)\n"
+            "      (hInit : S.trustGate ≤ T₀)\n"
+            "      (hδ0 : 0 < δ) (hδ1 : δ < 1) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hgl : S.extractGain ≤ l)\n"
+            "      (hEffPos : 0 < SymbolicFlow.effectiveHijackTemptation S.extractGain S.trustPenalty (SymbolicFlow.tripartitePassthrough S)),\n"
+            "      let G : SymbolicFlow.SymbolicOrgGame :=\n"
+            "        ⟨δ, hδ0, hδ1, γ, hγ0, hγ1, S.extractGain, S.hGain, S.trustPenalty, S.hPen, l, hgl⟩\n"
+            "      let specS := G.toGameSpec (SymbolicFlow.tripartitePassthrough S) hEffPos (SymbolicFlow.tripartitePassthrough_nonneg S)\n"
+            "      (SymbolicFlow.writeAccessCap S.trustRenew S.distortionRate < S.writeWeight →\n"
+            "        δ * (1 - γ) < (1 - δ) * SymbolicFlow.effectiveHijackTemptation S.extractGain S.trustPenalty (SymbolicFlow.tripartitePassthrough S) →\n"
+            "        (∃ n : Nat, SymbolicFlow.trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew n < S.trustGate) ∧\n"
+            "        gc2CoopVec specS ∉ SelfGenSet (gc2Game specS) 1) ∧\n"
+            "      (S.writeWeight ≤ SymbolicFlow.writeAccessCap S.trustRenew S.distortionRate →\n"
+            "        (1 - δ) * SymbolicFlow.effectiveHijackTemptation S.extractGain S.trustPenalty (SymbolicFlow.tripartitePassthrough S) ≤ δ * (1 - γ) →\n"
+            "        (∀ t : Nat, S.trustGate ≤ SymbolicFlow.trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew t) ∧\n"
+            "        gc2CoopVec specS ∈ SelfGenSet (gc2Game specS) 1 ∧\n"
+            "        (∃ σC VC, VC [] = gc2CoopVec specS ∧ IsPublicPerfectEq (gc2Game specS) σC VC) ∧\n"
+            "        gc2DefectVec specS ∈ SelfGenSet (gc2Game specS) 1) :=\n"
+            "  SymbolicFlow.tripartite_write_access_and_aps_ppe_dichotomy\n"
+            "open ConstructiveSynthesis.APS in\n"
+            "example :\n"
             "    let S_bad : SymbolicFlow.TripartiteSpec :=\n"
             "      { trustGate := 2, trustRenew := 1, writeWeight := 1, distortionRate := 2,\n"
+            "        extractGain := 1, trustPenalty := 1, accountability := 1,\n"
+            "        hGate := by norm_num, hRenew := by norm_num, hW0 := by norm_num, hW1 := by norm_num,\n"
+            "        hDist := by norm_num, hGain := by norm_num, hPen := by norm_num,\n"
+            "        hAcc0 := by norm_num, hAcc1 := by norm_num }\n"
+            "    let S_good : SymbolicFlow.TripartiteSpec :=\n"
+            "      { trustGate := 2, trustRenew := 1, writeWeight := 1 / 4, distortionRate := 2,\n"
             "        extractGain := 1, trustPenalty := 1, accountability := 1,\n"
             "        hGate := by norm_num, hRenew := by norm_num, hW0 := by norm_num, hW1 := by norm_num,\n"
             "        hDist := by norm_num, hGain := by norm_num, hPen := by norm_num,\n"
@@ -149,8 +196,12 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
             "    let specBad := G.toGameSpec (SymbolicFlow.tripartitePassthrough S_bad)\n"
             "      (by unfold SymbolicFlow.tripartitePassthrough SymbolicFlow.effectiveHijackTemptation; norm_num)\n"
             "      (SymbolicFlow.tripartitePassthrough_nonneg S_bad)\n"
-            "    gc2CoopVec specBad ∉ SelfGenSet (gc2Game specBad) 1 :=\n"
-            "  SymbolicFlow.tripartite_aps_concrete_witness.2.1\n"
+            "    let specGood := G.toGameSpec (SymbolicFlow.tripartitePassthrough S_good)\n"
+            "      (by unfold SymbolicFlow.tripartitePassthrough SymbolicFlow.effectiveHijackTemptation; norm_num)\n"
+            "      (SymbolicFlow.tripartitePassthrough_nonneg S_good)\n"
+            "    gc2CoopVec specBad ∉ SelfGenSet (gc2Game specBad) 1 ∧\n"
+            "    (∃ σC VC, VC [] = gc2CoopVec specGood ∧ IsPublicPerfectEq (gc2Game specGood) σC VC) :=\n"
+            "  ⟨SymbolicFlow.tripartite_aps_concrete_witness.2.1, SymbolicFlow.tripartite_aps_concrete_witness.2.2.2⟩\n"
         )
         self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
 
