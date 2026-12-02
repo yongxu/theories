@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2553,
-    "distinct_byte_contents": 2171,
+    "lean_paths": 2559,
+    "distinct_byte_contents": 2177,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1364
+      "working-source": 1370
     },
-    "working_named_theorem_lemma_occurrences": 43973,
-    "working_explicit_named_declaration_occurrences": 65388,
+    "working_named_theorem_lemma_occurrences": 44066,
+    "working_explicit_named_declaration_occurrences": 65587,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
       "becoming-periphery": 142,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 159,
+      "core": 165,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -18191,7 +18191,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
-      "sha256": "a09790d6191da39154dc8d1aa849ed3c0f7dc5ea0d94c2aa932673a616533bce",
+      "sha256": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -18203,7 +18203,19 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
-      "sha256": "a95a3ab16af94243249180e72ba3462ae4b243a15337c17e138e54dd3aee4f59",
+      "sha256": "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean",
+      "sha256": "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21136,7 +21148,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Core.lean",
-      "sha256": "7dc801e4676c9219a06c3a0c78703cd72b5741bc1733d01349aca34eb83c40e4",
+      "sha256": "d5f3b98eb867172026835683cb4cf0bf40c0a6e1a9f4b5d3ee449f12c21f231f",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21145,7 +21157,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Dynamics.lean",
-      "sha256": "5a82d7363a3b402b0681acdb96680afe4849b36a0fda5110ebac832fa0a58f4b",
+      "sha256": "912feeff7e28137af13e5a770514b48dcee93b0f13231bef6e3d7d39a7d921fc",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21154,7 +21166,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/Learning.lean",
-      "sha256": "bd3c34fd221402f13a8af330857116117696d9cd6bc4606543eb2fe93a6180c5",
+      "sha256": "6d2af41f4e6cc6acdcaaeb0bf58d04891c28f45a05500c227149f60da29c92d3",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -22003,6 +22015,68 @@
         "RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean",
+      "sha256": "b3e463a351da83caed8302b05d841f27d9e99abeb9eb8db77aa89cbfe5e1c684",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean",
+      "sha256": "97245f6db37b961d3abf5d9d35d04b3a981a61597dd799e6459b0b65f194269a",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean",
+      "sha256": "d4a861b1f2ca67ef6913c914913dd5dccaa3f8d8580fa4e14aa2686054dec53c",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean",
+      "sha256": "d21c4c6d6da08fa05a88d2dae03cbfe700d6265b19844324eb1d588f0109c19a",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean",
+      "sha256": "88a0416613833a4e08263ba3b7e3249fcf4669696ce7e90022f5d51c6eb8c6c0",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -107327,6 +107401,896 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8": {
+      "byte_size": 59824,
+      "line_count": 1051,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Continuation",
+        "Becoming.PolyComposition",
+        "Becoming.Pace",
+        "Becoming.PerformativeRecognition",
+        "Becoming.CatalyticBlockViability",
+        "Becoming.LinearGluing",
+        "Becoming.LobFrame",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "GenerativeViability.Core",
+        "OpenOntology.Core",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "«际»",
+          "qualified_name_hint": "Daoli.Native.«际»",
+          "line": 63
+        },
+        {
+          "kind": "abbrev",
+          "name": "«闭»",
+          "qualified_name_hint": "Daoli.Native.«闭»",
+          "line": 66
+        },
+        {
+          "kind": "abbrev",
+          "name": "«同»",
+          "qualified_name_hint": "Daoli.Native.«同»",
+          "line": 70
+        },
+        {
+          "kind": "abbrev",
+          "name": "«界同»",
+          "qualified_name_hint": "Daoli.Native.«界同»",
+          "line": 73
+        },
+        {
+          "kind": "abbrev",
+          "name": "«细»",
+          "qualified_name_hint": "Daoli.Native.«细»",
+          "line": 77
+        },
+        {
+          "kind": "abbrev",
+          "name": "«保序»",
+          "qualified_name_hint": "Daoli.Native.«保序»",
+          "line": 80
+        },
+        {
+          "kind": "abbrev",
+          "name": "«核»",
+          "qualified_name_hint": "Daoli.Native.«核»",
+          "line": 84
+        },
+        {
+          "kind": "abbrev",
+          "name": "«守步»",
+          "qualified_name_hint": "Daoli.Native.«守步»",
+          "line": 88
+        },
+        {
+          "kind": "abbrev",
+          "name": "«及»",
+          "qualified_name_hint": "Daoli.Native.«及»",
+          "line": 92
+        },
+        {
+          "kind": "abbrev",
+          "name": "«所闭»",
+          "qualified_name_hint": "Daoli.Native.«所闭»",
+          "line": 95
+        },
+        {
+          "kind": "abbrev",
+          "name": "«拟确»",
+          "qualified_name_hint": "Daoli.Native.«拟确»",
+          "line": 98
+        },
+        {
+          "kind": "abbrev",
+          "name": "«独»",
+          "qualified_name_hint": "Daoli.Native.«独»",
+          "line": 102
+        },
+        {
+          "kind": "abbrev",
+          "name": "«同际»",
+          "qualified_name_hint": "Daoli.Native.«同际»",
+          "line": 106
+        },
+        {
+          "kind": "abbrev",
+          "name": "«遗»",
+          "qualified_name_hint": "Daoli.Native.«遗»",
+          "line": 109
+        },
+        {
+          "kind": "abbrev",
+          "name": "«言»",
+          "qualified_name_hint": "Daoli.Native.«言»",
+          "line": 113
+        },
+        {
+          "kind": "abbrev",
+          "name": "«全移»",
+          "qualified_name_hint": "Daoli.Native.«全移»",
+          "line": 117
+        },
+        {
+          "kind": "abbrev",
+          "name": "«全序»",
+          "qualified_name_hint": "Daoli.Native.«全序»",
+          "line": 121
+        },
+        {
+          "kind": "abbrev",
+          "name": "«储»",
+          "qualified_name_hint": "Daoli.Native.«储»",
+          "line": 124
+        },
+        {
+          "kind": "abbrev",
+          "name": "«补»",
+          "qualified_name_hint": "Daoli.Native.«补»",
+          "line": 127
+        },
+        {
+          "kind": "abbrev",
+          "name": "«耗»",
+          "qualified_name_hint": "Daoli.Native.«耗»",
+          "line": 130
+        },
+        {
+          "kind": "abbrev",
+          "name": "«窗同»",
+          "qualified_name_hint": "Daoli.Native.«窗同»",
+          "line": 134
+        },
+        {
+          "kind": "abbrev",
+          "name": "«返»",
+          "qualified_name_hint": "Daoli.Native.«返»",
+          "line": 138
+        },
+        {
+          "kind": "abbrev",
+          "name": "«几»",
+          "qualified_name_hint": "Daoli.Native.«几»",
+          "line": 142
+        },
+        {
+          "kind": "abbrev",
+          "name": "«解锁»",
+          "qualified_name_hint": "Daoli.Native.«解锁»",
+          "line": 146
+        },
+        {
+          "kind": "abbrev",
+          "name": "«可撤»",
+          "qualified_name_hint": "Daoli.Native.«可撤»",
+          "line": 150
+        },
+        {
+          "kind": "abbrev",
+          "name": "«升标»",
+          "qualified_name_hint": "Daoli.Native.«升标»",
+          "line": 157
+        },
+        {
+          "kind": "abbrev",
+          "name": "«外补»",
+          "qualified_name_hint": "Daoli.Native.«外补»",
+          "line": 161
+        },
+        {
+          "kind": "abbrev",
+          "name": "«尽»",
+          "qualified_name_hint": "Daoli.Native.«尽»",
+          "line": 165
+        },
+        {
+          "kind": "abbrev",
+          "name": "«自证»",
+          "qualified_name_hint": "Daoli.Native.«自证»",
+          "line": 169
+        },
+        {
+          "kind": "abbrev",
+          "name": "«无全合»",
+          "qualified_name_hint": "Daoli.Native.«无全合»",
+          "line": 173
+        },
+        {
+          "kind": "abbrev",
+          "name": "«借复»",
+          "qualified_name_hint": "Daoli.Native.«借复»",
+          "line": 177
+        },
+        {
+          "kind": "abbrev",
+          "name": "«不封»",
+          "qualified_name_hint": "Daoli.Native.«不封»",
+          "line": 183
+        },
+        {
+          "kind": "abbrev",
+          "name": "«互逆»",
+          "qualified_name_hint": "Daoli.Native.«互逆»",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "unexpandClosed",
+          "qualified_name_hint": "Daoli.Native.unexpandClosed",
+          "line": 222
+        },
+        {
+          "kind": "def",
+          "name": "unexpandAgree",
+          "qualified_name_hint": "Daoli.Native.unexpandAgree",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "unexpandContextEq",
+          "qualified_name_hint": "Daoli.Native.unexpandContextEq",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "unexpandRefines",
+          "qualified_name_hint": "Daoli.Native.unexpandRefines",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "unexpandMonotone",
+          "qualified_name_hint": "Daoli.Native.unexpandMonotone",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "unexpandGfp",
+          "qualified_name_hint": "Daoli.Native.unexpandGfp",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "unexpandGuardBox",
+          "qualified_name_hint": "Daoli.Native.unexpandGuardBox",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "unexpandReach",
+          "qualified_name_hint": "Daoli.Native.unexpandReach",
+          "line": 257
+        },
+        {
+          "kind": "def",
+          "name": "unexpandClosure",
+          "qualified_name_hint": "Daoli.Native.unexpandClosure",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "unexpandExactSummary",
+          "qualified_name_hint": "Daoli.Native.unexpandExactSummary",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "unexpandParamIndep",
+          "qualified_name_hint": "Daoli.Native.unexpandParamIndep",
+          "line": 272
+        },
+        {
+          "kind": "def",
+          "name": "unexpandGap",
+          "qualified_name_hint": "Daoli.Native.unexpandGap",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "unexpandSays",
+          "qualified_name_hint": "Daoli.Native.unexpandSays",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "unexpandMoves",
+          "qualified_name_hint": "Daoli.Native.unexpandMoves",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "unexpandTotalOrder",
+          "qualified_name_hint": "Daoli.Native.unexpandTotalOrder",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "unexpandStorage",
+          "qualified_name_hint": "Daoli.Native.unexpandStorage",
+          "line": 297
+        },
+        {
+          "kind": "def",
+          "name": "unexpandSupply",
+          "qualified_name_hint": "Daoli.Native.unexpandSupply",
+          "line": 302
+        },
+        {
+          "kind": "def",
+          "name": "unexpandDraw",
+          "qualified_name_hint": "Daoli.Native.unexpandDraw",
+          "line": 307
+        },
+        {
+          "kind": "def",
+          "name": "unexpandWindowEq",
+          "qualified_name_hint": "Daoli.Native.unexpandWindowEq",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "unexpandOpenFuture",
+          "qualified_name_hint": "Daoli.Native.unexpandOpenFuture",
+          "line": 317
+        },
+        {
+          "kind": "def",
+          "name": "unexpandClocks",
+          "qualified_name_hint": "Daoli.Native.unexpandClocks",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "unexpandEscapes",
+          "qualified_name_hint": "Daoli.Native.unexpandEscapes",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "unexpandFedFromBeyond",
+          "qualified_name_hint": "Daoli.Native.unexpandFedFromBeyond",
+          "line": 332
+        },
+        {
+          "kind": "def",
+          "name": "unexpandEnds",
+          "qualified_name_hint": "Daoli.Native.unexpandEnds",
+          "line": 337
+        },
+        {
+          "kind": "def",
+          "name": "unexpandLobAt",
+          "qualified_name_hint": "Daoli.Native.unexpandLobAt",
+          "line": 342
+        },
+        {
+          "kind": "def",
+          "name": "unexpandNotSealing",
+          "qualified_name_hint": "Daoli.Native.unexpandNotSealing",
+          "line": 347
+        },
+        {
+          "kind": "def",
+          "name": "unexpandBijection",
+          "qualified_name_hint": "Daoli.Native.unexpandBijection",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "«闭之及»",
+          "qualified_name_hint": "Daoli.Native.«闭之及»",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "«闭即所闭»",
+          "qualified_name_hint": "Daoli.Native.«闭即所闭»",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "«核即自守»",
+          "qualified_name_hint": "Daoli.Native.«核即自守»",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "«核为至大守»",
+          "qualified_name_hint": "Daoli.Native.«核为至大守»",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "«核即全步守»",
+          "qualified_name_hint": "Daoli.Native.«核即全步守»",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "«闭不推»",
+          "qualified_name_hint": "Daoli.Native.«闭不推»",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "«同盲不可两全»",
+          "qualified_name_hint": "Daoli.Native.«同盲不可两全»",
+          "line": 407
+        },
+        {
+          "kind": "theorem",
+          "name": "«同盲三判»",
+          "qualified_name_hint": "Daoli.Native.«同盲三判»",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "«闭证即标闭»",
+          "qualified_name_hint": "Daoli.Native.«闭证即标闭»",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "«拟确即分同»",
+          "qualified_name_hint": "Daoli.Native.«拟确即分同»",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "«宽界必分盲»",
+          "qualified_name_hint": "Daoli.Native.«宽界必分盲»",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "«错局无全序»",
+          "qualified_name_hint": "Daoli.Native.«错局无全序»",
+          "line": 445
+        },
+        {
+          "kind": "theorem",
+          "name": "«限秩必同»",
+          "qualified_name_hint": "Daoli.Native.«限秩必同»",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "«移遗不言»",
+          "qualified_name_hint": "Daoli.Native.«移遗不言»",
+          "line": 457
+        },
+        {
+          "kind": "theorem",
+          "name": "«自指无全言»",
+          "qualified_name_hint": "Daoli.Native.«自指无全言»",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "«限态不尽异»",
+          "qualified_name_hint": "Daoli.Native.«限态不尽异»",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "«步储补耗衡»",
+          "qualified_name_hint": "Daoli.Native.«步储补耗衡»",
+          "line": 479
+        },
+        {
+          "kind": "theorem",
+          "name": "«偶环中和守核»",
+          "qualified_name_hint": "Daoli.Native.«偶环中和守核»",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "«闭核合一»",
+          "qualified_name_hint": "Daoli.Native.«闭核合一»",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "«窗验不证全»",
+          "qualified_name_hint": "Daoli.Native.«窗验不证全»",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "«窗验无常证»",
+          "qualified_name_hint": "Daoli.Native.«窗验无常证»",
+          "line": 542
+        },
+        {
+          "kind": "theorem",
+          "name": "«独不推义»",
+          "qualified_name_hint": "Daoli.Native.«独不推义»",
+          "line": 565
+        },
+        {
+          "kind": "theorem",
+          "name": "«四盲合一»",
+          "qualified_name_hint": "Daoli.Native.«四盲合一»",
+          "line": 583
+        },
+        {
+          "kind": "theorem",
+          "name": "«验独并锁»",
+          "qualified_name_hint": "Daoli.Native.«验独并锁»",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "«察转早于三限»",
+          "qualified_name_hint": "Daoli.Native.«察转早于三限»",
+          "line": 623
+        },
+        {
+          "kind": "theorem",
+          "name": "«撤接保返»",
+          "qualified_name_hint": "Daoli.Native.«撤接保返»",
+          "line": 628
+        },
+        {
+          "kind": "theorem",
+          "name": "«返大于守»",
+          "qualified_name_hint": "Daoli.Native.«返大于守»",
+          "line": 638
+        },
+        {
+          "kind": "theorem",
+          "name": "«复耗必外补»",
+          "qualified_name_hint": "Daoli.Native.«复耗必外补»",
+          "line": 648
+        },
+        {
+          "kind": "theorem",
+          "name": "«并溃序守»",
+          "qualified_name_hint": "Daoli.Native.«并溃序守»",
+          "line": 656
+        },
+        {
+          "kind": "theorem",
+          "name": "«中界在粗细间»",
+          "qualified_name_hint": "Daoli.Native.«中界在粗细间»",
+          "line": 701
+        },
+        {
+          "kind": "theorem",
+          "name": "«常律二限步»",
+          "qualified_name_hint": "Daoli.Native.«常律二限步»",
+          "line": 729
+        },
+        {
+          "kind": "theorem",
+          "name": "«私探破伪»",
+          "qualified_name_hint": "Daoli.Native.«私探破伪»",
+          "line": 735
+        },
+        {
+          "kind": "theorem",
+          "name": "«借复守核»",
+          "qualified_name_hint": "Daoli.Native.«借复守核»",
+          "line": 754
+        },
+        {
+          "kind": "theorem",
+          "name": "«二步逾一步»",
+          "qualified_name_hint": "Daoli.Native.«二步逾一步»",
+          "line": 779
+        },
+        {
+          "kind": "theorem",
+          "name": "«谬证无全合»",
+          "qualified_name_hint": "Daoli.Native.«谬证无全合»",
+          "line": 807
+        },
+        {
+          "kind": "theorem",
+          "name": "«及尽即自证»",
+          "qualified_name_hint": "Daoli.Native.«及尽即自证»",
+          "line": 815
+        },
+        {
+          "kind": "theorem",
+          "name": "«裕足开界无封»",
+          "qualified_name_hint": "Daoli.Native.«裕足开界无封»",
+          "line": 820
+        },
+        {
+          "kind": "theorem",
+          "name": "«码易律不异»",
+          "qualified_name_hint": "Daoli.Native.«码易律不异»",
+          "line": 841
+        },
+        {
+          "kind": "theorem",
+          "name": "«无实皆可推»",
+          "qualified_name_hint": "Daoli.Native.«无实皆可推»",
+          "line": 901
+        },
+        {
+          "kind": "theorem",
+          "name": "«通而不封»",
+          "qualified_name_hint": "Daoli.Native.«通而不封»",
+          "line": 910
+        },
+        {
+          "kind": "theorem",
+          "name": "«四盾判真伪»",
+          "qualified_name_hint": "Daoli.Native.«四盾判真伪»",
+          "line": 941
+        },
+        {
+          "kind": "abbrev",
+          "name": "closed_along_reach",
+          "qualified_name_hint": "Daoli.EN.Core.closed_along_reach",
+          "line": 963
+        },
+        {
+          "kind": "abbrev",
+          "name": "closed_along_closure",
+          "qualified_name_hint": "Daoli.EN.Core.closed_along_closure",
+          "line": 964
+        },
+        {
+          "kind": "abbrev",
+          "name": "gfp_is_fixed",
+          "qualified_name_hint": "Daoli.EN.Core.gfp_is_fixed",
+          "line": 965
+        },
+        {
+          "kind": "abbrev",
+          "name": "gfp_greatest_guard",
+          "qualified_name_hint": "Daoli.EN.Core.gfp_greatest_guard",
+          "line": 966
+        },
+        {
+          "kind": "abbrev",
+          "name": "gfp_iff_all_traces_guard",
+          "qualified_name_hint": "Daoli.EN.Core.gfp_iff_all_traces_guard",
+          "line": 967
+        },
+        {
+          "kind": "abbrev",
+          "name": "closed_not_entails",
+          "qualified_name_hint": "Daoli.EN.Core.closed_not_entails",
+          "line": 968
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotient_blindness_no_exact_cert",
+          "qualified_name_hint": "Daoli.EN.Core.quotient_blindness_no_exact_cert",
+          "line": 969
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotient_blindness_trilemma",
+          "qualified_name_hint": "Daoli.EN.Core.quotient_blindness_trilemma",
+          "line": 970
+        },
+        {
+          "kind": "abbrev",
+          "name": "closed_cert_iff_target_closed",
+          "qualified_name_hint": "Daoli.EN.Core.closed_cert_iff_target_closed",
+          "line": 971
+        },
+        {
+          "kind": "abbrev",
+          "name": "exact_summary_iff_fibers",
+          "qualified_name_hint": "Daoli.EN.Core.exact_summary_iff_fibers",
+          "line": 972
+        },
+        {
+          "kind": "abbrev",
+          "name": "widening_refines_separates",
+          "qualified_name_hint": "Daoli.EN.Core.widening_refines_separates",
+          "line": 973
+        },
+        {
+          "kind": "abbrev",
+          "name": "crossed_contexts_refute_total_order",
+          "qualified_name_hint": "Daoli.EN.Core.crossed_contexts_refute_total_order",
+          "line": 974
+        },
+        {
+          "kind": "abbrev",
+          "name": "bounded_rank_stabilizes",
+          "qualified_name_hint": "Daoli.EN.Core.bounded_rank_stabilizes",
+          "line": 975
+        },
+        {
+          "kind": "abbrev",
+          "name": "diagonal_gap_unsaid",
+          "qualified_name_hint": "Daoli.EN.Core.diagonal_gap_unsaid",
+          "line": 976
+        },
+        {
+          "kind": "abbrev",
+          "name": "claims_incomplete",
+          "qualified_name_hint": "Daoli.EN.Core.claims_incomplete",
+          "line": 977
+        },
+        {
+          "kind": "abbrev",
+          "name": "finite_stock_unheld",
+          "qualified_name_hint": "Daoli.EN.Core.finite_stock_unheld",
+          "line": 978
+        },
+        {
+          "kind": "abbrev",
+          "name": "nat_stretch_balance",
+          "qualified_name_hint": "Daoli.EN.Core.nat_stretch_balance",
+          "line": 979
+        },
+        {
+          "kind": "abbrev",
+          "name": "cyclic_pair_neutral_gfp",
+          "qualified_name_hint": "Daoli.EN.Core.cyclic_pair_neutral_gfp",
+          "line": 980
+        },
+        {
+          "kind": "abbrev",
+          "name": "closed_gfp_dissipative_unification",
+          "qualified_name_hint": "Daoli.EN.Core.closed_gfp_dissipative_unification",
+          "line": 981
+        },
+        {
+          "kind": "abbrev",
+          "name": "finite_prefix_monitor_cannot_certify_eternal",
+          "qualified_name_hint": "Daoli.EN.Core.finite_prefix_monitor_cannot_certify_eternal",
+          "line": 982
+        },
+        {
+          "kind": "abbrev",
+          "name": "finite_prefix_no_green_light_witness",
+          "qualified_name_hint": "Daoli.EN.Core.finite_prefix_no_green_light_witness",
+          "line": 983
+        },
+        {
+          "kind": "abbrev",
+          "name": "paramIndep_cannot_entail_target",
+          "qualified_name_hint": "Daoli.EN.Core.paramIndep_cannot_entail_target",
+          "line": 984
+        },
+        {
+          "kind": "abbrev",
+          "name": "four_blindnesses_unified",
+          "qualified_name_hint": "Daoli.EN.Core.four_blindnesses_unified",
+          "line": 985
+        },
+        {
+          "kind": "abbrev",
+          "name": "dual_firewall_joint_lock",
+          "qualified_name_hint": "Daoli.EN.Core.dual_firewall_joint_lock",
+          "line": 986
+        },
+        {
+          "kind": "abbrev",
+          "name": "reflective_competing_clocks_iff",
+          "qualified_name_hint": "Daoli.EN.Core.reflective_competing_clocks_iff",
+          "line": 987
+        },
+        {
+          "kind": "abbrev",
+          "name": "revocable_handoff_preserves_open_future",
+          "qualified_name_hint": "Daoli.EN.Core.revocable_handoff_preserves_open_future",
+          "line": 988
+        },
+        {
+          "kind": "abbrev",
+          "name": "open_future_strictly_stronger_than_safety",
+          "qualified_name_hint": "Daoli.EN.Core.open_future_strictly_stronger_than_safety",
+          "line": 989
+        },
+        {
+          "kind": "abbrev",
+          "name": "fed_from_beyond",
+          "qualified_name_hint": "Daoli.EN.Core.fed_from_beyond",
+          "line": 990
+        },
+        {
+          "kind": "abbrev",
+          "name": "concurrent_serial_dichotomy",
+          "qualified_name_hint": "Daoli.EN.Core.concurrent_serial_dichotomy",
+          "line": 991
+        },
+        {
+          "kind": "abbrev",
+          "name": "boundary_sweet_spot_sandwich",
+          "qualified_name_hint": "Daoli.EN.Core.boundary_sweet_spot_sandwich",
+          "line": 992
+        },
+        {
+          "kind": "abbrev",
+          "name": "pace_law",
+          "qualified_name_hint": "Daoli.EN.Core.pace_law",
+          "line": 993
+        },
+        {
+          "kind": "abbrev",
+          "name": "private_challenge_catches_facade_before_collapse",
+          "qualified_name_hint": "Daoli.EN.Core.private_challenge_catches_facade_before_collapse",
+          "line": 994
+        },
+        {
+          "kind": "abbrev",
+          "name": "catalytic_block_gfp_viability",
+          "qualified_name_hint": "Daoli.EN.Core.catalytic_block_gfp_viability",
+          "line": 995
+        },
+        {
+          "kind": "abbrev",
+          "name": "catalytic_stride_two_strict_separation",
+          "qualified_name_hint": "Daoli.EN.Core.catalytic_stride_two_strict_separation",
+          "line": 996
+        },
+        {
+          "kind": "abbrev",
+          "name": "contradicts_noGlobal",
+          "qualified_name_hint": "Daoli.EN.Core.contradicts_noGlobal",
+          "line": 997
+        },
+        {
+          "kind": "abbrev",
+          "name": "lobAt_iff",
+          "qualified_name_hint": "Daoli.EN.Core.lobAt_iff",
+          "line": 998
+        },
+        {
+          "kind": "abbrev",
+          "name": "open_ontology_universal_non_sealing",
+          "qualified_name_hint": "Daoli.EN.Core.open_ontology_universal_non_sealing",
+          "line": 999
+        },
+        {
+          "kind": "abbrev",
+          "name": "symbol_relabeling_preserves_invariants",
+          "qualified_name_hint": "Daoli.EN.Core.symbol_relabeling_preserves_invariants",
+          "line": 1000
+        },
+        {
+          "kind": "abbrev",
+          "name": "vacuous_premise_entails_anything",
+          "qualified_name_hint": "Daoli.EN.Core.vacuous_premise_entails_anything",
+          "line": 1001
+        },
+        {
+          "kind": "abbrev",
+          "name": "coherent_yet_unsealed",
+          "qualified_name_hint": "Daoli.EN.Core.coherent_yet_unsealed",
+          "line": 1002
+        },
+        {
+          "kind": "abbrev",
+          "name": "four_gates_against_fake_symbol_systems",
+          "qualified_name_hint": "Daoli.EN.Core.four_gates_against_fake_symbol_systems",
+          "line": 1003
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 74,
+        "def": 27,
+        "theorem": 41
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 41
     },
     "1f979f1b275c51a98147a31a984a32859a0470710ec16f232134537a30db9860": {
       "byte_size": 86135,
@@ -257939,347 +258903,6 @@
       },
       "print_axioms_commands": 7
     },
-    "5a82d7363a3b402b0681acdb96680afe4849b36a0fda5110ebac832fa0a58f4b": {
-      "byte_size": 39584,
-      "line_count": 783,
-      "imports": [
-        "MultiLevelCodes.Core",
-        "MultiLevelCodes.Learning",
-        "Mathlib.Data.Real.Basic",
-        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
-        "Mathlib.Data.Real.Archimedean",
-        "Mathlib.Tactic.Linarith",
-        "Mathlib.Tactic.Ring",
-        "Mathlib.Tactic.Positivity"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "surfaceBurdenR",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.surfaceBurdenR",
-          "line": 37
-        },
-        {
-          "kind": "def",
-          "name": "decoupledBurdenR",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.decoupledBurdenR",
-          "line": 40
-        },
-        {
-          "kind": "def",
-          "name": "critLambdaR",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.critLambdaR",
-          "line": 43
-        },
-        {
-          "kind": "theorem",
-          "name": "real_decoupling_critical_rate",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.real_decoupling_critical_rate",
-          "line": 50
-        },
-        {
-          "kind": "theorem",
-          "name": "real_zero_drift_always_favors_surface",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.real_zero_drift_always_favors_surface",
-          "line": 73
-        },
-        {
-          "kind": "def",
-          "name": "log2",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2",
-          "line": 84
-        },
-        {
-          "kind": "theorem",
-          "name": "log2_pow_nat",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_pow_nat",
-          "line": 86
-        },
-        {
-          "kind": "theorem",
-          "name": "log2_ge_one_of_ge_two",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_ge_one_of_ge_two",
-          "line": 92
-        },
-        {
-          "kind": "theorem",
-          "name": "flat_hierarchy_log_bits_vs_compositional",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.flat_hierarchy_log_bits_vs_compositional",
-          "line": 104
-        },
-        {
-          "kind": "theorem",
-          "name": "log2_two_eq_one",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_two_eq_one",
-          "line": 126
-        },
-        {
-          "kind": "theorem",
-          "name": "log_bits_concrete_witness",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.log_bits_concrete_witness",
-          "line": 132
-        },
-        {
-          "kind": "structure",
-          "name": "CSPartition",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.CSPartition",
-          "line": 143
-        },
-        {
-          "kind": "theorem",
-          "name": "crawford_sobel_closed_form",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_closed_form",
-          "line": 152
-        },
-        {
-          "kind": "theorem",
-          "name": "crawford_sobel_partition_ceiling",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_partition_ceiling",
-          "line": 182
-        },
-        {
-          "kind": "theorem",
-          "name": "crawford_sobel_quarter_bias_forces_babbling",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_quarter_bias_forces_babbling",
-          "line": 197
-        },
-        {
-          "kind": "def",
-          "name": "twoIntervalBoundary",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoIntervalBoundary",
-          "line": 208
-        },
-        {
-          "kind": "theorem",
-          "name": "crawford_sobel_two_interval_exists",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_two_interval_exists",
-          "line": 218
-        },
-        {
-          "kind": "def",
-          "name": "twoIntervalAction",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoIntervalAction",
-          "line": 250
-        },
-        {
-          "kind": "def",
-          "name": "quadAntideriv",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.quadAntideriv",
-          "line": 255
-        },
-        {
-          "kind": "theorem",
-          "name": "quadIntervalLoss_eq_midpoint_plus_variance",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.quadIntervalLoss_eq_midpoint_plus_variance",
-          "line": 260
-        },
-        {
-          "kind": "theorem",
-          "name": "twoInterval_receiver_best_response",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoInterval_receiver_best_response",
-          "line": 268
-        },
-        {
-          "kind": "def",
-          "name": "senderQuadLoss",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.senderQuadLoss",
-          "line": 306
-        },
-        {
-          "kind": "theorem",
-          "name": "twoInterval_sender_incentive_compatible",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoInterval_sender_incentive_compatible",
-          "line": 312
-        },
-        {
-          "kind": "def",
-          "name": "probedSenderLoss",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probedSenderLoss",
-          "line": 333
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_quadratic_loss_effective_bias",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_quadratic_loss_effective_bias",
-          "line": 340
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_truthful_once_double_bias",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_truthful_once_double_bias",
-          "line": 346
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_effective_bias_below_quarter_iff",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff",
-          "line": 358
-        },
-        {
-          "kind": "def",
-          "name": "singleGenMissProb",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.singleGenMissProb",
-          "line": 366
-        },
-        {
-          "kind": "def",
-          "name": "randomSurvivalProb",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.randomSurvivalProb",
-          "line": 371
-        },
-        {
-          "kind": "theorem",
-          "name": "singleGenMissProb_pos_and_lt_one",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.singleGenMissProb_pos_and_lt_one",
-          "line": 374
-        },
-        {
-          "kind": "theorem",
-          "name": "random_sampling_survival_decays_geometrically",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.random_sampling_survival_decays_geometrically",
-          "line": 395
-        },
-        {
-          "kind": "theorem",
-          "name": "random_sampling_vs_primer_separation",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.random_sampling_vs_primer_separation",
-          "line": 419
-        },
-        {
-          "kind": "def",
-          "name": "absProbedSenderLoss",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.absProbedSenderLoss",
-          "line": 439
-        },
-        {
-          "kind": "structure",
-          "name": "ProbedCSPartition",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.ProbedCSPartition",
-          "line": 444
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_cs_indifference_step",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_indifference_step",
-          "line": 458
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_cs_step_gap_ge",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_step_gap_ge",
-          "line": 475
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_cs_step_diff_ge",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_step_diff_ge",
-          "line": 504
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_cs_boundary_lower_bound",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_boundary_lower_bound",
-          "line": 517
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_below_two_bias_caps_resolution",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_below_two_bias_caps_resolution",
-          "line": 535
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_mc3_point_caps_at_two",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two",
-          "line": 549
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_collapse_below_escape_threshold",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold",
-          "line": 561
-        },
-        {
-          "kind": "def",
-          "name": "probedTwoIntervalBoundary",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probedTwoIntervalBoundary",
-          "line": 574
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_two_interval_exact_equilibrium",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_two_interval_exact_equilibrium",
-          "line": 583
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_mc3_two_interval_numbers",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_mc3_two_interval_numbers",
-          "line": 631
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_strict_global_truthful_of_ge_two_bias",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias",
-          "line": 643
-        },
-        {
-          "kind": "theorem",
-          "name": "probed_global_truthful_iff",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_global_truthful_iff",
-          "line": 671
-        },
-        {
-          "kind": "def",
-          "name": "gridPoint",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridPoint",
-          "line": 693
-        },
-        {
-          "kind": "def",
-          "name": "gridLeftMean",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridLeftMean",
-          "line": 697
-        },
-        {
-          "kind": "def",
-          "name": "gridRightMean",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridRightMean",
-          "line": 701
-        },
-        {
-          "kind": "theorem",
-          "name": "grid_left_block_sum_eq",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.grid_left_block_sum_eq",
-          "line": 704
-        },
-        {
-          "kind": "theorem",
-          "name": "grid_right_block_sum_eq",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.grid_right_block_sum_eq",
-          "line": 716
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_grid_quarter_bias_knife_edge",
-          "qualified_name_hint": "MultiLevelCodes.Dynamics.finite_grid_quarter_bias_knife_edge",
-          "line": 733
-        }
-      ],
-      "declaration_counts": {
-        "def": 16,
-        "structure": 2,
-        "theorem": 34
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "5a8a2765ca5ede5dbf66071c18c80e960fd270009ba42ff30b02312b870ffa8b": {
       "byte_size": 27994,
       "line_count": 506,
@@ -267890,6 +268513,297 @@
         "unsafe": []
       },
       "print_axioms_commands": 0
+    },
+    "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008": {
+      "byte_size": 15557,
+      "line_count": 316,
+      "imports": [
+        "ConstructiveSynthesis.PartialObsSynthesis",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.ExponentialBarrierCrossing",
+        "ConstructiveSynthesis.NonStationarySGDTracking"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "«信核»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«信核»",
+          "line": 39
+        },
+        {
+          "kind": "abbrev",
+          "name": "«守策»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«守策»",
+          "line": 43
+        },
+        {
+          "kind": "abbrev",
+          "name": "«自复»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«自复»",
+          "line": 48
+        },
+        {
+          "kind": "abbrev",
+          "name": "«共衡»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«共衡»",
+          "line": 54
+        },
+        {
+          "kind": "abbrev",
+          "name": "«折限»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«折限»",
+          "line": 60
+        },
+        {
+          "kind": "abbrev",
+          "name": "«阶率»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«阶率»",
+          "line": 63
+        },
+        {
+          "kind": "abbrev",
+          "name": "«穿障»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«穿障»",
+          "line": 69
+        },
+        {
+          "kind": "abbrev",
+          "name": "«止时»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«止时»",
+          "line": 73
+        },
+        {
+          "kind": "abbrev",
+          "name": "«误熵»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«误熵»",
+          "line": 79
+        },
+        {
+          "kind": "abbrev",
+          "name": "«极熵»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«极熵»",
+          "line": 82
+        },
+        {
+          "kind": "abbrev",
+          "name": "«步缩»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«步缩»",
+          "line": 87
+        },
+        {
+          "kind": "abbrev",
+          "name": "«追核»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«追核»",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "unexpandWinBelief",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandWinBelief",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "unexpandSafeFrom",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandSafeFrom",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "unexpandSelfGen",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandSelfGen",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "unexpandPPE",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandPPE",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "unexpandDeltaCrit",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandDeltaCrit",
+          "line": 130
+        },
+        {
+          "kind": "def",
+          "name": "unexpandTreeProb",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandTreeProb",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "unexpandCrossed",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandCrossed",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "unexpandExpectedStop",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandExpectedStop",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "unexpandBinKL",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandBinKL",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "unexpandMaxKL",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandMaxKL",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "unexpandContractRate",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandContractRate",
+          "line": 160
+        },
+        {
+          "kind": "def",
+          "name": "unexpandTrackingKernel",
+          "qualified_name_hint": "Daoli.NativeSynthesis.unexpandTrackingKernel",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "«守信即有策»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«守信即有策»",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "«余足探乃守»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«余足探乃守»",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "«自复即共衡»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«自复即共衡»",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "«单偏止多偏»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«单偏止多偏»",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "«折足自协»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«折足自协»",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "«正鞅随限误»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«正鞅随限误»",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "«止时下界熵»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«止时下界熵»",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "«势障限穿率»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«势障限穿率»",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "«协步界守核»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«协步界守核»",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "«逾步必逸»",
+          "qualified_name_hint": "Daoli.NativeSynthesis.«逾步必逸»",
+          "line": 270
+        },
+        {
+          "kind": "abbrev",
+          "name": "winningBelief_iff_exists_safe_obs_policy",
+          "qualified_name_hint": "EN.Synthesis.winningBelief_iff_exists_safe_obs_policy",
+          "line": 290
+        },
+        {
+          "kind": "abbrev",
+          "name": "probe_resolution_reserve_iff",
+          "qualified_name_hint": "EN.Synthesis.probe_resolution_reserve_iff",
+          "line": 291
+        },
+        {
+          "kind": "abbrev",
+          "name": "mem_selfGenSet_iff_ppe",
+          "qualified_name_hint": "EN.Synthesis.mem_selfGenSet_iff_ppe",
+          "line": 292
+        },
+        {
+          "kind": "abbrev",
+          "name": "one_shot_deviation_principle",
+          "qualified_name_hint": "EN.Synthesis.one_shot_deviation_principle",
+          "line": 293
+        },
+        {
+          "kind": "abbrev",
+          "name": "coop_in_selfGenSet_iff_ge_crit",
+          "qualified_name_hint": "EN.Synthesis.coop_in_selfGenSet_iff_ge_crit",
+          "line": 294
+        },
+        {
+          "kind": "abbrev",
+          "name": "anytime_ville_inequality",
+          "qualified_name_hint": "EN.Synthesis.anytime_ville_inequality",
+          "line": 295
+        },
+        {
+          "kind": "abbrev",
+          "name": "wald_chernoff_lower_bound",
+          "qualified_name_hint": "EN.Synthesis.wald_chernoff_lower_bound",
+          "line": 296
+        },
+        {
+          "kind": "abbrev",
+          "name": "crossing_le_exp_of_dvObjective",
+          "qualified_name_hint": "EN.Synthesis.crossing_le_exp_of_dvObjective",
+          "line": 297
+        },
+        {
+          "kind": "abbrev",
+          "name": "moving_target_sgd_certifies_kernel",
+          "qualified_name_hint": "EN.Synthesis.moving_target_sgd_certifies_kernel",
+          "line": 298
+        },
+        {
+          "kind": "abbrev",
+          "name": "sgd_overshoot_diverges_wall",
+          "qualified_name_hint": "EN.Synthesis.sgd_overshoot_diverges_wall",
+          "line": 299
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 22,
+        "def": 12,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 10
     },
     "5d3a4c3b0bf127012c7857b12e6f0a04f10b39f71c4dcfa65de5993d4696f903": {
       "byte_size": 2194,
@@ -314709,6 +315623,328 @@
       },
       "print_axioms_commands": 19
     },
+    "6d2af41f4e6cc6acdcaaeb0bf58d04891c28f45a05500c227149f60da29c92d3": {
+      "byte_size": 45508,
+      "line_count": 863,
+      "imports": [
+        "MultiLevelCodes.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "listNatEq",
+          "qualified_name_hint": "MultiLevelCodes.Learning.listNatEq",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "listNatEq_iff",
+          "qualified_name_hint": "MultiLevelCodes.Learning.listNatEq_iff",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "memListNat",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memListNat",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "memListNat_iff",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memListNat_iff",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "findUnseen",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "findUnseen_some_spec",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_some_spec",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "findUnseen_none_subset",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_none_subset",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "findUnseen_some_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_some_of_lt",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "two_unseen_combinations_exist",
+          "qualified_name_hint": "MultiLevelCodes.Learning.two_unseen_combinations_exist",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "memoCode",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memoCode",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "memorizer_blind_on_unseen_combination",
+          "qualified_name_hint": "MultiLevelCodes.Learning.memorizer_blind_on_unseen_combination",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "compEncoder_agree_of_atom_agree",
+          "qualified_name_hint": "MultiLevelCodes.Learning.compEncoder_agree_of_atom_agree",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_understanding_zero_shot_generalization",
+          "qualified_name_hint": "MultiLevelCodes.Learning.compositional_understanding_zero_shot_generalization",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "altBinaryEnc",
+          "qualified_name_hint": "MultiLevelCodes.Learning.altBinaryEnc",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "understanding_vs_memorizer_witness",
+          "qualified_name_hint": "MultiLevelCodes.Learning.understanding_vs_memorizer_witness",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "learnAtom",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom",
+          "line": 339
+        },
+        {
+          "kind": "def",
+          "name": "learnCompEncode",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "learnAtom_recovers_of_mem",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom_recovers_of_mem",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "learnAtom_fallback_of_not_mem",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom_fallback_of_not_mem",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_map_of_mem_list",
+          "qualified_name_hint": "MultiLevelCodes.Learning.mem_map_of_mem_list",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "atomicExemplars",
+          "qualified_name_hint": "MultiLevelCodes.Learning.atomicExemplars",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "atomicExemplars_length",
+          "qualified_name_hint": "MultiLevelCodes.Learning.atomicExemplars_length",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_atomicExemplars_of_le",
+          "qualified_name_hint": "MultiLevelCodes.Learning.mem_atomicExemplars_of_le",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "learnCompEncode_agree_of_atom_agree",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_agree_of_atom_agree",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "learnCompEncode_recovers_all_of_atomic_coverage",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_recovers_all_of_atomic_coverage",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "learnCompEncode_collapses_on_two_omitted_atoms",
+          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_collapses_on_two_omitted_atoms",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_language_collapses_under_bottleneck",
+          "qualified_name_hint": "MultiLevelCodes.Learning.flat_language_collapses_under_bottleneck",
+          "line": 454
+        },
+        {
+          "kind": "def",
+          "name": "recIterEncode",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "sampled_iterated_learning_survives_forever",
+          "qualified_name_hint": "MultiLevelCodes.Learning.sampled_iterated_learning_survives_forever",
+          "line": 479
+        },
+        {
+          "kind": "structure",
+          "name": "IteratedCompTrace",
+          "qualified_name_hint": "MultiLevelCodes.Learning.IteratedCompTrace",
+          "line": 512
+        },
+        {
+          "kind": "theorem",
+          "name": "iteratedCompTrace_preserves_atom",
+          "qualified_name_hint": "MultiLevelCodes.Learning.iteratedCompTrace_preserves_atom",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_language_survives_bottleneck_forever",
+          "qualified_name_hint": "MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever",
+          "line": 526
+        },
+        {
+          "kind": "theorem",
+          "name": "two_lt_pow_add_two",
+          "qualified_name_hint": "MultiLevelCodes.Learning.two_lt_pow_add_two",
+          "line": 538
+        },
+        {
+          "kind": "theorem",
+          "name": "bottleneck_selects_compositional_over_flat",
+          "qualified_name_hint": "MultiLevelCodes.Learning.bottleneck_selects_compositional_over_flat",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "bottleneck_separation_witness",
+          "qualified_name_hint": "MultiLevelCodes.Learning.bottleneck_separation_witness",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "symbol_refinement_repairs_blind_split",
+          "qualified_name_hint": "MultiLevelCodes.Learning.symbol_refinement_repairs_blind_split",
+          "line": 605
+        },
+        {
+          "kind": "def",
+          "name": "splitObsStage",
+          "qualified_name_hint": "MultiLevelCodes.Learning.splitObsStage",
+          "line": 645
+        },
+        {
+          "kind": "def",
+          "name": "splitObsRefining",
+          "qualified_name_hint": "MultiLevelCodes.Learning.splitObsRefining",
+          "line": 662
+        },
+        {
+          "kind": "theorem",
+          "name": "open_refinement_discovers_blind_pair",
+          "qualified_name_hint": "MultiLevelCodes.Learning.open_refinement_discovers_blind_pair",
+          "line": 674
+        },
+        {
+          "kind": "def",
+          "name": "repVal",
+          "qualified_name_hint": "MultiLevelCodes.Learning.repVal",
+          "line": 699
+        },
+        {
+          "kind": "theorem",
+          "name": "repVal_length",
+          "qualified_name_hint": "MultiLevelCodes.Learning.repVal_length",
+          "line": 703
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_fallback_step",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_fallback_step",
+          "line": 710
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_fallback_absorbing",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_fallback_absorbing",
+          "line": 724
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_omitted_atom_locks_to_fallback",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_omitted_atom_locks_to_fallback",
+          "line": 736
+        },
+        {
+          "kind": "theorem",
+          "name": "recIterEncode_succ_cons_eq_of_singleton",
+          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_succ_cons_eq_of_singleton",
+          "line": 747
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_add_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Learning.exists_add_of_lt",
+          "line": 772
+        },
+        {
+          "kind": "theorem",
+          "name": "atomic_homonym_ratchet",
+          "qualified_name_hint": "MultiLevelCodes.Learning.atomic_homonym_ratchet",
+          "line": 790
+        },
+        {
+          "kind": "def",
+          "name": "positionSpecificPrimerCount",
+          "qualified_name_hint": "MultiLevelCodes.Learning.positionSpecificPrimerCount",
+          "line": 829
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_nucleus_vs_position_specific_primer",
+          "qualified_name_hint": "MultiLevelCodes.Learning.shared_nucleus_vs_position_specific_primer",
+          "line": 837
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_nucleus_witness_k3_m2",
+          "qualified_name_hint": "MultiLevelCodes.Learning.shared_nucleus_witness_k3_m2",
+          "line": 858
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "structure": 1,
+        "theorem": 36
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "6d46ebb218f038139dfff7028af0e4df96c60850b0e3895446c66062a76a1f9e": {
       "byte_size": 6263,
       "line_count": 132,
@@ -355628,533 +356864,6 @@
       },
       "print_axioms_commands": 0
     },
-    "7dc801e4676c9219a06c3a0c78703cd72b5741bc1733d01349aca34eb83c40e4": {
-      "byte_size": 61064,
-      "line_count": 1202,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.FiniteCounting",
-        "Becoming.JoiningCodes",
-        "Becoming.SharedCodes",
-        "Becoming.PerformativeRecognition",
-        "Becoming.EvaluativeIndependence",
-        "OpenOntology.Core"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "exactProtocol_alphabet_lower_bound",
-          "qualified_name_hint": "MultiLevelCodes.Core.exactProtocol_alphabet_lower_bound",
-          "line": 65
-        },
-        {
-          "kind": "theorem",
-          "name": "alphabet_too_small_forces_blindness",
-          "qualified_name_hint": "MultiLevelCodes.Core.alphabet_too_small_forces_blindness",
-          "line": 80
-        },
-        {
-          "kind": "structure",
-          "name": "MinimalCanonicalCode",
-          "qualified_name_hint": "MultiLevelCodes.Core.MinimalCanonicalCode",
-          "line": 90
-        },
-        {
-          "kind": "theorem",
-          "name": "minimalCode_universal_factorization",
-          "qualified_name_hint": "MultiLevelCodes.Core.minimalCode_universal_factorization",
-          "line": 101
-        },
-        {
-          "kind": "theorem",
-          "name": "minimalCodes_unique_up_to_iso",
-          "qualified_name_hint": "MultiLevelCodes.Core.minimalCodes_unique_up_to_iso",
-          "line": 122
-        },
-        {
-          "kind": "theorem",
-          "name": "communication_sweet_spot_sandwich",
-          "qualified_name_hint": "MultiLevelCodes.Core.communication_sweet_spot_sandwich",
-          "line": 149
-        },
-        {
-          "kind": "def",
-          "name": "triLive",
-          "qualified_name_hint": "MultiLevelCodes.Core.triLive",
-          "line": 178
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_ne_of_lt",
-          "qualified_name_hint": "MultiLevelCodes.Core.nat_ne_of_lt",
-          "line": 180
-        },
-        {
-          "kind": "theorem",
-          "name": "triSep",
-          "qualified_name_hint": "MultiLevelCodes.Core.triSep",
-          "line": 183
-        },
-        {
-          "kind": "theorem",
-          "name": "triExact",
-          "qualified_name_hint": "MultiLevelCodes.Core.triExact",
-          "line": 201
-        },
-        {
-          "kind": "theorem",
-          "name": "sweetSpot_concrete_witness",
-          "qualified_name_hint": "MultiLevelCodes.Core.sweetSpot_concrete_witness",
-          "line": 206
-        },
-        {
-          "kind": "inductive",
-          "name": "TriState",
-          "qualified_name_hint": "MultiLevelCodes.Core.TriState",
-          "line": 225
-        },
-        {
-          "kind": "def",
-          "name": "TriState.coarseBool",
-          "qualified_name_hint": "MultiLevelCodes.Core.TriState.coarseBool",
-          "line": 230
-        },
-        {
-          "kind": "theorem",
-          "name": "triState_sep",
-          "qualified_name_hint": "MultiLevelCodes.Core.triState_sep",
-          "line": 235
-        },
-        {
-          "kind": "theorem",
-          "name": "sweetSpot_finite_carrier_witness",
-          "qualified_name_hint": "MultiLevelCodes.Core.sweetSpot_finite_carrier_witness",
-          "line": 249
-        },
-        {
-          "kind": "def",
-          "name": "levelLive",
-          "qualified_name_hint": "MultiLevelCodes.Core.levelLive",
-          "line": 272
-        },
-        {
-          "kind": "theorem",
-          "name": "list_eq_of_getNat_eq",
-          "qualified_name_hint": "MultiLevelCodes.Core.list_eq_of_getNat_eq",
-          "line": 275
-        },
-        {
-          "kind": "theorem",
-          "name": "levelContextEq_implies_eq",
-          "qualified_name_hint": "MultiLevelCodes.Core.levelContextEq_implies_eq",
-          "line": 293
-        },
-        {
-          "kind": "theorem",
-          "name": "allWords_context_separated_aux",
-          "qualified_name_hint": "MultiLevelCodes.Core.allWords_context_separated_aux",
-          "line": 299
-        },
-        {
-          "kind": "theorem",
-          "name": "allWords_context_separated",
-          "qualified_name_hint": "MultiLevelCodes.Core.allWords_context_separated",
-          "line": 309
-        },
-        {
-          "kind": "theorem",
-          "name": "flat_hierarchy_alphabet_exponential_lower_bound",
-          "qualified_name_hint": "MultiLevelCodes.Core.flat_hierarchy_alphabet_exponential_lower_bound",
-          "line": 318
-        },
-        {
-          "kind": "theorem",
-          "name": "lt_two_pow",
-          "qualified_name_hint": "MultiLevelCodes.Core.lt_two_pow",
-          "line": 328
-        },
-        {
-          "kind": "theorem",
-          "name": "pow_le_pow_left_nat",
-          "qualified_name_hint": "MultiLevelCodes.Core.pow_le_pow_left_nat",
-          "line": 341
-        },
-        {
-          "kind": "theorem",
-          "name": "flat_vocabulary_hits_capacity_wall",
-          "qualified_name_hint": "MultiLevelCodes.Core.flat_vocabulary_hits_capacity_wall",
-          "line": 349
-        },
-        {
-          "kind": "structure",
-          "name": "CompEncoder",
-          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder",
-          "line": 362
-        },
-        {
-          "kind": "def",
-          "name": "CompEncoder.encode",
-          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode",
-          "line": 366
-        },
-        {
-          "kind": "theorem",
-          "name": "CompEncoder.encode_append",
-          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_append",
-          "line": 369
-        },
-        {
-          "kind": "theorem",
-          "name": "CompEncoder.encode_inj",
-          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_inj",
-          "line": 374
-        },
-        {
-          "kind": "def",
-          "name": "concatJoining",
-          "qualified_name_hint": "MultiLevelCodes.Core.concatJoining",
-          "line": 386
-        },
-        {
-          "kind": "theorem",
-          "name": "CompEncoder.lifts_concatJoining",
-          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.lifts_concatJoining",
-          "line": 389
-        },
-        {
-          "kind": "theorem",
-          "name": "CompEncoder.exact_all_levels",
-          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.exact_all_levels",
-          "line": 397
-        },
-        {
-          "kind": "def",
-          "name": "compGrammarUpkeep",
-          "qualified_name_hint": "MultiLevelCodes.Core.compGrammarUpkeep",
-          "line": 404
-        },
-        {
-          "kind": "theorem",
-          "name": "CompEncoder.encode_length",
-          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_length",
-          "line": 406
-        },
-        {
-          "kind": "structure",
-          "name": "BoundedCompEncoder",
-          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder",
-          "line": 413
-        },
-        {
-          "kind": "def",
-          "name": "BoundedCompEncoder.encode",
-          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode",
-          "line": 417
-        },
-        {
-          "kind": "theorem",
-          "name": "BoundedCompEncoder.encode_append",
-          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_append",
-          "line": 421
-        },
-        {
-          "kind": "theorem",
-          "name": "BoundedCompEncoder.encode_length",
-          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_length",
-          "line": 426
-        },
-        {
-          "kind": "theorem",
-          "name": "BoundedCompEncoder.encode_inj_on",
-          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_inj_on",
-          "line": 431
-        },
-        {
-          "kind": "def",
-          "name": "boolBoundedEncoder",
-          "qualified_name_hint": "MultiLevelCodes.Core.boolBoundedEncoder",
-          "line": 452
-        },
-        {
-          "kind": "theorem",
-          "name": "compositional_code_escapes_exponential_wall",
-          "qualified_name_hint": "MultiLevelCodes.Core.compositional_code_escapes_exponential_wall",
-          "line": 475
-        },
-        {
-          "kind": "theorem",
-          "name": "bounded_compositional_dictionary_separation",
-          "qualified_name_hint": "MultiLevelCodes.Core.bounded_compositional_dictionary_separation",
-          "line": 492
-        },
-        {
-          "kind": "theorem",
-          "name": "compositional_vs_flat_witness",
-          "qualified_name_hint": "MultiLevelCodes.Core.compositional_vs_flat_witness",
-          "line": 515
-        },
-        {
-          "kind": "theorem",
-          "name": "boolBounded_separation_witness",
-          "qualified_name_hint": "MultiLevelCodes.Core.boolBounded_separation_witness",
-          "line": 523
-        },
-        {
-          "kind": "structure",
-          "name": "EcologyParams",
-          "qualified_name_hint": "MultiLevelCodes.Core.EcologyParams",
-          "line": 540
-        },
-        {
-          "kind": "def",
-          "name": "surfaceTotalBurden",
-          "qualified_name_hint": "MultiLevelCodes.Core.surfaceTotalBurden",
-          "line": 547
-        },
-        {
-          "kind": "def",
-          "name": "decoupledTotalBurden",
-          "qualified_name_hint": "MultiLevelCodes.Core.decoupledTotalBurden",
-          "line": 550
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_add_lt_add_iff_left",
-          "qualified_name_hint": "MultiLevelCodes.Core.nat_add_lt_add_iff_left",
-          "line": 553
-        },
-        {
-          "kind": "theorem",
-          "name": "decoupling_phase_transition_iff",
-          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_phase_transition_iff",
-          "line": 559
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_sub_pos_of_lt",
-          "qualified_name_hint": "MultiLevelCodes.Core.nat_sub_pos_of_lt",
-          "line": 591
-        },
-        {
-          "kind": "theorem",
-          "name": "decoupling_critical_threshold",
-          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_critical_threshold",
-          "line": 603
-        },
-        {
-          "kind": "theorem",
-          "name": "zero_drift_always_favors_surface",
-          "qualified_name_hint": "MultiLevelCodes.Core.zero_drift_always_favors_surface",
-          "line": 637
-        },
-        {
-          "kind": "theorem",
-          "name": "cross_community_drift_drives_decoupling",
-          "qualified_name_hint": "MultiLevelCodes.Core.cross_community_drift_drives_decoupling",
-          "line": 646
-        },
-        {
-          "kind": "theorem",
-          "name": "surface_low_crossfreq_witness",
-          "qualified_name_hint": "MultiLevelCodes.Core.surface_low_crossfreq_witness",
-          "line": 668
-        },
-        {
-          "kind": "theorem",
-          "name": "decoupled_multidialect_witness",
-          "qualified_name_hint": "MultiLevelCodes.Core.decoupled_multidialect_witness",
-          "line": 672
-        },
-        {
-          "kind": "inductive",
-          "name": "RedundantForm",
-          "qualified_name_hint": "MultiLevelCodes.Core.RedundantForm",
-          "line": 680
-        },
-        {
-          "kind": "theorem",
-          "name": "shared_code_lockin_preserves_redundancy",
-          "qualified_name_hint": "MultiLevelCodes.Core.shared_code_lockin_preserves_redundancy",
-          "line": 688
-        },
-        {
-          "kind": "theorem",
-          "name": "overcoarse_imposition_loses_and_needs_outside",
-          "qualified_name_hint": "MultiLevelCodes.Core.overcoarse_imposition_loses_and_needs_outside",
-          "line": 709
-        },
-        {
-          "kind": "theorem",
-          "name": "overcoarse_imposition_witness",
-          "qualified_name_hint": "MultiLevelCodes.Core.overcoarse_imposition_witness",
-          "line": 735
-        },
-        {
-          "kind": "inductive",
-          "name": "State3",
-          "qualified_name_hint": "MultiLevelCodes.Core.State3",
-          "line": 755
-        },
-        {
-          "kind": "def",
-          "name": "State3.toNat",
-          "qualified_name_hint": "MultiLevelCodes.Core.State3.toNat",
-          "line": 760
-        },
-        {
-          "kind": "theorem",
-          "name": "state3_toNat_inj",
-          "qualified_name_hint": "MultiLevelCodes.Core.state3_toNat_inj",
-          "line": 765
-        },
-        {
-          "kind": "def",
-          "name": "natDiff",
-          "qualified_name_hint": "MultiLevelCodes.Core.natDiff",
-          "line": 777
-        },
-        {
-          "kind": "def",
-          "name": "distSq",
-          "qualified_name_hint": "MultiLevelCodes.Core.distSq",
-          "line": 780
-        },
-        {
-          "kind": "def",
-          "name": "fiberLoss3",
-          "qualified_name_hint": "MultiLevelCodes.Core.fiberLoss3",
-          "line": 784
-        },
-        {
-          "kind": "def",
-          "name": "ReceiverBR3",
-          "qualified_name_hint": "MultiLevelCodes.Core.ReceiverBR3",
-          "line": 791
-        },
-        {
-          "kind": "def",
-          "name": "SenderIC3",
-          "qualified_name_hint": "MultiLevelCodes.Core.SenderIC3",
-          "line": 796
-        },
-        {
-          "kind": "def",
-          "name": "eqState3",
-          "qualified_name_hint": "MultiLevelCodes.Core.eqState3",
-          "line": 799
-        },
-        {
-          "kind": "theorem",
-          "name": "eqState3_iff",
-          "qualified_name_hint": "MultiLevelCodes.Core.eqState3_iff",
-          "line": 810
-        },
-        {
-          "kind": "theorem",
-          "name": "aligned_full_revelation_equilibrium",
-          "qualified_name_hint": "MultiLevelCodes.Core.aligned_full_revelation_equilibrium",
-          "line": 823
-        },
-        {
-          "kind": "theorem",
-          "name": "natDiff_zero_right",
-          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_zero_right",
-          "line": 831
-        },
-        {
-          "kind": "theorem",
-          "name": "natDiff_one_right",
-          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_one_right",
-          "line": 835
-        },
-        {
-          "kind": "theorem",
-          "name": "natDiff_two_right",
-          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_two_right",
-          "line": 840
-        },
-        {
-          "kind": "theorem",
-          "name": "sq_lt_succ_sq",
-          "qualified_name_hint": "MultiLevelCodes.Core.sq_lt_succ_sq",
-          "line": 846
-        },
-        {
-          "kind": "theorem",
-          "name": "distSq_one_lt_zero",
-          "qualified_name_hint": "MultiLevelCodes.Core.distSq_one_lt_zero",
-          "line": 854
-        },
-        {
-          "kind": "theorem",
-          "name": "distSq_two_lt_one",
-          "qualified_name_hint": "MultiLevelCodes.Core.distSq_two_lt_one",
-          "line": 861
-        },
-        {
-          "kind": "theorem",
-          "name": "distSq_two_lt_zero",
-          "qualified_name_hint": "MultiLevelCodes.Core.distSq_two_lt_zero",
-          "line": 872
-        },
-        {
-          "kind": "theorem",
-          "name": "fiberLoss3_singleton_best",
-          "qualified_name_hint": "MultiLevelCodes.Core.fiberLoss3_singleton_best",
-          "line": 875
-        },
-        {
-          "kind": "theorem",
-          "name": "misaligned_breaks_full_revelation",
-          "qualified_name_hint": "MultiLevelCodes.Core.misaligned_breaks_full_revelation",
-          "line": 925
-        },
-        {
-          "kind": "theorem",
-          "name": "large_bias_forces_babbling_only",
-          "qualified_name_hint": "MultiLevelCodes.Core.large_bias_forces_babbling_only",
-          "line": 947
-        },
-        {
-          "kind": "theorem",
-          "name": "private_probe_restores_honest_resolution",
-          "qualified_name_hint": "MultiLevelCodes.Core.private_probe_restores_honest_resolution",
-          "line": 1139
-        },
-        {
-          "kind": "theorem",
-          "name": "living_symbol_system_cannot_seal",
-          "qualified_name_hint": "MultiLevelCodes.Core.living_symbol_system_cannot_seal",
-          "line": 1161
-        },
-        {
-          "kind": "theorem",
-          "name": "symbol_optimality_never_entails_worth",
-          "qualified_name_hint": "MultiLevelCodes.Core.symbol_optimality_never_entails_worth",
-          "line": 1183
-        },
-        {
-          "kind": "theorem",
-          "name": "decoupling_never_entails_community_worth",
-          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_never_entails_community_worth",
-          "line": 1192
-        }
-      ],
-      "declaration_counts": {
-        "def": 17,
-        "inductive": 3,
-        "structure": 4,
-        "theorem": 59
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "7de1e2c081057d5bad7eed59217a844e16b4316c050a9b563cee7f4f6564c160": {
       "byte_size": 27392,
       "line_count": 516,
@@ -384113,6 +384822,126 @@
       },
       "print_axioms_commands": 12
     },
+    "88a0416613833a4e08263ba3b7e3249fcf4669696ce7e90022f5d51c6eb8c6c0": {
+      "byte_size": 21912,
+      "line_count": 363,
+      "imports": [
+        "SymbolicFlow.Core",
+        "SymbolicFlow.Mechanisms",
+        "SymbolicFlow.Dynamics",
+        "OperationalSpace.WillemsDissipative",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TripartiteSpec",
+          "qualified_name_hint": "SymbolicFlow.TripartiteSpec",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "netTrustDrift",
+          "qualified_name_hint": "SymbolicFlow.netTrustDrift",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "writeAccessCap",
+          "qualified_name_hint": "SymbolicFlow.writeAccessCap",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "trustLevelLinear",
+          "qualified_name_hint": "SymbolicFlow.trustLevelLinear",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "write_access_ceiling_sharp_dichotomy",
+          "qualified_name_hint": "SymbolicFlow.write_access_ceiling_sharp_dichotomy",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "tripartitePassthrough",
+          "qualified_name_hint": "SymbolicFlow.tripartitePassthrough",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "tripartitePassthrough_nonneg",
+          "qualified_name_hint": "SymbolicFlow.tripartitePassthrough_nonneg",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "tripartite_write_access_and_aps_ppe_dichotomy",
+          "qualified_name_hint": "SymbolicFlow.tripartite_write_access_and_aps_ppe_dichotomy",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "tripartite_aps_concrete_witness",
+          "qualified_name_hint": "SymbolicFlow.tripartite_aps_concrete_witness",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "judgeUpdate",
+          "qualified_name_hint": "SymbolicFlow.judgeUpdate",
+          "line": 226
+        },
+        {
+          "kind": "def",
+          "name": "judgeStationaryOrbit",
+          "qualified_name_hint": "SymbolicFlow.judgeStationaryOrbit",
+          "line": 230
+        },
+        {
+          "kind": "def",
+          "name": "judgeMovingOrbit",
+          "qualified_name_hint": "SymbolicFlow.judgeMovingOrbit",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_self_refit_freezes_judgment_under_drift",
+          "qualified_name_hint": "SymbolicFlow.pure_self_refit_freezes_judgment_under_drift",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_passthrough_contracts_and_tracks_moving_ground",
+          "qualified_name_hint": "SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "zhi_guan_damping_and_recalibration_stability",
+          "qualified_name_hint": "SymbolicFlow.zhi_guan_damping_and_recalibration_stability",
+          "line": 331
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "88cecd0a1457caffbbb3f975e63ee821a0f0b2e674b4e3685d1e5d18e689c2b6": {
       "byte_size": 2933,
       "line_count": 61,
@@ -404185,6 +405014,413 @@
       },
       "print_axioms_commands": 0
     },
+    "912feeff7e28137af13e5a770514b48dcee93b0f13231bef6e3d7d39a7d921fc": {
+      "byte_size": 51664,
+      "line_count": 1001,
+      "imports": [
+        "MultiLevelCodes.Core",
+        "MultiLevelCodes.Learning",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "surfaceBurdenR",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.surfaceBurdenR",
+          "line": 37
+        },
+        {
+          "kind": "def",
+          "name": "decoupledBurdenR",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.decoupledBurdenR",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "critLambdaR",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.critLambdaR",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "real_decoupling_critical_rate",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.real_decoupling_critical_rate",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "real_zero_drift_always_favors_surface",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.real_zero_drift_always_favors_surface",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "log2",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "log2_pow_nat",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_pow_nat",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "log2_ge_one_of_ge_two",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_ge_one_of_ge_two",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_hierarchy_log_bits_vs_compositional",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.flat_hierarchy_log_bits_vs_compositional",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "log2_two_eq_one",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log2_two_eq_one",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "log_bits_concrete_witness",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.log_bits_concrete_witness",
+          "line": 132
+        },
+        {
+          "kind": "structure",
+          "name": "CSPartition",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.CSPartition",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_closed_form",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_closed_form",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_partition_ceiling",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_partition_ceiling",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_quarter_bias_forces_babbling",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_quarter_bias_forces_babbling",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "twoIntervalBoundary",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoIntervalBoundary",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "crawford_sobel_two_interval_exists",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.crawford_sobel_two_interval_exists",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "twoIntervalAction",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoIntervalAction",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "quadAntideriv",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.quadAntideriv",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "quadIntervalLoss_eq_midpoint_plus_variance",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.quadIntervalLoss_eq_midpoint_plus_variance",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "twoInterval_receiver_best_response",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoInterval_receiver_best_response",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "senderQuadLoss",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.senderQuadLoss",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "twoInterval_sender_incentive_compatible",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.twoInterval_sender_incentive_compatible",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "probedSenderLoss",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probedSenderLoss",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_quadratic_loss_effective_bias",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_quadratic_loss_effective_bias",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_truthful_once_double_bias",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_truthful_once_double_bias",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_effective_bias_below_quarter_iff",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff",
+          "line": 358
+        },
+        {
+          "kind": "def",
+          "name": "probedAbsSenderLoss",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probedAbsSenderLoss",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_abs_truthful_global_min",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_abs_truthful_global_min",
+          "line": 369
+        },
+        {
+          "kind": "def",
+          "name": "cellMidpoint",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.cellMidpoint",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "csPartition_receiver_best_response",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.csPartition_receiver_best_response",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "csPartition_sender_incentive_compatible",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.csPartition_sender_incentive_compatible",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "monotone_equilibrium_implies_csPartition",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.monotone_equilibrium_implies_csPartition",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "monotone_equilibrium_quarter_bias_babbling",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.monotone_equilibrium_quarter_bias_babbling",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "csPartition_mono_le",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.csPartition_mono_le",
+          "line": 512
+        },
+        {
+          "kind": "theorem",
+          "name": "csPartition_sender_step_right",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.csPartition_sender_step_right",
+          "line": 524
+        },
+        {
+          "kind": "theorem",
+          "name": "csPartition_sender_step_left",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.csPartition_sender_step_left",
+          "line": 547
+        },
+        {
+          "kind": "theorem",
+          "name": "csPartition_sender_all_cells_best",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.csPartition_sender_all_cells_best",
+          "line": 571
+        },
+        {
+          "kind": "def",
+          "name": "singleGenMissProb",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.singleGenMissProb",
+          "line": 584
+        },
+        {
+          "kind": "def",
+          "name": "randomSurvivalProb",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.randomSurvivalProb",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "singleGenMissProb_pos_and_lt_one",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.singleGenMissProb_pos_and_lt_one",
+          "line": 592
+        },
+        {
+          "kind": "theorem",
+          "name": "random_sampling_survival_decays_geometrically",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.random_sampling_survival_decays_geometrically",
+          "line": 613
+        },
+        {
+          "kind": "theorem",
+          "name": "random_sampling_vs_primer_separation",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.random_sampling_vs_primer_separation",
+          "line": 637
+        },
+        {
+          "kind": "def",
+          "name": "absProbedSenderLoss",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.absProbedSenderLoss",
+          "line": 657
+        },
+        {
+          "kind": "structure",
+          "name": "ProbedCSPartition",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.ProbedCSPartition",
+          "line": 662
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_indifference_step",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_indifference_step",
+          "line": 676
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_step_gap_ge",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_step_gap_ge",
+          "line": 693
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_step_diff_ge",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_step_diff_ge",
+          "line": 722
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_cs_boundary_lower_bound",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_cs_boundary_lower_bound",
+          "line": 735
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_below_two_bias_caps_resolution",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_below_two_bias_caps_resolution",
+          "line": 753
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_mc3_point_caps_at_two",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two",
+          "line": 767
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_collapse_below_escape_threshold",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold",
+          "line": 779
+        },
+        {
+          "kind": "def",
+          "name": "probedTwoIntervalBoundary",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probedTwoIntervalBoundary",
+          "line": 792
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_two_interval_exact_equilibrium",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_two_interval_exact_equilibrium",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_mc3_two_interval_numbers",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_mc3_two_interval_numbers",
+          "line": 849
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_strict_global_truthful_of_ge_two_bias",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias",
+          "line": 861
+        },
+        {
+          "kind": "theorem",
+          "name": "probed_global_truthful_iff",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.probed_global_truthful_iff",
+          "line": 889
+        },
+        {
+          "kind": "def",
+          "name": "gridPoint",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridPoint",
+          "line": 911
+        },
+        {
+          "kind": "def",
+          "name": "gridLeftMean",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridLeftMean",
+          "line": 915
+        },
+        {
+          "kind": "def",
+          "name": "gridRightMean",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.gridRightMean",
+          "line": 919
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_left_block_sum_eq",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.grid_left_block_sum_eq",
+          "line": 922
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_right_block_sum_eq",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.grid_right_block_sum_eq",
+          "line": 934
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_grid_quarter_bias_knife_edge",
+          "qualified_name_hint": "MultiLevelCodes.Dynamics.finite_grid_quarter_bias_knife_edge",
+          "line": 951
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "structure": 2,
+        "theorem": 43
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9162f9d35743e5fd62f73951005d538a7bfcf282f80cde3bc2936dfcbd723860": {
       "byte_size": 54591,
       "line_count": 897,
@@ -419003,6 +420239,144 @@
         "def": 12,
         "inductive": 1,
         "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "97245f6db37b961d3abf5d9d35d04b3a981a61597dd799e6459b0b65f194269a": {
+      "byte_size": 27452,
+      "line_count": 461,
+      "imports": [
+        "Becoming.Frame",
+        "Becoming.Viability",
+        "Becoming.Continuation",
+        "Becoming.ClosedCapture",
+        "Becoming.PremiseRecognition",
+        "Becoming.SeamLoop",
+        "Becoming.EvaluativeIndependence",
+        "GenerativeViability.Core",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "SymbolicValenceInterface",
+          "qualified_name_hint": "SymbolicFlow.SymbolicValenceInterface",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "SymbolicValenceInterface.toPartition",
+          "qualified_name_hint": "SymbolicFlow.SymbolicValenceInterface.toPartition",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "symbolic_flow_enters_viability_cone",
+          "qualified_name_hint": "SymbolicFlow.symbolic_flow_enters_viability_cone",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "c1SymbolicInterface",
+          "qualified_name_hint": "SymbolicFlow.c1SymbolicInterface",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "live_duality_cone_witness",
+          "qualified_name_hint": "SymbolicFlow.live_duality_cone_witness",
+          "line": 124
+        },
+        {
+          "kind": "structure",
+          "name": "TrustChannel",
+          "qualified_name_hint": "SymbolicFlow.TrustChannel",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_drain_collapses_symbolic_flow",
+          "qualified_name_hint": "SymbolicFlow.trust_drain_collapses_symbolic_flow",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_collapse_audit_fallback_witness",
+          "qualified_name_hint": "SymbolicFlow.trust_collapse_audit_fallback_witness",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "hijacked_symbol_severs_passthrough_and_drains",
+          "qualified_name_hint": "SymbolicFlow.hijacked_symbol_severs_passthrough_and_drains",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_judgment_capture_locks_and_blinds",
+          "qualified_name_hint": "SymbolicFlow.endogenous_judgment_capture_locks_and_blinds",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "symbolic_hijack_double_collapse_witness",
+          "qualified_name_hint": "SymbolicFlow.symbolic_hijack_double_collapse_witness",
+          "line": 320
+        },
+        {
+          "kind": "structure",
+          "name": "TrustedClosedFlow",
+          "qualified_name_hint": "SymbolicFlow.TrustedClosedFlow",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "benevolent_closed_flow_drifts_without_alarm",
+          "qualified_name_hint": "SymbolicFlow.benevolent_closed_flow_drifts_without_alarm",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "benevolent_echo_chamber_drain_witness",
+          "qualified_name_hint": "SymbolicFlow.benevolent_echo_chamber_drain_witness",
+          "line": 372
+        },
+        {
+          "kind": "structure",
+          "name": "DualPathSymbolicSystem",
+          "qualified_name_hint": "SymbolicFlow.DualPathSymbolicSystem",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_path_recalibration_escapes_capture_and_drift",
+          "qualified_name_hint": "SymbolicFlow.dual_path_recalibration_escapes_capture_and_drift",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "symbolic_flow_mechanics_never_entail_normative_valence",
+          "qualified_name_hint": "SymbolicFlow.symbolic_flow_mechanics_never_entail_normative_valence",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "symbolic_flow_firewall_concrete_witness",
+          "qualified_name_hint": "SymbolicFlow.symbolic_flow_firewall_concrete_witness",
+          "line": 444
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 4,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -440330,647 +441704,6 @@
       },
       "print_axioms_commands": 4
     },
-    "a09790d6191da39154dc8d1aa849ed3c0f7dc5ea0d94c2aa932673a616533bce": {
-      "byte_size": 34390,
-      "line_count": 640,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.Enriched",
-        "Becoming.Kernel.Diagonal",
-        "Becoming.Kernel.FiniteCounting",
-        "Becoming.Kernel.DissipativeOpen",
-        "Becoming.PremiseRecognition",
-        "Becoming.EvaluativeIndependence",
-        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
-      ],
-      "declarations": [
-        {
-          "kind": "abbrev",
-          "name": "«际»",
-          "qualified_name_hint": "Daoli.Native.«际»",
-          "line": 54
-        },
-        {
-          "kind": "abbrev",
-          "name": "«闭»",
-          "qualified_name_hint": "Daoli.Native.«闭»",
-          "line": 57
-        },
-        {
-          "kind": "abbrev",
-          "name": "«同»",
-          "qualified_name_hint": "Daoli.Native.«同»",
-          "line": 61
-        },
-        {
-          "kind": "abbrev",
-          "name": "«界同»",
-          "qualified_name_hint": "Daoli.Native.«界同»",
-          "line": 64
-        },
-        {
-          "kind": "abbrev",
-          "name": "«细»",
-          "qualified_name_hint": "Daoli.Native.«细»",
-          "line": 68
-        },
-        {
-          "kind": "abbrev",
-          "name": "«保序»",
-          "qualified_name_hint": "Daoli.Native.«保序»",
-          "line": 71
-        },
-        {
-          "kind": "abbrev",
-          "name": "«核»",
-          "qualified_name_hint": "Daoli.Native.«核»",
-          "line": 75
-        },
-        {
-          "kind": "abbrev",
-          "name": "«守步»",
-          "qualified_name_hint": "Daoli.Native.«守步»",
-          "line": 79
-        },
-        {
-          "kind": "abbrev",
-          "name": "«及»",
-          "qualified_name_hint": "Daoli.Native.«及»",
-          "line": 83
-        },
-        {
-          "kind": "abbrev",
-          "name": "«所闭»",
-          "qualified_name_hint": "Daoli.Native.«所闭»",
-          "line": 86
-        },
-        {
-          "kind": "abbrev",
-          "name": "«拟确»",
-          "qualified_name_hint": "Daoli.Native.«拟确»",
-          "line": 89
-        },
-        {
-          "kind": "abbrev",
-          "name": "«独»",
-          "qualified_name_hint": "Daoli.Native.«独»",
-          "line": 93
-        },
-        {
-          "kind": "abbrev",
-          "name": "«同际»",
-          "qualified_name_hint": "Daoli.Native.«同际»",
-          "line": 97
-        },
-        {
-          "kind": "abbrev",
-          "name": "«遗»",
-          "qualified_name_hint": "Daoli.Native.«遗»",
-          "line": 100
-        },
-        {
-          "kind": "abbrev",
-          "name": "«言»",
-          "qualified_name_hint": "Daoli.Native.«言»",
-          "line": 104
-        },
-        {
-          "kind": "abbrev",
-          "name": "«全移»",
-          "qualified_name_hint": "Daoli.Native.«全移»",
-          "line": 108
-        },
-        {
-          "kind": "abbrev",
-          "name": "«全序»",
-          "qualified_name_hint": "Daoli.Native.«全序»",
-          "line": 112
-        },
-        {
-          "kind": "abbrev",
-          "name": "«储»",
-          "qualified_name_hint": "Daoli.Native.«储»",
-          "line": 115
-        },
-        {
-          "kind": "abbrev",
-          "name": "«补»",
-          "qualified_name_hint": "Daoli.Native.«补»",
-          "line": 118
-        },
-        {
-          "kind": "abbrev",
-          "name": "«耗»",
-          "qualified_name_hint": "Daoli.Native.«耗»",
-          "line": 121
-        },
-        {
-          "kind": "abbrev",
-          "name": "«窗同»",
-          "qualified_name_hint": "Daoli.Native.«窗同»",
-          "line": 125
-        },
-        {
-          "kind": "abbrev",
-          "name": "«返»",
-          "qualified_name_hint": "Daoli.Native.«返»",
-          "line": 129
-        },
-        {
-          "kind": "abbrev",
-          "name": "«几»",
-          "qualified_name_hint": "Daoli.Native.«几»",
-          "line": 133
-        },
-        {
-          "kind": "abbrev",
-          "name": "«解锁»",
-          "qualified_name_hint": "Daoli.Native.«解锁»",
-          "line": 137
-        },
-        {
-          "kind": "abbrev",
-          "name": "«可撤»",
-          "qualified_name_hint": "Daoli.Native.«可撤»",
-          "line": 141
-        },
-        {
-          "kind": "abbrev",
-          "name": "«升标»",
-          "qualified_name_hint": "Daoli.Native.«升标»",
-          "line": 148
-        },
-        {
-          "kind": "def",
-          "name": "unexpandClosed",
-          "qualified_name_hint": "Daoli.Native.unexpandClosed",
-          "line": 177
-        },
-        {
-          "kind": "def",
-          "name": "unexpandAgree",
-          "qualified_name_hint": "Daoli.Native.unexpandAgree",
-          "line": 182
-        },
-        {
-          "kind": "def",
-          "name": "unexpandContextEq",
-          "qualified_name_hint": "Daoli.Native.unexpandContextEq",
-          "line": 187
-        },
-        {
-          "kind": "def",
-          "name": "unexpandRefines",
-          "qualified_name_hint": "Daoli.Native.unexpandRefines",
-          "line": 192
-        },
-        {
-          "kind": "def",
-          "name": "unexpandMonotone",
-          "qualified_name_hint": "Daoli.Native.unexpandMonotone",
-          "line": 197
-        },
-        {
-          "kind": "def",
-          "name": "unexpandGfp",
-          "qualified_name_hint": "Daoli.Native.unexpandGfp",
-          "line": 202
-        },
-        {
-          "kind": "def",
-          "name": "unexpandGuardBox",
-          "qualified_name_hint": "Daoli.Native.unexpandGuardBox",
-          "line": 207
-        },
-        {
-          "kind": "def",
-          "name": "unexpandReach",
-          "qualified_name_hint": "Daoli.Native.unexpandReach",
-          "line": 212
-        },
-        {
-          "kind": "def",
-          "name": "unexpandClosure",
-          "qualified_name_hint": "Daoli.Native.unexpandClosure",
-          "line": 217
-        },
-        {
-          "kind": "def",
-          "name": "unexpandExactSummary",
-          "qualified_name_hint": "Daoli.Native.unexpandExactSummary",
-          "line": 222
-        },
-        {
-          "kind": "def",
-          "name": "unexpandParamIndep",
-          "qualified_name_hint": "Daoli.Native.unexpandParamIndep",
-          "line": 227
-        },
-        {
-          "kind": "def",
-          "name": "unexpandGap",
-          "qualified_name_hint": "Daoli.Native.unexpandGap",
-          "line": 232
-        },
-        {
-          "kind": "def",
-          "name": "unexpandSays",
-          "qualified_name_hint": "Daoli.Native.unexpandSays",
-          "line": 237
-        },
-        {
-          "kind": "def",
-          "name": "unexpandMoves",
-          "qualified_name_hint": "Daoli.Native.unexpandMoves",
-          "line": 242
-        },
-        {
-          "kind": "def",
-          "name": "unexpandTotalOrder",
-          "qualified_name_hint": "Daoli.Native.unexpandTotalOrder",
-          "line": 247
-        },
-        {
-          "kind": "def",
-          "name": "unexpandStorage",
-          "qualified_name_hint": "Daoli.Native.unexpandStorage",
-          "line": 252
-        },
-        {
-          "kind": "def",
-          "name": "unexpandSupply",
-          "qualified_name_hint": "Daoli.Native.unexpandSupply",
-          "line": 257
-        },
-        {
-          "kind": "def",
-          "name": "unexpandDraw",
-          "qualified_name_hint": "Daoli.Native.unexpandDraw",
-          "line": 262
-        },
-        {
-          "kind": "def",
-          "name": "unexpandWindowEq",
-          "qualified_name_hint": "Daoli.Native.unexpandWindowEq",
-          "line": 267
-        },
-        {
-          "kind": "def",
-          "name": "unexpandOpenFuture",
-          "qualified_name_hint": "Daoli.Native.unexpandOpenFuture",
-          "line": 272
-        },
-        {
-          "kind": "def",
-          "name": "unexpandClocks",
-          "qualified_name_hint": "Daoli.Native.unexpandClocks",
-          "line": 277
-        },
-        {
-          "kind": "def",
-          "name": "unexpandEscapes",
-          "qualified_name_hint": "Daoli.Native.unexpandEscapes",
-          "line": 282
-        },
-        {
-          "kind": "theorem",
-          "name": "«闭之及»",
-          "qualified_name_hint": "Daoli.Native.«闭之及»",
-          "line": 297
-        },
-        {
-          "kind": "theorem",
-          "name": "«闭即所闭»",
-          "qualified_name_hint": "Daoli.Native.«闭即所闭»",
-          "line": 304
-        },
-        {
-          "kind": "theorem",
-          "name": "«核即自守»",
-          "qualified_name_hint": "Daoli.Native.«核即自守»",
-          "line": 309
-        },
-        {
-          "kind": "theorem",
-          "name": "«核为至大守»",
-          "qualified_name_hint": "Daoli.Native.«核为至大守»",
-          "line": 314
-        },
-        {
-          "kind": "theorem",
-          "name": "«核即全步守»",
-          "qualified_name_hint": "Daoli.Native.«核即全步守»",
-          "line": 320
-        },
-        {
-          "kind": "theorem",
-          "name": "«闭不推»",
-          "qualified_name_hint": "Daoli.Native.«闭不推»",
-          "line": 330
-        },
-        {
-          "kind": "theorem",
-          "name": "«同盲不可两全»",
-          "qualified_name_hint": "Daoli.Native.«同盲不可两全»",
-          "line": 337
-        },
-        {
-          "kind": "theorem",
-          "name": "«同盲三判»",
-          "qualified_name_hint": "Daoli.Native.«同盲三判»",
-          "line": 343
-        },
-        {
-          "kind": "theorem",
-          "name": "«闭证即标闭»",
-          "qualified_name_hint": "Daoli.Native.«闭证即标闭»",
-          "line": 351
-        },
-        {
-          "kind": "theorem",
-          "name": "«拟确即分同»",
-          "qualified_name_hint": "Daoli.Native.«拟确即分同»",
-          "line": 356
-        },
-        {
-          "kind": "theorem",
-          "name": "«宽界必分盲»",
-          "qualified_name_hint": "Daoli.Native.«宽界必分盲»",
-          "line": 363
-        },
-        {
-          "kind": "theorem",
-          "name": "«错局无全序»",
-          "qualified_name_hint": "Daoli.Native.«错局无全序»",
-          "line": 375
-        },
-        {
-          "kind": "theorem",
-          "name": "«限秩必同»",
-          "qualified_name_hint": "Daoli.Native.«限秩必同»",
-          "line": 382
-        },
-        {
-          "kind": "theorem",
-          "name": "«移遗不言»",
-          "qualified_name_hint": "Daoli.Native.«移遗不言»",
-          "line": 387
-        },
-        {
-          "kind": "theorem",
-          "name": "«自指无全言»",
-          "qualified_name_hint": "Daoli.Native.«自指无全言»",
-          "line": 393
-        },
-        {
-          "kind": "theorem",
-          "name": "«限态不尽异»",
-          "qualified_name_hint": "Daoli.Native.«限态不尽异»",
-          "line": 398
-        },
-        {
-          "kind": "theorem",
-          "name": "«步储补耗衡»",
-          "qualified_name_hint": "Daoli.Native.«步储补耗衡»",
-          "line": 409
-        },
-        {
-          "kind": "theorem",
-          "name": "«偶环中和守核»",
-          "qualified_name_hint": "Daoli.Native.«偶环中和守核»",
-          "line": 417
-        },
-        {
-          "kind": "theorem",
-          "name": "«闭核合一»",
-          "qualified_name_hint": "Daoli.Native.«闭核合一»",
-          "line": 436
-        },
-        {
-          "kind": "theorem",
-          "name": "«窗验不证全»",
-          "qualified_name_hint": "Daoli.Native.«窗验不证全»",
-          "line": 459
-        },
-        {
-          "kind": "theorem",
-          "name": "«窗验无常证»",
-          "qualified_name_hint": "Daoli.Native.«窗验无常证»",
-          "line": 470
-        },
-        {
-          "kind": "theorem",
-          "name": "«独不推义»",
-          "qualified_name_hint": "Daoli.Native.«独不推义»",
-          "line": 493
-        },
-        {
-          "kind": "theorem",
-          "name": "«四盲合一»",
-          "qualified_name_hint": "Daoli.Native.«四盲合一»",
-          "line": 511
-        },
-        {
-          "kind": "theorem",
-          "name": "«验独并锁»",
-          "qualified_name_hint": "Daoli.Native.«验独并锁»",
-          "line": 540
-        },
-        {
-          "kind": "theorem",
-          "name": "«察转早于三限»",
-          "qualified_name_hint": "Daoli.Native.«察转早于三限»",
-          "line": 551
-        },
-        {
-          "kind": "theorem",
-          "name": "«撤接保返»",
-          "qualified_name_hint": "Daoli.Native.«撤接保返»",
-          "line": 556
-        },
-        {
-          "kind": "theorem",
-          "name": "«返大于守»",
-          "qualified_name_hint": "Daoli.Native.«返大于守»",
-          "line": 565
-        },
-        {
-          "kind": "abbrev",
-          "name": "closed_along_reach",
-          "qualified_name_hint": "Daoli.EN.Core.closed_along_reach",
-          "line": 580
-        },
-        {
-          "kind": "abbrev",
-          "name": "closed_along_closure",
-          "qualified_name_hint": "Daoli.EN.Core.closed_along_closure",
-          "line": 581
-        },
-        {
-          "kind": "abbrev",
-          "name": "gfp_is_fixed",
-          "qualified_name_hint": "Daoli.EN.Core.gfp_is_fixed",
-          "line": 582
-        },
-        {
-          "kind": "abbrev",
-          "name": "gfp_greatest_guard",
-          "qualified_name_hint": "Daoli.EN.Core.gfp_greatest_guard",
-          "line": 583
-        },
-        {
-          "kind": "abbrev",
-          "name": "gfp_iff_all_traces_guard",
-          "qualified_name_hint": "Daoli.EN.Core.gfp_iff_all_traces_guard",
-          "line": 584
-        },
-        {
-          "kind": "abbrev",
-          "name": "closed_not_entails",
-          "qualified_name_hint": "Daoli.EN.Core.closed_not_entails",
-          "line": 585
-        },
-        {
-          "kind": "abbrev",
-          "name": "quotient_blindness_no_exact_cert",
-          "qualified_name_hint": "Daoli.EN.Core.quotient_blindness_no_exact_cert",
-          "line": 586
-        },
-        {
-          "kind": "abbrev",
-          "name": "quotient_blindness_trilemma",
-          "qualified_name_hint": "Daoli.EN.Core.quotient_blindness_trilemma",
-          "line": 587
-        },
-        {
-          "kind": "abbrev",
-          "name": "closed_cert_iff_target_closed",
-          "qualified_name_hint": "Daoli.EN.Core.closed_cert_iff_target_closed",
-          "line": 588
-        },
-        {
-          "kind": "abbrev",
-          "name": "exact_summary_iff_fibers",
-          "qualified_name_hint": "Daoli.EN.Core.exact_summary_iff_fibers",
-          "line": 589
-        },
-        {
-          "kind": "abbrev",
-          "name": "widening_refines_separates",
-          "qualified_name_hint": "Daoli.EN.Core.widening_refines_separates",
-          "line": 590
-        },
-        {
-          "kind": "abbrev",
-          "name": "crossed_contexts_refute_total_order",
-          "qualified_name_hint": "Daoli.EN.Core.crossed_contexts_refute_total_order",
-          "line": 591
-        },
-        {
-          "kind": "abbrev",
-          "name": "bounded_rank_stabilizes",
-          "qualified_name_hint": "Daoli.EN.Core.bounded_rank_stabilizes",
-          "line": 592
-        },
-        {
-          "kind": "abbrev",
-          "name": "diagonal_gap_unsaid",
-          "qualified_name_hint": "Daoli.EN.Core.diagonal_gap_unsaid",
-          "line": 593
-        },
-        {
-          "kind": "abbrev",
-          "name": "claims_incomplete",
-          "qualified_name_hint": "Daoli.EN.Core.claims_incomplete",
-          "line": 594
-        },
-        {
-          "kind": "abbrev",
-          "name": "finite_stock_unheld",
-          "qualified_name_hint": "Daoli.EN.Core.finite_stock_unheld",
-          "line": 595
-        },
-        {
-          "kind": "abbrev",
-          "name": "nat_stretch_balance",
-          "qualified_name_hint": "Daoli.EN.Core.nat_stretch_balance",
-          "line": 596
-        },
-        {
-          "kind": "abbrev",
-          "name": "cyclic_pair_neutral_gfp",
-          "qualified_name_hint": "Daoli.EN.Core.cyclic_pair_neutral_gfp",
-          "line": 597
-        },
-        {
-          "kind": "abbrev",
-          "name": "closed_gfp_dissipative_unification",
-          "qualified_name_hint": "Daoli.EN.Core.closed_gfp_dissipative_unification",
-          "line": 598
-        },
-        {
-          "kind": "abbrev",
-          "name": "finite_prefix_monitor_cannot_certify_eternal",
-          "qualified_name_hint": "Daoli.EN.Core.finite_prefix_monitor_cannot_certify_eternal",
-          "line": 599
-        },
-        {
-          "kind": "abbrev",
-          "name": "finite_prefix_no_green_light_witness",
-          "qualified_name_hint": "Daoli.EN.Core.finite_prefix_no_green_light_witness",
-          "line": 600
-        },
-        {
-          "kind": "abbrev",
-          "name": "paramIndep_cannot_entail_target",
-          "qualified_name_hint": "Daoli.EN.Core.paramIndep_cannot_entail_target",
-          "line": 601
-        },
-        {
-          "kind": "abbrev",
-          "name": "four_blindnesses_unified",
-          "qualified_name_hint": "Daoli.EN.Core.four_blindnesses_unified",
-          "line": 602
-        },
-        {
-          "kind": "abbrev",
-          "name": "dual_firewall_joint_lock",
-          "qualified_name_hint": "Daoli.EN.Core.dual_firewall_joint_lock",
-          "line": 603
-        },
-        {
-          "kind": "abbrev",
-          "name": "reflective_competing_clocks_iff",
-          "qualified_name_hint": "Daoli.EN.Core.reflective_competing_clocks_iff",
-          "line": 604
-        },
-        {
-          "kind": "abbrev",
-          "name": "revocable_handoff_preserves_open_future",
-          "qualified_name_hint": "Daoli.EN.Core.revocable_handoff_preserves_open_future",
-          "line": 605
-        },
-        {
-          "kind": "abbrev",
-          "name": "open_future_strictly_stronger_than_safety",
-          "qualified_name_hint": "Daoli.EN.Core.open_future_strictly_stronger_than_safety",
-          "line": 606
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 53,
-        "def": 22,
-        "theorem": 27
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 27
-    },
     "a099877f064827b1d622eb1b9b7ba4a91e24cfb721b00337f2557c560d8144d5": {
       "byte_size": 7150,
       "line_count": 168,
@@ -455737,6 +456470,311 @@
       },
       "print_axioms_commands": 13
     },
+    "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106": {
+      "byte_size": 14436,
+      "line_count": 298,
+      "imports": [
+        "OperationalSpace.Base",
+        "OperationalSpace.PureMarginalFactorization",
+        "OperationalSpace.DonskerVaradhan",
+        "OperationalSpace.WillemsDissipative",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.PetzRecovery",
+        "FreeEnergyReals",
+        "SlowingDown"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "«距»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«距»",
+          "line": 38
+        },
+        {
+          "kind": "abbrev",
+          "name": "«渠»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«渠»",
+          "line": 43
+        },
+        {
+          "kind": "abbrev",
+          "name": "«易»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«易»",
+          "line": 50
+        },
+        {
+          "kind": "abbrev",
+          "name": "«挽»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«挽»",
+          "line": 54
+        },
+        {
+          "kind": "abbrev",
+          "name": "«熵»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«熵»",
+          "line": 60
+        },
+        {
+          "kind": "abbrev",
+          "name": "«潜»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«潜»",
+          "line": 64
+        },
+        {
+          "kind": "abbrev",
+          "name": "«险»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«险»",
+          "line": 68
+        },
+        {
+          "kind": "abbrev",
+          "name": "«势»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«势»",
+          "line": 72
+        },
+        {
+          "kind": "abbrev",
+          "name": "«倾»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«倾»",
+          "line": 76
+        },
+        {
+          "kind": "abbrev",
+          "name": "«缓»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«缓»",
+          "line": 80
+        },
+        {
+          "kind": "abbrev",
+          "name": "«维»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«维»",
+          "line": 84
+        },
+        {
+          "kind": "abbrev",
+          "name": "«交耦»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«交耦»",
+          "line": 88
+        },
+        {
+          "kind": "abbrev",
+          "name": "«耦储»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«耦储»",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "unexpandDist",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandDist",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "unexpandChannel",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandChannel",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "unexpandComm",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandComm",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "unexpandRecover",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandRecover",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "unexpandEntropy",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandEntropy",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "unexpandFreeEnergy",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandFreeEnergy",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "unexpandRiskSensitive",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandRiskSensitive",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "unexpandDvObj",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandDvObj",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "unexpandTilted",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandTilted",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "unexpandSlowVar",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandSlowVar",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "unexpandViabKernel",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandViabKernel",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "unexpandCrossFeedback",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandCrossFeedback",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "unexpandSmallGainStorage",
+          "qualified_name_hint": "Daoli.NativePeriphery.unexpandSmallGainStorage",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "«正渠不增距»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«正渠不增距»",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "«非易孤不可传»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«非易孤不可传»",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "«对易即相通»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«对易即相通»",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "«非易实证»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«非易实证»",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "«无差确可挽»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«无差确可挽»",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "«险差即熵»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«险差即熵»",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "«潜即熵差»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«潜即熵差»",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "«趋拐缓升»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«趋拐缓升»",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "«小耦环守核»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«小耦环守核»",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "«逾耦环必逸»",
+          "qualified_name_hint": "Daoli.NativePeriphery.«逾耦环必逸»",
+          "line": 250
+        },
+        {
+          "kind": "abbrev",
+          "name": "baseDist_dpi",
+          "qualified_name_hint": "EN.Periphery.baseDist_dpi",
+          "line": 272
+        },
+        {
+          "kind": "abbrev",
+          "name": "no_faithful_qubit_pair_broadcasting",
+          "qualified_name_hint": "EN.Periphery.no_faithful_qubit_pair_broadcasting",
+          "line": 273
+        },
+        {
+          "kind": "abbrev",
+          "name": "comm_eq_zero_iff",
+          "qualified_name_hint": "EN.Periphery.comm_eq_zero_iff",
+          "line": 274
+        },
+        {
+          "kind": "abbrev",
+          "name": "pauli_xz_noncommuting",
+          "qualified_name_hint": "EN.Periphery.pauli_xz_noncommuting",
+          "line": 275
+        },
+        {
+          "kind": "abbrev",
+          "name": "kl_zero_exact_reversibility",
+          "qualified_name_hint": "EN.Periphery.kl_zero_exact_reversibility",
+          "line": 276
+        },
+        {
+          "kind": "abbrev",
+          "name": "dv_gap_eq_kl",
+          "qualified_name_hint": "EN.Periphery.dv_gap_eq_kl",
+          "line": 277
+        },
+        {
+          "kind": "abbrev",
+          "name": "free_energy_eq_divergence",
+          "qualified_name_hint": "EN.Periphery.free_energy_eq_divergence",
+          "line": 278
+        },
+        {
+          "kind": "abbrev",
+          "name": "stationary_variance_tendsto",
+          "qualified_name_hint": "EN.Periphery.stationary_variance_tendsto",
+          "line": 279
+        },
+        {
+          "kind": "abbrev",
+          "name": "quadratic_small_gain_certifies_kernel",
+          "qualified_name_hint": "EN.Periphery.quadratic_small_gain_certifies_kernel",
+          "line": 280
+        },
+        {
+          "kind": "abbrev",
+          "name": "small_gain_gt_one_escapes",
+          "qualified_name_hint": "EN.Periphery.small_gain_gt_one_escapes",
+          "line": 281
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 23,
+        "def": 13,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 10
+    },
     "a6ed5555f8f84446632f35a238d651bc55975e031f4983d73ef249bf94059fe3": {
       "byte_size": 30390,
       "line_count": 519,
@@ -462786,311 +463824,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 0
-    },
-    "a95a3ab16af94243249180e72ba3462ae4b243a15337c17e138e54dd3aee4f59": {
-      "byte_size": 14312,
-      "line_count": 298,
-      "imports": [
-        "OperationalSpace.Base",
-        "OperationalSpace.PureMarginalFactorization",
-        "OperationalSpace.DonskerVaradhan",
-        "OperationalSpace.WillemsDissipative",
-        "QuantumOperatorLayer.IncompatibleObservables",
-        "QuantumOperatorLayer.PetzRecovery",
-        "FreeEnergyReals",
-        "SlowingDown"
-      ],
-      "declarations": [
-        {
-          "kind": "abbrev",
-          "name": "«距»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«距»",
-          "line": 38
-        },
-        {
-          "kind": "abbrev",
-          "name": "«渠»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«渠»",
-          "line": 43
-        },
-        {
-          "kind": "abbrev",
-          "name": "«易»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«易»",
-          "line": 50
-        },
-        {
-          "kind": "abbrev",
-          "name": "«挽»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«挽»",
-          "line": 54
-        },
-        {
-          "kind": "abbrev",
-          "name": "«熵»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«熵»",
-          "line": 60
-        },
-        {
-          "kind": "abbrev",
-          "name": "«潜»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«潜»",
-          "line": 64
-        },
-        {
-          "kind": "abbrev",
-          "name": "«险»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«险»",
-          "line": 68
-        },
-        {
-          "kind": "abbrev",
-          "name": "«势»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«势»",
-          "line": 72
-        },
-        {
-          "kind": "abbrev",
-          "name": "«倾»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«倾»",
-          "line": 76
-        },
-        {
-          "kind": "abbrev",
-          "name": "«缓»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«缓»",
-          "line": 80
-        },
-        {
-          "kind": "abbrev",
-          "name": "«维»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«维»",
-          "line": 84
-        },
-        {
-          "kind": "abbrev",
-          "name": "«交耦»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«交耦»",
-          "line": 88
-        },
-        {
-          "kind": "abbrev",
-          "name": "«耦储»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«耦储»",
-          "line": 92
-        },
-        {
-          "kind": "def",
-          "name": "unexpandDist",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandDist",
-          "line": 112
-        },
-        {
-          "kind": "def",
-          "name": "unexpandChannel",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandChannel",
-          "line": 117
-        },
-        {
-          "kind": "def",
-          "name": "unexpandComm",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandComm",
-          "line": 122
-        },
-        {
-          "kind": "def",
-          "name": "unexpandRecover",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandRecover",
-          "line": 127
-        },
-        {
-          "kind": "def",
-          "name": "unexpandEntropy",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandEntropy",
-          "line": 132
-        },
-        {
-          "kind": "def",
-          "name": "unexpandFreeEnergy",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandFreeEnergy",
-          "line": 137
-        },
-        {
-          "kind": "def",
-          "name": "unexpandRiskSensitive",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandRiskSensitive",
-          "line": 142
-        },
-        {
-          "kind": "def",
-          "name": "unexpandDvObj",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandDvObj",
-          "line": 147
-        },
-        {
-          "kind": "def",
-          "name": "unexpandTilted",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandTilted",
-          "line": 152
-        },
-        {
-          "kind": "def",
-          "name": "unexpandSlowVar",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandSlowVar",
-          "line": 157
-        },
-        {
-          "kind": "def",
-          "name": "unexpandViabKernel",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandViabKernel",
-          "line": 162
-        },
-        {
-          "kind": "def",
-          "name": "unexpandCrossFeedback",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandCrossFeedback",
-          "line": 167
-        },
-        {
-          "kind": "def",
-          "name": "unexpandSmallGainStorage",
-          "qualified_name_hint": "Daoli.NativePeriphery.unexpandSmallGainStorage",
-          "line": 172
-        },
-        {
-          "kind": "theorem",
-          "name": "«正渠不增距»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«正渠不增距»",
-          "line": 179
-        },
-        {
-          "kind": "theorem",
-          "name": "«非易孤不可传»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«非易孤不可传»",
-          "line": 187
-        },
-        {
-          "kind": "theorem",
-          "name": "«对易即相通»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«对易即相通»",
-          "line": 200
-        },
-        {
-          "kind": "theorem",
-          "name": "«非易实证»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«非易实证»",
-          "line": 205
-        },
-        {
-          "kind": "theorem",
-          "name": "«无差确可挽»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«无差确可挽»",
-          "line": 209
-        },
-        {
-          "kind": "theorem",
-          "name": "«险差即熵»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«险差即熵»",
-          "line": 220
-        },
-        {
-          "kind": "theorem",
-          "name": "«潜即熵差»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«潜即熵差»",
-          "line": 226
-        },
-        {
-          "kind": "theorem",
-          "name": "«趋拐缓升»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«趋拐缓升»",
-          "line": 231
-        },
-        {
-          "kind": "theorem",
-          "name": "«小耦环守核»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«小耦环守核»",
-          "line": 237
-        },
-        {
-          "kind": "theorem",
-          "name": "«逾耦环必逸»",
-          "qualified_name_hint": "Daoli.NativePeriphery.«逾耦环必逸»",
-          "line": 250
-        },
-        {
-          "kind": "abbrev",
-          "name": "baseDist_dpi",
-          "qualified_name_hint": "EN.Periphery.baseDist_dpi",
-          "line": 272
-        },
-        {
-          "kind": "abbrev",
-          "name": "no_faithful_qubit_pair_broadcasting",
-          "qualified_name_hint": "EN.Periphery.no_faithful_qubit_pair_broadcasting",
-          "line": 273
-        },
-        {
-          "kind": "abbrev",
-          "name": "comm_eq_zero_iff",
-          "qualified_name_hint": "EN.Periphery.comm_eq_zero_iff",
-          "line": 274
-        },
-        {
-          "kind": "abbrev",
-          "name": "pauli_xz_noncommuting",
-          "qualified_name_hint": "EN.Periphery.pauli_xz_noncommuting",
-          "line": 275
-        },
-        {
-          "kind": "abbrev",
-          "name": "kl_zero_exact_reversibility",
-          "qualified_name_hint": "EN.Periphery.kl_zero_exact_reversibility",
-          "line": 276
-        },
-        {
-          "kind": "abbrev",
-          "name": "dv_gap_eq_kl",
-          "qualified_name_hint": "EN.Periphery.dv_gap_eq_kl",
-          "line": 277
-        },
-        {
-          "kind": "abbrev",
-          "name": "free_energy_eq_divergence",
-          "qualified_name_hint": "EN.Periphery.free_energy_eq_divergence",
-          "line": 278
-        },
-        {
-          "kind": "abbrev",
-          "name": "stationary_variance_tendsto",
-          "qualified_name_hint": "EN.Periphery.stationary_variance_tendsto",
-          "line": 279
-        },
-        {
-          "kind": "abbrev",
-          "name": "quadratic_small_gain_certifies_kernel",
-          "qualified_name_hint": "EN.Periphery.quadratic_small_gain_certifies_kernel",
-          "line": 280
-        },
-        {
-          "kind": "abbrev",
-          "name": "small_gain_gt_one_escapes",
-          "qualified_name_hint": "EN.Periphery.small_gain_gt_one_escapes",
-          "line": 281
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 23,
-        "def": 13,
-        "theorem": 10
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 10
     },
     "a976a9c6fc7f4e3359b97ca8f1f63b0f17d679bfc315927d62f85725e73c1ba1": {
       "byte_size": 4426,
@@ -493497,6 +494230,26 @@
       },
       "print_axioms_commands": 36
     },
+    "b3e463a351da83caed8302b05d841f27d9e99abeb9eb8db77aa89cbfe5e1c684": {
+      "byte_size": 1115,
+      "line_count": 20,
+      "imports": [
+        "SymbolicFlow.Core",
+        "SymbolicFlow.Mechanisms",
+        "SymbolicFlow.Dynamics",
+        "SymbolicFlow.Tripartite"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b3fee525972d170a8ad64b0956fe2005a323842247076a343487efbfd853f91c": {
       "byte_size": 44228,
       "line_count": 769,
@@ -523013,310 +523766,6 @@
         "def": 7,
         "structure": 1,
         "theorem": 17
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "bd3c34fd221402f13a8af330857116117696d9cd6bc4606543eb2fe93a6180c5": {
-      "byte_size": 42944,
-      "line_count": 810,
-      "imports": [
-        "MultiLevelCodes.Core"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "listNatEq",
-          "qualified_name_hint": "MultiLevelCodes.Learning.listNatEq",
-          "line": 45
-        },
-        {
-          "kind": "theorem",
-          "name": "listNatEq_iff",
-          "qualified_name_hint": "MultiLevelCodes.Learning.listNatEq_iff",
-          "line": 54
-        },
-        {
-          "kind": "def",
-          "name": "memListNat",
-          "qualified_name_hint": "MultiLevelCodes.Learning.memListNat",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "memListNat_iff",
-          "qualified_name_hint": "MultiLevelCodes.Learning.memListNat_iff",
-          "line": 95
-        },
-        {
-          "kind": "def",
-          "name": "findUnseen",
-          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen",
-          "line": 123
-        },
-        {
-          "kind": "theorem",
-          "name": "findUnseen_some_spec",
-          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_some_spec",
-          "line": 131
-        },
-        {
-          "kind": "theorem",
-          "name": "findUnseen_none_subset",
-          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_none_subset",
-          "line": 154
-        },
-        {
-          "kind": "theorem",
-          "name": "findUnseen_some_of_lt",
-          "qualified_name_hint": "MultiLevelCodes.Learning.findUnseen_some_of_lt",
-          "line": 176
-        },
-        {
-          "kind": "theorem",
-          "name": "two_unseen_combinations_exist",
-          "qualified_name_hint": "MultiLevelCodes.Learning.two_unseen_combinations_exist",
-          "line": 193
-        },
-        {
-          "kind": "def",
-          "name": "memoCode",
-          "qualified_name_hint": "MultiLevelCodes.Learning.memoCode",
-          "line": 212
-        },
-        {
-          "kind": "theorem",
-          "name": "memorizer_blind_on_unseen_combination",
-          "qualified_name_hint": "MultiLevelCodes.Learning.memorizer_blind_on_unseen_combination",
-          "line": 222
-        },
-        {
-          "kind": "theorem",
-          "name": "compEncoder_agree_of_atom_agree",
-          "qualified_name_hint": "MultiLevelCodes.Learning.compEncoder_agree_of_atom_agree",
-          "line": 243
-        },
-        {
-          "kind": "theorem",
-          "name": "compositional_understanding_zero_shot_generalization",
-          "qualified_name_hint": "MultiLevelCodes.Learning.compositional_understanding_zero_shot_generalization",
-          "line": 262
-        },
-        {
-          "kind": "def",
-          "name": "altBinaryEnc",
-          "qualified_name_hint": "MultiLevelCodes.Learning.altBinaryEnc",
-          "line": 276
-        },
-        {
-          "kind": "theorem",
-          "name": "understanding_vs_memorizer_witness",
-          "qualified_name_hint": "MultiLevelCodes.Learning.understanding_vs_memorizer_witness",
-          "line": 313
-        },
-        {
-          "kind": "def",
-          "name": "learnAtom",
-          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom",
-          "line": 339
-        },
-        {
-          "kind": "def",
-          "name": "learnCompEncode",
-          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode",
-          "line": 346
-        },
-        {
-          "kind": "theorem",
-          "name": "learnAtom_recovers_of_mem",
-          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom_recovers_of_mem",
-          "line": 350
-        },
-        {
-          "kind": "theorem",
-          "name": "learnAtom_fallback_of_not_mem",
-          "qualified_name_hint": "MultiLevelCodes.Learning.learnAtom_fallback_of_not_mem",
-          "line": 357
-        },
-        {
-          "kind": "theorem",
-          "name": "mem_map_of_mem_list",
-          "qualified_name_hint": "MultiLevelCodes.Learning.mem_map_of_mem_list",
-          "line": 365
-        },
-        {
-          "kind": "def",
-          "name": "atomicExemplars",
-          "qualified_name_hint": "MultiLevelCodes.Learning.atomicExemplars",
-          "line": 375
-        },
-        {
-          "kind": "theorem",
-          "name": "atomicExemplars_length",
-          "qualified_name_hint": "MultiLevelCodes.Learning.atomicExemplars_length",
-          "line": 378
-        },
-        {
-          "kind": "theorem",
-          "name": "mem_atomicExemplars_of_le",
-          "qualified_name_hint": "MultiLevelCodes.Learning.mem_atomicExemplars_of_le",
-          "line": 382
-        },
-        {
-          "kind": "theorem",
-          "name": "learnCompEncode_agree_of_atom_agree",
-          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_agree_of_atom_agree",
-          "line": 386
-        },
-        {
-          "kind": "theorem",
-          "name": "learnCompEncode_recovers_all_of_atomic_coverage",
-          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_recovers_all_of_atomic_coverage",
-          "line": 402
-        },
-        {
-          "kind": "theorem",
-          "name": "learnCompEncode_collapses_on_two_omitted_atoms",
-          "qualified_name_hint": "MultiLevelCodes.Learning.learnCompEncode_collapses_on_two_omitted_atoms",
-          "line": 430
-        },
-        {
-          "kind": "theorem",
-          "name": "flat_language_collapses_under_bottleneck",
-          "qualified_name_hint": "MultiLevelCodes.Learning.flat_language_collapses_under_bottleneck",
-          "line": 454
-        },
-        {
-          "kind": "def",
-          "name": "recIterEncode",
-          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode",
-          "line": 464
-        },
-        {
-          "kind": "theorem",
-          "name": "sampled_iterated_learning_survives_forever",
-          "qualified_name_hint": "MultiLevelCodes.Learning.sampled_iterated_learning_survives_forever",
-          "line": 479
-        },
-        {
-          "kind": "structure",
-          "name": "IteratedCompTrace",
-          "qualified_name_hint": "MultiLevelCodes.Learning.IteratedCompTrace",
-          "line": 512
-        },
-        {
-          "kind": "theorem",
-          "name": "iteratedCompTrace_preserves_atom",
-          "qualified_name_hint": "MultiLevelCodes.Learning.iteratedCompTrace_preserves_atom",
-          "line": 516
-        },
-        {
-          "kind": "theorem",
-          "name": "compositional_language_survives_bottleneck_forever",
-          "qualified_name_hint": "MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever",
-          "line": 526
-        },
-        {
-          "kind": "theorem",
-          "name": "two_lt_pow_add_two",
-          "qualified_name_hint": "MultiLevelCodes.Learning.two_lt_pow_add_two",
-          "line": 538
-        },
-        {
-          "kind": "theorem",
-          "name": "bottleneck_selects_compositional_over_flat",
-          "qualified_name_hint": "MultiLevelCodes.Learning.bottleneck_selects_compositional_over_flat",
-          "line": 566
-        },
-        {
-          "kind": "theorem",
-          "name": "bottleneck_separation_witness",
-          "qualified_name_hint": "MultiLevelCodes.Learning.bottleneck_separation_witness",
-          "line": 581
-        },
-        {
-          "kind": "theorem",
-          "name": "symbol_refinement_repairs_blind_split",
-          "qualified_name_hint": "MultiLevelCodes.Learning.symbol_refinement_repairs_blind_split",
-          "line": 605
-        },
-        {
-          "kind": "def",
-          "name": "repVal",
-          "qualified_name_hint": "MultiLevelCodes.Learning.repVal",
-          "line": 646
-        },
-        {
-          "kind": "theorem",
-          "name": "repVal_length",
-          "qualified_name_hint": "MultiLevelCodes.Learning.repVal_length",
-          "line": 650
-        },
-        {
-          "kind": "theorem",
-          "name": "recIterEncode_fallback_step",
-          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_fallback_step",
-          "line": 657
-        },
-        {
-          "kind": "theorem",
-          "name": "recIterEncode_fallback_absorbing",
-          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_fallback_absorbing",
-          "line": 671
-        },
-        {
-          "kind": "theorem",
-          "name": "recIterEncode_omitted_atom_locks_to_fallback",
-          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_omitted_atom_locks_to_fallback",
-          "line": 683
-        },
-        {
-          "kind": "theorem",
-          "name": "recIterEncode_succ_cons_eq_of_singleton",
-          "qualified_name_hint": "MultiLevelCodes.Learning.recIterEncode_succ_cons_eq_of_singleton",
-          "line": 694
-        },
-        {
-          "kind": "theorem",
-          "name": "exists_add_of_lt",
-          "qualified_name_hint": "MultiLevelCodes.Learning.exists_add_of_lt",
-          "line": 719
-        },
-        {
-          "kind": "theorem",
-          "name": "atomic_homonym_ratchet",
-          "qualified_name_hint": "MultiLevelCodes.Learning.atomic_homonym_ratchet",
-          "line": 737
-        },
-        {
-          "kind": "def",
-          "name": "positionSpecificPrimerCount",
-          "qualified_name_hint": "MultiLevelCodes.Learning.positionSpecificPrimerCount",
-          "line": 776
-        },
-        {
-          "kind": "theorem",
-          "name": "shared_nucleus_vs_position_specific_primer",
-          "qualified_name_hint": "MultiLevelCodes.Learning.shared_nucleus_vs_position_specific_primer",
-          "line": 784
-        },
-        {
-          "kind": "theorem",
-          "name": "shared_nucleus_witness_k3_m2",
-          "qualified_name_hint": "MultiLevelCodes.Learning.shared_nucleus_witness_k3_m2",
-          "line": 805
-        }
-      ],
-      "declaration_counts": {
-        "def": 11,
-        "structure": 1,
-        "theorem": 35
       },
       "textual_markers": {
         "sorry": [],
@@ -581478,6 +581927,338 @@
       },
       "print_axioms_commands": 2
     },
+    "d21c4c6d6da08fa05a88d2dae03cbfe700d6265b19844324eb1d588f0109c19a": {
+      "byte_size": 49475,
+      "line_count": 872,
+      "imports": [
+        "SymbolicFlow.Core",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "Becoming.Frame",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_eq_sub_diff",
+          "qualified_name_hint": "SymbolicFlow.nat_add_sub_eq_sub_diff",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_le_pure",
+          "qualified_name_hint": "SymbolicFlow.nat_sub_le_pure",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_succ_sub_pos_le",
+          "qualified_name_hint": "SymbolicFlow.nat_succ_sub_pos_le",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_sub_of_add_le_right",
+          "qualified_name_hint": "SymbolicFlow.nat_le_sub_of_add_le_right",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_pos_of_lt",
+          "qualified_name_hint": "SymbolicFlow.nat_sub_pos_of_lt",
+          "line": 96
+        },
+        {
+          "kind": "structure",
+          "name": "AffectiveJudge",
+          "qualified_name_hint": "SymbolicFlow.AffectiveJudge",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "acceptsSignal",
+          "qualified_name_hint": "SymbolicFlow.acceptsSignal",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "rejectionDrainOrbit",
+          "qualified_name_hint": "SymbolicFlow.rejectionDrainOrbit",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "rejectionDrainOrbit_shift",
+          "qualified_name_hint": "SymbolicFlow.rejectionDrainOrbit_shift",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "rejectionDrainOrbit_reaches_zero_fuel",
+          "qualified_name_hint": "SymbolicFlow.rejectionDrainOrbit_reaches_zero_fuel",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "rejectionDrainOrbit_reaches_zero",
+          "qualified_name_hint": "SymbolicFlow.rejectionDrainOrbit_reaches_zero",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "valGatedStep",
+          "qualified_name_hint": "SymbolicFlow.valGatedStep",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "valGatedOrbit",
+          "qualified_name_hint": "SymbolicFlow.valGatedOrbit",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "valGatedOrbit_false_eq",
+          "qualified_name_hint": "SymbolicFlow.valGatedOrbit_false_eq",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "active_immune_rejection_blocks_correction_and_drains",
+          "qualified_name_hint": "SymbolicFlow.active_immune_rejection_blocks_correction_and_drains",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "active_rejection_vs_passive_blindness_witness",
+          "qualified_name_hint": "SymbolicFlow.active_rejection_vs_passive_blindness_witness",
+          "line": 209
+        },
+        {
+          "kind": "structure",
+          "name": "TrustSpiralParams",
+          "qualified_name_hint": "SymbolicFlow.TrustSpiralParams",
+          "line": 226
+        },
+        {
+          "kind": "structure",
+          "name": "TrustSpiralState",
+          "qualified_name_hint": "SymbolicFlow.TrustSpiralState",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "trustSpiralStep",
+          "qualified_name_hint": "SymbolicFlow.trustSpiralStep",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "trustSpiralOrbit",
+          "qualified_name_hint": "SymbolicFlow.trustSpiralOrbit",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "trustSpiralOrbit_trust_hijacked_sub",
+          "qualified_name_hint": "SymbolicFlow.trustSpiralOrbit_trust_hijacked_sub",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_spiral_honest_stays_in_kernel",
+          "qualified_name_hint": "SymbolicFlow.trust_spiral_honest_stays_in_kernel",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "trustSpiralOrbit_reserve_drops_below_gate",
+          "qualified_name_hint": "SymbolicFlow.trustSpiralOrbit_reserve_drops_below_gate",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_spiral_hijack_tips_into_audit_collapse",
+          "qualified_name_hint": "SymbolicFlow.trust_spiral_hijack_tips_into_audit_collapse",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "trustSpiralOrbit_reach",
+          "qualified_name_hint": "SymbolicFlow.trustSpiralOrbit_reach",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_spiral_two_phase_concrete_witness",
+          "qualified_name_hint": "SymbolicFlow.trust_spiral_two_phase_concrete_witness",
+          "line": 352
+        },
+        {
+          "kind": "structure",
+          "name": "ContextShiftState",
+          "qualified_name_hint": "SymbolicFlow.ContextShiftState",
+          "line": 371
+        },
+        {
+          "kind": "structure",
+          "name": "ContextShiftPlant",
+          "qualified_name_hint": "SymbolicFlow.ContextShiftPlant",
+          "line": 379
+        },
+        {
+          "kind": "def",
+          "name": "contextDraw",
+          "qualified_name_hint": "SymbolicFlow.contextDraw",
+          "line": 389
+        },
+        {
+          "kind": "def",
+          "name": "rigidStep",
+          "qualified_name_hint": "SymbolicFlow.rigidStep",
+          "line": 395
+        },
+        {
+          "kind": "def",
+          "name": "rigidOrbit",
+          "qualified_name_hint": "SymbolicFlow.rigidOrbit",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "rigidOrbit_tick_mode",
+          "qualified_name_hint": "SymbolicFlow.rigidOrbit_tick_mode",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "rigid_duality_collapses_after_context_shift",
+          "qualified_name_hint": "SymbolicFlow.rigid_duality_collapses_after_context_shift",
+          "line": 411
+        },
+        {
+          "kind": "def",
+          "name": "plasticStep",
+          "qualified_name_hint": "SymbolicFlow.plasticStep",
+          "line": 457
+        },
+        {
+          "kind": "def",
+          "name": "plasticOrbit",
+          "qualified_name_hint": "SymbolicFlow.plasticOrbit",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "plasticOrbit_tick",
+          "qualified_name_hint": "SymbolicFlow.plasticOrbit_tick",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "live_duality_recalibration_survives_context_shift",
+          "qualified_name_hint": "SymbolicFlow.live_duality_recalibration_survives_context_shift",
+          "line": 479
+        },
+        {
+          "kind": "theorem",
+          "name": "context_shift_rigidity_vs_plasticity_witness",
+          "qualified_name_hint": "SymbolicFlow.context_shift_rigidity_vs_plasticity_witness",
+          "line": 685
+        },
+        {
+          "kind": "def",
+          "name": "UnanimityPreserving",
+          "qualified_name_hint": "SymbolicFlow.UnanimityPreserving",
+          "line": 695
+        },
+        {
+          "kind": "def",
+          "name": "peerOrbit",
+          "qualified_name_hint": "SymbolicFlow.peerOrbit",
+          "line": 698
+        },
+        {
+          "kind": "theorem",
+          "name": "peer_consensus_preserves_unanimous_symbol",
+          "qualified_name_hint": "SymbolicFlow.peer_consensus_preserves_unanimous_symbol",
+          "line": 704
+        },
+        {
+          "kind": "def",
+          "name": "anchoredOrbit",
+          "qualified_name_hint": "SymbolicFlow.anchoredOrbit",
+          "line": 712
+        },
+        {
+          "kind": "theorem",
+          "name": "echo_chamber_unanimous_drift_vs_anchored_dissent",
+          "qualified_name_hint": "SymbolicFlow.echo_chamber_unanimous_drift_vs_anchored_dissent",
+          "line": 723
+        },
+        {
+          "kind": "theorem",
+          "name": "echo_chamber_anchored_breaks_unanimity",
+          "qualified_name_hint": "SymbolicFlow.echo_chamber_anchored_breaks_unanimity",
+          "line": 739
+        },
+        {
+          "kind": "theorem",
+          "name": "echo_chamber_concrete_witness",
+          "qualified_name_hint": "SymbolicFlow.echo_chamber_concrete_witness",
+          "line": 759
+        },
+        {
+          "kind": "structure",
+          "name": "CrossBoundaryMismatch",
+          "qualified_name_hint": "SymbolicFlow.CrossBoundaryMismatch",
+          "line": 778
+        },
+        {
+          "kind": "def",
+          "name": "valenceReactionProcess",
+          "qualified_name_hint": "SymbolicFlow.valenceReactionProcess",
+          "line": 788
+        },
+        {
+          "kind": "theorem",
+          "name": "valenceReactionProcess_clean_stays_peace",
+          "qualified_name_hint": "SymbolicFlow.valenceReactionProcess_clean_stays_peace",
+          "line": 800
+        },
+        {
+          "kind": "def",
+          "name": "mismatchReactionProcess",
+          "qualified_name_hint": "SymbolicFlow.mismatchReactionProcess",
+          "line": 807
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_boundary_mistrigger_vs_zhige_reopening",
+          "qualified_name_hint": "SymbolicFlow.cross_boundary_mistrigger_vs_zhige_reopening",
+          "line": 818
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_boundary_mismatch_concrete_witness",
+          "qualified_name_hint": "SymbolicFlow.cross_boundary_mismatch_concrete_witness",
+          "line": 863
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "structure": 6,
+        "theorem": 29
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d25113b99548a299a969472c53039350585ad750833318f9482108d0f8d09860": {
       "byte_size": 6364,
       "line_count": 137,
@@ -587245,6 +588026,112 @@
       },
       "print_axioms_commands": 9
     },
+    "d4a861b1f2ca67ef6913c914913dd5dccaa3f8d8580fa4e14aa2686054dec53c": {
+      "byte_size": 19279,
+      "line_count": 330,
+      "imports": [
+        "SymbolicFlow.Core",
+        "OperationalSpace.WillemsDissipative",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "effectiveHijackTemptation",
+          "qualified_name_hint": "SymbolicFlow.effectiveHijackTemptation",
+          "line": 59
+        },
+        {
+          "kind": "structure",
+          "name": "SymbolicOrgGame",
+          "qualified_name_hint": "SymbolicFlow.SymbolicOrgGame",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "SymbolicOrgGame.toGameSpec",
+          "qualified_name_hint": "SymbolicFlow.SymbolicOrgGame.toGameSpec",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "write_access_separation_lowers_trust_threshold",
+          "qualified_name_hint": "SymbolicFlow.write_access_separation_lowers_trust_threshold",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "trust_flow_phase_flip_under_separation",
+          "qualified_name_hint": "SymbolicFlow.trust_flow_phase_flip_under_separation",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "full_passthrough_eliminates_one_shot_hijack",
+          "qualified_name_hint": "SymbolicFlow.full_passthrough_eliminates_one_shot_hijack",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "dampedSymbolicGain",
+          "qualified_name_hint": "SymbolicFlow.dampedSymbolicGain",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "dampedSymbolicGain_nonneg",
+          "qualified_name_hint": "SymbolicFlow.dampedSymbolicGain_nonneg",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "dampedSymbolicGain_pos",
+          "qualified_name_hint": "SymbolicFlow.dampedSymbolicGain_pos",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "dampedSymbolicGain_zero",
+          "qualified_name_hint": "SymbolicFlow.dampedSymbolicGain_zero",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "affective_amplification_vs_reflective_pause_dichotomy",
+          "qualified_name_hint": "SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "symbolic_flow_unified_synthesis",
+          "qualified_name_hint": "SymbolicFlow.symbolic_flow_unified_synthesis",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "symbolicOrgGame_concrete_phase_flip_witness",
+          "qualified_name_hint": "SymbolicFlow.symbolicOrgGame_concrete_phase_flip_witness",
+          "line": 312
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "structure": 1,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d4a95ca842f46ffa9c23eea92d04cdb45027dc6842148d3d0bdc17cd65ad18f2": {
       "byte_size": 17463,
       "line_count": 354,
@@ -591052,6 +591939,557 @@
         "def": 18,
         "structure": 2,
         "theorem": 35
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d5f3b98eb867172026835683cb4cf0bf40c0a6e1a9f4b5d3ee449f12c21f231f": {
+      "byte_size": 64164,
+      "line_count": 1255,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.JoiningCodes",
+        "Becoming.SharedCodes",
+        "Becoming.PerformativeRecognition",
+        "Becoming.EvaluativeIndependence",
+        "OpenOntology.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "exactProtocol_alphabet_lower_bound",
+          "qualified_name_hint": "MultiLevelCodes.Core.exactProtocol_alphabet_lower_bound",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "alphabet_too_small_forces_blindness",
+          "qualified_name_hint": "MultiLevelCodes.Core.alphabet_too_small_forces_blindness",
+          "line": 80
+        },
+        {
+          "kind": "structure",
+          "name": "MinimalCanonicalCode",
+          "qualified_name_hint": "MultiLevelCodes.Core.MinimalCanonicalCode",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "minimalCode_universal_factorization",
+          "qualified_name_hint": "MultiLevelCodes.Core.minimalCode_universal_factorization",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "minimalCodes_unique_up_to_iso",
+          "qualified_name_hint": "MultiLevelCodes.Core.minimalCodes_unique_up_to_iso",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "communication_sweet_spot_sandwich",
+          "qualified_name_hint": "MultiLevelCodes.Core.communication_sweet_spot_sandwich",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "triLive",
+          "qualified_name_hint": "MultiLevelCodes.Core.triLive",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_ne_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Core.nat_ne_of_lt",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "triSep",
+          "qualified_name_hint": "MultiLevelCodes.Core.triSep",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "triExact",
+          "qualified_name_hint": "MultiLevelCodes.Core.triExact",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "sweetSpot_concrete_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.sweetSpot_concrete_witness",
+          "line": 206
+        },
+        {
+          "kind": "inductive",
+          "name": "TriState",
+          "qualified_name_hint": "MultiLevelCodes.Core.TriState",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "TriState.coarseBool",
+          "qualified_name_hint": "MultiLevelCodes.Core.TriState.coarseBool",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "triState_sep",
+          "qualified_name_hint": "MultiLevelCodes.Core.triState_sep",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "sweetSpot_finite_carrier_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.sweetSpot_finite_carrier_witness",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "levelLive",
+          "qualified_name_hint": "MultiLevelCodes.Core.levelLive",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "list_eq_of_getNat_eq",
+          "qualified_name_hint": "MultiLevelCodes.Core.list_eq_of_getNat_eq",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "levelContextEq_implies_eq",
+          "qualified_name_hint": "MultiLevelCodes.Core.levelContextEq_implies_eq",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "allWords_context_separated_aux",
+          "qualified_name_hint": "MultiLevelCodes.Core.allWords_context_separated_aux",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "allWords_context_separated",
+          "qualified_name_hint": "MultiLevelCodes.Core.allWords_context_separated",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_hierarchy_alphabet_exponential_lower_bound",
+          "qualified_name_hint": "MultiLevelCodes.Core.flat_hierarchy_alphabet_exponential_lower_bound",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_two_pow",
+          "qualified_name_hint": "MultiLevelCodes.Core.lt_two_pow",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "pow_le_pow_left_nat",
+          "qualified_name_hint": "MultiLevelCodes.Core.pow_le_pow_left_nat",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_vocabulary_hits_capacity_wall",
+          "qualified_name_hint": "MultiLevelCodes.Core.flat_vocabulary_hits_capacity_wall",
+          "line": 349
+        },
+        {
+          "kind": "structure",
+          "name": "CompEncoder",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "CompEncoder.encode",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.encode_append",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_append",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.encode_inj",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_inj",
+          "line": 374
+        },
+        {
+          "kind": "def",
+          "name": "concatJoining",
+          "qualified_name_hint": "MultiLevelCodes.Core.concatJoining",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.lifts_concatJoining",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.lifts_concatJoining",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.exact_all_levels",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.exact_all_levels",
+          "line": 397
+        },
+        {
+          "kind": "def",
+          "name": "compGrammarUpkeep",
+          "qualified_name_hint": "MultiLevelCodes.Core.compGrammarUpkeep",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "CompEncoder.encode_length",
+          "qualified_name_hint": "MultiLevelCodes.Core.CompEncoder.encode_length",
+          "line": 406
+        },
+        {
+          "kind": "structure",
+          "name": "BoundedCompEncoder",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "BoundedCompEncoder.encode",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "BoundedCompEncoder.encode_append",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_append",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "BoundedCompEncoder.encode_length",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_length",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "BoundedCompEncoder.encode_inj_on",
+          "qualified_name_hint": "MultiLevelCodes.Core.BoundedCompEncoder.encode_inj_on",
+          "line": 431
+        },
+        {
+          "kind": "def",
+          "name": "boolBoundedEncoder",
+          "qualified_name_hint": "MultiLevelCodes.Core.boolBoundedEncoder",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_code_escapes_exponential_wall",
+          "qualified_name_hint": "MultiLevelCodes.Core.compositional_code_escapes_exponential_wall",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_compositional_dictionary_separation",
+          "qualified_name_hint": "MultiLevelCodes.Core.bounded_compositional_dictionary_separation",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_vs_flat_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.compositional_vs_flat_witness",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "boolBounded_separation_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.boolBounded_separation_witness",
+          "line": 523
+        },
+        {
+          "kind": "structure",
+          "name": "CodeDescriptionModel",
+          "qualified_name_hint": "MultiLevelCodes.Core.CodeDescriptionModel",
+          "line": 537
+        },
+        {
+          "kind": "def",
+          "name": "unifiedBurden",
+          "qualified_name_hint": "MultiLevelCodes.Core.unifiedBurden",
+          "line": 542
+        },
+        {
+          "kind": "theorem",
+          "name": "unified_burden_separation",
+          "qualified_name_hint": "MultiLevelCodes.Core.unified_burden_separation",
+          "line": 550
+        },
+        {
+          "kind": "theorem",
+          "name": "unified_burden_bool_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.unified_burden_bool_witness",
+          "line": 577
+        },
+        {
+          "kind": "structure",
+          "name": "EcologyParams",
+          "qualified_name_hint": "MultiLevelCodes.Core.EcologyParams",
+          "line": 593
+        },
+        {
+          "kind": "def",
+          "name": "surfaceTotalBurden",
+          "qualified_name_hint": "MultiLevelCodes.Core.surfaceTotalBurden",
+          "line": 600
+        },
+        {
+          "kind": "def",
+          "name": "decoupledTotalBurden",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupledTotalBurden",
+          "line": 603
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_lt_add_iff_left",
+          "qualified_name_hint": "MultiLevelCodes.Core.nat_add_lt_add_iff_left",
+          "line": 606
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupling_phase_transition_iff",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_phase_transition_iff",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_pos_of_lt",
+          "qualified_name_hint": "MultiLevelCodes.Core.nat_sub_pos_of_lt",
+          "line": 644
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupling_critical_threshold",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_critical_threshold",
+          "line": 656
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_drift_always_favors_surface",
+          "qualified_name_hint": "MultiLevelCodes.Core.zero_drift_always_favors_surface",
+          "line": 690
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_community_drift_drives_decoupling",
+          "qualified_name_hint": "MultiLevelCodes.Core.cross_community_drift_drives_decoupling",
+          "line": 699
+        },
+        {
+          "kind": "theorem",
+          "name": "surface_low_crossfreq_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.surface_low_crossfreq_witness",
+          "line": 721
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupled_multidialect_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupled_multidialect_witness",
+          "line": 725
+        },
+        {
+          "kind": "inductive",
+          "name": "RedundantForm",
+          "qualified_name_hint": "MultiLevelCodes.Core.RedundantForm",
+          "line": 733
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_code_lockin_preserves_redundancy",
+          "qualified_name_hint": "MultiLevelCodes.Core.shared_code_lockin_preserves_redundancy",
+          "line": 741
+        },
+        {
+          "kind": "theorem",
+          "name": "overcoarse_imposition_loses_and_needs_outside",
+          "qualified_name_hint": "MultiLevelCodes.Core.overcoarse_imposition_loses_and_needs_outside",
+          "line": 762
+        },
+        {
+          "kind": "theorem",
+          "name": "overcoarse_imposition_witness",
+          "qualified_name_hint": "MultiLevelCodes.Core.overcoarse_imposition_witness",
+          "line": 788
+        },
+        {
+          "kind": "inductive",
+          "name": "State3",
+          "qualified_name_hint": "MultiLevelCodes.Core.State3",
+          "line": 808
+        },
+        {
+          "kind": "def",
+          "name": "State3.toNat",
+          "qualified_name_hint": "MultiLevelCodes.Core.State3.toNat",
+          "line": 813
+        },
+        {
+          "kind": "theorem",
+          "name": "state3_toNat_inj",
+          "qualified_name_hint": "MultiLevelCodes.Core.state3_toNat_inj",
+          "line": 818
+        },
+        {
+          "kind": "def",
+          "name": "natDiff",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff",
+          "line": 830
+        },
+        {
+          "kind": "def",
+          "name": "distSq",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq",
+          "line": 833
+        },
+        {
+          "kind": "def",
+          "name": "fiberLoss3",
+          "qualified_name_hint": "MultiLevelCodes.Core.fiberLoss3",
+          "line": 837
+        },
+        {
+          "kind": "def",
+          "name": "ReceiverBR3",
+          "qualified_name_hint": "MultiLevelCodes.Core.ReceiverBR3",
+          "line": 844
+        },
+        {
+          "kind": "def",
+          "name": "SenderIC3",
+          "qualified_name_hint": "MultiLevelCodes.Core.SenderIC3",
+          "line": 849
+        },
+        {
+          "kind": "def",
+          "name": "eqState3",
+          "qualified_name_hint": "MultiLevelCodes.Core.eqState3",
+          "line": 852
+        },
+        {
+          "kind": "theorem",
+          "name": "eqState3_iff",
+          "qualified_name_hint": "MultiLevelCodes.Core.eqState3_iff",
+          "line": 863
+        },
+        {
+          "kind": "theorem",
+          "name": "aligned_full_revelation_equilibrium",
+          "qualified_name_hint": "MultiLevelCodes.Core.aligned_full_revelation_equilibrium",
+          "line": 876
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiff_zero_right",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_zero_right",
+          "line": 884
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiff_one_right",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_one_right",
+          "line": 888
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiff_two_right",
+          "qualified_name_hint": "MultiLevelCodes.Core.natDiff_two_right",
+          "line": 893
+        },
+        {
+          "kind": "theorem",
+          "name": "sq_lt_succ_sq",
+          "qualified_name_hint": "MultiLevelCodes.Core.sq_lt_succ_sq",
+          "line": 899
+        },
+        {
+          "kind": "theorem",
+          "name": "distSq_one_lt_zero",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq_one_lt_zero",
+          "line": 907
+        },
+        {
+          "kind": "theorem",
+          "name": "distSq_two_lt_one",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq_two_lt_one",
+          "line": 914
+        },
+        {
+          "kind": "theorem",
+          "name": "distSq_two_lt_zero",
+          "qualified_name_hint": "MultiLevelCodes.Core.distSq_two_lt_zero",
+          "line": 925
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberLoss3_singleton_best",
+          "qualified_name_hint": "MultiLevelCodes.Core.fiberLoss3_singleton_best",
+          "line": 928
+        },
+        {
+          "kind": "theorem",
+          "name": "misaligned_breaks_full_revelation",
+          "qualified_name_hint": "MultiLevelCodes.Core.misaligned_breaks_full_revelation",
+          "line": 978
+        },
+        {
+          "kind": "theorem",
+          "name": "large_bias_forces_babbling_only",
+          "qualified_name_hint": "MultiLevelCodes.Core.large_bias_forces_babbling_only",
+          "line": 1000
+        },
+        {
+          "kind": "theorem",
+          "name": "private_probe_restores_honest_resolution",
+          "qualified_name_hint": "MultiLevelCodes.Core.private_probe_restores_honest_resolution",
+          "line": 1192
+        },
+        {
+          "kind": "theorem",
+          "name": "living_symbol_system_cannot_seal",
+          "qualified_name_hint": "MultiLevelCodes.Core.living_symbol_system_cannot_seal",
+          "line": 1214
+        },
+        {
+          "kind": "theorem",
+          "name": "symbol_optimality_never_entails_worth",
+          "qualified_name_hint": "MultiLevelCodes.Core.symbol_optimality_never_entails_worth",
+          "line": 1236
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupling_never_entails_community_worth",
+          "qualified_name_hint": "MultiLevelCodes.Core.decoupling_never_entails_community_worth",
+          "line": 1245
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "inductive": 3,
+        "structure": 5,
+        "theorem": 61
       },
       "textual_markers": {
         "sorry": [],

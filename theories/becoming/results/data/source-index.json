@@ -7044,6 +7044,23 @@
         "experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/recipient-correction/transmission/renewal/formal/verification.json"
       ]
     },
+    "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md": {
+      "title": "Referee Audit Log (`experiments/symbolic-flow-lab/`)",
+      "local_links": [
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/check_symbolic_flow.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/test_symbolic_flow_tampers.py",
+        "experiments/symbolic-flow-lab/FREEZE-SPEC-PHASE4.json",
+        "experiments/symbolic-flow-lab/RESULTS.md",
+        "experiments/symbolic-flow-lab/results_phase4.json",
+        "experiments/symbolic-flow-lab/test_symbolic_flow_lab.py",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
+      ]
+    },
     "experiments/valuation-development/README.md": {
       "title": "Valuation development: formal companion",
       "local_links": [
@@ -7424,7 +7441,9 @@
         "README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
@@ -7453,11 +7472,14 @@
       ]
     },
     "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md": {
-      "title": "道理原生「字 × 数学」形式内核总览（Native Glyph × Math Kernel）",
+      "title": "道理原生「字 × 数学」完整形式脊梁总览（Complete `12/12` Native Glyph × Math Spine）",
       "local_links": [
         "README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
         "theories/becoming/DAOLI-JING-TRILAYER.zh.md",
@@ -7753,6 +7775,56 @@
         "theories/becoming/chapters/README.md",
         "theories/becoming/review/README.zh.md",
         "theories/meta-attractor/README.md"
+      ]
+    },
+    "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md": {
+      "title": "Live Duality, Trust-Coupled Symbolic Flow, and Symbolic Hijacking",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
+        "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md",
+        "experiments/symbolic-flow-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
+        "sources/15-codex-theory-conversations/2026-12-03-complete-symbolic-flow-three-tracks.md",
+        "sources/15-codex-theory-conversations/2026-12-03-live-duality-symbolic-flow-and-hijacking.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md"
+      ]
+    },
+    "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md": {
+      "title": "活二元、信任顺流与符号劫持（Live Duality & Symbolic Flow）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
+        "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md",
+        "experiments/symbolic-flow-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
+        "sources/15-codex-theory-conversations/2026-12-03-complete-symbolic-flow-three-tracks.md",
+        "sources/15-codex-theory-conversations/2026-12-03-live-duality-symbolic-flow-and-hijacking.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
       ]
     },
     "theories/becoming/chapters/01-ROOT.md": {
