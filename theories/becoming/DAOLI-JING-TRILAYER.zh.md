@@ -1,6 +1,6 @@
 # 《道理经》通篇密文 · 三层对照总典（L1 Full Treatise · L2 Lossless · L3 Lean 4 Crosswalk）
 
-[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md)
+[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
 > **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `203` 衍生字 + `74` 纯语法虚词）四篇 **`40` 节**、全篇 **`758` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `196/233` 形式字）** 贯通 [`KERNEL.md`](KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图外围模块。除 Stratum 3（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `81` 模块 / `159` 条 Lean 4 声明**。
 

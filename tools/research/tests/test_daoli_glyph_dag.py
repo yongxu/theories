@@ -24,7 +24,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
         self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "2.1.0")
+        self.assertEqual(data.get("schema_version"), "2.2.0")
         self.assertEqual(metrics["reduplicatives_count"], 10)
         self.assertEqual(metrics["structural_compounds_count"], 22)
         self.assertEqual(metrics["legacy_bridge_count"], 7)
@@ -32,6 +32,14 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["l2_bindings"], 20)
         self.assertEqual(metrics["l2_core_thms"], 12)
         self.assertEqual(metrics["l2_periph_thms"], 8)
+        self.assertEqual(metrics["wisdom_total"], 198)
+        self.assertEqual(metrics["wisdom_new"], 186)
+        self.assertEqual(metrics["wisdom_core_direct"], 2)
+        self.assertEqual(metrics["wisdom_homograph_split"], 10)
+        self.assertEqual(metrics["wisdom_mech"], 169)
+        self.assertEqual(metrics["wisdom_eth"], 23)
+        self.assertEqual(metrics["wisdom_dual"], 6)
+        self.assertEqual(metrics["wisdom_firewall_theorems"], 27)
 
     def test_rendered_atlas_treatise_and_sa_context_match_generator_on_disk(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
@@ -40,9 +48,14 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertTrue(dgd.OUT_ATLAS.is_file(), "DAOLI-GLYPH-ATLAS.zh.md missing")
         self.assertTrue(dgd.OUT_TREATISE.is_file(), "DAOLI-JING-TRILAYER.zh.md missing")
         self.assertTrue(dgd.OUT_SA_CONTEXT.is_file(), "DAOLI-SA-CONTEXT.zh.md missing")
+        self.assertTrue(dgd.OUT_WISDOM_LEXICON.is_file(), "DAOLI-WISDOM-LEXICON.zh.md missing")
         self.assertEqual(dgd.OUT_ATLAS.read_text(encoding="utf-8"), dgd.render_atlas(data, metrics, computed))
         self.assertEqual(dgd.OUT_TREATISE.read_text(encoding="utf-8"), dgd.render_treatise(data, metrics, computed))
         self.assertEqual(dgd.OUT_SA_CONTEXT.read_text(encoding="utf-8"), dgd.render_sa_context(data, metrics, computed))
+        self.assertEqual(
+            dgd.OUT_WISDOM_LEXICON.read_text(encoding="utf-8"),
+            dgd.render_wisdom_lexicon(data, metrics, computed),
+        )
 
     def test_rejects_oov_cycle_missing_anchor_and_firewall2_violation(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
@@ -124,6 +137,36 @@ class DaoliGlyphDagTests(unittest.TestCase):
         bad_l2_ax["l2_lean_bindings"][0]["expected_axioms"] = "standard"
         errs_l2_ax, _, _ = dgd.verify_data(bad_l2_ax, dgd.ROOT, decl_map)
         self.assertTrue(any("must expect expected_axioms='zero'" in e for e in errs_l2_ax), errs_l2_ax)
+
+        # 9. Check 15 tamper rejections (MECH inheriting 生 via 计, ETH non-empty anchors, invalid coords, OOV)
+        bad_w_mech = copy.deepcopy(data)
+        bad_w_mech["classical_wisdom_map"][0]["def_expr"] = "依计而守之律"
+        errs_w_mech, _, _ = dgd.verify_data(bad_w_mech, dgd.ROOT, decl_map)
+        self.assertTrue(any("Firewall-2 violation: MECH" in e for e in errs_w_mech), errs_w_mech)
+
+        bad_w_eth = copy.deepcopy(data)
+        eth_entry = next(e for e in bad_w_eth["classical_wisdom_map"] if e["aspect_mode"] == "ETH")
+        eth_entry["lean_anchors"] = ["becoming/Becoming/Kernel/Modal.lean:closed_iff_process_invariant"]
+        errs_w_eth, _, _ = dgd.verify_data(bad_w_eth, dgd.ROOT, decl_map)
+        self.assertTrue(any("must have empty lean_anchors" in e for e in errs_w_eth), errs_w_eth)
+
+        bad_w_coord = copy.deepcopy(data)
+        bad_w_coord["classical_wisdom_map"][0]["pillar_id"] = "P99"
+        bad_w_coord["classical_wisdom_map"][0]["rosetta_slot"] = "K99"
+        errs_w_coord, _, _ = dgd.verify_data(bad_w_coord, dgd.ROOT, decl_map)
+        self.assertTrue(any("invalid pillar_id" in e for e in errs_w_coord), errs_w_coord)
+        self.assertTrue(any("invalid rosetta_slot" in e for e in errs_w_coord), errs_w_coord)
+
+        bad_w_oov = copy.deepcopy(data)
+        bad_w_oov["classical_wisdom_map"][0]["def_expr"] = "有锆之律"
+        errs_w_oov, _, _ = dgd.verify_data(bad_w_oov, dgd.ROOT, decl_map)
+        self.assertTrue(any("OOV chars ['锆']" in e for e in errs_w_oov), errs_w_oov)
+
+        # 10. Check 16 tamper rejection (dropped theorem in wisdom_firewall_theorems)
+        bad_wfb = copy.deepcopy(data)
+        bad_wfb["wisdom_firewall_theorems"] = bad_wfb["wisdom_firewall_theorems"][:-1]
+        errs_wfb, _, _ = dgd.verify_data(bad_wfb, dgd.ROOT, decl_map)
+        self.assertTrue(any("wisdom_firewall_theorems != WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
 
 
 if __name__ == "__main__":

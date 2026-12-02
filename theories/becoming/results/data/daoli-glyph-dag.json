@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 233 / 307 Closed Vocab)",
   "strict_glue": "一三上下不与且两为乃之二于互亦仅仍从以众低假先全六其凡则单即可各后唯四在多大如小少已常当得必或所故方无既早晚更有未每然由皆相真终者而能自至若虽足非高",
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
@@ -5811,6 +5811,4873 @@
         "限"
       ],
       "l2_display": "[∀P_{POVM}, d ≤ povmWorstDebit(P)] ⊢ d ≤ 裕[A, states, remedies](remDebit)"
+    }
+  ],
+  "wisdom_firewall_theorems": [
+    "paramIndep_top",
+    "paramIndep_bot",
+    "paramIndep_neg",
+    "paramIndep_conj",
+    "paramIndep_disj",
+    "paramIndep_imp",
+    "paramIndep_forall",
+    "paramIndep_exists",
+    "paramIndep_box",
+    "paramIndep_closed",
+    "paramIndep_gfp",
+    "usesNormative_false_paramIndep",
+    "mech_dag_cannot_entail_normative",
+    "normative_sensitive_requires_eth_ancestor",
+    "syntactic_eth_not_sufficient_witness",
+    "dual_aspect_splitting",
+    "cheng_vs_wei_dichotomy",
+    "qian_vs_ao_blindspot",
+    "nat_not_succ_le",
+    "reserve_strict_drain_bound",
+    "jian_gfp_viability",
+    "tan_infinite_excess_impossible",
+    "ren_you_dual_splitting_witness",
+    "ji_xiong_hui_lin_lattice",
+    "jie_ding_hui_chain",
+    "fang_bei_jiu_clock_law",
+    "zhong_yong_boundary_balance"
+  ],
+  "classical_wisdom_map": [
+    {
+      "char": "理",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "儒/墨/理/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于多步更异与并合中皆守而不失之律",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:closed_iff_process_invariant",
+        "operational-space/OperationalSpace/Base.lean:OperationalChannel.baseDist_dpi"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "宋明理学将“理”设为先验本体秩序之形而上学维度属相分，形式核只承跨尺度不变性。"
+    },
+    {
+      "char": "道",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "道/儒/易",
+      "status": "NEW",
+      "aspect_mode": "DUAL",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA3",
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "",
+      "mech_expr": "可续而开且能贯而不入枯锁并验不证终常之通门",
+      "eth_expr": "于生而自持不占并乃众界可续可开之定趋",
+      "lean_anchors": [
+        "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety",
+        "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
+      ],
+      "mechanism_hooks": [
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop"
+      ],
+      "homograph_note": "",
+      "residue": "老庄“常道”玄同体悟溢出可述续开结构，且受 Firewall 1 约束。"
+    },
+    {
+      "char": "德",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "道/儒",
+      "status": "NEW",
+      "aspect_mode": "DUAL",
+      "pillar_id": "P09",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "",
+      "mech_expr": "内守理而多聚裕补且不占外储之能",
+      "eth_expr": "于生而不自私为有以扶护众开之常守",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
+      ],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+      ],
+      "homograph_note": "",
+      "residue": "道德经“玄德”与儒家德性修养之感通维度超出结构力学。"
+    },
+    {
+      "char": "变",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/道/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "随步而出异或出先界而易其态序",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/GrammarReadings.lean:«通»",
+        "becoming/Becoming/Horizon.lean:prefix_does_not_decide"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易传》占筮六爻象征不入形式核。"
+    },
+    {
+      "char": "化",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "墨/荀/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于同际下由一步更至异态而仍为先界之续",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/GrammarReadings.lean:«化为有缘之成坏»",
+        "becoming/Becoming/GrammarReadings.lean:«化之二说同形»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "自然化育生命美感与庄子物化体验。"
+    },
+    {
+      "char": "恒",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于无尽续步中仍守核而不枯且随补变而通",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:gfp_step_viability",
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "长期恒久判断必须带 Firewall 1 前提检查。"
+    },
+    {
+      "char": "命",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "儒/道/易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "非自选所能易之先限与外际定分",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Diagonal.lean:gap_unsaid",
+        "becoming/Becoming/Continuation.lean:fed_from_beyond"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "宗教天命敬畏或宿命决定论（相分），此只指既定外限。"
+    },
+    {
+      "char": "常",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "道/儒/佛",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于一际与多步返中仍保同而不失续之态序",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/GrammarReadings.lean:«复者住»",
+        "becoming/Becoming/GrammarReadings.lean:«两向有常则通»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "GLUE 中「常」作副词（常/通常）；本条分立《老子》《系辞》动力学名词「复命曰常 / 往来有常」。",
+      "residue": "绝对形而上“恒常实体”被无闭系统律定域。"
+    },
+    {
+      "char": "兴",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/史/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "外补涌入乃新序开出且储裕升而核界宽",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/OpenEndedComposition.lean:epochChain_viability_kernel",
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "历史兴盛之复杂社会政治条件。"
+    },
+    {
+      "char": "衰",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/道/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "耗连逾补而储率微减且返窗趋缩之势",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/UnifiedDrawdown.lean:deficit_bounded_within",
+        "warning/SlowingDown.lean:stationaryVariance_tendsto"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "文化暮气与组织疲惫心理体验。"
+    },
+    {
+      "char": "盛",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/道/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "多流互养且裕储高盈乃能分补众界之态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:cyclic_pair_dissipative_invariant",
+        "becoming/Becoming/SpineLockedReserve.lean:spine_with_reserve_viable"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“盛极必衰”需看是否仍保持对外部损耗的敏感读取。"
+    },
+    {
+      "char": "灭",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "佛/墨/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "既至枯尽而步止且先态于同界下不复续",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Grammar.lean:«亡»",
+        "becoming/Becoming/GrammarReadings.lean:«因灭而续»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "佛家“寂灭涅槃”之超世间义在「寂」条另记相分。"
+    },
+    {
+      "char": "息",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/道/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "缓止偏耗以复补裕储或无净流之静复态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Continuation.lean:fed_from_beyond",
+        "becoming/Becoming/PacedStock.lean:unrecoverable_cadence_impossibility"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易》“生生不息”属 `Stratum-3` 生生连续方向；此处取动力学“停耗回补 / 止息”。"
+    },
+    {
+      "char": "循",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "道/易/管子",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "随闭合环步返复互补而不背先序律",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
+        "becoming/Becoming/GrammarReadings.lean:«两向有常则通»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“循环往复”若无外补终究耗尽（K2 开放律）。"
+    },
+    {
+      "char": "运",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/道/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "随步转移而众流贯通并转易其势局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/GrammarLaws.lean:«闭之及»",
+        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“天运/气运”之神秘必然感不入形式化。"
+    },
+    {
+      "char": "数",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/墨/术",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA1",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "可量可算之限步与序分率",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/FiniteCounting.lean:nat_pigeonhole_bounded",
+        "becoming/Becoming/Kernel/FiniteCounting.lean:no_injective_into_shorter_list"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "象数派“定数宿命”与形式计数边界相分。"
+    },
+    {
+      "char": "象",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "由外读所显之微影简模而非内态全真",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Blanket.lean:reads_through_blanket",
+        "becoming/Becoming/Kernel/Modal.lean:factorizing_cert_iff_closed"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易》观象制器之符号诗学直观。"
+    },
+    {
+      "char": "器",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "易/墨/法",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P02",
+      "rosetta_slot": "K6",
+      "sa_rows": [
+        "SA1",
+        "SA6"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "有实界限之可测实渠与可传模",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "operational-space/OperationalSpace/Base.lean:OperationalChannel",
+        "becoming/Becoming/Experiment.lean:Takes"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“君子不器”强调人不沦为固定粗接口的工具。"
+    },
+    {
+      "char": "本",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "道/儒/易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA1",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "众分流所由出而必守之源储与基核",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Continuation.lean:fed_from_beyond",
+        "becoming/Becoming/Kernel/Modal.lean:gfp_step_viability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“崇本息末”中对“本”的价值排序仍须留意互补依存。"
+    },
+    {
+      "char": "末",
+      "family": "F1 道体、纹路与演化",
+      "traditions": "道/儒/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "外展逾源储而在外际所显之余效",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Optimum.lean:least_of_room",
+        "becoming/Becoming/Selection.lean:unselected_beyond_coupling"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“舍本逐末”正是局部指标最优掏空底层支撑。"
+    },
+    {
+      "char": "智",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/道/墨/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA1",
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "能察界盲与假同而通贯际果且于几先转以保开返之选",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "超越局内博弈之直观灵感溢出形式框架。"
+    },
+    {
+      "char": "慧",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "微察自锁与对遗而不执伪标以为实且能宽其界",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:jie_ding_hui_chain",
+        "becoming/Becoming/Kernel/Diagonal.lean:gap_unsaid"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "般若无分别现观超出二值形式推理。"
+    },
+    {
+      "char": "明",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "道/儒/易/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "由宽细读乃伪同显真异且及局外之失",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
+        "becoming/Becoming/Selection.lean:unselected_beyond_coupling"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“自知者明”之反身澄明感。"
+    },
+    {
+      "char": "觉",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于先同之稳态中早察异隙而破其自晦之封",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/DeadlineCore.lean:FirstApart.separates",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "现象学觉醒质感不入态空间。"
+    },
+    {
+      "char": "悟",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "佛/禅/宋明",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "一破粗界之障而显先所遗与可开之门",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Diagonal.lean:Unfolds.never_returns",
+        "becoming/Becoming/OpenComposition.lean:widen_interface_heals_blindness"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "禅宗顿悟之主体转换体验。"
+    },
+    {
+      "char": "观",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "道/易/佛",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "不先单选而随多阶读态与逆变序以察其常与变",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "observational-fidelity/ObservationalFidelity.lean:cemetery_direction_tube_attained",
+        "becoming/Becoming/StandpointReports.lean:cycle_two_reports_of_omission"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "静观默照之冥想工夫。"
+    },
+    {
+      "char": "审",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/法/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于定选先借私探与多证分验真伪而不妄从",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/Core.lean:c3_duplicate_vs_complementary_and_shared_pool_gates",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "司法审断之制度礼俗维度。"
+    },
+    {
+      "char": "省",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P11",
+      "rosetta_slot": "F1",
+      "sa_rows": [
+        "SA2",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "常后步复读自界与遗码以验自盲或耗外",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PolyComposition.lean:concurrent_serial_dichotomy",
+        "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“三省吾身”之内在道德问责感。"
+    },
+    {
+      "char": "知",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/道/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于实探下审分其界限且明记自所未及之遗",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:exactSummary_iff_fibers",
+        "becoming/Becoming/Kernel/Diagonal.lean:gap_unsaid"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“知之为知之，不知为不知”即精确知道接口边界与未言余量；主客体知行合一之“良知”含伦理层。"
+    },
+    {
+      "char": "识",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "佛/儒/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "分判异模并记先验差异之实读能",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:factorizing_cert_iff_closed",
+        "universal-kernel/UniversalKernel/Base.lean:Distinguishability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "唯识学“八识”心理微细流转远超商划分判别。"
+    },
+    {
+      "char": "思",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/墨/理",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "假拟多阶演序并推合众先律以探盲隙之推演",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/PlanTransferAndOptions.lean:offline_imagination_safe_transfer",
+        "becoming/Becoming/FallibleInquiry.lean:coverage_le_errors_add_timed_reach"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "思维意识流之自由联结与直觉。"
+    },
+    {
+      "char": "问",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/禅/科",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "由外或隐际出探以显未读之真差",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:probe_resolution_reserve_iff",
+        "becoming/Becoming/FallibleInquiry.lean:error_bounds_require_timed_reach"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "苏格拉底反诘或禅门公案的启发张力。"
+    },
+    {
+      "char": "辨",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "墨/荀/名",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于相混之伪同间以细界析分其真异",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
+        "universal-kernel/UniversalKernel/ClassicalitySeparations.lean:l3_pauli_not_joint_povm_compatible"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "名家诡辩技巧与修辞胜负心理。"
+    },
+    {
+      "char": "格",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/理学",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "由实界实态一一量验其细理与定限",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Experiment.lean:fixes_of_takes",
+        "becoming/Becoming/Kernel/Enriched.lean:BoundedRankChain.stabilizes_within_slack"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“格物致知”之后续道德境界升华在理学语境另具意义。"
+    },
+    {
+      "char": "致",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "循步与缘门及至极限而尽显其效",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/CausalConeDownstream.lean:universal_causal_cone_invariance",
+        "becoming/Becoming/GrammarLaws.lean:«闭之及»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“致良知”的直觉体证维面。"
+    },
+    {
+      "char": "参",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "易/儒/佛",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "并合互异多证与多界读互核以减单读偏失",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/Core.lean:c3_duplicate_vs_complementary_and_shared_pool_gates",
+        "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean:classical_vs_quantum_incompatibility_contrast"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“参天地之化育”的宇宙参与感。"
+    },
+    {
+      "char": "考",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "儒/墨/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P11",
+      "rosetta_slot": "F1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "以先记与可复探效核对先言之真伪",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise",
+        "becoming/Becoming/Retrodiction.lean:fits_iff_same"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "历史文献考据之语义语境复杂性。"
+    },
+    {
+      "char": "鉴",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "史/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P11",
+      "rosetta_slot": "F1",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "借先败与外溃之实记以明察自局隐害之机",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "becoming/Becoming/ActiveInquiryLoop.lean:blind_5_crashes"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“以史为鉴”的兴亡沧桑历史感。"
+    },
+    {
+      "char": "醒",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "道/佛/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "从惯闭锁流中破盲而复明自审",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "大梦初醒般的存在感震动。"
+    },
+    {
+      "char": "警",
+      "family": "F2 明察、学思与认知智慧",
+      "traditions": "易/兵/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "随时高微察细耗与缓滞之机并先出退守指",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "warning/SlowingDown.lean:stationaryVariance_strictMonoOn",
+        "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean:anytime_ville_inequality"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "危机警觉的情绪张力。"
+    },
+    {
+      "char": "仁",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而不局于内以扶护众界并少者之续开为计",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm",
+        "daoli-l2/WisdomFirewallBifurcation.lean:ren_you_dual_splitting_witness"
+      ],
+      "homograph_note": "",
+      "residue": "儒家恻隐爱人之主体情感绝非力学推论（Firewall 2 严格相分）。"
+    },
+    {
+      "char": "义",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "DUAL",
+      "pillar_id": "P06",
+      "rosetta_slot": "F2",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "",
+      "mech_expr": "于众选之中选合于理分而不以外害为自补之正",
+      "eth_expr": "于生而自持不从势私之独裁决不背所计之失",
+      "lean_anchors": [
+        "becoming/Becoming/EvaluativeIndependence.lean:Independent.not_entails",
+        "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
+      ],
+      "mechanism_hooks": [
+        "becoming/Becoming/Optimum.lean:least_of_room"
+      ],
+      "homograph_note": "Tier-0 极核「义」为抽象评价参量槽位（`v : V`）；本条目明确区分机制「合分不害」与 Stratum-3 伦理担当「大义」。",
+      "residue": "“舍生取义”属 Stratum-3 开放承诺，动力学永不强迫（not_entails）。"
+    },
+    {
+      "char": "慈",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "道/佛/儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而自愿分补扶少乃得养与开而不害",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "concern-emergence/OpenConcern/CrossLayerCondensation.lean:openFuture_condensation_iff"
+      ],
+      "homograph_note": "",
+      "residue": "生命关怀与予乐慈爱纯在 Stratum-3。"
+    },
+    {
+      "char": "悲",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "佛/儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而微计不可返之失与害并愿护解其闭",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm",
+        "becoming/Becoming/EvaluativeIndependence.lean:affected_strictly_weaker_yet_counts_every_dependent"
+      ],
+      "homograph_note": "",
+      "residue": "同体大悲之痛苦共情不化约为成本项。"
+    },
+    {
+      "char": "善",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/道/墨/佛",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而计不可返之失乃所选多开少闭互扶而不以外枯为自盈",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive",
+        "daoli-l2/WisdomFirewallBifurcation.lean:ren_you_dual_splitting_witness"
+      ],
+      "homograph_note": "",
+      "residue": "“善”受 `Independent.cannot_entail` 隔离，不从动力学推出。"
+    },
+    {
+      "char": "忠",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而不伪背自愿且守共约界分不于危中私退",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe"
+      ],
+      "homograph_note": "",
+      "residue": "去除了愚忠糟粕的“尽己不欺”规范承诺。"
+    },
+    {
+      "char": "恕",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而推算外众界之失不与自所不愿受之害与占",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/Kernel/Enriched.lean:total_refutes_crossed_relations",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+      ],
+      "homograph_note": "",
+      "residue": "“己所不欲，勿施于人”包含主体间同情共感。"
+    },
+    {
+      "char": "孝",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而记先代所出之补与养并保其晚际可续而不遗",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop"
+      ],
+      "homograph_note": "",
+      "residue": "亲缘深情与家族礼俗远超跨代反哺流。"
+    },
+    {
+      "char": "悌",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA5",
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而同序并在互让互扶不以大占小之敬序",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+      ],
+      "homograph_note": "",
+      "residue": "兄友弟恭之亲情纽带。"
+    },
+    {
+      "char": "耻",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/孟",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而内察自选若趋伪占耗外则止而不从之自守",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "homograph_note": "",
+      "residue": "羞恶之心与内在尊严底线。"
+    },
+    {
+      "char": "敬",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/道",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而慎持界外众者与微隐限而不妄差",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise"
+      ],
+      "homograph_note": "",
+      "residue": "主敬涵养与对生命未知深度的敬畏。"
+    },
+    {
+      "char": "公",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨/法",
+      "status": "NEW",
+      "aspect_mode": "DUAL",
+      "pillar_id": "P06",
+      "rosetta_slot": "F2",
+      "sa_rows": [
+        "SA1",
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "",
+      "mech_expr": "不执私偏门限而以共守可验之界律对众界一贯",
+      "eth_expr": "于生而均计众界之失补不以自内私偏独占共源",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:exactSummary_iff_fibers",
+        "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
+      ],
+      "mechanism_hooks": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:Network.neutral_of_links"
+      ],
+      "homograph_note": "",
+      "residue": "程序公平（MECH）与天下为公之伦理愿景（ETH）双轨分立。"
+    },
+    {
+      "char": "正",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/道/易/法",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "DUAL",
+      "pillar_id": "P06",
+      "rosetta_slot": "F2",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "",
+      "mech_expr": "不偏不谬而合于度与理且未入隐耗误局",
+      "eth_expr": "于生而不伪不害不趋私占之守愿",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_neutral_pair_invariant",
+        "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
+      ],
+      "mechanism_hooks": [
+        "becoming/Becoming/EvaluativeIndependence.lean:Independent.not_entails"
+      ],
+      "homograph_note": "Tier-0 极核「正」代表非负/正基数域；本条兼立古典「端正/正义」双面义。",
+      "residue": "社会正义的规范抉择不可从正锥算术导出。"
+    },
+    {
+      "char": "爱",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨/道",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而内自愿以外界之全核与开续为其所守护",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "concern-emergence/OpenConcern/CrossLayerCondensation.lean:openFuture_condensation_iff"
+      ],
+      "homograph_note": "",
+      "residue": "兼爱与深爱的情感与存在性联结纯属 Stratum-3。"
+    },
+    {
+      "char": "亲",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而随相接之缘互养且以真情互护所守者之开",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop"
+      ],
+      "homograph_note": "",
+      "residue": "“亲亲而仁民”之差等亲缘感（须防流为私偏封界）。"
+    },
+    {
+      "char": "惠",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而自裕出补予众少而不私占为其所有",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
+      ],
+      "homograph_note": "",
+      "residue": "施惠的温暖与防父权恩赐陷阱须靠 `扶` 检验。"
+    },
+    {
+      "char": "恩",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/佛",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而常记先外非占之扶补并愿复补余众",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+      ],
+      "homograph_note": "",
+      "residue": "感恩之人际温情不可化约为偿债账本。"
+    },
+    {
+      "char": "恤",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而特察微竭与失所者以补护其危隙",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm"
+      ],
+      "homograph_note": "",
+      "residue": "济困恤贫之怜悯关怀与社会救助伦理。"
+    },
+    {
+      "char": "喜",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "佛/儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而察外界得开得扶不生妒而共安和之",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+      ],
+      "homograph_note": "",
+      "residue": "佛教“四无量心（慈悲喜舍）”中之随喜赞叹。"
+    },
+    {
+      "char": "舍",
+      "family": "F3 德行与生生伦理取向",
+      "traditions": "佛/道/儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而不私占并能于当撤时自撤自执以开多方",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
+      ],
+      "homograph_note": "",
+      "residue": "“舍得/无住布施”之超越功利计算的精神自由。"
+    },
+    {
+      "char": "和",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/道/墨/兵",
+      "status": "CORE_DIRECT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "各守限而不逾外且于互叠中保异而共协",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "礼乐中和之美感与社会融洽氛围。"
+    },
+    {
+      "char": "谐",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "道/儒/生态",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "多流互养而耗补均合且无互戈内耗之协",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:Network.neutral_of_links",
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "审美韵律感在数学上留存为无内耗互补网。"
+    },
+    {
+      "char": "友",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/墨/道",
+      "status": "NEW",
+      "aspect_mode": "DUAL",
+      "pillar_id": "P09",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA5",
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "",
+      "mech_expr": "两界互扶互养不占不锁而撤扶仍各守核共开",
+      "eth_expr": "于生而互扶互养不借外为私阶而以各保自核共开为愿",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit",
+        "daoli-l2/WisdomFirewallBifurcation.lean:ren_you_dual_splitting_witness"
+      ],
+      "mechanism_hooks": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:cyclic_pair_dissipative_invariant"
+      ],
+      "homograph_note": "",
+      "residue": "知己默契与共历厚重感纯属人文体验。"
+    },
+    {
+      "char": "礼",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/荀",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "def_expr": "群中各守分界度限与序秩且借互让止逾之约",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/EndogenousOrder.lean:reciprocal_gate_restores_viable_nash",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "仪式威仪与文化认同超出博弈均衡规则。"
+    },
+    {
+      "char": "法",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "法/墨/管理",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "明指共律与可验界限乃判裁随实测而不随私偏易移",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe",
+        "becoming/Becoming/Kernel/Modal.lean:factorizing_cert_iff_closed"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "剥离法家工具化权术，仅保留公开可检规则面。"
+    },
+    {
+      "char": "信",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/墨/道",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "内外言合而经私探复验仍不伪且外可预托",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:cheng_vs_wei_dichotomy",
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:beliefNext"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "既有 DAG 中「信」指部分观测信念态 `beliefNext`；本条拆立「守信可信」义。",
+      "residue": "道德守诺情感与概率信念更新不同构。"
+    },
+    {
+      "char": "诚",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/中庸",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "外显与内态不伪而经实探仍同于所言",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:cheng_vs_wei_dichotomy",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《中庸》至诚本体论超越反伪装检验。"
+    },
+    {
+      "char": "让",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于叠界上先自止退限乃互耗转为共裕",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt",
+        "becoming/Becoming/EndogenousOrder.lean:reciprocal_gate_restores_viable_nash"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "礼让之优雅修养与面子博弈细微差别。"
+    },
+    {
+      "char": "谦",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "易/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "常审自读有限且未全证而不满封以保宽界余余",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:qian_vs_ao_blindspot",
+        "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "易经谦卦“卑以自牧”之定力。"
+    },
+    {
+      "char": "宽",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/道",
+      "status": "CORE_DIRECT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "更细先界而得分其真异",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
+        "becoming/Becoming/OpenComposition.lean:widen_interface_heals_blindness"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "内核「宽」为扩宽观测划分以消盲；宽恕义另见「容/恕」。"
+    },
+    {
+      "char": "厚",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "易/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA3",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "储裕全实且多压不溃故能受外震而扶少",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/SpineLockedReserve.lean:spine_with_reserve_viable",
+        "becoming/Becoming/CatalyticBlockViability.lean:catalytic_block_gfp_viability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易·坤》“厚德载物”之大地气象。"
+    },
+    {
+      "char": "容",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "道/儒/易",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K4",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "能受多态微差与有限扰而不即溃败之裕度",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/FaultEnvelopes.lean:covering_faults_reject",
+        "becoming/Becoming/Kernel/Enriched.lean:total_refutes_crossed_relations"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "既有 DAG 中「容」为故障包络容量；古典「有容乃大」取多态容纳而不强迫单标排序。",
+      "residue": "道德豁免与宽宏大量远不止鲁棒裕度。"
+    },
+    {
+      "char": "治",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/法/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "众界各守其限而流续并平且早察纠偏无乱之序态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PolyComposition.lean:concurrent_serial_dichotomy",
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:Network.pooled"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "政治治理的正当性价值判断不在纯秩序之内。"
+    },
+    {
+      "char": "平",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/道/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "众界之间耗补均同无偏倾压闭而共稳",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:Network.neutral_of_links",
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:natEqScale_interchange"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "实质社会正义平等超越代数均衡。"
+    },
+    {
+      "char": "睦",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "相接互叠界间止背戈而常互让与互养之协",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coop_in_selfGenSet_iff_ge_crit"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "邻里家庭和睦温情。"
+    },
+    {
+      "char": "恭",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于外际与对众中自敛其占逾之举而显守限",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "礼貌神态与内诚尊重（恭而无礼则劳）。"
+    },
+    {
+      "char": "温",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "缓度转和而不高增惊扰乃众流可受无溃",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PacedStock.lean:unrecoverable_cadence_impossibility",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:moving_target_sgd_certifies_kernel"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "温和人格质感与情感安抚力。"
+    },
+    {
+      "char": "良",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/农/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "合度守约且不潜伪耗外而可持续共协之态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Metaethics.lean:shares",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "良善质地之经验赞赏与“良知”义。"
+    },
+    {
+      "char": "盟",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/法/博弈",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "无外守门而由众以共验契约自成互守之协合",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:gc3_coalition2_coexistence"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "三人结盟共谋排外之壁垒（`gc3_coalition2_coexistence`）已由内核严标定域。"
+    },
+    {
+      "char": "誉",
+      "family": "F4 关系、秩序与共同体",
+      "traditions": "儒/墨/博弈",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "外众由实记与先验而共指之可信真标",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:mem_selfGenSet_iff_ppe",
+        "becoming/Becoming/Kernel/Modal.lean:factorizing_cert_iff_closed"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "虚名刷分之 Goodhart 风险由 `K1` 与 `K8` 防守。"
+    },
+    {
+      "char": "度",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/道/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "不逾储补之限而稳在可守稳局之内",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_stretch_balance",
+        "generative-viability/GenerativeViability/Core.lean:boundary_sweet_spot_sandwich"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "审美分寸与风俗尺度。"
+    },
+    {
+      "char": "节",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "易/墨/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "于步序中控耗乃不逾补而储稳守核",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:jian_gfp_viability",
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:neutral_pair_gfp_viability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“苦节不可贞”提示过度紧缩之生命枯燥。"
+    },
+    {
+      "char": "俭",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道/墨/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "常少受而不满耗以保余裕于未预之震",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:jian_gfp_viability",
+        "becoming/Becoming/SpineLockedReserve.lean:spine_with_reserve_viable"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "墨家节用经济思想背景。"
+    },
+    {
+      "char": "谨",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "每步转先必验先界足而保返窗不妄入尽局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PremiseRecognition.lean:slack_handoff_safety_or_loss_constructive",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "审慎气质之人格侧写。"
+    },
+    {
+      "char": "慎",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道/儒/易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于微隙方显而几未晚时即控耗止失而不至于盈",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/DeadlineCore.lean:FirstApart.separates",
+        "constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean:crossing_le_exp_of_dvObjective"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“慎独”之内在良知含 Stratum-3 自我检视。"
+    },
+    {
+      "char": "定",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "虽外微扰而核不移且态序敛于稳局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:jie_ding_hui_chain",
+        "becoming/Becoming/Kernel/Modal.lean:gfp_step_viability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "禅定离念清净感受不化约为吸引域。"
+    },
+    {
+      "char": "忍",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/佛/道/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "def_expr": "于小步逾压未退时借裕度受震而不即破门溃",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/CatalyticBlockViability.lean:catalytic_block_gfp_viability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "压抑心理耐受极限一旦超催化借还窗必崩溃。"
+    },
+    {
+      "char": "勇",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/兵/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "不退局内之险而于几尽先即入真探与逆流转界",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“见义勇为”须另配「义」，此处为几前果敢切入。"
+    },
+    {
+      "char": "刚",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "易/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "def_expr": "守界限全不变折而受外压至其限极",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_neutral_pair_invariant",
+        "operational-space/OperationalSpace/WillemsDissipative.lean:small_gain_gt_one_escapes_parametric"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "过刚缺缓冲与弹性之脆折风险需单列阈值定理。"
+    },
+    {
+      "char": "柔",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道/易/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3",
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "随外震微让不与背戈而转势守核保返门",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt",
+        "generative-viability/GenerativeViability/PlanTransferAndOptions.lean:offline_imagination_safe_transfer"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“柔弱胜刚强”在强对抗下受核底线约束。"
+    },
+    {
+      "char": "虚",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道/易/禅",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K12",
+      "sa_rows": [
+        "SA1",
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "不先单执满偏而空出受新读与外补之余裕",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing",
+        "becoming/Becoming/Optimum.lean:least_of_room"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "庄子“心斋虚室生白”之冥想体会。"
+    },
+    {
+      "char": "盈",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "易/道/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P02",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "既至极限而不止增而逸出或折转入退",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "operational-space/OperationalSpace/WillemsDissipative.lean:small_gain_gt_one_escapes_parametric",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“盈不可久”之周期直觉。"
+    },
+    {
+      "char": "戒",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "佛/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "自守明确定限乃不入枯败与偏锁之际",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:jie_ding_hui_chain",
+        "becoming/Becoming/Kernel/Modal.lean:gfp_step_viability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "宗教戒律的神圣仪轨与自律心理。"
+    },
+    {
+      "char": "勤",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/墨/农",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "持续循步复探补修乃追漂稳界而不滞怠",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:moving_target_sgd_certifies_kernel",
+        "becoming/Becoming/ActiveInquiryLoop.lean:silent_drawdown_refutes_kernel"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "过劳枯竭即落入「怠/暴」边界，勤须合「度」。"
+    },
+    {
+      "char": "敏",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "测延极微而于几先微差即转界之能",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "becoming/Becoming/DeadlineCore.lean:FirstApart.separates"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "敏捷才智的审美与性格倾向。"
+    },
+    {
+      "char": "朴",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "未为多伪单标锁封而仍保多开潜度之简真态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing",
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《老子》“散则为器，复归于朴”的诗意与存在论向度。"
+    },
+    {
+      "char": "素",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "减外伪累而守简低耗之基分界",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Optimum.lean:least_of_room",
+        "becoming/Becoming/Kernel/Modal.lean:exactSummary_iff_fibers"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“素其位而行”之人格安顿。"
+    },
+    {
+      "char": "淡",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道/禅",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "低偏执增而守静平无惊震之稳态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean:crossing_le_exp_of_dvObjective",
+        "warning/FoldBifurcation.lean:fold_rests_stability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "淡泊宁静的审美心境。"
+    },
+    {
+      "char": "清",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "道/儒/佛",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "界明而不混伪乃内外读不互相隐混之态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
+        "becoming/Becoming/Blanket.lean:external_through_blanket"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "清流清廉之道德品格感（与浑浊相对）。"
+    },
+    {
+      "char": "毅",
+      "family": "F5 节度、修持与边界守恒",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "经多步震扰与耗折仍守正核而不移易之持能",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/OpenEndedComposition.lean:epochChain_viability_kernel",
+        "becoming/Becoming/GuardHorizon.lean:viable_guard"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“任重而道远，弘毅”须配道德定向「仁/义」。"
+    },
+    {
+      "char": "中",
+      "family": "F6 经权、时机与成事",
+      "traditions": "儒/道/易",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA1",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "在粗盲与细尽耗之二界间而正守可保核与裕度",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/Core.lean:boundary_sweet_spot_sandwich",
+        "daoli-l2/WisdomFirewallBifurcation.lean:zhong_yong_boundary_balance"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "既有 DAG 中「中」对应边界最优三明治区间的甜点；本条兼接《中庸》不偏不倚。",
+      "residue": "“发而皆中节”的情感合度体验。"
+    },
+    {
+      "char": "庸",
+      "family": "F6 经权、时机与成事",
+      "traditions": "儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "def_expr": "于常步微移而不追奇极中守度可复",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
+        "becoming/Becoming/RuinAndTime.lean:kelly_wealth"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "日常道德庄重感与平庸之辨。"
+    },
+    {
+      "char": "经",
+      "family": "F6 经权、时机与成事",
+      "traditions": "儒/墨/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "逾多变局仍当不变之常核与门限",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:gfp_step_viability",
+        "becoming/Becoming/CausalConeDownstream.lean:universal_causal_cone_invariance"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "经典权威诠释学地位不入核。"
+    },
+    {
+      "char": "权",
+      "family": "F6 经权、时机与成事",
+      "traditions": "儒/墨/兵/法",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "随实局变而移偏率差度以保大核不失且不背理",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:zhong_yong_boundary_balance",
+        "becoming/Becoming/TreeThreshold.lean:linkWeight"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "既有 DAG 中「权」指权重缩放映射；古典“反经合道谓之权”对应加权耗散重组仍守大核。",
+      "residue": "破小礼全大义之良知抉择剧痛。"
+    },
+    {
+      "char": "谋",
+      "family": "F6 经权、时机与成事",
+      "traditions": "兵/儒/法",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于先入先假拟多演步与各限险而后定选",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/PlanTransferAndOptions.lean:offline_imagination_safe_transfer",
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:finite_exec_synthesis"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "用兵诡诈面须受「诚/仁」伦理审查。"
+    },
+    {
+      "char": "断",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易/兵/法",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于探分已显而时窗未尽先即转而止滞误",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:wald_chernoff_lower_bound"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "果断与武断之别在是否先有真 `察`。"
+    },
+    {
+      "char": "成",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易/儒/金师子章",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "多际并合而步步守核终及所指入界且不自闭",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/GrammarReadings.lean:«化为有缘之成坏»",
+        "becoming/Becoming/OpenEndedComposition.lean:epochChain_viability_kernel"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "世俗成败价值尺外在于存活性。"
+    },
+    {
+      "char": "败",
+      "family": "F6 经权、时机与成事",
+      "traditions": "兵/易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "或失度耗枯或误时锁闭或自盲误选而出核界",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "becoming/Becoming/Optimum.lean:least_of_room"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "历史悲剧与遗憾体验。"
+    },
+    {
+      "char": "危",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易/兵/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "至极限而余裕已微几窗趋缩而势必失守之态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PacedStock.lean:unrecoverable_cadence_impossibility",
+        "becoming/Becoming/Continuation.lean:fed_from_beyond"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "恐惧危机心理本身。"
+    },
+    {
+      "char": "安",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易/儒/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "储裕而各流稳守核然若失审察则易潜入稳态之盲",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:gfp_step_viability",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“安而不忘危”正对应 `OpenFuture > SafeGuard`。"
+    },
+    {
+      "char": "吉",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "既稳守核亦保多方开返且无隐枯之和通态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:ji_xiong_hui_lin_lattice",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openBoolProcess_openFuture"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易》占辞之神谕权威与吉庆情感不入核（需加 Rule 2 验证）。"
+    },
+    {
+      "char": "凶",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "已破逾核界入枯锁闭返而无救转之危局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:ji_xiong_hui_lin_lattice",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "凶险悲剧体验。"
+    },
+    {
+      "char": "悔",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "既察偏失而仍有可撤返门以转开新局之机",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:ji_xiong_hui_lin_lattice",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:revocable_coupling_preserves_openFuture"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "道德后悔懊恼之主观痛感。"
+    },
+    {
+      "char": "吝",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "执守小安而不撤转虽未即破而实已自闭后开之态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:ji_xiong_hui_lin_lattice",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易》“小吝”对应静态安全陷阱（SafeGuard held yet OpenFuture lost）。"
+    },
+    {
+      "char": "泰",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K6",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "上下内外互通贯流且各补不塞之通开吉序",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper",
+        "becoming/Becoming/GrammarReadings.lean:«两向有常则通»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易·泰》天地交感气象。"
+    },
+    {
+      "char": "否",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA2",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "内外闭断而不相通贯致内耗外枯之闭局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "becoming/Becoming/Selection.lean:unselected_beyond_coupling"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易·否》“否极泰来”非必然规律，须借扩界与换轨达成。"
+    },
+    {
+      "char": "备",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易/兵/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "先蓄裕储与预探多策乃测转皆先于众溃限",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:fang_bei_jiu_clock_law",
+        "becoming/Becoming/SpineLockedReserve.lean:spine_with_reserve_viable"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "战备组织之物质与社会动员细节。"
+    },
+    {
+      "char": "防",
+      "family": "F6 经权、时机与成事",
+      "traditions": "易/法/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "先闭害门于微几而预护逾限之阶",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:fang_bei_jiu_clock_law",
+        "constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean:crossing_le_exp_of_dvObjective"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“防微杜渐”重在时间窗先发拦截。"
+    },
+    {
+      "char": "救",
+      "family": "F6 经权、时机与成事",
+      "traditions": "墨/兵/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "于闭锁逾危先实入补流或切分以保返门不闭",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:fang_bei_jiu_clock_law",
+        "becoming/Becoming/DynamicSiteCapDiscovery.lean:dynamicDiscovery_discharges_minimax_switchover_kernel"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "紧急救援之道德紧迫感属 Stratum-3。"
+    },
+    {
+      "char": "举",
+      "family": "F6 经权、时机与成事",
+      "traditions": "墨/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "以有限明指之实证显全谱律理而非虚言",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Experiment.lean:fixes_of_takes",
+        "becoming/Becoming/DynamicSiteCapDiscovery.lean:omitted_shared_cap_breaks_switchover_reserve"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《墨经》“举，拟实也”。"
+    },
+    {
+      "char": "艺",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "儒/庄/艺",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K4",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "熟循度理而能于多变局中出精巧稳成之实能",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean:exact_learned_interface",
+        "generative-viability/GenerativeViability/PlanTransferAndOptions.lean:offline_imagination_safe_transfer"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "艺术创造之灵感与审美价值不在形式核内（“游于艺”）。"
+    },
+    {
+      "char": "术",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "法/兵/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "唯指可控定局而可复演之多策群",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:finite_exec_synthesis",
+        "becoming/Becoming/ControlKernel.lean:CtrlKernel"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“有道无术，术尚可求；有术无道，止于术”（纯粹的术可被 Firewall 2 与道剥离）。"
+    },
+    {
+      "char": "技",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "庄/工",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "经多步演复敛至低耗低误而切合界限之实序",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/StrideTube.lean:choice_needed",
+        "probabilistic-learning/ProbabilisticLearning/Hedge.lean:finite_log_moment_le"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "庖丁解牛“技进乎道”之身体直观流畅感。"
+    },
+    {
+      "char": "巧",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "道/墨/工",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P02",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "借简码与精分阶以微耗成定效之法",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/CatalyticBlockViability.lean:catalytic_block_gfp_viability",
+        "resource-spectrum/ResourceSpectrum/SharedObservationGeometry.lean:SpectralLabelSystem"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“大巧若拙”与过度机巧反失大本之张力（K1 盲区与 K11 压缩极限）。"
+    },
+    {
+      "char": "拙",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "道/儒/工",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "不追极简机巧而守实保余以防微变折溃之稳法",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/FaultEnvelopes.lean:covering_faults_reject",
+        "becoming/Becoming/PremiseRecognition.lean:slack_handoff_safety_or_loss_constructive"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "守拙自牧的性格谦厚之美。"
+    },
+    {
+      "char": "精",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "易/道/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "细入微阶而不遗微枢差分且真明不混",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
+        "quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean:kl_zero_exact_reversibility"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "过精则耗尽（`boundary_sweet_spot_sandwich` 上界约束）。"
+    },
+    {
+      "char": "专",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "荀/庄",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA1",
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "聚选能于单限小界然当防遗失界外之隐耗",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Selection.lean:unselected_beyond_coupling",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:moving_target_sgd_certifies_kernel"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“专注致精”与“单标盲耗”（K1）是一体两面。"
+    },
+    {
+      "char": "熟",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "儒/禅/学习",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "随多步复演趋稳而低误然防惯锁成蔽",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "representation/Representation/PerronPrimitive.lean:primitive_settles",
+        "moving-feature-cone/MovingFeatureCone.lean:feature_delay_linear_fa_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "熟练习惯化带来的“habit trough”自盲迟钝已由 `MovingFeatureCone` 刻画。"
+    },
+    {
+      "char": "蓄",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "易/道/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "连步聚补而节出乃储裕累升以足大变",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/SpineLockedReserve.lean:spine_with_reserve_viable",
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_stretch_balance"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《易·大畜/小畜》之政治文化蕴含。"
+    },
+    {
+      "char": "发",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "易/兵/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于先限皆足且几正开时自储涌出以成大变",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "becoming/Becoming/DynamicSiteCapDiscovery.lean:dynamicDiscovery_discharges_minimax_switchover_kernel"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“发而中节”之契机感。"
+    },
+    {
+      "char": "藏",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "易/道/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "隐守内细态与私读而不显于众读以防外扰",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/StandpointReports.lean:cycle_two_reports_of_omission",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“藏器待时”与“晦藏逃检”（SA4）在机制同构而用向相反。"
+    },
+    {
+      "char": "露",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "易/法",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "显出先隐之真态于众际以可共读判异",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:widening_refines_separates",
+        "becoming/Becoming/Blanket.lean:external_through_blanket"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "过度暴露亦可能遭对抗利用（需配私探密钥 `藏`）。"
+    },
+    {
+      "char": "进",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "易/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于未占新界推展以展可开之际且先算退门",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/OpenEndedComposition.lean:epochChain_viability_kernel",
+        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "盲进不顾后补则触发过冲壁垒。"
+    },
+    {
+      "char": "攻",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "兵/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "单方趋破外隙且高耗自储以破敌限之躁举",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:grimTriggerWar_loses_openFuture",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "墨子“非攻”以停止两败俱伤，与“攻其不备”同受叠界耗损律约束。"
+    },
+    {
+      "char": "急",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "兵/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "距限少余而测转合延至溃限之危局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:fang_bei_jiu_clock_law",
+        "becoming/Becoming/PacedStock.lean:unrecoverable_cadence_impossibility"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "焦虑急躁情绪反应。"
+    },
+    {
+      "char": "轻",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "老/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "低算外耗之权而妄易无审致基移败",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/TreeThreshold.lean:linkWeight",
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:sgd_overshoot_diverges_wall"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“轻则失根”与“轻快低负载”之二义辨析。"
+    },
+    {
+      "char": "重",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "老/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "高权厚守本核与稳储备且慎步不妄移",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/TreeThreshold.lean:branchWeight",
+        "becoming/Becoming/SpineLockedReserve.lean:spine_with_reserve_viable"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“重为轻根”之稳重气度（过度繁重则滞僵）。"
+    },
+    {
+      "char": "取",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "道/儒/墨",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "从外流或共储引耗入自界之单方聚",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Continuation.lean:fed_from_beyond",
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_stretch_balance"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“舍取之辨”须配 `义` 与开放配平。"
+    },
+    {
+      "char": "予",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5",
+        "SA6"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "自裕流外补外界而不即自闭",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“将欲取之，必固与之”的战略博弈心术须防落入占有式控制 `占`。"
+    },
+    {
+      "char": "废",
+      "family": "F7 工巧、进退与实务策略",
+      "traditions": "道/法/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "先循之法随外际移而实效尽失乃当止撤",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "becoming/Becoming/Horizon.lean:prefix_does_not_decide"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "历史典章废兴之道，需规则与实测同步更新。"
+    },
+    {
+      "char": "恶",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "儒/佛/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而自私计闭外开止外续并多出不可返之害",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:indispensability_trap_vs_self_effacing_handoff"
+      ],
+      "homograph_note": "",
+      "residue": "道德罪恶感与恶意动机不还原为动力学失效。"
+    },
+    {
+      "char": "贪",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "佛/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA1",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "常逾限耗受而不补终必枯竭之势",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:tan_infinite_excess_impossible",
+        "daoli-l2/WisdomFirewallBifurcation.lean:reserve_strict_drain_bound"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "贪欲贪得无厌之心理病灶。"
+    },
+    {
+      "char": "嗔",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "佛/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "察外背自选即急转互背攻而共入耗枯之局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:grimTriggerWar_loses_openFuture",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:permanentWar_absorbing"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "愤怒憎恨的情绪冲动与三毒之一。"
+    },
+    {
+      "char": "痴",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "佛",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "既入自盲闭环而不察枯机仍复先偏选",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "becoming/Becoming/SeamLoop.lean:recognition_backedge_witness"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "精神迷暗无明与痛苦感受。"
+    },
+    {
+      "char": "执",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "佛/道/庄",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "锁于单一先分或假标而不随实测易移以入闭亡",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:agree_refutes_closed_cert",
+        "becoming/Becoming/SeamLoop.lean:recognition_backedge_witness"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "执念对自我认同带来的主体痛苦。"
+    },
+    {
+      "char": "妄",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "佛/儒/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "F1",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "执有限先验或假同之证而推以为全真终守",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise",
+        "becoming/Becoming/LobFrame.lean:lob_excludes_reflexive"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "解脱论意义下的无明妄念。"
+    },
+    {
+      "char": "迷",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "佛/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "失察真际所在且误以粗假标为实而步步偏出核界",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:agree_refutes_closed_cert",
+        "becoming/Becoming/ActiveInquiryLoop.lean:blind_5_crashes"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "人生价值迷失与存在迷茫。"
+    },
+    {
+      "char": "昏",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "史/道/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "外读缓盲且分率不明乃察延微增失先机",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "warning/SlowingDown.lean:stationaryVariance_tendsto",
+        "moving-feature-cone/MovingFeatureCone.lean:two_stage_rotation_relapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "神智昏聩与社会浑噩氛围。"
+    },
+    {
+      "char": "蔽",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "荀/道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "由局于一粗读而判异为同乃真害与外耗不显于选",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:agree_refutes_closed_cert",
+        "becoming/Becoming/Optimum.lean:least_of_room"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《荀子·解蔽》情绪偏爱诱因。"
+    },
+    {
+      "char": "傲",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "儒/道/易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "自满封界而不宽读与外证乃盲点自闭而不觉危",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:qian_vs_ao_blindspot",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "社交傲慢姿态与礼仪评价。"
+    },
+    {
+      "char": "骄",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "老/兵/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "由高盈而减察与守乃出逾界大失",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:sgd_overshoot_diverges_wall",
+        "constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean:crossing_le_exp_of_dvObjective"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“骄兵必败”中的心理轻敌。"
+    },
+    {
+      "char": "怠",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "儒/道/运营",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "缓滞探察与后步更正乃漂移逾限或失几窗",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:drift_exceeds_tracking_ball_wall",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "心理倦怠与惰性。"
+    },
+    {
+      "char": "惰",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "儒/佛/管理",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "虽察外移而滞于先惯省察不转步之惯滞",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "moving-feature-cone/MovingFeatureCone.lean:feature_delay_linear_fa_collapse",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "懒惰之意志弱点。"
+    },
+    {
+      "char": "躁",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "老/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "未审稳定而多步数易且大扰引震逾障之失",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean:sgd_overshoot_diverges_wall",
+        "operational-space/OperationalSpace/WillemsDissipative.lean:small_gain_gt_one_escapes_parametric"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“躁则失君”的情绪浮躁。"
+    },
+    {
+      "char": "狂",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "儒/道/金融",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "不算限门而叠增大选偏趋以逸出稳界之极偏",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/RuinAndTime.lean:kelly_wealth",
+        "operational-space/OperationalSpace/WillemsDissipative.lean:small_gain_gt_one_escapes_parametric"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“狂狷”之审美天才侧面另当别论，此处指无度暴冲。"
+    },
+    {
+      "char": "奢",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "墨/儒/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA1",
+        "SA6"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "无补于核界自保而大耗外储为外显之虚取",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Amounts.lean:falls_end",
+        "becoming/Becoming/UnifiedDrawdown.lean:deficit_bounded_within"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "物质奢靡与社会贫富观感。"
+    },
+    {
+      "char": "妒",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "佛/儒",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "背生而察外界开盈逆趋害其补或闭其门之偏",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/EvaluativeIndependence.lean:Independent.not_entails"
+      ],
+      "homograph_note": "",
+      "residue": "嫉妒属主观恶念倾向（与「喜」相对）。"
+    },
+    {
+      "char": "怨",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而由多步隐受外害或背占累成之不平背逆",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/Selection.lean:unselected_beyond_coupling",
+        "concern-emergence/OpenConcern/CrossLayerCondensation.lean:w3_ft_iff_minority_harm"
+      ],
+      "homograph_note": "",
+      "residue": "积怨的心理创伤与社会正义诉求。"
+    },
+    {
+      "char": "仇",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "兵/史/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "锁入无尽不宽且互害止和之对背闭环",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:permanentWar_absorbing",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:grimTriggerWar_loses_openFuture"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "血仇情感宿怨与和解宽恕（恕）的伦理跃迁。"
+    },
+    {
+      "char": "私",
+      "family": "F8 病灶、贪执与自盲警示",
+      "traditions": "儒/墨/法",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA6"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "偏局于内一分而仅读自偏隐耗外流而不入自选",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Selection.lean:unselected_beyond_coupling",
+        "becoming/Becoming/PerformativeRecognition.lean:private_challenge_catches_facade_before_collapse"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "既有 DAG 中「私」表积极技术含义“未公开独立私钥挑战”（private challenge）；此处显式区分病理「偏私自利」。",
+      "residue": "公私之辨的道德褒贬属 Stratum-3。"
+    },
+    {
+      "char": "诈",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "法/儒/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "假为同于外读而内背破之伪相以隐于察验",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean:passive_blindness_vs_active_probe_separation",
+        "becoming/Becoming/PerformativeRecognition.lean:anti_gaming_port_threshold_iff"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "主观诈骗故意与法律责任认定。"
+    },
+    {
+      "char": "欺",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "儒/法",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "借单方信言不均而隐虚真害以误外界入竭局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "concern-emergence/OpenConcern/MeasuredHandoffs.lean:reserve_inflation_rejected",
+        "becoming/Becoming/CascadeError.lean:cascadeWrong"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“不欺暗室”包含道德自我诚实。"
+    },
+    {
+      "char": "瞒",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "法/管理",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "故隐外读与实害之证乃盲隙不显",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/StandpointReports.lean:cycle_two_reports_of_omission",
+        "concern-emergence/OpenConcern/MeasuredHandoffs.lean:reserve_inflation_rejected"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "隐瞒的政治组织动机。"
+    },
+    {
+      "char": "谄",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "儒/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "单方随合大偏标以取伪补而全隐真异",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:merged_refutes_judge",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "RLHF sycophancy（阿谀奉承对齐漂移）即古典「谄」在现代 AI 的严格同构！"
+    },
+    {
+      "char": "奸",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "法/史/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K9",
+      "sa_rows": [
+        "SA4",
+        "SA6"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "内藏私偏取共源而外借众律之词伪护私占",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PerformativeRecognition.lean:anti_gaming_port_threshold_iff",
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:Possessive"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "历史忠奸道德叙事与人性复杂性。"
+    },
+    {
+      "char": "暴",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "儒/道/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "不经缓变与度限而出逾界大耗乃众界溃而不及返",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PacedStock.lean:unrecoverable_cadence_impossibility",
+        "becoming/Becoming/Continuation.lean:fed_from_beyond"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "暴力对生命尊严与身心创伤之恶果。"
+    },
+    {
+      "char": "霸",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "儒/孟/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "借单方托持成占有锁门乃外界非自闭则溃而独占",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:indispensability_trap_vs_self_effacing_handoff",
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:Possessive"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“王霸之辨”的价值正当性判断。"
+    },
+    {
+      "char": "乱",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "儒/法/兵",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "群界互逾而耗补失衡并序错互破共核溃之局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/PolyComposition.lean:concurrent_serial_dichotomy",
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:grimTriggerWar_loses_openFuture"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "社会治乱多重历史成因。"
+    },
+    {
+      "char": "腐",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "史/政/DL2",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "选律唯从自偏复定而外耗不入读乃补枯而内锁稳",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "becoming/Becoming/Selection.lean:unselected_beyond_coupling"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "政治文化腐败的制度伦理投影。"
+    },
+    {
+      "char": "竭",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "吕氏春秋/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "连步耗逾补而尽耗源储终止续环之局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:tan_infinite_excess_impossible",
+        "becoming/Becoming/Continuation.lean:fed_from_beyond"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "生态灭绝的不可逆物理现实。"
+    },
+    {
+      "char": "萎",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "医/生态",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA1",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "多步失外补与新流入而界能步步缩微终无以出复",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Continuation.lean:fed_from_beyond",
+        "warning/FoldBifurcation.lean:fold_no_rest"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "组织与生物体萎缩的生命痛感。"
+    },
+    {
+      "char": "塞",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "易/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA2",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "际界闭锁乃先后续阶通贯断折而内累害流",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "中医气机瘀滞与政治言路堵塞比喻。"
+    },
+    {
+      "char": "僵",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "易/管理",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "定分与选律锁闭而全失随时可转可宽之变能",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_strictly_stronger_than_safety",
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "制度官僚僵化的经验肌理。"
+    },
+    {
+      "char": "狭",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "墨/心理",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA6"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "守局小界并粗分致多实异与外害皆在读外",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:agree_refutes_closed_cert",
+        "becoming/Becoming/Optimum.lean:least_of_room"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "狭隘眼界与排外心理倾向。"
+    },
+    {
+      "char": "浊",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "道/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P08",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "噪扰混入界读致渠分距微减而失清真之态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "operational-space/OperationalSpace/Base.lean:OperationalChannel.baseDist_dpi",
+        "quantitative-transfer/QuantitativeTransfer.lean:aliased_anchor_breaks_panel_sd_with_zero_youdenJ"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "社会风气混浊与道德失范感。"
+    },
+    {
+      "char": "祸",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "老/易/史",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K10",
+      "sa_rows": [
+        "SA3",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "多步累隐害与逾障逾限终致众界共溃之大害果",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean:crossing_le_exp_of_dvObjective",
+        "becoming/Becoming/CausalConeDownstream.lean:universal_causal_cone_invariance"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“祸兮福所倚”强调跨状态反转仍须实测条件。"
+    },
+    {
+      "char": "争",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "道/兵/法",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P10",
+      "rosetta_slot": "K8",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "两界于叠际不让互取共源乃两入耗竭循环",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean:grimTriggerWar_loses_openFuture",
+        "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:coop_in_selfGenSet_iff_ge_crit"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“夫唯不争，故天下莫能与之争”即避开全损零和囚徒困境。"
+    },
+    {
+      "char": "竞",
+      "family": "F9 欺诈、冲突与溃败警示",
+      "traditions": "道/生/经",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "多流互相追趋高标而增耗率至极限",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "warning/FoldBifurcation.lean:fold_bottleneck"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "良性探索竞争 vs 恶性内卷军备竞赛（Competing Clocks）。"
+    },
+    {
+      "char": "空",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA1",
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "无不外借际而独守之核一切态相皆随际分合",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Continuation.lean:fed_from_beyond",
+        "becoming/Becoming/GrammarReadings.lean:«非一非异»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "《中论》彻底空性与超越戏论之证悟，在终极破相上如实记相分。"
+    },
+    {
+      "char": "寂",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P08",
+      "rosetta_slot": "K6",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "一切妄扰与互戈止而唯余静保无偏耗之返态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean:kl_zero_exact_reversibility",
+        "becoming/Becoming/GrammarReadings.lean:«两向有常则通»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "涅槃寂静终极解脱超出物理可逆极限。"
+    },
+    {
+      "char": "缘",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/华严",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "一态所以出或续所必借之外际与众态并合",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Grammar.lean:«际»",
+        "becoming/Becoming/GrammarReadings.lean:«因灭而续»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“缘在所缘生起时是否同在”如 `06-CLASSICAL-TEXTS.md` 记为文法边界。"
+    },
+    {
+      "char": "果",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/墨/理",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA1",
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "随众际与选律经多步演展终显于后态之效",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/CausalConeDownstream.lean:universal_causal_cone_invariance",
+        "becoming/Becoming/GrammarLaws.lean:«闭之及»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "跨世宗教因果业报在形式因果锥之外（相分）。"
+    },
+    {
+      "char": "美",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "儒/道/易/艺",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而众异相和而不相害且微隐贯通显新开之态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush",
+        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper"
+      ],
+      "homograph_note": "",
+      "residue": "审美感动与艺术气韵纯粹属主体体验。"
+    },
+    {
+      "char": "乐",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "儒/道/佛",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而稳在安和友虚之界中无内闭外戈而常续",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:NonPossessive"
+      ],
+      "homograph_note": "",
+      "residue": "“颜回之乐”“鱼之乐”不可化约为奖励标量。"
+    },
+    {
+      "char": "无",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "道/佛",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K12",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "未入定相偏界而先开全可分化之未限源际",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing",
+        "becoming/Becoming/Horizon.lean:prefix_does_not_decide"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "GLUE 中「无」表否定存在（无/没有）；本条拆立老子「天下万物生于有，有生于无」之未固化开放空间义。",
+      "residue": "形而上学绝对虚无或“无极”在《中论》“有无相生”处已记本末相分。"
+    },
+    {
+      "char": "有",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "道/佛/儒",
+      "status": "HOMOGRAPH_SPLIT",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA1"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "已有可分界限与可测差证之既成态相",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:factorizing_cert_iff_closed",
+        "becoming/Becoming/Grammar.lean:«异»"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "GLUE 中「有」表存在量词；本条拆立道佛「有相/器有」之具现定界态义。",
+      "residue": "佛教“三界实有”之执有论与空宗破执相分。"
+    },
+    {
+      "char": "玄",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "道/玄",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K5",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "既非先闭分所能尽亦随微步阶阶显异之隐微",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Diagonal.lean:Unfolds.never_returns",
+        "becoming/Becoming/Kernel/Enriched.lean:BoundedRankChain.stabilizes_within_slack"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“玄之又玄，众妙之门”之神秘主义体验溢出对角无限展开。"
+    },
+    {
+      "char": "妙",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "道/佛/艺",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K11",
+      "sa_rows": [
+        "SA1",
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于微限隙间正合众界而无显耗自成其功之巧机",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "generative-viability/GenerativeViability/Core.lean:boundary_sweet_spot_sandwich",
+        "layer-joins/LayerJoins/PauliCompatibility.lean:unsharp_xz_joint_iff"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "直觉美学赞叹“神妙”不在三明治区间内。"
+    },
+    {
+      "char": "禅",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/禅",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P04",
+      "rosetta_slot": "K3",
+      "sa_rows": [
+        "SA2",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_NEW",
+      "def_expr": "止妄追而观当际不执伪标自明之定慧态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "daoli-l2/WisdomFirewallBifurcation.lean:jie_ding_hui_chain",
+        "becoming/Becoming/Kernel/Diagonal.lean:gap_unsaid"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "宗门传心与公案机锋的不可言说实证（教外别传）。"
+    },
+    {
+      "char": "净",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P08",
+      "rosetta_slot": "K6",
+      "sa_rows": [
+        "SA1",
+        "SA4"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "尽减假混伪滞与偏妄耗而全明实无蔽",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:exactSummary_iff_fibers",
+        "quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean:kl_zero_exact_reversibility"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "净土信仰与宗教圣洁感不入形式化。"
+    },
+    {
+      "char": "缚",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P03",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA6"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "入于自闭锁或单方占有托持而无门自解之局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:Possessive"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“自缚”的心理执著痛苦。"
+    },
+    {
+      "char": "脱",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA2",
+        "SA3"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "于几先转而破自盲锁界复入宽多方之解局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:reflective_competing_clocks_iff",
+        "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean:openFuture_preserved_under_revocable_handoff"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "宗教终极“解脱”超出有限时间逃逸定理。"
+    },
+    {
+      "char": "渡",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "佛/易",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P09",
+      "rosetta_slot": "K7",
+      "sa_rows": [
+        "SA3",
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "护持微耗众界安逾危际入可自守之新界",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Handoff.lean:handed_off_progress",
+        "generative-viability/GenerativeViability/NonPossessiveSupport.lean:CareKeepsFloorsOnlyEnablingSurvivesExit"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“慈航普渡”之大悲誓愿在 Stratum-3。"
+    },
+    {
+      "char": "宁",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "道/儒/医",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K2",
+      "sa_rows": [
+        "SA3"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "耗补合和而无惊震逾度与内互戈之安静稳态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_neutral_pair_invariant",
+        "warning/FoldBifurcation.lean:fold_rests_stability"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“宁静致远”之内在安详感受。"
+    },
+    {
+      "char": "畅",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "道/庄/儒",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P07",
+      "rosetta_slot": "K6",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "全序信微与补流无闭滞而贯通之流态",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "pass-through/PassThrough/OperationalDichotomy.lean:residualChannel_baseDist_upper",
+        "becoming/Becoming/DownstreamConcernAndMediatedReturn.lean:mediated_chain_viable_of_le_two_h"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "畅快自如之生命身心体验。"
+    },
+    {
+      "char": "豁",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "禅/宋明",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P01",
+      "rosetta_slot": "K1",
+      "sa_rows": [
+        "SA2"
+      ],
+      "relation": "相合",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "多步闭小界大开而显众微宽通之转",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/OpenComposition.lean:widen_interface_heals_blindness",
+        "open-ontology/OpenOntology/Core.lean:open_ontology_universal_non_sealing"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“豁然开朗”之顿释美学快感。"
+    },
+    {
+      "char": "志",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "儒/墨",
+      "status": "NEW",
+      "aspect_mode": "ETH",
+      "pillar_id": "P12",
+      "rosetta_slot": "S3",
+      "sa_rows": [
+        "SA6"
+      ],
+      "relation": "相分",
+      "proof_status": "FIREWALL_2_ORIENTED",
+      "def_expr": "于生而自持不为外扰与小补移易之恒定愿",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [],
+      "mechanism_hooks": [
+        "becoming/Becoming/EvaluativeIndependence.lean:Independent.cannot_entail",
+        "becoming/Becoming/OpenEndedComposition.lean:epochChain_viability_kernel"
+      ],
+      "homograph_note": "",
+      "residue": "“匹夫不可夺志”完全属自主价值承诺，与目标函数外生参数同构。"
+    },
+    {
+      "char": "达",
+      "family": "F10 超域、空寂与生命气象",
+      "traditions": "儒/道",
+      "status": "NEW",
+      "aspect_mode": "MECH",
+      "pillar_id": "P05",
+      "rosetta_slot": "K12",
+      "sa_rows": [
+        "SA5"
+      ],
+      "relation": "定域",
+      "proof_status": "PROVED_REPO",
+      "def_expr": "能贯通先限而于各际各阶皆护众共入可开终局",
+      "mech_expr": "",
+      "eth_expr": "",
+      "lean_anchors": [
+        "becoming/Becoming/DownstreamConcernAndMediatedReturn.lean:mediated_chain_viable_of_le_two_h",
+        "becoming/Becoming/CausalConeDownstream.lean:universal_causal_cone_invariance"
+      ],
+      "mechanism_hooks": [],
+      "homograph_note": "",
+      "residue": "“己欲达而达人”中含“仁”之心愿，“通达”机制即介导贯通。"
     }
   ]
 }

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Machine-checked compiler & 14-way verifier for the Unified Full-Picture Daoli
+"""Machine-checked compiler & 16-way verifier for the Unified Full-Picture Daoli
 Formal-Glyph Atlas (`DAOLI-GLYPH-ATLAS.zh.md`), 40-clause Trilayer Treatise
-(`DAOLI-JING-TRILAYER.zh.md`), and Situational Awareness Context Pack
-(`DAOLI-SA-CONTEXT.zh.md`), backed by `theories/becoming/results/data/daoli-glyph-dag.json`.
+(`DAOLI-JING-TRILAYER.zh.md`), Situational Awareness Context Pack
+(`DAOLI-SA-CONTEXT.zh.md`), and Classical Wisdom Orthogonal Lexicon
+(`DAOLI-WISDOM-LEXICON.zh.md`), backed by `theories/becoming/results/data/daoli-glyph-dag.json`.
 
 Pure stdlib Python (`-O`-safe). Verifies every formal glyph definition, 4-role tag,
 AA/AB morphology compound, legacy Grammar bridge, 6-row Situational Awareness matrix,
-L2-Display <-> L2-Lean bidirectional binding, and treatise clause directly against live
-Lean 4 files in the repository, enforcing Firewall 1 (Rule 2 empirical humility) and
-Firewall 2 (Stratum-3 zero-dynamics-anchor isolation).
+L2-Display <-> L2-Lean bidirectional binding, 198-glyph Classical Wisdom Lexicon,
+`WisdomFirewallBifurcation.lean` (0-axiom Lean parity), and treatise clause directly
+against live Lean 4 files in the repository, enforcing Firewall 1 (Rule 2 empirical
+humility) and Firewall 2 (Stratum-3 zero-dynamics-anchor isolation).
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ DATA_PATH = ROOT / "theories" / "becoming" / "results" / "data" / "daoli-glyph-d
 OUT_ATLAS = ROOT / "theories" / "becoming" / "DAOLI-GLYPH-ATLAS.zh.md"
 OUT_TREATISE = ROOT / "theories" / "becoming" / "DAOLI-JING-TRILAYER.zh.md"
 OUT_SA_CONTEXT = ROOT / "theories" / "becoming" / "DAOLI-SA-CONTEXT.zh.md"
+OUT_WISDOM_LEXICON = ROOT / "theories" / "becoming" / "DAOLI-WISDOM-LEXICON.zh.md"
 LEAN_BASE = ROOT / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean"
 
 DECL_RE = re.compile(
@@ -41,6 +44,14 @@ STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 VALID_ROLES = frozenset({"map", "projection", "construction", "orientation"})
 VALID_DAOLI_CLI_SUBCOMMANDS = frozenset(
     {"check", "diagnose", "audit-trajectory", "audit-demo", "audit-real", "audit-llm", "ir"}
+)
+VALID_ROSETTA_SLOTS = frozenset({f"K{i}" for i in range(1, 13)} | {"F1", "F2", "S3"})
+VALID_SA_ROWS = frozenset({f"SA{i}" for i in range(1, 7)})
+VALID_WISDOM_STATUS = frozenset({"NEW", "CORE_DIRECT", "HOMOGRAPH_SPLIT"})
+VALID_WISDOM_MODES = frozenset({"MECH", "ETH", "DUAL"})
+VALID_WISDOM_RELATIONS = frozenset({"相合", "定域", "相分"})
+VALID_WISDOM_PROOF_STATUS = frozenset(
+    {"PROVED_REPO", "PROVED_NEW", "FIREWALL_2_ORIENTED", "FUTURE_LEAN_CANDIDATE"}
 )
 FORBIDDEN_CORE_IMPORTS = (
     "OperationalSpace",
@@ -492,6 +503,218 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             f"extra={sorted(seen_l2 - umbrella_thms)}"
         )
 
+    # Check 15: Classical Wisdom Lexicon (198-glyph Firewall-2 & 4D Map Verification)
+    w_entries = data.get("classical_wisdom_map", [])
+    if not w_entries:
+        errors.append("Missing classical_wisdom_map")
+    valid_pillars = {f"P{i:02d}" for i in range(1, len(data["canonical_pillars"]) + 1)}
+    seen_w: set[str] = set()
+    w_mode: dict[str, str] = {}
+    for entry in w_entries:
+        ch = entry.get("char", "")
+        if not is_cjk(ch):
+            errors.append(f"Wisdom entry non-CJK char: {ch!r}")
+        if ch in seen_w:
+            errors.append(f"Duplicate char in classical_wisdom_map: {ch!r}")
+        seen_w.add(ch)
+        if ch in banned:
+            errors.append(f"Wisdom glyph '{ch}' overlaps banned_nicknames")
+        w_mode[ch] = entry.get("aspect_mode", "")
+
+    overlap_w_chars = seen_w & valid_vocab
+    new_w_chars = seen_w - valid_vocab
+    allowed_w_vocab = valid_vocab | seen_w
+
+    w_combined_deps: dict[str, set[str]] = {c: set(deps.get(c, [])) for c in all_formal}
+    w_expr_deps: dict[tuple[str, str], set[str]] = {}
+    w_counts: Counter[str] = Counter()
+
+    for entry in w_entries:
+        ch = entry.get("char", "")
+        nid = f"W:{ch}"
+        status = entry.get("status", "")
+        mode = entry.get("aspect_mode", "")
+        if status not in VALID_WISDOM_STATUS:
+            errors.append(f"Wisdom '{ch}' invalid status={status!r}")
+        elif ch in overlap_w_chars and status == "NEW":
+            errors.append(f"Wisdom overlap '{ch}' cannot use status='NEW'")
+        elif ch in new_w_chars and status != "NEW":
+            errors.append(f"Wisdom new glyph '{ch}' must use status='NEW'")
+        if status == "HOMOGRAPH_SPLIT" and not entry.get("homograph_note", "").strip():
+            errors.append(f"Wisdom HOMOGRAPH_SPLIT '{ch}' missing homograph_note")
+        if mode not in VALID_WISDOM_MODES:
+            errors.append(f"Wisdom '{ch}' invalid aspect_mode={mode!r}")
+        if entry.get("pillar_id") not in valid_pillars:
+            errors.append(f"Wisdom '{ch}' invalid pillar_id={entry.get('pillar_id')!r}")
+        if entry.get("rosetta_slot") not in VALID_ROSETTA_SLOTS:
+            errors.append(f"Wisdom '{ch}' invalid rosetta_slot={entry.get('rosetta_slot')!r}")
+        sa_rows = entry.get("sa_rows", [])
+        if not sa_rows or any(s not in VALID_SA_ROWS for s in sa_rows):
+            errors.append(f"Wisdom '{ch}' invalid sa_rows={sa_rows!r}")
+        if entry.get("relation") not in VALID_WISDOM_RELATIONS:
+            errors.append(f"Wisdom '{ch}' invalid relation={entry.get('relation')!r}")
+        if entry.get("proof_status") not in VALID_WISDOM_PROOF_STATUS:
+            errors.append(f"Wisdom '{ch}' invalid proof_status={entry.get('proof_status')!r}")
+        if not entry.get("residue", "").strip():
+            errors.append(f"Wisdom '{ch}' empty residue")
+
+        w_counts[f"status:{status}"] += 1
+        w_counts[f"mode:{mode}"] += 1
+        w_counts[f"proof:{entry.get('proof_status')}"] += 1
+
+        exprs: list[tuple[str, str]] = []
+        if mode in ("MECH", "ETH"):
+            if not entry.get("def_expr") or entry.get("mech_expr") or entry.get("eth_expr"):
+                errors.append(f"Wisdom '{ch}' ({mode}) must set def_expr only")
+            exprs.append(("def", entry.get("def_expr", "")))
+        elif mode == "DUAL":
+            if not entry.get("mech_expr") or not entry.get("eth_expr") or entry.get("def_expr"):
+                errors.append(f"Wisdom '{ch}' (DUAL) must set mech_expr and eth_expr only")
+            exprs.append(("mech", entry.get("mech_expr", "")))
+            exprs.append(("eth", entry.get("eth_expr", "")))
+
+        node_deps: set[str] = set()
+        for kind, expr in exprs:
+            oov = sorted({c for c in expr if c not in allowed_w_vocab})
+            if oov:
+                errors.append(f"Wisdom '{ch}' ({kind}) OOV chars {oov} in {expr!r}")
+            if ch in expr and ch not in glue_set and status != "HOMOGRAPH_SPLIT":
+                errors.append(f"Wisdom '{ch}' ({kind}) self-reference in {expr!r}")
+            deps_out: set[str] = set()
+            for c in set(expr):
+                if c == ch:
+                    continue
+                if c in all_formal:
+                    deps_out.add(c)
+                elif c in new_w_chars:
+                    deps_out.add(f"W:{c}")
+                    if (kind == "mech" or (kind == "def" and mode == "MECH")) and w_mode.get(c) in ("ETH", "DUAL"):
+                        errors.append(
+                            f"Wisdom Firewall-2 direct leak: '{ch}' ({kind}) references '{c}' ({w_mode.get(c)})"
+                        )
+            w_expr_deps[(ch, kind)] = deps_out
+            node_deps |= deps_out
+        if not node_deps:
+            errors.append(f"Wisdom '{ch}' depends on zero formal glyphs")
+        w_combined_deps[nid] = node_deps
+
+    w_all_nodes = all_formal | {f"W:{ch}" for ch in seen_w}
+    w_rev: dict[str, set[str]] = defaultdict(set)
+    w_in_deg = {nid: len(w_combined_deps.get(nid, set())) for nid in w_all_nodes}
+    for nid in w_all_nodes:
+        for d_id in w_combined_deps.get(nid, set()):
+            w_rev[d_id].add(nid)
+    w_depth: dict[str, int] = {r: 0 for r in root_chars}
+    wq = deque(sorted(nid for nid, deg in w_in_deg.items() if deg == 0))
+    w_topo: list[str] = []
+    while wq:
+        u = wq.popleft()
+        w_topo.append(u)
+        for v in sorted(w_rev[u]):
+            w_in_deg[v] -= 1
+            if w_in_deg[v] == 0:
+                w_depth[v] = max(w_depth[x] for x in w_combined_deps[v]) + 1
+                wq.append(v)
+    if len(w_topo) != len(w_all_nodes):
+        errors.append(f"Wisdom combined DAG cycle detected: {sorted(w_all_nodes - set(w_topo))}")
+
+    w_root_memo: dict[str, set[str]] = {}
+    w_visiting: set[str] = set()
+
+    def _w_get_roots(nid: str) -> set[str]:
+        if nid in w_root_memo:
+            return w_root_memo[nid]
+        if nid in w_visiting:
+            return set()
+        if nid in root_chars:
+            w_root_memo[nid] = {nid}
+            return {nid}
+        w_visiting.add(nid)
+        acc: set[str] = set()
+        for dep in w_combined_deps.get(nid, set()):
+            acc |= _w_get_roots(dep)
+        w_visiting.discard(nid)
+        w_root_memo[nid] = acc
+        return acc
+
+    w_ancestors: dict[str, set[str]] = {}
+    for entry in w_entries:
+        ch = entry.get("char", "")
+        mode = entry.get("aspect_mode", "")
+        anchors = entry.get("lean_anchors", [])
+        hooks = entry.get("mechanism_hooks", [])
+        if mode == "MECH":
+            anc = set().union(*(_w_get_roots(dep) for dep in w_expr_deps.get((ch, "def"), set())))
+            w_ancestors[ch] = anc
+            if "生" in anc:
+                errors.append(f"Wisdom Firewall-2 violation: MECH '{ch}' inherits Stratum-3 root '生'")
+            if not anchors:
+                errors.append(f"Wisdom MECH '{ch}' missing lean_anchors")
+            else:
+                _check_anchor_spec(f"W:{ch}", "", anchors, lean_decl_map, errors, verified_mods, verified_anchors)
+        elif mode == "ETH":
+            anc = set().union(*(_w_get_roots(dep) for dep in w_expr_deps.get((ch, "def"), set())))
+            w_ancestors[ch] = anc
+            if "生" not in anc:
+                errors.append(f"Wisdom Firewall-2 audit: ETH '{ch}' must inherit Stratum-3 root '生'")
+            if anchors:
+                errors.append(f"Wisdom Firewall-2 violation: ETH '{ch}' must have empty lean_anchors (got {anchors})")
+            if not hooks:
+                errors.append(f"Wisdom ETH '{ch}' missing mechanism_hooks")
+            else:
+                _check_anchor_spec(f"W:{ch}:hook", "", hooks, lean_decl_map, errors, verified_mods, verified_anchors)
+        elif mode == "DUAL":
+            m_anc = set().union(*(_w_get_roots(dep) for dep in w_expr_deps.get((ch, "mech"), set())))
+            e_anc = set().union(*(_w_get_roots(dep) for dep in w_expr_deps.get((ch, "eth"), set())))
+            w_ancestors[ch] = m_anc | e_anc
+            if "生" in m_anc:
+                errors.append(f"Wisdom Firewall-2 violation: DUAL '{ch}' mech_expr inherits Stratum-3 root '生'")
+            if "生" not in e_anc:
+                errors.append(f"Wisdom Firewall-2 audit: DUAL '{ch}' eth_expr must inherit Stratum-3 root '生'")
+            if not anchors:
+                errors.append(f"Wisdom DUAL '{ch}' missing lean_anchors")
+            else:
+                _check_anchor_spec(f"W:{ch}", "", anchors, lean_decl_map, errors, verified_mods, verified_anchors)
+            if not hooks:
+                errors.append(f"Wisdom DUAL '{ch}' missing mechanism_hooks")
+            else:
+                _check_anchor_spec(f"W:{ch}:hook", "", hooks, lean_decl_map, errors, verified_mods, verified_anchors)
+
+    # Check 16: Firewall-2 Auto-Bifurcation Lean parity (daoli-l2/WisdomFirewallBifurcation.lean)
+    wfb_theorems = data.get("wisdom_firewall_theorems", [])
+    if not wfb_theorems:
+        errors.append("Missing wisdom_firewall_theorems")
+    if len(set(wfb_theorems)) != len(wfb_theorems):
+        errors.append("Duplicate names in wisdom_firewall_theorems")
+    wfb_file = l2_dir / "WisdomFirewallBifurcation.lean"
+    if not wfb_file.is_file():
+        errors.append("Missing Lean file: daoli-l2/WisdomFirewallBifurcation.lean")
+    else:
+        wfb_txt = wfb_file.read_text(encoding="utf-8")
+        for imp in IMPORT_RE.findall(wfb_txt):
+            if imp.startswith(FORBIDDEN_CORE_IMPORTS):
+                errors.append(f"WisdomFirewallBifurcation.lean forbidden periphery/Mathlib import: {imp}")
+        wfb_code = re.sub(r"/-.*?-/", "", wfb_txt, flags=re.S)
+        wfb_code = re.sub(r"--[^\n]*", "", wfb_code)
+        if re.search(r"\bsorry\b", wfb_code):
+            errors.append("WisdomFirewallBifurcation.lean contains 'sorry'")
+        wfb_decls = set(THM_DECL_RE.findall(wfb_txt))
+        wfb_axioms = set(PRINT_AXIOMS_RE.findall(wfb_txt))
+        wfb_expected = set(wfb_theorems)
+        if wfb_decls != wfb_expected:
+            errors.append(
+                f"wisdom_firewall_theorems != WisdomFirewallBifurcation.lean decls: "
+                f"missing={sorted(wfb_expected - wfb_decls)}, extra={sorted(wfb_decls - wfb_expected)}"
+            )
+        if wfb_axioms != wfb_expected:
+            errors.append(
+                f"wisdom_firewall_theorems != #print axioms in WisdomFirewallBifurcation.lean: "
+                f"missing={sorted(wfb_expected - wfb_axioms)}, extra={sorted(wfb_axioms - wfb_expected)}"
+            )
+        verified_mods.add("daoli-l2/WisdomFirewallBifurcation.lean")
+        for thm_name in wfb_expected & wfb_decls:
+            verified_anchors.add(("daoli-l2/WisdomFirewallBifurcation.lean", thm_name))
+
     metrics = {
         "glue": len(strict_glue),
         "roots": len(roots),
@@ -520,6 +743,19 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "l2_bindings": len(l2_bindings),
         "l2_core_thms": len(core_thms),
         "l2_periph_thms": len(periph_thms),
+        "wisdom_total": len(w_entries),
+        "wisdom_new": w_counts["status:NEW"],
+        "wisdom_core_direct": w_counts["status:CORE_DIRECT"],
+        "wisdom_homograph_split": w_counts["status:HOMOGRAPH_SPLIT"],
+        "wisdom_mech": w_counts["mode:MECH"],
+        "wisdom_eth": w_counts["mode:ETH"],
+        "wisdom_dual": w_counts["mode:DUAL"],
+        "wisdom_proved_repo": w_counts["proof:PROVED_REPO"],
+        "wisdom_proved_new": w_counts["proof:PROVED_NEW"],
+        "wisdom_fw2": w_counts["proof:FIREWALL_2_ORIENTED"],
+        "wisdom_candidates": w_counts["proof:FUTURE_LEAN_CANDIDATE"],
+        "wisdom_max_depth": max(w_depth.values()) if w_depth else 0,
+        "wisdom_firewall_theorems": len(wfb_theorems),
     }
     computed = {
         "deps": deps,
@@ -529,6 +765,8 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "role_map": role_map,
         "sa_by_clause": dict(sa_by_clause),
         "l2_by_clause": dict(l2_by_clause),
+        "wisdom_depth": w_depth,
+        "wisdom_ancestors": w_ancestors,
     }
     return errors, metrics, computed
 
@@ -543,11 +781,11 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
     lines = [
         "# 道理 / 智慧形式汉字：全图无环释字总谱（Full-Picture Glyph Atlas）",
         "",
-        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md)",
+        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
         "",
-        "> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。",
+        "> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），并进一步向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。",
         "",
-        "## 一、14 重自动化校验 Scorecard",
+        "## 一、16 重自动化校验 Scorecard",
         "",
         "| 校验项目 | 实测指标 | 约束要求 | 状态 |",
         "| :--- | :--- | :--- | :---: |",
@@ -565,6 +803,8 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 12. 旧 `Grammar.lean` 桥接 | **`{metrics['legacy_bridge_count']}`** 条历史标识实名验真与字位让渡明示 | 防旧力学 `«生»` 击穿 Firewall 2 | PASS |",
         f"| 13. 6 维当下态势矩阵 | **`{metrics['sa_rows']}/6`** 态势行四角色零越界、`daoli.py` 接口与 Lean 锚全检 | 把全图转化为可操作随身态势包 | PASS |",
         f"| 14. L2-Display ↔ L2-Lean 双向同步 | **`{metrics['l2_bindings']}/20`** 定理 1:1 对应（`Core {metrics['l2_core_thms']}` `0`-axiom + `Periphery {metrics['l2_periph_thms']}`） | 防 L2 规范与实编 Lean 漂移 | PASS |",
+        f"| 15. 古典智慧 4D 正交总谱 | **`{metrics['wisdom_total']}`** 字（`{metrics['wisdom_mech']}M/{metrics['wisdom_eth']}E/{metrics['wisdom_dual']}D`，`Δ\\|ROOTS\\|=0`，`0` OOV，`0` 环，深 `≤{metrics['wisdom_max_depth']}`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |",
+        f"| 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |",
         "",
         "## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `233` 形式字）",
         "",
@@ -710,7 +950,7 @@ def render_treatise(data: dict, metrics: dict, computed: dict | None = None) -> 
     lines = [
         "# 《道理经》通篇密文 · 三层对照总典（L1 Full Treatise · L2 Lossless · L3 Lean 4 Crosswalk）",
         "",
-        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md)",
+        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
         "",
         f"> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并核验。以 **`307` 闭集**（`30` 核心极核 + `203` 衍生字 + `74` 纯语法虚词）四篇 **`{metrics['treatise_clauses']}` 节**、全篇 **`{metrics['treatise_cjk']}` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `{metrics['treatise_formal_used']}/233` 形式字）** 贯通 [`KERNEL.md`](KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图外围模块。除 Stratum 3（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节 100% 绑定实仓 `{metrics['treatise_mods']}` 模块 / `{metrics['treatise_anchors']}` 条 Lean 4 声明**。",
         "",
@@ -799,9 +1039,9 @@ def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
     lines = [
         "# 道理 / 智慧 · 当下态势感知随身操作上下文包（Situational Awareness Context Pack）",
         "",
-        "[English README](../../README.md) · [Direction 北极星](../../_process/DIRECTION.md) · [Canonical Map](CANONICAL-MAP.md) · [全图释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [THEWAY](../../THEWAY.md)",
+        "[English README](../../README.md) · [Direction 北极星](../../_process/DIRECTION.md) · [Canonical Map](CANONICAL-MAP.md) · [全图释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md) · [THEWAY](../../THEWAY.md)",
         "",
-        f"> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并经 **14 重检查** 核验。它把全仓 **`{metrics['roots']}` 极核 → `{metrics['total_formal']}` 四角色形式字 → `{metrics['reduplicatives_count']} AA / {metrics['structural_compounds_count']} AB` 词 → `{metrics['treatise_clauses']}` 节《道理经》（`{metrics['treatise_cjk']}` 字）→ `{metrics['l2_bindings']}` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。",
+        f"> **完整北极星定位（Working-Memory Context · `0` 手工漂移）**：本文件由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并经 **16 重检查** 核验。它把全仓 **`{metrics['roots']}` 极核 → `{metrics['total_formal']}` 四角色形式字 → `{metrics['wisdom_total']}` 古典智慧正交字（`{metrics['wisdom_firewall_theorems']}` 条 `0`-axiom 防火墙定理）→ `{metrics['reduplicatives_count']} AA / {metrics['structural_compounds_count']} AB` 词 → `{metrics['treatise_clauses']}` 节《道理经》（`{metrics['treatise_cjk']}` 字）→ `{metrics['l2_bindings']}` 条实编 L2 定理** 折叠成一份人类工作记忆与 AI 上下文窗口都能直接整块装载的**当下态势感知（Situational Awareness）操作面板**。",
         "",
         "---",
         "",
@@ -898,8 +1138,193 @@ def render_sa_context(data: dict, metrics: dict, computed: dict) -> str:
     return "\n".join(lines)
 
 
+def render_wisdom_lexicon(data: dict, metrics: dict, computed: dict) -> str:
+    """Render the 198-glyph Classical Wisdom Lexicon & 4D Map Coordinate Index."""
+    w_entries = data["classical_wisdom_map"]
+    wfb_thms = data["wisdom_firewall_theorems"]
+    w_depth = computed["wisdom_depth"]
+    pillars = data["canonical_pillars"]
+
+    by_pillar: dict[str, list[dict]] = defaultdict(list)
+    by_rosetta: dict[str, list[dict]] = defaultdict(list)
+    by_sa: dict[str, list[dict]] = defaultdict(list)
+    by_family: dict[str, list[dict]] = defaultdict(list)
+    thm_to_chars: dict[str, list[str]] = defaultdict(list)
+
+    for e in w_entries:
+        ch = e["char"]
+        by_pillar[e["pillar_id"]].append(e)
+        by_rosetta[e["rosetta_slot"]].append(e)
+        for sa in e["sa_rows"]:
+            by_sa[sa].append(e)
+        by_family[e["family"]].append(e)
+        for spec in e.get("lean_anchors", []) + e.get("mechanism_hooks", []):
+            if spec.startswith("daoli-l2/WisdomFirewallBifurcation.lean:"):
+                thm_to_chars[spec.split(":", 1)[1]].append(ch)
+
+    lines = [
+        "# 道理 / 智慧古典总谱：198 字正交展开与 4D 地图定位（Classical Wisdom Orthogonal Lexicon）",
+        "",
+        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [THEWAY](../../THEWAY.md)",
+        "",
+        f"> **Scope / 生成声明**：本总谱由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成并经 **16 重校验** 核实。在严格维持 **`Δ|ROOTS| = 0`**（`30` 核心极核 + `203` 衍生 + `74` 胶水 = `307` 基础闭集不增任何新公理基字）的前提下，把儒/道/易/墨/法/兵/医/禅/宋明 **`{metrics['wisdom_total']}` 个古典智慧核心字** 以 `0 OOV`、`0` 环路（最大 DAG 深 `{metrics['wisdom_max_depth']}`）展开并逐一定址于 **`Canonical Pillar (P01–P12)` × `Rosetta Slot (K1–K12 / F1 / F2 / S3)` × `Situational Awareness (SA1–SA6)` × `Firewall-2 (MECH / ETH / DUAL)`** 四维地图坐标，并配实仓零公理模块 [`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean)（**`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}` 条 `0`-axiom 声明**）。",
+        "",
+        "---",
+        "",
+        "## 一、全盘统计与 Firewall 2 自动血缘分叉协议",
+        "",
+        "| 维度 | 实测指标 | 结构意义 |",
+        "| :--- | :--- | :--- |",
+        f"| 总收录古典字量 | **`{metrics['wisdom_total']}`** 字（`10` 大家族） | 全集覆盖道体、认知、德性、秩序、修养、几策、工巧、迷病、竞乱与超域 |",
+        f"| 基集兼容性 (`Δ\\|ROOTS\\|=0`) | `NEW={metrics['wisdom_new']}` · `CORE_DIRECT={metrics['wisdom_core_direct']}` (`宽/义`) · `HOMOGRAPH_SPLIT={metrics['wisdom_homograph_split']}` | `0` 新增 Tier-0 极核；`12` 重叠字显式消歧不偷换概念 |",
+        f"| Firewall 2 防火墙模式 | `MECH={metrics['wisdom_mech']}` · `ETH={metrics['wisdom_eth']}` · `DUAL={metrics['wisdom_dual']}` | 血缘自动判分：含 `生`（或其后代）归 `ETH`/`DUAL` 伦理支，机制支严格零动力学违规 |",
+        f"| 证明锚定现状 | `PROVED_REPO={metrics['wisdom_proved_repo']}` · `PROVED_NEW={metrics['wisdom_proved_new']}` · `FIREWALL_2_ORIENTED={metrics['wisdom_fw2']}` · `CANDIDATE={metrics['wisdom_candidates']}` | 每条 `MECH`/`DUAL` 直指实仓 `.lean` 声明；`ETH` 刻意 `lean_anchors=[]` 仅配 `mechanism_hooks` |",
+        f"| 零公理防火墙内核 | [`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`{metrics['wisdom_firewall_theorems']}`** 声明 | 零 `Mathlib`、零 `sorry`、100% `#print axioms` 无公理 |",
+        "",
+        "> **核心机制**：Check 15 对每个古典字递归追踪至 `30` 个 Tier-0 极核：**凡机械定义式（`def_expr` / `mech_expr`）传递祖先触及 `生`（含 `计`/`愿` 或任何 `ETH`/`DUAL` 字）即自动报 Firewall-2 泄漏**；凡 `ETH`（`23` 字）与 `DUAL`（`6` 字）的 `eth_expr` 必须显现 `生` 且拒绝赋予动力学定理为规范依据，将价值残余显式封入每条目的 `residue` 栏。",
+        "",
+        "---",
+        "",
+        f"## 二、配套零公理 Lean 4 内核：[`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean)（`{len(wfb_thms)}` 条 `0`-axiom 声明）",
+        "",
+        "| # | 实仓 Lean 4 声明 | 公理审计 | 直接锚定该定理的古典智慧字 |",
+        "| :---: | :--- | :---: | :--- |",
+    ]
+    for idx, thm in enumerate(wfb_thms, 1):
+        chars = thm_to_chars.get(thm, [])
+        c_str = " ".join(f"**{c}**" for c in dict.fromkeys(chars)) if chars else "`核心引理 / 框架组合`"
+        lines.append(f"| {idx} | `{thm}` | `0 axioms` | {c_str} |")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 三、4D 地图反向索引（Canonical Pillars · Rosetta Slots · Situational Awareness）",
+        "",
+        "### 3.1 按 `CANONICAL-MAP.md` 12 大支柱索引（`P01–P12`）",
+        "",
+        "| 支柱编号与名称 | 字数 | 落座本支柱之古典智慧字 |",
+        "| :--- | :---: | :--- |",
+    ])
+    for i, p in enumerate(pillars, 1):
+        pid = f"P{i:02d}"
+        entries = by_pillar.get(pid, [])
+        g_list = " ".join(f"`{e['char']}({e['aspect_mode']})`" for e in entries) if entries else "`—`"
+        lines.append(f"| **{pid}** · {p['name']} | {len(entries)} | {g_list} |")
+
+    lines.extend([
+        "",
+        "### 3.2 按 `DAOLI-ROSETTA.md` 槽位索引（`K1–K12 · F1 · F2 · S3`）",
+        "",
+        "| Rosetta 槽位 | 字数 | 落座本槽位之古典智慧字 |",
+        "| :---: | :---: | :--- |",
+    ])
+    rosetta_order = [f"K{i}" for i in range(1, 13)] + ["F1", "F2", "S3"]
+    for slot in rosetta_order:
+        entries = by_rosetta.get(slot, [])
+        g_list = " ".join(f"`{e['char']}({e['aspect_mode']})`" for e in entries) if entries else "`—`"
+        lines.append(f"| **{slot}** | {len(entries)} | {g_list} |")
+
+    lines.extend([
+        "",
+        "### 3.3 按态势感知矩阵行索引（`SA1–SA6`）",
+        "",
+        "| SA 行 | 字数 | 关联古典智慧字 |",
+        "| :---: | :---: | :--- |",
+    ])
+    for sa in [f"SA{i}" for i in range(1, 7)]:
+        entries = by_sa.get(sa, [])
+        g_list = " ".join(f"`{e['char']}`" for e in entries) if entries else "`—`"
+        lines.append(f"| **{sa}** | {len(entries)} | {g_list} |")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 四、焦点示范：十组高密度经典字与防偷渡双分（`道 理 仁 义 智 信 和 谐 友 善`）",
+        "",
+        "| 字 | 模式 | 4D 坐标 | 正交展开（机制面 `MECH` / 伦理面 `ETH`） | 实仓 Lean 4 锚点 / 机制钩子 & 哲学残余 |",
+        "| :---: | :---: | :---: | :--- | :--- |",
+    ])
+    spotlight = ["道", "理", "仁", "义", "智", "信", "和", "谐", "友", "善"]
+    w_by_char = {e["char"]: e for e in w_entries}
+    for ch in spotlight:
+        e = w_by_char[ch]
+        coord = f"`{e['pillar_id']} · {e['rosetta_slot']} · {','.join(e['sa_rows'])}`"
+        if e["aspect_mode"] == "DUAL":
+            expr_txt = f"`MECH`: {e['mech_expr']}<br>`ETH`: {e['eth_expr']}"
+        else:
+            expr_txt = f"`{e['aspect_mode']}`: {e['def_expr']}"
+        ancs = [f"`{s}`" for s in e.get("lean_anchors", [])]
+        hooks = [f"hook:`{s}`" for s in e.get("mechanism_hooks", [])]
+        ref_txt = "<br>".join(ancs + hooks) + f"<br>*残余：{e['residue']}*"
+        lines.append(f"| **{ch}** | `{e['aspect_mode']}` | {coord} | {expr_txt} | {ref_txt} |")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        f"## 五、既有 307 词表重名消歧表（`{metrics['wisdom_core_direct']}` 直用 + `{metrics['wisdom_homograph_split']}` 同形拆义 = `12` 字）",
+        "",
+        "| 字 | 处理方式 | 模式 | 4D 坐标 | 古典补充展开与消歧说明 |",
+        "| :---: | :---: | :---: | :---: | :--- |",
+    ])
+    for e in w_entries:
+        if e["status"] == "NEW":
+            continue
+        expr = e["def_expr"] if e["aspect_mode"] != "DUAL" else f"`M`: {e['mech_expr']} / `E`: {e['eth_expr']}"
+        note = e["homograph_note"] or "与 Tier-0/1 形式义完全同构直用"
+        lines.append(
+            f"| **{e['char']}** | `{e['status']}` | `{e['aspect_mode']}` | `{e['pillar_id']}·{e['rosetta_slot']}` | {expr}（{note}） |"
+        )
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        f"## 六、十大家族全表（共 `{metrics['wisdom_total']}` 字，100% 0-OOV 正交展开）",
+        "",
+    ])
+    for fam, entries in by_family.items():
+        lines.append(f"### {fam}（`{len(entries)}` 字）")
+        lines.append("")
+        lines.append("| 字 | 状态/深度 | 模式 | 4D 坐标 | 关系/证明 | 正交展开（`MECH / ETH`） | Lean 4 锚点 / 机制钩子与残余 |")
+        lines.append("| :---: | :---: | :---: | :---: | :---: | :--- | :--- |")
+        for e in entries:
+            ch = e["char"]
+            dp = w_depth.get(f"W:{ch}", "-")
+            coord = f"`{e['pillar_id']}·{e['rosetta_slot']}·{','.join(e['sa_rows'])}`"
+            rel_pf = f"{e['relation']}<br>`{e['proof_status']}`"
+            if e["aspect_mode"] == "DUAL":
+                expr = f"`M`: {e['mech_expr']}<br>`E`: {e['eth_expr']}"
+            else:
+                expr = e["def_expr"]
+            refs = [f"`{s}`" for s in e.get("lean_anchors", [])] + [f"hook:`{s}`" for s in e.get("mechanism_hooks", [])]
+            ref_cell = "<br>".join(refs) + f"<br>*残余：{e['residue']}*"
+            lines.append(f"| **{ch}** | `{e['status']}` (`T{dp}`) | `{e['aspect_mode']}` | {coord} | {rel_pf} | {expr} | {ref_cell} |")
+        lines.append("")
+
+    cands = [e for e in w_entries if e["proof_status"] == "FUTURE_LEAN_CANDIDATE"]
+    lines.extend([
+        "---",
+        "",
+        f"## 七、诚实缺口清单：`FUTURE_LEAN_CANDIDATE`（共 `{len(cands)}` 项）",
+        "",
+        "| 字 | 家族 | 4D 坐标 | 当前替代近邻锚点 | 待补强形式化命题方向 |",
+        "| :---: | :--- | :---: | :--- | :--- |",
+    ])
+    for e in cands:
+        lines.append(
+            f"| **{e['char']}** | {e['family']} | `{e['pillar_id']}·{e['rosetta_slot']}` | {', '.join(f'`{s}`' for s in e['lean_anchors'])} | {e['residue']} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify & render Full-Picture Daoli Glyph Atlas, Trilayer Treatise & SA Context Pack")
+    parser = argparse.ArgumentParser(
+        description="Verify & render Full-Picture Daoli Glyph Atlas, Trilayer Treatise, SA Context Pack & Classical Wisdom Lexicon"
+    )
     parser.add_argument("--verify", action="store_true", help="Run full verification against live Lean files")
     parser.add_argument("--render", action="store_true", help="Verify and render markdown pages")
     args = parser.parse_args(argv)
@@ -914,6 +1339,7 @@ def main(argv: list[str] | None = None) -> int:
         f"max_depth={metrics['max_depth']}, mods={metrics['verified_mods']}, anchors={metrics['verified_anchors']}, "
         f"theorems={metrics['thm_total']}, pillars={metrics['pillars_total']}, "
         f"sa_rows={metrics['sa_rows']}, l2_bindings={metrics['l2_bindings']}, "
+        f"wisdom={metrics['wisdom_total']} ({metrics['wisdom_mech']}M/{metrics['wisdom_eth']}E/{metrics['wisdom_dual']}D, wfb={metrics['wisdom_firewall_theorems']}), "
         f"treatise={metrics['treatise_clauses']} clauses ({metrics['treatise_cjk']} cjk, {metrics['treatise_roots_used']}/30 roots)"
     )
     if errors:
@@ -926,13 +1352,16 @@ def main(argv: list[str] | None = None) -> int:
         atlas_md = render_atlas(data, metrics, computed)
         treatise_md = render_treatise(data, metrics, computed)
         sa_md = render_sa_context(data, metrics, computed)
+        wisdom_md = render_wisdom_lexicon(data, metrics, computed)
         OUT_ATLAS.write_text(atlas_md, encoding="utf-8")
         OUT_TREATISE.write_text(treatise_md, encoding="utf-8")
         OUT_SA_CONTEXT.write_text(sa_md, encoding="utf-8")
+        OUT_WISDOM_LEXICON.write_text(wisdom_md, encoding="utf-8")
         print(
             f"Rendered {OUT_ATLAS.name} ({len(atlas_md)} chars), "
             f"{OUT_TREATISE.name} ({len(treatise_md)} chars), "
-            f"{OUT_SA_CONTEXT.name} ({len(sa_md)} chars)."
+            f"{OUT_SA_CONTEXT.name} ({len(sa_md)} chars), "
+            f"{OUT_WISDOM_LEXICON.name} ({len(wisdom_md)} chars)."
         )
     return 0
 
