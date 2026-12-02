@@ -1,4 +1,4 @@
-# 道理规范地图
+# 见道规范地图
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [形式数学核](KERNEL.zh.md) · [道理简核](WISDOM-KERNEL.zh.md) · [一页](ONE-PAGE.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [破缺图谱](BREAKAGE-ATLAS.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [结果总表](../../RESULTS.md)
 

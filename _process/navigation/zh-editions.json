@@ -8,10 +8,10 @@
    "english_commit": "0f11b3bbb"
   },
   "_process/navigation/README-ZH.md": {
-   "revised": "2026-11-30",
-   "english": "cad182d6893d561b022cd131a302f5f64da8ad8a9ff46718a02e37c8419902a4",
-   "chinese": "2f1c8084fbf8a3e003aca7b7638bcf28f2dbcf4961603ead311dbaab2d9db5e8",
-   "english_commit": "9f43f57c7"
+   "revised": "2026-12-03",
+   "english": "b02a4d7d780c185383a225f0ba84b06044740e48c6abb436d2a2bccd80824f5e",
+   "chinese": "66a850bb0a5cae8a6f312381e1b51aa0f6316792b95a3e083b8e9a866c4f581a",
+   "english_commit": "e715be03f0"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-01",
@@ -38,10 +38,11 @@
    "english_commit": "e201538d76"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-11-30",
-   "english": "50843d14572a9e2e4926ee56a3e287c28c326fb787fd6f6a7649126095f23846",
-   "chinese": "6828742c1967f78e9cb3537db6865cc26fda38eda4de8271a504e52c90188c2b",
-   "english_commit": "df01acb428"
+   "revised": "2026-12-03",
+   "english": "e5d9da89ee1d501eebd8dbe3a3e098f6c38e77dff4f70d0b78203c076ae9c73e",
+   "chinese": "163886894463af0ecbee72444cc7aae7d9f1380120e7fedf592b0529751825b3",
+   "english_commit": "97abea65b2",
+   "unchanged": "English stated reading time adjusted to computed 16-21 minutes after H1 update; Chinese reading time remains 16-20 minutes."
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-29",

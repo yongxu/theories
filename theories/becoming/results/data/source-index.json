@@ -4,7 +4,7 @@
   "scope": "Existing Markdown documentation with parsed inline links to working Lean files, and their nearest package READMEs. Reference-style links and code-form mentions are not parsed. Links are documentary associations, not checked proof correspondence. Generated results/ documents are excluded.",
   "documents": {
     "README.md": {
-      "title": "Wisdom",
+      "title": "Seeing the Way",
       "local_links": [
         "AGENTS.md",
         "COMMONS.md",
@@ -54,7 +54,7 @@
       ]
     },
     "README.zh.md": {
-      "title": "道理",
+      "title": "见道",
       "local_links": [
         "AGENTS.md",
         "COMMONS.md",
@@ -7317,7 +7317,7 @@
       ]
     },
     "theories/becoming/CANONICAL-MAP.md": {
-      "title": "The Canonical Map of Wisdom",
+      "title": "Seeing the Way: The Canonical Map",
       "local_links": [
         "AGENTS.md",
         "README.md",
@@ -7363,7 +7363,7 @@
       ]
     },
     "theories/becoming/CANONICAL-MAP.zh.md": {
-      "title": "道理规范地图",
+      "title": "见道规范地图",
       "local_links": [
         "AGENTS.md",
         "README.zh.md",
@@ -7585,7 +7585,7 @@
       ]
     },
     "theories/becoming/ONE-PAGE.md": {
-      "title": "Wisdom in One Page",
+      "title": "Seeing the Way in One Page",
       "local_links": [
         "GLOSSARY.md",
         "GOALS.md",
@@ -7626,7 +7626,7 @@
       ]
     },
     "theories/becoming/ONE-PAGE.zh.md": {
-      "title": "道理：一页",
+      "title": "见道：一页",
       "local_links": [
         "GLOSSARY.zh.md",
         "GOALS.md",
