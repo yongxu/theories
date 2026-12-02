@@ -110,6 +110,18 @@ class TestAffectiveAttractorsLab(unittest.TestCase):
             out = json.loads(proc.stdout)
             self.assertEqual(out.get("overall_certification"), "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
+    def test_6_changepoint_ville_supermartingale_validity(self) -> None:
+        # Verify telescoping prior sum <= 1 and exact single-step supermartingale expectation <= 1 at p <= p0
+        p0 = 0.15
+        w_sum = sum(eng.changepoint_ville_weight(s) for s in range(100))
+        self.assertLess(w_sum, 1.0)
+        self.assertAlmostEqual(w_sum, 100.0 / 101.0, places=9)
+        for p_true in (0.05, 0.12, 0.15):
+            for nb, kb in ((0, 0), (3, 0), (5, 2), (10, 6)):
+                q_hat = max(p0, min(1.0 - 1e-6, (kb + 0.5) / (nb + 1.0)))
+                e_factor = p_true * (q_hat / p0) + (1.0 - p_true) * ((1.0 - q_hat) / (1.0 - p0))
+                self.assertLessEqual(e_factor, 1.0 + 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()

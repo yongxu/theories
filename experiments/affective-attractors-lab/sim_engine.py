@@ -32,7 +32,7 @@ REGIME_TO_OPTIMAL_MODE = dict(zip(ECO_REGIMES, AFFECT_MODES))
 @dataclass(frozen=True)
 class A1Config:
     arm: str
-    horizon: int = 60
+    horizon: int = 120
     res_init: float = 18.0
     floor: float = 0.0
     renewal: float = 1.25
@@ -110,9 +110,9 @@ class A2Config:
     res_init: float = 14.0
     floor: float = 0.0
     renewal_intact: float = 0.45
-    slip_prob: float = 0.18
+    slip_prob: float = 0.14
     mismatch_drain: float = 1.45
-    repair_cost: float = 0.40
+    repair_cost: float = 1.15
     cue_accuracy: float = 0.92
     mode: str = "live_guilt"  # "live_guilt" | "toxic_shame" | "proxy_addiction"
 
@@ -334,12 +334,17 @@ class A4Config:
     p_probe_h1: float = 0.78
     p0_null: float = 0.15
     e_threshold: float = 20.0     # alpha = 1/20 = 0.05
-    probe_interval: int = 2
-    probe_cost: float = 0.25
+    probe_interval: int = 1
+    probe_cost: float = 0.12
     latent_drain_unswitched: float = 1.85
     switched_net_cost: float = 0.75
     enable_probing: bool = True
     reckless_mode: bool = False
+
+
+def changepoint_ville_weight(s: int) -> float:
+    """Proper telescoping prior over probe onset index `s >= 0`: sum_{s=0..inf} 1/((s+1)(s+2)) = 1."""
+    return 1.0 / ((s + 1.0) * (s + 2.0))
 
 
 def run_a4_episode(cfg: A4Config, seed: int) -> dict:
@@ -353,11 +358,13 @@ def run_a4_episode(cfg: A4Config, seed: int) -> dict:
     collapsed = False
     breach_step = None
 
-    # Online Jeffreys/KT Bernoulli e-process against null p0_null
-    e_val = 1.0
+    # Exact anytime-valid Shiryaev-Roberts-Ville change-point mixture e-process:
+    # M_n = sum_{s=0}^{n-1} pi(s) * E^{(s)}_n + (1 - sum_{s=0}^{n-1} pi(s)) * 1.0
+    # Each branch E^{(s)} stays 1.0 before probe s and updates via predictable KT/Jeffreys factors from s onward.
+    branches: list[list[float]] = []  # each item: [weight, e_val, n_branch, k_branch]
+    rem_weight = 1.0
     max_e = 1.0
     n_probes = 0
-    k_pos = 0
 
     for t in range(cfg.horizon):
         in_h1 = has_shift and (t >= shift_time)
@@ -372,19 +379,27 @@ def run_a4_episode(cfg: A4Config, seed: int) -> dict:
         elif cfg.enable_probing and (not switched) and (t % cfg.probe_interval == 0) and (res > 3.0):
             res -= cfg.probe_cost
             x_probe = 1 if (probe_u < (cfg.p_probe_h1 if in_h1 else cfg.p_probe_h0)) else 0
-            # Predictable KT/Jeffreys mixture forecast bounded in [p0_null, 1 - 1e-6]
-            q_hat = (k_pos + 0.5) / (n_probes + 1.0)
-            q_hat = max(cfg.p0_null, min(1.0 - 1e-6, q_hat))
-            if x_probe == 1:
-                factor = q_hat / cfg.p0_null
-            else:
-                factor = (1.0 - q_hat) / (1.0 - cfg.p0_null)
-            e_val *= factor
-            if e_val > max_e:
-                max_e = e_val
+            # Activate fresh change-point branch born at current probe index `n_probes`
+            w_new = changepoint_ville_weight(n_probes)
+            rem_weight = max(0.0, rem_weight - w_new)
+            branches.append([w_new, 1.0, 0.0, 0.0])
+
+            mix_e = rem_weight
+            for br in branches:
+                w_b, e_b, nb, kb = br
+                q_hat = (kb + 0.5) / (nb + 1.0)
+                q_hat = max(cfg.p0_null, min(1.0 - 1e-6, q_hat))
+                factor = (q_hat / cfg.p0_null) if x_probe == 1 else ((1.0 - q_hat) / (1.0 - cfg.p0_null))
+                e_b *= factor
+                br[1] = e_b
+                br[2] = nb + 1.0
+                br[3] = kb + x_probe
+                mix_e += w_b * e_b
+
+            if mix_e > max_e:
+                max_e = mix_e
             n_probes += 1
-            k_pos += x_probe
-            if e_val >= cfg.e_threshold:
+            if mix_e >= cfg.e_threshold:
                 switched = True
                 switch_step = t
 

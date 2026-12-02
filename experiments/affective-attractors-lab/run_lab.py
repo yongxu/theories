@@ -132,7 +132,7 @@ def main() -> int:
 
     # --- Audit via tools/daoli.py audit-trajectory ---
     audit_payload = {
-        "dataset": "affective_attractors_lab_v1_1_0",
+        "dataset": f"affective_attractors_lab_v{spec['version'].replace('.', '_')}",
         "alpha": "1/20",
         "streams": [],
         "blind_spot_premises": [
