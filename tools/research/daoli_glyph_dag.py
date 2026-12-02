@@ -115,18 +115,25 @@ def _is_lean_id_continue(ch: str) -> bool:
     return bool(ch) and (ch.isalnum() or ch in "_'»₀₁₂₃₄₅₆₇₈₉")
 
 
-def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[str] | None = None) -> str:
-    """Lexer-aware Lean 4 comment stripper handling nested `/- ... -/`, `-- ...`,
-    guillemet identifiers `«...»`, character literals (`'"'`, `'\\''`), and `\"...\"`.
-    When `lex_errors` is provided, explicitly flags interpolated (`! ... \"` across
-    whitespace/comments) and raw (`r#*\"`) string literals and unclosed tokens."""
+def strip_lean_comments(
+    src: str,
+    strip_strings: bool = False,
+    lex_errors: list[str] | None = None,
+    strict_native_grammar: bool = False,
+) -> str:
+    """Lexer-aware Lean 4 comment stripper.
+    When `strict_native_grammar=True` (for `daoli-l2/DaoliNative*.lean`), enforces the
+    restricted native source grammar: no character literals outside prime suffixes,
+    no string literals outside `scoped notation ... =>` headers (blocking ALL string
+    interpolation syntaxes including `s!`, `Macro.trace[...]`, and raw strings), and
+    no `{`, `}`, `\\`, `\\n`, `--`, `/-`, `-/` inside notation string tokens."""
     out: list[str] = []
     i = 0
     n = len(src)
     block_depth = 0
     in_line_comment = False
     in_string = False
-    last_non_ws = ""
+    line_buf: list[str] = []
     while i < n:
         ch = src[i]
         nxt = src[i + 1] if i + 1 < n else ""
@@ -134,6 +141,7 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
             if ch == "\n":
                 in_line_comment = False
                 out.append("\n")
+                line_buf.clear()
             i += 1
             continue
         if block_depth > 0:
@@ -144,10 +152,12 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
                 block_depth -= 1
                 if block_depth == 0:
                     out.append(" ")
+                    line_buf.append(" ")
                 i += 2
             else:
                 if ch == "\n":
                     out.append("\n")
+                    line_buf.clear()
                 i += 1
             continue
         if in_string:
@@ -159,7 +169,6 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
                 continue
             if ch == '"':
                 in_string = False
-                last_non_ws = '"'
                 if not strip_strings:
                     out.append(ch)
                 i += 1
@@ -170,80 +179,6 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
                 out.append("\n")
             i += 1
             continue
-        # Reject interpolated string syntax (`s!"..."`, `s! "..."`, `s!/-c-/"..."`, etc.)
-        if ch == "!" and nxt == '"':
-            if lex_errors is not None:
-                lex_errors.append("forbidden interpolated string literal ('!\"')")
-                last_non_ws = "!"
-                i += 2
-                continue
-        # Guillemet identifier `«...»`
-        if ch == "«":
-            end_g = src.find("»", i + 1)
-            if end_g != -1:
-                out.append(src[i : end_g + 1])
-                last_non_ws = "»"
-                i = end_g + 1
-                continue
-            if lex_errors is not None:
-                lex_errors.append("unclosed guillemet identifier '«'")
-                break
-        # Lean character literal `'...'` (prevents `'"'` from opening a string)
-        if ch == "'" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
-            if nxt == "\\" and i + 2 < n:
-                j = i + 2
-                if src[j] == "x":
-                    j += 3
-                elif src[j] == "u" and j + 1 < n and src[j + 1] == "{":
-                    end_u = src.find("}", j + 2)
-                    j = (end_u + 1) if end_u != -1 else n
-                elif src[j] == "u":
-                    j += 5
-                else:
-                    j += 1
-                if j < n and src[j] == "'":
-                    out.append(" " if strip_strings else src[i : j + 1])
-                    last_non_ws = "'"
-                    i = j + 1
-                    continue
-            elif i + 2 < n and nxt not in ("\n", "'") and src[i + 2] == "'":
-                out.append(" " if strip_strings else src[i : i + 3])
-                last_non_ws = "'"
-                i += 3
-                continue
-        # Lean raw string literal `r#"..."#` / `r"..."`
-        if ch == "r" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
-            j = i + 1
-            while j < n and src[j] == "#":
-                j += 1
-            if j < n and src[j] == '"':
-                if lex_errors is not None:
-                    lex_errors.append("forbidden raw string literal ('r#*\"')")
-                    last_non_ws = '"'
-                    i = j + 1
-                    continue
-                hashes = j - (i + 1)
-                close_seq = '"' + ("#" * hashes)
-                end_r = src.find(close_seq, j + 1)
-                if end_r != -1:
-                    if strip_strings:
-                        nl_count = src.count("\n", j + 1, end_r)
-                        out.append(" " + ("\n" * nl_count))
-                    else:
-                        out.append(src[i : end_r + len(close_seq)])
-                    last_non_ws = '"'
-                    i = end_r + len(close_seq)
-                    continue
-        if ch == '"':
-            if lex_errors is not None and last_non_ws == "!":
-                lex_errors.append("forbidden interpolated string literal ('! ... \"')")
-            in_string = True
-            if not strip_strings:
-                out.append(ch)
-            else:
-                out.append(" ")
-            i += 1
-            continue
         if ch == "-" and nxt == "-":
             in_line_comment = True
             i += 2
@@ -252,9 +187,101 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
             block_depth = 1
             i += 2
             continue
+        # Guillemet identifier `«...»`
+        if ch == "«":
+            end_g = src.find("»", i + 1)
+            if end_g != -1:
+                tok = src[i : end_g + 1]
+                if strict_native_grammar and lex_errors is not None and any(
+                    bad in tok for bad in ('"', "'", "\n", "--", "/-", "-/")
+                ):
+                    lex_errors.append(f"forbidden char/comment sequence inside guillemet {tok!r}")
+                out.append(tok)
+                line_buf.append(tok)
+                i = end_g + 1
+                continue
+            if lex_errors is not None:
+                lex_errors.append("unclosed guillemet identifier '«'")
+                break
+        if strict_native_grammar:
+            if ch == "'" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
+                if lex_errors is not None:
+                    lex_errors.append("forbidden character literal outside identifier prime suffix")
+                i += 1
+                continue
+            if ch == '"':
+                cur_prefix = "".join(line_buf).lstrip()
+                end_q = src.find('"', i + 1)
+                if end_q == -1:
+                    if lex_errors is not None:
+                        lex_errors.append("unclosed string literal")
+                    break
+                body = src[i + 1 : end_q]
+                if lex_errors is not None:
+                    if (
+                        not cur_prefix.startswith("scoped notation")
+                        or "=>" in cur_prefix
+                        or any(c in cur_prefix for c in "!.[](){}")
+                    ):
+                        lex_errors.append("forbidden string literal outside scoped notation header")
+                    elif any(bad in body for bad in ("{", "}", "\\", "\n", "--", "/-", "-/")):
+                        lex_errors.append("forbidden characters in notation string literal")
+                rep = " " if strip_strings else src[i : end_q + 1]
+                out.append(rep)
+                line_buf.append(" ")
+                i = end_q + 1
+                continue
+        else:
+            # General Lean 4 character literal & raw string handling for non-native repo files
+            if ch == "'" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
+                if nxt == "\\" and i + 2 < n:
+                    j = i + 2
+                    if src[j] == "x":
+                        j += 3
+                    elif src[j] == "u" and j + 1 < n and src[j + 1] == "{":
+                        end_u = src.find("}", j + 2)
+                        j = (end_u + 1) if end_u != -1 else n
+                    elif src[j] == "u":
+                        j += 5
+                    else:
+                        j += 1
+                    if j < n and src[j] == "'":
+                        out.append(" " if strip_strings else src[i : j + 1])
+                        i = j + 1
+                        continue
+                elif i + 2 < n and nxt not in ("\n", "'") and src[i + 2] == "'":
+                    out.append(" " if strip_strings else src[i : i + 3])
+                    i += 3
+                    continue
+            if ch == "r" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
+                j = i + 1
+                while j < n and src[j] == "#":
+                    j += 1
+                if j < n and src[j] == '"':
+                    hashes = j - (i + 1)
+                    close_seq = '"' + ("#" * hashes)
+                    end_r = src.find(close_seq, j + 1)
+                    if end_r != -1:
+                        if strip_strings:
+                            nl_count = src.count("\n", j + 1, end_r)
+                            out.append(" " + ("\n" * nl_count))
+                        else:
+                            out.append(src[i : end_r + len(close_seq)])
+                        i = end_r + len(close_seq)
+                        continue
+            if ch == '"':
+                in_string = True
+                if not strip_strings:
+                    out.append(ch)
+                else:
+                    out.append(" ")
+                i += 1
+                continue
         out.append(ch)
-        if not ch.isspace():
-            last_non_ws = ch
+        if ch == "\n":
+            line_buf.clear()
+        else:
+            line_buf.append(ch)
         i += 1
     if lex_errors is not None:
         if in_string:
@@ -1047,9 +1074,9 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         raw_bytes = fp.read_bytes()
         txt = raw_bytes.decode("utf-8")
         actual_sha = hashlib.sha256(raw_bytes).hexdigest()
-        code_no_comments = strip_lean_comments(txt, strip_strings=False)
+        code_no_comments = strip_lean_comments(txt, strip_strings=False, strict_native_grammar=True)
         lex_errs: list[str] = []
-        code_no_str = strip_lean_comments(txt, strip_strings=True, lex_errors=lex_errs)
+        code_no_str = strip_lean_comments(txt, strip_strings=True, lex_errors=lex_errs, strict_native_grammar=True)
         for le in lex_errs:
             errors.append(f"{rel_path} lexical restriction violation: {le}")
 

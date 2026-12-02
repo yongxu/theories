@@ -318,9 +318,12 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_qabb = run_with_mutated_core(lambda s: s + "\nabbrev Daoli.Native.«界核» : Prop := True\n")
         self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_qabb), errs_qabb)
 
-        # 16. Double-quote char literal `'"'` before `#eval` must NOT mask `#eval`
+        # 16. Double-quote char literal `'"'` before `#eval` must be rejected
         errs_char_eval = run_with_mutated_core(lambda s: s + '\ndef q : Char := \'"\'\n#eval IO.println "spoof"\n')
-        self.assertTrue(any("forbidden token '#eval'" in e for e in errs_char_eval), errs_char_eval)
+        self.assertTrue(
+            any("forbidden character literal" in e or "forbidden token '#eval'" in e for e in errs_char_eval),
+            errs_char_eval,
+        )
 
         # 17. Attributed glyph abbrev typed as Unexpander must be caught by Check 17 pinned_abbrev_names
         errs_attr_abb = run_with_mutated_core(
@@ -328,14 +331,15 @@ class DaoliGlyphDagTests(unittest.TestCase):
         )
         self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_attr_abb), errs_attr_abb)
 
-        # 18. Interpolated strings (adjacent, whitespace-separated, and comment-separated) before `#eval` must be rejected
+        # 18. Interpolated strings (s! adjacent/whitespace/comment AND Macro.trace[...]) before `#eval` must be rejected
         for variant in (
             '\ndef sneaky := s!"{ /- " -/ }"\n#eval IO.println "spoof"\n',
             '\ndef sneaky := s! "{ /- " -/ }"\n#eval IO.println "spoof"\n',
             '\ndef sneaky := s!/-c-/"{ /- " -/ }"\n#eval IO.println "spoof"\n',
+            '\nopen Lean in def sneaky : MacroM Unit := do Macro.trace[Elab] "{ /- " -/ }"\n#eval IO.println "spoof"\n',
         ):
             errs_interp = run_with_mutated_core(lambda s, v=variant: s + v)
-            self.assertTrue(any("forbidden interpolated string literal" in e for e in errs_interp), errs_interp)
+            self.assertTrue(any("forbidden string literal outside scoped notation header" in e for e in errs_interp), errs_interp)
 
 
 if __name__ == "__main__":
