@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/islamic/tafsir
 
-- *the original text is owed*  
-  Ibn Kathīr, Tafsīr al-Qurʾān al-ʿaẓīm, On Qur’an 2:30, 14th century CE; text owed; saying `s-abrahamic-kathir-successors`, independent line 216
+- <span lang="arb-Arab" dir="rtl">قوما يخلف بعضهم بعضا قرنا بعد قرن وجيلا بعد جيل</span>  
+  Ibn Kathīr, Tafsīr al-Qurʾān al-ʿaẓīm, On Qur’an 2:30, 14th century CE; stored, verbatim; saying `s-abrahamic-kathir-successors`, independent line 216
   - **scope**: Ibn Kathīr glosses khalīfa as people succeeding one another generation after generation: where the people persist, each member eventually ceases to be active and finitely many are active at once, arbitrarily late members arise outside any fixed finite list of predecessors. — The gloss reads the verse as God placing such a people on the earth: an agent the saying adds as grounding the succession; the law proves only that a lasting whole of brief parts needs new parts to keep arising, and its record says the law is near-definitional and assumes which formations are parts. Ibn Kathīr's further claims (the angels inferred corruption from human nature or from earlier creatures; their question was a request for the wisdom of it) are other claims. Read in the stored Arabic tafsīr (ar.wikisource); the abridged English at the packet's URL was not reached. Version 7 re-read r-ur3-04: Becoming.Web.Whole.needs_new proves that succession under the stated premises, witnessed by Becoming.Generations.generations, while the surrounding verse attributes the placement on earth to God. (read by UR-L04 (Claude Opus))
   - **checked** by a second reader
 

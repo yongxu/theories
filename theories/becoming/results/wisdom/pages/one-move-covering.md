@@ -32,13 +32,13 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, VI.12–13, 1144a–b, 4th century BCE; text owed; saying `s-greek-aristotle-cleverness`, independent line 460
+- <span lang="grc-Grek">ἔστι δὴ δύναμις ἣν καλοῦσι δεινότητα· αὕτη δʼ ἐστὶ τοιαύτη ὥστε τὰ πρὸς τὸν ὑποτεθέντα σκοπὸν συντείνοντα δύνασθαι ταῦτα πράττειν καὶ τυγχάνειν αὐτοῦ.</span>  
+  Aristotle, Nicomachean Ethics, VI.12–13, 1144a–b, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-cleverness`, independent line 460
   - rendering (eng, W. D. Ross): <span lang="eng">the mark we have set before ourselves</span>
   - **divergence**: For Aristotle, the ability to hit a given target earns praise if the target is noble and a different name if it is base. — The law makes ensuring a goal relative to whatever goal is given (goals are any predicates of configurations) and ranks no goal; its record says covering more goals is not shown to be a gain. The source attaches praise or blame to the faculty according to the goal: a name of praise and of blame, which no statement of the dynamics entails. The law agrees that the capacity itself is the same whatever the goal; that agreement concerns the premise, not the praise. Version 7 re-read r-ur3-06: The enabled move in ensures_iff can guarantee an arbitrary predicate, while Aristotle makes the end itself determine whether the cleverness deserves praise. (read by UR-L06 (Claude Opus))
   - not read by a second reader
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, VI.5, 4th century BCE; text owed; saying `s-greek-aristotle-practical-wisdom`, independent line 457
+- <span lang="grc-Grek">δοκεῖ δὴ φρονίμου εἶναι τὸ δύνασθαι καλῶς βουλεύσασθαι περὶ τὰ αὑτῷ ἀγαθὰ καὶ συμφέροντα</span>  
+  Aristotle, Nicomachean Ethics, VI.5, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-practical-wisdom`, independent line 457
   - rendering (eng, W. D. Ross): <span lang="eng">able to deliberate well</span>
   - **divergence**: Aristotle describes deliberating well about living well as a whole as a mark of practical wisdom, beyond deliberation about a particular end such as health. — The law proves when a goal can be ensured and, in its witnesses, that goals ensured separately need not be ensured together, which bears on the source's contrast between partial ends and the good life as a whole. The source gives a mark of a virtue and an end (living well as a whole) that no law defines; the account neither proves nor denies that such deliberation is wisdom. The record practical-judgment-under-living-significance takes its commitments as premises and gives no law to read this against. Version 7 re-read r-ur3-06: The separate-goal witness distinguishes ensuring two ends separately from ensuring them together, while the good life in the Greek passage supplies a standard for deliberation that neither move covering nor its witness specifies. (read by UR-L06 (Claude Opus))
   - not read by a second reader

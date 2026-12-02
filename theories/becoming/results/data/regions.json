@@ -6224,6 +6224,11 @@
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #26 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleConcern, L2 ContinuousPhase (0 project-L3 imports), native L3 QuantumConcernStage, and PeriodicTable"
     },
+    "OverlappingBoundaries": {
+      "region": "collectives",
+      "base": "periphery",
+      "note": "v4.30.0-rc2 periphery (OB1 + OB2, L1-L3-constructive): 0-axiom L1 Core & StoppingConflictCore plus Mathlib L2 DynamicsAndRegimes & StoppingConflictDynamics"
+    },
     "Becoming.CausalConeScopeBridge": {
       "region": "knowing",
       "base": "frame",

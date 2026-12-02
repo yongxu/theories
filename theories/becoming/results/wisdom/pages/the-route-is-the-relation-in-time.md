@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### science/project-history/relational-theory
 
 - *the original is withheld (other)*  
-  Ren, conversation on time and causal formation, 5 May 2026, 16:52, human message in file dated 4 May, genealogy §1; sources/12-claude-ai-chats/2026-05-04_求导求积与其他势的处理方法_35c49130.md, 2026 CE; withheld (other); saying `s-science-project-karma-may`, independent line 639
+  Ren, conversation on time and causal formation, 5 May 2026, 16:52, human message in file dated 4 May, genealogy §1; sources/12-claude-ai-chats/2026-05-04_求导求积与其他势的处理方法_35c49130.md, 2026 CE; withheld (other), Private conversation log (git-ignored); saying `s-science-project-karma-may`, independent line 639
   - **divergence**: Ren proposes including continuing causal effects through time in the categories of the theory. — The source is a proposal for the theory's categories, a demanded feature, not a claim about dynamics; it names no premise. The record gives one formal relation in time, among others the map has (how-a-carried-difference-grows, where-a-formations-acts-return); it does not show that a route carries an actual difference. Read through the genealogy because sources/12-claude-ai-chats is not in this worktree. Version 7 re-read r-ur3-08: The local genealogy quotes a proposal for what the theory should express, while the route theorem equates two tests of potential reach by a deadline without furnishing a reason to adopt the category. (read by UR-L08 (Claude Opus))
   - not read by a second reader

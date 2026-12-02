@@ -107,8 +107,8 @@ The situations its laws tell apart, written once and read against the Lean; each
 
 #### abrahamic/christian/gospels
 
-- *the original text is owed*  
-  Matthew, 18:21–22, late 1st century CE; text owed; saying `s-abrahamic-matt-forgiveness`, independent line 261
+- <span lang="grc-Grek">Οὐ λέγω σοι ἕως ἑπτάκις ἀλλὰ ἕως ἑβδομηκοντάκις ἑπτά.</span>  
+  Matthew, 18:21–22, late 1st century CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-matt-forgiveness`, independent line 261
   - rendering (eng, King James Version translators): <span lang="eng">seventy times seven</span>
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Jesus answers Peter’s question about repeated injury with a command to forgive again. In the pair law, pardon together with clean delivery can restore mutual giving after a breach. — The pair model supplies a distinct question about recovery in the presence of repeated errors. Re-read under the defined relations (registry at 2fabada680): With the text absent, Matthew 18:21–22 answers Peter with a demand to keep forgiving, beyond the circumstances in which a pair can both tolerate error and restore giving. Version 3 re-read: several laws, Repeated pardon after injury bears directly on resuming mutual giving, while responding to a persistent withholder is a separate comparison; law mutual-giving-after-a-breach, a-pair-tolerates-only-within-a-window → mutual-giving-after-a-breach Version 4 re-read: step 3, divergence unchanged. Two pardons with clean deliveries can restore giving. Jesus instructs Peter to forgive recurrent wrongs, without making that duty contingent on delivery or on a measured chance of restoration. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader

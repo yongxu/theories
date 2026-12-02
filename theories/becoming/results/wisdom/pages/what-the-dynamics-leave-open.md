@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 19 | 15 | 5 | 13 | 0 | 0 | 0 | 10 | 10 | 5 of 20 |
+| 19 | 15 | 5 | 13 | 0 | 0 | 0 | 20 | 0 | 7 of 20 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -33,22 +33,22 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="lzh-Hans">上帝既命，侯于周服。侯服于周，天命靡常。</span>  
   孟子, 離婁上 4A7, quotation from 文王 (R02:478), 4th–3rd century BCE; stored, verbatim; saying `s-chinese-mengzi-cites-wenwang`, independent line 353
-  - **contrary-reading**: Mencius quotes the ode on Shangdi’s command and its change of bearer. — The mandate is a normative premise in this quotation. Its reuse carries the earlier witness into a new argument. (read by WT-chinese-beyond (Codex astra ultra))
-  - not read by a second reader
+  - **divergence**: Mencius quotes the ode on Shangdi’s command and its change of bearer. — The mandate is a normative premise in this quotation. Its reuse carries the earlier witness into a new argument. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Mencius's quotation invokes Shangdi's command and Heaven's changing mandate as normative authority; what-the-dynamics-leave-open proves only non-entailment from bare dynamics and neither proves nor refutes Heaven's mandate. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
+  - **checked** by a second reader
 
 #### chinese/poetry/zhou-odes
 
 - <span lang="lzh-Hant">無念爾祖，聿脩厥德。永言配命，自求多福。</span>  
   詩經, 大雅·文王, stanza 6, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-wenwang-ancestor`, independent line 354
-  - **contrary-reading**: The heirs are told to make their conduct worthy of the mandate. — The strongest reading gives that obligation independent authority. Conditional mathematics about dynamics leaves its source open. (read by WT-chinese-beyond (Codex astra ultra))
+  - **divergence**: The heirs are told to make their conduct worthy of the mandate. — The strongest reading gives that obligation independent authority. Conditional mathematics about dynamics leaves its source open. [v7 re-read WS2] Reclassified from contrary-reading to divergence: the ode exhorts ancestral remembrance, virtue, and accord with Heaven's mandate without claiming that bare dynamics entail them; what-the-dynamics-leave-open neither proves nor refutes that normative demand. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lzh-Hant">侯服于周，天命靡常。</span>  
   詩經, 大雅·文王, stanza 5, Western Zhou, c. 11th–8th century BCE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-shijing-wenwang-changing-mandate`, independent line 353
-  - **contrary-reading**: A divine commission can change hands even while its authority binds its recipients. — The ode asks Zhou to remember what happened to Shang. The formal result leaves normative authority undetermined by a description of dynastic turnover. (read by WT-chinese-beyond (Codex astra ultra))
+  - **divergence**: A divine commission can change hands even while its authority binds its recipients. — The ode asks Zhou to remember what happened to Shang. The formal result leaves normative authority undetermined by a description of dynastic turnover. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements (ReadsOnlyDynamics.not_entails) and neither proves nor refutes Heaven's changing mandate (天命靡常) or its authority. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lzh-Hant">上帝既命，侯于周服。</span>  
   詩經, 大雅·文王, stanza 4, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-wenwang-command`, independent line 353
-  - **contrary-reading**: Shangdi’s command obliges a ruling house. — The ode puts a speaker behind the demand on Zhou. The theorem sets a limit on what a law indifferent to significance could entail. (read by WT-chinese-beyond (Codex astra ultra))
+  - **divergence**: Shangdi’s command obliges a ruling house. — The ode puts a speaker behind the demand on Zhou. The theorem sets a limit on what a law indifferent to significance could entail. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves only that ReadsOnlyDynamics statements do not entail Unrestricted (ReadsOnlyDynamics.not_entails); it neither proves nor refutes the ode's claim that Shangdi's mandate binds Zhou. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 
 #### chinese/syncretic/lushi-chunqiu
@@ -62,28 +62,28 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, VI.9–11, 4th century BCE; text owed; saying `s-greek-aristotle-deliberating`, independent line 459
+- <span lang="grc-Grek">ἀλλʼ ἐπεὶ ὁ μὲν κακῶς βουλευόμενος ἁμαρτάνει, ὁ δʼ εὖ ὀρθῶς βουλεύεται, δῆλον ὅτι ὀρθότης τις ἡ εὐβουλία ἐστίν</span>  
+  Aristotle, Nicomachean Ethics, VI.9–11, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-deliberating`, independent line 459
   - rendering (eng, W. D. Ross): <span lang="eng">correctness of deliberation</span>
   - **divergence**: Aristotle calls good deliberation a particular kind of correctness and gives the bad deliberator who calculates successfully as his reason for qualifying the term. — The law proves that success at a course's own target, a statement about the dynamics, never by itself carries significance; the source's point that correct means-end calculation can yield a great evil has this shape. But the source names the outcome a great evil and makes the good of the end part of good deliberation: a value and a name of blame, which the law does not prove or deny. The law's significance is the account's continuation condition, not Aristotle's good. Version 7 re-read r-ur3-06: Admitting a rival significance explains why success alone cannot entail the continuation condition, while Aristotle judges the outcome of the successful calculation by his own account of the human good. (read by UR-L06 (Claude Opus))
   - not read by a second reader
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; text owed; saying `s-greek-aristotle-function`, independent line 449
+- <span lang="grc-Grek">τὸ ἀνθρώπινον ἀγαθὸν ψυχῆς ἐνέργεια γίνεται κατʼ ἀρετήν, εἰ δὲ πλείους αἱ ἀρεταί, κατὰ τὴν ἀρίστην καὶ τελειοτάτην. ἔτι δʼ ἐν βίῳ τελείῳ.</span>  
+  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-function`, independent line 449
   - rendering (eng, W. D. Ross): <span lang="eng">in a complete life</span>
-  - **contrary-reading**: Excellent rational activity over a complete life supplies a natural human end. — Aristotle derives the standard for human good from function. The formal independence result constrains inferences from a law independent of evaluative scope. (read by WT-greek-roman (Codex astra ultra))
+  - **divergence**: Excellent rational activity over a complete life supplies a natural human end. — Aristotle derives the standard for human good from function. The formal independence result constrains inferences from a law independent of evaluative scope. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Aristotle's function argument asserts an ethical/teleological end (excellent rational activity in a complete life) rather than claiming that bare ReadsOnlyDynamics statements entail Unrestricted; what-the-dynamics-leave-open (does_not_show) explicitly leaves practical judgment's own premises open. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 
 #### greek/platonic
 
 - <span lang="grc-Grek">ἐπέκεινα τῆς οὐσίας</span>  
   Plato, Republic, VI 508e–509b, 4th century BCE; stored, verbatim; saying `s-greek-plato-good`, independent line 417
-  - **contrary-reading**: The Good has priority over what is known and grounds knowledge. — The theorem specifies the independence required to leave evaluative scope open. Plato argues for a ground that has priority over particular judgments. (read by WT-greek-roman (Codex astra ultra))
-  - second reader reads it as **divergence** (near): The Good beyond being, grounding knowledge and being, is a metaphysics the law does not carry; Plato does not claim the good follows from being, so contrary-reading overstates the clash.
+  - **divergence**: The Good has priority over what is known and grounds knowledge. — The theorem specifies the independence required to leave evaluative scope open. Plato argues for a ground that has priority over particular judgments. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements and notes in does_not_show that ethics has premises of its own; it neither proves nor refutes Plato's metaphysical claim that the Good is beyond being and grounds knowledge. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
+  - **checked** by a second reader
 
 #### greek/stoic/epictetan
 
-- *the original text is owed*  
-  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; text owed; saying `s-greek-epictetus-death-judgment`, independent line 492
+- <span lang="grc-Grek">ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα· οἷον ὁ θάνατος οὐδὲν δεινόν (ἐπεὶ καὶ Σωκράτει ἂν ἐφαίνετο), ἀλλὰ τὸ δόγμα τὸ περὶ τοῦ θανάτου, διότι δεινόν, ἐκεῖνο τὸ δεινόν ἐστιν.</span>  
+  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-epictetus-death-judgment`, independent line 492
   - rendering (eng, Elizabeth Carter): <span lang="eng">Death, for instance, is not terrible</span>
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Death is not terrible; the judgment that it is, is: an event does not carry its own value, which speaks to the matter of what-the-dynamics-leave-open (no statement reading only the dynamics excludes a rival significance). Step 2: what remains is a value asserted (death is not terrible) and a further claim (the terror lies in the judgment). Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
@@ -92,33 +92,33 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/latin-patristic
 
-- *the original text is owed*  
-  Lactantius, Divine Institutes, VI.8, quotation of Cicero, Republic III.22.33, early 4th century CE; text owed; saying `s-abrahamic-lactantius-cites-cicero`, independent line 529
+- <span lang="lat-Latn">quam Marcus Tullius in libro de re publica tertio paene diuina uoce depinxit: cuius ego, ne plura dicerem, uerba subieci.</span>  
+  Lactantius, Divine Institutes, VI.8, quotation of Cicero, Republic III.22.33, early 4th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-abrahamic-lactantius-cites-cicero`, independent line 529
   - rendering (eng, William Fletcher): <span lang="eng">almost with a divine voice</span>
-  - **contrary-reading**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. (read by WT-greek-roman (Codex astra ultra))
+  - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Lactantius transmits and endorses Cicero's divine/natural law; what-the-dynamics-leave-open proves only that ReadsOnlyDynamics statements do not entail Unrestricted and neither proves nor refutes that divine normative ground. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - **checked** by a second reader
 
 #### roman/philosophy/ciceronian
 
 - <span lang="lat-Latn">ratio est recta summi Iovis</span>  
   Cicero, De legibus, II.8–13, esp. II.10, 1st century BCE; stored, verbatim; saying `s-roman-cicero-divine-law`, independent line 531
-  - **contrary-reading**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. (read by WT-greek-roman (Codex astra ultra))
+  - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements (ReadsOnlyDynamics.not_entails) and does not refute Cicero's grounding of law in divine reason (summi Iovis). (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lat-Latn">lex est ratio summa, insita in natura</span>  
   Cicero, De legibus, I.18–19, 1st century BCE; stored, verbatim; saying `s-roman-cicero-reason-in-nature`, independent line 530
-  - **contrary-reading**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. (read by WT-greek-roman (Codex astra ultra))
+  - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves that bare dynamics-only statements do not entail Unrestricted (ReadsOnlyDynamics.not_entails); it does not refute Cicero's normative claim that highest reason implanted in nature commands and forbids. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lat-Latn">vera lex recta ratio naturae congruens</span>  
   Cicero, De re publica, III.22.33, preserved in Lactantius, Divine Institutes VI.8, 1st century BCE; cited; saying `s-roman-cicero-natural-law`, independent line 529
-  - **contrary-reading**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. (read by WT-greek-roman (Codex astra ultra))
+  - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves only that no satisfiable ReadsOnlyDynamics statement entails Unrestricted (ReadsOnlyDynamics.not_entails) and notes in does_not_show that practical judgment has premises of its own; it neither proves nor refutes Cicero's claim that right reason in nature is binding law. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 
 ### Sanskrit (`san`)
 
 #### indian/lokayata/doxography
 
-- *the original text is owed*  
-  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; text owed; saying `s-indian-madhava-enjoyment`, independent line 618
+- <span lang="san-Latn">yāvajjīvaṃ sukhaṃ jīven nāsti mṛtyor agocaraḥ/ bhasmībhūtasya dehasya punar āgamanaṃ kutaḥ//</span>  
+  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-enjoyment`, independent line 618
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
   - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): Swept in the map's own words: chapter 06 records 'pleasure and pain as valued' (作为有值之苦乐) among the evaluations a saying asserts and the map does not force, and 07 §1 says every evaluation is with respect to something, a life's concern among them; the law whose statement speaks to a value asserted of a life is what-the-dynamics-leave-open (no satisfiable statement reading only the dynamics excludes a rival significance). Step 2: 'live joyously', in the reply on pleasure mixed with pain, states none of that law and asserts a value, enjoyment as what a life is for. Step 3: the law leaves such a significance open and the line reads it off nothing: divergence, as Epictetus and the Lüshi's forced life against the same law. Earlier no-counterpart, from a search in the saying's own words only. Agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30). (read by Claude (row DT), 30 Nov 2026, swept in the map's own words under version 3's amended step 1 (registry.json, e20cf05d5); agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30))
   - relation adopted from the second reader by the link's owner (Sarvadarśanasaṃgraha I, in Cowell and Gough's translation. The words 'live joyously' occur once, in the opening verse that the majority hold as a refrain: 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' They do not occur in the reply about pleasure mixed with pain that the locator names. The saying is 'While life is yours, live joyously': an imperative, asserting a value (enjoyment as the end) and demanding a practice. The ground (death ends all, with no return) is another claim of the verse, so the practice is justified by a principle that stands outside the quoted words. Step 1: evaluative-independence-universal speaks to it: whether a law of the dynamics alone entails an evaluative target. Step 3: a value or a demanded practice is never entailed (not_entails). A contrary-reading would need the saying itself to claim that the dynamics entail it. The clause does not, although the verse offers the dynamics as its ground. The law proves that a satisfiable dynamics-only law entails a target only where the target holds universally; that bears on the verse's ground, not on the imperative. Divergence.)

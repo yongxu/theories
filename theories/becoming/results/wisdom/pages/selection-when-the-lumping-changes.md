@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/gospels
 
-- *the original text is owed*  
-  Luke, 14:25–33, especially 28, late 1st century CE; text owed; saying `s-abrahamic-luke-tower`, independent line 256
+- <span lang="grc-Grek">οὐχὶ πρῶτον καθίσας ψηφίζει τὴν δαπάνην</span>  
+  Luke, 14:25–33, especially 28, late 1st century CE; stored, verbatim through `html` at `ws-even`; saying `s-abrahamic-luke-tower`, independent line 256
   - rendering (eng, King James Version translators): <span lang="eng">whether he have sufficient to finish it</span>
   - **agreement**: Financing the sequence of building costs. — A feasible course must cover each draw as it falls due. The builder’s unfinished tower makes visible a cost of beginning without the means to finish. Luke applies it to discipleship. (read by WT-abrahamic (Codex astra ultra))
   - not read by a second reader

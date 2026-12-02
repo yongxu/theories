@@ -20,16 +20,16 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/doxography
 
-- *the original text is owed*  
-  Diogenes Laertius, Lives of Eminent Philosophers, VII.85–86, 3rd century CE; text owed; saying `s-greek-diogenes-first-attachment`, independent line 497
+- <span lang="grc-Grek">πρῶτον οἰκεῖον λέγων εἶναι παντὶ ζῴῳ τὴν αὑτοῦ σύστασιν καὶ τὴν ταύτης συνείδησιν·</span>  
+  Diogenes Laertius, Lives of Eminent Philosophers, VII.85–86, 3rd century CE; stored, verbatim through `tei` at `exact`; saying `s-greek-diogenes-first-attachment`, independent line 497
   - rendering (eng, R. D. Hicks): <span lang="eng">its own constitution</span>
   - **scope**: An animal is attached first to its own constitution. — The Stoic report concerns animals’ development and perception. The theorem explains a conditional reach of self-concern to what sustains a standpoint. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
 #### greek/historiography/thucydidean
 
-- *the original text is owed*  
-  Thucydides, History of the Peloponnesian War, I.141.6–7, Pericles, late 5th century BCE; text owed; saying `s-greek-thucydides-common-neglect`, independent line 521
+- <span lang="grc-Grek">καὶ ἕκαστος οὐ παρὰ τὴν ἑαυτοῦ ἀμέλειαν οἴεται βλάψειν</span>  
+  Thucydides, History of the Peloponnesian War, I.141.6–7, Pericles, late 5th century BCE; stored, verbatim through `raw` at `exact`; saying `s-greek-thucydides-common-neglect`, independent line 521
   - rendering (eng, Richard Crawley): <span lang="eng">each fancies that no harm will come of his neglect</span>
   - **scope**: Pericles attributes neglected common business to delegates expecting others to act. — The theorem identifies when the group needs a contributor without needing any individual member. Expectations and conduct supply the historical mechanism. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
@@ -45,12 +45,12 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### roman/philosophy/ciceronian/stoic-speaker
 
-- *the original text is owed*  
-  Cicero, De finibus (Cato speaking), III.16–22 (the animal’s first attachment), 1st century BCE; text owed; saying `s-roman-cicero-first-attachment`, independent line 532
+- <span lang="lat-Latn">simulatque natum sit animal—hinc enim est ordiendum—, ipsum sibi conciliari et commendari ad se conservandum et ad suum statum eaque, quae conservantia sint eius status, diligenda, alienari autem ab interitu iisque rebus, quae interitum videantur adferre.</span>  
+  Cicero, De finibus (Cato speaking), III.16–22 (the animal’s first attachment), 1st century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-roman-cicero-first-attachment`, independent line 532
   - **scope**: Cato begins his Stoic exposition with an animal’s primary attachment to itself. — The formal comparison presupposes self-concern and follows dependence. Cato asks how attachment comes about. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Cicero, De finibus (Cato speaking), III.62–68 (parental affection and human association), 1st century BCE; text owed; saying `s-roman-cicero-parental-attachment`, independent line 533
+- <span lang="lat-Latn">Pertinere autem ad rem arbitrantur intellegi natura fieri ut liberi a parentibus amentur. a quo initio profectam communem humani generis societatem persequimur.</span>  
+  Cicero, De finibus (Cato speaking), III.62–68 (parental affection and human association), 1st century BCE; stored, verbatim through `tei` at `exact`; saying `s-roman-cicero-parental-attachment`, independent line 533
   - **scope**: Cato traces social affiliation through the attachment of parents to children. — The theorem isolates how far a regard for one’s own continuation reaches. Cato gives a developmental account of concern for others. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
@@ -138,13 +138,13 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, IX.4, 1166a31, 4th century BCE; text owed; saying `s-greek-aristotle-another-self`, independent line 463
+- <span lang="grc-Grek">ἔστι γὰρ ὁ φίλος ἄλλος αὐτός</span>  
+  Aristotle, Nicomachean Ethics, IX.4, 1166a31, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-another-self`, independent line 463
   - rendering (eng, W. D. Ross): <span lang="eng">his friend is another self</span>
   - **divergence**: Aristotle says the good person stands toward a friend as toward himself, invoking the friend as another self to explain that attitude. — The law gives an exact condition under which one center's own concern and another's coincide; it is the account's nearest statement of a relation to another as to oneself. The source asserts something else: an identity of the friend with the self as the ground of the good man's attitude, within a theory of friendship and virtue that no law defines. The law neither proves nor denies that the virtuous stand so to friends; whether two actual persons lie within one another's closures is a recognition the record leaves empirical. Version 7 re-read r-ur3-05: Mutually reachable centers have the same closure of concern under the stipulated relation, while Aristotle grounds the likeness of the good person’s attitudes in friendship. (read by UR-L06 (Claude Opus))
   - not read by a second reader
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, X.7, 4th century BCE; text owed; saying `s-greek-aristotle-contemplation`, independent line 466
+- <span lang="grc-Grek">ἥ τε λεγομένη αὐτάρκεια περὶ τὴν θεωρητικὴν μάλιστʼ ἂν εἴη·</span>  
+  Aristotle, Nicomachean Ethics, X.7, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-contemplation`, independent line 466
   - rendering (eng, W. D. Ross): <span lang="eng">the self-sufficiency that is spoken of must belong most to the contemplative activity</span>
   - **divergence**: Aristotle compares what other people an activity requires as partners or recipients and judges contemplation the most self-sufficient in this respect. — The source itself grants what the law proves, that the wise too need the necessaries of life from beyond. Its claim is a ranking of activities by how few others they require as objects and partners, with contemplation named the most self-sufficient and, in the passage, perfect happiness: a ranking and a name of praise, which the law neither proves nor denies. The law speaks of being fed, not of the others an activity is directed at. Version 7 re-read r-ur3-06: Becoming.NeedsPart distinguishes a contribution required on every possible course from a replaceable one, while Aristotle ranks contemplation, justice and the other activities by what a person can do alone. Blind read: μάλιστα is comparative. The claim need not deny food or other material conditions for the contemplator. The fed-from-beyond law proves a necessity under dissipation and continuing drawing or rising in a finite enclosed family; it supplies no relative ranking of theoretical and practical activities. Its Lone example is no counterexample to comparative self-sufficiency. Decision: The comparative question is which activities need another's contribution. NeedsPart is the closer binding for that clause. The alternative reading concerns material support for the thinker. Neither law ranks contemplation above civic activity. (read by UR-L06 (Claude Opus))
   - relation adopted from the second reader by the link's owner (μάλιστα is comparative. The claim need not deny food or other material conditions for the contemplator. The fed-from-beyond law proves a necessity under dissipation and continuing drawing or rising in a finite enclosed family; it supplies no relative ranking of theoretical and practical activities. Its Lone example is no counterexample to comparative self-sufficiency.)

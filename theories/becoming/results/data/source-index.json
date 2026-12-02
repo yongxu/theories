@@ -2677,6 +2677,32 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/NOTE.md": {
+      "title": "Overlapping Boundary-Maintaining Systems: From Fight to Cooperative Coexistence Inside One Causal Flow",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
+        "sources/15-codex-theory-conversations/2026-12-02-overlapping-boundaries-fight-and-cooperation.md",
+        "theories/becoming/chapters/01-ROOT.md",
+        "theories/becoming/chapters/08-METHOD.md"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md": {
+      "title": "Stopping Conflict (止戈): The Second Half of Overlapping Boundaries",
+      "local_links": [
+        "_process/DIRECTION.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/NOTE.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-02-stopping-conflict-zhige-direction.md",
+        "theories/jian-and-wenyan-as-formal-language/README.md"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md": {
       "title": "Row SX: pairwise joint tables and linearly independent generating points (study folder)",
       "local_links": [
@@ -7143,6 +7169,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean",
@@ -7215,6 +7242,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean",

@@ -31,8 +31,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, Politics, III.6–7, 1279a–b, 4th century BCE; text owed; saying `s-greek-aristotle-regime-benefit`, independent line 444
+- <span lang="grc-Grek">ὅσαι δὲ τὸ σφέτερον μόνον τῶν ἀρχόντων, ἡμαρτημέναι καὶ πᾶσαι παρεκβάσεις τῶν ὀρθῶν πολιτειῶν</span>  
+  Aristotle, Politics, III.6–7, 1279a–b, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-regime-benefit`, independent line 444
   - rendering (eng, Benjamin Jowett): <span lang="eng">the private interest</span>
   - **divergence**: Aristotle judges constitutions by whether one, few or many govern for common advantage or for their own advantage. — The law proves that a selection whose rule is read monotonically from the share it selects locks, the share and rule no longer falling; rule for the rulers' own interest is the source's version of the rule reading the rulers' share. The source's claim is a classification into correct constitutions and deviations by the aim of the rulers: names of praise and blame, which the law neither proves nor denies. Whether an actual regime's rule reads its rulers' share is a recognition the record leaves to application. Version 7 re-read r-ur3-06: A ruler's purpose in the passage does not specify a rule updated monotonically from its beneficiaries' share, and the lock result supplies no criterion of constitutional correctness. (read by UR-L06 (Claude Opus))
   - **checked** by a second reader

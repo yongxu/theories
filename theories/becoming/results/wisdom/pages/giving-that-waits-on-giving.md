@@ -39,16 +39,16 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/gospels
 
-- *the original text is owed*  
-  Matthew, 5:38–48, late 1st century CE; text owed; saying `s-abrahamic-matt-talion`, independent line 159
+- <span lang="grc-Grek">Ὀφθαλμὸν ἀντὶ ὀφθαλμοῦ καὶ ὀδόντα ἀντὶ ὀδόντος.</span>  
+  Matthew, 5:38–48, late 1st century CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-matt-talion`, independent line 159
   - rendering (eng, King James Version translators): <span lang="eng">An eye for an eye, and a tooth for a tooth</span>
   - **divergence**: Matthew 5:44–47 commands love of enemies and questions what distinguishes loving only those who reciprocate, while the ring example derives what happens when one member gives first. — Jesus commands love of enemies and grounds it in the Father who makes the sun rise on the evil and the good (5:45); the law proves that giving which waits on giving cannot restore itself once withholding enters, and that a formation giving first can restore it (record restoring-giving-from-the-worst-start). It does not say that anyone should give first. Version 7 re-read r-ur3-01: The found passage supplies the enemy-love command beyond the stored talion rendering, and the record proves recovery in a specified ring while Jesus gives the Father’s generosity as the ground for what hearers should do. (read by UR-L01 (Claude Opus))
   - not read by a second reader
 
 #### greek/historiography/thucydidean
 
-- *the original text is owed*  
-  Thucydides, History of the Peloponnesian War, V.90, Melian reply, late 5th century BCE; text owed; saying `s-greek-thucydides-melos-protection`, independent line 524
+- <span lang="grc-Grek">μὴ καταλύειν ὑμᾶς τὸ κοινὸν ἀγαθόν, ἀλλὰ τῷ αἰεὶ ἐν κινδύνῳ γιγνομένῳ εἶναι τὰ εἰκότα καὶ δίκαια</span>  
+  Thucydides, History of the Peloponnesian War, V.90, Melian reply, late 5th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-thucydides-melos-protection`, independent line 524
   - rendering (eng, Richard Crawley): <span lang="eng">what is our common protection</span>
   - **divergence**: The Melians urge Athens to preserve a common protection for anyone in danger and appeal to Athens’s own exposure to vengeance should its rule fall. — The law speaks to the Melians' matter, a practice each keeps while the others keep it, and proves under its premises (giving that waits on giving, with memory, every formation within d waits of the withholder) that one withholding ends the giving for all it reaches, so the withholder too would meet none. The Melians demand that Athens not destroy the practice (a command) and predict vengeance on its fall, a further claim; the law proves neither the demand nor that Athens lies within the family the withholding reaches, which is a recognition. Version 7 re-read r-ur3-05: Withholding can propagate through every dependent giver under the memory rule, while the Melians’ claim of common interest and forecast of retaliation need an account of how those who later exercise power will respond. (read by UR-L05 (Claude Opus))
   - not read by a second reader
@@ -57,8 +57,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/torah
 
-- *the original text is owed*  
-  Exodus, 19:4–6, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-ex-deliverance`, independent line 169
+- <span lang="hbo-Hebr" dir="rtl">וָאֶשָּׂ֤א אֶתְכֶם֙ עַל־כַּנְפֵ֣י נְשָׁרִ֔ים וָאָבִ֥א אֶתְכֶ֖ם אֵלָֽי׃ וְעַתָּ֗ה אִם־שָׁמ֤וֹעַ תִּשְׁמְעוּ֙ בְּקֹלִ֔י וּשְׁמַרְתֶּ֖ם אֶת־בְּרִיתִ֑י וִהְיִ֨יתֶם לִ֤י סְגֻלָּה֙ מִכׇּל־הָ֣עַמִּ֔ים כִּי־לִ֖י כׇּל־הָאָֽרֶץ׃</span>  
+  Exodus, 19:4–6, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-ex-deliverance`, independent line 169
   - **divergence**: In Exodus 19:4–6 divine deliverance precedes the offer of treasured status if Israel keeps the covenant; the ring result concerns a giver who need not wait on a prior giver. — Exodus adds the giver (the LORD who delivered), a conditional status given in names of honour (treasured possession, kingdom of priests, holy nation), and the ground "for all the earth is mine". The law proves what giving does in a family whose giving waits on giving: with memory one withholding ends all giving it reaches; under a law in which one formation gives first, giving is restored. It neither proves nor denies the covenant's terms. Deliverance precedes stipulation here, as the first reader found. Version 7 re-read r-ur3-02: The speaker recalls carrying Israel first and then makes treasured status conditional on obedience, while the ring restores transfers only under its specific continuing rule that one member gives regardless of its predecessor. (read by UR-L02 (Claude Opus))
   - **checked** by a second reader
 
@@ -93,7 +93,7 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### indigenous/maori
 
-- *the original text is owed*  
-  Tāmati Ranapiri’s account of hau, reported by Elsdon Best, Three-party exchange recounted in Mauss, ch. I §II, and discussed by Sahlins, ch. 4, pp. 159–161., recorded in the early 20th century; text owed; saying `s-indigenous-ranapiri-hau`, independent line 678
+- <span lang="mri-Latn">Na, he taonga tou ka homai e koe moku. Kaore a taua whakaritenga utu mo to taonga. Na. ka hoatu hoki e ahau mo tetehi atu tangata, a ka roa pea te \va, a ka mahara taua tangata kei a ia ra taua taonga kia homai he utu ki a au, a ka homai e ia. Na, ko taua taonga i homai nei ki a au, ko te hau tena o te taonga i homai ra ki a au i mua. Ko taua taonga me hoatu e ahau ki a koe.</span>  
+  Tāmati Ranapiri’s account of hau, reported by Elsdon Best, Three-party exchange recounted in Mauss, ch. I §II, and discussed by Sahlins, ch. 4, pp. 159–161., recorded in the early 20th century; stored, verbatim through `raw` at `ws-even`; saying `s-indigenous-ranapiri-hau`, independent line 678
   - **divergence**: In the account attributed to Ranapiri, the return received from a third person must pass to the first giver. — The account lays a duty (I must hand it on), a value (keeping it is not right, tika) and an agent or sanction the law does not include (the hau, through which harm comes to the one who keeps). The law proves what withholding does in such a chain: with memory one withholding ends all giving in the family it reaches, from then on, and without memory it returns around every loop at every multiple of the loop's length. Whether giving in Ranapiri's exchange waits on giving is a recognition the reader makes. Version 7 re-read r-ur3-10: Best and Mauss mediate the account available in the packet, and propagation of withholding along a chain supplies neither Ranapiri's obligation to pass on the return nor the sanction attributed to keeping it. (read by UR-L10 (Claude Opus))
   - **checked** by a second reader

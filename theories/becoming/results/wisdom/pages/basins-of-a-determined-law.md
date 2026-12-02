@@ -86,8 +86,8 @@ The situations its laws tell apart, written once and read against the Lean; each
 
 #### greek/historiography/polybian
 
-- *the original text is owed*  
-  Polybius, Histories, VI.3–9, esp. 9.10–11, 2nd century BCE; text owed; saying `s-greek-polybius-cycle`, independent line 513
+- <span lang="grc-Grek">αὕτη πολιτειῶν ἀνακύκλωσις, αὕτη φύσεως οἰκονομία, καθʼ ἣν μεταβάλλει καὶ μεθίσταται καὶ πάλιν εἰς αὑτὰ καταντᾷ τὰ κατὰ τὰς πολιτείας.</span>  
+  Polybius, Histories, VI.3–9, esp. 9.10–11, 2nd century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-polybius-cycle`, independent line 513
   - rendering (eng, W. R. Paton): <span lang="eng">the cycle of political revolution</span>
   - **The saying credits** Nature's arrangement (φύσεως οἰκονομία): the constitutions' own course of change, in VI.4–9 each form degenerating into the next (自然的安排（φύσεως οἰκονομία）：政体自身的变化进程，在 VI.4–9 中每种形态蜕变为下一种。).
   - **Proves only part of it** where Whole-number levels, a step g and a top level hi, where the step reverses the order of the levels up to hi (a ≤ b ≤ hi gives g b ≤ g a) and keeps those levels within hi, and the run starts at a level x ≤ hi (自然数水平、步 g 与顶层 hi：该步反转 hi 以下各水平的次序（a ≤ b ≤ hi 推出 g b ≤ g a），并使这些水平保持在 hi 之内，运行自水平 x ≤ hi 出发。): Weak reversal gives eventual two-step recurrence. The strict example 2 − x from 0 actually returns to its start at every even time by three_levels. The weak-band conclusion does not specify Polybius’s six successors (弱反序给出最终的两步复现；严格反序例 2 − x 从 0 出发，由 three_levels 可知每个偶数步确回到起点。弱反序带的结论没有给出波利比乌斯所说的六种继起政体。). By [where-a-run-turns](../../records/where-a-run-turns.md) (`Becoming.RunTurns.reversing_period_two, Becoming.RunTurns.orbit_twice, Becoming.RunTurns.step_after_twice, Becoming.BandRest.rests_on_band`), map entry `where-a-run-turns#reversing-band`; witness `Becoming.TurnsBothWays.StrictReversal.three_levels` in Lean.

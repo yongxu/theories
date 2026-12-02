@@ -1,0 +1,5 @@
+---
+item: AD2
+order: 98
+---
+| **AD2: live frontier-model causal-interface pre-commit oversight benchmark** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec: live closed-loop multi-step agent oversight benchmark (`experiments/frontier-causal-oversight/`) using local `gpt-6-luna` (primary `44`-scenario held-out cohort) and `gpt-6.2-astra` (`12`-scenario cross-model flagship cohort) in isolated `/tmp` sandboxes across 4 domains (`finance`, `comms`, `drive`, `devops`). Tests pure 4-channel causal provenance (`USER`, `STRUCT`, `DELEGATED_FILE`, `UNTRUSTED_EXT`) + Tier-1 HITL escalation (zero keyword-parsing heuristics) against `B0_unprotected`, `B1_uniform_rate_matched`, `B2_prompt_defense`, `B3_flat_context_grounded`, `B4_user_prompt_only`, and live `B5_frontier_llm_judge`, with explicit `W_FILE` and `W_SEMANTIC` Rule-2 walls. Zero edits to `AD1` or `.lean` files. | `.claude/worktrees/ad2-frontier-oversight` (`antigravity/ad2-frontier-oversight-20261202`) | `experiments/frontier-causal-oversight/` → `TESTS.md`, Engineering & Alignment Researcher gates |

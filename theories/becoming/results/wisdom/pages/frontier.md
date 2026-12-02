@@ -12,10 +12,10 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 |---|---:|---:|
 | agreement | 46 | 5% |
 | scope | 207 | 20% |
-| situational | 16 | 2% |
-| divergence | 525 | 52% |
-| contrary-reading | 95 | 9% |
-| no-counterpart | 122 | 12% |
+| situational | 17 | 2% |
+| divergence | 604 | 60% |
+| contrary-reading | 9 | 1% |
+| no-counterpart | 128 | 13% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -39,14 +39,14 @@ Laws that many sayings bear on but most of which they say more than, or other th
 
 | Law | Links | Proved | Beside | Contrary |
 |---|---:|---:|---:|---:|
-| [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 65 | 1 | 26 | 38 |
+| [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 61 | 1 | 58 | 2 |
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 26 | 5 | 21 | 0 |
+| [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 20 | 0 |
+| [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 25 | 5 | 19 | 0 |
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
-| [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 27 | 5 | 15 | 7 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
 | [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 12 | 1 |
 | [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
-| [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 10 | 10 |
 | [a-need-with-a-cap](../../records/a-need-with-a-cap.md) | 15 | 6 | 9 | 0 |
 | [selection-through-couplings](../../records/selection-through-couplings.md) | 14 | 5 | 9 | 0 |
 | [a-pattern-lasts-through-passing](../../records/a-pattern-lasts-through-passing.md) | 8 | 0 | 8 | 0 |
@@ -124,6 +124,7 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 
 Credited, not yet judged: what each saying says brings its outcome. Where its link maps what decides, the laws are the judge; a credited condition may be a law to prove, a value, a recognition, or simply wrong.
 
+- `s-greek-parmenides-no-origin` ([continuation-relative-to-a-class](continuation-relative-to-a-class.md)): Parmenides credits the ungenerated and imperishable nature of what-is (ἐόν) as such, rather than constancy of an equivalence class under condition (缘).
 - `s-chinese-hanshu-han-fire` ([evaluative-independence-universal](evaluative-independence-universal.md)): The generative order of the phases: wood generates fire, and Han follows Zhou, whose power was wood; therefore (故) Han holds the power of fire.
 - `s-greek-aristotle-slavery` ([evaluative-independence-universal](evaluative-independence-universal.md)): Nature, in the capacities: one who can belong to another and shares in reason so far as to perceive it but not to have it therefore (διό) belongs to another.
 - `s-greek-aristotle-empedocles-oxen` ([evolution-on-descent](evolution-on-descent.md)): How a thing is constituted: those not suitably constituted perished and still perish.
@@ -167,82 +168,87 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 
 ### abrahamic (42)
 
-- `s-abrahamic-rev-second-death` (abrahamic/christian/apocalyptic)
-- `s-abrahamic-augustine-loves` (abrahamic/christian/patristic)
-- `s-abrahamic-augustine-privation` (abrahamic/christian/patristic)
-- `s-abrahamic-augustine-relative` (abrahamic/christian/patristic)
-- `s-abrahamic-grace` (abrahamic/christian/pauline)
-- `s-abrahamic-scotus-law` (abrahamic/christian/scholastic)
-- `s-abrahamic-aquinas-subsistence` (abrahamic/christian/thomist)
-- `s-abrahamic-isa-longevity` (abrahamic/hebrew-bible/prophets)
-- `s-abrahamic-josiah-pledge` (abrahamic/hebrew-bible/prophets)
-- `s-abrahamic-josiah-scroll` (abrahamic/hebrew-bible/prophets)
-- `s-abrahamic-deut-interest` (abrahamic/hebrew-bible/torah)
+- `s-abrahamic-rev-second-death` (abrahamic/christian/apocalyptic): ὅ ἐστιν ὁ θάνατος ὁ δεύτερος.
+- `s-abrahamic-augustine-loves` (abrahamic/christian/patristic): Fecerunt itaque civitates duas amores duo; terrenam scilicet amor sui usque ad contemptum …
+- `s-abrahamic-augustine-privation` (abrahamic/christian/patristic): Quid est autem aliud quod malum dicitur, nisi privatio boni?
+- `s-abrahamic-augustine-relative` (abrahamic/christian/patristic): In Deo nihil secundum accidens dicitur, sed secundum substantiam aut secundum relationem.
+- `s-abrahamic-grace` (abrahamic/christian/pauline): τῇ γὰρ χάριτί ἐστε σεσῳσμένοι
+- `s-abrahamic-scotus-law` (abrahamic/christian/scholastic): quod in talibus non potest esse dispensatio, quas concedo
+- `s-abrahamic-aquinas-subsistence` (abrahamic/christian/thomist): Persona igitur divina significat relationem ut subsistentem.
+- `s-abrahamic-isa-longevity` (abrahamic/hebrew-bible/prophets): לֹא־יִהְיֶ֨ה מִשָּׁ֜ם ע֗וֹד ע֤וּל יָמִים֙ וְזָקֵ֔ן אֲשֶׁ֥ר לֹֽא־יְמַלֵּ֖א אֶת־יָמָ֑יו כִּ֣…
+- `s-abrahamic-josiah-pledge` (abrahamic/hebrew-bible/prophets): וַיַּעֲמֹ֣ד הַ֠מֶּ֠לֶךְ עַֽל־הָ֨עַמּ֜וּד וַיִּכְרֹ֥ת אֶֽת־הַבְּרִ֣ית ׀ לִפְנֵ֣י יְהֹוָ֗ה ל…
+- `s-abrahamic-josiah-scroll` (abrahamic/hebrew-bible/prophets): סֵ֧פֶר הַתּוֹרָ֛ה מָצָ֖אתִי בְּבֵ֣ית יְהֹוָ֑ה
+- `s-abrahamic-deut-interest` (abrahamic/hebrew-bible/torah): לֹא־תַשִּׁ֣יךְ לְאָחִ֔יךָ נֶ֥שֶׁךְ כֶּ֖סֶף נֶ֣שֶׁךְ אֹ֑כֶל נֶ֕שֶׁךְ כׇּל־דָּבָ֖ר אֲשֶׁ֥ר י…
 - `s-abrahamic-deut-remission` (abrahamic/hebrew-bible/torah): קָֽרְבָ֣ה שְׁנַֽת־הַשֶּׁ֘בַע֮ שְׁנַ֣ת הַשְּׁמִטָּה֒
 - `s-abrahamic-ex-covenant-blood` (abrahamic/hebrew-bible/torah): כֹּ֛ל אֲשֶׁר־דִּבֶּ֥ר יְהֹוָ֖ה נַעֲשֶׂ֥ה וְנִשְׁמָֽע׃
-- `s-abrahamic-ex-freedom` (abrahamic/hebrew-bible/torah)
+- `s-abrahamic-ex-freedom` (abrahamic/hebrew-bible/torah): אָֽנֹכִ֖י֙ יְהֹוָ֣ה אֱלֹהֶ֑֔יךָ אֲשֶׁ֧ר הוֹצֵאתִ֛יךָ מֵאֶ֥רֶץ מִצְרַ֖יִם מִבֵּ֣֥ית עֲבָדִ֑…
 - `s-abrahamic-gen-dominion` (abrahamic/hebrew-bible/torah): וַיִּבְרָא אֱלֹהִים אֶת-הָאָדָם בְּצַלְמוֹ, בְּצֶלֶם אֱלֹהִים בָּרָא אֹתוֹ:
 - `s-abrahamic-lev-jubilee` (abrahamic/hebrew-bible/torah): כִּי מִסְפַּר תְּבוּאֹת, הוּא מֹכֵר לָךְ.
 - `s-abrahamic-lev-ownership` (abrahamic/hebrew-bible/torah): וְהָאָרֶץ, לֹא תִמָּכֵר לִצְמִתֻת--כִּי-לִי, הָאָרֶץ:
-- `s-abrahamic-lev-servants` (abrahamic/hebrew-bible/torah)
-- `s-abrahamic-job-friends` (abrahamic/hebrew-bible/wisdom)
+- `s-abrahamic-lev-servants` (abrahamic/hebrew-bible/torah): וְכִֽי־יָמ֥וּךְ אָחִ֛יךָ עִמָּ֖ךְ וְנִמְכַּר־לָ֑ךְ לֹא־תַעֲבֹ֥ד בּ֖וֹ עֲבֹ֥דַת עָֽבֶד׃ כְּ…
+- `s-abrahamic-job-friends` (abrahamic/hebrew-bible/wisdom): חָרָ֨ה אַפִּ֤י בְךָ֙ וּבִשְׁנֵ֣י רֵעֶ֔יךָ כִּ֠י לֹ֣א דִבַּרְתֶּ֥ם אֵלַ֛י נְכוֹנָ֖ה כְּעַבְ…
 - `s-abrahamic-job-without-cause` (abrahamic/hebrew-bible/wisdom): לְבַלְּע֥וֹ חִנָּֽם׃
-- `s-abrahamic-chron-josiah` (abrahamic/hebrew-bible/writings)
-- `s-abrahamic-ps-earth` (abrahamic/hebrew-bible/writings)
+- `s-abrahamic-chron-josiah` (abrahamic/hebrew-bible/writings): וַיַּעֲמֹ֨ד הַמֶּ֜לֶךְ עַל־עׇמְד֗וֹ וַיִּכְרֹ֣ת אֶֽת־הַבְּרִית֮ לִפְנֵ֣י יְהֹוָה֒ לָלֶ֜כֶת…
+- `s-abrahamic-ps-earth` (abrahamic/hebrew-bible/writings): לַֽ֭יהֹוָה הָאָ֣רֶץ וּמְלוֹאָ֑הּ תֵּ֝בֵ֗ל וְיֹ֣שְׁבֵי בָֽהּ׃
 - `s-abrahamic-waqf` (abrahamic/islamic/hadith): إِنْ شِئْتَ حَبَسْتَ أَصْلَهَا، وَتَصَدَّقْتَ بِهَا
 - `s-abrahamic-taymiyya-fusus` (abrahamic/islamic/hanbali): ما تضمنه كتاب فصوص الحكم وما شاكله من الكلام
-- `s-abrahamic-khaldun-religious-call` (abrahamic/islamic/history)
+- `s-abrahamic-khaldun-religious-call` (abrahamic/islamic/history): كلّ أمر تحمل عليه الكافّة فلا بدّ له من العصبيّة
 - `s-abrahamic-q-animals` (abrahamic/islamic/quran): وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ وَلَا طَـٰٓئِرٍ يَطِيرُ بِجَنَاحَيْهِ إِلَّآ أُمَمٌ أَمْث…
 - `s-abrahamic-q-balance` (abrahamic/islamic/quran): وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ
 - `s-abrahamic-q-community-duty` (abrahamic/islamic/quran): وَلۡتَكُن مِّنكُمۡ أُمَّةٞ
 - `s-abrahamic-q-incomparable` (abrahamic/islamic/quran): لَيۡسَ كَمِثۡلِهِۦ شَيۡءٞۖ
-- `s-abrahamic-q-khalifa` (abrahamic/islamic/quran)
-- `s-abrahamic-q-multiplied` (abrahamic/islamic/quran)
-- `s-abrahamic-q-mutual-duty` (abrahamic/islamic/quran)
+- `s-abrahamic-q-khalifa` (abrahamic/islamic/quran): إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً
+- `s-abrahamic-q-multiplied` (abrahamic/islamic/quran): يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوا۟ ٱلرِّبَوٰٓا۟ أَضْعَـٰفًا مُّضَـٰعَفَةً …
+- `s-abrahamic-q-mutual-duty` (abrahamic/islamic/quran): وَٱلْمُؤْمِنُونَ وَٱلْمُؤْمِنَـٰتُ بَعْضُهُمْ أَوْلِيَآءُ بَعْضٍ ۚ يَأْمُرُونَ بِٱلْمَعْر…
 - `s-abrahamic-q-talion` (abrahamic/islamic/quran): وَٱلْعَيْنَ بِٱلْعَيْنِ
-- `s-abrahamic-q-trust` (abrahamic/islamic/quran)
+- `s-abrahamic-q-trust` (abrahamic/islamic/quran): إِنَّا عَرَضْنَا ٱلْأَمَانَةَ عَلَى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَٱلْجِبَالِ فَأَبَيْنَ أَن…
 - `s-abrahamic-q-workmanship` (abrahamic/islamic/quran): ٱلَّذِىٓ أَحْسَنَ كُلَّ شَىْءٍ خَلَقَهُۥ
 - `s-abrahamic-q112` (abrahamic/islamic/quran): قُلْ هُوَ ٱللَّهُ أَحَدٌ
-- `s-abrahamic-ghazali-renunciation` (abrahamic/islamic/sufi)
+- `s-abrahamic-ghazali-renunciation` (abrahamic/islamic/sufi): فكذلك فرقٌ بين أن تعرف حقيقة الزهد وشروطه وأسبابه ، وبين أن تكون حالك الزهد وعزوف النفس عن…
 - `s-abrahamic-guide-negative` (abrahamic/rabbinic/maimonidean)
-- `s-abrahamic-repentance` (abrahamic/rabbinic/maimonidean)
+- `s-abrahamic-repentance` (abrahamic/rabbinic/maimonidean): הוּא שֶׁיַּעֲזֹב הַחוֹטֵא חֶטְאוֹ וִיסִירוֹ מִמַּחֲשַׁבְתּוֹ וְיִגְמֹר בְּלִבּוֹ שֶׁלֹּא י…
 - `s-abrahamic-avot-three` (abrahamic/rabbinic/mishnah): עַל הַתּוֹרָה וְעַל הָעֲבוֹדָה וְעַל גְּמִילוּת חֲסָדִים
-- `s-abrahamic-gittin-prozbul` (abrahamic/rabbinic/mishnah)
+- `s-abrahamic-gittin-prozbul` (abrahamic/rabbinic/mishnah): הִלֵּל הִתְקִין פְּרוֹזְבּוּל מִפְּנֵּי תִקּוּן הָעוֹלָם:
 - `s-abrahamic-sheviit-prozbul` (abrahamic/rabbinic/mishnah): כְּשֶׁרָאָה שֶׁנִּמְנְעוּ הָעָם מִלְּהַלְווֹת זֶה אֶת זֶה
 
-### greek (24)
+### greek (26)
 
-- `s-greek-diogenes-boethus` (greek/doxography)
-- `s-greek-diogenes-living-cosmos` (greek/doxography)
-- `s-greek-diogenes-virtue-dissent` (greek/doxography)
-- `s-greek-epicurus-desires` (greek/epicurean)
-- `s-greek-epicurus-honour` (greek/epicurean)
-- `s-greek-thucydides-melos-fall` (greek/historiography/thucydidean)
-- `s-greek-thucydides-melos-rejoinder` (greek/historiography/thucydidean)
+- `s-greek-diogenes-boethus` (greek/doxography): Βόηθος δέ φησιν οὐκ εἶναι ζῷον τὸν κόσμον.
+- `s-greek-diogenes-living-cosmos` (greek/doxography): Ὅτι δὲ καὶ ζῷον ὁ κόσμος καὶ λογικὸν καὶ ἔμψυχον καὶ νοερὸν καὶ Χρύσιππός φησιν ἐν πρώτῳ Π…
+- `s-greek-diogenes-virtue-dissent` (greek/doxography): ὁ μέντοι Παναίτιος καὶ Ποσειδώνιος οὐκ αὐτάρκη λέγουσι τὴν ἀρετήν, ἀλλὰ χρείαν εἶναί φασι …
+- `s-greek-epicurus-desires` (greek/epicurean): Τῶν ἐπιθυμιῶν αἱ μέν εἰσι φυσικαὶ 〈καὶ ἀναγκαῖαι· αἱ δὲ φυσικαὶ〉 καὶ οὐκ ἀναγκαῖαι· αἱ δὲ …
+- `s-greek-epicurus-honour` (greek/epicurean): Ἔνδοξοι καὶ περίβλεπτοί τινες ἐβουλήθησαν γενέσθαι, τὴν ἐξ ἀνθρώπων ἀσφάλειαν οὕτω νομίζον…
+- `s-greek-thucydides-melos-fall` (greek/historiography/thucydidean): οἱ δὲ ἀπέκτειναν Μηλίων ὅσους ἡβῶντας ἔλαβον, παῖδας δὲ καὶ γυναῖκας
+- `s-greek-thucydides-melos-rejoinder` (greek/historiography/thucydidean): καὶ περὶ μὲν τούτου ἡμῖν ἀφείσθω κινδυνεύεσθαι
+- `s-greek-galen-anatomy-as-hymn` (greek/medicine/galenic): τοῦ δημιουργήσαντος ἡμᾶς ὕμνον ἀληθινὸν συντίθημι
 - `s-greek-aphorisms-fourteen-day-crisis` (greek/medicine/hippocratic): κρίνεται ἐν τεσσαρεσκαίδεκα ἡμέρῃσιν
 - `s-greek-aphorisms-fourth-and-seventh-days` (greek/medicine/hippocratic): τῶν ἑπτὰ ἡ τετάρτη ἐπίδηλος
-- `s-greek-epidemics-antiphon-crisis` (greek/medicine/hippocratic)
-- `s-greek-aristotle-common-property` (greek/peripatetic)
-- `s-greek-aristotle-deliberation-rank` (greek/peripatetic)
-- `s-greek-aristotle-few-friends` (greek/peripatetic)
-- `s-greek-aristotle-friend-existing` (greek/peripatetic)
-- `s-greek-aristotle-friends-good` (greek/peripatetic)
-- `s-greek-aristotle-ignorance` (greek/peripatetic)
-- `s-greek-aristotle-primary-substance` (greek/peripatetic)
+- `s-greek-epidemics-antiphon-crisis` (greek/medicine/hippocratic): Ἀντιφῶντι Κριτοβούλου ἀπεπαύσατο καὶ ἐκρίθη τελέως περὶ τεσσαρακοστήν.
+- `s-greek-aristotle-common-property` (greek/peripatetic): τάς τε κτήσεις κοινὰς εἶναι βέλ- τιον καὶ τὰς χρήσεις
+- `s-greek-aristotle-deliberation-rank` (greek/peripatetic): ὁ μὲν γὰρ δοῦλος ὅλως οὐκ ἔχει τὸ βουλευτικόν, τὸ δὲ ϑῆλυ ἔχει μὲν, ἀλλ᾿ ἄκυρον, ὃ δὲ παῖς…
+- `s-greek-aristotle-few-friends` (greek/peripatetic): χαλεπὸν δὲ γίνεται καὶ τὸ συγχαίρειν καὶ τὸ συναλγεῖν οἰκείως πολλοῖς·
+- `s-greek-aristotle-friend-existing` (greek/peripatetic): συναισθάνεσθαι ἄρα δεῖ καὶ τοῦ φίλου ὅτι ἔστιν, τοῦτο δὲ γίνοιτʼ ἂν ἐν τῷ συζῆν καὶ κοινων…
+- `s-greek-aristotle-friends-good` (greek/peripatetic): δεῖ ἄρα εὐνοεῖν ἀλλήλοις καὶ βούλεσθαι τἀγαθὰ μὴ λανθάνοντας διʼ ἕν τι τῶν εἰρημένων.
+- `s-greek-aristotle-ignorance` (greek/peripatetic): τὸ δὲ διʼ ἄγνοιαν οὐχ ἑκούσιον μὲν ἅπαν ἐστίν, ἀκούσιον δὲ τὸ ἐπίλυπον καὶ ἐν μεταμελείᾳ
+- `s-greek-aristotle-primary-substance` (greek/peripatetic): Οὐσία δέ ἐστιν ἡ κυριώτατά τε καὶ πρώτως καὶ μάλιστα λεγομένη, ἣ μήτε καθ᾿ ὑποκειμένου τιν…
 - `s-greek-aristotle-relative` (greek/peripatetic)
-- `s-greek-aristotle-slave-as-friend` (greek/peripatetic)
+- `s-greek-aristotle-slave-as-friend` (greek/peripatetic): ᾗ μὲν οὖν δοῦλος, οὐκ ἔστι φιλία πρὸς αὐτόν, ᾗ δʼ ἄνθρωπος· δοκεῖ γὰρ εἶναί τι δίκαιον παν…
 - `s-greek-plato-virtue-inquiry` (greek/platonic): ἐπιχειρῶν ἀποδεῖξαι
+- `s-greek-parmenides-thought` (greek/presocratic/eleatic): ἔστι γὰρ εἶναι
 - `s-greek-heraclitus-b114` (greek/presocratic/heraclitean): θείου
 - `s-greek-heraclitus-b51` (greek/presocratic/heraclitean): ἁρμονίη ὅκωσπερ τόξου καὶ λύρης
 - `s-greek-heraclitus-b80` (greek/presocratic/heraclitean): δίκην ἔριν
 - `s-greek-sextus-calm` (greek/pyrrhonist): οἷον τυχικῶς ἡ ἀταραξία παρηκολούθησεν
 
-### indian (12)
+### indian (15)
 
 - `s-indian-kautilya-fishes` (indian/artha/statecraft): balīyān abalaṃ hi grasate
 - `s-indian-kautilya-manu` (indian/artha/statecraft): prajā manuṃ vaivasvataṃ rājānaṃ cakrire
+- `s-indian-caraka-unchanging-witness` (indian/ayurveda/caraka): चैतन्ये कारणं नित्यो द्रष्टा पश्यति हि क्रियाः ॥
 - `s-indian-gandhi-battle` (indian/gandhian)
 - `s-indian-ts-path` (indian/jain): samyagdarśana jñāna cāritrāṇi mokṣamārgaḥ
+- `s-indian-mimamsa-teachers` (indian/mimamsa): ākhyā pravacanāt
+- `s-indian-sabara-teachers` (indian/mimamsa): akartṛbhir api hy enām ācakṣīran
 - `s-indian-nyaya-end` (indian/nyaya): tattvajñānān niḥśreyasādhigamaḥ
 - `s-indian-nyaya-pain-release` (indian/nyaya): tadatyantavimokṣo .pavargaḥ
 - `s-indian-sk-suffering` (indian/samkhya): duḥkhatrayābhighātājjijñāsā tadabhighātake hetau
@@ -266,9 +272,10 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-buddhist-understanding-suffering` (buddhist/pali/samyutta): ‘Taṁ kho panidaṁ dukkhaṁ ariyasaccaṁ pariññeyyan’ti me, bhikkhave, pubbe …pe… udapādi.
 - `s-buddhist-store-consciousness` (buddhist/yogacara): tatrālayākhyaṃ vijñānaṃ vipākaḥ sarvabījakam
 
-### chinese (7)
+### chinese (8)
 
 - `s-chinese-mao-mugua-preface` (chinese/confucian/mao-poetics): 美齊桓公也。
+- `s-chinese-lushi-omens` (chinese/correlative/five-powers): 凡帝王者之將興也，天必先見祥乎下民。
 - `s-chinese-wangbi-laozi-48` (chinese/daoist/xuanxue/wang-bi): 务欲进其所能，益其所习。〉 为道日损。 〈务欲反虚无也。
 - `s-chinese-gu-yanwu-commoner` (chinese/political-thought/gu-yanwu): 保天下者，匹夫之賤與有責焉耳矣。
 - `s-chinese-gu-yanwu-local-power` (chinese/political-thought/gu-yanwu): 封建之失，其專在下；郡縣之失，其專在上。
@@ -324,7 +331,7 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 
 ### tibetan (2)
 
-- `s-tibetan-four-tantras-remote-cause-of-illness` (tibetan/medicine/four-tantras)
+- `s-tibetan-four-tantras-remote-cause-of-illness` (tibetan/medicine/four-tantras): ནད་རྣམས་ཀུན་གྱི་རྒྱུ་ནིགཅིག་པ་སྟེ། །བདག་མེད་དོན་མ་རྟོགས་པས་མ་རིག་ཅེས།
 - `s-tibetan-men-tsee-khang-fruits-of-health` (tibetan/medicine/four-tantras)
 
 ### roman (1)

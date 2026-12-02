@@ -25,8 +25,8 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, R. D. Hicks): <span lang="eng">Natural justice is a contract of expediency</span>
   - **scope**: The mutual advantage available from refraining from reciprocal injury. — The two-action example shows how enforceable mutual restraint can benefit both parties. Epicurus gives a criterion of justice and asks who participates in the agreement. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Epicurus, Principal Doctrines, 33–38, esp. 36, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-justice-use`, independent line 480
+- <span lang="grc-Grek">Κατὰ μὲν 〈τὸ〉 κοινὸν πᾶσι τὸ δίκαιον τὸ αὐτό, συμφέρον γάρ τι ἦν ἐν τῇ πρὸς ἀλλήλους κοινωνίᾳ· κατὰ δὲ τὸ ἴδιον χώρας καὶ ὅσων δή ποτε αἰτιῶν οὐ πᾶσι συνέπεται τὸ αὐτὸ δίκαιον εἶναι.</span>  
+  Epicurus, Principal Doctrines, 33–38, esp. 36, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-justice-use`, independent line 480
   - rendering (eng, R. D. Hicks): <span lang="eng">it varies under different circumstances</span>
   - **scope**: A compact retains its standing as just while it serves mutual advantage. — The example compares returns to joint restraint and taking. Epicurus makes usefulness in dealings part of what justice means. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
@@ -44,8 +44,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/epicurean
 
-- *the original text is owed*  
-  Epicurus, Principal Doctrines, 32, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-no-compact`, independent line 479
+- <span lang="grc-Grek">ὡσαύτως δὲ καὶ τῶν ἐθνῶν ὅσα μὴ ἠδύνατο ἢ μὴ ἐβούλετο τὰς συνθήκας ποιεῖσθαι τὰς ὑπὲρ τοῦ μὴ βλάπτειν μηδὲ βλάπτεσθαι.</span>  
+  Epicurus, Principal Doctrines, 32, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-no-compact`, independent line 479
   - rendering (eng, R. D. Hicks): <span lang="eng">could not or would not</span>
   - **divergence**: The scope of justice where a group cannot or will not enter a compact. — The payoff comparison requires participants. Epicurus also gives an account of why the predicates just and unjust cease to apply. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader

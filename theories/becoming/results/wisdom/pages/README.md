@@ -6,10 +6,10 @@ One page per law that sayings in some language and system of thought bear on, mo
 
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|
-| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 47 | 13 | 29 | 65 |
+| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 45 | 13 | 28 | 61 |
 | [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 25 | 6 | 13 | 26 |
-| [Continuation relative to a class](continuation-relative-to-a-class.md) | 21 | 4 | 13 | 27 |
 | [Self-concern through dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 |
+| [Continuation relative to a class](continuation-relative-to-a-class.md) | 19 | 4 | 13 | 25 |
 | [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 15 | 5 | 13 | 20 |
 | [Selection through the couplings](selection-through-couplings.md) | 14 | 6 | 9 | 14 |
 | [Where a run turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 |

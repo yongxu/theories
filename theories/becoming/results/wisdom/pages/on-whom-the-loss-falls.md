@@ -20,23 +20,58 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### near-eastern/babylonian/irrigation-law
 
-- *the original text is owed*  
-  Code of Hammurabi, §55, irrigation that floods an adjacent field, 18th century BCE; text owed; saying `s-near-eastern-hammurabi-adjacent-fields`, independent line 777
+- <span lang="akk-Latn">31. szum-ma a-wi-lum
+32. a-tap-pa-szu
+33. a-na szi-qi2-tim ip-te
+34. a-ah-szu id-di-ma
+35. _a-sza3_ i-te-szu
+36. me-e usz-ta-bil2
+37. _sze_ ki-ma i-te-szu
+38. i-ma-ad-da-ad</span>  
+  Code of Hammurabi, §55, irrigation that floods an adjacent field, 18th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-near-eastern-hammurabi-adjacent-fields`, independent line 777
   - rendering (eng, Robert Francis Harper (1904)): <span lang="eng">on the basis of the adjacent fields</span>
   - **scope**: Assessment of grain liability using neighboring fields. — The statute supplies a benchmark for the charge. The theorem describes the effect of a specified charge, whose size can differ from the actual grain lost. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Code of Hammurabi, §54, inability to restore damaged grain, 18th century BCE; text owed; saying `s-near-eastern-hammurabi-insolvent-dyke-holder`, independent line 776
+- <span lang="akk-Latn">21. szum-ma _sze_ ri-a-ba-am
+22. la i-le-i
+23. szu-a-ti
+24. u3 bi-sza-szu
+25. a-na _ku3-babbar_
+26. i-na-ad-di-nu-ma
+27. _dumu a-gar3-mesz_
+28. sza _sze_-szu-nu
+29. mu-u2 ub-lu
+30. i-zu-uz-zu</span>  
+  Code of Hammurabi, §54, inability to restore damaged grain, 18th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-near-eastern-hammurabi-insolvent-dyke-holder`, independent line 776
   - rendering (eng, Robert Francis Harper (1904)): <span lang="eng">sell him and his goods</span>
   - **scope**: Insolvency and the proceeds distributed to the injured farmers. — The collection prescribes a coercive remedy. Its assessment alone does not establish the realized loss allocation required by the model. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Code of Hammurabi, §56, grain assessment when water carries away improvements, 18th century BCE; text owed; saying `s-near-eastern-hammurabi-irrigation-damage-rate`, independent line 778
+- <span lang="akk-Latn">39. szum-ma a-wi-lum
+40. me-e ip-te-ma
+41. ep-sze-tim sza _a-sza3_ i-te-szu
+42. me-e usz-ta-bil2
+43. 1(bur3) _GAN2_-e
+44. 1(u) _sze gur_
+45. i-ma-ad-da-ad</span>  
+  Code of Hammurabi, §56, grain assessment when water carries away improvements, 18th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-near-eastern-hammurabi-irrigation-damage-rate`, independent line 778
   - rendering (eng, Robert Francis Harper (1904)): <span lang="eng">ten GUR of grain per GAN</span>
   - **scope**: The prescribed rate of compensation. — Harper gives a fixed rate per area. The mathematical comparison depends on the realized burden and on who sets the rule. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Code of Hammurabi, §53, breach caused by a neglected dyke, 18th century BCE; text owed; saying `s-near-eastern-hammurabi-neglected-dyke`, independent line 775
+- <span lang="akk-Latn">7. szum-ma a-wi-lum
+8. a-na _kar a-sza3_-szu
+9. du-un-nu-nim#
+10. a-ah-szu id-di-ma
+11. _kar_-szu
+12. la u2-dan-ni-in-ma
+13. i-na _kar_-szu
+14. pi2-tum it-te-ep-te
+15. u3 _a-gar3_ me-e usz-ta-bil2
+16. a-wi-lum
+17. sza i-na _kar_-szu
+18. pi2-tum ip-pe2-tu-u2
+19. _sze_ sza u2-hal-li-qu2
+20. i-ri-a-ab</span>  
+  Code of Hammurabi, §53, breach caused by a neglected dyke, 18th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-near-eastern-hammurabi-neglected-dyke`, independent line 775
   - rendering (eng, Robert Francis Harper (1904)): <span lang="eng">restore the grain which he has damaged</span>
   - **scope**: The person charged with the grain lost in the flood. — The legal text identifies the debtor. The formal cost comparison requires the loss actually to be charged to those shaping the rule. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader

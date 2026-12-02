@@ -128,8 +128,8 @@ The situations its laws tell apart, written once and read against the Lean; each
 
 #### greek/historiography/thucydidean
 
-- *the original text is owed*  
-  Thucydides, History of the Peloponnesian War, V.103, Athenian envoys, late 5th century BCE; text owed; saying `s-greek-thucydides-melos-hope`, independent line 526
+- <span lang="grc-Grek">Ἐλπὶς δὲ κινδύνῳ παραμύθιον οὖσα</span>  
+  Thucydides, History of the Peloponnesian War, V.103, Athenian envoys, late 5th century BCE; stored, verbatim through `raw` at `exact`; saying `s-greek-thucydides-melos-hope`, independent line 526
   - rendering (eng, Richard Crawley): <span lang="eng">Hope, danger&#x27;s comforter</span>
   - **The saying credits** Venturing from abundance is said to permit harm without ruin, and hope is called a comfort in danger (此句说从宽裕中冒险可以受损而不至毁灭，并称希望是危难中的慰藉。).
   - **Proves only part of it** where One fixed even-money stake, 1 out of 3, with wealth factors 4 and 2 on the possible courses of wins and losses (一个固定的等额押注，三中押一，各条输赢进程上的财富因子为 4 和 2。): With one unit staked out of three, an all-loss course can reduce wealth below any positive fraction of the start while leaving wealth positive. This distinguishes injury from ruin; no wealth comparison establishes the comfort of hope (三中押一时，全输进程能使财富低于起点的任意正比例，财富却仍为正。这区分损害与毁灭；财富比较不能证明希望的慰藉。). By [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) (`Becoming.RuinAndTime.no_uniform_floor, Becoming.RuinAndTime.survives, Becoming.RuinAndTime.all_down_weight`), map entry `mean-and-typical-growth-on-a-course#reserve-no-floor`; witness `Becoming.RuinAndTime.no_uniform_floor` in Lean (an example the record states).

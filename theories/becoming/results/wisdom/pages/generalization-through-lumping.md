@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### indian/lokayata/doxography
 
-- *the original text is owed*  
-  Mādhava, Sarvadarśanasaṃgraha, I, Cārvāka objection to establishing universal concomitance by perception, c. 14th century CE; text owed; saying `s-indian-madhava-unseen`, independent line 616
+- <span lang="san-Latn">tasya saṃprayuktaviṣayajñānajanakatvena bhavati prasarasaṃbhave ’pi bhūtabhaviṣyatos tadasaṃbhavena sarvopasaṃhāravatyā vyāpter durjñānatvāt/</span>  
+  Mādhava, Sarvadarśanasaṃgraha, I, Cārvāka objection to establishing universal concomitance by perception, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-unseen`, independent line 616
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">there can never be such contact in the case of the past or the future</span>
   - **agreement**: No sensory contact with every unobserved case. — Unrestricted alternatives can agree on all observations and differ at the unseen input. The challenge comes to us through an opponent. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
