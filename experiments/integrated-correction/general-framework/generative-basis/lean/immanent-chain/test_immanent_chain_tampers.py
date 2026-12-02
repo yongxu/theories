@@ -77,18 +77,32 @@ class TestImmanentChainTampers(unittest.TestCase):
             for p in (p1, p2, p3):
                 p.unlink(missing_ok=True)
 
-    def test_07_authored_helper_suffix_spoof_rejected(self) -> None:
-        p = self._tmp(
+    def test_07_authored_helper_suffix_and_proof_spoof_rejected(self) -> None:
+        # Both suffix spoofing (`fake.injEq`) and `.proof_` spoofing (`fake.proof_1`) on source-ranged
+        # declarations without an inductive parent MUST be classified as authored and rejected under `[]`.
+        self.assertFalse(chk.is_compiler_helper("Tst.fake.proof_1", "theorem", True, False))
+        self.assertFalse(chk.is_compiler_helper("Tst.fake._aux", "theorem", True, False))
+        self.assertFalse(chk.is_compiler_helper("Tst.fake.match_1", "theorem", True, False))
+        p1 = self._tmp(
             "namespace Tst\n"
             "theorem ok_thm : True := trivial\n"
             "theorem fake.injEq : True = True := propext Iff.rfl\n"
             "end Tst\n"
         )
+        p2 = self._tmp(
+            "namespace Tst\n"
+            "theorem ok_thm : True := trivial\n"
+            "theorem fake.proof_1 : True = True := propext Iff.rfl\n"
+            "end Tst\n"
+        )
         try:
             with self.assertRaises(RuntimeError):
-                chk.compile_and_audit_module(p, "TamperSpoofMod", frozenset(), frozenset({"propext"}), {"Tst.ok_thm"})
+                chk.compile_and_audit_module(p1, "TamperSpoofInjMod", frozenset(), frozenset({"propext"}), {"Tst.ok_thm"})
+            with self.assertRaises(RuntimeError):
+                chk.compile_and_audit_module(p2, "TamperSpoofProofMod", frozenset(), frozenset({"propext"}), {"Tst.ok_thm"})
         finally:
-            p.unlink(missing_ok=True)
+            p1.unlink(missing_ok=True)
+            p2.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

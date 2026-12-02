@@ -189,8 +189,6 @@ def is_compiler_helper(name: str, kind: str, has_decl_range: bool, parent_is_ind
         return True
     if kind in ("ctor", "recursor"):
         return True
-    if "._" in name or ".match_" in name or ".proof_" in name:
-        return True
     if parent_is_induct and any(name.endswith(sfx) for sfx in COMPILER_SUFFIXES):
         return True
     return False
