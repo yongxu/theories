@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "utc": "20261202T201410.891666Z",
+  "utc": "20261202T211509.462101Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L3-umegaki-dpi",
   "package": "UmegakiDPI",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211509.462101Z",
   "target_module": "UmegakiDPI",
   "umegaki_modules": [
     "UmegakiDPI.Core",
@@ -609,7 +609,7 @@
   },
   "runner_sha256": "9a32934af3dc88cf801c66c7bcef191dbe693ddaa121c21ebc00f6d97c2f4e9c",
   "source_commit": {
-    "main": "ec72f2991901bf8a810e078636b4cfd5c852a9eb",
+    "main": "d217602c64237c534d7a8180ca9e36ba59bb31c6",
     "copied": [
       "UmegakiDPI.Core.lean",
       "UmegakiDPI.Corollaries.lean",
@@ -622,322 +622,820 @@
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log",
-      "Becoming.Prelude.log",
-      "Becoming.Grammar.log",
-      "Becoming.GrammarMap.log",
-      "Becoming.GrammarLaws.log",
-      "GenerativeCore.log",
-      "Becoming.Kernel.Modal.log",
-      "Becoming.Frame.log",
-      "Becoming.PredicateIteration.log",
-      "Becoming.CommonResponse.log",
-      "Becoming.CoreHelpers.log",
-      "Becoming.Kernel.DissipativeOpen.log",
-      "Becoming.Kernel.Enriched.log",
-      "Becoming.Viability.log",
-      "RelationalRenewal.log",
-      "Becoming.Amounts.log",
-      "Becoming.Renewal.log",
-      "Becoming.World.log",
-      "Becoming.Witnesses.log",
-      "Becoming.Dependence.log",
-      "Becoming.Restoration.log",
-      "Becoming.Arising.log",
-      "Becoming.Flow.log",
-      "Becoming.Change.log",
-      "Becoming.Evolution.log",
-      "Becoming.Population.log",
-      "Becoming.Dissipation.log",
-      "Becoming.Locality.log",
-      "Becoming.Roles.log",
-      "Becoming.Reserve.log",
-      "Becoming.InAmounts.log",
-      "Becoming.Space.log",
-      "Becoming.Admission.log",
-      "Becoming.Regions.log",
-      "Becoming.Retaining.log",
-      "Becoming.Continuation.log",
-      "Becoming.Clearing.log",
-      "Becoming.Metaethics.log",
-      "Becoming.EvaluativeIndependence.log",
-      "Becoming.Significance.log",
-      "Becoming.Recurrence.log",
-      "Becoming.Labelled.log",
-      "Becoming.Laws.log",
-      "Becoming.Joint.log",
-      "Becoming.Experiment.log",
-      "Becoming.Mechanism.log",
-      "Becoming.Unfolding.log",
-      "Becoming.Attraction.log",
-      "Becoming.Capture.log",
-      "Becoming.Branching.log",
-      "Becoming.Kernel.Diagonal.log",
-      "Becoming.Kernel.FiniteCounting.log",
-      "Becoming.Diagonal.log",
-      "Becoming.Context.log",
-      "Becoming.LevelsRelated.log",
-      "Becoming.Interdependence.log",
-      "Becoming.Feedback.log",
-      "Becoming.Testing.log",
-      "Becoming.Selection.log",
-      "Becoming.FinitePrefixFirewall.log",
-      "Becoming.Learning.log",
-      "Becoming.Description.log",
-      "Becoming.Decidedness.log",
-      "Becoming.Refinement.log",
-      "Becoming.Identification.log",
-      "Becoming.PaceCore.log",
-      "Becoming.Pace.log",
-      "Becoming.Premises.log",
-      "Becoming.Sampling.log",
-      "Becoming.Histories.log",
-      "Becoming.Likeness.log",
-      "Becoming.Joining.log",
-      "Becoming.Segmentation.log",
-      "Becoming.Granularity.log",
-      "InquirySufficiency.log",
-      "Becoming.Keeping.log",
-      "Becoming.JointKeeping.log",
-      "Becoming.Lasting.log",
-      "Becoming.Seeking.log",
-      "Becoming.SeekingRuns.log",
-      "Becoming.Enough.log",
-      "Becoming.Settling.log",
-      "Becoming.LastChange.log",
-      "Becoming.BandRest.log",
-      "Becoming.RegimeMargin.log",
-      "Becoming.WayStepCore.log",
-      "Becoming.MultiScaleViability.log",
-      "Becoming.PacedStock.log",
-      "Becoming.Weighted.log",
-      "Becoming.Typicality.log",
-      "Becoming.ConditionalWeights.log",
-      "Becoming.Blanket.log",
-      "Becoming.Inquiry.log",
-      "Becoming.Narrowing.log",
-      "Becoming.ShownOrder.log",
-      "Becoming.ReadingLoop.log",
-      "Becoming.Ideals.log",
-      "Becoming.RuleCapture.log",
-      "Becoming.LumpingCore.log",
-      "Becoming.ClosedCapture.log",
-      "Becoming.SelectionTerm.log",
-      "Becoming.Integers.log",
-      "Becoming.Reproduction.log",
-      "Becoming.SelectionLevels.log",
-      "Becoming.Response.log",
-      "Becoming.Counterfactual.log",
-      "Becoming.Openness.log",
-      "Becoming.Resolution.log",
-      "Becoming.Entropy.log",
-      "Becoming.SelectionReach.log",
-      "Becoming.DrawnBeyond.log",
-      "Becoming.Lexical.log",
-      "Becoming.Frontier.log",
-      "Becoming.Optimum.log",
-      "Becoming.Horizon.log",
-      "Becoming.Distinguishing.log",
-      "Becoming.Parting.log",
-      "Becoming.Onward.log",
-      "Becoming.LawAlongRun.log",
-      "Becoming.Extension.log",
-      "Becoming.Bundles.log",
-      "Becoming.Identity.log",
-      "Becoming.Persistence.log",
-      "Becoming.ContinuedClasses.log",
-      "Becoming.EventualWidening.log",
-      "Becoming.ReachableRanges.log",
-      "Becoming.TimedResponse.log",
-      "Becoming.Undecided.log",
-      "Becoming.Junctures.log",
-      "Becoming.Learnable.log",
-      "Becoming.HistoryLanguages.log",
-      "Becoming.HistoryIdeals.log",
-      "Becoming.Verification.log",
-      "Becoming.LimitVerification.log",
-      "Becoming.LearnableRuns.log",
-      "Becoming.LearningRuns.log",
-      "Becoming.Commuting.log",
-      "Becoming.JointPlans.log",
-      "Becoming.Composition.log",
-      "Becoming.OpenComposition.log",
-      "Becoming.RelSpan.log",
-      "Becoming.OplaxHistory.log",
-      "Becoming.Readout.log",
-      "Becoming.ProjectedLaws.log",
-      "Becoming.CausalAbstraction.log",
-      "Becoming.PolyCompositionCore.log",
-      "Becoming.RevisionRoutes.log",
-      "Becoming.RevisionPlans.log",
-      "Becoming.HeldForReading.log",
-      "Becoming.ValuationFrames.log",
-      "Becoming.Correspondence.log",
-      "Becoming.Descent.log",
-      "Becoming.Standpoints.log",
-      "Becoming.PremiseRecognition.log",
-      "Becoming.HandoffOptionEntry.log",
-      "UmegakiDPI.Core.log",
-      "UmegakiDPI.Corollaries.log",
-      "UmegakiDPI.log",
-      "UmegakiDPICoreAxiomAudit.log",
-      "UmegakiDPICorollariesAxiomAudit.log",
-      "UmegakiDPIAxiomAudit.log",
-      "UmegakiDPICoreSignatures.log",
-      "UmegakiDPICorollariesSignatures.log",
-      "UmegakiDPISignatures.log",
-      "UmegakiDPICoreEnvAudit.log",
-      "UmegakiDPICorollariesEnvAudit.log",
-      "UmegakiDPIEnvAudit.log"
+      "version.log"
     ],
     "reused": {
       "QuantumOperatorLayer.QuantumOperatorBase.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Prelude.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Grammar.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.GrammarMap.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.GrammarLaws.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "GenerativeCore.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Kernel.Modal.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Frame.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.PredicateIteration.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.CommonResponse.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.CoreHelpers.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Kernel.DissipativeOpen.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Kernel.Enriched.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Viability.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "RelationalRenewal.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Amounts.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Renewal.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.World.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Witnesses.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Dependence.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Restoration.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Arising.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Flow.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Change.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Evolution.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Population.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Dissipation.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Locality.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Roles.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Reserve.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.InAmounts.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Space.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Admission.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Regions.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Retaining.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Continuation.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Clearing.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Metaethics.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.EvaluativeIndependence.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Significance.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "OperationalSpace.RealScale.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "OperationalSpace.Base.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "OperationalSpace.Classicality.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "FiniteProbKrylov.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Recurrence.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Labelled.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Laws.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Joint.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Experiment.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Mechanism.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Unfolding.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Attraction.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Capture.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Branching.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Kernel.Diagonal.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Kernel.FiniteCounting.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Diagonal.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Context.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.LevelsRelated.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Interdependence.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Feedback.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Testing.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Selection.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.FinitePrefixFirewall.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Learning.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Description.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Decidedness.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Refinement.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Identification.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.PaceCore.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Pace.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Premises.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Sampling.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Histories.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Likeness.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Joining.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Segmentation.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Granularity.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "InquirySufficiency.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Keeping.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.JointKeeping.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Lasting.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Seeking.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.SeekingRuns.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Enough.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Settling.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.LastChange.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.BandRest.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.RegimeMargin.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.WayStepCore.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.MultiScaleViability.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.PacedStock.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Weighted.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Typicality.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ConditionalWeights.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Blanket.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Inquiry.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Narrowing.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ShownOrder.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ReadingLoop.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Ideals.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.RuleCapture.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.LumpingCore.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ClosedCapture.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.SelectionTerm.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Integers.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Reproduction.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.SelectionLevels.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.RuleShaping.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.PoolFromCourse.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Response.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Counterfactual.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.SelectionGap.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.SelectionPoolCore.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.SelectionPool.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Openness.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Resolution.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Entropy.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.SelectionReach.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.DrawnBeyond.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Lexical.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Frontier.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Optimum.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.CoupledDrawers.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Horizon.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Distinguishing.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Parting.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Onward.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.LawAlongRun.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Extension.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Bundles.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Identity.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Persistence.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ContinuedClasses.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.EventualWidening.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ReachableRanges.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.TimedResponse.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Undecided.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Junctures.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Learnable.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.HistoryLanguages.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.HistoryIdeals.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Verification.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.LimitVerification.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.LearnableRuns.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.LearningRuns.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Commuting.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.JointPlans.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.Exclusion.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.Propagation.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.Regulation.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.SetPointOptimum.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.FreeEnergyGuarantees.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Composition.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.OpenComposition.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.AdaptiveLoops.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "AlignmentReals.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.RelSpan.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.OplaxHistory.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Readout.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ProjectedLaws.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.CausalAbstraction.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.PolyCompositionCore.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.ContingentPlans.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.Actuation.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.TreeSearch.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.FaultEnvelopes.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.Transactions.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.Reconfiguration.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.PolyComposition.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "Becoming.OplaxHistoryBridges.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "ObservationalFidelity.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "QuantumOperatorLayer.IncompatibleObservables.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "QuantumOperatorLayer.SubalgebraBoundary.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "QuantumOperatorLayer.BellBlindness.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "QuantumOperatorLayer.PetzRecovery.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "QuantumOperatorLayer.QuantumCommutativeBridge.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "QuantumOperatorLayer.EvaluativeFirewallBridge.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "QuantumOperatorLayer.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "OperationalSpace.PureMarginalFactorization.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.RevisionRoutes.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.RevisionPlans.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.HeldForReading.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.ValuationFrames.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Correspondence.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Descent.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.Standpoints.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.PremiseRecognition.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "Becoming.HandoffOptionEntry.log": {
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "OperationalSpace.Models.ClassicalL2.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
       },
       "OperationalSpace.Models.QuantumL3.log": {
-        "utc": "20261202T200652.161922Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T200652.161922Z"
+        "utc": "20261202T211126.183195Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T211126.183195Z"
+      },
+      "UmegakiDPI.Core.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPI.Corollaries.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPI.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPICoreAxiomAudit.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPICorollariesAxiomAudit.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPIAxiomAudit.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPICoreSignatures.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPICorollariesSignatures.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPISignatures.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPICoreEnvAudit.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPICorollariesEnvAudit.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
+      },
+      "UmegakiDPIEnvAudit.log": {
+        "utc": "20261202T201410.891666Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/umegaki-dpi-checks/20261202T201410.891666Z"
       }
     },
     "keys": {
@@ -1146,175 +1644,9 @@
       "UmegakiDPIEnvAudit.log": "6544d456c8035164f551adede1318bdf1d8dff23dbd9be4caf7276a767af9098"
     },
     "seconds": {
-      "version.log": 0.052,
-      "Becoming.Prelude.log": 1.965,
-      "Becoming.Grammar.log": 1.507,
-      "Becoming.GrammarMap.log": 0.744,
-      "Becoming.GrammarLaws.log": 1.712,
-      "GenerativeCore.log": 1.639,
-      "Becoming.Kernel.Modal.log": 0.647,
-      "Becoming.Frame.log": 1.203,
-      "Becoming.PredicateIteration.log": 0.678,
-      "Becoming.CommonResponse.log": 1.293,
-      "Becoming.CoreHelpers.log": 0.765,
-      "Becoming.Kernel.DissipativeOpen.log": 1.481,
-      "Becoming.Kernel.Enriched.log": 0.87,
-      "Becoming.Viability.log": 1.002,
-      "RelationalRenewal.log": 1.186,
-      "Becoming.Amounts.log": 0.558,
-      "Becoming.Renewal.log": 0.371,
-      "Becoming.World.log": 0.737,
-      "Becoming.Witnesses.log": 0.469,
-      "Becoming.Dependence.log": 1.279,
-      "Becoming.Restoration.log": 0.737,
-      "Becoming.Arising.log": 0.809,
-      "Becoming.Flow.log": 0.945,
-      "Becoming.Change.log": 1.032,
-      "Becoming.Evolution.log": 0.954,
-      "Becoming.Population.log": 1.114,
-      "Becoming.Dissipation.log": 1.221,
-      "Becoming.Locality.log": 0.997,
-      "Becoming.Roles.log": 1.258,
-      "Becoming.Reserve.log": 1.242,
-      "Becoming.InAmounts.log": 1.23,
-      "Becoming.Space.log": 0.852,
-      "Becoming.Admission.log": 1.12,
-      "Becoming.Regions.log": 0.946,
-      "Becoming.Retaining.log": 1.379,
-      "Becoming.Continuation.log": 1.315,
-      "Becoming.Clearing.log": 1.067,
-      "Becoming.Metaethics.log": 0.805,
-      "Becoming.EvaluativeIndependence.log": 1.545,
-      "Becoming.Significance.log": 0.981,
-      "Becoming.Recurrence.log": 1.012,
-      "Becoming.Labelled.log": 0.858,
-      "Becoming.Laws.log": 0.756,
-      "Becoming.Joint.log": 1.089,
-      "Becoming.Experiment.log": 0.638,
-      "Becoming.Mechanism.log": 0.517,
-      "Becoming.Unfolding.log": 0.84,
-      "Becoming.Attraction.log": 0.867,
-      "Becoming.Capture.log": 0.621,
-      "Becoming.Branching.log": 1.399,
-      "Becoming.Kernel.Diagonal.log": 0.575,
-      "Becoming.Kernel.FiniteCounting.log": 0.609,
-      "Becoming.Diagonal.log": 1.268,
-      "Becoming.Context.log": 0.757,
-      "Becoming.LevelsRelated.log": 0.76,
-      "Becoming.Interdependence.log": 1.37,
-      "Becoming.Feedback.log": 1.755,
-      "Becoming.Testing.log": 1.425,
-      "Becoming.Selection.log": 1.352,
-      "Becoming.FinitePrefixFirewall.log": 0.776,
-      "Becoming.Learning.log": 1.704,
-      "Becoming.Description.log": 1.023,
-      "Becoming.Decidedness.log": 1.179,
-      "Becoming.Refinement.log": 0.946,
-      "Becoming.Identification.log": 10.832,
-      "Becoming.PaceCore.log": 0.548,
-      "Becoming.Pace.log": 0.753,
-      "Becoming.Premises.log": 1.479,
-      "Becoming.Sampling.log": 1.454,
-      "Becoming.Histories.log": 1.604,
-      "Becoming.Likeness.log": 3.743,
-      "Becoming.Joining.log": 1.665,
-      "Becoming.Segmentation.log": 1.145,
-      "Becoming.Granularity.log": 1.823,
-      "InquirySufficiency.log": 0.906,
-      "Becoming.Keeping.log": 1.151,
-      "Becoming.JointKeeping.log": 0.857,
-      "Becoming.Lasting.log": 1.835,
-      "Becoming.Seeking.log": 0.613,
-      "Becoming.SeekingRuns.log": 0.976,
-      "Becoming.Enough.log": 0.986,
-      "Becoming.Settling.log": 1.285,
-      "Becoming.LastChange.log": 0.985,
-      "Becoming.BandRest.log": 0.763,
-      "Becoming.RegimeMargin.log": 2.948,
-      "Becoming.WayStepCore.log": 1.019,
-      "Becoming.MultiScaleViability.log": 2.796,
-      "Becoming.PacedStock.log": 1.888,
-      "Becoming.Weighted.log": 1.124,
-      "Becoming.Typicality.log": 0.96,
-      "Becoming.ConditionalWeights.log": 0.773,
-      "Becoming.Blanket.log": 2.217,
-      "Becoming.Inquiry.log": 0.678,
-      "Becoming.Narrowing.log": 0.72,
-      "Becoming.ShownOrder.log": 0.639,
-      "Becoming.ReadingLoop.log": 1.418,
-      "Becoming.Ideals.log": 1.695,
-      "Becoming.RuleCapture.log": 1.017,
-      "Becoming.LumpingCore.log": 0.611,
-      "Becoming.ClosedCapture.log": 0.965,
-      "Becoming.SelectionTerm.log": 0.914,
-      "Becoming.Integers.log": 0.651,
-      "Becoming.Reproduction.log": 1.372,
-      "Becoming.SelectionLevels.log": 1.216,
-      "Becoming.Response.log": 1.203,
-      "Becoming.Counterfactual.log": 1.281,
-      "Becoming.Openness.log": 1.793,
-      "Becoming.Resolution.log": 2.775,
-      "Becoming.Entropy.log": 2.533,
-      "Becoming.SelectionReach.log": 1.02,
-      "Becoming.DrawnBeyond.log": 0.818,
-      "Becoming.Lexical.log": 1.407,
-      "Becoming.Frontier.log": 1.149,
-      "Becoming.Optimum.log": 8.423,
-      "Becoming.Horizon.log": 0.964,
-      "Becoming.Distinguishing.log": 0.709,
-      "Becoming.Parting.log": 0.943,
-      "Becoming.Onward.log": 0.743,
-      "Becoming.LawAlongRun.log": 0.898,
-      "Becoming.Extension.log": 0.92,
-      "Becoming.Bundles.log": 1.319,
-      "Becoming.Identity.log": 1.953,
-      "Becoming.Persistence.log": 1.699,
-      "Becoming.ContinuedClasses.log": 1.698,
-      "Becoming.EventualWidening.log": 1.168,
-      "Becoming.ReachableRanges.log": 1.302,
-      "Becoming.TimedResponse.log": 0.893,
-      "Becoming.Undecided.log": 0.902,
-      "Becoming.Junctures.log": 0.655,
-      "Becoming.Learnable.log": 0.695,
-      "Becoming.HistoryLanguages.log": 0.787,
-      "Becoming.HistoryIdeals.log": 1.46,
-      "Becoming.Verification.log": 1.215,
-      "Becoming.LimitVerification.log": 1.593,
-      "Becoming.LearnableRuns.log": 0.678,
-      "Becoming.LearningRuns.log": 0.621,
-      "Becoming.Commuting.log": 0.483,
-      "Becoming.JointPlans.log": 0.508,
-      "Becoming.Composition.log": 1.203,
-      "Becoming.OpenComposition.log": 4.869,
-      "Becoming.RelSpan.log": 1.804,
-      "Becoming.OplaxHistory.log": 1.077,
-      "Becoming.Readout.log": 0.805,
-      "Becoming.ProjectedLaws.log": 2.105,
-      "Becoming.CausalAbstraction.log": 3.181,
-      "Becoming.PolyCompositionCore.log": 2.243,
-      "Becoming.RevisionRoutes.log": 0.518,
-      "Becoming.RevisionPlans.log": 0.867,
-      "Becoming.HeldForReading.log": 1.475,
-      "Becoming.ValuationFrames.log": 1.35,
-      "Becoming.Correspondence.log": 1.936,
-      "Becoming.Descent.log": 1.085,
-      "Becoming.Standpoints.log": 0.88,
-      "Becoming.PremiseRecognition.log": 1.433,
-      "Becoming.HandoffOptionEntry.log": 1.119,
-      "UmegakiDPI.Core.log": 19.519,
-      "UmegakiDPI.Corollaries.log": 8.727,
-      "UmegakiDPI.log": 5.954,
-      "UmegakiDPICoreAxiomAudit.log": 5.051,
-      "UmegakiDPICorollariesAxiomAudit.log": 6.009,
-      "UmegakiDPIAxiomAudit.log": 4.812,
-      "UmegakiDPICoreSignatures.log": 5.125,
-      "UmegakiDPICorollariesSignatures.log": 6.061,
-      "UmegakiDPISignatures.log": 4.814,
-      "UmegakiDPICoreEnvAudit.log": 5.575,
-      "UmegakiDPICorollariesEnvAudit.log": 6.63,
-      "UmegakiDPIEnvAudit.log": 5.326
+      "version.log": 0.254
     },
-    "wall_seconds": 88.352
+    "wall_seconds": 1.807
   },
   "inherited_receipts": {
     "QuantumOperatorLayer.QuantumOperatorBase": [

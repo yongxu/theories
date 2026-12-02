@@ -872,6 +872,20 @@
       "receipt": "overlapping-boundaries/overlapping-boundaries-verification.json",
       "checker": "overlapping-boundaries/check_overlapping_boundaries.py",
       "record": "non-possessive-support"
+    },
+    {
+      "module": "UmegakiDPI",
+      "region": "knowing",
+      "layer": "L3-operator",
+      "package": "BecomingQuantum",
+      "role": "finite-dim-umegaki-dpi",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "umegaki-dpi/UmegakiDPI.lean",
+      "receipt": "umegaki-dpi/umegaki-dpi-verification.json",
+      "checker": "umegaki-dpi/check_umegaki_dpi.py",
+      "record": "quantum-operator-layer-three-layer-architecture"
     }
   ]
 }
