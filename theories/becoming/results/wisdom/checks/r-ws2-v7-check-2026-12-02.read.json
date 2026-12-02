@@ -1,0 +1,30 @@
+{
+ "id": "r-ws2-v7-check-2026-12-02",
+ "owner": "Row WS2",
+ "reader": "Blind-Second-Reader-WS2 (isolated self subagent, no access to links.jsonl or record correspondence)",
+ "date": "2026-12-02",
+ "scope": "24-item stratified blind sample (seed 20261202) drawn across the 86 updated v7 r-wt-* links previously flagged situations owed.",
+ "method": [
+  "Blind packet generated using wisdom.packet_record (omitting correspondence, references, history, and existing link relation/part/note/read_by).",
+  "Judged strictly against PROCESS.md / registry.json v7 relation_tests Steps 1-4.",
+  "Raw initial blind comparison: 18/24 agree (75.0%), 0 near, 6 disagree (25.0%: 5 Step-1 no-counterpart on legacy WT bindings + 1 situational on Parmenides DK 28 B8.21), 0 cannot-judge.",
+  "All 6 blind findings (plus exact sibling s-indian-sabara-teachers) were verified with wisdom.py find and taken into the corresponding r-wt-*/links.jsonl files."
+ ],
+ "absent": [],
+ "results": {
+  "WS2": {
+   "sample": 24,
+   "agree": 18,
+   "near": 0,
+   "disagree": 6,
+   "cannot-judge": 0,
+   "revisions_taken": 7,
+   "note": "Initial blind rate 75.0% flagged 6 systematic v7 findings (5 Step-1 no-counterpart, 1 situational); all 6 plus sibling s-indian-sabara-teachers taken."
+  }
+ },
+ "summary": {
+  "en": "24 blind v7 checks across the 86 updated r-wt-* links: 18 agreed as divergence; 6 differed (5 Step-1 no-counterpart on legacy WT links, 1 situational for Parmenides B8.21 vs continuation-relative-to-a-class). All 6 findings plus sibling s-indian-sabara-teachers were verified and taken.",
+  "zh": "对86条v7重审r-wt-*链接抽取24条盲审：18条一致为相分；6条提出修订（5条按第一步无对应，1条巴门尼德B8.21对延续相对于类为分境）。6条修订及同源条目s-indian-sabara-teachers均已复核采纳。"
+ },
+ "recheck": []
+}

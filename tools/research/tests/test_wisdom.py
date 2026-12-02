@@ -491,5 +491,91 @@ class PacketRecord(unittest.TestCase):
             self.assertIsNone(wisdom.packet_record('nothing', str(root)))
 
 
+class ProcessCommands(unittest.TestCase):
+    def test_expand_local_imports_resolves_map_declaration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pkg = root / 'leanpkg' / 'Becoming'
+            pkg.mkdir(parents=True)
+            (pkg / 'Helper.lean').write_text('namespace Becoming\ntheorem imported_law : True := trivial\nend Becoming\n', encoding='utf-8')
+            (pkg / 'Main.lean').write_text('import Becoming.Helper\nnamespace Becoming\ntheorem local_law : True := trivial\nend Becoming\n', encoding='utf-8')
+            rdir = root / 'theories' / 'becoming' / 'results' / 'records'
+            rdir.mkdir(parents=True)
+            (rdir / 'law1.json').write_text(json.dumps({
+                'id': 'law1', 'title': {'en': 'Law 1'}, 'statement': {'en': 'Statement'},
+                'proof_bindings': [{'source': 'leanpkg/Becoming/Main.lean'}],
+            }), encoding='utf-8')
+            mdir = root / 'theories' / 'becoming' / 'results' / 'wisdom' / 'maps'
+            mdir.mkdir(parents=True)
+            (mdir / 'law1.json').write_text(json.dumps({
+                'record': 'law1', 'owner': 'WS', 'written_by': 'w', 'checked_by': 'c',
+                'entries': [{
+                    'id': 'e1', 'kind': 'region',
+                    'where': {'en': 'here', 'zh': '此处'}, 'proves': {'en': 'holds', 'zh': '成立'},
+                    'extent': 'every', 'basis': 'class',
+                    'declarations': ['Becoming.imported_law'],
+                    'witness': {'kind': 'lean', 'name': 'Becoming.local_law'},
+                }],
+            }), encoding='utf-8')
+            rep = wisdom.Report()
+            wisdom.check_maps(wisdom.load_maps(str(root)), {'law1'}, rep, str(root))
+            self.assertEqual(rep.errors, [])
+            self.assertEqual(sum(rep.warnings.values()), 0)
+
+    def test_new_find_second_read_and_land_commands(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rdir = root / 'theories' / 'becoming' / 'results' / 'records'
+            rdir.mkdir(parents=True)
+            (rdir / 'r-alpha.json').write_text(json.dumps({
+                'id': 'r-alpha',
+                'title': {'en': 'Viability headroom', 'zh': '存续余量'},
+                'statement': {'en': 'Open trajectories maintain headroom above the depletion threshold.'},
+                'laws': [{'en': 'Headroom prevents lock-in.'}],
+            }), encoding='utf-8')
+            wdir = root / 'theories' / 'becoming' / 'results' / 'wisdom'
+            (wdir / 'passes').mkdir(parents=True)
+            (wdir / 'pages').mkdir(parents=True)
+            draft = root / 'draft-mohist'
+            rc = wisdom.main(['new', 'chinese/mohist', '--row', 'ws2', '--out', str(draft), '--repo', str(root)])
+            self.assertEqual(rc, 0)
+            self.assertEqual(json.loads((draft / 'read.json').read_text(encoding='utf-8'))['id'], 'r-ws2-chinese-mohist')
+            # Cannot overwrite existing read.json
+            self.assertEqual(wisdom.main(['new', 'chinese/mohist', '--row', 'ws2', '--out', str(draft), '--repo', str(root)]), 1)
+            # Find by wording
+            self.assertEqual(wisdom.main(['find', 'headroom threshold', '--repo', str(root)]), 0)
+            # Populate valid saying & link in draft
+            text = '兼相爱'
+            (draft / 'sayings.jsonl').write_text(json.dumps({
+                'id': 's-mohist-love', 'text': text, 'lang': 'lzh', 'script': 'Hani', 'system': 'chinese/mohist',
+                'work': 'Mozi', 'locator': '15.1', 'period': 'Warring States',
+                'basis': 'cited', 'edition': 'CTEXT', 'url': 'https://example.invalid',
+            }, ensure_ascii=False) + '\n', encoding='utf-8')
+            (draft / 'links.jsonl').write_text(json.dumps({
+                'saying': 's-mohist-love', 'wisdom': 'r-alpha', 'relation': 'divergence',
+                'part': 'mutual care', 'note': 'care adds a norm', 'read_by': 'WS2',
+            }) + '\n', encoding='utf-8')
+            # Second-read sample + blind packet
+            pkt = root / 'blind.jsonl'
+            self.assertEqual(wisdom.main(['second-read', 'sample', str(draft), '--repo', str(root)]), 0)
+            self.assertEqual(wisdom.main(['second-read', 'blind', str(draft), '--repo', str(root), '--out', str(pkt)]), 0)
+            rows = [json.loads(line) for line in pkt.read_text(encoding='utf-8').splitlines() if line.strip()]
+            self.assertEqual(len(rows), 1)
+            self.assertNotIn('relation', rows[0])
+            self.assertNotIn('correspondence', rows[0]['record'])
+            # Verdicts threshold pass vs fail
+            v_ok = root / 'v_ok.jsonl'
+            v_ok.write_text('\n'.join(json.dumps({'verdict': 'agree'}) for _ in range(9)) + '\n' + json.dumps({'verdict': 'near'}) + '\n', encoding='utf-8')
+            self.assertEqual(wisdom.main(['second-read', 'verdicts', str(v_ok)]), 0)
+            v_bad = root / 'v_bad.jsonl'
+            v_bad.write_text('\n'.join(json.dumps({'verdict': 'disagree'}) for _ in range(5)) + '\n', encoding='utf-8')
+            self.assertEqual(wisdom.main(['second-read', 'verdicts', str(v_bad)]), 1)
+            # Land draft into passes/r-ws2-mohist using workspace registry
+            reg_src = Path(wisdom.REGISTRY)
+            self.assertEqual(wisdom.main(['land', str(draft), 'r-ws2-mohist', '--repo', str(root), '--registry', str(reg_src)]), 0)
+            self.assertFalse(draft.exists())
+            self.assertTrue((wdir / 'passes' / 'r-ws2-mohist' / 'read.json').is_file())
+
+
 if __name__ == '__main__':
     unittest.main()

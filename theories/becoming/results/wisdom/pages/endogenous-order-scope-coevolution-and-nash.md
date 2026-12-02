@@ -16,23 +16,23 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/historiography/polybian
 
-- *the original text is owed*  
-  Polybius, Histories, VI.18.1–8, 2nd century BCE; text owed; saying `s-greek-polybius-anticipated-check`, independent line 518
+- <span lang="grc-Grek">πάντα γὰρ ἐμμένει τοῖς ὑποκειμένοις τὰ μὲν κωλυόμενα τῆς ὁρμῆς, τὰ δʼ ἐξ ἀρχῆς δεδιότα τὴν ἐκ τοῦ πέλας ἐπίστασιν.</span>  
+  Polybius, Histories, VI.18.1–8, 2nd century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-polybius-anticipated-check`, independent line 518
   - rendering (eng, W. R. Paton): <span lang="eng">from the outset</span>
   - **scope**: Knowledge that another office can interfere induces restraint in advance. — Polybius describes anticipation. The theorem gives a payoff boundary assuming the cutoff is effective. The reviewer’s incentive to enforce it remains a separate question. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Polybius, Histories, VI.15.1–10, 2nd century BCE; text owed; saying `s-greek-polybius-consular-check`, independent line 515
+- <span lang="grc-Grek">τίνα δὲ τρόπον ἀντιπράττειν βουληθέντα καὶ συνεργεῖν ἀλλήλοις πάλιν ἕκαστα τῶν μερῶν δύναται νῦν ῥηθήσεται.</span>  
+  Polybius, Histories, VI.15.1–10, 2nd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-polybius-consular-check`, independent line 515
   - rendering (eng, W. R. Paton): <span lang="eng">to counteract or co-operate with the others</span>
   - **scope**: The consul’s dependence on other offices for supplies and ratification. — The theorem isolates an effective cutoff that makes deviation unprofitable. Polybius identifies actual powers of withholding and helping. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Polybius, Histories, VI.17.2–9 (contracts and cooperation), 2nd century BCE; text owed; saying `s-greek-polybius-people-and-contracts`, independent line 517
+- <span lang="grc-Grek">τὸ δὲ μέγιστον, ἐκ ταύτης ἀποδίδονται κριταὶ τῶν πλείστων καὶ τῶν δημοσίων καὶ τῶν ἰδιωτικῶν συναλλαγμάτων, ὅσα μέγεθος ἔχει τῶν ἐγκλημάτων.</span>  
+  Polybius, Histories, VI.17.2–9 (contracts and cooperation), 2nd century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-polybius-people-and-contracts`, independent line 517
   - rendering (eng, W. R. Paton): <span lang="eng">contracts</span>
   - **scope**: Citizens engaged in public contracts depend on senatorial decisions. — Polybius traces the dependence in the opposite direction too. The two-action model states sufficient admission and payoff conditions for mutual restraint. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Polybius, Histories, VI.16.2–5 (a tribune’s intervention), 2nd century BCE; text owed; saying `s-greek-polybius-tribunician-check`, independent line 516
+- <span lang="grc-Grek">τὸ δὲ συνέχον, ἐὰν εἷς ἐνίστηται τῶν δημάρχων, οὐχ οἷον ἐπὶ τέλος ἄγειν τι δύναται τῶν διαβουλίων ἡ σύγκλητος, ἀλλʼ οὐδὲ συνεδρεύειν ἢ συμπορεύεσθαι τὸ παράπαν —</span>  
+  Polybius, Histories, VI.16.2–5 (a tribune’s intervention), 2nd century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-polybius-tribunician-check`, independent line 516
   - rendering (eng, W. R. Paton): <span lang="eng">interposes</span>
   - **scope**: One tribune can interrupt senate business. — The general equilibrium result assumes an effective cutoff and compares payoffs. Polybius identifies who could bring business to a standstill. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
@@ -43,8 +43,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/historiography/thucydidean
 
-- *the original text is owed*  
-  Thucydides, History of the Peloponnesian War, V.89, Athenian envoys, late 5th century BCE; text owed; saying `s-greek-thucydides-melos-envoys`, independent line 523
+- <span lang="grc-Grek">δίκαια μὲν ἐν τῷ ἀνθρωπείῳ λόγῳ ἀπὸ τῆς ἴσης ἀνάγκης κρίνεται</span>  
+  Thucydides, History of the Peloponnesian War, V.89, Athenian envoys, late 5th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-thucydides-melos-envoys`, independent line 523
   - rendering (eng, Richard Crawley): <span lang="eng">between equals in power</span>
   - **divergence**: The Athenian envoys restrict judgments of justice to parties under equal compulsion and contrast what the stronger can do with what the weaker concede. — The law speaks to the saying's matter, when restraint between two parties holds, and proves restraint stable where the check is reciprocal and taking stable where it is not, under its yield premises. Thucydides's envoys name the restraint justice (a name of praise), assert that it is in question only between equals, a claim the law proves only as a sufficient condition and one witness against, and add that the weaker give way. The law proves neither the only nor its negation. Version 7 re-read r-ur3-05: Reciprocal withholding restores restrained equilibrium in the supplied game, whereas reciprocal power to withhold neither measures equality of power nor explains the envoys’ condition for hearing a claim of justice. (read by UR-L05 (Claude Opus))
   - not read by a second reader

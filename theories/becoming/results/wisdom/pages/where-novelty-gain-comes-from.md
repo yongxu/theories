@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/prophets
 
-- *the original text is owed*  
-  Isaiah, 43:18–19, 6th century BCE; text owed; saying `s-abrahamic-isa-new`, independent line 196
+- <span lang="hbo-Hebr" dir="rtl">הִנְנִ֨י עֹשֶׂ֤ה חֲדָשָׁה֙ עַתָּ֣ה תִצְמָ֔ח הֲל֖וֹא תֵּדָע֑וּהָ אַ֣ף אָשִׂ֤ים בַּמִּדְבָּר֙ דֶּ֔רֶךְ בִּישִׁמ֖וֹן נְהָרֽוֹת׃</span>  
+  Isaiah, 43:18–19, 6th century BCE; stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-isa-new`, independent line 196
   - **divergence**: In Isaiah 43:19 the LORD announces one new thing and promises rivers in a dry place; insofar as this is read as a gain of water, the law identifies a net contribution to the rise, including the residual when the rest is counted. — Isaiah names the giver: the LORD makes the new thing and puts rivers in the dry land, an agent the saying adds as causing the matter; and it commands not remembering the former things (43:18), a practice justified by that purpose. The law proves only where newness's gain must come from (no finite family closes over endless novelty); it names no giver and ranks old and new not at all. Read beside Qoheleth's "nothing new", the law says what each needs: a whole given nothing net returns and is not new at every step. Version 7 re-read r-ur3-02: The speaker announces a particular new work and names the source of the desert rivers, while the stock law identifies a net giver when a level rises and requires no succession of unprecedented events for that conclusion. (read by UR-L02 (Claude Opus))
   - **checked** by a second reader
 

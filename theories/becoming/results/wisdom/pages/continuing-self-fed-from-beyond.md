@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### science/physiology/internal-environment
 
-- *the original text is owed*  
-  Claude Bernard, Introduction à l'étude de la médecine expérimentale, Part II, ch. I, §III, Greene pp. 63–65, 1865 CE; text owed; saying `s-science-bernard-internal-environment`, independent line 738
+- <span lang="fra-Latn">Tous les liquides circulant, la liqueur du sang et les fluides intra-organiques constituent en réalité ce milieu intérieur.</span>  
+  Claude Bernard, Introduction à l'étude de la médecine expérimentale, Part II, ch. I, §III, Greene pp. 63–65, 1865 CE; stored, verbatim through `mediawiki` at `exact`; saying `s-science-bernard-internal-environment`, independent line 738
   - rendering (eng, H. C. Greene (1927)): <span lang="eng">The circulating liquids, the blood serum and the intra-organic fluids all constitute the internal environment.</span>
   - **scope**: A tissue draws on circulating fluids that are external to that tissue. — Bernard identifies the actual exchange medium. For a finite dissipative family under balance and enclosure, recurring draw rules out an end to all supply from beyond the chosen boundary. (read by WT-medicine (Codex astra ultra))
   - **checked** by a second reader
@@ -32,13 +32,13 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, Politics, I.2, 1252b–1253a29, 4th century BCE; text owed; saying `s-greek-aristotle-political-animal`, independent line 439
+- <span lang="grc-Grek">μηδὲν δεόμενος δί αὐτάρκειαν οὐϑὲν μέρος πόλεως, ὥστε ἢ ϑηρίον ἢ ϑεός.</span>  
+  Aristotle, Politics, I.2, 1252b–1253a29, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-political-animal`, independent line 439
   - rendering (eng, Benjamin Jowett): <span lang="eng">either a beast or a god</span>
   - **divergence**: Aristotle excludes from civic membership a being incapable of sharing in community or needing nothing because self-sufficient, and calls such a being a beast or a god. — The law proves, under its premises, that no continuing finite family needs nothing from beyond, which matches the source's premise that the separated individual is not self-sufficient. The god who needs nothing is posed as one branch of a classification, not claimed to exist within such premises; the law does not deny the classification, and the source's god lies outside the law's premises. The saying's matter is membership in the city as a part of a whole, which the law does not decide; so divergence. Version 7 re-read r-ur3-06: The draw-in theorem rules out permanently closed feeding for a recurrently drawing, balanced and dissipative finite family, while Aristotle's alternatives concern the capacity for civic association and assert no instance of a self-sufficient god. (read by UR-L06 (Claude Opus))
   - not read by a second reader
-- *the original text is owed*  
-  Aristotle, Politics, VII.5, 1326b26–30, 4th century BCE; text owed; saying `s-greek-aristotle-territory`, independent line 447
+- <span lang="grc-Grek">τὸ γὰρ πάντα ὑπάρχειν καὶ δεῖσϑαι μηϑενὸς αὔταρκες</span>  
+  Aristotle, Politics, VII.5, 1326b26–30, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-territory`, independent line 447
   - rendering (eng, Benjamin Jowett): <span lang="eng">to want nothing is sufficiency</span>
   - **divergence**: Aristotle calls having everything and needing nothing self-sufficiency in judging a territory by the necessities it can produce. — Read within the law's premises, a territory needing nothing from beyond is not to be had: the law proves a continuing enclosed family is fed from beyond. The source does not claim it can be had; it defines the term and praises the territory that comes nearest, with 'beyond' meaning other cities rather than every source. A definition and praise: divergence, with the law's result named for the strict reading. Version 7 re-read r-ur3-06: External flows needed by an enclosed dissipative family can come from outside that family without coming from another polity, so the law neither refutes the territorial definition nor establishes the praise. (read by UR-L06 (Claude Opus))
   - **checked** by a second reader

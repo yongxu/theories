@@ -11,7 +11,15 @@ Design: _process/research/2026-10-05-generative-foundation-review/root-foundatio
     python3 -B tools/research/wisdom.py pages --out <dir>
         one page per wisdom with a law, written by the train, never committed by a writer;
     python3 -B tools/research/wisdom.py index --db <file>
-        the wisdom tables alone; atlas_index.py adds the same tables to the map's one index.
+        the wisdom tables alone; atlas_index.py adds the same tables to the map's one index;
+    python3 -B tools/research/wisdom.py new <system> --row <ID> [--slug <slug>] [--out <dir>]
+        create a claimed draft reading pass skeleton dated from the clock;
+    python3 -B tools/research/wisdom.py find "<query>"
+        search result records and store sayings by plain-language meaning;
+    python3 -B tools/research/wisdom.py second-read {sample|blind|verdicts} ...
+        draw seeded samples, emit blind packets (no relations or correspondence), and score verdicts;
+    python3 -B tools/research/wisdom.py land <draft> <read-id>
+        check a draft cleanly, move it into passes/<read-id>/, and rebuild the store pages.
 
 Errors break the shape and fail the run; warnings name what is owed. Languages and scripts are checked against the
 standard tables in sources/standards-2026-11-30/ (ISO 639-3, ISO 15924), so every language and script is valid from
@@ -20,7 +28,7 @@ compatibility ideographs distinct (canon). A stored file is read through the dec
 (source.decoder: raw, html, tei, bilara, sefaria, mediawiki, plain-dehyphen; source.match: exact, ws-even, ws-free).
 Standard library only; check and index read files and write nothing in the repository. AI-written, 29-30 November 2026.
 """
-import argparse, collections, functools, hashlib, html as _html, json, os, re, sqlite3, sys, tempfile, unicodedata
+import argparse, collections, datetime, functools, hashlib, html as _html, json, math, os, random, re, shutil, sqlite3, sys, tempfile, unicodedata
 import xml.etree.ElementTree as _ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -477,6 +485,47 @@ def _record_sources(rid, root):
     return [b.get('source') for b in _json(p).get('proof_bindings') or [] if isinstance(b, dict) and b.get('source')]
 
 
+_IMPORT_MOD = re.compile(r'^[ \t]*import[ \t]+([A-Za-z_][A-Za-z0-9_.]*)', re.M)
+
+
+def _expand_local_imports(sources, root):
+    """Expand bound Lean files with local `import ...` modules resolved under package roots in `root`."""
+    if not root or not sources:
+        return list(sources or [])
+    abs_root = os.path.abspath(root)
+    seen, seen_set, queue = [], set(), list(sources)
+    while queue:
+        src = queue.pop(0)
+        if not src or src in seen_set:
+            continue
+        seen_set.add(src)
+        seen.append(src)
+        p = os.path.abspath(os.path.join(abs_root, src))
+        if not os.path.isfile(p):
+            continue
+        try:
+            with open(p, encoding='utf-8') as fh:
+                head = fh.read(8192)
+        except OSError:
+            continue
+        roots, d = [], os.path.dirname(p)
+        while True:
+            roots.append(d)
+            if d == abs_root or os.path.dirname(d) == d:
+                break
+            d = os.path.dirname(d)
+        for m in _IMPORT_MOD.finditer(head):
+            rel_mod = os.path.join(*m.group(1).split('.')) + '.lean'
+            for rdir in roots:
+                cand = os.path.join(rdir, rel_mod)
+                if os.path.isfile(cand):
+                    rel = os.path.relpath(cand, abs_root).replace(os.sep, '/')
+                    if rel not in seen_set:
+                        queue.append(rel)
+                    break
+    return seen
+
+
 EXTENTS = ('every', 'every-weighted', 'share-to-one', 'positive-share', 'some')     # strongest first
 HOLDS_SIDE = ('every', 'every-weighted')   # a holds side for an always-claim: every course, or every course that carries weight
 ENTRY_BASES = ('class', 'example')
@@ -580,8 +629,9 @@ def check_maps(maps, recs, rep, root=None):
                 if not ok:
                     rep.err(path, f'{at}: separates names two regions, by local id or <record>#<id>')
             if srcs:
+                expanded_srcs = _expand_local_imports(srcs, root)
                 for n in decls:
-                    if not _decl_hits(n, srcs, root):
+                    if not _decl_hits(n, expanded_srcs, root):
                         rep.warn(path, "a map names a declaration not found in its records' Lean files")
 
 
@@ -680,9 +730,10 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
                 rep.err(where, f'{at}: an argued witness says the situation and why each premise is met')
         sources = _record_sources(law, root)
         if sources:
+            expanded_sources = _expand_local_imports(sources, root)
             names = list(decls) + ([wit['name']] if isinstance(wit, dict) and wit.get('kind') == 'lean' and isinstance(wit.get('name'), str) else [])
             for n in names:
-                if not _decl_hits(n, sources, root):
+                if not _decl_hits(n, expanded_sources, root):
                     rep.warn(where, 'a situation names a declaration not found in its law\'s Lean files')
     if d.get('bearer') is not None and d.get('bearer') != 'one':
         rep.err(where, 'bearer, where given, is "one": the saying is about one actual bearer')
@@ -1483,8 +1534,296 @@ def packet_record(rid, root=ROOT):
             'counterexamples': [counter(x) for x in r.get('counterexamples') or []]}
 
 
+def _resolve_pass_dir(folder, root):
+    if os.path.isdir(folder):
+        return os.path.abspath(folder)
+    cand = os.path.join(root, os.path.relpath(PASSES, ROOT), folder)
+    return os.path.abspath(cand) if os.path.isdir(cand) else os.path.abspath(folder)
+
+
+def _draw_sample(links, seed):
+    ordered = sorted(links, key=lambda d: (d.get('saying') or '', str(d.get('wisdom'))))
+    if not ordered:
+        return []
+    rng = random.Random(seed)
+    n = min(len(ordered), max(25, math.ceil(len(ordered) / 10)))
+    picked = set(rng.sample(range(len(ordered)), n))
+    by_rel = {}
+    for i, d in enumerate(ordered):
+        by_rel.setdefault(d.get('relation'), []).append(i)
+    for rel in sorted(by_rel, key=str):
+        have = [i for i in by_rel[rel] if i in picked]
+        need = min(2, len(by_rel[rel])) - len(have)
+        rest = [i for i in by_rel[rel] if i not in picked]
+        if need > 0 and rest:
+            picked.update(rng.sample(rest, min(need, len(rest))))
+    return [ordered[i] for i in sorted(picked)]
+
+
+def cmd_new(argv, default_root=ROOT):
+    ap = argparse.ArgumentParser(prog='wisdom.py new', description='Create a claimed draft reading pass skeleton.')
+    ap.add_argument('system', help='system path, e.g. chinese/mohist')
+    ap.add_argument('--row', required=True, help='board row id, e.g. WS3')
+    ap.add_argument('--slug', default=None, help='optional pass slug override')
+    ap.add_argument('--out', default=None, help='draft folder path (default: passes/<read-id>)')
+    ap.add_argument('--reader', default=None, help='reader label')
+    ap.add_argument('--repo', default=default_root)
+    a = ap.parse_args(argv)
+    if not SYSTEM.match(a.system):
+        print(f'ERROR invalid system format: {a.system}', file=sys.stderr)
+        return 1
+    row_slug = re.sub(r'[^a-z0-9-]+', '-', a.row.lower()).strip('-')
+    slug = re.sub(r'[^a-z0-9-]+', '-', (a.slug or a.system.replace('/', '-')).lower()).strip('-')
+    read_id = f'r-{row_slug}-{slug}'
+    if not row_slug or not slug or not READ_ID.match(read_id):
+        print(f'ERROR invalid read id derived from row={a.row!r} slug={slug!r}: {read_id}', file=sys.stderr)
+        return 1
+    root = a.repo or default_root
+    target = os.path.abspath(a.out or os.path.join(root, os.path.relpath(PASSES, ROOT), read_id))
+    read_path = os.path.join(target, 'read.json')
+    if os.path.exists(read_path):
+        print(f'ERROR read.json already exists at {read_path}', file=sys.stderr)
+        return 1
+    os.makedirs(target, exist_ok=True)
+    skel = {
+        'id': read_id,
+        'reader': a.reader or f'Row {a.row.upper()}',
+        'date': datetime.date.today().isoformat(),
+        'scope': a.system,
+        'method': 'Texts read in original editions (stored or cited) and linked to result records by meaning after searching the map.',
+        'absent': [],
+        'summary': {'en': f'Draft pass {read_id} for {a.system}.', 'zh': f'草稿读录 {read_id}（{a.system}）。'},
+        'recheck': [],
+    }
+    with open(read_path, 'w', encoding='utf-8') as fh:
+        json.dump(skel, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+    for fname in ('sayings.jsonl', 'links.jsonl', 'terms.jsonl'):
+        fpath = os.path.join(target, fname)
+        if not os.path.exists(fpath):
+            open(fpath, 'w', encoding='utf-8').close()
+    print(f'Created {read_id} at {target}')
+    return 0
+
+
+def cmd_find(argv, default_root=ROOT):
+    ap = argparse.ArgumentParser(prog='wisdom.py find', description='Search result records and store sayings by meaning or wording.')
+    ap.add_argument('query', help='plain-language query')
+    ap.add_argument('--limit', type=int, default=10)
+    ap.add_argument('--repo', default=default_root)
+    a = ap.parse_args(argv)
+    root = a.repo or default_root
+    fq = fold(a.query)
+    if not fq.strip():
+        print('ERROR empty query', file=sys.stderr)
+        return 1
+    toks = []
+    for t in re.findall(r'[\u4e00-\u9fff]{2,}|[\u4e00-\u9fff]|[a-z0-9]{2,}', fq):
+        if t not in toks:
+            toks.append(t)
+    rec_dir = os.path.join(root, 'theories', 'becoming', 'results', 'records')
+    hits = []
+    if os.path.isdir(rec_dir):
+        for fname in sorted(os.listdir(rec_dir)):
+            if not fname.endswith('.json'):
+                continue
+            rid = fname[:-5]
+            d = _json(os.path.join(rec_dir, fname))
+            title_d = _en_zh(d.get('title'))
+            stmt_d = _en_zh(d.get('statement'))
+            title_f = fold(f"{title_d.get('en', '')} {title_d.get('zh', '')}")
+            stmt_f = fold(f"{stmt_d.get('en', '')} {stmt_d.get('zh', '')}")
+            laws_f = fold(' '.join(
+                f"{_en_zh(x).get('en', '')} {_en_zh(x).get('zh', '')}" for x in (d.get('laws') or [])
+            ))
+            hyps_f = fold(' '.join(
+                f"{_en_zh(x).get('en', '')} {_en_zh(x).get('zh', '')}" for x in (d.get('hypotheses') or [])
+            ))
+            score = 0
+            if fq in title_f:
+                score += 12
+            if fq in stmt_f:
+                score += 10
+            if fq in laws_f:
+                score += 8
+            for t in toks:
+                if t in title_f:
+                    score += 3
+                if t in stmt_f:
+                    score += 2
+                if t in laws_f or t in hyps_f:
+                    score += 1
+            if score > 0:
+                hits.append((score, rid, title_d.get('en') or rid, stmt_d.get('en') or ''))
+    hits.sort(key=lambda x: (-x[0], x[1]))
+    print(f'Records matching {a.query!r}: {len(hits)} (showing top {min(a.limit, len(hits))})')
+    for score, rid, title, stmt in hits[:a.limit]:
+        snip = (stmt[:160] + '...') if len(stmt) > 160 else stmt
+        print(f'  [{score:2d}] {rid}: {title}')
+        if snip:
+            print(f'       {snip}')
+    passes_dir = os.path.join(root, os.path.relpath(PASSES, ROOT))
+    if os.path.isdir(passes_dir):
+        reg = load_registry(os.path.join(root, os.path.relpath(REGISTRY, ROOT))
+                            if os.path.isfile(os.path.join(root, os.path.relpath(REGISTRY, ROOT))) else REGISTRY)
+        conn = sqlite3.connect(':memory:')
+        rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks={}, maps=load_maps(root))
+        sids = search(conn, a.query, limit=a.limit)
+        print(f'Store sayings matching {a.query!r}: {len(sids)}')
+        for sid in sids:
+            print(f'  - {sid}')
+    return 0
+
+
+def cmd_second_read(argv, default_root=ROOT):
+    ap = argparse.ArgumentParser(prog='wisdom.py second-read', description='Second-reader sample, blind packet, and verdict scoring.')
+    sub = ap.add_subparsers(dest='action', required=True)
+    for name in ('sample', 'blind'):
+        sp = sub.add_parser(name)
+        sp.add_argument('folder', help='pass folder or pass id')
+        sp.add_argument('--seed', type=int, default=20261130)
+        sp.add_argument('--out', default=None, help='output JSONL file (stdout if omitted)')
+        sp.add_argument('--repo', default=default_root)
+        if name == 'blind':
+            sp.add_argument('--all', action='store_true', help='include all links instead of seeded sample')
+    sv = sub.add_parser('verdicts')
+    sv.add_argument('verdicts_file', help='JSONL file containing second-reader verdict records')
+    sv.add_argument('--threshold-near', type=float, default=0.85)
+    sv.add_argument('--threshold-agree', type=float, default=0.60)
+    sv.add_argument('--max-cannot-judge', type=float, default=0.20)
+    a = ap.parse_args(argv)
+    if a.action == 'verdicts':
+        rep = Report()
+        rows = [d for _, d in read_jsonl(a.verdicts_file, rep) if isinstance(d, dict)]
+        if rep.errors or not rows:
+            for e in rep.errors:
+                print('ERROR', e, file=sys.stderr)
+            if not rows:
+                print(f'ERROR no verdict records in {a.verdicts_file}', file=sys.stderr)
+            return 1
+        c = collections.Counter(d.get('verdict') for d in rows)
+        bad = [k for k in c if k not in ('agree', 'near', 'disagree', 'cannot-judge')]
+        if bad:
+            print(f'ERROR unknown verdict value(s): {bad}', file=sys.stderr)
+            return 1
+        total = len(rows)
+        judged = c['agree'] + c['near'] + c['disagree']
+        agree_near = ((c['agree'] + c['near']) / judged) if judged else 0.0
+        agree_r = (c['agree'] / judged) if judged else 0.0
+        cj_r = c['cannot-judge'] / total
+        passed = (judged > 0 and agree_near >= a.threshold_near and agree_r >= a.threshold_agree and cj_r <= a.max_cannot_judge)
+        status = 'PASS' if passed else 'FAIL'
+        print(f'{status}: total={total} judged={judged} agree={c["agree"]} near={c["near"]} '
+              f'disagree={c["disagree"]} cannot-judge={c["cannot-judge"]} | '
+              f'agree+near={agree_near:.1%} agree={agree_r:.1%} cannot-judge={cj_r:.1%}')
+        return 0 if passed else 1
+
+    root = a.repo or default_root
+    fdir = _resolve_pass_dir(a.folder, root)
+    rep = Report()
+    rows = gather(fdir, rep)
+    links = [d for _, d in rows['links'] if isinstance(d, dict)]
+    chosen = links if (a.action == 'blind' and getattr(a, 'all', False)) else _draw_sample(links, a.seed)
+    if a.action == 'sample':
+        out_rows = chosen
+    else:
+        sayings = {d['id']: d for _, d in rows['sayings'] if isinstance(d, dict) and d.get('id')}
+        passes_dir = os.path.join(root, os.path.relpath(PASSES, ROOT))
+        for other in store_passes(passes_dir):
+            if os.path.abspath(other) == os.path.abspath(fdir):
+                continue
+            for _, d in gather(other, Report())['sayings']:
+                if isinstance(d, dict) and d.get('id'):
+                    sayings.setdefault(d['id'], d)
+        s_fields = ('id', 'text', 'lang', 'script', 'scheme', 'system', 'work', 'locator', 'period', 'basis', 'withheld', 'renderings', 'note')
+        out_rows = []
+        pname = pass_id(fdir)
+        for d in chosen:
+            s = sayings.get(d.get('saying')) or {}
+            wid = d.get('wisdom') if isinstance(d.get('wisdom'), str) else None
+            out_rows.append({
+                'pass': pname,
+                'saying_id': d.get('saying'),
+                'wisdom': wid,
+                'saying': {k: s.get(k) for k in s_fields},
+                'record': packet_record(wid, root) if wid else None,
+            })
+    lines = [json.dumps(x, ensure_ascii=False) for x in out_rows]
+    if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+        with open(a.out, 'w', encoding='utf-8') as fh:
+            fh.write('\n'.join(lines) + ('\n' if lines else ''))
+        print(f'{pass_id(fdir)}: {len(links)} links, {len(out_rows)} written to {a.out}')
+    else:
+        for line in lines:
+            print(line)
+    return 0
+
+
+def cmd_land(argv, default_root=ROOT):
+    ap = argparse.ArgumentParser(prog='wisdom.py land', description='Validate a draft pass, move it into passes/<read-id>/, and rebuild pages.')
+    ap.add_argument('draft', help='path to draft folder')
+    ap.add_argument('read_id', help='target pass id r-<row>-<slug>')
+    ap.add_argument('--repo', default=default_root)
+    ap.add_argument('--registry', default=None)
+    ap.add_argument('--skip-pages', action='store_true')
+    a = ap.parse_args(argv)
+    if not READ_ID.match(a.read_id):
+        print(f'ERROR invalid read id: {a.read_id}', file=sys.stderr)
+        return 1
+    root = a.repo or default_root
+    draft = os.path.abspath(a.draft)
+    read_path = os.path.join(draft, 'read.json')
+    if not os.path.isdir(draft) or not os.path.isfile(read_path):
+        print(f'ERROR draft folder needs read.json: {draft}', file=sys.stderr)
+        return 1
+    passes_dir = os.path.join(root, os.path.relpath(PASSES, ROOT))
+    dest = os.path.abspath(os.path.join(passes_dir, a.read_id))
+    if os.path.exists(dest) and draft != dest:
+        print(f'ERROR target pass already exists: {dest}', file=sys.stderr)
+        return 1
+    reg_path = a.registry or (os.path.join(root, os.path.relpath(REGISTRY, ROOT))
+                             if os.path.isfile(os.path.join(root, os.path.relpath(REGISTRY, ROOT))) else REGISTRY)
+    reg = load_registry(reg_path)
+    rep = Report()
+    others = [p for p in store_passes(passes_dir) if os.path.abspath(p) != draft]
+    check_folders([draft], others, reg, root, rep)
+    if rep.errors:
+        for e in rep.errors:
+            print('ERROR', e, file=sys.stderr)
+        return 1
+    meta = _json(read_path)
+    if isinstance(meta, dict) and meta.get('id') != a.read_id:
+        meta['id'] = a.read_id
+        with open(read_path, 'w', encoding='utf-8') as fh:
+            json.dump(meta, fh, ensure_ascii=False, indent=1)
+            fh.write('\n')
+    if draft != dest:
+        os.makedirs(passes_dir, exist_ok=True)
+        shutil.move(draft, dest)
+    n_pages = 0
+    if not a.skip_pages:
+        pages_dir = os.path.join(root, os.path.relpath(PAGES, ROOT))
+        store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
+        conn = sqlite3.connect(':memory:')
+        rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store_dir), maps=load_maps(root))
+        n_pages = write_pages(pages_dir, conn, root)
+    print(f'Landed {a.read_id} at {dest} ({n_pages} pages updated)')
+    return 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == 'new':
+        return cmd_new(argv[1:])
+    if argv and argv[0] == 'find':
+        return cmd_find(argv[1:])
+    if argv and argv[0] == 'second-read':
+        return cmd_second_read(argv[1:])
+    if argv and argv[0] == 'land':
+        return cmd_land(argv[1:])
     if not argv or argv[0] not in ('check', 'pages', 'index'):
         argv = ['check'] + argv          # the study folder's old form: validate_sayings.py <folder> [--with ...]
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])

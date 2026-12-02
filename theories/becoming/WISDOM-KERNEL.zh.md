@@ -13,7 +13,7 @@
 - **二阶（经验检验与对齐工程）：** 统一运行时 `tools/daoli.py`（`83` 项 `-O` 单测）、压力测试失败墙与 `TESTS.zh.md` 经验检验。
 - **防火墙 2（`not_entails`）：** 不读评价参数的定律，若在 `d` 可满足且同一 `d` 有反参数 `v₀`，就不蕴含该评价目标。
 - **三阶（公开规范承诺 `生生`）：** 计单向损、护未来可续；经 Schema 锁死，严禁挂载 `lean_anchors`。
-- **正交平面（测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K10` 为翻译槽位，各自锚点公理标牌自动取自回执）。
+- **正交平面（测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K12` 为翻译槽位，各自锚点公理标牌自动取自回执）。
 
 ## 最小不变量总览
 
@@ -29,6 +29,8 @@
 | `K8` | 无守门人自生协调 | 折现因子达到阈值时，自生的完美公共均衡（PPE）能维持合作；二人 k=1 时全背叛并存。 | `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (Mathlib [Classical.choice, Quot.sound, propext]) |
 | `K9` | 鞅审计与主动私探 | KL 为零的被动观察分不出真伪；非负上鞅在任意时刻都给出误报概率上界；存在能识破伪装的私下质询。 | `ConstructiveSynthesis.Ville.anytime_ville_inequality` (Mathlib [Classical.choice, Quot.sound, propext]) |
 | `K10` | 指数上鞅越障上界与非平稳追踪 | 越界前 DV 目标处处非正时，任一视界内越过 U 的概率≤exp(-β(U-V₀))；星协强制下 SGD 在 0<η<2/L 时守住追踪球；步长>2/L 或漂移过大时有逃逸实例。 | `ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective` (Mathlib [Classical.choice, Quot.sound, propext]) |
+| `K11` | 催化块存活性与渐近资源谱 | 段末归还且段内借用有界即在步距≥2 上认证永恒 Gfp（步距 1 在此失效）；严格资源谱序蕴含渐近资源支配；几何 Steiner 穿底时共享编码路由仍可保底。 | `Becoming.CatalyticBlockViability.catalytic_block_gfp_viability` (0 axioms (Init)) |
+| `K12` | 线性黏合、Löb 框与开界不封闭 | 可加语境消去见证阻断全局实现；框上 Löb 公理成立当且仅当三角形传递且全部分支有尽；具余裕的开放本体可不封闭扩展，且 W3 可负担观测精确解码开放未来。 | `Becoming.LinearSystem.contradicts_noGlobal` (0 axioms (Init)) |
 
 ## 规范地平线（三阶 · 无 `lean_anchors`）
 

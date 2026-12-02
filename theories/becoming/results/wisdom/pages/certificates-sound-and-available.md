@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/platonic
 
-- *the original text is owed*  
-  Plato, Laws, XII 945b–946e, 4th century BCE; text owed; saying `s-greek-plato-examiners`, independent line 435
+- <span lang="grc-Grek">τῶν δὴ τοιούτων εὐθυντὴς τίς ἱκανός, ἄν τίς τί εἴπῃ σκολιὸν αὐτῶν ἢ καμφθεὶς ὑπὸ βάρους μὲν τὴν ἀρχὴν πράξῃ, τῆς δʼ αὑτοῦ δυνάμεως ἐνδείᾳ πρὸς τὴν τῆς ἀρχῆς ἀξίαν;</span>  
+  Plato, Laws, XII 945b–946e, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-plato-examiners`, independent line 435
   - rendering (eng, Benjamin Jowett): <span lang="eng">who will be a sufficient censor or examiner</span>
   - **divergence**: The Athenian Stranger asks who can adequately examine the officials and proposes selecting examiners of outstanding virtue to judge them. — The law proves soundness of a check only under a supplied premise that the checkers outside the actual faults are faithful; whether they are is exactly the source's question, who examines the examiners. The source answers with a demand (the examiners must be wonderful in every virtue, divine) and asserts outcomes (flourishing or dissolution) the law does not carry. The record states that whether an envelope matches the actual shared causes is supplied by an analysis the certificate does not check. Version 7 re-read r-ur3-06: Certificate soundness assumes faithfulness outside an admitted fault set, whereas the Stranger seeks people worthy of that office and connects their performance to the city's fortunes. (read by UR-L06 (Claude Opus))
   - not read by a second reader

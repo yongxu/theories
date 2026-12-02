@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/torah
 
-- *the original text is owed*  
-  Deuteronomy, 28, especially 1–2, 15, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-deut-sanctions`, independent line 170
+- <span lang="hbo-Hebr" dir="rtl">וְהָיָ֗ה אִם־שָׁמ֤וֹעַ תִּשְׁמַע֙ בְּקוֹל֙ יְהֹוָ֣ה אֱלֹהֶ֔יךָ לִשְׁמֹ֤ר לַעֲשׂוֹת֙ אֶת־כׇּל־מִצְוֺתָ֔יו אֲשֶׁ֛ר אָנֹכִ֥י מְצַוְּךָ֖ הַיּ֑וֹם וּנְתָ֨נְךָ֜ יְהֹוָ֤ה אֱלֹהֶ֙יךָ֙ עֶלְי֔וֹן עַ֖ל כׇּל־גּוֹיֵ֥י הָאָֽרֶץ׃ וּבָ֧אוּ עָלֶ֛יךָ כׇּל־הַבְּרָכ֥וֹת הָאֵ֖לֶּה וְהִשִּׂיגֻ֑ךָ כִּ֣י תִשְׁמַ֔ע בְּק֖וֹל יְהֹוָ֥ה אֱלֹהֶֽיךָ׃</span>  
+  Deuteronomy, 28, especially 1–2, 15, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-deut-sanctions`, independent line 170
   - **divergence**: Deuteronomy 28 pairs obedience and disobedience with blessings and curses administered by the LORD; the formal obstruction concerns a prediction using only the configuration and move where that pair admits distinct outcomes. — Deuteronomy ties the outcome to the conduct through the LORD who sends blessing and curse, an agent the saying adds as causing the matter, and it sets the obedience as demanded. The law proves that where one move from one configuration has situations reaching two configurations, no law from the configuration and the move alone is right on both; it does not show that any actual move has two situations, so it neither proves nor denies the covenant's sanction. The account adds why outcome alone cannot read conduct (the Job and Qoheleth cases); the source adds a giver who joins them. Version 7 re-read r-ur3-02: The covenant promises what the LORD will give upon obedience or disobedience, so two situations admitting different outcomes for a move alone do not supply opposed cases under the promised divine sanction. (read by UR-L02 (Claude Opus))
   - **checked** by a second reader
 

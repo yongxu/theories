@@ -29,8 +29,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### indigenous/andes/inca
 
-- *the original text is owed*  
-  Inca Garcilaso de la Vega, Comentarios reales de los Incas, first part, Book V, ch. 2, vol. II of Markham, p. 6, neighbors assisting on their fields., 1609; text owed; saying `s-indigenous-garcilaso-neighbours-work`, independent line 663
+- <span lang="spa-Latn">Labradas las tierras de los pobres, labraba cada uno las suyas, ayudándose uñosa otros como dicen, a torna peón.</span>  
+  Inca Garcilaso de la Vega, Comentarios reales de los Incas, first part, Book V, ch. 2, vol. II of Markham, p. 6, neighbors assisting on their fields., 1609; stored, verbatim through `raw` at `ws-even`; saying `s-indigenous-garcilaso-neighbours-work`, independent line 663
   - rendering (eng, Clements R. Markham): <span lang="eng">the neighbours assisting each other</span>
   - **scope**: The narrower description of mutual help in cultivation. — Garcilaso records the sequence of collective work. A scheduling theorem needs named obligations and fitting slots; this passage does not give the deferred repayment rule observed at Huatta. (read by WT-indigenous-african (Codex astra ultra))
   - not read by a second reader

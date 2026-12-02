@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2 | 0 of 2 |
+| 2 | 2 | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -16,11 +16,11 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/thomist
 
-- *the original text is owed*  
-  Thomas Aquinas, Summa theologiae, I.28.1 ad 3, c. 1265–1268 CE; text owed; saying `s-abrahamic-aquinas-creation-order`, independent line 267
-  - **contrary-reading**: Dependence of creature on Creator. — The theorem can express the absence of a return effect. Aquinas distinguishes the order of being in which the real dependence holds. (read by WT-abrahamic (Codex astra ultra))
+- <span lang="lat-Latn">Deus est extra ordinem totius creaturae, nec ex eius natura est eius habitudo ad creaturas.</span>  
+  Thomas Aquinas, Summa theologiae, I.28.1 ad 3, c. 1265–1268 CE; stored, verbatim through `mediawiki` at `exact`; saying `s-abrahamic-aquinas-creation-order`, independent line 267
+  - **divergence**: Dependence of creature on Creator. — The theorem can express the absence of a return effect. Aquinas distinguishes the order of being in which the real dependence holds. [v7 re-read WS2: Under v7 Step 3, causal-cone-downstream-impossibility models discrete-step upstream/downstream separation and return channels without proving or refuting real metaphysical dependence of creature on Creator in the order of being, so this is divergence.]. (read by WT-abrahamic (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - not read by a second reader
 - <span lang="lat-Latn">creaturae realiter referuntur ad ipsum Deum; sed in Deo non est aliqua realis relatio eius ad creaturas</span>  
   Thomas Aquinas, Summa theologiae, I.13.7, response, c. 1265–1268 CE; stored, verbatim through `raw` at `ws-even`; saying `s-abrahamic-aquinas-mixed`, independent line 266
-  - **contrary-reading**: No real relation to creatures arises in the Creator. — One-way models can leave the upstream course unchanged. Aquinas holds that the very being of creatures depends on a source outside the created order. (read by WT-abrahamic (Codex astra ultra))
+  - **divergence**: No real relation to creatures arises in the Creator. — One-way models can leave the upstream course unchanged. Aquinas holds that the very being of creatures depends on a source outside the created order. [v7 re-read WS2: Under v7 Step 3, causal-cone-downstream-impossibility proves upstream invariance under one-way ConeExtension in discrete AdaptiveMech systems and neither proves nor refutes Aquinas’s theological claim of creaturely dependence on a Creator outside the created order, so this is divergence.]. (read by WT-abrahamic (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - not read by a second reader

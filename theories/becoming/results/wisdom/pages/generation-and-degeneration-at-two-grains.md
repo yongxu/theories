@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/biography/plutarchan
 
-- *the original text is owed*  
-  Plutarch, Life of Theseus, 23.1, late 1st–early 2nd century CE; text owed; saying `s-greek-plutarch-ship`, independent line 545
+- <span lang="grc-Grek">τὸ δὲ πλοῖον ἐν ᾧ μετὰ τῶν ἠϊθέων ἔπλευσε καὶ πάλιν ἐσώθη, τὴν τριακόντορον, ἄχρι τῶν Δημητρίου τοῦ Φαληρέως χρόνων διεφύλαττον οἱ Ἀθηναῖοι, τὰ μὲν παλαιὰ τῶν ξύλων ὑφαιροῦντες, ἄλλα δὲ ἐμβάλλοντες ἰσχυρὰ καὶ συμπηγνύντες οὕτως ὥστε καὶ τοῖς· φιλοσόφοις εἰς τὸν αὐξόμενον λόγον ἀμφιδοξούμενον παράδειγμα τὸ πλοῖον εἶναι, τῶν μὲν ὡς τὸ αὐτό, τῶν δὲ ὡς οὐ τὸ αὐτὸ διαμένοι λεγόντων.</span>  
+  Plutarch, Life of Theseus, 23.1, late 1st–early 2nd century CE; stored, verbatim through `tei` at `exact`; saying `s-greek-plutarch-ship`, independent line 545
   - rendering (eng, Bernadotte Perrin): <span lang="eng">some declaring that it remained the same, others that it was not the same vessel.</span>
   - **scope**: Replacement of the maintained ship’s timbers while its identity is disputed. — The theorem supplies a way to express two criteria of continuity. Plutarch preserves disagreement over which criterion should govern the verdict. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
@@ -35,8 +35,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, On Generation and Corruption, I.5, 321b–322a, 4th century BCE; text owed; saying `s-greek-aristotle-growing-flesh`, independent line 473
+- <span lang="grc-Grek">οὕτω δʼ αὐξάνεται ἡ ὕλη τῆς σαρκός, καὶ οὐχ ὁτῳοῦν παντὶ προσγίνεται, ἀλλὰ τὸ μὲν ὑπεκρεῖ τὸ δὲ προσέρχεται· τοῦ δὲ σχήματος καὶ τοῦ εἴδους ὁτῳοῦν μορίῳ.</span>  
+  Aristotle, On Generation and Corruption, I.5, 321b–322a, 4th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-aristotle-growing-flesh`, independent line 473
   - rendering (eng, H. H. Joachim): <span lang="eng">some flowing out and some flowing in fresh</span>
   - **scope**: Continuity of the form of flesh as its matter passes through. — The two-grain theorem specifies a coarse continuation and a fine beginning. Aristotle distinguishes growth from both mere alteration and coming to be. (read by WT-greek-roman (Codex astra ultra))
   - **checked** by a second reader
@@ -67,8 +67,8 @@ An independent line counts sayings that come from one another (translation, comm
   Aristotle, De anima, II.1, 412a19–b22, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-soul`, independent line 437
   - **divergence**: What endures as matter changes, compared with a criterion under which a living pattern persists. — Aristotle makes soul the actuality in virtue of which an organized body has its powers. The theorem can track a pattern through replacement once its criteria are given. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
-- *the original text is owed*  
-  Aristotle, On Generation and Corruption, I.4, 319b, 4th century BCE; text owed; saying `s-greek-aristotle-alteration`, independent line 472
+- <span lang="grc-Grek">ἀλλοίωσις μέν ἐστιν, ὅταν ὑπομένοντος τοῦ ὑποκειμένου, αἰσθητοῦ ὄντος, μεταβάλλῃ ἐν τοῖς αὑτοῦ πάθεσιν</span>  
+  Aristotle, On Generation and Corruption, I.4, 319b, 4th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-aristotle-alteration`, independent line 472
   - rendering (eng, H. H. Joachim): <span lang="eng">the substratum is perceptible and persists</span>
   - **divergence**: Alteration is when the substratum, being perceptible, persists and changes in its own affections (On Generation and Corruption I.4, 319b10-12). Without the perceptibility clause this is what the record takes alteration to mean: one occurrence continues another under a coarse class while a finer class tells them apart (Becoming.«异», a definition, so a premise). The perceptibility of the substratum is a further claim the record does not carry. The record's laws prove of alteration that a carrying renewal is one (Becoming.«传则异») and split a beginning of a part into a beginning of the pattern or the end of a carrying renewal (Becoming.«生则或粗生或传»); the saying states neither. — L4's split of a beginning is Aristotle's division between alteration and coming to be, read at two grains; the saying states that division and not the branch laws on generation, keeping and degeneration, so scope. The record calls L4 near-definitional. The source's perceptibility criterion and its claim that coming to be is most of all a change from imperceptible to perceptible are its own. Version 6 re-read r-ur2-v6-2026-12-01: points A and step 3. The sentence joins alteration and coming to be by μέν ... δέ (ἀλλοίωσις μέν ἐστιν ... γένεσις δ'), a join of neither kind: each side is asserted and no third claim is added; the quoted words are the alteration side, so the saying is that side, and the coming-to-be side (the whole changes with nothing perceptible persisting as the same substratum) is another claim: read at two grains it is a beginning under the coarse class, which the record defines and which its split of a beginning places beside the end of a carrying renewal (Becoming.«生则或粗生或传», near-definitional by the record's own word). Step 3: a clause that says what one of the law's words means is a premise; the saying's restricted claim, with its perceptibility clause set beside, is the definition of alteration the record uses (Becoming.«异»), so it is not entailed; with the perceptibility clause it adds a claim the record does not carry. Neither is denied. The earlier note's reading of Aristotle's division as L4 is kept as a reading: the division is the two sides together, while the link quotes one. (read by UR-L06 (Claude Opus))
   - **checked** by a second reader

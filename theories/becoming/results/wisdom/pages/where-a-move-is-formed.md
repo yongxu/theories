@@ -20,13 +20,13 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, III.5, 1113b–1114a, 4th century BCE; text owed; saying `s-greek-aristotle-responsible-ignorance`, independent line 455
+- <span lang="grc-Grek">καὶ γὰρ ἐπʼ αὐτῷ τῷ ἀγνοεῖν κολάζουσιν, ἐὰν αἴτιος εἶναι δοκῇ τῆς ἀγνοίας, οἷον τοῖς μεθύουσι διπλᾶ τὰ ἐπιτίμια· ἡ γὰρ ἀρχὴ ἐν αὐτῷ· κύριος γὰρ τοῦ μὴ μεθυσθῆναι, τοῦτο δʼ αἴτιον τῆς ἀγνοίας.</span>  
+  Aristotle, Nicomachean Ethics, III.5, 1113b–1114a, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-responsible-ignorance`, independent line 455
   - rendering (eng, W. D. Ross): <span lang="eng">penalties are doubled in the case of drunkenness</span>
   - **divergence**: Aristotle explains punishment for self-caused ignorance by the agent’s earlier control over becoming intoxicated. — The source gives a practice (punishing, doubling the penalty) and justifies it by a principle (the origin of the ignorance lies in the agent, who could have done otherwise earlier). The account defines when a move is the part's own and proves when a course fixes whose it is; its record states that which actual move is the part's own is not given by any theorem. Neither the practice nor its ground is entailed by the dynamics; the account also gives no reading of ignorance caused by one's earlier act. Version 7 re-read r-ur3-05: Whether the earlier act was the agent’s own bears on the policy criterion, while its causal connection to later ignorance and the justification for a doubled penalty both go beyond that criterion. (read by UR-L06 (Claude Opus))
   - not read by a second reader
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, III.2, 1111b, 4th century BCE; text owed; saying `s-greek-aristotle-voluntary-choice`, independent line 454
+- <span lang="grc-Grek">τοῦ μὲν γὰρ ἑκουσίου καὶ παῖδες καὶ τἆλλα ζῷα κοινωνεῖ, προαιρέσεως δʼ οὔ</span>  
+  Aristotle, Nicomachean Ethics, III.2, 1111b, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-voluntary-choice`, independent line 454
   - rendering (eng, W. D. Ross): <span lang="eng">share in voluntary action</span>
   - **divergence**: Aristotle says that choice is voluntary while some voluntary acts, including those of children and other animals, are unchosen. — Aristotle adds a narrower class inside the agent's own acts, those decided by deliberation (choice, 1113a: what is judged out of deliberation), and ascribes it to adults and denies it to children, animals and sudden acts. The account defines a part's own move and proves when one course can or cannot fix whose move it is; it has no notion of deliberation and neither proves nor denies that some own moves are undeliberated. A related record, acts-alike-from-a-model-or-from-an-order, shows a model and a ranking can give the same acts, so the source's distinction need not show in acts alone. Version 7 re-read r-ur3-05: The part-policy equivalence characterizes where a move is formed, while Aristotle’s further distinction turns on deliberation, which a part’s forming a move does not establish. (read by UR-L06 (Claude Opus))
   - not read by a second reader

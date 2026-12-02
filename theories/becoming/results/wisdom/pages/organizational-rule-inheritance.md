@@ -155,8 +155,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/historiography/polybian
 
-- *the original text is owed*  
-  Polybius, Histories, VI.2.2, 8–10, 2nd century BCE; text owed; saying `s-greek-polybius-program`, independent line 512
+- <span lang="grc-Grek">μεγίστην δʼ αἰτίαν ἡγητέον ἐν ἅπαντι πράγματι καὶ πρὸς ἐπιτυχίαν καὶ τοὐναντίον τὴν τῆς πολιτείας σύστασιν·</span>  
+  Polybius, Histories, VI.2.2, 8–10, 2nd century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-polybius-program`, independent line 512
   - rendering (eng, W. R. Paton): <span lang="eng">political institutions</span>
   - **divergence**: Polybius treats the arrangement of the polity as the chief cause of success and failure in every undertaking, including how plans originate and reach completion. — Searched in the saying's words (constitution, polity, institutions, cause of success, plans, rise to rule) and the map's (a rule and what it selects, capture through the rule, a gate restoring restraint, endogenous order, a rule rebuilt from its members, organizational rule inheritance). Laws show that a rule or a gate decides which equilibrium or lock a course reaches under their premises; none ranks causes or states that a constitution is the greatest cause of success in every matter. Version 7 re-read r-ur3-05: The inherited-rule witness changes whether the same proposal can take effect under the governing procedure, a genuine instance of institutional influence that supplies neither the origin of plans nor Polybius’s ordering of causes. (read by UR-L05 (Claude Opus))
   - **checked** by a second reader

@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/gospels
 
-- *the original text is owed*  
-  Matthew, 5:38–48, late 1st century CE; text owed; saying `s-abrahamic-matt-talion`, independent line 159
+- <span lang="grc-Grek">Ὀφθαλμὸν ἀντὶ ὀφθαλμοῦ καὶ ὀδόντα ἀντὶ ὀδόντος.</span>  
+  Matthew, 5:38–48, late 1st century CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-matt-talion`, independent line 159
   - rendering (eng, King James Version translators): <span lang="eng">An eye for an eye, and a tooth for a tooth</span>
   - **divergence**: Jesus reports a received rule of proportionate redress and then directs his hearers to respond differently, while the pair law treats answering the other’s previous move as one specific update rule. — The verse reports a rule of law, and Jesus sets against it a command not to resist the evildoer (5:39–42); both are demanded practices, which the law neither proves nor refutes. What the law adds: a pair answering in kind, with one-way errors, falls into lasting mutual withholding after one coincident burst, and the share of courses still giving shrinks block by block. The talion as given in Exodus limits retaliation to the harm done, which the law's withholding model does not represent. Version 7 re-read r-ur3-01: The legal measure belongs to the rule Jesus reports and his direction belongs to him, while two successive joint errors trapping a pair in withholding is a further consequence of the model. (read by UR-L01 (Claude Opus))
   - not read by a second reader

@@ -32,15 +32,15 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/torah
 
-- *the original text is owed*  
-  Exodus, 23:10–11, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-ex-fallow`, independent line 162
+- <span lang="hbo-Hebr" dir="rtl">וְהַשְּׁבִיעִ֞ת תִּשְׁמְטֶ֣נָּה וּנְטַשְׁתָּ֗הּ וְאָֽכְלוּ֙ אֶבְיֹנֵ֣י עַמֶּ֔ךָ וְיִתְרָ֕ם תֹּאכַ֖ל חַיַּ֣ת הַשָּׂדֶ֑ה</span>  
+  Exodus, 23:10–11, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-ex-fallow`, independent line 162
   - **divergence**: "Six years you shall sow your land and gather in its yield, but the seventh year you shall let it rest and lie fallow, that the poor of your people may eat, and what they leave the wild beasts may eat; so with your vineyard and your olive grove" (23:10-11): the owner leaves a year's yield so that others may take from it. It meets the law's matter: one taking all that is given leaves no other taking, while taking within what is given admits others. — Exodus gives a practice and its purpose (that the poor and then the beasts eat); the law proves that a full taker continuing alongside another taker excludes it, and that joint taking within what is given keeps the level, but it ranks neither course (its does-not-show) and does not say the owner is to leave the yield. The source names the beneficiaries and orders them, the poor first, then the wild animals. Version 7 re-read r-ur3-02: The landholder is told to leave produce for the poor and then for wild animals, whereas the exclusion law explains a limit on simultaneous taking without assigning priority among takers. (read by UR-L02 (Claude Opus))
   - not read by a second reader
 
 #### abrahamic/rabbinic/mishnah
 
-- *the original text is owed*  
-  Mishnah Peah, 5:6, c. 200 CE (compilation); text owed; saying `s-abrahamic-peah-admission`, independent line 157
+- <span lang="hbo-Hebr" dir="rtl">מִי שֶׁאֵינוֹ מַנִּיחַ אֶת הָעֲנִיִּים לִלְקֹט, אוֹ שֶׁהוּא מַנִּיחַ אֶת אֶחָד וְאֶחָד לֹא, אוֹ שֶׁהוּא מְסַיֵּעַ אֶת אֶחָד מֵהֶן, הֲרֵי זֶה גּוֹזֵל אֶת הָעֲנִיִּים.</span>  
+  Mishnah Peah, 5:6, c. 200 CE (compilation); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-peah-admission`, independent line 157
   - **divergence**: The Mishnah calls an owner who bars the poor, admits one in preference to another, or helps one of them a robber of the poor; access to taking can differ at the same resource levels. — The Mishnah names the gatekeeping owner a robber, a name of blame, and cites Proverbs 22:28. The law shows why a share left standing does not by itself feed a gleaner kept from taking it, which is the mechanism the ruling presupposes; it gives no blame and no right of access. Read in the stored Hebrew of the Mishnah (Sefaria, Mishnah_Peah.hebrew.json, 5:6). Version 7 re-read r-ur3-04: In Becoming.Excluding.admission_alike even adequate levels can coexist with one taker's exclusion, while equal entitlement and the judgment of robbery belong to the Mishnah. (read by UR-L04 (Claude Opus))
   - **checked** by a second reader
 - <span lang="hbo-Hebr" dir="rtl">אֵין פּוֹחֲתִין לַפֵּאָה מִשִּׁשִּׁים</span>  
@@ -52,14 +52,14 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/islamic/jurisprudence
 
-- *the original text is owed*  
-  Ibn Taymiyya, al-Ḥisba fī al-Islām, Ethical Guidelines for Regulating Business and Economic Life, Hoarding, late 13th–early 14th century CE; text owed; saying `s-abrahamic-taymiyya-hoards`, independent line 241
+- <span lang="arb-Arab" dir="rtl">فإن المحتكر هو الذي يعمد إلى شراء ما يحتاج إليه الناس من الطعام فيحبسه عنهم ويريد إغلاءه عليهم وهو ظالم للخلق المشترين</span>  
+  Ibn Taymiyya, al-Ḥisba fī al-Islām, Ethical Guidelines for Regulating Business and Economic Life, Hoarding, late 13th–early 14th century CE; stored, verbatim; saying `s-abrahamic-taymiyya-hoards`, independent line 241
   - **divergence**: The hoarder is one who sets out to buy the food people need, withholds it from them and wants its price raised on them; he wrongs the buyers. It meets the law's matter, taking from a condition others need: a formation taking all that is given and continuing leaves no other taking through a window one step longer than the level. — The passage defines the practice by its intent (raising the price) and names the hoarder a wrongdoer and, through the report from Maʿmar, a sinner; it then gives the ruler the right to compel sale at the price of the like when people are in need. The law has no price, no intent and no market, and proves only what full taking excludes on a renewed condition; that withholding bought-up food is such a taking is a recognition the passage does not state in the law's terms. Blame, intent and remedy are the saying's own. Passage read in the Arabic of the stored Majmūʿ al-fatāwā vol. 28, 'Qāʿida fī al-ḥisba', the Arabic of the work Holland translated as Public Duties in Islam; Holland's English at the packet's URL was not reached. Version 7 re-read r-ur3-03: The Arabic identifies the hoarder's intent to raise prices and condemns him, whereas withholding needed food need not exhaust each replenishment as the competitive-exclusion theorem requires. (read by UR-L04 (Claude Opus))
   - not read by a second reader
 
 #### abrahamic/islamic/quran
 
-- *the original text is owed*  
-  Qur’an, 6:141, early 7th century CE; text owed; saying `s-abrahamic-q-harvest`, independent line 225
+- <span lang="arb-Arab" dir="rtl">كُلُوا۟ مِن ثَمَرِهِۦٓ إِذَآ أَثْمَرَ وَءَاتُوا۟ حَقَّهُۥ يَوْمَ حَصَادِهِۦ ۖ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ</span>  
+  Qur’an, 6:141, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-harvest`, independent line 225
   - **divergence**: Eat of the yield, give its due on harvest day, and avoid excess; these instructions govern multiple claims on one harvest. — Commands, with the reason that God does not love the excessive. The law proves what taking all or taking within the given does to others who depend on the yield; it has no due, no day of harvest and no excess named as such. That the due goes to those who would otherwise not take is the verse's tradition, not its text here. Read in the stored Tanzil Arabic. Version 7 re-read r-ur3-04: Joint taking within renewal preserves an initially sufficient level under the theorem's balance and dependence premises, while the verse prescribes a due and its time of payment. (read by UR-L04 (Claude Opus))
   - not read by a second reader

@@ -127,8 +127,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/historiography/polybian
 
-- *the original text is owed*  
-  Polybius, Histories, VI.10.6–14 (Lycurgus and Rome), 2nd century BCE; text owed; saying `s-greek-polybius-mixed-predecessors`, independent line 514
+- <span lang="grc-Grek">ἃ προϊδόμενος Λυκοῦργος οὐχ ἁπλῆν οὐδὲ μονοειδῆ συνεστήσατο τὴν πολιτείαν, ἀλλὰ πάσας ὁμοῦ συνήθροιζε τὰς ἀρετὰς καὶ τὰς ἰδιότητας τῶν ἀρίστων πολιτευμάτων</span>  
+  Polybius, Histories, VI.10.6–14 (Lycurgus and Rome), 2nd century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-polybius-mixed-predecessors`, independent line 514
   - rendering (eng, W. R. Paton): <span lang="eng">Lycurgus</span>
   - **divergence**: Polybius credits Lycurgus with combining countervailing powers to avert the inherent vice that makes each simple constitution precarious. — The law speaks to the mechanism Polybius names, opposition from each side holding a level where it is due, and proves it for a level under balance, opposition and no overshoot. In the sentence the counterpull is Lycurgus's design, done in order that the polity last, a practice justified by its purpose; and the claim that every simple constitution must turn to its vice asserts a necessity and an inborn cause that the one-sided witness, which shows only that one side can fail, does not prove. That Sparta's or Rome's offices meet the premises (a level, a set point, opposition within the gap) is a recognition; the duration Polybius reports is a historical claim. Version 7 re-read r-ur3-05: The bounded opposition in settles_at controls a level, while the one-sided and overshooting examples establish neither the inherent vice of a constitution nor the longevity Lycurgus sought. (read by UR-L05 (Claude Opus))
   - not read by a second reader
