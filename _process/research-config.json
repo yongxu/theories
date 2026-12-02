@@ -14,7 +14,7 @@
   "readme_opening": null,
   "standard_boundaries": "theories/becoming/results/data/standard-boundaries.json",
   "record_snapshots": "_process/architecture/history",
-  "readme_status": "Mapping wisdom (道理) into a checkable common ground—a Lean-checked theory of becoming, AI alignment, and shared life across scales.",
+  "readme_status": "Seeing the Way (见道) — mapping 道理 / wisdom into a checkable common ground across becoming, AI alignment, and shared life.",
   "readme_first_screen": "_process/navigation/README-FIRST-SCREEN.md",
   "readme_lead": "_process/navigation/README-LEAD.md",
   "readme_repository": "_process/navigation/REPOSITORY.md",
@@ -217,10 +217,10 @@
   "site": {
     "note": "The reader's site (tools/publishing/build_site.py): pages is the allow-list, nothing else is published; a path the push screen keeps private, or under sources/, is refused. nav and ways_in are AI-written navigation and name only pages listed here. The Pages job (.github/workflows/pages.yml) runs only when dispatched; enabling Pages is Ren's. With site.map on, the connection map is written as connections.html by connection_map's site mode. A card's time says what it is of; its fields are computed by the builder (card_time). chapters get contents and previous and next links. rewrites change the site's text only: two experiment READMEs print a local path and review receipts bind their hash, so they are redacted at build; words true only off the site are dropped there; the Chinese crosswalk, a generated page, is given a link to the map under its title; the chapters' index keeps its table of the eight chapters and drops, through its closing line on rerunning the render, the key to the files' statuses and the lists of files and of chapters moved to history, which its page in the repository keeps, the build failing where those words change or a section comes among them; chapter 06, in Chinese, is given one English line under its title. title_zh and description_zh name and describe the work on pages in Chinese. The opening's card times the text README's first screen times as {{time:opening}} ({body}), so the two agree.",
     "repository": "yongxu/theories",
-    "title": "Wisdom",
-    "title_zh": "道理",
-    "description": "A public map of 道理 / wisdom across languages and disciplines. Its formal mathematical kernel studies what persists when adaptive systems compose across scales. Lean proofs show which laws classical and quantum models share. Experiments test how the assumptions hold in practice, and the ethics of 生生 asks which futures our choices keep open.",
-    "description_zh": "这张道理地图让不同语言、不同学科的读者都能核验同一套证明。形式数学核研究适应系统跨尺度组合时哪些性质得以保持，并用 Lean 证明经典模型与量子模型共有哪些规律。实验检验现实中的系统是否满足这些前提，生生伦理则追问我们的选择为生命留下哪些可能。",
+    "title": "Seeing the Way",
+    "title_zh": "见道",
+    "description": "Seeing the Way (见道) — mapping 道理 / wisdom into a checkable public map across languages and disciplines. Its formal mathematical kernel studies what persists when adaptive systems compose across scales. Lean proofs show which laws classical and quantum models share. Experiments test how the assumptions hold in practice, and the ethics of 生生 asks which futures our choices keep open.",
+    "description_zh": "见道——在生灭相续之中看见并测绘本来就在那里的道理，让不同语言、不同学科的读者都能核验同一套证明。形式数学核研究适应系统跨尺度组合时哪些性质得以保持，并用 Lean 证明经典模型与量子模型共有哪些规律。实验检验现实中的系统是否满足这些前提，生生伦理则追问我们的选择为生命留下哪些可能。",
     "pages": [
       "README.zh.md",
       "COMMONS.md",
