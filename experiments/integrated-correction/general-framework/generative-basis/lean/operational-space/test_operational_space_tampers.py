@@ -7,11 +7,10 @@ AI-written (Wave 1, Core Kernel II, 28 November 2026) under `-O`-safe `unittest`
 1. **Import Isolation & Source Hygiene (`TestOperationalSpaceImportIsolationAndHygiene`):**
    - `OperationalSpace.Base` and `OperationalSpace.Classicality` (both direct imports and full
      transitive import closures) NEVER import `QuantumOperatorLayer` or `UniversalKernel`.
-   - `AI-written` provenance, zero hardcoded user home paths, `module_checker.strict_scan`
-     compliance, zero forbidden tokens (`sorry`, `admit`, `axiom`, `unsafe`, `native_decide`,
-     `implemented_by`, `debug.skipKernelTC`, `private`, `lemma`, `class`, `opaque`, unnamed
-     `instance`), and zero `MARKET_WORDS` in declaration names across all present
-     `OperationalSpace` modules.
+   - Zero hardcoded user home paths, `module_checker.strict_scan` compliance, zero forbidden
+     tokens (`sorry`, `admit`, `axiom`, `unsafe`, `native_decide`, `implemented_by`,
+     `debug.skipKernelTC`, `private`, `lemma`, `class`, `opaque`, unnamed `instance`), and zero
+     `MARKET_WORDS` in declaration names across all present `OperationalSpace` modules.
 2. **Semantic Negative Tampers (`TestOperationalSpaceNegativeTampers`):**
    Each check verifies a compiling positive baseline alongside Lean kernel rejection of the
    falsified statement / dropped hypothesis:
@@ -28,9 +27,11 @@ AI-written (Wave 1, Core Kernel II, 28 November 2026) under `-O`-safe `unittest`
    - (5) Off-Gibbs `q` strict Donsker–Varadhan gap (`q = π` on uniform `Bool` with indicator
      loss has strict gap `dvObjective < riskSensitiveValue`; claiming equality fails, and
      reversing `<` in `interpolation_strict_witness` in `DonskerVaradhan.lean` fails).
-   - (6–8) Self-commutation cannot supply cross-commutation. Repeating one faithful mixture
+   - (6–9) Self-commutation cannot supply cross-commutation. Repeating one faithful mixture
      produces a broadcastable pair and defeats the two-mixture obstruction. Each faithful
-     mixture has rank two.
+     mixture has rank two. Mixed-state Barnum necessity (`commute_of_broadcastable`, checked in
+     `test_mixed_state_barnum_necessity_requires_both_marginals`) requires all four marginal
+     identities and fails if a left marginal of `σ` is dropped.
 3. **Board Rule 9 `getUsedConstantsAsSet` Verification (`TestOperationalSpaceRule9Joins`):**
    - `l2_kernel_tv_dpi_via_baseNorm` calls `OperationalSpace.OperationalChannel.baseDist_dpi`.
    - `l3_kraus_traceDist_dpi_via_baseNorm` calls `OperationalSpace.OperationalChannel.baseDist_dpi`.

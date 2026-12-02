@@ -10,8 +10,10 @@ substrate-universal ordered base-norm space (`OperationalSpace.Base`, `Operation
 alongside continuous Donsker-Varadhan risk-sensitive variational duality
 (`OperationalSpace.DonskerVaradhan`), Willems dissipative cyclic feedback networks
 (`OperationalSpace.WillemsDissipative`), arbitrary-dimension pure-marginal factorization
-and a faithful mixed-pair obstruction (`OperationalSpace.PureMarginalFactorization`),
-commuting mixed-state broadcasting (`OperationalSpace.CommutingBroadcast`), and the import-only root
+and a faithful mixed-pair obstruction (`OperationalSpace.PureMarginalFactorization`), full
+finite-dimensional mixed-state quantum no-broadcasting (`OperationalSpace.CommutingBroadcast`:
+commuting-state broadcasting sufficiency and Barnum et al. necessity `commute_of_broadcastable` /
+`quantum_broadcastable_iff_commute`), and the import-only root
 `OperationalSpace` under `leanprover/lean4:v4.30.0-rc2` and pinned Mathlib.
 
 This checker is strictly `-O`-safe (zero bare `assert` statements; every verification invariant

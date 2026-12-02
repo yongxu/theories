@@ -879,7 +879,7 @@ theorem fixes_thirdMixtures_endpoints {ι n : Type*} [Fintype ι] [Fintype n] [D
 /-- No finite Kraus channel jointly broadcasts these two full-rank, noncommuting mixtures.
 Inverting the mixture coefficients forces each marginal channel to fix both pure endpoints.
 The full arbitrary-dimension mixed-state necessity is proved in
-`OperationalSpace.CommutingBroadcast.commute_of_broadcastable`. -/
+`OperationalSpace.Quantum.commute_of_broadcastable` (module `OperationalSpace.CommutingBroadcast`). -/
 theorem l3_no_faithful_qubit_pair_broadcasting {ι : Type*} [Fintype ι]
     (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
     let ρ := thirdMixture zeroQubit plusState

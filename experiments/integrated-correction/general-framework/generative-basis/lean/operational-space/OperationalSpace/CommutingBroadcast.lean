@@ -12,8 +12,9 @@ two arbitrary density matrices `ρ, σ : DensityState n` are jointly broadcastab
 - **Sufficiency (`commuting_density_broadcastable`):** Measuring a joint eigenbasis and preparing
   two copies of the observed basis vector preserves both marginals of each input.
 - **Necessity (`commute_of_broadcastable`):** Restricting to the support projection `Q` of
-  `ω = (1/2) ρ + (1/2) σ`, multiplicative-domain commutation between the Heisenberg duals
-  `heisenbergLeft` / `heisenbergRight` forces the positive spectral projections `P_s⁺` of
+  `ω = (1/2) ρ + (1/2) σ`, multiplicative-domain commutation gives `Commute A B` for supported
+  Hermitian observables `A` and `B` fixed by the compressed duals `Q T₁(·) Q` and `Q T₂(·) Q`
+  (`heisenbergLeft` / `heisenbergRight`), forcing the positive spectral projections `P_s⁺` of
   `H_s = ρ - s • ω` to commute, nest, remain constant between eigenvalues of `ω⁻¹/² ρ ω⁻¹/²`,
   and decompose `ρ` and `ω` into jointly commuting blocks.
 -/
