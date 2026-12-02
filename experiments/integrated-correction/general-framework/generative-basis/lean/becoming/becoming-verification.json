@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "utc": "20261202T130650.810973Z",
+  "utc": "20261202T150821.545482Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T150821.545482Z",
   "spine_modules": [
     "Becoming.Grammar",
     "Becoming.GrammarReadings",
@@ -582,6 +582,7 @@
     "Becoming.ReadingsSelected",
     "Becoming.CatalyticDiagonal",
     "Becoming.CatalyticBlockViability",
+    "Becoming.PassThroughDiscovery",
     "Becoming",
     "Becoming.Hexagrams",
     "Becoming.HexagramPlaces",
@@ -1200,6 +1201,7 @@
     "Becoming.ReadingsSelected",
     "Becoming.CatalyticDiagonal",
     "Becoming.CatalyticBlockViability",
+    "Becoming.PassThroughDiscovery",
     "Becoming"
   ],
   "foundation_modules": [
@@ -1814,6 +1816,7 @@
     "Becoming.ReadingsSelected",
     "Becoming.CatalyticDiagonal",
     "Becoming.CatalyticBlockViability",
+    "Becoming.PassThroughDiscovery",
     "Becoming.SeedReach",
     "Becoming.ScopedReach",
     "Becoming.Hexagrams",
@@ -2417,6 +2420,7 @@
     "Becoming.ReadingsSelected",
     "Becoming.CatalyticDiagonal",
     "Becoming.CatalyticBlockViability",
+    "Becoming.PassThroughDiscovery",
     "Becoming.SeedReach",
     "Becoming.ScopedReach",
     "Becoming.Hexagrams",
@@ -3020,6 +3024,7 @@
     "Becoming.ReadingsSelected": "becoming/Becoming/ReadingsSelected.lean",
     "Becoming.CatalyticDiagonal": "becoming/Becoming/CatalyticDiagonal.lean",
     "Becoming.CatalyticBlockViability": "becoming/Becoming/CatalyticBlockViability.lean",
+    "Becoming.PassThroughDiscovery": "becoming/Becoming/PassThroughDiscovery.lean",
     "Becoming.SeedReach": "becoming/Becoming/SeedReach.lean",
     "Becoming.ScopedReach": "becoming/Becoming/ScopedReach.lean",
     "Becoming.Hexagrams": "becoming/Becoming/Hexagrams.lean",
@@ -3623,6 +3628,7 @@
     "Becoming.ReadingsSelected": "f2b6719d17936d5c3f67bf4be900a2797feec5388f94c367bebb9e42dee367b0",
     "Becoming.CatalyticDiagonal": "fbc1e4c295215b93aac3f39c403c7ffade6ba76119a0240e11eaee48c6c42b49",
     "Becoming.CatalyticBlockViability": "3960bbc8f3e37fb77836a936737bb68535d72cddd775705510de7145e76df737",
+    "Becoming.PassThroughDiscovery": "ff4c8774a661159e2e0a67218f79cf0bb70505247bb6f550c8d140b5fa1100ce",
     "Becoming.SeedReach": "6c21f636369688b6247052cb7434aebdd1669dc2dc0ff3a906a2032193deb066",
     "Becoming.ScopedReach": "0432efe6bf31ceff196a4d058a6b77710871ed130eb562dc0ad05d00a873e5ae",
     "Becoming.Hexagrams": "7bcc1ca10eb46afc25efe9c5d8c54ce9840c0be831b8427f0dc3b024117786a3",
@@ -3642,18 +3648,17 @@
     "Becoming.RuleRebuilding": "fe82de1f1377255eb7fc7b3cd42cad7245bd45882f4e58a6e82d3575e2c28709",
     "Becoming.ResponseLearning": "edf38d429f7d1eb417247df1a5d08ce900fddaad5c1dd6690b2b3e1e98204190",
     "Becoming.SinkTriangleFirings": "60fc1974480ab630d6db79f33304f867eec479b6da4fa367974d9b40b7f788a6",
-    "Becoming": "652b8f21e469276f002e80b7720f6fefe21d6731a67f860cb6a3e1717c5a6abb"
+    "Becoming": "189b0f6c081b32967cc4f3d86cfb620e33915071bc953777e3acad57e08cb648"
   },
   "checker_sha256": {
-    "check_becoming.py": "33a538c2ae6c79d823ddfc2b80505f3b9f070f961b0f9691fa953d150bc52a13",
+    "check_becoming.py": "0ebcb6811d7d311c267be7f6f0da81c1b4d3951fb651a076579d1edea3e575d9",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
   "runner_sha256": "108b7211a0d5703b245ba274d707b9573db802374d346da8a7cc14ae4c1c9d81",
   "source_commit": {
-    "main": "187fd25d8f8e178da9ebf391f615dcc16b04d31f",
+    "main": "6e3feb8e5e8055d6a36cd0572e4dbc03d938270f",
     "copied": [
-      "Becoming.CatalyticBlockViability.lean",
-      "Becoming.CatalyticDiagonal.lean",
+      "Becoming.PassThroughDiscovery.lean",
       "Becoming.lean",
       "check_becoming.py"
     ]
@@ -3664,19 +3669,13 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "Becoming.CatalyticDiagonal.log",
-      "BecomingCatalyticDiagonalAxiomAudit.log",
-      "BecomingCatalyticDiagonalSignatures.log",
-      "Becoming.CatalyticBlockViability.log",
-      "BecomingCatalyticBlockViabilityAxiomAudit.log",
-      "BecomingCatalyticBlockViabilitySignatures.log",
+      "BecomingPassThroughDiscoverySignatures.log",
       "Becoming.log",
       "BecomingAxiomAudit.log",
       "BecomingSignatures.log",
       "EnvironmentAudit.log",
       "Controls.log",
-      "Becoming.CatalyticDiagonal.PreludeOnly.log",
-      "Becoming.CatalyticBlockViability.PreludeOnly.log",
+      "Becoming.PassThroughDiscovery.PreludeOnly.log",
       "Becoming.PreludeOnly.log"
     ],
     "reused": {
@@ -10616,6 +10615,38 @@
         "utc": "20261201T125030.352388Z",
         "retained": "scratch build, not retained: /Users/ren/.gemini/antigravity/brain/3b216370-d141-47c7-b2f4-f5311e16d01e/scratch/lg5c-overlay"
       },
+      "Becoming.CatalyticDiagonal.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
+      "BecomingCatalyticDiagonalAxiomAudit.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
+      "BecomingCatalyticDiagonalSignatures.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
+      "Becoming.CatalyticBlockViability.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
+      "BecomingCatalyticBlockViabilityAxiomAudit.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
+      "BecomingCatalyticBlockViabilitySignatures.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
+      "Becoming.PassThroughDiscovery.log": {
+        "utc": "20261202T134821.626872Z",
+        "retained": "scratch build, not retained: /Users/ren/theories/.claude/worktrees/passthrough-discovery/experiments/integrated-correction/general-framework/generative-basis/lean/becoming"
+      },
+      "BecomingPassThroughDiscoveryAxiomAudit.log": {
+        "utc": "20261202T134821.626872Z",
+        "retained": "scratch build, not retained: /Users/ren/theories/.claude/worktrees/passthrough-discovery/experiments/integrated-correction/general-framework/generative-basis/lean/becoming"
+      },
       "Becoming.SeedReach.log": {
         "utc": "20261201T132058.226185Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261201T132058.226185Z"
@@ -13160,6 +13191,14 @@
         "utc": "20261201T125030.352388Z",
         "retained": "scratch build, not retained: /Users/ren/.gemini/antigravity/brain/3b216370-d141-47c7-b2f4-f5311e16d01e/scratch/lg5c-overlay"
       },
+      "Becoming.CatalyticDiagonal.PreludeOnly.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
+      "Becoming.CatalyticBlockViability.PreludeOnly.log": {
+        "utc": "20261202T130650.810973Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261202T130650.810973Z"
+      },
       "Becoming.SeedReach.PreludeOnly.log": {
         "utc": "20261201T132058.226185Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261201T132058.226185Z"
@@ -14978,6 +15017,9 @@
       "Becoming.CatalyticBlockViability.log": "93acf3b3212c8f932701a80656b4d9aaf5cc9a3d5fac2d492c91612b5c6a3f6c",
       "BecomingCatalyticBlockViabilityAxiomAudit.log": "c509195e7b3a584ca7dbe70c6eff15faf7a7826466b2bde7816afb89bfedbd0b",
       "BecomingCatalyticBlockViabilitySignatures.log": "def9b2cbd47d54fcd91a9f3a5d049856aa9e70d9311604378c2f9baef470edee",
+      "Becoming.PassThroughDiscovery.log": "d5212e9e1de354b7882bcfa3094c0ac6b8a7b732a09db83727cc0141d8773a55",
+      "BecomingPassThroughDiscoveryAxiomAudit.log": "d78c7ca9137d9c86225da25d19d4913debe7e6e51d7e0a4fd70dbd23eade2f12",
+      "BecomingPassThroughDiscoverySignatures.log": "80fc41458e8342aceb697b92dcb13ac9721234ecf6d76a21d3c33bb4493e98b0",
       "Becoming.SeedReach.log": "006c07b27dc8f03e694606a55c12facadf62c888023188d89fd75a7d55c6ae0a",
       "BecomingSeedReachAxiomAudit.log": "269a6b1709c66a979b1c3c785b28117e5bc1599c38d6062fdc379c35d3c3a812",
       "BecomingSeedReachSignatures.log": "c2dc764c4623c156f9eb1a82803687d8e37aab45ccbf3b0f4e07aec195ef1b53",
@@ -15035,11 +15077,11 @@
       "Becoming.SinkTriangleFirings.log": "19123ff2bc18a0a56447974c72f8fe817eb8c411f04ea0c4407bd5a9e95a65c3",
       "BecomingSinkTriangleFiringsAxiomAudit.log": "1dd176548d98fa989047f739c60cd6f91cf32553ff789a399cee3c7a48bd0080",
       "BecomingSinkTriangleFiringsSignatures.log": "5015deda6dca0ed386818b26ccc2bfd2b2fc4bb251677accd3adfb84a9790618",
-      "Becoming.log": "cdda03d7578ef48b8d13f8f93cd20b025e25031934de7d26016d3e3d56e21643",
-      "BecomingAxiomAudit.log": "83f45ab6c8609318d435a10308922cca1aa826e33460e99c30c4392ed30d29ca",
-      "BecomingSignatures.log": "d28cf2fa73e381adcf1a68f1156ce0d0700d8c9bd9aa03148156b4e36ad44301",
-      "EnvironmentAudit.log": "4929011cf99e0127ed677edc88d5cff8fb75ef9e413bbfe9b3e8ccbcda0fec89",
-      "Controls.log": "de1374321bac244b0e6bab51f1f1af1f689359c57343119972abf4bbbc44d3c6",
+      "Becoming.log": "2a8c6c42c357546fc8ac5854862418cfdca58a5f188f8279f185d59300919eb1",
+      "BecomingAxiomAudit.log": "2ff3be1fa6f4a1ffa4212c75629022ba75fd7262f2ef9f51fda88c276c179e32",
+      "BecomingSignatures.log": "e0b0455e1634be6e2b607a4a5dd81a83ed56cdd74f0b54f4abc319667f720875",
+      "EnvironmentAudit.log": "56860ea02e97317ceb9c6d6e06ac2781303164300a0a3e0e094c7879604698a7",
+      "Controls.log": "42393e62d8ae031db761069100318c7480bbdf2e774452f7303ef4b98cc39307",
       "Becoming.Grammar.PreludeOnly.log": "0daf9af453ffe924882df413226db314f97662647ea617af3f24d6bdac40bdd1",
       "Becoming.GrammarReadings.PreludeOnly.log": "67facfb3ac2b73df2f262f7652440851d8ca949ccd7e1eb1ce49df417d3a87c9",
       "Becoming.GrammarMap.PreludeOnly.log": "8ec6a9eb042697f55c91ae13e5f0f44c75e612a94f259e87054bf184ef3540ab",
@@ -15621,6 +15663,7 @@
       "Becoming.ReadingsSelected.PreludeOnly.log": "b24258bbc522c3f692981ce0d0577129a3b9d7eece89a62562c4578f631c6697",
       "Becoming.CatalyticDiagonal.PreludeOnly.log": "8183a6aaae6662abc4f48bc6447064c5ec8f2514282962a30cebca8527f7e875",
       "Becoming.CatalyticBlockViability.PreludeOnly.log": "22480da5d6799a42529cf4ff3e9e1c39ddcb08b8b14f06f67e407ec01d4853ac",
+      "Becoming.PassThroughDiscovery.PreludeOnly.log": "411343829391af33ebb39668163d5c954725de23b0312b5874e477848620b443",
       "Becoming.SeedReach.PreludeOnly.log": "74594fb96dbc5681a267c6bf9b5e925f8781d5a761778b03e508f4cfb0c991a5",
       "Becoming.ScopedReach.PreludeOnly.log": "312eaaf80bd9db3c9dbc29d968ab1ee366f4ae1ed18c4028ec771cdaff8e0c94",
       "Becoming.Hexagrams.PreludeOnly.log": "f696f41f82be2af8f3906f2673207047fba3cb347e5fc722da12831037e47527",
@@ -15640,26 +15683,20 @@
       "Becoming.RuleRebuilding.PreludeOnly.log": "f28763facbc7cd5572aebaf3db9b6dbe5200368bcc3bff1ab375f831644b1d06",
       "Becoming.ResponseLearning.PreludeOnly.log": "4376c4bb26c7a9effb86d2c70406c478246ffd3e436869773868aae62940dd1b",
       "Becoming.SinkTriangleFirings.PreludeOnly.log": "e6ed4f7c30df0419e425934a324a76fcfed3ad003908321769aadfc2dc107d4c",
-      "Becoming.PreludeOnly.log": "532be95350b312dcfa175ec54e77cd5a97d4fe008c4788b12f53497f2382c4be"
+      "Becoming.PreludeOnly.log": "4389dd95548cb3a926175f432b745a6688721ed12c82333a2787a22d03d6d7a8"
     },
     "seconds": {
-      "version.log": 0.05,
-      "Becoming.CatalyticDiagonal.log": 0.883,
-      "BecomingCatalyticDiagonalAxiomAudit.log": 0.515,
-      "BecomingCatalyticDiagonalSignatures.log": 0.551,
-      "Becoming.CatalyticBlockViability.log": 1.406,
-      "BecomingCatalyticBlockViabilityAxiomAudit.log": 0.507,
-      "BecomingCatalyticBlockViabilitySignatures.log": 0.568,
-      "Becoming.log": 0.6,
-      "BecomingAxiomAudit.log": 0.64,
-      "BecomingSignatures.log": 0.622,
-      "EnvironmentAudit.log": 1.863,
-      "Controls.log": 0.629,
-      "Becoming.CatalyticDiagonal.PreludeOnly.log": 0.818,
-      "Becoming.CatalyticBlockViability.PreludeOnly.log": 1.224,
-      "Becoming.PreludeOnly.log": 0.524
+      "version.log": 0.051,
+      "BecomingPassThroughDiscoverySignatures.log": 0.869,
+      "Becoming.log": 1.284,
+      "BecomingAxiomAudit.log": 1.045,
+      "BecomingSignatures.log": 1.04,
+      "EnvironmentAudit.log": 3.203,
+      "Controls.log": 1.096,
+      "Becoming.PassThroughDiscovery.PreludeOnly.log": 0.944,
+      "Becoming.PreludeOnly.log": 1.275
     },
-    "wall_seconds": 6.414
+    "wall_seconds": 7.729
   },
   "superseded_modules": {
     "AcquiredCorrection": {
@@ -16297,6 +16334,7 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -16493,6 +16531,7 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -16666,6 +16705,7 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -18077,6 +18117,7 @@
     "Becoming.ReadingsSelected": 98,
     "Becoming.CatalyticDiagonal": 76,
     "Becoming.CatalyticBlockViability": 128,
+    "Becoming.PassThroughDiscovery": 146,
     "Becoming.SeedReach": 31,
     "Becoming.ScopedReach": 60,
     "Becoming.Hexagrams": 205,
@@ -19432,6 +19473,18 @@
       "propext"
     ],
     "Becoming.ReadingsSelected.Carried.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.PassThroughDiscovery.EpisodeStart.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.PassThroughDiscovery.HistoryPolicy.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.PassThroughDiscovery.HandoffState.mk.injEq": [
+      "propext"
+    ],
+    "Becoming.PassThroughDiscovery.DiscoveryConfig.mk.injEq": [
       "propext"
     ],
     "Becoming.Hexagram.mk.injEq": [
@@ -215533,6 +215586,217 @@
       "kernel_checked": true
     },
     {
+      "module": "Becoming.PassThroughDiscovery",
+      "spine": true,
+      "layer": "core",
+      "theorems": 17,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.applyStack"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.foldl_append_pure"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.applyStack_append"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.bottleneck_merges_deep"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.bottleneck_refutes_deep_uniform"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.augmentWithCopy"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.copy_preserves_fiber"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.redundant_copy_cannot_restore_uniform"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.augmentWithBypass"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.bypass_restores_uniform_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.bypass_separates_conflict"
+        },
+        {
+          "kind": "inductive",
+          "name": "Becoming.PassThroughDiscovery.ProbeAct"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.PassThroughDiscovery.DiscoveryConfig"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.PassThroughDiscovery.EpisodeStart"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.tick0Obs"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.probeReading"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.probeReserveDraw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.targetResponse"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.terminalDraw"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.startReserve"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.totalEpisodeDraw"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.PassThroughDiscovery.HandoffState"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.runTick0"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.visibleHistory"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.eraseProbeSample"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.PassThroughDiscovery.HistoryPolicy"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.EpisodeWin"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.UniformHistoryWin"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.PassThroughDiscovery.HeadroomAdequate"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.standardDiscoveryConfig"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.standardDiscoveryConfig_adequate"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.always_probe_fails_nominal"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.passive_fails_split"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.redundant_probe_fails_split"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.PassThroughDiscovery.endogenousDiscoveryPolicy"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.endogenous_discovery_wins"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.discovery_headroom_cliff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.exists_uniform_win_iff_split_fits"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.handoff_erasure_refutes"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.PassThroughDiscovery.endogenous_discovery_handoff_separation"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.PassThroughDiscovery.applyStack": [],
+        "Becoming.PassThroughDiscovery.foldl_append_pure": [],
+        "Becoming.PassThroughDiscovery.applyStack_append": [],
+        "Becoming.PassThroughDiscovery.bottleneck_merges_deep": [],
+        "Becoming.PassThroughDiscovery.bottleneck_refutes_deep_uniform": [],
+        "Becoming.PassThroughDiscovery.augmentWithCopy": [],
+        "Becoming.PassThroughDiscovery.copy_preserves_fiber": [],
+        "Becoming.PassThroughDiscovery.redundant_copy_cannot_restore_uniform": [],
+        "Becoming.PassThroughDiscovery.augmentWithBypass": [],
+        "Becoming.PassThroughDiscovery.bypass_restores_uniform_iff": [],
+        "Becoming.PassThroughDiscovery.bypass_separates_conflict": [],
+        "Becoming.PassThroughDiscovery.ProbeAct": [],
+        "Becoming.PassThroughDiscovery.DiscoveryConfig": [],
+        "Becoming.PassThroughDiscovery.EpisodeStart": [],
+        "Becoming.PassThroughDiscovery.tick0Obs": [],
+        "Becoming.PassThroughDiscovery.probeReading": [],
+        "Becoming.PassThroughDiscovery.probeReserveDraw": [],
+        "Becoming.PassThroughDiscovery.targetResponse": [],
+        "Becoming.PassThroughDiscovery.terminalDraw": [],
+        "Becoming.PassThroughDiscovery.startReserve": [],
+        "Becoming.PassThroughDiscovery.totalEpisodeDraw": [],
+        "Becoming.PassThroughDiscovery.HandoffState": [],
+        "Becoming.PassThroughDiscovery.runTick0": [],
+        "Becoming.PassThroughDiscovery.visibleHistory": [],
+        "Becoming.PassThroughDiscovery.eraseProbeSample": [],
+        "Becoming.PassThroughDiscovery.HistoryPolicy": [],
+        "Becoming.PassThroughDiscovery.EpisodeWin": [],
+        "Becoming.PassThroughDiscovery.UniformHistoryWin": [],
+        "Becoming.PassThroughDiscovery.HeadroomAdequate": [],
+        "Becoming.PassThroughDiscovery.standardDiscoveryConfig": [],
+        "Becoming.PassThroughDiscovery.standardDiscoveryConfig_adequate": [],
+        "Becoming.PassThroughDiscovery.always_probe_fails_nominal": [],
+        "Becoming.PassThroughDiscovery.passive_fails_split": [],
+        "Becoming.PassThroughDiscovery.redundant_probe_fails_split": [],
+        "Becoming.PassThroughDiscovery.endogenousDiscoveryPolicy": [],
+        "Becoming.PassThroughDiscovery.endogenous_discovery_wins": [],
+        "Becoming.PassThroughDiscovery.discovery_headroom_cliff": [],
+        "Becoming.PassThroughDiscovery.exists_uniform_win_iff_split_fits": [],
+        "Becoming.PassThroughDiscovery.handoff_erasure_refutes": [],
+        "Becoming.PassThroughDiscovery.endogenous_discovery_handoff_separation": []
+      },
+      "kernel_checked": true
+    },
+    {
       "module": "Becoming.SeedReach",
       "spine": true,
       "layer": "application",
@@ -223602,32 +223866,22 @@
     }
   ],
   "artifact_sha256": {
-    "Becoming.CatalyticBlockViability.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.CatalyticBlockViability.lean": "3960bbc8f3e37fb77836a936737bb68535d72cddd775705510de7145e76df737",
-    "Becoming.CatalyticBlockViability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.CatalyticDiagonal.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.CatalyticDiagonal.lean": "fbc1e4c295215b93aac3f39c403c7ffade6ba76119a0240e11eaee48c6c42b49",
-    "Becoming.CatalyticDiagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.PassThroughDiscovery.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.PassThroughDiscovery.lean": "ff4c8774a661159e2e0a67218f79cf0bb70505247bb6f550c8d140b5fa1100ce",
     "Becoming.PreludeOnly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.lean": "652b8f21e469276f002e80b7720f6fefe21d6731a67f860cb6a3e1717c5a6abb",
+    "Becoming.lean": "189b0f6c081b32967cc4f3d86cfb620e33915071bc953777e3acad57e08cb648",
     "Becoming.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "BecomingAxiomAudit.lean": "2a7bf199bf7a79a47a4f3057083c0b43f6c30c82bbab52299d38d436c6077bcb",
     "BecomingAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "BecomingCatalyticBlockViabilityAxiomAudit.lean": "5d58dbf55dd723c1256102c17f3e3cc2840cf8bde9512777dab8a2def18d5fc4",
-    "BecomingCatalyticBlockViabilityAxiomAudit.log": "32e7238c2af2aa283eac27a7d2fb16c5f91af7d7950b2d90253ee0253be1c744",
-    "BecomingCatalyticBlockViabilitySignatures.lean": "aa03384d91a5306cdcd31dec0e40f41fc16d82b007c0bfd262ddbfcfcd776f61",
-    "BecomingCatalyticBlockViabilitySignatures.log": "1df2ad93e01e8de5c3299b786b7239901f782edb763388d3f227eb8fbf18cd8d",
-    "BecomingCatalyticDiagonalAxiomAudit.lean": "ca31dbc4884d02a5817c2156bc15ffc8a5b803f635a836ecd186cce1887737a1",
-    "BecomingCatalyticDiagonalAxiomAudit.log": "04327fdbc5ba7cd513ee656922129126f9008e7cb9661783e32d492cd2ffde07",
-    "BecomingCatalyticDiagonalSignatures.lean": "075ac8786151b2610cc28cb94c4d94e5f2cb560869b1144ca3b68e569e1294b5",
-    "BecomingCatalyticDiagonalSignatures.log": "b2be39a9df32b9ab94f0c9d1c3036dd672eae7fc47cb8348a835ef8448a9e004",
+    "BecomingPassThroughDiscoverySignatures.lean": "62ea2c893a507da878e93df49d9907856bbc90ab6e93b0df7a50266d7b02fd24",
+    "BecomingPassThroughDiscoverySignatures.log": "2b808f1693783c7014c67ef2e64f36082b27e4be45f3fccef0733829700b81f5",
     "BecomingSignatures.lean": "2a7bf199bf7a79a47a4f3057083c0b43f6c30c82bbab52299d38d436c6077bcb",
     "BecomingSignatures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Controls.lean": "b6d4d1772f4c923833bc713f3b9f170a10ef362d699f4b854401adb21fe22f57",
     "Controls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "EnvironmentAudit.lean": "64ae2a827cc01d3f8a6a02cb006b67fac1181dbc07b829ae54ba67de9d130dbb",
-    "EnvironmentAudit.log": "9b5c6c6947041c33125ffb9652021d5a7be4f01499c5f760b81ea3e2b8581e66",
-    "check_becoming.py": "33a538c2ae6c79d823ddfc2b80505f3b9f070f961b0f9691fa953d150bc52a13",
+    "EnvironmentAudit.lean": "112683b4ed6aed9e17d9537cc4b625a37beba1614e14c4703532ac221c6c0106",
+    "EnvironmentAudit.log": "f0b8235c2a9bb2e729c527dd1dd10b955625efbded84042b956fcb7f043bd74e",
+    "check_becoming.py": "0ebcb6811d7d311c267be7f6f0da81c1b4d3951fb651a076579d1edea3e575d9",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
