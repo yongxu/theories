@@ -28,4 +28,8 @@ While the formal verification was running, Ren added a note on symbol-basis repr
 
 > 我不说很确定 - 你分析一下
 
-Reading (AI-written): Authorizes Row `MC1` (`MultiLevelCodes`) to formalize the multi-level optimal communication code kernel (minimal quotient optimality and universal property, communication sweet-spot sandwich, exponential flat-vocabulary wall vs. compositional nucleus, semantic decoupling phase transition, evolutionary lock-in, strategic cheap-talk resolution collapse, active private probe recovery, open non-sealing, and Firewall-2 independence) in Lean 4 before empirical simulation and conceptual refinement, and introduces the glyph-first + math/logic conceptual specification (`MULTI-LEVEL-CODES-GLYPH-KERNEL.zh.md`).
+After reviewing the four-phase plan (Phase 1 `MC2` kernel extensions & `DL2` 30-root alignment, Phase 2 `MC3` pre-registered evolutionary simulation lab, Phase 3 cross-domain universality, Phase 4 Paper 6 + cross-model review), Ren approved starting execution:
+
+> 好的！认可
+
+Reading (AI-written): Authorizes Row `MC1` (`MultiLevelCodes`), Row `MC2` (`MultiLevelCodes.Learning` + `DL2` 30-root glyph alignment), and Row `MC3` (`experiments/multi-level-codes-lab/` pre-registered simulation lab) locally in worktree `.claude/worktrees/mc1-multilevel-codes`.
