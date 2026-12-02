@@ -52,7 +52,7 @@ NATIVE_CJK_ABBREV_RE = re.compile(
     r"^[ \t]*(?:(?:private|protected|noncomputable|local|scoped)\s+)*abbrev\s+«([^»]+)»",
     re.MULTILINE,
 )
-NATIVE_MIRROR_RE = re.compile(r"^[ \t]*abbrev\s+([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*@«([^»]+)»", re.MULTILINE)
+NATIVE_MIRROR_RE = re.compile(r"^[ \t]*abbrev\s+([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*@«([^»]+)»\s*$", re.MULTILINE)
 NATIVE_EN_NS_BLOCK_RE = re.compile(
     r"namespace\s+(?:Daoli\.)?EN\.(?:Core|Periphery|Synthesis)\b(.*?)end\s+(?:Daoli\.)?EN\.(?:Core|Periphery|Synthesis)\b",
     re.DOTALL,
@@ -976,8 +976,15 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                     f"SHA-256 mismatch for {rel_path}: receipt={rec_entry.get('sha256')} != disk={actual_sha} "
                     f"(re-run daoli-l2/check_daoli_native.py --write-receipt)"
                 )
-            if not rec_entry.get("type_pins_verified") or not rec_entry.get("warning_as_error") or not rec_entry.get("env_audit_passed"):
-                errors.append(f"Receipt for {rel_path} missing type_pins_verified / warning_as_error / env_audit_passed")
+            if (
+                not rec_entry.get("type_pins_verified")
+                or not rec_entry.get("warning_as_error")
+                or not rec_entry.get("env_audit_passed")
+                or not rec_entry.get("kernel_collect_axioms")
+            ):
+                errors.append(
+                    f"Receipt for {rel_path} missing type_pins_verified / warning_as_error / env_audit_passed / kernel_collect_axioms"
+                )
             if rec_entry.get("expected_axiom_profile") != expected_file_ax:
                 errors.append(
                     f"Receipt axiom profile mismatch for {rel_path}: {rec_entry.get('expected_axiom_profile')!r}"

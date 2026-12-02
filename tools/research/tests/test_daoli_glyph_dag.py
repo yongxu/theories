@@ -301,6 +301,15 @@ class DaoliGlyphDagTests(unittest.TestCase):
         )
         self.assertTrue(any("extra/unmapped declaration(s) inside Daoli.EN.*" in e for e in errs_xen), errs_xen)
 
+        # 13. Specialized ASCII mirror `abbrev closed_along_closure := @«闭即所闭» Unit` must be caught
+        errs_spec = run_with_mutated_core(
+            lambda s: s.replace("abbrev closed_along_closure := @«闭即所闭»", "abbrev closed_along_closure := @«闭即所闭» Unit", 1)
+        )
+        self.assertTrue(
+            any("extra/unmapped declaration(s) inside Daoli.EN.*" in e or "ascii_mirror mismatch" in e for e in errs_spec),
+            errs_spec,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

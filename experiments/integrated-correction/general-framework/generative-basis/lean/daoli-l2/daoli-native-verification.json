@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "passed",
-  "verified_utc": "2026-12-02T22:13:37Z",
+  "verified_utc": "2026-12-02T22:24:53Z",
   "total_theorems": 61,
   "files": {
     "daoli-l2/DaoliNativeKernel.lean": {
@@ -12,7 +12,9 @@
       "theorem_count": 41,
       "env_modules_count": 1500,
       "env_decls_audited": 227,
+      "mirrors_verified": 41,
       "env_audit_passed": true,
+      "kernel_collect_axioms": true,
       "type_pins_verified": true,
       "warning_as_error": true,
       "axioms": {
@@ -66,59 +68,61 @@
       "theorem_count": 10,
       "env_modules_count": 5692,
       "env_decls_audited": 85,
+      "mirrors_verified": 10,
       "env_audit_passed": true,
+      "kernel_collect_axioms": true,
       "type_pins_verified": true,
       "warning_as_error": true,
       "axioms": {
         "正渠不增距": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "非易孤不可传": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "对易即相通": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "非易实证": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "无差确可挽": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "险差即熵": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "潜即熵差": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "趋拐缓升": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "小耦环守核": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "逾耦环必逸": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ]
       }
     },
@@ -129,59 +133,61 @@
       "theorem_count": 10,
       "env_modules_count": 5640,
       "env_decls_audited": 80,
+      "mirrors_verified": 10,
       "env_audit_passed": true,
+      "kernel_collect_axioms": true,
       "type_pins_verified": true,
       "warning_as_error": true,
       "axioms": {
         "守信即有策": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "余足探乃守": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "自复即共衡": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "单偏止多偏": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "折足自协": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "正鞅随限误": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "止时下界熵": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "势障限穿率": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "协步界守核": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ],
         "逾步必逸": [
-          "propext",
           "Classical.choice",
-          "Quot.sound"
+          "Quot.sound",
+          "propext"
         ]
       }
     }
