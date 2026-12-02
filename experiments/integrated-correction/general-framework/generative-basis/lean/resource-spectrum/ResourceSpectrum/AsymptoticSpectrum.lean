@@ -2296,6 +2296,17 @@ theorem spectrum_nonempty_iff {α : Type u} (R : ResourceOrder α) :
       rw [locOf_add, hφ₀Dual.2.1]
     · exact dualConeSet_mono hφ₀Dual ((locLe_iff_sub_mem_locCone R _ _).mpr (locOf_mono R hab))
 
+/-- **Collapsing Spectrum Empty (`collapsing_spectrum_empty`):**
+if `R` collapses (`¬ R.NonCollapsing`, i.e., `1 ≤ 0`), then `spectralSet R = ∅`. -/
+theorem collapsing_spectrum_empty {α : Type u} (R : ResourceOrder α) (hCol : ¬ R.NonCollapsing) :
+    spectralSet R = ∅ := by
+  rw [Set.eq_empty_iff_forall_notMem]
+  intro f hf
+  have hPhi := SpectralPoint.ofMem hf
+  have hLe := hPhi.mono (not_not.mp hCol)
+  rw [hPhi.map_one, hPhi.map_zero] at hLe
+  linarith
+
 theorem ResourceOrder.nsmul_npow_le_of_nsmul_le {α : Type u} (R : ResourceOrder α)
     {k : ℕ} {X Y : α} (h : R.le (R.nsmul k X) (R.nsmul k Y)) :
     ∀ m : ℕ, 1 ≤ m → R.le (R.nsmul k (R.npow X m)) (R.nsmul k (R.npow Y m))
@@ -2318,14 +2329,15 @@ theorem ResourceOrder.nsmul_npow_le_of_nsmul_le {α : Type u} (R : ResourceOrder
     exact R.le_trans hStep1 hStep2
 
 /-- **Integer-Multiple Strict Comparison Certificate (`strict_comparison_integer_multiple`):**
-under `R.NonCollapsing`, if `f X < f Y` at every spectral point `f ∈ spectralSet R`, then there
-exists a positive integer `k > 0` such that `k • X ≤ k • Y` (without passing to powers
-`X^m ≤ K • Y^m`). -/
-theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α)
-    (hNC : R.NonCollapsing) (X Y : α)
+if `f X < f Y` at every spectral point `f ∈ spectralSet R`, then there exists a positive integer
+`k > 0` such that `k • X ≤ k • Y` (without passing to powers `X^m ≤ K • Y^m`; when `¬ R.NonCollapsing`,
+`k = 1` holds directly by collapse). -/
+theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) (X Y : α)
     (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :
     ∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y) := by
   classical
+  by_cases hNC : R.NonCollapsing
+  case neg => exact ⟨1, Nat.zero_lt_one, R.collapsing_le_all (not_not.mp hNC) _ _⟩
   let P₀ := partialRatFunOne R hNC
   have hOneP₀ : locOne R ∈ P₀.dom := partialRatFunOne_one_mem R hNC
   obtain ⟨φInit, hInitExt, hInitAdd, hInitSmul, hInitCone⟩ :=
@@ -2499,30 +2511,19 @@ theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α)
 
 /-- **Strassen–Fritz Positivstellensatz (Strict Comparison, OpenAI Lemma 2.2):**
 if `Φ(X) < Φ(Y)` at every spectral point `Φ ∈ spectralSet R`, then (via
-`strict_comparison_integer_multiple` when `R.NonCollapsing`, or collapse otherwise) there exists
-a positive integer multiplier `K > 0` such that `X^m ≤ K • Y^m` for all `m ≥ 1`, and in
-particular `AsymptoticLe R X Y`. -/
+`strict_comparison_integer_multiple`) there exists a positive integer multiplier `K > 0`
+such that `X^m ≤ K • Y^m` for all `m ≥ 1`, and in particular `AsymptoticLe R X Y`. -/
 theorem strassen_fritz_strict_comparison {α : Type u} (R : ResourceOrder α) (X Y : α)
     (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :
     (∃ K : ℕ, 0 < K ∧ ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) ∧
       AsymptoticLe R X Y := by
-  have hFromMul : ∀ K : ℕ, 0 < K →
-      (∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) →
-      (∃ K : ℕ, 0 < K ∧ ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul K (R.npow Y m))) ∧
-        AsymptoticLe R X Y := by
-    intro K hKpos hBound
-    refine ⟨⟨K, hKpos, hBound⟩, fun _ => K, fun _ => hKpos, ?_, hBound⟩
-    have hDiv : Filter.Tendsto (fun n : ℕ => Real.log (K : ℝ) / (n : ℝ)) Filter.atTop (nhds 0) :=
-      tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-    simpa [natLogRate] using hDiv
-  by_cases hNC : R.NonCollapsing
-  · obtain ⟨k, hkPos, hkLe⟩ := strict_comparison_integer_multiple R hNC X Y hStrict
-    refine hFromMul k hkPos fun m hm => ?_
-    have hPow := R.nsmul_npow_le_of_nsmul_le hkLe m hm
-    exact R.le_trans (R.le_nsmul (R.npow X m) hkPos) hPow
-  · have hAll : ∀ a b : α, R.le a b :=
-      R.collapsing_le_all (not_not.mp hNC)
-    exact hFromMul 1 Nat.zero_lt_one fun m _ => hAll (R.npow X m) (R.nsmul 1 (R.npow Y m))
+  obtain ⟨k, hkPos, hkLe⟩ := strict_comparison_integer_multiple R X Y hStrict
+  have hBound : ∀ m : ℕ, 1 ≤ m → R.le (R.npow X m) (R.nsmul k (R.npow Y m)) := fun m hm =>
+    R.le_trans (R.le_nsmul (R.npow X m) hkPos) (R.nsmul_npow_le_of_nsmul_le hkLe m hm)
+  refine ⟨⟨k, hkPos, hBound⟩, fun _ => k, fun _ => hkPos, ?_, hBound⟩
+  have hDiv : Filter.Tendsto (fun n : ℕ => Real.log (k : ℝ) / (n : ℝ)) Filter.atTop (nhds 0) :=
+    tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  simpa [natLogRate] using hDiv
 
 /-! ## 7. Donsker–Varadhan & Willems Proof-Term Joins -/
 

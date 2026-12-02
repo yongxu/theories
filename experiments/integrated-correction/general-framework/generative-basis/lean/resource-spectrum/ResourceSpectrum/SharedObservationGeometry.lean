@@ -25,21 +25,25 @@ Formalizes shared-observation rate geometry joined to `ResourceSpectrum.Asymptot
    `OperationalSpace.Distinguishability` and `Becoming.Viability.QuasiDist`.
 2. **Eq. (2.1) Steiner Gluing-Tree Sandwich & Submodularity (Proposition 5.2):**
    `GluingTree`, `diam_le_sharedDraw`, `sharedDraw_le_gluingTree`, `HasCopyingBound`,
-   `sharedDraw_submodular_of_copying`, and the unconditional `cutLabelSystem` realization.
+   `sharedDraw_submodular_of_copying` (deriving intersecting submodularity from the supplied
+   copying premise `HasCopyingBound`), and the unconditional concrete witness `cutLabelSystem`.
 3. **Euclidean Projection Width (`projWidth`) vs. Behrend Upper Bound:**
    - `projWidth` satisfies the **exact** 3-point half-perimeter identity
      `projWidth {a, b, c} = (d(a,b) + d(b,c) + d(a,c)) / 2` (`projWidth_triple_eq_half_perimeter`)
      and the Zero-Marginal-Cost Interior Observer Theorem (`projWidth_insert_convexComb_eq`).
-   - Behrend 3-AP coding (`HasSemiringThreeAPRestriction` → `HasThreeAPTriangleBound` via
-     `spectral_diag_log_scaling` and `Behrend.roth_lower_bound`) yields the **upper bound**
+   - Behrend 3-AP coding: `hasThreeAPTriangleBound_of_semiring` takes `HasSemiringThreeAPRestriction`
+     as a supplied premise (`threeAP_triangle_local_bijection` separately proves the finite
+     combinatorial bijection, not a concrete tensor restriction, and `treeExpLabelSystem_not_threeAPRestriction`
+     shows `HasSemiringThreeAPRestriction` is independent of `SpectralLabelSystem`), yielding
+     `HasThreeAPTriangleBound` via `spectral_diag_log_scaling` and the **upper bound**
      `sharedDraw {a, b, c} ≤ (wire a b + wire b c + wire a c) / 2`
-     (`sharedDraw_triple_le_half_perimeter`). As witnessed by the concrete Euclidean-diameter
-     counterexample `euclidDiamLabelSystem` (which satisfies `SharedLabelSystem`, matches
-     `euclidDist` on every pair, and satisfies `HasThreeAPTriangleBound`, yet achieves
-     `sharedDraw {eqTriV₁, eqTriV₂, eqTriV₃} = 1 < 3/2`), `SharedLabelSystem` +
-     `HasThreeAPTriangleBound` alone gives an upper bound `≤ P / 2` and does not force equality
-     `= P / 2`.
-4. **Classical Steiner (`√3`) vs. Coded Cycle (`3/2`) Separation & Viability Window:**
+     (`sharedDraw_triple_le_half_perimeter`, via `Behrend.roth_lower_bound`). As witnessed by the
+     concrete Euclidean-diameter counterexample `euclidDiamLabelSystem` (which satisfies
+     `SharedLabelSystem`, matches `euclidDist` on every pair, and satisfies
+     `HasThreeAPTriangleBound`, yet achieves `sharedDraw {eqTriV₁, eqTriV₂, eqTriV₃} = 1 < 3/2`),
+     `SharedLabelSystem` + `HasThreeAPTriangleBound` alone gives an upper bound `≤ P / 2` and does
+     not force equality `= P / 2`.
+4. **Classical Steiner (`√3`) vs. Conditional Coded Upper Bound (`≤ 3/2`) Separation & Viability Window:**
    `equilateral_steiner_ge_sqrt_three`, `equilateral_steiner_attained`,
    `coded_vs_steiner_strict_separation`, and `coded_viable_where_steiner_breaches_floor`.
 -/
@@ -419,9 +423,11 @@ structure HasCopyingBound {U : Type*} [DecidableEq U] (S : SharedLabelSystem U) 
   copy_mono : ∀ {A B : Finset U}, (A ∩ B).Nonempty →
     condDraw (A ∪ B) B ≤ condDraw A (A ∩ B)
 
-/-- **Submodularity from Copying Bound (OpenAI Prop. 5.2):**
-whenever `(A ∩ B).Nonempty` and `S` has a copying bound,
-`δ(A ∪ B) + δ(A ∩ B) ≤ δ(A) + δ(B)`. -/
+/-- **Intersecting Submodularity from Supplied Copying Bound (`sharedDraw_submodular_of_copying`):**
+derives intersecting submodularity `δ(A ∪ B) + δ(A ∩ B) ≤ δ(A) + δ(B)` (whenever
+`(A ∩ B).Nonempty`) from the supplied copying premise `C : HasCopyingBound S`, with
+`cutLabelSystem` (`cutLabelSystem_copyingBound` / `cutLabelSystem_submodular`) providing the
+unconditional concrete witness. -/
 theorem sharedDraw_submodular_of_copying {U : Type*} [DecidableEq U]
     {S : SharedLabelSystem U} (C : HasCopyingBound S) {A B : Finset U}
     (hInter : (A ∩ B).Nonempty) :
@@ -1180,9 +1186,11 @@ def HasSemiringThreeAPRestriction {α : Type u} {R : ResourceOrder α}
                (sys.diag {a, c} (3 * M)))
 
 /-- **Semiring-to-Behrend Join (`SpectralLabelSystem.hasThreeAPTriangleBound_of_semiring`):**
-using `spectral_diag_log_scaling`, any `SpectralLabelSystem` satisfying
-`HasSemiringThreeAPRestriction` lowers at every spectral point `Φ : SpectralPoint R` to
-`HasThreeAPTriangleBound (sys.toSharedLabelSystem Φ) a b c`. -/
+takes `HasSemiringThreeAPRestriction` as a supplied premise (`threeAP_triangle_local_bijection`
+separately proves the finite combinatorial bijection, not a concrete tensor restriction, and
+`treeExpLabelSystem_not_threeAPRestriction` shows `HasSemiringThreeAPRestriction` is independent
+of `SpectralLabelSystem`) and lowers it via `spectral_diag_log_scaling` at every spectral point
+`Φ : SpectralPoint R` to `HasThreeAPTriangleBound (sys.toSharedLabelSystem Φ) a b c`. -/
 theorem SpectralLabelSystem.hasThreeAPTriangleBound_of_semiring
     {α : Type u} {R : ResourceOrder α} {U : Type v} [DecidableEq U]
     (sys : SpectralLabelSystem R U) (Φ : SpectralPoint R) (a b c : U)
@@ -1274,7 +1282,88 @@ theorem SpectralLabelSystem.sharedDraw_triple_le_half_perimeter_of_semiring
   sharedDraw_triple_le_half_perimeter (sys.toSharedLabelSystem Φ) a b c
     (sys.hasThreeAPTriangleBound_of_semiring Φ a b c hRestr)
 
-/-! ## 6. Exact Classical Steiner (`√3`) vs. Coded Cycle (`3/2`) Separation & Viability Window -/
+/-- Independent countermodel showing `HasSemiringThreeAPRestriction` is a non-trivial premise
+not implied by `SpectralLabelSystem`: `diag A q = fun _ => if A.Nonempty then q ^ (A.card - 1) else 0`
+over `finNatResourceOrder 1` on `Fin 3`. -/
+def treeExpLabelSystem : SpectralLabelSystem (finNatResourceOrder 1) (Fin 3) where
+  diag A q := fun _ => if A.Nonempty then q ^ (A.card - 1) else 0
+  diag_singleton_le u {q} _ := fun _ => by simp [finNatResourceOrder]
+  diag_one_le {A q} hA hq := fun _ => by
+    rw [if_pos hA]
+    exact Nat.one_le_pow _ _ hq
+  diag_one_le_one {A} hA := fun _ => by
+    rw [if_pos hA]
+    simp [finNatResourceOrder]
+  diag_mul_alphabet {A q₁ q₂} hA _ _ := by
+    simp only [if_pos hA, mul_pow]
+    exact ⟨fun _ => le_rfl, fun _ => le_rfl⟩
+  diag_mono_alphabet {A q₁ q₂} hA _ hq := fun _ => by
+    rw [if_pos hA, if_pos hA]
+    exact Nat.pow_le_pow_left hq _
+  diag_mono_sites {A B q} hA hAB hq := fun _ => by
+    have hB : B.Nonempty := hA.mono hAB
+    rw [if_pos hA, if_pos hB]
+    exact Nat.pow_le_pow_right hq (Nat.sub_le_sub_right (Finset.card_le_card hAB) 1)
+  diag_glue {A B q} hInter hq := fun _ => by
+    have hA : A.Nonempty := hInter.mono Finset.inter_subset_left
+    have hB : B.Nonempty := hInter.mono Finset.inter_subset_right
+    have hAB : (A ∪ B).Nonempty := hA.mono Finset.subset_union_left
+    rw [if_pos hAB, if_pos hA, if_pos hB]
+    change q ^ ((A ∪ B).card - 1) ≤ q ^ (A.card - 1) * q ^ (B.card - 1)
+    rw [← pow_add]
+    apply Nat.pow_le_pow_right hq
+    have hUnion := Finset.card_union_add_card_inter A B
+    have hInterPos : 1 ≤ (A ∩ B).card := hInter.card_pos
+    have hAPos : 1 ≤ A.card := hA.card_pos
+    have hBPos : 1 ≤ B.card := hB.card_pos
+    omega
+
+theorem treeExpLabelSystem_wire_eq_one {u v : Fin 3} (huv : u ≠ v) :
+    (treeExpLabelSystem.toSharedLabelSystem (finNatCoordSpectralPoint 0)).wire u v = 1 := by
+  have hNe : ({u, v} : Finset (Fin 3)).Nonempty := Finset.insert_nonempty u _
+  change (if ({u, v} : Finset (Fin 3)).Nonempty then
+    Real.logb 2 ((finNatCoordSpectralPoint 0).eval (treeExpLabelSystem.diag {u, v} 2)) else 0) = 1
+  rw [if_pos hNe]
+  have hCard : ({u, v} : Finset (Fin 3)).card = 2 := Finset.card_pair huv
+  simp [treeExpLabelSystem, finNatCoordSpectralPoint, hNe, hCard]
+
+theorem treeExpLabelSystem_triple_eq_two :
+    (treeExpLabelSystem.toSharedLabelSystem (finNatCoordSpectralPoint 0)).sharedDraw
+      ({0, 1, 2} : Finset (Fin 3)) = 2 := by
+  have hNe : ({0, 1, 2} : Finset (Fin 3)).Nonempty := Finset.insert_nonempty 0 _
+  change (if ({0, 1, 2} : Finset (Fin 3)).Nonempty then
+    Real.logb 2 ((finNatCoordSpectralPoint 0).eval
+      (treeExpLabelSystem.diag ({0, 1, 2} : Finset (Fin 3)) 2)) else 0) = 2
+  rw [if_pos hNe]
+  have hCard : ({0, 1, 2} : Finset (Fin 3)).card = 3 := by decide
+  simp only [treeExpLabelSystem, finNatCoordSpectralPoint, if_pos hNe, hCard]
+  norm_num
+  unfold Real.logb
+  rw [show (4 : ℝ) = (2 : ℝ) ^ (2 : ℕ) by norm_num, Real.log_pow]
+  have hLog2Ne : Real.log 2 ≠ 0 := (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne'
+  field_simp [hLog2Ne]
+  norm_num
+
+/-- `treeExpLabelSystem` fails `HasSemiringThreeAPRestriction` on `{0, 1, 2}`, proving that
+`HasSemiringThreeAPRestriction` is a non-trivial hypothesis not implied by `SpectralLabelSystem`. -/
+theorem treeExpLabelSystem_not_threeAPRestriction :
+    ¬ HasSemiringThreeAPRestriction treeExpLabelSystem (0 : Fin 3) 1 2 := by
+  intro hRestr
+  have hBound := treeExpLabelSystem.sharedDraw_triple_le_half_perimeter_of_semiring
+    (finNatCoordSpectralPoint 0) 0 1 2 hRestr
+  have h01 : (treeExpLabelSystem.toSharedLabelSystem
+      (finNatCoordSpectralPoint 0)).wire 0 1 = 1 :=
+    treeExpLabelSystem_wire_eq_one (by decide)
+  have h12 : (treeExpLabelSystem.toSharedLabelSystem
+      (finNatCoordSpectralPoint 0)).wire 1 2 = 1 :=
+    treeExpLabelSystem_wire_eq_one (by decide)
+  have h02 : (treeExpLabelSystem.toSharedLabelSystem
+      (finNatCoordSpectralPoint 0)).wire 0 2 = 1 :=
+    treeExpLabelSystem_wire_eq_one (by decide)
+  rw [treeExpLabelSystem_triple_eq_two, h01, h12, h02] at hBound
+  linarith
+
+/-! ## 6. Exact Classical Steiner (`√3`) vs. Conditional Coded Upper Bound (`≤ 3/2`) Separation & Viability Window -/
 
 /-- First vertex `(0, 0)` of the unit equilateral triangle. -/
 noncomputable def eqTriV₁ : Fin 2 → ℝ := ![0, 0]

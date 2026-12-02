@@ -16,8 +16,11 @@ AI-written (`ResourceSpectrum` tamper suite, 2 December 2026) under `-O`-safe `u
 2. **Semantic Negative Tampers (`TestResourceSpectrumNegativeTampers`):**
    Each check verifies a compiling positive baseline alongside Lean kernel rejection of the
    falsified statement / dropped hypothesis:
-   - (1) Dropping `NonCollapsing` breaks `strict_comparison_integer_multiple` (and a collapsing
-     order has empty `spectralSet` and fails `NonCollapsing`).
+   - (1a) Collapsing `ResourceOrder` (`1 ≤ 0`) has empty `spectralSet` (`collapsing_spectrum_empty`)
+     and cannot inhabit `SpectralPoint` or `NonCollapsing`.
+   - (1b) Dropping strict spectral dominance breaks `strict_comparison_integer_multiple`
+     (incomparable `![2, 1]` and `![1, 2]` in `finNatResourceOrder 2` admit no `k > 0`
+     with `k • X ≤ k • Y`, and dropping `hStrict` from `strict_comparison_integer_multiple` fails).
    - (2) Dropping `ThreeAPFree` breaks `threeAP_triangle_local_bijection` (and `{0, 1, 2}` yields
      non-identical edge-sharing triples in `Finset.range 3 ×ˢ {0, 1, 2}`).
    - (3) `3/2 < √3` reversal (`√3 ≤ 3/2` / mutating `coded_vs_steiner_strict_separation`) fails.
@@ -177,25 +180,11 @@ class TestResourceSpectrumNegativeTampers(unittest.TestCase):
             f"{label} failed without Lean error:\n{combined}",
         )
 
-    def test_tamper_1_dropping_noncollapsing_breaks_integer_multiple(self) -> None:
-        pos_src = (
+    def test_tamper_1a_collapsing_order_cannot_have_spectral_point(self) -> None:
+        unit_order_def = (
             "import ResourceSpectrum.AsymptoticSpectrum\n"
             "open ResourceSpectrum.AsymptoticSpectrum\n"
-            "theorem pos_int_mult :\n"
-            "    let R := finNatResourceOrder 2\n"
-            "    let X : Fin 2 → ℕ := ![1, 2]\n"
-            "    let Y : Fin 2 → ℕ := ![2, 3]\n"
-            "    ∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y) :=\n"
-            "  strict_comparison_integer_multiple (finNatResourceOrder 2)\n"
-            "    (finNatResourceOrder_nonCollapsing (by omega)) ![1, 2] ![2, 3]\n"
-            "    finNatResourceOrder_strict_witness.2.1\n"
-        )
-        self._assert_compiles_cleanly("PosIntMult.lean", pos_src, "Integer multiple with NonCollapsing")
-
-        neg_collapse_src = (
-            "import ResourceSpectrum.AsymptoticSpectrum\n"
-            "open ResourceSpectrum.AsymptoticSpectrum\n"
-            "def trivialOrder : ResourceOrder Unit where\n"
+            "def unitCollapsingOrder : ResourceOrder Unit where\n"
             "  zero := ()\n"
             "  one := ()\n"
             "  add _ _ := ()\n"
@@ -221,9 +210,38 @@ class TestResourceSpectrumNegativeTampers(unittest.TestCase):
             "  mul_diff_le _ _ := trivial\n"
             "  add_le_cancel _ := trivial\n"
             "  archimedean _ := ⟨0, trivial⟩\n\n"
-            "theorem neg_trivial_noncollapsing : trivialOrder.NonCollapsing := by\n"
-            "  intro h\n"
-            "  exact h\n"
+        )
+        pos_src = (
+            unit_order_def
+            + "theorem pos_collapsing_empty :\n"
+            + "    ¬ unitCollapsingOrder.NonCollapsing ∧\n"
+            + "      spectralSet unitCollapsingOrder = ∅ := by\n"
+            + "  have hCol : ¬ unitCollapsingOrder.NonCollapsing := fun h => h trivial\n"
+            + "  exact ⟨hCol, collapsing_spectrum_empty unitCollapsingOrder hCol⟩\n"
+        )
+        self._assert_compiles_cleanly(
+            "PosCollapsingEmpty.lean",
+            pos_src,
+            "Collapsing unit order has empty spectralSet",
+        )
+
+        neg_spectral_point_src = (
+            unit_order_def
+            + "theorem neg_unit_spectral_point : Nonempty (SpectralPoint unitCollapsingOrder) := by\n"
+            + "  obtain ⟨f, hf⟩ := (spectrum_nonempty_iff unitCollapsingOrder).mpr (fun h => h)\n"
+            + "  exact ⟨SpectralPoint.ofMem hf⟩\n"
+        )
+        self._assert_rejected(
+            "NegUnitSpectralPoint.lean",
+            neg_spectral_point_src,
+            "Inhabiting SpectralPoint on collapsing unit order",
+        )
+
+        neg_collapse_src = (
+            unit_order_def
+            + "theorem neg_trivial_noncollapsing : unitCollapsingOrder.NonCollapsing := by\n"
+            + "  intro h\n"
+            + "  exact h\n"
         )
         self._assert_rejected(
             "NegTrivialNonCollapsing.lean",
@@ -231,13 +249,64 @@ class TestResourceSpectrumNegativeTampers(unittest.TestCase):
             "Claiming collapsing order satisfies NonCollapsing",
         )
 
-        old = "theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α)\n    (hNC : R.NonCollapsing) (X Y : α)"
-        new = "theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α)\n    (_hNC : True) (X Y : α)"
+    def test_tamper_1b_dropping_strict_spectral_order_breaks_integer_multiple(self) -> None:
+        pos_src = (
+            "import ResourceSpectrum.AsymptoticSpectrum\n"
+            "open ResourceSpectrum.AsymptoticSpectrum\n"
+            "theorem pos_int_mult :\n"
+            "    let R := finNatResourceOrder 2\n"
+            "    let X : Fin 2 → ℕ := ![1, 2]\n"
+            "    let Y : Fin 2 → ℕ := ![2, 3]\n"
+            "    ∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y) :=\n"
+            "  strict_comparison_integer_multiple (finNatResourceOrder 2)\n"
+            "    ![1, 2] ![2, 3] finNatResourceOrder_strict_witness.2.1\n\n"
+            "theorem pos_incomparable_no_int_mult :\n"
+            "    let R := finNatResourceOrder 2\n"
+            "    let X : Fin 2 → ℕ := ![2, 1]\n"
+            "    let Y : Fin 2 → ℕ := ![1, 2]\n"
+            "    ¬ (∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y)) := by\n"
+            "  intro R X Y\n"
+            "  rintro ⟨k, hkPos, hLe⟩\n"
+            "  have hΦ := (finNatCoordSpectralPoint (n := 2) 0).mono hLe\n"
+            "  rw [SpectralPoint.eval_nsmul, SpectralPoint.eval_nsmul] at hΦ\n"
+            "  have hkReal : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hkPos\n"
+            "  have hX0 : (finNatCoordSpectralPoint (n := 2) 0).eval X = 2 := by\n"
+            "    simp [finNatCoordSpectralPoint, X]\n"
+            "  have hY0 : (finNatCoordSpectralPoint (n := 2) 0).eval Y = 1 := by\n"
+            "    simp [finNatCoordSpectralPoint, Y]\n"
+            "  rw [hX0, hY0] at hΦ\n"
+            "  nlinarith\n"
+        )
+        self._assert_compiles_cleanly(
+            "PosIntMult.lean",
+            pos_src,
+            "Integer multiple with strict dominance and counter-witness for ![2, 1] vs ![1, 2]",
+        )
+
+        neg_incomp_src = (
+            "import ResourceSpectrum.AsymptoticSpectrum\n"
+            "open ResourceSpectrum.AsymptoticSpectrum\n"
+            "theorem neg_incomparable_int_mult :\n"
+            "    let R := finNatResourceOrder 2\n"
+            "    let X : Fin 2 → ℕ := ![2, 1]\n"
+            "    let Y : Fin 2 → ℕ := ![1, 2]\n"
+            "    ∃ k : ℕ, 0 < k ∧ R.le (R.nsmul k X) (R.nsmul k Y) := by\n"
+            "  refine ⟨1, Nat.zero_lt_one, fun i => ?_⟩\n"
+            "  fin_cases i <;> decide\n"
+        )
+        self._assert_rejected(
+            "NegIncomparableIntMult.lean",
+            neg_incomp_src,
+            "Integer multiple on incomparable ![2, 1] and ![1, 2]",
+        )
+
+        old = "theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) (X Y : α)\n    (hStrict : ∀ f ∈ spectralSet R, f X < f Y) :"
+        new = "theorem strict_comparison_integer_multiple {α : Type u} (R : ResourceOrder α) (X Y : α)\n    (_hStrict : True) :"
         self.assertEqual(self.asymp_source.count(old), 1)
         self._assert_rejected(
-            "AsympMutDropNonCollapsing.lean",
+            "AsympMutDropStrict.lean",
             self.asymp_source.replace(old, new, 1),
-            "Dropping NonCollapsing from strict_comparison_integer_multiple",
+            "Dropping hStrict from strict_comparison_integer_multiple",
         )
 
     def test_tamper_2_dropping_three_ap_free_breaks_triangle_bijection(self) -> None:
