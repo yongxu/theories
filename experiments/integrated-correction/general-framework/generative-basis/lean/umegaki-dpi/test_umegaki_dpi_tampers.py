@@ -209,6 +209,7 @@ class TestUmegakiDPISemanticTampers(unittest.TestCase):
         self.assertNotEqual(bad_superunital.returncode, 0)
         err_super = bad_superunital.stdout + bad_superunital.stderr
         self.assertIn("unsolved goals", err_super)
+        self.assertIn("⊢ 2 • 2 • 1 = 1", err_super)
         self.assertNotIn("unknown identifier", err_super)
 
         # Tamper 4: non-commuting witness plusState vs biasedQubitDiag(3/4) cannot have D = 0
