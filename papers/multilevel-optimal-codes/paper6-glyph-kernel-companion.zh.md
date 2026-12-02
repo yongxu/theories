@@ -33,7 +33,7 @@
 
 ## 二、九条核心定理式（`[前提] ⊢ 结论` 严格写明前提与边界）
 
-全部形式化内核归于 `MultiLevelCodes`（`102` 条机检定理 / `146` 项声明：零公理 `[]` 占 `Core` `59` 条 + `Learning` `26` 条；标准 Mathlib 公理占 `Dynamics` `17` 条）：
+全部形式化内核归于 `MultiLevelCodes`（`128` 条机检定理 / `182` 项声明：零公理 `[]` 占 `Core` `59` 条 + `Learning` `34` 条；标准 Mathlib 公理占 `Dynamics` `35` 条）：
 
 1. **商码唯一性（附截面与给定最小码前提）**  
    $[\mathrm{mc} : \mathrm{MinimalCanonicalCode}\ \mathrm{live}\ \Sigma,\; \mathrm{ExactSummary}\ \mathrm{live}\ q',\; q'(\mathrm{rep}'(\sigma')) = \sigma']$  
@@ -59,6 +59,7 @@
    - **有限样例记忆必盲：** $[|\mathrm{seen}| + 1 < (m+1)^k] \vdash \neg \mathrm{ExactSummary}(\mathrm{levelLive}\ k, \mathrm{memoCode})$；反之上，非平凡互异构造编码 `MultiLevelCodes.Learning.altBinaryEnc`（在原子 $2$ 处取 $3 \neq 2$）仅凭在 $\{0,1\}$ 一致即在 `allWords 4 1` 全部 $16$ 态上零样本精确对齐真值（`MultiLevelCodes.Learning.understanding_vs_memorizer_witness`）。  
    - **真正无前置传真假设的样本学习链：** 定义显式采样复原算子 `recIterEncode`；只要每代样本均覆全 `atomicExemplars m`（$m+1$ 项单原子样本），无需假设原子不失真即证全代精确存活（`MultiLevelCodes.Learning.sampled_iterated_learning_survives_forever`）；反之，只要随机遗漏任意两原子 $v_1 \neq v_2$，学习器即刻塌并至统一退避符并摧毁 `ExactSummary`（`MultiLevelCodes.Learning.learnCompEncode_collapses_on_two_omitted_atoms`）。  
    - **条件保留对照：** 在显式假设 `atom_transmitted` 前提下的条件延续结论见 `MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever`。
+   - **原子基核棘轮、随机几何衰减与共享基核启蒙（Row `MC5`）：** `MultiLevelCodes.Learning.atomic_homonym_ratchet`（`0` 公理）证明任意不同两原子于某代被遗漏且无外源注入时，即便后续全代补齐样本亦永久锁并至退避符并摧毁各层 `ExactSummary`；`MultiLevelCodes.Dynamics.random_sampling_survival_decays_geometrically` 证明固定抽样量下随机存活率 $(1-(m/(m+1))^N)^T$ 严格指数衰减至 $0$；`MultiLevelCodes.Learning.shared_nucleus_vs_position_specific_primer` 证明共享原子核仅需 $m+1$ 启蒙项（例 `3 < 9 < 27`，`MultiLevelCodes.Learning.shared_nucleus_witness_k3_m2`），严格少于分槽启蒙表 $k(m+1)$。
 
 6. **锁闭停驻与过粗强加之外源依赖**  
    $[r_n(i,m)=r_n(j,m)=f_2] \vdash \forall k,\; r_{n+k}(i,m)=f_2 \land f_2 \neq f_0 \land f_2 \neq f_1$；从强加前态 $X$（$X_i(m) \neq X_i(m')$）切入全群同采粗码 $c$（$c(m)=c(m')$）之运行 $r_n = \mathrm{impose}\ c\ X$，不仅当步抹除区分，且内外无保留则此后 $\forall k\,h,\; r_{n+k}(h,m)=r_{n+k}(h,m')$（`MultiLevelCodes.Core.shared_code_lockin_preserves_redundancy`、`MultiLevelCodes.Core.overcoarse_imposition_loses_and_needs_outside`、`MultiLevelCodes.Core.overcoarse_imposition_witness`）。
@@ -69,7 +70,8 @@
 
 8. **突击私探、等价偏置与单一开放扩展的耦合破封**  
    - `MultiLevelCodes.Core.private_probe_restores_honest_resolution` 证明对掩蔽表面政策**存在**可捕获之布尔突击挑战（存在性检出，非随机单抽必中，亦非完整群体恢复证明）。  
-   - `MultiLevelCodes.Dynamics.probed_quadratic_loss_effective_bias` 配平方恒等式揭示有效偏置 $b_{\mathrm{eff}} = b - p_{\mathrm{eff}}/2$：$2b \le p_{\mathrm{eff}}$ 时真值占优，而跨越 $1/4$ 门槛等价于 $2(b - 1/4) < p_{\mathrm{eff}}$（`MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff`）。  
+   - `MultiLevelCodes.Dynamics.probed_quadratic_loss_effective_bias` 配平方恒等式揭示有效偏置 $b_{\mathrm{eff}} = b - p_{\mathrm{eff}}/2$：$2b \le p_{\mathrm{eff}}$ 时真值占优，而跨越 $1/4$ 门槛等价于 $2(b - 1/4) < p_{\mathrm{eff}}$（`MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff`）。
+   - **突击私探全绝对值三区间定理与离散刀刃边界（Row `MC5`）：** 对含全绝对值惩罚 $L_S(s,a)=(a-(s+b))^2+\kappa|a-s|$ 之 `MultiLevelCodes.Dynamics.ProbedCSPartition` 精确确立三重相位：（i）$\kappa \le 2b - 1/2$ 仍完全塌缩为 `N=1` 废话（`MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold`）；（ii）$2b - 1/2 < \kappa < 2b$ 严格存在解像上限 $(2b-\kappa)N(N-1)<1$（如 `MC3` 点 `b=0.35, kappa=0.25` 必限 $N \le 2$：`MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two`）及闭式双区间均衡 $a_1 = 1/2 - 2b/(1+2\kappa)$（`MultiLevelCodes.Dynamics.probed_two_interval_exact_equilibrium`）；（iii）$2b \le \kappa$ 当且仅当严格全局真言（双向越界 $a \neq s$ 均劣于真报，`MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias`、`MultiLevelCodes.Dynamics.probed_global_truthful_iff`）。另证 `MultiLevelCodes.Dynamics.finite_grid_quarter_bias_knife_edge` 刻画有限 $G$ 点网格在 $k=1, b=1/4$ 的精准平局与 $1/4 < b$ 全塌缩。  
    - 在**同一条** `OpenOntology.RefiningExtension`（$O_1 \to O_2$）上，`MultiLevelCodes.Learning.symbol_refinement_repairs_blind_split` 由 `ext.obs_refines` 直接推出新码继承旧全数封闭证书、切分粗码盲区、并打破 `OpenOntology.SealingConstraint ext`（不再将静态永固宣称为「必亡」，而是证明有余量阶段总存非封死可扩台阶：`MultiLevelCodes.Core.living_symbol_system_cannot_seal`）。
 
 9. **Firewall 2 三前提非蕴涵律（不裁剪前提）**  
@@ -86,7 +88,17 @@
 |---|---|---|---|
 | **实验 A (`P-A1..A3`)** | **3/3 PASS** | `drift=10, λ=1 -> 0.0100`，`λ=5 -> 0.9938`；零漂 `λ=12 -> 0.0105`；锁定对照 `0.9907` vs. `0.0115` | 高漂移跨界群确于 $\lambda^*$ 锐翻，零漂永久驻留表层，且 `coord_bonus = 20.0` 造成极强迟滞锁定 |
 | **实验 B (`P-B1, P-B2 FAIL · P-B3 PASS`)** | **1/3 PASS** | `comp_full(9, 0.0) = 0.2037`，`comp_full(9, 0.05) = 0.0648`；高噪崩壁 `comp_full(6, 0.30) = 0.0574` | 无结构随机抽样下，单个指定 `(位, 值)` 遗漏率虽仅 $2.6\%$（$=(2/3)^9$），任一槽位出现遗漏之总概率却达 $\approx 21.59\%$；在无噪恒等初值模型下，遗漏原子跌落退避 `0` 即永久合并（Lean 定理 `learnCompEncode_collapses_on_two_omitted_atoms` 之精确实例）；**但一旦加入非零噪声**（如 `P-B2` 种子 `20950` 第 9 代），随机突变会将已合并位置 `[0,0,0]` 重新劈分为 `[2,0,0]`，故失败机制必须严格区分「无噪吸收合流」与「有噪误差重分」，且需区分仿真 9 位独立映射与 Lean 共享单核的区别；制度化原子词典覆盖是防遗漏的核心待验假说 |
-| **实验 C (`P-C1 PASS · P-C2, P-C3 FAIL`)** | **1/3 PASS** | `b=0 -> mse=0.001445 (7.75 符)`；`b=0.25 -> mse=0.081840 (1.60 符)`，`b=0.35, 0.50 -> mse=0.083325 (1.00 符)`；`b=0.35` 突击 `probed_mse=0.073725 (2.00 符)` | `b=0.25` 恰落 100 点网格临界平局边界 artifact 上；`b=0.35` 下固定惩罚权重 `0.25` 依 `b_eff = 0.35 - 0.125 = 0.225 < 1/4` 仅把偏置压至刚过 `1/4` 门限（对应 `active = 2.00`），远未达到压零真相阈值 `2b = 0.70`；**群体恢复尚属待证实验假说** |
+| **实验 C (`P-C1 PASS · P-C2, P-C3 FAIL`)** | **1/3 PASS** | `b=0 -> mse=0.001445 (7.75 符)`；`b=0.25 -> mse=0.081840 (1.60 符)`，`b=0.35, 0.50 -> mse=0.083325 (1.00 符)`；`b=0.35` 突击 `probed_mse=0.073725 (2.00 符)` | `b=0.25` 恰落 100 点网格临界平局边界 artifact 上；`b=0.35` 下固定惩罚权重 `0.25` 依 `b_eff = 0.35 - 0.125 = 0.225 < 1/4` 仅把偏置压至刚过 `1/4` 门限（对应 `active = 2.00`），远未达到压零真相阈值 `2b = 0.70` |
+
+### 二轮冻结实验（`MC3-R2`：`FREEZE-SPEC-R2.json`，`7/8 PASS · 1/8 FAIL` 如实保留）
+
+二轮冻结规格 `FREEZE-SPEC-R2.json`（SHA-256 `be3f99cfe1480120b2fcd1aefe0a5018130f2d9f1da95b1627e76e1dd84ef986`）在不触碰一轮任何记录的前提下，专门检验上述三项新机制定理：
+
+| 预测编号 | 实测判决 | 20 粒种子核心数据 | 理论对照与诚实留壁诊断 |
+|---|---|---|---|
+| `P-B2-1..3` (`Exp B2`) | **3/3 PASS** | `noise=0`: `pos_primer=1.0000` vs. `random=0.1333`；`noise=0.05`: `shared_primer=1.0000 (unseen=1.0000)` vs. `pos_primer=0.1241` vs. `random=0.0741` | 显式 3 词对角启蒙彻底消除无噪棘轮；含噪同预算（`cap=9`）下，共享核池化以 `3` 参胜 `9` 槽位 `+0.8759` |
+| `P-C2-1..3, P-C2-5` | **4/4 PASS** | `κ=0.0,0.15 -> act=1.00`；`κ=0.25 -> act=2.00 (mse=0.073725)`；`κ=0.60 -> act=2.00 (mse=0.044850)`；`b=0.25 -> act=1.35` vs. `b=0.26 -> act=1.00` | 精确复现 `κ ≤ 0.20` 塌缩、`(0.20, 0.70)` 上限封顶及 `G=100` 在 `b=1/4` 的刀刃跳变 |
+| `P-C2-4` ($\kappa \in \{0.70, 0.90\}$) | **FAIL**（留壁） | `κ=0.70`: `act=7.25, mse=0.035180`；`κ=0.90`: `act=7.60, mse=0.027509`（`act ≥ 6.0` 通过，`mse < 0.005` 未过） | $\kappa \ge 2b$ 确实跨越 `2 -> 7+` 活跃符分水岭，但绝对值折点处向左右两翼斜率极度不对称（右斜率 `0` 对左斜率 `-4b`），使随机初值异步最优响应停留在非对称局部极值（均方误 `0.028–0.035`） |
 
 ---
 

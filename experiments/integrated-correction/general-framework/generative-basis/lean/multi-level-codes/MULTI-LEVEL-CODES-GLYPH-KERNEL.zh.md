@@ -1,7 +1,7 @@
-# 多层级最优符号集合内核 · 字 × 数学/逻辑 双基线手册（Row `MC1 + MC2 + PP3`）
+# 多层级最优符号集合内核 · 字 × 数学/逻辑 双基线手册（Row `MC1 + MC2 + MC5 + PP3`）
 
 > **立据原则（对齐 Ren 与 `DL2` 四角色正典）：**  
-> 本手册服务于 `MultiLevelCodes`（`102` 条 Lean 4 机检定理 / `146` 项声明：零公理 `[]` 占 `Core` `59` 条与 `Learning` `26` 条；标准 Mathlib 公理占 `Dynamics` `17` 条）。凡已有 `DL2` 校验单字者直接使用单字并标明角色；原有歧义字（`扩` -> **`宽`**；禁用 `通` 复用）已全面对齐；无法以单字无歧义表达之领域结构与连续定量域直接采用数学/逻辑符号。
+> 本手册服务于 `MultiLevelCodes`（`128` 条 Lean 4 机检定理 / `182` 项声明：零公理 `[]` 占 `Core` `59` 条与 `Learning` `34` 条；标准 Mathlib 公理占 `Dynamics` `35` 条）。凡已有 `DL2` 校验单字者直接使用单字并标明角色；原有歧义字（`扩` -> **`宽`**；禁用 `通` 复用）已全面对齐；无法以单字无歧义表达之领域结构与连续定量域直接采用数学/逻辑符号。
 
 ---
 
@@ -39,5 +39,6 @@
    - 无前置传输假设的 `recIterEncode` 证明当且仅当每代样本覆盖 `atomicExemplars m` 时全代永存；遗漏两原子立即合流 collapse（`learnCompEncode_collapses_on_two_omitted_atoms`）。
 6. **锁闭停驻与强加抹除**：同采 `f2` 永驻；由前置态 $X$ 切入全群同采粗码 $c$ 且无外存时此后永不复分（`overcoarse_imposition_loses_and_needs_outside` 与非空见证 `overcoarse_imposition_witness`）。
 7. **策略塌缩与 2-区间均衡桥**：离散 `State3` 在 `bias >= 2` 强制恒定响应；连续 $[0,1]$ 对 `CSPartition` 成立 $1/4 \le b$ 仅存废话，$0 < b < 1/4$ 下明证 `twoIntervalBoundary` 满足 Uniform[0,1] 后验最优与发送方严格激励相容（`twoInterval_receiver_best_response`、`twoInterval_sender_incentive_compatible`）。
-8. **突击验证与单扩展破封**：存在性突击检出 + 配平方有效偏置 $b_{\mathrm{eff}} = b - p_{\mathrm{eff}}/2$；单一 `OpenOntology.RefiningExtension` 下由 `ext.obs_refines` 直接导出保核破封扩展。
+8. **突击验证与单扩展破封**：存在性突击检出 + 全绝对值精确三区间门槛（$\kappa \le 2b - 1/2$ 废话塌缩；$2b - 1/2 < \kappa < 2b$ 精确解像天花板 $(2b-\kappa)N(N-1)<1$ 与 $a_1 = 1/2 - 2b/(1+2\kappa)$；$\kappa \ge 2b$ 当且仅当严格全局真言、`finite_grid_quarter_bias_knife_edge`）；单一 `OpenOntology.RefiningExtension` 下由 `ext.obs_refines` 直接导出保核破封扩展。
 9. **Firewall 2（三前提）**：`ParamIndep` + 可满足见证 + 同动力学下反例 $\neg \mathrm{Worth}\ v_0$ $\vdash$ 永不蕴涵全称 `Worth`。
+10. **原子棘轮、共享基核启蒙与二轮实测（Row `MC5` + `MC3-R2`）**：无外源重启之多代无噪迭代中一旦遗漏两不同原子即成永久不可逆同音合并（`atomic_homonym_ratchet`），随机固定样本存活率呈几何衰减（`random_sampling_survival_decays_geometrically`），而位置共享原子核仅需 $m+1$ 启蒙 exemplar 严格优于槽位表 $k(m+1)$（`shared_nucleus_vs_position_specific_primer`，`3 < 9 < 27`）；`MC3-R2` 冻结复测达 **`7/8 PASS, 1/8 FAIL`**（`shared_primer` 在 `noise = 0.05, cap = 9` 下保真 `1.0000` 对 `0.1241` / `0.0741`；`P-C2-4` 在 $\kappa \ge 2b$ 虽恢复 `7.25` / `7.60` 活跃符，但非对称斜率局部极值使均方误停在 `0.035180` / `0.027509` 而如实留壁）。
