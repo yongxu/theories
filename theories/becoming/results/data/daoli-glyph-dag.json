@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.2.0",
+  "schema_version": "2.3.0",
   "title": "Unified Full-Picture Daoli Formal-Glyph DAG (30 -> 233 / 307 Closed Vocab)",
   "strict_glue": "一三上下不与且两为乃之二于互亦仅仍从以众低假先全六其凡则单即可各后唯四在多大如小少已常当得必或所故方无既早晚更有未每然由皆相真终者而能自至若虽足非高",
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
@@ -10678,6 +10678,341 @@
       "mechanism_hooks": [],
       "homograph_note": "",
       "residue": "“己欲达而达人”中含“仁”之心愿，“通达”机制即介导贯通。"
+    }
+  ],
+  "native_kernel_bindings": [
+    {
+      "theorem": "闭之及",
+      "ascii_mirror": "closed_along_reach",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_proof",
+      "rosetta_slot": "K3",
+      "signature_preview": "闭[R] P → P x → 及[R] x y → P y"
+    },
+    {
+      "theorem": "闭即所闭",
+      "ascii_mirror": "closed_along_closure",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K3",
+      "signature_preview": "闭[R] P → P x → 所闭[R] x y → P y"
+    },
+    {
+      "theorem": "核即自守",
+      "ascii_mirror": "gfp_is_fixed",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K3",
+      "signature_preview": "保序[F] → ∀ x, 核[F] x ↔ F (核[F]) x"
+    },
+    {
+      "theorem": "核为至大守",
+      "ascii_mirror": "gfp_greatest_guard",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_proof",
+      "rosetta_slot": "K3",
+      "signature_preview": "(∀ x, K x → G x) → 闭[R] K → ∀ x, K x → 核[守步[R, G]] x"
+    },
+    {
+      "theorem": "核即全步守",
+      "ascii_mirror": "gfp_iff_all_traces_guard",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K3",
+      "signature_preview": "核[守步[P, G]] s ↔ ∀ t, (∃ as, Trace P s as t) → G t"
+    },
+    {
+      "theorem": "闭不推",
+      "ascii_mirror": "closed_not_entails",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_proof",
+      "rosetta_slot": "K1",
+      "signature_preview": "闭[R] C → 同[R] u₁ u₂ → C u₁ → ¬P u₂ → ¬(∀ u, C u → P u)"
+    },
+    {
+      "theorem": "同盲不可两全",
+      "ascii_mirror": "quotient_blindness_no_exact_cert",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_proof",
+      "rosetta_slot": "K1",
+      "signature_preview": "同[R] u₁ u₂ → P u₁ → ¬P u₂ → 闭[R] C → ¬(∀ u, C u ↔ P u)"
+    },
+    {
+      "theorem": "同盲三判",
+      "ascii_mirror": "quotient_blindness_trilemma",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K1",
+      "signature_preview": "同[R] u₁ u₂ → P u₁ → ¬P u₂ → 闭[R] C → (健全→¬C u₁) ∧ (完备→C u₂) ∧ ¬(完备∧健全)"
+    },
+    {
+      "theorem": "闭证即标闭",
+      "ascii_mirror": "closed_cert_iff_target_closed",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K1",
+      "signature_preview": "(∃ C, 闭[R] C ∧ ∀ u, C u ↔ P u) ↔ 闭[R] P"
+    },
+    {
+      "theorem": "拟确即分同",
+      "ascii_mirror": "exact_summary_iff_fibers",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K1",
+      "signature_preview": "拟确[L, q] ↔ ∀ s t, q s = q t → 界同[L] s t"
+    },
+    {
+      "theorem": "宽界必分盲",
+      "ascii_mirror": "widening_refines_separates",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K1",
+      "signature_preview": "细[R', R] → 同[R] u₁ u₂ → P u₁ → ¬P u₂ → (∃ C, 闭[R'] C ∧ C ↔ P) → ¬同[R'] u₁ u₂ ∧ ..."
+    },
+    {
+      "theorem": "错局无全序",
+      "ascii_mirror": "crossed_contexts_refute_total_order",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K4",
+      "signature_preview": "全序[LE] → L c a → ¬L c b → L d b → ¬L d a → ¬(∀ x y, LE x y → ∀ k, L k x → L k y)"
+    },
+    {
+      "theorem": "限秩必同",
+      "ascii_mirror": "bounded_rank_stabilizes",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K4",
+      "signature_preview": "C : BoundedRankChain N → ∃ k ≤ N - rank 0, rank k = rank (k + 1)"
+    },
+    {
+      "theorem": "移遗不言",
+      "ascii_mirror": "diagonal_gap_unsaid",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K5",
+      "signature_preview": "全移[E, f] → ¬言[E, ψ] (遗[f, ψ])"
+    },
+    {
+      "theorem": "自指无全言",
+      "ascii_mirror": "claims_incomplete",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K5",
+      "signature_preview": "¬∀ g : A → Prop, 言[Iff, ψ] g"
+    },
+    {
+      "theorem": "限态不尽异",
+      "ascii_mirror": "finite_stock_unheld",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K5",
+      "signature_preview": "(∀ m < n, ¬∀ x, E (d m x) (d n x)) → ¬∀ n, ∃ i < L, ∀ x, E (r i x) (d n x)"
+    },
+    {
+      "theorem": "步储补耗衡",
+      "ascii_mirror": "nat_stretch_balance",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K2",
+      "signature_preview": "储[D](x (S + n)) + ∑补[D] ≤ 储[D](x S) + ∑耗[D]"
+    },
+    {
+      "theorem": "偶环中和守核",
+      "ascii_mirror": "cyclic_pair_neutral_gfp",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K2",
+      "signature_preview": "(耗₁ + 耗₂ ≤ 补₁ + 补₂) → 闭(储₁+储₂≤R) ∧ 核(储₁+储₂≤R) ∧ 全迹守界"
+    },
+    {
+      "theorem": "闭核合一",
+      "ascii_mirror": "closed_gfp_dissipative_unification",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_join",
+      "rosetta_slot": "K2",
+      "signature_preview": "(耗[D] ≤ 补[D]) → 闭[步] 守 ∧ (守→及→守) ∧ (守→核[守步]) ∧ (守→Trace→守)"
+    },
+    {
+      "theorem": "窗验不证全",
+      "ascii_mirror": "finite_prefix_monitor_cannot_certify_eternal",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_join",
+      "rosetta_slot": "F1",
+      "signature_preview": "闭[窗同 T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬P tr₂ → ((∀ tr, P tr → M tr) → M tr₂) ∧ ¬(∀ tr, M tr ↔ P tr)"
+    },
+    {
+      "theorem": "窗验无常证",
+      "ascii_mirror": "finite_prefix_no_green_light_witness",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "F1",
+      "signature_preview": "∃ trGood trBad, 窗同[T] trGood trBad ∧ premise trGood ∧ ¬tail trBad ∧ ∀ sound m, refutes = false"
+    },
+    {
+      "theorem": "独不推义",
+      "ascii_mirror": "paramIndep_cannot_entail_target",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_join",
+      "rosetta_slot": "F2",
+      "signature_preview": "独[«律»] → «律» d v → ¬«义» d v₀ → ¬(∀ d' v', «律» d' v' → «义» d' v')"
+    },
+    {
+      "theorem": "四盲合一",
+      "ascii_mirror": "four_blindnesses_unified",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_join",
+      "rosetta_slot": "K1",
+      "signature_preview": "同盲不可两全 ∧ 读盲 ∧ 窗验不证全(F1) ∧ 独不推义(F2) — 四者同源于一行母律 闭不推"
+    },
+    {
+      "theorem": "验独并锁",
+      "ascii_mirror": "dual_firewall_joint_lock",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "native_join",
+      "rosetta_slot": "F2",
+      "signature_preview": "(闭[窗同 T] M ∧ 窗同分岔) ∧ (独[«律»] ∧ 反参量) → ¬(∀ tr, M tr ↔ P tr) ∧ ¬(∀ d' v', «律» d' v' → «义» d' v')"
+    },
+    {
+      "theorem": "察转早于三限",
+      "ascii_mirror": "reflective_competing_clocks_iff",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K7",
+      "signature_preview": "(∃ π, 解锁[C] π) ↔ 几[C]"
+    },
+    {
+      "theorem": "撤接保返",
+      "ascii_mirror": "revocable_handoff_preserves_open_future",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K7",
+      "signature_preview": "返[P, T] s₀ → 可撤 P Q π s₀ c₀ → 返[Q, 升标 π T] c₀"
+    },
+    {
+      "theorem": "返大于守",
+      "ascii_mirror": "open_future_strictly_stronger_than_safety",
+      "split_file": "daoli-l2/DaoliNativeKernel.lean",
+      "expected_axioms": "zero",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K7",
+      "signature_preview": "Kernel safeGuard .hub ∧ (∀ g, 可达 g) ∧ ¬返[irreversibleBranchProcess, branchTargets] .hub"
+    },
+    {
+      "theorem": "正渠不增距",
+      "ascii_mirror": "baseDist_dpi",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K6",
+      "signature_preview": "距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)"
+    },
+    {
+      "theorem": "非易孤不可传",
+      "ascii_mirror": "no_faithful_qubit_pair_broadcasting",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K6",
+      "signature_preview": "∀ Φ_Kraus, ¬(保左右偏迹 on |0⟩, |+⟩)"
+    },
+    {
+      "theorem": "对易即相通",
+      "ascii_mirror": "comm_eq_zero_iff",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K6",
+      "signature_preview": "易[A, B] ↔ A * B = B * A"
+    },
+    {
+      "theorem": "非易实证",
+      "ascii_mirror": "pauli_xz_noncommuting",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K6",
+      "signature_preview": "¬易[pauliX, pauliZ]"
+    },
+    {
+      "theorem": "无差确可挽",
+      "ascii_mirror": "kl_zero_exact_reversibility",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K6",
+      "signature_preview": "ΔKL(p, q; K) = 0 → p = 挽[q, K](K p)"
+    },
+    {
+      "theorem": "险差即熵",
+      "ascii_mirror": "dv_gap_eq_kl",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K6",
+      "signature_preview": "险[S, π, ℓ](θ) - 势[S, π, ℓ](θ, q) = (1 / θ) * 熵[S](q, 倾[S, π, ℓ, θ])"
+    },
+    {
+      "theorem": "潜即熵差",
+      "ascii_mirror": "free_energy_eq_divergence",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K6",
+      "signature_preview": "潜[s](q, p) = 熵[s](q, p)"
+    },
+    {
+      "theorem": "趋拐缓升",
+      "ascii_mirror": "stationary_variance_tendsto",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K10",
+      "signature_preview": "0 < s → Tendsto (fun a => 缓[a, s]) (nhdsWithin 1 (< 1)) atTop"
+    },
+    {
+      "theorem": "小耦环守核",
+      "ascii_mirror": "quadratic_small_gain_certifies_kernel",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K2",
+      "signature_preview": "γ₁ * γ₂ ≤ 1 → 耦储[C₁, C₂, γ₁, γ₂](x) ≤ R → 维[交耦[C₁, C₂], guard] x"
+    },
+    {
+      "theorem": "逾耦环必逸",
+      "ascii_mirror": "small_gain_gt_one_escapes",
+      "split_file": "daoli-l2/DaoliNativePeriphery.lean",
+      "expected_axioms": "standard",
+      "kind": "backend_bridge",
+      "rosetta_slot": "K2",
+      "signature_preview": "1 < γ₁ * γ₂ → x₀ ≠ 0 → (∃ k, 超界 R) ∧ ¬维[交耦[gainComp γ₁, gainComp γ₂], 储≤R] x₀"
     }
   ]
 }

@@ -24,7 +24,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_roots_used"], 30)
         self.assertEqual(metrics["treatise_stratum3"], 3)
         self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
-        self.assertEqual(data.get("schema_version"), "2.2.0")
+        self.assertEqual(data.get("schema_version"), "2.3.0")
         self.assertEqual(metrics["reduplicatives_count"], 10)
         self.assertEqual(metrics["structural_compounds_count"], 22)
         self.assertEqual(metrics["legacy_bridge_count"], 7)
@@ -40,6 +40,12 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["wisdom_eth"], 23)
         self.assertEqual(metrics["wisdom_dual"], 6)
         self.assertEqual(metrics["wisdom_firewall_theorems"], 27)
+        self.assertEqual(metrics["native_core_thms"], 27)
+        self.assertEqual(metrics["native_periph_thms"], 10)
+        self.assertEqual(metrics["native_total_thms"], 37)
+        self.assertEqual(metrics["native_join_count"], 5)
+        self.assertEqual(metrics["native_unexpanders"], 35)
+        self.assertGreaterEqual(metrics["native_rfl_checks"], 6)
 
     def test_rendered_atlas_treatise_and_sa_context_match_generator_on_disk(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
@@ -49,12 +55,17 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertTrue(dgd.OUT_TREATISE.is_file(), "DAOLI-JING-TRILAYER.zh.md missing")
         self.assertTrue(dgd.OUT_SA_CONTEXT.is_file(), "DAOLI-SA-CONTEXT.zh.md missing")
         self.assertTrue(dgd.OUT_WISDOM_LEXICON.is_file(), "DAOLI-WISDOM-LEXICON.zh.md missing")
+        self.assertTrue(dgd.OUT_NATIVE_KERNEL.is_file(), "DAOLI-NATIVE-KERNEL.zh.md missing")
         self.assertEqual(dgd.OUT_ATLAS.read_text(encoding="utf-8"), dgd.render_atlas(data, metrics, computed))
         self.assertEqual(dgd.OUT_TREATISE.read_text(encoding="utf-8"), dgd.render_treatise(data, metrics, computed))
         self.assertEqual(dgd.OUT_SA_CONTEXT.read_text(encoding="utf-8"), dgd.render_sa_context(data, metrics, computed))
         self.assertEqual(
             dgd.OUT_WISDOM_LEXICON.read_text(encoding="utf-8"),
             dgd.render_wisdom_lexicon(data, metrics, computed),
+        )
+        self.assertEqual(
+            dgd.OUT_NATIVE_KERNEL.read_text(encoding="utf-8"),
+            dgd.render_native_kernel(data, metrics, computed),
         )
 
     def test_rejects_oov_cycle_missing_anchor_and_firewall2_violation(self):
@@ -167,6 +178,27 @@ class DaoliGlyphDagTests(unittest.TestCase):
         bad_wfb["wisdom_firewall_theorems"] = bad_wfb["wisdom_firewall_theorems"][:-1]
         errs_wfb, _, _ = dgd.verify_data(bad_wfb, dgd.ROOT, decl_map)
         self.assertTrue(any("wisdom_firewall_theorems != WisdomFirewallBifurcation.lean decls" in e for e in errs_wfb), errs_wfb)
+
+        # 11. Check 17 & 18 tamper rejections (Stratum-3 glyph leak, OOV char, ASCII mirror mismatch, core axiom flip)
+        bad_nat_s3 = copy.deepcopy(data)
+        bad_nat_s3["native_kernel_bindings"][0]["theorem"] = "生闭之及"
+        errs_ns3, _, _ = dgd.verify_data(bad_nat_s3, dgd.ROOT, decl_map)
+        self.assertTrue(any("Native Firewall-2 lexical violation" in e for e in errs_ns3), errs_ns3)
+
+        bad_nat_oov = copy.deepcopy(data)
+        bad_nat_oov["native_kernel_bindings"][0]["theorem"] = "锆闭之及"
+        errs_noov, _, _ = dgd.verify_data(bad_nat_oov, dgd.ROOT, decl_map)
+        self.assertTrue(any("Native 0-OOV violation" in e for e in errs_noov), errs_noov)
+
+        bad_nat_mir = copy.deepcopy(data)
+        bad_nat_mir["native_kernel_bindings"][0]["ascii_mirror"] = "wrong_mirror_name"
+        errs_nmir, _, _ = dgd.verify_data(bad_nat_mir, dgd.ROOT, decl_map)
+        self.assertTrue(any("ascii_mirror mismatch" in e for e in errs_nmir), errs_nmir)
+
+        bad_nat_ax = copy.deepcopy(data)
+        bad_nat_ax["native_kernel_bindings"][0]["expected_axioms"] = "standard"
+        errs_nax, _, _ = dgd.verify_data(bad_nat_ax, dgd.ROOT, decl_map)
+        self.assertTrue(any("must expect expected_axioms='zero'" in e for e in errs_nax), errs_nax)
 
 
 if __name__ == "__main__":

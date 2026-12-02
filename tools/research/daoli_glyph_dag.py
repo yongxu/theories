@@ -27,6 +27,7 @@ OUT_ATLAS = ROOT / "theories" / "becoming" / "DAOLI-GLYPH-ATLAS.zh.md"
 OUT_TREATISE = ROOT / "theories" / "becoming" / "DAOLI-JING-TRILAYER.zh.md"
 OUT_SA_CONTEXT = ROOT / "theories" / "becoming" / "DAOLI-SA-CONTEXT.zh.md"
 OUT_WISDOM_LEXICON = ROOT / "theories" / "becoming" / "DAOLI-WISDOM-LEXICON.zh.md"
+OUT_NATIVE_KERNEL = ROOT / "theories" / "becoming" / "DAOLI-NATIVE-KERNEL.zh.md"
 LEAN_BASE = ROOT / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean"
 
 DECL_RE = re.compile(
@@ -36,8 +37,14 @@ DECL_RE = re.compile(
     re.MULTILINE,
 )
 THM_DECL_RE = re.compile(r"^(?:theorem|lemma)\s+([^\s(:]+)", re.MULTILINE)
+NATIVE_CJK_THM_RE = re.compile(r"^(?:theorem|lemma)\s+«([^»]+)»", re.MULTILINE)
+NATIVE_CJK_ABBREV_RE = re.compile(r"^abbrev\s+«([^»]+)»", re.MULTILINE)
+NATIVE_MIRROR_RE = re.compile(r"^abbrev\s+([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*@«([^»]+)»", re.MULTILINE)
+NATIVE_UNEXPANDER_RE = re.compile(r"^@\[app_unexpander\s+«([^»]+)»\]", re.MULTILINE)
+NATIVE_PRINT_AXIOMS_RE = re.compile(r"^#print\s+axioms\s+Daoli\.(?:Native|NativePeriphery)\.«([^»]+)»", re.MULTILINE)
 PRINT_AXIOMS_RE = re.compile(r"^#print\s+axioms\s+([^\s]+)", re.MULTILINE)
 IMPORT_RE = re.compile(r"^import\s+([^\s]+)", re.MULTILINE)
+VALID_NATIVE_KINDS = frozenset({"native_proof", "native_join", "backend_bridge"})
 
 ALLOWED_TREATISE_PUNCT = set("，。；：")
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
@@ -715,6 +722,149 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         for thm_name in wfb_expected & wfb_decls:
             verified_anchors.add(("daoli-l2/WisdomFirewallBifurcation.lean", thm_name))
 
+    # Check 17 & 18: Native Glyph x Math Kernel parity, ASCII mirrors, Firewall-2 lexical lock,
+    # 0-OOV closed vocabulary check, and @[app_unexpander] rendering parity.
+    native_bindings = data.get("native_kernel_bindings", [])
+    if not native_bindings:
+        errors.append("Missing native_kernel_bindings")
+    native_files = {
+        "daoli-l2/DaoliNativeKernel.lean": "zero",
+        "daoli-l2/DaoliNativePeriphery.lean": "standard",
+    }
+    native_parsed: dict[str, dict[str, object]] = {}
+    native_unexpanders_total = 0
+    native_abbrevs_total = 0
+    native_rfl_checks = 0
+    for rel_path, expected_file_ax in native_files.items():
+        fp = lean_base / rel_path
+        if not fp.is_file():
+            errors.append(f"Missing Native Glyph×Math Lean file: {rel_path}")
+            native_parsed[rel_path] = {
+                "thms": set(),
+                "mirrors": {},
+                "axioms": set(),
+                "abbrevs": set(),
+                "unexpanders": set(),
+            }
+            continue
+        txt = fp.read_text(encoding="utf-8")
+        if expected_file_ax == "zero":
+            for imp in IMPORT_RE.findall(txt):
+                if imp.startswith(FORBIDDEN_CORE_IMPORTS):
+                    errors.append(f"{rel_path} forbidden periphery/Mathlib import: {imp}")
+            native_rfl_checks = len(re.findall(r"^example\s*:.*:=\s*rfl\s*$", txt, re.MULTILINE))
+            if native_rfl_checks < 5:
+                errors.append(f"{rel_path} expected >= 5 definitional rfl self-checks, found {native_rfl_checks}")
+        code_no_comments = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+        code_no_comments = re.sub(r"--[^\n]*", "", code_no_comments)
+        if re.search(r"\bsorry\b", code_no_comments):
+            errors.append(f"{rel_path} contains 'sorry'")
+        thms = set(NATIVE_CJK_THM_RE.findall(txt))
+        abbrevs = set(NATIVE_CJK_ABBREV_RE.findall(txt))
+        unexpanders = set(NATIVE_UNEXPANDER_RE.findall(txt))
+        axioms_printed = set(NATIVE_PRINT_AXIOMS_RE.findall(txt))
+        mirrors_raw = NATIVE_MIRROR_RE.findall(txt)
+        mirror_by_thm: dict[str, str] = {}
+        seen_ascii: set[str] = set()
+        for ascii_name, cjk_thm in mirrors_raw:
+            if ascii_name in seen_ascii:
+                errors.append(f"{rel_path} duplicate ASCII mirror '{ascii_name}'")
+            seen_ascii.add(ascii_name)
+            mirror_by_thm[cjk_thm] = ascii_name
+        native_unexpanders_total += len(unexpanders)
+        native_abbrevs_total += len(abbrevs)
+
+        # Firewall-2 lexical lock + 0-OOV check on all native CJK operator abbrevs and theorems
+        for op_name in sorted(abbrevs):
+            s3_hits = sorted(set(op_name) & STRATUM3_GLYPHS)
+            if s3_hits:
+                errors.append(f"Native Firewall-2 lexical violation: operator '{op_name}' in {rel_path} uses Stratum-3 {s3_hits}")
+            oov = sorted(c for c in op_name if c not in valid_vocab)
+            if oov:
+                errors.append(f"Native 0-OOV violation: operator '{op_name}' in {rel_path} has OOV chars {oov}")
+        for thm_name in sorted(thms):
+            s3_hits = sorted(set(thm_name) & STRATUM3_GLYPHS)
+            if s3_hits:
+                errors.append(f"Native Firewall-2 lexical violation: theorem '{thm_name}' in {rel_path} uses Stratum-3 {s3_hits}")
+            oov = sorted(c for c in thm_name if c not in valid_vocab)
+            if oov:
+                errors.append(f"Native 0-OOV violation: theorem '{thm_name}' in {rel_path} has OOV chars {oov}")
+        # Unexpander integrity: every @[app_unexpander «X»] must target a declared CJK abbrev
+        dangling_unexp = sorted(unexpanders - abbrevs)
+        if dangling_unexp:
+            errors.append(f"{rel_path} @[app_unexpander] references undeclared abbrev(s): {dangling_unexp}")
+        if not unexpanders:
+            errors.append(f"{rel_path} missing @[app_unexpander] pretty-printers")
+
+        native_parsed[rel_path] = {
+            "thms": thms,
+            "mirrors": mirror_by_thm,
+            "axioms": axioms_printed,
+            "abbrevs": abbrevs,
+            "unexpanders": unexpanders,
+        }
+        verified_mods.add(rel_path)
+
+    seen_native_thms: dict[str, set[str]] = {k: set() for k in native_files}
+    seen_native_ascii: set[str] = set()
+    native_kind_counts: Counter[str] = Counter()
+    for b in native_bindings:
+        thm = b.get("theorem", "")
+        ascii_m = b.get("ascii_mirror", "")
+        sf = b.get("split_file", "")
+        exp_ax = b.get("expected_axioms", "")
+        kind = b.get("kind", "")
+        slot = b.get("rosetta_slot", "")
+        if not thm or not all(is_cjk(c) for c in thm):
+            errors.append(f"native_kernel_binding non-CJK theorem name: {thm!r}")
+        s3_hits = sorted(set(thm) & STRATUM3_GLYPHS)
+        if s3_hits:
+            errors.append(f"Native Firewall-2 lexical violation: binding '{thm}' uses Stratum-3 {s3_hits}")
+        oov = sorted(c for c in thm if c not in valid_vocab)
+        if oov:
+            errors.append(f"Native 0-OOV violation: binding '{thm}' has OOV chars {oov}")
+        if not ascii_m or ascii_m in seen_native_ascii:
+            errors.append(f"native_kernel_binding invalid/duplicate ascii_mirror {ascii_m!r} for '{thm}'")
+        seen_native_ascii.add(ascii_m)
+        if kind not in VALID_NATIVE_KINDS:
+            errors.append(f"native_kernel_binding '{thm}' invalid kind={kind!r}")
+        native_kind_counts[kind] += 1
+        if slot not in VALID_ROSETTA_SLOTS or slot == "S3":
+            errors.append(f"native_kernel_binding '{thm}' invalid mechanistic rosetta_slot={slot!r}")
+        if not b.get("signature_preview", "").strip():
+            errors.append(f"native_kernel_binding '{thm}' missing signature_preview")
+        if sf not in native_files:
+            errors.append(f"native_kernel_binding '{thm}' invalid split_file={sf!r}")
+            continue
+        if exp_ax != native_files[sf]:
+            errors.append(
+                f"native_kernel_binding '{thm}' in {sf} must expect expected_axioms={native_files[sf]!r} (got {exp_ax!r})"
+            )
+        if thm in seen_native_thms[sf]:
+            errors.append(f"Duplicate native_kernel_binding '{thm}' in {sf}")
+        seen_native_thms[sf].add(thm)
+        parsed = native_parsed[sf]
+        if thm not in parsed["thms"]:
+            errors.append(f"native_kernel_binding '{thm}' missing theorem «{thm}» in {sf}")
+        else:
+            verified_anchors.add((sf, f"«{thm}»"))
+        actual_mirror = parsed["mirrors"].get(thm)
+        if actual_mirror != ascii_m:
+            errors.append(
+                f"native_kernel_binding '{thm}' ascii_mirror mismatch in {sf}: expected '{ascii_m}', got {actual_mirror!r}"
+            )
+        if thm not in parsed["axioms"]:
+            errors.append(f"native_kernel_binding '{thm}' missing #print axioms in {sf}")
+
+    for rel_path in native_files:
+        parsed_thms = native_parsed[rel_path]["thms"]
+        bound_thms = seen_native_thms[rel_path]
+        if parsed_thms != bound_thms:
+            errors.append(
+                f"native_kernel_bindings != {rel_path} theorems: "
+                f"missing={sorted(parsed_thms - bound_thms)}, extra={sorted(bound_thms - parsed_thms)}"
+            )
+
     metrics = {
         "glue": len(strict_glue),
         "roots": len(roots),
@@ -756,6 +906,15 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "wisdom_candidates": w_counts["proof:FUTURE_LEAN_CANDIDATE"],
         "wisdom_max_depth": max(w_depth.values()) if w_depth else 0,
         "wisdom_firewall_theorems": len(wfb_theorems),
+        "native_core_thms": len(seen_native_thms["daoli-l2/DaoliNativeKernel.lean"]),
+        "native_periph_thms": len(seen_native_thms["daoli-l2/DaoliNativePeriphery.lean"]),
+        "native_total_thms": len(native_bindings),
+        "native_proof_count": native_kind_counts["native_proof"],
+        "native_join_count": native_kind_counts["native_join"],
+        "native_bridge_count": native_kind_counts["backend_bridge"],
+        "native_unexpanders": native_unexpanders_total,
+        "native_abbrevs": native_abbrevs_total,
+        "native_rfl_checks": native_rfl_checks,
     }
     computed = {
         "deps": deps,
@@ -781,11 +940,11 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
     lines = [
         "# 道理 / 智慧形式汉字：全图无环释字总谱（Full-Picture Glyph Atlas）",
         "",
-        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
+        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
         "",
-        "> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），并进一步向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。",
+        "> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json) 自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `203` 个递归衍生字 = **`233` 形式字**（配 `74` 纯语法胶水 = **`307` 闭集**），通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供原生 `字 × 数学` Lean 4 核心脊梁（`27` 条 `0`-axiom + `10` 条外核 + `1:1` ASCII 镜像 + `@[app_unexpander]`），并向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`198` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **Firewall 1**（`PremiseRecognition`）与 **Firewall 2**（`EvaluativeIndependence`，Stratum-3 刻意零动力学锚点）。",
         "",
-        "## 一、16 重自动化校验 Scorecard",
+        "## 一、18 重自动化校验 Scorecard",
         "",
         "| 校验项目 | 实测指标 | 约束要求 | 状态 |",
         "| :--- | :--- | :--- | :---: |",
@@ -805,6 +964,8 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 14. L2-Display ↔ L2-Lean 双向同步 | **`{metrics['l2_bindings']}/20`** 定理 1:1 对应（`Core {metrics['l2_core_thms']}` `0`-axiom + `Periphery {metrics['l2_periph_thms']}`） | 防 L2 规范与实编 Lean 漂移 | PASS |",
         f"| 15. 古典智慧 4D 正交总谱 | **`{metrics['wisdom_total']}`** 字（`{metrics['wisdom_mech']}M/{metrics['wisdom_eth']}E/{metrics['wisdom_dual']}D`，`Δ\\|ROOTS\\|=0`，`0` OOV，`0` 环，深 `≤{metrics['wisdom_max_depth']}`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |",
         f"| 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |",
+        f"| 17. 原生字数内核 × ASCII 镜像 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`**（标准三公理）= **`{metrics['native_total_thms']}`** 条（`{metrics['native_join_count']}` 跨层原生合一 + `{metrics['native_proof_count']}` 原生证明 + `{metrics['native_bridge_count']}` 零拷贝桥接） | `1:1` `Daoli.EN` 镜像；零 `生/计/愿` 力学标识符 | PASS |",
+        f"| 18. 原生内核 `0 OOV` 与 InfoView 反展开 | **`{metrics['native_abbrevs']}`** 汉字原语与 **`{metrics['native_total_thms']}`** 定理全落 `307` 闭集（`0 OOV`）；**`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]` | `Δ\\|ROOTS\\|=0, Δ\\|GLYPHS\\|=0`；证明目标双向渲染字数记号 | PASS |",
         "",
         "## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `233` 形式字）",
         "",
@@ -1321,9 +1482,70 @@ def render_wisdom_lexicon(data: dict, metrics: dict, computed: dict) -> str:
     return "\n".join(lines)
 
 
+def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
+    bindings = data.get("native_kernel_bindings", [])
+    core_rows = [b for b in bindings if b["split_file"] == "daoli-l2/DaoliNativeKernel.lean"]
+    periph_rows = [b for b in bindings if b["split_file"] == "daoli-l2/DaoliNativePeriphery.lean"]
+    lines = [
+        "# 道理原生「字 × 数学」形式内核总览（Native Glyph × Math Kernel）",
+        "",
+        "[English README](../../README.md) · [Canonical Map](CANONICAL-MAP.md) · [Formal Kernel](KERNEL.md) · [全图无环释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)",
+        "",
+        f"> **Scope / 自动生成声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../tools/research/daoli_glyph_dag.py) 从 [`results/data/daoli-glyph-dag.json`](results/data/daoli-glyph-dag.json)（`schema_version: {data.get('schema_version')}`）自动生成，并通过 **Check 17–18** 实时锁定源码与 `#print axioms` 一致性（请勿手改）。",
+        "",
+        "## 一、三层架构定位（为什么不重命名现有 1,966 个后端文件）",
+        "",
+        "1. **第一层 · 原生「字 × 数学」核心脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`{core}`** 条严格 **`0` 公理** `Init`-only 声明）与 [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`{periph}`** 条标准三公理操作空间声明）。表达式记号全部采用裸汉字（`闭[R] P`、`同[R] u₁ u₂`、`独[«律»]`、`核[F] x`、`距[B](ρ, σ)`），配 **`{unexp}`** 个 `@[app_unexpander]` 使 Lean InfoView 证明目标双向呈字数形态；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。".format(
+            core=metrics["native_core_thms"],
+            periph=metrics["native_periph_thms"],
+            unexp=metrics["native_unexpanders"],
+        ),
+        f"2. **第二层 · 零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`{metrics['native_rfl_checks']}` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。",
+        f"3. **第三层 · `公` 公共底座双轨镜像**：全部 **`{metrics['native_total_thms']}`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。",
+        "",
+        "## 二、原生跨层证明合一（在「字 × 数学」内核内直接发现并证成）",
+        "",
+        "| 跨层合一母定理 | ASCII 镜像 | 证明类型 | 公理 | 穿透的跨层同构 |",
+        "| :--- | :--- | :---: | :---: | :--- |",
+        "| **`«闭不推»` → `«四盲合一»`** | `closed_not_entails` → `four_blindnesses_unified` | `native_join` | `0` | 用真实 Lean 4 证明项证明：**商盲**（`«同盲不可两全»`）、**读盲**（摘要判官盲）、**Firewall 1**（`«窗验不证全»`）、**Firewall 2**（`«独不推义»`）全由同一条 1 行母律 `«闭不推»` 直接实例化 |",
+        "| **`«闭核合一»`** | `closed_gfp_dissipative_unification` | `native_join` | `0` | 单一定理串联耗散中和（`耗 ≤ 补`）→ 单步闭（`闭`）→ 传递可达（`«闭之及»`）→ 最大不动点（`核`）→ 全有限迹守界（`Trace`） |",
+        "| **`«验独并锁»`** | `dual_firewall_joint_lock` | `native_join` | `0` | 联合锁定双防火墙：有限前缀通过永不证永立，动力学定律永不推正交价值目标 |",
+        "",
+        f"## 三、零公理原生内核全表（[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) · `{len(core_rows)}/{len(core_rows)}` `0`-axiom）",
+        "",
+        "| # | 原生定理名（`Daoli.Native`） | `1:1` ASCII 镜像（`Daoli.EN.Core`） | 类型 | 槽位 | `字 × 数学` 核心签名 |",
+        "| :---: | :--- | :--- | :---: | :---: | :--- |",
+    ]
+    for i, b in enumerate(core_rows, 1):
+        lines.append(
+            f"| {i} | `«{b['theorem']}»` | `{b['ascii_mirror']}` | `{b['kind']}` | `{b['rosetta_slot']}` | `{b['signature_preview']}` |"
+        )
+    lines.extend([
+        "",
+        f"## 四、操作空间原生外核全表（[`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · `{len(periph_rows)}/{len(periph_rows)}` 标准三公理）",
+        "",
+        "| # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 核心签名 |",
+        "| :---: | :--- | :--- | :---: | :---: | :--- |",
+    ])
+    for i, b in enumerate(periph_rows, 1):
+        lines.append(
+            f"| {i} | `«{b['theorem']}»` | `{b['ascii_mirror']}` | `{b['kind']}` | `{b['rosetta_slot']}` | `{b['signature_preview']}` |"
+        )
+    lines.extend([
+        "",
+        "## 五、Lean 4 词法与防火墙硬规则（Check 17–18 机器守卫）",
+        "",
+        "1. **裸字记号 + 书名号标识**：Lean `v4.30.0-rc2` 词法器允许 `scoped notation` 中直接使用裸汉字（如 `闭[R] P`、`同[R] u₁ u₂`、`独[«律»]`），仅要求汉字声明标识符加 `«...»`；配合 `@[app_unexpander]` 后，InfoView 证明目标与 `#check` 均直接呈现裸字数学表达式。",
+        "2. **Firewall 2 词法硬锁**：Check 17 扫描全部原生 `abbrev` 与 `theorem` 声明，凡含 Stratum-3 定向字（`生 / 计 / 愿`）即刻报错，永久阻断历史 `Grammar.lean` 的同形跨层污染。",
+        "3. **`0 OOV` 闭集守卫**：Check 18 强制所有原生原语与定理名 100% 落于既有 `307` 闭集，不以改名名义膨胀词表。",
+        "",
+    ])
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Verify & render Full-Picture Daoli Glyph Atlas, Trilayer Treatise, SA Context Pack & Classical Wisdom Lexicon"
+        description="Verify & render Full-Picture Daoli Glyph Atlas, Native Glyph×Math Kernel, Trilayer Treatise, SA Context Pack & Classical Wisdom Lexicon"
     )
     parser.add_argument("--verify", action="store_true", help="Run full verification against live Lean files")
     parser.add_argument("--render", action="store_true", help="Verify and render markdown pages")
@@ -1339,6 +1561,8 @@ def main(argv: list[str] | None = None) -> int:
         f"max_depth={metrics['max_depth']}, mods={metrics['verified_mods']}, anchors={metrics['verified_anchors']}, "
         f"theorems={metrics['thm_total']}, pillars={metrics['pillars_total']}, "
         f"sa_rows={metrics['sa_rows']}, l2_bindings={metrics['l2_bindings']}, "
+        f"native={metrics['native_total_thms']} ({metrics['native_core_thms']}core/{metrics['native_periph_thms']}periph, "
+        f"{metrics['native_unexpanders']}unexp, {metrics['native_join_count']}joins), "
         f"wisdom={metrics['wisdom_total']} ({metrics['wisdom_mech']}M/{metrics['wisdom_eth']}E/{metrics['wisdom_dual']}D, wfb={metrics['wisdom_firewall_theorems']}), "
         f"treatise={metrics['treatise_clauses']} clauses ({metrics['treatise_cjk']} cjk, {metrics['treatise_roots_used']}/30 roots)"
     )
@@ -1353,15 +1577,18 @@ def main(argv: list[str] | None = None) -> int:
         treatise_md = render_treatise(data, metrics, computed)
         sa_md = render_sa_context(data, metrics, computed)
         wisdom_md = render_wisdom_lexicon(data, metrics, computed)
+        native_md = render_native_kernel(data, metrics, computed)
         OUT_ATLAS.write_text(atlas_md, encoding="utf-8")
         OUT_TREATISE.write_text(treatise_md, encoding="utf-8")
         OUT_SA_CONTEXT.write_text(sa_md, encoding="utf-8")
         OUT_WISDOM_LEXICON.write_text(wisdom_md, encoding="utf-8")
+        OUT_NATIVE_KERNEL.write_text(native_md, encoding="utf-8")
         print(
             f"Rendered {OUT_ATLAS.name} ({len(atlas_md)} chars), "
             f"{OUT_TREATISE.name} ({len(treatise_md)} chars), "
             f"{OUT_SA_CONTEXT.name} ({len(sa_md)} chars), "
-            f"{OUT_WISDOM_LEXICON.name} ({len(wisdom_md)} chars)."
+            f"{OUT_WISDOM_LEXICON.name} ({len(wisdom_md)} chars), "
+            f"{OUT_NATIVE_KERNEL.name} ({len(native_md)} chars)."
         )
     return 0
 
