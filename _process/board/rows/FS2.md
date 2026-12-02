@@ -1,5 +1,0 @@
----
-item: FS2
-order: 85
----
-| **FS2: 0-axiom catalytic-margin diagonalization & catalytic block viability** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec to advance Stratum 1 (Rule 6 joins in the map + breaking documented isolation and unit-stride walls): `Becoming.CatalyticDiagonal` (`0`-axiom `Init`-only, joining `Diagonal.gap_unsaid`, `Enriched.QuasiDist`/`IsScaleDPI`/`BoundaryCone`/`VSimulation`, `DissipativeOpen`, `Modal.Gfp`, and `FiniteCounting.stock_unheld` with sharp `r < delta` and `2r < delta` witnesses) and `Becoming.CatalyticBlockViability` (`0`-axiom `Init`-only, using `DiscreteDissipative.trace_paired_le` + `MultiScaleViability.LaxSim` to prove stride-2/stride-3 strict separation where 1-step neutrality and autonomous unit-stride non-increasing `LaxSim` fail while catalytic block certificates certify eternal `Modal.Gfp`). Zero edits to frozen `Becoming/Kernel/*`. | `antigravity/fs2-catalytic-core-20261202` (worktree `.claude/worktrees/fs2-catalytic-core`) | Stratum 1 `0`-axiom `Becoming` (`CatalyticDiagonal`, `CatalyticBlockViability`) |
