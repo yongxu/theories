@@ -57,9 +57,7 @@
       "title": "Stopping Conflict From Within (止戈): Overlapping Boundaries, Saturated Deterrence, and Open-Future De-Escalation",
       "language": "en",
       "row": "PP2",
-      "status": "queued_for_main",
-      "branch": "antigravity/pp2-frontier-papers-20261202",
-      "commit": "7e8fc986f4",
+      "status": "on_main",
       "directory": "papers/stopping-conflict-zhige",
       "manuscripts": [
         "papers/stopping-conflict-zhige/paper4-stopping-conflict-from-within.md"
@@ -67,7 +65,7 @@
       "manifest_kind": "citation_manifest_v1",
       "manifest": "papers/stopping-conflict-zhige/companion/CITATION-MANIFEST.json",
       "verifier": "papers/stopping-conflict-zhige/companion/verify_paper4_claims.py",
-      "notes": "Queued under row PP2; directory lands onto main when PP2 merges."
+      "notes": "Landed onto main via HC-TRAIN-2 (PP2)."
     },
     {
       "id": "paper5",
@@ -75,9 +73,7 @@
       "title": "Beyond Prestated Frames: Cross-Substrate Resource Spectra, Unbounded Open-Catalog Discovery, and Pre-Commit Causal Oversight",
       "language": "en",
       "row": "PP2",
-      "status": "queued_for_main",
-      "branch": "antigravity/pp2-frontier-papers-20261202",
-      "commit": "7e8fc986f4",
+      "status": "on_main",
       "directory": "papers/beyond-prestated-frames",
       "manuscripts": [
         "papers/beyond-prestated-frames/paper5-beyond-prestated-frames.md"
@@ -85,7 +81,7 @@
       "manifest_kind": "citation_manifest_v1",
       "manifest": "papers/beyond-prestated-frames/companion/CITATION-MANIFEST.json",
       "verifier": "papers/beyond-prestated-frames/companion/verify_paper5_claims.py",
-      "notes": "Queued under row PP2; directory lands onto main when PP2 merges."
+      "notes": "Landed onto main via HC-TRAIN-2 (PP2); S1A-S1D promoted to main standing."
     },
     {
       "id": "paper6",
@@ -93,10 +89,7 @@
       "title": "The Universal Grammar of Multi-Level Codes (多层级编码通用语法)",
       "language": "en+zh",
       "row": "PP3",
-      "status": "queued_for_main",
-      "branch": "antigravity/mc1-multilevel-codes-20261203",
-      "commit": "791b948141",
-      "train_branch": "antigravity/mc-train-20261203",
+      "status": "on_main",
       "directory": "papers/multilevel-optimal-codes",
       "manuscripts": [
         "papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md",
@@ -105,7 +98,7 @@
       "manifest_kind": "citation_manifest_v1",
       "manifest": "papers/multilevel-optimal-codes/companion/CITATION-MANIFEST.json",
       "verifier": "papers/multilevel-optimal-codes/companion/verify_paper6_claims.py",
-      "notes": "Queued under row PP3 / MC-TRAIN; directory lands onto main when MC-TRAIN merges."
+      "notes": "Landed onto main via MC-TRAIN and reconciled with MC4 (140 theorems / 200 decls, MC3/MC3-R2/MC4 labs) via HC-TRAIN-2."
     },
     {
       "id": "paper7",
