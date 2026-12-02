@@ -1,0 +1,555 @@
+#!/usr/bin/env python3
+"""Hardened -O-safe verifier for Paper 6 (The Universal Grammar of Multi-Level Codes, row PP3).
+
+Stdlib-only, zero bare `assert`s. Separates two explicit checks:
+- Layer A (Receipt Consistency, Source-Declaration Reconciliation, SHA-256, & MC3 Blob Integrity):
+  *Important scope note:* Layer A verifies strict consistency against the passed Lean receipt
+  (`multi-level-codes-verification.json`) and on-disk `.lean` sources; to re-run the Lean 4
+  compiler itself from scratch, execute `check_multi_level_codes.py -O`.
+  1. Validates `multi-level-codes-verification.json` with strict boolean/type checks (`status ==
+     "passed"`, `source_unchanged_during_check is True`, `kernel_checked is True` per module),
+     non-empty `source_paths` and `source_sha256` covering all 4 `MultiLevelCodes` modules, explicit
+     `axiom_dependencies` entry (no default-empty fallback) for every declaration, `[]` on every L1
+     declaration (`Core`, `Learning`), standard Mathlib subset on `Dynamics`, and 100% SHA-256 match.
+  2. Parses all uncommented declarations in `MultiLevelCodes/*.lean` and reconciles their exact
+     `(qualified_id, kind, line)` triples against both receipt and `CITATION-MANIFEST.json`, while
+     enforcing zero `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `lemma`, `class`, `opaque`,
+     `private`, or `implemented_by`.
+  3. Verifies every external anchor in `manifest["external_anchors"]` (`Becoming.*`, `OpenOntology.*`)
+     against its actual `.lean` file and line number on disk.
+  4. Recomputes all 9 `MC3` verdicts directly from `results.json` numerical grids + `FREEZE-SPEC.json`
+     thresholds (`5/9 PASS`, `4/9 FAIL`), checks `FREEZE-SPEC.json` SHA-256 parity, and (unless
+     `--skip-git`) binds `FREEZE-SPEC.json`, `sim_core.py`, `results.json`, and `RESULTS.md` to exact
+     git commit blobs on the `mc3_freeze` -> `mc3_results` ancestry chain.
+- Layer B (Manuscripts, External Anchors, 4-Column Audit Table, Empirical Fidelity, & Syntactic Lint):
+  5. Checks presence of `paper6-universal-grammar-of-multilevel-codes.md`,
+     `paper6-glyph-kernel-companion.zh.md`, `README.md`, `companion/REFEREE-GUIDE.md`, and
+     `companion/REFEREE-AUDIT-LOG.md`.
+  6. Validates EVERY backticked `MultiLevelCodes.*`, `Becoming.*`, and `OpenOntology.*` identifier
+     across all manuscript/companion files against `CITATION-MANIFEST.json` (`declarations`, module
+     names, and `external_anchors`).
+  7. Validates ALL 4 columns of Paper 6 §8 Premise-to-Claim Audit Table (`Substantive Claim | File:Line
+     | Qualified ID | Key Premises, Axioms & Falsifier`), exact axiom attribution, and 100% theorem coverage.
+  8. Enforces Firewall 1 empirical number parity (`0.0100`, `0.9938`, `0.0105`, `0.9907`, `0.0115`,
+     `0.2037`, `0.0648`, `0.0574`, `0.001445`, `0.081840`, `0.073725`, `5/9`) plus syntactic Firewall-2
+     hygiene linting (note: token linting is a syntactic floor and cannot certify semantic semantics).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+
+APPROVED_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
+ZERO_AXIOM_MODULES = frozenset({"MultiLevelCodes.Core", "MultiLevelCodes.Learning"})
+KNOWN_MODULE_NAMES = frozenset({
+    "MultiLevelCodes",
+    "MultiLevelCodes.Core",
+    "MultiLevelCodes.Learning",
+    "MultiLevelCodes.Dynamics",
+    "Becoming.Joining",
+    "Becoming.Kernel.Modal",
+    "Becoming.SharedCodes",
+    "Becoming.PerformativeRecognition",
+    "Becoming.EvaluativeIndependence",
+    "Becoming.ScaleIrreducibility",
+    "OpenOntology.Core",
+})
+FORBIDDEN_LEAN_TOKENS_RE = re.compile(
+    r"\b(sorry|admit|axiom|native_decide|unsafe|lemma|class|opaque|private|implemented_by)\b"
+)
+BACKTICK_QUAL_RE = re.compile(
+    r"`((?:MultiLevelCodes|Becoming|OpenOntology)(?:\.[A-Za-z0-9_.']+)?)`"
+)
+DECL_DEF_RE = re.compile(
+    r"^\s*(?:@\[[^\]]+\]\s*)*(?:noncomputable\s+)?(theorem|def|structure|inductive|abbrev)\s+([A-Za-z0-9_.']+)(?:\s|:|\{|\[|\(|$)"
+)
+REQUIRED_EMPIRICAL_LITERALS = (
+    "0.0100",
+    "0.9938",
+    "0.0105",
+    "0.9907",
+    "0.0115",
+    "0.2037",
+    "0.0648",
+    "0.0574",
+    "0.001445",
+    "0.081840",
+    "0.073725",
+)
+
+
+def strip_lean_comments_and_strings(source: str) -> str:
+    """Strip Lean comments and string literals without bare assert."""
+    out: list[str] = []
+    i, n, depth, quoted = 0, len(source), 0, False
+    while i < n:
+        ch, pair = source[i], source[i : i + 2]
+        if depth > 0:
+            if pair == "/-":
+                depth += 1
+                out.append("  ")
+                i += 2
+            elif pair == "-/":
+                depth -= 1
+                out.append("  ")
+                i += 2
+            else:
+                out.append("\n" if ch == "\n" else " ")
+                i += 1
+        elif quoted:
+            if ch == "\\" and i + 1 < n:
+                out.append("  ")
+                i += 2
+            else:
+                quoted = ch != '"'
+                out.append("\n" if ch == "\n" else " ")
+                i += 1
+        elif pair == "/-":
+            depth = 1
+            out.append("  ")
+            i += 2
+        elif pair == "--":
+            while i < n and source[i] != "\n":
+                out.append(" ")
+                i += 1
+        elif ch == '"':
+            quoted = True
+            out.append(" ")
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def parse_lean_declarations(module: str, source_text: str) -> dict[str, tuple[str, int]]:
+    """Parse top-level authored declarations `(qualified_id -> (kind, 1-based line))`."""
+    cleaned = strip_lean_comments_and_strings(source_text)
+    parsed: dict[str, tuple[str, int]] = {}
+    for idx, line in enumerate(cleaned.splitlines(), 1):
+        m = DECL_DEF_RE.match(line)
+        if not m:
+            continue
+        kind, raw_name = m.group(1), m.group(2)
+        qid = raw_name if raw_name.startswith(module + ".") else f"{module}.{raw_name}"
+        parsed[qid] = (kind, idx)
+    return parsed
+
+
+def recompute_mc3_verdicts(lab_data: dict) -> list[dict[str, object]]:
+    """Independently recompute all 9 MC3 verdicts from raw `results.json` lookup tables."""
+    exp_a = lab_data["exp_a_decoupling"]
+    a_lk = exp_a["lookup"]
+    a_lock = exp_a["lockin_test"]
+    b_lk = lab_data["exp_b_bottleneck"]["lookup"]
+    c_lk = lab_data["exp_c_strategic_collapse"]["lookup"]
+
+    bal = a_lock["balanced"]["mean_final_decoupled"]
+    locked = a_lock["locked_surface"]["mean_final_decoupled"]
+    b1 = b_lk["9|0.0"]
+    b2 = b_lk["9|0.05"]
+    b3 = b_lk["6|0.3"]
+    c1 = c_lk["0.0"]
+    c2_vals = [c_lk[b] for b in ("0.25", "0.35", "0.5")]
+    c3 = c_lk["0.35"]
+
+    return [
+        {"id": "P-A1", "pass": bool(a_lk["10.0|1.0"] < 0.15 and a_lk["10.0|5.0"] > 0.85)},
+        {"id": "P-A2", "pass": bool(a_lk["0.0|12.0"] < 0.15)},
+        {"id": "P-A3", "pass": bool(locked < 0.15 and (bal - locked) > 0.50)},
+        {
+            "id": "P-B1",
+            "pass": bool(
+                b1["comp_full_mean"] > 0.90
+                and b1["comp_unseen_mean"] > 0.90
+                and b1["flat_full_mean"] < 0.45
+                and b1["flat_unseen_mean"] < 0.15
+            ),
+        },
+        {"id": "P-B2", "pass": bool(b2["comp_full_mean"] > 0.80)},
+        {"id": "P-B3", "pass": bool(b3["comp_full_mean"] < 0.70)},
+        {"id": "P-C1", "pass": bool(c1["unprobed_mse_mean"] < 0.005 and c1["unprobed_active_mean"] >= 6.0)},
+        {
+            "id": "P-C2",
+            "pass": bool(all(v["unprobed_mse_mean"] > 0.078 and v["unprobed_active_mean"] < 1.5 for v in c2_vals)),
+        },
+        {
+            "id": "P-C3",
+            "pass": bool(
+                c3["probed_mse_mean"] < 0.025
+                and (c3["unprobed_mse_mean"] - c3["probed_mse_mean"]) > 0.05
+                and c3["probed_active_mean"] >= 3.0
+            ),
+        },
+    ]
+
+
+def git_blob_sha(root: Path, rev_or_path: str, is_disk: bool = False) -> str | None:
+    """Compute git blob hash for a working-tree file or commit:path."""
+    cmd = ["git", "-C", str(root), "hash-object", rev_or_path] if is_disk else ["git", "-C", str(root), "rev-parse", rev_or_path]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    return proc.stdout.strip() if proc.returncode == 0 else None
+
+
+def check_layer_a(root: Path, manifest: dict, skip_git: bool) -> list[str]:
+    """Validate Lean receipt, source reconciliation, SHA-256s, external anchors, and MC3 freeze integrity."""
+    errors: list[str] = []
+    lean_base = root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+    rec_rel = manifest["generated_from_receipt"]["path"]
+    rec_path = root / rec_rel
+    if not rec_path.is_file():
+        return [f"Layer A: Missing receipt {rec_path}"]
+
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    if rec.get("status") != "passed":
+        errors.append(f"Layer A: Receipt status is {rec.get('status')!r}, expected 'passed'")
+    if rec.get("toolchain") != manifest["generated_from_receipt"]["toolchain"]:
+        errors.append("Layer A: Toolchain mismatch between manifest and receipt")
+    if rec.get("source_unchanged_during_check") is not True:
+        errors.append("Layer A: Receipt source_unchanged_during_check must be boolean true")
+    not_aud = rec.get("not_audited_by_name")
+    if not isinstance(not_aud, dict) or not_aud.get("private") or not_aud.get("unnamed_instance_lines"):
+        if not isinstance(not_aud, dict):
+            errors.append("Layer A: Receipt not_audited_by_name must be a dict")
+        elif not_aud.get("private") or not_aud.get("unnamed_instance_lines"):
+            errors.append("Layer A: Non-empty not_audited_by_name in receipt")
+
+    expected_mc_mods = {"MultiLevelCodes", "MultiLevelCodes.Core", "MultiLevelCodes.Learning", "MultiLevelCodes.Dynamics"}
+    src_paths = rec.get("source_paths")
+    src_shas = rec.get("source_sha256")
+    if not isinstance(src_paths, dict) or not isinstance(src_shas, dict) or not src_paths or not src_shas:
+        errors.append("Layer A: Receipt source_paths / source_sha256 must be non-empty dicts")
+        src_paths = src_paths if isinstance(src_paths, dict) else {}
+        src_shas = src_shas if isinstance(src_shas, dict) else {}
+    if not (expected_mc_mods <= set(src_paths.keys())) or set(src_paths.keys()) != set(src_shas.keys()):
+        errors.append("Layer A: source_paths / source_sha256 do not cover all MultiLevelCodes modules")
+
+    parsed_source_decls: dict[str, tuple[str, str, int]] = {}
+    file_lines_cache: dict[str, list[str]] = {}
+    for mod, rel in sorted(src_paths.items()):
+        fpath = lean_base / rel
+        if not fpath.is_file():
+            errors.append(f"Layer A: Missing Lean source file {fpath} for {mod}")
+            continue
+        raw_bytes = fpath.read_bytes()
+        actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+        if actual_sha != src_shas.get(mod):
+            errors.append(f"Layer A: SHA-256 mismatch for {mod} ({rel})")
+        text = raw_bytes.decode("utf-8")
+        rel_repo = f"experiments/integrated-correction/general-framework/generative-basis/lean/{rel}"
+        file_lines_cache[rel_repo] = text.splitlines()
+        if mod in expected_mc_mods:
+            cleaned = strip_lean_comments_and_strings(text)
+            bad = FORBIDDEN_LEAN_TOKENS_RE.search(cleaned)
+            if bad:
+                errors.append(f"Layer A: Forbidden Lean token {bad.group(0)!r} in {rel_repo}")
+            for qid, (kind, lno) in parse_lean_declarations(mod, text).items():
+                parsed_source_decls[qid] = (mod, kind, lno)
+
+    modules_list = rec.get("modules")
+    if not isinstance(modules_list, list):
+        errors.append("Layer A: Receipt modules must be a list")
+        modules_list = []
+
+    rec_decls: dict[str, dict] = {}
+    seen_mods: set[str] = set()
+    for m in modules_list:
+        mod = m.get("module")
+        if not isinstance(mod, str):
+            errors.append("Layer A: Module entry missing string 'module'")
+            continue
+        seen_mods.add(mod)
+        if m.get("kernel_checked") is not True:
+            errors.append(f"Layer A: Module {mod} kernel_checked is not boolean true")
+        ax_deps = m.get("axiom_dependencies")
+        decls = m.get("declarations")
+        if not isinstance(ax_deps, dict) or not isinstance(decls, list):
+            errors.append(f"Layer A: Module {mod} missing dict axiom_dependencies or list declarations")
+            continue
+        for d in decls:
+            qname = d["name"]
+            if qname not in ax_deps or not isinstance(ax_deps[qname], list):
+                errors.append(f"Layer A: Missing explicit axiom_dependencies list for {qname} in {mod}")
+                continue
+            axs = ax_deps[qname]
+            if mod in ZERO_AXIOM_MODULES and axs:
+                errors.append(f"Layer A: Non-zero axioms {axs} on L1 declaration {qname}")
+            if not (set(axs) <= APPROVED_AXIOMS):
+                errors.append(f"Layer A: Unapproved axioms {axs} on {qname}")
+            rec_decls[qname] = {"module": mod, "kind": d["kind"], "axioms": sorted(axs)}
+
+    if seen_mods != expected_mc_mods:
+        errors.append(f"Layer A: Receipt module set {sorted(seen_mods)} != expected {sorted(expected_mc_mods)}")
+
+    seen_ids: set[str] = set()
+    for entry in manifest.get("declarations", []):
+        qid = entry["qualified_id"]
+        seen_ids.add(qid)
+        if qid not in rec_decls:
+            errors.append(f"Layer A: Manifest declaration {qid} missing from receipt")
+            continue
+        rinfo = rec_decls[qid]
+        if entry["module"] != rinfo["module"] or entry["kind"] != rinfo["kind"] or sorted(entry["axioms"]) != rinfo["axioms"]:
+            errors.append(f"Layer A: Manifest metadata mismatch for {qid}")
+        if qid not in parsed_source_decls:
+            errors.append(f"Layer A: Manifest declaration {qid} not found by source parser")
+        else:
+            p_mod, p_kind, p_line = parsed_source_decls[qid]
+            if (p_mod, p_kind, p_line) != (entry["module"], entry["kind"], entry["line"]):
+                errors.append(
+                    f"Layer A: Source parser mismatch for {qid}: parsed {(p_mod, p_kind, p_line)} != manifest {(entry['module'], entry['kind'], entry['line'])}"
+                )
+        lines = file_lines_cache.get(entry["file"], [])
+        lno = entry["line"]
+        if not (1 <= lno <= len(lines)):
+            errors.append(f"Layer A: Line {lno} out of range in {entry['file']} for {qid}")
+            continue
+        line_text = lines[lno - 1]
+        short = qid.split(".")[-1]
+        if entry["kind"] not in line_text or short not in line_text:
+            errors.append(f"Layer A: Line {lno} in {entry['file']} does not match {entry['kind']} {short}: {line_text!r}")
+
+    if len(seen_ids) != len(rec_decls):
+        errors.append(f"Layer A: Declaration count mismatch (manifest={len(seen_ids)}, receipt={len(rec_decls)})")
+    untracked = sorted(set(parsed_source_decls.keys()) - seen_ids)
+    if untracked:
+        errors.append(f"Layer A: Parsed Lean declarations absent from manifest: {untracked[:5]}")
+
+    # Verify all external cited Becoming.* / OpenOntology.* anchors on disk
+    ext_anchors = manifest.get("external_anchors", [])
+    if not isinstance(ext_anchors, list) or not ext_anchors:
+        errors.append("Layer A: Manifest external_anchors must be a non-empty list")
+    for ext in ext_anchors:
+        fpath = root / ext["file"]
+        if not fpath.is_file():
+            errors.append(f"Layer A: Missing external anchor file {ext['file']} for {ext['qualified_id']}")
+            continue
+        lines = fpath.read_text(encoding="utf-8").splitlines()
+        lno = ext["line"]
+        if not (1 <= lno <= len(lines)):
+            errors.append(f"Layer A: External anchor line {lno} out of range in {ext['file']}")
+            continue
+        short = ext["qualified_id"].split(".")[-1]
+        if ext["kind"] not in lines[lno - 1] or short not in lines[lno - 1]:
+            errors.append(f"Layer A: External anchor {ext['qualified_id']} mismatch at {ext['file']}:{lno}")
+
+    # Verify MC3 freeze SHA, recomputed verdicts, and git commit blob bindings
+    emp = manifest["mc3_empirical"]
+    freeze_path = root / emp["freeze_spec_path"]
+    results_path = root / emp["results_path"]
+    if not freeze_path.is_file() or not results_path.is_file():
+        errors.append("Layer A: Missing MC3 FREEZE-SPEC.json or results.json")
+    else:
+        actual_freeze_sha = hashlib.sha256(freeze_path.read_bytes()).hexdigest()
+        lab_data = json.loads(results_path.read_text(encoding="utf-8"))
+        if actual_freeze_sha != emp["freeze_spec_sha256"] or lab_data.get("freeze_spec_sha256") != actual_freeze_sha:
+            errors.append("Layer A: MC3 FREEZE-SPEC SHA-256 mismatch")
+        if lab_data.get("prediction_verdicts") != emp["verdicts"]:
+            errors.append("Layer A: MC3 prediction verdicts mismatch between manifest and results.json")
+        recomputed = recompute_mc3_verdicts(lab_data)
+        stored_pairs = [{"id": v["id"], "pass": bool(v["pass"])} for v in lab_data.get("prediction_verdicts", [])]
+        if recomputed != stored_pairs:
+            errors.append("Layer A: Recomputed MC3 verdicts from raw lookup grids differ from stored prediction_verdicts")
+        pass_count = sum(1 for v in recomputed if v["pass"])
+        if pass_count != emp["passed"] or len(recomputed) != emp["total"]:
+            errors.append(f"Layer A: Recomputed MC3 scoreboard {pass_count}/{len(recomputed)} != manifest {emp['passed']}/{emp['total']}")
+
+    if not skip_git:
+        commits = manifest["mc_provenance"]["commits"]
+        for label, sha in commits.items():
+            proc = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", sha], capture_output=True, text=True)
+            if proc.returncode != 0:
+                errors.append(f"Layer A: Git commit {sha} ({label}) not found in {root}")
+        anc = subprocess.run(
+            ["git", "-C", str(root), "merge-base", "--is-ancestor", commits["mc3_freeze"], commits["mc3_results"]],
+            capture_output=True,
+            text=True,
+        )
+        if anc.returncode != 0:
+            errors.append("Layer A: MC3 freeze commit is not an ancestor of MC3 results commit")
+        for commit_key, rel_list in (
+            ("mc3_freeze", ["experiments/multi-level-codes-lab/FREEZE-SPEC.json"]),
+            (
+                "mc3_results",
+                [
+                    "experiments/multi-level-codes-lab/FREEZE-SPEC.json",
+                    "experiments/multi-level-codes-lab/sim_core.py",
+                    "experiments/multi-level-codes-lab/results.json",
+                    "experiments/multi-level-codes-lab/RESULTS.md",
+                ],
+            ),
+        ):
+            csha = commits[commit_key]
+            for rel_p in rel_list:
+                disk_blob = git_blob_sha(root, str(root / rel_p), is_disk=True)
+                comm_blob = git_blob_sha(root, f"{csha}:{rel_p}", is_disk=False)
+                if disk_blob is None or comm_blob is None or disk_blob != comm_blob:
+                    errors.append(f"Layer A: Blob mismatch for {rel_p} vs {commit_key} ({csha})")
+
+    return errors
+
+
+def parse_audit_table(paper_text: str) -> list[dict[str, str]]:
+    """Extract 4-column rows from Paper 6's Premise-to-Claim Audit Table (§8)."""
+    rows: list[dict[str, str]] = []
+    in_section = False
+    for line in paper_text.splitlines():
+        if re.match(r"^##\s+8\.\s+Premise-to-Claim Audit Table", line):
+            in_section = True
+            continue
+        if in_section and re.match(r"^##\s+\d+\.", line):
+            break
+        if not in_section:
+            continue
+        s = line.strip()
+        if not s.startswith("|") or s.startswith("|---") or "Qualified ID" in s:
+            continue
+        parts = [p.strip() for p in s.strip("|").split("|")]
+        if len(parts) >= 4:
+            rows.append({
+                "claim": parts[0],
+                "file_line": parts[1].strip("`"),
+                "qualified_id": parts[2].strip("`"),
+                "scope": parts[3],
+            })
+    return rows
+
+
+def check_layer_b(paper_dir: Path, manifest: dict, require_paper: bool) -> tuple[list[str], dict[str, int]]:
+    """Validate manuscripts, extended identifier resolution, Audit Table, empirical parity, & Firewall lints."""
+    errors: list[str] = []
+    stats: dict[str, int] = {}
+
+    paper_path = paper_dir / "paper6-universal-grammar-of-multilevel-codes.md"
+    twin_path = paper_dir / "paper6-glyph-kernel-companion.zh.md"
+    readme_path = paper_dir / "README.md"
+    guide_path = paper_dir / "companion/REFEREE-GUIDE.md"
+    audit_log_path = paper_dir / "companion/REFEREE-AUDIT-LOG.md"
+
+    required_files = [readme_path, guide_path]
+    if require_paper:
+        required_files.extend([paper_path, twin_path, audit_log_path])
+
+    for p in required_files:
+        if not p.is_file():
+            errors.append(f"Layer B: Missing required file {p}")
+
+    manifest_map = {d["qualified_id"]: d for d in manifest["declarations"]}
+    ext_map = {e["qualified_id"]: e for e in manifest.get("external_anchors", [])}
+    theorem_ids = {d["qualified_id"] for d in manifest["declarations"] if d["kind"] == "theorem"}
+
+    for p in (paper_path, twin_path, readme_path, guide_path, audit_log_path):
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        stats[p.name + "_words"] = len(txt.split())
+        for m in BACKTICK_QUAL_RE.finditer(txt):
+            tok = m.group(1)
+            if tok not in manifest_map and tok not in KNOWN_MODULE_NAMES and tok not in ext_map:
+                errors.append(f"Layer B: Unregistered backticked identifier `{tok}` in {p.name}")
+
+    if paper_path.is_file():
+        ptxt = paper_path.read_text(encoding="utf-8")
+        rows = parse_audit_table(ptxt)
+        stats["audit_table_rows"] = len(rows)
+        if not rows:
+            errors.append("Layer B: Empty or missing §8 Premise-to-Claim Audit Table in Paper 6")
+        covered_theorems: set[str] = set()
+        for idx, r in enumerate(rows, 1):
+            qid = r["qualified_id"]
+            if qid not in manifest_map:
+                errors.append(f"Layer B: Audit Table row {idx} cites unknown ID `{qid}`")
+                continue
+            d = manifest_map[qid]
+            expected_fl = f"{d['file']}:{d['line']}"
+            if r["file_line"] != expected_fl:
+                errors.append(f"Layer B: Audit Table row {idx} `{qid}` File:Line {r['file_line']!r} != {expected_fl!r}")
+            if len(r["claim"]) < 12:
+                errors.append(f"Layer B: Audit Table row {idx} `{qid}` claim too brief ({r['claim']!r})")
+            scope_low = r["scope"].lower()
+            if "unchecked" in scope_low or "unverified" in scope_low or len(r["scope"]) < 12:
+                errors.append(f"Layer B: Audit Table row {idx} `{qid}` has invalid premise/axiom column ({r['scope']!r})")
+            if d["axioms"] == []:
+                if "0 axioms" not in scope_low and "[]" not in scope_low:
+                    errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits `0 axioms`/`[]` attribution")
+            else:
+                if "mathlib" not in scope_low and "classical.choice" not in scope_low:
+                    errors.append(f"Layer B: Audit Table row {idx} `{qid}` omits Mathlib axiom attribution")
+            if d["kind"] == "theorem":
+                covered_theorems.add(qid)
+        missing_thms = sorted(theorem_ids - covered_theorems)
+        if missing_thms:
+            errors.append(f"Layer B: Audit Table omits {len(missing_thms)} verified theorems: {missing_thms[:5]}")
+        stats["covered_theorems"] = len(covered_theorems)
+
+        if re.search(r"9\s*/\s*9\s+PASS|all\s+9\s+predictions\s+passed", ptxt, re.I):
+            errors.append("Layer B: Paper 6 misreports 5/9 empirical scoreboard as 9/9 PASS")
+        for req_tok in ("5 / 9", "P-B1", "P-B2", "P-C2", "P-C3", "symbol_optimality_never_entails_worth"):
+            if req_tok not in ptxt and req_tok.replace(" / ", "/") not in ptxt:
+                errors.append(f"Layer B: Paper 6 missing required Rule-2 / Firewall-2 marker {req_tok!r}")
+        for lit in REQUIRED_EMPIRICAL_LITERALS:
+            if lit not in ptxt:
+                errors.append(f"Layer B: Paper 6 missing verified MC3 empirical literal {lit!r}")
+        if re.search(r"\bproves\s+(?:cultural|moral|normative)\s+superiority\b", ptxt, re.I):
+            errors.append("Layer B: Paper 6 syntactic Firewall-2 violation detected")
+
+    if twin_path.is_file():
+        ttxt = twin_path.read_text(encoding="utf-8")
+        if re.search(r"9\s*/\s*9\s+PASS", ttxt, re.I):
+            errors.append("Layer B: Glyph twin misreports 5/9 empirical scoreboard as 9/9 PASS")
+        for req_tok in ("5/9", "P-B1", "P-B2", "P-C2", "P-C3", "symbol_optimality_never_entails_worth"):
+            if req_tok not in ttxt and req_tok.replace("/", " / ") not in ttxt:
+                errors.append(f"Layer B: Glyph twin missing required Rule-2 / Firewall-2 marker {req_tok!r}")
+        for lit in REQUIRED_EMPIRICAL_LITERALS:
+            if lit not in ttxt:
+                errors.append(f"Layer B: Glyph twin missing verified MC3 empirical literal {lit!r}")
+
+    return errors, stats
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify Paper 6 claims against Lean receipts and MC3 lab results.")
+    default_root = Path(__file__).resolve().parents[3]
+    parser.add_argument("--root", type=Path, default=default_root, help="Repository or worktree root")
+    parser.add_argument("--require-paper", action="store_true", help="Fail if English paper, Chinese twin, or audit log is absent")
+    parser.add_argument("--skip-git", action="store_true", help="Skip git commit ancestry and blob checks")
+    args = parser.parse_args()
+
+    root = args.root.resolve()
+    paper_dir = root / "papers/multilevel-optimal-codes"
+    manifest_path = paper_dir / "companion/CITATION-MANIFEST.json"
+    if not manifest_path.is_file():
+        print(json.dumps({"status": "failed", "error": f"Missing {manifest_path}"}))
+        return 1
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    err_a = check_layer_a(root, manifest, skip_git=args.skip_git)
+    err_b, stats = check_layer_b(paper_dir, manifest, require_paper=args.require_paper)
+
+    all_errors = err_a + err_b
+    out = {
+        "status": "passed" if not all_errors else "failed",
+        "python_optimize": not __debug__,
+        "verification_scope": "receipt_and_source_reconciliation_plus_mc3_blob_replay",
+        "firewall_lint_note": "syntactic_marker_and_literal_lint_only",
+        "layer_a_errors": len(err_a),
+        "layer_b_errors": len(err_b),
+        "declarations_verified": len(manifest["declarations"]),
+        "external_anchors_verified": len(manifest.get("external_anchors", [])),
+        "mc3_scoreboard": f"{manifest['mc3_empirical']['passed']}/{manifest['mc3_empirical']['total']}",
+        "stats": stats,
+        "errors": all_errors,
+    }
+    print(json.dumps(out, indent=2))
+    return 0 if not all_errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

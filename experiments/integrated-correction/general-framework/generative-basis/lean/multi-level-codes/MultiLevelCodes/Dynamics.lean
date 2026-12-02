@@ -243,4 +243,119 @@ theorem crawford_sobel_two_interval_exists {b : ℝ} (hbPos : 0 < b) (hbLt : b <
       positivity
     linarith
 
+/-! ## Section 4: Equilibrium Bridge for `twoIntervalBoundary` & Threshold-Probe Effective Bias -/
+
+/-- Receiver posterior-mean actions for the 2-interval partition `[0, a₁]` and `[a₁, 1]`. -/
+noncomputable def twoIntervalAction (b : ℝ) : Bool → ℝ
+  | false => twoIntervalBoundary b 1 / 2
+  | true => (twoIntervalBoundary b 1 + 1) / 2
+
+/-- Antiderivative `∫ (x - a)^2 dx = (x - a)^3 / 3` giving exact Uniform quadratic MSE over intervals. -/
+noncomputable def quadAntideriv (a x : ℝ) : ℝ :=
+  (x - a) ^ 3 / 3
+
+/-- Exact uniform quadratic loss decomposition on `[u, v]`: midpoint deviation plus intrinsic
+interval variance `(v - u)^3 / 12`. -/
+theorem quadIntervalLoss_eq_midpoint_plus_variance (a u v : ℝ) :
+    quadAntideriv a v - quadAntideriv a u =
+      (v - u) * ((u + v) / 2 - a) ^ 2 + (v - u) ^ 3 / 12 := by
+  dsimp only [quadAntideriv]
+  ring
+
+/-- Receiver posterior mean `a = (u + v) / 2` uniquely minimizes uniform quadratic loss on `[u, v]`
+and achieves `(v - u)^3 / 12`. -/
+theorem twoInterval_receiver_best_response {b : ℝ} (hbPos : 0 < b) (hbLt : b < (1 : ℝ) / 4) :
+    let a1 := twoIntervalBoundary b 1
+    (∀ a : ℝ,
+      quadAntideriv (twoIntervalAction b false) a1 - quadAntideriv (twoIntervalAction b false) 0 ≤
+        quadAntideriv a a1 - quadAntideriv a 0) ∧
+    (∀ a : ℝ,
+      quadAntideriv (twoIntervalAction b true) 1 - quadAntideriv (twoIntervalAction b true) a1 ≤
+        quadAntideriv a 1 - quadAntideriv a a1) ∧
+    ((quadAntideriv (twoIntervalAction b false) a1 - quadAntideriv (twoIntervalAction b false) 0) +
+      (quadAntideriv (twoIntervalAction b true) 1 - quadAntideriv (twoIntervalAction b true) a1) =
+      (a1 ^ 3 + (1 - a1) ^ 3) / 12) := by
+  dsimp only [twoIntervalAction]
+  have ha1Pos : 0 < twoIntervalBoundary b 1 := by
+    dsimp only [twoIntervalBoundary]
+    linarith
+  have hSubPos : 0 < 1 - twoIntervalBoundary b 1 := by
+    dsimp only [twoIntervalBoundary]
+    linarith
+  refine ⟨fun a => ?_, fun a => ?_, ?_⟩
+  · rw [quadIntervalLoss_eq_midpoint_plus_variance _ 0 (twoIntervalBoundary b 1),
+        quadIntervalLoss_eq_midpoint_plus_variance _ 0 (twoIntervalBoundary b 1)]
+    have hZ : (0 + twoIntervalBoundary b 1) / 2 - twoIntervalBoundary b 1 / 2 = 0 := by ring
+    rw [hZ]
+    have hSq : 0 ≤ (twoIntervalBoundary b 1 - 0) * ((0 + twoIntervalBoundary b 1) / 2 - a) ^ 2 :=
+      mul_nonneg (sub_nonneg.mpr (le_of_lt ha1Pos)) (sq_nonneg _)
+    linarith
+  · rw [quadIntervalLoss_eq_midpoint_plus_variance _ (twoIntervalBoundary b 1) 1,
+        quadIntervalLoss_eq_midpoint_plus_variance _ (twoIntervalBoundary b 1) 1]
+    have hZ : (twoIntervalBoundary b 1 + 1) / 2 - (twoIntervalBoundary b 1 + 1) / 2 = 0 := by ring
+    rw [hZ]
+    have hSq : 0 ≤ (1 - twoIntervalBoundary b 1) * ((twoIntervalBoundary b 1 + 1) / 2 - a) ^ 2 :=
+      mul_nonneg (le_of_lt hSubPos) (sq_nonneg _)
+    linarith
+  · rw [quadIntervalLoss_eq_midpoint_plus_variance _ 0 (twoIntervalBoundary b 1),
+        quadIntervalLoss_eq_midpoint_plus_variance _ (twoIntervalBoundary b 1) 1]
+    ring
+
+/-- Sender quadratic loss `(a - (s + b))^2` in the Uniform[0,1] Crawford–Sobel game. -/
+noncomputable def senderQuadLoss (b s a : ℝ) : ℝ :=
+  (a - (s + b)) ^ 2
+
+/-- **Sender Incentive Compatibility of `twoIntervalBoundary`:**
+With `a₀ = a₁ / 2` and `a₁' = (a₁ + 1) / 2`, the sender is exactly indifferent at `s = a₁`, strictly
+prefers `false` on `s < a₁`, and strictly prefers `true` on `a₁ < s`. -/
+theorem twoInterval_sender_incentive_compatible (b s : ℝ) :
+    senderQuadLoss b s (twoIntervalAction b false) - senderQuadLoss b s (twoIntervalAction b true) =
+      s - twoIntervalBoundary b 1 ∧
+    (s = twoIntervalBoundary b 1 →
+      senderQuadLoss b s (twoIntervalAction b false) = senderQuadLoss b s (twoIntervalAction b true)) ∧
+    (s < twoIntervalBoundary b 1 →
+      senderQuadLoss b s (twoIntervalAction b false) < senderQuadLoss b s (twoIntervalAction b true)) ∧
+    (twoIntervalBoundary b 1 < s →
+      senderQuadLoss b s (twoIntervalAction b true) < senderQuadLoss b s (twoIntervalAction b false)) := by
+  have hDiff :
+      senderQuadLoss b s (twoIntervalAction b false) - senderQuadLoss b s (twoIntervalAction b true) =
+        s - twoIntervalBoundary b 1 := by
+    dsimp only [senderQuadLoss, twoIntervalAction, twoIntervalBoundary]
+    ring
+  refine ⟨hDiff, fun hEq => ?_, fun hLt => ?_, fun hGt => ?_⟩
+  · linarith
+  · linarith
+  · linarith
+
+/-- Penalized sender objective `L_probe(s, a, b, pEff) = (a - (s + b))^2 + pEff * (a - s)` in the
+non-negative bias regime (`s ≤ a`). -/
+noncomputable def probedSenderLoss (s a b pEff : ℝ) : ℝ :=
+  (a - (s + b)) ^ 2 + pEff * (a - s)
+
+/-- **Effective-Bias Completing-the-Square Identity (`probed_quadratic_loss_effective_bias`):**
+In expectation against penalty weight `pEff = probe_prob * probe_penalty`, penalized quadratic loss
+shifts effective bias linearly to `b_eff = b - pEff / 2`. Once `2 * b ≤ pEff`, truthful action `a = s`
+minimizes loss across `s ≤ a`; and `b_eff` crosses below `1 / 4` iff `2 * (b - 1 / 4) < pEff`. -/
+theorem probed_quadratic_loss_effective_bias (s a b pEff : ℝ) :
+    probedSenderLoss s a b pEff =
+      (a - (s + (b - pEff / 2))) ^ 2 + (pEff * b - pEff ^ 2 / 4) := by
+  dsimp only [probedSenderLoss]
+  ring
+
+theorem probed_truthful_once_double_bias (s a b pEff : ℝ)
+    (hGe : s ≤ a) (hThreshold : 2 * b ≤ pEff) :
+    probedSenderLoss s s b pEff ≤ probedSenderLoss s a b pEff := by
+  rw [probed_quadratic_loss_effective_bias s s b pEff,
+      probed_quadratic_loss_effective_bias s a b pEff]
+  have h1 : 0 ≤ a - s := sub_nonneg.mpr hGe
+  have h2 : 0 ≤ pEff / 2 - b := by linarith
+  have hZero : (s - (s + (b - pEff / 2))) ^ 2 = (pEff / 2 - b) ^ 2 := by ring
+  have hPos : a - (s + (b - pEff / 2)) = (a - s) + (pEff / 2 - b) := by ring
+  rw [hZero, hPos]
+  nlinarith
+
+theorem probed_effective_bias_below_quarter_iff (b pEff : ℝ) :
+    b - pEff / 2 < (1 : ℝ) / 4 ↔ 2 * (b - (1 : ℝ) / 4) < pEff := by
+  constructor <;> intro h <;> linarith
+
 end MultiLevelCodes.Dynamics

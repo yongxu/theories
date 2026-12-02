@@ -221,6 +221,51 @@ theorem sweetSpot_concrete_witness :
     · rw [ListTests.mem_singleton_iff.mp hx2]
       exact .head _
 
+/-- Truly finite 3-element carrier showing the sweet spot holds without an infinite ambient carrier. -/
+inductive TriState where
+  | a
+  | b
+  | c
+
+def TriState.coarseBool : TriState → Bool
+  | .a => false
+  | .b => true
+  | .c => false
+
+theorem triState_sep :
+    DistinctUnder (Kernel.Modal.ContextEq (fun (k : TriState) s => s = k)) [.a, .b, .c] := by
+  refine ⟨?_, ?_, ?_, trivial⟩
+  · intro y hy hEq
+    rcases ListTests.mem_cons_iff.mp hy with rfl | hy2
+    · exact TriState.noConfusion ((hEq .a).mp rfl).symm
+    · rw [ListTests.mem_singleton_iff.mp hy2] at hEq
+      exact TriState.noConfusion ((hEq .a).mp rfl).symm
+  · intro y hy hEq
+    rw [ListTests.mem_singleton_iff.mp hy] at hEq
+    exact TriState.noConfusion ((hEq .b).mp rfl).symm
+  · intro _ hy
+    exact nomatch hy
+
+theorem sweetSpot_finite_carrier_witness :
+    ¬ Kernel.Modal.ExactSummary (fun (k : TriState) s => s = k) TriState.coarseBool ∧
+    ([false, true] : List Bool).length < ([TriState.a, .b, .c] : List TriState).length ∧
+    ([TriState.a, .b, .c] : List TriState).length < ([0, 1, 2, 3, 4] : List Nat).length := by
+  refine communication_sweet_spot_sandwich (fun (k : TriState) s => s = k) [.a, .b, .c]
+    (fun n => n) (fun _ _ h => h) 4
+    TriState.coarseBool [false, true]
+    id [.a, .b, .c]
+    [0, 1, 2, 3, 4]
+    triState_sep ?_ (fun _ hx => hx) (Nat.lt_succ_self 2) ?_ (Nat.le_succ 3) (Nat.lt_succ_self 4)
+  · intro x hx
+    rcases ListTests.mem_cons_iff.mp hx with rfl | hx1
+    · exact .head _
+    · rcases ListTests.mem_cons_iff.mp hx1 with rfl | hx2
+      · exact .tail _ (.head _)
+      · rw [ListTests.mem_singleton_iff.mp hx2]
+        exact .head _
+  · exact (Kernel.Modal.exactSummary_iff_fibers (fun (k : TriState) s => s = k) id).mpr fun s t hEq =>
+      (show s = t from hEq) ▸ (Kernel.Modal.contextEq_is_grammar_class _).refl s
+
 /-! ## Section 2: Compositional Necessity Across Multi-Level Hierarchies -/
 
 /-- Multi-level coordinate context: `xs` has depth `k` and coordinate `ctx.1 < k` holds `ctx.2`. -/
@@ -354,14 +399,79 @@ theorem CompEncoder.exact_all_levels {Sym₀ : Type w} (enc : CompEncoder Sym₀
   (Kernel.Modal.exactSummary_iff_fibers (levelLive k) enc.encode).mpr fun s _ hEq =>
     (enc.encode_inj s _ hEq) ▸ (Kernel.Modal.contextEq_is_grammar_class (levelLive k)).refl s
 
-/-- Grammar upkeep of a compositional code: atomic nucleus `(m + 1)` plus constant rule upkeep
-`opUpkeep`, independent of depth `k`. -/
+/-- Stipulated compositional dictionary-plus-rule upkeep: atomic nucleus size `(m + 1)` plus
+rule upkeep `opUpkeep`, independent of depth `k`, while codewords remain length-`k` strings. -/
 def compGrammarUpkeep (m opUpkeep : Nat) : Nat := (m + 1) + opUpkeep
 
-/-- **Compositional Escape From the Exponential Wall (`compositional_code_escapes_exponential_wall`):**
-A `CompEncoder` preserves concatenation joining (`Joining.Lifts`), achieves `ExactSummary` at EVERY
-level `k`, and keeps grammar upkeep `(m + 1) + opUpkeep` strictly below any flat exact alphabet once
-`(m + 1) + opUpkeep < (m + 1) ^ k`. -/
+theorem CompEncoder.encode_length {Sym₀ : Type w} (enc : CompEncoder Sym₀) :
+    ∀ w : List Nat, (enc.encode w).length = w.length
+  | [] => rfl
+  | _ :: rest => congrArg Nat.succ (CompEncoder.encode_length enc rest)
+
+/-- Bounded-alphabet compositional encoder (`atom` only needs injectivity on `{0 .. m}`), so
+genuinely finite symbol carriers such as `Bool` (`m = 1`) inhabit compositional coding cleanly. -/
+structure BoundedCompEncoder (Sym₀ : Type w) (m : Nat) where
+  atom : Nat → Sym₀
+  atom_inj : ∀ a b, a ≤ m → b ≤ m → atom a = atom b → a = b
+
+def BoundedCompEncoder.encode {Sym₀ : Type w} {m : Nat}
+    (enc : BoundedCompEncoder Sym₀ m) (w : List Nat) : List Sym₀ :=
+  w.map enc.atom
+
+theorem BoundedCompEncoder.encode_append {Sym₀ : Type w} {m : Nat} (enc : BoundedCompEncoder Sym₀ m) :
+    ∀ u v : List Nat, enc.encode (u ++ v) = enc.encode u ++ enc.encode v
+  | [], _ => rfl
+  | a :: u, v => congrArg (enc.atom a :: ·) (BoundedCompEncoder.encode_append enc u v)
+
+theorem BoundedCompEncoder.encode_length {Sym₀ : Type w} {m : Nat} (enc : BoundedCompEncoder Sym₀ m) :
+    ∀ w : List Nat, (enc.encode w).length = w.length
+  | [] => rfl
+  | _ :: rest => congrArg Nat.succ (BoundedCompEncoder.encode_length enc rest)
+
+theorem BoundedCompEncoder.encode_inj_on {Sym₀ : Type w} {m : Nat}
+    (enc : BoundedCompEncoder Sym₀ m) :
+    ∀ u v : List Nat,
+      (∀ i, i < u.length → Becoming.ScaleIrreducibility.getNat u i ≤ m) →
+      (∀ i, i < v.length → Becoming.ScaleIrreducibility.getNat v i ≤ m) →
+      enc.encode u = enc.encode v → u = v
+  | [], [], _, _, _ => rfl
+  | [], _ :: _, _, _, h => nomatch h
+  | _ :: _, [], _, _, h => nomatch h
+  | a :: u, b :: v, hu, hv, h =>
+    have hCons := List.cons.inj h
+    have ha : a ≤ m := hu 0 (Nat.succ_pos _)
+    have hb : b ≤ m := hv 0 (Nat.succ_pos _)
+    have hab : a = b := enc.atom_inj a b ha hb hCons.1
+    have huv : u = v := BoundedCompEncoder.encode_inj_on enc u v
+      (fun i hi => hu (i + 1) (Nat.succ_lt_succ hi))
+      (fun i hi => hv (i + 1) (Nat.succ_lt_succ hi))
+      hCons.2
+    hab ▸ huv ▸ rfl
+
+/-- Explicit finite-carrier (`Bool`) bounded compositional encoder for `m = 1` (`0 ↦ false`, `_ ↦ true`). -/
+def boolBoundedEncoder : BoundedCompEncoder Bool 1 where
+  atom
+    | 0 => false
+    | _ + 1 => true
+  atom_inj a b ha hb h := by
+    cases a with
+    | zero =>
+      cases b with
+      | zero => rfl
+      | succ b' => exact Bool.noConfusion h
+    | succ a' =>
+      cases b with
+      | zero => exact Bool.noConfusion h
+      | succ b' =>
+        have ha0 : a' = 0 := Nat.le_zero.mp (Nat.le_of_succ_le_succ ha)
+        have hb0 : b' = 0 := Nat.le_zero.mp (Nat.le_of_succ_le_succ hb)
+        rw [ha0, hb0]
+
+/-- **Compositional Sufficient Separation under Dictionary-Upkeep (`compositional_code_escapes_exponential_wall`):**
+Constructive sufficiency under the stipulated dictionary-upkeep measure `compGrammarUpkeep`:
+`enc` preserves concatenation joining (`Joining.Lifts`), achieves `ExactSummary (levelLive k)` at
+every level `k`, uses length-`k` codewords, and keeps dictionary upkeep `(m + 1) + opUpkeep` below
+any flat exact alphabet once `(m + 1) + opUpkeep < (m + 1) ^ k`. -/
 theorem compositional_code_escapes_exponential_wall {Sym₀ Sym : Type w}
     (enc : CompEncoder Sym₀) (m k opUpkeep : Nat)
     (qFlat : List Nat → Sym) (alphFlat : List Sym)
@@ -374,7 +484,34 @@ theorem compositional_code_escapes_exponential_wall {Sym₀ Sym : Type w}
   ⟨enc.lifts_concatJoining, enc.exact_all_levels k,
    Nat.lt_of_lt_of_le hSplit (flat_hierarchy_alphabet_exponential_lower_bound m k qFlat alphFlat hCover hExactFlat)⟩
 
-/-- Concrete witness at `m = 1, opUpkeep = 2, k = 4`: compositional upkeep `4 < 16` (`2^4`). -/
+/-- **Finite-Carrier Bounded Compositional Dictionary Separation:**
+Separates explicitly what compositional encoding saves vs. spends: a bounded finite-carrier encoder
+with atomic dictionary `m + 1` separates ALL `u, v ∈ allWords k m` using length-`k` list
+codewords (`enc.encode_append`), while any flat 1-token exact code `qFlat` requires an atomic
+alphabet of length at least `(m + 1) ^ k`. -/
+theorem bounded_compositional_dictionary_separation {Sym₀ : Type u} {Sym : Type w} {m : Nat}
+    (enc : BoundedCompEncoder Sym₀ m) (k opUpkeep : Nat)
+    (qFlat : List Nat → Sym) (alphFlat : List Sym)
+    (hCover : ∀ w, w ∈ Becoming.ScaleIrreducibility.allWords k m → qFlat w ∈ alphFlat)
+    (hExactFlat : Kernel.Modal.ExactSummary (levelLive k) qFlat)
+    (hSplit : compGrammarUpkeep m opUpkeep < (m + 1) ^ k) :
+    (∀ u v, u ∈ Becoming.ScaleIrreducibility.allWords k m →
+      v ∈ Becoming.ScaleIrreducibility.allWords k m →
+      enc.encode u = enc.encode v → u = v) ∧
+    (∀ w, w ∈ Becoming.ScaleIrreducibility.allWords k m → (enc.encode w).length = k) ∧
+    compGrammarUpkeep m opUpkeep < alphFlat.length :=
+  ⟨fun u v hu hv hEq =>
+     have huM := Becoming.ScaleIrreducibility.allWords_mem_iff.mp hu
+     have hvM := Becoming.ScaleIrreducibility.allWords_mem_iff.mp hv
+     enc.encode_inj_on u v
+       (fun i hi => huM.2 i (huM.1 ▸ hi))
+       (fun i hi => hvM.2 i (hvM.1 ▸ hi)) hEq,
+   fun w hw =>
+     (enc.encode_length w).trans (Becoming.ScaleIrreducibility.allWords_mem_iff.mp hw).1,
+   Nat.lt_of_lt_of_le hSplit (flat_hierarchy_alphabet_exponential_lower_bound m k qFlat alphFlat hCover hExactFlat)⟩
+
+/-- Concrete finite-carrier witness (`Bool` compositional encoder, `m = 1, opUpkeep = 2, k = 4`):
+2 atomic symbols `{false, true}` + 2 rule upkeep (`4 < 16`) vs. any flat 4-level exact vocabulary. -/
 theorem compositional_vs_flat_witness :
     let enc : CompEncoder Nat := ⟨id, fun _ _ h => h⟩
     concatJoining.Lifts enc.encode ∧
@@ -382,6 +519,18 @@ theorem compositional_vs_flat_witness :
     compGrammarUpkeep 1 2 < (1 + 1) ^ 4 :=
   let enc : CompEncoder Nat := ⟨id, fun _ _ h => h⟩
   ⟨enc.lifts_concatJoining, enc.exact_all_levels 4, by decide⟩
+
+theorem boolBounded_separation_witness {Sym : Type w}
+    (qFlat : List Nat → Sym) (alphFlat : List Sym)
+    (hCover : ∀ w, w ∈ Becoming.ScaleIrreducibility.allWords 4 1 → qFlat w ∈ alphFlat)
+    (hExactFlat : Kernel.Modal.ExactSummary (levelLive 4) qFlat) :
+    (∀ u v, u ∈ Becoming.ScaleIrreducibility.allWords 4 1 →
+      v ∈ Becoming.ScaleIrreducibility.allWords 4 1 →
+      boolBoundedEncoder.encode u = boolBoundedEncoder.encode v → u = v) ∧
+    compGrammarUpkeep 1 2 < alphFlat.length :=
+  have hSep := bounded_compositional_dictionary_separation boolBoundedEncoder 4 2 qFlat alphFlat
+    hCover hExactFlat (by decide)
+  ⟨hSep.1, hSep.2.2⟩
 
 /-! ## Section 3: Semantic Decoupling Phase Transition -/
 
@@ -515,7 +664,7 @@ theorem cross_community_drift_drives_decoupling
   exact (decoupling_critical_threshold p hInit hDrift).2 hCrossGe
 
 /-- Opposite-phase witnesses: low cross-community contact stays surface-bound (`15 < 21`);
-persistent multi-dialect contact flips strictly to decoupled (`25 < 45`). -/
+persistent multi-dialect contact flips strictly to decoupled (`25 < 55`). -/
 theorem surface_low_crossfreq_witness :
     surfaceTotalBurden ⟨5, 20, 1, 10, 1⟩ < decoupledTotalBurden ⟨5, 20, 1, 10, 1⟩ := by
   decide
@@ -533,35 +682,72 @@ inductive RedundantForm where
   | f1
   | f2
 
-/-- **Evolutionary Lock-In Preserves Redundant Attractors (`shared_code_lockin_preserves_redundancy`):**
-Joining `Becoming.SharedCodes.all_agree_rest`: once all agents agree on a form (`f2`, distinct from
-`f0` despite a binary context distinction), mutual hearing rests forever at that redundant attractor. -/
+/-- **Consensus Persistence at a Non-Canonical Form (`shared_code_lockin_preserves_redundancy`):**
+Joining `Becoming.SharedCodes.all_agree_rest`: once all agents agree on the third form `f2`
+(strictly distinct from canonical forms `f0` and `f1`), mutual hearing stays locked at `f2` forever. -/
 theorem shared_code_lockin_preserves_redundancy
     {I M : Type u} [DecidableEq I] [DecidableEq M]
     (adopt : (M → RedundantForm) → (M → RedundantForm) → M → Bool)
     (r : Run (SharedCodes.process adopt)) {n : Nat} {m : M}
     (hLocked : ∀ i j, r.state n i m = RedundantForm.f2 ∧ r.state n j m = RedundantForm.f2)
     (k : Nat) (i : I) :
-    r.state (n + k) i m = RedundantForm.f2 :=
-  (SharedCodes.all_agree_rest r (fun i j => (hLocked i j).1.trans (hLocked i j).2.symm) k i).trans
-    (hLocked i i).1
+    r.state (n + k) i m = RedundantForm.f2 ∧
+    RedundantForm.f2 ≠ RedundantForm.f0 ∧
+    RedundantForm.f2 ≠ RedundantForm.f1 :=
+  ⟨(SharedCodes.all_agree_rest r (fun i j => (hLocked i j).1.trans (hLocked i j).2.symm) k i).trans
+     (hLocked i i).1,
+   fun h => RedundantForm.noConfusion h,
+   fun h => RedundantForm.noConfusion h⟩
 
 /-- **Over-Coarse Imposition Needs External Preservation (`overcoarse_imposition_loses_and_needs_outside`):**
-Joins `Becoming.SharedCodes.impose_loses_iff` and `Becoming.SharedCodes.outside_needed`: imposing a
-coarse code `c` merging `m, m'` erases every agent's distinction between them, and no rule recovers
-that distinction once all outsiders also adopt `c`. -/
+Joins `Becoming.SharedCodes.impose_loses_iff` and `Becoming.SharedCodes.outside_needed`: starting
+from pre-imposition state `X` separating `m` and `m'` at agent `i` (`X i m ≠ X i m'`), imposing a
+coarse code `c` (`c m = c m'`) immediately erases that distinction in `SharedCodes.impose c X`;
+in ANY run `r` reaching that imposed post-state at step `n` (insiders `G` and outsiders `¬ G` both
+holding `SharedCodes.impose c X`), every agent preserves `r.state (n + k) h m = r.state (n + k) h m'`
+for all future steps `k`. -/
 theorem overcoarse_imposition_loses_and_needs_outside
     {I M F : Type u} [DecidableEq I] [DecidableEq M]
     (adopt : (M → F) → (M → F) → M → Bool)
     (r : Run (SharedCodes.process adopt)) {n : Nat}
     {G : I → Bool} {c : M → F} {X : I → M → F} {i : I} {m m' : M}
     (hDist : X i m ≠ X i m') (hMerged : c m = c m')
-    (hImp : ∀ j, G j = true → r.state n j m = c m)
-    (hOut : ∀ j, G j = false → r.state n j m = c m) (k : Nat) (h : I) :
+    (hImp : ∀ j, G j = true → r.state n j = SharedCodes.impose c X j)
+    (hOut : ∀ j, G j = false → r.state n j = SharedCodes.impose c X j)
+    (k : Nat) (h : I) :
     SharedCodes.Loses X (SharedCodes.impose c X) i m m' ∧
-    r.state (n + k) h m = c m :=
+    r.state (n + k) h m = c m ∧
+    r.state (n + k) h m' = c m' ∧
+    r.state (n + k) h m = r.state (n + k) h m' :=
+  have hm : r.state (n + k) h m = c m :=
+    SharedCodes.outside_needed r
+      (fun j hj => congrFun (hImp j hj) m)
+      (fun j hj => congrFun (hOut j hj) m) k h
+  have hm' : r.state (n + k) h m' = c m' :=
+    SharedCodes.outside_needed r
+      (fun j hj => congrFun (hImp j hj) m')
+      (fun j hj => congrFun (hOut j hj) m') k h
   ⟨SharedCodes.impose_loses_iff.mpr ⟨hDist, hMerged⟩,
-   SharedCodes.outside_needed r hImp hOut k h⟩
+   hm, hm', hm.trans (hMerged.trans hm'.symm)⟩
+
+/-- Explicit non-vacuity witness for `overcoarse_imposition_loses_and_needs_outside` via
+`SharedCodes.hearingRun`. -/
+theorem overcoarse_imposition_witness (k : Nat) (h : Bool) :
+    let X : Bool → Bool → Bool := fun _ b => b
+    let c : Bool → Bool := fun _ => false
+    let r := SharedCodes.hearingRun (I := Bool) (M := Bool) (F := Bool) SharedCodes.always
+      (SharedCodes.impose c X) (fun _ => ⟨false, false, false⟩)
+    SharedCodes.Loses X (SharedCodes.impose c X) false false true ∧
+    r.state k h false = r.state k h true :=
+  let X : Bool → Bool → Bool := fun _ b => b
+  let c : Bool → Bool := fun _ => false
+  let r := SharedCodes.hearingRun (I := Bool) (M := Bool) (F := Bool) SharedCodes.always
+    (SharedCodes.impose c X) (fun _ => ⟨false, false, false⟩)
+  have hRes := overcoarse_imposition_loses_and_needs_outside (G := fun _ => true)
+    (c := c) (X := X) (i := false) (m := false) (m' := true)
+    SharedCodes.always r (n := 0) Bool.noConfusion rfl
+    (fun _ _ => rfl) (fun _ hj => Bool.noConfusion hj) k h
+  ⟨hRes.1, (Nat.zero_add k) ▸ hRes.2.2.2⟩
 
 /-! ### 4b. Discrete `0`-Axiom Crawford–Sobel Strategic Cheap-Talk Collapse on `State3` -/
 

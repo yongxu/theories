@@ -271,22 +271,180 @@ theorem compositional_understanding_zero_shot_generalization {Sym₀ : Type w}
    enc.lifts_concatJoining,
    enc.exact_all_levels k⟩
 
+/-- Alternative injective binary-compatible compositional encoder agreeing with `id` on `{0, 1}`
+and diverging at `2` (`altBinaryEnc.atom 2 = 3 ≠ 2`). -/
+def altBinaryEnc : CompEncoder Nat where
+  atom
+    | 0 => 0
+    | 1 => 1
+    | n + 2 => n + 3
+  atom_inj a b h := by
+    cases a with
+    | zero =>
+      cases b with
+      | zero => rfl
+      | succ b' =>
+        cases b' with
+        | zero => exact Nat.noConfusion h
+        | succ b'' => exact Nat.noConfusion h
+    | succ a' =>
+      cases a' with
+      | zero =>
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          cases b' with
+          | zero => rfl
+          | succ b'' => exact Nat.noConfusion (Nat.succ.inj h)
+      | succ a'' =>
+        cases b with
+        | zero => exact Nat.noConfusion h
+        | succ b' =>
+          cases b' with
+          | zero => exact Nat.noConfusion (Nat.succ.inj h)
+          | succ b'' =>
+            have hSub : a'' = b'' := Nat.succ.inj (Nat.succ.inj (Nat.succ.inj h))
+            rw [hSub]
+
 /-- Concrete understanding vs. memorization witness (`m = 1, k = 4`): from `4` composite examples,
-EVERY `memoCode` fails `ExactSummary`, whereas `CompEncoder` recovers all `16` combinations from
-`2` atomic observations. -/
+EVERY `memoCode` fails `ExactSummary`, whereas the distinct compositional encoder `altBinaryEnc`
+(`altBinaryEnc.atom 2 ≠ 2`) agrees with `id` on `{0, 1}` and therefore matches the ground
+identity encoder on all `16` combinations of `allWords 4 1`. -/
 theorem understanding_vs_memorizer_witness
     (seen : List (List Nat)) (hSmall : seen.length = 4)
     (table : List Nat → List Nat) (fallback : List Nat) :
     ¬ Kernel.Modal.ExactSummary (levelLive 4) (memoCode seen table fallback) ∧
+    altBinaryEnc.atom 2 ≠ 2 ∧
     (∀ w, w ∈ allWords 4 1 →
-      (⟨id, fun _ _ h => h⟩ : CompEncoder Nat).encode w =
-      (⟨id, fun _ _ h => h⟩ : CompEncoder Nat).encode w) ∧
-    Kernel.Modal.ExactSummary (levelLive 4)
-      (⟨id, fun _ _ h => h⟩ : CompEncoder Nat).encode :=
+      altBinaryEnc.encode w = (⟨id, fun _ _ h => h⟩ : CompEncoder Nat).encode w) ∧
+    Kernel.Modal.ExactSummary (levelLive 4) altBinaryEnc.encode :=
+  let ground : CompEncoder Nat := ⟨id, fun _ _ h => h⟩
   have hLt : seen.length + 1 < (1 + 1) ^ 4 := hSmall ▸ (by decide : 4 + 1 < (1 + 1) ^ 4)
+  have hAtom : ∀ v, v ≤ 1 → altBinaryEnc.atom v = ground.atom v := by
+    intro v hv
+    cases v with
+    | zero => rfl
+    | succ v' =>
+      have hv0 : v' = 0 := Nat.le_zero.mp (Nat.le_of_succ_le_succ hv)
+      rw [hv0]
+      rfl
+  have hGen := compositional_understanding_zero_shot_generalization altBinaryEnc ground 1 4 hAtom
   ⟨memorizer_blind_on_unseen_combination 1 4 seen table fallback hLt,
-   fun _ _ => rfl,
-   (⟨id, fun _ _ h => h⟩ : CompEncoder Nat).exact_all_levels 4⟩
+   fun h => Nat.noConfusion (Nat.succ.inj (Nat.succ.inj h)),
+   hGen.1,
+   hGen.2.2⟩
+
+/-- Explicit sample-driven atomic learner: if singleton `[v]` appears in `samples`, read `observe [v]`;
+otherwise emit `fallback` (capturing omitted-atom dropout). -/
+def learnAtom {Sym₀ : Type w} (samples : List (List Nat))
+    (observe : List Nat → Sym₀) (fallback : Sym₀) (v : Nat) : Sym₀ :=
+  match memListNat [v] samples with
+  | true => observe [v]
+  | false => fallback
+
+/-- Explicit sample-driven compositional encoder constructed purely from observed `samples`. -/
+def learnCompEncode {Sym₀ : Type w} (samples : List (List Nat))
+    (observe : List Nat → Sym₀) (fallback : Sym₀) (w : List Nat) : List Sym₀ :=
+  w.map (learnAtom samples observe fallback)
+
+theorem learnAtom_recovers_of_mem {Sym₀ : Type w} (samples : List (List Nat))
+    (observe : List Nat → Sym₀) (fallback : Sym₀) {v : Nat} (hMem : [v] ∈ samples) :
+    learnAtom samples observe fallback v = observe [v] := by
+  have hT : memListNat [v] samples = true := (memListNat_iff [v] samples).mpr hMem
+  unfold learnAtom
+  rw [hT]
+
+theorem learnAtom_fallback_of_not_mem {Sym₀ : Type w} (samples : List (List Nat))
+    (observe : List Nat → Sym₀) (fallback : Sym₀) {v : Nat} (hNot : ¬ ([v] ∈ samples)) :
+    learnAtom samples observe fallback v = fallback := by
+  have hF : memListNat [v] samples = false :=
+    ListTests.false_iff_not.mpr fun hT => hNot ((memListNat_iff [v] samples).mp hT)
+  unfold learnAtom
+  rw [hF]
+
+theorem mem_map_of_mem_list {α : Type u} {β : Type v} (f : α → β) :
+    ∀ {x : α} {xs : List α}, x ∈ xs → f x ∈ xs.map f
+  | _, [], h => nomatch h
+  | _, a :: rest, h =>
+    match ListTests.mem_cons_iff.mp h with
+    | .inl heq => heq ▸ .head (rest.map f)
+    | .inr htl => .tail (f a) (mem_map_of_mem_list f htl)
+
+/-- Atomic exemplar roster `[[0], [1], ..., [m]]` needed per generation to transmit a compositional
+nucleus of size `m + 1`. -/
+def atomicExemplars (m : Nat) : List (List Nat) :=
+  (rangeList (m + 1)).map (fun v => [v])
+
+theorem atomicExemplars_length (m : Nat) : (atomicExemplars m).length = m + 1 := by
+  unfold atomicExemplars
+  rw [length_map, rangeList_length]
+
+theorem mem_atomicExemplars_of_le (m v : Nat) (hv : v ≤ m) :
+    [v] ∈ atomicExemplars m :=
+  mem_map_of_mem_list (fun u => [u]) (mem_rangeList_iff.mpr (Nat.lt_succ_of_le hv))
+
+theorem learnCompEncode_agree_of_atom_agree {Sym₀ : Type w}
+    (ground : CompEncoder Sym₀) (m : Nat)
+    (samples : List (List Nat)) (observe : List Nat → Sym₀) (fallback : Sym₀)
+    (hAtom : ∀ v, v ≤ m → learnAtom samples observe fallback v = ground.atom v) :
+    ∀ w : List Nat, (∀ i, i < w.length → getNat w i ≤ m) →
+      learnCompEncode samples observe fallback w = ground.encode w
+  | [], _ => rfl
+  | x :: rest, hBnd =>
+    have hx : learnAtom samples observe fallback x = ground.atom x :=
+      hAtom x (hBnd 0 (Nat.succ_pos rest.length))
+    have hRest : learnCompEncode samples observe fallback rest = ground.encode rest :=
+      learnCompEncode_agree_of_atom_agree ground m samples observe fallback hAtom rest
+        (fun i hi => hBnd (i + 1) (Nat.succ_lt_succ hi))
+    show learnAtom samples observe fallback x :: learnCompEncode samples observe fallback rest =
+         ground.atom x :: ground.encode rest from hx ▸ hRest ▸ rfl
+
+theorem learnCompEncode_recovers_all_of_atomic_coverage {Sym₀ : Type w}
+    (ground : CompEncoder Sym₀) (m k : Nat)
+    (samples : List (List Nat)) (observe : List Nat → Sym₀) (fallback : Sym₀)
+    (hCov : ∀ w, w ∈ atomicExemplars m → w ∈ samples)
+    (hObs : ∀ v, v ≤ m → observe [v] = ground.atom v) :
+    (∀ w, w ∈ allWords k m → learnCompEncode samples observe fallback w = ground.encode w) ∧
+    (∀ u v, u ∈ allWords k m → v ∈ allWords k m →
+      learnCompEncode samples observe fallback u = learnCompEncode samples observe fallback v → u = v) := by
+  have hAtom : ∀ v, v ≤ m → learnAtom samples observe fallback v = ground.atom v := by
+    intro v hv
+    have hMem : [v] ∈ samples := hCov [v] (mem_atomicExemplars_of_le m v hv)
+    exact (learnAtom_recovers_of_mem samples observe fallback hMem).trans (hObs v hv)
+  refine ⟨fun w hw => ?_, fun u v hu hv hEq => ?_⟩
+  · have hMem := allWords_mem_iff.mp hw
+    exact learnCompEncode_agree_of_atom_agree ground m samples observe fallback hAtom w
+      (fun i hi => hMem.2 i (hMem.1 ▸ hi))
+  · have huM := allWords_mem_iff.mp hu
+    have hvM := allWords_mem_iff.mp hv
+    have hGu := learnCompEncode_agree_of_atom_agree ground m samples observe fallback hAtom u
+      (fun i hi => huM.2 i (huM.1 ▸ hi))
+    have hGv := learnCompEncode_agree_of_atom_agree ground m samples observe fallback hAtom v
+      (fun i hi => hvM.2 i (hvM.1 ▸ hi))
+    exact ground.encode_inj u v (hGu.symm.trans (hEq.trans hGv))
+
+/-- **Omitted-Atom Dropout Theorem (`learnCompEncode_collapses_on_two_omitted_atoms`):**
+Exact formal mechanism behind empirical P-B1/P-B2 dropout: when random sampling misses two
+distinct atoms `v₁ ≠ v₂`, `learnCompEncode` maps both `[v₁]` and `[v₂]` to `[fallback]` and
+loses `ExactSummary (levelLive 1)`. -/
+theorem learnCompEncode_collapses_on_two_omitted_atoms {Sym₀ : Type w}
+    (samples : List (List Nat)) (observe : List Nat → Sym₀) (fallback : Sym₀)
+    {v₁ v₂ : Nat} (hNe : v₁ ≠ v₂)
+    (hMiss1 : ¬ ([v₁] ∈ samples)) (hMiss2 : ¬ ([v₂] ∈ samples)) :
+    learnCompEncode samples observe fallback [v₁] = learnCompEncode samples observe fallback [v₂] ∧
+    ¬ Kernel.Modal.ExactSummary (levelLive 1) (learnCompEncode samples observe fallback) := by
+  have h1 : learnAtom samples observe fallback v₁ = fallback :=
+    learnAtom_fallback_of_not_mem samples observe fallback hMiss1
+  have h2 : learnAtom samples observe fallback v₂ = fallback :=
+    learnAtom_fallback_of_not_mem samples observe fallback hMiss2
+  have hEq : learnCompEncode samples observe fallback [v₁] =
+      learnCompEncode samples observe fallback [v₂] := by
+    show [learnAtom samples observe fallback v₁] = [learnAtom samples observe fallback v₂]
+    rw [h1, h2]
+  refine ⟨hEq, fun hExact => ?_⟩
+  have hCtx := (Kernel.Modal.exactSummary_iff_fibers (levelLive 1)
+    (learnCompEncode samples observe fallback)).mp hExact [v₁] [v₂] hEq
+  exact hNe (List.cons.inj (levelContextEq_implies_eq (k := 1) (xs := [v₁]) (ys := [v₂]) rfl rfl hCtx)).1
 
 /-! ## Section 2: Iterated Learning Bottleneck (Kirby Generational Transmission) -/
 
@@ -301,17 +459,56 @@ theorem flat_language_collapses_under_bottleneck {Sym : Type w}
   memorizer_blind_on_unseen_combination m k samples table fallback
     (Nat.lt_of_le_of_lt (Nat.succ_le_succ hCap) hBottle)
 
-/-- Atomic exemplar roster `[[0], [1], ..., [m]]` needed per generation to transmit a compositional
-nucleus of size `m + 1`. -/
-def atomicExemplars (m : Nat) : List (List Nat) :=
-  (rangeList (m + 1)).map (fun v => [v])
+/-- Explicit sample-driven generational iterated learning chain: each generation `t + 1`
+reconstructs its compositional encoder solely from `samples t` via `learnCompEncode`. -/
+def recIterEncode {Sym₀ : Type w} (ground : CompEncoder Sym₀)
+    (samples : Nat → List (List Nat)) (fallback : Sym₀) : Nat → List Nat → List Sym₀
+  | 0 => ground.encode
+  | t + 1 =>
+    learnCompEncode (samples t)
+      (fun w => match recIterEncode ground samples fallback t w with
+        | s :: _ => s
+        | [] => fallback)
+      fallback
 
-theorem atomicExemplars_length (m : Nat) : (atomicExemplars m).length = m + 1 := by
-  unfold atomicExemplars
-  rw [length_map, rangeList_length]
+/-- **Sample-Driven Iterated Learning Survives Forever (`sampled_iterated_learning_survives_forever`):**
+Without assuming atomic agreement across generations, whenever every generation's sample batch
+`samples t` covers the `m + 1` atomic exemplars `atomicExemplars m`, the inductively reconstructed
+encoder `recIterEncode` agrees with `ground.encode` on ALL `w ∈ allWords k m` and stays injective
+at EVERY generation `t` and EVERY hierarchy depth `k`. -/
+theorem sampled_iterated_learning_survives_forever {Sym₀ : Type w} (m : Nat)
+    (ground : CompEncoder Sym₀) (samples : Nat → List (List Nat)) (fallback : Sym₀)
+    (hCov : ∀ t w, w ∈ atomicExemplars m → w ∈ samples t) :
+    ∀ t k : Nat,
+      (∀ w, w ∈ allWords k m → recIterEncode ground samples fallback t w = ground.encode w) ∧
+      (∀ u v, u ∈ allWords k m → v ∈ allWords k m →
+        recIterEncode ground samples fallback t u = recIterEncode ground samples fallback t v → u = v)
+  | 0, k =>
+    ⟨fun _ _ => rfl, fun _ _ _ _ hEq => ground.encode_inj _ _ hEq⟩
+  | t + 1, k =>
+    have ih1 : ∀ w, w ∈ allWords 1 m →
+        recIterEncode ground samples fallback t w = ground.encode w :=
+      (sampled_iterated_learning_survives_forever m ground samples fallback hCov t 1).1
+    have hObs : ∀ v, v ≤ m →
+        (match recIterEncode ground samples fallback t [v] with
+          | s :: _ => s
+          | [] => fallback) = ground.atom v := by
+      intro v hv
+      have hMem1 : [v] ∈ allWords 1 m :=
+        allWords_mem_iff.mpr ⟨rfl, fun i hi => by
+          cases i with
+          | zero => exact hv
+          | succ i' => exact absurd hi (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.zero_le i')))⟩
+      exact congrArg (fun xs => match xs with | s :: _ => s | [] => fallback) (ih1 [v] hMem1)
+    learnCompEncode_recovers_all_of_atomic_coverage ground m k (samples t)
+      (fun w => match recIterEncode ground samples fallback t w with
+        | s :: _ => s
+        | [] => fallback)
+      fallback (hCov t) hObs
 
-/-- Generational compositional transmission chain: each generation `t` transmits the `m + 1` atomic
-exemplars and recovers `atom` on `{0 .. m}`. -/
+/-- Generational compositional preservation trace under assumed per-generation atomic agreement:
+used cleanly as a conditional interface separating atomic agreement (`atom_transmitted`) from
+inductive preservation across all depths `k`. -/
 structure IteratedCompTrace (Sym₀ : Type w) (m : Nat) where
   enc : Nat → CompEncoder Sym₀
   atom_transmitted : ∀ t v, v ≤ m → (enc (t + 1)).atom v = (enc t).atom v
@@ -322,10 +519,10 @@ theorem iteratedCompTrace_preserves_atom {Sym₀ : Type w} {m : Nat}
   | 0, _, _ => rfl
   | t + 1, v, hv => (tr.atom_transmitted t v hv).trans (iteratedCompTrace_preserves_atom tr t v hv)
 
-/-- **Compositional Language Survives the Bottleneck Forever (`compositional_language_survives_bottleneck_forever`):**
-Transmitting only `(atomicExemplars m).length = m + 1` exemplars per generation preserves exact
-encode identity across ALL `w ∈ allWords k m`, `concatJoining.Lifts`, and `ExactSummary (levelLive k)`
-at EVERY generation `t` and EVERY hierarchy depth `k`. -/
+/-- **Conditional Preservation Under Assumed Atomic Agreement (`compositional_language_survives_bottleneck_forever`):**
+Conditional on per-generation atomic agreement (`tr.atom_transmitted`, separately realized from
+`m + 1` exemplars by `sampled_iterated_learning_survives_forever`), every generation `t` matches
+`ground.encode` on ALL `w ∈ allWords k m`, lifts `concatJoining`, and stays `ExactSummary (levelLive k)`. -/
 theorem compositional_language_survives_bottleneck_forever {Sym₀ : Type w} {m : Nat}
     (tr : IteratedCompTrace Sym₀ m) (t k : Nat) :
     (atomicExemplars m).length = m + 1 ∧
@@ -393,36 +590,54 @@ theorem bottleneck_separation_witness
 
 /-! ## Section 3: Reflective Symbol Refinement & Open Non-Sealing -/
 
-/-- **Reflective Symbol Refinement Repairs Blind Splits While Staying Open
+/-- **Coupled Reflective Symbol Refinement Repairs Blind Splits While Breaking Sealing
 (`symbol_refinement_repairs_blind_split`):**
-Joins `Becoming.Kernel.Modal.widening_refines_separates` with
-`MultiLevelCodes.Core.living_symbol_system_cannot_seal`: when a coarse symbol equivalence
-`AgreeCoarse` blurs `(u₁, u₂)` (`PropU u₁ ∧ ¬ PropU u₂`) while a refined symbol equivalence
-`AgreeWide ⊆ AgreeCoarse` admits an exact closed verifier, `AgreeWide` preserves every coarse
-verifier and separates `(u₁, u₂)`, paired with an anchored non-sealing extension whenever the
-living stage holds headroom. -/
-theorem symbol_refinement_repairs_blind_split {U : Type u}
-    {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop}
-    (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y)
-    {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)
-    (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u)
-    (O : OpenOntology.OntologyStage.{v}) (s₀ : O.State)
-    (hKern : Viability.Kernel O.proc O.fullGuard s₀)
-    (hHeadroom : ∃ a : O.Act, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀) :
-    ((∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧
-     (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧
-     (¬ AgreeWide u₁ u₂) ∧
-     (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)) ∧
-    (let O' := OpenOntology.nonSealingExtensionStage O s₀
-     let ext := OpenOntology.nonSealingExtensionRefining O s₀
-     ∃ h : OpenOntology.AdmissibleHandoff O O' s₀ (.inl s₀) 0,
-       h.pullback = ext.pullback ∧
-       ¬ OpenOntology.SealingConstraint ext ∧
+Operates on a single refining ontology extension `ext : OpenOntology.RefiningExtension O₁ O₂`
+(`AgreeCoarse := fun x y => O₁.obs (ext.pullback.projState x) = O₁.obs (ext.pullback.projState y)`,
+`AgreeWide := fun x y => O₂.obs x = O₂.obs y`). Whenever legacy observations merge two contextually
+split states `(u₁, u₂)` (`O₁.live c₁ (proj u₁) ∧ ¬ O₁.live c₁ (proj u₂)`) while `O₂.obs` admits
+an exact closed verifier for `O₂.live (ext.embedCtx c₁)`:
+1. `AgreeWide` preserves every `AgreeCoarse`-closed certificate (`∀ cert, Closed AgreeCoarse cert → Closed AgreeWide cert`);
+2. NO `AgreeCoarse`-closed certificate separates the split (whereas `O₂.obs u₁ ≠ O₂.obs u₂`);
+3. Therefore `¬ OpenOntology.SealingConstraint ext` (refinement on the SAME extension breaks sealing);
+4. On `O₁` at any kernel state `s₀` with reserve headroom, `OpenOntology.nonSealingExtensionStage`
+   exhibits a concrete anchored, kernel-preserving, non-sealing extension. -/
+theorem symbol_refinement_repairs_blind_split
+    {O₁ : OpenOntology.OntologyStage.{u}} {O₂ : OpenOntology.OntologyStage.{v}}
+    (ext : OpenOntology.RefiningExtension O₁ O₂)
+    {c₁ : O₁.Ctx} {u₁ u₂ : O₂.State}
+    (hCoarse : O₁.obs (ext.pullback.projState u₁) = O₁.obs (ext.pullback.projState u₂))
+    (hYes : O₁.live c₁ (ext.pullback.projState u₁))
+    (hNo : ¬ O₁.live c₁ (ext.pullback.projState u₂))
+    (hWide : ∃ cert : O₂.State → Prop,
+      Closed (fun x y => O₂.obs x = O₂.obs y) cert ∧ ∀ s, cert s ↔ O₂.live (ext.embedCtx c₁) s)
+    (s₀ : O₁.State) (hKern : Viability.Kernel O₁.proc O₁.fullGuard s₀)
+    (hHeadroom : ∃ a : O₁.Act, O₁.floor s₀ + O₁.stepDraw s₀ a + O₁.ifaceDraw s₀ ≤ O₁.reserve s₀) :
+    ((∀ cert : O₂.State → Prop,
+        Closed (fun x y => O₁.obs (ext.pullback.projState x) = O₁.obs (ext.pullback.projState y)) cert →
+        Closed (fun x y => O₂.obs x = O₂.obs y) cert) ∧
+     (¬ ∃ cert : O₂.State → Prop,
+        Closed (fun x y => O₁.obs (ext.pullback.projState x) = O₁.obs (ext.pullback.projState y)) cert ∧
+        ∀ s, cert s ↔ O₂.live (ext.embedCtx c₁) s) ∧
+     O₂.obs u₁ ≠ O₂.obs u₂ ∧
+     ¬ OpenOntology.SealingConstraint ext) ∧
+    (let O' := OpenOntology.nonSealingExtensionStage O₁ s₀
+     let ext' := OpenOntology.nonSealingExtensionRefining O₁ s₀
+     ∃ h : OpenOntology.AdmissibleHandoff O₁ O' s₀ (.inl s₀) 0,
+       h.pullback = ext'.pullback ∧
+       ¬ OpenOntology.SealingConstraint ext' ∧
        Reach O'.proc (.inl s₀) (.inr PUnit.unit) ∧
        Viability.Kernel O'.proc O'.fullGuard (.inl s₀) ∧
        Viability.Kernel O'.proc O'.fullGuard (.inr PUnit.unit)) :=
-  ⟨widening_refines_separates hRefines hCoarse hYes hNo hWide,
-   match living_symbol_system_cannot_seal O s₀ hKern hHeadroom with
+  have hs2 : O₂.live (ext.embedCtx c₁) u₁ := (ext.ctx_faithful c₁ u₁).mpr hYes
+  have hnt2 : ¬ O₂.live (ext.embedCtx c₁) u₂ := fun ht => hNo ((ext.ctx_faithful c₁ u₂).mp ht)
+  have hSep := widening_refines_separates
+    (AgreeCoarse := fun x y => O₁.obs (ext.pullback.projState x) = O₁.obs (ext.pullback.projState y))
+    (AgreeWide := fun x y => O₂.obs x = O₂.obs y)
+    (fun x y hObs => ext.obs_refines x y hObs)
+    hCoarse hs2 hnt2 hWide
+  ⟨⟨hSep.1, hSep.2.1, hSep.2.2.1, fun hSeal => hSep.2.2.1 (hSeal u₁ u₂ hCoarse)⟩,
+   match living_symbol_system_cannot_seal O₁ s₀ hKern hHeadroom with
    | ⟨h, hp, hns, hr, hk1, hk2, _, _⟩ => ⟨h, hp, hns, hr, hk1, hk2⟩⟩
 
 end MultiLevelCodes.Learning
