@@ -31,9 +31,9 @@
     "toolchain": "leanprover/lean4:v4.30.0-rc2",
     "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
     "require_mathlib": true,
-    "utc": "20261202T150545.319428Z",
+    "utc": "20261202T180028.476529Z",
     "expected_status": "passed",
-    "notes": "OB1 + OB2 unified package landed onto local main at 6f2db6b244: Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
+    "notes": "OB1 + OB2 unified package landed onto local main at 6f2db6b244 (receipt refreshed post-S1-TRAIN at 20261202T180028.476529Z): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
   },
   "main_receipts": [
     {
@@ -43,9 +43,9 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": false,
-      "utc": "20261202T150821.545482Z",
+      "utc": "20261202T164633.825741Z",
       "expected_status": "passed",
-      "notes": "Core L0/L1 Init-only Becoming modules (602 closure modules)"
+      "notes": "Core L0/L1 Init-only Becoming modules (605 closure modules)"
     },
     {
       "id": "generative-viability",
@@ -54,7 +54,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261201T135949.767719Z",
+      "utc": "20261202T180806.322757Z",
       "expected_status": "passed",
       "notes": "GenerativeViability Core, NonPossessiveSupport, HoldBeforeSteering (11 modules)"
     },
@@ -65,7 +65,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261201T133122.415588Z",
+      "utc": "20261202T172559.408501Z",
       "expected_status": "passed",
       "notes": "Core Kernel II OperationalSpace + WillemsDissipative (12 modules, Std 3)"
     },
@@ -76,7 +76,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261201T134318.506387Z",
+      "utc": "20261202T175315.375986Z",
       "expected_status": "passed",
       "notes": "ConstructiveSynthesis APSSelfGeneration (Std 3) & ReflectiveCaptureAndOpenFuture ([] axioms) (11 modules)"
     },
@@ -87,9 +87,9 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261202T150545.319428Z",
+      "utc": "20261202T180028.476529Z",
       "expected_status": "passed",
-      "notes": "OB1 + OB2 unified package landed on main (6f2db6b244): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
+      "notes": "OB1 + OB2 unified package landed on main (6f2db6b244, receipt refreshed post-S1-TRAIN): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
     }
   ],
   "lean_theorems": [
@@ -1400,7 +1400,7 @@
       "id": "Becoming.Flow.Balances",
       "module": "Becoming.Flow",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
-      "line": 286,
+      "line": 287,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -1414,7 +1414,7 @@
       "id": "Becoming.Flow.Acting",
       "module": "Becoming.Flow",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
-      "line": 300,
+      "line": 301,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -1442,7 +1442,7 @@
       "id": "Becoming.Flow.given",
       "module": "Becoming.Flow",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
-      "line": 281,
+      "line": 282,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",
@@ -1456,7 +1456,7 @@
       "id": "Becoming.Flow.taken",
       "module": "Becoming.Flow",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
-      "line": 277,
+      "line": 278,
       "kind": "def",
       "axiom_profile": [],
       "status": "main",

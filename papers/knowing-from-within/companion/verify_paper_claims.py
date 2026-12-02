@@ -1453,9 +1453,13 @@ def main() -> int:
             if not main_reader.exists(f):
                 errors_a.append(f"[FS4] Missing figure artifact on main: {root / f}")
 
-    ob1_report = "LANDED ON MAIN (33/33 OB1 decls in main 861 decls; overlapping-boundaries-verification.json 20261202T150545.319428Z)"
+    receipt_utcs = {r["id"]: r.get("utc", "") for r in manifest["main_receipts"]}
+    ob_utc = receipt_utcs.get("overlapping-boundaries", "")
+    pt_utc = receipt_utcs.get("pass-through", "").split(".")[0]
+    bec_utc = receipt_utcs.get("becoming", "").split(".")[0]
+    ob1_report = f"LANDED ON MAIN (33/33 OB1 decls in main 861 decls; overlapping-boundaries-verification.json {ob_utc})"
     fs_report = f"LANDED ON MAIN (FS1/FS2 in main 861 decls & 20 receipts; FS3 freeze + metrics checked; FS4 {fs4_ok}/{len(fs4_files)} artifacts)"
-    pt_report = "LANDED ON MAIN (PassThrough.* 50/50 + Becoming.PassThroughDiscovery 40/40 in main 861 decls; 20261202T150911 / 20261202T150821)"
+    pt_report = f"LANDED ON MAIN (PassThrough.* 50/50 + Becoming.PassThroughDiscovery 40/40 in main 861 decls; {pt_utc} / {bec_utc})"
     pt2_report = "LANDED ON MAIN (status=main in 19 exhibits; FREEZE-SPEC code_sha256 + 8 metrics checked)"
 
     non_main_companion_exhibits = [

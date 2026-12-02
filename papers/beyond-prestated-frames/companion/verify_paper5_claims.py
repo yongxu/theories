@@ -3,39 +3,36 @@
 
 Two explicitly separated verification layers:
 - Layer A (Hard Formal, Receipt, SHA-256, Forbidden-Token & Empirical Metric Checks):
-  1. `main` (`FS1` ResourceSpectrum.*, `FS2` Becoming.Catalytic*, `PT1`
-     Becoming.PassThroughDiscovery + PassThrough.*, OperationalSpace,
-     Becoming.Kernel.*, ConstructiveSynthesis) Lean declarations are verified
-     against BOTH source (exact line + kind + 0 forbidden tokens) AND JSON
-     verification receipts (exact ID, kind, axiom profile, 0 sorryAx, full
-     module coverage, strict UTC timestamp, 100% source_sha256 match).
-  2. `companion-verified` (`S1A` @ ea8b95431c: OperationalSpace.CommutingBroadcast
-     mixed-state Barnum et al. 1996 necessity + sufficiency) is verified against
-     BOTH pinned source AND its JSON verification receipt (20261202T160534.650743Z,
-     219/219 SHA-256 match, Std 3 axioms).
-  3. `companion-unreceipted-committed` (`S1B` @ c8fe4d1985, `S1C` @ 14ace40af3,
-     `S1D` @ 2cb2631a8e) are verified against pinned source (line + kind + 0
-     uncommented `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`) and
-     explicitly flagged as UNRECEIPTED rather than falsely passed as receipted.
-  4. Empirical exhibits:
+  1. `main` (`232/232` Lean declarations across `FS1` ResourceSpectrum.*, `FS2`
+     Becoming.Catalytic*, `PT1` Becoming.PassThroughDiscovery + PassThrough.*,
+     `S1A` OperationalSpace.CommutingBroadcast, `S1B` Becoming.CatalyticOpenComposition,
+     `S1C` Becoming.OpenSiteCapDiscovery, `S1D` Becoming.FinitePrefixFirewall /
+     DeadlineCore / Flow / StockFlowCore, `Becoming.Kernel.*`, `OperationalSpace`,
+     and `ConstructiveSynthesis`) are verified against BOTH live `--root` `.lean`
+     source (exact line + kind + 0 forbidden tokens) AND `5/5` JSON verification
+     receipts (exact ID, kind, axiom profile, 0 sorryAx, full module coverage,
+     strict UTC timestamp, 100% source_sha256 match).
+  2. Empirical exhibits (`3/3` on `main`):
      - `FS3` (`main`, 52f31cfd55): freeze SHA-256, `RESULTS.json` Track A/B/C +
        W1-W3 + honest H0/H1b failures, and `tools/daoli.py audit-trajectory`
        checks on `track_a_ville_trace.json` and `track_c_ville_trace.json`.
      - `PT2` (`main`, 9e3ade99c8): freeze SHA-256 + `RESULTS.json` (W1/W3
        SUPPORTED, W2 FALSIFIED, 960 nets).
-     - `AD1` (`6aa87f130c`): `FREEZE-SPEC.json` SHA-256 + all 5 locked
-       `file_sha256` entries + `dev_calibration.json` Dev metrics + full
-       post-freeze held-out `RESULTS.json` validation (5 verdicts, W_OVERLAP,
-       all primary/secondary arms & seeded-arms finite bounds) + Ville audit
-       returning `NEVER_CERTIFIED_BY_FINITE_LOGS`.
-  5. Under `--require-paper`, missing companion worktrees fail unless
-     `--allow-partial` is explicitly passed.
+     - `AD1` (`main` a584625f48 / freeze 9a3fd801d6 / post-freeze 6aa87f130c):
+       `FREEZE-SPEC.json` SHA-256 + all 5 locked `file_sha256` entries +
+       `dev_calibration.json` Dev metrics + full post-freeze held-out `RESULTS.json`
+       validation (5 verdicts, W_OVERLAP, all primary/secondary arms &
+       seeded-arms finite bounds) + Ville audit returning
+       `NEVER_CERTIFIED_BY_FINITE_LOGS`.
+  3. Any remaining non-`main` companion workstreams (if present in the manifest)
+     would fail under `--require-paper` if absent unless `--allow-partial` is passed;
+     `--s1*-root` and `--ad1-root` remain optional/deprecated overrides.
 - Layer B (Manuscript & Companion Prose Lint, Token Coverage, Audit Table & Standing):
-  6. Scans `paper5-beyond-prestated-frames.md`, `README.md`, `REFEREE-GUIDE.md`,
+  4. Scans `paper5-beyond-prestated-frames.md`, `README.md`, `REFEREE-GUIDE.md`,
      `DOSSIER-FORMAL-S1-PT-FS.md`, `DOSSIER-EMPIRICAL-FS3-PT2-AD1.md`, and
      `REFEREE-AUDIT-LOG.md` for unregistered Lean tokens, 4-column Audit Table
      row-by-row tuple accuracy against `CITATION-MANIFEST.json`, sentence-level
-     unreceipted `S1B-S1D` standing integrity, `AD1` post-freeze held-out
+     standing integrity for any unreceipted entries, `AD1` post-freeze held-out
      citation integrity, `x + f(x)` analogy-not-theorem discipline, and banned
      cliches / quarantined items.
 """
@@ -1718,12 +1715,11 @@ def scan_document(
     mods_set = {e["module"] for e in manifest["lean_theorems"]}
     mods_short = {e["module"].split(".")[-1] for e in manifest["lean_theorems"]}
 
-    unreceipted_mods = {
-        "Becoming.CatalyticOpenComposition", "CatalyticOpenComposition",
-        "Becoming.OpenSiteCapDiscovery", "OpenSiteCapDiscovery",
-        "Becoming.FinitePrefixFirewall", "FinitePrefixFirewall",
-        "Becoming.DeadlineCore", "DeadlineCore",
-    }
+    unreceipted_mods: set[str] = set()
+    for ws in manifest.get("unreceipted_workstreams", []):
+        for mod_name in ws.get("modules", []):
+            unreceipted_mods.add(mod_name)
+            unreceipted_mods.add(mod_name.split(".")[-1])
 
     for raw_tok in raw_tokens:
         expanded = expand_brace_token(raw_tok)
@@ -1798,11 +1794,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Verify Paper 5 (Beyond Prestated Frames, PP2) against CITATION-MANIFEST.json")
     default_root = Path(__file__).resolve().parents[3]
     ap.add_argument("--root", type=Path, default=default_root, help="Portfolio worktree or main repo root")
-    ap.add_argument("--s1a-root", type=Path, default=None, help="S1A Barnum necessity worktree root")
-    ap.add_argument("--s1b-root", type=Path, default=None, help="S1B CatalyticOpenComposition worktree root")
-    ap.add_argument("--s1c-root", type=Path, default=None, help="S1C OpenSiteCapDiscovery worktree root")
-    ap.add_argument("--s1d-root", type=Path, default=None, help="S1D Rule-9 joins worktree root")
-    ap.add_argument("--ad1-root", type=Path, default=None, help="AD1 AgentDojo oversight worktree root")
+    ap.add_argument("--s1a-root", type=Path, default=None, help="(Optional/deprecated: S1A landed on main) Override S1A root")
+    ap.add_argument("--s1b-root", type=Path, default=None, help="(Optional/deprecated: S1B landed on main) Override S1B root")
+    ap.add_argument("--s1c-root", type=Path, default=None, help="(Optional/deprecated: S1C landed on main) Override S1C root")
+    ap.add_argument("--s1d-root", type=Path, default=None, help="(Optional/deprecated: S1D landed on main) Override S1D root")
+    ap.add_argument("--ad1-root", type=Path, default=None, help="(Optional/deprecated: AD1 landed on main) Override AD1 root")
     ap.add_argument("--require-paper", action="store_true", help="Fail if paper/companions or required worktrees are missing")
     ap.add_argument("--allow-partial", action="store_true", help="Allow skipping absent companion worktrees even under --require-paper")
     ap.add_argument("--skip-sha", action="store_true", help="Skip receipt and freeze SHA-256 verification")
@@ -1849,91 +1845,103 @@ def main() -> int:
         require_receipt_match=True,
     )
 
-    # --- 2. Resolve sibling worktrees (or detect if landed on main/--root) ---
-    s1a_root, s1a_mode = resolve_worktree_or_main(
-        args.s1a_root, root, "s1a-barnum-necessity",
-        f"{lean_subdir}/operational-space/OperationalSpace/CommutingBroadcast.lean", "S1A", errors_a
-    )
-    if s1a_mode == "landed-on-root" and s1a_root is not None:
-        cb_txt = (s1a_root / lean_subdir / "operational-space/OperationalSpace/CommutingBroadcast.lean").read_text(encoding="utf-8")
-        if "commute_of_broadcastable" not in cb_txt:
-            # S1A not yet merged on main; fall back to sibling worktree
-            s1a_root, s1a_mode = resolve_worktree_or_main(
-                args.s1a_root, root, "s1a-barnum-necessity",
-                "__never_on_root__", "S1A", errors_a
-            )
+    for flag_name, flag_val in (
+        ("--s1a-root", args.s1a_root),
+        ("--s1b-root", args.s1b_root),
+        ("--s1c-root", args.s1c_root),
+        ("--s1d-root", args.s1d_root),
+        ("--ad1-root", args.ad1_root),
+    ):
+        if flag_val is not None:
+            notices.append(f"Deprecated flag {flag_name} ignored/overridden where landed on --root ({root}).")
 
-    s1b_root, s1b_mode = resolve_worktree_or_main(
-        args.s1b_root, root, "s1b-catalytic-open",
-        f"{lean_subdir}/becoming/Becoming/CatalyticOpenComposition.lean", "S1B", errors_a
-    )
-    s1c_root, s1c_mode = resolve_worktree_or_main(
-        args.s1c_root, root, "s1c-open-site-cap",
-        f"{lean_subdir}/becoming/Becoming/OpenSiteCapDiscovery.lean", "S1C", errors_a
-    )
-    s1d_root, s1d_mode = resolve_worktree_or_main(
-        args.s1d_root, root, "s1d-rule9-joins",
-        f"{lean_subdir}/becoming/Becoming/FinitePrefixFirewall.lean", "S1D", errors_a
-    )
-    ad1_root, ad1_mode = resolve_worktree_or_main(
-        args.ad1_root, root, "ad1-agentdojo-oversight",
-        "experiments/agentdojo-causal-oversight/FREEZE-SPEC.json", "AD1", errors_a
-    )
-
+    # --- 2. Resolve workstreams (all promoted to main; companion fallback only if manifest contains non-main entries) ---
     strict_companions = args.require_paper and not args.allow_partial
+    receipt_utc_by_path = {}
+    for rec in manifest["main_receipts"]:
+        raw_rec = main_reader.read_text(rec["receipt"])
+        if raw_rec:
+            try:
+                rd = json.loads(raw_rec)
+                receipt_utc_by_path[rec["receipt"]] = rd.get("utc") or rd.get("verified_at_utc") or rd.get("checked_at_utc") or rec.get("utc", "?")
+            except json.JSONDecodeError:
+                receipt_utc_by_path[rec["receipt"]] = rec.get("utc", "?")
 
-    # --- 3. S1A (companion-verified @ ea8b95431c) ---
-    s1a_report = "SKIPPED (worktree absent)"
-    s1a_entries = [e for e in manifest["lean_theorems"] if e.get("workstream") == "S1A" and e["status"] == "companion-verified"]
-    if s1a_root is not None:
-        s1a_recs = [r for r in manifest["companion_receipts"] if r.get("workstream") == "S1A"]
-        s1a_pin = None if s1a_mode == "landed-on-root" else (s1a_recs[0].get("commit") if s1a_recs else "ea8b95431c")
-        s1a_reader = SourceReader(s1a_root, git_commit=s1a_pin)
-        if s1a_pin and not s1a_reader.has_git_commit():
-            errors_a.append(f"[S1A] Pinned commit {s1a_pin} not found in {s1a_root}")
-            s1a_report = f"FAILED (missing commit {s1a_pin})"
-        else:
-            r_ok, s1a_rec_decls = verify_receipts(
-                s1a_recs,
-                s1a_reader,
-                lean_subdir,
-                expected_tc,
-                "S1A-receipts",
-                errors_a,
-                verify_sha=not args.skip_sha,
-            )
-            s1a_ok, s1a_files = verify_lean_entries(
-                s1a_entries,
-                s1a_reader,
-                "S1A",
-                errors_a,
-                receipt_decls=s1a_rec_decls,
-                require_receipt_match=True,
-            )
-            loc = "LANDED ON MAIN" if s1a_mode == "landed-on-root" else f"COMPANION-VERIFIED @ {s1a_pin}"
-            s1a_report = (
-                f"{loc} ({s1a_ok}/{len(s1a_entries)} decls across {s1a_files} file, "
-                f"{r_ok}/{len(s1a_recs)} receipt: 219/219 SHA-256, Std 3)"
-            )
+    def summarize_main_workstream(ws_id: str, fallback_rec_rel: str) -> str:
+        ws_main = [e for e in main_theorems if e.get("workstream") == ws_id]
+        ws_files = len({e["file"] for e in ws_main})
+        rec_rel = ws_main[0].get("receipt", fallback_rec_rel) if ws_main else fallback_rec_rel
+        utc = receipt_utc_by_path.get(rec_rel, "?")
+        ax_summary = "Std 3" if any(e.get("axiom_profile") for e in ws_main) else "0 axioms"
+        return f"LANDED & VERIFIED ON MAIN ({len(ws_main)}/{len(ws_main)} decls across {ws_files} file(s), {Path(rec_rel).name} utc={utc}, {ax_summary})"
+
+    # --- 3. S1A ---
+    s1a_entries = [e for e in manifest["lean_theorems"] if e.get("workstream") == "S1A" and e["status"] != "main"]
+    if not s1a_entries:
+        s1a_report = summarize_main_workstream(
+            "S1A", f"{lean_subdir}/operational-space/operational-space-verification.json"
+        )
     else:
-        msg = "SKIPPED companion S1A (worktree s1a-barnum-necessity absent and not merged on root)"
-        if strict_companions:
-            errors_a.append(f"[S1A] {msg} (pass --allow-partial to waive)")
+        s1a_root, s1a_mode = resolve_worktree_or_main(
+            args.s1a_root, root, "s1a-barnum-necessity",
+            f"{lean_subdir}/operational-space/OperationalSpace/CommutingBroadcast.lean", "S1A", errors_a
+        )
+        s1a_report = "SKIPPED (worktree absent)"
+        if s1a_root is not None:
+            s1a_recs = [r for r in manifest.get("companion_receipts", []) if r.get("workstream") == "S1A"]
+            s1a_pin = None if s1a_mode == "landed-on-root" else (s1a_recs[0].get("commit") if s1a_recs else "ea8b95431c")
+            s1a_reader = SourceReader(s1a_root, git_commit=s1a_pin)
+            if s1a_pin and not s1a_reader.has_git_commit():
+                errors_a.append(f"[S1A] Pinned commit {s1a_pin} not found in {s1a_root}")
+                s1a_report = f"FAILED (missing commit {s1a_pin})"
+            else:
+                r_ok, s1a_rec_decls = verify_receipts(
+                    s1a_recs,
+                    s1a_reader,
+                    lean_subdir,
+                    expected_tc,
+                    "S1A-receipts",
+                    errors_a,
+                    verify_sha=not args.skip_sha,
+                )
+                s1a_ok, s1a_files = verify_lean_entries(
+                    s1a_entries,
+                    s1a_reader,
+                    "S1A",
+                    errors_a,
+                    receipt_decls=s1a_rec_decls,
+                    require_receipt_match=True,
+                )
+                loc = "LANDED ON MAIN" if s1a_mode == "landed-on-root" else f"COMPANION-VERIFIED @ {s1a_pin}"
+                s1a_report = (
+                    f"{loc} ({s1a_ok}/{len(s1a_entries)} decls across {s1a_files} file, "
+                    f"{r_ok}/{len(s1a_recs)} receipt)"
+                )
         else:
-            notices.append(msg)
+            msg = "SKIPPED companion S1A (worktree s1a-barnum-necessity absent and not merged on root)"
+            if strict_companions:
+                errors_a.append(f"[S1A] {msg} (pass --allow-partial to waive)")
+            else:
+                notices.append(msg)
 
-    # --- 4. Unreceipted Committed Workstreams (S1B, S1C, S1D) ---
+    # --- 4. S1B, S1C, S1D ---
     active_unreceipted_ids: set[str] = set()
     ws_reports: dict[str, str] = {}
     unrec_pins = {w["id"]: w.get("pinned_commit") for w in manifest.get("unreceipted_workstreams", [])}
 
-    ws_configs = [
-        ("S1B", s1b_root, s1b_mode, unrec_pins.get("S1B", "c8fe4d1985"), None),
-        ("S1C", s1c_root, s1c_mode, unrec_pins.get("S1C", "14ace40af3"), None),
-        ("S1D", s1d_root, s1d_mode, unrec_pins.get("S1D", "2cb2631a8e"), None),
+    ws_probe_specs = [
+        ("S1B", args.s1b_root, "s1b-catalytic-open", f"{lean_subdir}/becoming/Becoming/CatalyticOpenComposition.lean", unrec_pins.get("S1B", "c8fe4d1985"), None),
+        ("S1C", args.s1c_root, "s1c-open-site-cap", f"{lean_subdir}/becoming/Becoming/OpenSiteCapDiscovery.lean", unrec_pins.get("S1C", "14ace40af3"), None),
+        ("S1D", args.s1d_root, "s1d-rule9-joins", f"{lean_subdir}/becoming/Becoming/FinitePrefixFirewall.lean", unrec_pins.get("S1D", "2cb2631a8e"), None),
     ]
-    for ws_id, ws_root, ws_mode, default_pin, stale_rec in ws_configs:
+    for ws_id, exp_root, wt_name, probe_rel, default_pin, stale_rec in ws_probe_specs:
         ws_entries = [e for e in manifest["lean_theorems"] if e.get("workstream") == ws_id and e["status"] != "main"]
+        if not ws_entries:
+            ws_reports[ws_id] = summarize_main_workstream(
+                ws_id, f"{lean_subdir}/becoming/becoming-verification.json"
+            )
+            continue
+        ws_root, ws_mode = resolve_worktree_or_main(exp_root, root, wt_name, probe_rel, ws_id, errors_a)
         if ws_root is None:
             msg = f"SKIPPED {ws_id} (worktree absent and not landed on root)"
             if strict_companions:
@@ -1968,11 +1976,15 @@ def main() -> int:
     pt2_files, pt2_asserts = verify_exhibit_metrics(pt2_ex, main_reader, errors_a)
     pt2_report = f"VERIFIED ON MAIN ({pt2_files} files, {pt2_asserts} assertions + freeze SHA-256; W1/W3 SUPPORTED, W2 FALSIFIED)"
 
-    # --- 6. AD1 (executed post-freeze @ 6aa87f130c) ---
+    # --- 6. AD1 (main, post-freeze 6aa87f130c landed via a584625f48) ---
+    ad1_ex = next(ex for ex in manifest["empirical_exhibits"] if ex["id"] == "AD1")
+    ad1_root, ad1_mode = resolve_worktree_or_main(
+        args.ad1_root, root, "ad1-agentdojo-oversight",
+        "experiments/agentdojo-causal-oversight/FREEZE-SPEC.json", "AD1", errors_a
+    )
     ad1_report = "SKIPPED (worktree absent)"
     ad1_heldout_present = False
     if ad1_root is not None:
-        ad1_ex = next(ex for ex in manifest["empirical_exhibits"] if ex["id"] == "AD1")
         ad1_pin = None if ad1_mode == "landed-on-root" else ad1_ex.get("commit", "6aa87f130c")
         ad1_reader = SourceReader(ad1_root, git_commit=ad1_pin)
         if ad1_pin and not ad1_reader.has_git_commit():
@@ -1982,10 +1994,10 @@ def main() -> int:
             verify_freeze_hashes(ad1_ex, ad1_reader, "AD1-freeze", errors_a, verify_sha=not args.skip_sha)
             ad1_files, ad1_asserts = verify_exhibit_metrics(ad1_ex, ad1_reader, errors_a)
             ad1_heldout_present, hook_msg = verify_ad1_heldout(ad1_ex, ad1_reader, root, errors_a)
-            loc = "MAIN" if ad1_mode == "landed-on-root" else f"@ {ad1_pin}"
-            ad1_report = f"EXECUTED {loc} ({ad1_files} files, {ad1_asserts} Dev+HeldOut assertions + 5 file_sha256; {hook_msg})"
+            loc = "VERIFIED ON MAIN" if (ad1_mode == "landed-on-root" and ad1_ex.get("status") == "main") else f"EXECUTED @ {ad1_pin}"
+            ad1_report = f"{loc} ({ad1_files} files, {ad1_asserts} Dev+HeldOut assertions + 5 file_sha256; {hook_msg})"
     else:
-        msg = "SKIPPED companion AD1 (worktree ad1-agentdojo-oversight absent and not on root)"
+        msg = "SKIPPED AD1 (experiments/agentdojo-causal-oversight absent on root and sibling worktree missing)"
         if strict_companions:
             errors_a.append(f"[AD1] {msg} (pass --allow-partial to waive)")
         else:
@@ -2056,13 +2068,13 @@ def main() -> int:
         f"Main JSON receipts : {main_receipts_ok}/{len(manifest['main_receipts'])} "
         "schema-verified + full module coverage + strict UTC + SHA-256 matched + 0 sorryAx"
     )
-    print(f"Companion S1A      : {s1a_report}")
-    print(f"Companion S1B      : {ws_reports.get('S1B', 'N/A')}")
-    print(f"Companion S1C      : {ws_reports.get('S1C', 'N/A')}")
-    print(f"Companion S1D      : {ws_reports.get('S1D', 'N/A')}")
+    print(f"Workstream S1A     : {s1a_report}")
+    print(f"Workstream S1B     : {ws_reports.get('S1B', 'N/A')}")
+    print(f"Workstream S1C     : {ws_reports.get('S1C', 'N/A')}")
+    print(f"Workstream S1D     : {ws_reports.get('S1D', 'N/A')}")
     print(f"Exhibit FS3 (main) : {fs3_report}")
     print(f"Exhibit PT2 (main) : {pt2_report}")
-    print(f"Exhibit AD1        : {ad1_report}")
+    print(f"Exhibit AD1 (main) : {ad1_report}")
     print(f"Layer A status     : {'PASS (0 errors)' if not errors_a else f'FAIL ({len(errors_a)} error(s))'}")
 
     print("\n--- Layer B: Manuscript & Companion Prose Lint, Tokens, Audit Table & Standing ---")

@@ -4,10 +4,10 @@
 Two explicitly separated verification layers (stdlib-only, zero bare `assert`s):
 - Layer A (Hard Formal, Receipt, SHA-256 & Provenance Checks):
   1. Strict JSON receipt schema validation across all 5 `main` receipts
-     (`becoming` UTC `20261202T150821.545482Z`, `generative-viability`,
+     (`becoming` UTC `20261202T164633.825741Z`, `generative-viability`,
      `operational-space`, `constructive-synthesis`, AND promoted
      `overlapping-boundaries` `overlapping-boundaries-verification.json`, UTC
-     `20261202T150545.319428Z`): `status == "passed"`, matching `toolchain`,
+     `20261202T180028.476529Z`): `status == "passed"`, matching `toolchain`,
      matching `lean_version`, matching `mathlib_revision`/`mathlib_commit` (when
      Mathlib-dependent), matching non-empty `utc`, `kernel_checked == True`,
      `sorryAx == 0`, zero unapproved axioms (strictly subset of
@@ -1561,9 +1561,10 @@ def main() -> int:
         f"[{len(ob_theorems)} OB1+OB2 + {len(inherited_theorems)} inherited] "
         "(0 sorry/admit/axiom/native_decide/unsafe)"
     )
+    utc_by_id = {r["id"]: r.get("utc", "") for r in manifest["main_receipts"]}
     print(
         f"Main JSON receipts : {main_receipts_ok}/{len(manifest['main_receipts'])} "
-        "schema-verified (becoming UTC 20261202T150821.545482Z + OB UTC 20261202T150545.319428Z; "
+        f"schema-verified (becoming UTC {utc_by_id.get('becoming', '')} + OB UTC {utc_by_id.get('overlapping-boundaries', '')}; "
         "lean_version + mathlib + SHA-256 + 0 sorryAx + approved axioms)"
     )
     print(

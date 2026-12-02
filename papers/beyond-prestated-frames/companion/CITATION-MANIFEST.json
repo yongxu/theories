@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0.0",
-  "generated_date": "2026-12-02",
+  "generated_date": "2026-12-03",
   "portfolio_worktree": "pp2-frontier-papers",
   "paper_id": "paper5-beyond-prestated-frames",
   "lean_subdir": "experiments/integrated-correction/general-framework/generative-basis/lean",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "standing_taxonomy": {
-    "main": "Landed on main (f9de8378c9) and matched 1-to-1 against verification JSON receipt + 100% source SHA-256.",
-    "companion-verified": "Verified in sibling companion worktree at pinned commit with matching JSON verification receipt + 100% SHA-256 match (queued on S1-TRAIN, awaiting main merge).",
-    "companion-unreceipted-committed": "Committed on sibling companion branch (pinned commit) with 0 forbidden Lean tokens, yet lacking a matching check_*.py JSON verification receipt / Becoming.lean import.",
-    "companion-executed": "Executed post-freeze on sibling companion branch (pinned commit) with locked FREEZE-SPEC.json + RESULTS.json + check_*.py verifier."
+    "main": "Landed on main (64965ad765, via S1-TRAIN e995050908 & AD1 a584625f48) and matched 1-to-1 against verification JSON receipt + 100% source SHA-256 (or locked FREEZE-SPEC.json + RESULTS.json for empirical exhibits).",
+    "companion-verified": "(Retired tier; 0 entries remaining after S1A landed onto main via S1-TRAIN.)",
+    "companion-unreceipted-committed": "(Retired tier; 0 entries remaining after S1B, S1C, S1D landed onto main via S1-TRAIN.)",
+    "companion-executed": "(Retired tier; 0 entries remaining after AD1 landed onto main at a584625f48.)"
   },
   "main_receipts": [
     {
@@ -18,101 +18,49 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/check_resource_spectrum.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T130722.721620Z",
+      "utc": "20261202T180027.804576Z",
       "expected_status": "passed",
-      "notes": "FS1 landed on main (f9de8378c9): AsymptoticSpectrum (95 thms / 132 decls) + SharedObservationGeometry (44 thms / 73 decls), 152/152 SHA-256, Std 3."
+      "notes": "FS1 on main (64965ad765): AsymptoticSpectrum (95 thms / 132 decls) + SharedObservationGeometry (44 thms / 73 decls), 153/153 SHA-256, Std 3."
     },
     {
       "id": "becoming",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T150821.545482Z",
+      "utc": "20261202T164633.825741Z",
       "expected_status": "passed",
-      "notes": "Core Becoming.* + FS2 (CatalyticDiagonal 34 decls / 29 thms + CatalyticBlockViability 57 decls / 40 thms) + PT1 (PassThroughDiscovery 40 decls / 17 thms), 602/602 SHA-256, 0 axioms (Init-only)."
+      "notes": "Core Becoming.* + FS2 + PT1 + S1B (CatalyticOpenComposition 49 decls / 34 thms) + S1C (OpenSiteCapDiscovery 112 decls / 65 thms) + S1D (FinitePrefixFirewall 6 decls / 6 thms, DeadlineCore, Flow, StockFlowCore), 605/605 SHA-256, 0 axioms (Init-only)."
     },
     {
       "id": "operational-space",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T133122.415588Z",
+      "utc": "20261202T172559.408501Z",
       "expected_status": "passed",
-      "notes": "Core Kernel II OperationalSpace (12 modules, 219/219 SHA-256, Std 3), including CommutingBroadcast sufficiency (8 decls) and QuantumL3/ClassicalL2."
+      "notes": "Core Kernel II OperationalSpace + S1A Barnum et al. 1996 necessity (12 modules, 220/220 SHA-256, Std 3), including CommutingBroadcast (66 decls / 58 thms) and QuantumL3/ClassicalL2."
     },
     {
       "id": "constructive-synthesis",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/check_constructive_synthesis.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T134318.506387Z",
+      "utc": "20261202T175315.375986Z",
       "expected_status": "passed",
-      "notes": "ConstructiveSynthesis 7 flagship pillars (11 modules, 212/212 SHA-256, Std 3 / ReflectiveCaptureAndOpenFuture [])."
+      "notes": "ConstructiveSynthesis 7 flagship pillars (11 modules, 213/213 SHA-256, Std 3 / ReflectiveCaptureAndOpenFuture [])."
     },
     {
       "id": "pass-through",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/check_pass_through.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261202T150911.643086Z",
+      "utc": "20261202T180027.946021Z",
       "expected_status": "passed",
-      "notes": "PT1 landed on main (f9de8378c9): PassThrough.OperationalDichotomy (28 decls / 18 thms) + PassThrough.WaldChernoffBridge (22 decls / 17 thms), 191/191 SHA-256, Std 3, 3/3 tamper tests."
+      "notes": "PT1 on main: PassThrough.OperationalDichotomy (28 decls / 18 thms) + PassThrough.WaldChernoffBridge (22 decls / 17 thms), 192/192 SHA-256, Std 3, 3/3 tamper tests."
     }
   ],
-  "companion_receipts": [
-    {
-      "id": "S1A-operational-space",
-      "workstream": "S1A",
-      "branch": "antigravity/s1a-barnum-necessity-20261202",
-      "commit": "ea8b95431c",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "utc": "20261202T160534.650743Z",
-      "status": "companion-verified",
-      "notes": "S1A OperationalSpace.CommutingBroadcast (66 decls, 2834 L, Std 3) verified at ea8b95431c across 219/219 SHA-256 (queued on S1-TRAIN)."
-    }
-  ],
-  "unreceipted_workstreams": [
-    {
-      "id": "S1B",
-      "worktree": "s1b-catalytic-open",
-      "branch": "antigravity/s1b-catalytic-open-20261202",
-      "pinned_commit": "c8fe4d1985",
-      "status": "companion-unreceipted-committed",
-      "modules": [
-        "Becoming.CatalyticOpenComposition"
-      ],
-      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "reason": "Committed at c8fe4d1985 (1721 L, 34 thms / 15 defs, queued on S1-TRAIN), but not imported in Becoming.lean and not included in becoming-verification.json."
-    },
-    {
-      "id": "S1C",
-      "worktree": "s1c-open-site-cap",
-      "branch": "antigravity/s1c-open-site-cap-20261202",
-      "pinned_commit": "14ace40af3",
-      "status": "companion-unreceipted-committed",
-      "modules": [
-        "Becoming.OpenSiteCapDiscovery"
-      ],
-      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "reason": "Committed at 14ace40af3 (1774 L, 65 thms / 34 defs / 5 structs / 6 abbrevs / 2 inductives, queued on S1-TRAIN), but not imported in Becoming.lean and not included in becoming-verification.json."
-    },
-    {
-      "id": "S1D",
-      "worktree": "s1d-rule9-joins",
-      "branch": "antigravity/s1d-rule9-joins-20261202",
-      "pinned_commit": "2cb2631a8e",
-      "status": "companion-unreceipted-committed",
-      "modules": [
-        "Becoming.FinitePrefixFirewall",
-        "Becoming.DeadlineCore",
-        "Becoming.Flow",
-        "Becoming.StockFlowCore"
-      ],
-      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "audit_note": "AUDIT.md logs scratch_build.py exit 0 across 602 modules (with_axioms: {}, unclean: []), but check_becoming.py was not run (becoming-verification.json stale with 6/601 SHA mismatches; FinitePrefixFirewall 105 L / 6 thms not imported in Becoming.lean; queued on S1-TRAIN)."
-    }
-  ],
+  "companion_receipts": [],
+  "unreceipted_workstreams": [],
   "lean_theorems": [
     {
       "id": "ResourceSpectrum.AsymptoticSpectrum.ResourceOrder",
@@ -789,7 +737,7 @@
       "workstream": "FS2"
     },
     {
-      "id": "Becoming.CatalyticDiagonal.flip\u03b4",
+      "id": "Becoming.CatalyticDiagonal.flipδ",
       "module": "Becoming.CatalyticDiagonal",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticDiagonal.lean",
       "line": 397,
@@ -798,8 +746,8 @@
       "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
-        "CatalyticDiagonal.flip\u03b4",
-        "flip\u03b4"
+        "CatalyticDiagonal.flipδ",
+        "flipδ"
       ],
       "notes": "",
       "workstream": "FS2"
@@ -1032,7 +980,7 @@
       "id": "OperationalSpace.Quantum.commuting_density_broadcastable",
       "module": "OperationalSpace.CommutingBroadcast",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
-      "line": 137,
+      "line": 145,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
@@ -1572,7 +1520,7 @@
       "id": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1406,
+      "line": 1409,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -1605,7 +1553,7 @@
       "id": "Becoming.Learning.Training.unselected_beyond_data",
       "module": "Becoming.Learning",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
-      "line": 963,
+      "line": 964,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -1638,7 +1586,7 @@
       "id": "Becoming.PremiseRecognition.no_green_light_from_agreement",
       "module": "Becoming.PremiseRecognition",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
-      "line": 1375,
+      "line": 1376,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -1654,7 +1602,7 @@
       "id": "Becoming.Renewable.no_exact_finite_reading",
       "module": "Becoming.LabelledRoles",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LabelledRoles.lean",
-      "line": 173,
+      "line": 179,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -3466,67 +3414,64 @@
       "id": "OperationalSpace.Quantum.commute_of_broadcastable",
       "module": "OperationalSpace.CommutingBroadcast",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
-      "line": 2754,
+      "line": 2755,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "aliases": [
         "CommutingBroadcast.commute_of_broadcastable",
         "Quantum.commute_of_broadcastable",
         "commute_of_broadcastable"
       ],
-      "notes": "companion-verified in S1A @ ea8b95431c (operational-space-verification.json 20261202T160534.650743Z, 219/219 SHA-256, queued on S1-TRAIN).",
-      "workstream": "S1A",
-      "pinned_commit": "ea8b95431c"
+      "notes": "Landed on main via S1-TRAIN (53b90fdcbe / e995050908); verified in operational-space-verification.json (20261202T172559.408501Z, 220/220 SHA-256, Std 3).",
+      "workstream": "S1A"
     },
     {
       "id": "OperationalSpace.Quantum.no_broadcasting_noncommuting",
       "module": "OperationalSpace.CommutingBroadcast",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
-      "line": 2809,
+      "line": 2810,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "aliases": [
         "CommutingBroadcast.no_broadcasting_noncommuting",
         "Quantum.no_broadcasting_noncommuting",
         "no_broadcasting_noncommuting"
       ],
-      "notes": "companion-verified in S1A @ ea8b95431c (operational-space-verification.json 20261202T160534.650743Z, 219/219 SHA-256, queued on S1-TRAIN).",
-      "workstream": "S1A",
-      "pinned_commit": "ea8b95431c"
+      "notes": "Landed on main via S1-TRAIN (53b90fdcbe / e995050908); verified in operational-space-verification.json (20261202T172559.408501Z, 220/220 SHA-256, Std 3).",
+      "workstream": "S1A"
     },
     {
       "id": "OperationalSpace.Quantum.quantum_broadcastable_iff_commute",
       "module": "OperationalSpace.CommutingBroadcast",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
-      "line": 2820,
+      "line": 2821,
       "kind": "theorem",
       "axiom_profile": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "aliases": [
         "CommutingBroadcast.quantum_broadcastable_iff_commute",
         "Quantum.quantum_broadcastable_iff_commute",
         "quantum_broadcastable_iff_commute"
       ],
-      "notes": "companion-verified in S1A @ ea8b95431c (operational-space-verification.json 20261202T160534.650743Z, 219/219 SHA-256, queued on S1-TRAIN).",
-      "workstream": "S1A",
-      "pinned_commit": "ea8b95431c"
+      "notes": "Landed on main via S1-TRAIN (53b90fdcbe / e995050908); verified in operational-space-verification.json (20261202T172559.408501Z, 220/220 SHA-256, Std 3).",
+      "workstream": "S1A"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.StrideGeTwo",
@@ -3534,16 +3479,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 65,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.StrideGeTwo",
         "StrideGeTwo"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupled_open_catalytic_block_return",
@@ -3551,16 +3495,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 296,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupled_open_catalytic_block_return",
         "coupled_open_catalytic_block_return"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupled_open_catalytic_gfp_viability",
@@ -3568,16 +3511,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 380,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupled_open_catalytic_gfp_viability",
         "coupled_open_catalytic_gfp_viability"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupled_open_catalytic_stride_ge_two_gfp_viability",
@@ -3585,16 +3527,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 434,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupled_open_catalytic_stride_ge_two_gfp_viability",
         "coupled_open_catalytic_stride_ge_two_gfp_viability"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.list_open_catalytic_gfp_viability",
@@ -3602,16 +3543,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 488,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.list_open_catalytic_gfp_viability",
         "list_open_catalytic_gfp_viability"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.catalytic_macro_epoch_live",
@@ -3619,16 +3559,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 612,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.catalytic_macro_epoch_live",
         "catalytic_macro_epoch_live"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupled_catalytic_to_pathLaxSim",
@@ -3636,16 +3575,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 680,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupled_catalytic_to_pathLaxSim",
         "coupled_catalytic_to_pathLaxSim"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupled_catalytic_path_kernel",
@@ -3653,16 +3591,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 741,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupled_catalytic_path_kernel",
         "coupled_catalytic_path_kernel"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.list_catalytic_path_kernel",
@@ -3670,16 +3607,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 1021,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.list_catalytic_path_kernel",
         "list_catalytic_path_kernel"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupledCatD",
@@ -3687,16 +3623,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 1099,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupledCatD",
         "coupledCatD"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupledOscRun",
@@ -3704,16 +3639,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 1241,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupledOscRun",
         "coupledOscRun"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupledCat_stride_two_symmetric_laxSim",
@@ -3721,16 +3655,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 1469,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupledCat_stride_two_symmetric_laxSim",
         "coupledCat_stride_two_symmetric_laxSim"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.CatalyticOpenComposition.coupled_open_stride_two_strict_separation",
@@ -3738,16 +3671,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CatalyticOpenComposition.lean",
       "line": 1567,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticOpenComposition.coupled_open_stride_two_strict_separation",
         "coupled_open_stride_two_strict_separation"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1B @ c8fe4d1985 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1B",
-      "pinned_commit": "c8fe4d1985"
+      "notes": "Landed on main via S1-TRAIN (c8fe4d1985 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1B"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.OpenCatalogStage",
@@ -3755,16 +3687,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 148,
       "kind": "structure",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.OpenCatalogStage",
         "OpenCatalogStage"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.OpenCatalogChain",
@@ -3772,16 +3703,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 312,
       "kind": "structure",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.OpenCatalogChain",
         "OpenCatalogChain"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.chainProcess",
@@ -3789,16 +3719,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 348,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.chainProcess",
         "chainProcess"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.chainFullGuard",
@@ -3806,16 +3735,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 364,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.chainFullGuard",
         "chainFullGuard"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.HistoryProbeInput",
@@ -3823,16 +3751,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 502,
       "kind": "structure",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.HistoryProbeInput",
         "HistoryProbeInput"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.discoveredStage",
@@ -3840,16 +3767,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 599,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.discoveredStage",
         "discoveredStage"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.history_probe_discovers_stage_refinement",
@@ -3857,16 +3783,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 682,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.history_probe_discovers_stage_refinement",
         "history_probe_discovers_stage_refinement"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.endogenous_open_catalog_viable_chain",
@@ -3874,16 +3799,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 779,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.endogenous_open_catalog_viable_chain",
         "endogenous_open_catalog_viable_chain"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.growingCatalogChain",
@@ -3891,16 +3815,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1250,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.growingCatalogChain",
         "growingCatalogChain"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.open_catalog_escapes_every_fixed_finite_bound",
@@ -3908,16 +3831,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1266,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.open_catalog_escapes_every_fixed_finite_bound",
         "open_catalog_escapes_every_fixed_finite_bound"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.unprobeable_coupling_refutes_exact_history_policy",
@@ -3925,16 +3847,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1392,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.unprobeable_coupling_refutes_exact_history_policy",
         "unprobeable_coupling_refutes_exact_history_policy"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.immediate_overdraft_blocks_handoff",
@@ -3942,16 +3863,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1426,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.immediate_overdraft_blocks_handoff",
         "immediate_overdraft_blocks_handoff"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.unprobeable_or_immediate_overdraft_wall",
@@ -3959,16 +3879,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1465,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.unprobeable_or_immediate_overdraft_wall",
         "unprobeable_or_immediate_overdraft_wall"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.unprobeable_shared_cap_or_immediate_overdraft_witness",
@@ -3976,16 +3895,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1495,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.unprobeable_shared_cap_or_immediate_overdraft_witness",
         "unprobeable_shared_cap_or_immediate_overdraft_witness"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.diagonal_coupling_escapes_fixed_probe_catalog",
@@ -3993,16 +3911,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1536,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.diagonal_coupling_escapes_fixed_probe_catalog",
         "diagonal_coupling_escapes_fixed_probe_catalog"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.unfolding_diagonal_couplings_escape_finite_catalog",
@@ -4010,16 +3927,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1548,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.unfolding_diagonal_couplings_escape_finite_catalog",
         "unfolding_diagonal_couplings_escape_finite_catalog"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.escapingSharedBank",
@@ -4027,16 +3943,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1571,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.escapingSharedBank",
         "escapingSharedBank"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.unsharedNatBank",
@@ -4044,16 +3959,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1582,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.unsharedNatBank",
         "unsharedNatBank"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.OpenSiteCapDiscovery.finite_probe_catalog_escaped_by_shared_cap",
@@ -4061,16 +3975,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenSiteCapDiscovery.lean",
       "line": 1720,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "OpenSiteCapDiscovery.finite_probe_catalog_escaped_by_shared_cap",
         "finite_probe_catalog_escaped_by_shared_cap"
       ],
-      "notes": "UNRECEIPTED & UNWIRED: committed in S1C @ 14ace40af3 (queued in S1-TRAIN), not imported in Becoming.lean or receipted in becoming-verification.json.",
-      "workstream": "S1C",
-      "pinned_commit": "14ace40af3"
+      "notes": "Landed on main via S1-TRAIN (14ace40af3 / e995050908); wired in Becoming.lean and verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1C"
     },
     {
       "id": "Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier",
@@ -4078,16 +3991,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "line": 44,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "FinitePrefixFirewall.agree_refutes_exact_classifier",
         "agree_refutes_exact_classifier"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.FinitePrefixFirewall.prefix_factored_closed",
@@ -4095,16 +4007,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "line": 54,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "FinitePrefixFirewall.prefix_factored_closed",
         "prefix_factored_closed"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad",
@@ -4112,16 +4023,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "line": 63,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "FinitePrefixFirewall.sound_prefix_monitor_passes_bad",
         "sound_prefix_monitor_passes_bad"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.FinitePrefixFirewall.prefix_split_not_both_right",
@@ -4129,16 +4039,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "line": 76,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "FinitePrefixFirewall.prefix_split_not_both_right",
         "prefix_split_not_both_right"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.FinitePrefixFirewall.through_closed",
@@ -4146,16 +4055,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "line": 86,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "FinitePrefixFirewall.through_closed",
         "through_closed"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.FinitePrefixFirewall.unselected_beyond_agree",
@@ -4163,34 +4071,32 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "line": 94,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "FinitePrefixFirewall.unselected_beyond_agree",
         "unselected_beyond_agree"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
-      "id": "Becoming.Web.NoReturnAt",
+      "id": "Becoming.NoReturnAt",
       "module": "Becoming.DeadlineCore",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
       "line": 137,
       "kind": "def",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "DeadlineCore.NoReturnAt",
         "Web.NoReturnAt",
         "NoReturnAt"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.Web.too_late_of_alike",
@@ -4198,17 +4104,16 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
       "line": 220,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "DeadlineCore.too_late_of_alike",
         "Web.too_late_of_alike",
         "too_late_of_alike"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.Flow.BalancesOn.over",
@@ -4216,16 +4121,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "line": 396,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "BalancesOn.over",
         "Flow.BalancesOn.over"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.Flow.Balances.over",
@@ -4233,16 +4137,15 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "line": 415,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "Balances.over",
         "Flow.Balances.over"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     },
     {
       "id": "Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw",
@@ -4250,17 +4153,16 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StockFlowCore.lean",
       "line": 130,
       "kind": "theorem",
-      "axiom_profile": null,
-      "status": "companion-unreceipted-committed",
-      "receipt": null,
+      "axiom_profile": [],
+      "status": "main",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw",
         "StockFlowCore.list_clampedStep_imbalance_eq_sum_overdraw",
         "list_clampedStep_imbalance_eq_sum_overdraw"
       ],
-      "notes": "UNRECEIPTED (scratch_build.py only in AUDIT.md, becoming-verification.json stale with 6/601 SHA mismatches): committed in S1D @ 2cb2631a8e (queued in S1-TRAIN); FinitePrefixFirewall not imported in Becoming.lean.",
-      "workstream": "S1D",
-      "pinned_commit": "2cb2631a8e"
+      "notes": "Landed on main via S1-TRAIN (2cb2631a8e / e995050908); FinitePrefixFirewall wired in Becoming.lean and all S1D modules verified in becoming-verification.json (20261202T164633.825741Z, 605/605 SHA-256, 0 axioms).",
+      "workstream": "S1D"
     }
   ],
   "empirical_exhibits": [
@@ -4659,10 +4561,10 @@
     },
     {
       "id": "AD1",
-      "name": "AgentDojo causal-interface pre-commit oversight (AD1, 320 archived GPT-4o banking trajectories)",
-      "status": "companion-executed",
+      "name": "AgentDojo Causal-Interface Pre-Commit Oversight (AD1, landed on main; 5/5 pre-reg FAIL; post-hoc B5c 0.9583)",
+      "status": "main",
       "workstream": "AD1",
-      "branch": "antigravity/ad1-agentdojo-oversight-20261202",
+      "branch": "main",
       "commit": "6aa87f130c",
       "freeze_spec_file": "experiments/agentdojo-causal-oversight/FREEZE-SPEC.json",
       "freeze_spec_sha256": "0f4587ee6e1c79524e401a83e12f11f2710db61c6d2999dc90e8f40df7b78de5",
@@ -4985,7 +4887,8 @@
           "B4_hitl_budget_capped_block"
         ],
         "expected_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
-      }
+      },
+      "merge_commit": "a584625f48"
     }
   ],
   "quarantined_items": {

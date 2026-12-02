@@ -1,8 +1,8 @@
 # Formal & Literature Audit Dossier: `OverlappingBoundaries` & *Stopping Conflict (`止戈`)*
 
 **Target Paper:** Paper 4 — *Stopping Conflict From Within / 止戈* (Row `PP2`, 3 Strata + 2 Firewalls + 1 Orthogonal Plane)  
-**Audit Scope:** Landed `main` (`6f2db6b244`, merging `OB-TRAIN` `antigravity/train-ob-20261202`) and inherited upstream modules on `main` (verified inside `pp2-frontier-papers` @ `836d3f2859` / `main` `fee59dcc65`)  
-**Audit Date:** 2 December 2026
+**Audit Scope:** Landed `main` (`6f2db6b244`, merging `OB-TRAIN` `antigravity/train-ob-20261202`) and inherited upstream modules on `main` (synced post-`S1-TRAIN` in `pp2-frontier-papers` @ `1504022f98` / `main` `64965ad765`)  
+**Audit Date:** 2–3 December 2026
 
 ---
 
@@ -19,24 +19,25 @@
 | **OB-TRAIN** (pre-landing head) | `af789f03dd2d477278932e774b92a9d17ccf1bd6` (after `a6720a6eab`) | `2026-12-02` | Dropped superseded pre-`PT-TRAIN` queue file (`a6720a6eab`) and merged `PT-TRAIN` / `62`-module periphery wiring (`af789f03dd`); `OverlappingBoundaries` sources and receipt unchanged since `86b06a1ce5` |
 | **`OB-TRAIN` landed on `main`** | `6f2db6b24480d867b9d509010136f775be3d4e3f` | `2026-12-02` | Landed `antigravity/train-ob-20261202` onto local `main` (following `31b35a64b2` and `AD2` `8ffdd50a02`), bringing `OverlappingBoundaries` (`OB1 + OB2`) onto `main` |
 | **`main`** (post-landing sync) | `fee59dcc659f632bb454fac42af9c45f03040daf` (merged into `PP2` at `836d3f2859`) | `2026-12-02` | Local `main` with `OB-TRAIN` (`6f2db6b244`) and `PT-TRAIN` (`becoming-verification.json` UTC `20261202T150821.545482Z`) landed |
+| **`main`** (post-`S1-TRAIN` sync) | `64965ad765` (merged into `PP2` at `1504022f98`; `S1-TRAIN` `5eb99ea65e`..`ab9948cf75`) | `2026-12-02` UTC / `2026-12-03` WIB | Refreshed all `5/5` verification receipts post-`S1-TRAIN` (`becoming` `605` modules; `OB` `229/229` SHA-256, `224` inherited modules) |
 
-> **Branch-sync update (landed on local `main` at `6f2db6b244`):**  
-> `antigravity/train-ob-20261202` (`OB-TRAIN`, historical provenance `e5f1ceb81f`..`af789f03dd`) has **landed onto local `main` (`6f2db6b244`)**, and `main` (`fee59dcc65`) is merged into `PP2` (`836d3f2859`). Consequently, `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/` (`overlapping-boundaries-verification.json`, `passed`, UTC `20261202T150545.319428Z`) and all `4` inherited upstream packages stand verified together on `main` (`5/5` receipts, `163/163` cited declarations):
->   - `becoming/becoming-verification.json`: `status = "passed"`, UTC `20261202T150821.545482Z` (`602` modules, updated by `PT-TRAIN`)
->   - `generative-viability/generative-viability-verification.json`: `status = "passed"`, UTC `20261201T135949.767719Z` (`11` modules)
->   - `operational-space/operational-space-verification.json`: `status = "passed"`, UTC `20261201T133122.415588Z` (`12` modules)
->   - `constructive-synthesis/constructive-synthesis-verification.json`: `status = "passed"`, UTC `20261201T134318.506387Z` (`11` modules)
+> **Branch-sync update (landed on local `main` at `6f2db6b244`, post-`S1-TRAIN` receipt refresh at `main` `64965ad765` / `PP2` `1504022f98`):**  
+> `antigravity/train-ob-20261202` (`OB-TRAIN`, historical provenance `e5f1ceb81f`..`af789f03dd`) has **landed onto local `main` (`6f2db6b244`)**, and post-`S1-TRAIN` `main` (`64965ad765`) is merged into `PP2` (`1504022f98`). Consequently, `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/` (`overlapping-boundaries-verification.json`, `passed`, UTC `20261202T180028.476529Z`) and all `4` inherited upstream packages stand verified together on `main` (`5/5` receipts, `163/163` cited declarations):
+>   - `becoming/becoming-verification.json`: `status = "passed"`, UTC `20261202T164633.825741Z` (`605` modules, updated by `S1-TRAIN`)
+>   - `generative-viability/generative-viability-verification.json`: `status = "passed"`, UTC `20261202T180806.322757Z` (`11` modules)
+>   - `operational-space/operational-space-verification.json`: `status = "passed"`, UTC `20261202T172559.408501Z` (`12` modules)
+>   - `constructive-synthesis/constructive-synthesis-verification.json`: `status = "passed"`, UTC `20261202T175315.375986Z` (`11` modules)
 
 ### 1.2 Verification Receipt Metadata (`overlapping-boundaries-verification.json`)
 
-- **Receipt path:** `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json` (landed on `main` at `6f2db6b244`; originally verified in `ob1-overlapping-boundaries`)
+- **Receipt path:** `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json` (landed on `main` at `6f2db6b244`; refreshed post-`S1-TRAIN`)
 - **Status:** `"passed"` (`kernel_checked: true` on all `5` modules)
-- **Receipt UTC:** `20261202T150545.319428Z`
+- **Receipt UTC:** `20261202T180028.476529Z`
 - **Toolchain / Lean version:** `leanprover/lean4:v4.30.0-rc2` (`Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)`)
 - **Mathlib revision:** `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`
-- **Flags & Integrity:** `python_optimize: true` (`-O`), `source_unchanged_during_check: true`, `not_audited_by_name: {"private": [], "unnamed_instance_lines": []}`, `source_commit.main`: `6e3feb8e5e8055d6a36cd0572e4dbc03d938270f`
-- **Retained run directory:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T150545.319428Z`
-- **Inherited receipts matched:** `223` modules across `compile_order`
+- **Flags & Integrity:** `python_optimize: true` (`-O`), `source_unchanged_during_check: true`, `not_audited_by_name: {"private": [], "unnamed_instance_lines": []}`, `source_commit.main`: `fd579c46c72155d044069a0f62ac5647c29b327b`
+- **Retained run directory:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T180028.476529Z`
+- **Inherited receipts matched:** `224` modules across `compile_order` (`229` total modules)
 
 | Module | Layer | Theorems | Declarations | Env Constants | Source-Private / Compiler-Private | Transitive Axiom Profile |
 |---|---|---:|---:|---:|---:|---|
@@ -140,7 +141,7 @@ All 12 declarations carry transitive axiom profile `["Classical.choice", "Quot.s
 
 ### 2.5 Key Inherited `main` Declarations Cited by `OverlappingBoundaries`
 
-All files below exist on `main` (`6f2db6b244` / `fee59dcc65`) and match passed receipts in `becoming-verification.json` (`20261202T150821.545482Z`), `generative-viability-verification.json`, `operational-space-verification.json`, and `constructive-synthesis-verification.json`. File paths are relative to `experiments/integrated-correction/general-framework/generative-basis/lean/`.
+All files below exist on `main` (`6f2db6b244` / `64965ad765`) and match passed receipts in `becoming-verification.json` (`20261202T164633.825741Z`), `generative-viability-verification.json` (`20261202T180806.322757Z`), `operational-space-verification.json` (`20261202T172559.408501Z`), and `constructive-synthesis-verification.json` (`20261202T175315.375986Z`). File paths are relative to `experiments/integrated-correction/general-framework/generative-basis/lean/`.
 
 | Qualified Name | File & Line (`main`) | Kind | Transitive Axioms | Role in `OB1` / `OB2` |
 |---|---|---|---|---|
