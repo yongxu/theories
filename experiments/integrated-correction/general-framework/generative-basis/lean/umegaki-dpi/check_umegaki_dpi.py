@@ -464,6 +464,7 @@ def main() -> None:
         "python_optimize": not __debug__,
         "retained_run": shown(retained),
         "target_module": TARGET,
+        "bridge_module": TARGET,
         "umegaki_modules": UMEGAKI_MODULES,
         "compile_order": order,
         "source_paths": {name: str(paths[name].relative_to(LEAN_ROOT)) for name in order},
