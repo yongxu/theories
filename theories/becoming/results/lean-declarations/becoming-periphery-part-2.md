@@ -11,21 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 2
 
-<a id="module-818d622dc7b9"></a>
-
-<details>
-<summary>MultiLevelCodes.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes.lean`
-
-Imports: `MultiLevelCodes.Core`, `MultiLevelCodes.Learning`, `MultiLevelCodes.Dynamics`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-e7c1c9e9f35e"></a>
 
 <details>
@@ -3773,6 +3758,158 @@ Definitions and types:
 - `abbrev` [SurvivalDistinguishability.C2FinState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L234) (L234)
 - `def` [SurvivalDistinguishability.c2Embed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L237) (L237)
 - `def` [SurvivalDistinguishability.c2Op](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L242) (L242)
+
+</details>
+
+<a id="module-8da9a9af2226"></a>
+
+<details>
+<summary>UmegakiDPI.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI.lean`
+
+Imports: `UmegakiDPI.Core`, `UmegakiDPI.Corollaries`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-08a32e773c97"></a>
+
+<details>
+<summary>Core.lean — 45 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `OperationalSpace.Models.QuantumL3`, `Mathlib.Analysis.Matrix.Spectrum`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.Calculus.MeanValue`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOperatorLayer.complex_norm_sq_eq_mul_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L44) | 44 |
+| [QuantumOperatorLayer.star_mulVec_dotProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L52) | 52 |
+| [QuantumOperatorLayer.star_dotProduct_mulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L63) | 63 |
+| [QuantumOperatorLayer.quadForm_conj_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L68) | 68 |
+| [QuantumOperatorLayer.SpectralWitness.funcApply_eq_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L88) | 88 |
+| [QuantumOperatorLayer.SpectralWitness.eigs_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L132) | 132 |
+| [QuantumOperatorLayer.SpectralWitness.eigs_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L155) | 155 |
+| [QuantumOperatorLayer.SpectralWitness.unitary_overlap_row_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L188) | 188 |
+| [QuantumOperatorLayer.SpectralWitness.unitary_overlap_col_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L206) | 206 |
+| [QuantumOperatorLayer.KrausChannel.adjoint_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L228) | 228 |
+| [QuantumOperatorLayer.KrausChannel.kadison_schwarz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L237) | 237 |
+| [QuantumOperatorLayer.KrausChannel.trace_kadison_schwarz_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L334) | 334 |
+| [QuantumOperatorLayer.KrausChannel.trace_kadison_schwarz_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L350) | 350 |
+| [UmegakiDPI.matFunc_eq_spectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L378) | 378 |
+| [UmegakiDPI.matFunc_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L383) | 383 |
+| [UmegakiDPI.trace_spectral_funcApply_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L416) | 416 |
+| [UmegakiDPI.umegakiRelEntMat_spectral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L456) | 456 |
+| [UmegakiDPI.umegakiRelEnt_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L490) | 490 |
+| [UmegakiDPI.supportLe_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L504) | 504 |
+| [UmegakiDPI.supportLe_of_posDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L507) | 507 |
+| [UmegakiDPI.supportLe_of_le_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L514) | 514 |
+| [UmegakiDPI.supportLe_kraus_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L524) | 524 |
+| [UmegakiDPI.eig_pos_of_overlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L547) | 547 |
+| [UmegakiDPI.variationalObj_spectral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L619) | 619 |
+| [UmegakiDPI.variationalObj_le_resolventForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L720) | 720 |
+| [UmegakiDPI.exists_variationalObj_eq_resolventForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L772) | 772 |
+| [UmegakiDPI.resolventForm_dpi_kraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L809) | 809 |
+| [UmegakiDPI.tendsto_log_ratio_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L840) | 840 |
+| [UmegakiDPI.antiderivG_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L882) | 882 |
+| [UmegakiDPI.trace_re_spectral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L889) | 889 |
+| [UmegakiDPI.continuousOn_antiderivG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L915) | 915 |
+| [UmegakiDPI.hasDerivAt_antiderivG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L938) | 938 |
+| [UmegakiDPI.tendsto_antiderivG_atTop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L998) | 998 |
+| [UmegakiDPI.umegakiRelEntMat_dpi_kraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L1020) | 1020 |
+| [UmegakiDPI.umegakiRelEnt_dpi_kraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L1070) | 1070 |
+| [UmegakiDPI.umegakiRelEnt_dpi_kraus_of_posDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L1077) | 1077 |
+
+Definitions and types:
+
+- `def` [QuantumOperatorLayer.spectralWitnessOfHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L74) (L74)
+- `def` [UmegakiDPI.matFunc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L374) (L374)
+- `def` [UmegakiDPI.matLog](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L391) (L391)
+- `def` [UmegakiDPI.umegakiRelEntMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L406) (L406)
+- `def` [UmegakiDPI.umegakiRelEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L412) (L412)
+- `def` [UmegakiDPI.SupportLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L501) (L501)
+- `def` [UmegakiDPI.resolventForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L607) (L607)
+- `def` [UmegakiDPI.variationalObj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L615) (L615)
+- `def` [UmegakiDPI.antiderivG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L874) (L874)
+
+</details>
+
+<a id="module-6f17e5e44857"></a>
+
+<details>
+<summary>Corollaries.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean`
+
+Imports: `UmegakiDPI.Core`, `QuantumOperatorLayer.PetzRecovery`, `OperationalSpace.Models.QuantumL3`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [UmegakiDPI.klein_scalar_ineq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L38) | 38 |
+| [UmegakiDPI.klein_scalar_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L51) | 51 |
+| [UmegakiDPI.klein_spectral_sum_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L75) | 75 |
+| [UmegakiDPI.klein_spectral_term_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L109) | 109 |
+| [UmegakiDPI.umegakiRelEntMat_ge_trace_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L128) | 128 |
+| [UmegakiDPI.umegakiRelEnt_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L141) | 141 |
+| [UmegakiDPI.umegakiRelEnt_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L150) | 150 |
+| [UmegakiDPI.isUnitary_mul_compat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L222) | 222 |
+| [UmegakiDPI.umegakiRelEnt_invariant_of_reversible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L238) | 238 |
+| [UmegakiDPI.umegakiRelEnt_unitary_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L258) | 258 |
+| [UmegakiDPI.umegakiRelEnt_eq_of_petz_exact_recovery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L300) | 300 |
+| [UmegakiDPI.cqBlockMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L320) | 320 |
+| [UmegakiDPI.cqBlockMat_quadForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L337) | 337 |
+| [UmegakiDPI.cqBlockMat_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L358) | 358 |
+| [UmegakiDPI.cqBlockMat_supportLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L367) | 367 |
+| [UmegakiDPI.partialTraceLeft_cqBlockMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L416) | 416 |
+| [UmegakiDPI.umegakiRelEntMat_cqBlockMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L544) | 544 |
+| [UmegakiDPI.umegakiRelEntMat_eq_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L618) | 618 |
+| [UmegakiDPI.umegakiRelEnt_joint_convex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L629) | 629 |
+| [UmegakiDPI.umegakiRelEnt_joint_convex_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L659) | 659 |
+| [UmegakiDPI.umegakiRelEnt_diagState_eq_klDiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L691) | 691 |
+| [UmegakiDPI.umegakiRelEnt_diagEmbed_eq_klDiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L722) | 722 |
+| [UmegakiDPI.helstromMeasChannel_apply_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L771) | 771 |
+| [UmegakiDPI.helstrom_posSplit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L813) | 813 |
+| [UmegakiDPI.traceDist_le_helstrom_pos_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L835) | 835 |
+| [UmegakiDPI.helstromMeas_applyDensity_eq_diagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L881) | 881 |
+| [UmegakiDPI.two_mul_traceDist_sq_le_umegakiRelEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L907) | 907 |
+| [UmegakiDPI.two_mul_baseDist_sq_le_umegakiRelEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1004) | 1004 |
+| [UmegakiDPI.umegakiRelEnt_dpi_kraus_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1020) | 1020 |
+| [UmegakiDPI.ket0Vec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1027) | 1027 |
+| [UmegakiDPI.ket1Vec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1030) | 1030 |
+| [UmegakiDPI.biasedQubitDiag_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1047) | 1047 |
+| [UmegakiDPI.inv_sqrt_two_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1054) | 1054 |
+| [UmegakiDPI.inv_sqrt_two_sq_C](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1057) | 1057 |
+| [UmegakiDPI.inv_sqrt_two_inv_C](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1062) | 1062 |
+| [UmegakiDPI.umegaki_noncommuting_qubit_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1072) | 1072 |
+| [UmegakiDPI.completeDepolarizingQubit_applyDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1124) | 1124 |
+| [UmegakiDPI.umegaki_strict_contraction_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1151) | 1151 |
+| [UmegakiDPI.amplitudeDampingHalf_ket0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1201) | 1201 |
+| [UmegakiDPI.amplitudeDampingHalf_ket1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1211) | 1211 |
+| [UmegakiDPI.supportLe_necessary_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1226) | 1226 |
+| [UmegakiDPI.umegaki_dpi_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1278) | 1278 |
+
+Definitions and types:
+
+- `def` [UmegakiDPI.cqBlockMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L316) (L316)
+- `def` [UmegakiDPI.partialTraceLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L389) (L389)
+- `def` [UmegakiDPI.cqBlockSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L436) (L436)
+- `def` [UmegakiDPI.diagSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L681) (L681)
+- `def` [UmegakiDPI.helstromMeasChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L741) (L741)
+- `def` [UmegakiDPI.helstromMeas_finDist_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L862) (L862)
+- `def` [UmegakiDPI.ket0Qubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1033) (L1033)
+- `def` [UmegakiDPI.ket1Qubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1036) (L1036)
+- `def` [UmegakiDPI.qubitDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1039) (L1039)
+- `def` [UmegakiDPI.biasedQubitDiag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1044) (L1044)
+- `def` [UmegakiDPI.completeDepolarizingQubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1114) (L1114)
+- `def` [UmegakiDPI.amplitudeDampingHalf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean#L1188) (L1188)
 
 </details>
 

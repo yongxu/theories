@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2535,
-    "distinct_byte_contents": 2153,
+    "lean_paths": 2538,
+    "distinct_byte_contents": 2156,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1346
+      "working-source": 1349
     },
-    "working_named_theorem_lemma_occurrences": 43617,
-    "working_explicit_named_declaration_occurrences": 64801,
+    "working_named_theorem_lemma_occurrences": 43695,
+    "working_explicit_named_declaration_occurrences": 64900,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 132,
+      "becoming-periphery": 135,
       "becoming-ring": 19,
       "concern": 15,
       "core": 151,
@@ -22200,6 +22200,33 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/README.md",
         "theories/becoming/history/ARGUMENTS-M-Z-2026-10-08.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI.lean",
+      "sha256": "820636e2f91d8153b36a6a6b181494df9dda287eeb00d122046ca0732d566001",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean",
+      "sha256": "bbeb29e73aa936d9b8b5ba8c40825275055be118c4def069fd5be74437d62275",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Corollaries.lean",
+      "sha256": "c44c696c792a2ea45ad85a134cb3260d4971a5f2bcb71ef55547ab15ffe47c18",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -366705,6 +366732,24 @@
       },
       "print_axioms_commands": 13
     },
+    "820636e2f91d8153b36a6a6b181494df9dda287eeb00d122046ca0732d566001": {
+      "byte_size": 53,
+      "line_count": 2,
+      "imports": [
+        "UmegakiDPI.Core",
+        "UmegakiDPI.Corollaries"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "820c61626c5cbd5b69d90648bca86dede9ed79d495be1b1543808f0b158231dd": {
       "byte_size": 21089,
       "line_count": 472,
@@ -516318,6 +516363,301 @@
       },
       "print_axioms_commands": 0
     },
+    "bbeb29e73aa936d9b8b5ba8c40825275055be118c4def069fd5be74437d62275": {
+      "byte_size": 58859,
+      "line_count": 1085,
+      "imports": [
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "OperationalSpace.Models.QuantumL3",
+        "Mathlib.Analysis.Matrix.Spectrum",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Calculus.MeanValue"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "complex_norm_sq_eq_mul_star",
+          "qualified_name_hint": "QuantumOperatorLayer.complex_norm_sq_eq_mul_star",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "star_mulVec_dotProduct",
+          "qualified_name_hint": "QuantumOperatorLayer.star_mulVec_dotProduct",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "star_dotProduct_mulVec",
+          "qualified_name_hint": "QuantumOperatorLayer.star_dotProduct_mulVec",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_conj_right",
+          "qualified_name_hint": "QuantumOperatorLayer.quadForm_conj_right",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "spectralWitnessOfHermitian",
+          "qualified_name_hint": "QuantumOperatorLayer.spectralWitnessOfHermitian",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "funcApply_eq_of_eq",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.funcApply_eq_of_eq",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "eigs_nonneg",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.eigs_nonneg",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "eigs_pos",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.eigs_pos",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "unitary_overlap_row_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.unitary_overlap_row_sum",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "unitary_overlap_col_sum",
+          "qualified_name_hint": "QuantumOperatorLayer.SpectralWitness.unitary_overlap_col_sum",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "adjoint_conjTranspose",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.adjoint_conjTranspose",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "kadison_schwarz",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.kadison_schwarz",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_kadison_schwarz_left",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.trace_kadison_schwarz_left",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_kadison_schwarz_right",
+          "qualified_name_hint": "QuantumOperatorLayer.KrausChannel.trace_kadison_schwarz_right",
+          "line": 350
+        },
+        {
+          "kind": "def",
+          "name": "matFunc",
+          "qualified_name_hint": "UmegakiDPI.matFunc",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "matFunc_eq_spectralWitness",
+          "qualified_name_hint": "UmegakiDPI.matFunc_eq_spectralWitness",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "matFunc_isHermitian",
+          "qualified_name_hint": "UmegakiDPI.matFunc_isHermitian",
+          "line": 383
+        },
+        {
+          "kind": "def",
+          "name": "matLog",
+          "qualified_name_hint": "UmegakiDPI.matLog",
+          "line": 391
+        },
+        {
+          "kind": "def",
+          "name": "umegakiRelEntMat",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEntMat",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "umegakiRelEnt",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_spectral_funcApply_re",
+          "qualified_name_hint": "UmegakiDPI.trace_spectral_funcApply_re",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEntMat_spectral",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEntMat_spectral",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_self",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_self",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "SupportLe",
+          "qualified_name_hint": "UmegakiDPI.SupportLe",
+          "line": 501
+        },
+        {
+          "kind": "theorem",
+          "name": "supportLe_self",
+          "qualified_name_hint": "UmegakiDPI.supportLe_self",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "supportLe_of_posDef",
+          "qualified_name_hint": "UmegakiDPI.supportLe_of_posDef",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "supportLe_of_le_smul",
+          "qualified_name_hint": "UmegakiDPI.supportLe_of_le_smul",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "supportLe_kraus_apply",
+          "qualified_name_hint": "UmegakiDPI.supportLe_kraus_apply",
+          "line": 524
+        },
+        {
+          "kind": "theorem",
+          "name": "eig_pos_of_overlap",
+          "qualified_name_hint": "UmegakiDPI.eig_pos_of_overlap",
+          "line": 547
+        },
+        {
+          "kind": "def",
+          "name": "resolventForm",
+          "qualified_name_hint": "UmegakiDPI.resolventForm",
+          "line": 607
+        },
+        {
+          "kind": "def",
+          "name": "variationalObj",
+          "qualified_name_hint": "UmegakiDPI.variationalObj",
+          "line": 615
+        },
+        {
+          "kind": "theorem",
+          "name": "variationalObj_spectral",
+          "qualified_name_hint": "UmegakiDPI.variationalObj_spectral",
+          "line": 619
+        },
+        {
+          "kind": "theorem",
+          "name": "variationalObj_le_resolventForm",
+          "qualified_name_hint": "UmegakiDPI.variationalObj_le_resolventForm",
+          "line": 720
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_variationalObj_eq_resolventForm",
+          "qualified_name_hint": "UmegakiDPI.exists_variationalObj_eq_resolventForm",
+          "line": 772
+        },
+        {
+          "kind": "theorem",
+          "name": "resolventForm_dpi_kraus",
+          "qualified_name_hint": "UmegakiDPI.resolventForm_dpi_kraus",
+          "line": 809
+        },
+        {
+          "kind": "theorem",
+          "name": "tendsto_log_ratio_limit",
+          "qualified_name_hint": "UmegakiDPI.tendsto_log_ratio_limit",
+          "line": 840
+        },
+        {
+          "kind": "def",
+          "name": "antiderivG",
+          "qualified_name_hint": "UmegakiDPI.antiderivG",
+          "line": 874
+        },
+        {
+          "kind": "theorem",
+          "name": "antiderivG_zero",
+          "qualified_name_hint": "UmegakiDPI.antiderivG_zero",
+          "line": 882
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_re_spectral",
+          "qualified_name_hint": "UmegakiDPI.trace_re_spectral",
+          "line": 889
+        },
+        {
+          "kind": "theorem",
+          "name": "continuousOn_antiderivG",
+          "qualified_name_hint": "UmegakiDPI.continuousOn_antiderivG",
+          "line": 915
+        },
+        {
+          "kind": "theorem",
+          "name": "hasDerivAt_antiderivG",
+          "qualified_name_hint": "UmegakiDPI.hasDerivAt_antiderivG",
+          "line": 938
+        },
+        {
+          "kind": "theorem",
+          "name": "tendsto_antiderivG_atTop",
+          "qualified_name_hint": "UmegakiDPI.tendsto_antiderivG_atTop",
+          "line": 998
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEntMat_dpi_kraus",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEntMat_dpi_kraus",
+          "line": 1020
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_dpi_kraus",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_dpi_kraus",
+          "line": 1070
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_dpi_kraus_of_posDef",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_dpi_kraus_of_posDef",
+          "line": 1077
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 36
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "bc2ac2354c33c14ad49d362553804f2fe6de6079178a100160bd2868ebf9722d": {
       "byte_size": 29360,
       "line_count": 479,
@@ -540924,6 +541264,353 @@
         "inductive": 1,
         "structure": 1,
         "theorem": 80
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c44c696c792a2ea45ad85a134cb3260d4971a5f2bcb71ef55547ab15ffe47c18": {
+      "byte_size": 65990,
+      "line_count": 1308,
+      "imports": [
+        "UmegakiDPI.Core",
+        "QuantumOperatorLayer.PetzRecovery",
+        "OperationalSpace.Models.QuantumL3"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "klein_scalar_ineq",
+          "qualified_name_hint": "UmegakiDPI.klein_scalar_ineq",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "klein_scalar_eq_zero_iff",
+          "qualified_name_hint": "UmegakiDPI.klein_scalar_eq_zero_iff",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "klein_spectral_sum_identity",
+          "qualified_name_hint": "UmegakiDPI.klein_spectral_sum_identity",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "klein_spectral_term_nonneg",
+          "qualified_name_hint": "UmegakiDPI.klein_spectral_term_nonneg",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEntMat_ge_trace_sub",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEntMat_ge_trace_sub",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_nonneg",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_nonneg",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_eq_zero_iff",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_eq_zero_iff",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "isUnitary_mul_compat",
+          "qualified_name_hint": "UmegakiDPI.isUnitary_mul_compat",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_invariant_of_reversible",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_invariant_of_reversible",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_unitary_invariant",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_unitary_invariant",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_eq_of_petz_exact_recovery",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_eq_of_petz_exact_recovery",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "cqBlockMat",
+          "qualified_name_hint": "UmegakiDPI.cqBlockMat",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "cqBlockMat_isHermitian",
+          "qualified_name_hint": "UmegakiDPI.cqBlockMat_isHermitian",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "cqBlockMat_quadForm",
+          "qualified_name_hint": "UmegakiDPI.cqBlockMat_quadForm",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "cqBlockMat_isPosSemidef",
+          "qualified_name_hint": "UmegakiDPI.cqBlockMat_isPosSemidef",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "cqBlockMat_supportLe",
+          "qualified_name_hint": "UmegakiDPI.cqBlockMat_supportLe",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceLeft",
+          "qualified_name_hint": "UmegakiDPI.partialTraceLeft",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceLeft_cqBlockMat",
+          "qualified_name_hint": "UmegakiDPI.partialTraceLeft_cqBlockMat",
+          "line": 416
+        },
+        {
+          "kind": "def",
+          "name": "cqBlockSpectralWitness",
+          "qualified_name_hint": "UmegakiDPI.cqBlockSpectralWitness",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEntMat_cqBlockMat",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEntMat_cqBlockMat",
+          "line": 544
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEntMat_eq_of_eq",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEntMat_eq_of_eq",
+          "line": 618
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_joint_convex",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_joint_convex",
+          "line": 629
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_joint_convex_two",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_joint_convex_two",
+          "line": 659
+        },
+        {
+          "kind": "def",
+          "name": "diagSpectralWitness",
+          "qualified_name_hint": "UmegakiDPI.diagSpectralWitness",
+          "line": 681
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_diagState_eq_klDiv",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_diagState_eq_klDiv",
+          "line": 691
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_diagEmbed_eq_klDiv",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_diagEmbed_eq_klDiv",
+          "line": 722
+        },
+        {
+          "kind": "def",
+          "name": "helstromMeasChannel",
+          "qualified_name_hint": "UmegakiDPI.helstromMeasChannel",
+          "line": 741
+        },
+        {
+          "kind": "theorem",
+          "name": "helstromMeasChannel_apply_diag",
+          "qualified_name_hint": "UmegakiDPI.helstromMeasChannel_apply_diag",
+          "line": 771
+        },
+        {
+          "kind": "theorem",
+          "name": "helstrom_posSplit_eq",
+          "qualified_name_hint": "UmegakiDPI.helstrom_posSplit_eq",
+          "line": 813
+        },
+        {
+          "kind": "theorem",
+          "name": "traceDist_le_helstrom_pos_trace",
+          "qualified_name_hint": "UmegakiDPI.traceDist_le_helstrom_pos_trace",
+          "line": 835
+        },
+        {
+          "kind": "def",
+          "name": "helstromMeas_finDist_support",
+          "qualified_name_hint": "UmegakiDPI.helstromMeas_finDist_support",
+          "line": 862
+        },
+        {
+          "kind": "theorem",
+          "name": "helstromMeas_applyDensity_eq_diagState",
+          "qualified_name_hint": "UmegakiDPI.helstromMeas_applyDensity_eq_diagState",
+          "line": 881
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_traceDist_sq_le_umegakiRelEnt",
+          "qualified_name_hint": "UmegakiDPI.two_mul_traceDist_sq_le_umegakiRelEnt",
+          "line": 907
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_baseDist_sq_le_umegakiRelEnt",
+          "qualified_name_hint": "UmegakiDPI.two_mul_baseDist_sq_le_umegakiRelEnt",
+          "line": 1004
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_dpi_kraus_comp",
+          "qualified_name_hint": "UmegakiDPI.umegakiRelEnt_dpi_kraus_comp",
+          "line": 1020
+        },
+        {
+          "kind": "theorem",
+          "name": "ket0Vec_norm",
+          "qualified_name_hint": "UmegakiDPI.ket0Vec_norm",
+          "line": 1027
+        },
+        {
+          "kind": "theorem",
+          "name": "ket1Vec_norm",
+          "qualified_name_hint": "UmegakiDPI.ket1Vec_norm",
+          "line": 1030
+        },
+        {
+          "kind": "def",
+          "name": "ket0Qubit",
+          "qualified_name_hint": "UmegakiDPI.ket0Qubit",
+          "line": 1033
+        },
+        {
+          "kind": "def",
+          "name": "ket1Qubit",
+          "qualified_name_hint": "UmegakiDPI.ket1Qubit",
+          "line": 1036
+        },
+        {
+          "kind": "def",
+          "name": "qubitDist",
+          "qualified_name_hint": "UmegakiDPI.qubitDist",
+          "line": 1039
+        },
+        {
+          "kind": "def",
+          "name": "biasedQubitDiag",
+          "qualified_name_hint": "UmegakiDPI.biasedQubitDiag",
+          "line": 1044
+        },
+        {
+          "kind": "theorem",
+          "name": "biasedQubitDiag_isPosDef",
+          "qualified_name_hint": "UmegakiDPI.biasedQubitDiag_isPosDef",
+          "line": 1047
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sqrt_two_sq",
+          "qualified_name_hint": "UmegakiDPI.inv_sqrt_two_sq",
+          "line": 1054
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sqrt_two_sq_C",
+          "qualified_name_hint": "UmegakiDPI.inv_sqrt_two_sq_C",
+          "line": 1057
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sqrt_two_inv_C",
+          "qualified_name_hint": "UmegakiDPI.inv_sqrt_two_inv_C",
+          "line": 1062
+        },
+        {
+          "kind": "theorem",
+          "name": "umegaki_noncommuting_qubit_pos",
+          "qualified_name_hint": "UmegakiDPI.umegaki_noncommuting_qubit_pos",
+          "line": 1072
+        },
+        {
+          "kind": "def",
+          "name": "completeDepolarizingQubit",
+          "qualified_name_hint": "UmegakiDPI.completeDepolarizingQubit",
+          "line": 1114
+        },
+        {
+          "kind": "theorem",
+          "name": "completeDepolarizingQubit_applyDensity",
+          "qualified_name_hint": "UmegakiDPI.completeDepolarizingQubit_applyDensity",
+          "line": 1124
+        },
+        {
+          "kind": "theorem",
+          "name": "umegaki_strict_contraction_witness",
+          "qualified_name_hint": "UmegakiDPI.umegaki_strict_contraction_witness",
+          "line": 1151
+        },
+        {
+          "kind": "def",
+          "name": "amplitudeDampingHalf",
+          "qualified_name_hint": "UmegakiDPI.amplitudeDampingHalf",
+          "line": 1188
+        },
+        {
+          "kind": "theorem",
+          "name": "amplitudeDampingHalf_ket0",
+          "qualified_name_hint": "UmegakiDPI.amplitudeDampingHalf_ket0",
+          "line": 1201
+        },
+        {
+          "kind": "theorem",
+          "name": "amplitudeDampingHalf_ket1",
+          "qualified_name_hint": "UmegakiDPI.amplitudeDampingHalf_ket1",
+          "line": 1211
+        },
+        {
+          "kind": "theorem",
+          "name": "supportLe_necessary_countermodel",
+          "qualified_name_hint": "UmegakiDPI.supportLe_necessary_countermodel",
+          "line": 1226
+        },
+        {
+          "kind": "theorem",
+          "name": "umegaki_dpi_firewall",
+          "qualified_name_hint": "UmegakiDPI.umegaki_dpi_firewall",
+          "line": 1278
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "theorem": 42
       },
       "textual_markers": {
         "sorry": [],
