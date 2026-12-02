@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/pauline
 
-- *the original text is owed*  
-  1 Corinthians, 12:26–27, c. 53–55 CE; text owed; saying `s-abrahamic-paul-suffering`, independent line 259
+- <span lang="grc-Grek">πάσχει ἓν μέλος, συμπάσχει πάντα τὰ μέλη·</span>  
+  1 Corinthians, 12:26–27, c. 53–55 CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-paul-suffering`, independent line 259
   - rendering (eng, King James Version translators): <span lang="eng">all the members suffer with it</span>
   - **divergence**: Paul says that if one member suffers the others suffer with it and if one is honoured they rejoice with it, while the cascade law concerns the propagation of permanent ending along chains of total material dependence. — The law proves that an ending passes downstream along total dependence and that a dependence cycle ends together; Paul says every member shares in each one's suffering and honour, which is neither an ending nor confined to what lies downstream, and he grounds it in the body being Christ's (12:27). The law does not prove that a loss reaches members it does not lie upstream of. Version 7 re-read r-ur3-01: The web’s stopped-chain example separates two endings, but the continued activity of a member says nothing about whether that member shares another’s suffering or joy. (read by UR-L01 (Claude Opus))
   - not read by a second reader

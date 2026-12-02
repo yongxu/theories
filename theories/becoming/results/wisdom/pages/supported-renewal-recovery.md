@@ -73,8 +73,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/torah
 
-- *the original text is owed*  
-  Leviticus, 26:34–35, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-lev-exile-rest`, independent line 158
+- <span lang="hbo-Hebr" dir="rtl">אָז֩ תִּרְצֶ֨ה הָאָ֜רֶץ אֶת־שַׁבְּתֹתֶ֗יהָ כֹּ֚ל יְמֵ֣י הׇשַּׁמָּ֔הֿ וְאַתֶּ֖ם בְּאֶ֣רֶץ אֹיְבֵיכֶ֑ם אָ֚ז תִּשְׁבַּ֣ת הָאָ֔רֶץ וְהִרְצָ֖ת אֶת־שַׁבְּתֹתֶֽיהָ׃ כׇּל־יְמֵ֥י הׇשַּׁמָּ֖הֿ תִּשְׁבֹּ֑ת אֵ֣ת אֲשֶׁ֧ר לֹֽא־שָׁבְתָ֛ה בְּשַׁבְּתֹתֵיכֶ֖ם בְּשִׁבְתְּכֶ֥ם עָלֶֽיהָ׃</span>  
+  Leviticus, 26:34–35, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-lev-exile-rest`, independent line 158
   - **divergence**: During the exile the land will rest for the sabbaths it missed under cultivation, which touches the cessation of drawing in the recovery law but specifies no replenishment of the land. — The source adds a covenantal reckoning: the rest withheld during settlement is owed and is paid back in kind during exile, as many rests as were missed, and the exile is the curse that brings it about. The account proves only that net giving over enough steps raises a condition to any target; it fixes no duration equal to the missed rests and knows no debt of rests, no curse and no agent who brings the exile. The saying speaks to a drawn condition recovering through a stretch without drawing, and asserts an accounting and a cause the law does not carry. The report calls the land's taking its missed rests a covenantal interpretation and notes that crop recovery rates are unstated. Version 7 re-read r-ur3-03: The Hebrew describes the land receiving the sabbaths withheld during occupation, while net giving would raise a stock only if renewal actually exceeds the remaining draws. (read by UR-L03 (Claude Opus))
   - not read by a second reader
 - <span lang="hbo-Hebr" dir="rtl">וְהֶחֱזַקְתָּ בּוֹ, גֵּר וְתוֹשָׁב וָחַי עִמָּךְ.</span>  
@@ -85,8 +85,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/writings
 
-- *the original text is owed*  
-  2 Chronicles, 36:21, Persian to early Hellenistic period; text owed; saying `s-abrahamic-chron-land-rest`, independent line 158
+- <span lang="hbo-Hebr" dir="rtl">לְמַלֹּ֤אות דְּבַר־יְהֹוָה֙ בְּפִ֣י יִרְמְיָ֔הוּ עַד־רָצְתָ֥ה הָאָ֖רֶץ אֶת־שַׁבְּתוֹתֶ֑יהָ כׇּל־יְמֵ֤י הׇשַּׁמָּה֙ שָׁבָ֔תָה לְמַלֹּ֖אות שִׁבְעִ֥ים שָׁנָֽה׃</span>  
+  2 Chronicles, 36:21, Persian to early Hellenistic period; stored, verbatim; saying `s-abrahamic-chron-land-rest`, independent line 158
   - **divergence**: In 2 Chronicles 36:21 the land observes its sabbaths through the desolation in fulfilment of seventy years, touching a pause in drawing without identifying a stock restored by that pause. — The source reads the exile as the land's long-owed rest, its length set at seventy years by a prophetic word and the purpose of fulfilling that word. The account proves only that a stretch of net giving restores a level to any target given enough steps; it gives no length equal to missed sabbaths, no debt of rests and no prophetic word or divine agent that fixes the exile. The saying speaks to a drawn land recovering through a stretch without drawing and adds a reckoning, a duration and an agent. It paraphrases Leviticus 26:34-35 and draws on Jeremiah 25:11-12 and 29:10. Version 7 re-read r-ur3-03: The chronicler identifies the duration of the land's rest with fulfilment of Jeremiah's word, whereas the recovery theorem would need a starting deficit and positive net replenishment to bound any rise in the land's stock. (read by UR-L03 (Claude Opus))
   - not read by a second reader
 

@@ -20,8 +20,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/medicine/hippocratic
 
-- *the original text is owed*  
-  Airs, Waters, Places, §1, investigations on arriving in a town, Late 5th–early 4th century BCE; text owed; saying `s-greek-airs-waters-places-arriving-physician`, independent line 722
+- <span lang="grc-Grek">ἰητρικὴν ὅστις βούλεται ὀρθῶς ζητεῖν, τάδε χρὴ ποιεῖν· πρῶτον μὲν ἐνθυμεῖσθαι τὰς ὥρας τοῦ ἔτεος, ὅ τι δύναται ἀπεργάζεσθαι ἑκάστη·</span>  
+  Airs, Waters, Places, §1, investigations on arriving in a town, Late 5th–early 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-airs-waters-places-arriving-physician`, independent line 722
   - rendering (eng, Francis Adams (1886)): <span lang="eng">to consider the seasons of the year, and what effects each of them produces</span>
   - **scope**: Learning where and how the inhabitants live before judging their needs. — The author names local conditions to inquire into. The theorem says when an omitted distinction matters for choosing a common action. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
@@ -48,8 +48,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### tibetan/medicine/four-tantras
 
-- *the original text is owed*  
-  rGyud bzhi (Four Tantras), Root Tantra 4, pp. 26–29, Medieval Tibet, received tradition c. 12th century CE; text owed; saying `s-tibetan-four-tantras-three-diagnostic-methods`, independent line 723
+- <span lang="xct-Tibt">མིག་གིས་བལྟ་བ་ལྕེ་དང་ཆུ་ལ་བརྟག། །བརྟག་པ་འདི་ནི་མཐོང་བ་ཡུལ་རིག་ཡིན། །སོར་མོས་ J རེག་པ་བརྡ་སྦྱོར་ཕྲིན་པ་རྩ། །བརྟག་པ་འདི་ནི་དཔྱོད་པ་དོན་&quot;&quot;རིག་ཡིན། །ངག་གིས་དྲི་བ་སློང་རྐྱེན་ན་ལུགས་པས། །བརྟག་པ་འདི་ནི་ཐོམ་པ་སྒྲ་རིག་ཡིན།</span>  
+  rGyud bzhi (Four Tantras), Root Tantra 4, pp. 26–29, Medieval Tibet, received tradition c. 12th century CE; stored, verbatim through `raw` at `ws-even`; saying `s-tibetan-four-tantras-three-diagnostic-methods`, independent line 723
   - **scope**: Looking, touching and questioning supply different observations about the patient. — The chapter gives the physician three means of inquiry. The policy theorem gives a criterion for sufficiency once the observations and acceptable actions are specified. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
 

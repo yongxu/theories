@@ -36,8 +36,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/gospels
 
-- *the original text is owed*  
-  Matthew, 18:21–22, late 1st century CE; text owed; saying `s-abrahamic-matt-forgiveness`, independent line 261
+- <span lang="grc-Grek">Οὐ λέγω σοι ἕως ἑπτάκις ἀλλὰ ἕως ἑβδομηκοντάκις ἑπτά.</span>  
+  Matthew, 18:21–22, late 1st century CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-matt-forgiveness`, independent line 261
   - rendering (eng, King James Version translators): <span lang="eng">seventy times seven</span>
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The command to forgive again even after repeated wrongs bears on how a holder responds to a history of withholding. The pair law distinguishes a repairable lapse from a partner who withholds continually. — Version 3 re-read: several laws, Peter asks whether repeated breaches limit forgiveness, and the command to continue forgiving goes beyond the distinction between tolerating a lapse and responding to a persistent withholder. Version 4 re-read: step 3, divergence unchanged. Window rules distinguish forgiving an isolated withholding from responding to a constant withholder. Jesus' instruction to forgive repeatedly remains a duty under either response law. Version 6 re-read r-wd-v6-2026-11-30: point C. Peter's question ('how oft shall my brother sin against me, and I forgive him? till seven times?') is answered in the next line, so the saying is Jesus' answer: not until seven times, but until seventy times seven, a command to forgive without limit. In a gospel that gives it as teaching, the line is the teacher's and the tradition's. Matthew reports it and endorses it as teaching. The Greek is the evangelist's rendering of the teaching, and the English is the King James translators'. The store holds neither text locally. (read by v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; v6 re-read r-wd-v6-2026-11-30 (Opus, six lanes; second reader on changes and witnesses))
   - not read by a second reader

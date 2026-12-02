@@ -27,7 +27,7 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/christian/scholastic
 
-- *the original text is owed*  
-  Anselm, On the Procession of the Holy Spirit, chapter 1, pp. 393–95, early 12th century CE; text owed; saying `s-abrahamic-anselm-opposition`, independent line 271
+- <span lang="lat-Latn">nec relatio perdat quod suum est, nisi ubi obsistit unitas inseparabilis</span>  
+  Anselm, On the Procession of the Holy Spirit, chapter 1, pp. 393–95, early 12th century CE; stored, verbatim through `raw` at `ws-even`; saying `s-abrahamic-anselm-opposition`, independent line 271
   - **divergence**: In the Latin OCR Anselm qualifies unity and plurality reciprocally where relations of origin and inseparable unity apply, while the counting theorem concerns identification under specified relations. — The law gives counting through relations as one reading and proves when it exists, not that relata alike in every relation are one; Anselm asserts that in God plurality follows only opposed relations of origin and unity holds elsewhere, a claim about God's being drawn from the creed. Read in Migne's text (archive.org OCR), not in Regan's translation cited by the pass. Version 7 re-read r-ur3-01: The readable qualifications in the Migne OCR concern divine unity and opposition, and even a complete decision of formal indiscernibility gives a count without establishing that unity. (read by UR-L01 (Claude Opus))
   - **checked** by a second reader

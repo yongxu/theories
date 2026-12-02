@@ -36,8 +36,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/prophets
 
-- *the original text is owed*  
-  Jeremiah, 38:4–6, late 7th–6th century BCE; text owed; saying `s-abrahamic-jer-cistern`, independent line 182
+- <span lang="hbo-Hebr" dir="rtl">וַיִּקְח֣וּ אֶֽת־יִרְמְיָ֗הוּ וַיַּשְׁלִ֨כוּ אֹת֜וֹ אֶל־הַבּ֣וֹר ׀ מַלְכִּיָּ֣הוּ בֶן־הַמֶּ֗לֶךְ אֲשֶׁר֙ בַּחֲצַ֣ר הַמַּטָּרָ֔ה וַיְשַׁלְּח֥וּ אֶֽת־יִרְמְיָ֖הוּ בַּחֲבָלִ֑ים וּבַבּ֤וֹר אֵֽין־מַ֙יִם֙ כִּ֣י אִם־טִ֔יט וַיִּטְבַּ֥ע יִרְמְיָ֖הוּ בַּטִּֽיט׃</span>  
+  Jeremiah, 38:4–6, late 7th–6th century BCE; stored, verbatim through `sefaria` at `ws-even`; saying `s-abrahamic-jer-cistern`, independent line 182
   - **divergence**: In Jeremiah 38:4 the officials claim that hearing Jeremiah weakens the remaining defenders and the people, and invoke that effect to demand his death; the response to a published forecast is an input to the prediction model. — The princes assert a particular response (the defenders weakened by the word) and from it demand a death; the law takes the response as given and proves only when a published prediction is right (where the response leaves it). So the saying asserts what the law assumes and adds a demanded practice and a name of blame ("this man seeks not the welfare of this people but its harm"). The account adds that whether a prediction is right can depend on its being read. The king's "he is in your hands, for the king can do nothing against you" (38:5) and the cistern (38:6) are the narrative around it. Version 7 re-read r-ur3-02: The officials charge Jeremiah with weakening his hearers and take this as grounds for his death, while the prediction record treats the response to publication as given and tests whether it fixes the forecast. (read by UR-L02 (Claude Opus))
   - not read by a second reader
 

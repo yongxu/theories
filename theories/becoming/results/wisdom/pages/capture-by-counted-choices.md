@@ -58,8 +58,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/peripatetic
 
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, II.1, 1103a–b, 4th century BCE; text owed; saying `s-greek-aristotle-habituation`, independent line 450
+- <span lang="grc-Grek">οὕτω δὴ καὶ τὰ μὲν δίκαια πράττοντες δίκαιοι γινόμεθα, τὰ δὲ σώφρονα σώφρονες, τὰ δʼ ἀνδρεῖα ἀνδρεῖοι.</span>  
+  Aristotle, Nicomachean Ethics, II.1, 1103a–b, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-habituation`, independent line 450
   - rendering (eng, W. D. Ross): <span lang="eng">we become just by doing just acts</span>
   - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): A chooser whose rule is read from the counts of its own past choices, weighted by a standing score, takes a policy at every later step once the counts stand at or above the threshold the score sets, and the counts of what was done decide which way it locks: one count moved across the threshold locks the course the other way (ChoiceCountCapture.counted_locks, counted_locks_down, weighted_favours_iff: consequences; Witness.moved_locks_down). — Version 6 re-read r-wd-v6-2026-11-30: a link of its own (step 1: this law states the saying's matter, a disposition formed by the acts it disposes to, where learned-procedure-transmission and formed-copying-correction reach it only through transmission and correction). Nicomachean Ethics II.1, 1103a–b: we become just by doing just acts, temperate by doing temperate acts; virtue of character comes about by habit, not by nature. 'Just' names which acts and which disposition (the deletion test, version 6's own example), and asserts no value here. Becoming so disposed, read as the speaker means it, is a rule of choosing that now favours such acts at every step: the law's locked region. That the counts of acts done set the rule, and that crossing the threshold fixes it whatever a standing score weighs (Witness.counted_beats_score: three to one keeps the first policy against a score weighing the second twice), is proved; a can-claim, witnessed by Witness.moved_locks_down (three to two under the score one to two: the second policy, once done often enough, holds the course). That human character forms by such counting is a recognition, which the record's does_not_show says the laws do not give (it names the overtraining effect's failure to replicate in humans), recorded and set aside. Aristotle's further claims, that virtue is not by nature and that it is a mean, are other claims of the chapter. The saying's other link (learned-procedure-transmission, formed-copying-correction) stays divergence. (read by v6 re-read r-wd-v6-2026-11-30: link added by row WD (Opus) after row UR's scout of the no-counterpart queue named a law that states the saying's matter more exactly (step 1); not yet read by a second reader)
   - relation adopted from the second reader by the link's owner ('We become just by doing just acts' states the record's point that performance reforms the procedure governing later change, for one agent's virtue rather than for successors, with nothing added in the fragment.)
@@ -87,8 +87,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### indian/vedanta/advaita
 
-- *the original text is owed*  
-  Śaṅkara, Bhagavadgītābhāṣya, Commentary on Gītā 2.62, c. 8th century CE; text owed; saying `s-indian-shankara-frustration`, independent line 557
+- <span lang="san-Deva">कामात्कुतश्चित्प्रतिहतात्क्रोधोऽभिजायते ।</span>  
+  Śaṅkara, Bhagavadgītābhāṣya, Commentary on Gītā 2.62, c. 8th century CE; stored, verbatim through `raw` at `exact`; saying `s-indian-shankara-frustration`, independent line 557
   - **divergence**: Frustrated desire and anger. — Śaṅkara supplies the obstruction in the sequence. A closed reinforcement loop requires further premises. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 

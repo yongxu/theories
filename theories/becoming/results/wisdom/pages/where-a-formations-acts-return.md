@@ -107,8 +107,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/prophets
 
-- *the original text is owed*  
-  1 Kings, 21:17–22, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-elijah-ahab`, independent line 178
+- <span lang="hbo-Hebr" dir="rtl">כֹּ֚ה אָמַ֣ר יְהֹוָ֔ה הֲרָצַ֖חְתָּ וְגַם־יָרָ֑שְׁתָּ</span>  
+  1 Kings, 21:17–22, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-elijah-ahab`, independent line 178
   - **divergence**: In the oracle sent through Elijah the LORD announces particular retribution for Ahab’s wrongdoing, while the loop law characterizes mutual capacity for influence. — In the oracle the return is made by God, who sends Elijah and brings the evil, an agent and a ground (Ahab's having done evil in God's sight) the law does not include; the law proves only that return is a property of the loop the acts lie in. Naboth, killed, does not act back, so in the law's terms nothing returns from him; the saying's return comes from beyond the loop of the two. Version 7 re-read r-ur3-01: A return path establishes only a capacity to affect the original actor and the oracle predicts a particular judgment by an agent other than the victim. (read by UR-L01 (Claude Opus))
   - **checked** by a second reader
 
@@ -116,7 +116,7 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/islamic/quran
 
-- *the original text is owed*  
-  Qur’an, 99:1–8, especially 6–8, early 7th century CE; text owed; saying `s-abrahamic-q-deeds`, independent line 219
+- <span lang="arb-Arab" dir="rtl">فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ</span>  
+  Qur’an, 99:1–8, especially 6–8, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-deeds`, independent line 219
   - **divergence**: Whoever does an atom's weight of good will see it, and whoever does an atom's weight of evil will see it (Q 99:7–8), on the day the earth tells its news because the Lord inspired it (99:4–6). Its matter, an act coming back to its doer, meets the law: a formation's acts return exactly where everything it reaches lies in its loop, and where one acts on another that does not act back, its acts do not return. — The verse makes the return universal and places it on a day of disclosure brought about by God: an agent and an occasion outside any unfolding the law describes. Read as a claim about the dynamics, the law would give cases against it (open links), but the saying does not claim the dynamics bring every deed back; it claims a disclosure, so the relation is divergence, not contrary-reading. Read in the stored Tanzil Arabic of 99:1–8. Version 7 re-read r-ur3-04: The earth's testimony concerns seeing one's past deeds, whereas reciprocal reach concerns whether something a formation affects can in turn affect it. Blind read: The Arabic promises the doer's eventual sight of even the smallest deed. The loop result characterizes mutual reach and representability of effects under a closure assumption. Being able to represent an effect does not give this act of seeing, its moral classification, or a reckoning of every deed. A loop without return is no witness about judgment day. Decision: A moral reckoning and the return of information about an act are both readings of seeing one's deeds. Reciprocal reach can bear on the latter without implying the promised sight or judgment. (read by UR-L04 (Claude Opus))
   - relation adopted from the second reader by the link's owner (The Arabic promises the doer's eventual sight of even the smallest deed. The loop result characterizes mutual reach and representability of effects under a closure assumption. Being able to represent an effect does not give this act of seeing, its moral classification, or a reckoning of every deed. A loop without return is no witness about judgment day.)

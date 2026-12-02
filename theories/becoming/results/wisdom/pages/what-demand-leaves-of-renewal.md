@@ -279,8 +279,8 @@ The situations its laws tell apart, written once and read against the Lean; each
 
 #### greek/presocratic/empedoclean
 
-- *the original text is owed*  
-  Empedocles, Fragments, DK 31 B17, 5th century BCE; text owed; saying `s-greek-empedocles-love-and-strife`, independent line 409
+- <span lang="grc-Grek">ἄλλοτε μὲν Φιλότητι συνερχόμεν’ εἰς ἓν ἅπαντα ἄλλοτε δ’ αὖ δίχα πάντα φορεύμενα Νείκεος ἔχθει</span>  
+  Empedocles, Fragments, DK 31 B17, 5th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-empedocles-love-and-strife`, independent line 409
   - rendering (eng, John Burnet): <span lang="eng">all uniting in one through Love</span>
   - *About one actual bearer: only class laws decide; which side it is on is a recognition.*
   - **The saying credits** Love, as the power by which all things unite in one (and, in the sentence's other item, Strife as the power that bears them apart): an agent the saying adds (爱，作为万物借以合而为一的力量（句中另一项则以争为使之分离的力量）：说法另加的施动者。).

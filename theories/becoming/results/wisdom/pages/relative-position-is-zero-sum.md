@@ -63,8 +63,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/historiography/thucydidean
 
-- *the original text is owed*  
-  Thucydides, History of the Peloponnesian War, I.23.6, late 5th century BCE; text owed; saying `s-greek-thucydides-spartan-alarm`, independent line 520
+- <span lang="grc-Grek">καὶ φόβον παρέχοντας τοῖς Λακεδαιμονίοις ἀναγκάσαι ἐς τὸ</span>  
+  Thucydides, History of the Peloponnesian War, I.23.6, late 5th century BCE; stored, verbatim through `raw` at `exact`; saying `s-greek-thucydides-spartan-alarm`, independent line 520
   - rendering (eng, Richard Crawley): <span lang="eng">the alarm which this inspired in Lacedaemon</span>
   - **divergence**: Thucydides judges that Athenian growth alarmed the Spartans and made war necessary, even though this reason received little public mention. — The law speaks to the saying's matter, one power's growth set against the others', and proves that Athens's rise in relative position is, by counting, a fall in the others' summed position, whatever the amounts did. Thucydides adds a cause (fear) and a necessity (the growth compelled war) that the counting law does not carry; the record's own end-of-race law concerns ending through dependence on a drawn condition, not war. That Athens and Sparta are parts of one family read by power is a recognition. Version 7 re-read r-ur3-05: Counting gives an opposing change elsewhere if the growth was a rise in relative position, while the text’s inference through Spartan fear concerns the cause of this particular war. (read by UR-L05 (Claude Opus))
   - not read by a second reader
@@ -113,8 +113,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/islamic/quran
 
-- *the original text is owed*  
-  Qur’an, 2:275–279, early 7th century CE; text owed; saying `s-abrahamic-q-riba`, independent line 221
+- <span lang="arb-Arab" dir="rtl">وَأَحَلَّ ٱللَّهُ ٱلْبَيْعَ وَحَرَّمَ ٱلرِّبَوٰا۟</span>  
+  Qur’an, 2:275–279, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-riba`, independent line 221
   - **divergence**: Upon repentance the creditor may retain the principal without wronging or being wronged; the parties' opposed changes in relative position can be counted for any specified reading of their amounts. — The verse commands, threatens war from God and His messenger on those who do not desist, and calls the alternative a wrong done or suffered; 2:275 reports the claim that trade is like ribā and answers that God permitted trade and forbade ribā, and 2:276 says God blots out ribā and makes alms grow, a claim with an agent the saying adds. The law is counting and proves no wrong, no ruling and no difference between trade and ribā. Read in the stored Tanzil Arabic of 2:275–279. Version 7 re-read r-ur3-04: The counting identity holds even as both amounts grow, so it neither establishes a fair principal nor implies that the transfer of principal leaves both positions unchanged. (read by UR-L04 (Claude Opus))
   - not read by a second reader
 

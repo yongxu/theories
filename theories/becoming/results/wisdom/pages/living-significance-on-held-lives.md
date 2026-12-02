@@ -20,21 +20,21 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### greek/doxography
 
-- *the original text is owed*  
-  Diogenes Laertius, Lives of Eminent Philosophers, VII.101–105, 3rd century CE; text owed; saying `s-greek-diogenes-preferred-indifferents`, independent line 498
+- <span lang="grc-Grek">Τῶν ἀδιαφόρων τὰ μὲν λέγουσι προηγμένα, τὰ δὲ ἀποπροηγμένα· προηγμένα μὲν τὰ ἔχοντα ἀξίαν, ἀποπροηγμένα δὲ τὰ ἀπαξίαν ἔχοντα.</span>  
+  Diogenes Laertius, Lives of Eminent Philosophers, VII.101–105, 3rd century CE; stored, verbatim through `tei` at `exact`; saying `s-greek-diogenes-preferred-indifferents`, independent line 498
   - rendering (eng, R. D. Hicks): <span lang="eng">things preferred</span>
   - **divergence**: The Stoics as Diogenes reports them classify life and health among the preferred indifferents, giving them selective value without calling them goods. — The law speaks to whether a life's continuing counts from a standpoint and proves only which premises living significance amounts to; it proves no value and refutes no standpoint that rejects them. The Stoics assert a value ranking: virtue alone good, life and health of a lesser, selective value, and an argument from use well or badly. The law proves neither that ranking nor its negation. Version 7 re-read r-ur3-04: The theorem characterizes when living claims count from all standpoints, whereas the Stoic distinction places value for selection and moral goodness at different levels. (read by UR-L05 (Claude Opus))
   - not read by a second reader
 
 #### greek/epicurean
 
-- *the original text is owed*  
-  Epicurus, Letter to Menoeceus, 124–127, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-death-sensation`, independent line 486
+- <span lang="grc-Grek">Συνέθιζε δὲ ἐν τῷ νομίζειν μηδὲν πρὸς ἡμᾶς εἶναι τὸν θάνατον· ἐπεὶ πᾶν ἀγαθὸν καὶ κακὸν ἐν αἰσθήσει· στέρησις δέ ἐστιν αἰσθήσεως ὁ θάνατος.</span>  
+  Epicurus, Letter to Menoeceus, 124–127, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-death-sensation`, independent line 486
   - rendering (eng, R. D. Hicks): <span lang="eng">death is the privation of all awareness</span>
   - **divergence**: Epicurus asks the reader to regard death as nothing to us on the ground that good and evil lie in sensation and death deprives us of it. — The law speaks to whether a life's going on is significant from its own standpoint, and it proves none of self-significance or the neutralities; its limits place lives no standpoint holds outside its theorems. Epicurus commands a practice of judging and grounds it in a value (good and evil only in sensation); his saying denies what the law takes as a hypothesis, which is divergence, not a reading against the law. The law proves neither the saying nor its negation. Version 7 re-read r-ur3-05: The theorem characterizes significance among held living claims, while the injunction rests on the loss of a sensing subject at death and is compatible with valuing one’s life while alive. (read by UR-L05 (Claude Opus))
   - not read by a second reader
-- *the original text is owed*  
-  Epicurus, Principal Doctrines, 2, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-death`, independent line 481
+- <span lang="grc-Grek">Ὁ θάνατος οὐδὲν πρὸς ἡμᾶς· τὸ γὰρ διαλυθὲν ἀναισθητεῖ· τὸ δʼ ἀναισθητοῦν οὐδὲν πρὸς ἡμᾶς.</span>  
+  Epicurus, Principal Doctrines, 2, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-death`, independent line 481
   - rendering (eng, R. D. Hicks): <span lang="eng">Death is nothing to us</span>
   - **divergence**: Epicurus grounds death’s insignificance for us in the dissolved subject’s loss of sensation and the insignificance of what lacks sensation. — As in the Letter to Menoeceus, Epicurus denies, with a ground of his own (what lacks sensation is nothing to us), what the law takes as a hypothesis. The law proves neither the saying nor its negation and leaves lives no standpoint holds outside its theorems. Version 7 re-read r-ur3-05: The characterization of significance on held lives leaves this criterion of sensation open and supplies no reason to read the doctrine as rejecting self-concern in the living. (read by UR-L05 (Claude Opus))
   - not read by a second reader

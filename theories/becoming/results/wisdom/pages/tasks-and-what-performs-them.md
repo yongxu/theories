@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 2 | 1 | 3 | 0 | 2 | 0 | 1 | 2 | 1 of 5 |
+| 5 | 2 | 1 | 3 | 0 | 2 | 0 | 3 | 0 | 1 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -44,12 +44,12 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="san-Latn">samavāyābhyupagamāc ca sāmyād anavasthiteḥ</span>  
   Brahmasūtra, 2.2.13, c. early first millennium CE, dating disputed; cited; saying `s-indian-bs-inherence`, independent line 609
-  - **contrary-reading**: The demand for a connector repeats. — An explanatory regress raises a different question from the finite height needed for one execution. (read by WT-indian (Codex astra ultra))
+  - **divergence**: The demand for a connector repeats. — An explanatory regress raises a different question from the finite height needed for one execution. [v7 re-read WS2] Reclassified contrary-reading → divergence: tasks-and-what-performs-them proves finite delivery height on sequential RuleTower processes (tower_reach_held, tower_delivers_iff_held) and its failure under synchronous updates (FlipTower.not_held), but neither models ontological inherence (samavāya) nor proves or refutes the explanatory-regress critique of positing an independent connector between static relata (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - not read by a second reader
 
 #### indian/vedanta/advaita
 
 - <span lang="san-Latn">tataśca tasya tasyānyonyaḥ saṃbandhaḥ kalpayitavya ityanavasthaiva prasajyeta</span>  
   Śaṅkara, Brahmasūtrabhāṣya, Śārīrakamīmāṃsābhāṣya on 2.2.13, excerpt, c. 8th century CE; cited; saying `s-indian-shankara-inherence`, independent line 609
-  - **contrary-reading**: The bond between the atomic pair and its atoms. — If the bond were a further independent item, the same question of connection would recur. (read by WT-indian (Codex astra ultra))
+  - **divergence**: The bond between the atomic pair and its atoms. — If the bond were a further independent item, the same question of connection would recur. [v7 re-read WS2] Reclassified contrary-reading → divergence: tasks-and-what-performs-them proves finite delivery height on sequential RuleTower processes (tower_reach_held, tower_delivers_iff_held) and its failure under synchronous updates (FlipTower.not_held), but neither models ontological inherence (samavāya) nor proves or refutes the explanatory-regress critique of positing an independent connector between static relata (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - not read by a second reader

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 2 | 2 | 1 | 0 | 1 | 0 | 0 | 5 | 0 of 6 |
+| 6 | 2 | 2 | 1 | 0 | 1 | 0 | 5 | 0 | 2 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -33,22 +33,22 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="san-Latn">na svato nāpi parato na dvābhyāṃ nāpy ahetutaḥ</span>  
   Nāgārjuna, Mūlamadhyamakakārikā, 1.1ab, c. 2nd–3rd century CE; cited; saying `s-buddhist-four-origins`, independent line 310
-  - **contrary-reading**: Rejection of production from another, insofar as a conditioning edge is given ultimate status. — The verse tests four accounts of production. The formal positive result starts with specified conditioning and likeness. (read by WT-buddhist (Codex astra ultra))
-  - not read by a second reader
+  - **divergence**: Rejection of production from another, insofar as a conditioning edge is given ultimate status. — The verse tests four accounts of production. The formal positive result starts with specified conditioning and likeness. [v7 re-read WS2] Reclassified from contrary-reading to divergence: classical-definitions-in-the-grammar defines continuation relative to a supplied relation and class («续», «非一非异», «因灭而续») and explicitly states in does_not_show that the 中论's dilemma is not answered because the grammar lacks co-presence; it neither proves nor refutes MMK 1.1ab's rejection of the four modes of arising. (read by WT-buddhist (Codex astra ultra); v7 re-read WS2)
+  - **checked** by a second reader
 - <span lang="san-Latn">carame na niruddhe ca prathamo yujyate bhavaḥ / carame nāniruddhe ca prathamo yujyate bhavaḥ</span>  
   Nāgārjuna, Mūlamadhyamakakārikā, 21.18, c. 2nd–3rd century CE; cited; saying `s-buddhist-transition-after-cessation`, independent line 312
-  - **contrary-reading**: Can the next existence begin after cessation or while the former persists?. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. (read by WT-buddhist (Codex astra ultra))
+  - **divergence**: Can the next existence begin after cessation or while the former persists?. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. [v7 re-read WS2] Reclassified from contrary-reading to divergence: classical-definitions-in-the-grammar's does_not_show explicitly states that the 中论's dilemma (whether a condition must still be present when what it conditions arises) is not answered because the grammar lacks a relation of co-presence, and «因灭而续» only models ending/beginning under «静» alongside continuation under a coarser class; it neither proves nor refutes MMK 21.18. (read by WT-buddhist (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="san-Latn">nirudhyamāna ekaḥ syāj jāyamāno &#x27;paro bhavet</span>  
   Nāgārjuna, Mūlamadhyamakakārikā, 21.19cd, within 21.19–20, c. 2nd–3rd century CE; cited; saying `s-buddhist-transition-during-cessation`, independent line 312
-  - **contrary-reading**: Does positing a birth during cessation require two existences at once?. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. (read by WT-buddhist (Codex astra ultra))
+  - **divergence**: Does positing a birth during cessation require two existences at once?. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. [v7 re-read WS2] Reclassified from contrary-reading to divergence: classical-definitions-in-the-grammar's does_not_show explicitly notes that co-presence is not expressible in the grammar and the 中论's dilemma is not answered; «因灭而续» does not refute MMK 21.19cd's critique of simultaneous ceasing and arising. (read by WT-buddhist (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="san-Latn">evaṃ triṣv api kāleṣu na yuktā bhavasaṃtatiḥ / triṣu kāleṣu yā nāsti sā kathaṃ bhavasaṃtatiḥ</span>  
   Nāgārjuna, Mūlamadhyamakakārikā, 21.21, c. 2nd–3rd century CE; cited; saying `s-buddhist-unfindable-continuity`, independent line 312
   - rendering (lzh, Kumārajīva): <span lang="lzh">三世中求有，相續不可得，
 若三世中無，何有有相續？</span>
-  - **contrary-reading**: A succession of becoming sought in the three times. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. (read by WT-buddhist (Codex astra ultra))
-  - not read by a second reader
+  - **divergence**: A succession of becoming sought in the three times. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. [v7 re-read WS2] Reclassified from contrary-reading to divergence: classical-definitions-in-the-grammar defines class-relative continuation («续», «相续») and notes in does_not_show that the 中论's dilemma is not answered; it neither proves nor refutes MMK 21.21's denial of intrinsic bhavasaṃtati across the three times. (read by WT-buddhist (Codex astra ultra); v7 re-read WS2)
+  - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)
 
@@ -57,5 +57,5 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">當知有有相續，皆從愚癡顛倒故有，實
 中則無。</span>  
   中論, commentary attributed to Qingmu, Chinese witness translated by Kumārajīva, T1564, ch. 21, T30.29b18–22, Chinese translation c. 409 CE; stored, verbatim; saying `s-buddhist-qingmu-apparent-continuity`, independent line 312
-  - **contrary-reading**: Apparent succession attributed to deluded inversion. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. (read by WT-buddhist (Codex astra ultra))
+  - **divergence**: Apparent succession attributed to deluded inversion. — The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal. [v7 re-read WS2] Reclassified from contrary-reading to divergence: classical-definitions-in-the-grammar's does_not_show states that the 中论's dilemma is not answered, and its class-relative definitions («因灭而续») neither prove nor refute Qingmu's claim that apparent continuity arises from deluded inversion and is absent in reality (實中則無). (read by WT-buddhist (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
