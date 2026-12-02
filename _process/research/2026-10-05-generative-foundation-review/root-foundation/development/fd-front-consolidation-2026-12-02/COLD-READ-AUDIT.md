@@ -15,7 +15,7 @@
 
 ## 2. Hash & Revision Verification
 
-Pinned participant kit commit in [`_process/reviews/2026-11-30/SIX-DECISIONS.md`](../../../../reviews/2026-11-30/SIX-DECISIONS.md#L22): `49fa46faa1b5e7a8087ff74aac238a5a240ea7a9`.
+Pinned participant kit commit in [`_process/reviews/2026-11-30/SIX-DECISIONS.md`](../../../../../reviews/2026-11-30/SIX-DECISIONS.md#L22): `49fa46faa1b5e7a8087ff74aac238a5a240ea7a9`.
 Original repair co-op freeze commits cited in `SIX-DECISIONS.md`:
 - `3d1f69988` = commit `3d1f6998866ac5b7e38fcefa182626788084a68e` (*"Freeze repair co-op reader transfer case and scoring key"*, 29 Nov 2026).
 - `2eecc2b6b` = commit `2eecc2b6b4f3d18a5ad0f544744c4d88db9d72c2` (*"Translate repair co-op transfer exercise and scoring key into Chinese"*, 29 Nov 2026).
@@ -83,7 +83,7 @@ Checked programmatically across all 9 target files on disk at `c7ec187131`:
 Because `ONE-PAGE(.zh).md` is part of the frozen participant kit, **do not edit it before or during the frozen first-attempt baseline**, but note these exact points for post-cold-read `FD` consolidation (or Ren's read):
 
 1. **Pre-28-Nov "three cooperating layers" phrasing (`ONE-PAGE(.zh).md` line 49):**
-   - *Current:* *"The programme stands in three cooperating layers ([direction](../../_process/DIRECTION.md)): coupled adaptive alignment dynamics; a `0`-axiom Lean core..., an isolated Mathlib periphery...; and wisdom... plus 生生 across `not_entails`."*
+   - *Current:* `"The programme stands in three cooperating layers ([direction](../../_process/DIRECTION.md)): coupled adaptive alignment dynamics; a 0-axiom Lean core..., an isolated Mathlib periphery...; and wisdom... plus 生生 across not_entails."`
    - *Drift vs `DIRECTION.md`:* `DIRECTION.md` was upgraded on 28 November to **3 Strata + 2 Firewalls + 1 Orthogonal Plane** (with the four faces `理 · 用 · 公 · 道` seated across them).
 2. **Missing 2 Dec updates (`DIRECTION.md` lines 8 & 44):**
    - Does not yet state the **2 Dec immanent causal-flow & cross-scale pass-through foundation** (`2026-12-02-immanent-causal-flow-and-pass-through.md`).
