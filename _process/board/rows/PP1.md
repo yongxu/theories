@@ -1,0 +1,5 @@
+---
+item: PP1
+order: 91
+---
+| **PP1: three peer-reviewed manuscripts (Paper 1 Formal Epistemology & Monitors, Paper 2 Immanent Metaethics, Paper 3 Unified Flagship) + Referee Verification Companion** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec at Ren's instruction to produce a local peer-review-grade three-paper portfolio (`papers/knowing-from-within/paper1-immanent-modeling-and-monitors.md`, `paper2-immanent-evaluation-without-transcendent-should.md`, `paper3-knowing-and-valuing-from-within.md`, `README.md`) plus a self-contained Referee Verification Companion (`companion/DOSSIER-*.md`, `REFEREE-GUIDE.md`, `CITATION-MANIFEST.json`, `verify_paper_claims.py`, `REFEREE-AUDIT-LOG.md`), cross-model adversarially reviewed by Claude Opus, GPT-6.2 Astra (`cx`), and fresh research review, and coordinating cleanly with `PT1`/`PT2`, `OB1`, and `FS1`–`FS4` (zero edits to `FD`'s live front pages, `PT1`/`PT2`, `OB1`, `FS1`–`FS4`, or existing Lean modules; strictly local per Rule 7). | `antigravity/pp1-three-papers-20261202` (worktree `.claude/worktrees/pp1-three-papers`) | `papers/knowing-from-within/` (strictly local) |
