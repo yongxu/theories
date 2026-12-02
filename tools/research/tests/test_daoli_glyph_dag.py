@@ -318,6 +318,16 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_qabb = run_with_mutated_core(lambda s: s + "\nabbrev Daoli.Native.«界核» : Prop := True\n")
         self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_qabb), errs_qabb)
 
+        # 16. Double-quote char literal `'"'` before `#eval` must NOT mask `#eval`
+        errs_char_eval = run_with_mutated_core(lambda s: s + '\ndef q : Char := \'"\'\n#eval IO.println "spoof"\n')
+        self.assertTrue(any("forbidden token '#eval'" in e for e in errs_char_eval), errs_char_eval)
+
+        # 17. Attributed glyph abbrev typed as Unexpander must be caught by Check 17 pinned_abbrev_names
+        errs_attr_abb = run_with_mutated_core(
+            lambda s: s + "\n@[app_unexpander Daoli.Native.«闭»]\nabbrev «界核» : Lean.PrettyPrinter.Unexpander := fun _ => throw ()\n"
+        )
+        self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_attr_abb), errs_attr_abb)
+
 
 if __name__ == "__main__":
     unittest.main()

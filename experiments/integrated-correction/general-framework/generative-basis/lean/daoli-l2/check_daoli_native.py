@@ -73,11 +73,49 @@ CORE_PINNED_ABBREVS = (
     "窗同", "返", "几", "解锁", "可撤", "升标", "外补", "尽", "自证", "无全合",
     "借复", "不封", "互逆",
 )
+CORE_EXPECTED_UNEXPANDERS = (
+    "unexpandClosed", "unexpandAgree", "unexpandContextEq", "unexpandRefines",
+    "unexpandMonotone", "unexpandGfp", "unexpandGuardBox", "unexpandReach",
+    "unexpandClosure", "unexpandExactSummary", "unexpandParamIndep", "unexpandGap",
+    "unexpandSays", "unexpandMoves", "unexpandTotalOrder", "unexpandStorage",
+    "unexpandSupply", "unexpandDraw", "unexpandWindowEq", "unexpandOpenFuture",
+    "unexpandClocks", "unexpandEscapes", "unexpandFedFromBeyond", "unexpandEnds",
+    "unexpandLobAt", "unexpandNotSealing", "unexpandBijection",
+)
+CORE_EXPECTED_PARSERS = (
+    "term闭[_]_", "term同[_]__", "term界同[_]__", "term细[_,_]", "term保序[_]",
+    "term核[_]_", "term守步[_,_]", "term及[_]__", "term所闭[_]__", "term拟确[_,_]",
+    "term独[_]", "term遗[_,_]", "term言[_,_]_", "term全移[_,_]", "term全序[_]",
+    "term储[_](_)", "term补[_](_,_)", "term耗[_](_,_)", "term窗同[_]__", "term返[_,_]_",
+    "term几[_]", "term解锁[_]_", "term外补[_,_](_)", "term尽[_]_", "term自证[_,_]_",
+    "term不封[_]", "term互逆[_,_]",
+)
 PERIPH_PINNED_ABBREVS = (
     "距", "渠", "易", "挽", "熵", "潜", "险", "势", "倾", "缓", "维", "交耦", "耦储",
 )
+PERIPH_EXPECTED_UNEXPANDERS = (
+    "unexpandDist", "unexpandChannel", "unexpandComm", "unexpandRecover",
+    "unexpandEntropy", "unexpandFreeEnergy", "unexpandRiskSensitive", "unexpandDvObj",
+    "unexpandTilted", "unexpandSlowVar", "unexpandViabKernel", "unexpandCrossFeedback",
+    "unexpandSmallGainStorage",
+)
+PERIPH_EXPECTED_PARSERS = (
+    "term距[_](_,_)", "term渠[_](_)", "term易[_,_]", "term挽[_,_](_)", "term熵[_](_,_)",
+    "term潜[_](_,_)", "term险[_,_,_](_)", "term势[_,_,_](_,_)", "term倾[_,_,_,_]",
+    "term缓[_,_]", "term维[_,_]_", "term交耦[_,_]", "term耦储[_,_,_,_](_)",
+)
 SYNTH_PINNED_ABBREVS = (
     "信核", "守策", "自复", "共衡", "折限", "阶率", "穿障", "止时", "误熵", "极熵", "步缩", "追核",
+)
+SYNTH_EXPECTED_UNEXPANDERS = (
+    "unexpandWinBelief", "unexpandSafeFrom", "unexpandSelfGen", "unexpandPPE",
+    "unexpandDeltaCrit", "unexpandTreeProb", "unexpandCrossed", "unexpandExpectedStop",
+    "unexpandBinKL", "unexpandMaxKL", "unexpandContractRate", "unexpandTrackingKernel",
+)
+SYNTH_EXPECTED_PARSERS = (
+    "term信核[_]", "term守策[_,_]_", "term自复[_,_]", "term共衡[_](_,_)", "term折限(_,_)",
+    "term阶率[_,_](_,_)", "term穿障[_,_]", "term止时[_,_,_]", "term误熵(_,_)",
+    "term极熵(_,_)", "term步缩(_,_,_)", "term追核[_,_,_,_,_]_",
 )
 # Exact Core transitive allowlist — note `Lean` is NOT allowed because BFS isolates candidate imports!
 ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
@@ -398,14 +436,28 @@ end
 """
 
 FILE_SPECS = [
-    ("daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero", CORE_TYPE_PINS, CORE_PINNED_ABBREVS, 14),
-    ("daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard", PERIPH_TYPE_PINS, PERIPH_PINNED_ABBREVS, 1),
-    ("daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard", SYNTH_TYPE_PINS, SYNTH_PINNED_ABBREVS, 2),
+    (
+        "daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero",
+        CORE_TYPE_PINS, CORE_PINNED_ABBREVS, CORE_EXPECTED_UNEXPANDERS, CORE_EXPECTED_PARSERS, 14,
+    ),
+    (
+        "daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard",
+        PERIPH_TYPE_PINS, PERIPH_PINNED_ABBREVS, PERIPH_EXPECTED_UNEXPANDERS, PERIPH_EXPECTED_PARSERS, 1,
+    ),
+    (
+        "daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard",
+        SYNTH_TYPE_PINS, SYNTH_PINNED_ABBREVS, SYNTH_EXPECTED_UNEXPANDERS, SYNTH_EXPECTED_PARSERS, 2,
+    ),
 ]
 
 
+def _is_id_continue(ch: str) -> bool:
+    return bool(ch) and (ch.isalnum() or ch in "_'»₀₁₂₃₄₅₆₇₈₉")
+
+
 def strip_lean_comments_and_strings(src: str) -> str:
-    """Lexer-aware Lean 4 comment/string stripper (block comments collapse to space)."""
+    """Lexer-aware Lean 4 stripper handling nested `/- -/`, `--`, guillemets `«...»`,
+    character literals (`'"'`, `'\\''`, `'\\x22'`), raw strings (`r#\"...\"#`), and `\"...\"`."""
     out: list[str] = []
     i = 0
     n = len(src)
@@ -445,6 +497,45 @@ def strip_lean_comments_and_strings(src: str) -> str:
                 out.append("\n")
             i += 1
             continue
+        # Guillemet identifier `«...»` (prevents `"` inside guillemets from opening a string)
+        if ch == "«":
+            end_g = src.find("»", i + 1)
+            if end_g != -1:
+                out.append(src[i : end_g + 1])
+                i = end_g + 1
+                continue
+        # Lean character literal `'...'` (prevents `'"'` from opening a string)
+        if ch == "'" and (i == 0 or not _is_id_continue(src[i - 1])):
+            if nxt == "\\" and i + 2 < n:
+                j = i + 2
+                if src[j] == "x":
+                    j += 3
+                elif src[j] == "u":
+                    j += 5
+                else:
+                    j += 1
+                if j < n and src[j] == "'":
+                    out.append(" ")
+                    i = j + 1
+                    continue
+            elif i + 2 < n and nxt not in ("\n", "'") and src[i + 2] == "'":
+                out.append(" ")
+                i += 3
+                continue
+        # Lean raw string literal `r#"..."#` / `r"..."`
+        if ch == "r" and (i == 0 or not _is_id_continue(src[i - 1])):
+            j = i + 1
+            while j < n and src[j] == "#":
+                j += 1
+            if j < n and src[j] == '"':
+                hashes = j - (i + 1)
+                close_seq = '"' + ("#" * hashes)
+                end_r = src.find(close_seq, j + 1)
+                if end_r != -1:
+                    nl_count = src.count("\n", j + 1, end_r)
+                    out.append(" " + ("\n" * nl_count))
+                    i = end_r + len(close_seq)
+                    continue
         if ch == '"':
             in_str = True
             out.append(" ")
@@ -488,6 +579,7 @@ def build_isolated_verifier(
     pairs_lean = "[" + ", ".join(pair_items) + "]"
     mirror_pins = build_mirror_rfl_pins(ns_prefix, en_ns, bindings)
     return f"""import Lean.Elab.Command
+import Lean.Meta.Match.MatcherInfo
 import {mod_name}
 
 {pin_snippet}
@@ -514,23 +606,28 @@ import {mod_name}
           if !visited.contains imp.module then
             queue := imp.module :: queue
 
-  -- 2. Every constant authored in `{mod_name}` ALONE (zero exemptions + exact kind/type tag)
+  -- 2. Every constant authored in `{mod_name}` ALONE (exact kind/type + kernel matcher provenance)
   let mut targetConstSet : _root_.Std.HashSet _root_.Lean.Name := {{}}
   for n in md.constNames do
     targetConstSet := targetConstSet.insert n
-    let kindTag := match env.find? n with
-      | some (.thmInfo _) => "THM"
-      | some (.axiomInfo _) => "AXIOM"
-      | some (.defnInfo dVal) =>
-        match dVal.type.getAppFn with
-        | .const tyName _ =>
-          if tyName == `Lean.PrettyPrinter.Unexpander || tyName == `Lean.ParserDescr || tyName == `Lean.Macro then
-            "SYNTAX_DEF"
-          else
-            "DEF"
-        | _ => "DEF"
-      | some _ => "OTHER"
-      | none => "NONE"
+    let isCompMatcher := _root_.Lean.Meta.isMatcherCore env n
+    let kindTag :=
+      if isCompMatcher then
+        "MATCHER"
+      else
+        match env.find? n with
+        | some (.thmInfo _) => "THM"
+        | some (.axiomInfo _) => "AXIOM"
+        | some (.defnInfo dVal) =>
+          match dVal.type.getAppFn with
+          | .const tyName _ =>
+            if tyName == `Lean.PrettyPrinter.Unexpander then "UNEXPANDER"
+            else if tyName == `Lean.ParserDescr then "PARSER"
+            else if tyName == `Lean.Macro then "MACRO"
+            else "DEF"
+          | _ => "DEF"
+        | some _ => "OTHER"
+        | none => "NONE"
     _root_.IO.println s!"{nonce}:DECL:{{kindTag}}:{{n}}"
     if kindTag == "AXIOM" then
       _root_.IO.println s!"{nonce}:CUSTOM_AXIOM:{{n}}"
@@ -635,6 +732,8 @@ def verify_single_file(
     expected_profile: str,
     pin_snippet: str,
     expected_pinned_abbrevs: tuple[str, ...],
+    expected_unexpanders: tuple[str, ...],
+    expected_parsers: tuple[str, ...],
     theorems_type_pinned: int,
     file_bindings: list[dict],
     lean_bin: str,
@@ -659,7 +758,8 @@ def verify_single_file(
     if errors:
         return errors, None
 
-    mod_name = "DaoliAuditTarget"
+    # Randomized per-run module name prevents handwritten `_aux_<mod_name>___*` spoofing
+    mod_name = f"DaoliAudit_{secrets.token_hex(6)}"
     with tempfile.TemporaryDirectory(prefix="daoli_verify_") as tmp:
         tmp_p = Path(tmp)
         src_copy = tmp_p / f"{mod_name}.lean"
@@ -747,12 +847,17 @@ def verify_single_file(
         if bad_mods:
             errors.append(f"{rel_path}: candidate transitive imports include forbidden core modules: {bad_mods}")
 
-    # Exact closure of ALL authored constants in `DaoliAuditTarget.olean` (ZERO namespace exemptions!)
+    # 100% closed accounting of EVERY constant in `md.constNames` (ZERO unverified exemptions!)
     en_prefix = en_ns + "."
     expected_thms = [b["theorem"] for b in file_bindings]
     expected_thm_fqns = {f"{ns_prefix}.«{t}»" for t in expected_thms}
     expected_mirror_fqns = {f"{en_prefix}{b['ascii_mirror']}" for b in file_bindings}
     expected_abbrev_fqns = {f"{ns_prefix}.«{a}»" for a in expected_pinned_abbrevs}
+    expected_unexp_fqns = {f"{ns_prefix}.{u}" for u in expected_unexpanders}
+    expected_parser_fqns = {f"{ns_prefix}.«{p}»" for p in expected_parsers}
+    ns_underscored = ns_prefix.replace(".", "_")
+    aux_macro_prefix = f"{ns_prefix}.«_aux_{mod_name}___macroRules_{ns_underscored}_"
+    aux_unexp_prefix = f"{ns_prefix}.«_aux_{mod_name}___unexpand_{ns_underscored}_"
 
     authored_en_mirrors = {
         d[len(en_prefix):] for d in env_decls if d.startswith(en_prefix) and "." not in d[len(en_prefix):]
@@ -767,16 +872,31 @@ def verify_single_file(
 
     authored_non_syntax_defs: set[str] = set()
     authored_thms_actual: set[str] = set()
+    authored_unexps_actual: set[str] = set()
+    authored_parsers_actual: set[str] = set()
     for decl_fqn, kind_tag in sorted(env_decls.items()):
         s3 = sorted(set(decl_fqn) & STRATUM3_GLYPHS)
         if s3:
             errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' contains Stratum-3 {s3}")
         if decl_fqn.startswith(FORBIDDEN_HIJACK_PREFIXES):
             errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' hijacks reserved prefix")
-        if kind_tag == "SYNTAX_DEF":
+
+        if kind_tag == "MATCHER":
+            m_aux = MATCH_AUX_RE.match(decl_fqn)
+            if not (m_aux and m_aux.group(1) in expected_thm_fqns):
+                errors.append(f"{rel_path}: unexpected compiler matcher '{decl_fqn}'")
             continue
-        m_aux = MATCH_AUX_RE.match(decl_fqn)
-        if m_aux and m_aux.group(1) in expected_thm_fqns:
+        if kind_tag == "UNEXPANDER":
+            if decl_fqn.startswith(aux_unexp_prefix):
+                continue
+            authored_unexps_actual.add(decl_fqn)
+            continue
+        if kind_tag == "PARSER":
+            authored_parsers_actual.add(decl_fqn)
+            continue
+        if kind_tag == "MACRO":
+            if not decl_fqn.startswith(aux_macro_prefix):
+                errors.append(f"{rel_path}: unexpected authored Macro constant '{decl_fqn}'")
             continue
         if kind_tag == "THM":
             authored_thms_actual.add(decl_fqn)
@@ -797,6 +917,18 @@ def verify_single_file(
             f"{rel_path}: authored theorems != expected bindings: "
             f"extra={sorted(authored_thms_actual - expected_thm_fqns)}, "
             f"missing={sorted(expected_thm_fqns - authored_thms_actual)}"
+        )
+    if authored_unexps_actual != expected_unexp_fqns:
+        errors.append(
+            f"{rel_path}: authored Unexpander defs != exact expected unexpanders: "
+            f"extra={sorted(authored_unexps_actual - expected_unexp_fqns)}, "
+            f"missing={sorted(expected_unexp_fqns - authored_unexps_actual)}"
+        )
+    if authored_parsers_actual != expected_parser_fqns:
+        errors.append(
+            f"{rel_path}: authored ParserDescr constants != exact expected parsers: "
+            f"extra={sorted(authored_parsers_actual - expected_parser_fqns)}, "
+            f"missing={sorted(expected_parser_fqns - authored_parsers_actual)}"
         )
 
     thm_axioms: dict[str, list[str]] = {}
@@ -849,7 +981,10 @@ def run_check(write_receipt: bool) -> int:
     files_report: dict[str, dict] = {}
     errors: list[str] = []
 
-    for rel_path, ns_prefix, en_ns, expected_profile, pin_snippet, expected_abbrevs, thms_pinned in FILE_SPECS:
+    for (
+        rel_path, ns_prefix, en_ns, expected_profile, pin_snippet,
+        expected_abbrevs, expected_unexps, expected_parsers, thms_pinned,
+    ) in FILE_SPECS:
         fp = LEAN_DIR / rel_path
         file_errs, rep = verify_single_file(
             fp=fp,
@@ -859,6 +994,8 @@ def run_check(write_receipt: bool) -> int:
             expected_profile=expected_profile,
             pin_snippet=pin_snippet,
             expected_pinned_abbrevs=expected_abbrevs,
+            expected_unexpanders=expected_unexps,
+            expected_parsers=expected_parsers,
             theorems_type_pinned=thms_pinned,
             file_bindings=by_file.get(rel_path, []),
             lean_bin=lean_bin,

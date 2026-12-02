@@ -49,7 +49,7 @@ NATIVE_ANY_DECL_NAME_RE = re.compile(
     re.MULTILINE,
 )
 NATIVE_CJK_ABBREV_RE = re.compile(
-    r"^[ \t]*(?:(?:private|protected|noncomputable|local|scoped)\s+)*abbrev\s+(?:[A-Za-z0-9_.]+\.)?«([^»]+)»",
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|local|scoped)\s+)*abbrev\s+(?:[A-Za-z0-9_.]+\.)?«([^»]+)»",
     re.MULTILINE,
 )
 NATIVE_MIRROR_RE = re.compile(r"^[ \t]*abbrev\s+([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*@«([^»]+)»\s*$", re.MULTILINE)
@@ -111,8 +111,14 @@ IMPORT_RE = re.compile(
 VALID_NATIVE_KINDS = frozenset({"native_proof", "native_join", "backend_bridge"})
 
 
+def _is_lean_id_continue(ch: str) -> bool:
+    return bool(ch) and (ch.isalnum() or ch in "_'»₀₁₂₃₄₅₆₇₈₉")
+
+
 def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
-    """Lexer-aware Lean 4 comment stripper handling nested `/- ... -/`, `-- ...`, and string literals."""
+    """Lexer-aware Lean 4 comment stripper handling nested `/- ... -/`, `-- ...`,
+    guillemet identifiers `«...»`, character literals (`'"'`, `'\\''`), raw strings
+    (`r#\"...\"#`), and string literals."""
     out: list[str] = []
     i = 0
     n = len(src)
@@ -161,6 +167,48 @@ def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
                 out.append("\n")
             i += 1
             continue
+        # Guillemet identifier `«...»`
+        if ch == "«":
+            end_g = src.find("»", i + 1)
+            if end_g != -1:
+                out.append(src[i : end_g + 1])
+                i = end_g + 1
+                continue
+        # Lean character literal `'...'` (prevents `'"'` from opening a string)
+        if ch == "'" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
+            if nxt == "\\" and i + 2 < n:
+                j = i + 2
+                if src[j] == "x":
+                    j += 3
+                elif src[j] == "u":
+                    j += 5
+                else:
+                    j += 1
+                if j < n and src[j] == "'":
+                    out.append(" " if strip_strings else src[i : j + 1])
+                    i = j + 1
+                    continue
+            elif i + 2 < n and nxt not in ("\n", "'") and src[i + 2] == "'":
+                out.append(" " if strip_strings else src[i : i + 3])
+                i += 3
+                continue
+        # Lean raw string literal `r#"..."#` / `r"..."`
+        if ch == "r" and (i == 0 or not _is_lean_id_continue(src[i - 1])):
+            j = i + 1
+            while j < n and src[j] == "#":
+                j += 1
+            if j < n and src[j] == '"':
+                hashes = j - (i + 1)
+                close_seq = '"' + ("#" * hashes)
+                end_r = src.find(close_seq, j + 1)
+                if end_r != -1:
+                    if strip_strings:
+                        nl_count = src.count("\n", j + 1, end_r)
+                        out.append(" " + ("\n" * nl_count))
+                    else:
+                        out.append(src[i : end_r + len(close_seq)])
+                    i = end_r + len(close_seq)
+                    continue
         if ch == '"':
             in_string = True
             if not strip_strings:
