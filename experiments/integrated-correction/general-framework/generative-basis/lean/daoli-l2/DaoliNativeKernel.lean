@@ -773,7 +773,8 @@ theorem «借复守核» {V : Type u} {M : OrderedScale V}
   Becoming.CatalyticBlockViability.catalytic_block_gfp_viability
     D hI hCancel hStrict hEpochStep s d hs hd R B hReturn hBorrow hSound hEp₀ hSub₀
 
-/-- **二步逾一步（`K11` · `0` 公理）**：催化缓冲系统上无任何单步储量闭集或单步纯储量吸收模拟，
+/-- **二步逾一步（`K11` · `0` 公理）**：`catBuf B`（`0 < B`）具体见证：排除任意储量亚水平集闭集、
+任意含初态 `(R, false)` 且蕴涵守卫 `guard` 之储量闭集，以及满足指定条件之单步松弛模拟证书；
 但二步催化块严格认证永续 `核`、双向存活性与振荡活轨。 -/
 theorem «二步逾一步» (R B : Nat) (hB : 0 < B) :
     let D := Becoming.CatalyticBlockViability.catBuf B

@@ -2,14 +2,14 @@
   "schema_version": "1.4.0",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "passed",
-  "verified_utc": "2026-12-02T23:27:18Z",
+  "verified_utc": "2026-12-02T23:33:54Z",
   "total_theorems": 61,
   "total_abbrevs_pinned": 58,
   "total_theorems_type_pinned": 17,
   "total_unexpanders_roundtripped": 52,
   "files": {
     "daoli-l2/DaoliNativeKernel.lean": {
-      "sha256": "6c9a38a472c7cdfc34a06823e8043aaba863c4a349f1cc83646ba582427fe40a",
+      "sha256": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
       "namespace": "Daoli.Native",
       "expected_axiom_profile": "zero",
       "theorem_count": 41,

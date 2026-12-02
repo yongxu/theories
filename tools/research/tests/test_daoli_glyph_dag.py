@@ -348,6 +348,12 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_split_not = run_with_mutated_core(lambda s: s + '\nscoped notation:70 "foo"\n  => True\n')
         self.assertTrue(any("must terminate with '=>' on the same line" in e for e in errs_split_not), errs_split_not)
 
+        errs_guil_arrow = run_with_mutated_core(lambda s: s + '\nscoped notation:70 "foo" «u₂=>»\n  => True\n')
+        self.assertTrue(
+            any("forbidden char/delimiter sequence inside guillemet" in e and "must terminate with '=>' on the same line" in " ".join(errs_guil_arrow) for e in errs_guil_arrow),
+            errs_guil_arrow,
+        )
+
         # 20. Contradictory receipt counts (zeroed env_decls_audited / theorems_type_pinned / mirrors_verified) must fail Check 17
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)

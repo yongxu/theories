@@ -101,34 +101,34 @@ CORE_EXPECTED_MATCHERS = (
     "Daoli.Native.«四盲合一».match_1_1",
     "Daoli.Native.«无实皆可推».match_1_1",
 )
-CORE_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str], ...] = (
-    ("unexpandClosed", "fun (S : Type) (R : S → S → Prop) (P : S → Prop)", "_root_.Daoli.Native.«闭» R P"),
-    ("unexpandAgree", "fun (U : Type) (R : U → U → Prop) (u₁ u₂ : U)", "_root_.Daoli.Native.«同» R u₁ u₂"),
-    ("unexpandContextEq", "fun (C S : Type) (L : C → S → Prop) (s t : S)", "_root_.Daoli.Native.«界同» L s t"),
-    ("unexpandRefines", "fun (U : Type) (R' R : U → U → Prop)", "_root_.Daoli.Native.«细» R' R"),
-    ("unexpandMonotone", "fun (S : Type) (F : (S → Prop) → (S → Prop))", "_root_.Daoli.Native.«保序» F"),
-    ("unexpandGfp", "fun (S : Type) (F : (S → Prop) → (S → Prop)) (x : S)", "_root_.Daoli.Native.«核» F x"),
-    ("unexpandGuardBox", "fun (S : Type) (R : S → S → Prop) (G : S → Prop)", "_root_.Daoli.Native.«守步» R G"),
-    ("unexpandReach", "fun (S : Type) (R : S → S → Prop) (x y : S)", "_root_.Daoli.Native.«及» R x y"),
-    ("unexpandClosure", "fun (S : Type) (R : S → S → Prop) (x y : S)", "_root_.Daoli.Native.«所闭» R x y"),
-    ("unexpandExactSummary", "fun (C S Q : Type) (L : C → S → Prop) (q : S → Q)", "_root_.Daoli.Native.«拟确» L q"),
-    ("unexpandParamIndep", "fun (D V : Type) (law : D → V → Prop)", "_root_.Daoli.Native.«独» law"),
-    ("unexpandGap", "fun (A B : Type) (f : B → B) (ψ : A → A → B)", "_root_.Daoli.Native.«遗» f ψ"),
-    ("unexpandSays", "fun (A B : Type) (E : B → B → Prop) (ψ : A → A → B) (g : A → B)", "_root_.Daoli.Native.«言» E ψ g"),
-    ("unexpandMoves", "fun (B : Type) (E : B → B → Prop) (f : B → B)", "_root_.Daoli.Native.«全移» E f"),
-    ("unexpandTotalOrder", "fun (S : Type) (LE : S → S → Prop)", "_root_.Daoli.Native.«全序» LE"),
-    ("unexpandStorage", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (x : X)", "_root_.Daoli.Native.«储» D x"),
-    ("unexpandSupply", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y)", "_root_.Daoli.Native.«补» D u y"),
-    ("unexpandDraw", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y)", "_root_.Daoli.Native.«耗» D u y"),
-    ("unexpandWindowEq", "fun (S : Type) (T : Nat) (tr₁ tr₂ : Nat → S)", "_root_.Daoli.Native.«窗同» T tr₁ tr₂"),
-    ("unexpandOpenFuture", "fun (S A : Type) (P : _root_.Generative.Process S A) (T : (S → Prop) → Prop) (s : S)", "_root_.Daoli.Native.«返» P T s"),
-    ("unexpandClocks", "fun (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks)", "_root_.Daoli.Native.«几» C"),
-    ("unexpandEscapes", "fun (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks) (π : _root_.ConstructiveSynthesis.ReflectiveCapture.CausalPolicy)", "_root_.Daoli.Native.«解锁» C π"),
-    ("unexpandFedFromBeyond", "fun (F C : Type) (L : _root_.Becoming.Flow F C) (ds : List C) (t : Nat)", "_root_.Daoli.Native.«外补» L ds t"),
-    ("unexpandEnds", "fun (S : Type) (R : S → S → Prop) (x : S)", "_root_.Daoli.Native.«尽» R x"),
-    ("unexpandLobAt", "fun (S : Type) (R : S → S → Prop) (P : S → Prop) (x : S)", "_root_.Daoli.Native.«自证» R P x"),
-    ("unexpandNotSealing", "fun (O O' : _root_.OpenOntology.OntologyStage.{0}) (ext : _root_.OpenOntology.RefiningExtension O O')", "_root_.Daoli.Native.«不封» ext"),
-    ("unexpandBijection", "fun (A B : Type) (f : A → B) (g : B → A)", "_root_.Daoli.Native.«互逆» f g"),
+CORE_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
+    ("unexpandClosed", "闭", "fun (S : Type) (R : S → S → Prop) (P : S → Prop)", "_root_.Daoli.Native.«闭» R P"),
+    ("unexpandAgree", "同", "fun (U : Type) (R : U → U → Prop) (u₁ u₂ : U)", "_root_.Daoli.Native.«同» R u₁ u₂"),
+    ("unexpandContextEq", "界同", "fun (C S : Type) (L : C → S → Prop) (s t : S)", "_root_.Daoli.Native.«界同» L s t"),
+    ("unexpandRefines", "细", "fun (U : Type) (R' R : U → U → Prop)", "_root_.Daoli.Native.«细» R' R"),
+    ("unexpandMonotone", "保序", "fun (S : Type) (F : (S → Prop) → (S → Prop))", "_root_.Daoli.Native.«保序» F"),
+    ("unexpandGfp", "核", "fun (S : Type) (F : (S → Prop) → (S → Prop)) (x : S)", "_root_.Daoli.Native.«核» F x"),
+    ("unexpandGuardBox", "守步", "fun (S : Type) (R : S → S → Prop) (G : S → Prop)", "_root_.Daoli.Native.«守步» R G"),
+    ("unexpandReach", "及", "fun (S : Type) (R : S → S → Prop) (x y : S)", "_root_.Daoli.Native.«及» R x y"),
+    ("unexpandClosure", "所闭", "fun (S : Type) (R : S → S → Prop) (x y : S)", "_root_.Daoli.Native.«所闭» R x y"),
+    ("unexpandExactSummary", "拟确", "fun (C S Q : Type) (L : C → S → Prop) (q : S → Q)", "_root_.Daoli.Native.«拟确» L q"),
+    ("unexpandParamIndep", "独", "fun (D V : Type) (law : D → V → Prop)", "_root_.Daoli.Native.«独» law"),
+    ("unexpandGap", "遗", "fun (A B : Type) (f : B → B) (ψ : A → A → B)", "_root_.Daoli.Native.«遗» f ψ"),
+    ("unexpandSays", "言", "fun (A B : Type) (E : B → B → Prop) (ψ : A → A → B) (g : A → B)", "_root_.Daoli.Native.«言» E ψ g"),
+    ("unexpandMoves", "全移", "fun (B : Type) (E : B → B → Prop) (f : B → B)", "_root_.Daoli.Native.«全移» E f"),
+    ("unexpandTotalOrder", "全序", "fun (S : Type) (LE : S → S → Prop)", "_root_.Daoli.Native.«全序» LE"),
+    ("unexpandStorage", "储", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (x : X)", "_root_.Daoli.Native.«储» D x"),
+    ("unexpandSupply", "补", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y)", "_root_.Daoli.Native.«补» D u y"),
+    ("unexpandDraw", "耗", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y)", "_root_.Daoli.Native.«耗» D u y"),
+    ("unexpandWindowEq", "窗同", "fun (S : Type) (T : Nat) (tr₁ tr₂ : Nat → S)", "_root_.Daoli.Native.«窗同» T tr₁ tr₂"),
+    ("unexpandOpenFuture", "返", "fun (S A : Type) (P : _root_.Generative.Process S A) (T : (S → Prop) → Prop) (s : S)", "_root_.Daoli.Native.«返» P T s"),
+    ("unexpandClocks", "几", "fun (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks)", "_root_.Daoli.Native.«几» C"),
+    ("unexpandEscapes", "解锁", "fun (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks) (π : _root_.ConstructiveSynthesis.ReflectiveCapture.CausalPolicy)", "_root_.Daoli.Native.«解锁» C π"),
+    ("unexpandFedFromBeyond", "外补", "fun (F C : Type) (L : _root_.Becoming.Flow F C) (ds : List C) (t : Nat)", "_root_.Daoli.Native.«外补» L ds t"),
+    ("unexpandEnds", "尽", "fun (S : Type) (R : S → S → Prop) (x : S)", "_root_.Daoli.Native.«尽» R x"),
+    ("unexpandLobAt", "自证", "fun (S : Type) (R : S → S → Prop) (P : S → Prop) (x : S)", "_root_.Daoli.Native.«自证» R P x"),
+    ("unexpandNotSealing", "不封", "fun (O O' : _root_.OpenOntology.OntologyStage.{0}) (ext : _root_.OpenOntology.RefiningExtension O O')", "_root_.Daoli.Native.«不封» ext"),
+    ("unexpandBijection", "互逆", "fun (A B : Type) (f : A → B) (g : B → A)", "_root_.Daoli.Native.«互逆» f g"),
 )
 PERIPH_PINNED_ABBREVS = (
     "距", "渠", "易", "挽", "熵", "潜", "险", "势", "倾", "缓", "维", "交耦", "耦储",
@@ -146,20 +146,20 @@ PERIPH_EXPECTED_PARSERS = (
 )
 PERIPH_NOTATION_TARGETS = PERIPH_PINNED_ABBREVS
 PERIPH_EXPECTED_MATCHERS: tuple[str, ...] = ()
-PERIPH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str], ...] = (
-    ("unexpandDist", "fun (V : Type) [AddCommGroup V] [Module _root_.Real V] (B : _root_.OperationalSpace.BaseNormSpace V) (x y : V)", "_root_.Daoli.NativePeriphery.«距» B x y"),
-    ("unexpandChannel", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
-    ("unexpandComm", "fun (n : Type) [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex)", "_root_.Daoli.NativePeriphery.«易» A B"),
-    ("unexpandRecover", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
-    ("unexpandEntropy", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«熵» S q p"),
-    ("unexpandFreeEnergy", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«潜» S q p"),
-    ("unexpandRiskSensitive", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«险» S π ℓ θ"),
-    ("unexpandDvObj", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real) (q : U → _root_.Real)", "_root_.Daoli.NativePeriphery.«势» S π ℓ θ q"),
-    ("unexpandTilted", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«倾» S π ℓ θ"),
-    ("unexpandSlowVar", "fun (a s : _root_.Real)", "_root_.Daoli.NativePeriphery.«缓» a s"),
-    ("unexpandViabKernel", "fun (S A : Type) (P : _root_.Generative.Process S A) (G : S → Prop) (s : S)", "_root_.Daoli.NativePeriphery.«维» P G s"),
-    ("unexpandCrossFeedback", "fun (X₁ X₂ : Type) (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real) (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real)", "_root_.Daoli.NativePeriphery.«交耦» C₁ C₂"),
-    ("unexpandSmallGainStorage", "fun (X₁ X₂ : Type) (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real) (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real) (γ₁ γ₂ : _root_.Real) (x : X₁ × X₂)", "_root_.Daoli.NativePeriphery.«耦储» C₁ C₂ γ₁ γ₂ x"),
+PERIPH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
+    ("unexpandDist", "距", "fun (V : Type) [AddCommGroup V] [Module _root_.Real V] (B : _root_.OperationalSpace.BaseNormSpace V) (x y : V)", "_root_.Daoli.NativePeriphery.«距» B x y"),
+    ("unexpandChannel", "渠", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
+    ("unexpandComm", "易", "fun (n : Type) [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex)", "_root_.Daoli.NativePeriphery.«易» A B"),
+    ("unexpandRecover", "挽", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
+    ("unexpandEntropy", "熵", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«熵» S q p"),
+    ("unexpandFreeEnergy", "潜", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«潜» S q p"),
+    ("unexpandRiskSensitive", "险", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«险» S π ℓ θ"),
+    ("unexpandDvObj", "势", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real) (q : U → _root_.Real)", "_root_.Daoli.NativePeriphery.«势» S π ℓ θ q"),
+    ("unexpandTilted", "倾", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«倾» S π ℓ θ"),
+    ("unexpandSlowVar", "缓", "fun (a s : _root_.Real)", "_root_.Daoli.NativePeriphery.«缓» a s"),
+    ("unexpandViabKernel", "维", "fun (S A : Type) (P : _root_.Generative.Process S A) (G : S → Prop) (s : S)", "_root_.Daoli.NativePeriphery.«维» P G s"),
+    ("unexpandCrossFeedback", "交耦", "fun (X₁ X₂ : Type) (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real) (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real)", "_root_.Daoli.NativePeriphery.«交耦» C₁ C₂"),
+    ("unexpandSmallGainStorage", "耦储", "fun (X₁ X₂ : Type) (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real) (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real) (γ₁ γ₂ : _root_.Real) (x : X₁ × X₂)", "_root_.Daoli.NativePeriphery.«耦储» C₁ C₂ γ₁ γ₂ x"),
 )
 SYNTH_PINNED_ABBREVS = (
     "信核", "守策", "自复", "共衡", "折限", "阶率", "穿障", "止时", "误熵", "极熵", "步缩", "追核",
@@ -176,19 +176,19 @@ SYNTH_EXPECTED_PARSERS = (
 )
 SYNTH_NOTATION_TARGETS = SYNTH_PINNED_ABBREVS
 SYNTH_EXPECTED_MATCHERS: tuple[str, ...] = ()
-SYNTH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str], ...] = (
-    ("unexpandWinBelief", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs)", "_root_.Daoli.NativeSynthesis.«信核» G"),
-    ("unexpandSafeFrom", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act)", "_root_.Daoli.NativeSynthesis.«守策» G B₀ π"),
-    ("unexpandSelfGen", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat)", "_root_.Daoli.NativeSynthesis.«自复» G k"),
-    ("unexpandPPE", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G) (V : List Y → _root_.ConstructiveSynthesis.APS.BoxVec n G.bound)", "_root_.Daoli.NativeSynthesis.«共衡» G σ V"),
-    ("unexpandDeltaCrit", "fun (g γ : _root_.Real)", "_root_.Daoli.NativeSynthesis.«折限» g γ"),
-    ("unexpandTreeProb", "fun (Obs : Type) [_root_.Fintype Obs] (K : List Obs → _root_.ObservationalFidelity.FinDist Obs) (E : List Obs → Prop) (h : List Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«阶率» K E h T"),
-    ("unexpandCrossed", "fun (Obs : Type) (M : List Obs → _root_.Real) (U : _root_.Real)", "_root_.Daoli.NativeSynthesis.«穿障» M U"),
-    ("unexpandExpectedStop", "fun (Act Obs : Type) [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs] (P : Act → _root_.ObservationalFidelity.FinDist Obs) (test : _root_.ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«止时» P test [] T"),
-    ("unexpandBinKL", "fun (p q : _root_.Real)", "_root_.Daoli.NativeSynthesis.«误熵» p q"),
-    ("unexpandMaxKL", "fun (Act Obs : Type) [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs] (P₁ P₀ : Act → _root_.ObservationalFidelity.FinDist Obs)", "_root_.Daoli.NativeSynthesis.«极熵» P₁ P₀"),
-    ("unexpandContractRate", "fun (μ L η : _root_.Real)", "_root_.Daoli.NativeSynthesis.«步缩» μ L η"),
-    ("unexpandTrackingKernel", "fun (d : Nat) (gradAt : (Fin d → _root_.Real) → (Fin d → _root_.Real) → (Fin d → _root_.Real)) (η b δ R : _root_.Real) (s : (Fin d → _root_.Real) × (Fin d → _root_.Real))", "_root_.Daoli.NativeSynthesis.«追核» gradAt η b δ R s"),
+SYNTH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
+    ("unexpandWinBelief", "信核", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs)", "_root_.Daoli.NativeSynthesis.«信核» G"),
+    ("unexpandSafeFrom", "守策", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act)", "_root_.Daoli.NativeSynthesis.«守策» G B₀ π"),
+    ("unexpandSelfGen", "自复", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat)", "_root_.Daoli.NativeSynthesis.«自复» G k"),
+    ("unexpandPPE", "共衡", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G) (V : List Y → _root_.ConstructiveSynthesis.APS.BoxVec n G.bound)", "_root_.Daoli.NativeSynthesis.«共衡» G σ V"),
+    ("unexpandDeltaCrit", "折限", "fun (g γ : _root_.Real)", "_root_.Daoli.NativeSynthesis.«折限» g γ"),
+    ("unexpandTreeProb", "阶率", "fun (Obs : Type) [_root_.Fintype Obs] (K : List Obs → _root_.ObservationalFidelity.FinDist Obs) (E : List Obs → Prop) (h : List Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«阶率» K E h T"),
+    ("unexpandCrossed", "穿障", "fun (Obs : Type) (M : List Obs → _root_.Real) (U : _root_.Real)", "_root_.Daoli.NativeSynthesis.«穿障» M U"),
+    ("unexpandExpectedStop", "止时", "fun (Act Obs : Type) [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs] (P : Act → _root_.ObservationalFidelity.FinDist Obs) (test : _root_.ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«止时» P test [] T"),
+    ("unexpandBinKL", "误熵", "fun (p q : _root_.Real)", "_root_.Daoli.NativeSynthesis.«误熵» p q"),
+    ("unexpandMaxKL", "极熵", "fun (Act Obs : Type) [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs] (P₁ P₀ : Act → _root_.ObservationalFidelity.FinDist Obs)", "_root_.Daoli.NativeSynthesis.«极熵» P₁ P₀"),
+    ("unexpandContractRate", "步缩", "fun (μ L η : _root_.Real)", "_root_.Daoli.NativeSynthesis.«步缩» μ L η"),
+    ("unexpandTrackingKernel", "追核", "fun (d : Nat) (gradAt : (Fin d → _root_.Real) → (Fin d → _root_.Real) → (Fin d → _root_.Real)) (η b δ R : _root_.Real) (s : (Fin d → _root_.Real) × (Fin d → _root_.Real))", "_root_.Daoli.NativeSynthesis.«追核» gradAt η b δ R s"),
 )
 # Exact Core transitive allowlist — note `Lean` is NOT allowed because BFS isolates candidate imports!
 ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
@@ -707,10 +707,10 @@ def strip_native_lean_source(src: str, strip_strings: bool = True) -> tuple[str,
                 lex_errors.append("unclosed guillemet identifier '«'")
                 break
             tok = src[i : end_g + 1]
-            if any(bad in tok for bad in ('"', "'", "\n", "--", "/-", "-/")):
-                lex_errors.append(f"forbidden char/comment sequence inside guillemet {tok!r}")
+            if any(bad in tok for bad in ('"', "'", "\n", "--", "/-", "-/", "=>")):
+                lex_errors.append(f"forbidden char/delimiter sequence inside guillemet {tok!r}")
             out.append(tok)
-            line_buf.append(tok)
+            line_buf.append(" ")
             i = end_g + 1
             continue
         if ch == "'" and (i == 0 or not _is_id_continue(src[i - 1])):
@@ -773,7 +773,7 @@ def build_isolated_verifier(
     en_ns: str,
     bindings: list[dict],
     pin_snippet: str,
-    unexp_roundtrips: tuple[tuple[str, str, str], ...],
+    unexp_roundtrips: tuple[tuple[str, str, str, str], ...],
 ) -> str:
     pair_items = [
         f'("{b["theorem"]}", `{ns_prefix}.«{b["theorem"]}», `{en_ns}.{b["ascii_mirror"]})'
@@ -782,8 +782,9 @@ def build_isolated_verifier(
     pairs_lean = "[" + ", ".join(pair_items) + "]"
     mirror_pins = build_mirror_rfl_pins(ns_prefix, en_ns, bindings)
     rt_calls = "\n".join(
-        f'  _daoli_check_unexp "{nm}" _root_.{ns_prefix}.{nm} {json.dumps(ctx, ensure_ascii=False)} {json.dumps(app, ensure_ascii=False)}'
-        for nm, ctx, app in unexp_roundtrips
+        f'  _daoli_check_unexp "{nm}" `{ns_prefix}.{nm} `{ns_prefix}.«{glyph}» _root_.{ns_prefix}.{nm} '
+        f'{json.dumps(ctx, ensure_ascii=False)} {json.dumps(app, ensure_ascii=False)}'
+        for nm, glyph, ctx, app in unexp_roundtrips
     )
     return f"""import Lean.Elab.Command
 import Lean.Meta.Match.MatcherInfo
@@ -795,9 +796,15 @@ import {mod_name}
 section
 open _root_.{ns_prefix}
 
-def _daoli_check_unexp (nm : String) (u : _root_.Lean.PrettyPrinter.Unexpander) (ctxStr appStr : String) :
+def _daoli_check_unexp (nm : String) (unexpDecl targetGlyph : _root_.Lean.Name)
+    (u : _root_.Lean.PrettyPrinter.Unexpander) (ctxStr appStr : String) :
     _root_.Lean.Elab.Command.CommandElabM Unit := do
   let env ← _root_.Lean.MonadEnv.getEnv
+  -- 1. Verify @[app_unexpander] attribute registration under exact intended glyph constant
+  let regEntries := _root_.Lean.PrettyPrinter.Delaborator.appUnexpanderAttribute.getEntries env targetGlyph
+  if !(regEntries.any (fun e => e.declName == unexpDecl)) then
+    throwError s!"unexpander {{unexpDecl}} is NOT registered under intended glyph {{targetGlyph}}"
+  -- 2. Execute unexpander directly, pretty-print, re-parse, re-elaborate, forbid holes/MVars, check isDefEq
   let .ok appStx := _root_.Lean.Parser.runParserCategory env `term appStr "<app>"
     | throwError s!"unexp parse-app failed for {{nm}}"
   let stxOut ← match (u appStx).run .missing () with
@@ -815,6 +822,10 @@ def _daoli_check_unexp (nm : String) (u : _root_.Lean.PrettyPrinter.Unexpander) 
     _root_.Lean.Elab.Term.synthesizeSyntheticMVarsNoPostponing
     let e1 ← _root_.Lean.instantiateMVars e1
     let e2 ← _root_.Lean.instantiateMVars e2
+    if e1.hasExprMVar then
+      throwError s!"unexpander {{nm}} orig term has unresolved metavariable"
+    if e2.hasExprMVar then
+      throwError s!"unexpander {{nm}} round-trip output has unresolved metavariable/hole: {{printed}}"
     let eq ← _root_.Lean.Meta.isDefEq e1 e2
     if !eq then
       throwError s!"unexpander {{nm}} semantic mismatch: {{appStr}} -> {{printed}}"
@@ -980,7 +991,7 @@ def verify_single_file(
     expected_parsers: tuple[str, ...],
     expected_notation_targets: tuple[str, ...],
     expected_matchers: tuple[str, ...],
-    unexp_roundtrips: tuple[tuple[str, str, str], ...],
+    unexp_roundtrips: tuple[tuple[str, str, str, str], ...],
     theorems_type_pinned: int,
     file_bindings: list[dict],
     lean_bin: str,

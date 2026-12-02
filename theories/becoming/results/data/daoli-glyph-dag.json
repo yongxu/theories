@@ -10985,7 +10985,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K11",
-      "signature_preview": "catBuf B (0<B) 具体见证：排除储量亚水平集、保卫储量闭集与指定单步松弛模拟证书 ∧ 二步催化块认证永续核与振荡活轨"
+      "signature_preview": "catBuf B (0<B) 具体见证：排除任意储量亚水平集闭集、任意含初态 (R, false) 之保卫储量闭集与指定单步松弛模拟证书 ∧ 二步催化块认证永续核与振荡活轨"
     },
     {
       "theorem": "谬证无全合",
