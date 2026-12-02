@@ -844,6 +844,20 @@
       "receipt": "resource-spectrum/resource-spectrum-verification.json",
       "checker": "resource-spectrum/check_resource_spectrum.py",
       "record": "universal-process-kernel-and-classicality-separations"
+    },
+    {
+      "module": "PassThrough",
+      "region": "knowing",
+      "layer": "L2-continuous",
+      "package": "BecomingMath",
+      "role": "core-math-extension",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "pass-through/PassThrough.lean",
+      "receipt": "pass-through/pass-through-verification.json",
+      "checker": "pass-through/check_pass_through.py",
+      "record": "universal-process-kernel-and-classicality-separations"
     }
   ]
 }
