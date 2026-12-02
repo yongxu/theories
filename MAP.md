@@ -69,7 +69,7 @@ To check core + active periphery (`lean-architecture.json` + `periphery-manifest
 
 ```bash
 make lean-check            # pure core + ring (check_becoming.py)
-make lean-check-periphery  # all 60 verified periphery modules (18 L0-universal + 5 L1-L3-constructive + 14 L2-continuous + 1 L3-operator + 20 bridges-domain + 2 bridges-legacy; check_periphery.py --all)
+make lean-check-periphery  # all 61 verified periphery modules (18 L0-universal + 6 L1-L3-constructive + 14 L2-continuous + 1 L3-operator + 20 bridges-domain + 2 bridges-legacy; check_periphery.py --all)
 make lean-check-all        # both core and active periphery
 make lean-check-stale      # read-only staleness audit of periphery receipts
 make lean-lake-kernel      # idiomatic Lake build of the closed 16-module L0-kernel

@@ -1,19 +1,19 @@
 # Overlapping Boundary-Maintaining Systems: From Fight to Cooperative Coexistence Inside One Causal Flow
 
-*2 December 2026 (Row `OB1`).* Anchor: [Ren's 2 December 2026 words](../../../../sources/15-codex-theory-conversations/2026-12-02-overlapping-boundaries-fight-and-cooperation.md), following the [immanent causal-flow & pass-through foundation](../../../../sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md) and [01-ROOT.md §8.6 Boundaries](../../../../theories/becoming/chapters/01-ROOT.md#boundaries).
+*2 December 2026 (Row `OB1`).* Anchor: [Ren's 2 December 2026 words](../../../../../../sources/15-codex-theory-conversations/2026-12-02-overlapping-boundaries-fight-and-cooperation.md), following the [immanent causal-flow & pass-through foundation](../../../../../../sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md) and [01-ROOT.md §8.6 Boundaries](../../../../../../theories/becoming/chapters/01-ROOT.md#boundaries).
 
 Formalization:
-- **0-axiom `Init`-only L1 core:** [`OverlappingBoundaries/Core.lean`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/Core.lean)
-- **Mathlib L2 dynamics & regimes:** [`OverlappingBoundaries/DynamicsAndRegimes.lean`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean)
-- **Umbrella root & `-O`-safe receipt:** [`OverlappingBoundaries.lean`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean) · [`overlapping-boundaries-verification.json`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json)
+- **0-axiom `Init`-only L1 core:** [`OverlappingBoundaries/Core.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/Core.lean)
+- **Mathlib L2 dynamics & regimes:** [`OverlappingBoundaries/DynamicsAndRegimes.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean)
+- **Umbrella root & `-O`-safe receipt:** [`OverlappingBoundaries.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean) · [`overlapping-boundaries-verification.json`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json)
 
 ---
 
 ## 1. Why overlapping boundaries are the central puzzle inside one causal flow
 
-If everything participates in one interconnected causal web without pre-given metaphysical walls ([08-METHOD.md §1](../../../../theories/becoming/chapters/08-METHOD.md#beginning-within-the-one-unfolding)), why do systems act as separate selves—and why do they fight?
+If everything participates in one interconnected causal web without pre-given metaphysical walls ([08-METHOD.md §1](../../../../../../theories/becoming/chapters/08-METHOD.md#beginning-within-the-one-unfolding)), why do systems act as separate selves—and why do they fight?
 
-A boundary is not a pre-existing wall placed between substances. It is a **regulatory maintenance dynamic**: a persistent pattern acts *as if* a region of conditions belongs to it and responds to keep that region within its viable or preferred regime ([01-ROOT.md §8.6](../../../../theories/becoming/chapters/01-ROOT.md#boundaries)).
+A boundary is not a pre-existing wall placed between substances. It is a **regulatory maintenance dynamic**: a persistent pattern acts *as if* a region of conditions belongs to it and responds to keep that region within its viable or preferred regime ([01-ROOT.md §8.6](../../../../../../theories/becoming/chapters/01-ROOT.md#boundaries)).
 - In biological organisms, the maintained region is physical (a cell membrane, an animal's territory, a metabolic reserve).
 - In humans, institutions, and AI systems, the maintained region can be **cognitive, normative, symbolic, or objective-defined**: what we agree with, whose frame counts as "aligned with us," what norms or codes a group enforces, or what variables an optimization objective rewards.
 

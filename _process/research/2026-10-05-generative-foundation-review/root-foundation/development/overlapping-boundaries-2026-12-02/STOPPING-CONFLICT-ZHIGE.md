@@ -1,13 +1,13 @@
 # Stopping Conflict (止戈): The Second Half of Overlapping Boundaries
 
-*2 December 2026 (Row `OB2`).* Anchors: [Ren's 2 December 止戈 direction](../../../../sources/15-codex-theory-conversations/2026-12-02-stopping-conflict-zhige-direction.md) · [Priority 4 in DIRECTION.md](../../../../_process/DIRECTION.md) · [Part 1: OB1 Overlap Regimes](NOTE.md).
+*2 December 2026 (Row `OB2`).* Anchors: [Ren's 2 December 止戈 direction](../../../../../../sources/15-codex-theory-conversations/2026-12-02-stopping-conflict-zhige-direction.md) · [Priority 4 in DIRECTION.md](../../../../../../_process/DIRECTION.md) · [Part 1: OB1 Overlap Regimes](NOTE.md).
 
-> **Note on 止戈:** *止戈为武* ("stopping the halberd is true martial wisdom") is used here in its classical *Zuozhuan* (宣公十二年) philosophical sense, not as a paleographic claim about early script formation (see [jian-and-wenyan-as-formal-language](../../../../theories/jian-and-wenyan-as-formal-language/README.md#L150)).
+> **Note on 止戈:** *止戈为武* ("stopping the halberd is true martial wisdom") is used here in its classical *Zuozhuan* (宣公十二年) philosophical sense, not as a paleographic claim about early script formation (see [jian-and-wenyan-as-formal-language](../../../../../../theories/jian-and-wenyan-as-formal-language/README.md#L150)).
 
 Formalization (stacked on `OB1`):
-- **0-axiom `Init`-only L1 core:** [`OverlappingBoundaries/StoppingConflictCore.lean`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean)
-- **Mathlib L2 dynamics & reopening equilibria:** [`OverlappingBoundaries/StoppingConflictDynamics.lean`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean)
-- **Umbrella root & `-O`-safe receipt:** [`OverlappingBoundaries.lean`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean) · [`overlapping-boundaries-verification.json`](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json)
+- **0-axiom `Init`-only L1 core:** [`OverlappingBoundaries/StoppingConflictCore.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean)
+- **Mathlib L2 dynamics & reopening equilibria:** [`OverlappingBoundaries/StoppingConflictDynamics.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean)
+- **Umbrella root & `-O`-safe receipt:** [`OverlappingBoundaries.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean) · [`overlapping-boundaries-verification.json`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json)
 
 ---
 
