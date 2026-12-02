@@ -24,17 +24,21 @@ Formalizes:
    Directly invokes `Diagonal.gap_unsaid`, `QuasiDist.tri`, and `IsScaleDPI` to show that
    any self-indexed predictor family fails to `r₁`-approximate any target within `r₂` of a
    diagonal shift whose observable image under a DPI map moves beyond `M.add r₁ r₂`.
-4. **Metric Finite-Library Packing Wall (`approx_gaps_far`, `approx_unfolding_unheld`):**
+4. **Metric Finite-Library Packing Wall (`approx_gaps_far_slack`, `approx_gaps_far`,
+   `approx_unfolding_unheld_slack`, `approx_unfolding_unheld`):**
    Connects `Diagonal.Unfolds` to `stock_unheld_rel`, proving that no finite library of
-   predictors `r`-covers all diagonal gaps of an unfolding whose shift moves beyond `M.add r r`.
+   predictors `r`-covers all diagonal gaps of an unfolding whose shift moves beyond
+   `M.add r_chase (M.add r r)` (specializing to `M.add r r` when `r_chase = M.zero`).
 5. **Proof-Term Joins to `DissipativeOpen`, `BoundaryCone`, and `VSimulation`:**
-   `catalytic_load_moves`, `dissipative_drain_moves`,
-   `BoundaryCone.no_self_tracking_catalytic`, and `VSimulation.no_catalytic_self_sim`.
+   `catalytic_load_step_far`, `catalytic_load_moves`, `dissipative_drain_step_far`,
+   `dissipative_drain_trace_fuel`, `BoundaryCone.no_self_tracking_catalytic`, and
+   `VSimulation.no_catalytic_self_sim`.
 6. **Concrete `Nat` Non-Vacuous & Exact Sharpness Witnesses:**
    Realized via `natBufferComponent`, `SlackDist.nat.toQuasiDist`, and `natUnfolding δ`, with
-   exact single-stage sharpness (`r < δ` fails vs. `δ ≤ r` succeeds at `ψ _ x := x`) and
-   exact packing sharpness (`2 * r < δ` defeats every finite library vs. `2 * r = δ` is
-   covered by the 1-element library `[fun _ => r]`).
+   non-vacuous drain trace witness (`natBuffer_drain_witness`), exact single-stage sharpness
+   (`r < δ` fails vs. `δ ≤ r` succeeds at `ψ _ x := x`), and exact packing sharpness
+   (`packing_sharpness`, `packing_sharpness_iff`: `2 * r < δ` iff no finite library `r`-covers
+   every diagonal gap, for ALL `δ` even or odd).
 -/
 
 namespace Becoming.CatalyticDiagonal
@@ -140,13 +144,13 @@ theorem catalytic_compression_diagonal {V : Type u} {M : OrderedScale V}
 /-! ## 3. Metric Finite-Library Packing Wall -/
 
 /-- Any two diagonal gaps at distinct stages `m < n` of an unfolding `U` are separated beyond
-`tol` at some diagonal witness `a : A`, whenever `same` has zero directed error and `f` moves
-every value beyond `tol`. -/
-theorem approx_gaps_far {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w}
+`tol` at some diagonal witness `a : A`, whenever `same` has directed error at most `r_chase` and
+`f` moves every value beyond `M.add r_chase tol`. -/
+theorem approx_gaps_far_slack {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w}
     {dB : QuasiDist M B} {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
     (U : Diagonal.Unfolds same f φ)
-    (hZero : ∀ x y, same x y → M.le (dB.d x y) M.zero)
-    {tol : V} (hMoves : Diagonal.Moves (fun x y => M.le (dB.d x y) tol) f)
+    {r_chase : V} (hChase : ∀ x y, same x y → M.le (dB.d x y) r_chase)
+    {tol : V} (hMoves : Diagonal.Moves (fun x y => M.le (dB.d x y) (M.add r_chase tol)) f)
     {m n : Nat} (hlt : m < n) :
     ∃ a, ¬ M.le (dB.d (Diagonal.gap f (φ m) a) (Diagonal.gap f (φ n) a)) tol := by
   obtain ⟨k, hk⟩ := le_dest hlt
@@ -155,28 +159,39 @@ theorem approx_gaps_far {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type
     hEqN ▸ U.keeps_on (m + 1) k (U.chases m)
   obtain ⟨a, ha⟩ := hSays
   refine ⟨a, fun hFar => ?_⟩
-  have hSelf : M.le (dB.d (φ n a a) (Diagonal.gap f (φ m) a)) M.zero :=
-    hZero _ _ (ha a)
+  have hSelf : M.le (dB.d (φ n a a) (Diagonal.gap f (φ m) a)) r_chase :=
+    hChase _ _ (ha a)
   have hTri : M.le (dB.d (φ n a a) (f (φ n a a)))
       (M.add (dB.d (φ n a a) (Diagonal.gap f (φ m) a))
         (dB.d (Diagonal.gap f (φ m) a) (Diagonal.gap f (φ n) a))) :=
     dB.tri (φ n a a) (Diagonal.gap f (φ m) a) (f (φ n a a))
-  have hBound : M.le (dB.d (φ n a a) (f (φ n a a))) tol :=
-    M.le_trans hTri
-      (M.le_trans (M.add_le_add hSelf hFar)
-        (DissipativeOpen.OrderedScale.le_of_eq M (M.zero_add tol)))
+  have hBound : M.le (dB.d (φ n a a) (f (φ n a a))) (M.add r_chase tol) :=
+    M.le_trans hTri (M.add_le_add hSelf hFar)
   exact hMoves (φ n a a) hBound
 
-/-- **Metric Finite-Library Packing Wall (`approx_unfolding_unheld`, `0` axioms):**
-Calling `stock_unheld_rel` and `approx_gaps_far`, if `dB` is symmetric, `U` unfolds `f`, `same`
-has zero directed error, and `f` moves every value beyond `M.add r r`, then NO finite library
-`stock : List (A → B)` covers every diagonal gap `Diagonal.gap f (φ n)` within margin `r`. -/
-theorem approx_unfolding_unheld {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w}
+/-- Specialization of `approx_gaps_far_slack` at zero chase error (`r_chase = M.zero`). -/
+theorem approx_gaps_far {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w}
+    {dB : QuasiDist M B} {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Diagonal.Unfolds same f φ)
+    (hZero : ∀ x y, same x y → M.le (dB.d x y) M.zero)
+    {tol : V} (hMoves : Diagonal.Moves (fun x y => M.le (dB.d x y) tol) f)
+    {m n : Nat} (hlt : m < n) :
+    ∃ a, ¬ M.le (dB.d (Diagonal.gap f (φ m) a) (Diagonal.gap f (φ n) a)) tol :=
+  approx_gaps_far_slack U hZero
+    (fun b hLe => hMoves b (M.le_trans hLe (DissipativeOpen.OrderedScale.le_of_eq M (M.zero_add tol))))
+    hlt
+
+/-- **Metric Finite-Library Packing Wall with Chase Slack (`approx_unfolding_unheld_slack`, `0` axioms):**
+Calling `stock_unheld_rel` and `approx_gaps_far_slack`, if `dB` is symmetric, `U` unfolds `f`,
+`same` has directed error at most `r_chase`, and `f` moves every value beyond
+`M.add r_chase (M.add r r)`, then NO finite library `stock : List (A → B)` covers every diagonal
+gap `Diagonal.gap f (φ n)` within margin `r`. -/
+theorem approx_unfolding_unheld_slack {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w}
     {dB : QuasiDist M B} (hSymm : ∀ x y, M.le (dB.d x y) (dB.d y x))
     {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
     (U : Diagonal.Unfolds same f φ)
-    (hZero : ∀ x y, same x y → M.le (dB.d x y) M.zero)
-    {r : V} (hMoves : Diagonal.Moves (fun x y => M.le (dB.d x y) (M.add r r)) f)
+    {r_chase : V} (hChase : ∀ x y, same x y → M.le (dB.d x y) r_chase)
+    {r : V} (hMoves : Diagonal.Moves (fun x y => M.le (dB.d x y) (M.add r_chase (M.add r r))) f)
     (stock : List (A → B)) :
     ¬ ∀ n, ∃ g, g ∈ stock ∧ ∀ x, M.le (dB.d (g x) (Diagonal.gap f (φ n) x)) r :=
   stock_unheld_rel
@@ -188,7 +203,22 @@ theorem approx_unfolding_unheld {V : Type u} {M : OrderedScale V} {A : Type v} {
           (M.add_le_add (M.le_trans (hSymm (h₁ x) (a x)) (ha₁ x)) (ha₂ x))
       hFar hTri)
     stock (fun n => Diagonal.gap f (φ n))
-    (fun _ _ hlt => approx_gaps_far U hZero hMoves hlt)
+    (fun _ _ hlt => approx_gaps_far_slack U hChase hMoves hlt)
+
+/-- **Metric Finite-Library Packing Wall (`approx_unfolding_unheld`, `0` axioms):**
+Specialization of `approx_unfolding_unheld_slack` at zero chase error (`r_chase = M.zero`). -/
+theorem approx_unfolding_unheld {V : Type u} {M : OrderedScale V} {A : Type v} {B : Type w}
+    {dB : QuasiDist M B} (hSymm : ∀ x y, M.le (dB.d x y) (dB.d y x))
+    {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Diagonal.Unfolds same f φ)
+    (hZero : ∀ x y, same x y → M.le (dB.d x y) M.zero)
+    {r : V} (hMoves : Diagonal.Moves (fun x y => M.le (dB.d x y) (M.add r r)) f)
+    (stock : List (A → B)) :
+    ¬ ∀ n, ∃ g, g ∈ stock ∧ ∀ x, M.le (dB.d (g x) (Diagonal.gap f (φ n) x)) r :=
+  approx_unfolding_unheld_slack hSymm U hZero
+    (fun b hLe => hMoves b
+      (M.le_trans hLe (DissipativeOpen.OrderedScale.le_of_eq M (M.zero_add (M.add r r)))))
+    stock
 
 /-! ## 4. Joins to `DissipativeOpen`, `BoundaryCone`, and `VSimulation` -/
 
@@ -196,63 +226,115 @@ theorem approx_unfolding_unheld {V : Type u} {M : OrderedScale V} {A : Type v} {
 def natQuasiDist : QuasiDist DissipativeOpen.natOrderedScale Nat :=
   SlackDist.nat.toQuasiDist
 
+/-- **Single-Step Catalytic Load Moves (`catalytic_load_step_far`, `0` axioms):**
+Whenever a single transition `D.step x u x'` carries a strict net load exceeding margin `r`
+(`supply + r < draw` with `storage x + draw ≤ storage x' + supply`) on a `Nat` dissipative
+component whose storage is DPI-dominated by `dX`, `x` and `x'` are separated beyond `r` in `dX`. -/
+theorem catalytic_load_step_far {X : Type u} {U : Type v} {Y : Type w}
+    (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
+    {dX : QuasiDist DissipativeOpen.natOrderedScale X}
+    (hDPI : IsScaleDPI dX natQuasiDist ⟨D.storage⟩)
+    {x x' : X} {u : U} {r : Nat}
+    (_hStep : D.step x u x')
+    (hBal : D.storage x + D.draw u (D.out x u) ≤ D.storage x' + D.supply u (D.out x u))
+    (hLoad : D.supply u (D.out x u) + r < D.draw u (D.out x u)) :
+    ¬ (dX.d x x' ≤ r) := by
+  intro hLe
+  have hLe' : distNat (D.storage x) (D.storage x') ≤ r :=
+    Nat.le_trans (hDPI x x') hLe
+  have hDiff : D.storage x' - D.storage x ≤ r :=
+    Nat.le_trans (Nat.le_add_left _ _) hLe'
+  have hUpper : D.storage x' ≤ D.storage x + r :=
+    Nat.le_trans (CoreHelpers.le_sub_add_nat (D.storage x') (D.storage x))
+      (Nat.add_comm (D.storage x' - D.storage x) (D.storage x) ▸
+        Nat.add_le_add_left hDiff (D.storage x))
+  have hSum : D.storage x + D.draw u (D.out x u) ≤
+      D.storage x + (D.supply u (D.out x u) + r) :=
+    Nat.le_trans hBal
+      (Nat.le_trans (Nat.add_le_add_right hUpper _)
+        (Nat.le_of_eq ((Nat.add_assoc (D.storage x) r _).trans
+          (congrArg (D.storage x + ·) (Nat.add_comm r _)))))
+  exact Nat.not_lt_of_le (Naturals.le_of_add_le_add_left hSum) hLoad
+
 /-- **Catalytic Load Moves (`catalytic_load_moves`, `0` axioms):**
-Whenever an endomap `f : X → X` carries a strict net load exceeding margin `r`
-(`supply + r < draw` with `storage x + draw ≤ storage (f x) + supply`) on a `Nat`
-dissipative component whose storage is DPI-dominated by `dX`, `f` moves every state
+Whenever an endomap `f : X → X` executes transitions `D.step x (u x) (f x)` carrying a strict
+net load exceeding margin `r` (`supply + r < draw` with `storage x + draw ≤ storage (f x) + supply`)
+on a `Nat` dissipative component whose storage is DPI-dominated by `dX`, `f` moves every state
 beyond `r` in `dX`. -/
 theorem catalytic_load_moves {X : Type u} {U : Type v} {Y : Type w}
     (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
     {dX : QuasiDist DissipativeOpen.natOrderedScale X}
     (hDPI : IsScaleDPI dX natQuasiDist ⟨D.storage⟩)
     {u : X → U} {f : X → X} {r : Nat}
+    (hStep : ∀ x, D.step x (u x) (f x))
     (hBal : ∀ x, D.storage x + D.draw (u x) (D.out x (u x)) ≤
       D.storage (f x) + D.supply (u x) (D.out x (u x)))
     (hLoad : ∀ x, D.supply (u x) (D.out x (u x)) + r < D.draw (u x) (D.out x (u x))) :
     Diagonal.Moves (fun a b => dX.d a b ≤ r) f :=
-  dpi_lifts_moves (obs := ⟨D.storage⟩) hDPI fun x hLe => by
-    have hLe' : distNat (D.storage x) (D.storage (f x)) ≤ r := hLe
-    have hDiff : D.storage (f x) - D.storage x ≤ r :=
-      Nat.le_trans (Nat.le_add_left _ _) hLe'
-    have hUpper : D.storage (f x) ≤ D.storage x + r :=
-      Nat.le_trans (CoreHelpers.le_sub_add_nat (D.storage (f x)) (D.storage x))
-        (Nat.add_comm (D.storage (f x) - D.storage x) (D.storage x) ▸
-          Nat.add_le_add_left hDiff (D.storage x))
-    have hSum : D.storage x + D.draw (u x) (D.out x (u x)) ≤
-        D.storage x + (D.supply (u x) (D.out x (u x)) + r) :=
-      Nat.le_trans (hBal x)
-        (Nat.le_trans (Nat.add_le_add_right hUpper _)
-          (Nat.le_of_eq ((Nat.add_assoc (D.storage x) r _).trans
-            (congrArg (D.storage x + ·) (Nat.add_comm r _)))))
-    exact Nat.not_lt_of_le (Naturals.le_of_add_le_add_left hSum) (hLoad x)
+  fun x => catalytic_load_step_far D hDPI (hStep x) (hBal x) (hLoad x)
 
-/-- **Dissipative Drain Moves (`dissipative_drain_moves`, `0` axioms):**
-Whenever every transition `D.step x (u x) (f x)` of a `Nat` dissipative component drains
-beyond margin `r` (`draw + r < supply`) and `D.storage` is DPI-dominated by `dX`,
-`f` moves every state beyond `r` in `dX`. -/
-theorem dissipative_drain_moves {X : Type u} {U : Type v} {Y : Type w}
+/-- **Single-Step Dissipative Drain Moves (`dissipative_drain_step_far`, `0` axioms):**
+Whenever a single transition `D.step x u x'` of a `Nat` dissipative component drains beyond
+margin `r` (`draw + r < supply`) and `D.storage` is DPI-dominated by `dX`, `x` and `x'` are
+separated beyond `r` in `dX`. -/
+theorem dissipative_drain_step_far {X : Type u} {U : Type v} {Y : Type w}
     (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
     {dX : QuasiDist DissipativeOpen.natOrderedScale X}
     (hDPI : IsScaleDPI dX natQuasiDist ⟨D.storage⟩)
-    {u : X → U} {f : X → X} {r : Nat}
-    (hStep : ∀ x, D.step x (u x) (f x))
-    (hDrain : ∀ x, D.draw (u x) (D.out x (u x)) + r < D.supply (u x) (D.out x (u x))) :
-    Diagonal.Moves (fun a b => dX.d a b ≤ r) f :=
-  dpi_lifts_moves (obs := ⟨D.storage⟩) hDPI fun x hLe => by
-    have hDiss := D.dissipative x (u x) (f x) (hStep x)
-    have hDiff : D.storage x - D.storage (f x) ≤ r :=
-      Nat.le_trans (Nat.le_add_right _ _) hLe
-    have hUpper : D.storage x ≤ D.storage (f x) + r :=
-      Nat.le_trans (CoreHelpers.le_sub_add_nat (D.storage x) (D.storage (f x)))
-        (Nat.add_comm (D.storage x - D.storage (f x)) (D.storage (f x)) ▸
-          Nat.add_le_add_left hDiff (D.storage (f x)))
-    have hSum : D.storage (f x) + D.supply (u x) (D.out x (u x)) ≤
-        D.storage (f x) + (D.draw (u x) (D.out x (u x)) + r) :=
-      Nat.le_trans hDiss
-        (Nat.le_trans (Nat.add_le_add_right hUpper _)
-          (Nat.le_of_eq ((Nat.add_assoc (D.storage (f x)) r _).trans
-            (congrArg (D.storage (f x) + ·) (Nat.add_comm r _)))))
-    exact Nat.not_lt_of_le (Naturals.le_of_add_le_add_left hSum) (hDrain x)
+    {x x' : X} {u : U} {r : Nat}
+    (hStep : D.step x u x')
+    (hDrain : D.draw u (D.out x u) + r < D.supply u (D.out x u)) :
+    ¬ (dX.d x x' ≤ r) := by
+  intro hLe
+  have hLe' : distNat (D.storage x) (D.storage x') ≤ r :=
+    Nat.le_trans (hDPI x x') hLe
+  have hDiss := D.dissipative x u x' hStep
+  have hDiff : D.storage x - D.storage x' ≤ r :=
+    Nat.le_trans (Nat.le_add_right _ _) hLe'
+  have hUpper : D.storage x ≤ D.storage x' + r :=
+    Nat.le_trans (CoreHelpers.le_sub_add_nat (D.storage x) (D.storage x'))
+      (Nat.add_comm (D.storage x - D.storage x') (D.storage x') ▸
+        Nat.add_le_add_left hDiff (D.storage x'))
+  have hSum : D.storage x' + D.supply u (D.out x u) ≤
+      D.storage x' + (D.draw u (D.out x u) + r) :=
+    Nat.le_trans hDiss
+      (Nat.le_trans (Nat.add_le_add_right hUpper _)
+        (Nat.le_of_eq ((Nat.add_assoc (D.storage x') r _).trans
+          (congrArg (D.storage x' + ·) (Nat.add_comm r _)))))
+  exact Nat.not_lt_of_le (Naturals.le_of_add_le_add_left hSum) hDrain
+
+/-- **Dissipative Drain Trace Fuel Bound (`dissipative_drain_trace_fuel`, `0` axioms):**
+Along any finite trace `Trace (D.toProcess Allowed) x us x'` where every allowed step drains
+strictly beyond `r` (`draw + r < supply`), `us.length` consecutive drains consume at least
+`us.length * (r + 1)` initial storage: `us.length * (r + 1) + D.storage x' ≤ D.storage x`. -/
+theorem dissipative_drain_trace_fuel {X : Type u} {U : Type v} {Y : Type w}
+    (D : DiscreteDissipative Nat DissipativeOpen.natOrderedScale X U Y)
+    {Allowed : X → U → Prop} {r : Nat}
+    (hDrain : ∀ y a, Allowed y a → D.draw a (D.out y a) + r < D.supply a (D.out y a)) :
+    ∀ {x x' : X} {us : List U},
+      Trace (D.toProcess Allowed) x us x' →
+      us.length * (r + 1) + D.storage x' ≤ D.storage x
+  | x, _, [], .nil _ => by
+    rw [List.length_nil, Nat.zero_mul, Nat.zero_add]
+    exact Nat.le_refl (D.storage x)
+  | x, x', u :: us, @Trace.cons _ _ _ _ m _ _ _ hStep rest => by
+    have hIH := dissipative_drain_trace_fuel D hDrain rest
+    have hDiss := D.dissipative x u m hStep.2
+    have hDr : D.draw u (D.out x u) + (r + 1) ≤ D.supply u (D.out x u) :=
+      hDrain x u hStep.1
+    have hStepFuel : D.storage m + (r + 1) ≤ D.storage x := by
+      apply le_of_add_le_add_right (D.draw u (D.out x u))
+      have h1 : D.storage m + (r + 1) + D.draw u (D.out x u) =
+          D.storage m + (D.draw u (D.out x u) + (r + 1)) :=
+        (Nat.add_assoc _ _ _).trans
+          (congrArg (D.storage m + ·) (Nat.add_comm (r + 1) _))
+      exact h1 ▸ Nat.le_trans (Nat.add_le_add_left hDr (D.storage m)) hDiss
+    have hLen : (u :: us).length * (r + 1) + D.storage x' =
+        (us.length * (r + 1) + D.storage x') + (r + 1) := by
+      change (us.length + 1) * (r + 1) + D.storage x' =
+        (us.length * (r + 1) + D.storage x') + (r + 1)
+      rw [Nat.succ_mul, Nat.add_assoc, Nat.add_comm (r + 1) (D.storage x'), ← Nat.add_assoc]
+    exact hLen ▸ Nat.le_trans (Nat.add_le_add_right hIH (r + 1)) hStepFuel
 
 /-- **No Self-Tracking Catalytic `BoundaryCone` (`BoundaryCone.no_self_tracking_catalytic`, `0` axioms):**
 If a `BoundaryCone` step reaches a state `t` executing a family member `ψ q` whose reference
@@ -358,8 +440,49 @@ theorem natBuffer_flip_witness (δ : Nat) :
      catalytic_load_moves natBufferComponent
        (dpi_scale_id natQuasiDist)
        (u := fun _ => (δ, 0)) (f := (· + δ))
+       (fun _ => rfl)
        (fun _ => Nat.le_refl _)
        (fun _ => Nat.lt_of_le_of_lt (Nat.le_of_eq (Nat.zero_add r)) hlt)⟩
+
+/-- Input sequence of `n` consecutive `(0, r + 1)` drains. -/
+def drainTraceInputs (r : Nat) : Nat → List (Nat × Nat)
+  | 0 => []
+  | n + 1 => (0, r + 1) :: drainTraceInputs r n
+
+theorem drainTraceInputs_length (r : Nat) : ∀ n, (drainTraceInputs r n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg Nat.succ (drainTraceInputs_length r n)
+
+theorem natBuffer_drain_trace (r : Nat) :
+    ∀ n, Trace (natBufferComponent.toProcess (fun _ u => u = (0, r + 1)))
+      (n * (r + 1)) (drainTraceInputs r n) 0
+  | 0 => (Nat.zero_mul (r + 1)).symm ▸ .nil 0
+  | n + 1 =>
+    have hStep : (natBufferComponent.toProcess (fun _ u => u = (0, r + 1))).step
+        ((n + 1) * (r + 1)) (0, r + 1) (n * (r + 1)) :=
+      ⟨rfl, (Nat.succ_mul n (r + 1)).symm.trans (Nat.add_zero _).symm⟩
+    .cons hStep (natBuffer_drain_trace r n)
+
+/-- **Non-Vacuous `natBufferComponent` Drain Witness (`natBuffer_drain_witness`, `0` axioms):**
+Starting at `n * (r + 1)`, taking `n` steps of `(0, r + 1)` reaches `0`, obeys
+`dissipative_drain_trace_fuel`, and `dissipative_drain_step_far` separates each step by `> r`. -/
+theorem natBuffer_drain_witness (n r : Nat) :
+    (drainTraceInputs r n).length = n ∧
+    Trace (natBufferComponent.toProcess (fun _ u => u = (0, r + 1)))
+      (n * (r + 1)) (drainTraceInputs r n) 0 ∧
+    ((drainTraceInputs r n).length * (r + 1) + natBufferComponent.storage 0 ≤
+      natBufferComponent.storage (n * (r + 1))) ∧
+    (∀ k, ¬ (natQuasiDist.d ((k + 1) * (r + 1)) (k * (r + 1)) ≤ r)) :=
+  ⟨drainTraceInputs_length r n,
+   natBuffer_drain_trace r n,
+   dissipative_drain_trace_fuel natBufferComponent
+     (fun _ _ hu => hu ▸ ((Nat.zero_add r).symm ▸ Nat.lt_succ_self r))
+     (natBuffer_drain_trace r n),
+   fun k =>
+     dissipative_drain_step_far natBufferComponent (dpi_scale_id natQuasiDist)
+       (u := (0, r + 1))
+       ((Nat.succ_mul k (r + 1)).symm.trans (Nat.add_zero _).symm)
+       ((Nat.zero_add r).symm ▸ Nat.lt_succ_self r)⟩
 
 /-- Constructive `Nat`-valued diagonal unfolding at step `δ`: slot `n + 1` applies `flipδ δ`
 to the stage-`n` diagonal value. -/
@@ -457,15 +580,15 @@ theorem single_stage_sharpness (δ : Nat) :
      Nat.le_trans (Nat.le_of_eq (flipδ_dist δ x)) hle⟩⟩
 
 /-- **Packing Sharpness Witness (`packing_sharpness`, `0` axioms):**
-For any shift `δ : Nat`:
+For any shift `δ : Nat` (even OR odd):
 1. Whenever `2 * r < δ`, NO finite library `stock : List (Nat → Nat)` `r`-covers every gap
    `Diagonal.gap (flipδ δ) (natUnfolding δ n)` (calling `approx_unfolding_unheld`).
-2. Whenever `2 * r = δ`, the 1-element library `[fun _ => r]` `r`-covers every stage `n`. -/
+2. Whenever `δ ≤ 2 * r`, the 1-element library `[fun _ => r]` `r`-covers every stage `n`. -/
 theorem packing_sharpness (δ : Nat) :
     (∀ r, 2 * r < δ → ∀ stock : List (Nat → Nat),
       ¬ ∀ n, ∃ g, g ∈ stock ∧
         ∀ x, natQuasiDist.d (g x) (Diagonal.gap (flipδ δ) (natUnfolding δ n) x) ≤ r) ∧
-    (∀ r, 2 * r = δ → ∀ n, ∃ g, g ∈ [fun _ : Nat => r] ∧
+    (∀ r, δ ≤ 2 * r → ∀ n, ∃ g, g ∈ [fun _ : Nat => r] ∧
       ∀ x, natQuasiDist.d (g x) (Diagonal.gap (flipδ δ) (natUnfolding δ n) x) ≤ r) :=
   ⟨fun r hlt stock =>
      approx_unfolding_unheld
@@ -476,8 +599,8 @@ theorem packing_sharpness (δ : Nat) :
        (r := r)
        (flipδ_moves (Nat.lt_of_le_of_lt (Nat.le_of_eq (Naturals.two_mul r).symm) hlt))
        stock,
-   fun r hEq n => ⟨fun _ => r, .head [], fun x => by
-     have h2r : r + r = δ := (Naturals.two_mul r).symm.trans hEq
+   fun r hLe n => ⟨fun _ => r, .head [], fun x => by
+     have h2r : δ ≤ r + r := Nat.le_trans hLe (Nat.le_of_eq (Naturals.two_mul r))
      match natUnfolding_gap_values δ n x with
      | .inl h0 =>
        show distNat r (Diagonal.gap (flipδ δ) (natUnfolding δ n) x) ≤ r
@@ -487,10 +610,30 @@ theorem packing_sharpness (δ : Nat) :
        exact Nat.le_refl r
      | .inr hd =>
        show distNat r (Diagonal.gap (flipδ δ) (natUnfolding δ n) x) ≤ r
-       rw [hd, ← h2r]
-       unfold distNat
-       rw [sub_eq_zero_of_le (Nat.le_add_right r r), Nat.zero_add,
-         Naturals.add_sub_cancel_left r r]
-       exact Nat.le_refl r⟩⟩
+       rw [hd]
+       match Nat.lt_or_ge r δ with
+       | .inl hlt =>
+         unfold distNat
+         rw [sub_eq_zero_of_le (Nat.le_of_lt hlt), Nat.zero_add]
+         exact Naturals.le_of_add_le_add_left (k := r)
+           ((Naturals.add_sub_of_le (Nat.le_of_lt hlt)).symm ▸ h2r)
+       | .inr hge =>
+         unfold distNat
+         rw [sub_eq_zero_of_le hge, Nat.add_zero]
+         exact Nat.sub_le r δ⟩⟩
+
+/-- **Exact Packing Sharpness Characterization (`packing_sharpness_iff`, `0` axioms):**
+For ALL `δ, r : Nat` (even or odd): `2 * r < δ` if and only if no finite library
+`stock : List (Nat → Nat)` `r`-covers every diagonal gap `Diagonal.gap (flipδ δ) (natUnfolding δ n)`. -/
+theorem packing_sharpness_iff (δ r : Nat) :
+    (2 * r < δ) ↔
+      ∀ stock : List (Nat → Nat),
+        ¬ ∀ n, ∃ g, g ∈ stock ∧
+          ∀ x, natQuasiDist.d (g x) (Diagonal.gap (flipδ δ) (natUnfolding δ n) x) ≤ r :=
+  ⟨fun hlt stock => (packing_sharpness δ).1 r hlt stock,
+   fun hNo =>
+     match Nat.lt_or_ge (2 * r) δ with
+     | .inl hlt => hlt
+     | .inr hge => False.elim (hNo [fun _ => r] ((packing_sharpness δ).2 r hge))⟩
 
 end Becoming.CatalyticDiagonal

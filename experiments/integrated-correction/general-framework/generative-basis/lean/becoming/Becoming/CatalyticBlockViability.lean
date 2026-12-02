@@ -31,8 +31,12 @@ Formalizes:
    Simultaneously proves: (1) 1-step neutrality fails, (2) NO storage sublevel is closed,
    (3) NO storage-only 1-step invariant certifies `guard`, (4) NO autonomous (time-free
    storage-only `Epoch`) unit-stride `LaxSim` onto a non-increasing `Nat` macro absorbs at
-   any `Δ`, and (5) `catalytic_block_gfp_viability` + `catalytic_block_to_laxSim` certify
-   eternal `Gfp` / `Viability.Kernel` with a live infinite run oscillating `R ↔ R + B`.
+   any `Δ`, and (5) `catalytic_block_gfp_viability` certifies eternal `Gfp`,
+   `catBuf_stride_two_symmetric_kernel` (via `catBuf_stride_two_symmetric_laxSim`, using the
+   EXACT SAME symmetric `SlackDist.nat`, time-free `Epoch := fun _ _ => True`, and
+   `staticNatProcess` as Clause 4, isolating stride `1` vs. stride `2` alone) certifies
+   `Viability.Kernel` from both `(R, false)` and `(R, true)`, and `oscRun R B` witnesses a
+   live infinite run oscillating `R ↔ R + B`.
 5. **Witness B2 — Stride-3 2-Node Catalytic Handoff Network (`catalytic_handoff_network_strict_separation`):**
    Pooled 1-step neutrality fails at phase `0` and no pooled storage sublevel is closed, yet
    `network_catalytic_block_gfp_viability` certifies eternal `Modal.Gfp`.
@@ -527,6 +531,134 @@ theorem catBuf_autonomous_epoch_ladder {R B : Nat} {σ : Nat → Nat}
       (Nat.add_assoc R (k * B) B).trans (congrArg (R + ·) (Nat.succ_mul k B).symm)
     hEqStorage ▸ hStorageOnly (σ 0) (R + k * B + B, true) (R + k * B + B, false) rfl hNext
 
+/-- Any legal 2-step trace of `catBuf B` from either phase (`false` or `true`) returns to the
+exact starting storage (`x'.1 = x₀.1`). -/
+theorem catBuf_two_step_exact_return (B : Nat) :
+    ∀ (x₀ : Nat × Bool) (w : List Bool) (x' : Nat × Bool),
+      w.length = 2 →
+      Trace ((catBuf B).toProcess catAllowed) x₀ w x' →
+      x'.1 = x₀.1 := by
+  intro x₀ w x' hLen hTr
+  cases hTr with
+  | nil => exact absurd hLen (Naturals.succ_ne_zero 1).symm
+  | cons h₀ rest₁ =>
+    cases rest₁ with
+    | nil => exact absurd (Nat.succ.inj hLen) (Naturals.succ_ne_zero 0).symm
+    | cons h₁ rest₂ =>
+      cases rest₂ with
+      | nil =>
+        cases hPh : x₀.2 with
+        | false =>
+          have hu₀ : _ = false := h₀.1.symm.trans hPh
+          have hs₀ := h₀.2
+          rw [hu₀] at hs₀
+          have hu₁ : _ = true := h₁.1.symm.trans hs₀.2
+          have hs₁ := h₁.2
+          rw [hu₁] at hs₁
+          exact add_right_cancel B (hs₁.1.trans hs₀.1)
+        | true =>
+          have hu₀ : _ = true := h₀.1.symm.trans hPh
+          have hs₀ := h₀.2
+          rw [hu₀] at hs₀
+          have hu₁ : _ = false := h₁.1.symm.trans hs₀.2
+          have hs₁ := h₁.2
+          rw [hu₁] at hs₁
+          exact hs₁.1.trans hs₀.1
+      | cons _ _ =>
+        exact absurd (Nat.succ.inj (Nat.succ.inj hLen)) (Naturals.succ_ne_zero _)
+
+/-- Any legal prefix of length `< 2` of `catBuf B` from either phase (`false` or `true`) stays
+within symmetric distance `B` of starting storage (`distNat u.1 x₀.1 ≤ B`). -/
+theorem catBuf_two_step_excursion (B : Nat) :
+    ∀ (x₀ : Nat × Bool) (w : List Bool) (u : Nat × Bool),
+      w.length < 2 →
+      Trace ((catBuf B).toProcess catAllowed) x₀ w u →
+      distNat u.1 x₀.1 ≤ B := by
+  intro x₀ w u hLt hTr
+  cases hTr with
+  | nil =>
+    rw [distNat_self]
+    exact Nat.zero_le B
+  | cons h₀ rest₁ =>
+    cases rest₁ with
+    | nil =>
+      cases hPh : x₀.2 with
+      | false =>
+        have hu₀ : _ = false := h₀.1.symm.trans hPh
+        have hs₀ := h₀.2
+        rw [hu₀] at hs₀
+        rw [hs₀.1]
+        unfold distNat
+        rw [sub_eq_zero_of_le (Nat.le_add_right x₀.1 B), Nat.add_zero,
+          Naturals.add_sub_cancel_left x₀.1 B]
+        exact Nat.le_refl B
+      | true =>
+        have hu₀ : _ = true := h₀.1.symm.trans hPh
+        have hs₀ := h₀.2
+        rw [hu₀] at hs₀
+        have hLe : _ ≤ x₀.1 := Nat.le_trans (Nat.le_add_right _ B) (Nat.le_of_eq hs₀.1)
+        unfold distNat
+        rw [sub_eq_zero_of_le hLe, Nat.zero_add, ← hs₀.1, Naturals.add_sub_cancel_left]
+        exact Nat.le_refl B
+    | cons _ _ =>
+      exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLt))
+        (Nat.not_succ_le_zero _)
+
+/-- Pure-stride `LaxSim` for `catBuf B` using the **exact same** symmetric `SlackDist.nat`,
+**exact same** time-free `Epoch := fun _ _ => True`, and **exact same** `staticNatProcess` as
+the unit-stride impossibility clause (4), isolating stride `1` vs. stride `2` alone. -/
+def catBuf_stride_two_symmetric_laxSim (B : Nat) :
+    LaxSim ((catBuf B).toProcess catAllowed) staticNatProcess
+      (catBuf B).storage strideTwo SlackDist.nat where
+  strict := strideTwo_strict
+  Epoch := fun _ _ => True
+  EpochQ := fun _ _ => True
+  epoch_step := fun _ _ _ _ _ _ => trivial
+  epoch_proj := fun _ _ _ => trivial
+  α := id
+  β := id
+  α_mono := fun h => h
+  β_mono := fun h => h
+  β_ge_id := fun _ => Nat.le_refl _
+  ε := 0
+  η := B
+  sim_block k x₀ q r w x' _ _ hDist hLen hTr :=
+    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
+      unfold strideTwo
+      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
+    have hRet : x'.1 = x₀.1 := catBuf_two_step_exact_return B x₀ w x' (hLen.trans hTwo) hTr
+    ⟨(), q, rfl, trivial, by
+      show distNat x'.1 q ≤ r + 0
+      rw [hRet, Nat.add_zero]
+      exact hDist⟩
+  excursion k x₀ q r w₁ u _ _ hDist hLt hTr :=
+    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
+      unfold strideTwo
+      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
+    have hExc : distNat u.1 x₀.1 ≤ B :=
+      catBuf_two_step_excursion B x₀ w₁ u (hTwo ▸ hLt) hTr
+    Nat.le_trans (distNat_tri u.1 x₀.1 q)
+      (Nat.le_trans (Nat.add_le_add hExc hDist) (Nat.le_of_eq (Nat.add_comm B r)))
+
+/-- Pure-stride `Viability.Kernel` certificate via `lax_kernel_of_certificate` at `Δ = 0` on
+`catBuf_stride_two_symmetric_laxSim B` (holds for any initial state with storage `≤ R`,
+including both `(R, false)` and `(R, true)`). -/
+theorem catBuf_stride_two_symmetric_kernel (R B : Nat) {x₀ : Nat × Bool}
+    (hSub₀ : (catBuf B).storage x₀ ≤ R) :
+    Viability.Kernel ((catBuf B).toProcess catAllowed) (fun x => (catBuf B).storage x ≤ R + B) x₀ :=
+  lax_kernel_of_certificate
+    (catBuf_stride_two_symmetric_laxSim B)
+    (staticNatProcess_certificate R) 0 (Nat.le_refl 0)
+    (fun q u hq hDist => by
+      have hDist' : distNat u.1 q ≤ B :=
+        Nat.le_trans hDist (Nat.le_of_eq (Nat.zero_add B))
+      have hDiff : u.1 - q ≤ B := Nat.le_trans (Nat.le_add_right _ _) hDist'
+      have hLe : u.1 ≤ q + B :=
+        Nat.le_trans (CoreHelpers.le_sub_add_nat u.1 q)
+          (Nat.add_comm (u.1 - q) q ▸ Nat.add_le_add_left hDiff q)
+      exact Nat.le_trans hLe (Nat.add_le_add_right hq B))
+    trivial hSub₀
+
 /-- **Witness B1 — Stride-2 Catalytic Borrow-and-Return Strict Separation (`catalytic_stride_two_strict_separation`, `0` axioms):**
 For all `R, B : Nat` with `0 < B`, taking `guard x := (catBuf B).storage x ≤ R + B`:
 1. 1-step neutrality fails at `(R, false)` with allowed action `false`.
@@ -534,9 +666,11 @@ For all `R, B : Nat` with `0 < B`, taking `guard x := (catBuf B).storage x ≤ R
 3. NO storage-only 1-step invariant `fun x => I ((catBuf B).storage x)` certifies `guard` from `(R, false)`.
 4. NO autonomous (time-free storage-only `Epoch`) unit-stride `LaxSim` onto a non-increasing
    `Nat` macro absorbs at any `Δ`.
-5. `catalytic_block_gfp_viability` certifies eternal `Modal.Gfp`, `catalytic_block_lax_kernel`
-   (via `catalytic_block_to_laxSim` and `lax_kernel_of_certificate` at `Δ = 0`) certifies
-   `Viability.Kernel`, and `oscRun R B` witnesses a live infinite run oscillating `R ↔ R + B`. -/
+5. `catalytic_block_gfp_viability` certifies eternal `Modal.Gfp`,
+   `catBuf_stride_two_symmetric_kernel` (using `catBuf_stride_two_symmetric_laxSim` over the
+   exact same `SlackDist.nat`, time-free `Epoch := fun _ _ => True`, and `staticNatProcess` as
+   Clause 4) absorbs at `Δ = 0` and certifies `Viability.Kernel` from both `(R, false)` and
+   `(R, true)`, and `oscRun R B` witnesses a live infinite run oscillating `R ↔ R + B`. -/
 theorem catalytic_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
     let D := catBuf B
     let guard : (Nat × Bool) → Prop := fun x => D.storage x ≤ R + B
@@ -557,9 +691,12 @@ theorem catalytic_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
       (∀ t x y, D.storage x = D.storage y → sim.Epoch t x → sim.Epoch t y) →
       sim.Epoch (σ 0) (R, false) →
       ∀ Δ : Nat, ¬ (sim.α Δ + sim.ε ≤ Δ)) ∧
-    -- (5) Eternal `Gfp` + `Viability.Kernel` + live infinite run oscillating `R ↔ R + B`
+    -- (5) Eternal `Gfp` + pure-stride `SlackDist.nat` `Viability.Kernel` (both phases) + live infinite run
     (Gfp (guardBoxOp (D.allowedStepRel catAllowed) guard) (R, false) ∧
+      ((catBuf_stride_two_symmetric_laxSim B).α 0 +
+        (catBuf_stride_two_symmetric_laxSim B).ε ≤ 0) ∧
       Viability.Kernel (D.toProcess catAllowed) guard (R, false) ∧
+      Viability.Kernel (D.toProcess catAllowed) guard (R, true) ∧
       (∀ k, (oscRun R B).state (2 * k) = (R, false) ∧
             (oscRun R B).state (2 * k + 1) = (R + B, true))) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -636,14 +773,9 @@ theorem catalytic_stride_two_strict_separation (R B : Nat) (hB : 0 < B) :
       R B (catBuf_block_return B) (catBuf_block_borrow B)
       (guard := fun x => (catBuf B).storage x ≤ R + B)
       (fun _ hx => hx) hEp₀ (Nat.le_refl R)
-    have hKern := catalytic_block_lax_kernel (catBuf B)
-      strideTwo strideTwo_strict catEpoch (catEpoch_step B)
-      (fun u => (catBuf B).supply u 0) (fun u => (catBuf B).draw u 0)
-      (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _)
-      R B (catBuf_block_return B) (catBuf_block_borrow B)
-      (guard := fun x => (catBuf B).storage x ≤ R + B)
-      (fun _ hx => hx) hEp₀ (Nat.le_refl R)
-    refine ⟨hViab.2.1, hKern, fun k => ⟨?_, ?_⟩⟩
+    have hKernF := catBuf_stride_two_symmetric_kernel R B (x₀ := (R, false)) (Nat.le_refl R)
+    have hKernT := catBuf_stride_two_symmetric_kernel R B (x₀ := (R, true)) (Nat.le_refl R)
+    refine ⟨hViab.2.1, Nat.le_refl 0, hKernF, hKernT, fun k => ⟨?_, ?_⟩⟩
     · show cond (Nat.beq ((2 * k) % 2) 0) (R, false) (R + B, true) = (R, false)
       rw [CoreHelpers.natBeq_true_iff.mpr (two_mul_mod2 k)]
       rfl
