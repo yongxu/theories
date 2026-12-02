@@ -217,6 +217,11 @@ srcDir = "human-ai-colearning"
 roots = ["HumanAICoLearning"]
 
 [[lean_lib]]
+name = "SymbolicFlow"
+srcDir = "symbolic-flow"
+roots = ["SymbolicFlow"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]
