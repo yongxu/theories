@@ -47,3 +47,13 @@ After reviewing the three `MC3` empirical failure walls (`P-B1`/`P-B2` unstructu
 > 好的，看一下现在的进度，优雅的把你的完整的工作完成并且merge进去
 
 Reading (AI-written): Authorizes Row `MC4` (`atomic_homonym_ratchet`, `shared_nucleus_vs_position_specific_primer`, `random_sampling_survival_decays_geometrically`, full three-regime `ProbedCSPartition` theorem at $\kappa = 2b - 1/2$ and $\kappa = 2b$, discrete $G$-point knife-edge theorem, pre-registered Round-2 simulation `MC3-R2`, Paper 6 / companion sync, and clean local `MC-TRAIN` merge onto `main` under Rule 7).
+
+---
+
+### Follow-up Turn (3 December 2026, 02:54–02:56 UTC+7): Complete Closure & `MC4` Real-World Benchmark Authorization
+
+Ren asked ("完全完整完备了吗？") and, after reviewing the 5 remaining completeness gaps (Round-2 Codex audit, `MC4` intervention closure for `P-B1`/`P-B2` & `P-C3` + real-world cross-domain anchors, Lean closure for unified burden & general `N`-interval Crawford–Sobel Bayes–Nash equivalence, publication SVG/TeX/PDF generation, and local queue integration behind `DL4`), directed verbatim:
+
+> 都做，都重要
+
+Reading (AI-written): Authorizes Row `MC4` (`antigravity/mc1-multilevel-codes-20261203`) covering: (1) Lean strengthening (`unified_burden_separation`, constructive `splitObsStage` discovery, arbitrary-`N` `csPartition` Bayes–Nash equilibrium equivalence); (2) newly frozen `MC4-FREEZE-SPEC.json` intervention suite + real-world anchors (standard IUPAC 64-codon genetic code, local `sources/standards-2026-11-30/` `Unihan_Variants.txt` + ISO 639-3 / ISO 15924, and pure-Python REINFORCE multi-agent experiments); (3) vector SVG figures, LaTeX, and `reportlab` PDF; (4) hardened verifier updates; and (5) Round-2 Codex peer review + `waiting` queue registration behind `DL4`, all strictly local per Rule 7.
