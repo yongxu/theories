@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "utc": "20261201T133122.415588Z",
+  "utc": "20261202T162115.804083Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L0-operational",
   "package": "OperationalSpace",
-  "python_optimize": false,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261201T133122.415588Z",
+  "python_optimize": true,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/operational-space-checks/20261202T162115.804083Z",
   "target_module": "OperationalSpace",
   "bridge_module": "OperationalSpace",
   "operational_modules": [
@@ -644,8 +644,8 @@
     "QuantumOperatorLayer.QuantumCommutativeBridge": "596e902d6f43b0afe5177176140487940f9f5d600149d113df4457054b04ccc2",
     "QuantumOperatorLayer.EvaluativeFirewallBridge": "2203f33ad2906fd5a1bd78fefd406619c9faecb91d87d8a741d5374dd53f8f87",
     "QuantumOperatorLayer": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0",
-    "OperationalSpace.PureMarginalFactorization": "41c098507dc5d89795a0024c5f55c1b7552c5c83190629eb472f77730879c985",
-    "OperationalSpace.CommutingBroadcast": "403567a038ea341f172c227df677b6e81fa0498460e400db988405fd94c798a2",
+    "OperationalSpace.PureMarginalFactorization": "8b4334ac740a82e7c5c7c62377ba5c2433a030da2415540848dc22982c788778",
+    "OperationalSpace.CommutingBroadcast": "488d7d3614be9c98a6862662b5b96b68b174399f31375a920e8ba34bbf826578",
     "Becoming.FreeEnergyCounting": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
     "FreeEnergyReals": "829be4a72850ec218e919547c2bec124b8d13a78b14a0c34c891a4a0903f16d5",
     "Becoming.BoundedSignificance": "e02b71ef69f4d7ec07317c3b86ad68d9216989af880c8c21c7bb60773747e71b",
@@ -684,25 +684,26 @@
     "OperationalSpace.Models.QuantumL3": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81",
     "OperationalSpace.DPIAsDissipation": "67ce46e33b14e3380662d950603637fa555af7c09dd8d89db595986c3992eda2",
     "OperationalSpace.RelativeEntropyDPI": "bcf82e5aa665b10f8f0b59854591f71d02f116193959f5f6eb430e521fad918d",
-    "OperationalSpace": "58e57c0f628d42a2f086d1500b395353e8ef925c4f464b637a5373e2fd0c0d68"
+    "OperationalSpace": "0d3c12325ff704c5c211c9397fe2fe579b031ff9676737e6e86f20dda486b7de"
   },
   "checker_sha256": {
-    "check_operational_space.py": "ca8b0d00594c14cf47d3981e31d5e5dc0d88a2e886c293906608bb4bfbcb717f",
+    "check_operational_space.py": "28cdd0cc26b13cdc274e134f14aa6e55223d3f7314e73bcf9418636c81dfad8d",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
-    "check_becoming.py": "0a2a885bc3dea5416a1f22008fac966a665d7cf82b84daf56de50e6c3ca89a4c",
+    "check_becoming.py": "33a538c2ae6c79d823ddfc2b80505f3b9f070f961b0f9691fa953d150bc52a13",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "2fffcd9f5b6c86f8cb881197116cc3a7b9db9fe115248e2f037fb9f732b33bd0",
+  "runner_sha256": "45f74071e23666ef810e3e0a59d75ebbab3249b042661a83a87aacbd0bdd4707",
   "source_commit": {
-    "main": "2cb6b445c88c9da32d2203b9edc34be358de0df8",
+    "main": "03adabfe858911b942a521ed8925a3a1eb695ee5",
     "copied": [
-      "Becoming.Kernel.Modal.lean",
-      "Becoming.Prelude.lean",
+      "OperationalSpace.CommutingBroadcast.lean",
+      "OperationalSpace.PureMarginalFactorization.lean",
+      "OperationalSpace.lean",
       "check_becoming.py",
       "check_operational_space.py"
     ]
   },
-  "scope": "OperationalSpace (Core Kernel II, L0-operational): matrix-free BaseNormSpace, intrinsic split baseNorm & baseDist -> 0-axiom Becoming.Viability.QuasiDist, ContractiveTube -> ScaleTube -> Certificate/Kernel, nonSeparatedCounterexample (strict_pos_not_implies_separated), universal 5-line OperationalChannel.baseNorm_dpi / baseDist_dpi, matrix-free Tier +1 classicality (Effect / Helstrom bound, JointEffectCompatible, OperationalInstrument / InstrumentNonDisturbing -> jointEffectCompatible_of_nonDisturbing_binary, BipartiteComposite / CHSHBounded, StateBroadcastable / no_broadcasting_of_dist_expansion), single-parameter Donsker-Varadhan risk-sensitivity (theta in (0, infty] unifying FreeEnergyReals at theta = 1 and L1 totalBurden at theta -> +infty with theta -> 0+ prior expectation limit), Willems RelDissipative cyclic networks & quadratic small-gain theorem with sharp gamma1*gamma2 > 1 escape counterexample, arbitrary-dimension quantum pure-marginal factorization, commuting density broadcasting and a faithful noncommuting qubit-pair obstruction, and sister L2 (ClassicalL2) & L3 (QuantumL3) models of the one base-norm space.",
+  "scope": "OperationalSpace (Core Kernel II, L0-operational): matrix-free BaseNormSpace, intrinsic split baseNorm & baseDist -> 0-axiom Becoming.Viability.QuasiDist, ContractiveTube -> ScaleTube -> Certificate/Kernel, nonSeparatedCounterexample (strict_pos_not_implies_separated), universal 5-line OperationalChannel.baseNorm_dpi / baseDist_dpi, matrix-free Tier +1 classicality (Effect / Helstrom bound, JointEffectCompatible, OperationalInstrument / InstrumentNonDisturbing -> jointEffectCompatible_of_nonDisturbing_binary, BipartiteComposite / CHSHBounded, StateBroadcastable / no_broadcasting_of_dist_expansion), single-parameter Donsker-Varadhan risk-sensitivity (theta in (0, infty] unifying FreeEnergyReals at theta = 1 and L1 totalBurden at theta -> +infty with theta -> 0+ prior expectation limit), Willems RelDissipative cyclic networks & quadratic small-gain theorem with sharp gamma1*gamma2 > 1 escape counterexample, arbitrary-dimension quantum pure-marginal factorization, full finite-dimensional mixed-state quantum no-broadcasting (commuting sufficiency & Barnum et al. commutation necessity), and sister L2 (ClassicalL2) & L3 (QuantumL3) models of the one base-norm space.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
@@ -1144,8 +1145,8 @@
       "QuantumOperatorLayer.QuantumCommutativeBridge.log": "b71423348c77c48d22fcca3810be55b138c756d2251c47a5365c4891b4b95dde",
       "QuantumOperatorLayer.EvaluativeFirewallBridge.log": "2071ee41e539999774470fd926ee7b76689415ed097584dc4e796e7b003d1bff",
       "QuantumOperatorLayer.log": "ef72d3c055b418a572d8775cc03216ee1b5b4d77673bdd4b8d6e061e9d90976c",
-      "OperationalSpace.PureMarginalFactorization.log": "cb3cd81840d6c7e19f0842769c397a60554d6e6f92d94cb8e3fb3ec64bcf8c92",
-      "OperationalSpace.CommutingBroadcast.log": "2ce01f39275b338a9b8e40176d178dfe5e9b0f17077bc6aa94736a6a411c9b1a",
+      "OperationalSpace.PureMarginalFactorization.log": "f591fbf2c8e70d12ea61095e12285b06247e4db87f7d4b742b2d68254a19006a",
+      "OperationalSpace.CommutingBroadcast.log": "cd9b634d07e5cadd754346cff6a05be5532feb5a1e63b03abe43e98ff2036f04",
       "Becoming.FreeEnergyCounting.log": "b5cb0019e114958b8a5848bc07473051194f5a0dd463d89ca36a859236696ec7",
       "FreeEnergyReals.log": "9339075f179219249a9fd6259fbce8a2a75c227da292c6eebc46e2aa1a3c9cc7",
       "Becoming.BoundedSignificance.log": "daa0799f798f5458ac12844d7f555d0770f1554d77fde08a68649bf0f20d2018",
@@ -1181,306 +1182,306 @@
       "OperationalSpace.DonskerVaradhan.log": "336118041a4aaa0e2b24007475042c0dac8b99920072dd6653c258162bd043f7",
       "OperationalSpace.WillemsDissipative.log": "14229c5b598fc9f565b72564a4b5ceda00ded39a45290b59f2a50872a15d634b",
       "OperationalSpace.Models.ClassicalL2.log": "bc3a986213acf0a3f9dc318ce8f476bf52b937ac76e0d6943313b1d9c9074f1b",
-      "OperationalSpace.Models.QuantumL3.log": "3891a579f59ea1fd14e271eb1d01cc2b1b22a523143682fc3b3efc6c6bf288b6",
+      "OperationalSpace.Models.QuantumL3.log": "1be3b529103f4d8be0a21ed3033b4e496c160eee200a929b38f4a527795d7542",
       "OperationalSpace.DPIAsDissipation.log": "58cd7ffbf0cb088df15ce48ec845786e877119ffd2bd7b0091cbea89b65607c5",
       "OperationalSpace.RelativeEntropyDPI.log": "25a9affe60a0ac3d39d8e86c8ec08661689d5a2b8b885987bda01ce3789ef680",
-      "OperationalSpace.log": "8338e702d2e6355b94ec9eb65529d79e6df46f38b50ea66834360a8a8c70e5c5",
+      "OperationalSpace.log": "e3bcaf64c9efb65549d756931064de4512cc2cabcc18bb1aa2148207e7edf837",
       "OperationalSpaceRealScaleAxiomAudit.log": "a031dd60a097b15673847839bc84e2317d46be66ee0541bcea0c22529d2ac374",
       "OperationalSpaceBaseAxiomAudit.log": "7dc99f23c2ed4696bd939279a63626e66f1e8e187c9bb89230974daed0ac9450",
       "OperationalSpaceClassicalityAxiomAudit.log": "770dc285272639d1731b9437830e969ccbf4506ed574ba9ef4b57a911e697954",
       "OperationalSpaceDonskerVaradhanAxiomAudit.log": "22defc4ba6782dd3d7da9e241155904361f52d5a8f086b5607b0ede72b9caf43",
       "OperationalSpaceWillemsDissipativeAxiomAudit.log": "8d5c0a15c46afd0403158b5ef026f38c5cf4d782bef8007caa0b33d576bf042e",
-      "OperationalSpacePureMarginalFactorizationAxiomAudit.log": "5038ef4472ebe6555e55bd2a025f772aa2754fe093d217a9fdbf435e5dc57836",
-      "OperationalSpaceCommutingBroadcastAxiomAudit.log": "8da07623763c3b07b231548541ea09a3031ae06791aa057c930f79b86db62dcb",
+      "OperationalSpacePureMarginalFactorizationAxiomAudit.log": "0585ea9c1c69db4c0b0c7cb74c3cd82841e781c3fc522a13d399a0481c015ecf",
+      "OperationalSpaceCommutingBroadcastAxiomAudit.log": "0d038e3624af3fc16ee2714033998889ba9746cb542016436e0ad6c655296b43",
       "OperationalSpaceModelsClassicalL2AxiomAudit.log": "253b9b7a16d74cbf792ae1f825c7c53dfd39e74a02b6fee2320cd1b12b597766",
-      "OperationalSpaceModelsQuantumL3AxiomAudit.log": "21f838c6f1dc2023c3e239d81b69b68876a2447b76d95bdac56cc758dbdefab2",
+      "OperationalSpaceModelsQuantumL3AxiomAudit.log": "59bf4e9ccfca6663cd3a484c121980f01c75fbd0fbee4c9317bc3471264be4f3",
       "OperationalSpaceDPIAsDissipationAxiomAudit.log": "f0c8d097c705a6a5650c556210d401d5c957894a9699fa1ef097701ccc17ef52",
       "OperationalSpaceRelativeEntropyDPIAxiomAudit.log": "a5926bc00d1bd7fa3caed7377f2ecfb8318637146ab4c6910c44a68997ab82fe",
-      "OperationalSpaceAxiomAudit.log": "a480ea850378ad4d35ee9ab6b194dbb6b3d6b8c68bf005e93346b589a06129ea",
+      "OperationalSpaceAxiomAudit.log": "042dea5f41a59f9cb57357483b8c2015722bc10614d34c09057e396f9fb85943",
       "OperationalSpaceRealScaleSignatures.log": "5b555b036994fb02e89f08f66bd8c7023dd30e39db3a87f579729843bd1d7b1a",
       "OperationalSpaceBaseSignatures.log": "550e5c0ed84125f9522d63510531c88085ff8eb9b8c029aeb7c32eca21cfbf2c",
       "OperationalSpaceClassicalitySignatures.log": "5ef31598ff4d59120ac9523dfc5e3c90e31a80a0af1d58a9f061e2e226a8dc31",
       "OperationalSpaceDonskerVaradhanSignatures.log": "8d61cdc821da036ef498500db2607d0bf832300c68d27afe873e0244f2aa7b1a",
       "OperationalSpaceWillemsDissipativeSignatures.log": "8603d343b1b1363217abdfb40e9ffd01400a8f285351a2dfb0b12498828404da",
-      "OperationalSpacePureMarginalFactorizationSignatures.log": "a41e6bf42709c3704bc26f46fc69c6e3fda8c60eca09c3f16d8e3072eeb9a724",
-      "OperationalSpaceCommutingBroadcastSignatures.log": "b5a557023de8786a37eb8d76a0793b9bd4f73bc83006f41917b3a7c523400d9d",
+      "OperationalSpacePureMarginalFactorizationSignatures.log": "aae423b0b43067f2e5d2123bfd710f5c55a67bdc165f9bec224714ef02fb4493",
+      "OperationalSpaceCommutingBroadcastSignatures.log": "b18e886b1c0145e4b384aa935c74d05d1ed8737b9e2c9dc85e08835c34e526e1",
       "OperationalSpaceModelsClassicalL2Signatures.log": "b92f5656c84f070e55b1a1d270190a97349f8a1158ee6107d54ff2d27ba8e7dd",
-      "OperationalSpaceModelsQuantumL3Signatures.log": "6760a722b2935be92cc5a0abebb9a8939ebf424845afbd5a31a36f76fbf47b4d",
+      "OperationalSpaceModelsQuantumL3Signatures.log": "5577cd0cf8b05e10bc65b07cbe55970afc28e9f9d62e90019394a74c8b2ebd71",
       "OperationalSpaceDPIAsDissipationSignatures.log": "e2c3082351a65db6e34433b6a174b109d253520f921cffb7bbac7038c32f32b0",
       "OperationalSpaceRelativeEntropyDPISignatures.log": "9f3449ccff200f386ce3b408532766e9a5d1741a779375344f0ecf4b4f6c2c5f",
-      "OperationalSpaceSignatures.log": "3b28d6257377ba92d72d9fec2898312211095411777132709bf561b6a46322f1",
+      "OperationalSpaceSignatures.log": "5a55ad09788a02345b0bbce84b63e3f17f1a2859f367ee76cfa87a007cbdab4b",
       "OperationalSpaceRealScaleEnvAudit.log": "5803272bbfe18505a941df56a2c58a4c48f05c31b3cfda87202762ddedc7dd05",
       "OperationalSpaceBaseEnvAudit.log": "d8b6e2d8d5191d540ceef23b34534a8fa0f62a857d1b7c7b33992faf705511e9",
       "OperationalSpaceClassicalityEnvAudit.log": "dde1ea3bfe475cd42f0e35323dc68141eeb60a408de56386d2af99253ad4b105",
       "OperationalSpaceDonskerVaradhanEnvAudit.log": "0e19cd01add160b927d9fedc8c71f8cb1d806aaf6db49a124d9a35969d1b6d0a",
       "OperationalSpaceWillemsDissipativeEnvAudit.log": "ba0406eddedb849277d0e2f3bb15a30afcd239c81087c2062bec12dfc568a30a",
-      "OperationalSpacePureMarginalFactorizationEnvAudit.log": "9c3ad0cbd4b54a0038d01cfbe3187ef15437df60018aaf33d0f0a8eef29a0025",
-      "OperationalSpaceCommutingBroadcastEnvAudit.log": "7e0ece87e76a04427f494be59e7094d9ba81186e9b3dce2ff7cfb10fc70d4975",
+      "OperationalSpacePureMarginalFactorizationEnvAudit.log": "6e7b285c6c7fa1b9169ef90e5ebbbfc4d3effcd985771932f36a9a1a65d35b65",
+      "OperationalSpaceCommutingBroadcastEnvAudit.log": "9a989d86e9dadab57216093f70b6e84b6657587e059ce9ce43794ad89aed2457",
       "OperationalSpaceModelsClassicalL2EnvAudit.log": "6be1b711cbcc7223c0f09faee419b300f4e11be2e8591450dc5c1109b3085b6f",
-      "OperationalSpaceModelsQuantumL3EnvAudit.log": "085da8ee1d3477070be6eb4a22842f992d796146694757fc2553df230d6f984c",
+      "OperationalSpaceModelsQuantumL3EnvAudit.log": "50bbd41cc55802dff1a47118277053a9bbf236bea51b472e69821b00b387ba47",
       "OperationalSpaceDPIAsDissipationEnvAudit.log": "ac02e63c758cda7ba90af2a625fe235a91982f939ad747dab6b79df39fa58c47",
       "OperationalSpaceRelativeEntropyDPIEnvAudit.log": "8d301982c56868f0d47a97f966ee51f699832a626925a309e98ffd02c70a1560",
-      "OperationalSpaceEnvAudit.log": "c9b8d6e8b0eac97fa67b77f3dcd51faf4d01f5298dc4f059b366330a4148865c"
+      "OperationalSpaceEnvAudit.log": "ac9201aed3e41aed3c0e1ee4d4cee31429187366765ba088ef7aa560f54c7507"
     },
     "seconds": {
-      "version.log": 0.066,
-      "Becoming.Prelude.log": 2.271,
-      "Becoming.CoreHelpers.log": 1.355,
-      "GenerativeCore.log": 1.74,
-      "Becoming.Grammar.log": 1.562,
-      "Becoming.GrammarMap.log": 1.101,
-      "Becoming.GrammarLaws.log": 2.889,
-      "Becoming.Kernel.Modal.log": 1.3,
-      "Becoming.Kernel.DissipativeOpen.log": 2.536,
-      "OperationalSpace.RealScale.log": 10.195,
-      "Becoming.Frame.log": 1.487,
-      "Becoming.PredicateIteration.log": 0.999,
-      "Becoming.CommonResponse.log": 1.938,
-      "Becoming.Kernel.Enriched.log": 1.649,
-      "Becoming.Viability.log": 1.76,
-      "RelationalRenewal.log": 1.318,
-      "Becoming.Amounts.log": 1.052,
-      "Becoming.Renewal.log": 0.537,
-      "Becoming.World.log": 1.49,
-      "Becoming.Witnesses.log": 1.323,
-      "Becoming.Dependence.log": 2.006,
-      "Becoming.Restoration.log": 1.006,
-      "Becoming.Arising.log": 1.834,
-      "Becoming.Flow.log": 3.537,
-      "Becoming.Change.log": 3.596,
-      "Becoming.Evolution.log": 4.496,
-      "Becoming.Population.log": 5.134,
-      "Becoming.Dissipation.log": 5.365,
-      "Becoming.Locality.log": 4.088,
-      "Becoming.Roles.log": 5.115,
-      "Becoming.Reserve.log": 3.154,
-      "Becoming.InAmounts.log": 3.718,
-      "Becoming.Space.log": 3.173,
-      "Becoming.Admission.log": 3.408,
-      "Becoming.Regions.log": 1.978,
-      "Becoming.Retaining.log": 1.976,
-      "Becoming.Continuation.log": 4.032,
-      "Becoming.Clearing.log": 2.398,
-      "Becoming.Metaethics.log": 1.319,
-      "Becoming.EvaluativeIndependence.log": 2.621,
-      "Becoming.Significance.log": 1.646,
-      "OperationalSpace.Base.log": 9.523,
-      "OperationalSpace.Classicality.log": 16.995,
-      "QuantumOperatorLayer.QuantumOperatorBase.log": 17.665,
-      "FiniteProbKrylov.log": 21.892,
-      "Becoming.Recurrence.log": 1.907,
-      "Becoming.Labelled.log": 3.703,
-      "Becoming.Laws.log": 1.344,
-      "Becoming.Joint.log": 4.122,
-      "Becoming.Experiment.log": 2.479,
-      "Becoming.Mechanism.log": 1.808,
-      "Becoming.Unfolding.log": 2.137,
-      "Becoming.Attraction.log": 1.452,
-      "Becoming.Capture.log": 1.847,
-      "Becoming.Branching.log": 3.31,
-      "Becoming.Kernel.Diagonal.log": 1.005,
-      "Becoming.Kernel.FiniteCounting.log": 0.911,
-      "Becoming.Diagonal.log": 1.547,
-      "Becoming.Context.log": 1.293,
-      "Becoming.LevelsRelated.log": 1.807,
-      "Becoming.Interdependence.log": 1.847,
-      "Becoming.Feedback.log": 3.121,
-      "Becoming.Testing.log": 3.29,
-      "Becoming.Selection.log": 2.3,
-      "Becoming.Learning.log": 2.769,
-      "Becoming.Description.log": 3.176,
-      "Becoming.Decidedness.log": 3.191,
-      "Becoming.Refinement.log": 1.485,
-      "Becoming.Identification.log": 28.563,
-      "Becoming.PaceCore.log": 1.984,
-      "Becoming.Pace.log": 1.781,
-      "Becoming.Premises.log": 4.15,
-      "Becoming.Sampling.log": 2.351,
-      "Becoming.Histories.log": 2.648,
-      "Becoming.Likeness.log": 6.453,
-      "Becoming.Joining.log": 3.816,
-      "Becoming.Segmentation.log": 1.123,
-      "Becoming.Granularity.log": 3.16,
-      "InquirySufficiency.log": 1.391,
-      "Becoming.Keeping.log": 2.292,
-      "Becoming.JointKeeping.log": 2.276,
-      "Becoming.Lasting.log": 3.402,
-      "Becoming.Seeking.log": 2.243,
-      "Becoming.SeekingRuns.log": 1.544,
-      "Becoming.Enough.log": 1.471,
-      "Becoming.Settling.log": 2.152,
-      "Becoming.LastChange.log": 2.118,
-      "Becoming.BandRest.log": 1.546,
-      "Becoming.RegimeMargin.log": 7.926,
-      "Becoming.WayStepCore.log": 1.745,
-      "Becoming.MultiScaleViability.log": 7.343,
-      "Becoming.PacedStock.log": 5.038,
-      "Becoming.Weighted.log": 1.791,
-      "Becoming.Typicality.log": 1.486,
-      "Becoming.ConditionalWeights.log": 2.434,
-      "Becoming.Blanket.log": 2.235,
-      "Becoming.Inquiry.log": 0.908,
-      "Becoming.Narrowing.log": 2.165,
-      "Becoming.ShownOrder.log": 0.899,
-      "Becoming.ReadingLoop.log": 2.284,
-      "Becoming.Ideals.log": 6.798,
-      "Becoming.RuleCapture.log": 3.499,
-      "Becoming.LumpingCore.log": 1.277,
-      "Becoming.ClosedCapture.log": 2.69,
-      "Becoming.SelectionTerm.log": 4.512,
-      "Becoming.Integers.log": 0.689,
-      "Becoming.Reproduction.log": 6.885,
-      "Becoming.SelectionLevels.log": 4.652,
-      "Becoming.RuleShaping.log": 2.665,
-      "Becoming.PoolFromCourse.log": 2.507,
-      "Becoming.Response.log": 2.12,
-      "Becoming.Counterfactual.log": 2.002,
-      "Becoming.SelectionGap.log": 1.747,
-      "Becoming.SelectionPoolCore.log": 1.406,
-      "Becoming.SelectionPool.log": 2.023,
-      "Becoming.Openness.log": 2.93,
-      "Becoming.Resolution.log": 4.448,
-      "Becoming.Entropy.log": 4.5,
-      "Becoming.SelectionReach.log": 1.803,
-      "Becoming.DrawnBeyond.log": 7.724,
-      "Becoming.Lexical.log": 2.209,
-      "Becoming.Frontier.log": 2.046,
-      "Becoming.Optimum.log": 15.629,
-      "Becoming.CoupledDrawers.log": 2.55,
-      "Becoming.Horizon.log": 3.101,
-      "Becoming.Distinguishing.log": 1.705,
-      "Becoming.Parting.log": 1.884,
-      "Becoming.Onward.log": 1.788,
-      "Becoming.LawAlongRun.log": 2.345,
-      "Becoming.Extension.log": 1.461,
-      "Becoming.Bundles.log": 1.935,
-      "Becoming.Identity.log": 8.87,
-      "Becoming.Persistence.log": 3.507,
-      "Becoming.ContinuedClasses.log": 3.335,
-      "Becoming.EventualWidening.log": 2.188,
-      "Becoming.ReachableRanges.log": 4.142,
-      "Becoming.TimedResponse.log": 6.452,
-      "Becoming.Undecided.log": 2.469,
-      "Becoming.Junctures.log": 2.397,
-      "Becoming.Learnable.log": 1.469,
-      "Becoming.HistoryLanguages.log": 2.317,
-      "Becoming.HistoryIdeals.log": 2.558,
-      "Becoming.Verification.log": 2.367,
-      "Becoming.LimitVerification.log": 2.935,
-      "Becoming.LearnableRuns.log": 1.47,
-      "Becoming.LearningRuns.log": 2.052,
-      "Becoming.Commuting.log": 2.445,
-      "Becoming.JointPlans.log": 0.712,
-      "Becoming.Exclusion.log": 2.959,
-      "Becoming.Propagation.log": 3.148,
-      "Becoming.Regulation.log": 6.002,
-      "Becoming.SetPointOptimum.log": 3.104,
-      "Becoming.FreeEnergyGuarantees.log": 2.97,
-      "Becoming.Composition.log": 2.378,
-      "Becoming.OpenComposition.log": 9.285,
-      "Becoming.AdaptiveLoops.log": 6.31,
-      "AlignmentReals.log": 25.655,
-      "Becoming.RelSpan.log": 7.775,
-      "Becoming.OplaxHistory.log": 3.832,
-      "Becoming.Readout.log": 2.662,
-      "Becoming.ProjectedLaws.log": 1.818,
-      "Becoming.CausalAbstraction.log": 5.946,
-      "Becoming.PolyCompositionCore.log": 3.647,
-      "Becoming.ContingentPlans.log": 1.059,
-      "Becoming.Actuation.log": 4.984,
-      "Becoming.TreeSearch.log": 4.362,
-      "Becoming.FaultEnvelopes.log": 0.733,
-      "Becoming.Transactions.log": 3.005,
-      "Becoming.Reconfiguration.log": 3.28,
-      "Becoming.PolyComposition.log": 14.34,
-      "Becoming.OplaxHistoryBridges.log": 2.161,
-      "ObservationalFidelity.log": 11.499,
-      "QuantumOperatorLayer.IncompatibleObservables.log": 20.271,
-      "QuantumOperatorLayer.SubalgebraBoundary.log": 45.849,
-      "QuantumOperatorLayer.BellBlindness.log": 27.839,
-      "QuantumOperatorLayer.PetzRecovery.log": 45.131,
-      "QuantumOperatorLayer.QuantumCommutativeBridge.log": 5.557,
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": 14.227,
-      "QuantumOperatorLayer.log": 5.86,
-      "OperationalSpace.PureMarginalFactorization.log": 10.888,
-      "OperationalSpace.CommutingBroadcast.log": 8.694,
-      "Becoming.FreeEnergyCounting.log": 4.621,
-      "FreeEnergyReals.log": 21.079,
-      "Becoming.BoundedSignificance.log": 1.566,
-      "Becoming.ValuationFrames.log": 2.26,
-      "Becoming.Correspondence.log": 2.231,
-      "Becoming.Descent.log": 2.305,
-      "Becoming.Standpoints.log": 1.781,
-      "Becoming.Boundaries.log": 1.806,
-      "Becoming.GroupEnding.log": 2.275,
-      "Becoming.Weightings.log": 7.724,
-      "Becoming.StrainWorldCore.log": 2.301,
-      "Becoming.DownstreamFirewall.log": 1.277,
-      "Becoming.CausalConeDownstream.log": 2.764,
-      "Becoming.StrainWorldConeBridge.log": 1.887,
-      "Becoming.EndogenousDetectionRace.log": 9.252,
-      "Becoming.EndogenousHeadroomDP.log": 2.168,
-      "Becoming.RevisionRoutes.log": 1.278,
-      "Becoming.RevisionPlans.log": 3.062,
-      "Becoming.HeldForReading.log": 2.844,
-      "Becoming.PremiseRecognition.log": 2.736,
-      "Becoming.HandoffOptionEntry.log": 2.174,
-      "Becoming.OpenEndedComposition.log": 3.933,
-      "Becoming.PulseSiteCapDiscovery.log": 1.669,
-      "Becoming.DynamicSiteCapDiscovery.log": 1.99,
-      "Becoming.IntegerOrder.log": 1.272,
-      "Becoming.Acceptance.log": 1.62,
-      "Becoming.ControlKernel.log": 2.477,
-      "Becoming.GuardHorizon.log": 4.114,
-      "Becoming.Stock.log": 3.337,
-      "Becoming.Revision.log": 1.791,
-      "Becoming.OpenedCorrection.log": 1.275,
-      "GenerativeViability.Core.log": 5.471,
-      "OperationalSpace.DonskerVaradhan.log": 14.613,
-      "OperationalSpace.WillemsDissipative.log": 16.358,
-      "OperationalSpace.Models.ClassicalL2.log": 17.698,
-      "OperationalSpace.Models.QuantumL3.log": 12.337,
-      "OperationalSpace.DPIAsDissipation.log": 13.716,
-      "OperationalSpace.RelativeEntropyDPI.log": 10.312,
-      "OperationalSpace.log": 10.311,
-      "OperationalSpaceRealScaleAxiomAudit.log": 9.217,
-      "OperationalSpaceBaseAxiomAudit.log": 12.72,
-      "OperationalSpaceClassicalityAxiomAudit.log": 7.73,
-      "OperationalSpaceDonskerVaradhanAxiomAudit.log": 8.765,
-      "OperationalSpaceWillemsDissipativeAxiomAudit.log": 5.134,
-      "OperationalSpacePureMarginalFactorizationAxiomAudit.log": 6.221,
-      "OperationalSpaceCommutingBroadcastAxiomAudit.log": 5.69,
-      "OperationalSpaceModelsClassicalL2AxiomAudit.log": 11.814,
-      "OperationalSpaceModelsQuantumL3AxiomAudit.log": 10.416,
-      "OperationalSpaceDPIAsDissipationAxiomAudit.log": 10.596,
-      "OperationalSpaceRelativeEntropyDPIAxiomAudit.log": 8.069,
-      "OperationalSpaceAxiomAudit.log": 18.031,
-      "OperationalSpaceRealScaleSignatures.log": 8.986,
-      "OperationalSpaceBaseSignatures.log": 7.372,
-      "OperationalSpaceClassicalitySignatures.log": 11.642,
-      "OperationalSpaceDonskerVaradhanSignatures.log": 8.789,
-      "OperationalSpaceWillemsDissipativeSignatures.log": 5.626,
-      "OperationalSpacePureMarginalFactorizationSignatures.log": 6.249,
-      "OperationalSpaceCommutingBroadcastSignatures.log": 5.728,
-      "OperationalSpaceModelsClassicalL2Signatures.log": 11.926,
-      "OperationalSpaceModelsQuantumL3Signatures.log": 10.55,
-      "OperationalSpaceDPIAsDissipationSignatures.log": 10.773,
-      "OperationalSpaceRelativeEntropyDPISignatures.log": 8.068,
-      "OperationalSpaceSignatures.log": 17.877,
-      "OperationalSpaceRealScaleEnvAudit.log": 7.493,
-      "OperationalSpaceBaseEnvAudit.log": 8.473,
-      "OperationalSpaceClassicalityEnvAudit.log": 12.393,
-      "OperationalSpaceDonskerVaradhanEnvAudit.log": 8.264,
-      "OperationalSpaceWillemsDissipativeEnvAudit.log": 5.26,
-      "OperationalSpacePureMarginalFactorizationEnvAudit.log": 6.712,
-      "OperationalSpaceCommutingBroadcastEnvAudit.log": 6.378,
-      "OperationalSpaceModelsClassicalL2EnvAudit.log": 13.042,
-      "OperationalSpaceModelsQuantumL3EnvAudit.log": 18.21,
-      "OperationalSpaceDPIAsDissipationEnvAudit.log": 9.81,
-      "OperationalSpaceRelativeEntropyDPIEnvAudit.log": 9.123,
-      "OperationalSpaceEnvAudit.log": 19.515
+      "version.log": 0.055,
+      "Becoming.Prelude.log": 2.038,
+      "Becoming.CoreHelpers.log": 0.859,
+      "GenerativeCore.log": 1.984,
+      "Becoming.Grammar.log": 1.669,
+      "Becoming.GrammarMap.log": 0.822,
+      "Becoming.GrammarLaws.log": 2.43,
+      "Becoming.Kernel.Modal.log": 0.99,
+      "Becoming.Kernel.DissipativeOpen.log": 1.489,
+      "OperationalSpace.RealScale.log": 11.453,
+      "Becoming.Frame.log": 1.071,
+      "Becoming.PredicateIteration.log": 0.904,
+      "Becoming.CommonResponse.log": 1.071,
+      "Becoming.Kernel.Enriched.log": 1.084,
+      "Becoming.Viability.log": 1.62,
+      "RelationalRenewal.log": 1.498,
+      "Becoming.Amounts.log": 0.888,
+      "Becoming.Renewal.log": 0.628,
+      "Becoming.World.log": 0.865,
+      "Becoming.Witnesses.log": 0.667,
+      "Becoming.Dependence.log": 1.612,
+      "Becoming.Restoration.log": 1.09,
+      "Becoming.Arising.log": 1.497,
+      "Becoming.Flow.log": 2.217,
+      "Becoming.Change.log": 1.317,
+      "Becoming.Evolution.log": 2.663,
+      "Becoming.Population.log": 2.776,
+      "Becoming.Dissipation.log": 2.575,
+      "Becoming.Locality.log": 2.763,
+      "Becoming.Roles.log": 3.272,
+      "Becoming.Reserve.log": 3.841,
+      "Becoming.InAmounts.log": 3.791,
+      "Becoming.Space.log": 1.975,
+      "Becoming.Admission.log": 1.857,
+      "Becoming.Regions.log": 1.707,
+      "Becoming.Retaining.log": 1.464,
+      "Becoming.Continuation.log": 3.797,
+      "Becoming.Clearing.log": 1.113,
+      "Becoming.Metaethics.log": 0.985,
+      "Becoming.EvaluativeIndependence.log": 1.403,
+      "Becoming.Significance.log": 1.371,
+      "OperationalSpace.Base.log": 42.238,
+      "OperationalSpace.Classicality.log": 15.391,
+      "QuantumOperatorLayer.QuantumOperatorBase.log": 38.529,
+      "FiniteProbKrylov.log": 38.584,
+      "Becoming.Recurrence.log": 0.961,
+      "Becoming.Labelled.log": 2.021,
+      "Becoming.Laws.log": 0.726,
+      "Becoming.Joint.log": 1.27,
+      "Becoming.Experiment.log": 2.061,
+      "Becoming.Mechanism.log": 0.949,
+      "Becoming.Unfolding.log": 1.774,
+      "Becoming.Attraction.log": 0.977,
+      "Becoming.Capture.log": 1.889,
+      "Becoming.Branching.log": 2.115,
+      "Becoming.Kernel.Diagonal.log": 0.74,
+      "Becoming.Kernel.FiniteCounting.log": 0.777,
+      "Becoming.Diagonal.log": 1.071,
+      "Becoming.Context.log": 1.018,
+      "Becoming.LevelsRelated.log": 0.79,
+      "Becoming.Interdependence.log": 1.505,
+      "Becoming.Feedback.log": 1.868,
+      "Becoming.Testing.log": 3.381,
+      "Becoming.Selection.log": 2.898,
+      "Becoming.Learning.log": 2.289,
+      "Becoming.Description.log": 1.211,
+      "Becoming.Decidedness.log": 2.33,
+      "Becoming.Refinement.log": 1.058,
+      "Becoming.Identification.log": 18.773,
+      "Becoming.PaceCore.log": 1.686,
+      "Becoming.Pace.log": 1.707,
+      "Becoming.Premises.log": 2.227,
+      "Becoming.Sampling.log": 1.725,
+      "Becoming.Histories.log": 1.827,
+      "Becoming.Likeness.log": 5.568,
+      "Becoming.Joining.log": 2.537,
+      "Becoming.Segmentation.log": 1.326,
+      "Becoming.Granularity.log": 3.742,
+      "InquirySufficiency.log": 1.137,
+      "Becoming.Keeping.log": 1.775,
+      "Becoming.JointKeeping.log": 1.652,
+      "Becoming.Lasting.log": 3.134,
+      "Becoming.Seeking.log": 1.468,
+      "Becoming.SeekingRuns.log": 1.236,
+      "Becoming.Enough.log": 1.002,
+      "Becoming.Settling.log": 1.624,
+      "Becoming.LastChange.log": 2.194,
+      "Becoming.BandRest.log": 0.984,
+      "Becoming.RegimeMargin.log": 5.011,
+      "Becoming.WayStepCore.log": 2.426,
+      "Becoming.MultiScaleViability.log": 4.739,
+      "Becoming.PacedStock.log": 6.601,
+      "Becoming.Weighted.log": 1.605,
+      "Becoming.Typicality.log": 1.405,
+      "Becoming.ConditionalWeights.log": 1.809,
+      "Becoming.Blanket.log": 1.654,
+      "Becoming.Inquiry.log": 0.791,
+      "Becoming.Narrowing.log": 1.677,
+      "Becoming.ShownOrder.log": 0.799,
+      "Becoming.ReadingLoop.log": 3.286,
+      "Becoming.Ideals.log": 1.916,
+      "Becoming.RuleCapture.log": 1.867,
+      "Becoming.LumpingCore.log": 1.169,
+      "Becoming.ClosedCapture.log": 2.811,
+      "Becoming.SelectionTerm.log": 1.391,
+      "Becoming.Integers.log": 0.727,
+      "Becoming.Reproduction.log": 3.477,
+      "Becoming.SelectionLevels.log": 4.336,
+      "Becoming.RuleShaping.log": 1.471,
+      "Becoming.PoolFromCourse.log": 2.43,
+      "Becoming.Response.log": 1.949,
+      "Becoming.Counterfactual.log": 1.503,
+      "Becoming.SelectionGap.log": 1.394,
+      "Becoming.SelectionPoolCore.log": 1.073,
+      "Becoming.SelectionPool.log": 1.317,
+      "Becoming.Openness.log": 2.739,
+      "Becoming.Resolution.log": 4.557,
+      "Becoming.Entropy.log": 2.599,
+      "Becoming.SelectionReach.log": 1.09,
+      "Becoming.DrawnBeyond.log": 1.978,
+      "Becoming.Lexical.log": 2.169,
+      "Becoming.Frontier.log": 1.382,
+      "Becoming.Optimum.log": 12.567,
+      "Becoming.CoupledDrawers.log": 1.88,
+      "Becoming.Horizon.log": 1.497,
+      "Becoming.Distinguishing.log": 1.489,
+      "Becoming.Parting.log": 2.077,
+      "Becoming.Onward.log": 2.564,
+      "Becoming.LawAlongRun.log": 1.826,
+      "Becoming.Extension.log": 1.546,
+      "Becoming.Bundles.log": 1.517,
+      "Becoming.Identity.log": 5.338,
+      "Becoming.Persistence.log": 2.192,
+      "Becoming.ContinuedClasses.log": 2.597,
+      "Becoming.EventualWidening.log": 1.264,
+      "Becoming.ReachableRanges.log": 4.588,
+      "Becoming.TimedResponse.log": 1.49,
+      "Becoming.Undecided.log": 1.804,
+      "Becoming.Junctures.log": 1.511,
+      "Becoming.Learnable.log": 1.304,
+      "Becoming.HistoryLanguages.log": 1.362,
+      "Becoming.HistoryIdeals.log": 2.693,
+      "Becoming.Verification.log": 2.842,
+      "Becoming.LimitVerification.log": 1.705,
+      "Becoming.LearnableRuns.log": 2.0,
+      "Becoming.LearningRuns.log": 2.182,
+      "Becoming.Commuting.log": 1.031,
+      "Becoming.JointPlans.log": 0.694,
+      "Becoming.Exclusion.log": 2.072,
+      "Becoming.Propagation.log": 2.241,
+      "Becoming.Regulation.log": 3.148,
+      "Becoming.SetPointOptimum.log": 2.162,
+      "Becoming.FreeEnergyGuarantees.log": 2.434,
+      "Becoming.Composition.log": 1.69,
+      "Becoming.OpenComposition.log": 7.656,
+      "Becoming.AdaptiveLoops.log": 5.739,
+      "AlignmentReals.log": 35.666,
+      "Becoming.RelSpan.log": 2.506,
+      "Becoming.OplaxHistory.log": 1.763,
+      "Becoming.Readout.log": 1.896,
+      "Becoming.ProjectedLaws.log": 1.3,
+      "Becoming.CausalAbstraction.log": 4.463,
+      "Becoming.PolyCompositionCore.log": 2.324,
+      "Becoming.ContingentPlans.log": 1.38,
+      "Becoming.Actuation.log": 2.856,
+      "Becoming.TreeSearch.log": 1.808,
+      "Becoming.FaultEnvelopes.log": 0.857,
+      "Becoming.Transactions.log": 3.449,
+      "Becoming.Reconfiguration.log": 2.163,
+      "Becoming.PolyComposition.log": 10.759,
+      "Becoming.OplaxHistoryBridges.log": 2.492,
+      "ObservationalFidelity.log": 21.714,
+      "QuantumOperatorLayer.IncompatibleObservables.log": 14.365,
+      "QuantumOperatorLayer.SubalgebraBoundary.log": 42.784,
+      "QuantumOperatorLayer.BellBlindness.log": 23.409,
+      "QuantumOperatorLayer.PetzRecovery.log": 41.33,
+      "QuantumOperatorLayer.QuantumCommutativeBridge.log": 11.902,
+      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": 17.78,
+      "QuantumOperatorLayer.log": 8.032,
+      "OperationalSpace.PureMarginalFactorization.log": 34.272,
+      "OperationalSpace.CommutingBroadcast.log": 60.331,
+      "Becoming.FreeEnergyCounting.log": 3.346,
+      "FreeEnergyReals.log": 19.412,
+      "Becoming.BoundedSignificance.log": 1.597,
+      "Becoming.ValuationFrames.log": 1.029,
+      "Becoming.Correspondence.log": 2.001,
+      "Becoming.Descent.log": 1.743,
+      "Becoming.Standpoints.log": 1.841,
+      "Becoming.Boundaries.log": 1.076,
+      "Becoming.GroupEnding.log": 1.73,
+      "Becoming.Weightings.log": 8.491,
+      "Becoming.StrainWorldCore.log": 4.164,
+      "Becoming.DownstreamFirewall.log": 0.836,
+      "Becoming.CausalConeDownstream.log": 3.13,
+      "Becoming.StrainWorldConeBridge.log": 1.096,
+      "Becoming.EndogenousDetectionRace.log": 6.611,
+      "Becoming.EndogenousHeadroomDP.log": 2.911,
+      "Becoming.RevisionRoutes.log": 0.736,
+      "Becoming.RevisionPlans.log": 2.508,
+      "Becoming.HeldForReading.log": 2.247,
+      "Becoming.PremiseRecognition.log": 2.273,
+      "Becoming.HandoffOptionEntry.log": 2.208,
+      "Becoming.OpenEndedComposition.log": 3.177,
+      "Becoming.PulseSiteCapDiscovery.log": 1.597,
+      "Becoming.DynamicSiteCapDiscovery.log": 1.43,
+      "Becoming.IntegerOrder.log": 0.579,
+      "Becoming.Acceptance.log": 1.11,
+      "Becoming.ControlKernel.log": 2.915,
+      "Becoming.GuardHorizon.log": 2.43,
+      "Becoming.Stock.log": 2.742,
+      "Becoming.Revision.log": 1.794,
+      "Becoming.OpenedCorrection.log": 1.134,
+      "GenerativeViability.Core.log": 3.797,
+      "OperationalSpace.DonskerVaradhan.log": 13.724,
+      "OperationalSpace.WillemsDissipative.log": 18.609,
+      "OperationalSpace.Models.ClassicalL2.log": 20.121,
+      "OperationalSpace.Models.QuantumL3.log": 37.422,
+      "OperationalSpace.DPIAsDissipation.log": 16.491,
+      "OperationalSpace.RelativeEntropyDPI.log": 11.021,
+      "OperationalSpace.log": 9.92,
+      "OperationalSpaceRealScaleAxiomAudit.log": 6.074,
+      "OperationalSpaceBaseAxiomAudit.log": 14.905,
+      "OperationalSpaceClassicalityAxiomAudit.log": 15.199,
+      "OperationalSpaceDonskerVaradhanAxiomAudit.log": 11.497,
+      "OperationalSpaceWillemsDissipativeAxiomAudit.log": 5.715,
+      "OperationalSpacePureMarginalFactorizationAxiomAudit.log": 26.074,
+      "OperationalSpaceCommutingBroadcastAxiomAudit.log": 10.021,
+      "OperationalSpaceModelsClassicalL2AxiomAudit.log": 16.254,
+      "OperationalSpaceModelsQuantumL3AxiomAudit.log": 27.546,
+      "OperationalSpaceDPIAsDissipationAxiomAudit.log": 9.046,
+      "OperationalSpaceRelativeEntropyDPIAxiomAudit.log": 12.821,
+      "OperationalSpaceAxiomAudit.log": 6.682,
+      "OperationalSpaceRealScaleSignatures.log": 10.875,
+      "OperationalSpaceBaseSignatures.log": 14.545,
+      "OperationalSpaceClassicalitySignatures.log": 9.213,
+      "OperationalSpaceDonskerVaradhanSignatures.log": 11.608,
+      "OperationalSpaceWillemsDissipativeSignatures.log": 5.316,
+      "OperationalSpacePureMarginalFactorizationSignatures.log": 26.117,
+      "OperationalSpaceCommutingBroadcastSignatures.log": 10.362,
+      "OperationalSpaceModelsClassicalL2Signatures.log": 15.452,
+      "OperationalSpaceModelsQuantumL3Signatures.log": 27.707,
+      "OperationalSpaceDPIAsDissipationSignatures.log": 7.883,
+      "OperationalSpaceRelativeEntropyDPISignatures.log": 27.253,
+      "OperationalSpaceSignatures.log": 6.598,
+      "OperationalSpaceRealScaleEnvAudit.log": 10.439,
+      "OperationalSpaceBaseEnvAudit.log": 17.133,
+      "OperationalSpaceClassicalityEnvAudit.log": 9.702,
+      "OperationalSpaceDonskerVaradhanEnvAudit.log": 11.133,
+      "OperationalSpaceWillemsDissipativeEnvAudit.log": 5.874,
+      "OperationalSpacePureMarginalFactorizationEnvAudit.log": 43.901,
+      "OperationalSpaceCommutingBroadcastEnvAudit.log": 7.165,
+      "OperationalSpaceModelsClassicalL2EnvAudit.log": 16.628,
+      "OperationalSpaceModelsQuantumL3EnvAudit.log": 31.047,
+      "OperationalSpaceDPIAsDissipationEnvAudit.log": 8.428,
+      "OperationalSpaceRelativeEntropyDPIEnvAudit.log": 31.446,
+      "OperationalSpaceEnvAudit.log": 7.318
     },
-    "wall_seconds": 279.868
+    "wall_seconds": 330.94
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -1488,8 +1489,10 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "consequence-duality/dual-gluing-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1498,17 +1501,42 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
       "interface-bits/interface-bits-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
+      "open-ontology/open-ontology-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -1553,6 +1581,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1742,6 +1771,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "systems-complexity/analysis/adaptive-verification.json",
@@ -1852,6 +1882,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1905,6 +1936,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1958,6 +1990,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1969,7 +2002,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
@@ -1978,16 +2013,41 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
+      "open-ontology/open-ontology-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -2031,6 +2091,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2084,6 +2145,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2131,6 +2193,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2177,6 +2240,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2223,6 +2287,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2269,6 +2334,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2360,6 +2426,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
@@ -2423,6 +2490,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2479,6 +2547,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2535,6 +2604,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2587,6 +2657,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2643,6 +2714,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2699,6 +2771,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2755,6 +2828,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2807,6 +2881,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2861,6 +2936,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2919,6 +2995,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
@@ -2979,6 +3056,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3033,6 +3111,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3087,6 +3166,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3141,6 +3221,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3195,6 +3276,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3245,6 +3327,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3299,6 +3382,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3355,6 +3439,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -3409,6 +3494,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3455,6 +3541,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3501,6 +3588,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3551,6 +3639,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3578,6 +3667,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3602,6 +3692,7 @@
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3625,6 +3716,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3722,6 +3814,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3771,6 +3864,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3816,6 +3910,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -3866,6 +3961,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3919,6 +4015,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -3968,6 +4065,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4019,6 +4117,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -4065,6 +4164,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4119,6 +4219,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -4174,6 +4275,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -4219,6 +4321,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4262,6 +4365,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4306,6 +4410,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4355,6 +4460,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -4402,6 +4508,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4452,6 +4559,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4498,6 +4606,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4544,6 +4653,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4595,6 +4705,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -4642,6 +4753,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4684,6 +4796,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4726,6 +4839,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4770,6 +4884,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4817,6 +4932,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4857,6 +4973,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4897,6 +5014,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4944,6 +5062,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -4988,6 +5107,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -5038,6 +5158,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -5083,6 +5204,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -5127,6 +5249,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5178,6 +5301,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-ethics/generative-capacity/machine-instances-verification.json",
@@ -5218,6 +5342,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5325,6 +5450,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "systems-complexity/analysis/continuation-correspondence-verification.json",
       "universal-ethics/generative-capacity/copying-instances-verification.json",
@@ -5370,6 +5496,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5413,6 +5540,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5459,6 +5587,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -5507,6 +5636,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -5550,6 +5680,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -5598,6 +5729,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -5646,6 +5778,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -5692,6 +5825,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -5733,6 +5867,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -5774,6 +5909,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -5814,6 +5950,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5852,6 +5989,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5890,6 +6028,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5935,6 +6074,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -5980,6 +6120,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6018,6 +6159,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6058,6 +6200,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6128,6 +6271,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/copying-instances-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -6172,6 +6316,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6212,6 +6357,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -6248,6 +6394,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6292,6 +6439,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -6328,6 +6476,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6364,6 +6513,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6399,6 +6549,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6439,6 +6590,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6479,6 +6631,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6518,6 +6671,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6553,6 +6707,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -6677,6 +6832,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -6723,6 +6879,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -7452,6 +7609,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -7776,6 +7934,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -8460,6 +8619,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -8562,6 +8722,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -8595,6 +8756,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -8628,6 +8790,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -8660,6 +8823,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -8692,6 +8856,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -8724,6 +8889,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9171,7 +9337,8 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json"
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json"
     ],
     "FreeEnergyReals": [
       "becoming-reals/becoming-reals-verification.json",
@@ -9182,7 +9349,8 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json"
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json"
     ],
     "Becoming.BoundedSignificance": [
       "becoming/becoming-verification.json",
@@ -9197,6 +9365,7 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
@@ -9224,6 +9393,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9253,6 +9423,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -9281,6 +9452,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9308,6 +9480,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9324,6 +9497,7 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
@@ -9338,6 +9512,7 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.Weightings": [
@@ -9347,6 +9522,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.StrainWorldCore": [
@@ -9356,6 +9532,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.DownstreamFirewall": [
@@ -9365,6 +9542,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9375,6 +9553,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9385,6 +9564,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.EndogenousDetectionRace": [
@@ -9394,6 +9574,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.EndogenousHeadroomDP": [
@@ -9403,6 +9584,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.RevisionRoutes": [
@@ -9429,6 +9611,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9456,6 +9639,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9479,6 +9663,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9502,6 +9687,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9525,6 +9711,7 @@
       "layer-joins/sharp-compatibility-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9535,6 +9722,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -9545,6 +9733,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.DynamicSiteCapDiscovery": [
@@ -9554,6 +9743,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.IntegerOrder": [
@@ -9569,6 +9759,7 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
@@ -9585,6 +9776,7 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
@@ -9595,6 +9787,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.GuardHorizon": [
@@ -9604,6 +9797,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.Stock": [
@@ -9613,6 +9807,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ],
     "Becoming.Revision": [
@@ -9628,6 +9823,7 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
@@ -9643,6 +9839,7 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
@@ -9652,6 +9849,7 @@
       "generative-viability/generative-viability-verification.json",
       "open-ontology/open-ontology-verification.json",
       "probabilistic-learning/hedge-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
     ]
   },
@@ -9725,7 +9923,7 @@
       ]
     },
     "OperationalSpace.CommutingBroadcast": {
-      "module_constants": 10,
+      "module_constants": 189,
       "source_private_declarations": 0,
       "compiler_private_constants": 0,
       "axioms": [
@@ -12465,7 +12663,7 @@
     {
       "module": "OperationalSpace.CommutingBroadcast",
       "layer": "L0-operational",
-      "theorems": 6,
+      "theorems": 58,
       "declarations": [
         {
           "kind": "theorem",
@@ -12498,6 +12696,238 @@
         {
           "kind": "theorem",
           "name": "OperationalSpace.Quantum.commuting_density_broadcastable"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.commuting_hermitian_joint_basis"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.Quantum.diagConjugate"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_isHermitian"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_psd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_add"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_sub"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_smul"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_mul"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_trace"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.Quantum.basisUnitary"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.basisUnitary_isUnitary"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.basisUnitary_apply"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.basisUnitary_conjTranspose_mulVec"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_basis_mulVec"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_eq_of_eigenvectors"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_conj_unitary"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_eq_zero_of_psd_trace_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_proj_range_eq_span"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_proj_finrank"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_proj_trace_re"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.Quantum.midpointDensity"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.midpointDensity_mat"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.midpointDensity_sub_left_psd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.midpointDensity_sub_right_psd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.midpointDensity_broadcast_marginals"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.Quantum.heisenbergLeft"
+        },
+        {
+          "kind": "def",
+          "name": "OperationalSpace.Quantum.heisenbergRight"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.heisenbergLeft_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.heisenbergRight_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.heisenbergLeft_sub"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.heisenbergRight_sub"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.heisenbergLeft_psd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.heisenbergRight_psd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.trace_mul_kronecker_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.trace_mul_one_kronecker"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.trace_mul_heisenbergLeft"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.trace_mul_heisenbergRight"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.trace_mul_conj_idem"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.support_mul_of_dominated"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.heisenberg_support_fixed"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.eq_zero_of_conjTranspose_mul_self_eq_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.kraus_intertwine_of_fixed_heisenbergLeft"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.kraus_intertwine_of_fixed_heisenbergRight"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.commute_of_fixed_heisenberg"
+        },
+        {
+          "kind": "structure",
+          "name": "OperationalSpace.Quantum.SpectralSplit"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_quadForm_re"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_quadForm_pos_of_proj"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.diagConjugate_quadForm_neg_of_proj"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.exists_spectralSplit"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.spectralSplit_fixed_dual"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.commute_of_spectralSplit_family"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.spectralSplit_nested"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.commute_of_support_triple"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.exists_support_triple"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.commute_of_broadcastable"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.no_broadcasting_noncommuting"
+        },
+        {
+          "kind": "theorem",
+          "name": "OperationalSpace.Quantum.quantum_broadcastable_iff_commute"
         }
       ],
       "axiom_dependencies": {
@@ -12540,9 +12970,299 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
+        ],
+        "OperationalSpace.Quantum.commuting_hermitian_joint_basis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_isHermitian": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_psd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_smul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_trace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.basisUnitary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.basisUnitary_isUnitary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.basisUnitary_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.basisUnitary_conjTranspose_mulVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_basis_mulVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_eq_of_eigenvectors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_conj_unitary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_eq_zero_of_psd_trace_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_proj_range_eq_span": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_proj_finrank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_proj_trace_re": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.midpointDensity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.midpointDensity_mat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.midpointDensity_sub_left_psd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.midpointDensity_sub_right_psd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.midpointDensity_broadcast_marginals": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergLeft": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergRight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergLeft_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergRight_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergLeft_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergRight_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergLeft_psd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenbergRight_psd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.trace_mul_kronecker_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.trace_mul_one_kronecker": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.trace_mul_heisenbergLeft": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.trace_mul_heisenbergRight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.trace_mul_conj_idem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.support_mul_of_dominated": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.heisenberg_support_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.eq_zero_of_conjTranspose_mul_self_eq_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.kraus_intertwine_of_fixed_heisenbergLeft": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.kraus_intertwine_of_fixed_heisenbergRight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.commute_of_fixed_heisenberg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.SpectralSplit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_quadForm_re": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_quadForm_pos_of_proj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.diagConjugate_quadForm_neg_of_proj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.exists_spectralSplit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.spectralSplit_fixed_dual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.commute_of_spectralSplit_family": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.spectralSplit_nested": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.commute_of_support_triple": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.exists_support_triple": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.commute_of_broadcastable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.no_broadcasting_noncommuting": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Quantum.quantum_broadcastable_iff_commute": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       },
-      "environment_constants": 10,
+      "environment_constants": 189,
       "kernel_checked": true
     },
     {
@@ -13996,7 +14716,6 @@
     "Becoming.Kernel.DissipativeOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Enriched.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.FiniteCounting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.Modal.lean": "62f503d6ee17e05a0898fa397ce75f86e8259ba9e2e10f1e1af718c6cc9f6aaa",
     "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Labelled.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LastChange.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -14035,7 +14754,6 @@
     "Becoming.PoolFromCourse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Population.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PredicateIteration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Prelude.lean": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PremiseRecognition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Premises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -14108,15 +14826,18 @@
     "ObservationalFidelity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Classicality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OperationalSpace.CommutingBroadcast.lean": "488d7d3614be9c98a6862662b5b96b68b174399f31375a920e8ba34bbf826578",
     "OperationalSpace.CommutingBroadcast.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.DPIAsDissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.DonskerVaradhan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Models.ClassicalL2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Models.QuantumL3.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OperationalSpace.PureMarginalFactorization.lean": "8b4334ac740a82e7c5c7c62377ba5c2433a030da2415540848dc22982c788778",
     "OperationalSpace.PureMarginalFactorization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.RealScale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.RelativeEntropyDPI.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.WillemsDissipative.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OperationalSpace.lean": "0d3c12325ff704c5c211c9397fe2fe579b031ff9676737e6e86f20dda486b7de",
     "OperationalSpace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpaceAxiomAudit.lean": "9fc44f38ae36cb46bf37fcf5ff16c8db1b28f709f3c2c0adbd32ae00af1eccbc",
     "OperationalSpaceAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -14132,12 +14853,12 @@
     "OperationalSpaceClassicalityEnvAudit.log": "a60b34468f902ad96a06070b7a3758af15c6d0edb3c86409111d297513c496ce",
     "OperationalSpaceClassicalitySignatures.lean": "f8d73e060238b910eed1e18e3603058d0ee91fc5882a68b096af92509323c369",
     "OperationalSpaceClassicalitySignatures.log": "430c685708375c323b343f240f5471dbf45c6409a2546a998375955b50d4f570",
-    "OperationalSpaceCommutingBroadcastAxiomAudit.lean": "b354d612b5aebf9a44da399cf4f11eb178830f8f7d841d2ced2b7dcfae244c56",
-    "OperationalSpaceCommutingBroadcastAxiomAudit.log": "2dce832100a233ce2942bed2912b64d681c6550aca512b6dfc487d10d8aca139",
+    "OperationalSpaceCommutingBroadcastAxiomAudit.lean": "add528ea16ec8114b33e6597432af64f9a2f4d2f075ddbf45385e33cd694aace",
+    "OperationalSpaceCommutingBroadcastAxiomAudit.log": "1232c6110237d383242474ca60c5d4095b66042c2614d334802553ff5c5ad4b7",
     "OperationalSpaceCommutingBroadcastEnvAudit.lean": "7d73793d8450257c2a861d86784b12fa9548d32b90ab5b098c6056973c7f1dd9",
-    "OperationalSpaceCommutingBroadcastEnvAudit.log": "9144eea8330851b37e45e605e7a13721e70e97e47543d8dcaf7bb5d6ab4088bb",
-    "OperationalSpaceCommutingBroadcastSignatures.lean": "025e763300c5bc59e186625e631156bf5921d0bf0e6289bca8abda4f91308b46",
-    "OperationalSpaceCommutingBroadcastSignatures.log": "d64dec4a49de1db4f9d04706229854d35e5e6caa38c1445ba5c025fffde6f497",
+    "OperationalSpaceCommutingBroadcastEnvAudit.log": "70ab48f3e2ec91ea871af2df4b8fbafef968c340f838b4caba3c92de5564d501",
+    "OperationalSpaceCommutingBroadcastSignatures.lean": "e71572f8258ec163b969362d71c97890fec7a48d7375c880c2e38376fac3cd14",
+    "OperationalSpaceCommutingBroadcastSignatures.log": "c18b213b74dde48ef821d92d590719bf13c434249539b0089ea67d5bcc6e53aa",
     "OperationalSpaceDPIAsDissipationAxiomAudit.lean": "a4baf9682203df00afe237c63a540f3f78585218ab752bf8997695390b6d0069",
     "OperationalSpaceDPIAsDissipationAxiomAudit.log": "df6525cadebf1b01de818c1f89685206ce679f454acd24233d2019ddb312eedf",
     "OperationalSpaceDPIAsDissipationEnvAudit.lean": "101710ea8f20158d064a956d7d09b4fd8b77b3f6522eb7008aca1c74f55ea536",
@@ -14199,8 +14920,8 @@
     "QuantumOperatorLayer.SubalgebraBoundary.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "0a2a885bc3dea5416a1f22008fac966a665d7cf82b84daf56de50e6c3ca89a4c",
-    "check_operational_space.py": "ca8b0d00594c14cf47d3981e31d5e5dc0d88a2e886c293906608bb4bfbcb717f",
+    "check_becoming.py": "33a538c2ae6c79d823ddfc2b80505f3b9f070f961b0f9691fa953d150bc52a13",
+    "check_operational_space.py": "28cdd0cc26b13cdc274e134f14aa6e55223d3f7314e73bcf9418636c81dfad8d",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
