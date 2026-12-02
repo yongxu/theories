@@ -3,6 +3,7 @@ import Becoming.MultiScaleViability
 import Becoming.Undecided
 import Becoming.OplaxHistory
 import Becoming.Standpoints
+import Becoming.FinitePrefixFirewall
 
 /-!
 # Premise Recognition Envelope, Graded-Slack Safe Handoff, and Three-Class Refutability
@@ -1382,10 +1383,12 @@ theorem no_green_light_from_agreement {S Obs : Type}
       monitorVerdict m (tracePrefix (upStreamOf obs trBad) t) = .u ∧
       monitorVerdict m (tracePrefix (upStreamOf obs trBad) t) ≠ .t := by
   intro t ht
-  have hpass : m.refutes (tracePrefix (upStreamOf obs trGood) t) = false := hsound trGood t hGood
   have hpref : tracePrefix (upStreamOf obs trGood) t = tracePrefix (upStreamOf obs trBad) t :=
     tracePrefix_eq_of_agree fun j hj => hAgree j (Nat.le_trans hj ht)
-  have hfalse : m.refutes (tracePrefix (upStreamOf obs trBad) t) = false := hpref ▸ hpass
+  have hfalse : m.refutes (tracePrefix (upStreamOf obs trBad) t) = false :=
+    FinitePrefixFirewall.sound_prefix_monitor_passes_bad
+      (fun k tr => tracePrefix (upStreamOf obs tr) k) t hpref hGood m.refutes
+      (fun tr hp => hsound tr t hp)
   have hver : monitorVerdict m (tracePrefix (upStreamOf obs trBad) t) = .u := by
     unfold monitorVerdict
     rw [hfalse]

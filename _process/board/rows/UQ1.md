@@ -1,0 +1,5 @@
+---
+item: UQ1
+order: 110
+---
+| **UQ1: finite-dimensional matrix Umegaki relative entropy DPI (`UmegakiDPI`)** | Antigravity, 3 Dec | Claimed 3 Dec to prove finite-dimensional matrix Umegaki quantum relative entropy DPI (`D(Φ(ρ) ‖ Φ(σ)) ≤ D(ρ ‖ σ)` for general `DensityState` / `KrausChannel` with `SupportLe ρ σ`, plus `IsPosDef` specialization, Klein's inequality, definiteness, joint convexity, quantum Pinsker `2 * traceDist^2 ≤ D`, `baseDist` bridge, exact `klDiv` downward recovery, Petz reversibility invariance, strict-contraction witness, support-violation countermodel, and Firewall-2 independence) cleanly layered above `OperationalSpace` and `QuantumOperatorLayer` with zero edits to frozen `Becoming/Kernel/*`, `OperationalSpace/*`, or `QuantumOperatorLayer/*`. | `antigravity/uq1-umegaki-dpi-20261203` (worktree `.claude/worktrees/uq1-umegaki-dpi`) | `UmegakiDPI.Core`, `UmegakiDPI.Corollaries`, `UmegakiDPI`, `check_umegaki_dpi.py`, `test_umegaki_dpi_tampers.py`, `umegaki-dpi-verification.json` |

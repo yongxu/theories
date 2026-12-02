@@ -11,12 +11,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 128 modules are listed on 2 parts of about equal size, the largest 616,169 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 128 modules are listed on 2 parts of about equal size, the largest 623,002 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/becoming-periphery-part-1.md) | 58, from AlignmentReals.lean to GeneratedCones.lean | 1,764 |
-| [Part 2 of 2](../lean-declarations/becoming-periphery-part-2.md) | 70, from GlobalTables.lean to SlowingDown.lean | 1,833 |
+| [Part 1 of 2](../lean-declarations/becoming-periphery-part-1.md) | 59, from AlignmentReals.lean to GlobalTables.lean | 1,782 |
+| [Part 2 of 2](../lean-declarations/becoming-periphery-part-2.md) | 69, from PairwiseTables.lean to SlowingDown.lean | 1,867 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -78,7 +78,7 @@ This group's 128 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-0a0a95f9d2cd"></a>[FiniteSeparation.lean](../lean-declarations/becoming-periphery-part-1.md#module-0a0a95f9d2cd) | part 1 | 11 |
 | <a id="module-77994eaed8e2"></a>[FinitelyGeneratedCones.lean](../lean-declarations/becoming-periphery-part-1.md#module-77994eaed8e2) | part 1 | 14 |
 | <a id="module-e0493e5516c5"></a>[GeneratedCones.lean](../lean-declarations/becoming-periphery-part-1.md#module-e0493e5516c5) | part 1 | 25 |
-| <a id="module-8d8729ac0dba"></a>[GlobalTables.lean](../lean-declarations/becoming-periphery-part-2.md#module-8d8729ac0dba) | part 2 | 18 |
+| <a id="module-8d8729ac0dba"></a>[GlobalTables.lean](../lean-declarations/becoming-periphery-part-1.md#module-8d8729ac0dba) | part 1 | 18 |
 | <a id="module-698ec068aa5e"></a>[PairwiseTables.lean](../lean-declarations/becoming-periphery-part-2.md#module-698ec068aa5e) | part 2 | 11 |
 | <a id="module-6bbb37765dcb"></a>[PauliCompatibility.lean](../lean-declarations/becoming-periphery-part-2.md#module-6bbb37765dcb) | part 2 | 7 |
 | <a id="module-e5a190e02eda"></a>[QuantumCone.lean](../lean-declarations/becoming-periphery-part-2.md#module-e5a190e02eda) | part 2 | 4 |
@@ -95,7 +95,7 @@ This group's 128 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-0cf9bf6190ee"></a>[OperationalSpace.lean](../lean-declarations/becoming-periphery-part-2.md#module-0cf9bf6190ee) | part 2 | 0 |
 | <a id="module-29357bbaa4bf"></a>[Base.lean](../lean-declarations/becoming-periphery-part-2.md#module-29357bbaa4bf) | part 2 | 38 |
 | <a id="module-a621c0438125"></a>[Classicality.lean](../lean-declarations/becoming-periphery-part-2.md#module-a621c0438125) | part 2 | 31 |
-| <a id="module-bce8c02e6fe8"></a>[CommutingBroadcast.lean](../lean-declarations/becoming-periphery-part-2.md#module-bce8c02e6fe8) | part 2 | 6 |
+| <a id="module-bce8c02e6fe8"></a>[CommutingBroadcast.lean](../lean-declarations/becoming-periphery-part-2.md#module-bce8c02e6fe8) | part 2 | 58 |
 | <a id="module-723e6969af29"></a>[DPIAsDissipation.lean](../lean-declarations/becoming-periphery-part-2.md#module-723e6969af29) | part 2 | 10 |
 | <a id="module-651ebcb47f41"></a>[DonskerVaradhan.lean](../lean-declarations/becoming-periphery-part-2.md#module-651ebcb47f41) | part 2 | 32 |
 | <a id="module-aa9e3ab90760"></a>[ClassicalL2.lean](../lean-declarations/becoming-periphery-part-2.md#module-aa9e3ab90760) | part 2 | 23 |

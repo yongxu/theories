@@ -412,7 +412,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "b2e903b518dc1a5c7e6d2748a30d15e87cdbcacd105ebd70378ee24ce53d35ad"
+      "sha256": "571fc8be000c4a84599ff4b9d9da44b8074d8727ce16252577e75bce8606ce07"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
@@ -422,27 +422,27 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "bdd14d35a2278c14ce87b57eb2211cdd6c8c619b394174572719c8ef19f2e898"
+      "sha256": "04af9de39d493d8a8de1152ef17be0f66d86ca73bf674c0e0aa66c5ff1e06884"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
       "role": "receipt",
-      "sha256": "b8c0bc36ce359aa267a566f9c9ef8dbd141c657cb7eb561c954396001c8a0987"
+      "sha256": "862a7e457b45160baa1ed3e6410fb7dfc3f4cfd8b73064b8ac93b92f6f7662c1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
       "role": "receipt",
-      "sha256": "cdb1371fa7b3ceb5f5fa500fdaf4fa17b806aaa011f33409586526c38a9c04f9"
+      "sha256": "0e5b712bad36d7d931bf917ed9b28ca3061e9131f2e15c8ba338f72be7dd76e0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
       "role": "receipt",
-      "sha256": "51410016933d9ee62829ba9f9602c1684a3a113c917710bb663c7f4167360d26"
+      "sha256": "56bc854e5ca0ccddf17a2ec1e83984a5d9c0ca3ca13324448b69811138d1b340"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
       "role": "receipt",
-      "sha256": "55f7a59537cda128efb6f19b84333abaeee430fb99de86f6d1026020b7b2bf01"
+      "sha256": "169734d253d0679e94df58050bf3e529063774bfb98cca0e83dcf7e3bcf928db"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",
@@ -452,7 +452,7 @@
     {
       "path": "sources/15-codex-theory-conversations/2026-11-30-prove-the-general-base-norm-statement.md",
       "role": "provenance",
-      "sha256": "ce975d6e9ecef09c2145d3526db3d47b4a80b98973a9fd59147e5838452f3bcf"
+      "sha256": "04165a30fc8df6135dc6220ec96b4217bcd90fec333ab09b56c96cbb1ce3076e"
     }
   ],
   "proof_bindings": [

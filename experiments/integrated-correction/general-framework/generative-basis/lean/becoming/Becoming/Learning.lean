@@ -1,4 +1,5 @@
 import Becoming.Selection
+import Becoming.FinitePrefixFirewall
 
 /-!
 # Learning: induction, generalization, training and the meta level
@@ -964,8 +965,8 @@ theorem unselected_beyond_data {C : (I → V) → Prop} {D : I → Prop} {x : I}
     {select : (I → V) → Prop} (through : Through (AgreeOn D) select) (free : Free C D x)
     {g g' : I → V} (member : C g) (member' : C g') (chosen : select g) :
     ∃ h, C h ∧ select h ∧ AgreeOn D h g ∧ h x = g' x :=
-  let ⟨h, member_h, agree, at_x⟩ := free g g' member member'
-  ⟨h, member_h, (through h g agree).mpr chosen, agree, at_x⟩
+  FinitePrefixFirewall.unselected_beyond_agree (Tail := fun h => h x = g' x)
+    through (free g g' member member') chosen
 
 /-- **A fit is right beyond the data exactly where the class determines it.** Every member of
 `C` agreeing on the data with a world in `C` takes the world's value at `x`, for every such
@@ -1018,7 +1019,11 @@ exactly the alternatives satisfying `p`: that takes a finer map. -/
 theorem selects_not_right_of_parted {select : (K → V) → K → Prop}
     (equivariant : Equivariant select) {r : K → V} {p : K → Prop} {j k : K} (tie : r j = r k)
     (holds : p j) (fails : ¬ p k) : ¬ ∀ i, select r i ↔ p i :=
-  fun right => fails ((selects_right_through equivariant right j k tie).mp holds)
+  fun right =>
+    (FinitePrefixFirewall.agree_refutes_exact_classifier (Agree := fun a b => r a = r b)
+      (TailProp := p) tie holds fails (select r)
+      (fun _ ha _ hab => (equivariant.tied hab).mp ha)).2.2
+      ⟨fun i hi => (right i).mpr hi, fun i hi => (right i).mp hi⟩
 
 /-- **A map reading what matters selects it.** Where `p` is read off the map `r` through
 `q`, the selection reading every map through `q` is a selection through the map, and it
