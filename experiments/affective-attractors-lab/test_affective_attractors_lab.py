@@ -64,6 +64,52 @@ class TestAffectiveAttractorsLab(unittest.TestCase):
         self.assertAlmostEqual(eng.mcnemar_exact_two_sided(0, 0), 1.0)
         self.assertAlmostEqual(eng.mcnemar_exact_two_sided(10, 0), 2.0 * (0.5 ** 10))
 
+    def test_5_daoli_audit_adapter_lock_on_dev_stream(self) -> None:
+        import json
+        import subprocess
+        import tempfile
+        repo_root = HERE.parents[1]
+        spec = {
+            "dataset": "ea1_dev_unit_test",
+            "alpha": "1/20",
+            "streams": [
+                {
+                    "premise_id": "dev_stream",
+                    "statement": "dev collapse rate <= 5%",
+                    "method": "betting_kt",
+                    "p0": "1/20",
+                    "alpha": "1/20",
+                    "observations": [0, 0, 0, 0, 0],
+                }
+            ],
+            "blind_spot_premises": [
+                {
+                    "premise_id": "dev_tv0",
+                    "statement": "TV=0 blind spot",
+                    "evidence_basis": "dev test",
+                    "lean_ref": "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness",
+                    "blind_channel": "passive_obs_channel",
+                    "hidden_state_or_witness": "H1_vs_H0",
+                    "indistinguishable_tv": "0",
+                    "required_external_probe": "active_probe",
+                    "falsification_condition": "none",
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "dev_audit.json"
+            p.write_text(json.dumps(spec), encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, "-B", "-O", str(repo_root / "tools/daoli.py"), "audit-trajectory", str(p), "--json"],
+                cwd=str(repo_root),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            out = json.loads(proc.stdout)
+            self.assertEqual(out.get("overall_certification"), "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
 
 if __name__ == "__main__":
     unittest.main()

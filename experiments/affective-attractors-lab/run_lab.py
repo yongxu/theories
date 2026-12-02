@@ -132,8 +132,22 @@ def main() -> int:
 
     # --- Audit via tools/daoli.py audit-trajectory ---
     audit_payload = {
-        "schema_version": "1",
+        "dataset": "affective_attractors_lab_v1_1_0",
+        "alpha": "1/20",
         "streams": [],
+        "blind_spot_premises": [
+            {
+                "premise_id": "A4_PassiveAvoidant_TV0_Cone",
+                "statement": "Passive observation channel distinguishes latent H1 drain from H0 (exact TV = 0 blind spot).",
+                "evidence_basis": "p_obs_passive = 0.30 identically under H0 and H1 (AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness).",
+                "lean_ref": "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness",
+                "blind_channel": "passive_obs_channel",
+                "hidden_state_or_witness": "latent_H1_drain_onset_vs_H0_benign",
+                "indistinguishable_tv": "0",
+                "required_external_probe": "budgeted_exploratory_active_probe_plus_kt_ville_eprocess",
+                "falsification_condition": "No passive test can separate H0 from H1 without active probing (alpha + beta = 1).",
+            }
+        ],
     }
     stream_groups = [
         ("A1", a1_runs),
@@ -143,15 +157,14 @@ def main() -> int:
     ]
     for grp, runs_dict in stream_groups:
         for arm_name, rows in runs_dict.items():
-            stream_entry = {
-                "name": f"{grp}_{arm_name}",
+            audit_payload["streams"].append({
+                "premise_id": f"{grp}_{arm_name}_collapse_rate_le_5pct",
+                "statement": f"Cross-seed collapse rate for {grp}/{arm_name} stays <= 5% (p0 = 1/20).",
+                "method": "betting_kt",
                 "p0": "1/20",
                 "alpha": "1/20",
                 "observations": [1 if r["collapsed"] else 0 for r in rows],
-            }
-            if arm_name == "PassiveAvoidant":
-                stream_entry["indistinguishable_tv"] = "0"
-            audit_payload["streams"].append(stream_entry)
+            })
 
     audit_in_path = HERE / "_tmp_daoli_audit_input.json"
     audit_in_path.write_text(json.dumps(audit_payload, indent=2) + "\n", encoding="utf-8")
@@ -391,7 +404,7 @@ def main() -> int:
 
     # Render clean human-readable RESULTS.md
     lines = [
-        "# `affective-attractors-lab` Held-Out Results (`EA1`, `v1.0.0`)",
+        f"# `affective-attractors-lab` Held-Out Results (`EA1`, `v{spec['version']}`)",
         "",
         f"- **UTC:** `{summary['utc']}`",
         f"- **Frozen spec SHA-256:** `{summary['freeze_spec_sha256']}`",
