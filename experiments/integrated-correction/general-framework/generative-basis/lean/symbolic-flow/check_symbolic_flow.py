@@ -53,7 +53,22 @@ ZERO_AXIOM_MODULES = frozenset({
     "SymbolicFlow.Core",
     "SymbolicFlow.Mechanisms",
 })
+ALLOWED_ZERO_AXIOM_PREFIXES = (
+    "Init",
+    "Becoming",
+    "GenerativeCore",
+    "InquirySufficiency",
+    "RelationalRenewal",
+    "GenerativeViability",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "OverlappingBoundaries.Core",
+    "OverlappingBoundaries.StoppingConflictCore",
+    "SymbolicFlow.Core",
+    "SymbolicFlow.Mechanisms",
+)
 FORBIDDEN_ZERO_AXIOM_PREFIXES = (
+    "Std",
+    "Lean",
     "Mathlib",
     "OperationalSpace",
     "ObservationalFidelity",
@@ -143,9 +158,9 @@ def module_index(require_all: bool = True) -> dict[str, list[Path]]:
 
 
 def imports_of_bytes(data: bytes) -> list[str]:
-    """Parse non-Std Lean imports from source bytes after comment/string stripping (-O-safe)."""
+    """Parse all Lean imports (including indented imports) after comment/string stripping (-O-safe)."""
     code = mc.strict_code_only(data.decode("utf-8"))
-    return [m.strip() for m in re.findall(r"^import\s+(.+)$", code, re.M) if m.strip() != "Std"]
+    return [m.strip() for m in re.findall(r"^\s*import\s+(.+)$", code, re.M) if m.strip()]
 
 
 def closure(index: dict[str, list[Path]], root: str = TARGET) -> list[str]:
@@ -169,22 +184,35 @@ def closure(index: dict[str, list[Path]], root: str = TARGET) -> list[str]:
 
 
 def check_zero_axiom_isolation(index: dict[str, list[Path]]) -> None:
-    """Verify `SymbolicFlow.Core` stays strictly inside pure `Init` / `Becoming.*` / `L1`
-    and never imports Mathlib or L2/L3."""
+    """Verify `SymbolicFlow.Core` and `SymbolicFlow.Mechanisms` stay inside the explicit
+    pure L0/L1 allowlist and never import `Std`, `Lean`, `Mathlib`, or L2/L3 modules."""
+    def _matches_prefix(name: str, prefix: str) -> bool:
+        return name == prefix or name.startswith(prefix + ".")
+
     for mod in sorted(ZERO_AXIOM_MODULES):
         require(mod in index and len(index[mod]) == 1, ("Missing zero-axiom module", mod))
         trans = closure(index, mod)
         for dep in trans:
             if dep != mod:
+                require(
+                    any(_matches_prefix(dep, ok) for ok in ALLOWED_ZERO_AXIOM_PREFIXES),
+                    ("Zero-axiom allowlist violation", mod, dep),
+                )
                 for forbidden in FORBIDDEN_ZERO_AXIOM_PREFIXES:
                     require(
-                        dep != forbidden and not dep.startswith(forbidden + "."),
+                        not _matches_prefix(dep, forbidden),
                         ("Zero-axiom isolation violation", mod, dep, forbidden),
                     )
             for raw_dep in imports_of_bytes(index[dep][0].read_bytes()):
+                if raw_dep == "Std" and dep not in ZERO_AXIOM_MODULES:
+                    continue
+                require(
+                    any(_matches_prefix(raw_dep, ok) for ok in ALLOWED_ZERO_AXIOM_PREFIXES),
+                    ("Zero-axiom raw import allowlist violation", mod, dep, raw_dep),
+                )
                 for forbidden in FORBIDDEN_ZERO_AXIOM_PREFIXES:
                     require(
-                        raw_dep != forbidden and not raw_dep.startswith(forbidden + "."),
+                        not _matches_prefix(raw_dep, forbidden),
                         ("Zero-axiom transitive external import violation", mod, dep, raw_dep),
                     )
 
@@ -716,6 +744,11 @@ def main() -> None:
             for a in aa
         }
     )
+    compiler_inj_eq_count = sum(
+        len(env_summaries[r["module"]].get("compiler_inj_eq_propext", []))
+        for r in receipt["modules"]
+        if r["module"] in ZERO_AXIOM_MODULES
+    )
     print(
         json.dumps(
             {
@@ -727,6 +760,7 @@ def main() -> None:
                 "total_environment_constants": sum(r["environment_constants"] for r in receipt["modules"]),
                 "axioms": all_axioms,
                 "zero_axiom_modules_actual_axioms": zero_axiom_actual,
+                "zero_axiom_compiler_inj_eq_propext_count": compiler_inj_eq_count,
                 "inherited_modules": len(inherited),
                 "lean_steps_run": len(steps["ran"]),
                 "lean_steps_reused": len(steps["reused"]),

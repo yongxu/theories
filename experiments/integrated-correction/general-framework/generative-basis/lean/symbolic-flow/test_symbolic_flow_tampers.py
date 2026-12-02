@@ -79,19 +79,24 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "def profitLeak : Nat := 1\n").encode())
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "private def hidden : Nat := 1\n").encode())
 
-        # Verify zero-axiom isolation rejects a Mathlib import inside Core AND Mechanisms
+        # Verify zero-axiom isolation rejects column-1 AND indented Mathlib/Std imports in Core & Mechanisms
         for target_mod in ("SymbolicFlow.Core", "SymbolicFlow.Mechanisms"):
-            with tempfile.TemporaryDirectory(prefix="sf-iso-tamper-") as tmp:
-                fake = Path(tmp) / "Tampered.lean"
-                fake.write_text("import Mathlib.Data.Real.Basic\n", encoding="utf-8")
-                index = csf.module_index(require_all=True)
-                tampered_index = dict(index)
-                tampered_index[target_mod] = [fake]
-                self.assertRaises(RuntimeError, csf.check_zero_axiom_isolation, tampered_index)
+            for bad_line in (
+                "import Mathlib.Data.Real.Basic\n",
+                "  import Mathlib.Data.Real.Basic\n",
+                "import Std.Data.HashMap\n",
+            ):
+                with tempfile.TemporaryDirectory(prefix="sf-iso-tamper-") as tmp:
+                    fake = Path(tmp) / "Tampered.lean"
+                    fake.write_text(bad_line, encoding="utf-8")
+                    index = csf.module_index(require_all=True)
+                    tampered_index = dict(index)
+                    tampered_index[target_mod] = [fake]
+                    self.assertRaises(RuntimeError, csf.check_zero_axiom_isolation, tampered_index)
 
 
 class TestSymbolicFlowSemanticTampers(unittest.TestCase):
-    """Verify positive Lean proofs compile and false/tampered claims are rejected by Lean."""
+    """Verify pinned theorem signatures compile and false/tampered claims fail with expected diagnostics."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -107,25 +112,37 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
         ok = self._run_snippet(
             "import SymbolicFlow\n"
             "#check @SymbolicFlow.live_duality_cone_witness\n"
+            "#check @SymbolicFlow.valGatedStep\n"
             "#check @SymbolicFlow.active_immune_rejection_blocks_correction_and_drains\n"
             "#check @SymbolicFlow.trust_spiral_hijack_tips_into_audit_collapse\n"
             "#check @SymbolicFlow.context_shift_rigidity_vs_plasticity_witness\n"
-            "#check @SymbolicFlow.echo_chamber_unanimous_drift_vs_anchored_dissent\n"
+            "#check @SymbolicFlow.echo_chamber_concrete_witness\n"
             "#check @SymbolicFlow.cross_boundary_mistrigger_vs_zhige_reopening\n"
+            "#check @SymbolicFlow.cross_boundary_mismatch_concrete_witness\n"
+            "#check @SymbolicFlow.symbolicOrgGame_concrete_phase_flip_witness\n"
             "#check @SymbolicFlow.write_access_ceiling_sharp_dichotomy\n"
-            "#check @SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground\n"
-            "#check @SymbolicFlow.zhi_guan_damping_and_recalibration_stability\n"
+            "#check @SymbolicFlow.tripartite_write_access_and_aps_ppe_dichotomy\n"
+            "#check @SymbolicFlow.tripartite_aps_concrete_witness\n"
+            "example : SymbolicFlow.valGatedOrbit (fun b => b) (fun b => !b) true 1 1 3 3 = 0 :=\n"
+            "  SymbolicFlow.active_rejection_vs_passive_blindness_witness.2.1\n"
+            "example :\n"
+            "    (∀ t : Nat, 1 ≤ (SymbolicFlow.trustSpiralOrbit ⟨1, 1, 1, 4, 1, 2, 1, 1, by decide, by decide, by decide⟩ false ⟨4, 2⟩ t).reserve) :=\n"
+            "  SymbolicFlow.trust_spiral_two_phase_concrete_witness.2.2.2.2.2.2\n"
         )
         self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
 
-        # Tamper 1: claim fallback audit draw (4) still fits inside reserve (4) with floor=1, headroom=1
-        bad_fallback = self._run_snippet(
+        # Tamper 1 (Core): try claiming aligned symbolic interface total burden is .fin 6 when witness proves .fin 3
+        bad_cone = self._run_snippet(
             "import SymbolicFlow.Core\n"
-            "example : 1 + 1 + 4 ≤ 4 := by decide\n"
+            "example : Becoming.EndogenousHeadroomDP.extAdd (.fin 1) (GenerativeViability.worstTotalBurden GenerativeViability.xs3 GenerativeViability.acts2 GenerativeViability.c1Debit GenerativeViability.c1Iface (SymbolicFlow.c1SymbolicInterface.toPartition () 2)) = .fin 6 := by\n"
+            "  have h := SymbolicFlow.live_duality_cone_witness.2.2.2.2.2\n"
+            "  rw [h]\n"
+            "  rfl\n"
         )
-        self.assertNotEqual(bad_fallback.returncode, 0)
+        self.assertNotEqual(bad_cone.returncode, 0)
+        self.assertIn("not definitionally equal", bad_cone.stdout + bad_cone.stderr)
 
-        # Tamper 2: claim Firewall 2 allows FlowLaw to entail normative target v = true
+        # Tamper 2 (Core): claim Firewall 2 allows FlowLaw to entail normative target v = true
         bad_firewall = self._run_snippet(
             "import SymbolicFlow.Core\n"
             "example : ∀ sys : SymbolicFlow.DualPathSymbolicSystem, ∀ v : Bool,\n"
@@ -133,20 +150,35 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
             "      min sys.clocks.τ_deplete (min sys.clocks.τ_lockout sys.clocks.τ_self_blind)) →\n"
             "    v = true := by\n"
             "  intro sys v h\n"
-            "  cases v <;> rfl\n"
+            "  have hF := SymbolicFlow.symbolic_flow_firewall_concrete_witness.2.2\n"
+            "  cases v <;> exact hF (fun _ _ => rfl)\n"
         )
         self.assertNotEqual(bad_firewall.returncode, 0)
+        self.assertIn("error:", bad_firewall.stdout + bad_firewall.stderr)
 
-        # Tamper 3: claim rigid duality stays viable at t = 6 in context-shift witness
-        bad_rigid = self._run_snippet(
+        # Tamper 3 (Mechanisms): try proving valGatedOrbit stays >= 1 at step 3 under hijackedVal
+        bad_val_gate = self._run_snippet(
             "import SymbolicFlow.Mechanisms\n"
-            "example : 1 ≤ (SymbolicFlow.rigidOrbit ⟨2, 1, 1, 2, 1, 1, by decide, by decide⟩ ⟨0, 4, false⟩ 6).reserve := by\n"
-            "  have h := SymbolicFlow.context_shift_rigidity_vs_plasticity_witness.1\n"
+            "example : 1 ≤ SymbolicFlow.valGatedOrbit (fun b => b) (fun b => !b) true 1 1 3 3 := by\n"
+            "  have h := SymbolicFlow.active_rejection_vs_passive_blindness_witness.2.1\n"
             "  rw [h]; decide\n"
         )
-        self.assertNotEqual(bad_rigid.returncode, 0)
+        self.assertNotEqual(bad_val_gate.returncode, 0)
+        self.assertIn("decide", bad_val_gate.stdout + bad_val_gate.stderr)
 
-        # Tamper 4: claim pure self-refit (λ = 1) shrinks error from 1 to 0 at step 1
+        # Tamper 4 (Dynamics direct): claim uncoupled concrete SymbolicOrgGame permits cooperative PPE
+        bad_dynamics = self._run_snippet(
+            "import SymbolicFlow.Dynamics\n"
+            "open ConstructiveSynthesis.APS in\n"
+            "example : False := by\n"
+            "  have hNot := SymbolicFlow.symbolicOrgGame_concrete_phase_flip_witness.1\n"
+            "  have hIn := SymbolicFlow.symbolicOrgGame_concrete_phase_flip_witness.2.1\n"
+            "  exact hNot hIn\n"
+        )
+        self.assertNotEqual(bad_dynamics.returncode, 0)
+        self.assertIn("Application type mismatch", bad_dynamics.stdout + bad_dynamics.stderr)
+
+        # Tamper 5 (Tripartite): claim pure self-refit (λ = 1) shrinks error from 1 to 0 at step 1
         bad_self_refit = self._run_snippet(
             "import SymbolicFlow.Tripartite\n"
             "example : SymbolicFlow.judgeStationaryOrbit 0.5 1 0 1 1 = 1 := by\n"
@@ -154,6 +186,7 @@ class TestSymbolicFlowSemanticTampers(unittest.TestCase):
             "  linarith [h.1]\n"
         )
         self.assertNotEqual(bad_self_refit.returncode, 0)
+        self.assertIn("linarith failed", bad_self_refit.stdout + bad_self_refit.stderr)
 
 
 if __name__ == "__main__":

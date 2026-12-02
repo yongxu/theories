@@ -15,27 +15,31 @@ import Mathlib.Tactic.Positivity
 mechanisms to continuous real-valued organizational write-access games and RLHF/judge parameter
 dynamics:
 
-1. **Tripartite Write-Access Separation (`Community × Steward × ProxyOptimizer`):**
+1. **Tripartite Write-Access Separation (`Community × Steward × ProxyOptimizer`, `APS` Join):**
    - `TripartiteSpec`, `netTrustDrift`, `writeAccessCap`, `write_access_ceiling_sharp_dichotomy`:
-     proves the exact sharp write-access cap `writeAccessCap := trustRenew / distortionRate`:
+     proves the sharp **linear trust-gate ceiling** `writeAccessCap := trustRenew / distortionRate`:
      above cap (`writeWeight > trustRenew / D`), shared trust decays linearly below `trustGate` in
-     finitely many steps; at or below cap (`writeWeight ≤ trustRenew / D`), trust is non-decreasing
-     forever (`T_t ≥ T_0 ≥ trustGate`); and when accountability pass-through satisfies
-     `α * trustPenalty > extractGain`, proxy distortion yields strictly negative net return.
+     finitely many steps; at or below cap (`writeWeight ≤ trustRenew / D`), trust stays `≥ T₀ ≥ trustGate`
+     for ALL `t : Nat`; and when accountability pass-through satisfies `S.extractGain < S.accountability * S.trustPenalty`,
+     proxy distortion yields strictly negative one-step net payoff.
+   - `tripartite_write_access_and_aps_ppe_dichotomy`: joins `TripartiteSpec` directly to `SymbolicOrgGame`
+     and `ConstructiveSynthesis.APS` (`trust_flow_phase_flip_under_separation`), proving BOTH linear trust-gate
+     sustainability (`writeWeight ≤ writeAccessCap`) AND guardian-free repeated-game equilibrium (`IsPublicPerfectEq`
+     under accountability `S.accountability`) vs uncoupled collapse (`gc2CoopVec ∉ SelfGenSet`), keeping the
+     trust-drain parameter `writeWeight` and incentive-coupling parameter `accountability` explicitly distinct.
 
 2. **Continuous Endogenous Judge Capture vs. `x + f(x)` Residual Pass-Through:**
    - `judgeUpdate`, `judgeOrbit`, `pure_self_refit_freezes_judgment_under_drift`,
      `residual_passthrough_contracts_and_tracks_moving_ground`:
      models `θ_{t+1} = θ_t + η * ((1 - λ) * (θ*_t - θ_t))`:
-     - at `λ = 1` (pure self-refit, zero residual pass-through), `θ_t = θ₀` forever (`|θ_t - θ*| = |θ₀ - θ*|` never shrinks);
-     - for `0 ≤ λ < 1` and `0 < η * (1 - λ) ≤ 1`, stationary ground contracts geometrically as `(1 - η(1 - λ))^t`
-       and drifting ground (`|θ*_{t+1} - θ*_t| ≤ Δ`) stays inside the tracking tube `Δ / (η(1 - λ))` forever.
+     - at `λ = 1` (identity self-refit, zero residual pass-through), `θ_t = θ₀` forever (`|θ_t - θ*| = |θ₀ - θ*|` never shrinks);
+     - for `0 ≤ λ < 1` and `0 < η * (1 - λ) ≤ 1`, contracting rate `ρ = 1 - η(1 - λ) ∈ [0, 1)` shrinks
+       stationary error as `ρ^t` and preserves bounded tracking `|θ_t - target t| ≤ R_track` under drift `Δ`.
 
-3. **Coupled `止 / 观` Stability Theorem (`zhi_guan_damping_and_recalibration_stability`):**
-   - Joins `止` (reflective-pause small-gain damping `μ₁, μ₂` certifying eternal `Viability.Kernel`)
-     with `观` (residual ground pass-through `1 - λ > 0` keeping moving-ground tracking bounded),
-     proving BOTH are necessary: dropping `止` triggers finite-time affective runaway, while dropping
-     `观` freezes judgment at `θ₀` forever.
+3. **Joint Two-System `止 / 观` Stability Theorem (`zhi_guan_damping_and_recalibration_stability`):**
+   - Combines an affective small-gain feedback system (`止`, `dampedSymbolicGain`, `Viability.Kernel` under
+     `(1 + μ₁)(1 + μ₂) ≥ k₁ k₂` vs finite-time runaway at `μ = 0, x₀ ≠ 0`) side-by-side with a scalar
+     residual-tracking judge (`观`, `R_track` tracking vs `λ = 1` freeze at `θ₀`) under their explicit premises.
 
 All declarations depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`),
 with `0` `sorry`/`admit`, `0` `private`/`lemma`/`class`, and `0` disallowed market terms.
@@ -78,14 +82,15 @@ noncomputable def writeAccessCap (trustRenew D : ℝ) : ℝ :=
 noncomputable def trustLevelLinear (T₀ w_P D trustRenew : ℝ) (t : Nat) : ℝ :=
   T₀ + (t : ℝ) * netTrustDrift w_P D trustRenew
 
-/-- **Sharp Write-Access Ceiling Dichotomy (`write_access_ceiling_sharp_dichotomy`):**
-1. Above cap (`S.writeWeight > writeAccessCap S.trustRenew S.distortionRate`), trust drops
+/-- **Sharp Linear Trust-Gate Ceiling Dichotomy (`write_access_ceiling_sharp_dichotomy`):**
+1. Above cap (`S.writeWeight > writeAccessCap S.trustRenew S.distortionRate`), linear trust drops
    strictly by `ε = w_P * D - trustRenew > 0` per step and crosses below `S.trustGate` in
    finitely many steps (`∃ n : Nat, trustLevelLinear ... n < S.trustGate`);
-2. At or below cap (`S.writeWeight ≤ writeAccessCap S.trustRenew S.distortionRate`), trust stays
+2. At or below cap (`S.writeWeight ≤ writeAccessCap S.trustRenew S.distortionRate`), linear trust stays
    `≥ T₀ ≥ S.trustGate` for ALL `t : Nat`;
 3. When accountability pass-through satisfies `S.extractGain < S.accountability * S.trustPenalty`,
-   proxy distortion yields strictly negative net return (`S.extractGain - S.accountability * S.trustPenalty < 0`). -/
+   one-step proxy distortion yields strictly negative net payoff (`S.extractGain - S.accountability * S.trustPenalty < 0`).
+*(See `tripartite_write_access_and_aps_ppe_dichotomy` below for the full APS `IsPublicPerfectEq` equilibrium join.)* -/
 theorem write_access_ceiling_sharp_dichotomy (S : TripartiteSpec) (T₀ : ℝ) (hInit : S.trustGate ≤ T₀) :
     (writeAccessCap S.trustRenew S.distortionRate < S.writeWeight →
       ∃ n : Nat, trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew n < S.trustGate) ∧
@@ -114,6 +119,75 @@ theorem write_access_ceiling_sharp_dichotomy (S : TripartiteSpec) (T₀ : ℝ) (
     have hProd : 0 ≤ (t : ℝ) * netTrustDrift S.writeWeight S.distortionRate S.trustRenew :=
       mul_nonneg ht hDrift
     linarith
+
+/-- **Joined Tripartite Trust-Ceiling & APS PPE Dichotomy (`tripartite_write_access_and_aps_ppe_dichotomy`):**
+Connects `TripartiteSpec` directly to `SymbolicOrgGame` (`trustLoss := S.trustPenalty`, `g := S.extractGain`,
+coupling pass-through `α := S.accountability`) and `ConstructiveSynthesis.APS.IsPublicPerfectEq`:
+1. When write-access exceeds cap (`w_P > trustRenew / D`) and accountability coupling is `0`, trust drops below
+   `trustGate` in finite steps AND honest cooperation is impossible in every PPE (`gc2CoopVec ∉ SelfGenSet`);
+2. When write-access obeys cap (`w_P ≤ trustRenew / D`) and positive accountability `S.accountability > 0`
+   meets `(1 - δ)(g - α * trustPenalty) ≤ δ(1 - γ)`, trust holds `≥ trustGate` forever AND honest
+   symbolic cooperation self-generates as an explicit `IsPublicPerfectEq` (while defection remains in
+   `SelfGenSet`, respecting Firewall 2). -/
+theorem tripartite_write_access_and_aps_ppe_dichotomy
+    (S : TripartiteSpec) (T₀ δ γ l : ℝ)
+    (hInit : S.trustGate ≤ T₀)
+    (hδ0 : 0 < δ) (hδ1 : δ < 1) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hgl : S.extractGain ≤ l)
+    (hAccPos : 0 < S.accountability)
+    (hEffPos : 0 < effectiveHijackTemptation S.extractGain S.trustPenalty S.accountability)
+    (hUncoupledFail : δ * (1 - γ) < (1 - δ) * S.extractGain)
+    (hSeparatedPass : (1 - δ) * effectiveHijackTemptation S.extractGain S.trustPenalty S.accountability ≤ δ * (1 - γ)) :
+    let G : SymbolicOrgGame :=
+      ⟨δ, hδ0, hδ1, γ, hγ0, hγ1, S.extractGain, S.hGain, S.trustPenalty, S.hPen, l, hgl⟩
+    let specUncoupled := G.toGameSpec 0 (by simpa [effectiveHijackTemptation] using S.hGain) le_rfl
+    let specSeparated := G.toGameSpec S.accountability hEffPos (le_of_lt hAccPos)
+    (writeAccessCap S.trustRenew S.distortionRate < S.writeWeight →
+      ∃ n : Nat, trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew n < S.trustGate) ∧
+    (S.writeWeight ≤ writeAccessCap S.trustRenew S.distortionRate →
+      ∀ t : Nat, S.trustGate ≤ trustLevelLinear T₀ S.writeWeight S.distortionRate S.trustRenew t) ∧
+    gc2CoopVec specUncoupled ∉ SelfGenSet (gc2Game specUncoupled) 1 ∧
+    gc2CoopVec specSeparated ∈ SelfGenSet (gc2Game specSeparated) 1 ∧
+    (∃ σC VC, VC [] = gc2CoopVec specSeparated ∧ IsPublicPerfectEq (gc2Game specSeparated) σC VC) ∧
+    gc2DefectVec specSeparated ∈ SelfGenSet (gc2Game specSeparated) 1 := by
+  intro G specUncoupled specSeparated
+  have hTri := write_access_ceiling_sharp_dichotomy S T₀ hInit
+  have hAPS := trust_flow_phase_flip_under_separation G S.accountability hAccPos hEffPos hUncoupledFail hSeparatedPass
+  exact ⟨hTri.1, hTri.2.1, hAPS.2.1, hAPS.2.2.2.1, hAPS.2.2.2.2.1, hAPS.2.2.2.2.2⟩
+
+/-- Inhabited concrete witness for `tripartite_write_access_and_aps_ppe_dichotomy`:
+`trustRenew = 1, distortionRate = 2` sets `writeAccessCap = 1/2`; with `extractGain = 1, trustPenalty = 1,
+δ = 1/2, γ = 1/4, accountability = 1/2`, trust holds at `w_P = 1/4 ≤ 1/2` and admits an honest APS PPE,
+whereas `w_P = 1 > 1/2` collapses trust below `trustGate` (`α = 0` fails PPE). -/
+theorem tripartite_aps_concrete_witness :
+    let S_bad : TripartiteSpec :=
+      { trustGate := 2, trustRenew := 1, writeWeight := 1, distortionRate := 2,
+        extractGain := 1, trustPenalty := 1, accountability := 1 / 2,
+        hGate := by norm_num, hRenew := by norm_num, hW0 := by norm_num, hW1 := by norm_num,
+        hDist := by norm_num, hGain := by norm_num, hPen := by norm_num,
+        hAcc0 := by norm_num, hAcc1 := by norm_num }
+    let S_good : TripartiteSpec :=
+      { trustGate := 2, trustRenew := 1, writeWeight := 1 / 4, distortionRate := 2,
+        extractGain := 1, trustPenalty := 1, accountability := 1 / 2,
+        hGate := by norm_num, hRenew := by norm_num, hW0 := by norm_num, hW1 := by norm_num,
+        hDist := by norm_num, hGain := by norm_num, hPen := by norm_num,
+        hAcc0 := by norm_num, hAcc1 := by norm_num }
+    (∃ n : Nat, trustLevelLinear 2 S_bad.writeWeight S_bad.distortionRate S_bad.trustRenew n < S_bad.trustGate) ∧
+    (∀ t : Nat, S_good.trustGate ≤ trustLevelLinear 2 S_good.writeWeight S_good.distortionRate S_good.trustRenew t) ∧
+    (let G : SymbolicOrgGame :=
+       ⟨1 / 2, by norm_num, by norm_num, 1 / 4, by norm_num, by norm_num,
+        1, by norm_num, 1, by norm_num, 1, by norm_num⟩
+     let specSep := G.toGameSpec (1 / 2) (by unfold effectiveHijackTemptation; norm_num) (by norm_num)
+     ∃ σC VC, VC [] = gc2CoopVec specSep ∧ IsPublicPerfectEq (gc2Game specSep) σC VC) := by
+  intro S_bad S_good
+  have hBad := tripartite_write_access_and_aps_ppe_dichotomy S_bad 2 (1 / 2) (1 / 4) 1
+    le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) le_rfl (by norm_num)
+    (by unfold effectiveHijackTemptation; norm_num) (by norm_num) (by unfold effectiveHijackTemptation; norm_num)
+  have hGood := tripartite_write_access_and_aps_ppe_dichotomy S_good 2 (1 / 2) (1 / 4) 1
+    le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) le_rfl (by norm_num)
+    (by unfold effectiveHijackTemptation; norm_num) (by norm_num) (by unfold effectiveHijackTemptation; norm_num)
+  refine ⟨hBad.1 (by unfold writeAccessCap; norm_num),
+          hGood.2.1 (by unfold writeAccessCap; norm_num),
+          hGood.2.2.2.2.1⟩
 
 /-! ## 2. Continuous Judge Capture vs. `x + f(x)` Residual Pass-Through -/
 
@@ -217,12 +291,13 @@ theorem residual_passthrough_contracts_and_tracks_moving_ground
 
 /-! ## 3. Coupled `止 / 观` Stability Theorem -/
 
-/-- **Coupled `止 / 观` Dual-Necessity Stability Theorem:**
-Combines `止` (reflective-pause small-gain damping `μ₁, μ₂` via `affective_amplification_vs_reflective_pause_dichotomy`)
-with `观` (residual ground pass-through `1 - lam > 0` via `residual_passthrough_contracts_and_tracks_moving_ground`),
-and proves BOTH safeguards are necessary:
-- Dropping `止` (`μ₁ = μ₂ = 0`, `1 < k₁ * k₂`) causes finite-time affective runaway (`¬ Viability.Kernel`);
-- Dropping `观` (`lam = 1`) freezes judgment at `θ₀` forever (`θ_t = θ₀`), failing to adapt when ground shifts! -/
+/-- **Joint Two-System `止 / 观` Stability Theorem (`zhi_guan_damping_and_recalibration_stability`):**
+Combines under their explicit premises (without claiming shared state variables between the two models):
+- `止` (affective small-gain feedback loop with damping `μ₁, μ₂` preserving `Viability.Kernel` under
+  `(1 + μ₁)(1 + μ₂) ≥ k₁ k₂`, while setting `μ₁ = μ₂ = 0` with `1 < k₁ k₂, x₀ ≠ 0` loses viability);
+- `观` (scalar judge update preserving moving-ground tracking `|θ_t - target t| ≤ R_track` under
+  `0 < η (1 - λ) ≤ 1, Δ ≤ R_track (η (1 - λ)), |θ₀ - target 0| ≤ R_track`, whereas pure self-refit
+  `λ = 1` freezes at `θ_t = θ₀` forever). -/
 theorem zhi_guan_damping_and_recalibration_stability
     {k₁ k₂ μ₁ μ₂ : ℝ} (hk₁ : 0 < k₁) (hk₂ : 0 < k₂) (hAmplify : 1 < k₁ * k₂)
     (hμ₁ : 0 ≤ μ₁) (hμ₂ : 0 ≤ μ₂) (hDamped : k₁ * k₂ ≤ (1 + μ₁) * (1 + μ₂))

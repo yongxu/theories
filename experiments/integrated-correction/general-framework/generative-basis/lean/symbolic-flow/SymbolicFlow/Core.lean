@@ -11,7 +11,7 @@ import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 /-!
 # Live Duality, Trust-Coupled Symbolic Flow, & Symbolic Hijacking (`SymbolicFlow.Core`)
 
-3 December 2026 (Row `SF1`). Pure `0`-axiom (`Init` + `Becoming.*` + `GenerativeViability.Core` +
+3 December 2026 (Rows `SF1`–`SF2`). Pure `0`-axiom (`Init` + `Becoming.*` + `GenerativeViability.Core` +
 `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`) L1 relational core formalizing how
 symbol–valence interfaces function inside one interconnected causal flow:
 

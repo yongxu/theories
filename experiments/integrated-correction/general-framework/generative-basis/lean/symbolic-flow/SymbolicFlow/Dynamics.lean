@@ -9,7 +9,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Symbolic Flow Dynamics: Write-Access Separation & Reflective-Pause Damping (`SymbolicFlow.Dynamics`)
 
-3 December 2026 (Row `SF1`). Mathlib L2 operational & strategic formalization joining
+3 December 2026 (Rows `SF1`–`SF2`). Mathlib L2 operational & strategic formalization joining
 `SymbolicFlow.Core` (`L1`, `0` axioms) with `ConstructiveSynthesis.APS` and
 `OperationalSpace.Willems`:
 
@@ -304,5 +304,27 @@ theorem symbolic_flow_unified_synthesis
     ⟨hHijack.2.2.2.1, hWillems.1.2⟩,
     ⟨hRescue, hWillems.2⟩,
     ⟨hFireAPS.2.2.2.1, hFireAPS.2.2.2.2.1, hFireCore.2.2⟩⟩
+
+/-- **Inhabited Concrete `SymbolicOrgGame` Phase-Flip Witness:**
+Proves `SymbolicOrgGame` is inhabited (`δ = 1/2, γ = 1/4, g = 1, trustLoss = 1, l = 1`) and
+realizes `trust_flow_phase_flip_under_separation` at `α = 1/2`: uncoupled cooperation fails (`3/8 < 1/2`),
+separated flow enters `SelfGenSet` with an explicit PPE (`1/4 ≤ 3/8`), and defect stays in `SelfGenSet`. -/
+theorem symbolicOrgGame_concrete_phase_flip_witness :
+    let S : SymbolicOrgGame :=
+      { δ := 1 / 2, hδ0 := by norm_num, hδ1 := by norm_num,
+        γ := 1 / 4, hγ0 := by norm_num, hγ1 := by norm_num,
+        g := 1, hg := by norm_num,
+        trustLoss := 1, hTrust := by norm_num,
+        l := 1, hgl := by norm_num }
+    let specUncoupled := S.toGameSpec 0 (by unfold effectiveHijackTemptation; norm_num) le_rfl
+    let specSeparated := S.toGameSpec (1 / 2) (by unfold effectiveHijackTemptation; norm_num) (by norm_num)
+    gc2CoopVec specUncoupled ∉ SelfGenSet (gc2Game specUncoupled) 1 ∧
+    gc2CoopVec specSeparated ∈ SelfGenSet (gc2Game specSeparated) 1 ∧
+    (∃ σC VC, VC [] = gc2CoopVec specSeparated ∧ IsPublicPerfectEq (gc2Game specSeparated) σC VC) ∧
+    gc2DefectVec specSeparated ∈ SelfGenSet (gc2Game specSeparated) 1 := by
+  intro S specUncoupled specSeparated
+  have h := trust_flow_phase_flip_under_separation S (1 / 2) (by norm_num)
+    (by unfold effectiveHijackTemptation; norm_num) (by norm_num) (by unfold effectiveHijackTemptation; norm_num)
+  exact ⟨h.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 end SymbolicFlow

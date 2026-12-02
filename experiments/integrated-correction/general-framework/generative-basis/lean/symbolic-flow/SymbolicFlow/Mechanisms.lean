@@ -11,13 +11,15 @@ import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 + `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`) L1 relational core establishing five
 native first-principles theorems beyond simple bridge packaging:
 
-1. **Active Immune Rejection of Correction (strictly stronger than passive observational blindness):**
-   - `AffectiveJudge`, `acceptsSignal`, `active_immune_rejection_blocks_correction_and_drains`,
+1. **Coupled Active Immune Rejection of Correction (strictly stronger than passive blindness):**
+   - `AffectiveJudge`, `acceptsSignal`, `valGatedStep`, `valGatedOrbit`,
+     `active_immune_rejection_blocks_correction_and_drains`,
      and `active_rejection_vs_passive_blindness_witness`:
-     even when corrective and draining signals remain completely distinguishable (`emit x_corr ≠ emit x_drain`),
-     a hijacked valence mapping causes an embedded receiver to actively reject every corrective cue
-     (`acceptsSignal hijackedVal (emit x) = false`) and drain reserve to `0` in finite steps, whereas
-     a ground-contact bypass decoupled from hijacked valence accepts correction and stays viable forever.
+     BOTH trajectories execute the exact same signal-gated transition `valGatedStep emit val x_corr`.
+     Even when corrective and draining signals remain completely distinguishable (`emit x_corr ≠ emit x_drain`),
+     a hijacked valence mapping (`hijackedVal (emit x_corr) = false`) rejects correction inside
+     `valGatedStep` and drains reserve to `0` in finite steps, whereas ground-contact bypass (`groundVal`)
+     keeps the exact same signal and `valGatedStep` inside `Viability.Kernel` forever.
 
 2. **Endogenous Trust–Audit Degradation Spiral (ONE Coupled Process):**
    - `TrustSpiralParams`, `TrustSpiralState`, `trustSpiralStep`, `trustSpiralOrbit`:
@@ -30,24 +32,27 @@ native first-principles theorems beyond simple bridge packaging:
    - `trust_spiral_two_phase_concrete_witness`: explicit two-phase witness (`reserve = 4` during `t = 0..2`
      while trust erodes `2 → 1 → 0`, then crash `4 → 1 → 0 < floor` at `t = 3..4`).
 
-3. **Contextual Drift — Rigid Duality (`固化二元`) vs. Live-Duality Plasticity (`活二元重校准`):**
+3. **Contextual Drift — Rigid Duality (`固化二元`) vs. Scheduled Switchover Margin (`活二元重校准窗口`):**
    - `ContextShiftPlant`, `rigid_duality_collapses_after_context_shift`,
      `live_duality_recalibration_survives_context_shift`, `context_shift_rigidity_vs_plasticity_witness`:
-     when the world shifts at `t_flip`, freezing an old symbol–valence rule drains reserve below `floor`,
-     whereas dual-path residual recalibration within headroom keeps `floor ≤ reserve` for ALL `t : Nat`.
+     when the world shifts at `t_flip`, freezing the old symbol–valence rule drains reserve below `floor`,
+     whereas completing the mode switchover by step `t_flip + τ_recal` within headroom keeps `floor ≤ reserve`
+     for ALL `t : Nat` (a scheduled-switchover reserve-margin theorem).
 
 4. **Multi-Agent Benevolent Echo-Chamber Drift (`PeerNetwork`):**
    - `UnanimityPreserving`, `peerOrbit`, `peer_consensus_preserves_unanimous_symbol`,
-     `echo_chamber_unanimous_drift_vs_anchored_dissent`:
+     `echo_chamber_unanimous_drift_vs_anchored_dissent`, `echo_chamber_anchored_breaks_unanimity`,
+     `echo_chamber_concrete_witness`:
      any peer-only unanimous network stays locked at `s₀` with zero internal disagreement while
      diverging from a drifting world `world t ≠ s₀`, whereas a single ground-coupled witness breaks
-     false consensus and tracks `world t` exactly.
+     unanimity (`anchored ... i₀ ≠ anchored ... j` for `n ≥ 2`) and tracks `world t`.
 
-5. **Cross-Boundary Symbolic Mis-Trigger × 止戈 (`OverlappingBoundaries.StoppingConflictCore` join):**
-   - `CrossBoundaryMismatch`, `cross_boundary_mistrigger_vs_zhige_reopening`:
-     contrasts reflexive grim-trigger retaliation (permanently closing `OpenFuture` to `.peace`) against
-     reopening **止戈** deterrence + cross-boundary decoding (protecting `Viability.Kernel` and keeping
-     `OpenFuture` to `.peace` intact).
+5. **Coupled Cross-Boundary Symbolic Mis-Trigger × 止戈 (`OverlappingBoundaries.StoppingConflictCore` join):**
+   - `CrossBoundaryMismatch`, `mismatchReactionProcess`, `cross_boundary_mistrigger_vs_zhige_reopening`,
+     `cross_boundary_mismatch_concrete_witness`:
+     drives `DefenseMode` transitions directly from `M.valB M.benignSym`: under misread (`valB = false`),
+     grim-trigger reaction permanently closes `OpenFuture` to `.peace`, whereas reopening **止戈**
+     deterrence keeps `OpenFuture` back to `.peace` intact alongside `SharedPoolProcess` viability.
 
 All declarations use strictly `0` axioms (`[]`), zero `sorry`/`admit`, zero `private`/`lemma`/`class`,
 and zero disallowed market terms.
@@ -132,54 +137,84 @@ theorem rejectionDrainOrbit_reaches_zero (netDrain : Nat) (hDrainPos : 0 < netDr
     ∃ t : Nat, t ≤ r₀ ∧ rejectionDrainOrbit r₀ netDrain t = 0 :=
   rejectionDrainOrbit_reaches_zero_fuel netDrain hDrainPos r₀ r₀ (Nat.le_refl r₀)
 
-/-- **Active Immune Rejection Theorem (strictly stronger than passive blindness):**
+/-- Coupled signal-gated reserve transition: accepting `emit x` maintains viable reserve
+(`if safeFloor ≤ r then r else 0`), whereas rejecting `emit x` drains reserve by `netDrain`. -/
+def valGatedStep {X Sym : Type} (emit : X → Sym) (val : Sym → Bool)
+    (x : X) (netDrain safeFloor : Nat) (r : Nat) : Nat :=
+  if acceptsSignal val (emit x) then
+    if Nat.ble safeFloor r then r else 0
+  else
+    r - netDrain
+
+/-- Autonomous trajectory under `valGatedStep`. -/
+def valGatedOrbit {X Sym : Type} (emit : X → Sym) (val : Sym → Bool)
+    (x : X) (netDrain safeFloor r₀ : Nat) : Nat → Nat
+  | 0 => r₀
+  | t + 1 => valGatedStep emit val x netDrain safeFloor (valGatedOrbit emit val x netDrain safeFloor r₀ t)
+
+theorem valGatedOrbit_false_eq {X Sym : Type} (emit : X → Sym) (val : Sym → Bool)
+    (x : X) (netDrain safeFloor r₀ : Nat) (hRej : acceptsSignal val (emit x) = false) :
+    ∀ t : Nat, valGatedOrbit emit val x netDrain safeFloor r₀ t = rejectionDrainOrbit r₀ netDrain t
+  | 0 => rfl
+  | t + 1 => by
+    have ih := valGatedOrbit_false_eq emit val x netDrain safeFloor r₀ hRej t
+    show valGatedStep emit val x netDrain safeFloor (valGatedOrbit emit val x netDrain safeFloor r₀ t) =
+        rejectionDrainOrbit r₀ netDrain t - netDrain
+    unfold valGatedStep
+    rw [hRej, ih]
+    rfl
+
+/-- **Coupled Active Immune Rejection Theorem (strictly stronger than passive blindness):**
 Even when corrective and draining states produce completely distinguishable symbols
-(`J.emit x_corr ≠ J.emit x_drain` — zero observational blindness!), if a hijacked valence map sends
-every corrective cue to `false`, then:
-1. Every embedded receiver using `acceptsSignal hijackedVal` actively rejects every corrective state;
-2. Under positive un-remedied drain `0 < netDrain`, reserve hits `0` by step `≤ r₀`;
-3. An un-hijacked ground-contact bypass (`groundVal (J.emit x_corr) = true`) accepts the exact
-   same visible symbol `J.emit x_corr`. -/
+(`J.emit x_corr ≠ J.emit x_drain`), running the **exact same** `valGatedStep` on `x_corr` yields
+opposite reserve fates strictly as a function of valuation:
+1. Under hijacked valence (`hijackedVal (J.emit x_corr) = false`), `valGatedOrbit` rejects correction
+   and hits `0` by step `≤ r₀`;
+2. Under ground-coupled valence (`groundVal (J.emit x_corr) = true`), the exact same `valGatedStep`
+   preserves `Viability.Kernel ... (fun r => safeFloor ≤ r) r₀` forever when `safeFloor ≤ r₀`. -/
 theorem active_immune_rejection_blocks_correction_and_drains {X Sym : Type}
     (J : AffectiveJudge X Sym) (hijackedVal groundVal : Sym → Bool)
     (x_corr x_drain : X) (hDist : J.emit x_corr ≠ J.emit x_drain)
     (hCorr : J.corrective x_corr)
     (hHijack : ∀ x, J.corrective x → hijackedVal (J.emit x) = false)
     (hGround : groundVal (J.emit x_corr) = true)
-    (r₀ netDrain : Nat) (hDrainPos : 0 < netDrain) :
+    (r₀ netDrain safeFloor : Nat) (hDrainPos : 0 < netDrain) (hInitSafe : safeFloor ≤ r₀) :
     J.emit x_corr ≠ J.emit x_drain ∧
     (∀ x, J.corrective x → acceptsSignal hijackedVal (J.emit x) = false) ∧
-    acceptsSignal hijackedVal (J.emit x_corr) = false ∧
-    acceptsSignal groundVal (J.emit x_corr) = true ∧
-    ∃ t : Nat, t ≤ r₀ ∧ rejectionDrainOrbit r₀ netDrain t = 0 :=
-  ⟨hDist,
-   fun x hx => hHijack x hx,
-   hHijack x_corr hCorr,
-   hGround,
-   rejectionDrainOrbit_reaches_zero netDrain hDrainPos r₀⟩
+    (∃ t : Nat, t ≤ r₀ ∧ valGatedOrbit J.emit hijackedVal x_corr netDrain safeFloor r₀ t = 0) ∧
+    Viability.Kernel
+      (detProcess (valGatedStep J.emit groundVal x_corr netDrain safeFloor))
+      (fun r => safeFloor ≤ r) r₀ := by
+  have hRejAt : acceptsSignal hijackedVal (J.emit x_corr) = false := hHijack x_corr hCorr
+  obtain ⟨t, htLe, htZero⟩ := rejectionDrainOrbit_reaches_zero netDrain hDrainPos r₀
+  have hEqOrb := valGatedOrbit_false_eq J.emit hijackedVal x_corr netDrain safeFloor r₀ hRejAt t
+  have hInv : Invariant
+      (detProcess (valGatedStep J.emit groundVal x_corr netDrain safeFloor))
+      (fun r => safeFloor ≤ r) := by
+    intro r _ r' hstep hr
+    subst hstep
+    unfold valGatedStep
+    have hAcc : acceptsSignal groundVal (J.emit x_corr) = true := hGround
+    rw [hAcc, (CoreHelpers.natBle_true_iff safeFloor r).mpr hr]
+    exact hr
+  refine ⟨hDist, hHijack, ⟨t, htLe, hEqOrb.trans htZero⟩, fun u hreach => hInv.reach hreach hInitSafe⟩
 
-/-- **Concrete Active Rejection vs. Ground-Contact Bypass Witness:**
+/-- **Concrete Coupled Active Rejection vs. Ground-Contact Bypass Witness:**
 On `Bool` symbols (`true` = corrective, `false` = draining), both symbols are completely distinct
-(`true ≠ false`). The hijacked valence `fun b => !b` actively rejects `true`, driving `rejectionDrainOrbit 3 1`
-to `0` at step `3`, whereas ground-coupled acceptance (`fun b => b`) preserves `reserve ≥ 1` eternally
-inside `Becoming.Viability.Kernel`. -/
+(`true ≠ false`). Under the exact same `valGatedStep J.emit · true 1 1`, hijacked valence `fun b => !b`
+drains `r₀ = 3` to `0` at step `3`, whereas ground-coupled acceptance (`J.valence = fun b => b`)
+preserves `1 ≤ reserve` eternally inside `Becoming.Viability.Kernel`. -/
 theorem active_rejection_vs_passive_blindness_witness :
     let J : AffectiveJudge Bool Bool := ⟨fun b => b, fun b => b, fun b => b = true⟩
     let hijackedVal : Bool → Bool := fun b => !b
-    let safeProc : Process Nat Unit := detProcess (fun r => if 1 ≤ r then r else 0)
     J.emit true ≠ J.emit false ∧
-    acceptsSignal hijackedVal (J.emit true) = false ∧
-    acceptsSignal J.valence (J.emit true) = true ∧
-    rejectionDrainOrbit 3 1 3 = 0 ∧
-    Viability.Kernel safeProc (fun r => 1 ≤ r) 3 := by
-  refine ⟨Bool.noConfusion, rfl, rfl, rfl, ?_⟩
-  have hInv : Invariant (detProcess (fun r => if 1 ≤ r then r else 0)) (fun r => 1 ≤ r) := by
-    intro r _ r' hstep hr
-    subst hstep
-    dsimp only
-    rw [if_pos hr]
-    exact hr
-  exact fun t hreach => hInv.reach hreach (by decide)
+    valGatedOrbit J.emit hijackedVal true 1 1 3 3 = 0 ∧
+    Viability.Kernel (detProcess (valGatedStep J.emit J.valence true 1 1)) (fun r => 1 ≤ r) 3 := by
+  refine ⟨Bool.noConfusion, rfl, ?_⟩
+  exact (active_immune_rejection_blocks_correction_and_drains
+    ⟨fun b => b, fun b => b, fun b => b = true⟩
+    (fun b => !b) (fun b => b) true false Bool.noConfusion rfl
+    (fun _ hx => by rw [hx]; rfl) rfl 3 1 1 (by decide) (by decide)).2.2.2
 
 /-! ## 2. Endogenous Trust–Audit Degradation Spiral (ONE Coupled Process) -/
 
@@ -413,8 +448,10 @@ theorem rigid_duality_collapses_after_context_shift (P : ContextShiftPlant) (r�
   rw [sub_eq_zero_of_le hGe] at hAt
   exact Nat.lt_of_le_of_lt hAt hFloorPos
 
-/-- Live-duality recalibration step: after `P.t_flip + τ_recal`, flips `valMode` from `false` to `true`
-while paying `P.switchDraw`, then tracks the new context with `dSafe`. -/
+/-- Scheduled switchover step: switches `valMode` from `false` to `true` at tick `P.t_flip + τ_recal`
+while paying `P.switchDraw`, then tracks the new context with `dSafe`.
+*(Models the reserve-margin consequence of completing a recalibration switch by `t_flip + τ_recal`,
+not empirical shift detection.)* -/
 def plasticStep (P : ContextShiftPlant) (τ_recal : Nat) (st : ContextShiftState) : ContextShiftState :=
   if st.valMode = false ∧ st.tick = P.t_flip + τ_recal then
     ⟨st.tick + 1, (st.reserve + P.renew) - (contextDraw P st.tick false + P.switchDraw), true⟩
@@ -434,9 +471,9 @@ theorem plasticOrbit_tick (P : ContextShiftPlant) (τ_recal : Nat) (st₀ : Cont
     unfold plasticStep
     split <;> exact congrArg (· + 1) ih
 
-/-- **Live-Duality Plasticity Preserves `floor ≤ reserve` Eternally Across Context Shift:**
-If initial reserve satisfies `P.floor + (τ_recal + 1) * (P.dBad - P.renew) + P.switchDraw ≤ r₀`,
-the recalibrating dual-path orbit holds `P.floor ≤ reserve` for ALL `t : Nat`! -/
+/-- **Scheduled Switchover Reserve-Margin Bound (`live_duality_recalibration_survives_context_shift`):**
+For any scheduled recalibration completed at `P.t_flip + τ_recal`, if initial reserve satisfies
+`P.floor + (τ_recal + 1) * (P.dBad - P.renew) + P.switchDraw ≤ r₀`, `P.floor ≤ reserve` holds for ALL `t : Nat`! -/
 theorem live_duality_recalibration_survives_context_shift (P : ContextShiftPlant)
     (τ_recal r₀ : Nat)
     (hMargin : P.floor + (τ_recal + 1) * (P.dBad - P.renew) + P.switchDraw ≤ r₀) :
@@ -676,12 +713,11 @@ def anchoredOrbit (n : Nat) (peerStep : (Fin n → Nat) → (Fin n → Nat))
   | 0 => b₀
   | t + 1 => fun i => if i = i₀ then world t else peerStep (anchoredOrbit n peerStep world i₀ b₀ t) i
 
-/-- **Multi-Agent Echo Chamber vs. Anchored Dissent:**
+/-- **Multi-Agent Echo Chamber vs. Anchored Witness:**
 Whenever `world t ≠ s₀` for `t ≥ t_drift`:
 1. In the peer-only unanimous network, peer disagreement is `0` everywhere (`b_t i = b_t j`), yet
    every agent errs against the world (`b_t i ≠ world t`) for all `t ≥ t_drift`;
-2. Adding a single ground-coupled witness `i₀` tracks `world t` exactly at `t + 1` and breaks
-   the echo chamber whenever `n ≥ 2` and `peerStep` leaves another peer at `s₀` when `world t ≠ s₀`. -/
+2. The ground-coupled anchor `i₀` tracks `world t` exactly at `t + 1`. -/
 theorem echo_chamber_unanimous_drift_vs_anchored_dissent {n : Nat} [DecidableEq (Fin n)]
     (peerStep : (Fin n → Nat) → (Fin n → Nat)) (hUnan : UnanimityPreserving n peerStep)
     (b₀ : Fin n → Nat) (s₀ : Nat) (hInit : ∀ i, b₀ i = s₀)
@@ -696,7 +732,44 @@ theorem echo_chamber_unanimous_drift_vs_anchored_dissent {n : Nat} [DecidableEq 
   · show (if i₀ = i₀ then world t else _) = world t
     rw [if_pos rfl]
 
-/-! ## 5. Cross-Boundary Symbolic Mis-Trigger × 止戈 (`StoppingConflictCore` Join) -/
+/-- Whenever `n ≥ 2` admits another peer `j ≠ i₀` and `world 0 ≠ s₀`, anchoring `i₀` immediately
+breaks unanimous false agreement (`anchoredOrbit ... 1 i₀ ≠ anchoredOrbit ... 1 j`). -/
+theorem echo_chamber_anchored_breaks_unanimity {n : Nat} [DecidableEq (Fin n)]
+    (peerStep : (Fin n → Nat) → (Fin n → Nat)) (hUnan : UnanimityPreserving n peerStep)
+    (b₀ : Fin n → Nat) (s₀ : Nat) (hInit : ∀ i, b₀ i = s₀)
+    (world : Nat → Nat) (hDrift0 : world 0 ≠ s₀) (i₀ j : Fin n) (hjNe : j ≠ i₀) :
+    anchoredOrbit n peerStep world i₀ b₀ 1 i₀ = world 0 ∧
+    anchoredOrbit n peerStep world i₀ b₀ 1 j = s₀ ∧
+    anchoredOrbit n peerStep world i₀ b₀ 1 i₀ ≠ anchoredOrbit n peerStep world i₀ b₀ 1 j := by
+  have hI0 : anchoredOrbit n peerStep world i₀ b₀ 1 i₀ = world 0 := by
+    show (if i₀ = i₀ then world 0 else _) = world 0
+    rw [if_pos rfl]
+  have hPeer0 : peerStep b₀ j = s₀ := hUnan s₀ b₀ hInit j
+  have hJ : anchoredOrbit n peerStep world i₀ b₀ 1 j = s₀ := by
+    show (if j = i₀ then world 0 else peerStep (anchoredOrbit n peerStep world i₀ b₀ 0) j) = s₀
+    rw [if_neg hjNe]
+    exact hPeer0
+  refine ⟨hI0, hJ, ?_⟩
+  rw [hI0, hJ]
+  exact hDrift0
+
+/-- Concrete inhabited `2`-agent `UnanimityPreserving` echo chamber vs. anchored dissent witness. -/
+theorem echo_chamber_concrete_witness :
+    let copyFirst : (Fin 2 → Nat) → (Fin 2 → Nat) := fun b _ => b ⟨0, by decide⟩
+    let i₀ : Fin 2 := ⟨0, by decide⟩
+    let i₁ : Fin 2 := ⟨1, by decide⟩
+    UnanimityPreserving 2 copyFirst ∧
+    (∀ t i, peerOrbit 2 copyFirst (fun _ => 0) t i = 0) ∧
+    anchoredOrbit 2 copyFirst (fun _ => 1) i₀ (fun _ => 0) 1 i₀ ≠
+      anchoredOrbit 2 copyFirst (fun _ => 1) i₀ (fun _ => 0) 1 i₁ := by
+  let copyFirst : (Fin 2 → Nat) → (Fin 2 → Nat) := fun b _ => b ⟨0, by decide⟩
+  have hUnan : UnanimityPreserving 2 copyFirst := fun s₀ b hb _ => hb ⟨0, by decide⟩
+  have hCons := peer_consensus_preserves_unanimous_symbol copyFirst hUnan (fun _ => 0) 0 (fun _ => rfl)
+  have hBrk := echo_chamber_anchored_breaks_unanimity copyFirst hUnan (fun _ => 0) 0
+    (fun _ => rfl) (fun _ => 1) (by decide) ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide)
+  exact ⟨hUnan, hCons, hBrk.2.2⟩
+
+/-! ## 5. Coupled Cross-Boundary Symbolic Mis-Trigger × 止戈 (`StoppingConflictCore` Join) -/
 
 /-- A cross-boundary symbolic mis-trigger: Org A emits a benign symbol `s_A` (`valA s_A = true`)
 that Org B's threat detector misreads as hostile (`valB s_A = false`). -/
@@ -707,31 +780,78 @@ structure CrossBoundaryMismatch (SymA : Type) where
   hBenignA : valA benignSym = true
   hMisreadB : valB benignSym = false
 
-/-- **Cross-Boundary Mis-Trigger vs. Reopening 止戈 (`OverlappingBoundaries.StoppingConflictCore` join):**
-Given a benign symbolic mis-trigger `M` where `valA M.benignSym ≠ valB M.benignSym`:
-1. Responding with reflexive grim-trigger retaliation (`grimTriggerWarProcess`) satisfies the static
-   war guard yet permanently closes `OpenFuture` to `.peace`;
-2. Responding with floor-protecting reopening **止戈** (`stopping_conflict_three_way_separation_l1`)
-   blocks real extractive predation inside `Viability.Kernel` while preserving `OpenFuture` back to
-   `.peace` (allowing cross-boundary decoding to resolve the mis-trigger). -/
-theorem cross_boundary_mistrigger_vs_zhige_reopening {SymA : Type} (M : CrossBoundaryMismatch SymA)
-    (floor R₀ Y dBase vulnCap d c : Nat) (isVuln : Bool)
-    (hFloorPos : 0 < floor) (hInit : floor ≤ R₀) (hSurplus : dBase + vulnCap ≤ Y)
-    (dPred cPred : Nat) (hPredOver : Y + cPred < dBase + dPred)
-    (mOut mMed : EvaluativeIndependence.ScopeContinuationModel)
-    (hOutlay : 0 < mOut.downstreamSupport) (hNoRet : mOut.feedbackSupport = 0)
-    (hMedRet : mMed.downstreamSupport < mMed.feedbackSupport) :
+/-- Coupled defense transition driven directly by Org B's valence readout `M.valB M.benignSym`:
+if decoded cleanly (`true`), stay peaceful; under misreading (`false`), choosing `useZhige = true`
+runs `zhigeReopeningProcess`, whereas `useZhige = false` runs `grimTriggerWarProcess`. -/
+def mismatchReactionProcess {SymA : Type} (M : CrossBoundaryMismatch SymA) (useZhige : Bool) :
+    Process DefenseMode Unit where
+  step mode a next :=
+    if M.valB M.benignSym then
+      next = DefenseMode.peace
+    else if useZhige then
+      zhigeReopeningProcess.step mode a next
+    else
+      grimTriggerWarProcess.step mode a next
+
+/-- **Coupled Cross-Boundary Mis-Trigger vs. Reopening 止戈 (`StoppingConflictCore` join):**
+Given a benign symbolic mis-trigger `M` where `M.valB M.benignSym = false ≠ true = M.valA M.benignSym`:
+1. Driving `mismatchReactionProcess M false` under `M.hMisreadB` reproduces `grimTriggerWarProcess`,
+   satisfying `grimWarStaticGuard` while permanently closing `OpenFuture` to `.peace`;
+2. Driving `mismatchReactionProcess M true` under `M.hMisreadB` reproduces `zhigeReopeningProcess`,
+   never entering `permanentWar` and preserving `OpenFuture` back to `.peace` from every
+   reachable deterrence posture (`zhigeReopening_never_war`, `zhigeReopening_preserves_openFuture`). -/
+theorem cross_boundary_mistrigger_vs_zhige_reopening {SymA : Type} (M : CrossBoundaryMismatch SymA) :
     M.valA M.benignSym ≠ M.valB M.benignSym ∧
-    (Viability.Kernel grimTriggerWarProcess grimWarStaticGuard .peace ∧
-     ¬ OpenFuture grimTriggerWarProcess peaceTarget .peace) ∧
-    (Viability.Kernel
-       (SharedPoolProcess (careFieldStep floor Y dBase vulnCap d c isVuln))
-       (fun R => R₀ ≤ R ∧ floor ≤ R) R₀ ∧
-     OpenFuture zhigeReopeningProcess peaceTarget .peace) := by
+    (Viability.Kernel (mismatchReactionProcess M false) grimWarStaticGuard .peace ∧
+     ¬ OpenFuture (mismatchReactionProcess M false) peaceTarget .peace) ∧
+    (Viability.Kernel (mismatchReactionProcess M true) (fun m => m = .peace ∨ m = .deterrenceHold) .peace ∧
+     OpenFuture (mismatchReactionProcess M true) peaceTarget .peace) := by
   have hDiff : M.valA M.benignSym ≠ M.valB M.benignSym := by
     rw [M.hBenignA, M.hMisreadB]; exact Bool.noConfusion
-  have hSep := stopping_conflict_three_way_separation_l1 floor R₀ Y dBase vulnCap d c isVuln
-    hFloorPos hInit hSurplus dPred cPred hPredOver mOut mMed hOutlay hNoRet hMedRet
-  exact ⟨hDiff, hSep.2.1, hSep.2.2.2.1, hSep.2.2.2.2⟩
+  have hToGrim : ∀ s a t, (mismatchReactionProcess M false).step s a t → grimTriggerWarProcess.step s a t := by
+    intro s a t h
+    dsimp [mismatchReactionProcess] at h
+    rw [M.hMisreadB] at h
+    exact h
+  have hFromGrim : ∀ s a t, grimTriggerWarProcess.step s a t → (mismatchReactionProcess M false).step s a t := by
+    intro s a t h
+    dsimp [mismatchReactionProcess]
+    rw [M.hMisreadB]
+    exact h
+  have hToZhige : ∀ s a t, (mismatchReactionProcess M true).step s a t → zhigeReopeningProcess.step s a t := by
+    intro s a t h
+    dsimp [mismatchReactionProcess] at h
+    rw [M.hMisreadB] at h
+    exact h
+  have hFromZhige : ∀ s a t, zhigeReopeningProcess.step s a t → (mismatchReactionProcess M true).step s a t := by
+    intro s a t h
+    dsimp [mismatchReactionProcess]
+    rw [M.hMisreadB]
+    exact h
+  have hGrimK : Viability.Kernel (mismatchReactionProcess M false) grimWarStaticGuard .peace :=
+    fun t hreach => grimTriggerWar_guard_inv.reach (Reach.map (f := id) hToGrim hreach) trivial
+  have hGrimClosed : ¬ OpenFuture (mismatchReactionProcess M false) peaceTarget .peace := by
+    intro hOpen
+    apply grimTriggerWar_loses_openFuture.2
+    intro t hreach g hg
+    obtain ⟨u, huReach, huG⟩ := hOpen t (Reach.map (f := id) hFromGrim hreach) g hg
+    exact ⟨u, Reach.map (f := id) hToGrim huReach, huG⟩
+  have hZhigeSafe : Viability.Kernel (mismatchReactionProcess M true) (fun m => m = .peace ∨ m = .deterrenceHold) .peace :=
+    fun t hreach => zhigeReopening_never_war.reach (Reach.map (f := id) hToZhige hreach) (Or.inl rfl)
+  have hZhigeOpen : OpenFuture (mismatchReactionProcess M true) peaceTarget .peace := by
+    intro t hreach g hg
+    obtain ⟨u, huReach, huG⟩ := zhigeReopening_preserves_openFuture t (Reach.map (f := id) hToZhige hreach) g hg
+    exact ⟨u, Reach.map (f := id) hFromZhige huReach, huG⟩
+  exact ⟨hDiff, ⟨hGrimK, hGrimClosed⟩, ⟨hZhigeSafe, hZhigeOpen⟩⟩
+
+/-- Inhabited concrete `CrossBoundaryMismatch Bool` witness invoking `cross_boundary_mistrigger_vs_zhige_reopening`. -/
+theorem cross_boundary_mismatch_concrete_witness :
+    let M : CrossBoundaryMismatch Bool :=
+      ⟨true, fun b => b, fun b => !b, rfl, rfl⟩
+    ¬ OpenFuture (mismatchReactionProcess M false) peaceTarget .peace ∧
+    OpenFuture (mismatchReactionProcess M true) peaceTarget .peace :=
+  let M : CrossBoundaryMismatch Bool := ⟨true, fun b => b, fun b => !b, rfl, rfl⟩
+  let h := cross_boundary_mistrigger_vs_zhige_reopening M
+  ⟨h.2.1.2, h.2.2.2⟩
 
 end SymbolicFlow
