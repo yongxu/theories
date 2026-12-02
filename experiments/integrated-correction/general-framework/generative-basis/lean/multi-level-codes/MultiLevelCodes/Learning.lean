@@ -640,4 +640,171 @@ theorem symbol_refinement_repairs_blind_split
    match living_symbol_system_cannot_seal O₁ s₀ hKern hHeadroom with
    | ⟨h, hp, hns, hr, hk1, hk2, _, _⟩ => ⟨h, hp, hns, hr, hk1, hk2⟩⟩
 
+/-! ## Section 4: Atomic Homonym Ratchet & Shared-Nucleus Primer Coverage (Row MC4) -/
+
+/-- Constructive constant word `repVal n v` of length `n` (`0` axioms). -/
+def repVal : Nat → Nat → List Nat
+  | 0, _ => []
+  | n + 1, v => v :: repVal n v
+
+theorem repVal_length : ∀ n v : Nat, (repVal n v).length = n
+  | 0, _ => rfl
+  | n + 1, v => congrArg Nat.succ (repVal_length n v)
+
+/-- **One-Step Fallback Absorption (`recIterEncode_fallback_step`):**
+Once generation `t` sends atom `v` (`[v]`) to `[fallback]`, generation `t + 1` sends `[v]` to
+`[fallback]` EVEN IF `[v] ∈ samples t` (re-reading the parent only reads back `fallback`). -/
+theorem recIterEncode_fallback_step {Sym₀ : Type w} (ground : CompEncoder Sym₀)
+    (samples : Nat → List (List Nat)) (fallback : Sym₀) (t v : Nat)
+    (hPrev : recIterEncode ground samples fallback t [v] = [fallback]) :
+    recIterEncode ground samples fallback (t + 1) [v] = [fallback] := by
+  dsimp only [recIterEncode, learnCompEncode, learnAtom, List.map]
+  cases hMem : memListNat [v] (samples t) with
+  | false => rfl
+  | true =>
+    dsimp only
+    rw [hPrev]
+
+/-- **Multi-Generation Fallback Absorption (`recIterEncode_fallback_absorbing`):**
+By induction on future generations `d`, once `[v]` hits `[fallback]` at generation `t`, every
+later generation `t + d` remains locked at `[fallback]`. -/
+theorem recIterEncode_fallback_absorbing {Sym₀ : Type w} (ground : CompEncoder Sym₀)
+    (samples : Nat → List (List Nat)) (fallback : Sym₀) (t v : Nat)
+    (hAt : recIterEncode ground samples fallback t [v] = [fallback]) :
+    ∀ d : Nat, recIterEncode ground samples fallback (t + d) [v] = [fallback]
+  | 0 => hAt
+  | d + 1 =>
+    recIterEncode_fallback_step ground samples fallback (t + d) v
+      (recIterEncode_fallback_absorbing ground samples fallback t v hAt d)
+
+/-- **Single-Generation Atom Dropout Locks Permanently (`recIterEncode_omitted_atom_locks_to_fallback`):**
+If generation `t` fails to include singleton `[v]` in `samples t`, then for EVERY later offset `d`,
+generation `(t + 1) + d` maps `[v]` to `[fallback]`. -/
+theorem recIterEncode_omitted_atom_locks_to_fallback {Sym₀ : Type w} (ground : CompEncoder Sym₀)
+    (samples : Nat → List (List Nat)) (fallback : Sym₀) (t v : Nat)
+    (hMiss : ¬ ([v] ∈ samples t)) :
+    ∀ d : Nat, recIterEncode ground samples fallback (t + 1 + d) [v] = [fallback] := by
+  have hF : memListNat [v] (samples t) = false :=
+    ListTests.false_iff_not.mpr fun hT => hMiss ((memListNat_iff [v] (samples t)).mp hT)
+  have hStep : recIterEncode ground samples fallback (t + 1) [v] = [fallback] := by
+    dsimp only [recIterEncode, learnCompEncode, learnAtom, List.map]
+    rw [hF]
+  exact recIterEncode_fallback_absorbing ground samples fallback (t + 1) v hStep
+
+theorem recIterEncode_succ_cons_eq_of_singleton {Sym₀ : Type w} (ground : CompEncoder Sym₀)
+    (samples : Nat → List (List Nat)) (fallback : Sym₀) (t' v₁ v₂ : Nat) (rest : List Nat)
+    (h1 : recIterEncode ground samples fallback (t' + 1) [v₁] = [fallback])
+    (h2 : recIterEncode ground samples fallback (t' + 1) [v₂] = [fallback]) :
+    recIterEncode ground samples fallback (t' + 1) (v₁ :: rest) =
+    recIterEncode ground samples fallback (t' + 1) (v₂ :: rest) := by
+  have ha1 : learnAtom (samples t')
+      (fun w => match recIterEncode ground samples fallback t' w with
+        | s :: _ => s
+        | [] => fallback)
+      fallback v₁ = fallback :=
+    (List.cons.inj h1).1
+  have ha2 : learnAtom (samples t')
+      (fun w => match recIterEncode ground samples fallback t' w with
+        | s :: _ => s
+        | [] => fallback)
+      fallback v₂ = fallback :=
+    (List.cons.inj h2).1
+  show (learnAtom (samples t') _ fallback v₁) ::
+      learnCompEncode (samples t') _ fallback rest =
+    (learnAtom (samples t') _ fallback v₂) ::
+      learnCompEncode (samples t') _ fallback rest
+  rw [ha1, ha2]
+
+/-- Helper converting strict inequality `t < T` into `T = (t + 1) + d` constructively (`0` axioms). -/
+theorem exists_add_of_lt : ∀ {a b : Nat}, a < b → ∃ d : Nat, b = a + 1 + d
+  | _, 0, h => absurd h (Nat.not_lt_zero _)
+  | _, _ + 1, h =>
+    match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with
+    | .inl heq => ⟨0, heq ▸ rfl⟩
+    | .inr hlt =>
+      match exists_add_of_lt hlt with
+      | ⟨d, hd⟩ => ⟨d + 1, congrArg Nat.succ hd⟩
+
+/-- **Irreversible Atomic Homonym Ratchet (`atomic_homonym_ratchet`):**
+Directly formalizes the failure mechanism behind `MC3` (`P-B1` / `P-B2`): once atom `v₁` is omitted
+in generation `t₁ < T` and distinct atom `v₂ ≠ v₁` is omitted in generation `t₂ < T` (not necessarily
+the same generation), even if EVERY subsequent generation receives complete primer coverage without
+external ground injection, at generation `T`:
+1. Both `[v₁]` and `[v₂]` remain permanently merged onto `[fallback]`;
+2. At EVERY hierarchy depth `k ≥ 1`, there exist distinct level-`k` meanings `w₁ ≠ w₂` mapped to the
+   identical code;
+3. `recIterEncode ... T` fails `ExactSummary (levelLive k)` at EVERY depth `k ≥ 1`. -/
+theorem atomic_homonym_ratchet {Sym₀ : Type w} (ground : CompEncoder Sym₀)
+    (samples : Nat → List (List Nat)) (fallback : Sym₀)
+    {t₁ t₂ T v₁ v₂ : Nat} (hNe : v₁ ≠ v₂)
+    (hLt1 : t₁ < T) (hLt2 : t₂ < T)
+    (hMiss1 : ¬ ([v₁] ∈ samples t₁)) (hMiss2 : ¬ ([v₂] ∈ samples t₂))
+    (k : Nat) (hk : 1 ≤ k) :
+    recIterEncode ground samples fallback T [v₁] = [fallback] ∧
+    recIterEncode ground samples fallback T [v₂] = [fallback] ∧
+    (∃ w₁ w₂ : List Nat, w₁.length = k ∧ w₂.length = k ∧ w₁ ≠ w₂ ∧
+      recIterEncode ground samples fallback T w₁ = recIterEncode ground samples fallback T w₂) ∧
+    ¬ Kernel.Modal.ExactSummary (levelLive k) (recIterEncode ground samples fallback T) := by
+  obtain ⟨d₁, hd₁⟩ := exists_add_of_lt hLt1
+  obtain ⟨d₂, hd₂⟩ := exists_add_of_lt hLt2
+  have hLock1 : recIterEncode ground samples fallback T [v₁] = [fallback] :=
+    hd₁ ▸ recIterEncode_omitted_atom_locks_to_fallback ground samples fallback t₁ v₁ hMiss1 d₁
+  have hLock2 : recIterEncode ground samples fallback T [v₂] = [fallback] :=
+    hd₂ ▸ recIterEncode_omitted_atom_locks_to_fallback ground samples fallback t₂ v₂ hMiss2 d₂
+  cases k with
+  | zero => exact absurd hk (Nat.not_le_of_gt (Nat.succ_pos 0))
+  | succ k' =>
+    cases T with
+    | zero => exact absurd hLt1 (Nat.not_lt_zero _)
+    | succ T' =>
+      let rest : List Nat := repVal k' 0
+      let w₁ : List Nat := v₁ :: rest
+      let w₂ : List Nat := v₂ :: rest
+      have hLen1 : w₁.length = k' + 1 := congrArg Nat.succ (repVal_length k' 0)
+      have hLen2 : w₂.length = k' + 1 := congrArg Nat.succ (repVal_length k' 0)
+      have hNeW : w₁ ≠ w₂ := fun h => hNe (List.cons.inj h).1
+      have hEqW : recIterEncode ground samples fallback (T' + 1) w₁ =
+          recIterEncode ground samples fallback (T' + 1) w₂ :=
+        recIterEncode_succ_cons_eq_of_singleton ground samples fallback T' v₁ v₂ rest hLock1 hLock2
+      refine ⟨hLock1, hLock2, ⟨w₁, w₂, hLen1, hLen2, hNeW, hEqW⟩, fun hExact => ?_⟩
+      have hCtx : Kernel.Modal.ContextEq (levelLive (k' + 1)) w₁ w₂ :=
+        (Kernel.Modal.exactSummary_iff_fibers (levelLive (k' + 1))
+          (recIterEncode ground samples fallback (T' + 1))).mp hExact w₁ w₂ hEqW
+      exact hNeW (levelContextEq_implies_eq hLen1 hLen2 hCtx)
+
+/-- Primer burden when atoms are indexed separately per hierarchy position (`k * (m + 1)`). -/
+def positionSpecificPrimerCount (k m : Nat) : Nat :=
+  k * (m + 1)
+
+/-- **Shared Atomic Nucleus vs. Position-Specific Primer Table
+(`shared_nucleus_vs_position_specific_primer`):**
+Reusing a single position-invariant atomic nucleus across all `k ≥ 2` structural positions requires
+only `m + 1` atomic exemplars (`atomicExemplars m`), strictly fewer than the `k * (m + 1)`
+exemplars needed when each slot maintains its own unshared atom table. -/
+theorem shared_nucleus_vs_position_specific_primer (k m : Nat) (hk : 2 ≤ k) :
+    (atomicExemplars m).length = m + 1 ∧
+    positionSpecificPrimerCount k m = k * (atomicExemplars m).length ∧
+    (atomicExemplars m).length < positionSpecificPrimerCount k m := by
+  have hLen : (atomicExemplars m).length = m + 1 := atomicExemplars_length m
+  refine ⟨hLen, ?_, ?_⟩
+  · unfold positionSpecificPrimerCount
+    rw [hLen]
+  · cases k with
+    | zero => exact absurd hk (Nat.not_le_of_gt (Nat.succ_pos 1))
+    | succ k1 =>
+      cases k1 with
+      | zero => exact absurd hk (Nat.not_le_of_gt (Nat.lt_succ_self 1))
+      | succ k' =>
+        rw [hLen]
+        unfold positionSpecificPrimerCount
+        rw [Nat.succ_mul]
+        exact Nat.lt_add_of_pos_left (Nat.mul_pos (Nat.succ_pos k') (Nat.succ_pos m))
+
+/-- Concrete witness at `MC3` / `MC3-R2` depth `k = 3`, ternary alphabet `m = 2`:
+`3 < 9 < 27` (shared atomic primer < position-specific primer < flat exhaustive table). -/
+theorem shared_nucleus_witness_k3_m2 :
+    (atomicExemplars 2).length < positionSpecificPrimerCount 3 2 ∧
+    positionSpecificPrimerCount 3 2 < (2 + 1) ^ 3 :=
+  ⟨(shared_nucleus_vs_position_specific_primer 3 2 (by decide)).2.2, by decide⟩
+
 end MultiLevelCodes.Learning
