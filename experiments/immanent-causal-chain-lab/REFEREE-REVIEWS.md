@@ -1,0 +1,55 @@
+# Cross-Model Adversarial Referee Reviews & Remediation Log — Row `JD2`
+
+## Reviewer Roster & Tooling Transparency
+
+| Round | Reviewer | Model / Session | Verdict | Scope |
+|---|---|---|---|---|
+| **Round 1A** | OpenAI Codex CLI (`cx -m astra -e high --fresh`, read-only) | `gpt-6.2-astra/high` (`01a238b7-5d3b-7a30-ae8b-2616d7455f7a`) | `REVISE` | Independent Lean `v4.30.0-rc2` recompile, `v2.0.0` lab replay, `check_immanent_chain.py`, bilingual maps, companion branch check |
+| **Round 1B** | Independent Read-Only `research` Subagent (`pro`) | `gemini-4-hydrogen-tiered-xhigh` (`4aac4b00-df77-4e9d-b0f4-c15c173d7a97`) | `REVISE` | Cold-read adversarial audit of Lean, `check_immanent_chain.py`, `sim_c1..c3`, `run_lab.py`, `daoli_audit.json`, EN/ZH parity, `TESTS.md` / `JD1` citations |
+| **Claude CLI Status** | Local Claude Code (`claude` & `.agents/skills/theories-claude/scripts/claude`) | Unavailable (OAuth session expired: `Run claude auth login`) | N/A | Per environment access-control rules, credentials were not modified; two independent model families (`OpenAI Codex gpt-6.2-astra/high` + independent `Pro` cold-read referee) audited all artifacts. |
+| **Round 2** | OpenAI Codex CLI (`cx -m astra -e high`, read-only) | *(Pending execution on remediated commit)* | *(Pending)* | Confirmation audit of every Round-1 Critical / Moderate / Minor remediation |
+
+---
+
+## Round-1 Findings & Itemized Dispositions
+
+### Critical Findings (All Remediated)
+
+1. **[Codex C1 / Pro C2] Uncoupled `∧`-conjunction master theorem & unmerged `JD1` conflation:**
+   - *Finding:* `ImmanentChainCore.lean` previously instantiated `«道»` on a trivial `Bool` equality field and `OpenFuture` on a separate `openBoolProcess` starting at `false`, while prose credited `JD2` with plural-sight / joint-execution coupling belonging to unmerged companion `JD1` (`SeeingTheWay`).
+   - *Remediation:* Added a genuine **single shared 3-state process** `«三态过程»` (`«和态» | «易态» | «竭态»`), induced field `«三态道场»` (`«道» s ↔ s ≠ «竭态»`), alternating orbit `«三态共行轨»`, and non-trivial revocable handoff `«三态交接过程»` (`«三态» × Bool`), proved flagship **`«共流同道联结定理»`** (`0` axioms `[]`) from the **exact same initial state `«和态» ∈ «道»`** (narrow blindness, widened exactness, eternal `«道»`-orbit, same-start `OpenFuture`, AND revocable handoff preserving `OpenFuture` with every reachable projected state staying inside `«道»`), and explicitly separated `JD2`'s cross-pillar ledger theorems (`«内在因果通链总定理»`, `«定量内在因果通链总纲»`) from unmerged companion `JD1` across both bilingual maps.
+
+2. **[Codex C2 / Pro C1] Rigged / non-unified regime formulas & tautological one-way arithmetic in `sim_c2_bifurcation.py`:**
+   - *Finding:* `v2.0.0` changed `coop_val` formulas and drift constants across C2 regimes, broke episodes early on `res_a <= 0 or res_b <= 0`, and hardcoded `+0.45` vs `-0.48` in the one-way downstream arm without agent utility optimization.
+   - *Remediation:* Rewrote `sim_c2_bifurcation.py` around **ONE identical stochastic 50-step two-player repeated-game engine** (`play_repeated_commons`, `_choose_action`: fixed stage-game payoffs `g = 0.80`, monitoring `1 - γ = 0.75`, `false_alarm = 0.05`, tremble `ε = 0.02`, belief learning rate `0.20`, full 50-step independent survival tracking), varying ONLY ONE named structural parameter per comparison (`δ`, `q₀`, `c_back`, or `w_other`). Frozen & committed prior to `v4.0.0` held-out execution (`5b41a4f1e2`); honestly preserved **`H-C2-2` as `UNEXPECTED`** (`0.6750` dual survival, `0.5945` fairness, `0.4055` defection — honest metastable partial escape across separatrix `q* = 0.4148` under `25%` monitoring noise and `lr = 0.20`, without post-hoc tuning to chase `9/9`).
+
+3. **[Codex C3] False `indistinguishable_tv = 0` premise in `C3` `SloganRelabelingOnly` & `daoli_audit.json`:**
+   - *Finding:* In `v2.0.0`, `SloganRelabelingOnly` retained positive weight on the draining raw signal, invalidating the `indistinguishable_tv = 0` `CONE_UNREFUTABLE_BLIND_SPOT` audit entry.
+   - *Remediation:* Rewrote `SloganRelabelingOnly` in `sim_c3_selection_shift.py` to read **strictly the proxy-only quotient** (`coarse_proxy_signal`, zero raw-signal weight at every step) where `proxy_metric` ticks identically `+0.10/step` while `reserve > 3.5`, making `indistinguishable_tv = 0` mathematically exact during the pre-breach facade window.
+
+4. **[Pro C3] Misglossed `SubTrue` premise in Link 5 (`Becoming/Boundaries.lean:117-118`):**
+   - *Finding:* Glossing `hSub : ∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)` as bare "living self-continuation" obscured that `Boundary rel (center p)` already contains `WithinClosure rel (center p)`.
+   - *Remediation:* Updated `ImmanentChainCore.lean` docstrings and both bilingual maps to state explicitly that `hSub` presupposes evaluative significance across everything causally reachable along `rel` (`WithinClosure rel (center p)`), not isolated self-continuation along the empty relation.
+
+5. **[Pro C4 / Codex M3] Hardcoded theorem list, bypassable comment/import scanner, unexecuted tamper check, & hidden `.mk.injEq` `[propext]` in `check_immanent_chain.py`:**
+   - *Finding:* `check_immanent_chain.py` audited only a hardcoded list of theorem names, missed `.mk.injEq` `[propext]` compiler helpers and unreferenced `def`s, ran non-nested `/- ... -/` stripping before `--`, missed `private axiom` / `native_decide` / `import all` / `public import`, hardcoded `tampers_checked: True` without running tests, and falsely claimed `Init`-only imports (`Becoming.Kernel.Modal → GenerativeCore → Std`).
+   - *Remediation:* Overhauled `check_immanent_chain.py` to: (a) use a proper stateful lexical comment/string stripper; (b) ban `sorry`, `admit`, `axiom` anywhere, `unsafe`, `implemented_by`, `extern`, `native_decide`, `skipKernelTC`, `opaque`, `partial` and parse all import modifiers (`public/private/meta import [all]`); (c) compile each unmodified `.lean` file once to a temporary `.olean` and run a Lean kernel `Lean.collectAxioms` audit over **every constant registered to the module (`env.getModuleIdxFor?`)** regardless of namespace; (d) transparently report compiler-generated `.mk.injEq` `[propext]` helpers separately from strictly `0`-axiom authored theorems/defs; (e) run `git diff --name-only main` frozen-path verification; and (f) execute the expanded `5`-test `test_immanent_chain_tampers.py` (including comment-bypass + `private axiom`, `public import all`, `native_decide`, and unreferenced root-namespace `def` `propext` leak) before writing `tampers_checked: true`. Note: this hardened `.olean` audit also caught and eliminated an accidental `propext` dependency in our new `«三态过程»` wildcard matcher!
+
+---
+
+### Moderate & Minor Findings (All Remediated)
+
+6. **[Codex M1 / Pro M5] `C1` & `C3` mechanism fidelity, independent calibration, strict post-onset Youden's $J$, and `v4.0.0` chronology:**
+   - *Remediation:*
+     - `sim_c1_species.py`: unified 40-step sensing-latency-control loop across all 8 archetypes (`DolphinCoalition.maya_load = 0.0` synced with `ImmanentChainCore.lean`); `H-C1-2` now explicitly verifies local-animal cross-scale mean `≤ 0.50` (`0.3438`).
+     - `sim_c3_selection_shift.py`: genuinely distinct `SituationShiftWidened` stack (paid counterfactual active probe `-0.03/step` + live online KT/Ville e-process + 4-step revocation logic across `35%` benign transient disturbances); independent calibration cohort (`73901..73980`, zero eval-seed leakage) via bisection for `RandomAlarmMatched`; strict post-onset Youden's $J$ (`trigger_step < drain_onset` strictly penalized as `FPR`).
+     - Freeze chronology verified in git: `5b41a4f1e2` committed `FREEZE-SPEC.json` (`frozen_utc: 2026-12-02T22:06:00Z`) and simulators **before** running `v4.0.0` held-out seeds (`53001..53080`, `63001..63080`, `73001..73080`). Prior `v1.0.0` (`6/9` accurately counted, archive SHA `cbc5558a...`), `v2.0.0` (`6c3e72b7...`), and `v3.0.0` (`7f97f2d6...`) are archived verbatim. *(Cosmetic note: `run_lab.py` frozen in `5b41a4f1e2` still tags `daoli_audit.json`'s dataset string as `"JD2_C3_v3_heldout_73001_73080"`; left intentionally untouched to preserve strict post-freeze immutability of the runner.)*
+
+7. **[Codex M2] Firewall 1 future-violation clause & Firewall 2 `Unrestricted` vs. `StandpointInvariant` scope:**
+   - *Remediation:* Restored the explicit `trBad` collapse clause (`∀ k, ¬ (... T + 1 + k ...)`) in `«内在因果通链总定理»`; corrected both maps so Firewall 2 states `¬ entails Unrestricted` on inhabited carriers (never extending it unconditionally to `StandpointInvariant`, which holds vacuously on a singleton `Pos`).
+
+8. **[Codex M5 / Pro M6 & M9] Individual Lean signature & docstring precision:**
+   - *Remediation:* Removed unused `Becoming.Kernel.DissipativeOpen` import; fixed `«生灵型»` docstring (`8` constructors); wired archetype-induced `«观同»` directly into `«有感无言与满言无感之分离»`; invoked `agree_refutes_closed_cert` inside `«智高仍陷自蔽与择盲»`; fixed `PassThrough` glosses (residual bound is **sufficient**; bottleneck bounds **expected stopping time** for error-constrained tests under repeated `depolarizeStep`; pass-through not sufficient alone); separated `OpenFuture` handoff premise (revocability `hRev`) from competing-clocks slack; documented binary-branch (`Bool`) scope of `kt_jeffreys_eprocess_anytime_valid`; documented cross-seed e-process framing of `daoli_audit.json`; updated `test_lab.py` to check `v4.0.0` hashes, determinism, CRN parity, `RESULTS.md`, and `RandomAlarmMatched` (`4/4` `-O` tests pass).
+
+9. **[Pro M7 & M8 / Codex Minor 1 & 2] Stale citations, link count, EN/ZH parity, & wording:**
+   - *Remediation:* Replaced deleted `JD1` theorem name `«无彼我易名同见»` with actual `«易名转识道»` (`NonDualityAndWay.lean:124`); removed non-existent `R3_SUB_CADENCE_STEALTH_BURST` and cited only verified `main` `TESTS.md` IDs (`UE31b`, `MQ6`, `UE32`, `ECL-B3`, `RAD-GZIP-1`, `NASL-B5`, `AD1–AD3`); standardized **"Seven-Link Immanent Causal Chain (Links 0–6)" / "七环内在因果通链（Link 0–6）"** across Lean, lab, and both maps; brought `IMMANENT-CAUSAL-CHAIN.md` and `.zh.md` into full 5-section structural parity (including the 10-row cross-species comparative table and exact companion branch statuses); corrected `80/80` collapses / `0/80` survivors phrasing and exact C3 arm names (`ContextGatedAI_NarrowProxy` / `ContextGatedAI_PassThrough`). *(Note: `sources/15-codex-theory-conversations/2026-12-03-immanent-causal-chain-full-picture.md` on `main` preserves Ren's verbatim words untouched; its pre-implementation `Reading` note lists draft names superseded by the verified receipt.)*

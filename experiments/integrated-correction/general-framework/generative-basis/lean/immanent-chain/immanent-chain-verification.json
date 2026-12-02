@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "package": "ImmanentChain",
+  "row": "JD2",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261202T222019.344517Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "modules": {
+    "ImmanentChainCore": {
+      "file": "immanent-chain/ImmanentChainCore.lean",
+      "sha256": "f8d9941a3a8e3ca9cf5ce3aeda679761da2e283bb39ea531ca90891d9d7a51e3",
+      "axiom_policy": "zero-axiom-authored (Std transitive import via GenerativeCore; compiler .mk.injEq reported transparently)",
+      "total_env_constants": 201,
+      "authored_theorem_count": 18,
+      "authored_def_and_type_count": 69,
+      "compiler_helper_count": 114,
+      "authored_theorems": {
+        "«通链».«三态交接投影可达»": [],
+        "«通链».«三态和态可达皆在道»": [],
+        "«通链».«三态活域互达»": [],
+        "«通链».«三态过程保投影升迁»": [],
+        "«通链».«三态迹保道»": [],
+        "«通链».«三态道判»": [],
+        "«通链».«互补共群不可单标量判定»": [],
+        "«通链».«保道单调»": [],
+        "«通链».«共流同道联结定理»": [],
+        "«通链».«内在因果通链总定理»": [],
+        "«通链».«单向不对称与无彼我关切之源»": [],
+        "«通链».«智高仍陷自蔽与择盲»": [],
+        "«通链».«有感无言与满言无感之分离»": [],
+        "«通链».«生灵不可一维排序»": [],
+        "«通链».«道不动»": [],
+        "«通链».«道必齐活»": [],
+        "«通链».«道自闭»": [],
+        "«通链».«道贯文法»": []
+      },
+      "authored_defs": {
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___macroRules_通链_term前[_]⊩__1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___macroRules_通链_term同[_]___1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___macroRules_通链_term承[_]___1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___macroRules_通链_term核[_]_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___macroRules_通链_term独[_]_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___macroRules_通链_term通[_,_]_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___macroRules_通链_term闭[_]__1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___unexpand_Becoming_Kernel_Modal_Box_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___unexpand_Becoming_Kernel_Modal_Closed_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___unexpand_Becoming_Kernel_Modal_ContextEq_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___unexpand_Becoming_Kernel_Modal_ExactSummary_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___unexpand_Becoming_Kernel_Modal_Gfp_1»": [],
+        "«通链».«_aux_immanent-chain_ImmanentChainCore___unexpand_Becoming_Kernel_Modal_ParamIndep_1»": [],
+        "«通链».«term前[_]⊩_»": [],
+        "«通链».«term同[_]__»": [],
+        "«通链».«term承[_]__»": [],
+        "«通链».«term核[_]»": [],
+        "«通链».«term独[_]»": [],
+        "«通链».«term通[_,_]»": [],
+        "«通链».«term闭[_]_»": [],
+        "«通链».«三态»": [],
+        "«通链».«三态».ctorElim": [],
+        "«通链».«三态».«和态».elim": [],
+        "«通链».«三态».«易态».elim": [],
+        "«通链».«三态».«竭态».elim": [],
+        "«通链».«三态交接过程»": [],
+        "«通链».«三态共行轨»": [],
+        "«通链».«三态境同»": [],
+        "«通链».«三态活目标»": [],
+        "«通链».«三态观测»": [],
+        "«通链».«三态过程»": [],
+        "«通链».«三态道场»": [],
+        "«通链».«互补活»": [],
+        "«通链».«五维谱»": [],
+        "«通链».«五维谱».«反»": [],
+        "«通链».«五维谱».«外通»": [],
+        "«通链».«五维谱».«情»": [],
+        "«通链».«五维谱».«感»": [],
+        "«通链».«五维谱».«模»": [],
+        "«通链».«五维谱».«蔽»": [],
+        "«通链».«保道»": [],
+        "«通链».«境活»": [],
+        "«通链».«有穿透»": [],
+        "«通链».«灵谱»": [],
+        "«通链».«生态境»": [],
+        "«通链».«生态境».ctorElim": [],
+        "«通链».«生态境».«独存境».elim": [],
+        "«通链».«生态境».«群护境».elim": [],
+        "«通链».«生态境».«远界境».elim": [],
+        "«通链».«生灵型»": [],
+        "«通链».«生灵型».ctorElim": [],
+        "«通链».«生灵型».«人明».elim": [],
+        "«通链».«生灵型».«人蔽».elim": [],
+        "«通链».«生灵型».«机初».elim": [],
+        "«通链».«生灵型».«机正».elim": [],
+        "«通链».«生灵型».«犬».elim": [],
+        "«通链».«生灵型».«猫».elim": [],
+        "«通链».«生灵型».«章鱼».elim": [],
+        "«通链».«生灵型».«豚».elim": [],
+        "«通链».«观同»": [],
+        "«通链».«语境»": [],
+        "«通链».«语境».ctorElim": [],
+        "«通链».«语境».«窄择境».elim": [],
+        "«通链».«语境».«通明境».elim": [],
+        "«通链».«道»": [],
+        "«通链».«道场»": [],
+        "«通链».«道场».«活»": [],
+        "«通链».«道场».«缘»": [],
+        "«通链».«齐活»": []
+      },
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "«通链».«五维谱».mk.injEq": [
+          "propext"
+        ],
+        "«通链».«道场».mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    "ImmanentChainDynamics": {
+      "file": "immanent-chain/ImmanentChainDynamics.lean",
+      "sha256": "60f7ea5c7c481da14869c15511d10617db67c823d39a0152f5c0254be97fc95a",
+      "axiom_policy": "standard-mathlib",
+      "total_env_constants": 17,
+      "authored_theorem_count": 6,
+      "authored_def_and_type_count": 2,
+      "compiler_helper_count": 9,
+      "authored_theorems": {
+        "«通链定量».«定量内在因果通链总纲»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«深层透传与退化崩塌二分»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«短视不可共济»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«语境切换与主动私探定量分离»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«长视共济与分岔并存»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«高阶对称收敛与分岔律»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "«通链定量».«短视公地»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«长视公地»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "«通链定量».«短视公地»._proof_1": [
+          "propext"
+        ],
+        "«通链定量».«短视公地»._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«短视公地»._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«短视公地»._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«短视公地»._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«短视公地»._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«长视公地»._proof_1": [
+          "propext"
+        ],
+        "«通链定量».«长视公地»._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "«通链定量».«长视公地»._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  },
+  "total_authored_theorems": 24
+}
