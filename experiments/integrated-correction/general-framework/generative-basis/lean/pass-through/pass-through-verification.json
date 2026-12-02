@@ -1,17 +1,18 @@
 {
   "status": "passed",
-  "utc": "20261202T150911.643086Z",
+  "utc": "20261202T171159.263484Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L2-pass-through",
   "package": "PassThrough",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/pass-through-checks/20261202T150911.643086Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/pass-through-checks/20261202T171159.263484Z",
   "target_module": "PassThrough",
   "bridge_module": "PassThrough",
   "passthrough_modules": [
     "PassThrough.OperationalDichotomy",
     "PassThrough.WaldChernoffBridge",
+    "PassThrough.ContinualWeightFlow",
     "PassThrough"
   ],
   "compile_order": [
@@ -205,6 +206,8 @@
     "Becoming.ControlKernel",
     "Becoming.GuardHorizon",
     "PassThrough.WaldChernoffBridge",
+    "ConstructiveSynthesis.NonStationarySGDTracking",
+    "PassThrough.ContinualWeightFlow",
     "PassThrough"
   ],
   "source_paths": {
@@ -398,6 +401,8 @@
     "Becoming.ControlKernel": "becoming/Becoming/ControlKernel.lean",
     "Becoming.GuardHorizon": "becoming/Becoming/GuardHorizon.lean",
     "PassThrough.WaldChernoffBridge": "pass-through/PassThrough/WaldChernoffBridge.lean",
+    "ConstructiveSynthesis.NonStationarySGDTracking": "constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
+    "PassThrough.ContinualWeightFlow": "pass-through/PassThrough/ContinualWeightFlow.lean",
     "PassThrough": "pass-through/PassThrough.lean"
   },
   "source_sha256": {
@@ -591,26 +596,26 @@
     "Becoming.ControlKernel": "7de1e2c081057d5bad7eed59217a844e16b4316c050a9b563cee7f4f6564c160",
     "Becoming.GuardHorizon": "89b3d573802e4d0f4f653603977ec90b38981060555519cb9f3658fe03ad55ea",
     "PassThrough.WaldChernoffBridge": "47d4dad402b4b1cb55d117011e87cd1aee4fc9a9ca941ea0eb27649edfb790a7",
-    "PassThrough": "f5cdbe097108c4f215cc527ebcfc223f753eb74787df9347ec2f6b74ab50b05e"
+    "ConstructiveSynthesis.NonStationarySGDTracking": "177a80611182c2f1e8cb0f83710baf8729f0ba500a541f7f9638070cdcc554ec",
+    "PassThrough.ContinualWeightFlow": "3d377fe430b559d4e07a7b87ac0074eb1afe2f3914d569169bad76568792ec85",
+    "PassThrough": "a94a6e3b05221b0388cbb2a51d777abeb4eb0b556dc01621beef0a3c1f0c9f71"
   },
   "checker_sha256": {
-    "check_pass_through.py": "ac98be20a0f767ab3adfa4ab792f1449c762c58eca5e64a6c5dee7a5f0c32646",
+    "check_pass_through.py": "d56ddc370bdd9d91d2576056909cf0a0a50d1b3d3ced4714db7bfcc35598b809",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
     "check_becoming.py": "0ebcb6811d7d311c267be7f6f0da81c1b4d3951fb651a076579d1edea3e575d9",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "3b9a5fc83800562e6bcff2f5ac1c3e42e7fa9d96c11825a6091dfc3f16a4e9f8",
+  "runner_sha256": "75c3404f991c2f0a8113f5c20c1ce15061265f760e8fe78fc3892340a8e61e93",
   "source_commit": {
-    "main": "6e3feb8e5e8055d6a36cd0572e4dbc03d938270f",
+    "main": "edff53fd8407c706b24b18f2d24ddb11e173a29d",
     "copied": [
-      "PassThrough.OperationalDichotomy.lean",
-      "PassThrough.WaldChernoffBridge.lean",
+      "PassThrough.ContinualWeightFlow.lean",
       "PassThrough.lean",
-      "check_becoming.py",
       "check_pass_through.py"
     ]
   },
-  "scope": "Periphery formalization of cross-scale operational residual pass-through and Wald-Chernoff bridge over OperationalSpace.Base, OperationalSpace.Models.ClassicalL2, ConstructiveSynthesis.WaldChernoffDetection, ObservationalFidelity, FreeEnergyReals, and Becoming.GuardHorizon (standard Lean axioms only). Does not import QuantumOperatorLayer or UniversalKernel, and is never imported by frozen Becoming.",
+  "scope": "Periphery formalization of cross-scale operational residual pass-through, Wald-Chernoff bridge, and continual-learning weight-flow dynamics over OperationalSpace.Base, OperationalSpace.Models.ClassicalL2, ConstructiveSynthesis.WaldChernoffDetection, ConstructiveSynthesis.NonStationarySGDTracking, ObservationalFidelity, FreeEnergyReals, Becoming.GuardHorizon, and Becoming.Viability (standard Lean axioms only). Does not import QuantumOperatorLayer or UniversalKernel, and is never imported by frozen Becoming.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
@@ -806,15 +811,20 @@
       "Becoming.ControlKernel.log",
       "Becoming.GuardHorizon.log",
       "PassThrough.WaldChernoffBridge.log",
+      "ConstructiveSynthesis.NonStationarySGDTracking.log",
+      "PassThrough.ContinualWeightFlow.log",
       "PassThrough.log",
       "PassThroughOperationalDichotomyAxiomAudit.log",
       "PassThroughWaldChernoffBridgeAxiomAudit.log",
+      "PassThroughContinualWeightFlowAxiomAudit.log",
       "PassThroughAxiomAudit.log",
       "PassThroughOperationalDichotomySignatures.log",
       "PassThroughWaldChernoffBridgeSignatures.log",
+      "PassThroughContinualWeightFlowSignatures.log",
       "PassThroughSignatures.log",
       "PassThroughOperationalDichotomyEnvAudit.log",
       "PassThroughWaldChernoffBridgeEnvAudit.log",
+      "PassThroughContinualWeightFlowEnvAudit.log",
       "PassThroughEnvAudit.log"
     ],
     "reused": {},
@@ -1009,221 +1019,231 @@
       "Becoming.ControlKernel.log": "92f779e50a7fd2a3554ea832898fcbb334a17a63fc148d6de50953ae09c785d2",
       "Becoming.GuardHorizon.log": "606b7cf993323f72a0f534626140c52ae531271006ddb47c11a848edd603699a",
       "PassThrough.WaldChernoffBridge.log": "e4b5ee1d01dbc6f7185a6012716e9071d3df084bc2a78d72de8140d82cf42853",
-      "PassThrough.log": "031199d8aa4905e9f0986b6aef65ef2729d33bf2c2c42a76681811a1b99fde09",
+      "ConstructiveSynthesis.NonStationarySGDTracking.log": "6084b8c2473b813df684005d7ae005d5b795abbf825305b106d2324e6980ba2a",
+      "PassThrough.ContinualWeightFlow.log": "ac783778cf10aec56c9de37e04faea453ab284280761d03bdaf0a5b0e0c3aa0c",
+      "PassThrough.log": "2065c22b933a5a90424e384ea3fd99cb7b4e408bf918dc8a21ef1e7e070cbfbb",
       "PassThroughOperationalDichotomyAxiomAudit.log": "62fafdd6972e8aa7d4e98ce287889fde568c7d8a3a31d5a80efbc327b0ce7f12",
       "PassThroughWaldChernoffBridgeAxiomAudit.log": "f04ca7f099970114c78971f92dd63630853cdd62d607c11d3317a5f6509b4f54",
-      "PassThroughAxiomAudit.log": "140f2f796d4e67533ce223d9336a6ac08f04d2d5646a67598bffef064432f550",
+      "PassThroughContinualWeightFlowAxiomAudit.log": "c3f3905e3580e4fdda4ccdb81ce675a865054d83e503046d6430f5c733e0ee80",
+      "PassThroughAxiomAudit.log": "1dda67e8c6588833f53aa921a7e5412d98056c3f62b618981b49e12078c21855",
       "PassThroughOperationalDichotomySignatures.log": "161cddbd417eede3ea9d9cf4134c66f1808a9e7729dbb6c6f5488c9fe70b0999",
       "PassThroughWaldChernoffBridgeSignatures.log": "7d93e62327349cbe881b9dad37dcad60152510028c1e24246da250f764d002cd",
-      "PassThroughSignatures.log": "b226a2d30aa207501529f1b4eb1ca1b5e1513440b013cd215dbb8edbfb3266b6",
+      "PassThroughContinualWeightFlowSignatures.log": "994eb884249950b101adbb36963b30821202ac70bc89de1c2b1ed39266950013",
+      "PassThroughSignatures.log": "9ce72713d3aad239b56339159679da281cc45c512e1c1172ee3bf837566acd47",
       "PassThroughOperationalDichotomyEnvAudit.log": "53b770f7f84974ae5faefd9c54c884da277de2011eb140770e698acde431e39c",
       "PassThroughWaldChernoffBridgeEnvAudit.log": "5ae8b407da7542764ecfa0889a36bfa8f8de9c222af0fc4b2c508a107c5a95a5",
-      "PassThroughEnvAudit.log": "ae6da038773a72ae8141fec966dfc735b8dd7922b129024de652a4c259236613"
+      "PassThroughContinualWeightFlowEnvAudit.log": "382e6037e8ca3017eccce717d92ec2c0b1bdbec50df611af8d24f945a936d115",
+      "PassThroughEnvAudit.log": "b1ef8834681987557bcda987859f7a7992ec845b441e11b1e86aa2e19b28983b"
     },
     "seconds": {
-      "version.log": 0.067,
-      "Becoming.Prelude.log": 2.375,
-      "Becoming.Grammar.log": 1.939,
-      "Becoming.GrammarMap.log": 1.197,
-      "Becoming.GrammarLaws.log": 3.972,
-      "GenerativeCore.log": 1.807,
-      "Becoming.Kernel.Modal.log": 1.025,
-      "Becoming.Frame.log": 1.593,
-      "Becoming.PredicateIteration.log": 1.121,
-      "Becoming.CommonResponse.log": 1.649,
-      "Becoming.CoreHelpers.log": 1.276,
-      "Becoming.Kernel.DissipativeOpen.log": 2.006,
-      "Becoming.Kernel.Enriched.log": 1.653,
-      "Becoming.Viability.log": 1.486,
-      "RelationalRenewal.log": 1.584,
-      "Becoming.Amounts.log": 0.844,
-      "Becoming.Renewal.log": 0.499,
-      "Becoming.World.log": 1.167,
-      "Becoming.Witnesses.log": 0.821,
-      "Becoming.Dependence.log": 1.847,
-      "Becoming.Restoration.log": 1.138,
-      "Becoming.Arising.log": 1.393,
-      "Becoming.Flow.log": 1.699,
-      "Becoming.Change.log": 1.302,
-      "Becoming.Evolution.log": 1.906,
-      "Becoming.Population.log": 2.244,
-      "Becoming.Dissipation.log": 2.978,
-      "Becoming.Locality.log": 1.999,
-      "Becoming.Roles.log": 3.02,
-      "Becoming.Reserve.log": 2.332,
-      "Becoming.InAmounts.log": 2.242,
-      "Becoming.Space.log": 1.294,
-      "Becoming.Admission.log": 2.391,
-      "Becoming.Regions.log": 1.944,
-      "Becoming.Retaining.log": 1.488,
-      "Becoming.Continuation.log": 1.846,
-      "Becoming.Clearing.log": 1.35,
-      "Becoming.Metaethics.log": 1.169,
-      "Becoming.EvaluativeIndependence.log": 2.011,
-      "Becoming.Significance.log": 1.212,
-      "OperationalSpace.RealScale.log": 5.102,
-      "OperationalSpace.Base.log": 22.755,
-      "OperationalSpace.Classicality.log": 6.837,
-      "FiniteProbKrylov.log": 30.337,
-      "Becoming.Recurrence.log": 1.637,
-      "Becoming.Labelled.log": 1.742,
-      "Becoming.Laws.log": 1.168,
-      "Becoming.Joint.log": 1.296,
-      "Becoming.Experiment.log": 1.019,
-      "Becoming.Mechanism.log": 1.042,
-      "Becoming.Unfolding.log": 1.272,
-      "Becoming.Attraction.log": 1.071,
-      "Becoming.Capture.log": 1.046,
-      "Becoming.Branching.log": 2.926,
-      "Becoming.Kernel.Diagonal.log": 1.2,
-      "Becoming.Kernel.FiniteCounting.log": 1.528,
-      "Becoming.Diagonal.log": 1.111,
-      "Becoming.Context.log": 1.105,
-      "Becoming.LevelsRelated.log": 0.84,
-      "Becoming.Interdependence.log": 1.809,
-      "Becoming.Feedback.log": 2.307,
-      "Becoming.Testing.log": 2.286,
-      "Becoming.Selection.log": 1.668,
-      "Becoming.Learning.log": 2.411,
-      "Becoming.Description.log": 1.241,
-      "Becoming.Decidedness.log": 2.465,
-      "Becoming.Refinement.log": 1.999,
-      "Becoming.Identification.log": 15.508,
-      "Becoming.PaceCore.log": 1.928,
-      "Becoming.Pace.log": 1.211,
-      "Becoming.Premises.log": 3.458,
-      "Becoming.Sampling.log": 2.301,
-      "Becoming.Histories.log": 3.18,
-      "Becoming.Likeness.log": 4.94,
-      "Becoming.Joining.log": 2.222,
-      "Becoming.Segmentation.log": 1.456,
-      "Becoming.Granularity.log": 2.222,
-      "InquirySufficiency.log": 1.612,
-      "Becoming.Keeping.log": 1.631,
-      "Becoming.JointKeeping.log": 1.17,
-      "Becoming.Lasting.log": 2.07,
-      "Becoming.Seeking.log": 1.027,
-      "Becoming.SeekingRuns.log": 1.049,
-      "Becoming.Enough.log": 1.088,
-      "Becoming.Settling.log": 1.896,
-      "Becoming.LastChange.log": 1.623,
-      "Becoming.BandRest.log": 1.013,
-      "Becoming.RegimeMargin.log": 4.746,
-      "Becoming.WayStepCore.log": 1.63,
-      "Becoming.MultiScaleViability.log": 3.804,
-      "Becoming.PacedStock.log": 3.641,
-      "Becoming.Weighted.log": 1.378,
-      "Becoming.Typicality.log": 1.507,
-      "Becoming.ConditionalWeights.log": 1.924,
-      "Becoming.Blanket.log": 1.521,
-      "Becoming.Inquiry.log": 1.16,
-      "Becoming.Narrowing.log": 1.062,
-      "Becoming.ShownOrder.log": 1.059,
-      "Becoming.ReadingLoop.log": 2.129,
-      "Becoming.Ideals.log": 2.039,
-      "Becoming.RuleCapture.log": 2.115,
-      "Becoming.LumpingCore.log": 1.004,
-      "Becoming.ClosedCapture.log": 1.379,
-      "Becoming.SelectionTerm.log": 2.253,
-      "Becoming.Integers.log": 1.247,
-      "Becoming.Reproduction.log": 2.802,
-      "Becoming.SelectionLevels.log": 3.204,
-      "Becoming.RuleShaping.log": 1.221,
-      "Becoming.PoolFromCourse.log": 2.273,
-      "Becoming.Response.log": 1.678,
-      "Becoming.Counterfactual.log": 1.948,
-      "Becoming.SelectionGap.log": 1.082,
-      "Becoming.SelectionPoolCore.log": 0.962,
-      "Becoming.SelectionPool.log": 1.331,
-      "Becoming.Openness.log": 1.82,
-      "Becoming.Resolution.log": 3.741,
-      "Becoming.Entropy.log": 3.13,
-      "Becoming.SelectionReach.log": 1.612,
-      "Becoming.DrawnBeyond.log": 1.398,
-      "Becoming.Lexical.log": 1.17,
-      "Becoming.Frontier.log": 1.895,
-      "Becoming.Optimum.log": 10.292,
-      "Becoming.CoupledDrawers.log": 1.921,
-      "Becoming.Horizon.log": 1.214,
-      "Becoming.Distinguishing.log": 1.15,
-      "Becoming.Parting.log": 1.385,
-      "Becoming.Onward.log": 2.281,
-      "Becoming.LawAlongRun.log": 1.578,
-      "Becoming.Extension.log": 1.477,
-      "Becoming.Bundles.log": 1.514,
-      "Becoming.Identity.log": 4.681,
-      "Becoming.Persistence.log": 3.284,
-      "Becoming.ContinuedClasses.log": 2.423,
-      "Becoming.EventualWidening.log": 1.303,
-      "Becoming.ReachableRanges.log": 3.174,
-      "Becoming.TimedResponse.log": 1.374,
-      "Becoming.Undecided.log": 2.206,
-      "Becoming.Junctures.log": 1.109,
-      "Becoming.Learnable.log": 1.095,
-      "Becoming.HistoryLanguages.log": 1.255,
-      "Becoming.HistoryIdeals.log": 2.029,
-      "Becoming.Verification.log": 1.873,
-      "Becoming.LimitVerification.log": 1.84,
-      "Becoming.LearnableRuns.log": 2.046,
-      "Becoming.LearningRuns.log": 1.96,
-      "Becoming.Commuting.log": 0.732,
-      "Becoming.JointPlans.log": 1.149,
-      "Becoming.Exclusion.log": 1.343,
-      "Becoming.Propagation.log": 1.852,
-      "Becoming.Regulation.log": 3.188,
-      "Becoming.SetPointOptimum.log": 2.27,
-      "Becoming.FreeEnergyGuarantees.log": 1.651,
-      "Becoming.Composition.log": 1.628,
-      "Becoming.OpenComposition.log": 5.714,
-      "Becoming.AdaptiveLoops.log": 2.177,
-      "AlignmentReals.log": 12.528,
-      "Becoming.RelSpan.log": 3.32,
-      "Becoming.OplaxHistory.log": 2.072,
-      "Becoming.Readout.log": 1.593,
-      "Becoming.ProjectedLaws.log": 1.124,
-      "Becoming.CausalAbstraction.log": 4.005,
-      "Becoming.PolyCompositionCore.log": 2.787,
-      "Becoming.ContingentPlans.log": 0.939,
-      "Becoming.Actuation.log": 2.564,
-      "Becoming.TreeSearch.log": 1.898,
-      "Becoming.FaultEnvelopes.log": 1.06,
-      "Becoming.Transactions.log": 2.33,
-      "Becoming.Reconfiguration.log": 2.354,
-      "Becoming.PolyComposition.log": 7.088,
-      "Becoming.OplaxHistoryBridges.log": 0.669,
-      "ObservationalFidelity.log": 8.88,
-      "Becoming.RevisionRoutes.log": 0.878,
-      "Becoming.RevisionPlans.log": 1.825,
-      "Becoming.HeldForReading.log": 2.033,
-      "Becoming.ValuationFrames.log": 1.463,
-      "Becoming.Correspondence.log": 1.728,
-      "Becoming.Descent.log": 1.605,
-      "Becoming.Standpoints.log": 1.192,
-      "Becoming.PremiseRecognition.log": 1.618,
-      "Becoming.HandoffOptionEntry.log": 1.363,
-      "OperationalSpace.Models.ClassicalL2.log": 5.886,
-      "PassThrough.OperationalDichotomy.log": 11.211,
-      "Becoming.FreeEnergyCounting.log": 1.561,
-      "FreeEnergyReals.log": 10.313,
-      "ConstructiveSynthesis.VilleSupermartingale.log": 5.157,
-      "ConstructiveSynthesis.WaldChernoffDetection.log": 11.987,
-      "Becoming.IntegerOrder.log": 0.865,
-      "Becoming.Acceptance.log": 0.849,
-      "Becoming.ControlKernel.log": 1.326,
-      "Becoming.GuardHorizon.log": 1.891,
-      "PassThrough.WaldChernoffBridge.log": 19.74,
-      "PassThrough.log": 6.095,
-      "PassThroughOperationalDichotomyAxiomAudit.log": 15.503,
-      "PassThroughWaldChernoffBridgeAxiomAudit.log": 6.14,
-      "PassThroughAxiomAudit.log": 4.855,
-      "PassThroughOperationalDichotomySignatures.log": 15.553,
-      "PassThroughWaldChernoffBridgeSignatures.log": 6.191,
-      "PassThroughSignatures.log": 4.857,
-      "PassThroughOperationalDichotomyEnvAudit.log": 16.157,
-      "PassThroughWaldChernoffBridgeEnvAudit.log": 6.75,
-      "PassThroughEnvAudit.log": 5.624
+      "version.log": 0.14,
+      "Becoming.Prelude.log": 21.485,
+      "Becoming.Grammar.log": 12.988,
+      "Becoming.GrammarMap.log": 9.03,
+      "Becoming.GrammarLaws.log": 20.756,
+      "GenerativeCore.log": 9.132,
+      "Becoming.Kernel.Modal.log": 8.278,
+      "Becoming.Frame.log": 5.556,
+      "Becoming.PredicateIteration.log": 4.475,
+      "Becoming.CommonResponse.log": 5.595,
+      "Becoming.CoreHelpers.log": 5.1,
+      "Becoming.Kernel.DissipativeOpen.log": 5.98,
+      "Becoming.Kernel.Enriched.log": 3.285,
+      "Becoming.Viability.log": 4.651,
+      "RelationalRenewal.log": 11.102,
+      "Becoming.Amounts.log": 8.112,
+      "Becoming.Renewal.log": 2.309,
+      "Becoming.World.log": 1.902,
+      "Becoming.Witnesses.log": 1.711,
+      "Becoming.Dependence.log": 5.311,
+      "Becoming.Restoration.log": 3.86,
+      "Becoming.Arising.log": 3.542,
+      "Becoming.Flow.log": 6.725,
+      "Becoming.Change.log": 5.263,
+      "Becoming.Evolution.log": 5.828,
+      "Becoming.Population.log": 9.276,
+      "Becoming.Dissipation.log": 8.238,
+      "Becoming.Locality.log": 3.901,
+      "Becoming.Roles.log": 7.609,
+      "Becoming.Reserve.log": 5.241,
+      "Becoming.InAmounts.log": 5.277,
+      "Becoming.Space.log": 4.772,
+      "Becoming.Admission.log": 7.143,
+      "Becoming.Regions.log": 3.937,
+      "Becoming.Retaining.log": 7.935,
+      "Becoming.Continuation.log": 4.363,
+      "Becoming.Clearing.log": 9.364,
+      "Becoming.Metaethics.log": 4.07,
+      "Becoming.EvaluativeIndependence.log": 5.943,
+      "Becoming.Significance.log": 22.39,
+      "OperationalSpace.RealScale.log": 42.892,
+      "OperationalSpace.Base.log": 105.528,
+      "OperationalSpace.Classicality.log": 26.128,
+      "FiniteProbKrylov.log": 334.912,
+      "Becoming.Recurrence.log": 3.586,
+      "Becoming.Labelled.log": 6.943,
+      "Becoming.Laws.log": 2.531,
+      "Becoming.Joint.log": 7.226,
+      "Becoming.Experiment.log": 3.467,
+      "Becoming.Mechanism.log": 5.482,
+      "Becoming.Unfolding.log": 4.382,
+      "Becoming.Attraction.log": 2.468,
+      "Becoming.Capture.log": 2.681,
+      "Becoming.Branching.log": 5.219,
+      "Becoming.Kernel.Diagonal.log": 3.617,
+      "Becoming.Kernel.FiniteCounting.log": 3.779,
+      "Becoming.Diagonal.log": 3.733,
+      "Becoming.Context.log": 5.061,
+      "Becoming.LevelsRelated.log": 5.524,
+      "Becoming.Interdependence.log": 10.529,
+      "Becoming.Feedback.log": 20.227,
+      "Becoming.Testing.log": 13.722,
+      "Becoming.Selection.log": 11.834,
+      "Becoming.Learning.log": 13.551,
+      "Becoming.Description.log": 7.797,
+      "Becoming.Decidedness.log": 7.068,
+      "Becoming.Refinement.log": 3.304,
+      "Becoming.Identification.log": 90.454,
+      "Becoming.PaceCore.log": 4.704,
+      "Becoming.Pace.log": 2.912,
+      "Becoming.Premises.log": 8.618,
+      "Becoming.Sampling.log": 16.791,
+      "Becoming.Histories.log": 7.342,
+      "Becoming.Likeness.log": 46.672,
+      "Becoming.Joining.log": 13.072,
+      "Becoming.Segmentation.log": 6.76,
+      "Becoming.Granularity.log": 2.372,
+      "InquirySufficiency.log": 10.485,
+      "Becoming.Keeping.log": 4.585,
+      "Becoming.JointKeeping.log": 3.651,
+      "Becoming.Lasting.log": 15.609,
+      "Becoming.Seeking.log": 2.996,
+      "Becoming.SeekingRuns.log": 6.555,
+      "Becoming.Enough.log": 11.457,
+      "Becoming.Settling.log": 7.777,
+      "Becoming.LastChange.log": 6.833,
+      "Becoming.BandRest.log": 8.192,
+      "Becoming.RegimeMargin.log": 17.913,
+      "Becoming.WayStepCore.log": 1.535,
+      "Becoming.MultiScaleViability.log": 16.28,
+      "Becoming.PacedStock.log": 11.338,
+      "Becoming.Weighted.log": 5.254,
+      "Becoming.Typicality.log": 3.415,
+      "Becoming.ConditionalWeights.log": 7.04,
+      "Becoming.Blanket.log": 6.758,
+      "Becoming.Inquiry.log": 2.03,
+      "Becoming.Narrowing.log": 1.681,
+      "Becoming.ShownOrder.log": 6.456,
+      "Becoming.ReadingLoop.log": 1.913,
+      "Becoming.Ideals.log": 14.645,
+      "Becoming.RuleCapture.log": 4.857,
+      "Becoming.LumpingCore.log": 2.111,
+      "Becoming.ClosedCapture.log": 5.82,
+      "Becoming.SelectionTerm.log": 7.953,
+      "Becoming.Integers.log": 4.187,
+      "Becoming.Reproduction.log": 7.509,
+      "Becoming.SelectionLevels.log": 7.625,
+      "Becoming.RuleShaping.log": 4.436,
+      "Becoming.PoolFromCourse.log": 4.111,
+      "Becoming.Response.log": 7.926,
+      "Becoming.Counterfactual.log": 6.09,
+      "Becoming.SelectionGap.log": 5.067,
+      "Becoming.SelectionPoolCore.log": 2.185,
+      "Becoming.SelectionPool.log": 1.147,
+      "Becoming.Openness.log": 49.787,
+      "Becoming.Resolution.log": 22.724,
+      "Becoming.Entropy.log": 14.423,
+      "Becoming.SelectionReach.log": 7.736,
+      "Becoming.DrawnBeyond.log": 13.542,
+      "Becoming.Lexical.log": 8.213,
+      "Becoming.Frontier.log": 6.483,
+      "Becoming.Optimum.log": 43.869,
+      "Becoming.CoupledDrawers.log": 1.536,
+      "Becoming.Horizon.log": 6.089,
+      "Becoming.Distinguishing.log": 1.682,
+      "Becoming.Parting.log": 3.501,
+      "Becoming.Onward.log": 5.7,
+      "Becoming.LawAlongRun.log": 20.594,
+      "Becoming.Extension.log": 5.175,
+      "Becoming.Bundles.log": 3.79,
+      "Becoming.Identity.log": 11.671,
+      "Becoming.Persistence.log": 23.75,
+      "Becoming.ContinuedClasses.log": 9.772,
+      "Becoming.EventualWidening.log": 7.372,
+      "Becoming.ReachableRanges.log": 7.8,
+      "Becoming.TimedResponse.log": 7.981,
+      "Becoming.Undecided.log": 5.983,
+      "Becoming.Junctures.log": 4.624,
+      "Becoming.Learnable.log": 2.343,
+      "Becoming.HistoryLanguages.log": 8.375,
+      "Becoming.HistoryIdeals.log": 14.691,
+      "Becoming.Verification.log": 7.405,
+      "Becoming.LimitVerification.log": 11.541,
+      "Becoming.LearnableRuns.log": 3.947,
+      "Becoming.LearningRuns.log": 3.381,
+      "Becoming.Commuting.log": 2.813,
+      "Becoming.JointPlans.log": 2.313,
+      "Becoming.Exclusion.log": 2.954,
+      "Becoming.Propagation.log": 7.626,
+      "Becoming.Regulation.log": 18.661,
+      "Becoming.SetPointOptimum.log": 2.35,
+      "Becoming.FreeEnergyGuarantees.log": 4.129,
+      "Becoming.Composition.log": 1.877,
+      "Becoming.OpenComposition.log": 6.7,
+      "Becoming.AdaptiveLoops.log": 6.091,
+      "AlignmentReals.log": 92.597,
+      "Becoming.RelSpan.log": 26.546,
+      "Becoming.OplaxHistory.log": 4.348,
+      "Becoming.Readout.log": 1.736,
+      "Becoming.ProjectedLaws.log": 1.236,
+      "Becoming.CausalAbstraction.log": 10.846,
+      "Becoming.PolyCompositionCore.log": 2.509,
+      "Becoming.ContingentPlans.log": 1.757,
+      "Becoming.Actuation.log": 9.543,
+      "Becoming.TreeSearch.log": 15.609,
+      "Becoming.FaultEnvelopes.log": 2.41,
+      "Becoming.Transactions.log": 2.763,
+      "Becoming.Reconfiguration.log": 2.355,
+      "Becoming.PolyComposition.log": 19.885,
+      "Becoming.OplaxHistoryBridges.log": 2.082,
+      "ObservationalFidelity.log": 16.208,
+      "Becoming.RevisionRoutes.log": 8.094,
+      "Becoming.RevisionPlans.log": 3.253,
+      "Becoming.HeldForReading.log": 6.222,
+      "Becoming.ValuationFrames.log": 13.848,
+      "Becoming.Correspondence.log": 1.887,
+      "Becoming.Descent.log": 2.27,
+      "Becoming.Standpoints.log": 4.227,
+      "Becoming.PremiseRecognition.log": 7.093,
+      "Becoming.HandoffOptionEntry.log": 5.936,
+      "OperationalSpace.Models.ClassicalL2.log": 44.789,
+      "PassThrough.OperationalDichotomy.log": 21.143,
+      "Becoming.FreeEnergyCounting.log": 7.536,
+      "FreeEnergyReals.log": 171.693,
+      "ConstructiveSynthesis.VilleSupermartingale.log": 44.776,
+      "ConstructiveSynthesis.WaldChernoffDetection.log": 21.139,
+      "Becoming.IntegerOrder.log": 7.311,
+      "Becoming.Acceptance.log": 5.42,
+      "Becoming.ControlKernel.log": 3.663,
+      "Becoming.GuardHorizon.log": 7.007,
+      "PassThrough.WaldChernoffBridge.log": 102.325,
+      "ConstructiveSynthesis.NonStationarySGDTracking.log": 44.967,
+      "PassThrough.ContinualWeightFlow.log": 98.167,
+      "PassThrough.log": 9.155,
+      "PassThroughOperationalDichotomyAxiomAudit.log": 92.983,
+      "PassThroughWaldChernoffBridgeAxiomAudit.log": 9.246,
+      "PassThroughContinualWeightFlowAxiomAudit.log": 13.123,
+      "PassThroughAxiomAudit.log": 17.711,
+      "PassThroughOperationalDichotomySignatures.log": 93.108,
+      "PassThroughWaldChernoffBridgeSignatures.log": 8.863,
+      "PassThroughContinualWeightFlowSignatures.log": 13.277,
+      "PassThroughSignatures.log": 17.707,
+      "PassThroughOperationalDichotomyEnvAudit.log": 104.361,
+      "PassThroughWaldChernoffBridgeEnvAudit.log": 19.136,
+      "PassThroughContinualWeightFlowEnvAudit.log": 14.201,
+      "PassThroughEnvAudit.log": 18.841
     },
-    "wall_seconds": 153.167
+    "wall_seconds": 693.751
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -9546,6 +9566,10 @@
       "probabilistic-learning/hedge-verification.json",
       "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json"
+    ],
+    "ConstructiveSynthesis.NonStationarySGDTracking": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json"
     ]
   },
   "not_audited_by_name": {
@@ -9571,6 +9595,16 @@
       "module_constants": 76,
       "source_private_declarations": 0,
       "compiler_private_constants": 3,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PassThrough.ContinualWeightFlow": {
+      "module_constants": 114,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 6,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -10058,6 +10092,602 @@
       "kernel_checked": true
     },
     {
+      "module": "PassThrough.ContinualWeightFlow",
+      "layer": "L2-pass-through",
+      "theorems": 44,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "PassThrough.matRow"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.frobSqNorm"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.frobNorm"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.matVec"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.IsUnitLip"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.nonlinBranch"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.unflattenEquiv"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.unflattenStack"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.flattenStack"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.unflatten_flattenStack"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.flatten_unflattenStack"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.unflattenStack_add"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.unflattenStack_sub"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.frobSqNorm_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.frobNorm_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.frobNorm_sq"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.frobNorm_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.frobNorm_eq_zero_iff"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.matToVec"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.eucNorm_matToVec_eq_frobNorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.frobNorm_add_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.frobNorm_sub_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.matVec_sub"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.matVec_eucNorm_le_frobNorm_mul"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.nonlinBranch_eucLip"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.eucSqNorm_eq_sum_frobSqNorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.sum_frobNorm_le_sqrt_mul_eucNorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.sum_frobNorm_le_add_sqrt_mul_eucNorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.eucSpace_norm_eq_eucNorm"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.nonlinResidualLayer"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.applyNonlinStackAux"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.applyNonlinStack"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.nonlinLayersFrom"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.applyVecStack_append"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.nonlinLayersFrom_beta_sum"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.applyVecStack_nonlinLayersFrom"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.nonlinStack_passthrough_uniform_floor"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.unconstrained_sgd_weight_flow_preserves_passthrough"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.unconstrained_sgd_asymptotic_passthrough_floor"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.projBall"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.projBall_norm_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.projBall_eq_self"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.eucDot_projBall_sub_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.projBall_nonexpansive"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.projLayerStack"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.unflatten_projLayerStack"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.projLayerStack_frob_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.projLayerStack_sum_frob_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.projLayerStack_eq_self_of_layer_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.projLayerStack_nonexpansive"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.proj_weight_flow_unconditional_passthrough"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.projMovingTargetLaw"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.layerCap"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.projMovingTargetProcess"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.proj_moving_target_sgd_certifies_kernel"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.coupled_continual_passthrough_preserves_alarm"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.finDist_expect_le_sqrt_expect_sq"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.stochastic_rms_expected_passthrough_floor"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.diagUniformStack"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.depth_sqrt_frob_sum_sharp"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.overshoot_breaks_unconstrained_passthrough_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.drift_breaks_passthrough_cap_one_step"
+        },
+        {
+          "kind": "def",
+          "name": "PassThrough.eyeStack1"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.applyNonlinStack_one_id"
+        },
+        {
+          "kind": "theorem",
+          "name": "PassThrough.proxy_cancellation_unconstrained_vs_projected_wall"
+        }
+      ],
+      "axiom_dependencies": {
+        "PassThrough.matRow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobSqNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.matVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.IsUnitLip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.nonlinBranch": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unflattenEquiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unflattenStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.flattenStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unflatten_flattenStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.flatten_unflattenStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unflattenStack_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unflattenStack_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobSqNorm_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobNorm_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobNorm_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobNorm_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobNorm_eq_zero_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.matToVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.eucNorm_matToVec_eq_frobNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobNorm_add_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobNorm_sub_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.matVec_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.matVec_eucNorm_le_frobNorm_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.nonlinBranch_eucLip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.eucSqNorm_eq_sum_frobSqNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.sum_frobNorm_le_sqrt_mul_eucNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.sum_frobNorm_le_add_sqrt_mul_eucNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.eucSpace_norm_eq_eucNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.nonlinResidualLayer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.applyNonlinStackAux": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.applyNonlinStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.nonlinLayersFrom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.applyVecStack_append": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.nonlinLayersFrom_beta_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.applyVecStack_nonlinLayersFrom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.nonlinStack_passthrough_uniform_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unconstrained_sgd_weight_flow_preserves_passthrough": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unconstrained_sgd_asymptotic_passthrough_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projBall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projBall_norm_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projBall_eq_self": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.eucDot_projBall_sub_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projBall_nonexpansive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projLayerStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.unflatten_projLayerStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projLayerStack_frob_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projLayerStack_sum_frob_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projLayerStack_eq_self_of_layer_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projLayerStack_nonexpansive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.proj_weight_flow_unconditional_passthrough": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projMovingTargetLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.layerCap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.projMovingTargetProcess": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.proj_moving_target_sgd_certifies_kernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.coupled_continual_passthrough_preserves_alarm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.finDist_expect_le_sqrt_expect_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.stochastic_rms_expected_passthrough_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.diagUniformStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.depth_sqrt_frob_sum_sharp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.overshoot_breaks_unconstrained_passthrough_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.drift_breaks_passthrough_cap_one_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.eyeStack1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.applyNonlinStack_one_id": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.proxy_cancellation_unconstrained_vs_projected_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 114,
+      "kernel_checked": true
+    },
+    {
       "module": "PassThrough",
       "layer": "L2-pass-through",
       "theorems": 0,
@@ -10244,6 +10874,7 @@
     "Becoming.Weighted.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Witnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.World.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.NonStationarySGDTracking.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.VilleSupermartingale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.WaldChernoffDetection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10255,14 +10886,20 @@
     "OperationalSpace.Classicality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Models.ClassicalL2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.RealScale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "PassThrough.OperationalDichotomy.lean": "9dab08a03f0da0f39893bd74e62970932e2f63c1bba8fb4ee0e212754ff4961f",
+    "PassThrough.ContinualWeightFlow.lean": "3d377fe430b559d4e07a7b87ac0074eb1afe2f3914d569169bad76568792ec85",
+    "PassThrough.ContinualWeightFlow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "PassThrough.OperationalDichotomy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "PassThrough.WaldChernoffBridge.lean": "47d4dad402b4b1cb55d117011e87cd1aee4fc9a9ca941ea0eb27649edfb790a7",
     "PassThrough.WaldChernoffBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "PassThrough.lean": "f5cdbe097108c4f215cc527ebcfc223f753eb74787df9347ec2f6b74ab50b05e",
+    "PassThrough.lean": "a94a6e3b05221b0388cbb2a51d777abeb4eb0b556dc01621beef0a3c1f0c9f71",
     "PassThrough.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "PassThroughAxiomAudit.lean": "ffc2d39b9ab158a0cc99afc879d8248b9919868f05bac9051db9c4b777abc831",
     "PassThroughAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PassThroughContinualWeightFlowAxiomAudit.lean": "693434e5f084fb5c9851d3ae2a09696fe8acbb092dd287cd286bd57cc54360f0",
+    "PassThroughContinualWeightFlowAxiomAudit.log": "bb33a8d93ab0c110ae053a8403352d95f646b505c182a4feff46a6e0ca88b717",
+    "PassThroughContinualWeightFlowEnvAudit.lean": "edd6bb7699ce13e55a24cabc48d3274cc1d145358815f09ba5aedb77b251ed9b",
+    "PassThroughContinualWeightFlowEnvAudit.log": "5c29070e48e547cde627f2dbe9832e5a9fc21c9bbf7e7bf06ba0524fc7736617",
+    "PassThroughContinualWeightFlowSignatures.lean": "fea074a9624a614133624e45b758072ff850c0289dfb5c7cf0c09fb568171fc9",
+    "PassThroughContinualWeightFlowSignatures.log": "4c2d2b922c52c341ab304c0e477e52d3b2384b54360291886c9f0010edee27f1",
     "PassThroughEnvAudit.lean": "b18d5a801cf6a3e23e2e714ebe21b70e81485b27aa93e29a88f6304cb2b03ad8",
     "PassThroughEnvAudit.log": "370906f9ca2db1054638bdfec64c3622d9fccb9328ede93e7ad69c45c2c9d1fa",
     "PassThroughOperationalDichotomyAxiomAudit.lean": "c8ffa3a66bc8f5b74fcee04fcf02c29605b93f4166e8cb18db2a57eae2a94227",
@@ -10280,8 +10917,7 @@
     "PassThroughWaldChernoffBridgeSignatures.lean": "c6f7a9a36fe28e4bfe242f740685e1863db1eddb183ae64fac33338d78f5053c",
     "PassThroughWaldChernoffBridgeSignatures.log": "7ffb1fb4daa198e64e1a08842730c3a5959fec904a511ce0f89736db92c5c5b5",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "0ebcb6811d7d311c267be7f6f0da81c1b4d3951fb651a076579d1edea3e575d9",
-    "check_pass_through.py": "ac98be20a0f767ab3adfa4ab792f1449c762c58eca5e64a6c5dee7a5f0c32646",
+    "check_pass_through.py": "d56ddc370bdd9d91d2576056909cf0a0a50d1b3d3ced4714db7bfcc35598b809",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
