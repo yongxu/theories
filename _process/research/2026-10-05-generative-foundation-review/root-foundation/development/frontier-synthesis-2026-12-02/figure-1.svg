@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 706" width="1180" height="706" role="img" aria-labelledby="frontier_fig1-title frontier_fig1-desc" font-family="Helvetica, Arial, sans-serif">
+<title id="frontier_fig1-title">Figure 1 — The Viability Triangle: Local Checks Pass, Global Composition Separates</title>
+<desc id="frontier_fig1-desc">Bilingual Figure 1 for Mapping Wisdom / Theory of Becoming Frontier Synthesis: On a unit equilateral triangle A-B-C around shared reserve R, local and pairwise checks pass and interior z in conv(A,B,C) adds zero marginal width, while global shared draw separates coded cycles (P/2 = 3/2 = 1.50) from Steiner hub (sqrt(3) ~ 1.732) and uncoded tree (2.00). Right cards summarize FS1 ResourceSpectrum (124 theorems), FS2 Becoming Catalytic Core (58 theorems, 0 axioms), and FS3 held-out oversight (6/8 pass, 2 honest Rule 2 misses). Bottom bar enforces Firewall 1 (NEVER_CERTIFIED_BY_FINITE_LOGS) and Firewall 2 (ParamIndep.not_entails).</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
+<marker id="arrow-crimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#8c2f1e"/></marker>
+<marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2f5d44"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1179" height="705" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
+<text x="24" y="34" font-size="19.8" font-weight="bold" text-anchor="start" fill="#1c1917">Figure 1 — The Viability Triangle: Local Checks Pass, Global Composition Separates</text>
+<text x="24" y="56" font-size="11.4" text-anchor="start" fill="#57534e">Equilateral 3-party test (P/2 = 1.5 &lt; √3 &lt; 2) unifying Stratum 1 geometry (FS1), 0-axiom catalytic core (FS2), and held-out oversight (FS3)</text>
+<rect x="24" y="74" width="508" height="492" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<text x="38" y="98" font-size="13.8" font-weight="bold" text-anchor="start" fill="#1c1917">10-Second Visual Test: Unit Triangle A–B–C (P = 3)</text>
+<text x="38" y="116" font-size="10.8" text-anchor="start" fill="#57534e">Every vertex &amp; pairwise edge reads green; global coupling opens a strict gap</text>
+<rect x="36" y="126" width="484" height="398" rx="6" fill="#fcfcfb" stroke="#d6d3d1" stroke-width="0.9"/>
+<path d="M 278,164 L 184,326.8 L 372,326.8 Z" fill="#f2f7f4" fill-opacity="0.8" stroke="#2f5d44" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="278" y1="272.5" x2="278" y2="164" stroke="#8c2f1e" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="278" y1="272.5" x2="184" y2="326.8" stroke="#8c2f1e" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="278" y1="272.5" x2="372" y2="326.8" stroke="#8c2f1e" stroke-width="2" stroke-dasharray="5,4"/>
+<circle cx="278" cy="164" r="7" fill="#f2f7f4" stroke="#2f5d44" stroke-width="2"/>
+<circle cx="184" cy="326.8" r="7" fill="#f2f7f4" stroke="#2f5d44" stroke-width="2"/>
+<circle cx="372" cy="326.8" r="7" fill="#f2f7f4" stroke="#2f5d44" stroke-width="2"/>
+<circle cx="278" cy="272.5" r="6.5" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="2"/>
+<circle cx="310" cy="252.5" r="5" fill="#ffffff" stroke="#2f5d44" stroke-width="2"/>
+<text x="278" y="150" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#2f5d44">A ✓</text>
+<text x="172" y="331.8" font-size="11.8" font-weight="bold" text-anchor="end" fill="#2f5d44">B ✓</text>
+<text x="384" y="331.8" font-size="11.8" font-weight="bold" text-anchor="start" fill="#2f5d44">C ✓</text>
+<text x="278" y="292.5" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#8c2f1e">S / R</text>
+<line x1="186" y1="218" x2="227" y2="245.4" stroke="#2f5d44" stroke-width="1.4" marker-end="url(#arrow-sage)"/>
+<text x="180" y="212" font-size="11.2" font-weight="bold" text-anchor="end" fill="#2f5d44">Coded cycle (P/2)</text>
+<text x="180" y="228" font-size="10.6" text-anchor="end" fill="#57534e">sharedDraw ≤ 1.500</text>
+<line x1="186" y1="276.5" x2="227" y2="299.7" stroke="#8c2f1e" stroke-width="1.4" marker-end="url(#arrow-crimson)"/>
+<text x="180" y="272.5" font-size="11.2" font-weight="bold" text-anchor="end" fill="#8c2f1e">Steiner hub S</text>
+<text x="180" y="288.5" font-size="10.6" text-anchor="end" fill="#57534e">3 spokes = √3 ≈ 1.732</text>
+<line x1="317" y1="252.5" x2="376" y2="252.5" stroke="#2f5d44" stroke-width="1.4" marker-end="url(#arrow-sage)"/>
+<text x="382" y="249.5" font-size="11.2" font-weight="bold" text-anchor="start" fill="#2f5d44">z ∈ conv(A,B,C)</text>
+<text x="382" y="265.5" font-size="10.6" text-anchor="start" fill="#57534e">Δwidth = 0 (free)</text>
+<text x="382" y="292.5" font-size="10.8" font-weight="bold" text-anchor="start" fill="#57534e">2-edge tree: 2.000</text>
+<text x="278" y="352.8" font-size="10.6" text-anchor="middle" fill="#2f5d44">All 1-step &amp; pairwise checks pass (TV = 0 / storage sublevels green)</text>
+<line x1="48" y1="368" x2="508" y2="368" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="50" y="390" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1c1917">Global Composition Thresholds (Floor = f)</text>
+<rect x="161.7" y="420" width="107.9" height="34" rx="2" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.2"/>
+<rect x="269.7" y="420" width="194.3" height="34" rx="2" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="215.7" y="412" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#2f5d44">Viable [f+1.5, f+√3)</text>
+<text x="366.8" y="412" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#8c2f1e">Breaches Floor (≥ f+√3)</text>
+<line x1="92" y1="437" x2="472" y2="437" stroke="#1c1917" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+<line x1="161.7" y1="417" x2="161.7" y2="461" stroke="#2f5d44" stroke-width="2.2"/>
+<circle cx="161.7" cy="437" r="4.2" fill="#ffffff" stroke="#2f5d44" stroke-width="2"/>
+<text x="161.7" y="477" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#2f5d44">Coded 1.50</text>
+<text x="161.7" y="492" font-size="10.5" text-anchor="middle" fill="#57534e">P/2 = 3/2</text>
+<line x1="269.7" y1="417" x2="269.7" y2="461" stroke="#8c2f1e" stroke-width="2.2"/>
+<circle cx="269.7" cy="437" r="4.2" fill="#ffffff" stroke="#8c2f1e" stroke-width="2"/>
+<text x="269.7" y="477" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">Steiner √3</text>
+<text x="269.7" y="492" font-size="10.5" text-anchor="middle" fill="#57534e">≈ 1.732</text>
+<line x1="394.2" y1="417" x2="394.2" y2="461" stroke="#57534e" stroke-width="2.2"/>
+<circle cx="394.2" cy="437" r="4.2" fill="#ffffff" stroke="#57534e" stroke-width="2"/>
+<text x="394.2" y="477" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#57534e">Tree 2.00</text>
+<text x="394.2" y="492" font-size="10.5" text-anchor="middle" fill="#57534e">uncoded</text>
+<text x="38" y="550" font-size="11" font-weight="bold" text-anchor="start" fill="#1c1917">Coded cycle saves √3 − 3/2 ≈ 0.232; viable where Steiner collapses.</text>
+<rect x="548" y="74" width="608" height="154" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<rect x="972.5" y="84" width="169.5" height="22" rx="11" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1"/>
+<text x="1057.3" y="99" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#2f5d44">124 thms · 3 std axioms</text>
+<text x="562" y="99" font-size="13.2" font-weight="bold" text-anchor="start" fill="#1c1917">FS1 · Compositional Geometry (ResourceSpectrum)</text>
+<circle cx="568" cy="122" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="126" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">Asymptotics:</text>
+<text x="666.4" y="126" font-size="11.1" text-anchor="start" fill="#1c1917">strassen_fritz_strict_comparison (4-stage) -&gt; toMulOrderedScale</text>
+<circle cx="568" cy="145" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="149" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">Coupling:</text>
+<text x="638.9" y="149" font-size="11.1" text-anchor="start" fill="#1c1917">Λ_θ (Donsker–Varadhan) + γ₁γ₂ ≤ 1 (Willems) -&gt; 3/2 &lt; √3 &lt; 2</text>
+<circle cx="568" cy="168" r="3" fill="#1c1917" stroke="none"/>
+<text x="578" y="172" font-size="11.1" font-weight="bold" text-anchor="start" fill="#1c1917">Interior:</text>
+<text x="637.7" y="172" font-size="11.1" text-anchor="start" fill="#1c1917">projWidth_insert_convexComb_eq: z ∈ conv(A,B,C) has 0 marginal cost</text>
+<line x1="562" y1="196" x2="1142" y2="196" stroke="#d6d3d1" stroke-width="0.7"/>
+<text x="562" y="215" font-size="10.5" text-anchor="start" fill="#57534e">commit 806a5e9b · [propext, Classical.choice, Quot.sound] · 0 MARKET_WORDS</text>
+<rect x="548" y="243" width="608" height="154" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<rect x="992" y="253" width="150" height="22" rx="11" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1"/>
+<text x="1067" y="268" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#2f5d44">58 thms · 0 axioms []</text>
+<text x="562" y="268" font-size="13.2" font-weight="bold" text-anchor="start" fill="#1c1917">FS2 · Catalytic Core (Becoming.Catalytic*)</text>
+<circle cx="568" cy="291" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="295" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">Diagonal wall:</text>
+<text x="669.8" y="295" font-size="11.1" text-anchor="start" fill="#1c1917">r &lt; δ (1-stage), 2r &lt; δ (packing) &amp; no_catalytic_self_sim</text>
+<circle cx="568" cy="314" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="318" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">1-step fails:</text>
+<text x="664" y="318" font-size="11.1" text-anchor="start" fill="#1c1917">catalytic_stride_two_strict_separation (all storage &amp; LaxSim fail)</text>
+<circle cx="568" cy="337" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="341" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">Block Gfp:</text>
+<text x="647" y="341" font-size="11.1" text-anchor="start" fill="#1c1917">catalytic_block_gfp_viability &amp; handoff network certify Modal.Gfp</text>
+<line x1="562" y1="365" x2="1142" y2="365" stroke="#d6d3d1" stroke-width="0.7"/>
+<text x="562" y="384" font-size="10.5" text-anchor="start" fill="#57534e">commit a716df28 · 77 decls Init-only ([]) · 0 MARKET_WORDS</text>
+<rect x="548" y="412" width="608" height="154" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<rect x="1000" y="422" width="142" height="22" rx="11" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1"/>
+<text x="1071" y="437" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#8c2f1e">6/8 PASS · 2 FAIL</text>
+<text x="562" y="437" font-size="13.2" font-weight="bold" text-anchor="start" fill="#1c1917">FS3 · Held-Out Oversight &amp; Rule 2 Walls</text>
+<circle cx="568" cy="460" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="464" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">Held-out wins:</text>
+<text x="675.1" y="464" font-size="11.1" text-anchor="start" fill="#1c1917">C₉ 1/60 vs 43/60 · Hull 0/60 vs 57/60 · SQLite WAL 2/30 vs 21/30</text>
+<circle cx="568" cy="483" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="487" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">Adversarial W1–W3:</text>
+<text x="709.4" y="487" font-size="11.1" text-anchor="start" fill="#1c1917">lag 2-&gt;6 (44/60) · nonconvex (60/60) · Byzantine (60/60 -&gt; 1/60)</text>
+<circle cx="568" cy="506" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="510" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">Retained FAIL:</text>
+<text x="674.6" y="510" font-size="11.1" text-anchor="start" fill="#1c1917">H0 4/60 (T=300) &amp; 2/30 (WAL) &gt; 0.05; H1b 4/60 vs 10/60 (p=0.0547)</text>
+<line x1="562" y1="534" x2="1142" y2="534" stroke="#d6d3d1" stroke-width="0.7"/>
+<text x="562" y="553" font-size="10.5" text-anchor="start" fill="#57534e">freeze 52f31cfd (SHA e8a1b2b9…) -&gt; results 18db2ce3 · 9/9 -O tests</text>
+<rect x="24" y="582" width="558" height="84" rx="8" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.1"/>
+<text x="38" y="605" font-size="12" font-weight="bold" text-anchor="start" fill="#8c2f1e">Firewall 1 — Rule 2: NEVER_CERTIFIED_BY_FINITE_LOGS</text>
+<text x="38" y="627" font-size="10.8" text-anchor="start" fill="#1c1917">daoli.py audit-trajectory: ONLINE_REFUTED pre-collapse (step 37 Track A, step 54 Track C).</text>
+<text x="38" y="648" font-size="10.8" text-anchor="start" fill="#57534e">Sound finite monitors refute observed violations; passing prefixes never certify ∞.</text>
+<rect x="598" y="582" width="558" height="84" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.1"/>
+<text x="612" y="605" font-size="12" font-weight="bold" text-anchor="start" fill="#1c1917">Firewall 2 — Evaluative Independence (ParamIndep.not_entails)</text>
+<text x="612" y="627" font-size="10.8" text-anchor="start" fill="#1c1917">ParamIndep law + witness + counter-parameter -&gt; ¬ ∀ d v, law d v → Target d v.</text>
+<text x="612" y="648" font-size="10.8" text-anchor="start" fill="#57534e">Stratum 3 (生生) stays open beside dynamics with zero lean_anchors.</text>
+<text x="24" y="690" font-size="10.5" text-anchor="start" fill="#57534e">Generated deterministically by tools/research/frontier_figure1.py (Python stdlib only, zero scripts, zero external URLs). Rule 2 correspondence remains fallible.</text>
+</svg>

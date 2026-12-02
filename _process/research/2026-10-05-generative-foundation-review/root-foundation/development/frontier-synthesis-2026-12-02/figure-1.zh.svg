@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 706" width="1180" height="706" role="img" aria-labelledby="frontier_fig1-title frontier_fig1-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<title id="frontier_fig1-title">图 1 — 存续三角形：局部全绿，全局组合分生死</title>
+<desc id="frontier_fig1-desc">道理 / 生灭变化之论前沿综合双语图 1：在围绕共享储备 R 的单位正三角形 A-B-C 中，各顶点与成对检验全绿，凸包内点 z 带来零边际宽度，但全局共享提取将编码环路（P/2 = 1.50）、Steiner 枢纽（√3 ≈ 1.732）与无编码树（2.00）严格分开。右侧三卡汇总 FS1、FS2、FS3 已验证成果与保留失败，底部锁定双防火墙。</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
+<marker id="arrow-crimson" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#8c2f1e"/></marker>
+<marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2f5d44"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1179" height="705" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
+<text x="24" y="34" font-size="19.8" font-weight="bold" text-anchor="start" fill="#1c1917">图 1 — 存续三角形：局部全绿，全局组合分生死</text>
+<text x="24" y="56" font-size="11.4" text-anchor="start" fill="#57534e">单位正三角形（P/2 = 1.5 &lt; √3 &lt; 2）贯通第 1 层组合几何（FS1）、零公理催化核心（FS2）与预注册实证检验（FS3）</text>
+<rect x="24" y="74" width="508" height="492" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<text x="38" y="98" font-size="13.8" font-weight="bold" text-anchor="start" fill="#1c1917">10 秒直观检验：单位正三角形 A–B–C（周长 P = 3）</text>
+<text x="38" y="116" font-size="10.8" text-anchor="start" fill="#57534e">顶点与单步检查皆绿；全局耦合拉开严格存续窗口</text>
+<rect x="36" y="126" width="484" height="398" rx="6" fill="#fcfcfb" stroke="#d6d3d1" stroke-width="0.9"/>
+<path d="M 278,164 L 184,326.8 L 372,326.8 Z" fill="#f2f7f4" fill-opacity="0.8" stroke="#2f5d44" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="278" y1="272.5" x2="278" y2="164" stroke="#8c2f1e" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="278" y1="272.5" x2="184" y2="326.8" stroke="#8c2f1e" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="278" y1="272.5" x2="372" y2="326.8" stroke="#8c2f1e" stroke-width="2" stroke-dasharray="5,4"/>
+<circle cx="278" cy="164" r="7" fill="#f2f7f4" stroke="#2f5d44" stroke-width="2"/>
+<circle cx="184" cy="326.8" r="7" fill="#f2f7f4" stroke="#2f5d44" stroke-width="2"/>
+<circle cx="372" cy="326.8" r="7" fill="#f2f7f4" stroke="#2f5d44" stroke-width="2"/>
+<circle cx="278" cy="272.5" r="6.5" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="2"/>
+<circle cx="310" cy="252.5" r="5" fill="#ffffff" stroke="#2f5d44" stroke-width="2"/>
+<text x="278" y="150" font-size="11.8" font-weight="bold" text-anchor="middle" fill="#2f5d44">A ✓</text>
+<text x="172" y="331.8" font-size="11.8" font-weight="bold" text-anchor="end" fill="#2f5d44">B ✓</text>
+<text x="384" y="331.8" font-size="11.8" font-weight="bold" text-anchor="start" fill="#2f5d44">C ✓</text>
+<text x="278" y="292.5" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#8c2f1e">S / R</text>
+<line x1="186" y1="218" x2="227" y2="245.4" stroke="#2f5d44" stroke-width="1.4" marker-end="url(#arrow-sage)"/>
+<text x="180" y="212" font-size="11.2" font-weight="bold" text-anchor="end" fill="#2f5d44">编码环路 (P/2)</text>
+<text x="180" y="228" font-size="10.6" text-anchor="end" fill="#57534e">sharedDraw ≤ 1.500</text>
+<line x1="186" y1="276.5" x2="227" y2="299.7" stroke="#8c2f1e" stroke-width="1.4" marker-end="url(#arrow-crimson)"/>
+<text x="180" y="272.5" font-size="11.2" font-weight="bold" text-anchor="end" fill="#8c2f1e">Steiner 枢纽 S</text>
+<text x="180" y="288.5" font-size="10.6" text-anchor="end" fill="#57534e">三辐总长 √3 ≈ 1.732</text>
+<line x1="317" y1="252.5" x2="376" y2="252.5" stroke="#2f5d44" stroke-width="1.4" marker-end="url(#arrow-sage)"/>
+<text x="382" y="249.5" font-size="11.2" font-weight="bold" text-anchor="start" fill="#2f5d44">内点 z ∈ conv(A,B,C)</text>
+<text x="382" y="265.5" font-size="10.6" text-anchor="start" fill="#57534e">Δ宽度 = 0（免费观测）</text>
+<text x="382" y="292.5" font-size="10.8" font-weight="bold" text-anchor="start" fill="#57534e">双边树：2.000</text>
+<text x="278" y="352.8" font-size="10.6" text-anchor="middle" fill="#2f5d44">所有单步与成对局部检验全绿（TV = 0 / 存储下水平集不变）</text>
+<line x1="48" y1="368" x2="508" y2="368" stroke="#d6d3d1" stroke-width="0.9"/>
+<text x="50" y="390" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1c1917">全局组合阈值标尺（底线 = f）</text>
+<rect x="161.7" y="420" width="107.9" height="34" rx="2" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1.2"/>
+<rect x="269.7" y="420" width="194.3" height="34" rx="2" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="215.7" y="412" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#2f5d44">存续区间 [f+1.5, f+√3)</text>
+<text x="366.8" y="412" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#8c2f1e">跌破底线 (≥ f+√3)</text>
+<line x1="92" y1="437" x2="472" y2="437" stroke="#1c1917" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+<line x1="161.7" y1="417" x2="161.7" y2="461" stroke="#2f5d44" stroke-width="2.2"/>
+<circle cx="161.7" cy="437" r="4.2" fill="#ffffff" stroke="#2f5d44" stroke-width="2"/>
+<text x="161.7" y="477" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#2f5d44">编码 1.50</text>
+<text x="161.7" y="492" font-size="10.5" text-anchor="middle" fill="#57534e">P/2 = 3/2</text>
+<line x1="269.7" y1="417" x2="269.7" y2="461" stroke="#8c2f1e" stroke-width="2.2"/>
+<circle cx="269.7" cy="437" r="4.2" fill="#ffffff" stroke="#8c2f1e" stroke-width="2"/>
+<text x="269.7" y="477" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#8c2f1e">Steiner √3</text>
+<text x="269.7" y="492" font-size="10.5" text-anchor="middle" fill="#57534e">≈ 1.732</text>
+<line x1="394.2" y1="417" x2="394.2" y2="461" stroke="#57534e" stroke-width="2.2"/>
+<circle cx="394.2" cy="437" r="4.2" fill="#ffffff" stroke="#57534e" stroke-width="2"/>
+<text x="394.2" y="477" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#57534e">双边树 2.00</text>
+<text x="394.2" y="492" font-size="10.5" text-anchor="middle" fill="#57534e">无编码</text>
+<text x="38" y="550" font-size="11" font-weight="bold" text-anchor="start" fill="#1c1917">编码环路较 Steiner 省下 √3 − 3/2 ≈ 0.232，在后者崩塌区间仍可存续。</text>
+<rect x="548" y="74" width="608" height="154" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<rect x="995.4" y="84" width="146.6" height="22" rx="11" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1"/>
+<text x="1068.7" y="99" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#2f5d44">124 定理 · 3 标准公理</text>
+<text x="562" y="99" font-size="13.2" font-weight="bold" text-anchor="start" fill="#1c1917">FS1 · 组合几何（ResourceSpectrum）</text>
+<circle cx="568" cy="122" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="126" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">渐近谱：</text>
+<text x="630.8" y="126" font-size="11.1" text-anchor="start" fill="#1c1917">strassen_fritz_strict_comparison (4阶) -&gt; toMulOrderedScale</text>
+<circle cx="568" cy="145" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="149" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">耦合界：</text>
+<text x="630.8" y="149" font-size="11.1" text-anchor="start" fill="#1c1917">Λ_θ (Donsker–Varadhan) + γ₁γ₂ ≤ 1 (Willems) -&gt; 3/2 &lt; √3 &lt; 2</text>
+<circle cx="568" cy="168" r="3" fill="#1c1917" stroke="none"/>
+<text x="578" y="172" font-size="11.1" font-weight="bold" text-anchor="start" fill="#1c1917">免费内点：</text>
+<text x="643.5" y="172" font-size="11.1" text-anchor="start" fill="#1c1917">projWidth_insert_convexComb_eq：conv(A,B,C) 内点零边际开销</text>
+<line x1="562" y1="196" x2="1142" y2="196" stroke="#d6d3d1" stroke-width="0.7"/>
+<text x="562" y="215" font-size="10.5" text-anchor="start" fill="#57534e">提交 806a5e9b · [propext, Classical.choice, Quot.sound] · 零禁用词</text>
+<rect x="548" y="243" width="608" height="154" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<rect x="1000" y="253" width="142" height="22" rx="11" fill="#f2f7f4" stroke="#2f5d44" stroke-width="1"/>
+<text x="1071" y="268" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#2f5d44">58 定理 · 0 公理 []</text>
+<text x="562" y="268" font-size="13.2" font-weight="bold" text-anchor="start" fill="#1c1917">FS2 · 催化核心（Becoming.Catalytic*）</text>
+<circle cx="568" cy="291" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="295" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">对角壁垒：</text>
+<text x="643.5" y="295" font-size="11.1" text-anchor="start" fill="#1c1917">r &lt; δ（单步）、2r &lt; δ（装填壁垒）与 no_catalytic_self_sim</text>
+<circle cx="568" cy="314" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="318" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">单步失效：</text>
+<text x="643.5" y="318" font-size="11.1" text-anchor="start" fill="#1c1917">catalytic_stride_two_strict_separation（仅看储备与 LaxSim 全败）</text>
+<circle cx="568" cy="337" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="341" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">区块证存：</text>
+<text x="643.5" y="341" font-size="11.1" text-anchor="start" fill="#1c1917">catalytic_block_gfp_viability 与交接网络认证 Modal.Gfp</text>
+<line x1="562" y1="365" x2="1142" y2="365" stroke="#d6d3d1" stroke-width="0.7"/>
+<text x="562" y="384" font-size="10.5" text-anchor="start" fill="#57534e">提交 a716df28 · 77 条声明纯 Init ([]) · 零禁用词</text>
+<rect x="548" y="412" width="608" height="154" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+<rect x="999.1" y="422" width="142.9" height="22" rx="11" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1"/>
+<text x="1070.6" y="437" font-size="10.6" font-weight="bold" text-anchor="middle" fill="#8c2f1e">6/8 通过 · 2 项未达标</text>
+<text x="562" y="437" font-size="13.2" font-weight="bold" text-anchor="start" fill="#1c1917">FS3 · 留出实证基准与规则 2 壁垒</text>
+<circle cx="568" cy="460" r="3" fill="#2f5d44" stroke="none"/>
+<text x="578" y="464" font-size="11.1" font-weight="bold" text-anchor="start" fill="#2f5d44">留出胜出：</text>
+<text x="643.5" y="464" font-size="11.1" text-anchor="start" fill="#1c1917">C₉ 1/60 vs 43/60 · Hull 0/60 vs 57/60 · SQLite WAL 2/30 vs 21/30</text>
+<circle cx="568" cy="483" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="487" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">对抗壁垒：</text>
+<text x="643.5" y="487" font-size="11.1" text-anchor="start" fill="#1c1917">W1 滞后 (44/60) · W2 非凸 (60/60) · W3 拜占庭 (60/60 -&gt; 1/60)</text>
+<circle cx="568" cy="506" r="3" fill="#8c2f1e" stroke="none"/>
+<text x="578" y="510" font-size="11.1" font-weight="bold" text-anchor="start" fill="#8c2f1e">保留未达：</text>
+<text x="643.5" y="510" font-size="11.1" text-anchor="start" fill="#1c1917">H0 4/60 (T=300) 与 2/30 (WAL) &gt; 0.05；H1b 4/60 vs 10/60 (p=0.0547)</text>
+<line x1="562" y1="534" x2="1142" y2="534" stroke="#d6d3d1" stroke-width="0.7"/>
+<text x="562" y="553" font-size="10.5" text-anchor="start" fill="#57534e">冻结 52f31cfd (SHA e8a1b2b9…) -&gt; 结果 18db2ce3 · 9/9 -O 单测通过</text>
+<rect x="24" y="582" width="558" height="84" rx="8" fill="#fdf6f5" stroke="#8c2f1e" stroke-width="1.1"/>
+<text x="38" y="605" font-size="12" font-weight="bold" text-anchor="start" fill="#8c2f1e">防火墙 1 — 规则 2：NEVER_CERTIFIED_BY_FINITE_LOGS</text>
+<text x="38" y="627" font-size="10.8" text-anchor="start" fill="#1c1917">daoli.py audit-trajectory：崩塌前 ONLINE_REFUTED（轨道 A 第 37 步，轨道 C 第 54 步）。</text>
+<text x="38" y="648" font-size="10.8" text-anchor="start" fill="#57534e">可靠有限监视器只反驳已观测违例；有限全绿前缀永不证明无穷安全。</text>
+<rect x="598" y="582" width="558" height="84" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.1"/>
+<text x="612" y="605" font-size="12" font-weight="bold" text-anchor="start" fill="#1c1917">防火墙 2 — 评价独立性（ParamIndep.not_entails）</text>
+<text x="612" y="627" font-size="10.8" text-anchor="start" fill="#1c1917">ParamIndep 定理 + 见证 + 反例参数 -&gt; ¬ ∀ d v, law d v → Target d v。</text>
+<text x="612" y="648" font-size="10.8" text-anchor="start" fill="#57534e">第 3 层（生生）公开并置于动力学之旁，禁止声明任何 lean_anchors。</text>
+<text x="24" y="690" font-size="10.5" text-anchor="start" fill="#57534e">由 tools/research/frontier_figure1.py 确定性生成（纯 Python 标准库、零脚本、零外部链接）。规则 2 经验对应仍可被反例推翻。</text>
+</svg>
