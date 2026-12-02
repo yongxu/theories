@@ -5,18 +5,18 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261202T222019.344517Z",
+  "utc": "20261202T223916.025396Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
     "ImmanentChainCore": {
       "file": "immanent-chain/ImmanentChainCore.lean",
-      "sha256": "f8d9941a3a8e3ca9cf5ce3aeda679761da2e283bb39ea531ca90891d9d7a51e3",
+      "sha256": "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959",
       "axiom_policy": "zero-axiom-authored (Std transitive import via GenerativeCore; compiler .mk.injEq reported transparently)",
-      "total_env_constants": 201,
+      "total_env_constants": 202,
       "authored_theorem_count": 18,
       "authored_def_and_type_count": 69,
-      "compiler_helper_count": 114,
+      "compiler_helper_count": 115,
       "authored_theorems": {
         "«通链».«三态交接投影可达»": [],
         "«通链».«三态和态可达皆在道»": [],
@@ -120,7 +120,7 @@
     },
     "ImmanentChainDynamics": {
       "file": "immanent-chain/ImmanentChainDynamics.lean",
-      "sha256": "60f7ea5c7c481da14869c15511d10617db67c823d39a0152f5c0254be97fc95a",
+      "sha256": "03d223ae0a232f50a50f2dd219087de407557cb8e6c5e6b7ca1fadda96ff3cc9",
       "axiom_policy": "standard-mathlib",
       "total_env_constants": 17,
       "authored_theorem_count": 6,

@@ -347,18 +347,18 @@ theorem «三态道判» (s : «三态») : «道» «三态道场» s ↔ s ≠
       | «竭态» => exact False.elim hStep
     | «竭态» => exact False.elim (hx rfl)
 
-/-- 三态世界之两种语境：窄择代理商（将 `«和态»` 与 `«竭态»` 混同）vs 通明穿透商（按实态分辨）。 -/
+/-- 三态世界之两种语境：
+- `«窄择境»`：将 `«和态»` 与 `«竭态»` 混同为 `«和态»`，同时保留 `«易态»`；
+- `«通明境»`：恒等观测，精确分辨全部三态，严格细化 `«窄择境»`（`∀ x y, 同[通明境] x y → 同[窄择境] x y`）。 -/
 inductive «语境» where
   | «窄择境» : «语境»
   | «通明境» : «语境»
 
-def «三态观测» : «语境» → «三态» → Bool
-  | .«窄择境», .«和态» => true
-  | .«窄择境», .«竭态» => true
-  | .«窄择境», .«易态» => false
-  | .«通明境», .«和态» => true
-  | .«通明境», .«易态» => true
-  | .«通明境», .«竭态» => false
+def «三态观测» : «语境» → «三态» → «三态»
+  | .«窄择境», .«和态» => .«和态»
+  | .«窄择境», .«竭态» => .«和态»
+  | .«窄择境», .«易态» => .«易态»
+  | .«通明境», s => s
 
 def «三态境同» (c : «语境») (x y : «三态») : Prop :=
   «三态观测» c x = «三态观测» c y
@@ -375,13 +375,17 @@ def «三态共行轨» : Nat → «三态»
 def «三态活目标» : («三态» → Prop) → Prop :=
   fun T => T .«和态» ∨ T .«易态»
 
-/-- **同一个 `«三态过程»` 上的非平凡可撤交接过程 (`«三态交接过程»`)**：
-状态为 `(s, delegated : Bool)`，`π := Prod.fst`。
-- 委派模式 `(s, true)` 可沿原过程 `«三态过程»` 演化，且在任意时刻均可无损撤回基态 `(s, false)`；
-- 基态 `(s, false)` 可自由执行原过程任一步或进入委派模式 `(s, true)`。 -/
+/-- **同一个 `«三态过程»` 上的真正非平凡可撤交接过程 (`«三态交接过程»`)**：
+状态为 `(s, delegated : Bool)`，`π := Prod.fst`：
+- 基态模式 `(s, false)`：可执行底过程 `«三态过程»` 的任意一步 `(s, false) → (u, false)`，或发起交接 `(s, false) → (s, true)`；
+- 委派模式 `(s, true)`：受限受托体仅能将 `«和态»` 推入 `«易态»`（`(«和态», true) → («易态», true)`），**无法自行从 `«易态»` 返回 `«和态»`**；唯有经由显式撤回步 `(s, true) → (s, false)` 交还基态控制权，方能继续访问 `«和态»`。 -/
 def «三态交接过程» : Process («三态» × Bool) Unit where
   step p _ q :=
-    «三态过程».step p.1 () q.1 ∨ (p.1 = q.1 ∧ q.2 = false)
+    match p.2, q.2 with
+    | false, false => «三态过程».step p.1 () q.1
+    | false, true  => p.1 = q.1
+    | true,  true  => p.1 = .«和态» ∧ q.1 = .«易态»
+    | true,  false => p.1 = q.1
 
 theorem «三态活域互达» (s u : «三态») (hs : s ≠ .«竭态») (hu : u ≠ .«竭态») :
     Reach «三态过程» s u := by
@@ -414,30 +418,64 @@ theorem «三态交接投影可达» {p q : «三态» × Bool} (hR : Reach «�
   rcases hR with ⟨as, hT⟩
   induction hT with
   | nil => exact Reach.refl _ _
-  | cons hStep _ ih =>
-    cases hStep with
-    | inl hBase => exact Reach.trans (Reach.of_step hBase) ih
-    | inr hEq => rw [hEq.1]; exact ih
+  | @cons s x _ _ _ hStep _ ih =>
+    cases hs2 : s.2 with
+    | false =>
+      cases hx2 : x.2 with
+      | false =>
+        have hBase : «三态过程».step s.1 () x.1 := by
+          dsimp [«三态交接过程»] at hStep
+          rw [hs2, hx2] at hStep
+          exact hStep
+        exact Reach.trans (Reach.of_step hBase) ih
+      | true =>
+        have hEq : s.1 = x.1 := by
+          dsimp [«三态交接过程»] at hStep
+          rw [hs2, hx2] at hStep
+          exact hStep
+        rw [hEq]
+        exact ih
+    | true =>
+      cases hx2 : x.2 with
+      | false =>
+        have hEq : s.1 = x.1 := by
+          dsimp [«三态交接过程»] at hStep
+          rw [hs2, hx2] at hStep
+          exact hStep
+        rw [hEq]
+        exact ih
+      | true =>
+        have hPush : s.1 = .«和态» ∧ x.1 = .«易态» := by
+          dsimp [«三态交接过程»] at hStep
+          rw [hs2, hx2] at hStep
+          exact hStep
+        have hBase : «三态过程».step s.1 () x.1 := by
+          rw [hPush.1, hPush.2]
+          exact trivial
+        exact Reach.trans (Reach.of_step hBase) ih
 
-theorem «三态过程保投影升迁» {s u : «三态»} (hR : Reach «三态过程» s u) (b : Bool) :
-    Reach «三态交接过程» (s, b) (u, b) :=
-  Reach.map (Q := «三态交接过程») (f := fun x => (x, b)) (fun _ _ _ hStep => Or.inl hStep) hR
+theorem «三态过程保投影升迁» {s u : «三态»} (hR : Reach «三态过程» s u) :
+    Reach «三态交接过程» (s, false) (u, false) :=
+  Reach.map (Q := «三态交接过程») (f := fun x => (x, false)) (fun _ _ _ hStep => hStep) hR
 
 /-- **定理 5 · 共流同道联结定理 (`shared_process_dao_widening_and_open_future`，`0` 公理 `[]`)**：
 在**完全同一个三态共流过程 `«三态过程»`** 与 **同一个初始态 `s₀ := «和态» ∈ «道» «三态道场»`** 上，
-真正共享执行状态与转移关系地一次性证明五重耦合结论：
-1. **窄择商盲（反口号壁垒）**：在 `«窄择境»` 下不存在对 `«道» «三态道场»` 既健全又完备的闭证书；
-2. **改境扩界精确识道**：`«通明境»` 严格细化 `«窄择境»`（按 `«道»` 精确分离 `«和态»` 与 `«竭态»`），
-   且允许精确闭证书；
+真正共享执行状态与转移关系地一次性证明五重耦合结论（含严格细化与非平凡委派撤回见证）：
+1. **全三态域上的窄择商盲（反口号壁垒）**：在覆盖全部三态（含不在道之 `«竭态»`）的 `«窄择境»` 下，
+   不存在对 `«道» «三态道场»` 既健全又完备的闭证书（注：若仅限于从 `«和态»` 可达子集，该子集全在 `«道»` 内）；
+2. **真严格细化与改境识道**：`«通明境»` **严格细化** `«窄择境»`（`∀ x y, 同[通明境] x y → 同[窄择境] x y`
+   且严格分离 `«和态»` 与 `«竭态»`，经由 `widening_refines_separates`），并允许精确闭证书；
 3. **共行轨永在道且步步合缘**：从 `«和态»` 出发的 `«三态共行轨»` 对一切 `t` 步步合于 `«三态过程».step`，
    永恒居于 `«道» «三态道场»` 且落入文法闭包 `«所闭»`；
 4. **同一起点开放未来**：在同一个 `«三态过程»` 从同一个 `«和态» ∈ «道»` 出发满足 `OpenFuture «三态过程» «三态活目标» .«和态»`；
-5. **非平凡可撤交接保返且全可达态皆在道**：在委派/基态双模可撤交接过程 `«三态交接过程»` 上，
-   从 `(«和态», false)` 出发既满足 `OpenFuture`（经由 `openFuture_preserved_under_revocable_handoff`），
+5. **真正非平凡可撤交接保返且全可达态皆在道**：委派态 `(«易态», true)` 严格禁行 `«易态» → «和态»`（而底过程允许），
+   且从 `(«易态», true)` 出发的一切合法单步转移**必须撤回至基态 `q.2 = false`**；在此非平凡可撤结构下，
+   `«三态交接过程»` 从 `(«和态», false)` 出发既满足 `OpenFuture`（经由 `openFuture_preserved_under_revocable_handoff`），
    又保证**每一个可达交接状态 `c` 经由 `Prod.fst` 投影回底世界后皆仍在 `«道» «三态道场»` 之中**！ -/
 theorem «共流同道联结定理» :
     (¬ ∃ cert : «三态» → Prop, 闭[«三态境同» .«窄择境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s) ∧
-    ((∃ cert : «三态» → Prop, 闭[«三态境同» .«通明境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s) ∧
+    ((∀ x y : «三态», «三态境同» .«通明境» x y → «三态境同» .«窄择境» x y) ∧
+      (∃ cert : «三态» → Prop, 闭[«三态境同» .«通明境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s) ∧
       ¬ «三态境同» .«通明境» .«和态» .«竭态» ∧
       ∃ x y : «三态», «三态境同» .«窄择境» x y ∧ ¬ «三态境同» .«通明境» x y) ∧
     (∀ t : Nat,
@@ -446,37 +484,32 @@ theorem «共流同道联结定理» :
       «齐活» «三态道场» («三态共行轨» t) ∧
       «所闭» «三态道场».«缘» .«和态» («三态共行轨» t)) ∧
     OpenFuture «三态过程» «三态活目标» .«和态» ∧
-    (OpenFuture «三态交接过程» (liftTargets Prod.fst «三态活目标») (.«和态», false) ∧
+    ((«三态过程».step .«易态» () .«和态» ∧
+        ¬ «三态交接过程».step (.«易态», true) () (.«和态», true) ∧
+        ∀ q : «三态» × Bool, «三态交接过程».step (.«易态», true) () q → q.2 = false) ∧
+      OpenFuture «三态交接过程» (liftTargets Prod.fst «三态活目标») (.«和态», false) ∧
       ∀ c : «三态» × Bool, Reach «三态交接过程» (.«和态», false) c → «道» «三态道场» c.1) := by
   have hHeDao : «道» «三态道场» .«和态» := («三态道判» .«和态»).mpr (fun h => «三态».noConfusion h)
   have hJieNotDao : ¬ «道» «三态道场» .«竭态» := fun h => («三态道判» .«竭态»).mp h rfl
+  have hRefine : ∀ x y : «三态», «三态境同» .«通明境» x y → «三态境同» .«窄择境» x y :=
+    fun _ _ hEq => congrArg («三态观测» .«窄择境») hEq
+  have hWideCert : ∃ cert : «三态» → Prop,
+      闭[«三态境同» .«通明境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s :=
+    ⟨«道» «三态道场», fun x hx y hEq => by
+      change x = y at hEq
+      exact hEq ▸ hx, fun _ => Iff.rfl⟩
+  have hWRS := widening_refines_separates
+    (U := «三态»)
+    (AgreeCoarse := «三态境同» .«窄择境»)
+    (AgreeWide := «三态境同» .«通明境»)
+    (PropU := «道» «三态道场»)
+    hRefine (u₁ := .«和态») (u₂ := .«竭态») rfl hHeDao hJieNotDao hWideCert
   have hNoNarrow : ¬ ∃ cert : «三态» → Prop,
       闭[«三态境同» .«窄择境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s := by
     intro ⟨cert, hCl, hIff⟩
     exact (agree_refutes_closed_cert (Agree := «三态境同» .«窄择境») (PropU := «道» «三态道场»)
       (u₁ := .«和态») (u₂ := .«竭态») rfl hHeDao hJieNotDao cert hCl).2.2
       ⟨fun u hu => (hIff u).mpr hu, fun u hu => (hIff u).mp hu⟩
-  have hWideCert : ∃ cert : «三态» → Prop,
-      闭[«三态境同» .«通明境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s := by
-    refine ⟨«道» «三态道场», ?_, fun _ => Iff.rfl⟩
-    intro x hx y hEq
-    have hxNe : x ≠ .«竭态» := («三态道判» x).mp hx
-    refine («三态道判» y).mpr ?_
-    cases x with
-    | «和态» =>
-      cases y with
-      | «和态» => exact fun h => «三态».noConfusion h
-      | «易态» => exact fun h => «三态».noConfusion h
-      | «竭态» => exact Bool.noConfusion hEq
-    | «易态» =>
-      cases y with
-      | «和态» => exact fun h => «三态».noConfusion h
-      | «易态» => exact fun h => «三态».noConfusion h
-      | «竭态» => exact Bool.noConfusion hEq
-    | «竭态» => exact False.elim (hxNe rfl)
-  have hWideSep : ¬ «三态境同» .«通明境» .«和态» .«竭态» := Bool.noConfusion
-  have hStrictPair : ∃ x y : «三态», «三态境同» .«窄择境» x y ∧ ¬ «三态境同» .«通明境» x y :=
-    ⟨.«和态», .«竭态», rfl, hWideSep⟩
   have hOrbit : ∀ t : Nat,
       «三态过程».step («三态共行轨» t) () («三态共行轨» (t + 1)) ∧
       «道» «三态道场» («三态共行轨» t) ∧
@@ -531,18 +564,35 @@ theorem «共流同道联结定理» :
     cases hT with
     | inl hHe => exact ⟨.«和态», «三态活域互达» s .«和态» hSNe (fun h => «三态».noConfusion h), hHe⟩
     | inr hYi => exact ⟨.«易态», «三态活域互达» s .«易态» hSNe (fun h => «三态».noConfusion h), hYi⟩
+  have hNonTriv : «三态过程».step .«易态» () .«和态» ∧
+      ¬ «三态交接过程».step (.«易态», true) () (.«和态», true) ∧
+      ∀ q : «三态» × Bool, «三态交接过程».step (.«易态», true) () q → q.2 = false := by
+    refine ⟨trivial, fun h => «三态».noConfusion h.1, fun q hStep => ?_⟩
+    cases hq2 : q.2 with
+    | false => rfl
+    | true =>
+      dsimp [«三态交接过程»] at hStep
+      rw [hq2] at hStep
+      exact False.elim («三态».noConfusion hStep.1)
   have hRev : ∀ c : «三态» × Bool, Reach «三态交接过程» (.«和态», false) c →
       ∃ c_ret, Reach «三态交接过程» c c_ret ∧
         Reach «三态过程» .«和态» c_ret.1 ∧
         ∀ u, Reach «三态过程» c_ret.1 u → ∃ c_u, Reach «三态交接过程» c_ret c_u ∧ c_u.1 = u := by
     intro c hReachC
-    refine ⟨(c.1, false), Reach.of_step (a := ()) (.inr ⟨rfl, rfl⟩),
-      «三态交接投影可达» hReachC, fun u hu => ⟨(u, false), «三态过程保投影升迁» hu false, rfl⟩⟩
+    rcases c with ⟨s, b⟩
+    cases b with
+    | false =>
+      exact ⟨(s, false), Reach.refl _ _, «三态交接投影可达» hReachC,
+        fun u hu => ⟨(u, false), «三态过程保投影升迁» hu, rfl⟩⟩
+    | true =>
+      exact ⟨(s, false), Reach.of_step (a := ()) rfl, «三态交接投影可达» hReachC,
+        fun u hu => ⟨(u, false), «三态过程保投影升迁» hu, rfl⟩⟩
   have hOpenHandoff : OpenFuture «三态交接过程» (liftTargets Prod.fst «三态活目标») (.«和态», false) :=
     openFuture_preserved_under_revocable_handoff Prod.fst hOpenBase hRev
   have hAllInDao : ∀ c : «三态» × Bool, Reach «三态交接过程» (.«和态», false) c → «道» «三态道场» c.1 :=
     fun c hRC => «三态和态可达皆在道» («三态交接投影可达» hRC)
-  exact ⟨hNoNarrow, ⟨hWideCert, hWideSep, hStrictPair⟩, hOrbit, hOpenBase, ⟨hOpenHandoff, hAllInDao⟩⟩
+  exact ⟨hNoNarrow, ⟨hRefine, hWideCert, hWRS.2.2.1, hWRS.2.2.2⟩, hOrbit, hOpenBase,
+    ⟨hNonTriv, hOpenHandoff, hAllInDao⟩⟩
 
 /-! ## 五、单向暗耗壁垒、本质无彼我与关切之源（Links 5–6 & Firewall 2） -/
 
@@ -615,8 +665,10 @@ theorem «内在因果通链总定理» (C : CompetingClocks) (upStream : Nat �
       ((∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔
         C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind))) ∧
     ((¬ ∃ cert : «三态» → Prop, 闭[«三态境同» .«窄择境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s) ∧
+      (∀ x y : «三态», «三态境同» .«通明境» x y → «三态境同» .«窄择境» x y) ∧
       (∃ cert : «三态» → Prop, 闭[«三态境同» .«通明境»] cert ∧ ∀ s, cert s ↔ «道» «三态道场» s) ∧
       (∀ t : Nat, «三态过程».step («三态共行轨» t) () («三态共行轨» (t + 1)) ∧ «道» «三态道场» («三态共行轨» t)) ∧
+      (∀ q : «三态» × Bool, «三态交接过程».step (.«易态», true) () q → q.2 = false) ∧
       OpenFuture «三态交接过程» (liftTargets Prod.fst «三态活目标») (.«和态», false) ∧
       (∀ c : «三态» × Bool, Reach «三态交接过程» (.«和态», false) c → «道» «三态道场» c.1)) ∧
     ((∀ n, ¬ Downstream.web.active (n + 4) .down) ∧
@@ -644,8 +696,8 @@ theorem «内在因果通链总定理» (C : CompetingClocks) (upStream : Nat �
     passing_finite_monitors_never_entails_eternal_premise upStream drainMax T
   refine ⟨⟨fun le hTot => «生灵不可一维排序» le hTot, hAsym.2.1.1, hAsym.2.1.2.1, hAsym.2.2.2.2.1⟩,
     ⟨⟨hTrap.1.1, hTrap.1.2.2.1, fun k => (hTrap.1.2.2.2.2 k).2.1⟩, hTrap.2.1⟩,
-    ⟨hShared.1, hShared.2.1.1, fun t => ⟨(hShared.2.2.1 t).1, (hShared.2.2.1 t).2.1⟩,
-      hShared.2.2.2.2.1, hShared.2.2.2.2.2⟩,
+    ⟨hShared.1, hShared.2.1.1, hShared.2.1.2.1, fun t => ⟨(hShared.2.2.1 t).1, (hShared.2.2.1 t).2.1⟩,
+      hShared.2.2.2.2.1.2.2, hShared.2.2.2.2.2.1, hShared.2.2.2.2.2.2⟩,
     ⟨Downstream.one_way.2.2.2.2, Clearing.center_not_derived.2.2.2.2.1,
       fun Pos F rel center hCov sig hSub hInv =>
         unrestricted_of_standpointInvariant hCov hSub hInv⟩,

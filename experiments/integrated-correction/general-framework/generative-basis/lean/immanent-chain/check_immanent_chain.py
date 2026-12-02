@@ -45,8 +45,8 @@ FORBIDDEN_TOKENS = (
     r"\badmit\b",
     r"\baxiom\b",
     r"\bunsafe\b",
-    r"@\[implemented_by",
-    r"@\[extern",
+    r"@\[[^\]]*\bimplemented_by\b",
+    r"@\[[^\]]*\bextern\b",
     r"\bnative_decide\b",
     r"skipKernelTC",
     r"\bopaque\b",
@@ -148,16 +148,14 @@ def scan_source(path: Path) -> None:
     for pat in FORBIDDEN_TOKENS:
         m = re.search(pat, code)
         require(m is None, f"Forbidden token {pat!r} found in {path.name}")
-    import_re = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)")
-    for line in code.splitlines():
-        m = import_re.match(line)
-        if m:
-            mod = m.group(1)
-            for bad in FORBIDDEN_IMPORTS:
-                require(
-                    not (mod == bad or mod.startswith(bad + ".")),
-                    f"Forbidden import {mod!r} in {path.name}",
-                )
+    # Cross-line token-level import scan (catches `import\n  BadMod`, `public\nimport all\nBadMod`, etc.)
+    for m in re.finditer(r"\bimport\b\s+(?:all\s+)?([A-Za-z0-9_.]+)", code):
+        mod = m.group(1)
+        for bad in FORBIDDEN_IMPORTS:
+            require(
+                not (mod == bad or mod.startswith(bad + ".")),
+                f"Forbidden import {mod!r} in {path.name}",
+            )
 
 
 def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subprocess.CompletedProcess[str]:
@@ -186,12 +184,16 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
     )
 
 
-def is_compiler_helper(name: str, has_decl_range: bool) -> bool:
+def is_compiler_helper(name: str, kind: str, has_decl_range: bool, parent_is_induct: bool) -> bool:
+    if not has_decl_range:
+        return True
+    if kind in ("ctor", "recursor"):
+        return True
     if "._" in name or ".match_" in name or ".proof_" in name:
         return True
-    if any(name.endswith(sfx) for sfx in COMPILER_SUFFIXES):
+    if parent_is_induct and any(name.endswith(sfx) for sfx in COMPILER_SUFFIXES):
         return True
-    return not has_decl_range
+    return False
 
 
 def compile_and_audit_module(
@@ -202,7 +204,7 @@ def compile_and_audit_module(
     expected_theorems: set[str],
 ) -> dict:
     """Compile unmodified `source_path` to a temp `.olean` once, then inspect EVERY constant
-    belonging to that module (`env.getModuleIdxFor? n == some idx`) via `Lean.collectAxioms`."""
+    and header import belonging to that module (`env.getModuleIdxFor? n == some idx`) via Lean kernel."""
     with tempfile.TemporaryDirectory(prefix="_jd2_olean_", dir=str(HERE)) as td:
         tmp_dir = Path(td)
         olean_path = tmp_dir / f"{mod_name}.olean"
@@ -217,21 +219,36 @@ def compile_and_audit_module(
             f"Unexpected Lean warning in {source_path.name}:\n{comp.stdout}\n{comp.stderr}",
         )
 
-        # 2. Run Lean kernel audit over ALL constants registered to `mod_name` in env.constants.map₁
+        # 2. Run Lean kernel audit over ALL imports & constants registered to `mod_name` in env.constants.map₁
         audit_driver = tmp_dir / f"{mod_name}EnvAudit.lean"
         audit_driver.write_text(
             f"""import Lean.Elab.Command
 import Lean.Util.CollectAxioms
+import Lean.Compiler.ExternAttr
+import Lean.Compiler.ImplementedByAttr
 import {mod_name}
 
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
   let env ← getEnv
   let some idx := env.getModuleIdx? `{mod_name} | throwError "missing module {mod_name}"
+  if h : idx.toNat < env.header.moduleData.size then
+    for imp in (env.header.moduleData[idx.toNat]'h).imports do
+      IO.println s!"AUDIT_IMPORT\\t{{imp.module}}"
   for (name, cinfo) in env.constants.map₁.toList do
     if env.getModuleIdxFor? name == some idx then
       let axs ← liftCoreM <| Lean.collectAxioms name
       let dr ← liftCoreM <| findDeclarationRanges? name
+      let parentIsInduct : Bool :=
+        match env.find? name.getPrefix with
+        | some (.inductInfo _) => true
+        | _ =>
+          match env.find? name.getPrefix.getPrefix with
+          | some (.inductInfo _) => true
+          | _ => false
+      let isExt := Lean.isExtern env name
+      let isImpl := (Lean.Compiler.getImplementedBy? env name).isSome
+      let isUns := cinfo.isUnsafe
       let axStr := String.intercalate "," (axs.toList.map Name.toString)
       let kind := match cinfo with
         | .thmInfo _ => "theorem"
@@ -242,7 +259,7 @@ open Lean Elab Command in
         | .axiomInfo _ => "axiom"
         | .opaqueInfo _ => "opaque"
         | .quotInfo _ => "quot"
-      IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{axStr}}"
+      IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInduct}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{axStr}}"
 """,
             encoding="utf-8",
         )
@@ -257,16 +274,28 @@ open Lean Elab Command in
         compiler_helpers: dict[str, list[str]] = {}
         total_env_constants = 0
         for line in proc.stdout.splitlines():
+            if line.startswith("AUDIT_IMPORT\t"):
+                imp_mod = line.split("\t", 1)[1].strip()
+                for bad in FORBIDDEN_IMPORTS:
+                    require(
+                        not (imp_mod == bad or imp_mod.startswith(bad + ".")),
+                        f"Kernel-reported forbidden import {imp_mod!r} in {source_path.name}",
+                    )
+                continue
             if not line.startswith("AUDIT_CONST\t"):
                 continue
             parts = line.split("\t")
-            require(len(parts) == 5, f"Malformed AUDIT_CONST line: {line!r}")
-            _, kind, name, has_dr_str, ax_str = parts
+            require(len(parts) == 9, f"Malformed AUDIT_CONST line: {line!r}")
+            _, kind, name, has_dr_str, parent_ind_str, is_ext_str, is_impl_str, is_uns_str, ax_str = parts
             total_env_constants += 1
             has_dr = has_dr_str == "true"
+            parent_is_induct = parent_ind_str == "true"
+            require(is_ext_str != "true", f"Forbidden @[extern] constant {name} in {source_path.name}")
+            require(is_impl_str != "true", f"Forbidden @[implemented_by] constant {name} in {source_path.name}")
+            require(is_uns_str != "true", f"Forbidden unsafe constant {name} in {source_path.name}")
             axs = sorted([a for a in ax_str.split(",") if a])
             require(kind not in ("axiom", "opaque"), f"Forbidden {kind} declaration {name} in {source_path.name}")
-            if is_compiler_helper(name, has_dr) or kind in ("ctor", "recursor"):
+            if is_compiler_helper(name, kind, has_dr, parent_is_induct):
                 extra = set(axs) - set(allowed_compiler)
                 require(not extra, f"Disallowed axioms {sorted(extra)} on compiler helper {name}")
                 compiler_helpers[name] = axs
@@ -300,7 +329,7 @@ open Lean Elab Command in
 
 def check_frozen_untouched() -> list[str]:
     proc = subprocess.run(
-        ["git", "diff", "--name-only", "main"],
+        ["git", "diff", "--name-only", "main...HEAD"],
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
@@ -358,9 +387,9 @@ def main() -> int:
     expected_core = {
         "«通链».«保道单调»", "«通链».«道不动»", "«通链».«道自闭»", "«通链».«道必齐活»", "«通链».«道贯文法»",
         "«通链».«生灵不可一维排序»", "«通链».«互补共群不可单标量判定»", "«通链».«有感无言与满言无感之分离»",
-        "«通链».«智高仍陷自蔽与择盲»", "«通链».«三态道判»", "«通链».«三态活域互达»", "«通链».«三态和态可达皆在道»",
-        "«通链».«三态交接投影可达»", "«通链».«三态过程保投影升迁»", "«通链».«共流同道联结定理»",
-        "«通链».«单向不对称与无彼我关切之源»", "«通链».«内在因果通链总定理»",
+        "«通链».«智高仍陷自蔽与择盲»", "«通链».«三态道判»", "«通链».«三态活域互达»", "«通链».«三态迹保道»",
+        "«通链».«三态和态可达皆在道»", "«通链».«三态交接投影可达»", "«通链».«三态过程保投影升迁»",
+        "«通链».«共流同道联结定理»", "«通链».«单向不对称与无彼我关切之源»", "«通链».«内在因果通链总定理»",
     }
     expected_dyn = {
         "«通链定量».«短视不可共济»", "«通链定量».«长视共济与分岔并存»", "«通链定量».«高阶对称收敛与分岔律»",

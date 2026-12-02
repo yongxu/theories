@@ -127,11 +127,12 @@ theorem «高阶对称收敛与分岔律» (P : GuardedCommons2Spec)
 /-! ## 二、深层透传与退化崩塌二分（Depth-Uniform Pass-Through vs. Contractive Collapse） -/
 
 /-- **定理 D2 · 深层透传与退化崩塌二分 (`deep_passthrough_vs_contractive_collapse`)**：
-1. 残差透传叠层（总混合量 `∑ λ_k ≤ Λ < 1/2`）在任意深度 `L` 上一致保持严格正的运算距离下界与
+1. 残差透传叠层（总混合量 `∑ λ_k ≤ Λ < 1/2`，充分条件）在任意深度 `L` 上一致保持严格正的运算距离下界与
    `maxActionKL` 探测下界；
-2. 任意严格压缩瓶颈（`γ ∈ [0, 1)`）在深度超过临界值 `L_crit` 后击穿随机竞速时钟，
-   令任何自适应序贯检验无法在耗竭死线前达标；
-3. **必要非充分护栏**：即使 100% 透传（`baseDist = 1`），若上层选择器将状态粗投影为 `()`，
+2. 任意严格压缩瓶颈（重复施加 `depolarizeStep`，`γ ∈ [0, 1)`）在深度超过临界值 `L_crit` 后，
+   令任何满足错误率约束（`alarmProb ≤ αBar` 且 `1 - alarmProb ≤ βBar`）的自适应序贯检验的**期望停时**
+   满足 `τ_deplete ≤ expectedStop + τ_switch`；
+3. **透传不充分护栏**：即使 100% 透传（`baseDist = 1`），若上层选择器将状态粗投影为 `()`，
    一致安全策略依然不存在！ -/
 theorem «深层透传与退化崩塌二分» {Act Obs : Type}
     [Fintype Act] [Nonempty Act] [Fintype Obs]

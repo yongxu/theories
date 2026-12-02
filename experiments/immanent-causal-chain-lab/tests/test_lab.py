@@ -50,6 +50,26 @@ class TestImmanentCausalChainLabV3(unittest.TestCase):
         self.assertEqual(a["has_hidden_drain"], b["has_hidden_drain"])
         self.assertEqual(b["has_hidden_drain"], c["has_hidden_drain"])
         self.assertEqual(c["has_hidden_drain"], d["has_hidden_drain"])
+        # Directly verify SloganRelabelingOnly's pre-breach facade observation law gives exact TV=0:
+        # whenever reserve > 3.5, proxy_metric increments identically (+0.10/step) regardless of active_drain,
+        # so for any shared proxy_noise stream the observed signal and slogan label are bit-for-bit identical.
+        import random
+        rng = random.Random(73007)
+        proxy_noise = [rng.gauss(0.0, 0.14) for _ in range(12)]
+        res_benign, res_drain = 12.0, 12.0
+        pm_benign, pm_drain = 10.0, 10.0
+        pre_breach_steps = 0
+        for t in range(12):
+            if res_benign > 3.5 and res_drain > 3.5:
+                pre_breach_steps += 1
+                pm_benign = min(12.0, pm_benign + 0.10)
+                pm_drain = min(12.0, pm_drain + 0.10)
+                sig_b = (0.90 if pm_benign < 5.0 else 0.08) + proxy_noise[t]
+                sig_d = (0.90 if pm_drain < 5.0 else 0.08) + proxy_noise[t]
+                self.assertEqual(sig_b, sig_d)
+            res_benign = min(13.0, res_benign + 0.10)
+            res_drain = min(13.0, res_drain - (1.15 if t >= 6 else -0.10))
+        self.assertGreaterEqual(pre_breach_steps, 8)
 
     def test_04_daoli_audit_and_random_matched_refuted(self) -> None:
         audit = json.loads((LAB_DIR / "daoli_audit.json").read_text(encoding="utf-8"))

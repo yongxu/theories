@@ -65,6 +65,31 @@ class TestImmanentChainTampers(unittest.TestCase):
         finally:
             p.unlink(missing_ok=True)
 
+    def test_06_multiline_import_and_spaced_extern_rejected(self) -> None:
+        p1 = self._tmp("public\nimport\n  all\n  QuantumOperatorLayer\n")
+        p2 = self._tmp('@[ extern "c_fn" ] def bad : Nat := 0\n')
+        p3 = self._tmp('@[inline, implemented_by Nat.succ] def bad2 (n : Nat) : Nat := n\n')
+        try:
+            for p in (p1, p2, p3):
+                with self.assertRaises(RuntimeError):
+                    chk.scan_source(p)
+        finally:
+            for p in (p1, p2, p3):
+                p.unlink(missing_ok=True)
+
+    def test_07_authored_helper_suffix_spoof_rejected(self) -> None:
+        p = self._tmp(
+            "namespace Tst\n"
+            "theorem ok_thm : True := trivial\n"
+            "theorem fake.injEq : True = True := propext Iff.rfl\n"
+            "end Tst\n"
+        )
+        try:
+            with self.assertRaises(RuntimeError):
+                chk.compile_and_audit_module(p, "TamperSpoofMod", frozenset(), frozenset({"propext"}), {"Tst.ok_thm"})
+        finally:
+            p.unlink(missing_ok=True)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
