@@ -22,7 +22,7 @@
 | **`main`** (post-`S1-TRAIN` sync) | `64965ad765` (merged into `PP2` at `1504022f98`; `S1-TRAIN` `5eb99ea65e`..`ab9948cf75`) | `2026-12-02` UTC / `2026-12-03` WIB | Refreshed all `5/5` verification receipts post-`S1-TRAIN` (`becoming` `605` modules; `OB` `229/229` SHA-256, `224` inherited modules) |
 
 > **Branch-sync update (landed on local `main` at `6f2db6b244`, post-`S1-TRAIN` receipt refresh at `main` `64965ad765` / `PP2` `1504022f98`):**  
-> `antigravity/train-ob-20261202` (`OB-TRAIN`, historical provenance `e5f1ceb81f`..`af789f03dd`) has **landed onto local `main` (`6f2db6b244`)**, and post-`S1-TRAIN` `main` (`64965ad765`) is merged into `PP2` (`1504022f98`). Consequently, `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/` (`overlapping-boundaries-verification.json`, `passed`, UTC `20261202T180028.476529Z`) and all `4` inherited upstream packages stand verified together on `main` (`5/5` receipts, `163/163` cited declarations):
+> `antigravity/train-ob-20261202` (`OB-TRAIN`, historical provenance `e5f1ceb81f`..`af789f03dd`) has **landed onto local `main` (`6f2db6b244`)**, and post-`S1-TRAIN` `main` (`64965ad765`) is merged into `PP2` (`1504022f98`). Consequently, `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/` (`overlapping-boundaries-verification.json`, `passed`, UTC `20261202T225647.975078Z`) and all `4` inherited upstream packages stand verified together on `main` (`5/5` receipts, `163/163` cited declarations):
 >   - `becoming/becoming-verification.json`: `status = "passed"`, UTC `20261202T164633.825741Z` (`605` modules, updated by `S1-TRAIN`)
 >   - `generative-viability/generative-viability-verification.json`: `status = "passed"`, UTC `20261202T180806.322757Z` (`11` modules)
 >   - `operational-space/operational-space-verification.json`: `status = "passed"`, UTC `20261202T172559.408501Z` (`12` modules)
@@ -32,11 +32,11 @@
 
 - **Receipt path:** `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json` (landed on `main` at `6f2db6b244`; refreshed post-`S1-TRAIN`)
 - **Status:** `"passed"` (`kernel_checked: true` on all `5` modules)
-- **Receipt UTC:** `20261202T180028.476529Z`
+- **Receipt UTC:** `20261202T225647.975078Z`
 - **Toolchain / Lean version:** `leanprover/lean4:v4.30.0-rc2` (`Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)`)
 - **Mathlib revision:** `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`
 - **Flags & Integrity:** `python_optimize: true` (`-O`), `source_unchanged_during_check: true`, `not_audited_by_name: {"private": [], "unnamed_instance_lines": []}`, `source_commit.main`: `fd579c46c72155d044069a0f62ac5647c29b327b`
-- **Retained run directory:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T180028.476529Z`
+- **Retained run directory:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T225647.975078Z`
 - **Inherited receipts matched:** `224` modules across `compile_order` (`229` total modules)
 
 | Module | Layer | Theorems | Declarations | Env Constants | Source-Private / Compiler-Private | Transitive Axiom Profile |

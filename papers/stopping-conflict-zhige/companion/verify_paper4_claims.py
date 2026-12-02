@@ -7,7 +7,7 @@ Two explicitly separated verification layers (stdlib-only, zero bare `assert`s):
      (`becoming` UTC `20261202T164633.825741Z`, `generative-viability`,
      `operational-space`, `constructive-synthesis`, AND promoted
      `overlapping-boundaries` `overlapping-boundaries-verification.json`, UTC
-     `20261202T180028.476529Z`): `status == "passed"`, matching `toolchain`,
+     `20261202T225647.975078Z`): `status == "passed"`, matching `toolchain`,
      matching `lean_version`, matching `mathlib_revision`/`mathlib_commit` (when
      Mathlib-dependent), matching non-empty `utc`, `kernel_checked == True`,
      `sorryAx == 0`, zero unapproved axioms (strictly subset of

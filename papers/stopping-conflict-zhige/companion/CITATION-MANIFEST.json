@@ -31,9 +31,9 @@
     "toolchain": "leanprover/lean4:v4.30.0-rc2",
     "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
     "require_mathlib": true,
-    "utc": "20261202T180028.476529Z",
+    "utc": "20261202T225647.975078Z",
     "expected_status": "passed",
-    "notes": "OB1 + OB2 unified package landed onto local main at 6f2db6b244 (receipt refreshed post-S1-TRAIN at 20261202T180028.476529Z): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
+    "notes": "OB1 + OB2 unified package landed onto local main at 6f2db6b244 (receipt refreshed post-S1-TRAIN at 20261202T225647.975078Z): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
   },
   "main_receipts": [
     {
@@ -87,7 +87,7 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": true,
-      "utc": "20261202T180028.476529Z",
+      "utc": "20261202T225647.975078Z",
       "expected_status": "passed",
       "notes": "OB1 + OB2 unified package landed on main (6f2db6b244, receipt refreshed post-S1-TRAIN): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
     }
