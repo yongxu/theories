@@ -126048,18 +126048,18 @@
     "compare"
    ],
    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/dynamics-physics-complexity.6-final.json",
-   "entries": 30,
+   "entries": 31,
    "by_carried": {
     "carried": 0,
     "carried-in-part": 19,
     "changed": 4,
     "history-only": 1,
     "not-carried": 3,
-    "fresh-reading": 3
+    "fresh-reading": 4
    },
    "by_relation": {
     "agreement": 17,
-    "scope": 2,
+    "scope": 3,
     "divergence": 7,
     "contrary-reading": 0
    },
@@ -126569,19 +126569,19 @@
     "compare"
    ],
    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/economics-politics-sociology.6-final.json",
-   "entries": 25,
+   "entries": 26,
    "by_carried": {
     "carried": 1,
     "carried-in-part": 10,
     "changed": 1,
     "history-only": 0,
     "not-carried": 3,
-    "fresh-reading": 10
+    "fresh-reading": 11
    },
    "by_relation": {
     "agreement": 8,
     "scope": 8,
-    "divergence": 4,
+    "divergence": 5,
     "contrary-reading": 2
    },
    "by_agreement_of": {
@@ -219609,6 +219609,132 @@
    },
    "source_adds": {
     "en": "The separations, which are the source's harder half, and the wider catalogue of calibrated theorems. 08 cites one and proves none; the account's hierarchy has only the implications it proves."
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-econ-schmitt-friend-enemy-exception",
+   "name": {
+    "en": "Schmitt: the political friend-enemy distinction and sovereign exception"
+   },
+   "domain": "economics-politics-sociology",
+   "group": "cxg-economics-politics-sociology",
+   "source": {
+    "work": "Carl Schmitt, The Concept of the Political (1932) and Political Theology (1922)",
+    "locator": "friend-enemy criterion and state of exception; page unverified",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "The political reduces to grouping humanity into friend and enemy, and sovereign authority shows itself in declaring an exception that suspends the symmetric rule."
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "Formalized in OverlappingBoundaries.ObservableInquiryAndException (harvested from repos/生生不息 into L1 0-axiom Init-only Lean): binary IsFriendEnemyBinary policies (witnessed by grimTriggerWar) permanently close the reopening peace middle (friend_enemy_binary_closes_reopening_middle), and a unilateral exception draw breaking past surplus punctures symmetric careFieldGate viability (exception_puncture_breaks_symmetric_viability); paired with observable quotient blindness (mindreading_verdict_refuted_on_agreeing_observables) and inquiry hold preserving OpenFuture (inquiry_hold_preserves_openFuture)."
+   },
+   "targets": [
+    {
+     "record": "non-possessive-support",
+     "anchor": "theories/becoming/results/records/non-possessive-support.md#laws--规律",
+     "says": {
+      "en": "careFieldGate admits bounded vulnerability while blocking healthy extraction from any rank (symmetric_careFieldGate_admits_vulnerability_and_blocks_predation); OverlappingBoundaries.ObservableInquiryAndException extends StoppingConflictCore with friend_enemy_binary_closes_reopening_middle and exception_puncture_breaks_symmetric_viability."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "non-possessive-support",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open",
+     "says": {
+      "en": "No statement reading only the dynamics and holding of some dynamics entails the evaluative condition (ReadsOnlyDynamics.not_entails); applied to the anti-Schmitt law in anti_schmitt_dynamics_not_entails_normative."
+     },
+     "role": "limit"
+    }
+   ],
+   "account_adds": {
+    "en": "A constructive dynamical counter-mechanism (tolerance stillness + forgiving reopening in StoppingConflictCore, and bounded inquiry hold widening Viability.Kernel headroom in ObservableInquiryAndException) plus the formal proof that binary friend-enemy classification closes future reachability."
+   },
+   "source_adds": {
+    "en": "Historical constitutional jurisprudence, sovereign command psychology, and twentieth-century political theology."
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-dpc-heisenberg-weyl-commutant-span",
+   "name": {
+    "en": "Discrete Heisenberg-Weyl irreducibility and n-qubit Pauli operator span"
+   },
+   "domain": "dynamics-physics-complexity",
+   "group": "cxg-dynamics-physics-complexity",
+   "source": {
+    "work": "Hermann Weyl, Gruppentheorie und Quantenmechanik (1928) and Julian Schwinger, Unitary Operator Bases (PNAS 1960)",
+    "locator": "finite-dimensional clock/shift Weyl algebra and Pauli bases; page unverified",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Over a prime dimension p, finite clock and shift unitaries generate the full operator algebra with trivial scalar commutant, and n-qubit tensor Paulis form an orthogonal basis spanning all operators."
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "Formalized in QuantumMultiBody (harvested from repos/生生不息 into L3-operator Mathlib Lean): HeisenbergWeyl proves odd-prime ZMod p Fourier matrix-unit expansion (phasePoint_span_top) and Schur-lemma trivial commutant (heisenbergWeyl_trivial_commutant); MultiQubitPauli proves recursive n-qubit Pauli Hilbert-Schmidt orthogonality and full Mat_{2^n}(C) span (pauliN_span_top); OperationalBridge wires both into OperationalSpace.Models.QuantumL3 baseDist unitary isometry, prime Lüders disturbance, and QuantumOperatorLayer subsystem commutant blindness healed by full-operator widening (multibody_complete_visibility_vs_subsystem_commutant_blindness)."
+   },
+   "targets": [
+    {
+     "record": "quantum-operator-layer-three-layer-architecture",
+     "anchor": "theories/becoming/results/records/quantum-operator-layer-three-layer-architecture.md#laws--规律",
+     "says": {
+      "en": "On a finite-dimensional Type I block decomposition, the commutant equals the dual sector algebra (typeI_commutant_eq), commutant-local drains remain blind to A while draining A' \\ Z(A), and widening the subalgebra restores visibility (widening_subalgebra_heals_blindness)."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "quantum-operator-layer-three-layer-architecture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open",
+     "says": {
+      "en": "No statement reading only the dynamics and holding of some dynamics entails the evaluative condition (ReadsOnlyDynamics.not_entails); instantiated on QuantumMultiBody via quantum_multibody_firewall_not_entails with ParamIndep."
+     },
+     "role": "limit"
+    }
+   ],
+   "account_adds": {
+    "en": "Explicit multi-body constructive witnesses (all primes ZMod p via HeisenbergWeyl and arbitrary qubit count n via MultiQubitPauli) showing full operator span reaches every drain while single-site subsystems remain commutant-blind."
+   },
+   "source_adds": {
+    "en": "Continuous Weyl CCR representations on infinite-dimensional Hilbert spaces, projective representations of locally compact abelian groups, and Stone-von Neumann uniqueness."
    },
    "absence": null,
    "same_as": null,

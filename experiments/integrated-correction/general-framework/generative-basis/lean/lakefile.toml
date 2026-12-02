@@ -140,6 +140,11 @@ name = "QuantumOperatorLayer"
 srcDir = "quantum-operator-layer"
 roots = ["QuantumOperatorLayer"]
 
+[[lean_lib]]
+name = "QuantumMultiBody"
+srcDir = "quantum-multi-body"
+roots = ["QuantumMultiBody"]
+
 # --- Core Kernel II: Operational State-Effect Space, Donsker-Varadhan & Willems (Mathlib) ---
 
 [[lean_lib]]

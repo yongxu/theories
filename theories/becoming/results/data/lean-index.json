@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2531,
-    "distinct_byte_contents": 2149,
+    "lean_paths": 2536,
+    "distinct_byte_contents": 2154,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1342
+      "working-source": 1347
     },
-    "working_named_theorem_lemma_occurrences": 43489,
-    "working_explicit_named_declaration_occurrences": 64619,
+    "working_named_theorem_lemma_occurrences": 43571,
+    "working_explicit_named_declaration_occurrences": 64735,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 128,
+      "becoming-periphery": 133,
       "becoming-ring": 19,
       "concern": 15,
       "core": 151,
@@ -21371,7 +21371,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
-      "sha256": "6e6ce2d89eb234693d3a463a5f9fe5129e6121d694ebaa10088cba28e6071d83",
+      "sha256": "9baa80fa42b576825d5b9b12ff2ac677aab97d362301f4177860c5aae0cee6d5",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -21402,6 +21402,17 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/NOTE.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
+      "sha256": "ff346b144dc403e694093846d7cc65fcfb120a191dfa31b340ad32ec44eb831b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -21536,6 +21547,42 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody.lean",
+      "sha256": "5a29233c7f1280ed4aecb4ac3241cccf44c7dbcd8b4f410d0e2df3e178181260",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean",
+      "sha256": "2d62bd1d563b1f1034f2c89dc846170e93a07c91d9af5b31cc963573ff5ac87c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean",
+      "sha256": "366b884c4a544744591ae88352799131673d5c19a759d07647705030100eaaea",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean",
+      "sha256": "be155a0402f6c79204a8d144716d4f711f6bb1744824affc85b3c18a30ebd431",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -136860,6 +136907,288 @@
       },
       "print_axioms_commands": 8
     },
+    "2d62bd1d563b1f1034f2c89dc846170e93a07c91d9af5b31cc963573ff5ac87c": {
+      "byte_size": 23030,
+      "line_count": 524,
+      "imports": [
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Basis",
+        "Mathlib.Data.Matrix.Diagonal",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.NumberTheory.LegendreSymbol.AddCharacter",
+        "Mathlib.RingTheory.RootsOfUnity.Complex",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "AdditivePhase",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "ofAddChar",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.ofAddChar",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "toAddChar",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.toAddChar",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "primitiveComplex",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.primitiveComplex",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "primitiveComplex_isPrimitive",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.primitiveComplex_isPrimitive",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_injective_of_isPrimitive",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_injective_of_isPrimitive",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "primitiveComplex_phase_injective",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.primitiveComplex_phase_injective",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_star",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_star",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_zero",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_zero",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_add",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_add",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_one_add",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_one_add",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_star_mul_self",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_star_mul_self",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_mul_star_self",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_mul_star_self",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_neg_mul_self",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_neg_mul_self",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_ne_zero",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_ne_zero",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "phase_one_ne_one",
+          "qualified_name_hint": "QuantumMultiBody.AdditivePhase.phase_one_ne_one",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "clockMat",
+          "qualified_name_hint": "QuantumMultiBody.clockMat",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "shiftMat",
+          "qualified_name_hint": "QuantumMultiBody.shiftMat",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "phasePointMat",
+          "qualified_name_hint": "QuantumMultiBody.phasePointMat",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "clockMat_apply",
+          "qualified_name_hint": "QuantumMultiBody.clockMat_apply",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "shiftMat_apply",
+          "qualified_name_hint": "QuantumMultiBody.shiftMat_apply",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePointMat_apply",
+          "qualified_name_hint": "QuantumMultiBody.phasePointMat_apply",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePointMat_zero_zero",
+          "qualified_name_hint": "QuantumMultiBody.phasePointMat_zero_zero",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePointMat_clock",
+          "qualified_name_hint": "QuantumMultiBody.phasePointMat_clock",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePointMat_shift",
+          "qualified_name_hint": "QuantumMultiBody.phasePointMat_shift",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "clock_shift_commutation",
+          "qualified_name_hint": "QuantumMultiBody.clock_shift_commutation",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "clock_shift_noncommuting",
+          "qualified_name_hint": "QuantumMultiBody.clock_shift_noncommuting",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "clockMat_unitary",
+          "qualified_name_hint": "QuantumMultiBody.clockMat_unitary",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "shiftMat_unitary",
+          "qualified_name_hint": "QuantumMultiBody.shiftMat_unitary",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePointMat_unitary",
+          "qualified_name_hint": "QuantumMultiBody.phasePointMat_unitary",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "mulAddChar",
+          "qualified_name_hint": "QuantumMultiBody.mulAddChar",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "mulAddChar_ne_one_of_ne_zero",
+          "qualified_name_hint": "QuantumMultiBody.mulAddChar_ne_one_of_ne_zero",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "character_sum_mul_eq_zero_of_ne_zero",
+          "qualified_name_hint": "QuantumMultiBody.character_sum_mul_eq_zero_of_ne_zero",
+          "line": 295
+        },
+        {
+          "kind": "def",
+          "name": "coordinateProjectorSum",
+          "qualified_name_hint": "QuantumMultiBody.coordinateProjectorSum",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePoint_coordinate_projector_sum",
+          "qualified_name_hint": "QuantumMultiBody.phasePoint_coordinate_projector_sum",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "matrixUnitFourierSum",
+          "qualified_name_hint": "QuantumMultiBody.matrixUnitFourierSum",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePoint_matrixUnit_sum",
+          "qualified_name_hint": "QuantumMultiBody.phasePoint_matrixUnit_sum",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "matrix_single_mem_span_phasePoint",
+          "qualified_name_hint": "QuantumMultiBody.matrix_single_mem_span_phasePoint",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePoint_span_top",
+          "qualified_name_hint": "QuantumMultiBody.phasePoint_span_top",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePoint_span_mulVec_mem",
+          "qualified_name_hint": "QuantumMultiBody.phasePoint_span_mulVec_mem",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "phasePoint_invariant_subspace_eq_top",
+          "qualified_name_hint": "QuantumMultiBody.phasePoint_invariant_subspace_eq_top",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "heisenbergWeyl_trivial_commutant",
+          "qualified_name_hint": "QuantumMultiBody.heisenbergWeyl_trivial_commutant",
+          "line": 471
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "structure": 1,
+        "theorem": 32
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "2d75b75dbf6adc13ad3a21971c4343105000e50c1d15917d89ca44ebc32195e4": {
       "byte_size": 33335,
       "line_count": 590,
@@ -157820,6 +158149,212 @@
       "declaration_counts": {
         "def": 7,
         "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "366b884c4a544744591ae88352799131673d5c19a759d07647705030100eaaea": {
+      "byte_size": 18999,
+      "line_count": 394,
+      "imports": [
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        "Mathlib.LinearAlgebra.Matrix.Reindex",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "PauliBase",
+          "qualified_name_hint": "QuantumMultiBody.PauliBase",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "pauliBaseEquivFin4",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseEquivFin4",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "pauliBaseMat",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseMat",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliBaseMat_I",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseMat_I",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliBaseMat_isHermitian",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseMat_isHermitian",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliBaseMat_sq",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseMat_sq",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliBaseMat_unitary",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseMat_unitary",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliBaseMat_trace_mul_eq",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseMat_trace_mul_eq",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliBaseMat_xz_anticommute",
+          "qualified_name_hint": "QuantumMultiBody.pauliBaseMat_xz_anticommute",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "qubitProdEquiv",
+          "qualified_name_hint": "QuantumMultiBody.qubitProdEquiv",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "pauliNMat",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_zero",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_zero",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_succ",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_succ",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_all_I",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_all_I",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "matrix_reindex_conjTranspose",
+          "qualified_name_hint": "QuantumMultiBody.matrix_reindex_conjTranspose",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_isHermitian",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_isHermitian",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "matrix_reindex_mul",
+          "qualified_name_hint": "QuantumMultiBody.matrix_reindex_mul",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "matrix_reindex_one",
+          "qualified_name_hint": "QuantumMultiBody.matrix_reindex_one",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_sq",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_sq",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_unitary",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_unitary",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_reindex_eq",
+          "qualified_name_hint": "QuantumMultiBody.trace_reindex_eq",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "word_eq_iff_head_tail",
+          "qualified_name_hint": "QuantumMultiBody.word_eq_iff_head_tail",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_trace_mul_eq",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_trace_mul_eq",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_linearIndependent",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_linearIndependent",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliN_span_top",
+          "qualified_name_hint": "QuantumMultiBody.pauliN_span_top",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliNMat_mul_succ",
+          "qualified_name_hint": "QuantumMultiBody.pauliNMat_mul_succ",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliN_disjoint_support_commute",
+          "qualified_name_hint": "QuantumMultiBody.pauliN_disjoint_support_commute",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "singleSlotPauli",
+          "qualified_name_hint": "QuantumMultiBody.singleSlotPauli",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliN_same_slot_xz_anticommute",
+          "qualified_name_hint": "QuantumMultiBody.pauliN_same_slot_xz_anticommute",
+          "line": 304
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "inductive": 1,
+        "theorem": 23
       },
       "textual_markers": {
         "sorry": [],
@@ -254881,6 +255416,25 @@
       },
       "print_axioms_commands": 0
     },
+    "5a29233c7f1280ed4aecb4ac3241cccf44c7dbcd8b4f410d0e2df3e178181260": {
+      "byte_size": 1088,
+      "line_count": 18,
+      "imports": [
+        "QuantumMultiBody.HeisenbergWeyl",
+        "QuantumMultiBody.MultiQubitPauli",
+        "QuantumMultiBody.OperationalBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5a2eb657adafff06e418af7ebc30a62f274465dacf023fa125b75facddee3941": {
       "byte_size": 24277,
       "line_count": 473,
@@ -314394,26 +314948,6 @@
         "structure": 3,
         "theorem": 52
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "6e6ce2d89eb234693d3a463a5f9fe5129e6121d694ebaa10088cba28e6071d83": {
-      "byte_size": 1142,
-      "line_count": 14,
-      "imports": [
-        "OverlappingBoundaries.Core",
-        "OverlappingBoundaries.DynamicsAndRegimes",
-        "OverlappingBoundaries.StoppingConflictCore",
-        "OverlappingBoundaries.StoppingConflictDynamics"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -426389,6 +426923,27 @@
       },
       "print_axioms_commands": 0
     },
+    "9baa80fa42b576825d5b9b12ff2ac677aab97d362301f4177860c5aae0cee6d5": {
+      "byte_size": 1572,
+      "line_count": 16,
+      "imports": [
+        "OverlappingBoundaries.Core",
+        "OverlappingBoundaries.DynamicsAndRegimes",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "OverlappingBoundaries.ObservableInquiryAndException"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9bad5826ca02c3834836917815677998b448ae11ec9331ed8ee9c20008c49f56": {
       "byte_size": 17974,
       "line_count": 316,
@@ -519998,6 +520553,161 @@
         "unsafe": []
       },
       "print_axioms_commands": 25
+    },
+    "be155a0402f6c79204a8d144716d4f711f6bb1744824affc85b3c18a30ebd431": {
+      "byte_size": 22276,
+      "line_count": 416,
+      "imports": [
+        "QuantumMultiBody.HeisenbergWeyl",
+        "QuantumMultiBody.MultiQubitPauli",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer.QuantumOperatorBase",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "unitaryKrausChannel",
+          "qualified_name_hint": "QuantumMultiBody.unitaryKrausChannel",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "unitaryOperationalChannel",
+          "qualified_name_hint": "QuantumMultiBody.unitaryOperationalChannel",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "unitaryKrausChannel_inv_apply",
+          "qualified_name_hint": "QuantumMultiBody.unitaryKrausChannel_inv_apply",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "unitary_preserves_baseDist",
+          "qualified_name_hint": "QuantumMultiBody.unitary_preserves_baseDist",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "heisenbergWeyl_channel_preserves_baseDist",
+          "qualified_name_hint": "QuantumMultiBody.heisenbergWeyl_channel_preserves_baseDist",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliN_channel_preserves_baseDist",
+          "qualified_name_hint": "QuantumMultiBody.pauliN_channel_preserves_baseDist",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "clockProj",
+          "qualified_name_hint": "QuantumMultiBody.clockProj",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "clockProj_apply",
+          "qualified_name_hint": "QuantumMultiBody.clockProj_apply",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "clockProj_isOrthoProjFamily",
+          "qualified_name_hint": "QuantumMultiBody.clockProj_isOrthoProjFamily",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "clockLudersInstrument",
+          "qualified_name_hint": "QuantumMultiBody.clockLudersInstrument",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "uniformQuditVec",
+          "qualified_name_hint": "QuantumMultiBody.uniformQuditVec",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformQuditVec_norm_one",
+          "qualified_name_hint": "QuantumMultiBody.uniformQuditVec_norm_one",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "uniformQuditState",
+          "qualified_name_hint": "QuantumMultiBody.uniformQuditState",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformQuditState_proj",
+          "qualified_name_hint": "QuantumMultiBody.uniformQuditState_proj",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "uniformQuditEffect",
+          "qualified_name_hint": "QuantumMultiBody.uniformQuditEffect",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "clockProj_mul_conj_apply",
+          "qualified_name_hint": "QuantumMultiBody.clockProj_mul_conj_apply",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "clockLuders_on_uniformQuditState",
+          "qualified_name_hint": "QuantumMultiBody.clockLuders_on_uniformQuditState",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "heisenbergWeyl_clock_luders_disturbs_shift_eigenstate",
+          "qualified_name_hint": "QuantumMultiBody.heisenbergWeyl_clock_luders_disturbs_shift_eigenstate",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "multibody_complete_visibility_vs_subsystem_commutant_blindness",
+          "qualified_name_hint": "QuantumMultiBody.multibody_complete_visibility_vs_subsystem_commutant_blindness",
+          "line": 342
+        },
+        {
+          "kind": "def",
+          "name": "multiBodyOperatorLaw",
+          "qualified_name_hint": "QuantumMultiBody.multiBodyOperatorLaw",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_multibody_firewall_not_entails",
+          "qualified_name_hint": "QuantumMultiBody.quantum_multibody_firewall_not_entails",
+          "line": 406
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "be3c754e4ff63da12a1f06673b91fca0f3887dfa04c8850cf5211c9007e2b9e6": {
       "byte_size": 110188,
@@ -697414,6 +698124,176 @@
         "inductive": 4,
         "structure": 3,
         "theorem": 47
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ff346b144dc403e694093846d7cc65fcfb120a191dfa31b340ad32ec44eb831b": {
+      "byte_size": 22701,
+      "line_count": 412,
+      "imports": [
+        "OverlappingBoundaries.StoppingConflictCore",
+        "Becoming.Kernel.Modal",
+        "GenerativeViability.HoldBeforeSteering",
+        "GenerativeViability.NonPossessiveSupport",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "mindreading_verdict_refuted_on_agreeing_observables",
+          "qualified_name_hint": "OverlappingBoundaries.mindreading_verdict_refuted_on_agreeing_observables",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "observableCoherenceLaw",
+          "qualified_name_hint": "OverlappingBoundaries.observableCoherenceLaw",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_consistency_not_entails_truth",
+          "qualified_name_hint": "OverlappingBoundaries.observable_consistency_not_entails_truth",
+          "line": 87
+        },
+        {
+          "kind": "inductive",
+          "name": "InquiryMode",
+          "qualified_name_hint": "OverlappingBoundaries.InquiryMode",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "alignedTarget",
+          "qualified_name_hint": "OverlappingBoundaries.alignedTarget",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "verdictEscalationStep",
+          "qualified_name_hint": "OverlappingBoundaries.verdictEscalationStep",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "verdictEscalationProcess",
+          "qualified_name_hint": "OverlappingBoundaries.verdictEscalationProcess",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "verdictStaticGuard",
+          "qualified_name_hint": "OverlappingBoundaries.verdictStaticGuard",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "verdictEscalation_guard_inv",
+          "qualified_name_hint": "OverlappingBoundaries.verdictEscalation_guard_inv",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "permanentBreak_absorbing",
+          "qualified_name_hint": "OverlappingBoundaries.permanentBreak_absorbing",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "verdict_escalation_loses_openFuture",
+          "qualified_name_hint": "OverlappingBoundaries.verdict_escalation_loses_openFuture",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "inquiryHoldStep",
+          "qualified_name_hint": "OverlappingBoundaries.inquiryHoldStep",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "inquiryHoldProcess",
+          "qualified_name_hint": "OverlappingBoundaries.inquiryHoldProcess",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "inquiryHold_never_break",
+          "qualified_name_hint": "OverlappingBoundaries.inquiryHold_never_break",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "inquiry_hold_preserves_openFuture",
+          "qualified_name_hint": "OverlappingBoundaries.inquiry_hold_preserves_openFuture",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "inquiry_pause_widens_headroom_over_verdict",
+          "qualified_name_hint": "OverlappingBoundaries.inquiry_pause_widens_headroom_over_verdict",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "anti_mindreading_observable_inquiry_synthesis",
+          "qualified_name_hint": "OverlappingBoundaries.anti_mindreading_observable_inquiry_synthesis",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "IsFriendEnemyBinary",
+          "qualified_name_hint": "OverlappingBoundaries.IsFriendEnemyBinary",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "grimTriggerWar_isFriendEnemyBinary",
+          "qualified_name_hint": "OverlappingBoundaries.grimTriggerWar_isFriendEnemyBinary",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "friend_enemy_binary_closes_reopening_middle",
+          "qualified_name_hint": "OverlappingBoundaries.friend_enemy_binary_closes_reopening_middle",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "exception_puncture_breaks_symmetric_viability",
+          "qualified_name_hint": "OverlappingBoundaries.exception_puncture_breaks_symmetric_viability",
+          "line": 325
+        },
+        {
+          "kind": "def",
+          "name": "antiSchmittDynamicsLaw",
+          "qualified_name_hint": "OverlappingBoundaries.antiSchmittDynamicsLaw",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "anti_schmitt_dynamics_not_entails_normative",
+          "qualified_name_hint": "OverlappingBoundaries.anti_schmitt_dynamics_not_entails_normative",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "observable_inquiry_and_anti_schmitt_synthesis",
+          "qualified_name_hint": "OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis",
+          "line": 374
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 1,
+        "theorem": 14
       },
       "textual_markers": {
         "sorry": [],

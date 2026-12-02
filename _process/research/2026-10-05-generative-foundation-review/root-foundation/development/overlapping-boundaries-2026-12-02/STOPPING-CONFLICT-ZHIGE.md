@@ -5,7 +5,7 @@
 > **Note on 止戈:** *止戈为武* ("stopping the halberd is true martial wisdom") is used here in its classical *Zuozhuan* (宣公十二年) philosophical sense, not as a paleographic claim about early script formation (see [jian-and-wenyan-as-formal-language](../../../../../../theories/jian-and-wenyan-as-formal-language/README.md#L150)).
 
 Formalization (stacked on `OB1`):
-- **0-axiom `Init`-only L1 core:** [`OverlappingBoundaries/StoppingConflictCore.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean)
+- **0-axiom `Init`-only L1 core:** [`OverlappingBoundaries/StoppingConflictCore.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean) · [`OverlappingBoundaries/ObservableInquiryAndException.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean) (`SB1` harvest from `repos/生生不息`)
 - **Mathlib L2 dynamics & reopening equilibria:** [`OverlappingBoundaries/StoppingConflictDynamics.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean)
 - **Umbrella root & `-O`-safe receipt:** [`OverlappingBoundaries.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean) · [`overlapping-boundaries-verification.json`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json)
 
@@ -49,15 +49,22 @@ When overlapping systems differ sharply in strength (`asymmetric_power_coalition
 2. **Restraint from strength via complementarity (`assimilation_collapses_while_plurality_survives`):** even a dominant system loses joint fiber headroom and breaches reserve margins when it imposes uniformity rather than preserving distinct complementary ontologies.
 3. **The honest Firewall-2 limit (`Clearing.greatest_continues` + `Clearing.loss_needs_significance`):** where a dominant system (`clearer`) does *not* causally depend on what it drains and faces no coalition check, it remains active and supported at every step while ending `dweller`. Counting that loss requires an evaluative orientation (`Unrestricted` / Stratum 3 `生生`), never bare mechanics alone.
 
+### Pillar 5 — Observable Inquiry & Anti-Schmitt Exception (`SB1` Harvest)
+Harvested from `repos/生生不息` (`Sincerity` + `X_反施密特`) into `0`-axiom `Init`-only `OverlappingBoundaries.ObservableInquiryAndException`:
+1. **Anti-mind-reading (observable quotient blindness, `mindreading_verdict_refuted_on_agreeing_observables`):** whenever outer observables fail to distinguish inner states, `Becoming.Kernel.Modal.agree_refutes_closed_cert` proves no certificate respecting observable agreement can be sound and complete for inner states.
+2. **Coherence vs. truth Firewall 2 (`observable_consistency_not_entails_truth`):** an observable coherence predicate (`observableCoherenceLaw`, independent of outer target truth via `ParamIndep`) never entails that observable coherence guarantees external truth.
+3. **Inquiry hold vs. verdict escalation (`verdict_escalation_loses_openFuture`, `inquiry_hold_preserves_openFuture`, `inquiry_pause_widens_headroom_over_verdict`):** binary verdict escalation locks into `.permanentBreak`, staying inside a static guard while permanently closing `AG EF` reachability to `.alignedTarget`, whereas bounded inquiry hold preserves `OpenFuture` and widens `Viability.Kernel` headroom via `HoldBeforeSteering`.
+4. **Anti-Schmitt friend–enemy binary & exception puncture (`friend_enemy_binary_closes_reopening_middle`, `exception_puncture_breaks_symmetric_viability`, `anti_schmitt_dynamics_not_entails_normative`):** classifying interactions into `IsFriendEnemyBinary` (`grimTriggerWar` case) permanently closes the reopening peace middle, a unilateral exception draw above healthy surplus breaks symmetric `careFieldGate` viability even on healthy states, and Firewall 2 (`ParamIndep`) keeps dynamics open to normative evaluation rather than deriving enemy-exclusion as necessity.
+
 ---
 
-## 3. Verified Receipt Summary (`OB1 + OB2`)
+## 3. Verified Receipt Summary (`OB1 + OB2 + SB1`)
 
 - **Command:** `lake +leanprover/lean4:v4.30.0-rc2 build OverlappingBoundaries && python3 -OB .../check_overlapping_boundaries.py`
 - **Status:** `passed` (`python_optimize: true`, Lean `v4.30.0-rc2`, Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`)
-- **Receipt UTC:** `20261202T150545.319428Z`
-- **Retained run:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T150545.319428Z`
-- **Package totals:** `36` theorems, `61` declarations, `157` module environment constants across `5` modules (`0` source-private declarations, `0` compiler-private constants, `"zero_axiom_modules_actual_axioms": []`).
+- **Receipt UTC:** `20261202T192431.298347Z`
+- **Retained run:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T192431.298347Z`
+- **Package totals:** `50` theorems, `85` declarations, `202` module environment constants across `6` modules (`0` source-private declarations, `0` compiler-private constants, `"zero_axiom_modules_actual_axioms": []`).
 
 | Module | Layer | Theorems | Declarations | Env constants | Actual axioms |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -65,4 +72,5 @@ When overlapping systems differ sharply in strength (`asymmetric_power_coalition
 | `OverlappingBoundaries.DynamicsAndRegimes` | `L2-overlapping-boundaries` | `10` | `15` | `67` | `Classical.choice`, `Quot.sound`, `propext` |
 | `OverlappingBoundaries.StoppingConflictCore` | `L1-zero-axiom` | `9` | `16` | `37` | `[]` |
 | `OverlappingBoundaries.StoppingConflictDynamics` | `L2-overlapping-boundaries` | `8` | `12` | `16` | `Classical.choice`, `Quot.sound`, `propext` |
+| `OverlappingBoundaries.ObservableInquiryAndException` | `L1-zero-axiom` | `14` | `24` | `45` | `[]` |
 | `OverlappingBoundaries` (root import) | `L2-overlapping-boundaries` | `0` | `0` | `0` | `[]` |

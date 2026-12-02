@@ -25,9 +25,9 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Tests joined to records only through a folder other tests share | 31 of 96 |
 | Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 58 of 96 |
 | Tests the index joins to no record and no dynamic by any route | 21 of 96 |
-| Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,227 of 3,799 |
-| Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,184 |
-| Crosswalk entries that reach a dynamic through a record | 834 of 1,184 |
+| Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,231 of 3,803 |
+| Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,186 |
+| Crosswalk entries that reach a dynamic through a record | 836 of 1,186 |
 | Live theorem records the atlas's dynamics do not cite | 237 of 715 |
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,780 |
 | `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,889 of 9,234 |
@@ -658,17 +658,17 @@ Where a folder holds several tests, a join through it cannot tell which: 11 fold
 
 ## The crosswalk
 
-1,184 entries read against 3,799 targets. Every target resolves in its file, as the atlas render checks. In the index, 2,126 name a record and 101 name only an anchor that is a record's home (`#r-<id>`); 1,572 name a section, a heading or a page that no record or dynamic stands for, and join nothing. An entry reaches a dynamic only through a record the dynamic cites: 825 entries reach 177 dynamics through the records they name (825 and 173 counting only a dynamic's own list of records, as the joint reading counted), and 834 reach 177 counting the home anchors; 79 dynamics are reached by none. 117 entries have no target (103 not-carried, 14 history-only), and 156 have targets of which none resolves to a record.
+1,186 entries read against 3,803 targets. Every target resolves in its file, as the atlas render checks. In the index, 2,128 name a record and 103 name only an anchor that is a record's home (`#r-<id>`); 1,572 name a section, a heading or a page that no record or dynamic stands for, and join nothing. An entry reaches a dynamic only through a record the dynamic cites: 827 entries reach 179 dynamics through the records they name (827 and 175 counting only a dynamic's own list of records, as the joint reading counted), and 836 reach 179 counting the home anchors; 77 dynamics are reached by none. 117 entries have no target (103 not-carried, 14 history-only), and 156 have targets of which none resolves to a record.
 
 | Domain | Entries | Reaching a dynamic | Targets | Resolving to a record |
 |---|---:|---:|---:|---:|
 | abrahamic-islamic | 32 | 20 | 82 | 48 |
 | buddhist | 10 | 6 | 43 | 15 |
 | chinese-classical | 10 | 10 | 50 | 40 |
-| dynamics-physics-complexity | 30 | 27 | 98 | 86 |
+| dynamics-physics-complexity | 31 | 28 | 100 | 88 |
 | earlier-folders | 838 | 557 | 2639 | 1481 |
 | ecology-evolution | 33 | 29 | 112 | 79 |
-| economics-politics-sociology | 25 | 21 | 88 | 64 |
+| economics-politics-sociology | 26 | 22 | 90 | 66 |
 | greek-roman | 48 | 39 | 157 | 83 |
 | indigenous-african | 12 | 10 | 56 | 28 |
 | modern-philosophy | 62 | 40 | 160 | 69 |
