@@ -242,25 +242,25 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6dc064a53abb65d1b1149e19a50545d2129d9728650eac6a887bd0f11cb46bfa",
+      "sha256": "afbd7d4e7689f07febb95045d4f29d5044c26abc4fa1a657aa8d1779b708d6d7",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-halting-verification.json",
       "role": "receipt",
-      "sha256": "761c8b3e883006824f7513d09a4337637ce4f90d77f36fff198ffa6865529b1f",
+      "sha256": "8643f1e85a4ef053079164996c5f24c875e7a342cbdac8b491f8262b171f3a02",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "bee8e7d63403f40f31da90b8023020d55aadaa875d0ae9959085483f746b8e02",
+      "sha256": "89c729c9aeceb68d2f5760ed37446d91dd7158d772814f71f1c61746e50870c2",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
       "role": "receipt",
-      "sha256": "9170850a42544b4843b0b7e972f85c8619967df54b3a964141cf9e6524f3c818",
+      "sha256": "6a69b4ec4af480fb70960ad104924176ae5ff907694604f53825fa9b98458f56",
       "declarations": []
     }
   ],

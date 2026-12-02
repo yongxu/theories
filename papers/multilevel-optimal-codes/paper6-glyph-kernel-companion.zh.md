@@ -33,7 +33,7 @@
 
 ## 二、九条核心定理式（`[前提] ⊢ 结论` 严格写明前提与边界）
 
-全部形式化内核归于 `MultiLevelCodes`（**`114` 条机检定理 / `164` 项声明**：零公理 `[]` 占 `Core` `61` 条 + `Learning` `27` 条；标准 Mathlib 公理占 `Dynamics` `26` 条）：
+全部形式化内核归于 `MultiLevelCodes`（**`140` 条机检定理 / `200` 项声明**：零公理 `[]` 占 `Core` `61` 条 [`87` 声明] + `Learning` `35` 条 [`50` 声明]；标准 Mathlib 公理占 `Dynamics` `44` 条 [`63` 声明]）：
 
 1. **商码唯一性（附截面与给定最小码前提）**  
    $[\mathrm{mc} : \mathrm{MinimalCanonicalCode}\ \mathrm{live}\ \Sigma,\; \mathrm{ExactSummary}\ \mathrm{live}\ q',\; q'(\mathrm{rep}'(\sigma')) = \sigma']$  
@@ -52,7 +52,8 @@
 
 5. **死记穷尽与原子覆全下的代际自持**  
    - 非平凡构造编码 `MultiLevelCodes.Learning.altBinaryEnc`（`atom 2 ≠ 2`）仅凭 $\{0,1\}$ 一致零样本对齐全部 $16$ 态（`MultiLevelCodes.Learning.understanding_vs_memorizer_witness`）。  
-   - 不预先假设 `atom_transmitted` 之显式学习链 `recIterEncode`：$[\forall t,\, \mathrm{atomicExemplars}\ m \subseteq \mathrm{samples}\ t] \vdash$ 全代全深精确自持（`MultiLevelCodes.Learning.sampled_iterated_learning_survives_forever`）；遗漏任意两原子即崩（`MultiLevelCodes.Learning.learnCompEncode_collapses_on_two_omitted_atoms`）。条件版由 `MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever` 给出。
+   - 不预先假设 `atom_transmitted` 之显式学习链 `recIterEncode`：$[\forall t,\, \mathrm{atomicExemplars}\ m \subseteq \mathrm{samples}\ t] \vdash$ 全代全深精确自持（`MultiLevelCodes.Learning.sampled_iterated_learning_survives_forever`）；遗漏任意两原子即崩（`MultiLevelCodes.Learning.learnCompEncode_collapses_on_two_omitted_atoms`）。条件版由 `MultiLevelCodes.Learning.compositional_language_survives_bottleneck_forever` 给出。  
+   - **原子基核棘轮、随机几何衰减与共享基核启蒙（Row `MC5`）：** `MultiLevelCodes.Learning.atomic_homonym_ratchet`（`0` 公理）证明任意不同两原子于某代被遗漏且无外源注入时即便后续补齐样本亦永久锁并并摧毁各层 `ExactSummary`；`MultiLevelCodes.Dynamics.random_sampling_survival_decays_geometrically` 证明固定抽样量下随机存活率指数衰减至 $0$；`MultiLevelCodes.Learning.shared_nucleus_vs_position_specific_primer` 证明共享原子核仅需 $m+1$ 启蒙项（`3 < 9 < 27`，`MultiLevelCodes.Learning.shared_nucleus_witness_k3_m2`）。
 
 6. **锁闭停驻与过粗强加之外源依赖**  
    同采 `f2` 永驻；前态 $X$ 切入全群同采粗码 $c$ 且无外存则此后永不复分（`MultiLevelCodes.Core.shared_code_lockin_preserves_redundancy`、`MultiLevelCodes.Core.overcoarse_imposition_loses_and_needs_outside`、`MultiLevelCodes.Core.overcoarse_imposition_witness`）。
@@ -61,24 +62,32 @@
    - 离散 `MultiLevelCodes.Core.State3`（`0` 公理）：`bias >= 2` 强制全均衡塌为恒定接收动作（`MultiLevelCodes.Core.large_bias_forces_babbling_only`）。  
    - 连续 $[0,1]$（`Dynamics`）：对任意满足 `CSPartition` 边界条件之 $N$-区间划分，证明区间后验均值达成全局弱最优（`≤`；积分损失 $\Delta^3/12$，对应条件方差 $\Delta^2/12$：`MultiLevelCodes.Dynamics.csPartition_receiver_best_response`），且每型发送者在所有 $N$ 个消息中皆以本区间均值弱最优（全消息偏离证明：`MultiLevelCodes.Dynamics.csPartition_sender_all_cells_best`）；反之，任意严格单调分区加上各内边界对邻近中点之无差异即导出 `CSPartition` 与 $b \ge 1/4$ 无非退化单调均衡（`MultiLevelCodes.Dynamics.monotone_equilibrium_implies_csPartition`、`MultiLevelCodes.Dynamics.monotone_equilibrium_quarter_bias_babbling`）。任意可测策略能否归约至单调区间仍依循 Crawford & Sobel (1982)。
 
-8. **突击私探、全局对称罚项弱极小与显式分裂器构造破封**  
-   - 存在性检出 `MultiLevelCodes.Core.private_probe_restores_honest_resolution`；有符号罚项线性位移 `probed_quadratic_loss_effective_bias`；而对与 `MC4` 仿真一致之**绝对值对称罚项** `probedAbsSenderLoss s a b pEff = (a - (s + b))^2 + pEff * |a - s|`，`MultiLevelCodes.Dynamics.probed_abs_truthful_global_min` 在前提 $0 \le b$、$0 \le p_{\mathrm{eff}}$ 与 $2b \le p_{\mathrm{eff}}$ 下证出真值 $a = s$ 为全实轴 `a : ℝ` 上之弱全局极小点（`probedAbsSenderLoss s s b pEff ≤ probedAbsSenderLoss s a b pEff`；从而在 `b = 0.35, p_eff = 0.90` 排除负偏置假设）。  
-   - $[O.\mathrm{obs}\ s_1 = O.\mathrm{obs}\ s_2 \land O.\mathrm{live}\ c\ s_1 \land \neg O.\mathrm{live}\ c\ s_2 \land \mathrm{dist}\ s_1 \ne \mathrm{dist}\ s_2] \vdash$ 显式配对 `(O.obs s, dist s)`（`MultiLevelCodes.Learning.open_refinement_discovers_blind_pair`）直接分裂盲区并打破 `OpenOntology.SealingConstraint`；另在原台账具备有核余量时，由 `MultiLevelCodes.Core.living_symbol_system_cannot_seal` 在独立构造台 `nonSealingExtensionStage` 上证出保核破封移交。
+8. **突击私探、三区间/全轴弱极小与显式分裂器构造破封**  
+   - 存在性检出 `MultiLevelCodes.Core.private_probe_restores_honest_resolution`；有符号罚项线性位移 `probed_quadratic_loss_effective_bias`（`MultiLevelCodes.Dynamics.probed_effective_bias_below_quarter_iff`）；而对与 `MC4` 仿真一致之**绝对值对称罚项** `probedAbsSenderLoss s a b pEff = (a - (s + b))^2 + pEff * |a - s|`，`MultiLevelCodes.Dynamics.probed_abs_truthful_global_min` 在前提 $0 \le b$、$0 \le p_{\mathrm{eff}}$ 与 $2b \le p_{\mathrm{eff}}$ 下证出真值 $a = s$ 为全实轴 `a : ℝ` 上之弱全局极小点（`probedAbsSenderLoss s s b pEff ≤ probedAbsSenderLoss s a b pEff`；从而在 `b = 0.35, p_eff = 0.90` 排除负偏置假设）。  
+   - 配合全绝对值惩罚 `ProbedCSPartition` 三区间精确定理（Row `MC5`）：$\kappa \le 2b - 1/2$ 必废话塌缩（`MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold`）；$2b - 1/2 < \kappa < 2b$ 严格存在解像上限 $(2b-\kappa)N(N-1)<1$ 与 `MC3` 双区间解析点 $a_1=1/30$（`MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two`、`MultiLevelCodes.Dynamics.probed_two_interval_exact_equilibrium`）；$2b \le \kappa$ 当且仅当双向真言（`MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias`、`MultiLevelCodes.Dynamics.probed_global_truthful_iff`），以及离散 $G$ 点网格刀刃定理 `MultiLevelCodes.Dynamics.finite_grid_quarter_bias_knife_edge`。  
+   - $[O.\mathrm{obs}\ s_1 = O.\mathrm{obs}\ s_2 \land O.\mathrm{live}\ c\ s_1 \land \neg O.\mathrm{live}\ c\ s_2 \land \mathrm{dist}\ s_1 \ne \mathrm{dist}\ s_2] \vdash$ 显式配对 `(O.obs s, dist s)`（`MultiLevelCodes.Learning.open_refinement_discovers_blind_pair`）直接分裂盲区并打破 `OpenOntology.SealingConstraint`；在单扩展上 `MultiLevelCodes.Learning.symbol_refinement_repairs_blind_split` 与有核余量 `MultiLevelCodes.Core.living_symbol_system_cannot_seal` 并举。
 
 9. **Firewall 2 三前提非蕴涵律**  
    $[\mathrm{ParamIndep}(\mathrm{optLaw}),\; \mathrm{optLaw}\ p\ v,\; \neg \mathrm{Worth}\ v_0] \vdash \neg (\forall p'\,v',\; \mathrm{optLaw}\ p'\,v' \to \mathrm{Worth}\ v')$（`MultiLevelCodes.Core.symbol_optimality_never_entails_worth`）。
 
 ---
 
-## 三、Firewall 1 双轮预注册实测对照（`MC3` `5/9` · `MC4` `4/8`）
+## 三、Firewall 1 三轮预注册实测对照（`MC3` `5/9` · `MC3-R2` `7/8` · `MC4` `4/8`）
 
 ### 3.1 `MC3` 初始冻结实验（`5/9 PASS · 4/9 FAIL`，`FREEZE-SPEC.json` 绝不改动）
 - **实验 A (`P-A1..A3` 3/3 PASS)**：`drift=10` 从 `0.0100` (`λ=1`) 跃至 `0.9938` (`λ=5`)；零漂 `λ=12` 守于 `0.0105`；锁定对照 `0.9907` vs. `0.0115`。
-- **实验 B (`P-B1, P-B2 FAIL · P-B3 PASS`)**：无结构随机抽样下单指定 `(位, 值)` 遗漏率虽仅 $2.6\%$（$=(2/3)^9$），任一槽位出现遗漏之总概率实为 $\approx 21.59\%$：`comp_full(9, 0.0) = 0.2037`，`comp_full(9, 0.05) = 0.0648`（种子 `20950` 揭示有噪条件下已合并映射亦可被突变重劈，故非无噪全吸收），高噪壁 `0.0574`。
+- **实验 B (`P-B1, P-B2 FAIL · P-B3 PASS`)**：无结构随机抽样下单指定 `(位, 值)` 遗漏率虽仅 $2.6\%$（$=(2/3)^9$），任一槽位出现遗漏之总概率实为 $pprox 21.59\%$：`comp_full(9, 0.0) = 0.2037`，`comp_full(9, 0.05) = 0.0648`（种子 `20950` 揭示有噪条件下已合并映射亦可被突变重劈，故非无噪全吸收），高噪壁 `0.0574`。
 - **实验 C (`P-C1 PASS · P-C2, P-C3 FAIL`)**：`b=0 -> mse=0.001445 (7.75 符)`；`b=0.25 -> mse=0.081840 (1.60 符)`（100 点网格平局 artifact）；`b=0.35 -> probed_mse=0.073725 (2.00 符)`（因 $p_{\mathrm{eff}}=0.25 \ll 2b=0.70$）。
 
-### 3.2 `MC4` 干预闭环与真实世界跨领域基准（`4/8 PASS · 4/8 FAIL`，`MC4-FREEZE-SPEC.json` SHA-256 `7303b5c2...`）
+### 3.2 `MC3-R2` 二轮机制对照（`7/8 PASS · 1/8 FAIL`，`FREEZE-SPEC-R2.json` SHA-256 `be3f99cf...`）
 
+| 预测编号 | 实测判决 | 20 粒种子核心数据 | 理论对照与诚实留壁诊断 |
+|---|---|---|---|
+| `P-B2-1..3` (`Exp B2`) | **3/3 PASS** | `noise=0`: `pos_primer=1.0000` vs. `random=0.1333`；`noise=0.05`: `shared_primer=1.0000 (unseen=1.0000)` vs. `pos_primer=0.1241` vs. `random=0.0741` | 显式 3 词对角启蒙消除无噪棘轮；含噪同预算（`cap=9`）下，共享核池化以 `3` 参胜 `9` 槽位 `+0.8759` |
+| `P-C2-1..3, P-C2-5` | **4/4 PASS** | `κ=0.0,0.15 -> act=1.00`；`κ=0.25 -> act=2.00 (mse=0.073725)`；`κ=0.60 -> act=2.00 (mse=0.044850)`；`b=0.25 -> act=1.35` vs. `b=0.26 -> act=1.00` | 精确复现 `κ ≤ 0.20` 塌缩、`(0.20, 0.70)` 上限封顶及 `G=100` 在 `b=1/4` 的刀刃跳变 |
+| `P-C2-4` ($\kappa \in \{0.70, 0.90\}$) | **FAIL**（留壁） | `κ=0.70`: `act=7.25, mse=0.035180`；`κ=0.90`: `act=7.60, mse=0.027509`（`act ≥ 6.0` 通过，`mse < 0.005` 未过） | $\kappa \ge 2b$ 确实跨越 `2 -> 7+` 活跃符分水岭，但绝对值折点左右不对称斜率使随机初值异步最优响应停驻于局部分区（均方误 `0.028–0.035`） |
+
+### 3.3 `MC4` 干预闭环与真实世界跨领域基准（`4/8 PASS · 4/8 FAIL`，`MC4-FREEZE-SPEC.json` SHA-256 `7303b5c2...`）
 | 实验与预测 | 判决 | 实测关键数字与严格同类对比 |
 |---|---|---|
 | **`P-B4` (Exp B 无噪 3-正交原子锚)** | **PASS** | `cap = 9` 下保留 3 个正交样本 + 6 随机抽样，40 代准确率与单射度全恢复 **`1.0000`** |

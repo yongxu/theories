@@ -1,5 +1,6 @@
 import Becoming.Arising
 import Becoming.Witnesses
+import Becoming.Kernel.DissipativeOpen
 
 /-!
 # Flow: more takers need more replenishment
@@ -377,18 +378,6 @@ theorem balances_of_matched {α : Type _} {R : «际» α}
       rw [hb, hg, ha, ht] at conserved
       exact conserved
 
-/-- The family's total after a step, plus its uptake, is its total before, plus its
-replenishment. -/
-theorem Balances.over (balances : L.Balances W) : ∀ (cs : List C) (t : Nat),
-    W.stock cs (t + 1) + L.uptake cs t = W.stock cs t + L.replenishment cs t
-  | [], _ => rfl
-  | c :: cs, t =>
-    (Nat.add_add_add_comm (W.level (t + 1) c) (W.stock cs (t + 1))
-      (L.taken t c) (L.uptake cs t)).trans
-    ((congrArg (· + (W.stock cs (t + 1) + L.uptake cs t)) (balances t c)).trans
-    ((congrArg (W.level t c + L.given t c + ·) (balances.over cs t)).trans
-      (Nat.add_add_add_comm (W.level t c) (L.given t c) (W.stock cs t) (L.replenishment cs t))))
-
 variable (L W)
 
 /-- The flow balances on a family across the step from `t`: each member's level after the
@@ -397,6 +386,35 @@ def BalancesOn (cs : List C) (t : Nat) : Prop :=
   ∀ c, c ∈ cs → W.level (t + 1) c + L.taken t c = W.level t c + L.given t c
 
 variable {L W}
+
+/-- Balance is balance on every family across every step. -/
+theorem Balances.on (balances : L.Balances W) (cs : List C) (t : Nat) : L.BalancesOn W cs t :=
+  fun c _ => balances t c
+
+/-- Balanced on a family, the family's total after the step, with its uptake, is its total
+before, with its replenishment (the `natEqScale` instance of `Kernel.DissipativeOpen.Network.pooled_le`). -/
+theorem BalancesOn.over {cs : List C} {t : Nat} (balances : L.BalancesOn W cs t) :
+    W.stock cs (t + 1) + L.uptake cs t = W.stock cs t + L.replenishment cs t :=
+  let net : Kernel.DissipativeOpen.Network Nat Kernel.DissipativeOpen.natEqScale C Nat Unit :=
+    { nodes := cs
+      step := fun k _ k' => k = t ∧ k' = t + 1
+      storage := fun c k => W.level k c
+      draw := fun c k _ => L.given k c
+      supply := fun c k _ => L.taken k c
+      dissipative := fun c mem _ _ _ ⟨ht, ht'⟩ => ht ▸ ht' ▸ balances c mem }
+  have pooled := net.pooled_le Kernel.DissipativeOpen.natEqScale_interchange (x := t) (x' := t + 1) (u := ()) ⟨rfl, rfl⟩
+  (Naturals.add_congr
+      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) (W.level (t + 1)) cs)
+      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) (L.taken t) cs)).symm.trans
+    (pooled.trans (Naturals.add_congr
+      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) (W.level t) cs)
+      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) (L.given t) cs)))
+
+/-- The family's total after a step, plus its uptake, is its total before, plus its
+replenishment. -/
+theorem Balances.over (balances : L.Balances W) (cs : List C) (t : Nat) :
+    W.stock cs (t + 1) + L.uptake cs t = W.stock cs t + L.replenishment cs t :=
+  (balances.on cs t).over
 
 /-- **A flow balances on a family across a step exactly where each member's units are matched
 one to one**, under the one (`«守数当且仅当可对»`). -/
@@ -455,26 +473,9 @@ theorem BalancesOn.units_over {cs : List C} {t : Nat} (balances : L.BalancesOn W
        ((balances c mem).symm.trans ((Naturals.add_congr (GrammarLaws.length_replicate () _)
          (GrammarLaws.length_replicate () _)).symm.trans (ListTests.length_append _ _).symm))))⟩
 
-/-- Balance is balance on every family across every step. -/
-theorem Balances.on (balances : L.Balances W) (cs : List C) (t : Nat) : L.BalancesOn W cs t :=
-  fun c _ => balances t c
-
 /-- And conversely. -/
 theorem balances_iff_on : L.Balances W ↔ ∀ cs t, L.BalancesOn W cs t :=
   ⟨fun balances => balances.on, fun on t c => on [c] t c (.head [])⟩
-
-/-- Balanced on a family, the family's total after the step, with its uptake, is its total
-before, with its replenishment. -/
-theorem BalancesOn.over : ∀ {cs : List C} {t : Nat}, L.BalancesOn W cs t →
-    W.stock cs (t + 1) + L.uptake cs t = W.stock cs t + L.replenishment cs t
-  | [], _, _ => rfl
-  | c :: cs, t, balances =>
-    (Nat.add_add_add_comm (W.level (t + 1) c) (W.stock cs (t + 1))
-      (L.taken t c) (L.uptake cs t)).trans
-    ((congrArg (· + (W.stock cs (t + 1) + L.uptake cs t)) (balances c (.head cs))).trans
-    ((congrArg (W.level t c + L.given t c + ·)
-        (BalancesOn.over fun d mem => balances d (.tail c mem))).trans
-      (Nat.add_add_add_comm (W.level t c) (L.given t c) (W.stock cs t) (L.replenishment cs t))))
 
 section
 

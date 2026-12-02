@@ -39,6 +39,7 @@ under coarse-graining or a row-stochastic kernel, from the Donsker–Varadhan bo
 7. `OperationalSpace.Models.QuantumL3` — Model B: finite-dimensional quantum operator algebra,
    direct `L3` trace-distance DPI from `baseDist_dpi`, all four Tier +1 breaks, and `L3 → L2`
    commutative isometric recovery.
-8. `OperationalSpace.CommutingBroadcast` — simultaneous spectral decomposition and a Kraus channel
-   reproducing both marginals of each commuting density matrix.
+8. `OperationalSpace.CommutingBroadcast` — full finite-dimensional mixed-state Barnum et al. (1996)
+   no-broadcasting theorem (`quantum_broadcastable_iff_commute`): simultaneous spectral
+   decomposition sufficiency and arbitrary-dimension mixed-state commutation necessity.
 -/

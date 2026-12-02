@@ -10,8 +10,10 @@ substrate-universal ordered base-norm space (`OperationalSpace.Base`, `Operation
 alongside continuous Donsker-Varadhan risk-sensitive variational duality
 (`OperationalSpace.DonskerVaradhan`), Willems dissipative cyclic feedback networks
 (`OperationalSpace.WillemsDissipative`), arbitrary-dimension pure-marginal factorization
-and a faithful mixed-pair obstruction (`OperationalSpace.PureMarginalFactorization`),
-commuting mixed-state broadcasting (`OperationalSpace.CommutingBroadcast`), and the import-only root
+and a faithful mixed-pair obstruction (`OperationalSpace.PureMarginalFactorization`), full
+finite-dimensional mixed-state quantum no-broadcasting (`OperationalSpace.CommutingBroadcast`:
+commuting-state broadcasting sufficiency and Barnum et al. necessity `commute_of_broadcastable` /
+`quantum_broadcastable_iff_commute`), and the import-only root
 `OperationalSpace` under `leanprover/lean4:v4.30.0-rc2` and pinned Mathlib.
 
 This checker is strictly `-O`-safe (zero bare `assert` statements; every verification invariant
@@ -99,9 +101,9 @@ SCOPE = (
     "risk-sensitivity (theta in (0, infty] unifying FreeEnergyReals at theta = 1 and L1 totalBurden "
     "at theta -> +infty with theta -> 0+ prior expectation limit), Willems RelDissipative cyclic "
     "networks & quadratic small-gain theorem with sharp gamma1*gamma2 > 1 escape counterexample, "
-    "arbitrary-dimension quantum pure-marginal factorization, commuting density broadcasting "
-    "and a faithful noncommuting qubit-pair obstruction, and sister L2 (ClassicalL2) & L3 "
-    "(QuantumL3) models of the one base-norm space."
+    "arbitrary-dimension quantum pure-marginal factorization, full finite-dimensional mixed-state "
+    "quantum no-broadcasting (commuting sufficiency & Barnum et al. commutation necessity), "
+    "and sister L2 (ClassicalL2) & L3 (QuantumL3) models of the one base-norm space."
 )
 
 

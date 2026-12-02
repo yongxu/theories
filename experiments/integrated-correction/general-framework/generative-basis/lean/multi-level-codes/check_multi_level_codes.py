@@ -104,7 +104,7 @@ CTOR_DR_SUFFIXES = ("", ".elim", ".noConfusion")
 CTOR_AUX_SUFFIXES = ("", ".elim", ".noConfusion", "._flat_ctor", ".inj", ".injEq", ".sizeOf_spec")
 
 SCOPE = (
-    "MultiLevelCodes (Rows MC1 + MC2, L1/L2 join): "
+    "MultiLevelCodes (Rows MC1 + MC2 + MC4, L1/L2 join): "
     "MultiLevelCodes.Core (0-axiom Init L1: minimal canonical quotient universal property & "
     "communication sweet-spot sandwich, exponential flat-vocabulary capacity wall vs. "
     "CompEncoder compositional nucleus lifting concatJoining, semantic-decoupling phase transition "
@@ -112,12 +112,14 @@ SCOPE = (
     "discrete State3 Crawford-Sobel cheap-talk collapse, active private probe recovery via "
     "PerformativeRecognition, open non-sealing via OpenOntology.Core, and Firewall-2 ParamIndep); "
     "MultiLevelCodes.Learning (0-axiom Init L1: true compositional understanding vs. memorization "
-    "zero-shot separation, Kirby iterated-learning bottleneck persistence vs. flat collapse, and "
-    "reflective symbol refinement via widening_refines_separates + non-sealing); "
+    "zero-shot separation, Kirby iterated-learning bottleneck persistence vs. flat collapse, "
+    "reflective symbol refinement via widening_refines_separates + non-sealing, and MC4 irreversible "
+    "atomic homonym ratchet + shared-nucleus vs. position-specific primer advantage); "
     "MultiLevelCodes.Dynamics (Mathlib L2: real decoupling critical rate critLambdaR, base-2 "
-    "logarithmic bit separation, and exact continuous Crawford-Sobel 1982 partition ceiling with "
-    "1/4 <= b babbling collapse and 0 < b < 1/4 constructive 2-interval improvement); and the "
-    "import-only root MultiLevelCodes."
+    "logarithmic bit separation, exact continuous Crawford-Sobel 1982 partition ceiling, MC4 "
+    "geometric random-sampling survival decay, exact 3-regime probed CS partition theorem at "
+    "2*b - 1/2 and 2*b, and discrete G-point uniform grid quarter-bias knife-edge theorem); and "
+    "the import-only root MultiLevelCodes."
 )
 
 

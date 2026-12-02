@@ -1,7 +1,7 @@
-# 多层级最优符号集合内核 · 字 × 数学/逻辑 双基线手册（Row `MC1 + MC2 + MC4 + PP3`）
+# 多层级最优符号集合内核 · 字 × 数学/逻辑 双基线手册（Row `MC1 + MC2 + MC4 + MC5 + PP3`）
 
 > **立据原则（对齐 Ren 与 `DL2` 四角色正典）：**  
-> 本手册服务于 `MultiLevelCodes`（**`114` 条 Lean 4 机检定理 / `164` 项声明**：零公理 `[]` 占 `Core` `61` 条与 `Learning` `27` 条；标准 Mathlib 公理占 `Dynamics` `26` 条）。凡已有 `DL2` 校验单字者直接使用单字并标明角色；原有歧义字（`扩` -> **`宽`**；禁用 `通` 复用）已全面对齐；无法以单字无歧义表达之领域结构与连续定量域直接采用数学/逻辑符号。
+> 本手册服务于 `MultiLevelCodes`（**`140` 条 Lean 4 机检定理 / `200` 项声明**：零公理 `[]` 占 `Core` `61` 条 [`87` 声明] 与 `Learning` `35` 条 [`50` 声明]；标准 Mathlib 公理占 `Dynamics` `44` 条 [`63` 声明]）。凡已有 `DL2` 校验单字者直接使用单字并标明角色；原有歧义字（`扩` -> **`宽`**；禁用 `通` 复用）已全面对齐；无法以单字无歧义表达之领域结构与连续定量域直接采用数学/逻辑符号。
 
 ---
 
@@ -36,6 +36,7 @@
 4. **双群解耦相变**：连续相变率 $\lambda^*$ 与整数二分见证精确成立（`15 < 21` vs. **`25 < 55`**）；零漂 $d_{\mathrm{drift}} \le d_{\mathrm{dec}}$ 下表层码在一切非负频次上永久占优。
 5. **理解 vs. 记忆 & 样本驱动代际传递**：`altBinaryEnc` 与基于原子全覆条件的 `recIterEncode`（`sampled_iterated_learning_survives_forever`），以及遗漏两原子塌缩（`learnCompEncode_collapses_on_two_omitted_atoms`）；`MC4` `P-B4` 证得无噪正交覆盖恢复 `1.0000` 而 `P-B5` 揭示 `1×` 跨度对 `0.05` 噪声仍脆弱。
 6. **锁闭停驻与强加抹除**：同采 `f2` 永驻；前态 $X$ 切入全群同采粗码 $c$ 且无外存则此后永不复分（`overcoarse_imposition_loses_and_needs_outside` 与见证 `overcoarse_imposition_witness`）。
-7. **单调 $N$-区间均衡刻画与绝对探针真相**：正逆双向证明任意单调边界序列（配合内边界无差异与全局 $N$-元全消息偏离检验 `csPartition_sender_all_cells_best`）与 `CSPartition` 等价，导出 `b >= 1/4` 必退化（积分损失 $\Delta^3/12$，区间条件方差 $\Delta^2/12$）；对称绝对罚项 `probed_abs_truthful_global_min` 证明 `2b ≤ pEff` 时 `a = s` 为全实轴唯一极小值。
+7. **单调 $N$-区间均衡刻画与绝对探针**：正逆双向证明任意单调边界序列（配合内边界无差异与全局 $N$-元全消息偏离检验 `csPartition_sender_all_cells_best`）与 `CSPartition` 等价，导出 `b >= 1/4` 必退化（积分损失 $\Delta^3/12$，条件方差 $\Delta^2/12$）；对称绝对罚项 `probed_abs_truthful_global_min` 证明 `2b ≤ pEff` 时 `a = s` 为全实轴弱全局极小点，配合三区间刻画（$\kappa \le 2b - 1/2$ 塌缩；$2b - 1/2 < \kappa < 2b$ 精确解像上限 $(2b-\kappa)N(N-1)<1$ 与 $a_1 = 1/2 - 2b/(1+2\kappa)$；$\kappa \ge 2b$ 当且仅当严格/弱双向真言、`finite_grid_quarter_bias_knife_edge`）。
 8. **显式分裂器构造与单一扩展破封**：输入模糊对 `(s₁, s₂)`、对立可行状态与分辨器 `dist`，`open_refinement_discovers_blind_pair` 直接构造 `(O.obs s, dist s)` 打破 `SealingConstraint`；另在原台账有余量时 `living_symbol_system_cannot_seal` 构造具体保核非封死台阶。
-9. **Firewall 2（三前提）与跨域真数据锚**：`ParamIndep` + 可满足见证 + 反例 $\neg \mathrm{Worth}\ v_0$ $\vdash$ 从不蕴涵全称 `Worth`；真实 64 密码子化学守恒 `96.03%`（`P-R1` FAIL，$p=0.0430$）、`Unihan_Variants.txt` `0.5510` 商压缩与 `31.07x` 语言/文字比（`P-R2` PASS）、REINFORCE 分解策略梯度 `1.0000` vs 扁平 `0.0000`（`P-R3` PASS）。
+9. **Firewall 2（三前提）与 `MC4` 跨域真数据锚**：`ParamIndep` + 可满足见证 + 反例 $\neg \mathrm{Worth}\ v_0$ $\vdash$ 从不蕴涵全称 `Worth`；真实 64 密码子化学守恒 `96.03%`（`P-R1` FAIL，$p=0.0430$）、`Unihan_Variants.txt` `0.5510` 商压缩与 `31.07x` 语言/文字比（`P-R2` PASS）、REINFORCE 分解策略梯度 `1.0000` vs 扁平 `0.0000`（`P-R3` PASS）。
+10. **原子棘轮、共享基核启蒙与 `MC3-R2` 二轮实测（Row `MC5`）**：无外源重启之多代无噪迭代中一旦遗漏两不同原子即成永久不可逆同音合并（`atomic_homonym_ratchet`），随机固定样本存活率呈几何衰减（`random_sampling_survival_decays_geometrically`），而位置共享原子核仅需 $m+1$ 启蒙 exemplar 严格优于槽位表 $k(m+1)$（`shared_nucleus_vs_position_specific_primer`，`3 < 9 < 27`）；`MC3-R2` 冻结复测达 **`7/8 PASS, 1/8 FAIL`**（`shared_primer` 在 `noise = 0.05, cap = 9` 下保真 `1.0000` 对 `0.1241` / `0.0741`；`P-C2-4` 在 $\kappa \ge 2b$ 虽恢复 `7.25` / `7.60` 活跃符，但非对称斜率局部极值使均方误停在 `0.035180` / `0.027509` 而如实留壁）。

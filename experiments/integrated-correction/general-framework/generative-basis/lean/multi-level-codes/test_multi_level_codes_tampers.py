@@ -158,6 +158,39 @@ class TestMultiLevelCodesSemanticTampers(unittest.TestCase):
         )
         self.assertNotEqual(tamper_memo.returncode, 0)
 
+        # Tamper 5: drop 2*b <= kappa from probed_strict_global_truthful_of_ge_two_bias -> refuted at (7/20, 1/4)
+        tamper_probe_thresh = self._run_snippet(
+            "import MultiLevelCodes.Dynamics\n"
+            "open MultiLevelCodes.Dynamics\n"
+            "example : ∀ s a : ℝ, a ≠ s →\n"
+            "    absProbedSenderLoss ((7 : ℝ) / 20) ((1 : ℝ) / 4) s s <\n"
+            "      absProbedSenderLoss ((7 : ℝ) / 20) ((1 : ℝ) / 4) s a := by\n"
+            "  exact probed_strict_global_truthful_of_ge_two_bias (by norm_num) (by norm_num)\n"
+        )
+        self.assertNotEqual(tamper_probe_thresh.returncode, 0)
+
+        # Tamper 6: drop kappa <= 2*b - 1/2 from probed_collapse_below_escape_threshold -> refuted at (7/20, 1/4)
+        tamper_probe_collapse = self._run_snippet(
+            "import MultiLevelCodes.Dynamics\n"
+            "open MultiLevelCodes.Dynamics\n"
+            "example : False := by\n"
+            "  obtain ⟨⟨P⟩, _⟩ := probed_two_interval_exact_equilibrium\n"
+            "    (b := (7 : ℝ) / 20) (κ := (1 : ℝ) / 4) (by norm_num) (by norm_num) (by norm_num)\n"
+            "  exact probed_collapse_below_escape_threshold (by norm_num) (le_refl 2) P\n"
+        )
+        self.assertNotEqual(tamper_probe_collapse.returncode, 0)
+
+        # Tamper 7: drop 1/4 < b from discrete grid strict collapse -> refuted at b = 1/4, k = 1, G = 100
+        tamper_grid_edge = self._run_snippet(
+            "import MultiLevelCodes.Dynamics\n"
+            "open MultiLevelCodes.Dynamics\n"
+            "example : senderQuadLoss ((1 : ℝ) / 4) (gridPoint 100 0) (gridRightMean 100 1) <\n"
+            "    senderQuadLoss ((1 : ℝ) / 4) (gridPoint 100 0) (gridLeftMean 100 1) := by\n"
+            "  exact (finite_grid_quarter_bias_knife_edge (G := 100) (by decide)).2.2\n"
+            "    ((1 : ℝ) / 4) (by norm_num) 1 (by decide) (by decide)\n"
+        )
+        self.assertNotEqual(tamper_grid_edge.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

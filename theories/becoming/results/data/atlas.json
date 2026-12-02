@@ -219825,19 +219825,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "d8a136b6e28625f38b0835bcb4d642022d2f65ad",
-   "core_run": "20261202T150821.545482Z"
+   "commit": "5eb99ea65e605c0f6cb378fce5e5d7f9ad03089a",
+   "core_run": "20261202T164633.825741Z"
   },
-  "core_sources_sha256": "9f6dacc2b8b5571e64fd97cb12ab21b9b3c8237e1fb5ca65e84d3377fe526812",
+  "core_sources_sha256": "61121a3c4935282d6a4839cf8061cea1f6d70d6812dcceec9525573abe2b72d5",
   "counts": {
-   "modules": 602,
-   "theorems": 28971,
-   "uses_without_row": 122
+   "modules": 605,
+   "theorems": 29120,
+   "uses_without_row": 124
   },
   "counted": {
-   "modules": 602,
-   "theorems": 28971,
-   "uses_without_row": 122
+   "modules": 605,
+   "theorems": 29120,
+   "uses_without_row": 124
   },
   "binds_receipt": true,
   "modules_behind": []

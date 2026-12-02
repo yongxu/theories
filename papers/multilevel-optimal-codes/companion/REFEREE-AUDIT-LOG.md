@@ -48,7 +48,7 @@ This log documents the full adversarial cross-model peer review of Paper 6 (*The
 - **Codex #12 & #13 (Layer A & Layer B Verifier Gaps):** Hardened `companion/verify_paper6_claims.py`: strict bool type checks (`source_unchanged_during_check`, `kernel_checked`), non-empty `source_paths`/`source_sha256` coverage, no missing-key `.get(..., [])` fallback in `axiom_dependencies`, parsed `.lean` declaration reconciliation, registered `21` `external_anchors` (`Becoming.*`, `OpenOntology.*`) checked against `.lean` files on disk, recomputation of all `9` `MC3` verdicts directly from raw `results.json` lookup tables, git blob binding (`mc3_freeze`, `mc3_results`), 4-column Audit Table content + axiom checks, empirical numeric literal checks across both papers, syntactic Firewall-2 lints, and transparent documentation of receipt-checking vs. compiler-build scope.
 - **Codex #14 (`25 < 45` Arithmetic Error):** Corrected `25 < 45` to `25 < 55` (`5 + 5 * 10 = 55`) in `MultiLevelCodes.Core.decoupled_multidialect_witness` docstring, English manuscript §4, Chinese companion, and Audit Table.
 - **Codex #15 (`FREEZE-SPEC.json` Timezone Erratum):** Preserved `FREEZE-SPEC.json` byte-for-byte without silent edits (keeping SHA-256 `53e20ff63adc08583d678c389a9a521e35bf71fc2f1d19add4c139c3176aeaaf` intact) and documented explicitly in Paper 6 §6 & `README.md` that `created_utc` recorded local UTC+7 timestamp `2026-12-03T02:11:00Z` (`= 2026-12-02T19:11:00Z` UTC), confirmed chronologically prior to run commit `86ea5e164d` (`19:16:56Z`) via freeze commit `ad27bf3517` (`19:15:13Z`).
-- **Audit Table Real Content Upgrade:** Replaced module placeholders in Paper 6 §8 with a true 4-column `Substantive Claim | File:Line | Qualified ID | Key Premises, Axioms & Falsifier` table covering all **`102`** verified theorems in Round 1 (expanded to **`114`** verified theorems in Round 2).
+- **Audit Table Real Content Upgrade:** Replaced module placeholders in Paper 6 §8 with a true 4-column `Substantive Claim | File:Line | Qualified ID | Key Premises, Axioms & Falsifier` table covering all verified theorems (`102` in Round 1 -> `114` in `MC4` Round 2 -> **`140` theorems / `200` declarations** after `MC4 + MC5` local `main` reconciliation).
 
 ---
 
@@ -95,3 +95,9 @@ Codex Astra High (`cx -r 01a23862-96eb-7403-992b-9e2c7e140510`, `97s`, read-only
 ## 6. Final Codex Astra High Acceptance (`13327959e1`, `ACCEPT`)
 
 At commit `13327959e1`, Codex Astra High (`cx -r 01a23862-96eb-7403-992b-9e2c7e140510`, `27s`, read-only) issued **`ACCEPT`** across all four Round-4 polish items and independently passed `python3 -B -O papers/multilevel-optimal-codes/companion/verify_paper6_claims.py --require-paper` (`0` Layer A errors, `0` Layer B errors, `164` declarations, `114/114` theorems covered). (Rounds 2–4 prior verdicts before acceptance were `REVISE` on `ffa193d54d`, `REVISE` on `53a937bf21`, and `MINOR REVISION` on `33a5809808`, all in session `01a23862-96eb-7403-992b-9e2c7e140510`.)
+
+---
+
+## 7. `MC4` + `MC5` Reconciliation (`main` @ `0725c25d6f` -> `140` Theorems / `200` Declarations)
+
+Per `HC1` coordinator handoff after `MC-TRAIN` (`MC5` / `MC3-R2`) landed on local `main` (`0725c25d6f`), preserved `MC4` (`2c386e3956`) at salvage ref `refs/salvage/mc4-pre-reconcile-20261203`, merged `main` into `antigravity/mc1-multilevel-codes-20261203` retaining every theorem from both branches (`Core` `61/87` + `Learning` `35/50` + `Dynamics` `44/63` = **`140` theorems / `200` declarations**), retained all three frozen empirical suites (`MC3` `5/9`, `MC3-R2` `7/8`, `MC4` `4/8`), refreshed `multi-level-codes-verification.json`, `CITATION-MANIFEST.json`, SVGs/TeX/PDF, and extended `verify_paper6_claims.py` to check `MC3-R2` alongside `MC3` and `MC4`.

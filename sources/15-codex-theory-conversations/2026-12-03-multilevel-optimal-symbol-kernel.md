@@ -22,4 +22,38 @@ After seeing the proposed four-theorem formal kernel + correspondence + empirica
 
 > 对对对，先做内核，然后继续打磨概念与边界。这确实是我想要的。是不是全貌我还不能确定，但我们先把它做完。或许在这个过程中我们还可以发现什么。
 
-Reading (AI-written): Authorizes Row `MC1` (`MultiLevelCodes`) to formalize the multi-level optimal communication code kernel (minimal quotient optimality and universal property, communication sweet-spot sandwich, exponential flat-vocabulary wall vs. compositional nucleus, semantic decoupling phase transition, evolutionary lock-in, strategic cheap-talk resolution collapse, active private probe recovery, open non-sealing, and Firewall-2 independence) in Lean 4 before empirical simulation and conceptual refinement.
+While the formal verification was running, Ren added a note on symbol-basis representation (single Chinese glyphs paired with mathematics/logic/formal notation rather than English prose terms) and asked for an analysis:
+
+> 我觉得我们应该以字为基础，而非英文，如果没有合适的字，用mathematics，逻辑，形式化的方式的词表达也行
+
+> 我不说很确定 - 你分析一下
+
+After reviewing the four-phase plan (Phase 1 `MC2` kernel extensions & `DL2` 30-root alignment, Phase 2 `MC3` pre-registered evolutionary simulation lab, Phase 3 cross-domain universality, Phase 4 Paper 6 + cross-model review), Ren approved starting execution:
+
+> 好的！认可
+
+After reviewing the completed `MC2` (`79` Lean theorems, `0`-axiom `Core` & `Learning`) and `MC3` (`5/9 PASS`, `4/9 FAIL` preserved with three mechanistic diagnoses), Ren directed proceeding directly to Phase 3 & Phase 4:
+
+> 直接进入 Phase 3 & Phase 4：把现有的 79 条 Lean 定理 + 这套 5/9 诚实留壁的仿真结果收拢，起草 Paper 6（英文学术主稿 + 字 × 数学/逻辑 双生内核版 + 机检伴随套件） 并在本地做跨模型审稿。
+
+Reading (AI-written): Authorizes Rows `MC1` (`MultiLevelCodes`), `MC2` (`MultiLevelCodes.Learning` + `DL2` 30-root glyph alignment), `MC3` (`experiments/multi-level-codes-lab/` pre-registered simulation lab), and `PP3` (Paper 6 English manuscript, `字 × 数学/逻辑` Chinese twin, companion `-O` verifier, and local cross-model peer review) in worktree `.claude/worktrees/mc1-multilevel-codes`.
+
+After reviewing the three `MC3` empirical failure walls (`P-B1`/`P-B2` unstructured random atom dropout, `P-C3` probe strength below $2b$, and `P-C2` discrete boundary tie at $b = 1/4$), Ren directed formalizing the atomic-nucleus primer guarantee and the $\kappa \ge 2b$ probe threshold theorem in Lean + running a second verification round, then completing and merging the full work locally:
+
+> 先顺着这三个仿真发现把理论补得更实：比如在内核/实验里补上「原子基核覆写保障（为什么需要启蒙字表/基础规范）」和「探针强度 >= 2b 门槛定理」再做一轮补充验证；
+>
+> 你来做这部分，先想一想
+
+> 好的，看一下现在的进度，优雅的把你的完整的工作完成并且merge进去
+
+Reading (AI-written): Authorizes Row `MC4` (`atomic_homonym_ratchet`, `shared_nucleus_vs_position_specific_primer`, `random_sampling_survival_decays_geometrically`, full three-regime `ProbedCSPartition` theorem at $\kappa = 2b - 1/2$ and $\kappa = 2b$, discrete $G$-point knife-edge theorem, pre-registered Round-2 simulation `MC3-R2`, Paper 6 / companion sync, and clean local `MC-TRAIN` merge onto `main` under Rule 7).
+
+---
+
+### Follow-up Turn (3 December 2026, 02:54–02:56 UTC+7): Complete Closure & `MC4` Real-World Benchmark Authorization
+
+Ren asked ("完全完整完备了吗？") and, after reviewing the 5 remaining completeness gaps (Round-2 Codex audit, `MC4` intervention closure for `P-B1`/`P-B2` & `P-C3` + real-world cross-domain anchors, Lean closure for unified burden & general `N`-interval Crawford–Sobel Bayes–Nash equivalence, publication SVG/TeX/PDF generation, and local queue integration behind `DL4`), directed verbatim:
+
+> 都做，都重要
+
+Reading (AI-written): Authorizes Row `MC4` (`antigravity/mc1-multilevel-codes-20261203`) covering: (1) Lean strengthening (`unified_burden_separation`, constructive `splitObsStage` discovery, arbitrary-`N` `csPartition` Bayes–Nash equilibrium equivalence); (2) newly frozen `MC4-FREEZE-SPEC.json` intervention suite + real-world anchors (standard IUPAC 64-codon genetic code, local `sources/standards-2026-11-30/` `Unihan_Variants.txt` + ISO 639-3 / ISO 15924, and pure-Python REINFORCE multi-agent experiments); (3) vector SVG figures, LaTeX, and `reportlab` PDF; (4) hardened verifier updates; and (5) Round-2 Codex peer review + `waiting` queue registration behind `DL4`, all strictly local per Rule 7.

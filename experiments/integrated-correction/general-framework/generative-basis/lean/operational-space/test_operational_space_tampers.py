@@ -7,11 +7,10 @@ AI-written (Wave 1, Core Kernel II, 28 November 2026) under `-O`-safe `unittest`
 1. **Import Isolation & Source Hygiene (`TestOperationalSpaceImportIsolationAndHygiene`):**
    - `OperationalSpace.Base` and `OperationalSpace.Classicality` (both direct imports and full
      transitive import closures) NEVER import `QuantumOperatorLayer` or `UniversalKernel`.
-   - `AI-written` provenance, zero hardcoded user home paths, `module_checker.strict_scan`
-     compliance, zero forbidden tokens (`sorry`, `admit`, `axiom`, `unsafe`, `native_decide`,
-     `implemented_by`, `debug.skipKernelTC`, `private`, `lemma`, `class`, `opaque`, unnamed
-     `instance`), and zero `MARKET_WORDS` in declaration names across all present
-     `OperationalSpace` modules.
+   - Zero hardcoded user home paths, `module_checker.strict_scan` compliance, zero forbidden
+     tokens (`sorry`, `admit`, `axiom`, `unsafe`, `native_decide`, `implemented_by`,
+     `debug.skipKernelTC`, `private`, `lemma`, `class`, `opaque`, unnamed `instance`), and zero
+     `MARKET_WORDS` in declaration names across all present `OperationalSpace` modules.
 2. **Semantic Negative Tampers (`TestOperationalSpaceNegativeTampers`):**
    Each check verifies a compiling positive baseline alongside Lean kernel rejection of the
    falsified statement / dropped hypothesis:
@@ -28,9 +27,11 @@ AI-written (Wave 1, Core Kernel II, 28 November 2026) under `-O`-safe `unittest`
    - (5) Off-Gibbs `q` strict Donsker–Varadhan gap (`q = π` on uniform `Bool` with indicator
      loss has strict gap `dvObjective < riskSensitiveValue`; claiming equality fails, and
      reversing `<` in `interpolation_strict_witness` in `DonskerVaradhan.lean` fails).
-   - (6–8) Self-commutation cannot supply cross-commutation. Repeating one faithful mixture
+   - (6–9) Self-commutation cannot supply cross-commutation. Repeating one faithful mixture
      produces a broadcastable pair and defeats the two-mixture obstruction. Each faithful
-     mixture has rank two.
+     mixture has rank two. Mixed-state Barnum necessity (`commute_of_broadcastable`, checked in
+     `test_mixed_state_barnum_necessity_requires_both_marginals`) requires all four marginal
+     identities and fails if a left marginal of `σ` is dropped.
 3. **Board Rule 9 `getUsedConstantsAsSet` Verification (`TestOperationalSpaceRule9Joins`):**
    - `l2_kernel_tv_dpi_via_baseNorm` calls `OperationalSpace.OperationalChannel.baseDist_dpi`.
    - `l3_kraus_traceDist_dpi_via_baseNorm` calls `OperationalSpace.OperationalChannel.baseDist_dpi`.
@@ -216,6 +217,24 @@ example {n : Type*} [Fintype n] [DecidableEq n] (ρ σ : DensityState n)
   commuting_density_broadcastable ρ σ h
 """
         self._check_broadcast_tamper(source, "Commute ρ.mat σ.mat", "Commute ρ.mat ρ.mat")
+
+    def test_mixed_state_barnum_necessity_requires_both_marginals(self) -> None:
+        source = """import OperationalSpace.CommutingBroadcast
+open OperationalSpace.Quantum QuantumOperatorLayer
+example {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+    (ρ σ : DensityState n) (Φ : KrausChannel ι n (n × n))
+    (hρR : partialTraceRightDensity (Φ.applyDensity ρ) = ρ)
+    (hρL : partialTraceLeftDensity (Φ.applyDensity ρ) = ρ)
+    (hσR : partialTraceRightDensity (Φ.applyDensity σ) = σ)
+    (hσL : partialTraceLeftDensity (Φ.applyDensity σ) = σ) :
+    Commute ρ.mat σ.mat :=
+  commute_of_broadcastable ρ σ Φ hρR hρL hσR hσL
+"""
+        self._check_broadcast_tamper(
+            source,
+            "(hσL : partialTraceLeftDensity (Φ.applyDensity σ) = σ)",
+            "(hσL : partialTraceRightDensity (Φ.applyDensity σ) = σ)",
+        )
 
     def test_repeated_faithful_mixture_is_broadcastable(self) -> None:
         source = """import OperationalSpace.CommutingBroadcast
@@ -629,10 +648,15 @@ class TestOperationalSpaceRule9Joins(unittest.TestCase):
                  "LinearMap.IsSymmetric.directSum_isInternal_of_commute"),
                 ("OperationalSpace.Quantum.commuting_density_broadcastable", "OperationalSpace.Quantum.commuting_density_joint_basis"),
                 ("OperationalSpace.Quantum.commuting_density_broadcastable", "OperationalSpace.Quantum.basisBroadcast_marginals"),
+                ("OperationalSpace.Quantum.commute_of_broadcastable", "OperationalSpace.Quantum.commute_of_support_triple"),
+                ("OperationalSpace.Quantum.commute_of_support_triple", "OperationalSpace.Quantum.commute_of_spectralSplit_family"),
+                ("OperationalSpace.Quantum.commute_of_support_triple", "OperationalSpace.Quantum.commute_of_fixed_heisenberg"),
+                ("OperationalSpace.Quantum.quantum_broadcastable_iff_commute", "OperationalSpace.Quantum.commute_of_broadcastable"),
+                ("OperationalSpace.Quantum.quantum_broadcastable_iff_commute", "OperationalSpace.Quantum.commuting_density_broadcastable"),
                 ("OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting", "OperationalSpace.Quantum.fixes_thirdMixtures_endpoints"),
                 ("OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting", "OperationalSpace.Quantum.l3_no_universal_quantum_broadcasting"),
             ],
-            label="Simultaneous spectral decomposition and affine fixed points",
+            label="Simultaneous spectral decomposition and Barnum et al. (1996) necessity",
         )
 
     def test_rule9_quantum_l3_dpi_and_no_broadcasting_use_universal_laws(self) -> None:

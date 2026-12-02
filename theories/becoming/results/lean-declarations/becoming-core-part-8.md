@@ -11,6 +11,24 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 8 of 10
 
+<a id="module-2c449d0731f4"></a>
+
+<details>
+<summary>RecordExtension.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecordExtension.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecordExtension.lean`
+
+Imports: `Becoming.Verification`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Sequences.dense_of_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecordExtension.lean#L19) | 19 |
+| [Becoming.Sequences.neither_of_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecordExtension.lean#L29) | 29 |
+
+</details>
+
 <a id="module-6dd925531afa"></a>
 
 <details>

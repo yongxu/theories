@@ -240,14 +240,14 @@ def build_tex(mc3: dict, mc4: dict, total_thms: int, total_decls: int, out_path:
 \newtheorem{{proposition}}{{Proposition}}
 
 \title{{The Universal Grammar of Multi-Level Codes:\\Minimal Quotient Optimality, Compositional Sufficiency, Strategic Limits, and Open Refinement}}
-\author{{Theory of Becoming Research Collective (Paper 6 -- Row PP3 / MC1--MC4)}}
+\author{{Theory of Becoming Research Collective (Paper 6 -- Rows PP3 / MC1--MC5)}}
 \date{{3 December 2026}}
 
 \begin{{document}}
 \maketitle
 
 \begin{{abstract}}
-Multi-level adaptive systems---from genetic translation and human writing systems to multi-agent AI protocols---must coordinate across drifting sub-communities under finite learning, upkeep, and transmission constraints. We present a Lean~4 formal kernel (\texttt{{MultiLevelCodes}}, {total_thms} verified theorems across {total_decls} declarations, zero hidden axioms in \texttt{{Core}} and \texttt{{Learning}}) paired with two strictly frozen pre-registered computational suites (\texttt{{MC3}}: {mc3_pass}/9 PASS; \texttt{{MC4}}: {mc4_pass}/8 PASS) and three real-world cross-domain benchmarks (standard IUPAC genetic code, official Unicode~18.0 \texttt{{Unihan\_Variants}} / ISO~639-3 / ISO~15924 tables, and pure-Python REINFORCE agents). Failed predictions are preserved verbatim and diagnosed mechanically.
+Multi-level adaptive systems---from genetic translation and human writing systems to multi-agent AI protocols---must coordinate across drifting sub-communities under finite learning, upkeep, and transmission constraints. We present a Lean~4 formal kernel (\texttt{{MultiLevelCodes}}, {total_thms} verified theorems across {total_decls} declarations, zero hidden axioms in \texttt{{Core}} and \texttt{{Learning}}) paired with three strictly frozen pre-registered computational suites (\texttt{{MC3}}: {mc3_pass}/9 PASS; \texttt{{MC3-R2}}: 7/8 PASS; \texttt{{MC4}}: {mc4_pass}/8 PASS) and real-world cross-domain benchmarks (standard IUPAC genetic code, official Unicode~18.0 \texttt{{Unihan\_Variants}} / ISO~639-3 / ISO~15924 tables, and pure-Python REINFORCE agents). Failed predictions are preserved verbatim and diagnosed mechanically.
 \end{{abstract}}
 
 \section{{Formal Mathematical Results in Lean~4 ({total_thms} Theorems / {total_decls} Declarations)}}
@@ -333,10 +333,10 @@ def build_pdf(mc3: dict, mc4: dict, total_thms: int, total_decls: int, out_path:
 
     story = [
         Paragraph("The Universal Grammar of Multi-Level Codes: Minimal Quotient Optimality, Compositional Sufficiency, Strategic Limits, and Open Refinement", title_st),
-        Paragraph(f"<b>Paper 6 (Rows MC1–MC4, PP3)</b> &bull; 3 December 2026 &bull; Lean 4 Kernel: {total_thms} theorems / {total_decls} declarations (Core &amp; Learning strictly 0 axioms)", body_st),
+        Paragraph(f"<b>Paper 6 (Rows MC1–MC5, PP3)</b> &bull; 3 December 2026 &bull; Lean 4 Kernel: {total_thms} theorems / {total_decls} declarations (Core &amp; Learning strictly 0 axioms)", body_st),
         Spacer(1, 4),
-        Paragraph("<b>Abstract.</b> Multi-level adaptive systems must coordinate across heterogeneous, drifting sub-communities under bounded dictionary upkeep, generational bottlenecks, and strategic incentive bias. We pair a machine-checked Lean 4 theory (<i>MultiLevelCodes</i>) with two pre-registered computational suites (MC3: "
-                  f"{mc3_pass}/9 PASS; MC4: {mc4_pass}/8 PASS) and three real-world empirical benchmarks (standard IUPAC 64-codon code, Unicode 18.0 Unihan variants / ISO 639-3 / ISO 15924, and pure-Python REINFORCE agents), preserving all falsifications verbatim.", body_st),
+        Paragraph("<b>Abstract.</b> Multi-level adaptive systems must coordinate across heterogeneous, drifting sub-communities under bounded dictionary upkeep, generational bottlenecks, and strategic incentive bias. We pair a machine-checked Lean 4 theory (<i>MultiLevelCodes</i>) with three pre-registered computational suites (MC3: "
+                  f"{mc3_pass}/9 PASS; MC3-R2: 7/8 PASS; MC4: {mc4_pass}/8 PASS) and real-world empirical benchmarks (standard IUPAC 64-codon code, Unicode 18.0 Unihan variants / ISO 639-3 / ISO 15924, and pure-Python REINFORCE agents), preserving all falsifications verbatim.", body_st),
         Paragraph("1. Machine-Checked Formal Architecture (Stratum 1)", h1_st),
         Paragraph(f"Across <b>{total_thms}</b> verified Lean 4 theorems (<b>{total_decls}</b> total declarations; zero axioms in <i>MultiLevelCodes.Core</i> and <i>MultiLevelCodes.Learning</i>; standard Mathlib axioms in <i>MultiLevelCodes.Dynamics</i>), we establish: (i) conditional universal factorization (mc.encode = pi o q') and bijection uniqueness of minimal quotient codes wedged inside the finite 3-element <i>TriState</i> sweet spot (2 &lt; 3 &lt; 5); (ii) unified additive representation-burden separation (<i>unified_burden_separation</i>, finite <i>Bool</i> compositional burden 8 &lt; 17 vs. any flat 1-token exact code); (iii) sample-driven iterated survival under atomic coverage (<i>sampled_iterated_learning_survives_forever</i>) vs. two-atom omission collapse, plus constructive blind-pair discovery (<i>open_refinement_discovers_blind_pair</i>); (iv) exact decoupling phase rate lambda* and monotone <i>N</i>-interval Crawford–Sobel equivalence across all <i>N</i> cells (<i>csPartition_receiver_best_response</i>, <i>csPartition_sender_all_cells_best</i>, <i>monotone_equilibrium_implies_csPartition</i>, plus global absolute-probe truthfulness <i>probed_abs_truthful_global_min</i> once p_eff &gt;= 2b); and (v) three-premise Firewall 2 non-entailment (full {total_thms}-row theorem index in <i>paper6-universal-grammar-of-multilevel-codes.md</i> Section 8).", body_st),
         Paragraph("2. Pre-Registered MC3 (5/9) & MC4 Interventions (4/8 PASS) + Vector Synthesis", h1_st),
