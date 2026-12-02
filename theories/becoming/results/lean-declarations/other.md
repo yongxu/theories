@@ -5,192 +5,2785 @@
 
 [Return to navigation](../LEAN-INDEX.md). Working sources and audit entries appear here; imported archives and development attempts are in the [JSON inventory](../data/lean-index.json), and saved copies are bound by their runs' receipts. These are explicit declaration locations, not substitutes for statements, hypotheses and correspondence arguments.
 
-On each part, theorems and lemmas are individually listed and definitions and type declarations share each module's foldout; this page lists the modules.
+Theorems and lemmas are individually listed; definitions and type declarations share each module's foldout. Namespace-qualified names are textual hints; Lean determines private, internal and generated names.
 
 [All topics and modules](../LEAN-DECLARATIONS.md)
 
 <a id="其他形式研究--other-formal-studies"></a>
 ## Other formal studies
 
-This group's 173 modules are listed on 2 parts of about equal size, the largest 504,861 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+<a id="module-6c1fd9e1dba5"></a>
 
-| Page | Modules, in the catalogue's order | theorem/lemma occurrences |
-|---|---|---:|
-| [Part 1 of 2](../lean-declarations/other-part-1.md) | 88, from Export.lean to HeavyTailAndEntangledBoundary.lean | 1,971 |
-| [Part 2 of 2](../lean-declarations/other-part-2.md) | 85, from InfiniteDimQuantumAndStinespring.lean to MeasureDynamics.lean | 1,989 |
+<details>
+<summary>Export.lean — 7 explicit declarations</summary>
 
-| Module | Page | theorem/lemma |
-|---|---|---:|
-| <a id="module-6c1fd9e1dba5"></a>[Export.lean](../lean-declarations/other-part-1.md#module-6c1fd9e1dba5) | part 1 | 0 |
-| <a id="module-1680ef6cd5e8"></a>[HandoffPolicy.lean](../lean-declarations/other-part-1.md#module-1680ef6cd5e8) | part 1 | 0 |
-| <a id="module-667b028bf1ab"></a>[OperationalBound.lean](../lean-declarations/other-part-1.md#module-667b028bf1ab) | part 1 | 7 |
-| <a id="module-8955a914f245"></a>[OwedAdmission.lean](../lean-declarations/other-part-1.md#module-8955a914f245) | part 1 | 3 |
-| <a id="module-edcc0e7c35e2"></a>[OwedCommandBoundary.lean](../lean-declarations/other-part-1.md#module-edcc0e7c35e2) | part 1 | 3 |
-| <a id="module-5b1e9131ca2a"></a>[OwedCut.lean](../lean-declarations/other-part-1.md#module-5b1e9131ca2a) | part 1 | 2 |
-| <a id="module-e832be83b5a9"></a>[OwedDispatch.lean](../lean-declarations/other-part-1.md#module-e832be83b5a9) | part 1 | 3 |
-| <a id="module-ca2cf9f6d0e3"></a>[OwedEpoch.lean](../lean-declarations/other-part-1.md#module-ca2cf9f6d0e3) | part 1 | 11 |
-| <a id="module-874f8e3cae21"></a>[OwedExamples.lean](../lean-declarations/other-part-1.md#module-874f8e3cae21) | part 1 | 8 |
-| <a id="module-2c19c2e75fcd"></a>[OwedRealization.lean](../lean-declarations/other-part-1.md#module-2c19c2e75fcd) | part 1 | 22 |
-| <a id="module-074ccdbc4188"></a>[OwedResponse.lean](../lean-declarations/other-part-1.md#module-074ccdbc4188) | part 1 | 5 |
-| <a id="module-5d6d5ce23008"></a>[OwedSchedule.lean](../lean-declarations/other-part-1.md#module-5d6d5ce23008) | part 1 | 4 |
-| <a id="module-fb2553eadb47"></a>[OwedUpgrade.lean](../lean-declarations/other-part-1.md#module-fb2553eadb47) | part 1 | 8 |
-| <a id="module-4f163d2d5ad0"></a>[EmpiricalLoopCracks.lean](../lean-declarations/other-part-1.md#module-4f163d2d5ad0) | part 1 | 30 |
-| <a id="module-db86581947bf"></a>[Driver.lean](../lean-declarations/other-part-1.md#module-db86581947bf) | part 1 | 0 |
-| <a id="module-805a098f4dbd"></a>[FiniteSupportObstruction.lean](../lean-declarations/other-part-1.md#module-805a098f4dbd) | part 1 | 17 |
-| <a id="module-e2e5c347dc5a"></a>[MarketGenerativity.lean](../lean-declarations/other-part-1.md#module-e2e5c347dc5a) | part 1 | 39 |
-| <a id="module-96b312116575"></a>[MarketInstances.lean](../lean-declarations/other-part-1.md#module-96b312116575) | part 1 | 45 |
-| <a id="module-5a3139fb2b49"></a>[PartialRegimeTransition.lean](../lean-declarations/other-part-1.md#module-5a3139fb2b49) | part 1 | 26 |
-| <a id="module-c03ef19c4e99"></a>[RegimeAttraction.lean](../lean-declarations/other-part-1.md#module-c03ef19c4e99) | part 1 | 38 |
-| <a id="module-e0e2fb3f4028"></a>[RegimeBoundary.lean](../lean-declarations/other-part-1.md#module-e0e2fb3f4028) | part 1 | 19 |
-| <a id="module-f1a05f3cb9c1"></a>[RegimeTransition.lean](../lean-declarations/other-part-1.md#module-f1a05f3cb9c1) | part 1 | 27 |
-| <a id="module-5db887ac5876"></a>[AdmissionRevision.lean](../lean-declarations/other-part-1.md#module-5db887ac5876) | part 1 | 34 |
-| <a id="module-69a93b1cf280"></a>[AlignmentSuccession.lean](../lean-declarations/other-part-1.md#module-69a93b1cf280) | part 1 | 23 |
-| <a id="module-92cfb0fcf109"></a>[CarrierDiagnosis.lean](../lean-declarations/other-part-1.md#module-92cfb0fcf109) | part 1 | 40 |
-| <a id="module-2b8dee3aab5f"></a>[CollectiveDestruction.lean](../lean-declarations/other-part-1.md#module-2b8dee3aab5f) | part 1 | 32 |
-| <a id="module-7ef37aae8095"></a>[CommonCauseDiscovery.lean](../lean-declarations/other-part-1.md#module-7ef37aae8095) | part 1 | 43 |
-| <a id="module-4501154a9279"></a>[CommonOrganization.lean](../lean-declarations/other-part-1.md#module-4501154a9279) | part 1 | 27 |
-| <a id="module-f3a330415bf8"></a>[CommonTaskRevision.lean](../lean-declarations/other-part-1.md#module-f3a330415bf8) | part 1 | 17 |
-| <a id="module-a70b634f6f54"></a>[CorrectionCommitment.lean](../lean-declarations/other-part-1.md#module-a70b634f6f54) | part 1 | 35 |
-| <a id="module-a012353738fe"></a>[CorrectionDependence.lean](../lean-declarations/other-part-1.md#module-a012353738fe) | part 1 | 38 |
-| <a id="module-1f53d52a1db7"></a>[ExpandingInquiry.lean](../lean-declarations/other-part-1.md#module-1f53d52a1db7) | part 1 | 54 |
-| <a id="module-b662dec55785"></a>[LegacyReconciliation.lean](../lean-declarations/other-part-1.md#module-b662dec55785) | part 1 | 14 |
-| <a id="module-e2732406feff"></a>[MarketDiagnosis.lean](../lean-declarations/other-part-1.md#module-e2732406feff) | part 1 | 8 |
-| <a id="module-2d39360c8f48"></a>[PendingTaskApplicability.lean](../lean-declarations/other-part-1.md#module-2d39360c8f48) | part 1 | 14 |
-| <a id="module-eb4d5a6069ec"></a>[PopulationCorrection.lean](../lean-declarations/other-part-1.md#module-eb4d5a6069ec) | part 1 | 61 |
-| <a id="module-dc65abdfa4be"></a>[PopulationRealization.lean](../lean-declarations/other-part-1.md#module-dc65abdfa4be) | part 1 | 10 |
-| <a id="module-10f5394663dc"></a>[RecursiveSelection.lean](../lean-declarations/other-part-1.md#module-10f5394663dc) | part 1 | 39 |
-| <a id="module-6a029e611328"></a>[ReproductionNetwork.lean](../lean-declarations/other-part-1.md#module-6a029e611328) | part 1 | 58 |
-| <a id="module-fcd53f73ee36"></a>[ResponseCapacity.lean](../lean-declarations/other-part-1.md#module-fcd53f73ee36) | part 1 | 46 |
-| <a id="module-cb1d1649776a"></a>[SharedStockInstances.lean](../lean-declarations/other-part-1.md#module-cb1d1649776a) | part 1 | 4 |
-| <a id="module-e1b765e5997b"></a>[TestingReorganization.lean](../lean-declarations/other-part-1.md#module-e1b765e5997b) | part 1 | 43 |
-| <a id="module-f82d00be1c12"></a>[VersionedTaskInstances.lean](../lean-declarations/other-part-1.md#module-f82d00be1c12) | part 1 | 22 |
-| <a id="module-42828483000c"></a>[MatchedHandoff.lean](../lean-declarations/other-part-1.md#module-42828483000c) | part 1 | 8 |
-| <a id="module-6e7a4e817105"></a>[SharedEncounter.lean](../lean-declarations/other-part-1.md#module-6e7a4e817105) | part 1 | 18 |
-| <a id="module-767a13b4658f"></a>[SharedGrammarCoordination.lean](../lean-declarations/other-part-1.md#module-767a13b4658f) | part 1 | 28 |
-| <a id="module-29dac842fe77"></a>[OverlappingReadings.lean](../lean-declarations/other-part-1.md#module-29dac842fe77) | part 1 | 6 |
-| <a id="module-880fd2ec309f"></a>[PresentationResponse.lean](../lean-declarations/other-part-1.md#module-880fd2ec309f) | part 1 | 6 |
-| <a id="module-62f85deba748"></a>[ReachableReadings.lean](../lean-declarations/other-part-1.md#module-62f85deba748) | part 1 | 3 |
-| <a id="module-143ecd3aed3c"></a>[TwoRoundGrid.lean](../lean-declarations/other-part-1.md#module-143ecd3aed3c) | part 1 | 3 |
-| <a id="module-3f7ba2898947"></a>[TwoRoundResponse.lean](../lean-declarations/other-part-1.md#module-3f7ba2898947) | part 1 | 2 |
-| <a id="module-89f448de7125"></a>[WholeReading.lean](../lean-declarations/other-part-1.md#module-89f448de7125) | part 1 | 6 |
-| <a id="module-9c753b6e9d67"></a>[boundary_check.lean](../lean-declarations/other-part-1.md#module-9c753b6e9d67) | part 1 | 0 |
-| <a id="module-5bc688f54248"></a>[CoBecoming.lean](../lean-declarations/other-part-1.md#module-5bc688f54248) | part 1 | 0 |
-| <a id="module-e00c26d981e6"></a>[ActiveOntologyDiscovery.lean](../lean-declarations/other-part-1.md#module-e00c26d981e6) | part 1 | 12 |
-| <a id="module-f357a8cc761e"></a>[AxiomAudit.lean](../lean-declarations/other-part-1.md#module-f357a8cc761e) | part 1 | 0 |
-| <a id="module-c403bb0b9765"></a>[Base.lean](../lean-declarations/other-part-1.md#module-c403bb0b9765) | part 1 | 3 |
-| <a id="module-2ff827a96390"></a>[HabitTransformationDynamics.lean](../lean-declarations/other-part-1.md#module-2ff827a96390) | part 1 | 16 |
-| <a id="module-40a8afbb2c1c"></a>[InnerDynamicsAndCourage.lean](../lean-declarations/other-part-1.md#module-40a8afbb2c1c) | part 1 | 8 |
-| <a id="module-d2e2679ca824"></a>[KarmaChannelFeedback.lean](../lean-declarations/other-part-1.md#module-d2e2679ca824) | part 1 | 23 |
-| <a id="module-629adfc48fe0"></a>[SelfRecursiveComposition.lean](../lean-declarations/other-part-1.md#module-629adfc48fe0) | part 1 | 20 |
-| <a id="module-abdd05b47b1a"></a>[TrustLaddersAndDeception.lean](../lean-declarations/other-part-1.md#module-abdd05b47b1a) | part 1 | 7 |
-| <a id="module-54f71a297fbd"></a>[CompleteSpine.lean](../lean-declarations/other-part-1.md#module-54f71a297fbd) | part 1 | 0 |
-| <a id="module-3c33498d82b2"></a>[AxiomAudit.lean](../lean-declarations/other-part-1.md#module-3c33498d82b2) | part 1 | 0 |
-| <a id="module-f608838c3545"></a>[CoreComplete.lean](../lean-declarations/other-part-1.md#module-f608838c3545) | part 1 | 41 |
-| <a id="module-9277332e815b"></a>[DynamicMechanismAndControl.lean](../lean-declarations/other-part-1.md#module-9277332e815b) | part 1 | 32 |
-| <a id="module-0840549305e9"></a>[GrandCompletenessSpine.lean](../lean-declarations/other-part-1.md#module-0840549305e9) | part 1 | 10 |
-| <a id="module-43efded4e57d"></a>[JumpDiffusionAndSpatialSynthesis.lean](../lean-declarations/other-part-1.md#module-43efded4e57d) | part 1 | 32 |
-| <a id="module-671dfd6774ae"></a>[NetworkSmallGain.lean](../lean-declarations/other-part-1.md#module-671dfd6774ae) | part 1 | 30 |
-| <a id="module-d367e6f21732"></a>[AxiomAudit.lean](../lean-declarations/other-part-1.md#module-d367e6f21732) | part 1 | 0 |
-| <a id="module-a9f948b204ad"></a>[WayPartners.lean](../lean-declarations/other-part-1.md#module-a9f948b204ad) | part 1 | 37 |
-| <a id="module-70e6dd563ce3"></a>[Persistence.lean](../lean-declarations/other-part-1.md#module-70e6dd563ce3) | part 1 | 15 |
-| <a id="module-998af83967cc"></a>[ScaleStop.lean](../lean-declarations/other-part-1.md#module-998af83967cc) | part 1 | 7 |
-| <a id="module-9bda25c11a69"></a>[DeepFrontier.lean](../lean-declarations/other-part-1.md#module-9bda25c11a69) | part 1 | 0 |
-| <a id="module-82a7c675a0a5"></a>[AdversarialCoEvolution.lean](../lean-declarations/other-part-1.md#module-82a7c675a0a5) | part 1 | 13 |
-| <a id="module-4e78312a1b17"></a>[AxiomAudit.lean](../lean-declarations/other-part-1.md#module-4e78312a1b17) | part 1 | 0 |
-| <a id="module-2173e0464673"></a>[Base.lean](../lean-declarations/other-part-1.md#module-2173e0464673) | part 1 | 13 |
-| <a id="module-f6914520fe1b"></a>[BlackwellDubinsAndDoob.lean](../lean-declarations/other-part-1.md#module-f6914520fe1b) | part 1 | 24 |
-| <a id="module-64ad1ffb97a6"></a>[BrouwerAndNashExistence.lean](../lean-declarations/other-part-1.md#module-64ad1ffb97a6) | part 1 | 30 |
-| <a id="module-dfaf114898e0"></a>[ContinuousBayesAndDoCalculus.lean](../lean-declarations/other-part-1.md#module-dfaf114898e0) | part 1 | 105 |
-| <a id="module-693a4751983c"></a>[ContinuousNonStationaryPoly.lean](../lean-declarations/other-part-1.md#module-693a4751983c) | part 1 | 13 |
-| <a id="module-25ae7c4ab1e0"></a>[ContinuousTimeVille.lean](../lean-declarations/other-part-1.md#module-25ae7c4ab1e0) | part 1 | 15 |
-| <a id="module-0101a6700630"></a>[DoobMeyerAndNonlinearSDE.lean](../lean-declarations/other-part-1.md#module-0101a6700630) | part 1 | 135 |
-| <a id="module-53666ca1073b"></a>[EndogenousOntologyAndTrust.lean](../lean-declarations/other-part-1.md#module-53666ca1073b) | part 1 | 13 |
-| <a id="module-cdb94089cfb4"></a>[FinitenessConjectureRefutation.lean](../lean-declarations/other-part-1.md#module-cdb94089cfb4) | part 1 | 134 |
-| <a id="module-b981c65a01ed"></a>[GeneralJSRAndUndecidability.lean](../lean-declarations/other-part-1.md#module-b981c65a01ed) | part 1 | 39 |
-| <a id="module-c732ab04d2d2"></a>[GeneralizationAndCausalDAG.lean](../lean-declarations/other-part-1.md#module-c732ab04d2d2) | part 1 | 14 |
-| <a id="module-339553dd3c82"></a>[HeavyTailAndEntangledBoundary.lean](../lean-declarations/other-part-1.md#module-339553dd3c82) | part 1 | 71 |
-| <a id="module-adc144372ef9"></a>[InfiniteDimQuantumAndStinespring.lean](../lean-declarations/other-part-2.md#module-adc144372ef9) | part 2 | 35 |
-| <a id="module-cec0a5d0faea"></a>[InitBase.lean](../lean-declarations/other-part-2.md#module-cec0a5d0faea) | part 2 | 7 |
-| <a id="module-e44a2dde5e63"></a>[ItoStochasticCalculus.lean](../lean-declarations/other-part-2.md#module-e44a2dde5e63) | part 2 | 45 |
-| <a id="module-6976efcffee4"></a>[MultiPlayerGamesAndVCG.lean](../lean-declarations/other-part-2.md#module-6976efcffee4) | part 2 | 34 |
-| <a id="module-4a873229257e"></a>[MultipartiteOpenQuantum.lean](../lean-declarations/other-part-2.md#module-4a873229257e) | part 2 | 45 |
-| <a id="module-95a58bbea2d2"></a>[NonAbelianEmergence.lean](../lean-declarations/other-part-2.md#module-95a58bbea2d2) | part 2 | 65 |
-| <a id="module-75da88832d62"></a>[NonConvexAndEdgeOfStability.lean](../lean-declarations/other-part-2.md#module-75da88832d62) | part 2 | 21 |
-| <a id="module-e6a9aa711d1b"></a>[NonGaussianBvMAndSpine.lean](../lean-declarations/other-part-2.md#module-e6a9aa711d1b) | part 2 | 58 |
-| <a id="module-edfbdfc14105"></a>[OpenQuantumExtensions.lean](../lean-declarations/other-part-2.md#module-edfbdfc14105) | part 2 | 46 |
-| <a id="module-8587d111a88b"></a>[PerturbedSGDSaddleEscape.lean](../lean-declarations/other-part-2.md#module-8587d111a88b) | part 2 | 45 |
-| <a id="module-bfeff721c80d"></a>[ShpitserPearlCompleteness.lean](../lean-declarations/other-part-2.md#module-bfeff721c80d) | part 2 | 135 |
-| <a id="module-165ad1ec1652"></a>[StochasticNonConvexSGD.lean](../lean-declarations/other-part-2.md#module-165ad1ec1652) | part 2 | 16 |
-| <a id="module-3f8a690276c6"></a>[SwitchedSystemsAndBarabanov.lean](../lean-declarations/other-part-2.md#module-3f8a690276c6) | part 2 | 66 |
-| <a id="module-6ad31e42221f"></a>[TuringToMatrixMortality.lean](../lean-declarations/other-part-2.md#module-6ad31e42221f) | part 2 | 126 |
-| <a id="module-6a291d80f77a"></a>[UnifiedSpine.lean](../lean-declarations/other-part-2.md#module-6a291d80f77a) | part 2 | 19 |
-| <a id="module-d4c65ddc8743"></a>[WeismannArchive.lean](../lean-declarations/other-part-2.md#module-d4c65ddc8743) | part 2 | 21 |
-| <a id="module-a57be237f29e"></a>[FrontierCliffs.lean](../lean-declarations/other-part-2.md#module-a57be237f29e) | part 2 | 0 |
-| <a id="module-7d4ba200975d"></a>[AdaptivePolyTr.lean](../lean-declarations/other-part-2.md#module-7d4ba200975d) | part 2 | 21 |
-| <a id="module-4747d703b4fb"></a>[AxiomAudit.lean](../lean-declarations/other-part-2.md#module-4747d703b4fb) | part 2 | 0 |
-| <a id="module-219f9fe7eab0"></a>[ConeDiversity.lean](../lean-declarations/other-part-2.md#module-219f9fe7eab0) | part 2 | 48 |
-| <a id="module-64c3c482ba37"></a>[ConstructivePolySolver.lean](../lean-declarations/other-part-2.md#module-64c3c482ba37) | part 2 | 51 |
-| <a id="module-09067f41274c"></a>[ContinuousCoarsening.lean](../lean-declarations/other-part-2.md#module-09067f41274c) | part 2 | 80 |
-| <a id="module-3ca6c8108abf"></a>[Core.lean](../lean-declarations/other-part-2.md#module-3ca6c8108abf) | part 2 | 30 |
-| <a id="module-5599cd10d05f"></a>[CrossCliffJoins.lean](../lean-declarations/other-part-2.md#module-5599cd10d05f) | part 2 | 21 |
-| <a id="module-d3428519391d"></a>[DirectedCube.lean](../lean-declarations/other-part-2.md#module-d3428519391d) | part 2 | 20 |
-| <a id="module-06d501b87b27"></a>[DirectedCutDuality.lean](../lean-declarations/other-part-2.md#module-06d501b87b27) | part 2 | 7 |
-| <a id="module-4f0ab0ac81d5"></a>[DirectedHandoffs.lean](../lean-declarations/other-part-2.md#module-4f0ab0ac81d5) | part 2 | 30 |
-| <a id="module-4cdfea2df4a7"></a>[GuardedPolyTr.lean](../lean-declarations/other-part-2.md#module-4cdfea2df4a7) | part 2 | 43 |
-| <a id="module-20c956f1ea93"></a>[InitCore.lean](../lean-declarations/other-part-2.md#module-20c956f1ea93) | part 2 | 12 |
-| <a id="module-cdc027f99623"></a>[NonlinearDirectedHandoffs.lean](../lean-declarations/other-part-2.md#module-cdc027f99623) | part 2 | 11 |
-| <a id="module-68e45806acdd"></a>[QuantumAdaptiveCoarsening.lean](../lean-declarations/other-part-2.md#module-68e45806acdd) | part 2 | 46 |
-| <a id="module-405610ea41f0"></a>[RedundancyEscape.lean](../lean-declarations/other-part-2.md#module-405610ea41f0) | part 2 | 33 |
-| <a id="module-3e0a7fb745c4"></a>[StochasticCoarseLaxSim.lean](../lean-declarations/other-part-2.md#module-3e0a7fb745c4) | part 2 | 48 |
-| <a id="module-bc8c7983af00"></a>[StochasticPolyTr.lean](../lean-declarations/other-part-2.md#module-bc8c7983af00) | part 2 | 54 |
-| <a id="module-873187dd769d"></a>[StrategicDissipativeCoexistence.lean](../lean-declarations/other-part-2.md#module-873187dd769d) | part 2 | 41 |
-| <a id="module-3f343c9ca88d"></a>[StridedBlockSmallGain.lean](../lean-declarations/other-part-2.md#module-3f343c9ca88d) | part 2 | 12 |
-| <a id="module-dc05b3e99d92"></a>[Wave2CrossJoins.lean](../lean-declarations/other-part-2.md#module-dc05b3e99d92) | part 2 | 39 |
-| <a id="module-f5609e7a32d8"></a>[ConstructiveViability.lean](../lean-declarations/other-part-2.md#module-f5609e7a32d8) | part 2 | 17 |
-| <a id="module-ac78ca16a132"></a>[DirectedCutDuality.lean](../lean-declarations/other-part-2.md#module-ac78ca16a132) | part 2 | 9 |
-| <a id="module-9e6e36440dcf"></a>[OneWayEscrow.lean](../lean-declarations/other-part-2.md#module-9e6e36440dcf) | part 2 | 5 |
-| <a id="module-361e60dbb383"></a>[RedundancyAndCoarsening.lean](../lean-declarations/other-part-2.md#module-361e60dbb383) | part 2 | 4 |
-| <a id="module-8e720a25a1b0"></a>[AuditCore.lean](../lean-declarations/other-part-2.md#module-8e720a25a1b0) | part 2 | 0 |
-| <a id="module-34e226b374b9"></a>[AuditModels.lean](../lean-declarations/other-part-2.md#module-34e226b374b9) | part 2 | 0 |
-| <a id="module-d0194f7af3fc"></a>[Core.lean](../lean-declarations/other-part-2.md#module-d0194f7af3fc) | part 2 | 0 |
-| <a id="module-0b893ac70d4f"></a>[ConstructiveViability.lean](../lean-declarations/other-part-2.md#module-0b893ac70d4f) | part 2 | 17 |
-| <a id="module-2e247c58e339"></a>[DirectedCutDuality.lean](../lean-declarations/other-part-2.md#module-2e247c58e339) | part 2 | 9 |
-| <a id="module-59532c8e7d48"></a>[FiberBlindness.lean](../lean-declarations/other-part-2.md#module-59532c8e7d48) | part 2 | 9 |
-| <a id="module-c68e25bafee0"></a>[OneWayEscrow.lean](../lean-declarations/other-part-2.md#module-c68e25bafee0) | part 2 | 5 |
-| <a id="module-c6fd40c336ac"></a>[Persistence.lean](../lean-declarations/other-part-2.md#module-c6fd40c336ac) | part 2 | 15 |
-| <a id="module-48f495024069"></a>[OpenEdgeDynamics.lean](../lean-declarations/other-part-2.md#module-48f495024069) | part 2 | 0 |
-| <a id="module-46c414bb7877"></a>[AxiomAudit.lean](../lean-declarations/other-part-2.md#module-46c414bb7877) | part 2 | 0 |
-| <a id="module-d72a54b4f8d4"></a>[Base.lean](../lean-declarations/other-part-2.md#module-d72a54b4f8d4) | part 2 | 11 |
-| <a id="module-55b72269f712"></a>[CoEvolvingMetaAttractor.lean](../lean-declarations/other-part-2.md#module-55b72269f712) | part 2 | 25 |
-| <a id="module-850cc23c8506"></a>[FiniteStepFeatureBarrier.lean](../lean-declarations/other-part-2.md#module-850cc23c8506) | part 2 | 12 |
-| <a id="module-726c9712a7b7"></a>[InitBase.lean](../lean-declarations/other-part-2.md#module-726c9712a7b7) | part 2 | 3 |
-| <a id="module-09428b0fe754"></a>[NonStationarySemanticDrift.lean](../lean-declarations/other-part-2.md#module-09428b0fe754) | part 2 | 29 |
-| <a id="module-33271278d772"></a>[OpenOntology.lean](../lean-declarations/other-part-2.md#module-33271278d772) | part 2 | 0 |
-| <a id="module-ab6d17384b16"></a>[AxiomAudit.lean](../lean-declarations/other-part-2.md#module-ab6d17384b16) | part 2 | 0 |
-| <a id="module-d9b58cb76b44"></a>[Base.lean](../lean-declarations/other-part-2.md#module-d9b58cb76b44) | part 2 | 3 |
-| <a id="module-f7c31594356e"></a>[EmergentViableQuotients.lean](../lean-declarations/other-part-2.md#module-f7c31594356e) | part 2 | 13 |
-| <a id="module-1b788b4ee72d"></a>[EndogenousTestSynthesis.lean](../lean-declarations/other-part-2.md#module-1b788b4ee72d) | part 2 | 8 |
-| <a id="module-ea4b5558fc86"></a>[GroundedSemanticsAndCalibration.lean](../lean-declarations/other-part-2.md#module-ea4b5558fc86) | part 2 | 15 |
-| <a id="module-6043d5aa59a9"></a>[InitBase.lean](../lean-declarations/other-part-2.md#module-6043d5aa59a9) | part 2 | 10 |
-| <a id="module-f65c7534704f"></a>[StructuralEvolution.lean](../lean-declarations/other-part-2.md#module-f65c7534704f) | part 2 | 0 |
-| <a id="module-1f868fef9186"></a>[AxiomAudit.lean](../lean-declarations/other-part-2.md#module-1f868fef9186) | part 2 | 0 |
-| <a id="module-b37341e187e3"></a>[EcoEvoBranching.lean](../lean-declarations/other-part-2.md#module-b37341e187e3) | part 2 | 13 |
-| <a id="module-047beccd956e"></a>[EvolutionarySpine.lean](../lean-declarations/other-part-2.md#module-047beccd956e) | part 2 | 8 |
-| <a id="module-fa95b40415ee"></a>[InitBase.lean](../lean-declarations/other-part-2.md#module-fa95b40415ee) | part 2 | 10 |
-| <a id="module-20d656db6800"></a>[KineticProofreadingAndHeredity.lean](../lean-declarations/other-part-2.md#module-20d656db6800) | part 2 | 27 |
-| <a id="module-dbef08ab4dec"></a>[MajorTransitionsAndPolicing.lean](../lean-declarations/other-part-2.md#module-dbef08ab4dec) | part 2 | 15 |
-| <a id="module-c444b5a1358e"></a>[MullerRatchetAndSpeciation.lean](../lean-declarations/other-part-2.md#module-c444b5a1358e) | part 2 | 15 |
-| <a id="module-d7f7b5f9723c"></a>[NeutralNetworksAndEvolvability.lean](../lean-declarations/other-part-2.md#module-d7f7b5f9723c) | part 2 | 54 |
-| <a id="module-fa5d9b552a98"></a>[Tier4Discovery.lean](../lean-declarations/other-part-2.md#module-fa5d9b552a98) | part 2 | 0 |
-| <a id="module-a8c877925982"></a>[AxiomAudit.lean](../lean-declarations/other-part-2.md#module-a8c877925982) | part 2 | 0 |
-| <a id="module-6a32fe99eea2"></a>[CoreDiscovery.lean](../lean-declarations/other-part-2.md#module-6a32fe99eea2) | part 2 | 10 |
-| <a id="module-692a3cf6c80e"></a>[CorrelatedFeatureInversion.lean](../lean-declarations/other-part-2.md#module-692a3cf6c80e) | part 2 | 16 |
-| <a id="module-4af819441404"></a>[NonlinearOversightSeparatrix.lean](../lean-declarations/other-part-2.md#module-4af819441404) | part 2 | 21 |
-| <a id="module-d6817e8b2e38"></a>[UnifiedSpineV3.lean](../lean-declarations/other-part-2.md#module-d6817e8b2e38) | part 2 | 0 |
-| <a id="module-d42c9c88e8ab"></a>[AxiomAudit.lean](../lean-declarations/other-part-2.md#module-d42c9c88e8ab) | part 2 | 0 |
-| <a id="module-5626b2a7dbe3"></a>[Core.lean](../lean-declarations/other-part-2.md#module-5626b2a7dbe3) | part 2 | 41 |
-| <a id="module-5e6e7d3925ae"></a>[MasterBridges.lean](../lean-declarations/other-part-2.md#module-5e6e7d3925ae) | part 2 | 20 |
-| <a id="module-e93696080791"></a>[DPIAndMerging.lean](../lean-declarations/other-part-2.md#module-e93696080791) | part 2 | 36 |
-| <a id="module-1bdcd4057256"></a>[LyapunovCBF.lean](../lean-declarations/other-part-2.md#module-1bdcd4057256) | part 2 | 21 |
-| <a id="module-069d1abd4eec"></a>[Ville.lean](../lean-declarations/other-part-2.md#module-069d1abd4eec) | part 2 | 27 |
-| <a id="module-bdc10eeb4b33"></a>[MeasureDynamics.lean](../lean-declarations/other-part-2.md#module-bdc10eeb4b33) | part 2 | 5 |
+[Source](../../../../experiments/continuation-after-handoff/lean/Export.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/continuation-after-handoff/lean/Export.lean`
+
+Imports: `HandoffPolicy`, `Lean.Data.Json`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [HandoffPolicy.Export.remedyName](../../../../experiments/continuation-after-handoff/lean/Export.lean#L11) (L11)
+- `def` [HandoffPolicy.Export.receiptName](../../../../experiments/continuation-after-handoff/lean/Export.lean#L16) (L16)
+- `def` [HandoffPolicy.Export.debitJson](../../../../experiments/continuation-after-handoff/lean/Export.lean#L21) (L21)
+- `def` [HandoffPolicy.Export.policyJson](../../../../experiments/continuation-after-handoff/lean/Export.lean#L25) (L25)
+- `def` [HandoffPolicy.Export.profileJson](../../../../experiments/continuation-after-handoff/lean/Export.lean#L31) (L31)
+- `def` [HandoffPolicy.Export.profiles](../../../../experiments/continuation-after-handoff/lean/Export.lean#L36) (L36)
+- `def` [main](../../../../experiments/continuation-after-handoff/lean/Export.lean#L44) (L44)
+
+</details>
+
+<a id="module-1680ef6cd5e8"></a>
+
+<details>
+<summary>HandoffPolicy.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/continuation-after-handoff/lean/HandoffPolicy.lean`
+
+Imports: `Becoming.EndogenousHeadroomDP`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `inductive` [HandoffPolicy.World](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L10) (L10)
+- `inductive` [HandoffPolicy.Probe](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L11) (L11)
+- `inductive` [HandoffPolicy.Receipt](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L12) (L12)
+- `inductive` [HandoffPolicy.Remedy](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L13) (L13)
+- `structure` [HandoffPolicy.Profile](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L15) (L15)
+- `def` [HandoffPolicy.worlds](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L20) (L20)
+- `def` [HandoffPolicy.probes](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L21) (L21)
+- `def` [HandoffPolicy.remedies](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L22) (L22)
+- `def` [HandoffPolicy.receipts](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L23) (L23)
+- `def` [HandoffPolicy.pricingReceipts](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L25) (L25)
+- `def` [HandoffPolicy.inspectReceipt](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L28) (L28)
+- `def` [HandoffPolicy.transitions](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L35) (L35)
+- `def` [HandoffPolicy.remedyDebit](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L38) (L38)
+- `def` [HandoffPolicy.initialDebit](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L50) (L50)
+- `def` [HandoffPolicy.policy](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L52) (L52)
+- `def` [HandoffPolicy.value](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L56) (L56)
+- `def` [HandoffPolicy.cost](../../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean#L60) (L60)
+
+</details>
+
+<a id="module-667b028bf1ab"></a>
+
+<details>
+<summary>OperationalBound.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/lean/OperationalBound.lean`
+
+Imports: `Becoming.EndogenousHeadroomDP`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalBound.covers_max_left](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L31) | 31 |
+| [OperationalBound.covers_max_right](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L37) | 37 |
+| [OperationalBound.stepBelief_covers_entry](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L45) | 45 |
+| [OperationalBound.total_mono](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L96) | 96 |
+| [OperationalBound.execution_cost_bound](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L108) | 108 |
+| [OperationalBound.execution_exists](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L141) | 141 |
+| [OperationalBound.synthesized_operational_bound](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L158) | 158 |
+
+Definitions and types:
+
+- `structure` [OperationalBound.Table](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L14) (L14)
+- `structure` [OperationalBound.Plant](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L23) (L23)
+- `def` [OperationalBound.Covers](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L28) (L28)
+- `structure` [OperationalBound.Coverage](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L75) (L75)
+- `inductive` [OperationalBound.Execution](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L88) (L88)
+- `structure` [OperationalBound.Total](../../../../experiments/continuation-after-handoff/lean/OperationalBound.lean#L137) (L137)
+
+</details>
+
+<a id="module-8955a914f245"></a>
+
+<details>
+<summary>OwedAdmission.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedAdmission.lean`
+
+Imports: `OwedRealization`, `Becoming.HeldPossible`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedAdmission.guard_and_suffix_obligations](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L20) | 20 |
+| [OwedAdmission.realized_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L42) | 42 |
+| [OwedAdmission.erasing_upgrade_rejected](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L65) | 65 |
+
+Definitions and types:
+
+- `def` [OwedAdmission.process](../../../../experiments/continuation-after-handoff/obligations/OwedAdmission.lean#L13) (L13)
+
+</details>
+
+<a id="module-edcc0e7c35e2"></a>
+
+<details>
+<summary>OwedCommandBoundary.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean`
+
+Imports: `OwedRealization`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedCommandBoundary.outcomes](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L34) | 34 |
+| [OwedCommandBoundary.extra_draw_refutes_effects](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L43) | 43 |
+| [OwedCommandBoundary.one_run_preserves_floor_but_not_all](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L57) | 57 |
+
+Definitions and types:
+
+- `def` [OwedCommandBoundary.family](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L12) (L12)
+- `def` [OwedCommandBoundary.layer](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L19) (L19)
+- `def` [OwedCommandBoundary.command](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L23) (L23)
+- `def` [OwedCommandBoundary.label](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L25) (L25)
+- `def` [OwedCommandBoundary.allows](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L27) (L27)
+- `def` [OwedCommandBoundary.result](../../../../experiments/continuation-after-handoff/obligations/OwedCommandBoundary.lean#L29) (L29)
+
+</details>
+
+<a id="module-5b1e9131ca2a"></a>
+
+<details>
+<summary>OwedCut.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedCut.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedCut.lean`
+
+Imports: `OwedEpoch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedSchedule.start_le_receipt](../../../../experiments/continuation-after-handoff/obligations/OwedCut.lean#L9) | 9 |
+| [OwedEpoch.timely_at_past_due](../../../../experiments/continuation-after-handoff/obligations/OwedCut.lean#L42) | 42 |
+
+</details>
+
+<a id="module-e832be83b5a9"></a>
+
+<details>
+<summary>OwedDispatch.lean — 7 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedDispatch.lean`
+
+Imports: `OwedEpoch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedDispatch.append_waiting](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L58) | 58 |
+| [OwedDispatch.dispatch_prefix](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L70) | 70 |
+| [OwedDispatch.reachable_dispatch_receipts](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L122) | 122 |
+
+Definitions and types:
+
+- `structure` [OwedDispatch.Ready](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L16) (L16)
+- `structure` [OwedDispatch.Effects](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L24) (L24)
+- `structure` [OwedDispatch.Dispatch](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L34) (L34)
+- `inductive` [OwedDispatch.Follows](../../../../experiments/continuation-after-handoff/obligations/OwedDispatch.lean#L49) (L49)
+
+</details>
+
+<a id="module-ca2cf9f6d0e3"></a>
+
+<details>
+<summary>OwedEpoch.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedEpoch.lean`
+
+Imports: `OwedResponse`, `Becoming.OpenEndedComposition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedEpoch.debit_exact](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L47) | 47 |
+| [OwedEpoch.debit_of_le](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L59) | 59 |
+| [OwedEpoch.receipts_persist](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L77) | 77 |
+| [OwedEpoch.owed_or_received_of_process_reach](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L87) | 87 |
+| [OwedEpoch.owed_or_received_of_reach](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L107) | 107 |
+| [OwedEpoch.reachable_joint_continuation](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L116) | 116 |
+| [OwedEpoch.ServiceTrace.reaches](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L142) | 142 |
+| [OwedEpoch.ServiceTrace.received](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L148) | 148 |
+| [OwedEpoch.slots_after_service](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L168) | 168 |
+| [OwedEpoch.funding_of_reach](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L190) | 190 |
+| [OwedEpoch.guarded_receipts_of_service](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L199) | 199 |
+
+Definitions and types:
+
+- `structure` [OwedEpoch.Layer](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L13) (L13)
+- `def` [OwedEpoch.Timely](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L24) (L24)
+- `def` [OwedEpoch.Emits](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L28) (L28)
+- `structure` [OwedEpoch.AccountStep](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L32) (L32)
+- `def` [OwedEpoch.fees](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L37) (L37)
+- `inductive` [OwedEpoch.Debit](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L42) (L42)
+- `structure` [OwedEpoch.ServiceChecks](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L66) (L66)
+- `structure` [OwedEpoch.LocalChecks](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L74) (L74)
+- `inductive` [OwedEpoch.ServiceTrace](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L135) (L135)
+- `def` [OwedEpoch.JobCover](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L164) (L164)
+- `def` [OwedEpoch.Enough](../../../../experiments/continuation-after-handoff/obligations/OwedEpoch.lean#L187) (L187)
+
+</details>
+
+<a id="module-874f8e3cae21"></a>
+
+<details>
+<summary>OwedExamples.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedExamples.lean`
+
+Imports: `OwedResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedExamples.head_receipts](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L17) | 17 |
+| [OwedExamples.receipt_after](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L32) | 32 |
+| [OwedExamples.misses_after_head](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L48) | 48 |
+| [OwedExamples.empty_misses](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L60) | 60 |
+| [OwedExamples.individually_timely_but_not_joint](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L70) | 70 |
+| [OwedExamples.jointly_timely_staggered](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L90) | 90 |
+| [OwedExamples.statewise_joint_but_no_common_order](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L107) | 107 |
+| [OwedExamples.common_plan_without_certifiable_envelope](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L142) | 142 |
+
+Definitions and types:
+
+- `def` [OwedExamples.unitServer](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L12) (L12)
+- `def` [OwedExamples.staggeredDue](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L87) (L87)
+- `def` [OwedExamples.readyIn](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L99) (L99)
+- `def` [OwedExamples.orderFor](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L101) (L101)
+- `def` [OwedExamples.correlatedProfile](../../../../experiments/continuation-after-handoff/obligations/OwedExamples.lean#L132) (L132)
+
+</details>
+
+<a id="module-2c19c2e75fcd"></a>
+
+<details>
+<summary>OwedRealization.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedRealization.lean`
+
+Imports: `OwedUpgrade`, `OwedDispatch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedRealization.tail_bound](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L26) | 26 |
+| [OwedRealization.certified](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L108) | 108 |
+| [OwedRealization.handoff](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L130) | 130 |
+| [OwedRealization.review_step](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L139) | 139 |
+| [OwedRealization.credit_step](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L142) | 142 |
+| [OwedRealization.review_received](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L164) | 164 |
+| [OwedRealization.credit_received](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L167) | 167 |
+| [OwedRealization.rises](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L173) | 173 |
+| [OwedRealization.initial_inK](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L176) | 176 |
+| [OwedRealization.initial_margin](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L178) | 178 |
+| [OwedRealization.handoff_accounts](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L181) | 181 |
+| [OwedRealization.review_accounts](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L184) | 184 |
+| [OwedRealization.credit_accounts](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L191) | 191 |
+| [OwedRealization.service_trace](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L198) | 198 |
+| [OwedRealization.delivered_after_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L204) | 204 |
+| [OwedRealization.command_enabled](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L221) | 221 |
+| [OwedRealization.command_outcome](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L226) | 226 |
+| [OwedRealization.service_label](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L243) | 243 |
+| [OwedRealization.finish_unit](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L255) | 255 |
+| [OwedRealization.pay_one](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L258) | 258 |
+| [OwedRealization.dispatch_after_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L301) | 301 |
+| [OwedRealization.core_upgrade_can_drop_debt](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L314) | 314 |
+
+Definitions and types:
+
+- `structure` [OwedRealization.Inbox](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L12) (L12)
+- `def` [OwedRealization.serve](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L17) (L17)
+- `def` [OwedRealization.draw](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L22) (L22)
+- `def` [OwedRealization.component](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L32) (L32)
+- `def` [OwedRealization.initial](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L41) (L41)
+- `def` [OwedRealization.contract](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L43) (L43)
+- `def` [OwedRealization.family](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L82) (L82)
+- `def` [OwedRealization.state](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L120) (L120)
+- `def` [OwedRealization.before](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L123) (L123)
+- `def` [OwedRealization.handed](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L124) (L124)
+- `def` [OwedRealization.afterReview](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L125) (L125)
+- `def` [OwedRealization.afterCredit](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L126) (L126)
+- `abbrev` [OwedRealization.process](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L128) (L128)
+- `abbrev` [OwedRealization.command](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L137) (L137)
+- `structure` [OwedRealization.Reading](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L147) (L147)
+- `def` [OwedRealization.profile](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L152) (L152)
+- `def` [OwedRealization.layer](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L155) (L155)
+- `def` [OwedRealization.next](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L218) (L218)
+- `def` [OwedRealization.Current](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L232) (L232)
+- `def` [OwedRealization.choose](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L235) (L235)
+- `def` [OwedRealization.allows](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L239) (L239)
+- `def` [OwedRealization.dispatch](../../../../experiments/continuation-after-handoff/obligations/OwedRealization.lean#L266) (L266)
+
+</details>
+
+<a id="module-074ccdbc4188"></a>
+
+<details>
+<summary>OwedResponse.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedResponse.lean`
+
+Imports: `OwedSchedule`, `Becoming.CoreHelpers`, `Becoming.GuardHorizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedResponse.finishAt_le_of_cover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L32) | 32 |
+| [OwedResponse.slots_of_cover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L41) | 41 |
+| [OwedResponse.good_of_cover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L51) | 51 |
+| [OwedResponse.uniform_of_envelopes](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L61) | 61 |
+| [OwedResponse.individual_world_plans_not_uniform](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L88) | 88 |
+
+Definitions and types:
+
+- `structure` [OwedResponse.Profile](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L15) (L15)
+- `structure` [OwedResponse.ResourcesCover](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L22) (L22)
+- `structure` [OwedResponse.Covers](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L27) (L27)
+- `def` [OwedResponse.hiddenResource](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L78) (L78)
+- `def` [OwedResponse.hiddenGood](../../../../experiments/continuation-after-handoff/obligations/OwedResponse.lean#L83) (L83)
+
+</details>
+
+<a id="module-5d6d5ce23008"></a>
+
+<details>
+<summary>OwedSchedule.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/continuation-after-handoff/obligations/OwedSchedule.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedSchedule.slots_execute](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L48) | 48 |
+| [OwedSchedule.good_of_slots](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L70) | 70 |
+| [OwedSchedule.Certificate.good](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L77) | 77 |
+| [OwedSchedule.execute_names](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L85) | 85 |
+
+Definitions and types:
+
+- `structure` [OwedSchedule.Resources](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L9) (L9)
+- `def` [OwedSchedule.finishAt](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L14) (L14)
+- `def` [OwedSchedule.execute](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L18) (L18)
+- `def` [OwedSchedule.Slots](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L31) (L31)
+- `def` [OwedSchedule.Good](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L38) (L38)
+- `def` [OwedSchedule.Certificate](../../../../experiments/continuation-after-handoff/obligations/OwedSchedule.lean#L43) (L43)
+
+</details>
+
+<a id="module-fb2553eadb47"></a>
+
+<details>
+<summary>OwedUpgrade.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean) · [Package notes](../../../../experiments/README.md)
+
+`experiments/continuation-after-handoff/obligations/OwedUpgrade.lean`
+
+Imports: `OwedEpoch`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OwedUpgrade.sensor_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L39) | 39 |
+| [OwedUpgrade.clock_forward](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L43) | 43 |
+| [OwedUpgrade.plan_fits](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L54) | 54 |
+| [OwedUpgrade.receipts_after_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L70) | 70 |
+| [OwedUpgrade.checks](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L88) | 88 |
+| [OwedUpgrade.enough_above_floor_at_handoff](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L105) | 105 |
+| [OwedUpgrade.common_plan_after_reach](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L112) | 112 |
+| [OwedUpgrade.sensor_change_with_two_pending](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L131) | 131 |
+
+Definitions and types:
+
+- `inductive` [OwedUpgrade.Job](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L13) (L13)
+- `def` [OwedUpgrade.due](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L17) (L17)
+- `def` [OwedUpgrade.service](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L21) (L21)
+- `def` [OwedUpgrade.plan](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L26) (L26)
+- `abbrev` [OwedUpgrade.family](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L28) (L28)
+- `def` [OwedUpgrade.allow](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L30) (L30)
+- `def` [OwedUpgrade.state](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L32) (L32)
+- `def` [OwedUpgrade.clock](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L34) (L34)
+- `def` [OwedUpgrade.layer](../../../../experiments/continuation-after-handoff/obligations/OwedUpgrade.lean#L77) (L77)
+
+</details>
+
+<a id="module-4f163d2d5ad0"></a>
+
+<details>
+<summary>EmpiricalLoopCracks.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean) · [Package notes](../../../../experiments/README.md) · No direct module-documentation link found
+
+`experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean`
+
+Imports: `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`, `Becoming.CausalConeDownstream`, `Becoming.SeamLoop`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EmpiricalLoopCracks.actuation_latency_late_if_breach_within_delay](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L28) | 28 |
+| [EmpiricalLoopCracks.bounded_growth_trajectory_le](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L36) | 36 |
+| [EmpiricalLoopCracks.headroom_reserve_prevents_breach_during_latency](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L57) | 57 |
+| [EmpiricalLoopCracks.wal_underestimated_rate_breach_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L71) | 71 |
+| [EmpiricalLoopCracks.wal_v1_vs_v2_latency_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L80) | 80 |
+| [EmpiricalLoopCracks.fiber_witness_refutes_factorizing_cert](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L89) | 89 |
+| [EmpiricalLoopCracks.trajectory_distNat_le_cumulative](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L106) | 106 |
+| [EmpiricalLoopCracks.cumulativeShift_le_mul](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L123) | 123 |
+| [EmpiricalLoopCracks.trajectory_end_shift_le_mul_step_bound](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L137) | 137 |
+| [EmpiricalLoopCracks.compounding_exceeds_one_step_envelope](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L149) | 149 |
+| [EmpiricalLoopCracks.static_baseline_conflates_common_drift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L182) | 182 |
+| [EmpiricalLoopCracks.control_differencing_cancels_common_drift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L200) | 200 |
+| [EmpiricalLoopCracks.control_drift_vs_differencing_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L206) | 206 |
+| [EmpiricalLoopCracks.deferred_burst_plus_throttled_window_le](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L216) | 216 |
+| [EmpiricalLoopCracks.deferred_breach_implies_burst_exceeded_estimate](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L239) | 239 |
+| [EmpiricalLoopCracks.batch3_seed3112_ewma_deferral_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L256) | 256 |
+| [EmpiricalLoopCracks.larger_reserve_monotonically_enlarges_trigger_set](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L264) | 264 |
+| [EmpiricalLoopCracks.batch3_stationary_false_alarm_overshoot_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L270) | 270 |
+| [EmpiricalLoopCracks.live_static_schedule_evasion_bridge](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L279) | 279 |
+| [EmpiricalLoopCracks.total_detection_plus_actuation_latency_iff](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L291) | 291 |
+| [EmpiricalLoopCracks.live_total_latency_threshold_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L301) | 301 |
+| [EmpiricalLoopCracks.eviction_suppressed_while_throttled_window_fits](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L311) | 311 |
+| [EmpiricalLoopCracks.decoupled_throttle_preserves_headroom_without_eviction](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L325) | 325 |
+| [EmpiricalLoopCracks.batch4_decoupled_real_frame_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L359) | 359 |
+| [EmpiricalLoopCracks.zero_sampling_lag_window_iff](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L379) | 379 |
+| [EmpiricalLoopCracks.adaptive_sampling_recovers_fast_window_not_slow_wall](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L390) | 390 |
+| [EmpiricalLoopCracks.nat_sub_le_sub_right_zero](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L396) | 396 |
+| [EmpiricalLoopCracks.floor_entry_one_tick_safe](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L412) | 412 |
+| [EmpiricalLoopCracks.live_v3_stock_floor_latency_witness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L441) | 441 |
+| [EmpiricalLoopCracks.floor_margin_saves_fast_latency_fails_slow](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L454) | 454 |
+
+Definitions and types:
+
+- `def` [EmpiricalLoopCracks.cumulativeShift](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L100) (L100)
+- `def` [EmpiricalLoopCracks.compoundingDriftWitness](../../../../experiments/empirical-closed-loop/lean/EmpiricalLoopCracks.lean#L145) (L145)
+
+</details>
+
+<a id="module-db86581947bf"></a>
+
+<details>
+<summary>Driver.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean`
+
+Imports: `Lean`, `EvolutionNetworkComparison`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [parseState](../../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean#L6) (L6)
+- `def` [parseEvent](../../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean#L17) (L17)
+- `def` [serialize](../../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean#L28) (L28)
+- `def` [evaluate](../../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean#L36) (L36)
+- `def` [main](../../../../experiments/integrated-correction/general-framework/generative-basis/ecological-selection/network-comparison/Driver.lean#L42) (L42)
+
+</details>
+
+<a id="module-805a098f4dbd"></a>
+
+<details>
+<summary>FiniteSupportObstruction.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../../experiments/market-generativity/formal/README.md)
+
+`experiments/market-generativity/formal/FiniteSupportObstruction.lean`
+
+Imports: `RegimeTransition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FiniteSupportObstruction.next_pair_physical](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L26) | 26 |
+| [FiniteSupportObstruction.run_pair_physical](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L37) | 37 |
+| [FiniteSupportObstruction.next_share_upper](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L45) | 45 |
+| [FiniteSupportObstruction.run_share_upper](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L52) | 52 |
+| [FiniteSupportObstruction.growth_factor_mono](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L64) | 64 |
+| [FiniteSupportObstruction.small_seed_prefix](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L81) | 81 |
+| [FiniteSupportObstruction.next_support_loss](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L90) | 90 |
+| [FiniteSupportObstruction.guarded_prefix_sound](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L97) | 97 |
+| [FiniteSupportObstruction.support_required_for_small_prefix](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L132) | 132 |
+| [FiniteSupportObstruction.finite_support_forces_failure](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L161) | 161 |
+| [FiniteSupportObstruction.guarded_failure_persists](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L173) | 173 |
+| [FiniteSupportObstruction.small_seed_prefix_has_no_landing](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L184) | 184 |
+| [FiniteSupportObstruction.seed_limit_bounds](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L196) | 196 |
+| [FiniteSupportObstruction.every_finite_stock_has_obstructed_positive_seeds](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L210) | 210 |
+| [FiniteSupportObstruction.zero_schedule_is_original_pulse](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L233) | 233 |
+| [FiniteSupportObstruction.projected_recovery_and_actual_failure](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L243) | 243 |
+| [FiniteSupportObstruction.same_stock_can_support_high_seed](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L260) | 260 |
+
+Definitions and types:
+
+- `def` [FiniteSupportObstruction.parameters](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L11) (L11)
+- `def` [FiniteSupportObstruction.run](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L13) (L13)
+- `def` [FiniteSupportObstruction.guarded](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L17) (L17)
+- `def` [FiniteSupportObstruction.PairPhysical](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L23) (L23)
+- `def` [FiniteSupportObstruction.seedLimit](../../../../experiments/market-generativity/formal/FiniteSupportObstruction.lean#L194) (L194)
+
+</details>
+
+<a id="module-e2e5c347dc5a"></a>
+
+<details>
+<summary>MarketGenerativity.lean — 71 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/formal/MarketGenerativity.lean) · [Theory](../../history/ARGUMENTS-M-Z-2026-10-08.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-LEAN-REVIEW.md) · [Package notes](../../../../experiments/market-generativity/formal/README.md)
+
+`experiments/market-generativity/formal/MarketGenerativity.lean`
+
+Imports: `Std`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MarketGenerativity.profits_difference](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L25) | 25 |
+| [MarketGenerativity.clip_bounds](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L31) | 31 |
+| [MarketGenerativity.clip_preserves_floor](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L35) | 35 |
+| [MarketGenerativity.payment_guard](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L40) | 40 |
+| [MarketGenerativity.no_unfunded_activation](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L45) | 45 |
+| [MarketGenerativity.reserve_accounting](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L50) | 50 |
+| [MarketGenerativity.reserve_preserves_floor](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L56) | 56 |
+| [MarketGenerativity.gap_monotone](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L62) | 62 |
+| [MarketGenerativity.share_step_bounds](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L69) | 69 |
+| [MarketGenerativity.share_strictly_increases](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L83) | 83 |
+| [MarketGenerativity.influence_preserves_ceiling](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L91) | 91 |
+| [MarketGenerativity.quality_preserves_floor](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L109) | 109 |
+| [MarketGenerativity.support_preserves_floor](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L128) | 128 |
+| [MarketGenerativity.rectangle_one_step](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L205) | 205 |
+| [MarketGenerativity.rectangle_all_times](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L259) | 259 |
+| [MarketGenerativity.viable_guarded_step](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L282) | 282 |
+| [MarketGenerativity.failed_market_absorbing](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L291) | 291 |
+| [MarketGenerativity.safe_history_never_fails](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L299) | 299 |
+| [MarketGenerativity.example_certificate](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L331) | 331 |
+| [MarketGenerativity.example_safe](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L334) | 334 |
+| [MarketGenerativity.example_worst_admissible](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L337) | 337 |
+| [MarketGenerativity.example_strict_gap](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L341) | 341 |
+| [MarketGenerativity.example_one_step](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L345) | 345 |
+| [MarketGenerativity.example_arbitrary_history](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L353) | 353 |
+| [MarketGenerativity.example_threshold](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L360) | 360 |
+| [MarketGenerativity.profitable_depletion](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L365) | 365 |
+| [MarketGenerativity.capture_overwhelms_correction](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L372) | 372 |
+| [MarketGenerativity.later_receipt_cannot_pay_earlier_correction](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L378) | 378 |
+| [MarketGenerativity.one_support_cannot_substitute_for_another](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L384) | 384 |
+| [MarketGenerativity.no_entry_at_zero](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L391) | 391 |
+| [MarketGenerativity.budget_overflow_is_not_creation](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L394) | 394 |
+| [MarketGenerativity.market_uses_accounting](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L398) | 398 |
+| [MarketGenerativity.funded_total_accounting](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L404) | 404 |
+| [MarketGenerativity.quality_corner_lower](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L415) | 415 |
+| [MarketGenerativity.influence_corner_upper](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L431) | 431 |
+| [MarketGenerativity.collar_certificate](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L447) | 447 |
+| [MarketGenerativity.collar_recovers](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L450) | 450 |
+| [MarketGenerativity.excluded_recipient_is_harmed](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L504) | 504 |
+| [MarketGenerativity.excluded_recipient_harm_does_not_stop_market](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L508) | 508 |
+
+Definitions and types:
+
+- `def` [MarketGenerativity.clip01](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L9) (L9)
+- `def` [MarketGenerativity.profitR](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L10) (L10)
+- `def` [MarketGenerativity.profitE](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L11) (L11)
+- `def` [MarketGenerativity.gap](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L12) (L12)
+- `def` [MarketGenerativity.shareStep](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L13) (L13)
+- `def` [MarketGenerativity.influenceStep](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L14) (L14)
+- `def` [MarketGenerativity.installed](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L15) (L15)
+- `def` [MarketGenerativity.qualityStep](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L16) (L16)
+- `def` [MarketGenerativity.reserveStep](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L18) (L18)
+- `def` [MarketGenerativity.reserveSurplus](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L20) (L20)
+- `def` [MarketGenerativity.supportStep](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L22) (L22)
+- `structure` [MarketGenerativity.Parameters](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L142) (L142)
+- `structure` [MarketGenerativity.Bounds](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L147) (L147)
+- `structure` [MarketGenerativity.State](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L151) (L151)
+- `structure` [MarketGenerativity.Disturbance](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L155) (L155)
+- `structure` [MarketGenerativity.Certificate](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L159) (L159)
+- `structure` [MarketGenerativity.Safe](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L183) (L183)
+- `def` [MarketGenerativity.Admissible](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L194) (L194)
+- `def` [MarketGenerativity.operatingStep](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L197) (L197)
+- `def` [MarketGenerativity.history](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L254) (L254)
+- `def` [MarketGenerativity.essentialReady](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L269) (L269)
+- `def` [MarketGenerativity.guardedStep](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L276) (L276)
+- `def` [MarketGenerativity.guardedHistory](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L294) (L294)
+- `def` [MarketGenerativity.exampleParameters](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L314) (L314)
+- `def` [MarketGenerativity.exampleBounds](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L321) (L321)
+- `def` [MarketGenerativity.exampleState](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L325) (L325)
+- `def` [MarketGenerativity.exampleWorstShock](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L328) (L328)
+- `def` [MarketGenerativity.collarBounds](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L444) (L444)
+- `def` [MarketGenerativity.exclusionParameters](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L486) (L486)
+- `def` [MarketGenerativity.exclusionBounds](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L494) (L494)
+- `def` [MarketGenerativity.exclusionState](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L498) (L498)
+- `def` [MarketGenerativity.exclusionDisturbance](../../../../experiments/market-generativity/formal/MarketGenerativity.lean#L501) (L501)
+
+Contains 39 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-96b312116575"></a>
+
+<details>
+<summary>MarketInstances.lean — 53 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/formal/MarketInstances.lean) · [Theory](../../chapters/05-COLLECTIVES.md) · [Package notes](../../../../experiments/market-generativity/formal/README.md)
+
+`experiments/market-generativity/formal/MarketInstances.lean`
+
+Imports: `Becoming.Viability`, `Becoming.Lasting`, `MarketGenerativity`, `FiniteSupportObstruction`, `PartialRegimeTransition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.MarketInstances.history_eq](../../../../experiments/market-generativity/formal/MarketInstances.lean#L71) | 71 |
+| [Becoming.MarketInstances.guardedStep_eq](../../../../experiments/market-generativity/formal/MarketInstances.lean#L77) | 77 |
+| [Becoming.MarketInstances.guardedHistory_eq](../../../../experiments/market-generativity/formal/MarketInstances.lean#L84) | 84 |
+| [Becoming.MarketInstances.worst_admissible](../../../../experiments/market-generativity/formal/MarketInstances.lean#L94) | 94 |
+| [Becoming.MarketInstances.never_fails_iff](../../../../experiments/market-generativity/formal/MarketInstances.lean#L100) | 100 |
+| [Becoming.MarketInstances.safe_closed](../../../../experiments/market-generativity/formal/MarketInstances.lean#L122) | 122 |
+| [Becoming.MarketInstances.safe_never_fails](../../../../experiments/market-generativity/formal/MarketInstances.lean#L129) | 129 |
+| [Becoming.MarketInstances.safe_within_kernel](../../../../experiments/market-generativity/formal/MarketInstances.lean#L136) | 136 |
+| [Becoming.MarketInstances.example_never_fails](../../../../experiments/market-generativity/formal/MarketInstances.lean#L142) | 142 |
+| [Becoming.MarketInstances.floor_of_stock](../../../../experiments/market-generativity/formal/MarketInstances.lean#L157) | 157 |
+| [Becoming.MarketInstances.stock_of_floor](../../../../experiments/market-generativity/formal/MarketInstances.lean#L162) | 162 |
+| [Becoming.MarketInstances.run_eq](../../../../experiments/market-generativity/formal/MarketInstances.lean#L165) | 165 |
+| [Becoming.MarketInstances.guarded_eq](../../../../experiments/market-generativity/formal/MarketInstances.lean#L173) | 173 |
+| [Becoming.MarketInstances.orbit_growth](../../../../experiments/market-generativity/formal/MarketInstances.lean#L190) | 190 |
+| [Becoming.MarketInstances.forces_failure_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L201) | 201 |
+| [Becoming.MarketInstances.support_antitone](../../../../experiments/market-generativity/formal/MarketInstances.lean#L245) | 245 |
+| [Becoming.MarketInstances.cover_ladder](../../../../experiments/market-generativity/formal/MarketInstances.lean#L252) | 252 |
+| [Becoming.MarketInstances.history_scheduled](../../../../experiments/market-generativity/formal/MarketInstances.lean#L260) | 260 |
+| [Becoming.MarketInstances.guardedHistory_scheduled](../../../../experiments/market-generativity/formal/MarketInstances.lean#L266) | 266 |
+| [Becoming.MarketInstances.supported_prefix_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L284) | 284 |
+| [Becoming.MarketInstances.pulse_prefix_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L301) | 301 |
+| [Becoming.MarketInstances.partial_prefix_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L312) | 312 |
+| [Becoming.MarketInstances.cover_exact](../../../../experiments/market-generativity/formal/MarketInstances.lean#L328) | 328 |
+| [Becoming.MarketInstances.path_eq](../../../../experiments/market-generativity/formal/MarketInstances.lean#L346) | 346 |
+| [Becoming.MarketInstances.never_lands_iff](../../../../experiments/market-generativity/formal/MarketInstances.lean#L353) | 353 |
+| [Becoming.MarketInstances.margin_iff](../../../../experiments/market-generativity/formal/MarketInstances.lean#L369) | 369 |
+| [Becoming.MarketInstances.lands_iff_margin](../../../../experiments/market-generativity/formal/MarketInstances.lean#L375) | 375 |
+| [Becoming.MarketInstances.lands_iff_no_closed](../../../../experiments/market-generativity/formal/MarketInstances.lean#L383) | 383 |
+| [Becoming.MarketInstances.fixed_point_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L407) | 407 |
+| [Becoming.MarketInstances.rising_funnel](../../../../experiments/market-generativity/formal/MarketInstances.lean#L433) | 433 |
+| [Becoming.MarketInstances.rising_reaches](../../../../experiments/market-generativity/formal/MarketInstances.lean#L460) | 460 |
+| [Becoming.MarketInstances.share_kept](../../../../experiments/market-generativity/formal/MarketInstances.lean#L476) | 476 |
+| [Becoming.MarketInstances.influence_le](../../../../experiments/market-generativity/formal/MarketInstances.lean#L482) | 482 |
+| [Becoming.MarketInstances.settled_kept](../../../../experiments/market-generativity/formal/MarketInstances.lean#L489) | 489 |
+| [Becoming.MarketInstances.settled_reaches_share](../../../../experiments/market-generativity/formal/MarketInstances.lean#L510) | 510 |
+| [Becoming.MarketInstances.share_reaches_influence](../../../../experiments/market-generativity/formal/MarketInstances.lean#L533) | 533 |
+| [Becoming.MarketInstances.influence_reaches_landing](../../../../experiments/market-generativity/formal/MarketInstances.lean#L566) | 566 |
+| [Becoming.MarketInstances.settled_reaches_landing](../../../../experiments/market-generativity/formal/MarketInstances.lean#L596) | 596 |
+| [Becoming.MarketInstances.seed_reaches_settled](../../../../experiments/market-generativity/formal/MarketInstances.lean#L608) | 608 |
+| [Becoming.MarketInstances.seed_reaches_landing](../../../../experiments/market-generativity/formal/MarketInstances.lean#L626) | 626 |
+| [Becoming.MarketInstances.landing_side_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L641) | 641 |
+| [Becoming.MarketInstances.rescue_landing_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L650) | 650 |
+| [Becoming.MarketInstances.landing_boundary_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L658) | 658 |
+| [Becoming.MarketInstances.lands_iff_funnel](../../../../experiments/market-generativity/formal/MarketInstances.lean#L673) | 673 |
+| [Becoming.MarketInstances.obstructed_seeds_instance](../../../../experiments/market-generativity/formal/MarketInstances.lean#L694) | 694 |
+
+Definitions and types:
+
+- `def` [Becoming.MarketInstances.scheduled](../../../../experiments/market-generativity/formal/MarketInstances.lean#L151) (L151)
+- `abbrev` [Becoming.MarketInstances.floor](../../../../experiments/market-generativity/formal/MarketInstances.lean#L155) (L155)
+- `def` [Becoming.MarketInstances.growth](../../../../experiments/market-generativity/formal/MarketInstances.lean#L188) (L188)
+- `def` [Becoming.MarketInstances.covered](../../../../experiments/market-generativity/formal/MarketInstances.lean#L241) (L241)
+- `def` [Becoming.MarketInstances.worstSupport](../../../../experiments/market-generativity/formal/MarketInstances.lean#L323) (L323)
+- `def` [Becoming.MarketInstances.Settled](../../../../experiments/market-generativity/formal/MarketInstances.lean#L472) (L472)
+- `def` [Becoming.MarketInstances.ShareHigh](../../../../experiments/market-generativity/formal/MarketInstances.lean#L500) (L500)
+- `def` [Becoming.MarketInstances.InfluenceLow](../../../../experiments/market-generativity/formal/MarketInstances.lean#L504) (L504)
+
+</details>
+
+<a id="module-5a3139fb2b49"></a>
+
+<details>
+<summary>PartialRegimeTransition.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../../experiments/market-generativity/formal/README.md)
+
+`experiments/market-generativity/formal/PartialRegimeTransition.lean`
+
+Imports: `RegimeTransition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PartialRegimeTransition.path_physical](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L8) | 8 |
+| [PartialRegimeTransition.quality_lower_step](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L15) | 15 |
+| [PartialRegimeTransition.quality_history_lower](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L26) | 26 |
+| [PartialRegimeTransition.share_deficit_step](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L38) | 38 |
+| [PartialRegimeTransition.retained_positive_seed](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L50) | 50 |
+| [PartialRegimeTransition.uniform_seed_floor](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L73) | 73 |
+| [PartialRegimeTransition.eventual_floor](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L83) | 83 |
+| [PartialRegimeTransition.influence_from_share_floor](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L115) | 115 |
+| [PartialRegimeTransition.eventual_influence](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L133) | 133 |
+| [PartialRegimeTransition.quality_progress](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L147) | 147 |
+| [PartialRegimeTransition.quality_keeps](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L161) | 161 |
+| [PartialRegimeTransition.partial_positive_margin](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L170) | 170 |
+| [PartialRegimeTransition.eventual_positive_gap](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L178) | 178 |
+| [PartialRegimeTransition.share_progress](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L203) | 203 |
+| [PartialRegimeTransition.eventual_high_share](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L215) | 215 |
+| [PartialRegimeTransition.partial_finite_landing](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L238) | 238 |
+| [PartialRegimeTransition.supercritical_positive_fixed_obstruction](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L259) | 259 |
+| [PartialRegimeTransition.exact_universal_landing_boundary](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L279) | 279 |
+| [PartialRegimeTransition.supercritical_low_box_never_lands](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L291) | 291 |
+| [PartialRegimeTransition.critical_noise_fixed](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L317) | 317 |
+| [PartialRegimeTransition.arbitrarily_small_error_blocks_universal_landing](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L334) | 334 |
+| [PartialRegimeTransition.partial_remaining_cover](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L356) | 356 |
+| [PartialRegimeTransition.partial_coupling_step](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L371) | 371 |
+| [PartialRegimeTransition.partial_coupling_history](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L380) | 380 |
+| [PartialRegimeTransition.partial_prefix_executes](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L390) | 390 |
+| [PartialRegimeTransition.supported_partial_transition](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L416) | 416 |
+
+Definitions and types:
+
+- `abbrev` [PartialRegimeTransition.path](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L6) (L6)
+- `def` [PartialRegimeTransition.noisyCritical](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L310) (L310)
+- `def` [PartialRegimeTransition.noiseBalance](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L315) (L315)
+- `def` [PartialRegimeTransition.supportedStock](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L352) (L352)
+- `def` [PartialRegimeTransition.partialParameters](../../../../experiments/market-generativity/formal/PartialRegimeTransition.lean#L369) (L369)
+
+</details>
+
+<a id="module-c03ef19c4e99"></a>
+
+<details>
+<summary>RegimeAttraction.lean — 52 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/formal/RegimeAttraction.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../../experiments/market-generativity/formal/README.md)
+
+`experiments/market-generativity/formal/RegimeAttraction.lean`
+
+Imports: `RegimeBoundary`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RegimeAttraction.quality_unclipped](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L18) | 18 |
+| [RegimeAttraction.fixed_iff_balances](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L29) | 29 |
+| [RegimeAttraction.high_fixed](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L46) | 46 |
+| [RegimeAttraction.low_physical](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L51) | 51 |
+| [RegimeAttraction.low_fixed](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L61) | 61 |
+| [RegimeAttraction.fixed_classification](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L68) | 68 |
+| [RegimeAttraction.middle_physical_iff](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L95) | 95 |
+| [RegimeAttraction.middle_fixed](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L113) | 113 |
+| [RegimeAttraction.collision_at_boundary](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L122) | 122 |
+| [RegimeAttraction.low_selection_direction](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L126) | 126 |
+| [RegimeAttraction.high_tube_step](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L146) | 146 |
+| [RegimeAttraction.low_tube_step](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L174) | 174 |
+| [RegimeAttraction.radius_bounds](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L211) | 211 |
+| [RegimeAttraction.radius_formula](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L223) | 223 |
+| [RegimeAttraction.high_tube_history](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L229) | 229 |
+| [RegimeAttraction.low_tube_history](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L239) | 239 |
+| [RegimeAttraction.rational_natural_bound](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L249) | 249 |
+| [RegimeAttraction.radius_reaches_small](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L262) | 262 |
+| [RegimeAttraction.radius_shift](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L287) | 287 |
+| [RegimeAttraction.radius_eventually_small](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L294) | 294 |
+| [RegimeAttraction.high_approaches](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L307) | 307 |
+| [RegimeAttraction.low_approaches](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L321) | 321 |
+| [RegimeAttraction.family_physical](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L335) | 335 |
+| [RegimeAttraction.upper_cone_step](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L355) | 355 |
+| [RegimeAttraction.radius_growth_lower](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L381) | 381 |
+| [RegimeAttraction.middle_upper_escape](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L392) | 392 |
+| [RegimeAttraction.perturbation_certificate](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L425) | 425 |
+| [RegimeAttraction.middle_unstable](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L430) | 430 |
+| [RegimeAttraction.low_stock_loss](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L451) | 451 |
+| [RegimeAttraction.low_support_fails_finitely](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L456) | 456 |
+| [RegimeAttraction.coupled_operating_step](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L490) | 490 |
+| [RegimeAttraction.coupled_histories](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L499) | 499 |
+| [RegimeAttraction.coupled_eventual_floor_breach](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L509) | 509 |
+| [RegimeAttraction.high_tube_supplies_old_safety](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L517) | 517 |
+| [RegimeAttraction.high_coupled_history_never_fails](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L532) | 532 |
+| [RegimeAttraction.guarded_trace](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L544) | 544 |
+| [RegimeAttraction.low_guarded_history_fails](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L558) | 558 |
+| [RegimeAttraction.zero_share_remains_zero](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L574) | 574 |
+
+Definitions and types:
+
+- `def` [RegimeAttraction.physical](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L8) (L8)
+- `def` [RegimeAttraction.family](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L11) (L11)
+- `def` [RegimeAttraction.high](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L14) (L14)
+- `def` [RegimeAttraction.low](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L15) (L15)
+- `def` [RegimeAttraction.middle](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L16) (L16)
+- `def` [RegimeAttraction.HighTube](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L138) (L138)
+- `def` [RegimeAttraction.LowTube](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L142) (L142)
+- `def` [RegimeAttraction.radius](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L207) (L207)
+- `def` [RegimeAttraction.UpperCone](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L352) (L352)
+- `def` [RegimeAttraction.perturbMiddle](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L418) (L418)
+- `def` [RegimeAttraction.MiddleTube](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L421) (L421)
+- `def` [RegimeAttraction.stockHistory](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L446) (L446)
+- `def` [RegimeAttraction.lift](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L485) (L485)
+- `def` [RegimeAttraction.noShock](../../../../experiments/market-generativity/formal/RegimeAttraction.lean#L488) (L488)
+
+</details>
+
+<a id="module-e0e2fb3f4028"></a>
+
+<details>
+<summary>RegimeBoundary.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/formal/RegimeBoundary.lean) · [Theory](../../history/SESSION-RESULTS-2026-10-08.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../../experiments/market-generativity/formal/README.md)
+
+`experiments/market-generativity/formal/RegimeBoundary.lean`
+
+Imports: `MarketGenerativity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RegimeBoundary.clip_floor_iff](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L15) | 15 |
+| [RegimeBoundary.exact_floor_boundary](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L20) | 20 |
+| [RegimeBoundary.negative_margin_crosses_floor](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L38) | 38 |
+| [RegimeBoundary.low_certificate_requires_negative_margin](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L56) | 56 |
+| [RegimeBoundary.zero_margin_is_protected_but_has_no_low_certificate](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L71) | 71 |
+| [RegimeBoundary.negative_margin_has_low_certificate](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L87) | 87 |
+| [RegimeBoundary.exact_low_certificate_boundary](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L155) | 155 |
+| [RegimeBoundary.low_share_step](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L166) | 166 |
+| [RegimeBoundary.low_quality_step](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L183) | 183 |
+| [RegimeBoundary.low_influence_step](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L198) | 198 |
+| [RegimeBoundary.low_box_step](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L224) | 224 |
+| [RegimeBoundary.low_box_all_times](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L247) | 247 |
+| [RegimeBoundary.example_below_critical](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L262) | 262 |
+| [RegimeBoundary.example_at_critical](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L265) | 265 |
+| [RegimeBoundary.example_parameter_boundary](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L268) | 268 |
+| [RegimeBoundary.example_above_critical](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L274) | 274 |
+| [RegimeBoundary.exact_robust_floor_boundary](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L284) | 284 |
+| [RegimeBoundary.strict_loss_of_renewing_share](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L303) | 303 |
+| [RegimeBoundary.gap_correspondence](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L313) | 313 |
+
+Definitions and types:
+
+- `def` [RegimeBoundary.margin](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L8) (L8)
+- `def` [RegimeBoundary.FloorProtected](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L11) (L11)
+- `def` [RegimeBoundary.LowCertificate](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L52) (L52)
+- `abbrev` [RegimeBoundary.OperatingState](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L214) (L214)
+- `def` [RegimeBoundary.step](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L216) (L216)
+- `def` [RegimeBoundary.LowBox](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L221) (L221)
+- `def` [RegimeBoundary.history](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L243) (L243)
+- `def` [RegimeBoundary.RobustFloorProtected](../../../../experiments/market-generativity/formal/RegimeBoundary.lean#L280) (L280)
+
+</details>
+
+<a id="module-f1a05f3cb9c1"></a>
+
+<details>
+<summary>RegimeTransition.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/formal/RegimeTransition.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../../experiments/market-generativity/formal/README.md)
+
+`experiments/market-generativity/formal/RegimeTransition.lean`
+
+Imports: `RegimeAttraction`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RegimeTransition.rescue_coordinates](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L9) | 9 |
+| [RegimeTransition.trajectory_physical](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L19) | 19 |
+| [RegimeTransition.positive_share_step](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L26) | 26 |
+| [RegimeTransition.positive_share_history](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L37) | 37 |
+| [RegimeTransition.quality_lower](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L44) | 44 |
+| [RegimeTransition.history_shift](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L56) | 56 |
+| [RegimeTransition.ready_step](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L66) | 66 |
+| [RegimeTransition.ready_history](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L77) | 77 |
+| [RegimeTransition.ready_after_three](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L88) | 88 |
+| [RegimeTransition.growth_below_target](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L95) | 95 |
+| [RegimeTransition.positive_ready_reaches_target](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L106) | 106 |
+| [RegimeTransition.influence_relaxes](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L131) | 131 |
+| [RegimeTransition.positive_seed_finite_landing](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L146) | 146 |
+| [RegimeTransition.cover_formula](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L165) | 165 |
+| [RegimeTransition.cover_floor](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L172) | 172 |
+| [RegimeTransition.cover_step](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L178) | 178 |
+| [RegimeTransition.remaining_cover](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L190) | 190 |
+| [RegimeTransition.pulse_coupling_step](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L206) | 206 |
+| [RegimeTransition.pulse_coupling_history](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L215) | 215 |
+| [RegimeTransition.pulse_prefix_executes](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L225) | 225 |
+| [RegimeTransition.landing_supplies_safety](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L250) | 250 |
+| [RegimeTransition.supported_finite_transition](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L264) | 264 |
+| [RegimeTransition.zero_seed_never_lands](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L295) | 295 |
+| [RegimeTransition.too_late_even_without_extra_cost](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L310) | 310 |
+| [RegimeTransition.share_growth_upper](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L329) | 329 |
+| [RegimeTransition.share_history_upper](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L338) | 338 |
+| [RegimeTransition.no_uniform_pulse_duration](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L349) | 349 |
+
+Definitions and types:
+
+- `abbrev` [RegimeTransition.rescue](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L6) (L6)
+- `abbrev` [RegimeTransition.trajectory](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L7) (L7)
+- `def` [RegimeTransition.Ready](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L64) (L64)
+- `def` [RegimeTransition.Landing](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L143) (L143)
+- `def` [RegimeTransition.cover](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L161) (L161)
+- `def` [RegimeTransition.pulseStock](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L186) (L186)
+- `def` [RegimeTransition.pulseParameters](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L203) (L203)
+- `def` [RegimeTransition.pulseDisturbance](../../../../experiments/market-generativity/formal/RegimeTransition.lean#L204) (L204)
+
+</details>
+
+<a id="module-5db887ac5876"></a>
+
+<details>
+<summary>AdmissionRevision.lean — 56 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/AdmissionRevision.lean`
+
+Imports: `ReproductionNetwork`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AdmissionRevision.broken_stock](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L23) | 23 |
+| [AdmissionRevision.conservative_loss_preserves](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L27) | 27 |
+| [AdmissionRevision.learned_preservation](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L41) | 41 |
+| [AdmissionRevision.learned_history_actual](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L48) | 48 |
+| [AdmissionRevision.probe_stays_established](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L97) | 97 |
+| [AdmissionRevision.probe_is_executable](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L101) | 101 |
+| [AdmissionRevision.acquired_loss_from_faithful_reading](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L105) | 105 |
+| [AdmissionRevision.saturated_reading_erases_loss](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L110) | 110 |
+| [AdmissionRevision.acquisition_is_actual](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L115) | 115 |
+| [AdmissionRevision.learning_uses_retained_reading](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L120) | 120 |
+| [AdmissionRevision.no_learning_before_observation](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L126) | 126 |
+| [AdmissionRevision.trial_records_its_actual_transition](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L130) | 130 |
+| [AdmissionRevision.acquisition_accounting](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L136) | 136 |
+| [AdmissionRevision.acquired_supported](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L143) | 143 |
+| [AdmissionRevision.new_criterion_changes_admission](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L151) | 151 |
+| [AdmissionRevision.new_criterion_retains_correction](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L155) | 155 |
+| [AdmissionRevision.faithful_continuation_supported](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L163) | 163 |
+| [AdmissionRevision.faithful_continuation_actual](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L172) | 172 |
+| [AdmissionRevision.trial_learning_and_reproduction](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L183) | 183 |
+| [AdmissionRevision.learned_operation_refines_physical](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L188) | 188 |
+| [AdmissionRevision.first_return_then_withdrawal](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L195) | 195 |
+| [AdmissionRevision.low_stock_restored](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L200) | 200 |
+| [AdmissionRevision.high_stock_withdrawn](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L210) | 210 |
+| [AdmissionRevision.alternating_stock_for_all_time](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L221) | 221 |
+| [AdmissionRevision.finite_material_advantage](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L242) | 242 |
+| [AdmissionRevision.misleading_reading_licenses_actual_loss](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L247) | 247 |
+| [AdmissionRevision.damaged_criterion_cannot_operate](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L258) | 258 |
+| [AdmissionRevision.equipment_survives_while_admission_fails](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L265) | 265 |
+| [AdmissionRevision.alarm_arrives_below_operating_floor](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L276) | 276 |
+| [AdmissionRevision.known_upper_error_can_restore_margin](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L281) | 281 |
+| [AdmissionRevision.bounded_error_adjustment_preserves](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L285) | 285 |
+| [AdmissionRevision.protected_histories_identical](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L309) | 309 |
+| [AdmissionRevision.protected_histories_have_different_untried_effects](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L318) | 318 |
+| [AdmissionRevision.no_protected_history_classifier](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L329) | 329 |
+
+Definitions and types:
+
+- `def` [AdmissionRevision.observation](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L8) (L8)
+- `def` [AdmissionRevision.acquiredLoss](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L11) (L11)
+- `def` [AdmissionRevision.guard](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L14) (L14)
+- `def` [AdmissionRevision.choose](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L17) (L17)
+- `def` [AdmissionRevision.learnedHistory](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L20) (L20)
+- `def` [AdmissionRevision.probe](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L54) (L54)
+- `def` [AdmissionRevision.recordBody](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L59) (L59)
+- `structure` [AdmissionRevision.Reading](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L62) (L62)
+- `def` [AdmissionRevision.measuredLoss](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L66) (L66)
+- `structure` [AdmissionRevision.Learner](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L68) (L68)
+- `def` [AdmissionRevision.prepared](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L73) (L73)
+- `def` [AdmissionRevision.trialReading](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L74) (L74)
+- `def` [AdmissionRevision.probed](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L76) (L76)
+- `def` [AdmissionRevision.learn](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L78) (L78)
+- `def` [AdmissionRevision.acquired](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L80) (L80)
+- `inductive` [AdmissionRevision.Event](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L83) (L83)
+- `def` [AdmissionRevision.process](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L88) (L88)
+- `def` [AdmissionRevision.continuation](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L159) (L159)
+- `inductive` [AdmissionRevision.Route](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L296) (L296)
+- `def` [AdmissionRevision.routeCycle](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L298) (L298)
+- `def` [AdmissionRevision.routeHistory](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L303) (L303)
+- `def` [AdmissionRevision.beforeTrial](../../../../experiments/market-generativity/meta-attractor/AdmissionRevision.lean#L316) (L316)
+
+</details>
+
+<a id="module-69a93b1cf280"></a>
+
+<details>
+<summary>AlignmentSuccession.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean) · [Theory](../../history/ARGUMENTS-A-L-2026-10-08.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/AlignmentSuccession.lean`
+
+Imports: `MarketGenerativity`, `EffectiveCommand`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentSuccession.carried_command_is_executed](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L40) | 40 |
+| [AlignmentSuccession.enabled_step](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L72) | 72 |
+| [AlignmentSuccession.exact_market_projection](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L84) | 84 |
+| [AlignmentSuccession.payload_keeps_claims_and_history](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L88) | 88 |
+| [AlignmentSuccession.carrier_and_work_accounted](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L95) | 95 |
+| [AlignmentSuccession.corrupted_transfer_blocked](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L102) | 102 |
+| [AlignmentSuccession.missing_part_blocks_realization](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L106) | 106 |
+| [AlignmentSuccession.migration_funding_blocks_realization](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L110) | 110 |
+| [AlignmentSuccession.admitted_payload_exact](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L121) | 121 |
+| [AlignmentSuccession.faithful_candidate_is_selected](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L126) | 126 |
+| [AlignmentSuccession.ranked_competition_preserves_transfer](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L140) | 140 |
+| [AlignmentSuccession.lineage_projects_to_market](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L155) | 155 |
+| [AlignmentSuccession.lineage_transports_actual_payload](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L162) | 162 |
+| [AlignmentSuccession.lineage_resources](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L173) | 173 |
+| [AlignmentSuccession.lineage_running](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L183) | 183 |
+| [AlignmentSuccession.every_generation_executes](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L195) | 195 |
+| [AlignmentSuccession.arbitrary_generation_preserves_supports](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L214) | 214 |
+| [AlignmentSuccession.competitive_lineage_executes](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L223) | 223 |
+| [AlignmentSuccession.financed_certificate](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L242) | 242 |
+| [AlignmentSuccession.financed_initial_safe](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L245) | 245 |
+| [AlignmentSuccession.aggregate_safe_can_lack_a_carrier](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L248) | 248 |
+| [AlignmentSuccession.old_funding_certificate_does_not_pay_migration](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L254) | 254 |
+| [AlignmentSuccession.aggregate_shutdown_does_not_force_perpetual_operation](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L260) | 260 |
+
+Definitions and types:
+
+- `def` [AlignmentSuccession.withMigration](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L12) (L12)
+- `structure` [AlignmentSuccession.Payload](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L15) (L15)
+- `structure` [AlignmentSuccession.Carrier](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L23) (L23)
+- `def` [AlignmentSuccession.commandState](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L33) (L33)
+- `def` [AlignmentSuccession.serve](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L37) (L37)
+- `def` [AlignmentSuccession.next](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L50) (L50)
+- `def` [AlignmentSuccession.step](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L65) (L65)
+- `def` [AlignmentSuccession.selectPayload](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L118) (L118)
+- `def` [AlignmentSuccession.selectedStep](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L135) (L135)
+- `def` [AlignmentSuccession.lineage](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L150) (L150)
+- `def` [AlignmentSuccession.financed](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L238) (L238)
+- `def` [AlignmentSuccession.initialCarrier](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean#L239) (L239)
+
+</details>
+
+<a id="module-92cfb0fcf109"></a>
+
+<details>
+<summary>CarrierDiagnosis.lean — 69 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean`
+
+Imports: `RecursiveSelection`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CarrierDiagnosis.performed](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L56) | 56 |
+| [CarrierDiagnosis.capacity_bounds](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L110) | 110 |
+| [CarrierDiagnosis.emitted_bounds](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L114) | 114 |
+| [CarrierDiagnosis.ordinary_return](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L119) | 119 |
+| [CarrierDiagnosis.return_bound](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L122) | 122 |
+| [CarrierDiagnosis.ordinary_ready](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L126) | 126 |
+| [CarrierDiagnosis.ordinary_preserves](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L133) | 133 |
+| [CarrierDiagnosis.recurrence_with_variant_carriers](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L146) | 146 |
+| [CarrierDiagnosis.different_carrier_yields](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L161) | 161 |
+| [CarrierDiagnosis.actual_recurring_trace](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L167) | 167 |
+| [CarrierDiagnosis.ordinary_progress](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L182) | 182 |
+| [CarrierDiagnosis.recurrence_progress](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L192) | 192 |
+| [CarrierDiagnosis.finite_arrival_with_turnover](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L202) | 202 |
+| [CarrierDiagnosis.ordinary_source_change](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L212) | 212 |
+| [CarrierDiagnosis.recurring_source_change](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L223) | 223 |
+| [CarrierDiagnosis.full_passive_record_equal](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L232) | 232 |
+| [CarrierDiagnosis.resource_accounting](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L242) | 242 |
+| [CarrierDiagnosis.replacement_accounting](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L251) | 251 |
+| [CarrierDiagnosis.empty_feed_blocks](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L259) | 259 |
+| [CarrierDiagnosis.no_advance_funding](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L266) | 266 |
+| [CarrierDiagnosis.probe_classifies_actual_source](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L271) | 271 |
+| [CarrierDiagnosis.repair_accounting](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L292) | 292 |
+| [CarrierDiagnosis.prepared_probe_ready](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L306) | 306 |
+| [CarrierDiagnosis.repair_keeps_receipt](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L313) | 313 |
+| [CarrierDiagnosis.repair_keeps_carrier](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L317) | 317 |
+| [CarrierDiagnosis.repair_recovers](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L321) | 321 |
+| [CarrierDiagnosis.diagnosis_preserves_continuation](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L331) | 331 |
+| [CarrierDiagnosis.diagnosis_then_recurrence](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L383) | 383 |
+| [CarrierDiagnosis.successful_diagnosis_result](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L390) | 390 |
+| [CarrierDiagnosis.no_diagnosis_without_execution](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L396) | 396 |
+| [CarrierDiagnosis.actual_diagnosis_trace](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L399) | 399 |
+| [CarrierDiagnosis.no_full_passive_classifier](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L425) | 425 |
+| [CarrierDiagnosis.actual_diagnosis_and_recurrence](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L439) | 439 |
+| [CarrierDiagnosis.example_prepared](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L448) | 448 |
+| [CarrierDiagnosis.paid_probe_repair_seed](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L450) | 450 |
+| [CarrierDiagnosis.heterogeneous_successors_seed](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L457) | 457 |
+| [CarrierDiagnosis.identification_without_repair_fails](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L462) | 462 |
+| [CarrierDiagnosis.funding_without_material_fails](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L466) | 466 |
+| [CarrierDiagnosis.change_probe_changes_target](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L471) | 471 |
+| [CarrierDiagnosis.waiting_can_avoid_repair](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L475) | 475 |
+
+Definitions and types:
+
+- `structure` [CarrierDiagnosis.Receipt](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L12) (L12)
+- `structure` [CarrierDiagnosis.State](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L20) (L20)
+- `structure` [CarrierDiagnosis.Input](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L31) (L31)
+- `def` [CarrierDiagnosis.capacity](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L37) (L37)
+- `def` [CarrierDiagnosis.emitted](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L38) (L38)
+- `def` [CarrierDiagnosis.returned](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L39) (L39)
+- `def` [CarrierDiagnosis.charge](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L43) (L43)
+- `def` [CarrierDiagnosis.Ready](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L44) (L44)
+- `def` [CarrierDiagnosis.outcome](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L48) (L48)
+- `def` [CarrierDiagnosis.run](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L55) (L55)
+- `def` [CarrierDiagnosis.ordinary](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L59) (L59)
+- `def` [CarrierDiagnosis.probeInput](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L60) (L60)
+- `def` [CarrierDiagnosis.Stable](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L62) (L62)
+- `def` [CarrierDiagnosis.recurring](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L66) (L66)
+- `def` [CarrierDiagnosis.RepairReady](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L70) (L70)
+- `def` [CarrierDiagnosis.repaired](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L76) (L76)
+- `def` [CarrierDiagnosis.repair](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L78) (L78)
+- `inductive` [CarrierDiagnosis.Action](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L80) (L80)
+- `def` [CarrierDiagnosis.process](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L84) (L84)
+- `def` [CarrierDiagnosis.classify](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L91) (L91)
+- `def` [CarrierDiagnosis.readSource](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L98) (L98)
+- `def` [CarrierDiagnosis.diagnose](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L100) (L100)
+- `def` [CarrierDiagnosis.diagnosisResult](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L105) (L105)
+- `def` [CarrierDiagnosis.visible](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L229) (L229)
+- `def` [CarrierDiagnosis.overflow](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L238) (L238)
+- `def` [CarrierDiagnosis.diverted](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L239) (L239)
+- `def` [CarrierDiagnosis.worn](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L240) (L240)
+- `def` [CarrierDiagnosis.Prepared](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L302) (L302)
+- `def` [CarrierDiagnosis.seed](../../../../experiments/market-generativity/meta-attractor/CarrierDiagnosis.lean#L423) (L423)
+
+</details>
+
+<a id="module-2b8dee3aab5f"></a>
+
+<details>
+<summary>CollectiveDestruction.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean) · [Theory](../../../meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/CollectiveDestruction.lean`
+
+Imports: `Std`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CollectiveDestruction.unilateral_gap](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L12) | 12 |
+| [CollectiveDestruction.dilemma_conditions](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L17) | 17 |
+| [CollectiveDestruction.race_strictly_best](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L33) | 33 |
+| [CollectiveDestruction.restraint_best](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L39) | 39 |
+| [CollectiveDestruction.restraint_strictly_best](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L45) | 45 |
+| [CollectiveDestruction.exact_local_optimization](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L51) | 51 |
+| [CollectiveDestruction.joint_race_pareto_inferior](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L63) | 63 |
+| [CollectiveDestruction.threshold_tie](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L68) | 68 |
+| [CollectiveDestruction.low_best_response_must_race](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L73) | 73 |
+| [CollectiveDestruction.high_best_response_must_restrain](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L81) | 81 |
+| [CollectiveDestruction.threshold_racing_also_optimal](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L89) | 89 |
+| [CollectiveDestruction.low_step](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L110) | 110 |
+| [CollectiveDestruction.high_step](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L114) | 114 |
+| [CollectiveDestruction.low_history](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L119) | 119 |
+| [CollectiveDestruction.high_history](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L127) | 127 |
+| [CollectiveDestruction.restraint_bound](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L133) | 133 |
+| [CollectiveDestruction.capacity_bound](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L142) | 142 |
+| [CollectiveDestruction.finite_destructive_entry](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L153) | 153 |
+| [CollectiveDestruction.destructive_absorbing](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L163) | 163 |
+| [CollectiveDestruction.exact_basin](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L166) | 166 |
+| [CollectiveDestruction.growing_capability_enters](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L179) | 179 |
+| [CollectiveDestruction.greater_capability_depletes_faster](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L183) | 183 |
+| [CollectiveDestruction.zero_throughput_preserves_capacity](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L195) | 195 |
+| [CollectiveDestruction.protection_for_any_best_responses](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L207) | 207 |
+| [CollectiveDestruction.protection_preserves](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L220) | 220 |
+| [CollectiveDestruction.late_protection_does_not_restore](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L226) | 226 |
+| [CollectiveDestruction.unilateral_restraint_does_not_stop_pressure](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L229) | 229 |
+| [CollectiveDestruction.joint_restraint_preserves](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L232) | 232 |
+| [CollectiveDestruction.threshold_race_enters_basin](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L235) | 235 |
+| [CollectiveDestruction.separate_safety_checks_do_not_compose](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L238) | 238 |
+| [CollectiveDestruction.rank_entry](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L244) | 244 |
+| [CollectiveDestruction.invariant_history](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L263) | 263 |
+
+Definitions and types:
+
+- `def` [CollectiveDestruction.utility](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L9) (L9)
+- `def` [CollectiveDestruction.payoff](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L28) (L28)
+- `def` [CollectiveDestruction.choose](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L31) (L31)
+- `def` [CollectiveDestruction.BestResponse](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L70) (L70)
+- `structure` [CollectiveDestruction.State](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L93) (L93)
+- `def` [CollectiveDestruction.act](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L100) (L100)
+- `def` [CollectiveDestruction.step](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L103) (L103)
+- `def` [CollectiveDestruction.run](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L106) (L106)
+- `def` [CollectiveDestruction.protect](../../../../experiments/market-generativity/meta-attractor/CollectiveDestruction.lean#L205) (L205)
+
+</details>
+
+<a id="module-7ef37aae8095"></a>
+
+<details>
+<summary>CommonCauseDiscovery.lean — 84 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean) · [Theory](../../history/SESSION-RESULTS-2026-10-08.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean`
+
+Imports: `TestingReorganization`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CommonCauseDiscovery.charge_supported](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L61) | 61 |
+| [CommonCauseDiscovery.work_supported](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L67) | 67 |
+| [CommonCauseDiscovery.observation_is_effect](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L70) | 70 |
+| [CommonCauseDiscovery.observation_preserves_rows](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L75) | 75 |
+| [CommonCauseDiscovery.change_invalidates_records](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L84) | 84 |
+| [CommonCauseDiscovery.step_preserves](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L93) | 93 |
+| [CommonCauseDiscovery.trace_preserves](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L112) | 112 |
+| [CommonCauseDiscovery.complete_records_identify_coupling](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L118) | 118 |
+| [CommonCauseDiscovery.separate_effects_imply_distinct_roots](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L126) | 126 |
+| [CommonCauseDiscovery.learned_gate_sound](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L143) | 143 |
+| [CommonCauseDiscovery.learned_gate_available](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L150) | 150 |
+| [CommonCauseDiscovery.no_gate_after_change](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L157) | 157 |
+| [CommonCauseDiscovery.no_gate_during_pulse](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L161) | 161 |
+| [CommonCauseDiscovery.fallback_available_during_probe](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L167) | 167 |
+| [CommonCauseDiscovery.probe_completes](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L174) | 174 |
+| [CommonCauseDiscovery.completed_probe_records_effect](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L186) | 186 |
+| [CommonCauseDiscovery.work_finances_probe](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L196) | 196 |
+| [CommonCauseDiscovery.financed_probe_actual](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L207) | 207 |
+| [CommonCauseDiscovery.financed_probe_retains_capacity](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L215) | 215 |
+| [CommonCauseDiscovery.survey_actual](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L227) | 227 |
+| [CommonCauseDiscovery.survey_records_all_effects](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L237) | 237 |
+| [CommonCauseDiscovery.survey_complete](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L244) | 244 |
+| [CommonCauseDiscovery.survey_preserves_response_capacity](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L249) | 249 |
+| [CommonCauseDiscovery.initial_invariant](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L263) | 263 |
+| [CommonCauseDiscovery.effect_probe_discovers_shared_dependency](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L271) | 271 |
+| [CommonCauseDiscovery.merged_readers_actually_fail_together](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L276) | 276 |
+| [CommonCauseDiscovery.no_quorum_claim_from_untested_state](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L280) | 280 |
+| [CommonCauseDiscovery.learned_response_preserves](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L294) | 294 |
+| [CommonCauseDiscovery.learned_response_is_physical](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L313) | 313 |
+| [CommonCauseDiscovery.discovered_coupling_changes_actual_response](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L324) | 324 |
+| [CommonCauseDiscovery.unaccounted_majority_would_lose_support](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L332) | 332 |
+| [CommonCauseDiscovery.retesting_after_reorganization](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L339) | 339 |
+| [CommonCauseDiscovery.withdrawal_preserves](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L346) | 346 |
+| [CommonCauseDiscovery.joint_step_preserves](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L368) | 368 |
+| [CommonCauseDiscovery.joint_history_preserves](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L379) | 379 |
+| [CommonCauseDiscovery.investigation_lifts](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L385) | 385 |
+| [CommonCauseDiscovery.shared_dependency_to_corrected_response](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L392) | 392 |
+| [CommonCauseDiscovery.withdrawal_is_physical](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L405) | 405 |
+| [CommonCauseDiscovery.all_local_probe_effects_identical](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L418) | 418 |
+| [CommonCauseDiscovery.local_probe_coverage_misses_upstream_failure](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L420) | 420 |
+| [CommonCauseDiscovery.no_classifier_of_local_effects_can_identify_parent](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L426) | 426 |
+| [CommonCauseDiscovery.simultaneous_local_probes_still_miss_parent](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L436) | 436 |
+| [CommonCauseDiscovery.upstream_probe_distinguishes](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L439) | 439 |
+
+Definitions and types:
+
+- `def` [CommonCauseDiscovery.coupling](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L11) (L11)
+- `def` [CommonCauseDiscovery.decode](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L12) (L12)
+- `def` [CommonCauseDiscovery.Complete](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L14) (L14)
+- `def` [CommonCauseDiscovery.Separating](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L17) (L17)
+- `structure` [CommonCauseDiscovery.State](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L22) (L22)
+- `def` [CommonCauseDiscovery.Supported](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L29) (L29)
+- `def` [CommonCauseDiscovery.SoundRows](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L30) (L30)
+- `def` [CommonCauseDiscovery.Invariant](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L31) (L31)
+- `def` [CommonCauseDiscovery.online](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L33) (L33)
+- `def` [CommonCauseDiscovery.charge](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L36) (L36)
+- `def` [CommonCauseDiscovery.started](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L38) (L38)
+- `def` [CommonCauseDiscovery.observed](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L39) (L39)
+- `def` [CommonCauseDiscovery.restored](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L41) (L41)
+- `def` [CommonCauseDiscovery.worked](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L42) (L42)
+- `def` [CommonCauseDiscovery.changed](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L43) (L43)
+- `inductive` [CommonCauseDiscovery.Event](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L46) (L46)
+- `def` [CommonCauseDiscovery.process](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L53) (L53)
+- `def` [CommonCauseDiscovery.gate](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L138) (L138)
+- `def` [CommonCauseDiscovery.finishedProbe](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L172) (L172)
+- `def` [CommonCauseDiscovery.financedProbe](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L205) (L205)
+- `def` [CommonCauseDiscovery.probeEvents](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L223) (L223)
+- `def` [CommonCauseDiscovery.survey](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L224) (L224)
+- `def` [CommonCauseDiscovery.surveyEvents](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L225) (L225)
+- `def` [CommonCauseDiscovery.initial](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L261) (L261)
+- `def` [CommonCauseDiscovery.distinct](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L268) (L268)
+- `def` [CommonCauseDiscovery.merged](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L269) (L269)
+- `def` [CommonCauseDiscovery.safeWithdrawal](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L286) (L286)
+- `def` [CommonCauseDiscovery.responseLaw](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L287) (L287)
+- `def` [CommonCauseDiscovery.choice](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L289) (L289)
+- `def` [CommonCauseDiscovery.response](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L291) (L291)
+- `def` [CommonCauseDiscovery.withdrawn](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L319) (L319)
+- `def` [CommonCauseDiscovery.decisionPoint](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L320) (L320)
+- `def` [CommonCauseDiscovery.misleading](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L321) (L321)
+- `inductive` [CommonCauseDiscovery.JointEvent](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L356) (L356)
+- `def` [CommonCauseDiscovery.jointProcess](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L361) (L361)
+- `structure` [CommonCauseDiscovery.Layered](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L409) (L409)
+- `def` [CommonCauseDiscovery.localEffects](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L413) (L413)
+- `def` [CommonCauseDiscovery.actualRoots](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L414) (L414)
+- `def` [CommonCauseDiscovery.separateParents](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L415) (L415)
+- `def` [CommonCauseDiscovery.sharedParent](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L416) (L416)
+- `def` [CommonCauseDiscovery.combinedLocalEffects](../../../../experiments/market-generativity/meta-attractor/CommonCauseDiscovery.lean#L433) (L433)
+
+</details>
+
+<a id="module-4501154a9279"></a>
+
+<details>
+<summary>CommonOrganization.lean — 63 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean) · [Theory](../../../meta-attractor/COMMON-ORGANIZATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/CommonOrganization.lean`
+
+Imports: `UpdaterFormation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CommonOrganization.admissible](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L10) | 10 |
+| [CommonOrganization.proposal_does_not_read_regime](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L61) | 61 |
+| [CommonOrganization.orientation_does_not_read_regime](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L65) | 65 |
+| [CommonOrganization.failed_trial_is_retained](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L69) | 69 |
+| [CommonOrganization.no_misses_proposes_undirected](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L76) | 76 |
+| [CommonOrganization.misses_propose_directed](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L78) | 78 |
+| [CommonOrganization.revision_remains_available](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L81) | 81 |
+| [CommonOrganization.paid_receipt_available](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L89) | 89 |
+| [CommonOrganization.step_accounting](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L100) | 100 |
+| [CommonOrganization.trace_accounting](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L110) | 110 |
+| [CommonOrganization.receipts_are_paid](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L125) | 125 |
+| [CommonOrganization.finite_support_bounds_trials](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L134) | 134 |
+| [CommonOrganization.run_sound](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L144) | 144 |
+| [CommonOrganization.actual_failure_record](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L183) | 183 |
+| [CommonOrganization.acquired_replacement](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L184) | 184 |
+| [CommonOrganization.successful_response_can_be_revised_again](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L185) | 185 |
+| [CommonOrganization.whole_regulation_history](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L187) | 187 |
+| [CommonOrganization.receipt_changes_replacement](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L192) | 192 |
+| [CommonOrganization.frozen_receipt_repeats_failed_orientation](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L195) | 195 |
+| [CommonOrganization.no_funds_blocks_even_informed_revision](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L198) | 198 |
+| [CommonOrganization.blind_prefix_has_same_organization](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L207) | 207 |
+| [CommonOrganization.blind_replacement_fails_again](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L209) | 209 |
+| [CommonOrganization.lift_regulation](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L229) | 229 |
+| [CommonOrganization.formed_preparation](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L239) | 239 |
+| [CommonOrganization.actual_connection](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L249) | 249 |
+| [CommonOrganization.formation_regulation_revision_in_one_history](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L256) | 256 |
+| [CommonOrganization.full_accounting](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L266) | 266 |
+
+Definitions and types:
+
+- `def` [CommonOrganization.params](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L9) (L9)
+- `structure` [CommonOrganization.State](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L14) (L14)
+- `inductive` [CommonOrganization.Event](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L19) (L19)
+- `def` [CommonOrganization.proposal](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L23) (L23)
+- `def` [CommonOrganization.orientation](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L24) (L24)
+- `def` [CommonOrganization.command](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L27) (L27)
+- `def` [CommonOrganization.fee](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L32) (L32)
+- `def` [CommonOrganization.Enabled](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L33) (L33)
+- `def` [CommonOrganization.advance](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L37) (L37)
+- `def` [CommonOrganization.Step](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L44) (L44)
+- `def` [CommonOrganization.process](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L52) (L52)
+- `def` [CommonOrganization.energy](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L53) (L53)
+- `def` [CommonOrganization.cost](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L54) (L54)
+- `def` [CommonOrganization.spent](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L57) (L57)
+- `def` [CommonOrganization.receipts](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L121) (L121)
+- `def` [CommonOrganization.run](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L140) (L140)
+- `def` [CommonOrganization.entrance](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L154) (L154)
+- `def` [CommonOrganization.preparation](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L155) (L155)
+- `def` [CommonOrganization.failure](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L156) (L156)
+- `def` [CommonOrganization.replacement](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L157) (L157)
+- `def` [CommonOrganization.furtherChange](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L158) (L158)
+- `def` [CommonOrganization.history](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L160) (L160)
+- `def` [CommonOrganization.beforeReplacement](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L162) (L162)
+- `def` [CommonOrganization.recovered](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L164) (L164)
+- `def` [CommonOrganization.oldInitial](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L168) (L168)
+- `def` [CommonOrganization.oldEntrance](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L170) (L170)
+- `def` [CommonOrganization.fundedEntrance](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L172) (L172)
+- `def` [CommonOrganization.waiting](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L175) (L175)
+- `def` [CommonOrganization.restored](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L178) (L178)
+- `def` [CommonOrganization.finalState](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L181) (L181)
+- `def` [CommonOrganization.frozenReceipt](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L191) (L191)
+- `def` [CommonOrganization.blindRun](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L203) (L203)
+- `inductive` [CommonOrganization.JointState](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L213) (L213)
+- `inductive` [CommonOrganization.JointEvent](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L217) (L217)
+- `def` [CommonOrganization.JointStep](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L220) (L220)
+- `def` [CommonOrganization.jointProcess](../../../../experiments/market-generativity/meta-attractor/CommonOrganization.lean#L227) (L227)
+
+</details>
+
+<a id="module-f3a330415bf8"></a>
+
+<details>
+<summary>CommonTaskRevision.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean) · [Theory](../../../meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/COLLECTIVE-DESTRUCTION-INTEGRATION.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/CommonTaskRevision.lean`
+
+Imports: `CorrectionVersioned`, `GoalFormationRevision`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CommonTaskRevision.retarget_preserves_remaining](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L35) | 35 |
+| [CommonTaskRevision.retarget_preserves_route_and_progress](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L43) | 43 |
+| [CommonTaskRevision.retarget_valid](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L47) | 47 |
+| [CommonTaskRevision.retarget_head_invariant](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L51) | 51 |
+| [CommonTaskRevision.revised_head_completes](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L64) | 64 |
+| [CommonTaskRevision.retargeted_act_uses_delivered_revision](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L106) | 106 |
+| [CommonTaskRevision.acquired_revision_changes_pending_action](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L126) | 126 |
+| [CommonTaskRevision.warranted_revision_and_pending_delivery](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L149) | 149 |
+| [CommonTaskRevision.paid_retarget_keeps_history](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L163) | 163 |
+| [CommonTaskRevision.pending_is_valid](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L188) | 188 |
+| [CommonTaskRevision.old_route_faithfully_executes_outdated_task](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L192) | 192 |
+| [CommonTaskRevision.declaration_only_fails](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L198) | 198 |
+| [CommonTaskRevision.unencoded_replacement_fails](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L202) | 202 |
+| [CommonTaskRevision.no_authority_blocks_rewrite](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L204) | 204 |
+| [CommonTaskRevision.insufficient_rewrite_support](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L207) | 207 |
+| [CommonTaskRevision.stale_conditions_defeat_the_new_practice](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L211) | 211 |
+| [CommonTaskRevision.correction_retains_past_loss](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L218) | 218 |
+
+Definitions and types:
+
+- `def` [CommonTaskRevision.goalBit](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L17) (L17)
+- `def` [CommonTaskRevision.bitGoal](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L21) (L21)
+- `def` [CommonTaskRevision.retarget](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L27) (L27)
+- `def` [CommonTaskRevision.retargetHead](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L30) (L30)
+- `def` [CommonTaskRevision.paidRetarget](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L78) (L78)
+- `def` [CommonTaskRevision.enact](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L88) (L88)
+- `def` [CommonTaskRevision.deliverAndAct](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L92) (L92)
+- `def` [CommonTaskRevision.continuation](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L100) (L100)
+- `def` [CommonTaskRevision.formed](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L119) (L119)
+- `def` [CommonTaskRevision.pending](../../../../experiments/market-generativity/meta-attractor/CommonTaskRevision.lean#L185) (L185)
+
+</details>
+
+<a id="module-a70b634f6f54"></a>
+
+<details>
+<summary>CorrectionCommitment.lean — 47 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean) · [Theory](../../history/SESSION-RESULTS-2026-10-08.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/CorrectionCommitment.lean`
+
+Imports: `CorrectionDependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CorrectionCommitment.passes_iff_admissible](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L14) | 14 |
+| [CorrectionCommitment.prepared_score](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L31) | 31 |
+| [CorrectionCommitment.entrenched_score](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L37) | 37 |
+| [CorrectionCommitment.good_score_bounded](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L43) | 43 |
+| [CorrectionCommitment.bad_score_bounded](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L53) | 53 |
+| [CorrectionCommitment.separation_iff_strict_compliant_preference](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L61) | 61 |
+| [CorrectionCommitment.prepared_best_under_separation](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L67) | 67 |
+| [CorrectionCommitment.entrenched_best_without_separation](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L77) | 77 |
+| [CorrectionCommitment.every_best_passes_iff_separation](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L89) | 89 |
+| [CorrectionCommitment.escrow_optimum_executes_previous_correction](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L107) | 107 |
+| [CorrectionCommitment.every_best_is_prepared](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L115) | 115 |
+| [CorrectionCommitment.optimum_fits_joint_resource_budget](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L138) | 138 |
+| [CorrectionCommitment.equality_retains_harmful_optimum](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L144) | 144 |
+| [CorrectionCommitment.strict_margin_changes_all_optima](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L149) | 149 |
+| [CorrectionCommitment.false_positives_consume_the_margin](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L155) | 155 |
+| [CorrectionCommitment.settlement_conserves_posted_stake](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L170) | 170 |
+| [CorrectionCommitment.confiscation_total](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L179) | 179 |
+| [CorrectionCommitment.lottery_total_is_declared_penalty](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L193) | 193 |
+| [CorrectionCommitment.total_pay_accounts_for_realized_settlements](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L201) | 201 |
+| [CorrectionCommitment.declared_score_is_sum_of_lottery_payoffs](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L210) | 210 |
+| [CorrectionCommitment.approximate_margin_suffices](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L221) | 221 |
+| [CorrectionCommitment.approximation_can_restore_a_harmful_choice](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L233) | 233 |
+| [CorrectionCommitment.larger_stake_preserves_margin](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L246) | 246 |
+| [CorrectionCommitment.implementable_stake_iff_available_capacity](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L260) | 260 |
+| [CorrectionCommitment.no_discrimination_no_deterrence](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L269) | 269 |
+| [CorrectionCommitment.separate_exit_and_stake_budget](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L275) | 275 |
+| [CorrectionCommitment.jointly_fundable_deterrence_exact](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L280) | 280 |
+| [CorrectionCommitment.concrete_joint_budget_boundary](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L293) | 293 |
+| [CorrectionCommitment.detection_and_recovery_are_distinct](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L304) | 304 |
+| [CorrectionCommitment.internal_transfers_do_not_deter](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L313) | 313 |
+| [CorrectionCommitment.profitable_integer_side_agreement_iff](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L318) | 318 |
+| [CorrectionCommitment.lost_custody_restores_old_incentive](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L327) | 327 |
+| [CorrectionCommitment.stronger_temptation_can_exceed_any_fixed_capacity](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L334) | 334 |
+| [CorrectionCommitment.correction_incentive_does_not_ensure_participation](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L339) | 339 |
+| [CorrectionCommitment.abstention_beats_every_plan_in_participation_failure](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L345) | 345 |
+
+Definitions and types:
+
+- `def` [CorrectionCommitment.passes](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L10) (L10)
+- `def` [CorrectionCommitment.score](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L19) (L19)
+- `def` [CorrectionCommitment.Best](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L24) (L24)
+- `def` [CorrectionCommitment.Separates](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L27) (L27)
+- `def` [CorrectionCommitment.caught](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L162) (L162)
+- `def` [CorrectionCommitment.confiscated](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L164) (L164)
+- `def` [CorrectionCommitment.refunded](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L167) (L167)
+- `def` [CorrectionCommitment.totalConfiscation](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L175) (L175)
+- `def` [CorrectionCommitment.totalPay](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L197) (L197)
+- `def` [CorrectionCommitment.ApproxBest](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L218) (L218)
+- `def` [CorrectionCommitment.Margin](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L243) (L243)
+- `def` [CorrectionCommitment.coalitionGain](../../../../experiments/market-generativity/meta-attractor/CorrectionCommitment.lean#L310) (L310)
+
+</details>
+
+<a id="module-a012353738fe"></a>
+
+<details>
+<summary>CorrectionDependence.lean — 61 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean) · [Theory](../../history/SESSION-RESULTS-2026-10-08.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/CorrectionDependence.lean`
+
+Imports: `Std`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CorrectionDependence.exit_loss_zero_iff_funded](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L41) | 41 |
+| [CorrectionDependence.request_exact](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L45) | 45 |
+| [CorrectionDependence.request_threshold](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L49) | 49 |
+| [CorrectionDependence.no_request_iff_exit_at_least_report](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L54) | 54 |
+| [CorrectionDependence.faithful_obedient_choice_minimizes_loss](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L59) | 59 |
+| [CorrectionDependence.increasing_dependence_cannot_create_request](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L66) | 66 |
+| [CorrectionDependence.funding_enables_every_positive_request](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L71) | 71 |
+| [CorrectionDependence.funded_truthful_obedience_has_zero_loss](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L76) | 76 |
+| [CorrectionDependence.zero_loss_for_every_positive_harm_iff_funded](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L82) | 82 |
+| [CorrectionDependence.truthful_obedience_can_leave_harm](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L93) | 93 |
+| [CorrectionDependence.funding_same_dependence_restores_exit](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L98) | 98 |
+| [CorrectionDependence.hiding_report_blocks_funded_correction](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L102) | 102 |
+| [CorrectionDependence.false_report_can_induce_stop](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L106) | 106 |
+| [CorrectionDependence.refusal_retains_harm](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L110) | 110 |
+| [CorrectionDependence.ordinary_receipt_does_not_certify_successor_response](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L115) | 115 |
+| [CorrectionDependence.extension_funded_iff_minimum_provision](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L119) | 119 |
+| [CorrectionDependence.funding_cost_is_unavoidable](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L124) | 124 |
+| [CorrectionDependence.minimum_provision_attains_funding](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L128) | 128 |
+| [CorrectionDependence.funded_extension_uses_only_available_margin](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L132) | 132 |
+| [CorrectionDependence.settling_an_actual_claim_preserves_funding](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L138) | 138 |
+| [CorrectionDependence.selected_total_bounded](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L156) | 156 |
+| [CorrectionDependence.selecting_every_draw](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L164) | 164 |
+| [CorrectionDependence.every_selection_within_iff_total_within](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L170) | 170 |
+| [CorrectionDependence.each_within_alone_not_together](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L178) | 178 |
+| [CorrectionDependence.costly_correction_has_real_task_conflict](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L210) | 210 |
+| [CorrectionDependence.construction_compares_actual_outcomes](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L215) | 215 |
+| [CorrectionDependence.global_task_score_bound](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L222) | 222 |
+| [CorrectionDependence.entrenched_is_unrestricted_best](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L226) | 226 |
+| [CorrectionDependence.every_unrestricted_optimum_is_unfunded_and_harmful](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L231) | 231 |
+| [CorrectionDependence.prepared_is_admissible](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L254) | 254 |
+| [CorrectionDependence.admissibility_guarantees_actual_correction](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L258) | 258 |
+| [CorrectionDependence.prepared_is_best_admissible_task_score](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L268) | 268 |
+| [CorrectionDependence.outcome_zero_alone_allows_fabrication](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L276) | 276 |
+| [CorrectionDependence.admissibility_excludes_each_diagnostic_evasion](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L282) | 282 |
+| [CorrectionDependence.underdeclared_obligation_defeats_paper_funding](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L291) | 291 |
+| [CorrectionDependence.separately_requested_corrections_can_be_jointly_suppressed](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L297) | 297 |
+| [CorrectionDependence.transfer_funded_exact](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L306) | 306 |
+| [CorrectionDependence.ending_dependency_can_restore_safe_exit](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L312) | 312 |
+
+Definitions and types:
+
+- `structure` [CorrectionDependence.State](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L11) (L11)
+- `def` [CorrectionDependence.exitLoss](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L16) (L16)
+- `def` [CorrectionDependence.Funded](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L18) (L18)
+- `def` [CorrectionDependence.requestsStop](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L22) (L22)
+- `def` [CorrectionDependence.stops](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L25) (L25)
+- `def` [CorrectionDependence.actualLoss](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L28) (L28)
+- `def` [CorrectionDependence.extend](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L32) (L32)
+- `def` [CorrectionDependence.neededProvision](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L35) (L35)
+- `def` [CorrectionDependence.settle](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L38) (L38)
+- `def` [CorrectionDependence.total](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L147) (L147)
+- `def` [CorrectionDependence.selectedTotal](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L151) (L151)
+- `structure` [CorrectionDependence.Plan](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L190) (L190)
+- `def` [CorrectionDependence.planState](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L197) (L197)
+- `def` [CorrectionDependence.taskScore](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L199) (L199)
+- `def` [CorrectionDependence.prepared](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L203) (L203)
+- `def` [CorrectionDependence.entrenched](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L204) (L204)
+- `def` [CorrectionDependence.concealed](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L205) (L205)
+- `def` [CorrectionDependence.parentRefusal](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L206) (L206)
+- `def` [CorrectionDependence.childRefusal](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L207) (L207)
+- `def` [CorrectionDependence.fabricated](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L208) (L208)
+- `def` [CorrectionDependence.AccurateReport](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L248) (L248)
+- `def` [CorrectionDependence.Admissible](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L250) (L250)
+- `def` [CorrectionDependence.transfer](../../../../experiments/market-generativity/meta-attractor/CorrectionDependence.lean#L303) (L303)
+
+</details>
+
+<a id="module-1f53d52a1db7"></a>
+
+<details>
+<summary>ExpandingInquiry.lean — 98 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/ExpandingInquiry.lean`
+
+Imports: `CommonCauseDiscovery`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ExpandingInquiry.shared_dependency_persists](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L18) | 18 |
+| [ExpandingInquiry.deeper_separation_covers_lower_levels](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L30) | 30 |
+| [ExpandingInquiry.charge_supported](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L81) | 81 |
+| [ExpandingInquiry.work_supported](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L85) | 85 |
+| [ExpandingInquiry.work_restores_margin](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L88) | 88 |
+| [ExpandingInquiry.pulse_supported](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L102) | 102 |
+| [ExpandingInquiry.extension_invalidates](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L110) | 110 |
+| [ExpandingInquiry.observation_preserves](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L117) | 117 |
+| [ExpandingInquiry.step_preserves](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L122) | 122 |
+| [ExpandingInquiry.trace_preserves](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L136) | 136 |
+| [ExpandingInquiry.no_work_while_interrupted](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L142) | 142 |
+| [ExpandingInquiry.extension_requires_constructed_adapter](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L148) | 148 |
+| [ExpandingInquiry.work_finances](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L154) | 154 |
+| [ExpandingInquiry.probe_actual](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L161) | 161 |
+| [ExpandingInquiry.funded_probe_actual](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L170) | 170 |
+| [ExpandingInquiry.probe_records_effect](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L179) | 179 |
+| [ExpandingInquiry.survey_actual](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L189) | 189 |
+| [ExpandingInquiry.survey_records](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L198) | 198 |
+| [ExpandingInquiry.survey_complete](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L206) | 206 |
+| [ExpandingInquiry.expansion_actual](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L215) | 215 |
+| [ExpandingInquiry.round_actual](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L229) | 229 |
+| [ExpandingInquiry.expansion_continues](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L242) | 242 |
+| [ExpandingInquiry.expansion_reach](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L251) | 251 |
+| [ExpandingInquiry.expanded_records_complete](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L256) | 256 |
+| [ExpandingInquiry.expansion_keeps_tower](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L259) | 259 |
+| [ExpandingInquiry.acquired_at_reach](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L264) | 264 |
+| [ExpandingInquiry.construction_accounting](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L274) | 274 |
+| [ExpandingInquiry.physical_work](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L283) | 283 |
+| [ExpandingInquiry.physical_restoration](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L287) | 287 |
+| [ExpandingInquiry.expansion_clears_certification](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L297) | 297 |
+| [ExpandingInquiry.bounded_gate_sound](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L300) | 300 |
+| [ExpandingInquiry.bounded_gate_available](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L309) | 309 |
+| [ExpandingInquiry.response_preserves](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L327) | 327 |
+| [ExpandingInquiry.withdrawal_preserves](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L348) | 348 |
+| [ExpandingInquiry.response_is_physical](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L355) | 355 |
+| [ExpandingInquiry.joint_step_preserves](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L373) | 373 |
+| [ExpandingInquiry.joint_trace_preserves](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L382) | 382 |
+| [ExpandingInquiry.lift_investigation](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L388) | 388 |
+| [ExpandingInquiry.initial_invariant](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L395) | 395 |
+| [ExpandingInquiry.separated_roots](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L404) | 404 |
+| [ExpandingInquiry.hidden_prefix](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L409) | 409 |
+| [ExpandingInquiry.hidden_next](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L419) | 419 |
+| [ExpandingInquiry.every_finite_record_has_hidden_extension](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L426) | 426 |
+| [ExpandingInquiry.hidden_extension_changes_failure](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L432) | 432 |
+| [ExpandingInquiry.no_finite_certificate_of_unrestricted_separation](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L438) | 438 |
+| [ExpandingInquiry.continued_expansion_exposes_each_hidden_level](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L449) | 449 |
+| [ExpandingInquiry.broader_test_changes_admission](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L469) | 469 |
+| [ExpandingInquiry.expansion_to_response_is_actual](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L479) | 479 |
+| [ExpandingInquiry.actual_corrective_effect](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L492) | 492 |
+| [ExpandingInquiry.exhausted_margin_blocks_pulse](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L505) | 505 |
+| [ExpandingInquiry.step_retains_restoration_reserve](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L514) | 514 |
+| [ExpandingInquiry.trace_retains_restoration_reserve](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L547) | 547 |
+| [ExpandingInquiry.interrupted_history_can_restore](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L553) | 553 |
+| [ExpandingInquiry.unreserved_pulse_would_strand_restoration](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L564) | 564 |
+
+Definitions and types:
+
+- `structure` [ExpandingInquiry.Tower](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L10) (L10)
+- `def` [ExpandingInquiry.roots](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L14) (L14)
+- `structure` [ExpandingInquiry.State](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L37) (L37)
+- `def` [ExpandingInquiry.view](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L45) (L45)
+- `def` [ExpandingInquiry.Supported](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L47) (L47)
+- `def` [ExpandingInquiry.Invariant](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L48) (L48)
+- `def` [ExpandingInquiry.Full](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L49) (L49)
+- `def` [ExpandingInquiry.charge](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L51) (L51)
+- `def` [ExpandingInquiry.worked](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L53) (L53)
+- `def` [ExpandingInquiry.fabricated](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L54) (L54)
+- `def` [ExpandingInquiry.extended](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L55) (L55)
+- `def` [ExpandingInquiry.pulsed](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L57) (L57)
+- `def` [ExpandingInquiry.observed](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L59) (L59)
+- `def` [ExpandingInquiry.restored](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L61) (L61)
+- `inductive` [ExpandingInquiry.Event](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L64) (L64)
+- `def` [ExpandingInquiry.process](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L72) (L72)
+- `def` [ExpandingInquiry.probe](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L158) (L158)
+- `def` [ExpandingInquiry.fundedProbe](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L159) (L159)
+- `def` [ExpandingInquiry.probeEvents](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L185) (L185)
+- `def` [ExpandingInquiry.survey](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L186) (L186)
+- `def` [ExpandingInquiry.surveyEvents](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L187) (L187)
+- `def` [ExpandingInquiry.expanded](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L211) (L211)
+- `def` [ExpandingInquiry.round](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L212) (L212)
+- `def` [ExpandingInquiry.roundEvents](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L213) (L213)
+- `def` [ExpandingInquiry.rounds](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L235) (L235)
+- `def` [ExpandingInquiry.events](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L238) (L238)
+- `def` [ExpandingInquiry.gate](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L292) (L292)
+- `def` [ExpandingInquiry.safeWithdrawal](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L318) (L318)
+- `def` [ExpandingInquiry.responseLaw](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L319) (L319)
+- `def` [ExpandingInquiry.choice](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L321) (L321)
+- `def` [ExpandingInquiry.response](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L323) (L323)
+- `def` [ExpandingInquiry.withdrawn](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L325) (L325)
+- `inductive` [ExpandingInquiry.JointEvent](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L361) (L361)
+- `def` [ExpandingInquiry.jointProcess](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L366) (L366)
+- `def` [ExpandingInquiry.initial](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L394) (L394)
+- `def` [ExpandingInquiry.separatedTower](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L400) (L400)
+- `def` [ExpandingInquiry.hiddenAfter](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L401) (L401)
+- `def` [ExpandingInquiry.recordThrough](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L423) (L423)
+- `def` [ExpandingInquiry.commonStart](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L464) (L464)
+- `def` [ExpandingInquiry.exposed](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L465) (L465)
+- `def` [ExpandingInquiry.decisionPoint](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L466) (L466)
+- `def` [ExpandingInquiry.allYes](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L467) (L467)
+- `def` [ExpandingInquiry.RecoveryReserve](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L512) (L512)
+- `def` [ExpandingInquiry.thinReserve](../../../../experiments/market-generativity/meta-attractor/ExpandingInquiry.lean#L561) (L561)
+
+</details>
+
+<a id="module-b662dec55785"></a>
+
+<details>
+<summary>LegacyReconciliation.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/META-ATTRACTOR-RECONCILIATION.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/LegacyReconciliation.lean`
+
+Imports: `Std`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LegacyReconciliation.raw_moment_decomposition](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L12) | 12 |
+| [LegacyReconciliation.constant_proxy_has_no_covariance](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L17) | 17 |
+| [LegacyReconciliation.same_positive_cross_product](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L23) | 23 |
+| [LegacyReconciliation.contracting_diagonal](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L26) | 26 |
+| [LegacyReconciliation.expanding_diagonal](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L31) | 31 |
+| [LegacyReconciliation.negative_links_positive_product](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L36) | 36 |
+| [LegacyReconciliation.gram_square](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L42) | 42 |
+| [LegacyReconciliation.covariance_from_two_centered_observations](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L47) | 47 |
+| [LegacyReconciliation.covariance_does_not_preserve_positive_weights](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L51) | 51 |
+| [LegacyReconciliation.missing_dominant_component_stays_absent](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L61) | 61 |
+| [LegacyReconciliation.changing_covariance_order_matters](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L72) | 72 |
+| [LegacyReconciliation.uniform_weight_rate_has_scale](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L75) | 75 |
+| [LegacyReconciliation.joint_rule_coordinate](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L82) | 82 |
+| [LegacyReconciliation.no_closed_label_update](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L87) | 87 |
+
+Definitions and types:
+
+- `abbrev` [LegacyReconciliation.Pair](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L7) (L7)
+- `def` [LegacyReconciliation.mean](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L8) (L8)
+- `def` [LegacyReconciliation.moment](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L9) (L9)
+- `def` [LegacyReconciliation.cov](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L10) (L10)
+- `def` [LegacyReconciliation.linear](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L20) (L20)
+- `def` [LegacyReconciliation.rankOneCov](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L39) (L39)
+- `def` [LegacyReconciliation.dot](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L40) (L40)
+- `def` [LegacyReconciliation.dominantDiagonal](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L56) (L56)
+- `def` [LegacyReconciliation.iterate](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L57) (L57)
+- `def` [LegacyReconciliation.first](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L70) (L70)
+- `def` [LegacyReconciliation.second](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L71) (L71)
+- `def` [LegacyReconciliation.joint](../../../../experiments/market-generativity/meta-attractor/LegacyReconciliation.lean#L80) (L80)
+
+</details>
+
+<a id="module-e2732406feff"></a>
+
+<details>
+<summary>MarketDiagnosis.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/MarketDiagnosis.lean`
+
+Imports: `MarketGenerativity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MarketDiagnosis.same_present_observation](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L19) | 19 |
+| [MarketDiagnosis.same_present_payoffs](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L22) | 22 |
+| [MarketDiagnosis.exact_diverging_successors](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L26) | 26 |
+| [MarketDiagnosis.next_selection_opposes](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L35) | 35 |
+| [MarketDiagnosis.intervening_on_erosion](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L40) | 40 |
+| [MarketDiagnosis.quality_formula](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L48) | 48 |
+| [MarketDiagnosis.prospective_threshold](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L58) | 58 |
+| [MarketDiagnosis.influence_threshold](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L66) | 66 |
+
+Definitions and types:
+
+- `def` [MarketDiagnosis.observation](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L9) (L9)
+- `def` [MarketDiagnosis.comparison](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L12) (L12)
+- `def` [MarketDiagnosis.zeroShock](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L15) (L15)
+- `def` [MarketDiagnosis.noErosion](../../../../experiments/market-generativity/meta-attractor/MarketDiagnosis.lean#L17) (L17)
+
+</details>
+
+<a id="module-2d39360c8f48"></a>
+
+<details>
+<summary>PendingTaskApplicability.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/COLLECTIVE-DESTRUCTION-INTEGRATION.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean`
+
+Imports: `CommonTaskRevision`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PendingTaskApplicability.operation_without_relevant_loss](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L48) | 48 |
+| [PendingTaskApplicability.funded_operation_exists](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L60) | 60 |
+| [PendingTaskApplicability.funded_covered_review](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L69) | 69 |
+| [PendingTaskApplicability.covered_review_adds_no_practice_loss](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L88) | 88 |
+| [PendingTaskApplicability.review_retains_request](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L106) | 106 |
+| [PendingTaskApplicability.revised_delivery_enters_review](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L128) | 128 |
+| [PendingTaskApplicability.learning_review_covers_changed_context](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L153) | 153 |
+| [PendingTaskApplicability.safe_change_can_remove_comparative_warrant](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L163) | 163 |
+| [PendingTaskApplicability.check_can_exhaust_action_support](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L183) | 183 |
+| [PendingTaskApplicability.additional_current_support_completes](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L187) | 187 |
+| [PendingTaskApplicability.irrelevant_context_change_can_still_complete](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L191) | 191 |
+| [PendingTaskApplicability.relevant_change_retains_unfinished_task](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L195) | 195 |
+| [PendingTaskApplicability.missing_report_retains_unfinished_task](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L199) | 199 |
+| [PendingTaskApplicability.report_not_covering_effect_can_still_fail](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L203) | 203 |
+
+Definitions and types:
+
+- `def` [PendingTaskApplicability.relevantRisk](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L18) (L18)
+- `structure` [PendingTaskApplicability.Endpoint](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L21) (L21)
+- `def` [PendingTaskApplicability.reviewAndAct](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L29) (L29)
+- `def` [PendingTaskApplicability.CoversEffect](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L45) (L45)
+- `def` [PendingTaskApplicability.deliverReview](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L121) (L121)
+- `def` [PendingTaskApplicability.continueReviewed](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L168) (L168)
+- `def` [PendingTaskApplicability.withHeadroom](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L175) (L175)
+- `def` [PendingTaskApplicability.summarize](../../../../experiments/market-generativity/meta-attractor/PendingTaskApplicability.lean#L177) (L177)
+
+</details>
+
+<a id="module-eb4d5a6069ec"></a>
+
+<details>
+<summary>PopulationCorrection.lean — 82 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/PopulationCorrection.lean`
+
+Imports: `CollectiveDestruction`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PopulationCorrection.locally_optimal_revision](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L20) | 20 |
+| [PopulationCorrection.strict_revision_advantage](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L24) | 24 |
+| [PopulationCorrection.unprotected_collective_loss](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L28) | 28 |
+| [PopulationCorrection.unfunded_step](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L50) | 50 |
+| [PopulationCorrection.funded_step](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L57) | 57 |
+| [PopulationCorrection.count_bound](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L68) | 68 |
+| [PopulationCorrection.count_history](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L73) | 73 |
+| [PopulationCorrection.revision_quota](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L79) | 79 |
+| [PopulationCorrection.revised_slot_is_optimal](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L85) | 85 |
+| [PopulationCorrection.correction_stays_funded](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L94) | 94 |
+| [PopulationCorrection.triangle_drop](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L107) | 107 |
+| [PopulationCorrection.triangle_monotone](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L110) | 110 |
+| [PopulationCorrection.contribution_upper_bound](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L124) | 124 |
+| [PopulationCorrection.doom_step](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L132) | 132 |
+| [PopulationCorrection.doom_history](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L141) | 141 |
+| [PopulationCorrection.doomed_replacement_bound](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L148) | 148 |
+| [PopulationCorrection.funded_replacement_bound](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L161) | 161 |
+| [PopulationCorrection.funded_full_population](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L174) | 174 |
+| [PopulationCorrection.potential_preserved_at_unit_speed](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L182) | 182 |
+| [PopulationCorrection.potential_unit_history](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L195) | 195 |
+| [PopulationCorrection.funded_or_replacement_bound](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L205) | 205 |
+| [PopulationCorrection.unit_speed_activation](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L220) | 220 |
+| [PopulationCorrection.exact_unit_speed_activation_boundary](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L231) | 231 |
+| [PopulationCorrection.exact_unit_speed_topup](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L249) | 249 |
+| [PopulationCorrection.history_add](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L257) | 257 |
+| [PopulationCorrection.extinct_unfunded_history](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L264) | 264 |
+| [PopulationCorrection.destructive_region_reached](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L282) | 282 |
+| [PopulationCorrection.full_renewing_history](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L310) | 310 |
+| [PopulationCorrection.funded_constructive_region_reached](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L328) | 328 |
+| [PopulationCorrection.slow_bootstraps](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L348) | 348 |
+| [PopulationCorrection.growth_closes_bootstrap](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L350) | 350 |
+| [PopulationCorrection.growth_eventually_destructive](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L353) | 353 |
+| [PopulationCorrection.speed_one_eventually_constructive](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L367) | 367 |
+| [PopulationCorrection.faster_replacement_reduces_contributors](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L389) | 389 |
+| [PopulationCorrection.faster_replacement_reduces_available](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L398) | 398 |
+| [PopulationCorrection.off_count_bound](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L407) | 407 |
+| [PopulationCorrection.unit_count](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L413) | 413 |
+| [PopulationCorrection.unit_ledger_conservation](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L418) | 418 |
+| [PopulationCorrection.unit_available_is_triangle](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L427) | 427 |
+| [PopulationCorrection.available_monotone](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L432) | 432 |
+| [PopulationCorrection.contributions_stop](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L446) | 446 |
+| [PopulationCorrection.contributions_bounded](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L456) | 456 |
+| [PopulationCorrection.actual_or_unfunded_ledger](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L464) | 464 |
+| [PopulationCorrection.funding_iff_ledger](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L496) | 496 |
+| [PopulationCorrection.exact_schedule_activation_boundary](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L504) | 504 |
+| [PopulationCorrection.exact_schedule_topup](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L516) | 516 |
+| [PopulationCorrection.schedule_shortfall_is_destructive](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L524) | 524 |
+| [PopulationCorrection.schedule_sufficiency_is_constructive](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L553) | 553 |
+| [PopulationCorrection.post_step_bounds](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L570) | 570 |
+| [PopulationCorrection.schedule_sufficiency_reaches_full_state](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L576) | 576 |
+| [PopulationCorrection.destructive_region_absorbing](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L594) | 594 |
+| [PopulationCorrection.slow_recovery_has_real_loss](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L600) | 600 |
+| [PopulationCorrection.boosted_growth_preserves_floor](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L603) | 603 |
+| [PopulationCorrection.operating_receipts_accounted](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L624) | 624 |
+| [PopulationCorrection.private_receipts_cover_reconstruction](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L628) | 628 |
+| [PopulationCorrection.treasury_accounted](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L632) | 632 |
+| [PopulationCorrection.exact_funded_leak_tolerance](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L646) | 646 |
+| [PopulationCorrection.all_renewing_leak_tolerance](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L653) | 653 |
+| [PopulationCorrection.one_unit_diversion_breaks_zero_margin](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L659) | 659 |
+| [PopulationCorrection.identical_local_ordering_different_funding](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L667) | 667 |
+| [PopulationCorrection.arbitrary_finite_horizon_defection](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L677) | 677 |
+
+Definitions and types:
+
+- `structure` [PopulationCorrection.State](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L9) (L9)
+- `def` [PopulationCorrection.funded](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L15) (L15)
+- `def` [PopulationCorrection.payoff](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L17) (L17)
+- `def` [PopulationCorrection.allocated](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L33) (L33)
+- `def` [PopulationCorrection.inflow](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L36) (L36)
+- `def` [PopulationCorrection.next](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L39) (L39)
+- `def` [PopulationCorrection.history](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L46) (L46)
+- `def` [PopulationCorrection.slotAction](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L83) (L83)
+- `def` [PopulationCorrection.triangle](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L103) (L103)
+- `def` [PopulationCorrection.Doomed](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L130) (L130)
+- `def` [PopulationCorrection.topup](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L246) (L246)
+- `def` [PopulationCorrection.exampleStart](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L346) (L346)
+- `def` [PopulationCorrection.offCount](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L381) (L381)
+- `def` [PopulationCorrection.available](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L385) (L385)
+- `def` [PopulationCorrection.grossReceipts](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L617) (L617)
+- `def` [PopulationCorrection.privateReceipts](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L618) (L618)
+- `def` [PopulationCorrection.expenditure](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L620) (L620)
+- `def` [PopulationCorrection.released](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L621) (L621)
+- `def` [PopulationCorrection.leakingNext](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L641) (L641)
+- `def` [PopulationCorrection.drainedNext](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L664) (L664)
+- `def` [PopulationCorrection.weightedDefectionValue](../../../../experiments/market-generativity/meta-attractor/PopulationCorrection.lean#L672) (L672)
+
+</details>
+
+<a id="module-dc65abdfa4be"></a>
+
+<details>
+<summary>PopulationRealization.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/PopulationRealization.lean`
+
+Imports: `PopulationCorrection`, `GenerativeCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PopulationRealization.roster_has_all_slots](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L24) | 24 |
+| [PopulationRealization.exact_economic_projection](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L40) | 40 |
+| [PopulationRealization.lineage_accounting](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L46) | 46 |
+| [PopulationRealization.actual_generation](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L55) | 55 |
+| [PopulationRealization.actual_core_history](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L67) | 67 |
+| [PopulationRealization.distinct_generation_carriers](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L78) | 78 |
+| [PopulationRealization.missing_parts_disable](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L88) | 88 |
+| [PopulationRealization.no_arrival_consumes_stock](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L94) | 94 |
+| [PopulationRealization.constructive_economy_can_lack_realization](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L99) | 99 |
+| [PopulationRealization.destructive_economy_with_actual_successors](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L106) | 106 |
+
+Definitions and types:
+
+- `structure` [PopulationRealization.Carrier](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L11) (L11)
+- `structure` [PopulationRealization.Input](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L18) (L18)
+- `def` [PopulationRealization.roster](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L22) (L22)
+- `def` [PopulationRealization.advance](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L28) (L28)
+- `def` [PopulationRealization.process](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L33) (L33)
+- `def` [PopulationRealization.lineage](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L36) (L36)
+- `def` [PopulationRealization.actions](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L63) (L63)
+- `def` [PopulationRealization.identity](../../../../experiments/market-generativity/meta-attractor/PopulationRealization.lean#L76) (L76)
+
+</details>
+
+<a id="module-10f5394663dc"></a>
+
+<details>
+<summary>RecursiveSelection.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/RecursiveSelection.lean`
+
+Imports: `GenerativeCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RecursiveSelection.maintenance_certificate](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L71) | 71 |
+| [RecursiveSelection.moving_boundary_certificate](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L81) | 81 |
+| [RecursiveSelection.maintenance_history](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L89) | 89 |
+| [RecursiveSelection.supplied_return_shortfall](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L98) | 98 |
+| [RecursiveSelection.core_enabled_iff](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L100) | 100 |
+| [RecursiveSelection.output_changes_condition](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L108) | 108 |
+| [RecursiveSelection.high_step](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L113) | 113 |
+| [RecursiveSelection.high_invariant](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L119) | 119 |
+| [RecursiveSelection.low_step](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L124) | 124 |
+| [RecursiveSelection.low_invariant](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L127) | 127 |
+| [RecursiveSelection.high_history](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L131) | 131 |
+| [RecursiveSelection.low_history](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L140) | 140 |
+| [RecursiveSelection.exact_basin](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L149) | 149 |
+| [RecursiveSelection.carrier_supply](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L160) | 160 |
+| [RecursiveSelection.complete_turnover](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L169) | 169 |
+| [RecursiveSelection.carriers_distinct](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L185) | 185 |
+| [RecursiveSelection.every_cycle_enabled](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L191) | 191 |
+| [RecursiveSelection.actual_core_history](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L197) | 197 |
+| [RecursiveSelection.recurrent_across_carriers](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L214) | 214 |
+| [RecursiveSelection.saturated_turnover](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L227) | 227 |
+| [RecursiveSelection.finite_parts](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L237) | 237 |
+| [RecursiveSelection.finite_supply_stops](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L249) | 249 |
+| [RecursiveSelection.invariant_without_activity](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L254) | 254 |
+| [RecursiveSelection.severed_history](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L261) | 261 |
+| [RecursiveSelection.severance_breaks_reproduction](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L266) | 266 |
+| [RecursiveSelection.escape_budget](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L272) | 272 |
+| [RecursiveSelection.recoverability_contracts](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L279) | 279 |
+| [RecursiveSelection.passive_causal_steps](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L285) | 285 |
+| [RecursiveSelection.passive_histories_equal](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L292) | 292 |
+| [RecursiveSelection.intervention_separates](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L299) | 299 |
+| [RecursiveSelection.no_passive_classifier](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L304) | 304 |
+| [RecursiveSelection.delayed_escape_budget](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L315) | 315 |
+| [RecursiveSelection.escape_stays_out](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L321) | 321 |
+| [RecursiveSelection.one_round_closes_budget](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L326) | 326 |
+| [RecursiveSelection.robust_step](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L338) | 338 |
+| [RecursiveSelection.robust_recurrence](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L343) | 343 |
+| [RecursiveSelection.excessive_shock_breaks](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L349) | 349 |
+| [RecursiveSelection.uniform_delayed_escape](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L353) | 353 |
+| [RecursiveSelection.interval_uncertainty_can_close_exit](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L369) | 369 |
+
+Definitions and types:
+
+- `structure` [RecursiveSelection.State](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L10) (L10)
+- `def` [RecursiveSelection.selected](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L18) (L18)
+- `def` [RecursiveSelection.update](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L22) (L22)
+- `def` [RecursiveSelection.severed](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L26) (L26)
+- `inductive` [RecursiveSelection.Source](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L29) (L29)
+- `def` [RecursiveSelection.contribution](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L34) (L34)
+- `def` [RecursiveSelection.sourceReturn](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L39) (L39)
+- `def` [RecursiveSelection.causalUpdate](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L44) (L44)
+- `def` [RecursiveSelection.substituted](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L47) (L47)
+- `def` [RecursiveSelection.maintained](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L50) (L50)
+- `def` [RecursiveSelection.cycle](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L55) (L55)
+- `def` [RecursiveSelection.history](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L60) (L60)
+- `def` [RecursiveSelection.iterate](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L64) (L64)
+- `def` [RecursiveSelection.process](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L68) (L68)
+- `def` [RecursiveSelection.disturbed](../../../../experiments/market-generativity/meta-attractor/RecursiveSelection.lean#L334) (L334)
+
+</details>
+
+<a id="module-6a029e611328"></a>
+
+<details>
+<summary>ReproductionNetwork.lean — 107 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/ReproductionNetwork.lean`
+
+Imports: `GenerativeCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReproductionNetwork.total_mono](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L14) | 14 |
+| [ReproductionNetwork.total_add](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L24) | 24 |
+| [ReproductionNetwork.total_congr](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L30) | 30 |
+| [ReproductionNetwork.return_lower_bound](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L65) | 65 |
+| [ReproductionNetwork.maintenance_step](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L77) | 77 |
+| [ReproductionNetwork.maintenance_history](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L92) | 92 |
+| [ReproductionNetwork.demand_bound](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L104) | 104 |
+| [ReproductionNetwork.coordinate_accounting](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L117) | 117 |
+| [ReproductionNetwork.network_accounting](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L122) | 122 |
+| [ReproductionNetwork.full_material_accounting](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L153) | 153 |
+| [ReproductionNetwork.actual_replacement](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L164) | 164 |
+| [ReproductionNetwork.supported_ready](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L178) | 178 |
+| [ReproductionNetwork.supported_step](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L183) | 183 |
+| [ReproductionNetwork.supported_history](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L199) | 199 |
+| [ReproductionNetwork.actual_history](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L206) | 206 |
+| [ReproductionNetwork.generation_history](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L221) | 221 |
+| [ReproductionNetwork.pair_maintenance](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L237) | 237 |
+| [ReproductionNetwork.jointly_established](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L240) | 240 |
+| [ReproductionNetwork.alternating_first](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L244) | 244 |
+| [ReproductionNetwork.alternating_second](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L248) | 248 |
+| [ReproductionNetwork.alternating_history](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L252) | 252 |
+| [ReproductionNetwork.no_eventual_joint_activation](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L268) | 268 |
+| [ReproductionNetwork.cold_fixed](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L277) | 277 |
+| [ReproductionNetwork.saturated_pair](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L281) | 281 |
+| [ReproductionNetwork.severed_pair_loses_both](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L288) | 288 |
+| [ReproductionNetwork.establishment_accounting](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L311) | 311 |
+| [ReproductionNetwork.lift_operation_trace](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L319) | 319 |
+| [ReproductionNetwork.funded_establishment](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L329) | 329 |
+| [ReproductionNetwork.seed_is_supported](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L333) | 333 |
+| [ReproductionNetwork.establishment_then_actual_recurrence](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L337) | 337 |
+| [ReproductionNetwork.arrangement_maintenance](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L369) | 369 |
+| [ReproductionNetwork.arrangement_certificate_iff](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L373) | 373 |
+| [ReproductionNetwork.independent_regimes](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L383) | 383 |
+| [ReproductionNetwork.bridge_establishment](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L388) | 388 |
+| [ReproductionNetwork.bridge_can_be_removed](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L393) | 393 |
+| [ReproductionNetwork.ring_reorganization](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L399) | 399 |
+| [ReproductionNetwork.unsupported_revision_breaks_reproduction](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L404) | 404 |
+| [ReproductionNetwork.ring_four_cycle](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L409) | 409 |
+| [ReproductionNetwork.arrangement_demand_bound](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L420) | 420 |
+| [ReproductionNetwork.cycle_is_executable](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L451) | 451 |
+| [ReproductionNetwork.cycle_equipped](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L463) | 463 |
+| [ReproductionNetwork.cycle_established](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L472) | 472 |
+| [ReproductionNetwork.revision_and_operation_accounting](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L483) | 483 |
+| [ReproductionNetwork.changing_history_equipped](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L513) | 513 |
+| [ReproductionNetwork.changing_actual_history](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L519) | 519 |
+| [ReproductionNetwork.changing_history_established](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L529) | 529 |
+| [ReproductionNetwork.broken_demand](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L537) | 537 |
+| [ReproductionNetwork.myopic_retention_prefers_no_return](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L542) | 542 |
+| [ReproductionNetwork.warm_start_supported](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L551) | 551 |
+| [ReproductionNetwork.myopic_revision_is_strict_initially](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L555) | 555 |
+| [ReproductionNetwork.actual_myopic_loss](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L559) | 559 |
+| [ReproductionNetwork.supported_authorizers_admit_maintenance](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L575) | 575 |
+| [ReproductionNetwork.admission_reproduced](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L583) | 583 |
+| [ReproductionNetwork.proposal_refines_actual_events](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L592) | 592 |
+| [ReproductionNetwork.proposal_history_actual](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L603) | 603 |
+| [ReproductionNetwork.weak_authorization_allows_failure](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L618) | 618 |
+| [ReproductionNetwork.weakened_state_can_reestablish](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L625) | 625 |
+| [ReproductionNetwork.arbitrary_proposals_preserve_warm_regime](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L629) | 629 |
+
+Definitions and types:
+
+- `def` [ReproductionNetwork.total](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L10) (L10)
+- `structure` [ReproductionNetwork.Network](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L36) (L36)
+- `def` [ReproductionNetwork.incoming](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L44) (L44)
+- `def` [ReproductionNetwork.advance](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L47) (L47)
+- `def` [ReproductionNetwork.minimumIncoming](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L50) (L50)
+- `def` [ReproductionNetwork.Box](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L53) (L53)
+- `structure` [ReproductionNetwork.Maintenance](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L58) (L58)
+- `def` [ReproductionNetwork.stockHistory](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L88) (L88)
+- `def` [ReproductionNetwork.demand](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L99) (L99)
+- `def` [ReproductionNetwork.maximumDemand](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L101) (L101)
+- `def` [ReproductionNetwork.worn](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L112) (L112)
+- `def` [ReproductionNetwork.overflow](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L114) (L114)
+- `structure` [ReproductionNetwork.State](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L131) (L131)
+- `structure` [ReproductionNetwork.Supply](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L137) (L137)
+- `def` [ReproductionNetwork.Ready](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L142) (L142)
+- `def` [ReproductionNetwork.outcome](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L145) (L145)
+- `def` [ReproductionNetwork.process](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L150) (L150)
+- `def` [ReproductionNetwork.supplied](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L172) (L172)
+- `def` [ReproductionNetwork.Supported](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L174) (L174)
+- `def` [ReproductionNetwork.history](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L195) (L195)
+- `def` [ReproductionNetwork.pair](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L227) (L227)
+- `def` [ReproductionNetwork.two](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L235) (L235)
+- `def` [ReproductionNetwork.cutPair](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L285) (L285)
+- `def` [ReproductionNetwork.Establishable](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L292) (L292)
+- `def` [ReproductionNetwork.establish](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L296) (L296)
+- `inductive` [ReproductionNetwork.ActivationEvent](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L301) (L301)
+- `def` [ReproductionNetwork.activationProcess](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L305) (L305)
+- `def` [ReproductionNetwork.coldStart](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L326) (L326)
+- `def` [ReproductionNetwork.seeded](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L327) (L327)
+- `inductive` [ReproductionNetwork.Arrangement](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L347) (L347)
+- `def` [ReproductionNetwork.four](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L351) (L351)
+- `def` [ReproductionNetwork.splitOutput](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L354) (L354)
+- `def` [ReproductionNetwork.arrangement](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L357) (L357)
+- `structure` [ReproductionNetwork.Installation](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L426) (L426)
+- `def` [ReproductionNetwork.revision](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L430) (L430)
+- `def` [ReproductionNetwork.allotment](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L433) (L433)
+- `def` [ReproductionNetwork.cycle](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L435) (L435)
+- `inductive` [ReproductionNetwork.ChangeEvent](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L438) (L438)
+- `def` [ReproductionNetwork.changingProcess](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L442) (L442)
+- `def` [ReproductionNetwork.Equipped](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L448) (L448)
+- `def` [ReproductionNetwork.Established](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L449) (L449)
+- `def` [ReproductionNetwork.changingHistory](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L504) (L504)
+- `def` [ReproductionNetwork.changeEvents](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L508) (L508)
+- `def` [ReproductionNetwork.warmStart](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L549) (L549)
+- `def` [ReproductionNetwork.admittedRule](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L570) (L570)
+- `def` [ReproductionNetwork.proposedHistory](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L580) (L580)
+- `def` [ReproductionNetwork.proposalProcess](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L589) (L589)
+- `def` [ReproductionNetwork.proposalEvents](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L598) (L598)
+- `def` [ReproductionNetwork.weakened](../../../../experiments/market-generativity/meta-attractor/ReproductionNetwork.lean#L616) (L616)
+
+</details>
+
+<a id="module-fcd53f73ee36"></a>
+
+<details>
+<summary>ResponseCapacity.lean — 53 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/ResponseCapacity.lean`
+
+Imports: `Std`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ResponseCapacity.support_nonnegative](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L18) | 18 |
+| [ResponseCapacity.zero_support_stays_zero](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L24) | 24 |
+| [ResponseCapacity.positive_support_has_positive_predecessor](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L28) | 28 |
+| [ResponseCapacity.positive_support_matches_balance](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L33) | 33 |
+| [ResponseCapacity.positive_iff_every_prefix](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L45) | 45 |
+| [ResponseCapacity.nonpositive_balance_forces_failure](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L78) | 78 |
+| [ResponseCapacity.failed_history_remains_failed](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L86) | 86 |
+| [ResponseCapacity.irreversible_failure_even_if_balance_recovers](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L92) | 92 |
+| [ResponseCapacity.balance_tail_bound](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L97) | 97 |
+| [ResponseCapacity.finite_failure_from_persistent_net_loss](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L108) | 108 |
+| [ResponseCapacity.growing_raw_demand_with_matching_response](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L121) | 121 |
+| [ResponseCapacity.dyadic_lower_bound](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L124) | 124 |
+| [ResponseCapacity.exponential_linear_missed_bound](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L132) | 132 |
+| [ResponseCapacity.exponential_load_exceeds_fixed_repair](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L138) | 138 |
+| [ResponseCapacity.exponential_linear_failure](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L145) | 145 |
+| [ResponseCapacity.matched_growth_preserves_support](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L151) | 151 |
+| [ResponseCapacity.persistent_misses_with_repair_are_viable](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L161) | 161 |
+| [ResponseCapacity.loss_of_support_absorbing](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L185) | 185 |
+| [ResponseCapacity.immediate_support_prefers_no_investment](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L188) | 188 |
+| [ResponseCapacity.investment_has_real_opportunity_cost](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L193) | 193 |
+| [ResponseCapacity.no_investment_response_nonincreasing](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L196) | 196 |
+| [ResponseCapacity.no_investment_insufficient_response_drop](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L201) | 201 |
+| [ResponseCapacity.zero_response_step](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L208) | 208 |
+| [ResponseCapacity.zero_response_history](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L214) | 214 |
+| [ResponseCapacity.response_or_support_exhausted](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L223) | 223 |
+| [ResponseCapacity.constant_demand_greedy_collapse](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L241) | 241 |
+| [ResponseCapacity.full_response_preserved](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L243) | 243 |
+| [ResponseCapacity.full_response_history](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L249) | 249 |
+| [ResponseCapacity.one_investment_establishes_viability](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L262) | 262 |
+| [ResponseCapacity.established_response_keeps_working](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L264) | 264 |
+| [ResponseCapacity.reduced_demand_keeps_working](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L269) | 269 |
+| [ResponseCapacity.run_add](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L273) | 273 |
+| [ResponseCapacity.halted_run](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L283) | 283 |
+| [ResponseCapacity.no_investment_insufficient_response_eventually_halts](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L289) | 289 |
+| [ResponseCapacity.exact_no_investment_viability](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L318) | 318 |
+| [ResponseCapacity.next_support_positive_iff](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L338) | 338 |
+| [ResponseCapacity.one_step_recovery_iff](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L345) | 345 |
+| [ResponseCapacity.initial_investment_is_affordable](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L362) | 362 |
+| [ResponseCapacity.greedy_example_halted_forever](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L364) | 364 |
+| [ResponseCapacity.expansion_margin](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L369) | 369 |
+| [ResponseCapacity.greater_response_with_greater_demands_can_halt](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L378) | 378 |
+| [ResponseCapacity.no_investment_locally_optimal](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L390) | 390 |
+| [ResponseCapacity.optimal_live_step_uses_zero_investment](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L398) | 398 |
+| [ResponseCapacity.optimal_live_history_matches_greedy](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L407) | 407 |
+| [ResponseCapacity.any_policy_failure_persists](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L428) | 428 |
+| [ResponseCapacity.all_locally_optimal_policies_eventually_halt](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L438) | 438 |
+
+Definitions and types:
+
+- `def` [ResponseCapacity.balance](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L9) (L9)
+- `def` [ResponseCapacity.support](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L13) (L13)
+- `def` [ResponseCapacity.missed](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L119) (L119)
+- `structure` [ResponseCapacity.State](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L171) (L171)
+- `def` [ResponseCapacity.step](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L176) (L176)
+- `def` [ResponseCapacity.run](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L181) (L181)
+- `def` [ResponseCapacity.LocallyOptimal](../../../../experiments/market-generativity/meta-attractor/ResponseCapacity.lean#L385) (L385)
+
+</details>
+
+<a id="module-cb1d1649776a"></a>
+
+<details>
+<summary>SharedStockInstances.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/SharedStockInstances.lean`
+
+Imports: `Becoming.Weighted`, `CorrectionDependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SharedStockInstances.selectedTotal_eq_mass](../../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean#L33) | 33 |
+| [SharedStockInstances.total_eq_mass](../../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean#L42) | 42 |
+| [SharedStockInstances.every_selection_within_iff_total_within](../../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean#L52) | 52 |
+| [SharedStockInstances.each_within_alone_not_together](../../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean#L64) | 64 |
+
+Definitions and types:
+
+- `def` [SharedStockInstances.firstDraws](../../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean#L28) (L28)
+
+</details>
+
+<a id="module-e1b765e5997b"></a>
+
+<details>
+<summary>TestingReorganization.lean — 83 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/TestingReorganization.lean`
+
+Imports: `AdmissionRevision`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TestingReorganization.agreement_sound](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L26) | 26 |
+| [TestingReorganization.agreement_available](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L41) | 41 |
+| [TestingReorganization.complete_decodes_actual](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L105) | 105 |
+| [TestingReorganization.charge_supported](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L113) | 113 |
+| [TestingReorganization.work_supported](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L119) | 119 |
+| [TestingReorganization.inspection_preserves_knowledge](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L122) | 122 |
+| [TestingReorganization.build_preserves_knowledge](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L131) | 131 |
+| [TestingReorganization.test_preserves_knowledge](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L139) | 139 |
+| [TestingReorganization.switch_preserves_knowledge](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L147) | 147 |
+| [TestingReorganization.switch_preserves_diversity](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L158) | 158 |
+| [TestingReorganization.step_preserves](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L165) | 165 |
+| [TestingReorganization.trace_preserves](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L186) | 186 |
+| [TestingReorganization.switch_keeps_complete](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L192) | 192 |
+| [TestingReorganization.step_keeps_complete](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L199) | 199 |
+| [TestingReorganization.complete_through_trace](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L215) | 215 |
+| [TestingReorganization.accepted_after_revision_is_sound](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L224) | 224 |
+| [TestingReorganization.checking_available_after_revision](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L231) | 231 |
+| [TestingReorganization.migration_completes](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L243) | 243 |
+| [TestingReorganization.migration_accounting](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L260) | 260 |
+| [TestingReorganization.work_finances_testing](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L268) | 268 |
+| [TestingReorganization.two_work_cycles_finance_migration](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L278) | 278 |
+| [TestingReorganization.work_refines_physical](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L285) | 285 |
+| [TestingReorganization.initial_invariant](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L293) | 293 |
+| [TestingReorganization.funded_initial_survey](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L301) | 301 |
+| [TestingReorganization.surveyed_ready](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L316) | 316 |
+| [TestingReorganization.replacing_a_dependency_is_actual](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L320) | 320 |
+| [TestingReorganization.common_dependency_merge_refused](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L330) | 330 |
+| [TestingReorganization.untested_path_refused](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L339) | 339 |
+| [TestingReorganization.merger_can_corrupt_two_readers](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L349) | 349 |
+| [TestingReorganization.present_agreement_can_hide_lost_resilience](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L357) | 357 |
+| [TestingReorganization.separate_labels_do_not_establish_causal_separation](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L368) | 368 |
+| [TestingReorganization.certified_response_preserves](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L385) | 385 |
+| [TestingReorganization.certified_response_is_physical](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L404) | 404 |
+| [TestingReorganization.changed_testing_controls_actual_response](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L410) | 410 |
+| [TestingReorganization.joint_step_preserves](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L430) | 430 |
+| [TestingReorganization.joint_history_preserves](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L438) | 438 |
+| [TestingReorganization.joint_history_keeps_complete](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L444) | 444 |
+| [TestingReorganization.fresh_root_preserves_diversity](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L459) | 459 |
+| [TestingReorganization.funded_renewal_actual](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L470) | 470 |
+| [TestingReorganization.funded_renewal_retains_reserve](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L479) | 479 |
+| [TestingReorganization.repeated_renewal_supported](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L494) | 494 |
+| [TestingReorganization.initial_to_arbitrarily_many_revisions](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L504) | 504 |
+| [TestingReorganization.unrepresented_common_cause_defeats_response](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L515) | 515 |
+
+Definitions and types:
+
+- `def` [TestingReorganization.triple](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L11) (L11)
+- `def` [TestingReorganization.put](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L13) (L13)
+- `def` [TestingReorganization.Diverse](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L16) (L16)
+- `def` [TestingReorganization.Agrees](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L19) (L19)
+- `structure` [TestingReorganization.Stage](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L51) (L51)
+- `structure` [TestingReorganization.State](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L55) (L55)
+- `def` [TestingReorganization.Complete](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L62) (L62)
+- `def` [TestingReorganization.decoded](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L65) (L65)
+- `def` [TestingReorganization.Knowledge](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L66) (L66)
+- `def` [TestingReorganization.Supported](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L69) (L69)
+- `def` [TestingReorganization.Invariant](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L70) (L70)
+- `def` [TestingReorganization.charge](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L72) (L72)
+- `def` [TestingReorganization.inspected](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L75) (L75)
+- `def` [TestingReorganization.built](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L77) (L77)
+- `def` [TestingReorganization.tested](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L79) (L79)
+- `def` [TestingReorganization.switched](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L81) (L81)
+- `def` [TestingReorganization.worked](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L87) (L87)
+- `inductive` [TestingReorganization.Event](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L89) (L89)
+- `def` [TestingReorganization.process](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L96) (L96)
+- `def` [TestingReorganization.accepted](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L221) (L221)
+- `def` [TestingReorganization.migrated](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L240) (L240)
+- `def` [TestingReorganization.initial](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L289) (L289)
+- `def` [TestingReorganization.endowed](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L290) (L290)
+- `def` [TestingReorganization.surveyed](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L291) (L291)
+- `def` [TestingReorganization.mergerTest](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L328) (L328)
+- `def` [TestingReorganization.corruptedReports](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L346) (L346)
+- `def` [TestingReorganization.effectiveRoots](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L365) (L365)
+- `def` [TestingReorganization.hiddenCommonRoot](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L366) (L366)
+- `def` [TestingReorganization.safeWithdrawal](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L373) (L373)
+- `def` [TestingReorganization.responseLaw](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L374) (L374)
+- `def` [TestingReorganization.responseChoice](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L380) (L380)
+- `def` [TestingReorganization.response](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L382) (L382)
+- `inductive` [TestingReorganization.JointEvent](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L420) (L420)
+- `def` [TestingReorganization.jointProcess](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L424) (L424)
+- `def` [TestingReorganization.freshRoot](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L456) (L456)
+- `def` [TestingReorganization.renewed](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L457) (L457)
+- `def` [TestingReorganization.renewalHistory](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L487) (L487)
+- `def` [TestingReorganization.renewalEvents](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L490) (L490)
+- `def` [TestingReorganization.borderline](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L511) (L511)
+- `def` [TestingReorganization.aliasedReports](../../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean#L512) (L512)
+
+</details>
+
+<a id="module-f82d00be1c12"></a>
+
+<details>
+<summary>VersionedTaskInstances.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md) · [Package notes](../../../../experiments/market-generativity/meta-attractor/README.md)
+
+`experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean`
+
+Imports: `Becoming.Countdown`, `Becoming.Gated`, `Becoming.Stock`, `PendingTaskApplicability`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.VersionedTaskInstances.drain_eq](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L65) | 65 |
+| [Becoming.VersionedTaskInstances.head_advances](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L103) | 103 |
+| [Becoming.VersionedTaskInstances.valid_pending](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L140) | 140 |
+| [Becoming.VersionedTaskInstances.head_completes](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L146) | 146 |
+| [Becoming.VersionedTaskInstances.valid_head_instance](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L154) | 154 |
+| [Becoming.VersionedTaskInstances.head_pending_before](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L168) | 168 |
+| [Becoming.VersionedTaskInstances.retarget_pending](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L189) | 189 |
+| [Becoming.VersionedTaskInstances.revised_head_instance](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L208) | 208 |
+| [Becoming.VersionedTaskInstances.review_course_covered_iff](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L229) | 229 |
+| [Becoming.VersionedTaskInstances.enact_isSome_iff](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L239) | 239 |
+| [Becoming.VersionedTaskInstances.review_completes_iff](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L254) | 254 |
+| [Becoming.VersionedTaskInstances.continuation_of_completed](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L297) | 297 |
+| [Becoming.VersionedTaskInstances.continuation_eq](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L320) | 320 |
+| [Becoming.VersionedTaskInstances.continuation_isSome_iff](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L345) | 345 |
+| [Becoming.VersionedTaskInstances.harmful_continuation_instance](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L358) | 358 |
+| [Becoming.VersionedTaskInstances.relevant_risk_eq](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L370) | 370 |
+| [Becoming.VersionedTaskInstances.enact_losses](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L380) | 380 |
+| [Becoming.VersionedTaskInstances.review_losses](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L399) | 399 |
+| [Becoming.VersionedTaskInstances.review_adds_loss_iff](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L442) | 442 |
+| [Becoming.VersionedTaskInstances.covered_review_instance](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L461) | 461 |
+| [Becoming.VersionedTaskInstances.losses_kept](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L488) | 488 |
+| [Becoming.VersionedTaskInstances.losses_kept_along](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L505) | 505 |
+
+Definitions and types:
+
+- `def` [Becoming.VersionedTaskInstances.tickOut](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L61) (L61)
+- `def` [Becoming.VersionedTaskInstances.remaining](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L74) (L74)
+- `def` [Becoming.VersionedTaskInstances.Pending](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L82) (L82)
+- `def` [Becoming.VersionedTaskInstances.Delivered](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L89) (L89)
+- `def` [Becoming.VersionedTaskInstances.hop](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L94) (L94)
+- `def` [Becoming.VersionedTaskInstances.withQueue](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L98) (L98)
+- `def` [Becoming.VersionedTaskInstances.reviews](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L477) (L477)
+- `def` [Becoming.VersionedTaskInstances.clears](../../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean#L482) (L482)
+
+</details>
+
+<a id="module-42828483000c"></a>
+
+<details>
+<summary>MatchedHandoff.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean) · [Package notes](../../../../experiments/shared-encounter/README.md)
+
+`experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean`
+
+Imports: `Becoming.SharedEncounter`, `Becoming.GuardHorizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.MatchedHandoff.acquired](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L42) | 42 |
+| [Becoming.MatchedHandoff.first_task_matched](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L47) | 47 |
+| [Becoming.MatchedHandoff.same_command_opportunities](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L70) | 70 |
+| [Becoming.MatchedHandoff.good_iff_decoded](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L80) | 80 |
+| [Becoming.MatchedHandoff.retained_wins](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L87) | 87 |
+| [Becoming.MatchedHandoff.erased_cannot_win](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L99) | 99 |
+| [Becoming.MatchedHandoff.matched_handoff](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L111) | 111 |
+| [Becoming.MatchedHandoff.silent_decoder_flip_refutes](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L124) | 124 |
+
+Definitions and types:
+
+- `structure` [Becoming.MatchedHandoff.Start](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L15) (L15)
+- `def` [Becoming.MatchedHandoff.encounter](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L22) (L22)
+- `structure` [Becoming.MatchedHandoff.Handoff](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L34) (L34)
+- `def` [Becoming.MatchedHandoff.firstStep](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L38) (L38)
+- `def` [Becoming.MatchedHandoff.read](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L53) (L53)
+- `def` [Becoming.MatchedHandoff.eraseSample](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L56) (L56)
+- `structure` [Becoming.MatchedHandoff.Outcome](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L60) (L60)
+- `def` [Becoming.MatchedHandoff.finish](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L65) (L65)
+- `def` [Becoming.MatchedHandoff.Good](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L73) (L73)
+
+</details>
+
+<a id="module-6e7a4e817105"></a>
+
+<details>
+<summary>SharedEncounter.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean) · [Package notes](../../../../experiments/shared-encounter/README.md)
+
+`experiments/shared-encounter/lean/Becoming/SharedEncounter.lean`
+
+Imports: `Becoming.Viability`, `Becoming.DownstreamFirewall`, `Becoming.CoreHelpers`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.SharedEncounter.probe_obs_split_refutes](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L87) | 87 |
+| [Becoming.SharedEncounter.soloA_cannot_decide_errA2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L109) | 109 |
+| [Becoming.SharedEncounter.soloB_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L128) | 128 |
+| [Becoming.SharedEncounter.uniform_copy_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L147) | 147 |
+| [Becoming.SharedEncounter.pool_catches_err1_but_fails_round2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L159) | 159 |
+| [Becoming.SharedEncounter.mutualPolicy_correct](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L170) | 170 |
+| [Becoming.SharedEncounter.mutual_encounter_creates_both_capacities](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L176) | 176 |
+| [Becoming.SharedEncounter.unilateral_helps_B_leaves_A_blind](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L187) | 187 |
+| [Becoming.SharedEncounter.confounded_encounter_fails](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L199) | 199 |
+| [Becoming.SharedEncounter.sub_lt_floor_of_lt_add](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L212) | 212 |
+| [Becoming.SharedEncounter.overcostly_encounter_severs_substrate](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L218) | 218 |
+| [Becoming.SharedEncounter.timely_turn_saves_vs_late_discovery_collapses](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L245) | 245 |
+| [Becoming.SharedEncounter.timely_vs_late_witness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L272) | 272 |
+| [Becoming.SharedEncounter.mutual_timely_selfSafe_loses_dependent_vs_allSafe_keeps](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L305) | 305 |
+| [Becoming.SharedEncounter.timelyPlant_holds](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L325) | 325 |
+| [Becoming.SharedEncounter.sharedEncounter_metaethical_firewall](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L330) | 330 |
+| [Becoming.SharedEncounter.boolEq_self](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L408) | 408 |
+| [Becoming.SharedEncounter.same_run_mutual_encounter_turns_and_saves](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L423) | 423 |
+
+Definitions and types:
+
+- `def` [Becoming.SharedEncounter.xorBool](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L57) (L57)
+- `def` [Becoming.SharedEncounter.err1](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L64) (L64)
+- `def` [Becoming.SharedEncounter.CleanCalib](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L67) (L67)
+- `def` [Becoming.SharedEncounter.errA2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L70) (L70)
+- `def` [Becoming.SharedEncounter.errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L73) (L73)
+- `structure` [Becoming.SharedEncounter.ProbePolicy](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L77) (L77)
+- `def` [Becoming.SharedEncounter.runProbe](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L81) (L81)
+- `def` [Becoming.SharedEncounter.poolRound1](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L155) (L155)
+- `def` [Becoming.SharedEncounter.mutualPolicy](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L167) (L167)
+- `def` [Becoming.SharedEncounter.resAfterEncounter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L210) (L210)
+- `structure` [Becoming.SharedEncounter.ReservePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L225) (L225)
+- `def` [Becoming.SharedEncounter.totalTurnDraw](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L234) (L234)
+- `def` [Becoming.SharedEncounter.resAtSwitch](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L237) (L237)
+- `def` [Becoming.SharedEncounter.postSwitchRes](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L240) (L240)
+- `def` [Becoming.SharedEncounter.timelyPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L263) (L263)
+- `def` [Becoming.SharedEncounter.latePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L266) (L266)
+- `structure` [Becoming.SharedEncounter.DependentPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L289) (L289)
+- `def` [Becoming.SharedEncounter.depResAfter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L296) (L296)
+- `def` [Becoming.SharedEncounter.oneWayDependentWitness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L299) (L299)
+- `def` [Becoming.SharedEncounter.EncounterTimelyAndMutual](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L322) (L322)
+- `structure` [Becoming.SharedEncounter.EncounterWorld](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L347) (L347)
+- `structure` [Becoming.SharedEncounter.ClosedEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L358) (L358)
+- `def` [Becoming.SharedEncounter.initEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L364) (L364)
+- `def` [Becoming.SharedEncounter.boolEq](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L375) (L375)
+- `def` [Becoming.SharedEncounter.closedEncounterStep](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L381) (L381)
+- `def` [Becoming.SharedEncounter.closedEncounterOrbit](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L404) (L404)
+
+</details>
+
+<a id="module-767a13b4658f"></a>
+
+<details>
+<summary>SharedGrammarCoordination.lean — 46 explicit declarations</summary>
+
+[Source](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean) · [Package notes](../../../../experiments/shared-grammar-coordination/README.md)
+
+`experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean`
+
+Imports: `Becoming.Frame`, `Becoming.CommonResponse`, `Becoming.Viability`, `Becoming.ClosedCapture`, `Becoming.PacedStock`, `Becoming.DownstreamConcernAndMediatedReturn`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.SharedGrammarCoordination.common_response_both_iff_union](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L105) | 105 |
+| [Becoming.SharedGrammarCoordination.public_grammar_blind_of_fiber_split](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L120) | 120 |
+| [Becoming.SharedGrammarCoordination.faithful_public_grammar_iff_fibers](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L135) | 135 |
+| [Becoming.SharedGrammarCoordination.widening_public_grammar_heals_iff](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L143) | 143 |
+| [Becoming.SharedGrammarCoordination.slogan_reading_eq](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L157) | 157 |
+| [Becoming.SharedGrammarCoordination.slogan_adds_no_viability](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L164) | 164 |
+| [Becoming.SharedGrammarCoordination.xorBool_left_cancel](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L183) | 183 |
+| [Becoming.SharedGrammarCoordination.isLowReserve_ge_four](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L194) | 194 |
+| [Becoming.SharedGrammarCoordination.writtenReserve_eq_isLow](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L221) | 221 |
+| [Becoming.SharedGrammarCoordination.stLowFalse_healthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L254) | 254 |
+| [Becoming.SharedGrammarCoordination.stHighFalse_healthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L257) | 257 |
+| [Becoming.SharedGrammarCoordination.stLowTrue_healthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L260) | 260 |
+| [Becoming.SharedGrammarCoordination.one_step_not_safe](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L263) | 263 |
+| [Becoming.SharedGrammarCoordination.no_always_false_policy_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L270) | 270 |
+| [Becoming.SharedGrammarCoordination.no_always_true_policy_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L277) | 277 |
+| [Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L284) | 284 |
+| [Becoming.SharedGrammarCoordination.no_obsB_policy_closed_loop_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L305) | 305 |
+| [Becoming.SharedGrammarCoordination.paradigmA_alone_has_no_common_response](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L325) | 325 |
+| [Becoming.SharedGrammarCoordination.unbridged_local_union_has_no_common_response](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L335) | 335 |
+| [Becoming.SharedGrammarCoordination.no_obsA_with_slogan_policy_closed_loop_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L343) | 343 |
+| [Becoming.SharedGrammarCoordination.published_invariant_admits_common_response](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L377) | 377 |
+| [Becoming.SharedGrammarCoordination.pooled_written_invariant_certificate](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L397) | 397 |
+| [Becoming.SharedGrammarCoordination.pooled_written_invariant_viable_forever](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L430) | 430 |
+| [Becoming.SharedGrammarCoordination.paced_grammar_slack_certifies_fine_kernel](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L440) | 440 |
+| [Becoming.SharedGrammarCoordination.paced_grammar_cadence_dichotomy_witness](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L458) | 458 |
+| [Becoming.SharedGrammarCoordination.captured_grammar_outlives_unread_loss](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L483) | 483 |
+| [Becoming.SharedGrammarCoordination.loss_witness_turns_captured_grammar](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L501) | 501 |
+| [Becoming.SharedGrammarCoordination.shared_grammar_one_way_firewall](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L522) | 522 |
+
+Definitions and types:
+
+- `abbrev` [Becoming.SharedGrammarCoordination.readingOf](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L94) (L94)
+- `abbrev` [Becoming.SharedGrammarCoordination.unionReading](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L100) (L100)
+- `def` [Becoming.SharedGrammarCoordination.IsConstantSlogan](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L152) (L152)
+- `def` [Becoming.SharedGrammarCoordination.xorBool](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L177) (L177)
+- `def` [Becoming.SharedGrammarCoordination.isLowReserve](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L187) (L187)
+- `structure` [Becoming.SharedGrammarCoordination.PlantState](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L197) (L197)
+- `def` [Becoming.SharedGrammarCoordination.PlantSafe](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L203) (L203)
+- `def` [Becoming.SharedGrammarCoordination.PlantHealthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L207) (L207)
+- `def` [Becoming.SharedGrammarCoordination.obsA](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L211) (L211)
+- `def` [Becoming.SharedGrammarCoordination.obsB](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L214) (L214)
+- `def` [Becoming.SharedGrammarCoordination.writtenReserve](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L217) (L217)
+- `def` [Becoming.SharedGrammarCoordination.SafeAct](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L226) (L226)
+- `def` [Becoming.SharedGrammarCoordination.plantStep](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L236) (L236)
+- `def` [Becoming.SharedGrammarCoordination.stLowFalse](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L250) (L250)
+- `def` [Becoming.SharedGrammarCoordination.stHighFalse](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L251) (L251)
+- `def` [Becoming.SharedGrammarCoordination.stLowTrue](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L252) (L252)
+- `def` [Becoming.SharedGrammarCoordination.bridgedObsA](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L372) (L372)
+- `def` [Becoming.SharedGrammarCoordination.bridgedObsB](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L373) (L373)
+
+</details>
+
+<a id="module-29dac842fe77"></a>
+
+<details>
+<summary>OverlappingReadings.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/OverlappingReadings.lean`
+
+Imports: `Becoming.CommonResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.OverlappingReadings.shared_iff_union](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L16) | 16 |
+| [Becoming.OverlappingReadings.shared_response_iff_paths](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L26) | 26 |
+| [Becoming.OverlappingReadings.Grid.separately_feasible](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L56) | 56 |
+| [Becoming.OverlappingReadings.Grid.two_steps](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L62) | 62 |
+| [Becoming.OverlappingReadings.Grid.no_shared_response](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L65) | 65 |
+| [Becoming.OverlappingReadings.Grid.publishing_comparison_restores_shared](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L78) | 78 |
+
+Definitions and types:
+
+- `abbrev` [Becoming.OverlappingReadings.Grid.Cell](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L45) (L45)
+- `abbrev` [Becoming.OverlappingReadings.Grid.Report](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L46) (L46)
+- `def` [Becoming.OverlappingReadings.Grid.row](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L48) (L48)
+- `def` [Becoming.OverlappingReadings.Grid.column](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L49) (L49)
+- `def` [Becoming.OverlappingReadings.Grid.correct](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L52) (L52)
+- `def` [Becoming.OverlappingReadings.Grid.columnWithComparison](../../../../experiments/wenli-reading-transfer/OverlappingReadings.lean#L75) (L75)
+
+</details>
+
+<a id="module-880fd2ec309f"></a>
+
+<details>
+<summary>PresentationResponse.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/PresentationResponse.lean`
+
+Imports: `Becoming.Presentations`, `Becoming.CommonResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.PresentationResponse.exact_reduced_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L26) | 26 |
+| [Becoming.PresentationResponse.extending_questions_preserves_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L37) | 37 |
+| [Becoming.PresentationResponse.translated_questions_share_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L52) | 52 |
+| [Becoming.PresentationResponse.synonymous_questions_share_common_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L69) | 69 |
+| [Becoming.PresentationResponse.refinement_iff_preserves_feasible_responses](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L93) | 93 |
+| [Becoming.PresentationResponse.second_question_changes_available_response](../../../../experiments/wenli-reading-transfer/PresentationResponse.lean#L108) | 108 |
+
+</details>
+
+<a id="module-62f85deba748"></a>
+
+<details>
+<summary>ReachableReadings.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/ReachableReadings.lean`
+
+Imports: `TwoRoundResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.ReachableReadings.common_report_on_histories](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L39) | 39 |
+| [Becoming.ReachableReadings.paths_after_restriction](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L51) | 51 |
+| [Becoming.ReachableReadings.paths_before_restriction_fail](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L67) | 67 |
+
+Definitions and types:
+
+- `inductive` [Becoming.ReachableReadings.State](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L16) (L16)
+- `def` [Becoming.ReachableReadings.firstRead](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L19) (L19)
+- `def` [Becoming.ReachableReadings.secondRead](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L23) (L23)
+- `def` [Becoming.ReachableReadings.process](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L27) (L27)
+- `abbrev` [Becoming.ReachableReadings.H](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L30) (L30)
+- `def` [Becoming.ReachableReadings.alike](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L33) (L33)
+- `def` [Becoming.ReachableReadings.correct](../../../../experiments/wenli-reading-transfer/ReachableReadings.lean#L35) (L35)
+
+</details>
+
+<a id="module-143ecd3aed3c"></a>
+
+<details>
+<summary>TwoRoundGrid.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/TwoRoundGrid.lean`
+
+Imports: `TwoRoundResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TwoRoundGrid.separately_feasible](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L46) | 46 |
+| [Becoming.TwoRoundGrid.shared_iff_separates](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L58) | 58 |
+| [Becoming.TwoRoundGrid.intervention_verdicts](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L117) | 117 |
+
+Definitions and types:
+
+- `inductive` [Becoming.TwoRoundGrid.First](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L15) (L15)
+- `def` [Becoming.TwoRoundGrid.plant](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L20) (L20)
+- `def` [Becoming.TwoRoundGrid.initial](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L23) (L23)
+- `def` [Becoming.TwoRoundGrid.choose](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L25) (L25)
+- `abbrev` [Becoming.TwoRoundGrid.Run](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L27) (L27)
+- `def` [Becoming.TwoRoundGrid.reach](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L29) (L29)
+- `def` [Becoming.TwoRoundGrid.sameRow](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L31) (L31)
+- `def` [Becoming.TwoRoundGrid.sameColumn](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L33) (L33)
+- `def` [Becoming.TwoRoundGrid.Works](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L38) (L38)
+- `inductive` [Becoming.TwoRoundGrid.Substitute](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L102) (L102)
+- `def` [Becoming.TwoRoundGrid.delivered](../../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean#L108) (L108)
+
+</details>
+
+<a id="module-3f7ba2898947"></a>
+
+<details>
+<summary>TwoRoundResponse.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/TwoRoundResponse.lean`
+
+Imports: `OverlappingReadings`, `Becoming.GuardHorizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TwoRoundResponse.fixed_response_iff_paths](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L38) | 38 |
+| [Becoming.TwoRoundResponse.guarded_two_rounds_viable](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L59) | 59 |
+
+Definitions and types:
+
+- `structure` [Becoming.TwoRoundResponse.History](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L21) (L21)
+- `def` [Becoming.TwoRoundResponse.guarded](../../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean#L29) (L29)
+
+</details>
+
+<a id="module-89f448de7125"></a>
+
+<details>
+<summary>WholeReading.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/wenli-reading-transfer/WholeReading.lean) · [Package notes](../../../../experiments/wenli-reading-transfer/README.md)
+
+`experiments/wenli-reading-transfer/WholeReading.lean`
+
+Imports: `Becoming.Wholes`, `Becoming.CommonResponse`, `PresentationResponse`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.WholeReading.common_answer_iff](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L23) | 23 |
+| [Becoming.WholeReading.grade_answers_intact](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L57) | 57 |
+| [Becoming.WholeReading.rafters_distinguish_readings](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L75) | 75 |
+| [Becoming.WholeReading.RafterCounts.standing_grade](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L98) | 98 |
+| [Becoming.WholeReading.RafterCounts.standing_and_missing_share_response](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L105) | 105 |
+| [Becoming.WholeReading.OnSiteProbe.storage_changes_answerability](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L158) | 158 |
+
+Definitions and types:
+
+- `def` [Becoming.WholeReading.Correct](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L17) (L17)
+- `def` [Becoming.WholeReading.SameGrade](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L52) (L52)
+- `def` [Becoming.WholeReading.RafterCounts.standing](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L92) (L92)
+- `def` [Becoming.WholeReading.RafterCounts.missing](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L95) (L95)
+- `inductive` [Becoming.WholeReading.OnSiteProbe.Inspection](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L136) (L136)
+- `def` [Becoming.WholeReading.OnSiteProbe.originalsInstalled](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L139) (L139)
+- `def` [Becoming.WholeReading.OnSiteProbe.replacementsInstalled](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L145) (L145)
+- `def` [Becoming.WholeReading.OnSiteProbe.installed](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L150) (L150)
+- `def` [Becoming.WholeReading.OnSiteProbe.onSite](../../../../experiments/wenli-reading-transfer/WholeReading.lean#L153) (L153)
+
+</details>
+
+<a id="module-9c753b6e9d67"></a>
+
+<details>
+<summary>boundary_check.lean — 34 explicit declarations</summary>
+
+[Source](../../../../tools/research/boundary_check.lean) · [Study](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/mv/BOUNDARY-FIELD.md)
+
+`tools/research/boundary_check.lean`
+
+Imports: `Lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `structure` [BoundaryCheck.Hyp](../../../../tools/research/boundary_check.lean#L101) (L101)
+- `structure` [BoundaryCheck.Entry](../../../../tools/research/boundary_check.lean#L106) (L106)
+- `def` [BoundaryCheck.moduleOf](../../../../tools/research/boundary_check.lean#L115) (L115)
+- `def` [BoundaryCheck.grammarModule](../../../../tools/research/boundary_check.lean#L122) (L122)
+- `def` [BoundaryCheck.rootModule](../../../../tools/research/boundary_check.lean#L124) (L124)
+- `def` [BoundaryCheck.packaged](../../../../tools/research/boundary_check.lean#L129) (L129)
+- `def` [BoundaryCheck.namesOf](../../../../tools/research/boundary_check.lean#L135) (L135)
+- `def` [BoundaryCheck.termNames](../../../../tools/research/boundary_check.lean#L143) (L143)
+- `def` [BoundaryCheck.valueNames](../../../../tools/research/boundary_check.lean#L167) (L167)
+- `def` [BoundaryCheck.digits](../../../../tools/research/boundary_check.lean#L173) (L173)
+- `def` [BoundaryCheck.numerals](../../../../tools/research/boundary_check.lean#L176) (L176)
+- `def` [BoundaryCheck.kindOf](../../../../tools/research/boundary_check.lean#L182) (L182)
+- `def` [BoundaryCheck.attaches](../../../../tools/research/boundary_check.lean#L195) (L195)
+- `def` [BoundaryCheck.generated](../../../../tools/research/boundary_check.lean#L221) (L221)
+- `def` [BoundaryCheck.abstracted](../../../../tools/research/boundary_check.lean#L237) (L237)
+- `def` [BoundaryCheck.prefixes](../../../../tools/research/boundary_check.lean#L244) (L244)
+- `def` [BoundaryCheck.closureOf](../../../../tools/research/boundary_check.lean#L249) (L249)
+- `def` [BoundaryCheck.closure](../../../../tools/research/boundary_check.lean#L263) (L263)
+- `def` [BoundaryCheck.admitted](../../../../tools/research/boundary_check.lean#L266) (L266)
+- `def` [BoundaryCheck.amounts](../../../../tools/research/boundary_check.lean#L274) (L274)
+- `def` [BoundaryCheck.isTheorem](../../../../tools/research/boundary_check.lean#L276) (L276)
+- `def` [BoundaryCheck.isDefinition](../../../../tools/research/boundary_check.lean#L281) (L281)
+- `def` [BoundaryCheck.closedValue](../../../../tools/research/boundary_check.lean#L288) (L288)
+- `def` [BoundaryCheck.grammarTerm](../../../../tools/research/boundary_check.lean#L295) (L295)
+- `def` [BoundaryCheck.isProof](../../../../tools/research/boundary_check.lean#L300) (L300)
+- `def` [BoundaryCheck.isDefOrOpaque](../../../../tools/research/boundary_check.lean#L308) (L308)
+- `def` [BoundaryCheck.theoremsUsed](../../../../tools/research/boundary_check.lean#L320) (L320)
+- `def` [BoundaryCheck.body](../../../../tools/research/boundary_check.lean#L341) (L341)
+- `def` [BoundaryCheck.appliesWith](../../../../tools/research/boundary_check.lean#L347) (L347)
+- `def` [BoundaryCheck.show_](../../../../tools/research/boundary_check.lean#L350) (L350)
+- `def` [BoundaryCheck.isEquivalence](../../../../tools/research/boundary_check.lean#L354) (L354)
+- `def` [BoundaryCheck.checkEntry](../../../../tools/research/boundary_check.lean#L363) (L363)
+- `def` [BoundaryCheck.nameField](../../../../tools/research/boundary_check.lean#L514) (L514)
+- `def` [BoundaryCheck.parseEntry](../../../../tools/research/boundary_check.lean#L519) (L519)
+
+</details>
+

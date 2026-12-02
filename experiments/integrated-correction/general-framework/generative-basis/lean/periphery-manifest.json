@@ -874,6 +874,20 @@
       "record": "non-possessive-support"
     },
     {
+      "module": "MultiLevelCodes",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "multilevel-codes-and-symbol-evolution",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "multi-level-codes/MultiLevelCodes.lean",
+      "receipt": "multi-level-codes/multi-level-codes-verification.json",
+      "checker": "multi-level-codes/check_multi_level_codes.py",
+      "record": "non-possessive-support"
+    },
+    {
       "module": "UmegakiDPI",
       "region": "knowing",
       "layer": "L3-operator",

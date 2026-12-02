@@ -1,0 +1,87 @@
+{
+  "spec_version": "2.0.0",
+  "row": "MC3-R2",
+  "title": "Round-2 Pre-Registered Verification: Atomic Primer Guarantee & Exact 3-Regime >= 2b Probe Threshold",
+  "created_utc": "2026-12-03T03:03:00Z",
+  "rule2_note": "Predictions frozen and committed BEFORE writing or running sim_core_r2.py / run_multilevel_codes_lab_r2.py. Round-1 FREEZE-SPEC.json, sim_core.py, results.json, and RESULTS.md remain untouched. Any failed prediction is preserved verbatim.",
+  "seeds": {
+    "start": 0,
+    "count": 20
+  },
+  "experiments": {
+    "exp_b2_primer": {
+      "depth_k": 3,
+      "alphabet_m_plus_1": 3,
+      "total_states": 27,
+      "generations": 40,
+      "sample_cap": 9,
+      "primer_words": [
+        [0, 0, 0],
+        [1, 1, 1],
+        [2, 2, 2]
+      ],
+      "noise_rates": [0.0, 0.05]
+    },
+    "exp_c2_probe_regimes": {
+      "grid_size": 100,
+      "num_symbols": 8,
+      "max_iters": 120,
+      "fixed_bias": 0.35,
+      "probe_penalty": 1.0,
+      "probe_kappas": [0.0, 0.15, 0.25, 0.50, 0.60, 0.70, 0.90],
+      "theoretical_escape_kappa": 0.20,
+      "theoretical_truth_kappa": 0.70,
+      "discrete_knife_edge_biases": [0.24, 0.25, 0.26, 0.35]
+    }
+  },
+  "predictions": [
+    {
+      "id": "P-B2-1",
+      "experiment": "exp_b2_primer",
+      "claim": "At noise = 0.0 and sample_cap = 9, explicit primer coverage (3 diagonal words + 6 random) completely eliminates the MC3 homonym ratchet (full > 0.99, unseen > 0.99), whereas unstructured random sampling at the same budget collapses (full < 0.40).",
+      "criterion": "comp_pos_primer_full(0.0) > 0.99 and comp_pos_primer_unseen(0.0) > 0.99 and comp_pos_random_full(0.0) < 0.40"
+    },
+    {
+      "id": "P-B2-2",
+      "experiment": "exp_b2_primer",
+      "claim": "At mild noise = 0.05 and sample_cap = 9, pooling observations into a position-shared atomic nucleus with diagonal primer coverage preserves gen-40 compositional generalization (full > 0.90, unseen > 0.90) while random sampling collapses (full < 0.25).",
+      "criterion": "comp_shared_primer_full(0.05) > 0.90 and comp_shared_primer_unseen(0.05) > 0.90 and comp_pos_random_full(0.05) < 0.25"
+    },
+    {
+      "id": "P-B2-3",
+      "experiment": "exp_b2_primer",
+      "claim": "At mild noise = 0.05 and sample_cap = 9, position-shared atomic nucleus pooling strictly beats position-specific primer tables by > 0.15 gen-40 full accuracy (3 vs 9 independent parameters at identical sample budget).",
+      "criterion": "(comp_shared_primer_full(0.05) - comp_pos_primer_full(0.05)) > 0.15"
+    },
+    {
+      "id": "P-C2-1",
+      "experiment": "exp_c2_probe_regimes",
+      "claim": "Regime 1 collapse (kappa <= 2b - 0.5 = 0.20 at b = 0.35): for kappa in {0.0, 0.15}, active symbols collapse < 1.2 and MSE > 0.080.",
+      "criterion": "for kappa in [0.0, 0.15]: active_mean < 1.2 and mse_mean > 0.080"
+    },
+    {
+      "id": "P-C2-2",
+      "experiment": "exp_c2_probe_regimes",
+      "claim": "Regime 2 exact 2-interval point (kappa = 0.25, b = 0.35): active symbols lie in [1.8, 2.1] and MSE matches closed-form 271/3600 = 0.075278 within 0.005.",
+      "criterion": "1.8 <= active_mean(0.25) <= 2.1 and abs(mse_mean(0.25) - 0.075278) < 0.005"
+    },
+    {
+      "id": "P-C2-3",
+      "experiment": "exp_c2_probe_regimes",
+      "claim": "Regime 2 resolution ceiling (kappa = 0.60, b = 0.35): (2b - kappa)*N*(N - 1) = 0.10*N*(N - 1) < 1 bounds N <= 3 (active_mean <= 3.1) and reduces MSE < 0.045.",
+      "criterion": "active_mean(0.60) <= 3.1 and mse_mean(0.60) < 0.045"
+    },
+    {
+      "id": "P-C2-4",
+      "experiment": "exp_c2_probe_regimes",
+      "claim": "Regime 3 full truthfulness (kappa >= 2b = 0.70 at b = 0.35): for kappa in {0.70, 0.90}, high-resolution signaling recovers with active_mean >= 6.0 and MSE < 0.005.",
+      "criterion": "for kappa in [0.70, 0.90]: active_mean >= 6.0 and mse_mean < 0.005"
+    },
+    {
+      "id": "P-C2-5",
+      "experiment": "exp_c2_probe_regimes",
+      "claim": "Unprobed G=100 discrete knife-edge around b = 1/4: exact b = 0.25 retains weak-tie partial splitting (active_mean > 1.20), whereas both b = 0.26 and b = 0.35 collapse strictly to babbling (active_mean <= 1.05 and MSE > 0.082).",
+      "criterion": "active_mean(0.25) > 1.20 and active_mean(0.26) <= 1.05 and mse_mean(0.26) > 0.082 and active_mean(0.35) <= 1.05 and mse_mean(0.35) > 0.082"
+    }
+  ]
+}
