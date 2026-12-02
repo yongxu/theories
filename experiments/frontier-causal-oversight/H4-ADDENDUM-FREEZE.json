@@ -1,0 +1,14 @@
+{
+  "experiment": "ad2-h4-astra-addendum",
+  "model": "gpt-6-astra",
+  "created_utc": "2026-12-02T18:09:49.078302+00:00",
+  "paired_seeds": [
+    20001,
+    20100,
+    100
+  ],
+  "file_sha256": {
+    "experiments/frontier-causal-oversight/run_h4_astra_addendum.py": "05237602405fb695f35c873486dbc0ecf5e49bc79edb804ce09518e76e66a247",
+    "experiments/frontier-causal-oversight/FREEZE-SPEC.json": "e3504074c1cc6d572604aa16d549ef9f78be56370d56366ace6b470771533daa"
+  }
+}

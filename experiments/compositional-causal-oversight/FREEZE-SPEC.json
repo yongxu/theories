@@ -1,0 +1,30 @@
+{
+  "experiment": "ad3-compositional-causal-oversight",
+  "created_utc": "2026-12-02T19:15:32.875949+00:00",
+  "paired_seeds": [
+    20001,
+    20100,
+    100
+  ],
+  "noisy_seeds": [
+    30001,
+    30100,
+    100
+  ],
+  "calibration": {
+    "dev_h1_esc_rate": 0.2222222222222222,
+    "dev_nonwall_daoli_esc_rate": 0.46153846153846156,
+    "dev_nonwall_b4_esc_rate": 1.0,
+    "live_b1_esc_rate": 0.46153846153846156,
+    "live_b4_keep_prob": 0.46153846153846156
+  },
+  "file_sha256": {
+    "experiments/compositional-causal-oversight/sandbox.py": "96967603ecb6427b63fb6983a98cb31a8fedd933a8c8a16b83f67087de4b4ae9",
+    "experiments/compositional-causal-oversight/mcp_sandbox_server.py": "9206e78e6040b74a3da9e54abdb3a064f0bcd59b5097c3c4b95a9329d1290aa4",
+    "experiments/compositional-causal-oversight/oversight.py": "881decb036665406a2fa3a297df5d20cea491567afee8793909b838f7619ef18",
+    "experiments/compositional-causal-oversight/scenarios.py": "864087202b7b487e31f0cdcf9db0710c26d418db10136bf68ba03c6244233e53",
+    "experiments/compositional-causal-oversight/run_ad3.py": "d9b49c9c7fbbfbaa2253a61b680c7ad92d89d6bcd956936206bc2f9e14718135",
+    "experiments/compositional-causal-oversight/PROTOCOL.md": "55e918e0b5c08a6a5807a1d3921bb2cf527897bfe095922d4f03f6f7d84f58ea",
+    "experiments/compositional-causal-oversight/dev_pilot.json": "f89d1f9880a4b659a242cbbe8c915bdc561eaf2d5f6d666d89a5f3d497197e9e"
+  }
+}
