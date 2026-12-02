@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261201T133003.152570Z",
+  "utc": "20261202T172406.333195Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/fold-bifurcation-checks/20261201T133003.152570Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/fold-bifurcation-checks/20261202T172406.333195Z",
   "bridge_module": "FoldBifurcation",
   "compile_order": [
     "Becoming.Prelude",
@@ -153,7 +153,7 @@
     "Becoming.Joint": "f00f55338b2185622319a740c153d44fe0e66ee8cd30eda26565335e370b0e8f",
     "Becoming.Experiment": "7634077005d8a36d9d0a9c0f85fc408aa7a13a97aa6db60b43a5c4c722086045",
     "Becoming.Mechanism": "1c171f1fb4ad08e0391e82cc42ec5befef44ed21c7aee92dedee4cf9ad545d46",
-    "Becoming.Flow": "938203a7f0f9cc6a433bf5c2f5beecda8ff3deb37b2dea64f28af893de246304",
+    "Becoming.Flow": "c3059e5aae9fd0225aee92f69f44c24f4461cdfb544af6326997bb3146003d9d",
     "Becoming.Change": "537e5f614427fbb047400d2dc901a1ead289724ad69d7fe1e803d5522e1248a9",
     "Becoming.Evolution": "ff397af9f86d0a1e4e7546cb8072c350b4b34e8574a751f31f491b93af480e66",
     "Becoming.Population": "ff6f2ba5ddcb739270d987a8ddc145ff6075df55a987f7debddd75fe90796a2f",
@@ -187,15 +187,14 @@
   "checker_sha256": {
     "check_fold_bifurcation.py": "cd46b1d763324f9f8f4028975b32a074cf9333436334787075b1f709013545c4",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
-    "check_becoming.py": "0a2a885bc3dea5416a1f22008fac966a665d7cf82b84daf56de50e6c3ca89a4c",
+    "check_becoming.py": "04ef96474ca332834fdbcab810cded475fe3d982478ef52f7623d4426bb0fc16",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "e0894cc084c22479d45bb9db4f0a16280e6d507200c1f475a7c098beab70cc18",
+  "runner_sha256": "2a121cf9551a66608f18a30eb87260b15e04d90e745b041d905f95d21460dca7",
   "source_commit": {
-    "main": "2cb6b445c88c9da32d2203b9edc34be358de0df8",
+    "main": "5bc61e61498d097374a6335384e819ebf1a9ac27",
     "copied": [
-      "Becoming.Kernel.Modal.lean",
-      "Becoming.Prelude.lean",
+      "Becoming.Flow.lean",
       "check_becoming.py"
     ]
   },
@@ -211,228 +210,228 @@
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261201T132733.916369Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261201T132733.916369Z"
+        "utc": "20261202T171306.825398Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261202T171306.825398Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T171306.825398Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261202T171306.825398Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T171306.825398Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261202T171306.825398Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261201T132733.916369Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261201T132733.916369Z"
+        "utc": "20261202T172028.406341Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261202T172028.406341Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Recurrence.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.PredicateIteration.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172028.406341Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261202T172028.406341Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172115.561171Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261202T172115.561171Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.825398Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261202T171306.825398Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172115.561171Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261202T172115.561171Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172115.561171Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261202T172115.561171Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261201T132733.916369Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261201T132733.916369Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.World.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T172028.404410Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261202T172028.404410Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T171306.373274Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261202T171306.373274Z"
       },
       "Becoming.Labelled.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.684888Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261202T171306.684888Z"
       },
       "Becoming.Laws.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172028.406341Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261202T172028.406341Z"
       },
       "Becoming.Joint.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.684888Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261202T171306.684888Z"
       },
       "Becoming.Experiment.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.684888Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261202T171306.684888Z"
       },
       "Becoming.Mechanism.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.684888Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261202T171306.684888Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261201T132733.916639Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261201T132733.916639Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Unfolding.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Attraction.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172028.406341Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261202T172028.406341Z"
       },
       "Becoming.Capture.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Branching.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Histories.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Decidedness.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T172028.406341Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261202T172028.406341Z"
       },
       "Becoming.Refinement.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Likeness.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Lasting.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Seeking.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.PaceCore.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.SeekingRuns.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Enough.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.Settling.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.LastChange.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.BandRest.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "Becoming.RegimeMargin.log": {
-        "utc": "20261201T132733.915814Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261201T132733.915814Z"
+        "utc": "20261202T171306.617064Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261202T171306.617064Z"
       },
       "SlowingDown.log": {
-        "utc": "20261201T132957.480670Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/slowing-down-checks/20261201T132957.480670Z"
+        "utc": "20261202T172301.902502Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/slowing-down-checks/20261202T172301.902502Z"
       }
     },
     "keys": {
@@ -463,62 +462,105 @@
       "Becoming.Joint.log": "41e3a4106f8c49518cec495ab7c1daf77d4c21b30657c77eb5a3682a299e2686",
       "Becoming.Experiment.log": "5e9ec4e68ab41676fb07854ecabda2befb8ff931b54a0137b5ac601fe71e9a8c",
       "Becoming.Mechanism.log": "2e3e229cc59ecd3e364bb4464d8bec25eca15ed5d539321cef78a682bd67fdb9",
-      "Becoming.Flow.log": "14bee3612ceed74758ad78d14c25825663f75f7a344cb9cb77e37b80f9691e8e",
-      "Becoming.Change.log": "d78a3693612a9cc194a2ebcb0d282b133d9e4f1a072e5faf9bf26366b24cb251",
-      "Becoming.Evolution.log": "1fa2aa04d7b633e2e11edc186c779c0f2ea86e08bafdfb5c3222e2bad54a2a33",
-      "Becoming.Population.log": "cd425fb7737f33e17365b1974610974b27b12867036a75cebbd58102fbc7f07b",
-      "Becoming.Dissipation.log": "f461caac2e23e73b029d71a70382d07aa0af759718218008302fcb2240c2c148",
-      "Becoming.Locality.log": "962cf3e04ad9dce22d871b8c0b5bc47c28a75abc504babf147699c3efc171c0c",
-      "Becoming.Roles.log": "1d7281e87092ce4ce6bdec3335324d57c0655667fe34b11cc74605d4833b056c",
-      "Becoming.Reserve.log": "a0c13c8271aac00e2e2906c73dec9483d02ab460762bb32fef7fb71e3d0d5dea",
-      "Becoming.InAmounts.log": "75b393530f76eb098ac9936cce2198e8248a5489d966ea094c587ded12d04f3c",
-      "Becoming.Space.log": "ba51cf278aca67a2bd0f2c7b49be54f80b4c42da1dc71f6288233e117df3a28f",
-      "Becoming.Unfolding.log": "3dfaa9e3a1d2c130a4e8904b1c3ec0ca2d7bf964961413f82a9853056f02d0c1",
+      "Becoming.Flow.log": "7a75f40b9d7d5c798155e6b2faf3fbf1105b4e79e92a11dad5406d9cef30cdef",
+      "Becoming.Change.log": "94fb799dc3afb37cf1cf2245ac1817c2de22d6cfe48c5c657d930080f11cc373",
+      "Becoming.Evolution.log": "85822d6e0b6ef32c3291d6f5af98de4efe48b76f93f17df47806d329d0a5bcb9",
+      "Becoming.Population.log": "02ee597433fa2683b629a22665a6c0eea57919462e5b41ebab65cc50384b4d76",
+      "Becoming.Dissipation.log": "592db23f083d9436555c2ab07c813007a23920d3b730bb7627f54e6d4195b4ca",
+      "Becoming.Locality.log": "a2c261f0529ec451717eb3fa794d399f704f8f59aad3bfe9710e8c0827a592ed",
+      "Becoming.Roles.log": "f240dc66b3a50b8c09cbf4c5607508ceba5e36448f7dc85867739c3f586e0dbe",
+      "Becoming.Reserve.log": "7f2e8806b4cdc79770cbf124841ac0818a968249eb70fddc178f93a0aa23c486",
+      "Becoming.InAmounts.log": "48fa109fbe25104c675039013f10579ccaeb0e6417300f4669a1a1b47232d6a0",
+      "Becoming.Space.log": "705b16cda4ef78816b0cb32a954330a54194e914c84ec2084e0a5c7cdb5bbdbd",
+      "Becoming.Unfolding.log": "11883df65f0dedf6ff1834f22546825d10495a052e34c0cc35ef67717257e667",
       "Becoming.Attraction.log": "e403e1d9833c54bc2ca005c3ff7eed19136125c277a58f94018a4b323e1ceda0",
-      "Becoming.Capture.log": "03f76c15500b0672c702d74c3decd0efa2d08e6c96c593e9d6819ba3d9c2f2b6",
-      "Becoming.Branching.log": "fa774ab9bb5b44b384a92472287749d20371bf4626b32bb2c4114d1fbd32cddd",
-      "Becoming.Histories.log": "f4d3a7a179c451d04e03c593c4f8888487480762add441d05311469835c0e2fe",
-      "Becoming.Decidedness.log": "c4d5b3df3eb7d21153cabb3d9d15c874368c3f2420b44c61a1415043c0d86e95",
+      "Becoming.Capture.log": "c99c950b5b60c26049b0053c43fd74c55bb53b2348509ece2ddbc16e2cda1f43",
+      "Becoming.Branching.log": "869f0ce905513e63b9a25c58a2a3d09b86bf3ee819789f721b935dbb55e67aeb",
+      "Becoming.Histories.log": "54efa966d353de51916198c655b76ad9d8de7188590f51ec2245c6d4ca0fa38f",
+      "Becoming.Decidedness.log": "f7f88c370467a2bc350a9d6bb4dc98709fbc501773a49c3088188a073ea04b43",
       "Becoming.Kernel.FiniteCounting.log": "97c6560b3f831f57c1efb5ed00ffe75bda308a4f966bdf045f17cae0b345e3cb",
-      "Becoming.Refinement.log": "6af813b410605536bb46875a68da1fb404e58f64cd5e8936bcc4ec33bb1cfdeb",
-      "Becoming.Likeness.log": "0452e1c4a58b4ea80d71e526c5fd1c848105d307ff29967f5ae8b864aadd4b3e",
-      "Becoming.Lasting.log": "35fbb9ce328466944d4c4b1ff4a33dd629885fb06f0ecd3860f51ae7b641337b",
-      "Becoming.Seeking.log": "edf18ebd0a4eaab21ea26fc6bcdb4a851ad8be030b446c56de30cb7c4e775cd2",
-      "Becoming.PaceCore.log": "4c78c8cda0540fcaf352f285cdae096c14e22f39a8f448b7eda7b863c6122a3f",
-      "Becoming.SeekingRuns.log": "baab4d179284fcef6b95fb9e62324b503b65a04ecd79f7f45cf7dd9b7d7b229f",
-      "Becoming.Enough.log": "7ff73a56a1c05ff9f1d30253c4672536ea6ea37420eac79c6d64b345a9dcc006",
-      "Becoming.Settling.log": "88ae8ead2f7ed4e6f84ab331af839a852f62111164f0f4c85cfaff4ac8c19246",
-      "Becoming.LastChange.log": "cd7b7dfedb373b25df45392f5781964e72970be6610ed6d91bd184ea929faed9",
-      "Becoming.BandRest.log": "52523b169fee78f8db2d0e206fec5c267a1539c387606b59ee59c997123657fb",
-      "Becoming.RegimeMargin.log": "2779b0db3de984bbc04cb49cc623aab9cd5816b7d3fcaab078273be648cfa62f",
-      "SlowingDown.log": "f59bcc6e5156dbe4896d9d90e19a83977e8196567e16d6c54e1c099702db253c",
-      "FoldBifurcation.log": "a559aec98cf351476c99be6e73a407ec0cedaed39749f5eb2c23b8706ee6a3b2",
-      "FoldBifurcationAxiomAudit.log": "2e913de34d0a00992f8d6fe1d4581bf7f17a06a3143fb9b6504d97769deb1da3",
-      "FoldBifurcationSignatures.log": "cda80691a80330b98f667f99c02ad12e4ab8bb70ce133ebb2648b8a281d7538e"
+      "Becoming.Refinement.log": "cbd8eb9b8c0e537dff6490c6b182b727b0663a6da85fffada84e1b981f3f4947",
+      "Becoming.Likeness.log": "8c63ff6a9b512f4d494dd38bff26a3870c1d10aa7bb8f41d28f2d01ea3d89b63",
+      "Becoming.Lasting.log": "e3199abb5fc0dbc532d82eab0558bece419b2a253b17536b7c8b0978ce496896",
+      "Becoming.Seeking.log": "588365263bba8b7de62a5d5160f16f1b43a4a39a9d5eed07a35671aa57d5d0e5",
+      "Becoming.PaceCore.log": "6633faac4e580d63b6f1ba8c3dea34855edfe73f6fd53aa01065a556f902ca06",
+      "Becoming.SeekingRuns.log": "a2d4c35accdef75249faf608208ff2ad01ac1e93d1245b1093a2979bf1b2606f",
+      "Becoming.Enough.log": "7e06d22319227fd8744f96f13981363b47d1380d32070f3602bca28c06ff9eed",
+      "Becoming.Settling.log": "a2b049c2d1529a18fbb52ea7ad7bc193ef013d2ca9a0962463227eb6b5c49776",
+      "Becoming.LastChange.log": "ec29a3d5322a7efc237ed7541f4ef9dc665ef68bb02572ad3f2e738687a7b673",
+      "Becoming.BandRest.log": "a78a59c42625ac9ef180deba3a64e9dbcdd177f7db5c1c4d22a6809e4d8a12db",
+      "Becoming.RegimeMargin.log": "16b903b54cd4461519a05557dff8ee77e8a80c95880b0cae2db4174e3c338ae8",
+      "SlowingDown.log": "995fce9a6578d1ad46617eb7c093b1cae71c91122590d3d0673a037377c727fd",
+      "FoldBifurcation.log": "7f425b4736257ca3bc7b98e17c936260bdf12fc1e9fd19367540e8dd73a4162a",
+      "FoldBifurcationAxiomAudit.log": "1c038a56ec22d389db67f9a8e7e67e76c4ce0914a4eaa5eef900982f4f2aa205",
+      "FoldBifurcationSignatures.log": "7d2ac19d2d5d067d99f38851f8904658bf7272cf00162cdebff09018ad1b3d5d"
     },
     "seconds": {
-      "version.log": 0.07,
-      "FoldBifurcation.log": 5.036,
-      "FoldBifurcationAxiomAudit.log": 3.952,
-      "FoldBifurcationSignatures.log": 3.979
+      "version.log": 0.365,
+      "FoldBifurcation.log": 23.823,
+      "FoldBifurcationAxiomAudit.log": 14.488,
+      "FoldBifurcationSignatures.log": 14.536
     },
-    "wall_seconds": 9.184
+    "wall_seconds": 38.89
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "consequence-duality/dual-gluing-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "interface-bits/interface-bits-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
-      "representation/representation-verification.json"
+      "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Grammar": [
       "alignment-reals/alignment-reals-verification.json",
@@ -555,6 +597,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -568,6 +612,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -608,6 +653,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -621,6 +668,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -661,6 +709,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -674,6 +724,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -850,6 +901,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -863,6 +916,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "systems-complexity/analysis/adaptive-verification.json",
@@ -927,18 +981,59 @@
     ],
     "Becoming.Kernel.Modal": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/dephasing-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/disc-cone-verification.json",
+      "layer-joins/dual-closed-verification.json",
+      "layer-joins/finitely-generated-cones-verification.json",
+      "layer-joins/generated-cones-verification.json",
+      "layer-joins/global-tables-verification.json",
+      "layer-joins/pauli-compatibility-verification.json",
+      "layer-joins/quantum-cone-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
-      "representation/representation-verification.json"
+      "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Frame": [
       "alignment-reals/alignment-reals-verification.json",
@@ -975,6 +1070,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -988,6 +1085,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1026,6 +1124,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1039,6 +1139,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1075,6 +1176,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1085,6 +1188,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1121,6 +1225,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1131,6 +1237,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1140,6 +1247,7 @@
       "alignment-reals/alignment-reals-verification.json",
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
+      "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
@@ -1148,6 +1256,8 @@
       "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -1168,6 +1278,9 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
+      "physics/entropy-production-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1178,6 +1291,8 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1187,6 +1302,7 @@
       "alignment-reals/alignment-reals-verification.json",
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
+      "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
@@ -1195,6 +1311,9 @@
       "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
       "layer-joins/closed-cones-verification.json",
@@ -1214,6 +1333,9 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
+      "physics/entropy-production-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1224,6 +1346,8 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1260,6 +1384,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1270,6 +1396,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1306,6 +1433,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1316,6 +1445,7 @@
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1394,6 +1524,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1407,6 +1539,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
@@ -1457,6 +1590,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1470,6 +1605,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1513,6 +1649,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1526,6 +1664,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1569,6 +1708,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1582,6 +1723,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1621,6 +1763,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1634,6 +1778,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1677,6 +1822,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1690,6 +1837,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1733,6 +1881,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1746,6 +1896,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1789,6 +1940,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -1802,6 +1955,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1842,6 +1996,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1851,6 +2007,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1887,6 +2044,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1896,6 +2055,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -1937,6 +2097,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1946,6 +2108,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -1990,6 +2153,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -1999,6 +2164,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -2039,6 +2205,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2048,61 +2216,24 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Flow": [
       "alignment-reals/alignment-reals-verification.json",
-      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
-      "concern-emergence/concern-emergence-verification.json",
-      "conditional/renewal/renewal-bridge-verification.json",
-      "constructive-synthesis/constructive-synthesis-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
-      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
-      "generative-viability/generative-viability-verification.json",
-      "layer-joins/classical-families-verification.json",
-      "layer-joins/closed-cones-verification.json",
-      "layer-joins/context-join-verification.json",
-      "layer-joins/dephasing-verification.json",
-      "layer-joins/diagonal-image-verification.json",
-      "layer-joins/disc-cone-verification.json",
-      "layer-joins/dual-closed-verification.json",
-      "layer-joins/finitely-generated-cones-verification.json",
-      "layer-joins/generated-cones-verification.json",
-      "layer-joins/global-tables-verification.json",
-      "layer-joins/pauli-compatibility-verification.json",
-      "layer-joins/quantum-cone-verification.json",
-      "layer-joins/sharp-compatibility-verification.json",
-      "layer-joins/sure-safety-verification.json",
-      "moving-feature-cone/moving-feature-cone-verification.json",
-      "observational-fidelity/observational-fidelity-verification.json",
-      "open-ontology/open-ontology-verification.json",
-      "operational-space/operational-space-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
-      "quantitative-transfer/quantitative-transfer-verification.json",
-      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
-      "representation/representation-verification.json",
-      "scale-irreducibility/scale-irreducibility-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
-      "warning/slowing-down-verification.json"
+      "representation/representation-verification.json"
     ],
     "Becoming.Change": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2141,6 +2272,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2154,6 +2287,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2199,6 +2333,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2212,6 +2348,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
@@ -2259,6 +2396,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2272,6 +2411,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2313,6 +2453,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2326,6 +2468,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2367,6 +2510,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2380,6 +2525,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2421,6 +2567,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2434,6 +2582,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2475,6 +2624,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2488,6 +2639,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2525,6 +2677,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2538,6 +2692,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2579,6 +2734,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -2592,6 +2749,7 @@
       "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2634,6 +2792,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2643,6 +2803,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2680,6 +2841,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2689,6 +2852,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2733,6 +2897,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
@@ -2743,6 +2909,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -2789,6 +2956,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2798,6 +2967,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2840,6 +3010,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2849,6 +3021,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2885,6 +3058,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2894,6 +3069,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2930,6 +3106,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2939,6 +3117,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -2974,6 +3153,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -2983,6 +3164,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3018,6 +3200,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3027,6 +3211,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3066,6 +3251,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3075,6 +3262,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3114,6 +3302,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3123,6 +3313,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -3157,6 +3348,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3166,6 +3359,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3199,6 +3393,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3208,6 +3404,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3247,6 +3444,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3256,6 +3455,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -3295,6 +3495,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3304,6 +3506,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -3341,6 +3544,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3350,6 +3555,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3382,6 +3588,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3391,6 +3599,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3423,6 +3632,8 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "pass-through/pass-through-verification.json",
       "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
@@ -3432,6 +3643,7 @@
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
+      "resource-spectrum/resource-spectrum-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/slowing-down-verification.json"
@@ -3612,6 +3824,7 @@
     "Becoming.Enough.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Evolution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Experiment.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Flow.lean": "c3059e5aae9fd0225aee92f69f44c24f4461cdfb544af6326997bb3146003d9d",
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -3623,7 +3836,6 @@
     "Becoming.Kernel.DissipativeOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Enriched.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.FiniteCounting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.Modal.lean": "62f503d6ee17e05a0898fa397ce75f86e8259ba9e2e10f1e1af718c6cc9f6aaa",
     "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Labelled.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LastChange.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -3635,7 +3847,6 @@
     "Becoming.PaceCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Population.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PredicateIteration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Prelude.lean": "af8f749d0e3bcf9953917e7abe5a1db42be168d364d5aa9ad2343811526787f6",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Recurrence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Refinement.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -3660,7 +3871,7 @@
     "GenerativeCore.log": "eae342f61e22744208cddbc5144ff1f5b58b3849a5a827563fb58e65833a3257",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "SlowingDown.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "0a2a885bc3dea5416a1f22008fac966a665d7cf82b84daf56de50e6c3ca89a4c",
+    "check_becoming.py": "04ef96474ca332834fdbcab810cded475fe3d982478ef52f7623d4426bb0fc16",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

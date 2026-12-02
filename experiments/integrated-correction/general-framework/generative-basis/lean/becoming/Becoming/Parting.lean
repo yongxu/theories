@@ -1,6 +1,6 @@
 import Becoming.Distinguishing
 import Becoming.Lasting
-import Becoming.Kernel.Modal
+import Becoming.FinitePrefixFirewall
 
 /-!
 # Parting: what a prefix fixes where the course branches
@@ -158,10 +158,11 @@ def RightAt (pred : List R → Option R) (reg : S → R) (r : Run P) (t : Nat) :
 prefix, whatever the extrapolation is given. -/
 theorem not_right_on_both (pred : List R → Option R) {reg : S → R} {r r' : Run P} {t : Nat}
     (part : PartAt reg r r' t) : ¬ (RightAt pred reg r t ∧ RightAt pred reg r' t) :=
-  fun ⟨right, right'⟩ =>
-    part.2 (Kernel.Modal.merged_reads_alike (reads := fun o a => o = some a) (same := Eq)
-      (fun _ _ _ h h' => Option.some.inj (h.symm.trans h')) (judge := pred)
-      (Learning.prefix_congr part.1) right right')
+  FinitePrefixFirewall.prefix_split_not_both_right (reads := fun o a => o = some a)
+    (fun _ _ _ h h' => Option.some.inj (h.symm.trans h')) pred
+    (q := fun u : Run P => Learning.prefixOf (course reg u) t)
+    (val := fun u : Run P => reg (u.state t))
+    (Learning.prefix_congr part.1) part.2
 
 /-- An extrapolation right at every step from `T` on, on every run from `s`, leaves no two of those
 runs parting at any step from `T` on. -/

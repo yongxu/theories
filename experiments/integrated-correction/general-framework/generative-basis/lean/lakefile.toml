@@ -197,6 +197,11 @@ srcDir = "overlapping-boundaries"
 roots = ["OverlappingBoundaries"]
 
 [[lean_lib]]
+name = "MultiLevelCodes"
+srcDir = "multi-level-codes"
+roots = ["MultiLevelCodes"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]

@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261202T150821.545482Z",
- "core_sources_sha256": "9f6dacc2b8b5571e64fd97cb12ab21b9b3c8237e1fb5ca65e84d3377fe526812",
+ "core_receipt": "20261202T164633.825741Z",
+ "core_sources_sha256": "61121a3c4935282d6a4839cf8061cea1f6d70d6812dcceec9525573abe2b72d5",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -61,12 +61,12 @@
   "laws": 5514,
   "no_declarations": 10,
   "outside": 641,
-  "grammar": 1375,
+  "grammar": 1376,
   "balance, represented": 683,
   "anchor, not reached": 114,
-  "no shared law": 2691,
+  "no shared law": 2690,
   "vocabulary_only": 134,
-  "closure": 802,
+  "closure": 803,
   "balance": 1031,
   "return": 327,
   "lumping": 102,
@@ -127,8 +127,8 @@
  },
  "central_reach": {
   "counts": {
-   "reaching the grammar": 45,
-   "stated at a represented model": 16,
+   "reaching the grammar": 46,
+   "stated at a represented model": 15,
    "stated on its own carrier only": 6,
    "the rest": 50
   },
@@ -14605,16 +14605,19 @@
      "Becoming.Viability.AllOf",
      "Becoming.Viability.kernel_allOf_iff"
     ],
-    "shared_laws": [],
-    "grammar": false,
-    "dependence": "no shared law",
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar",
     "central": [
      {
       "declaration": "Becoming.Viability.kernel_and_iff",
-      "category": "definitional or representational",
-      "dependence": "no shared law",
-      "shared_laws": [],
-      "reason": "logic: for all reached, and"
+      "category": "shared law",
+      "dependence": "grammar",
+      "shared_laws": [
+       "closure"
+      ]
      }
     ],
     "stated_at_model": [
@@ -14696,7 +14699,7 @@
       "other_terms": [
        "Generative.Process"
       ],
-      "row_dependence": "no shared law"
+      "row_dependence": "grammar"
      }
     ]
    },
@@ -84922,11 +84925,11 @@
    "derived": 11,
    "under a stated hypothesis": 1,
    "counting": 6,
-   "connected": 22,
+   "connected": 23,
    "witnessed at its model": 0,
    "balance in its statement": 32,
    "amounts": 18,
-   "at a represented model": 16,
+   "at a represented model": 15,
    "own carrier": 6,
    "at its model": 2,
    "free significance": 3,
@@ -84959,7 +84962,7 @@
     "the rest": 6
    },
    "connected": {
-    "reaching the grammar": 22,
+    "reaching the grammar": 23,
     "stated at a represented model": 0,
     "stated on its own carrier only": 0,
     "the rest": 0
@@ -84984,7 +84987,7 @@
    },
    "at a represented model": {
     "reaching the grammar": 0,
-    "stated at a represented model": 16,
+    "stated at a represented model": 15,
     "stated on its own carrier only": 0,
     "the rest": 0
    },
@@ -85039,7 +85042,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "0e833c9e23dcd3649b728d35088741365e9374fa9bb351b125a62b9876284f88",
+   "modules_sha256": "6ab1a426a82fc782313d68b8e24b232c807ca8cef89a7cc723c1cfa52a47dd88",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },
@@ -85549,7 +85552,8 @@
      "anchor_in_statement": [],
      "written_out": false,
      "proof_only": [
-      "Becoming.Flow.Balances"
+      "Becoming.Flow.Balances",
+      "Becoming.Flow.BalancesOn"
      ]
     },
     "entry": {
@@ -86875,10 +86879,10 @@
     }
    },
    "Becoming.Viability.kernel_and_iff": {
-    "label": "at a represented model",
+    "label": "connected",
     "placed": "the rule",
-    "rule": "at a represented model",
-    "f5": "stated at a represented model",
+    "rule": "connected",
+    "f5": "reaching the grammar",
     "at_model": [
      {
       "record": "conditions-kept-together",
@@ -86889,7 +86893,12 @@
       ]
      }
     ],
-    "grammar_laws_reached": [],
+    "grammar_laws_reached": [
+     "Becoming.«所闭之传递»",
+     "Becoming.«所闭之自反»",
+     "Becoming.«缘在所闭»",
+     "Becoming.«闭含所闭»"
+    ],
     "balance": {
      "anchor_in_statement": [],
      "written_out": false,

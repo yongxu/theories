@@ -1,11 +1,11 @@
 {
- "commit": "d8a136b6e28625f38b0835bcb4d642022d2f65ad",
+ "commit": "5eb99ea65e605c0f6cb378fce5e5d7f9ad03089a",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261202T150821.545482Z",
+ "core_receipt_at_commit": "20261202T164633.825741Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 602,
- "constants": 89441,
- "spine_theorems": 27695,
+ "tracked_modules": 605,
+ "constants": 89981,
+ "spine_theorems": 27800,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -27,20 +27,20 @@
  },
  "classes": {
   "statement on both families": 1278,
-  "statement on Process/Frame/Run/Trace": 4995,
+  "statement on Process/Frame/Run/Trace": 5044,
   "statement on World/Flow/Web": 5601,
   "statement on the base only through a law of its own module": 348,
-  "proof through a base family": 415,
-  "used by a theorem on the base": 7917,
-  "instance on the base recorded": 162,
-  "apart: own vocabulary": 6495,
-  "apart: prelude-only statement": 484
+  "proof through a base family": 416,
+  "used by a theorem on the base": 7965,
+  "instance on the base recorded": 161,
+  "apart: own vocabulary": 6502,
+  "apart: prelude-only statement": 485
  },
- "apart": 6979,
- "apart_general_structure_by_design": 1485,
- "apart_otherwise": 5494,
+ "apart": 6987,
+ "apart_general_structure_by_design": 1479,
+ "apart_otherwise": 5508,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 340,
+  "spine theorems that are pure forwarders": 343,
   "of them on the base": 129,
   "their targets, by class": {
    "statement on World/Flow/Web": 31,
@@ -83,11 +83,11 @@
   "Becoming.AdaptiveLoops": 1,
   "Becoming.ConleyResolution": 1
  },
- "apart_used_by_nothing": 2817,
- "apart_roots": 2834,
+ "apart_used_by_nothing": 2818,
+ "apart_roots": 2835,
  "apart_roots_by_category": {
   "model-witness": 940,
-  "general-structure": 810,
+  "general-structure": 806,
   "support": 195,
   "calibration": 27,
   "restates": 14,
@@ -529,6 +529,11 @@
   "Becoming.OpenGames.seqPerfect_assoc_iff",
   "Becoming.OpenGames.seqPerfect_equil_imp_seq",
   "Becoming.OpenGames.seq_assoc_iff",
+  "Becoming.OpenSiteCapDiscovery.diagonal_coupling_escapes_fixed_probe_catalog",
+  "Becoming.OpenSiteCapDiscovery.finite_probe_catalog_escaped_by_shared_cap",
+  "Becoming.OpenSiteCapDiscovery.foldr_natMax_length_le",
+  "Becoming.OpenSiteCapDiscovery.unfolding_diagonal_couplings_escape_finite_catalog",
+  "Becoming.OpenSiteCapDiscovery.unprobeable_coupling_refutes_exact_history_policy",
   "Becoming.Optimum.InTurn.later_congr_needs_drawer",
   "Becoming.Optimum.InTurn.perfect_exists_iff",
   "Becoming.Optimum.InTurn.perfect_iff_no_rule_change",
@@ -943,6 +948,10 @@
   "Becoming.Drift.Replacement.fixed_below",
   "Becoming.Drift.Replacement.potential_within",
   "Becoming.Drift.expected_zeros",
+  "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift",
+  "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete",
+  "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits",
+  "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap",
   "Becoming.EndogenousOrder.sym_pureNash_iff_mutualBest",
   "Becoming.GuardHorizon.uniform_policy_iff_common",
   "Becoming.HeldForReading.cell_policy_iff",
@@ -1650,6 +1659,10 @@
    15,
    16
   ],
+  "Becoming.OpenSiteCapDiscovery": [
+   15,
+   65
+  ],
   "Becoming.RelationalIdentity": [
    14,
    34
@@ -1770,10 +1783,6 @@
    10,
    40
   ],
-  "Becoming.DynamicSiteCapDiscovery": [
-   10,
-   22
-  ],
   "Becoming.GuardHorizon": [
    10,
    62
@@ -1830,10 +1839,6 @@
    8,
    181
   ],
-  "Becoming.CoreHelpers": [
-   8,
-   60
-  ],
   "Becoming.Kernel.FiniteCounting": [
    8,
    17
@@ -1853,6 +1858,10 @@
   "Becoming.Decidedness": [
    8,
    82
+  ],
+  "Becoming.Learning": [
+   8,
+   80
   ],
   "Becoming.Unread": [
    8,
@@ -1886,6 +1895,10 @@
    8,
    127
   ],
+  "Becoming.CoreHelpers": [
+   7,
+   60
+  ],
   "Becoming.Derivation": [
    7,
    26
@@ -1901,10 +1914,6 @@
   "Becoming.RelativePosition": [
    7,
    61
-  ],
-  "Becoming.Learning": [
-   7,
-   80
   ],
   "Becoming.ChoiceCountCapture": [
    7,
@@ -2205,6 +2214,10 @@
   "Becoming.SeamLoop": [
    3,
    32
+  ],
+  "Becoming.DynamicSiteCapDiscovery": [
+   3,
+   22
   ],
   "Becoming.WayStepCore": [
    3,
@@ -2529,19 +2542,19 @@
  },
  "rings": {
   "core": {
-   "modules": 580,
-   "theorems": 26607,
-   "apart": 6621,
+   "modules": 583,
+   "theorems": 26712,
+   "apart": 6629,
    "classes": {
     "statement on both families": 1264,
-    "statement on Process/Frame/Run/Trace": 4726,
+    "statement on Process/Frame/Run/Trace": 4775,
     "statement on World/Flow/Web": 5576,
     "statement on the base only through a law of its own module": 302,
-    "proof through a base family": 404,
-    "used by a theorem on the base": 7552,
-    "instance on the base recorded": 162,
-    "apart: own vocabulary": 6155,
-    "apart: prelude-only statement": 466
+    "proof through a base family": 405,
+    "used by a theorem on the base": 7600,
+    "instance on the base recorded": 161,
+    "apart: own vocabulary": 6162,
+    "apart: prelude-only statement": 467
    }
   },
   "instances": {
@@ -3305,9 +3318,9 @@
  ],
  "shared_laws": {
   "central_declarations": 126,
-  "resting_on_no_shared_law": 39,
+  "resting_on_no_shared_law": 38,
   "by_law": {
-   "closure": 42,
+   "closure": 43,
    "balance": 54,
    "return": 14,
    "lumping": 2,
@@ -3381,7 +3394,9 @@
      },
      {
       "declaration": "Becoming.Viability.kernel_and_iff",
-      "laws": []
+      "laws": [
+       "closure"
+      ]
      }
     ]
    },
@@ -4626,7 +4641,7 @@
   "Becoming.CoreHelpers.natBle_true_iff": "used by a theorem on the base",
   "Becoming.CoreHelpers.natBle_false_iff": "used by a theorem on the base",
   "Becoming.CoreHelpers.natBeq_true_iff": "used by a theorem on the base",
-  "Becoming.CoreHelpers.boolEq_refl": "apart: own vocabulary",
+  "Becoming.CoreHelpers.boolEq_refl": "used by a theorem on the base",
   "Becoming.CoreHelpers.boolEq_true_iff": "used by a theorem on the base",
   "Becoming.CoreHelpers.boolEq_false_iff": "apart: own vocabulary",
   "Becoming.CoreHelpers.unitEq_true_iff": "apart: own vocabulary",
@@ -7189,13 +7204,13 @@
   "Becoming.Flow.Acting.giversSupported": "statement on World/Flow/Web",
   "Becoming.Flow.balances_iff_units": "statement on World/Flow/Web",
   "Becoming.Flow.balances_of_matched": "statement on World/Flow/Web",
+  "Becoming.Flow.Balances.on": "statement on World/Flow/Web",
+  "Becoming.Flow.BalancesOn.over": "statement on World/Flow/Web",
   "Becoming.Flow.Balances.over": "statement on World/Flow/Web",
   "Becoming.Flow.balancesOn_iff_units": "statement on World/Flow/Web",
   "Becoming.Flow.over_iff_units": "statement on World/Flow/Web",
   "Becoming.Flow.BalancesOn.units_over": "statement on World/Flow/Web",
-  "Becoming.Flow.Balances.on": "statement on World/Flow/Web",
   "Becoming.Flow.balances_iff_on": "statement on World/Flow/Web",
-  "Becoming.Flow.BalancesOn.over": "statement on World/Flow/Web",
   "Becoming.Flow.BalancesOn.rise_given": "statement on World/Flow/Web",
   "Becoming.Flow.BalancesOn.fall_taken": "statement on World/Flow/Web",
   "Becoming.Flow.BalancesOn.rises_iff_gives": "statement on World/Flow/Web",
@@ -14122,7 +14137,7 @@
   "Becoming.Learning.Training.fit_right_iff": "used by a theorem on the base",
   "Becoming.Learning.selects_through_lumping": "used by a theorem on the base",
   "Becoming.Learning.values_lumped": "used by a theorem on the base",
-  "Becoming.Learning.selects_right_through": "instance on the base recorded",
+  "Becoming.Learning.selects_right_through": "apart: own vocabulary",
   "Becoming.Learning.selects_not_right_of_parted": "instance on the base recorded",
   "Becoming.Learning.selects_right_of_reads": "used by a theorem on the base",
   "Becoming.Learning.values_right_lumped": "instance on the base recorded",
@@ -25683,20 +25698,20 @@
   "Becoming.AffectedPartyVerification.delayedFallbackLoop_holds_stock": "apart: own vocabulary",
   "Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window": "apart: own vocabulary",
   "Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection": "apart: own vocabulary",
-  "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.probeSameSite_true_iff": "used by a theorem on the base",
   "Becoming.DynamicSiteCapDiscovery.handleLoadAt_congr_on_assign": "used by a theorem on the base",
   "Becoming.DynamicSiteCapDiscovery.batchFitsSites_congr_on_assign": "used by a theorem on the base",
   "Becoming.DynamicSiteCapDiscovery.leaseWindow_preserves_commit_load": "used by a theorem on the base",
-  "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.confirmLeaseReprobe_catches_alias_drift": "used by a theorem on the base",
   "Becoming.DynamicSiteCapDiscovery.eqDynSite_iff": "apart: own vocabulary",
   "Becoming.DynamicSiteCapDiscovery.reprobe_refresh_recovers_after_precommit_rewire": "used by a theorem on the base",
   "Becoming.DynamicSiteCapDiscovery.rewire_outside_lease_defeats_any_precommit_verifier": "apart: own vocabulary",
-  "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false": "apart: own vocabulary",
-  "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits": "apart: own vocabulary",
-  "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.handleLoadAt_eq_zero_of_all_false": "used by a theorem on the base",
+  "Becoming.DynamicSiteCapDiscovery.jointLoadProbe_true_iff_multiResourceAdmits": "used by a theorem on the base",
+  "Becoming.DynamicSiteCapDiscovery.jointCapSpec_sound_and_complete": "used by a theorem on the base",
   "Becoming.DynamicSiteCapDiscovery.jointProbing_discovers_hidden_shared_cap": "apart: own vocabulary",
-  "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length": "apart: own vocabulary",
-  "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap": "apart: own vocabulary",
+  "Becoming.DynamicSiteCapDiscovery.sumSitesLoad_abc_eq_length": "used by a theorem on the base",
+  "Becoming.DynamicSiteCapDiscovery.pairwise_only_probing_blind_to_shared_cap": "used by a theorem on the base",
   "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate": "statement on Process/Frame/Run/Trace",
   "Becoming.DynamicSiteCapDiscovery.minimax_discharges_switchover_gate_uniform": "statement on Process/Frame/Run/Trace",
   "Becoming.DynamicSiteCapDiscovery.minimax_iff_uniform_switchover_gate": "statement on Process/Frame/Run/Trace",
@@ -30720,6 +30735,111 @@
   "Becoming.PassThroughDiscovery.exists_uniform_win_iff_split_fits": "apart: own vocabulary",
   "Becoming.PassThroughDiscovery.handoff_erasure_refutes": "apart: own vocabulary",
   "Becoming.PassThroughDiscovery.endogenous_discovery_handoff_separation": "apart: own vocabulary",
+  "Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier": "used by a theorem on the base",
+  "Becoming.FinitePrefixFirewall.prefix_factored_closed": "used by a theorem on the base",
+  "Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad": "used by a theorem on the base",
+  "Becoming.FinitePrefixFirewall.prefix_split_not_both_right": "used by a theorem on the base",
+  "Becoming.FinitePrefixFirewall.through_closed": "used by a theorem on the base",
+  "Becoming.FinitePrefixFirewall.unselected_beyond_agree": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.strideGeTwo_strict": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.strideTwo_ge_two": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.sum_three_eq": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.sum_two_eq": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.listDissipative_supply_le": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.listDissipative_draw_le": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.coupled_pooled_supply_le": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_pooled_draw_le": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.list_pooled_supply_le": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.list_pooled_draw_le": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_open_catalytic_block_return": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_open_catalytic_block_excursion": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_open_catalytic_gfp_viability": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_open_catalytic_stride_ge_two_gfp_viability": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.list_open_catalytic_gfp_viability": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.catalytic_macro_epoch_live": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.catalytic_path_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_catalytic_path_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_catalytic_lax_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.list_catalytic_path_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCatEpoch_step": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_storage_eq": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.three_mul_eq_add": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.coupledCat_step_even": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_step_odd": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_block_return": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_block_borrow": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_autonomous_epoch_ladder": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_two_step_exact_return": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.add_three_shift": "used by a theorem on the base",
+  "Becoming.CatalyticOpenComposition.coupledCat_two_step_excursion": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_stride_two_symmetric_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupledCat_stride_two_path_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.CatalyticOpenComposition.coupled_open_stride_two_strict_separation": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.list_map_id": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.list_map_comp": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.list_map_ext": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.distinct_map_of_inj": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.list_length_append": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.list_length_map": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.exists_eq_add_of_lt_nat": "apart: prelude-only statement",
+  "Becoming.OpenSiteCapDiscovery.foldr_natMax_length_le": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.le_foldr_natMax_length": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.CatalogRefinement.sites_length_le": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.CatalogRefinement.sites_length_lt_of_fresh": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.CatalogHandoff.post_viable_and_anchored": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.reach_stage_to_chain": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.chain_reaches_stage": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.probeSeparatesAll_true_iff": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.discoverNovelReps_mem": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.discoverNovelReps_nonempty_of_witness": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.discoverNovelReps_routes_distinct": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.oldReps_routes_eq": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.discoveredSites_distinct": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.history_probe_discovers_stage_refinement": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.endogenous_open_catalog_viable_chain": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.endogenous_open_catalog_viable_chain_stages": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.TowerSite.prev_inj": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.eqTowerSite_iff": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerSites_length": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.mem_towerSites": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerSites_distinct": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerPools_length": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerSpec_length": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerCert": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.towerStage0_sharedCaps_length": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.towerWarnTriggered_4": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerStepFn_4_1": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerStepFn_4_0": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerStepFn_5_0": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.towerReach_4_to_6": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.fresh_handleLoad_prev": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.fresh_handleLoad_fresh": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.fresh_sumSitesLoad_prev": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.tower_discoverNovelReps_fresh": "used by a theorem on the base",
+  "Becoming.OpenSiteCapDiscovery.mkOpenCatalogStage_lists_eq": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.discoveredStage_tower_eq": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.handoff_cast_preState": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.handoff_cast_postState": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.towerHandoff_pre_eq": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.towerHandoff_post_eq": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.tower_handoff_reach": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.open_catalog_escapes_every_fixed_finite_bound": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.towerBank_sharedCap_strictly_tighter": "proof through a base family",
+  "Becoming.OpenSiteCapDiscovery.unprobeable_coupling_refutes_exact_history_policy": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.immediate_overdraft_blocks_handoff": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.unprobeable_or_immediate_overdraft_wall": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.unprobeable_shared_cap_or_immediate_overdraft_witness": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenSiteCapDiscovery.diagonal_coupling_escapes_fixed_probe_catalog": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.unfolding_diagonal_couplings_escape_finite_catalog": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.eqNatBool_iff": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.sumSitesLoad_eq_zero_of_all_zero": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.sumSitesLoad_cons_handleLoadAt_le": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.sumSitesLoad_handleLoadAt_le_length": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.lt_of_mem_upto": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.distinct_upto": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.handleLoadAt_id_of_mem_distinct": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.sumSitesLoad_handleLoadAt_self_distinct": "apart: own vocabulary",
+  "Becoming.OpenSiteCapDiscovery.finite_probe_catalog_escaped_by_shared_cap": "apart: own vocabulary",
   "Becoming.Hexagram.same_eq": "used by a theorem on the base",
   "Becoming.Hexagram.same_self": "used by a theorem on the base",
   "Becoming.Hexagram.eq_of_eqb": "used by a theorem on the base",

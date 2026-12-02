@@ -48,9 +48,9 @@
       "mathlib": false,
       "axiom_policy": "zero-axiom",
       "freeze_policy": "health-audited-refactorable",
-      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (602 closure modules, 580 core).",
-      "closure_count": 602,
-      "core_count": 580
+      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (605 closure modules, 583 core).",
+      "closure_count": 605,
+      "core_count": 583
     },
     "L0-universal": {
       "package": "BecomingUniversal",
@@ -62,7 +62,7 @@
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "review-gated-revisable",
-      "description": "Mathlib Core Kernel II (OperationalSpace, 9 submodules (one of them the real ordered scale), 2 joins between them + root: Base-norm DPI, 4 matrix-free Tier +1 classicality predicates, Donsker-Varadhan theta in (0,infty], Willems dissipative small-gain, pure marginal factorization, commuting mixed-state broadcasting and a faithful qubit obstruction, L2/L3 sister models) plus downward-inverted Tier 0b UniversalKernel (4 submodules + root).",
+      "description": "Mathlib Core Kernel II (OperationalSpace, 9 submodules (one of them the real ordered scale), 2 joins between them + root: Base-norm DPI, 4 matrix-free Tier +1 classicality predicates, Donsker-Varadhan theta in (0,infty], Willems dissipative small-gain, pure marginal factorization, general finite-dimensional mixed-state Barnum no-broadcasting biconditional quantum_broadcastable_iff_commute, L2/L3 sister models) plus downward-inverted Tier 0b UniversalKernel (4 submodules + root).",
       "modules": [
         "OperationalSpace",
         "UniversalKernel",
@@ -199,19 +199,21 @@
         "OpenOntology",
         "ConstructiveSynthesis",
         "OpenConcern",
-        "OverlappingBoundaries"
+        "OverlappingBoundaries",
+        "MultiLevelCodes"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "freeze_policy": "additive-extension",
-      "description": "Constructive generative, scale-irreducibility, open-ontology, stochastic synthesis, concern-emergence, & overlapping-boundaries cores: GenerativeViability (10 submodules + root, 325 theorems / 633 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 115 theorems / 164 declarations), OpenOntology (#23, 5 submodules + root, 171 theorems / 333 declarations across 100 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2/L3 condensation and PeriodicTable), ConstructiveSynthesis (#25, 7 flagship pillars, 3 kernel-join modules + root, 435 theorems / 645 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture), OpenConcern (#26, 7 submodules + root, 167 theorems / 366 declarations across 64 zero-axiom L1 theorems in Core and ScaleConcern, L2 ContinuousPhase and CompositionalOpen with zero project-L3 imports, L3 QuantumConcern, and the three-block PeriodicTable bridge), and OverlappingBoundaries (Rows OB1 + OB2, 4 submodules + root, 36 theorems / 61 declarations across 0-axiom L1 Core & StoppingConflictCore plus Mathlib L2 DynamicsAndRegimes & StoppingConflictDynamics).",
+      "description": "Constructive generative, scale-irreducibility, open-ontology, stochastic synthesis, concern-emergence, overlapping-boundaries, & multilevel-codes cores: GenerativeViability (10 submodules + root, 325 theorems / 633 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 115 theorems / 164 declarations), OpenOntology (#23, 5 submodules + root, 171 theorems / 333 declarations across 100 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2/L3 condensation and PeriodicTable), ConstructiveSynthesis (#25, 7 flagship pillars, 3 kernel-join modules + root, 435 theorems / 645 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture), OpenConcern (#26, 7 submodules + root, 167 theorems / 366 declarations across 64 zero-axiom L1 theorems in Core and ScaleConcern, L2 ContinuousPhase and CompositionalOpen with zero project-L3 imports, L3 QuantumConcern, and the three-block PeriodicTable bridge), OverlappingBoundaries (Rows OB1 + OB2, 4 submodules + root, 36 theorems / 61 declarations across 0-axiom L1 Core & StoppingConflictCore plus Mathlib L2 DynamicsAndRegimes & StoppingConflictDynamics), and MultiLevelCodes (Rows MC1 + MC2 + MC5, 3 submodules + root, 128 theorems / 182 declarations across 0-axiom L1 Core & Learning plus Mathlib L2 Dynamics).",
       "modules": [
         "GenerativeViability",
         "ScaleIrreducibility",
         "OpenOntology",
         "ConstructiveSynthesis",
         "OpenConcern",
-        "OverlappingBoundaries"
+        "OverlappingBoundaries",
+        "MultiLevelCodes"
       ]
     }
   }

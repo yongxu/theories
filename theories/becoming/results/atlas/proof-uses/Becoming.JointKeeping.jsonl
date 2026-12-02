@@ -19,4 +19,4 @@
 {"name": "Becoming.Viability.keepable_and_iff_of_kernel_left", "uses": ["Becoming.Viability.Keepable.right", "Becoming.Viability.Kernel.run"]}
 {"name": "Becoming.Viability.keepable_and_iff_of_kernel_right", "uses": ["Becoming.Viability.Keepable.left", "Becoming.Viability.Kernel.run"]}
 {"name": "Becoming.Viability.kernel_allOf_iff", "uses": ["Becoming.Viability.kernel_and_iff"]}
-{"name": "Becoming.Viability.kernel_and_iff", "uses": ["Becoming.Viability.Kernel.mono"]}
+{"name": "Becoming.Viability.kernel_and_iff", "uses": ["Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure", "Becoming.Viability.kernel_iff_gfp"]}

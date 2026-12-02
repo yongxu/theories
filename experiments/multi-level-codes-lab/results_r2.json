@@ -1,0 +1,302 @@
+{
+  "row": "MC3-R2",
+  "freeze_spec_sha256": "be3f99cfe1480120b2fcd1aefe0a5018130f2d9f1da95b1627e76e1dd84ef986",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "exp_b2_primer": {
+    "grid": [
+      {
+        "noise_rate": 0.0,
+        "sample_cap": 9,
+        "comp_pos_random_full_mean": 0.13333333333333333,
+        "comp_pos_random_full_std": 0.10707416206641596,
+        "comp_pos_random_unseen_mean": 0.11088459785828206,
+        "comp_pos_primer_full_mean": 1.0,
+        "comp_pos_primer_full_std": 0.0,
+        "comp_pos_primer_unseen_mean": 1.0,
+        "comp_shared_primer_full_mean": 1.0,
+        "comp_shared_primer_full_std": 0.0,
+        "comp_shared_primer_unseen_mean": 1.0
+      },
+      {
+        "noise_rate": 0.05,
+        "sample_cap": 9,
+        "comp_pos_random_full_mean": 0.07407407407407404,
+        "comp_pos_random_full_std": 0.09613121252193334,
+        "comp_pos_random_unseen_mean": 0.0701629072681704,
+        "comp_pos_primer_full_mean": 0.12407407407407404,
+        "comp_pos_primer_full_std": 0.12032912773731454,
+        "comp_pos_primer_unseen_mean": 0.11613408521303256,
+        "comp_shared_primer_full_mean": 1.0,
+        "comp_shared_primer_full_std": 0.0,
+        "comp_shared_primer_unseen_mean": 1.0
+      }
+    ],
+    "lookup": {
+      "0.0": {
+        "noise_rate": 0.0,
+        "sample_cap": 9,
+        "comp_pos_random_full_mean": 0.13333333333333333,
+        "comp_pos_random_full_std": 0.10707416206641596,
+        "comp_pos_random_unseen_mean": 0.11088459785828206,
+        "comp_pos_primer_full_mean": 1.0,
+        "comp_pos_primer_full_std": 0.0,
+        "comp_pos_primer_unseen_mean": 1.0,
+        "comp_shared_primer_full_mean": 1.0,
+        "comp_shared_primer_full_std": 0.0,
+        "comp_shared_primer_unseen_mean": 1.0
+      },
+      "0.05": {
+        "noise_rate": 0.05,
+        "sample_cap": 9,
+        "comp_pos_random_full_mean": 0.07407407407407404,
+        "comp_pos_random_full_std": 0.09613121252193334,
+        "comp_pos_random_unseen_mean": 0.0701629072681704,
+        "comp_pos_primer_full_mean": 0.12407407407407404,
+        "comp_pos_primer_full_std": 0.12032912773731454,
+        "comp_pos_primer_unseen_mean": 0.11613408521303256,
+        "comp_shared_primer_full_mean": 1.0,
+        "comp_shared_primer_full_std": 0.0,
+        "comp_shared_primer_unseen_mean": 1.0
+      }
+    }
+  },
+  "exp_c2_probe_regimes": {
+    "probe_sweep": {
+      "grid": [
+        {
+          "kappa": 0.0,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        },
+        {
+          "kappa": 0.15,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        },
+        {
+          "kappa": 0.25,
+          "mse_mean": 0.07372500000000001,
+          "mse_std": 2.8476619731297836e-17,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        {
+          "kappa": 0.5,
+          "mse_mean": 0.05050125000000001,
+          "mse_std": 0.0008804706800462219,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        {
+          "kappa": 0.6,
+          "mse_mean": 0.04485000000000003,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        {
+          "kappa": 0.7,
+          "mse_mean": 0.03517974999999999,
+          "mse_std": 0.0007100820467790237,
+          "active_mean": 7.25,
+          "active_std": 0.7163503994113789
+        },
+        {
+          "kappa": 0.9,
+          "mse_mean": 0.027509375000000003,
+          "mse_std": 0.0005834822388267752,
+          "active_mean": 7.6,
+          "active_std": 0.5982430416161187
+        }
+      ],
+      "lookup": {
+        "0.0": {
+          "kappa": 0.0,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        },
+        "0.15": {
+          "kappa": 0.15,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        },
+        "0.25": {
+          "kappa": 0.25,
+          "mse_mean": 0.07372500000000001,
+          "mse_std": 2.8476619731297836e-17,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        "0.5": {
+          "kappa": 0.5,
+          "mse_mean": 0.05050125000000001,
+          "mse_std": 0.0008804706800462219,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        "0.6": {
+          "kappa": 0.6,
+          "mse_mean": 0.04485000000000003,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        "0.7": {
+          "kappa": 0.7,
+          "mse_mean": 0.03517974999999999,
+          "mse_std": 0.0007100820467790237,
+          "active_mean": 7.25,
+          "active_std": 0.7163503994113789
+        },
+        "0.9": {
+          "kappa": 0.9,
+          "mse_mean": 0.027509375000000003,
+          "mse_std": 0.0005834822388267752,
+          "active_mean": 7.6,
+          "active_std": 0.5982430416161187
+        }
+      }
+    },
+    "knife_edge": {
+      "grid": [
+        {
+          "bias": 0.24,
+          "mse_mean": 0.07747499999999997,
+          "mse_std": 0.0011937336386313195,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        {
+          "bias": 0.25,
+          "mse_mean": 0.08245875,
+          "mse_std": 0.0012111672002007583,
+          "active_mean": 1.35,
+          "active_std": 0.48936048492959294
+        },
+        {
+          "bias": 0.26,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        },
+        {
+          "bias": 0.35,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        }
+      ],
+      "lookup": {
+        "0.24": {
+          "bias": 0.24,
+          "mse_mean": 0.07747499999999997,
+          "mse_std": 0.0011937336386313195,
+          "active_mean": 2.0,
+          "active_std": 0.0
+        },
+        "0.25": {
+          "bias": 0.25,
+          "mse_mean": 0.08245875,
+          "mse_std": 0.0012111672002007583,
+          "active_mean": 1.35,
+          "active_std": 0.48936048492959294
+        },
+        "0.26": {
+          "bias": 0.26,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        },
+        "0.35": {
+          "bias": 0.35,
+          "mse_mean": 0.08332500000000002,
+          "mse_std": 1.4238309865648918e-17,
+          "active_mean": 1.0,
+          "active_std": 0.0
+        }
+      }
+    }
+  },
+  "prediction_verdicts": [
+    {
+      "id": "P-B2-1",
+      "experiment": "exp_b2_primer",
+      "pass": true,
+      "observed": "pos_primer=(1.0000, unseen=1.0000), pos_random=0.1333"
+    },
+    {
+      "id": "P-B2-2",
+      "experiment": "exp_b2_primer",
+      "pass": true,
+      "observed": "shared_primer=(1.0000, unseen=1.0000), pos_random=0.0741"
+    },
+    {
+      "id": "P-B2-3",
+      "experiment": "exp_b2_primer",
+      "pass": true,
+      "observed": "shared=1.0000, pos_primer=0.1241, diff=0.8759"
+    },
+    {
+      "id": "P-C2-1",
+      "experiment": "exp_c2_probe_regimes",
+      "pass": true,
+      "observed": "kappa=0.0(act=1.00, mse=0.083325), kappa=0.15(act=1.00, mse=0.083325)"
+    },
+    {
+      "id": "P-C2-2",
+      "experiment": "exp_c2_probe_regimes",
+      "pass": true,
+      "observed": "kappa=0.25(act=2.00, mse=0.073725, theory=0.075278)"
+    },
+    {
+      "id": "P-C2-3",
+      "experiment": "exp_c2_probe_regimes",
+      "pass": true,
+      "observed": "kappa=0.60(act=2.00, mse=0.044850)"
+    },
+    {
+      "id": "P-C2-4",
+      "experiment": "exp_c2_probe_regimes",
+      "pass": false,
+      "observed": "kappa=0.70(act=7.25, mse=0.035180), kappa=0.90(act=7.60, mse=0.027509)"
+    },
+    {
+      "id": "P-C2-5",
+      "experiment": "exp_c2_probe_regimes",
+      "pass": true,
+      "observed": "b=0.25(act=1.35, mse=0.082459), b=0.26(act=1.00, mse=0.083325), b=0.35(act=1.00, mse=0.083325)"
+    }
+  ]
+}

@@ -4089,47 +4089,47 @@ Imports: `Becoming.Keeping`, `Becoming.Labelled`
 | Theorem or lemma | Line |
 |---|---:|
 | [Becoming.Viability.kernel_and_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L64) | 64 |
-| [Becoming.Viability.kernel_allOf_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L75) | 75 |
-| [Becoming.Viability.Keepable.start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L95) | 95 |
-| [Becoming.Viability.Keepable.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L99) | 99 |
-| [Becoming.Viability.Keepable.left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L104) | 104 |
-| [Becoming.Viability.Keepable.right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L109) | 109 |
-| [Becoming.Viability.Keepable.each](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L115) | 115 |
-| [Becoming.Viability.keepable_and_iff_of_kernel_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L121) | 121 |
-| [Becoming.Viability.keepable_and_iff_of_kernel_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L127) | 127 |
-| [Becoming.Viability.KeptFor.guard_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L136) | 136 |
-| [Becoming.Viability.KeptFor.each](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L146) | 146 |
-| [Becoming.Viability.ChoicePoint.split_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L213) | 213 |
-| [Becoming.Viability.ChoicePoint.each_not_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L218) | 218 |
-| [Becoming.Viability.ChoicePoint.joint_keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L226) | 226 |
-| [Becoming.Viability.ChoicePoint.joint_differs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L231) | 231 |
-| [Becoming.Viability.ChoicePoint.decisions_exist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L264) | 264 |
-| [Becoming.Viability.ChoicePoint.no_rule_decides_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L291) | 291 |
-| [Becoming.Viability.ChoicePoint.no_respecting_rule_decides_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L314) | 314 |
-| [Becoming.Viability.ChoicePoint.first_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L327) | 327 |
-| [Becoming.Viability.ChoicePoint.second_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L346) | 346 |
-| [Becoming.Viability.ChoicePoint.keptFor_each_not_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L366) | 366 |
-| [Becoming.Renewable.kept_part_not_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L396) | 396 |
+| [Becoming.Viability.kernel_allOf_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L88) | 88 |
+| [Becoming.Viability.Keepable.start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L108) | 108 |
+| [Becoming.Viability.Keepable.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L112) | 112 |
+| [Becoming.Viability.Keepable.left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L117) | 117 |
+| [Becoming.Viability.Keepable.right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L122) | 122 |
+| [Becoming.Viability.Keepable.each](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L128) | 128 |
+| [Becoming.Viability.keepable_and_iff_of_kernel_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L134) | 134 |
+| [Becoming.Viability.keepable_and_iff_of_kernel_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L140) | 140 |
+| [Becoming.Viability.KeptFor.guard_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L149) | 149 |
+| [Becoming.Viability.KeptFor.each](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L159) | 159 |
+| [Becoming.Viability.ChoicePoint.split_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L226) | 226 |
+| [Becoming.Viability.ChoicePoint.each_not_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L231) | 231 |
+| [Becoming.Viability.ChoicePoint.joint_keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L239) | 239 |
+| [Becoming.Viability.ChoicePoint.joint_differs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L244) | 244 |
+| [Becoming.Viability.ChoicePoint.decisions_exist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L277) | 277 |
+| [Becoming.Viability.ChoicePoint.no_rule_decides_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L304) | 304 |
+| [Becoming.Viability.ChoicePoint.no_respecting_rule_decides_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L327) | 327 |
+| [Becoming.Viability.ChoicePoint.first_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L340) | 340 |
+| [Becoming.Viability.ChoicePoint.second_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L359) | 359 |
+| [Becoming.Viability.ChoicePoint.keptFor_each_not_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L379) | 379 |
+| [Becoming.Renewable.kept_part_not_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L409) | 409 |
 
 Definitions and types:
 
-- `def` [Becoming.Viability.AllOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L70) (L70)
-- `def` [Becoming.Viability.Keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L91) (L91)
-- `inductive` [Becoming.Viability.ChoicePoint.Config](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L158) (L158)
-- `def` [Becoming.Viability.ChoicePoint.next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L166) (L166)
-- `def` [Becoming.Viability.ChoicePoint.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L174) (L174)
-- `def` [Becoming.Viability.ChoicePoint.first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L177) (L177)
-- `def` [Becoming.Viability.ChoicePoint.second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L184) (L184)
-- `def` [Becoming.Viability.ChoicePoint.both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L191) (L191)
-- `def` [Becoming.Viability.ChoicePoint.leftState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L194) (L194)
-- `def` [Becoming.Viability.ChoicePoint.rightState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L199) (L199)
-- `def` [Becoming.Viability.ChoicePoint.leftRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L204) (L204)
-- `def` [Becoming.Viability.ChoicePoint.rightRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L207) (L207)
-- `def` [Becoming.Viability.ChoicePoint.jointRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L210) (L210)
-- `def` [Becoming.Viability.ChoicePoint.restRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L239) (L239)
-- `def` [Becoming.Viability.ChoicePoint.decideFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L243) (L243)
-- `def` [Becoming.Viability.ChoicePoint.decideSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L250) (L250)
-- `def` [Becoming.Viability.ChoicePoint.decideBoth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L257) (L257)
+- `def` [Becoming.Viability.AllOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L83) (L83)
+- `def` [Becoming.Viability.Keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L104) (L104)
+- `inductive` [Becoming.Viability.ChoicePoint.Config](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L171) (L171)
+- `def` [Becoming.Viability.ChoicePoint.next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L179) (L179)
+- `def` [Becoming.Viability.ChoicePoint.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L187) (L187)
+- `def` [Becoming.Viability.ChoicePoint.first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L190) (L190)
+- `def` [Becoming.Viability.ChoicePoint.second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L197) (L197)
+- `def` [Becoming.Viability.ChoicePoint.both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L204) (L204)
+- `def` [Becoming.Viability.ChoicePoint.leftState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L207) (L207)
+- `def` [Becoming.Viability.ChoicePoint.rightState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L212) (L212)
+- `def` [Becoming.Viability.ChoicePoint.leftRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L217) (L217)
+- `def` [Becoming.Viability.ChoicePoint.rightRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L220) (L220)
+- `def` [Becoming.Viability.ChoicePoint.jointRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L223) (L223)
+- `def` [Becoming.Viability.ChoicePoint.restRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L252) (L252)
+- `def` [Becoming.Viability.ChoicePoint.decideFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L256) (L256)
+- `def` [Becoming.Viability.ChoicePoint.decideSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L263) (L263)
+- `def` [Becoming.Viability.ChoicePoint.decideBoth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JointKeeping.lean#L270) (L270)
 
 </details>
 

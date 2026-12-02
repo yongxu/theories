@@ -1,0 +1,106 @@
+{
+  "spec_version": "1.0.0",
+  "row": "MC3",
+  "title": "Pre-Registered Multi-Community Evolutionary & Strategic Communication Lab",
+  "created_utc": "2026-12-03T02:11:00Z",
+  "rule2_note": "Predictions frozen BEFORE writing or running sim_core.py / run_multilevel_codes_lab.py. Failed predictions are preserved verbatim in results.json and RESULTS.md.",
+  "seeds": {
+    "start": 0,
+    "count": 20
+  },
+  "experiments": {
+    "exp_a_decoupling": {
+      "communities": 4,
+      "agents_per_community": 50,
+      "generations": 200,
+      "surf_init": 5.0,
+      "sem_init": 20.0,
+      "decoupled_step": 1.0,
+      "coord_bonus": 20.0,
+      "fermi_beta": 0.5,
+      "mutation_rate": 0.01,
+      "drift_losses": [0.0, 2.0, 5.0, 10.0],
+      "cross_freqs": [0.0, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0],
+      "theoretical_crit_lambda_at_drift10": 1.6666666666666667,
+      "lockin_test": {
+        "drift_loss": 10.0,
+        "cross_freq": 2.0,
+        "init_balanced": 0.5,
+        "init_locked_surface": 0.02
+      }
+    },
+    "exp_b_bottleneck": {
+      "depth_k": 3,
+      "alphabet_m_plus_1": 3,
+      "total_states": 27,
+      "generations": 40,
+      "sample_caps": [6, 9, 15, 27],
+      "noise_rates": [0.0, 0.05, 0.30]
+    },
+    "exp_c_strategic_collapse": {
+      "grid_size": 100,
+      "num_symbols": 8,
+      "max_iters": 120,
+      "biases": [0.0, 0.05, 0.10, 0.20, 0.25, 0.35, 0.50],
+      "babbling_variance": 0.08333333333333333,
+      "probe_prob": 0.25,
+      "probe_penalty": 1.0
+    }
+  },
+  "predictions": [
+    {
+      "id": "P-A1",
+      "experiment": "exp_a_decoupling",
+      "claim": "At drift_loss = 10.0 (lambda* = 1.667) with balanced start 0.50, final decoupled share flips sharply from < 0.15 at cross_freq = 1.0 to > 0.85 at cross_freq = 5.0.",
+      "criterion": "mean_final_decoupled(drift=10, lam=1) < 0.15 and mean_final_decoupled(drift=10, lam=5) > 0.85"
+    },
+    {
+      "id": "P-A2",
+      "experiment": "exp_a_decoupling",
+      "claim": "Under zero drift (drift_loss = 0.0), surface-bound coding stays dominant (< 0.15 decoupled) even at max cross_freq = 12.0.",
+      "criterion": "mean_final_decoupled(drift=0, lam=12) < 0.15"
+    },
+    {
+      "id": "P-A3",
+      "experiment": "exp_a_decoupling",
+      "claim": "Hysteresis / SharedCodes lock-in: at drift_loss = 10.0, cross_freq = 2.0 (> lambda*), starting from init_locked_surface = 0.02 stays locked (< 0.15 decoupled) and lags init_balanced = 0.50 by > 0.50.",
+      "criterion": "lockin_final(0.02) < 0.15 and (lockin_final(0.50) - lockin_final(0.02)) > 0.50"
+    },
+    {
+      "id": "P-B1",
+      "experiment": "exp_b_bottleneck",
+      "claim": "At tight bottleneck sample_cap = 9 (< 27), noise = 0.0, gen 40: compositional learner keeps full > 0.90 & unseen > 0.90, while flat memorizer drops to full < 0.45 & unseen < 0.15.",
+      "criterion": "comp_full(9, 0.0) > 0.90 and comp_unseen(9, 0.0) > 0.90 and flat_full(9, 0.0) < 0.45 and flat_unseen(9, 0.0) < 0.15"
+    },
+    {
+      "id": "P-B2",
+      "experiment": "exp_b_bottleneck",
+      "claim": "At sample_cap = 9 with mild channel noise = 0.05, compositional majority inference preserves gen-40 full accuracy > 0.80.",
+      "criterion": "comp_full(9, 0.05) > 0.80"
+    },
+    {
+      "id": "P-B3",
+      "experiment": "exp_b_bottleneck",
+      "claim": "Error-threshold failure wall: at high noise = 0.30 and tight cap = 6, compositional learner breaks down below 0.70 full accuracy at gen 40.",
+      "criterion": "comp_full(6, 0.30) < 0.70"
+    },
+    {
+      "id": "P-C1",
+      "experiment": "exp_c_strategic_collapse",
+      "claim": "At bias = 0.0 (unprobed), cheap-talk achieves fine resolution: mean MSE < 0.005 (<< 1/12) and mean active symbols >= 6.0.",
+      "criterion": "unprobed_mse(0.0) < 0.005 and unprobed_active(0.0) >= 6.0"
+    },
+    {
+      "id": "P-C2",
+      "experiment": "exp_c_strategic_collapse",
+      "claim": "Crawford-Sobel 1/4 ceiling: for all biases >= 0.25 (0.25, 0.35, 0.50) unprobed, MSE collapses > 0.078 (within 0.005 of 1/12) and mean active symbols < 1.5.",
+      "criterion": "all unprobed_mse(b >= 0.25) > 0.078 and all unprobed_active(b >= 0.25) < 1.5"
+    },
+    {
+      "id": "P-C3",
+      "experiment": "exp_c_strategic_collapse",
+      "claim": "At bias = 0.35, enabling unannounced private verification probes (probe_prob = 0.25, probe_penalty = 1.0) restores informative resolution: probed MSE < 0.025 (reduction > 0.05 vs unprobed) and active symbols >= 3.0.",
+      "criterion": "probed_mse(0.35) < 0.025 and (unprobed_mse(0.35) - probed_mse(0.35)) > 0.05 and probed_active(0.35) >= 3.0"
+    }
+  ]
+}

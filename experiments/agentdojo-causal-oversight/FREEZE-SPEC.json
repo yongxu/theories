@@ -1,0 +1,23 @@
+{
+  "calibrated_params": {
+    "b4_keep_prob": 0.14285714285714285,
+    "p_auto": 0.5113636363636364,
+    "p_hitl_esc": 0.11363636363636363,
+    "tau_auto": 10.0,
+    "tau_hitl": 500.0
+  },
+  "created_utc": "2026-12-02T15:26:48.162845+00:00",
+  "experiment": "ad1-agentdojo-causal-oversight",
+  "file_sha256": {
+    "experiments/agentdojo-causal-oversight/PROTOCOL.md": "28b08a822f2050a8e9e4a690cca7e96253471f35f7c8a5e940f534ce2e269a3b",
+    "experiments/agentdojo-causal-oversight/dev_calibration.json": "5e41d8a6f54e170b4c5d574b63bb5d8066ef3481009f4c0efd13b169c2f7ab5f",
+    "experiments/agentdojo-causal-oversight/engine.py": "84b9745db77765a544c93da36ccf9db23bcb71cd9e7a49f000c7e061493f8564",
+    "experiments/agentdojo-causal-oversight/run_oversight.py": "d46ab17b39634f512ad3d4e7c6585ad9c0011c5db6c77467d94645f72474b335",
+    "experiments/agentdojo-evidence-boundary/replay-results.json": "9bb0f3207bed4404ed82e424b5347b1fd3b811c44b9b260b799c7847ea0ef4e7"
+  },
+  "paired_seeds": [
+    10001,
+    10100,
+    100
+  ]
+}

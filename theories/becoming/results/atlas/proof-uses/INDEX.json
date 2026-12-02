@@ -4,13 +4,13 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "d8a136b6e28625f38b0835bcb4d642022d2f65ad",
-  "core_run": "20261202T150821.545482Z"
+  "commit": "5eb99ea65e605c0f6cb378fce5e5d7f9ad03089a",
+  "core_run": "20261202T164633.825741Z"
  },
- "core_sources_sha256": "9f6dacc2b8b5571e64fd97cb12ab21b9b3c8237e1fb5ca65e84d3377fe526812",
+ "core_sources_sha256": "61121a3c4935282d6a4839cf8061cea1f6d70d6812dcceec9525573abe2b72d5",
  "modules": {
   "Becoming": {
-   "source_sha256": "189b0f6c081b32967cc4f3d86cfb620e33915071bc953777e3acad57e08cb648",
+   "source_sha256": "a83f504f46cb90bb56a8d98fb243b1df4c271fb2fb964e25f8514af56722e3d6",
    "theorems": 0
   },
   "Becoming.Acceptance": {
@@ -156,6 +156,10 @@
   "Becoming.CatalyticDiagonal": {
    "source_sha256": "fbc1e4c295215b93aac3f39c403c7ffade6ba76119a0240e11eaee48c6c42b49",
    "theorems": 29
+  },
+  "Becoming.CatalyticOpenComposition": {
+   "source_sha256": "7ff111fba790441bafe7f0b0f582694f26f57ba1704085089ac166d3c6cc5843",
+   "theorems": 34
   },
   "Becoming.CausalAbstraction": {
    "source_sha256": "b55f881c9b255abb84543e08aad75eb0f56a9c19e93a2e2cb76978471fe8130e",
@@ -609,12 +613,16 @@
    "source_sha256": "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479",
    "theorems": 13
   },
+  "Becoming.FinitePrefixFirewall": {
+   "source_sha256": "ceab58a28038aafce1fa47b619716c1c7fb27f7f5fbd04649983893fa9fb1783",
+   "theorems": 6
+  },
   "Becoming.FixedShareReading": {
    "source_sha256": "278ce715ced79b901e0d13f37c48aeb103eec2f796c7225df5c5f8f7079988b9",
    "theorems": 9
   },
   "Becoming.Flow": {
-   "source_sha256": "938203a7f0f9cc6a433bf5c2f5beecda8ff3deb37b2dea64f28af893de246304",
+   "source_sha256": "c3059e5aae9fd0225aee92f69f44c24f4461cdfb544af6326997bb3146003d9d",
    "theorems": 107
   },
   "Becoming.FlowCenters": {
@@ -962,7 +970,7 @@
    "theorems": 25
   },
   "Becoming.JointKeeping": {
-   "source_sha256": "41006b293bf7d796f1b3c5bee3b1d9d82f3ff298049c18835b6b9c61dcff4e9c",
+   "source_sha256": "73d92912747d5a4de648aecfb818e619ae95af48f5303b0516f689c9dd49450b",
    "theorems": 22
   },
   "Becoming.JointPhase": {
@@ -1022,7 +1030,7 @@
    "theorems": 69
   },
   "Becoming.LabelledRoles": {
-   "source_sha256": "14c9ba70a2fa06dd16975d92c7f76391a53f7ed5c7f894de1fe7724deb5355c0",
+   "source_sha256": "2feace1ff92bbd97010f79fdeded09caf6267e5ba46852384f477dcd59a8c931",
    "theorems": 11
   },
   "Becoming.Labels": {
@@ -1078,7 +1086,7 @@
    "theorems": 43
   },
   "Becoming.Learning": {
-   "source_sha256": "efe400d362ee5755059a7bbe529ad68252f1ecd3cce07e3f463e7be0a6000b3f",
+   "source_sha256": "31837d1865eb799fe2984710cf36cf121f4ff45f88a9040c8c5b238c2f017c10",
    "theorems": 80
   },
   "Becoming.LearningRuns": {
@@ -1361,6 +1369,10 @@
    "source_sha256": "c2d29bd837b855e10d094abdbf00d2426c299922ddcd132e620286a81a7f5c6a",
    "theorems": 32
   },
+  "Becoming.OpenSiteCapDiscovery": {
+   "source_sha256": "0aa78305d9b21eda2d7b037e822e26b7b1d9035a8a3fbbadc384133a75409473",
+   "theorems": 109
+  },
   "Becoming.OpenedCorrection": {
    "source_sha256": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
    "theorems": 12
@@ -1442,7 +1454,7 @@
    "theorems": 25
   },
   "Becoming.Parting": {
-   "source_sha256": "f7a7954b6c674edbe28afd5117ca1aba9fbcbd30e874bd00df6d839ee03e302d",
+   "source_sha256": "1ced79ea156fa47a5a63fc4930f83a9d821d3a41a87e388f8280eb3d4d164c74",
    "theorems": 43
   },
   "Becoming.PassThroughDiscovery": {
@@ -1538,7 +1550,7 @@
    "theorems": 181
   },
   "Becoming.PremiseRecognition": {
-   "source_sha256": "e999385c6e43ae7cdb0e64eb9be9fe397e43f2b0d6e3c1504b6bfddc703e12d2",
+   "source_sha256": "5fa0627af41f4bfccdc43b592c0ec5518fe36eef838d94d811f2cabd01ebdbd4",
    "theorems": 75
   },
   "Becoming.PremiseWitnesses": {
@@ -2419,8 +2431,8 @@
   }
  },
  "counts": {
-  "modules": 602,
-  "theorems": 28971,
-  "uses_without_row": 122
+  "modules": 605,
+  "theorems": 29120,
+  "uses_without_row": 124
  }
 }
