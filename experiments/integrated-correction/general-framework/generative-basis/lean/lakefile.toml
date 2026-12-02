@@ -140,6 +140,11 @@ name = "QuantumOperatorLayer"
 srcDir = "quantum-operator-layer"
 roots = ["QuantumOperatorLayer"]
 
+[[lean_lib]]
+name = "UmegakiDPI"
+srcDir = "umegaki-dpi"
+roots = ["UmegakiDPI"]
+
 # --- Core Kernel II: Operational State-Effect Space, Donsker-Varadhan & Willems (Mathlib) ---
 
 [[lean_lib]]
