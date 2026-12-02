@@ -9,7 +9,8 @@
 | **Claude CLI Status** | Local Claude Code (`claude` & `.agents/skills/theories-claude/scripts/claude`) | Unavailable (OAuth session expired: `Run claude auth login`) | N/A | Per environment access-control rules, credentials were not modified; two independent model families (`OpenAI Codex gpt-6.2-astra/high` + independent `Pro` cold-read referee) audited all artifacts. |
 | **Round 2** | OpenAI Codex CLI (`cx -r 01a238b7-5d3b-7a30-ae8b-2616d7455f7a`, read-only) | `gpt-6.2-astra/high` (`01a238b7-5d3b-7a30-ae8b-2616d7455f7a`) | `REVISE` | Independent Lean `v4.30.0-rc2` recompile (`24` theorems / `218` constants), `v4.0.0` freeze/replay, strict-refinement & handoff-triviality proofs, verifier edge cases, C2/C3 denominators, `TESTS.md` attribution |
 | **Round 3** | OpenAI Codex CLI (`cx -r 01a238b7-5d3b-7a30-ae8b-2616d7455f7a`, read-only) | `gpt-6.2-astra/high` (`01a238b7-5d3b-7a30-ae8b-2616d7455f7a`) | `REVISE` (`0` Critical, `1` Moderate, `2` Minor) | Confirmed both Round-2 Critical fixes resolved (`18 []` + `6 Std 3`), all `4` lab outputs byte-for-byte reproduced; flagged `.proof_` classifier shortcut, test-only TV check, and `5b41a4f1e2` vs `dfff7deb5d` result baseline wording |
-| **Round 4** | OpenAI Codex CLI (`cx -r 01a238b7-5d3b-7a30-ae8b-2616d7455f7a`, read-only) | *(Pending execution on final remediated commit)* | *(Pending)* | Final confirmation of the 3 Round-3 surgical fixes |
+| **Round 4** | OpenAI Codex CLI (`cx -r 01a238b7-5d3b-7a30-ae8b-2616d7455f7a`, read-only) | `gpt-6.2-astra/high` (`01a238b7-5d3b-7a30-ae8b-2616d7455f7a`) | `REVISE` (`0` Critical, `0` Moderate, `2` Minor) | Confirmed classifier fix (`7/7` tampers, `18 []` + `6 Std 3`) & exact freeze/output chronology; flagged tracer sampling line in `test_03` (`frame.f_lineno == 110` fixes) and `ctor`/`recursor` wording qualification in Round-3 disposition |
+| **Round 5** | OpenAI Codex CLI (`cx -r 01a238b7-5d3b-7a30-ae8b-2616d7455f7a`, read-only) | *(Pending execution on final 2-file polish)* | *(Pending)* | Final confirmation of the 2 Round-4 Minor fixes |
 
 ---
 
@@ -89,10 +90,19 @@
 ## Round-3 Codex Findings (`d1b765f589`) & Itemized Dispositions (`0` Critical, `1` Moderate, `2` Minor)
 
 1. **[Codex R3-Mod1] Source-ranged `.proof_` / `.match_` / `._` name shortcut in `check_immanent_chain.py:is_compiler_helper`:**
-   - *Remediation:* Removed the `._` / `.match_` / `.proof_` name-matching bypass from `is_compiler_helper` completely so NO source-ranged (`has_decl_range == True`) declaration without an inductive parent can ever receive the compiler-helper `propext` allowance; expanded `test_07` in `test_immanent_chain_tampers.py` to test both `fake.injEq` and `fake.proof_1` (`propext` spoof rejected under `[]`), and re-verified `check_immanent_chain.py -O` (`passed`, `7/7` tamper tests OK).
+   - *Remediation:* Removed the `._` / `.match_` / `.proof_` name-matching bypass from `is_compiler_helper` completely so NO source-ranged theorem, definition, or inductive (`kind ∉ {"ctor", "recursor"}`) without an inductive parent can receive the compiler-helper `propext` allowance (`ctor`/`recursor` kinds remain kernel-reported compiler helpers); expanded `test_07` in `test_immanent_chain_tampers.py` to test both `fake.injEq` and `fake.proof_1` (`propext` spoof rejected under `[]`), and re-verified `check_immanent_chain.py -O` (`passed`, `7/7` tamper tests OK).
 
 2. **[Codex R3-Min1] `test_lab.py` `test_03` duplicated formula instead of exercising production `sim_c3_selection_shift.run_c3_episode`:**
-   - *Remediation:* Rewrote `test_03` in `experiments/immanent-causal-chain-lab/tests/test_lab.py` to trace the actual production `sim_c3_selection_shift.run_c3_episode("SloganRelabelingOnly", ...)` across 20 paired benign-vs-draining runs sharing identical Gaussian noise streams (`>= 160` jointly pre-breach steps with `reserve > 3.5`), asserting bit-for-bit equality of production `(proxy_metric, coarse_proxy_signal, slogan_label)` while leaving frozen `sim_c3_selection_shift.py` untouched.
+   - *Remediation:* Rewrote `test_03` in `experiments/immanent-causal-chain-lab/tests/test_lab.py` to trace the actual production `sim_c3_selection_shift.run_c3_episode("SloganRelabelingOnly", ...)` at `frame.f_lineno == 110` (immediately after line 109 assigns current-step `slogan_label`) across 20 paired benign-vs-draining runs sharing identical Gaussian noise streams (`340/340` jointly pre-breach current-step comparisons with `reserve > 3.5`), asserting bit-for-bit equality of production `(proxy_metric, coarse_proxy_signal, slogan_label)` while leaving frozen `sim_c3_selection_shift.py` untouched.
 
 3. **[Codex R3-Min2] Provenance baseline wording for held-out outputs in `REFEREE-REVIEWS.md`:**
    - *Remediation:* Corrected item 4 above to distinguish frozen inputs (`FREEZE-SPEC.json`, `sim_c1..c3`, `run_lab.py`: `0` diff since freeze commit `5b41a4f1e2`) from held-out outputs (`results.json`, `RESULTS.md`, `trajectory_audit_spec.json`, `daoli_audit.json`: added post-freeze in `dfff7deb5d`, `0` diff since `dfff7deb5d`).
+
+---
+
+## Round-4 Codex Findings (`726d276c85`) & Itemized Dispositions (`0` Critical, `0` Moderate, `2` Minor)
+
+1. **[Codex R4-Min1] `test_03` tracer sampled before current-step `slogan_label` assignment:**
+   - *Remediation:* Scoped the line tracer in `experiments/immanent-causal-chain-lab/tests/test_lab.py` strictly to `frame.f_lineno == 110` (immediately after line 109 assigns current-step `slogan_label` and before line 165 updates `reserve`), verifying all current-step `(proxy_metric, coarse_proxy_signal, slogan_label)` tuples (`4/4` `-O` OK).
+2. **[Codex R4-Min2] `ctor` / `recursor` qualification in Round-3 disposition text:**
+   - *Remediation:* Qualified item 1 of Round 3 above to specify `kind ∉ {"ctor", "recursor"}` (matching `check_immanent_chain.py:190` verbatim).

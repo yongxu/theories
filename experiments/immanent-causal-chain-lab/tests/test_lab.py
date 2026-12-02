@@ -78,16 +78,17 @@ class TestImmanentCausalChainLabV3(unittest.TestCase):
 
             def _tracer(frame, event, arg):
                 if event == "line" and frame.f_code is c3_mod.run_c3_episode.__code__:
-                    loc = frame.f_locals
-                    if "slogan_label" in loc and "t" in loc:
-                        t_val = loc["t"]
-                        if t_val not in obs_by_t:
-                            obs_by_t[t_val] = (
-                                loc["reserve"],
-                                loc["proxy_metric"],
-                                loc["coarse_proxy_signal"],
-                                loc["slogan_label"],
-                            )
+                    # Line 110 executes once per step immediately AFTER line 109 assigns current-step
+                    # `slogan_label` (and after current-step `proxy_metric` and `coarse_proxy_signal`),
+                    # before line 165 updates `reserve`.
+                    if frame.f_lineno == 110:
+                        loc = frame.f_locals
+                        obs_by_t[loc["t"]] = (
+                            loc["reserve"],
+                            loc["proxy_metric"],
+                            loc["coarse_proxy_signal"],
+                            loc["slogan_label"],
+                        )
                 return _tracer
 
             with mock.patch.object(c3_mod.random, "Random", lambda _s: _PairedRng(base_seed, force_drain)):
