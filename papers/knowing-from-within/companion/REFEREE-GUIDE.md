@@ -12,39 +12,28 @@ All formal and empirical claims are anchored in [CITATION-MANIFEST.json](CITATIO
 
 ## 0. One-Command Automated Portfolio Audit
 
-From the `PP1` portfolio root (`/Users/ren/theories` after landing, or `.claude/worktrees/pp1-three-papers`):
+From the repository root (`/Users/ren/theories` or active worktree root):
 
 ```sh
-python3 -O papers/knowing-from-within/companion/verify_paper_claims.py --require-papers
+python3 -B -O papers/knowing-from-within/companion/verify_paper_claims.py --require-papers
 ```
 
-To cross-verify all remaining sibling companion worktrees explicitly (`OB1 @ e5f1ceb81f`, `PT1 @ 007ac7919e`, `PT2 @ e5234f87b2`):
-
-```sh
-python3 -O papers/knowing-from-within/companion/verify_paper_claims.py \
-  --require-papers \
-  --ob1-root /Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries \
-  --pt-root /Users/ren/theories/.claude/worktrees/passthrough-discovery
-```
+*(Backwards compatibility: `--ob1-root`, `--pt-root`, and `--fs-root` remain accepted as deprecated no-op flags; all `OB1`, `PT1`, `PT2`, and `FS1`–`FS4` citations are now landed and verified directly on `main` via `--root`, leaving zero unmerged `PP1`-cited companion Lean branches.)*
 
 ### Layer A vs. Layer B Automated Checks (`-O`-safe, zero bare `assert`s)
 
 **Layer A — Hard Formal, Receipt, SHA-256 & Empirical Metric Checks:**
-1. **Declaration, Kind, Axiom & Zero-`sorry` Scan (`main`):** Every `main` declaration (`738` entries across `123` cited `.lean` files, including `FS1` `ResourceSpectrum` and `FS2` `Becoming.Catalytic*` landed via `FS-TRAIN` `dc6c9921d7`) is verified against BOTH its `.lean` source (`line` + exact `kind`) AND its JSON receipt (exact qualified ID, exact `kind`, exact recorded transitive axiom profile). Every cited `.lean` file must contain `0` uncommented occurrences of `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe`.
-2. **Strict Receipt & SHA-256 Integrity (`main`):** All `18` `main` JSON receipts (`15` Groups 1–7 core receipts, `2` auxiliary `GenerativeViability` / `ObservationalFidelity` receipts, and `FS1` `ResourceSpectrum` alongside `FS2`-updated `Becoming`) must carry `status == "passed"`, matching `toolchain`, non-empty `utc`, non-empty `modules`/`declarations`/axiom records, `sorryAx == 0`, non-empty `source_paths`/`source_sha256`, and `100%` matching `source_sha256` digests (unless `--skip-sha` is passed, which prints a visible warning banner).
-3. **`FS1`–`FS4` (Landed on `main`) & Companion Workstreams (`OB1`, `PT1`–`PT2`):**
-   - `FS1`–`FS4` are verified directly on `--root` (`main`: `FS1`/`FS2` in `738` decls & `18` receipts, `FS3` freeze SHA-256 + `RESULTS.json` verdicts, `FS4` `5/5` Figure 1 artifacts).
-   - `OB1` is checked cleanly at pinned commit `e5f1ceb81f` via `git show` / `git cat-file --batch` (ignoring stacked `OB2` commits on worktree `HEAD`).
-   - `PT1` is verified in split state (`PassThrough.*` `50` decls against `pass-through-verification.json` `20261202T134922.890374Z`, plus `Becoming.PassThroughDiscovery` `40` decls / `17` thms checked on source and confirmed unimported/unreceipted in `Becoming.lean`).
-   - `PT2` is verified against `FREEZE-SPEC.json` `code_sha256` and `RESULTS.json` wall verdicts (`W1 SUPPORTED`, `W2 FALSIFIED`, `W3 SUPPORTED`).
-   - Any absent companion root is flagged visibly in the top `Notices / Skips` banner.
-4. **Structured Empirical Metric Assertions (`main`, `FS3`, `PT2`):** Verifies file existence AND validates structured JSON/MD key metrics (`UE31`, `UE31b`, `MQ1`, `MQ2`, `MQ6`, `UE32`, `ECL-B1..B4`, `Phase 2 R3`, `CAHR`, `LSO-TCLAB-1/2`, `RAD-GZIP-1`, `RT Stage 2`, `NASL-B5`, `PL-P1`, `LLM-AUDIT-RESULTS`, `THEWAY 0/19`, `FS3`, `PT2`) against expected values in [CITATION-MANIFEST.json](CITATION-MANIFEST.json).
+1. **Declaration, Kind, Axiom & Zero-`sorry` Scan (`main`):** Every `main` declaration (`861/861` entries across `128` cited `.lean` files, including `FS1` `ResourceSpectrum`, `FS2` `Becoming.Catalytic*`, `OB1` `OverlappingBoundaries.*`, `PT1` `PassThrough.*` + `Becoming.PassThroughDiscovery`, and `WS2` `03adabfe85`) is verified against BOTH its `.lean` source (`line` + exact `kind`) AND its `main` JSON receipt (exact qualified ID, exact `kind`, exact recorded transitive axiom profile). Every cited `.lean` file must contain `0` uncommented occurrences of `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe`.
+2. **Strict Receipt & SHA-256 Integrity (`main`):** All `20` `main` JSON receipts (`15` Groups 1–7 core receipts with `Becoming` updated for `FS2` + `PT1` `PassThroughDiscovery`, `2` auxiliary `GenerativeViability` / `ObservationalFidelity` receipts, `FS1` `ResourceSpectrum`, `OB1+OB2` `OverlappingBoundaries`, and `PT1` `PassThrough`) must carry `status == "passed"`, matching `toolchain`, non-empty `utc`, non-empty `modules`/`declarations`/axiom records, `sorryAx == 0`, non-empty `source_paths`/`source_sha256`, and `100%` matching `source_sha256` digests (unless `--skip-sha` is passed, which prints a visible warning banner).
+3. **`FS1`–`FS4`, `OB1`, `PT1`–`PT2` (All Landed on `main`):**
+   - `FS1`–`FS4`, `OB1` (`OB-TRAIN @ 6f2db6b244`), `PT1` (`PassThrough.*` + `Becoming.PassThroughDiscovery`), and `PT2` are all verified directly on `--root` (`861/861` `main` decls, `20/20` `main` receipts, `FS3` & `PT2` `FREEZE-SPEC.json` `code_sha256` + `RESULTS.json` verdicts, and `FS4` `5/5` Figure 1 artifacts).
+4. **Structured Empirical Metric Assertions (`main`, `19` exhibits):** Verifies file existence AND validates structured JSON/MD key metrics (`UE31`, `UE31b`, `MQ1`, `MQ2`, `MQ6`, `UE32`, `ECL-B1..B4`, `Phase 2 R3`, `CAHR`, `LSO-TCLAB-1/2`, `RAD-GZIP-1`, `RT Stage 2`, `NASL-B5`, `PL-P1`, `LLM-AUDIT-RESULTS`, `THEWAY 0/19`, `FS3`, `PT2`) against expected values in [CITATION-MANIFEST.json](CITATION-MANIFEST.json).
 
 **Layer B — Manuscript & Companion Prose Lint, Token Coverage & Quarantine:**
 5. Scans `paper1-*.md`–`paper3-*.md`, `README.md`, and `companion/REFEREE-GUIDE.md` for:
    - non-empty 4-column Premise-to-Claim Audit Tables (`>= 1` non-empty data row) on manuscripts;
    - zero unregistered backticked Lean-style tokens (expanding brace groups such as `OperationalSpace.Models.{ClassicalL2, QuantumL3}` while keeping `Small.{u}` universe annotations, verifying single-token PascalCase names, and disambiguating bare leaf names via local context);
-   - strictly sentence/row-scoped checks prohibiting unnegated banned phrases (`"ghost outside a stone"`, `"machines within nature"`, `"wisdom writing about wisdom"`), unflagged `perturbation_absorbed` / `ReadsShare`, unquarantined `IN1` / `NASL-B4` / `B4` / synthetic lab citations, oversold L0 combinator claims across both groups, affirmative `x + f(x)` erasure-prevention / guarantee / theorem claims, and unflagged `Becoming.PassThroughDiscovery` citations without an unreceipted/in-flight disclaimer.
+   - strictly sentence/row-scoped checks prohibiting unnegated banned phrases (`"ghost outside a stone"`, `"machines within nature"`, `"wisdom writing about wisdom"`), unflagged `perturbation_absorbed` / `ReadsShare`, unquarantined `IN1` / `NASL-B4` / `B4` / synthetic lab citations, oversold L0 combinator claims across both groups, affirmative `x + f(x)` erasure-prevention / guarantee / theorem claims, and any unreceipted symbol citations if present.
 
 > **Scope Boundary — Automated Checks vs. Human Interpretation Review:** `verify_paper_claims.py` Layer A verifies formal receipt integrity, source SHA-256s, declaration IDs/kinds/axioms, and structured empirical values; Layer B enforces syntactic lint and quarantine hygiene. Neither automated Lean checking nor `verify_paper_claims.py` verifies whether informal philosophical prose accurately characterizes mathematical hypotheses or empirical causality without human expert review (documented in [REFEREE-AUDIT-LOG.md](REFEREE-AUDIT-LOG.md)).
 
@@ -67,7 +56,8 @@ lake +leanprover/lean4:v4.30.0-rc2 build \
   ScaleIrreducibility InterfaceBits \
   OpenOntology OpenConcern \
   GenerativeViability ObservationalFidelity \
-  FreeEnergy LinearInternalModel DualGluing LayerJoins
+  FreeEnergy LinearInternalModel DualGluing LayerJoins \
+  ResourceSpectrum OverlappingBoundaries PassThrough
 ```
 
 ### 1.2 Re-running Package Verification Checkers (`main`)
@@ -78,7 +68,7 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 
 | Group / Package | Exact Checker Command (`python3 -O`) | Receipt Path (under `lean/`) & UTC | Axiom Profile Summary |
 |---|---|---|---|
-| **Core `Becoming.*`** | `python3 -O becoming/check_becoming.py` | `becoming/becoming-verification.json` (`20261202T130650.810973Z`, `601/601` SHA OK) | `[]` (`0` axioms on all authored decls; `Init`-only; compiler `*.injEq` uses `propext`) |
+| **Core `Becoming.*`** | `python3 -O becoming/check_becoming.py` | `becoming/becoming-verification.json` (`20261202T150821.545482Z`, `602/602` SHA OK) | `[]` (`0` axioms on all authored decls; `Init`-only; compiler `*.injEq` uses `propext`) |
 | **Linear Blankets** | `python3 -O free-energy/check_linear_blankets.py` | `free-energy/linear-blankets-verification.json` (`20261201T132822.395916Z`, `58/58` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`62` thms) |
 | **MP8/MP9 Linear Internal Model** | `python3 -O internal-model/check_linear_internal_model.py` | `internal-model/linear-internal-model-verification.json` (`20261130T204402.642100Z`, `1/1` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`64` thms) |
 | **MP9 Robust Internal Model** | `python3 -O internal-model/check_robust_internal_model.py` | `internal-model/robust-internal-model-verification.json` (`20261130T205155.384316Z`, `2/2` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`48` thms) |
@@ -97,34 +87,32 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 | **Aux: `ObservationalFidelity`** | `python3 -O observational-fidelity/check_observational_fidelity.py` | `observational-fidelity/observational-fidelity-verification.json` (`20261201T133045.424970Z`, `164/164` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`1` module) |
 
 | **`FS1`: `ResourceSpectrum`** | `python3 -O resource-spectrum/check_resource_spectrum.py` | `resource-spectrum/resource-spectrum-verification.json` (`20261202T130722.721620Z`, `152/152` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`139` thms / `205` decls; landed `dc6c9921d7`) |
+| **`OB1`+`OB2`: `OverlappingBoundaries`** | `python3 -O overlapping-boundaries/check_overlapping_boundaries.py` | `overlapping-boundaries/overlapping-boundaries-verification.json` (`20261202T150545.319428Z`, `228/228` OK) | `Core` + `StoppingConflictCore`: `[]` (`0` authored axioms, `*.injEq` `propext`); `DynamicsAndRegimes` + `StoppingConflictDynamics`: `Std 3` (`36` thms / `61` decls / `157` env constants; landed `OB-TRAIN` `6f2db6b244`) |
+| **`PT1`: `PassThrough`** | `python3 -O pass-through/check_pass_through.py` | `pass-through/pass-through-verification.json` (`20261202T150911.643086Z`, `191/191` OK) | `['Classical.choice', 'Quot.sound', 'propext']` (`35` thms / `50` decls; `Becoming.PassThroughDiscovery` `17` thms / `40` decls `[]` in `Becoming` receipt) |
 
 *(Note: to run any `check_*.py` script without mutating the repository working tree, set `BECOMING_OUT=/tmp/referee-out` before invoking `python3 -O`.)*
 
 ---
 
-## 2. Part (b) — Verifying Remaining Companion Workstreams & `FS1`–`FS4` Details
+## 2. Part (b) — Landed `FS1`–`FS4`, `OB1`/`OB2`, `PT1`–`PT2` & `WS2` Details on `main`
 
-`FS1`–`FS4` (`FS-TRAIN` @ `dc6c9921d7`) are now landed directly on `main`. Remaining unmerged companion citations (`OB1`, `PT1`, `PT2`) are segregated by branch, commit hash, and verification status.
+`FS1`–`FS4` (`FS-TRAIN` @ `dc6c9921d7`), `OB1` + `OB2` (`OB-TRAIN` @ `6f2db6b244`), `PT1` (`PassThrough.*` + `Becoming.PassThroughDiscovery`), `PT2`, and `WS2` (`03adabfe85`) are all landed and verified directly on `main`, leaving **zero unmerged `PP1`-cited companion Lean branches**.
 
-### 2.1 `OB1` — Verified on `antigravity/ob1-overlapping-boundaries-20261202 @ e5f1ceb81f`
+### 2.1 `OB1` + `OB2` (`OverlappingBoundaries`) — Landed on `main` (`OB-TRAIN @ 6f2db6b244`)
 
-- **Worktree:** `/Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries`
-- **Commit:** `e5f1ceb81fb55dd35200336b20312d6deaeb96a2` (*"OB1: OverlappingBoundaries Lean 4 package (0-ax Core + L2 DynamicsAndRegimes) and conceptual completion"*)
-- **Status:** **Companion-Verified** (not yet merged onto `main`).
-- **Receipt:** `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json` (`"status": "passed"`, `"utc": "20261202T133334.451665Z"`, `221/221` SHA-256 OK, `"python_optimize": true`).
-- **Modules & Axiom Profiles:**
+- **Landing Train:** `OB-TRAIN` @ `6f2db6b244` (incorporating prior `OB1` snapshot `e5f1ceb81f`).
+- **Status:** **Landed and Verified on `main`**.
+- **Receipt:** `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json` (`"status": "passed"`, `"utc": "20261202T150545.319428Z"`, `228/228` SHA-256 OK, `"python_optimize": true`).
+- **Full Package Counts (`36` theorems, `61` declarations, `157` environment constants across `5` modules):**
   - `OverlappingBoundaries.Core` (`L1`, `Core.lean`): `9` theorems, `18` declarations, `37` environment constants, strictly `[]` (`0` authored axioms; `BoundarySystem.mk.injEq` uses `propext` only).
   - `OverlappingBoundaries.DynamicsAndRegimes` (`L2`, `DynamicsAndRegimes.lean`): `10` theorems, `15` declarations, `67` environment constants, `['Classical.choice', 'Quot.sound', 'propext']`.
-- **Stacked-`OB2` Worktree Isolation Note:** Subsequent `OB2` commits (`7db3a63ef8`) sit on top of `e5f1ceb81f` in the worktree's `HEAD`. Inspecting via `git show e5f1ceb81f:...` (as `verify_paper_claims.py` does automatically) verifies the exact `OB1` commit cleanly without `OB2` contamination:
+  - `OverlappingBoundaries.StoppingConflictCore` (`L1`, `OB2`, developed in companion **Paper 4** [../stopping-conflict-zhige/paper4-stopping-conflict-from-within.md](../stopping-conflict-zhige/paper4-stopping-conflict-from-within.md)): `9` theorems, `16` declarations, `37` environment constants, `[]` (`0` axioms).
+  - `OverlappingBoundaries.StoppingConflictDynamics` (`L2`, `OB2`): `8` theorems, `12` declarations, `16` environment constants, `['Classical.choice', 'Quot.sound', 'propext']`.
+  - `OverlappingBoundaries` (import-only root): `0` constants.
   ```sh
-  git -C /Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries \
-    show e5f1ceb81f:experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean
-
-  # Optional clean detached checkout into /tmp to re-run lake build & checker on exact e5f1ceb81f:
-  git -C /Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries worktree add --detach /tmp/ob1-pin e5f1ceb81f
-  cd /tmp/ob1-pin/experiments/integrated-correction/general-framework/generative-basis/lean
+  cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
   lake +leanprover/lean4:v4.30.0-rc2 build OverlappingBoundaries
-  BECOMING_OUT=/tmp/ob1-out python3 -O overlapping-boundaries/check_overlapping_boundaries.py
+  BECOMING_OUT=/tmp/ob-out python3 -O overlapping-boundaries/check_overlapping_boundaries.py
   ```
 
 ### 2.2 `FS1`–`FS4` — Landed on `main` (`FS-TRAIN` `dc6c9921d7`)
@@ -138,7 +126,7 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
      BECOMING_OUT=/tmp/fs1-out python3 -O resource-spectrum/check_resource_spectrum.py
      python3 -O resource-spectrum/test_resource_spectrum_tampers.py
      ```
-  2. **`FS2` (`Becoming.CatalyticDiagonal` & `Becoming.CatalyticBlockViability`):** `29 + 40 = 69` theorems (`34 + 57 = 91` decls), strictly `[]` (`0` axioms, `Init`-only), receipt `becoming/becoming-verification.json` (`"status": "passed"`, `"utc": "20261202T130650.810973Z"`, `601/601` SHA-256).
+  2. **`FS2` (`Becoming.CatalyticDiagonal` & `Becoming.CatalyticBlockViability`):** `29 + 40 = 69` theorems (`34 + 57 = 91` decls), strictly `[]` (`0` axioms, `Init`-only), receipt `becoming/becoming-verification.json` (`"status": "passed"`, `"utc": "20261202T150821.545482Z"`, `602/602` SHA-256).
      ```sh
      cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
      BECOMING_OUT=/tmp/fs2-out python3 -O becoming/check_becoming.py
@@ -156,29 +144,28 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
      python3 -O tools/research/test_frontier_figure1.py
      ```
 
-### 2.3 `PT1` (`007ac7919e` Split-State) & `PT2` (`e5234f87b2` / Freeze `9e3ade99c8`)
+### 2.3 `PT1` & `PT2` — Landed on `main` (Companion Follow-On in Paper 5)
 
-- **Worktree:** `/Users/ren/theories/.claude/worktrees/passthrough-discovery`
-- **Branch / HEAD:** `antigravity/passthrough-discovery-20261202` @ `e5234f87b2` (stacked above `PT2` freeze `9e3ade99c8` and `PT1` commit `007ac7919e`).
-- **Component 1 — `PT1` Part A (`PassThrough.*`, Companion-Verified):**
+- **Status:** **Landed and Verified on `main`** (incorporating prior `PT1` commit `007ac7919e` and `PT2` freeze `9e3ade99c8` / execution `e5234f87b2`; extended in companion **Paper 5** [../../beyond-prestated-frames/paper5-beyond-prestated-frames.md](../../beyond-prestated-frames/paper5-beyond-prestated-frames.md)).
+- **Component 1 — `PT1` Part A (`PassThrough.*`, `main`-verified):**
   - `PassThrough.OperationalDichotomy` (`28` decls / `18` thms) + `PassThrough.WaldChernoffBridge` (`22` decls / `17` thms) = **`50` declarations / `35` theorems**, `['Classical.choice', 'Quot.sound', 'propext']`.
-  - Receipt `pass-through/pass-through-verification.json` (`"status": "passed"`, `"utc": "20261202T134922.890374Z"`, `191/191` SHA-256 matched, `3/3` tamper tests), awaiting merge to `main`:
+  - Receipt `pass-through/pass-through-verification.json` (`"status": "passed"`, `"utc": "20261202T150911.643086Z"`, `191/191` SHA-256 matched, `3/3` tamper tests):
     ```sh
-    cd /Users/ren/theories/.claude/worktrees/passthrough-discovery/experiments/integrated-correction/general-framework/generative-basis/lean
+    cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
     lake +leanprover/lean4:v4.30.0-rc2 build PassThrough
     BECOMING_OUT=/tmp/pt1-out python3 -O pass-through/check_pass_through.py
     python3 -O pass-through/test_pass_through_tampers.py
     ```
-- **Component 2 — `PT1` Part B (`Becoming.PassThroughDiscovery`, Companion-Compiled-Unreceipted):**
-  - `becoming/Becoming/PassThroughDiscovery.lean` (`483` lines, **`40` declarations / `17` theorems**, `0` axioms `[]` `Init`-only) compiles directly with Lean `v4.30.0-rc2`, yet is **not** wired into `Becoming.lean` and carries **no** verification receipt in `becoming-verification.json`:
+- **Component 2 — `PT1` Part B (`Becoming.PassThroughDiscovery`, `main`-verified):**
+  - `becoming/Becoming/PassThroughDiscovery.lean` (`483` lines, **`40` declarations / `17` theorems**, `0` axioms `[]` `Init`-only) is now wired into `Becoming.lean` and verified inside `becoming/becoming-verification.json` (`"status": "passed"`, `"utc": "20261202T150821.545482Z"`, `602/602` SHA-256):
     ```sh
-    cd /Users/ren/theories/.claude/worktrees/passthrough-discovery/experiments/integrated-correction/general-framework/generative-basis/lean
-    lake +leanprover/lean4:v4.30.0-rc2 env lean becoming/Becoming/PassThroughDiscovery.lean
+    cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
+    BECOMING_OUT=/tmp/becoming-out python3 -O becoming/check_becoming.py
     ```
-- **Component 3 — `PT2` Lab Tests (`experiments/passthrough-cancellation-lab/`):**
+- **Component 3 — `PT2` Lab Tests (`experiments/passthrough-cancellation-lab/`, `status = "main"`):**
   - Pre-registered freeze `9e3ade99c8` (`FREEZE-SPEC.json`), held-out results `e5234f87b2` (`960` trained nonlinear MLPs across `N = 60` seeds × `4` depths × `4` arms): `W1 SUPPORTED` (`60/0/0`, `p = 8.67e-19`), `W2 FALSIFIED` (`25/0/35` vs `bottleneck_mlp`, `0/0/60` tie vs Xavier `unconstrained_resnet`, `p = 1.0`), `W3 SUPPORTED` (`57/60` = `95.0%` collapse, `p = 6.94e-18`).
     ```sh
-    cd /Users/ren/theories/.claude/worktrees/passthrough-discovery
+    cd /Users/ren/theories
     python3 -B -O -m unittest discover -s experiments/passthrough-cancellation-lab/tests
     ```
 

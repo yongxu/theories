@@ -3,21 +3,26 @@
 
 Two explicitly separated verification layers (stdlib-only, zero bare `assert`s):
 - Layer A (Hard Formal, Receipt, SHA-256 & Provenance Checks):
-  1. Strict JSON receipt schema validation across all 4 upstream `main` receipts
-     (`becoming`, `generative-viability`, `operational-space`, `constructive-synthesis`)
-     AND `OverlappingBoundaries` (`overlapping-boundaries-verification.json`, UTC
+  1. Strict JSON receipt schema validation across all 5 `main` receipts
+     (`becoming` UTC `20261202T150821.545482Z`, `generative-viability`,
+     `operational-space`, `constructive-synthesis`, AND promoted
+     `overlapping-boundaries` `overlapping-boundaries-verification.json`, UTC
      `20261202T150545.319428Z`): `status == "passed"`, matching `toolchain`,
      matching `lean_version`, matching `mathlib_revision`/`mathlib_commit` (when
-     Mathlib-dependent), non-empty `utc`, `kernel_checked == True`, `sorryAx == 0`,
-     zero unapproved axioms (strictly subset of `{Classical.choice, Quot.sound, propext}`),
-     and 100% SHA-256 coverage matching every `.lean` file in `modules` and `source_paths`.
-  2. Auto-detects if `OverlappingBoundaries` (`OB1 + OB2`) has landed on `--root` (`main`),
-     or resolves `--ob-root` / sibling `ob1-overlapping-boundaries` worktree seamlessly,
-     verifying git provenance (`e5f1ceb81f`, `7db3a63ef8`, `86b06a1ce5`) when present.
-  3. Verifies every cited `OverlappingBoundaries.*` (`61` decls) and inherited `main`
-     (`101` decls) entry in CITATION-MANIFEST.json against BOTH its `.lean` source
-     (exact line + exact kind) AND its JSON verification receipt (exact qualified ID,
-     exact kind, and exact recorded transitive axiom profile).
+     Mathlib-dependent), matching non-empty `utc`, `kernel_checked == True`,
+     `sorryAx == 0`, zero unapproved axioms (strictly subset of
+     `{Classical.choice, Quot.sound, propext}`), and 100% SHA-256 coverage
+     matching every `.lean` file in `modules` and `source_paths`.
+  2. `OverlappingBoundaries` (`OB1 + OB2`) is promoted to `main` (`--root`, landed
+     at `6f2db6b244`); `--ob-root` is retained as a deprecated optional override
+     defaulting cleanly to `--root`, while still verifying all 6 historical `OB`
+     commit SHAs (`e5f1ceb81f`, `7db3a63ef8`, `e6a0474998`, `86b06a1ce5`,
+     `a6720a6eab`, `af789f03dd`) plus `landed_main` (`6f2db6b244`) on git.
+  3. Verifies all `163` `main` entries (`61` `OverlappingBoundaries.*` + `102`
+     inherited upstream decls) in CITATION-MANIFEST.json against BOTH their
+     `.lean` source (exact line + exact kind) AND their JSON verification
+     receipt (exact qualified ID, exact kind, and exact recorded transitive
+     axiom profile).
   4. Scans all cited `.lean` files (plus `OverlappingBoundaries.lean`) for 0 uncommented
      occurrences of `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe`.
 - Layer B (Prose Lint, Token Coverage, Audit Table & Firewall / Tier-3 Checks):
@@ -302,6 +307,7 @@ BENIGN_BACKTICK_TOKENS = frozenset({
     "ob_train_audited",
     "ob_train_cleanup",
     "ob_train_head",
+    "landed_main_commit",
     "check_overlapping_boundaries.py",
     "verify_paper4_claims.py",
     "TFT",
@@ -593,6 +599,12 @@ def verify_receipts(
         if not isinstance(utc, str) or not utc.strip():
             errors.append(f"[{label}] Receipt {rrel} missing non-empty UTC timestamp")
             continue
+        expected_utc = rec.get("utc")
+        if expected_utc and utc != expected_utc:
+            errors.append(
+                f"[{label}] Receipt {rrel} utc={utc!r} != manifest {expected_utc!r}"
+            )
+            continue
 
         if data.get("source_unchanged_during_check") is False:
             errors.append(f"[{label}] Receipt {rrel} reports source_unchanged_during_check=False")
@@ -774,11 +786,17 @@ def resolve_ob_source(
     explicit_ob_root: Path | None,
     lean_subdir: str,
     errors_a: list[str],
+    notices: list[str] | None = None,
 ) -> tuple[Path | None, str]:
-    """Resolve OverlappingBoundaries source: on `main` (`--root`), `--ob-root`, or sibling worktree."""
+    """Resolve OverlappingBoundaries source: defaults cleanly to `--root` (`main`); `--ob-root` is deprecated."""
     ob_receipt_rel = f"{lean_subdir}/overlapping-boundaries/overlapping-boundaries-verification.json"
 
     if explicit_ob_root is not None:
+        if notices is not None:
+            notices.append(
+                "DEPRECATED: --ob-root is deprecated now that OverlappingBoundaries has landed on main; "
+                "defaulting to --root is preferred."
+            )
         ob_dir = explicit_ob_root.resolve()
         if not ob_dir.is_dir():
             errors_a.append(f"[OB] Explicit --ob-root does not exist: {ob_dir}")
@@ -791,20 +809,11 @@ def resolve_ob_source(
     if (root / ob_receipt_rel).is_file():
         return root, "LANDED ON MAIN (--root)"
 
-    candidates = [
-        root.parent / "ob1-overlapping-boundaries",
-        root / ".claude/worktrees/ob1-overlapping-boundaries",
-        Path("/Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries"),
-    ]
-    for cand in candidates:
-        if cand.is_dir() and (cand / ob_receipt_rel).is_file():
-            return cand.resolve(), f"worktree ({cand.resolve()})"
-
     errors_a.append(
-        "[OB] Could not find OverlappingBoundaries receipt on --root (`main`) or in "
-        "ob1-overlapping-boundaries worktree; pass --ob-root <path>"
+        "[OB] Could not find OverlappingBoundaries receipt on --root (`main`); "
+        "ensure main includes OB-TRAIN (6f2db6b244) or pass deprecated --ob-root <path>"
     )
-    return None, "FAILED (OB worktree & main receipt absent)"
+    return None, "FAILED (OB main receipt absent)"
 
 
 def check_ob_git_provenance(
@@ -957,7 +966,10 @@ def verify_paper_audit_and_dossier_tables(
 ) -> None:
     """Validate `(File & Line, Qualified ID)` consistency on Paper 4 Audit Table and Dossier."""
     by_id = {e["id"]: e for e in manifest["lean_theorems"]}
-    ob_ids = {e["id"] for e in manifest["lean_theorems"] if e["status"] == "ob-companion"}
+    ob_ids = {
+        e["id"] for e in manifest["lean_theorems"]
+        if e["module"].startswith("OverlappingBoundaries")
+    }
 
     if paper_path is not None and paper_path.is_file():
         tables = _parse_markdown_tables(paper_path.read_text(encoding="utf-8"))
@@ -1353,7 +1365,7 @@ def main() -> int:
         "--ob-root",
         type=Path,
         default=None,
-        help="Optional OverlappingBoundaries worktree root (auto-resolves sibling ob1-overlapping-boundaries or landed main)",
+        help="Deprecated optional OverlappingBoundaries root override (defaults to --root now that OB1+OB2 landed on main)",
     )
     ap.add_argument(
         "--require-paper",
@@ -1387,37 +1399,46 @@ def main() -> int:
     main_reader = SourceReader(root)
 
     # --- LAYER A: Hard Formal, Receipt, SHA-256 & Provenance Checks ---
-    main_receipts_ok, main_rec_decls = verify_receipts(
-        manifest["main_receipts"],
-        main_reader,
-        lean_subdir,
-        expected_tc,
-        expected_lv,
-        expected_ml,
-        "main-receipts",
-        errors_a,
-        verify_sha=not args.skip_sha,
+    ob_dir, ob_source_desc = resolve_ob_source(
+        root, args.ob_root, lean_subdir, errors_a, notices
     )
     main_theorems = [e for e in manifest["lean_theorems"] if e["status"] == "main"]
-    main_verified, main_files = verify_lean_entries(
-        main_theorems,
-        main_reader,
-        "main",
-        errors_a,
-        receipt_decls=main_rec_decls,
-    )
+    ob_theorems = [
+        e for e in main_theorems if e["module"].startswith("OverlappingBoundaries")
+    ]
+    inherited_theorems = [
+        e for e in main_theorems if not e["module"].startswith("OverlappingBoundaries")
+    ]
+    ob_extra = [f"{lean_subdir}/overlapping-boundaries/OverlappingBoundaries.lean"]
 
-    ob_dir, ob_source_desc = resolve_ob_source(root, args.ob_root, lean_subdir, errors_a)
-    ob_theorems = [e for e in manifest["lean_theorems"] if e["status"] == "ob-companion"]
-    ob_receipts_ok = 0
-    ob_verified = 0
-    ob_files = 0
-    ob_git_note = "unavailable"
-
-    if ob_dir is not None:
+    if args.ob_root is not None and ob_dir is not None and ob_dir != root:
+        inh_receipt_defs = [
+            r for r in manifest["main_receipts"] if r["id"] != "overlapping-boundaries"
+        ]
+        ob_receipt_defs = [
+            r for r in manifest["main_receipts"] if r["id"] == "overlapping-boundaries"
+        ]
+        inh_ok, inh_rec_decls = verify_receipts(
+            inh_receipt_defs,
+            main_reader,
+            lean_subdir,
+            expected_tc,
+            expected_lv,
+            expected_ml,
+            "main-receipts",
+            errors_a,
+            verify_sha=not args.skip_sha,
+        )
+        inh_verified, inh_files = verify_lean_entries(
+            inherited_theorems,
+            main_reader,
+            "main-inherited",
+            errors_a,
+            receipt_decls=inh_rec_decls,
+        )
         ob_reader = SourceReader(ob_dir)
-        ob_receipts_ok, ob_rec_decls = verify_receipts(
-            manifest["ob_receipts"],
+        ob_ok, ob_rec_decls = verify_receipts(
+            ob_receipt_defs,
             ob_reader,
             lean_subdir,
             expected_tc,
@@ -1433,11 +1454,42 @@ def main() -> int:
             "OB1+OB2",
             errors_a,
             receipt_decls=ob_rec_decls,
-            extra_scan_files=[f"{lean_subdir}/overlapping-boundaries/OverlappingBoundaries.lean"],
+            extra_scan_files=ob_extra,
         )
+        main_receipts_ok = inh_ok + ob_ok
+        main_verified = inh_verified + ob_verified
+        main_files = inh_files + ob_files
+    else:
+        main_receipts_ok, main_rec_decls = verify_receipts(
+            manifest["main_receipts"],
+            main_reader,
+            lean_subdir,
+            expected_tc,
+            expected_lv,
+            expected_ml,
+            "main-receipts",
+            errors_a,
+            verify_sha=not args.skip_sha,
+        )
+        main_verified, main_files = verify_lean_entries(
+            main_theorems,
+            main_reader,
+            "main",
+            errors_a,
+            receipt_decls=main_rec_decls,
+            extra_scan_files=ob_extra,
+        )
+
+    ob_git_note = "unavailable"
+    if ob_dir is not None:
+        ob_prov = manifest.get("ob_provenance", {})
+        commits_to_check = dict(ob_prov.get("commits", {}))
+        landed_sha = ob_prov.get("landed_main_commit")
+        if landed_sha and ob_dir == root:
+            commits_to_check["landed_main"] = landed_sha
         ob_git_note = check_ob_git_provenance(
             ob_dir,
-            manifest.get("ob_provenance", {}).get("commits", {}),
+            commits_to_check,
             errors_a,
             skip_git=args.skip_git,
         )
@@ -1506,23 +1558,16 @@ def main() -> int:
     print(
         f"Main Lean decls    : {main_verified}/{len(main_theorems)} verified "
         f"(line + kind + receipt ID + axiom profile) across {main_files} files "
+        f"[{len(ob_theorems)} OB1+OB2 + {len(inherited_theorems)} inherited] "
         "(0 sorry/admit/axiom/native_decide/unsafe)"
     )
     print(
         f"Main JSON receipts : {main_receipts_ok}/{len(manifest['main_receipts'])} "
-        "schema-verified (lean_version + mathlib + SHA-256 + 0 sorryAx + approved axioms)"
+        "schema-verified (becoming UTC 20261202T150821.545482Z + OB UTC 20261202T150545.319428Z; "
+        "lean_version + mathlib + SHA-256 + 0 sorryAx + approved axioms)"
     )
     print(
-        f"OB1+OB2 Lean decls : {ob_verified}/{len(ob_theorems)} verified "
-        f"(line + kind + receipt ID + axiom profile) across {ob_files} files "
-        "(0 sorry/admit/axiom/native_decide/unsafe)"
-    )
-    print(
-        f"OB1+OB2 receipt    : {ob_receipts_ok}/{len(manifest['ob_receipts'])} "
-        "schema-verified (UTC 20261202T150545.319428Z, lean_version + mathlib + 228/228 SHA-256 + 0 sorryAx)"
-    )
-    print(
-        f"Total Lean decls   : {main_verified + ob_verified}/{len(manifest['lean_theorems'])} verified"
+        f"Total Lean decls   : {main_verified}/{len(manifest['lean_theorems'])} verified"
     )
     print(
         f"Layer A status     : {'PASS (0 errors)' if not errors_a else f'FAIL ({len(errors_a)} error(s))'}"

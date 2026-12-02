@@ -17,6 +17,7 @@
     "id": "overlapping-boundaries",
     "workstream": "OverlappingBoundaries (OB1 + OB2)",
     "branch": "antigravity/train-ob-20261202",
+    "landed_main_commit": "6f2db6b24480d867b9d509010136f775be3d4e3f",
     "commits": {
       "ob1": "e5f1ceb81fb55dd35200336b20312d6deaeb96a2",
       "ob2": "7db3a63ef8927f8981030ee6277a9e57208dac1a",
@@ -32,7 +33,7 @@
     "require_mathlib": true,
     "utc": "20261202T150545.319428Z",
     "expected_status": "passed",
-    "notes": "OB1 + OB2 unified package: Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
+    "notes": "OB1 + OB2 unified package landed onto local main at 6f2db6b244: Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
   },
   "main_receipts": [
     {
@@ -42,9 +43,9 @@
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
       "require_mathlib": false,
-      "utc": "20261202T130650.810973Z",
+      "utc": "20261202T150821.545482Z",
       "expected_status": "passed",
-      "notes": "Core L0/L1 Init-only Becoming modules (601 closure modules)"
+      "notes": "Core L0/L1 Init-only Becoming modules (602 closure modules)"
     },
     {
       "id": "generative-viability",
@@ -78,21 +79,9 @@
       "utc": "20261201T134318.506387Z",
       "expected_status": "passed",
       "notes": "ConstructiveSynthesis APSSelfGeneration (Std 3) & ReflectiveCaptureAndOpenFuture ([] axioms) (11 modules)"
-    }
-  ],
-  "ob_receipts": [
+    },
     {
       "id": "overlapping-boundaries",
-      "workstream": "OverlappingBoundaries (OB1 + OB2)",
-      "branch": "antigravity/train-ob-20261202",
-      "commits": {
-        "ob1": "e5f1ceb81fb55dd35200336b20312d6deaeb96a2",
-        "ob2": "7db3a63ef8927f8981030ee6277a9e57208dac1a",
-        "ob_train_wiring": "e6a04749983dd5fece5caac345c37fd2bbdf6349",
-        "ob_train_audited": "86b06a1ce599db49c15701c1d6e52badd74ea141",
-        "ob_train_cleanup": "a6720a6eaba190f969d494b3e827ed97fba850d7",
-        "ob_train_head": "af789f03dd2d477278932e774b92a9d17ccf1bd6"
-      },
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/check_overlapping_boundaries.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
@@ -100,7 +89,7 @@
       "require_mathlib": true,
       "utc": "20261202T150545.319428Z",
       "expected_status": "passed",
-      "notes": "OB1 + OB2 unified package: Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
+      "notes": "OB1 + OB2 unified package landed on main (6f2db6b244): Core (18 decls/9 thms, []), DynamicsAndRegimes (15 decls/10 thms, Std 3), StoppingConflictCore (16 decls/9 thms, []), StoppingConflictDynamics (12 decls/8 thms, Std 3), umbrella root (0 decls) = 61 decls / 36 thms across 5 modules."
     }
   ],
   "lean_theorems": [
@@ -111,7 +100,7 @@
       "line": 68,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "BoundarySystem",
@@ -127,7 +116,7 @@
       "line": 74,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.perceivedOverlap",
@@ -143,7 +132,7 @@
       "line": 78,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.sustenanceOverlap",
@@ -159,7 +148,7 @@
       "line": 82,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.overWideDefended",
@@ -175,7 +164,7 @@
       "line": 86,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.blindSustenance",
@@ -191,7 +180,7 @@
       "line": 94,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.blind_sustenance_overlap_ends_both",
@@ -207,7 +196,7 @@
       "line": 116,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.blindWitnessSysA",
@@ -223,7 +212,7 @@
       "line": 123,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.blindWitnessSysB",
@@ -239,7 +228,7 @@
       "line": 130,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.blindSustenance_disjoint_perceived_witness",
@@ -255,7 +244,7 @@
       "line": 151,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.overwide_symbolic_imposition_vs_plurality",
@@ -271,7 +260,7 @@
       "line": 193,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.overlap_feasibility_iff_reachable_provision",
@@ -287,7 +276,7 @@
       "line": 209,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.narrowOverlapAccess",
@@ -303,7 +292,7 @@
       "line": 214,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.widenedOverlapAccess",
@@ -319,7 +308,7 @@
       "line": 225,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.widening_boundary_resolves_rival_overlap",
@@ -335,7 +324,7 @@
       "line": 328,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.widening_rival_overlap_witness",
@@ -351,7 +340,7 @@
       "line": 342,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.relative_position_trap_vs_absolute_viability",
@@ -367,7 +356,7 @@
       "line": 371,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.absolute_viability_both_rise_witness",
@@ -383,7 +372,7 @@
       "line": 418,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "Core.interface_gating_coexistence_and_predation_wall",
@@ -403,7 +392,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.effectiveGain",
@@ -423,7 +412,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.effectiveGain_nonneg",
@@ -443,7 +432,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.effectiveGain_pos",
@@ -463,7 +452,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.effectiveGain_zero_friction",
@@ -483,7 +472,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.OverlapPushbackParams",
@@ -503,7 +492,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.overlap_pushback_damped_certifies_kernel",
@@ -523,7 +512,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.overlap_pushback_undamped_escapes",
@@ -543,7 +532,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.friction_flips_identical_sensitivity_from_escalation_to_viability",
@@ -563,7 +552,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.effectiveTemptation",
@@ -583,7 +572,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.WholeSituationSpec",
@@ -603,7 +592,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.toGameSpec",
@@ -623,7 +612,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.wider_passthrough_lowers_deltaCrit",
@@ -643,7 +632,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.wider_coupling_flips_cooperation_threshold",
@@ -663,7 +652,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.strong_passthrough_eliminates_one_shot_temptation",
@@ -683,7 +672,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DynamicsAndRegimes.overlapping_boundaries_four_regime_synthesis",
@@ -699,7 +688,7 @@
       "line": 62,
       "kind": "inductive",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "DefenseMode",
@@ -715,7 +704,7 @@
       "line": 68,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.peaceTarget",
@@ -731,7 +720,7 @@
       "line": 72,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.grimTriggerWarStep",
@@ -747,7 +736,7 @@
       "line": 84,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.grimTriggerWarProcess",
@@ -763,7 +752,7 @@
       "line": 88,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.grimWarStaticGuard",
@@ -779,7 +768,7 @@
       "line": 93,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.grimTriggerWar_guard_inv",
@@ -795,7 +784,7 @@
       "line": 98,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.permanentWar_absorbing",
@@ -811,7 +800,7 @@
       "line": 111,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.grimTriggerWar_loses_openFuture",
@@ -827,7 +816,7 @@
       "line": 123,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.zhigeReopeningStep",
@@ -843,7 +832,7 @@
       "line": 138,
       "kind": "def",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.zhigeReopeningProcess",
@@ -859,7 +848,7 @@
       "line": 141,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.zhigeReopening_never_war",
@@ -875,7 +864,7 @@
       "line": 163,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.zhigeReopening_preserves_openFuture",
@@ -891,7 +880,7 @@
       "line": 182,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.stopping_conflict_three_way_separation_l1",
@@ -907,7 +896,7 @@
       "line": 223,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.security_dilemma_indistinguishability_and_legible_defense",
@@ -923,7 +912,7 @@
       "line": 279,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.deescalation_via_inhibitory_hold_and_revocable_offramp",
@@ -939,7 +928,7 @@
       "line": 316,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictCore.asymmetric_power_coalition_complementarity_and_firewall",
@@ -959,7 +948,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhigePush",
@@ -979,7 +968,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.abs_zhigePush_le",
@@ -999,7 +988,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhigePush_eq_zero_of_abs_le",
@@ -1019,7 +1008,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhigePush_deters_of_gt",
@@ -1039,7 +1028,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhigeCoupledProcess",
@@ -1059,7 +1048,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop",
@@ -1079,7 +1068,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhigeHoldVec",
@@ -1099,7 +1088,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhigeReopenDeltaCrit",
@@ -1119,7 +1108,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.gc2DeltaCrit_lt_zhigeReopenDeltaCrit",
@@ -1139,7 +1128,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhigeReopen_threshold_iff",
@@ -1159,7 +1148,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.forgiving_zhige_reopening_in_selfGenSet",
@@ -1179,7 +1168,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "ob-companion",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "aliases": [
         "OverlappingBoundaries.StoppingConflictDynamics.zhige_stopping_conflict_synthesis",

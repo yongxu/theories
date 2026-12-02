@@ -24,10 +24,10 @@ Paper 4 systematically expands the `OB1` overlapping-boundary foundation (`Overl
 
 ---
 
-## Verification Provenance & Branch Segregation
+## Verification Provenance & Landed `main` Standing
 
-- **Companion Branch (`OB-TRAIN`):** All `OverlappingBoundaries` modules (`Core`, `DynamicsAndRegimes`, `StoppingConflictCore`, `StoppingConflictDynamics`, and umbrella root) are verified on sibling branch `antigravity/train-ob-20261202`: audited receipt payload frozen at `86b06a1ce5` via `overlapping-boundaries-verification.json` (`status = "passed"`, `kernel_checked: true`, UTC `20261202T150545.319428Z`, Lean `v4.30.0-rc2`, Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`, `python_optimize: true`, `0 sorry`, `0` private/unnamed compiler leaks), and current `OB-TRAIN` branch head `af789f03dd` (following `a6720a6eab` and `PT-TRAIN` merge) preserves identical `OverlappingBoundaries` sources and receipt. Package totals: **`36` theorems, `61` declarations, `157` environment constants** (`L1` modules strictly `[]` zero authored axioms; `L2` modules strictly `["Classical.choice", "Quot.sound", "propext"]`).
-- **Local `main` (`f9de8378c9`, 2 December 2026):** Has **not yet merged** `antigravity/train-ob-20261202`, while all **`223` inherited upstream modules** (`Becoming.*`, `GenerativeViability.*`, `OperationalSpace.*`, `ConstructiveSynthesis.*`) already stand verified and `passed` on `main`.
+- **Landed on Local `main` (`6f2db6b244`, 2 December 2026):** `antigravity/train-ob-20261202` (`OB-TRAIN`) has **landed onto local `main` (`6f2db6b244`)**, uniting all `OverlappingBoundaries` modules (`Core`, `DynamicsAndRegimes`, `StoppingConflictCore`, `StoppingConflictDynamics`, and umbrella root) with the `223` inherited upstream modules (`Becoming.*`, `GenerativeViability.*`, `OperationalSpace.*`, `ConstructiveSynthesis.*`) on `main` across `5/5` verified `main` receipts (`163/163` cited declarations; `becoming-verification.json` UTC `20261202T150821.545482Z`, `602` closure modules).
+- **Preserved `OB-TRAIN` Provenance Trail:** Audited receipt payload frozen at `86b06a1ce5` via `overlapping-boundaries-verification.json` (`status = "passed"`, `kernel_checked: true`, UTC `20261202T150545.319428Z`, Lean `v4.30.0-rc2`, Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`, `python_optimize: true`, `0 sorry`, `0` private/unnamed compiler leaks), tracing cleanly from `OB1` (`e5f1ceb81f`), `OB2` (`7db3a63ef8`), pre-merge wiring (`e6a0474998`), audited payload (`86b06a1ce5`), queue cleanup (`a6720a6eab`), and `PT-TRAIN` merge (`af789f03dd`) to `main` landing (`6f2db6b244`). Package totals: **`36` theorems, `61` declarations, `157` environment constants** (`L1` modules strictly `[]` zero authored axioms; `L2` modules strictly `["Classical.choice", "Quot.sound", "propext"]`).
 
 ---
 
@@ -48,7 +48,7 @@ Companion Paper 2 (*Immanent Evaluation Without Transcendent "Should"*) establis
 
 | Section | Focus | Key Anchors |
 |---|---|---|
-| **Abstract & §1** | Problem framing without an exogenous Leviathan; Papers 2–3 continuity; `OB1` vs `OB2` split; branch & firewall quarantines | `OB-TRAIN` (`86b06a1ce5` / `af789f03dd`), `main` (`f9de8378c9`), Firewall 1 & 2 |
+| **Abstract & §1** | Problem framing without an exogenous Leviathan; Papers 2–3 continuity; `OB1` vs `OB2` split; `main` landing & firewall quarantines | `main` (`6f2db6b244` landing `OB-TRAIN` `86b06a1ce5` / `af789f03dd`), Firewall 1 & 2 |
 | **§2** | Anatomy of overlap (`OB1`, expanded): perceived vs. sustenance split, gain/friction phase boundary, widening & pass-through exits, 4 regimes | `BoundarySystem`, `effectiveGain`, `widening_boundary_resolves_rival_overlap`, `wider_passthrough_lowers_deltaCrit`, `overlapping_boundaries_four_regime_synthesis` |
 | **§3** | Pillar 1: 3-way separation, discrete-time saturated deadband `zhigePush`, repeated-game 1-step forgiving reopening (`zhigeHoldVec`) & patience gap | `stopping_conflict_three_way_separation_l1`, `saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop`, `forgiving_zhige_reopening_in_selfGenSet`, `gc2DeltaCrit_lt_zhigeReopenDeltaCrit` |
 | **§4** | Pillars 2 & 3: Jervis differentiation axis vs. conditional legible defense with hidden ports; inhibitory hold at `resCrit` & revocable off-ramps | `security_dilemma_indistinguishability_and_legible_defense`, `deescalation_via_inhibitory_hold_and_revocable_offramp` |

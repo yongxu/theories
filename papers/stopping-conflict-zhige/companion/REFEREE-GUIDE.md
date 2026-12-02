@@ -18,18 +18,18 @@ From the `PP2` repository root (`/Users/ren/theories/.claude/worktrees/pp2-front
 python3 -B -O papers/stopping-conflict-zhige/companion/verify_paper4_claims.py --require-paper
 ```
 
-If `OverlappingBoundaries` (`OB1 + OB2`) is still in its sibling worktree rather than merged onto `main`, `verify_paper4_claims.py` auto-resolves `/Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries` automatically (or accepts `--ob-root <path>` explicitly). Once `OB-TRAIN` lands onto `main`, the same command detects `overlapping-boundaries-verification.json` directly on `--root` without needing `--ob-root`.
+Now that `OverlappingBoundaries` (`OB1 + OB2`, `OB-TRAIN`) has **landed onto local `main` (`6f2db6b244`)**, `verify_paper4_claims.py --require-paper` verifies all `5/5` `main` receipts and `163/163` `main` declarations directly on `--root` with no `--ob-root` flag (`--ob-root` is retained only as a deprecated optional override defaulting cleanly to `--root`).
 
 ### What `verify_paper4_claims.py` Checks (and Does Not Replace)
 
 **Scope Boundary:** `verify_paper4_claims.py` is a deterministic manifest, receipt, SHA-256, and syntactic/structural audit script. Passing `verify_paper4_claims.py` verifies exact declaration existence, receipt consistency, SHA-256 file integrity, git commit ancestry (unless `--skip-git`), table `(File & Line, Qualified ID)` fidelity, and syntactic Firewall/Tier-3 rules; it **does not** re-run the Lean 4 compiler (`lake build`), verify semantic adequacy of prose summaries against Lean theorem bodies, judge Rule 2 empirical correspondence, or adjudicate Firewall-2 normative commitments. Independent referees should pair it with direct `.lean` reading and the `lake build` commands in Sections 1–2 below.
 
 **Layer A — Hard Formal, Receipt, SHA-256 & Provenance Checks:**
-1. **Strict Receipt Schema Validation (`5` receipts):** Validates the `4` upstream `main` receipts (`becoming`, `generative-viability`, `operational-space`, `constructive-synthesis`) plus `overlapping-boundaries/overlapping-boundaries-verification.json` (`UTC 20261202T150545.319428Z`):
-   - `status == "passed"`, matching `toolchain` (`leanprover/lean4:v4.30.0-rc2`), matching `lean_version`, matching `mathlib_revision` (`ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`, where Mathlib-dependent), non-empty `utc`, `kernel_checked == True`, `source_unchanged_during_check != False`, empty `not_audited_by_name`, `sorryAx == 0`, and zero unapproved axioms (strictly subset of `{Classical.choice, Quot.sound, propext}`).
+1. **Strict Receipt Schema Validation (`5` `main` receipts):** Validates all `5` `main` receipts (`becoming` UTC `20261202T150821.545482Z`, `generative-viability`, `operational-space`, `constructive-synthesis`, and `overlapping-boundaries/overlapping-boundaries-verification.json` UTC `20261202T150545.319428Z`):
+   - `status == "passed"`, matching `toolchain` (`leanprover/lean4:v4.30.0-rc2`), matching `lean_version`, matching `mathlib_revision` (`ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`, where Mathlib-dependent), matching non-empty `utc`, `kernel_checked == True`, `source_unchanged_during_check != False`, empty `not_audited_by_name`, `sorryAx == 0`, and zero unapproved axioms (strictly subset of `{Classical.choice, Quot.sound, propext}`).
    - `100%` SHA-256 coverage matching every `.lean` file in `modules` and `source_paths` (`228/228` in `OB1+OB2`), unless `--skip-sha` is explicitly flagged.
-2. **Git Provenance (`--skip-git` to bypass):** Checks `git rev-parse --verify` inside the `OverlappingBoundaries` repo for every commit in `manifest["ob_provenance"]["commits"]` (`ob1`, `ob2`, `ob_train_wiring`, `ob_train_audited`, `ob_train_cleanup`, `ob_train_head`) and appends a Layer A error if any commit is missing or invalid.
-3. **Exact Source & Receipt Match (`163` declarations):** Verifies all `61` `OverlappingBoundaries.*` declarations (`36` theorems across `Core`, `DynamicsAndRegimes`, `StoppingConflictCore`, `StoppingConflictDynamics`, plus import-only root `OverlappingBoundaries`) and all `102` cited `main` declarations against BOTH their `.lean` source lines/kinds AND their JSON receipt IDs/kinds/transitive axiom profiles.
+2. **Git Provenance (`--skip-git` to bypass):** Checks `git rev-parse --verify` inside `--root` for all `6` historical `OB` commit SHAs in `manifest["ob_provenance"]["commits"]` (`ob1`, `ob2`, `ob_train_wiring`, `ob_train_audited`, `ob_train_cleanup`, `ob_train_head`) plus `landed_main_commit` (`6f2db6b244`) and appends a Layer A error if any commit is missing or invalid.
+3. **Exact Source & Receipt Match (`163/163` `main` declarations):** Verifies all `163` cited `main` declarations—`61` `OverlappingBoundaries.*` declarations (`36` theorems across `Core`, `DynamicsAndRegimes`, `StoppingConflictCore`, `StoppingConflictDynamics`, plus import-only root `OverlappingBoundaries`) and `102` inherited upstream declarations—against BOTH their `.lean` source lines/kinds AND their JSON receipt IDs/kinds/transitive axiom profiles.
 4. **Zero Forbidden Lean Tokens:** Scans all cited `.lean` files (plus `OverlappingBoundaries.lean`) for `0` uncommented occurrences of `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe`.
 
 **Layer B — Manuscript & Companion Prose Lint, Table Consistency & Firewalls:**
@@ -47,24 +47,25 @@ If `OverlappingBoundaries` (`OB1 + OB2`) is still in its sibling worktree rather
 - **OB1 (`Core` + `DynamicsAndRegimes`):** `e5f1ceb81fb55dd35200336b20312d6deaeb96a2`
 - **OB2 (`StoppingConflictCore` + `StoppingConflictDynamics`):** `7db3a63ef8927f8981030ee6277a9e57208dac1a`
 - **OB-TRAIN Audited Receipt Payload (`antigravity/train-ob-20261202`):** `86b06a1ce599db49c15701c1d6e52badd74ea141`
-- **OB-TRAIN Current Head (`antigravity/train-ob-20261202`, after `a6720a6eab` & `PT-TRAIN` merge):** `af789f03dd2d477278932e774b92a9d17ccf1bd6`
+- **OB-TRAIN Pre-Landing Head (`antigravity/train-ob-20261202`, after `a6720a6eab` & `PT-TRAIN` merge):** `af789f03dd2d477278932e774b92a9d17ccf1bd6`
+- **Landed onto Local `main` (`OB-TRAIN`):** `6f2db6b24480d867b9d509010136f775be3d4e3f`
 - **Pinned Lean Toolchain:** `leanprover/lean4:v4.30.0-rc2`
 - **Pinned Mathlib Revision:** `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`
 
-Verify the commit chain inside the `ob1-overlapping-boundaries` worktree:
+Verify the full commit chain on `main` (or the `pp2-frontier-papers` worktree):
 
 ```sh
-git -C /Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries log --oneline -n 12
-git -C /Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries rev-parse \
-  e5f1ceb81f 7db3a63ef8 86b06a1ce5 a6720a6eab af789f03dd
+git -C /Users/ren/theories log --oneline -n 12
+git -C /Users/ren/theories rev-parse \
+  e5f1ceb81f 7db3a63ef8 e6a0474998 86b06a1ce5 a6720a6eab af789f03dd 6f2db6b244
 ```
 
 ### 1.2 Rebuilding & Re-running `check_overlapping_boundaries.py`
 
-From the `Lean` workspace inside `ob1-overlapping-boundaries` (or `/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean` after merge):
+From the landed `main` Lean workspace (`/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean`):
 
 ```sh
-cd /Users/ren/theories/.claude/worktrees/ob1-overlapping-boundaries/experiments/integrated-correction/general-framework/generative-basis/lean
+cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
 
 lake +leanprover/lean4:v4.30.0-rc2 build OverlappingBoundaries
 BECOMING_OUT=/tmp/ob-referee-out python3 -B -O overlapping-boundaries/check_overlapping_boundaries.py
@@ -85,7 +86,7 @@ BECOMING_OUT=/tmp/ob-referee-out python3 -B -O overlapping-boundaries/check_over
 
 ## 2. Part (b) — Verifying Upstream `main` Dependencies in Lean 4
 
-Paper 4 rests on four already-landed upstream packages on `main` (`f9de8378c9`). Rebuild and re-verify all four without mutating the working tree:
+Paper 4 rests on four inherited upstream packages on `main` (alongside landed `OverlappingBoundaries` at `6f2db6b244`). Rebuild and re-verify all four without mutating the working tree:
 
 ```sh
 cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
@@ -101,7 +102,7 @@ BECOMING_OUT=/tmp/main-referee-out python3 -B -O constructive-synthesis/check_co
 
 | Upstream Package | Receipt Path (under `lean/`) | Verified UTC | Axiom Profile Summary |
 |---|---|---|---|
-| **Becoming (`Core` `L0`/`L1`)** | `becoming/becoming-verification.json` | `20261202T130650.810973Z` | `[]` (`Init`-only; `0` authored axioms across `601` closure modules) |
+| **Becoming (`Core` `L0`/`L1`)** | `becoming/becoming-verification.json` | `20261202T150821.545482Z` | `[]` (`Init`-only; `0` authored axioms across `602` closure modules) |
 | **GenerativeViability** | `generative-viability/generative-viability-verification.json` | `20261201T135949.767719Z` | `Core`, `NonPossessiveSupport`, `HoldBeforeSteering`: `[]`; bridges: Std 3 |
 | **OperationalSpace** | `operational-space/operational-space-verification.json` | `20261201T133122.415588Z` | `['Classical.choice', 'Quot.sound', 'propext']` (`WillemsDissipative`, `12` modules) |
 | **ConstructiveSynthesis** | `constructive-synthesis/constructive-synthesis-verification.json` | `20261201T134318.506387Z` | `ReflectiveCaptureAndOpenFuture`: `[]`; `APSSelfGeneration`: Std 3 (`11` modules) |

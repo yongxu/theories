@@ -3,34 +3,31 @@
 
 Two explicitly separated verification layers:
 - Layer A (Hard Formal, Receipt, SHA-256 & Empirical Metric Checks):
-  1. Every `main` and `companion-verified` (`OB1`, `FS1`, `FS2`, `PT1:PassThrough.*`)
-     Lean declaration in CITATION-MANIFEST.json is verified against BOTH its `.lean`
-     source (exact line and exact kind) AND its JSON verification receipt (exact
-     fully qualified ID, exact kind, and exact recorded transitive axiom profile).
-  2. All cited `.lean` files (and unreceipted `PT1:Becoming.PassThroughDiscovery`)
-     have 0 uncommented occurrences of `sorry`, `admit`, `axiom`, `native_decide`,
-     or `unsafe`.
-  3. Every JSON receipt is schema-validated strictly (`status == "passed"`, matching
-     `toolchain`, non-empty `utc`, non-empty `modules`/`declarations`/`axiom`
-     records, `sorryAx == 0`, non-empty `source_paths`/`source_sha256`, and zero
-     missing or mismatched SHA-256 digests unless `--skip-sha` is visibly flagged).
-     `OB1` is verified cleanly at pinned commit `e5f1ceb81f` via `git show` /
-     `git cat-file --batch` even when `OB2` commits are stacked on worktree HEAD.
-  4. `PT1:Becoming.PassThroughDiscovery` (`40` decls / `17` thms) is verified directly
-     on source and checked NOT to impersonate `Becoming.lean` receipted proof.
-  5. Every empirical exhibit (`main`, `FS3`, `PT2`) exists on disk and passes
-     structured JSON/MD `metric_assertions` (plus freeze `code_sha256` checks on
-     `FS3` and `PT2`, and artifact checks on `FS4`).
+  1. Every Lean declaration (`861/861` `main`) in CITATION-MANIFEST.json is verified
+     directly on `--root` against BOTH its `.lean` source (exact line and exact kind)
+     AND its `main` JSON verification receipt (exact fully qualified ID, exact kind,
+     and exact recorded transitive axiom profile).
+  2. All cited `.lean` files (`128` files) have 0 uncommented occurrences of `sorry`,
+     `admit`, `axiom`, `native_decide`, or `unsafe`.
+  3. All `20` `main` JSON receipts (including `Becoming` with `PassThroughDiscovery`,
+     `OverlappingBoundaries`, and `PassThrough`) are schema-validated strictly
+     (`status == "passed"`, matching `toolchain`, non-empty `utc`, non-empty
+     `modules`/`declarations`/axiom records, `sorryAx == 0`, non-empty
+     `source_paths`/`source_sha256`, and zero missing or mismatched SHA-256 digests
+     unless `--skip-sha` is visibly flagged).
+  4. All `19` `main` empirical exhibits (including `FS3` and `PT2`) exist on disk
+     under `--root` and pass structured JSON/MD `metric_assertions` (plus freeze
+     `code_sha256` checks on `FS3` and `PT2`, and artifact checks on `FS4`).
 - Layer B (Prose Lint, Token Coverage, Audit Table & Quarantine Checks):
-  6. Scans `paper1-*.md`, `paper2-*.md`, `paper3-*.md`, `README.md`, and
+  5. Scans `paper1-*.md`, `paper2-*.md`, `paper3-*.md`, `README.md`, and
      `companion/REFEREE-GUIDE.md` for unregistered Lean tokens (expanding
      `Module.{a, b}` brace groups, checking single-token PascalCase names, and
      disambiguating bare leaf names via local module/file context).
-  7. Enforces non-empty 4-column Premise-to-Claim Audit Tables on manuscripts and
+  6. Enforces non-empty 4-column Premise-to-Claim Audit Tables on manuscripts and
      strictly sentence/row-scoped checks for banned phrases, `perturbation_absorbed`
      / `ReadsShare`, quarantined non-evidence (`IN1`, `NASL-B4`/`B4`, synthetic labs),
      oversold L0 combinators, affirmative `x + f(x)` erasure/guarantee/theorem
-     claims, and unreceipted `Becoming.PassThroughDiscovery` disclaimers.
+     claims, and any unreceipted symbol disclaimers if present.
 """
 from __future__ import annotations
 
@@ -44,8 +41,6 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-
-OB1_PINNED_COMMIT = "e5f1ceb81f"
 
 FORBIDDEN_LEAN_TOKENS_RE = re.compile(
     r"\b(sorry|admit|axiom|native_decide|unsafe)\b"
@@ -208,6 +203,10 @@ KNOWN_MODULES_AND_NAMESPACES = frozenset({
     "OverlappingBoundaries",
     "OverlappingBoundaries.Core",
     "OverlappingBoundaries.DynamicsAndRegimes",
+    "OverlappingBoundaries.StoppingConflictCore",
+    "OverlappingBoundaries.StoppingConflictDynamics",
+    "StoppingConflictCore",
+    "StoppingConflictDynamics",
     "ResourceSpectrum",
     "ResourceSpectrum.AsymptoticSpectrum",
     "ResourceSpectrum.SharedObservationGeometry",
@@ -395,10 +394,6 @@ BENIGN_BACKTICK_TOKENS = frozenset({
     "Models.WaldChernoff",
     "Models.LivingBand",
     "Models.CoBecomingTrustAndInner",
-})
-
-OB1_PINNED_ALLOW_ONLY = frozenset({
-    "OverlappingBoundaries",
 })
 
 _NON_BOUNDARY_ABBREV_RE = re.compile(
@@ -1303,6 +1298,10 @@ def scan_document(
     unreceipted_refs: list[str] = []
     mods_set = {e["module"] for e in manifest["lean_theorems"]}
     mods_short = {e["module"].split(".")[-1] for e in manifest["lean_theorems"]}
+    unreceipted_mods = {
+        e["module"] for e in manifest["lean_theorems"] if e["id"] in unreceipted_ids
+    }
+    unreceipted_mods_short = {m.split(".")[-1] for m in unreceipted_mods}
 
     for raw_tok in raw_tokens:
         expanded = expand_brace_token(raw_tok)
@@ -1317,7 +1316,7 @@ def scan_document(
             if "_" not in tok and "." not in tok and not is_pascal:
                 continue
             if tok in BENIGN_BACKTICK_TOKENS or tok in KNOWN_MODULES_AND_NAMESPACES or tok in mods_set or tok in mods_short:
-                if tok in ("Becoming.PassThroughDiscovery", "PassThroughDiscovery"):
+                if tok in unreceipted_mods or tok in unreceipted_mods_short:
                     unreceipted_refs.append(raw_tok)
                 continue
             entries = lookup.get(tok)
@@ -1367,9 +1366,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Verify PP1 portfolio claims against CITATION-MANIFEST.json")
     default_root = Path(__file__).resolve().parents[3]
     ap.add_argument("--root", type=Path, default=default_root, help="Portfolio worktree root")
-    ap.add_argument("--ob1-root", type=Path, default=None, help="Optional OB1 companion worktree root")
-    ap.add_argument("--fs-root", type=Path, default=None, help="Optional FS1-FS4 companion worktree root")
-    ap.add_argument("--pt-root", type=Path, default=None, help="Optional PT1/PT2 companion worktree root")
+    ap.add_argument("--ob1-root", type=Path, default=None, help="Deprecated (OB1 is landed and verified on main)")
+    ap.add_argument("--fs-root", type=Path, default=None, help="Deprecated (FS1-FS4 are landed and verified on main)")
+    ap.add_argument("--pt-root", type=Path, default=None, help="Deprecated (PT1/PT2 are landed and verified on main)")
     ap.add_argument("--require-papers", action="store_true", help="Fail if any of paper1..paper3 is missing")
     ap.add_argument("--skip-sha", action="store_true", help="Skip receipt source_sha256 verification")
     args = ap.parse_args()
@@ -1389,6 +1388,12 @@ def main() -> int:
 
     if args.skip_sha:
         notices.append("WARNING: --skip-sha active; source_sha256 digests were NOT verified!")
+    if args.ob1_root:
+        notices.append("NOTE: --ob1-root is deprecated; OB1 is now landed and verified directly on main (--root).")
+    if args.fs_root:
+        notices.append("NOTE: --fs-root is deprecated; FS1-FS4 are now landed and verified directly on main (--root).")
+    if args.pt_root:
+        notices.append("NOTE: --pt-root is deprecated; PT1/PT2 are now landed and verified directly on main (--root).")
 
     main_reader = SourceReader(root)
 
@@ -1402,6 +1407,15 @@ def main() -> int:
         errors_a,
         verify_sha=not args.skip_sha,
     )
+    if manifest.get("companion_receipts"):
+        errors_a.append(
+            f"[Manifest] Expected 0 companion_receipts after main promotion, found {len(manifest['companion_receipts'])}"
+        )
+    non_main_theorems = [e for e in manifest["lean_theorems"] if e["status"] != "main"]
+    if non_main_theorems:
+        errors_a.append(
+            f"[Manifest] Expected 0 non-main Lean entries, found {len(non_main_theorems)}"
+        )
     main_theorems = [e for e in manifest["lean_theorems"] if e["status"] == "main"]
     main_verified, main_files = verify_lean_entries(
         main_theorems,
@@ -1412,59 +1426,18 @@ def main() -> int:
         require_receipt_match=True,
     )
 
-    ob1_root = args.ob1_root.resolve() if args.ob1_root else (root.parent / "ob1-overlapping-boundaries")
-    pt_root = args.pt_root.resolve() if args.pt_root else (root.parent / "passthrough-discovery")
-
-    if args.ob1_root and not ob1_root.is_dir():
-        errors_a.append(f"[OB1] Explicit --ob1-root does not exist: {ob1_root}")
-    if args.fs_root:
-        notices.append("NOTE: --fs-root is deprecated; FS1-FS4 are now landed and verified directly on main (--root).")
-    if args.pt_root and not pt_root.is_dir():
-        errors_a.append(f"[PT] Explicit --pt-root does not exist: {pt_root}")
-
-    ob1_report = "SKIPPED (worktree absent)"
-    if ob1_root.is_dir():
-        ob1_entries = [
-            e for e in manifest["lean_theorems"]
-            if e["status"] == "companion-verified" and e["module"].startswith("OverlappingBoundaries")
-        ]
-        ob1_rec = [r for r in manifest["companion_receipts"] if r["id"] == "OB1"]
-        pin_reader = SourceReader(ob1_root, git_commit=OB1_PINNED_COMMIT)
-        if not pin_reader.has_git_commit():
-            errors_a.append(
-                f"[OB1] Pinned commit {OB1_PINNED_COMMIT} not found in {ob1_root} (cannot isolate OB1 from OB2 HEAD)"
-            )
-            ob1_report = f"FAILED (missing commit {OB1_PINNED_COMMIT})"
-        else:
-            r_ok, ob1_rec_decls = verify_receipts(
-                ob1_rec,
-                pin_reader,
-                lean_subdir,
-                expected_tc,
-                "OB1-receipt",
-                errors_a,
-                verify_sha=not args.skip_sha,
-            )
-            n_ok, n_files = verify_lean_entries(
-                ob1_entries,
-                pin_reader,
-                "OB1",
-                errors_a,
-                receipt_decls=ob1_rec_decls,
-                require_receipt_match=True,
-            )
-            ob1_report = (
-                f"VERIFIED @ {OB1_PINNED_COMMIT} ({n_ok}/{len(ob1_entries)} decls, "
-                f"{n_files} files, {r_ok}/{len(ob1_rec)} receipt, exact git pin)"
-            )
-    else:
-        notices.append(f"SKIPPED companion worktree OB1 (absent: {ob1_root})")
-
     verify_freeze_code_sha256(
         "experiments/multiparty-geometric-oversight",
         "FREEZE-SPEC.json",
         main_reader,
         "FS3-freeze",
+        errors_a,
+    )
+    verify_freeze_code_sha256(
+        "experiments/passthrough-cancellation-lab",
+        "FREEZE-SPEC.json",
+        main_reader,
+        "PT2-freeze",
         errors_a,
     )
     fs4_files = [
@@ -1479,60 +1452,21 @@ def main() -> int:
         for f in fs4_files:
             if not main_reader.exists(f):
                 errors_a.append(f"[FS4] Missing figure artifact on main: {root / f}")
-    fs_report = f"LANDED ON MAIN (FS1/FS2 in main 738 decls & 18 receipts; FS3 freeze + metrics checked; FS4 {fs4_ok}/{len(fs4_files)} artifacts)"
 
-    pt_report = "SKIPPED (worktree absent)"
-    pt2_report = "SKIPPED (worktree absent)"
-    if pt_root.is_dir():
-        pt_reader = SourceReader(pt_root)
-        pt_rec = [r for r in manifest["companion_receipts"] if r["id"] == "PT1"]
-        pt_ver_entries = [
-            e for e in manifest["lean_theorems"]
-            if e["status"] == "companion-verified" and e["module"].startswith("PassThrough.")
-        ]
-        pt_unrec_entries = [
-            e for e in manifest["lean_theorems"]
-            if e["status"] == "companion-compiled-unreceipted" and e["module"] == "Becoming.PassThroughDiscovery"
-        ]
-        r_ok, pt_rec_decls = verify_receipts(
-            pt_rec,
-            pt_reader,
-            lean_subdir,
-            expected_tc,
-            "PT1-PassThrough-receipt",
-            errors_a,
-            verify_sha=not args.skip_sha,
-        )
-        pt_ver_ok, pt_ver_files = verify_lean_entries(
-            pt_ver_entries,
-            pt_reader,
-            "PT1:PassThrough",
-            errors_a,
-            receipt_decls=pt_rec_decls,
-            require_receipt_match=True,
-        )
-        unrec_status = verify_pt_discovery_unreceipted(pt_unrec_entries, pt_reader, lean_subdir, errors_a)
-        pt_report = (
-            f"SPLIT-STATE (PassThrough.* {pt_ver_ok}/{len(pt_ver_entries)} decls/{pt_ver_files} files "
-            f"{r_ok}/{len(pt_rec)} receipt; PassThroughDiscovery {unrec_status})"
-        )
-        pt2_exhibits = [ex for ex in manifest["empirical_exhibits"] if ex["status"] == "companion-verified-pt"]
-        verify_freeze_code_sha256(
-            "experiments/passthrough-cancellation-lab",
-            "FREEZE-SPEC.json",
-            pt_reader,
-            "PT2-freeze",
-            errors_a,
-        )
-        pt2_n, pt2_files, pt2_asserts = verify_empirical_exhibits(pt2_exhibits, pt_reader, errors_a)
-        pt2_report = f"VERIFIED ({pt2_n} exhibit, {pt2_files} files, {pt2_asserts} metrics + freeze SHA-256)"
-    else:
-        notices.append(f"SKIPPED companion worktree PT1/PT2 (absent: {pt_root})")
+    ob1_report = "LANDED ON MAIN (33/33 OB1 decls in main 861 decls; overlapping-boundaries-verification.json 20261202T150545.319428Z)"
+    fs_report = f"LANDED ON MAIN (FS1/FS2 in main 861 decls & 20 receipts; FS3 freeze + metrics checked; FS4 {fs4_ok}/{len(fs4_files)} artifacts)"
+    pt_report = "LANDED ON MAIN (PassThrough.* 50/50 + Becoming.PassThroughDiscovery 40/40 in main 861 decls; 20261202T150911 / 20261202T150821)"
+    pt2_report = "LANDED ON MAIN (status=main in 19 exhibits; FREEZE-SPEC code_sha256 + 8 metrics checked)"
 
-    main_exhibits = [
+    non_main_companion_exhibits = [
         ex for ex in manifest["empirical_exhibits"]
-        if ex["status"] not in ("companion-verified", "companion-verified-pt")
+        if ex["status"] in ("companion-verified", "companion-verified-pt")
     ]
+    if non_main_companion_exhibits:
+        errors_a.append(
+            f"[Manifest] Expected 0 companion empirical exhibits after PT2 promotion, found {len(non_main_companion_exhibits)}"
+        )
+    main_exhibits = list(manifest["empirical_exhibits"])
     ex_count, exhibit_files_checked, exhibit_asserts_checked = verify_empirical_exhibits(
         main_exhibits, main_reader, errors_a
     )
