@@ -273,6 +273,34 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_sha = run_with_mutated_core(lambda s: s + "\n-- tampered\n")
         self.assertTrue(any("SHA-256 mismatch for daoli-l2/DaoliNativeKernel.lean" in e for e in errs_sha), errs_sha)
 
+        # 7. Comment-split import `import/-c-/Mathlib...` must be caught by block-comment whitespace separator
+        errs_cimp = run_with_mutated_core(lambda s: "import/-c-/Mathlib.Data.Real.Basic\n" + s)
+        self.assertTrue(any("forbidden transitive periphery/Mathlib import" in e for e in errs_cimp), errs_cimp)
+
+        # 8. `public import Mathlib...` must be caught by Check 17 import scanner
+        errs_pimp = run_with_mutated_core(lambda s: "public import Mathlib.Data.Real.Basic\n" + s)
+        self.assertTrue(any("forbidden transitive periphery/Mathlib import" in e for e in errs_pimp), errs_pimp)
+
+        # 9. Qualified Stratum-3 declaration `def Foo.«生»` must be caught by Firewall-2 lexical lock
+        errs_qdecl = run_with_mutated_core(lambda s: s + "\ndef Foo.«生» : True := trivial\n")
+        self.assertTrue(any("Native Firewall-2 lexical violation" in e and "生" in e for e in errs_qdecl), errs_qdecl)
+
+        # 10. `local notation "生x" => True` must be caught by Firewall-2 notation lock
+        errs_lnot = run_with_mutated_core(lambda s: s + '\nlocal notation "生x" => True\n')
+        self.assertTrue(any("Native Firewall-2 lexical violation: notation" in e and "生" in e for e in errs_lnot), errs_lnot)
+
+        # 11. Extra ASCII mirror pointing to an existing theorem must be caught
+        errs_xmir = run_with_mutated_core(
+            lambda s: s.replace("end EN.Core", "abbrev extra_bad_mirror := @«闭不推»\nend EN.Core", 1)
+        )
+        self.assertTrue(any("extra/duplicate ASCII mirror" in e for e in errs_xmir), errs_xmir)
+
+        # 12. Extra unmapped declaration inside Daoli.EN.Core must be caught
+        errs_xen = run_with_mutated_core(
+            lambda s: s.replace("end EN.Core", "abbrev unmapped_junk := True\nend EN.Core", 1)
+        )
+        self.assertTrue(any("extra/unmapped declaration(s) inside Daoli.EN.*" in e for e in errs_xen), errs_xen)
+
 
 if __name__ == "__main__":
     unittest.main()

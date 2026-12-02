@@ -8,7 +8,7 @@
 
 > **形式边界说明**：`«码易律不异»` 证明沿任意互逆双射拉回 `(R, P, G)` 时四项指定构造（`闭`、`及`、`核[守步]`、`同`）严格不变（为字与数学符号的转码对等提供形式化支点，而非自然语言使用习惯的经验断言）；`«四盾判真伪»` 是四条各自具备显式前提的限制性定理的合取封装（空前提坍塌、对角不可穷尽、有限窗无法充要分类、参量独立定律不蕴涵反参量目标），并非统一的“真理性充分判据”；现实系统是否满足前提仍须由 Rule 2 经验识别与实证测试裁定。
 
-1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`41`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`10`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`10`** 条构造综合支柱声明）= **`61`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`14/14`），并由 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编（`-DwarningAsError=true` + 关键定理类型钉死 + 真实 `#print axioms` 输出验真）锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`52`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。
+1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`41`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`10`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`10`** 条构造综合支柱声明）= **`61`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`14/14`），并由 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编（`-DwarningAsError=true` + 关键定理类型钉死 + 真实 `#print axioms` 输出验真 + Lean 内核环境模块/声明全审）锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`52`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。
 2. **第二层 · 零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`6` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。
 3. **第三层 · `公` 公共底座双轨镜像**：全部 **`61`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` / `Daoli.EN.Synthesis` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。
 
@@ -26,7 +26,9 @@
 
 ## 三、零公理原生内核全表（[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) · `41/41` `0`-axiom）
 
-| # | 原生定理名（`Daoli.Native`） | `1:1` ASCII 镜像（`Daoli.EN.Core`） | 类型 | 槽位 | `字 × 数学` 核心签名 |
+> **编辑摘要说明**：下述三表中末列均为便于阅读的压缩编辑摘要，不替代权威类型；完整机器核验类型以所链 `.lean` 源码与 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) 为准。
+
+| # | 原生定理名（`Daoli.Native`） | `1:1` ASCII 镜像（`Daoli.EN.Core`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«闭之及»` | `closed_along_reach` | `native_proof` | `K3` | `闭[R] P → P x → 及[R] x y → P y` |
 | 2 | `«闭即所闭»` | `closed_along_closure` | `backend_bridge` | `K3` | `闭[R] P → P x → 所闭[R] x y → P y` |
@@ -72,7 +74,7 @@
 
 ## 四、操作空间原生外核全表（[`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · `10/10` 标准三公理）
 
-| # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 核心签名 |
+| # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«正渠不增距»` | `baseDist_dpi` | `backend_bridge` | `K6` | `距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)` |
 | 2 | `«非易孤不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `∀ Φ_Kraus, ¬同时忠实广播 (2/3|0⟩⟨0|+1/3|+⟩⟨+|) 与 (1/3|0⟩⟨0|+2/3|+⟩⟨+|) 两混合态` |
@@ -87,7 +89,7 @@
 
 ## 五、构造性综合原生支柱全表（[`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) · `10/10` 标准三公理）
 
-| # | 原生定理名（`Daoli.NativeSynthesis`） | `1:1` ASCII 镜像（`Daoli.EN.Synthesis`） | 类型 | 槽位 | `字 × 数学` 核心签名 |
+| # | 原生定理名（`Daoli.NativeSynthesis`） | `1:1` ASCII 镜像（`Daoli.EN.Synthesis`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«守信即有策»` | `winningBelief_iff_exists_safe_obs_policy` | `backend_bridge` | `K3` | `B₀ ∈ 信核[G] ↔ ∃ π, 守策[G, B₀] π` |
 | 2 | `«余足探乃守»` | `probe_resolution_reserve_iff` | `backend_bridge` | `K3` | `probeInitBelief res ∈ 信核[probeGame floor probeDraw] ↔ floor + probeDraw ≤ res` |
@@ -95,7 +97,7 @@
 | 4 | `«单偏止多偏»` | `one_shot_deviation_principle` | `backend_bridge` | `K8` | `共衡[G](σ, V) ∧ 仅 i 偏离 → v' i ≤ (V h).1 i` |
 | 5 | `«折足自协»` | `coop_in_selfGenSet_iff_ge_crit` | `backend_bridge` | `K8` | `gc2CoopVec P ∈ 自复[gc2Game P, 1] ↔ 折限(P.g, P.γ) ≤ P.δ` |
 | 6 | `«正鞅随限误»` | `anytime_ville_inequality` | `backend_bridge` | `K9` | `非负上鞅 M ∧ M [] ≤ 1 → 阶率[K, T](穿障[M, 1/α], []) ≤ α` |
-| 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
+| 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
 | 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `满支 ∧ DV_β ≤ 0 → 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))` |
 | 9 | `«协步界守核»` | `moving_target_sgd_certifies_kernel` | `backend_bridge` | `K10` | `星协强制 ∧ 步缩(μ,L,η)*R + η*b + δ ≤ R → ∀ s ∈ 球, 追核[...] s` |
 | 10 | `«逾步必逸»` | `sgd_overshoot_diverges_wall` | `backend_bridge` | `K10` | `2/L < η ∧ w₀ ≠ w* → ∀ R, ∃ t, R < ‖w_t - w*‖` |

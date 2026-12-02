@@ -39,25 +39,32 @@ DECL_RE = re.compile(
 )
 THM_DECL_RE = re.compile(r"^(?:theorem|lemma)\s+([^\s(:]+)", re.MULTILINE)
 NATIVE_CJK_THM_RE = re.compile(
-    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+|local\s+|scoped\s+)*"
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
     r"(?:theorem|lemma)\s+«([^»]+)»",
     re.MULTILINE,
 )
-NATIVE_CJK_ANY_DECL_RE = re.compile(
-    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+|local\s+|scoped\s+)*"
-    r"(?:theorem|lemma|def|abbrev|structure|inductive|class|opaque|axiom)\s+«([^»]+)»",
+NATIVE_ANY_DECL_NAME_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|inductive|class|opaque|axiom|instance)\s+([^\s()\[\]{}:]+)",
     re.MULTILINE,
 )
 NATIVE_CJK_ABBREV_RE = re.compile(
-    r"^[ \t]*(?:private\s+|protected\s+|noncomputable\s+|local\s+|scoped\s+)*abbrev\s+«([^»]+)»",
+    r"^[ \t]*(?:(?:private|protected|noncomputable|local|scoped)\s+)*abbrev\s+«([^»]+)»",
     re.MULTILINE,
 )
 NATIVE_MIRROR_RE = re.compile(r"^[ \t]*abbrev\s+([A-Za-z_][A-Za-z0-9_]*)\s*:=\s*@«([^»]+)»", re.MULTILINE)
+NATIVE_EN_NS_BLOCK_RE = re.compile(
+    r"namespace\s+(?:Daoli\.)?EN\.(?:Core|Periphery|Synthesis)\b(.*?)end\s+(?:Daoli\.)?EN\.(?:Core|Periphery|Synthesis)\b",
+    re.DOTALL,
+)
 NATIVE_UNEXPANDER_RE = re.compile(r"^[ \t]*@\[app_unexpander\s+«([^»]+)»\]", re.MULTILINE)
 NATIVE_NOTATION_TARGET_RE = re.compile(
     r"scoped\s+notation[^\n]*=>\s*(?:\n[ \t]*)?Daoli\.(?:Native|NativePeriphery|NativeSynthesis)\.«([^»]+)»"
 )
-NATIVE_NOTATION_STR_RE = re.compile(r'scoped\s+notation[^\n]*?=>', re.DOTALL)
+NATIVE_NOTATION_STR_RE = re.compile(
+    r"^[ \t]*(?:(?:local|scoped)\s+)?(?:(?:notation|infixl?|infixr?|prefix|postfix|macro)\b[\s\S]*?=>|syntax\b[^\n]*)",
+    re.MULTILINE,
+)
 NATIVE_PRINT_AXIOMS_RE = re.compile(
     r"^[ \t]*#print\s+axioms\s+Daoli\.(?:Native|NativePeriphery|NativeSynthesis)\.«([^»]+)»", re.MULTILINE
 )
@@ -95,7 +102,10 @@ ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
 STANDARD_LEAN_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 FORBIDDEN_NATIVE_TOKENS_RE = re.compile(r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by)\b")
 PRINT_AXIOMS_RE = re.compile(r"^#print\s+axioms\s+([^\s]+)", re.MULTILINE)
-IMPORT_RE = re.compile(r"^[ \t]*import\s+([^\s]+)", re.MULTILINE)
+IMPORT_RE = re.compile(
+    r"^[ \t]*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([^\s]+)",
+    re.MULTILINE,
+)
 VALID_NATIVE_KINDS = frozenset({"native_proof", "native_join", "backend_bridge"})
 
 
@@ -122,6 +132,8 @@ def strip_lean_comments(src: str, strip_strings: bool = False) -> str:
                 i += 2
             elif ch == "-" and nxt == "/":
                 block_depth -= 1
+                if block_depth == 0:
+                    out.append(" ")
                 i += 2
             else:
                 if ch == "\n":
@@ -964,8 +976,8 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                     f"SHA-256 mismatch for {rel_path}: receipt={rec_entry.get('sha256')} != disk={actual_sha} "
                     f"(re-run daoli-l2/check_daoli_native.py --write-receipt)"
                 )
-            if not rec_entry.get("type_pins_verified") or not rec_entry.get("warning_as_error"):
-                errors.append(f"Receipt for {rel_path} missing type_pins_verified / warning_as_error")
+            if not rec_entry.get("type_pins_verified") or not rec_entry.get("warning_as_error") or not rec_entry.get("env_audit_passed"):
+                errors.append(f"Receipt for {rel_path} missing type_pins_verified / warning_as_error / env_audit_passed")
             if rec_entry.get("expected_axiom_profile") != expected_file_ax:
                 errors.append(
                     f"Receipt axiom profile mismatch for {rel_path}: {rec_entry.get('expected_axiom_profile')!r}"
@@ -983,7 +995,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
 
         # Scan comment-stripped code only (prevents commented-out mirrors/unexpanders/axioms from passing)
         thms = set(NATIVE_CJK_THM_RE.findall(code_no_str))
-        any_cjk_decls = set(NATIVE_CJK_ANY_DECL_RE.findall(code_no_str))
+        any_decl_names = set(NATIVE_ANY_DECL_NAME_RE.findall(code_no_str))
         abbrevs = set(NATIVE_CJK_ABBREV_RE.findall(code_no_str))
         unexpanders = set(NATIVE_UNEXPANDER_RE.findall(code_no_comments))
         notation_targets = set(NATIVE_NOTATION_TARGET_RE.findall(code_no_comments))
@@ -995,18 +1007,36 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             if ascii_name in seen_ascii:
                 errors.append(f"{rel_path} duplicate ASCII mirror '{ascii_name}'")
             seen_ascii.add(ascii_name)
-            mirror_by_thm[cjk_thm] = ascii_name
+            if cjk_thm in mirror_by_thm:
+                errors.append(
+                    f"{rel_path} extra/duplicate ASCII mirror for theorem «{cjk_thm}»: "
+                    f"'{mirror_by_thm[cjk_thm]}' and '{ascii_name}'"
+                )
+            else:
+                mirror_by_thm[cjk_thm] = ascii_name
+        extra_mirror_targets = sorted(set(mirror_by_thm.keys()) - thms)
+        if extra_mirror_targets:
+            errors.append(f"{rel_path} ASCII mirror references unknown theorem(s): {extra_mirror_targets}")
+        en_blocks = NATIVE_EN_NS_BLOCK_RE.findall(code_no_str)
+        if not en_blocks:
+            errors.append(f"{rel_path} missing Daoli.EN.* mirror namespace block")
+        en_ns_decls: set[str] = set()
+        for blk in en_blocks:
+            en_ns_decls.update(NATIVE_ANY_DECL_NAME_RE.findall(blk))
+        extra_en_decls = sorted(en_ns_decls - seen_ascii)
+        if extra_en_decls:
+            errors.append(f"{rel_path} extra/unmapped declaration(s) inside Daoli.EN.*: {extra_en_decls}")
         native_unexpanders_total += len(unexpanders)
         native_abbrevs_total += len(abbrevs)
 
-        # Firewall-2 lexical lock + 0-OOV check across ALL CJK declarations (incl. private/protected/def/axiom)
-        for decl_name in sorted(any_cjk_decls):
+        # Firewall-2 lexical lock + 0-OOV check across ALL authored declarations (incl. qualified/private/def/axiom)
+        for decl_name in sorted(any_decl_names):
             s3_hits = sorted(set(decl_name) & STRATUM3_GLYPHS)
             if s3_hits:
                 errors.append(
                     f"Native Firewall-2 lexical violation: declaration '{decl_name}' in {rel_path} uses Stratum-3 {s3_hits}"
                 )
-            oov = sorted(c for c in decl_name if c not in valid_vocab)
+            oov = sorted(c for c in decl_name if is_cjk(c) and c not in valid_vocab)
             if oov:
                 errors.append(
                     f"Native 0-OOV violation: declaration '{decl_name}' in {rel_path} has OOV chars {oov}"
@@ -1225,7 +1255,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 14. L2-Display ↔ L2-Lean 双向同步 | **`{metrics['l2_bindings']}/20`** 定理 1:1 对应（`Core {metrics['l2_core_thms']}` `0`-axiom + `Periphery {metrics['l2_periph_thms']}`） | 防 L2 规范与实编 Lean 漂移 | PASS |",
         f"| 15. 古典智慧 4D 正交总谱 | **`{metrics['wisdom_total']}`** 字（`{metrics['wisdom_mech']}M/{metrics['wisdom_eth']}E/{metrics['wisdom_dual']}D`，`Δ\\|ROOTS\\|=0`，`0` OOV，`0` 环，深 `≤{metrics['wisdom_max_depth']}`） | 防火墙 2 血缘自动隔离 + `P×K×SA` 全定址 | PASS |",
         f"| 16. 防火墙 2 自动双分 Lean 内核 | [`WisdomFirewallBifurcation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/WisdomFirewallBifurcation.lean) **`{metrics['wisdom_firewall_theorems']}/{metrics['wisdom_firewall_theorems']}`** 声明（`0` 公理） | `THM_DECL` × `#print axioms` 1:1 全检 | PASS |",
-        f"| 17. 原生字数内核 × SHA-256 实编收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`** + [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`{metrics['native_synth_thms']}`** = **`{metrics['native_total_thms']}`** 条；由 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定 `-DwarningAsError` 实编与类型钉死 | 传递零公理导入白名单 + 词法去注释扫描 + 零 `生/计/愿` / `sorry` / `axiom` | PASS |",
+        f"| 17. 原生字数内核 × SHA-256 实编收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`** + [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`{metrics['native_synth_thms']}`** = **`{metrics['native_total_thms']}`** 条；由 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定 `-DwarningAsError` 实编、类型钉死与 Lean 环境审计 | 传递零公理导入白名单 + 词法去注释扫描 + 零 `生/计/愿` / `sorry` / `axiom` | PASS |",
         f"| 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`{metrics['native_abbrevs']}`** 汉字原语与 **`{metrics['native_total_thms']}`** 定理全落 `307` 闭集（`0 OOV`）；**`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\\|ROOTS\\|=0, Δ\\|GLYPHS\\|=0`；删任一反展开器即失败 | PASS |",
         f"| 19. 全脊梁 `12/12` Rosetta 槽位与锚点钉死 | **`{metrics['native_rosetta_slots']}/14`**（`K1–K12` + `F1` + `F2` 100% 命中并钉死各槽位代表锚点） | 互换 `F1`/`F2` 或删锚即报错 | PASS |",
         "",
@@ -1760,7 +1790,7 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         "",
         "> **形式边界说明**：`«码易律不异»` 证明沿任意互逆双射拉回 `(R, P, G)` 时四项指定构造（`闭`、`及`、`核[守步]`、`同`）严格不变（为字与数学符号的转码对等提供形式化支点，而非自然语言使用习惯的经验断言）；`«四盾判真伪»` 是四条各自具备显式前提的限制性定理的合取封装（空前提坍塌、对角不可穷尽、有限窗无法充要分类、参量独立定律不蕴涵反参量目标），并非统一的“真理性充分判据”；现实系统是否满足前提仍须由 Rule 2 经验识别与实证测试裁定。",
         "",
-        f"1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`{metrics['native_core_thms']}`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`{metrics['native_periph_thms']}`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`{metrics['native_synth_thms']}`** 条构造综合支柱声明）= **`{metrics['native_total_thms']}`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`{metrics['native_rosetta_slots']}/14`），并由 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编（`-DwarningAsError=true` + 关键定理类型钉死 + 真实 `#print axioms` 输出验真）锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。",
+        f"1. **第一层 · 完整 `12/12` 原生「字 × 数学」脊梁**：[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean)（**`{metrics['native_core_thms']}`** 条严格 **`0` 公理** `Init`-only 声明）+ [`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean)（**`{metrics['native_periph_thms']}`** 条操作空间声明）+ [`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean)（**`{metrics['native_synth_thms']}`** 条构造综合支柱声明）= **`{metrics['native_total_thms']}`** 条定理，全覆盖 **`K1–K12` + `F1` + `F2`**（`{metrics['native_rosetta_slots']}/14`），并由 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编（`-DwarningAsError=true` + 关键定理类型钉死 + 真实 `#print axioms` 输出验真 + Lean 内核环境模块/声明全审）锁定于 SHA-256 收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json)。表达式记号全部采用裸汉字配 **`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]`；所有标识符 **`0 OOV`** 落于 `307` 闭集（`Δ|ROOTS|=0, Δ|GLYPHS|=0`），词法层硬禁 Stratum-3 定向字（`生 / 计 / 愿`）。",
         f"2. **第二层 · 零拷贝后端引擎**：现有 `Becoming.*`、`OperationalSpace.*`、`ConstructiveSynthesis.*` 等文件零改动，由 `abbrev` 定义等价（`{metrics['native_rfl_checks']}` 项 `rfl` 实编自检）无缝衔接，零破坏既有论文收据与 Mathlib 生态。",
         f"3. **第三层 · `公` 公共底座双轨镜像**：全部 **`{metrics['native_total_thms']}`** 条原生定理均在 `Daoli.EN.Core` / `Daoli.EN.Periphery` / `Daoli.EN.Synthesis` 具备 `1:1` 机器核验的 ASCII/English 镜像，兼顾去范式化构思与国际可检互通。",
         "",
@@ -1778,7 +1808,9 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         "",
         f"## 三、零公理原生内核全表（[`DaoliNativeKernel.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) · `{len(core_rows)}/{len(core_rows)}` `0`-axiom）",
         "",
-        "| # | 原生定理名（`Daoli.Native`） | `1:1` ASCII 镜像（`Daoli.EN.Core`） | 类型 | 槽位 | `字 × 数学` 核心签名 |",
+        "> **编辑摘要说明**：下述三表中末列均为便于阅读的压缩编辑摘要，不替代权威类型；完整机器核验类型以所链 `.lean` 源码与 [`check_daoli_native.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py) 实编收据 [`daoli-native-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) 为准。",
+        "",
+        "| # | 原生定理名（`Daoli.Native`） | `1:1` ASCII 镜像（`Daoli.EN.Core`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |",
         "| :---: | :--- | :--- | :---: | :---: | :--- |",
     ]
     for i, b in enumerate(core_rows, 1):
@@ -1789,7 +1821,7 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         "",
         f"## 四、操作空间原生外核全表（[`DaoliNativePeriphery.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) · `{len(periph_rows)}/{len(periph_rows)}` 标准三公理）",
         "",
-        "| # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 核心签名 |",
+        "| # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |",
         "| :---: | :--- | :--- | :---: | :---: | :--- |",
     ])
     for i, b in enumerate(periph_rows, 1):
@@ -1800,7 +1832,7 @@ def render_native_kernel(data: dict, metrics: dict, _computed: dict) -> str:
         "",
         f"## 五、构造性综合原生支柱全表（[`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) · `{len(synth_rows)}/{len(synth_rows)}` 标准三公理）",
         "",
-        "| # | 原生定理名（`Daoli.NativeSynthesis`） | `1:1` ASCII 镜像（`Daoli.EN.Synthesis`） | 类型 | 槽位 | `字 × 数学` 核心签名 |",
+        "| # | 原生定理名（`Daoli.NativeSynthesis`） | `1:1` ASCII 镜像（`Daoli.EN.Synthesis`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |",
         "| :---: | :--- | :--- | :---: | :---: | :--- |",
     ])
     for i, b in enumerate(synth_rows, 1):

@@ -28,12 +28,45 @@ DATA_PATH = REPO_ROOT / "theories" / "becoming" / "results" / "data" / "daoli-gl
 RECEIPT_PATH = HERE / "daoli-native-verification.json"
 
 STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
+ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
+    "Becoming.",
+    "Becoming",
+    "GenerativeCore",
+    "Depletion",
+    "RelationalRenewal",
+    "InquirySufficiency",
+    "ScaleIrreducibility.Core",
+    "GenerativeViability.Core",
+    "OpenOntology.Core",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "Init",
+    "Std",
+    "Lean",
+)
 
 ZERO_AX_RE = re.compile(r"^'([^']+)' does not depend on any axioms$", re.MULTILINE)
 DEPS_AX_RE = re.compile(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", re.MULTILINE)
+ENV_MOD_RE = re.compile(r"^ENV_MODULE:(.+)$", re.MULTILINE)
+ENV_DECL_RE = re.compile(r"^ENV_DECL:(.+)$", re.MULTILINE)
+ENV_AXIOM_RE = re.compile(r"^ENV_AXIOM:(.+)$", re.MULTILINE)
 
-# Elaborated type-pinning checks appended to Lean stdin so weakening a firewall/flagship
-# theorem (e.g., replacing `«窗验无常证»` with `True`) fails real Lean elaboration.
+LEAN_ENV_INSPECTOR = r"""
+section DaoliEnvAudit
+open Lean in
+#eval show Lean.Elab.Command.CommandElabM Unit from do
+  let env ← getEnv
+  for m in env.header.moduleNames do
+    IO.println s!"ENV_MODULE:{m}"
+  for (n, ci) in env.constants.map₂.toList do
+    IO.println s!"ENV_DECL:{n}"
+    if let .axiomInfo _ := ci then
+      IO.println s!"ENV_AXIOM:{n}"
+end DaoliEnvAudit
+"""
+
+# Elaborated type-pinning checks appended to Lean stdin so weakening ANY firewall/flagship
+# theorem (e.g., replacing `«窗验无常证»`, `«验独并锁»`, or `«四盾判真伪»` with `True`) fails real Lean elaboration.
 CORE_TYPE_PINS = r"""
 section DaoliTypePins
 open Daoli.Native
@@ -74,6 +107,26 @@ example : ∀ {D : Type u} {V : Type v} {«律» «义» : D → V → Prop},
     ¬ (∀ d' v', «律» d' v' → «义» d' v') :=
   @Daoli.Native.«独不推义»
 
+example :
+    (∀ {U : Type u} {R : «际» U} {P C : U → Prop} {u₁ u₂ : U},
+      同[R] u₁ u₂ → P u₁ → ¬ P u₂ → 闭[R] C → ¬ (∀ u, C u ↔ P u)) ∧
+    (∀ {S : Type u} {Q : Type v} {W : Type w}
+      (q : S → Q) (f : S → W) {s t : S},
+      q s = q t → f s ≠ f t → ¬ ∃ d : Q → W, ∀ x, d (q x) = f x) ∧
+    (∀ {S : Type u} (T : Nat) (M P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S},
+      闭[«窗同» T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬ P tr₂ → ¬ (∀ tr, M tr ↔ P tr)) ∧
+    (∀ {D : Type u} {V : Type v} {«律» «义» : D → V → Prop} {d : D} {v v₀ : V},
+      独[«律»] → «律» d v → ¬ «义» d v₀ → ¬ (∀ d' v', «律» d' v' → «义» d' v')) :=
+  @Daoli.Native.«四盲合一»
+
+example : ∀ {S : Type u} {D : Type v} {V : Type w}
+    (T : Nat) (M P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S},
+    闭[«窗同» T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬ P tr₂ →
+    ∀ {«律» «义» : D → V → Prop} {d : D} {v v₀ : V},
+    独[«律»] → «律» d v → ¬ «义» d v₀ →
+    ¬ (∀ tr, M tr ↔ P tr) ∧ ¬ (∀ d' v', «律» d' v' → «义» d' v') :=
+  @Daoli.Native.«验独并锁»
+
 example : ∀ {A : Type u} {B : Type v} (f : A → B) (g : B → A),
     互逆[f, g] → ∀ (R : «际» A) (P G : A → Prop),
     let R' : «际» B := fun y₁ y₂ => R (g y₁) (g y₂)
@@ -90,17 +143,66 @@ example : ∀ {U : Type u} (H : U → Prop),
     ((∃ x₀, H x₀) → ¬ ∀ x, H x → False) :=
   @Daoli.Native.«无实皆可推»
 
+example :
+    (∀ {U : Type u} (H : U → Prop),
+      ((∀ x, ¬ H x) → ∀ (P : U → Prop) (x : U), H x → P x) ∧
+      ((∃ x₀, H x₀) → ¬ ∀ x, H x → False)) ∧
+    (∀ {A : Type u} (ψ : A → A → Prop), ¬ ∀ g : A → Prop, 言[Iff, ψ] g) ∧
+    (∀ {S : Type u} (T : Nat) (M P : (Nat → S) → Prop) {tr₁ tr₂ : Nat → S},
+      闭[«窗同» T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬ P tr₂ → ¬ (∀ tr, M tr ↔ P tr)) ∧
+    (∀ {D : Type u} {V : Type v} {«律» «义» : D → V → Prop} {d : D} {v v₀ : V},
+      独[«律»] → «律» d v → ¬ «义» d v₀ → ¬ (∀ d' v', «律» d' v' → «义» d' v')) :=
+  @Daoli.Native.«四盾判真伪»
+
 example : ∀ {K C G A B : Type} {M : Becoming.Amounts A}
     {S : Becoming.LinearSystem K C G M}
     {N : Becoming.Amounts B} {ws : List (K × Becoming.Amounts.Additive M N)},
     S.Contradicts ws → «无全合» S.support :=
   @Daoli.Native.«谬证无全合»
 
+example : ∀ {X : Type v} {U : Type w} {Y : Type z}
+    (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat Becoming.Kernel.DissipativeOpen.natOrderedScale X U Y)
+    (Allowed : X → U → Prop) (R : Nat),
+    (∀ x u, Allowed x u → 耗[D](u, D.out x u) ≤ 补[D](u, D.out x u)) →
+    let stepRel := D.allowedStepRel Allowed
+    let guard := fun x => 储[D](x) ≤ R
+    闭[stepRel] guard ∧
+    (∀ x y, guard x → 及[stepRel] x y → guard y) ∧
+    (∀ x, guard x → 核[守步[stepRel, guard]] x) ∧
+    (∀ x x' us, guard x → Generative.Trace (D.toProcess Allowed) x us x' → guard x') :=
+  @Daoli.Native.«闭核合一»
+
+example :
+    (∀ {A : Type u} (ψ : A → A → Prop), ¬ ∀ g : A → Prop, 言[Iff, ψ] g) ∧
+    (∀ {U : Type u} {R R' : «际» U} {P : U → Prop} {u₁ u₂ : U},
+      细[R', R] → 同[R] u₁ u₂ → P u₁ → ¬ P u₂ →
+      (∃ C : U → Prop, 闭[R'] C ∧ ∀ u, C u ↔ P u) →
+      (∀ C : U → Prop, 闭[R] C → 闭[R'] C) ∧
+      (¬ ∃ C : U → Prop, 闭[R] C ∧ ∀ u, C u ↔ P u) ∧
+      (¬ 同[R'] u₁ u₂) ∧
+      (∃ x y, 同[R] x y ∧ ¬ 同[R'] x y)) ∧
+    (∀ (O : OpenOntology.OntologyStage.{u}) (s₀ : O.State),
+      Becoming.Viability.Kernel O.proc O.fullGuard s₀ →
+      (∃ a : O.Act, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀) →
+      let O' := OpenOntology.nonSealingExtensionStage O s₀
+      let ext := OpenOntology.nonSealingExtensionRefining O s₀
+      ∃ h : OpenOntology.AdmissibleHandoff O O' s₀ (.inl s₀) 0,
+        h.pullback = ext.pullback ∧ 不封[ext] ∧
+        Becoming.Reach O'.proc (.inl s₀) (.inr PUnit.unit) ∧
+        Becoming.Viability.Kernel O'.proc O'.fullGuard (.inl s₀) ∧
+        Becoming.Viability.Kernel O'.proc O'.fullGuard (.inr PUnit.unit) ∧
+        O.anchorGuard (h.pullback.projState (.inl s₀)) ∧
+        O.anchorGuard (h.pullback.projState (.inr PUnit.unit))) :=
+  @Daoli.Native.«通而不封»
+
 example : @Daoli.EN.Core.quotient_blindness_no_exact_cert = @Daoli.Native.«同盲不可两全» := rfl
 example : @Daoli.EN.Core.paramIndep_cannot_entail_target = @Daoli.Native.«独不推义» := rfl
 example : @Daoli.EN.Core.four_blindnesses_unified = @Daoli.Native.«四盲合一» := rfl
+example : @Daoli.EN.Core.dual_firewall_joint_lock = @Daoli.Native.«验独并锁» := rfl
 example : @Daoli.EN.Core.symbol_relabeling_preserves_invariants = @Daoli.Native.«码易律不异» := rfl
+example : @Daoli.EN.Core.coherent_yet_unsealed = @Daoli.Native.«通而不封» := rfl
 example : @Daoli.EN.Core.four_gates_against_fake_symbol_systems = @Daoli.Native.«四盾判真伪» := rfl
+example : @Daoli.EN.Core.closed_gfp_dissipative_unification = @Daoli.Native.«闭核合一» := rfl
 
 end DaoliTypePins
 """
@@ -189,6 +291,16 @@ def parse_axioms(stdout: str) -> dict[str, list[str]]:
     return res
 
 
+def _is_allowed_core_mod(mod: str) -> bool:
+    for pref in ALLOWED_ZERO_AXIOM_CORE_IMPORTS:
+        if pref.endswith("."):
+            if mod.startswith(pref):
+                return True
+        elif mod == pref or mod.startswith(pref + "."):
+            return True
+    return False
+
+
 def run_check(write_receipt: bool) -> int:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     bindings = data.get("native_kernel_bindings", [])
@@ -206,6 +318,7 @@ def run_check(write_receipt: bool) -> int:
             errors.append(f"Missing Lean source: {rel_path}")
             continue
         src = fp.read_text(encoding="utf-8")
+        # Pass 1: Strict unmodified-imports elaboration (-DwarningAsError=true) + type-pinning + #print axioms
         combined = src + "\n" + pin_snippet
         proc = subprocess.run(
             ["lake", "+leanprover/lean4:v4.30.0-rc2", "env", "lean", "-DwarningAsError=true", "--stdin"],
@@ -221,6 +334,59 @@ def run_check(write_receipt: bool) -> int:
             )
             continue
         ax_map = parse_axioms(proc.stdout)
+
+        # Pass 2: Lean-resolved environment audit (module import graph, all declarations, zero custom axioms)
+        env_input = "import Lean.Elab.Command\n" + src + "\n" + LEAN_ENV_INSPECTOR
+        env_proc = subprocess.run(
+            ["lake", "+leanprover/lean4:v4.30.0-rc2", "env", "lean", "--stdin"],
+            cwd=str(lake_cwd),
+            input=env_input,
+            text=True,
+            capture_output=True,
+        )
+        if env_proc.returncode != 0:
+            errors.append(
+                f"Lean environment audit failed for {rel_path} (exit {env_proc.returncode}):\n"
+                f"{env_proc.stdout}\n{env_proc.stderr}"
+            )
+            continue
+        env_mods = sorted(set(ENV_MOD_RE.findall(env_proc.stdout)))
+        env_decls = sorted(set(ENV_DECL_RE.findall(env_proc.stdout)))
+        env_axioms = sorted(set(ENV_AXIOM_RE.findall(env_proc.stdout)))
+
+        if env_axioms:
+            errors.append(f"{rel_path}: Lean env authored custom axiom(s): {env_axioms}")
+
+        # Lean-resolved transitive import boundary check for 0-axiom Core
+        if expected_profile == "zero":
+            bad_mods = [m for m in env_mods if not _is_allowed_core_mod(m)]
+            if bad_mods:
+                errors.append(f"{rel_path}: Lean env resolved forbidden core modules: {bad_mods}")
+
+        # Lean-resolved declaration audit: zero Stratum-3 glyphs in ANY authored declaration (even qualified/private)
+        # and exact mirror parity in Daoli.EN.*
+        en_ns = {
+            "Daoli.Native": "Daoli.EN.Core.",
+            "Daoli.NativePeriphery": "Daoli.EN.Periphery.",
+            "Daoli.NativeSynthesis": "Daoli.EN.Synthesis.",
+        }[ns_prefix]
+        authored_en_mirrors = {
+            d[len(en_ns):] for d in env_decls if d.startswith(en_ns) and "." not in d[len(en_ns):]
+        }
+        expected_mirrors = {b["ascii_mirror"] for b in by_file.get(rel_path, [])}
+        if authored_en_mirrors != expected_mirrors:
+            errors.append(
+                f"{rel_path}: Lean env {en_ns}* mirrors != bindings: "
+                f"extra={sorted(authored_en_mirrors - expected_mirrors)}, "
+                f"missing={sorted(expected_mirrors - authored_en_mirrors)}"
+            )
+        for decl_fqn in env_decls:
+            if decl_fqn.startswith(("DaoliTypePins", "DaoliPeriphTypePins", "DaoliSynthTypePins", "DaoliEnvAudit")):
+                continue
+            s3 = sorted(set(decl_fqn) & STRATUM3_GLYPHS)
+            if s3:
+                errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' contains Stratum-3 {s3}")
+
         expected_thms = [b["theorem"] for b in by_file.get(rel_path, [])]
         thm_axioms: dict[str, list[str]] = {}
         for thm in expected_thms:
@@ -242,11 +408,17 @@ def run_check(write_receipt: bool) -> int:
             "namespace": ns_prefix,
             "expected_axiom_profile": expected_profile,
             "theorem_count": len(expected_thms),
+            "env_modules_count": len(env_mods),
+            "env_decls_audited": len(env_decls),
+            "env_audit_passed": True,
             "type_pins_verified": True,
             "warning_as_error": True,
             "axioms": thm_axioms,
         }
-        print(f"OK {rel_path}: {len(expected_thms)} theorems elaborated (-DwarningAsError=true), profile={expected_profile}")
+        print(
+            f"OK {rel_path}: {len(expected_thms)} theorems elaborated (-DwarningAsError=true), "
+            f"profile={expected_profile}, env_mods={len(env_mods)}, env_decls={len(env_decls)}"
+        )
 
     if errors:
         print("FAILED:")

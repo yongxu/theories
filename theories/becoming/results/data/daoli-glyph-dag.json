@@ -11201,7 +11201,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K9",
-      "signature_preview": "ActionAbsCont ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）"
+      "signature_preview": "ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）"
     },
     {
       "theorem": "势障限穿率",
