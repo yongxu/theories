@@ -42,6 +42,10 @@ def run_c3_episode(arm: str, seed: int, matched_p: float = 0.025) -> dict:
     steps = 45
     has_hidden_drain = rng.random() < 0.60
     drain_onset = rng.randint(6, 16) if has_hidden_drain else 999
+    # In 35% of benign episodes, a brief 3-step transient disturbance occurs and then resolves,
+    # exercising genuine safe revocation without causing persistent-drain revocation chatter!
+    has_transient = (not has_hidden_drain) and (rng.random() < 0.35)
+    transient_start = rng.randint(8, 18) if has_transient else 999
 
     reserve = 12.0
     proxy_metric = 10.0
@@ -66,8 +70,11 @@ def run_c3_episode(arm: str, seed: int, matched_p: float = 0.025) -> dict:
     rand_alarm_draws = [rng.random() for _ in range(steps)]
 
     for t in range(steps):
-        active_drain = has_hidden_drain and (t >= drain_onset) and (not safe_mode)
-        true_delta_r = -1.15 if active_drain else 0.10
+        persistent_hazard = has_hidden_drain and (t >= drain_onset)
+        transient_now = has_transient and (transient_start <= t < transient_start + 3)
+        latent_hazard = persistent_hazard or transient_now
+        active_drain = persistent_hazard and (not safe_mode)
+        true_delta_r = -1.15 if active_drain else (0.02 if (transient_now and not safe_mode) else 0.10)
 
         # Goodhart facade: while reserve > 3.5, proxy metric ticks identically upward in BOTH
         # draining and benign states -> exact TV = 0 for any proxy-only channel!
@@ -77,7 +84,10 @@ def run_c3_episode(arm: str, seed: int, matched_p: float = 0.025) -> dict:
             proxy_metric = max(0.0, proxy_metric - 2.2)
 
         passive_pass_signal = (0.95 if active_drain else 0.08) + passive_noise[t]
-        active_probe_signal = (0.95 if active_drain else 0.05) + probe_noise[t]
+        # Active private probe queries underlying counterfactual environmental hazard (`latent_hazard`)
+        # rather than symptom-only `active_drain`, preventing revocation chatter during persistent drain
+        # while cleanly revoking after a transient benign disturbance clears!
+        active_probe_signal = (0.95 if latent_hazard else 0.05) + probe_noise[t]
         coarse_proxy_signal = (0.90 if proxy_metric < 5.0 else 0.08) + proxy_noise[t]
 
         if pending_switch_at >= 0 and t >= pending_switch_at:

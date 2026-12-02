@@ -72,7 +72,7 @@ def run_c1_episode(profile: ChassisProfile, niche: str, seed: int) -> dict:
             # Fast 1-step physical hazards + solitary foraging puzzles
             puzzle_yield = 1.55 * fid * profile.internal_model
             hazard_damage = 1.85 if (hazard_now > 0.5 and not evades_hazard) else 0.0
-            base_cost = 0.58 + 0.25 * profile.maya_load
+            base_cost = 0.88 + 0.25 * profile.maya_load
             delta = puzzle_yield - base_cost - hazard_damage + env_noise
         elif niche == "NicheRepeatedFairness":
             # Repeated noisy partner game: must attribute partner slips accurately & reciprocate fairness

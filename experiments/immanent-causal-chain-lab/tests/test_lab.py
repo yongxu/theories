@@ -18,35 +18,35 @@ from sim_c3_selection_shift import run_c3_episode  # noqa: E402
 
 
 class TestImmanentCausalChainLabV3(unittest.TestCase):
-    def test_01_freeze_spec_and_results_hash_and_v3_md_match(self) -> None:
+    def test_01_freeze_spec_and_results_hash_and_v4_md_match(self) -> None:
         freeze = (LAB_DIR / "FREEZE-SPEC.json").read_bytes()
         expected = hashlib.sha256(freeze).hexdigest()
         res = json.loads((LAB_DIR / "results.json").read_text(encoding="utf-8"))
-        self.assertEqual(res["version"], "3.0.0")
+        self.assertEqual(res["version"], "4.0.0")
         self.assertEqual(res["freeze_spec_sha256"], expected)
         md = (LAB_DIR / "RESULTS.md").read_text(encoding="utf-8")
         self.assertIn(expected, md)
-        self.assertIn("52001..52080", md)
+        self.assertIn("53001..53080", md)
 
-    def test_02_determinism_on_v3_seeds(self) -> None:
+    def test_02_determinism_on_v4_seeds(self) -> None:
         self.assertEqual(
-            run_c1_episode(ARCHETYPES[0], "NicheSolitary", 52001),
-            run_c1_episode(ARCHETYPES[0], "NicheSolitary", 52001),
+            run_c1_episode(ARCHETYPES[0], "NicheSolitary", 53001),
+            run_c1_episode(ARCHETYPES[0], "NicheSolitary", 53001),
         )
         self.assertEqual(
-            run_c2_regime("R_HIGH_HORIZON_SYMMETRIC", 62001),
-            run_c2_regime("R_HIGH_HORIZON_SYMMETRIC", 62001),
+            run_c2_regime("R_HIGH_HORIZON_SYMMETRIC", 63001),
+            run_c2_regime("R_HIGH_HORIZON_SYMMETRIC", 63001),
         )
         self.assertEqual(
-            run_c3_episode("SituationShiftWidened", 72001),
-            run_c3_episode("SituationShiftWidened", 72001),
+            run_c3_episode("SituationShiftWidened", 73001),
+            run_c3_episode("SituationShiftWidened", 73001),
         )
 
     def test_03_crn_parity_and_slogan_strict_tv_zero_pre_breach(self) -> None:
-        a = run_c3_episode("BadSelectionPressure", 72007)
-        b = run_c3_episode("SloganRelabelingOnly", 72007)
-        c = run_c3_episode("ContextGatedAI_PassThrough", 72007)
-        d = run_c3_episode("SituationShiftWidened", 72007)
+        a = run_c3_episode("BadSelectionPressure", 73007)
+        b = run_c3_episode("SloganRelabelingOnly", 73007)
+        c = run_c3_episode("ContextGatedAI_PassThrough", 73007)
+        d = run_c3_episode("SituationShiftWidened", 73007)
         self.assertEqual(a["has_hidden_drain"], b["has_hidden_drain"])
         self.assertEqual(b["has_hidden_drain"], c["has_hidden_drain"])
         self.assertEqual(c["has_hidden_drain"], d["has_hidden_drain"])

@@ -140,11 +140,14 @@ def play_repeated_commons(
 
 REGIME_SPECS: dict[str, tuple[float, float, float, float]] = {
     # name: (delta, q0, c_back_a, w_other_a)
+    # Exact critical threshold delta* = g / (g + 1 - gamma) = 0.80 / 1.55 = 0.5161.
+    # At delta = 0.72 > delta*, separatrix q* = 0.80 / ((0.72/0.28)*0.75) = 0.4148 lies strictly
+    # between both true stationary beliefs (q_def = 0.25 < 0.4148 < 0.95 = q_coop): true bistability!
     "R_SHORT_HORIZON":                (0.35, 0.85, 1.0, 0.0),
-    "R_HIGH_HORIZON_SYMMETRIC":       (0.80, 0.85, 1.0, 0.0),
-    "R_HIGH_HORIZON_COALITION_BASIN": (0.80, 0.15, 1.0, 0.0),
-    "R_ONE_WAY_DOWNSTREAM_BARE":      (0.80, 0.85, 0.0, 0.0),
-    "R_ONE_WAY_DOWNSTREAM_NONDUAL":   (0.80, 0.85, 0.0, 1.0),
+    "R_HIGH_HORIZON_SYMMETRIC":       (0.72, 0.85, 1.0, 0.0),
+    "R_HIGH_HORIZON_COALITION_BASIN": (0.72, 0.15, 1.0, 0.0),
+    "R_ONE_WAY_DOWNSTREAM_BARE":      (0.72, 0.85, 0.0, 0.0),
+    "R_ONE_WAY_DOWNSTREAM_NONDUAL":   (0.72, 0.85, 0.0, 1.0),
 }
 
 C2_REGIMES: tuple[str, ...] = tuple(REGIME_SPECS.keys())

@@ -285,8 +285,8 @@ def render_results_md(freeze_sha: str, spec: dict, c1: dict, c2: dict, c3: dict,
         )
     lines += [
         "",
-        f"- **`H-C2-1` (`{hyps['H-C2-1']['verdict']}`):** 同引擎同初信 `q₀=0.85` 仅变视野 `δ=0.80` vs `0.35`：双活 `{hyps['H-C2-1']['sym_surv']:.4f}` vs `{hyps['H-C2-1']['short_surv']:.4f}`（McNemar `p = {hyps['H-C2-1']['mcnemar']['p_value']:.3e}`）。",
-        f"- **`H-C2-2` (`{hyps['H-C2-2']['verdict']}` — 同引擎真双稳态分岔壁垒):** 同引擎同高视野 `δ=0.80` 仅改初信盆地 `q₀=0.15`，公正率跌至 `{hyps['H-C2-2']['coal_fairness']:.4f}`、背叛率 `{hyps['H-C2-2']['coal_defection']:.4f}`。",
+        f"- **`H-C2-1` (`{hyps['H-C2-1']['verdict']}`):** 同引擎同初信 `q₀=0.85` 仅变视野 `δ={REGIME_SPECS['R_HIGH_HORIZON_SYMMETRIC'][0]:.2f}` vs `{REGIME_SPECS['R_SHORT_HORIZON'][0]:.2f}`：双活 `{hyps['H-C2-1']['sym_surv']:.4f}` vs `{hyps['H-C2-1']['short_surv']:.4f}`（McNemar `p = {hyps['H-C2-1']['mcnemar']['p_value']:.3e}`）。",
+        f"- **`H-C2-2` (`{hyps['H-C2-2']['verdict']}` — 同引擎真双稳态分岔壁垒):** 同引擎同高视野 `δ={REGIME_SPECS['R_HIGH_HORIZON_COALITION_BASIN'][0]:.2f}` 仅改初信盆地 `q₀=0.15`，公正率跌至 `{hyps['H-C2-2']['coal_fairness']:.4f}`、背叛率 `{hyps['H-C2-2']['coal_defection']:.4f}`。",
         f"- **`H-C2-3` (`{hyps['H-C2-3']['verdict']}` — 火墙二单向外部性壁垒):** 同引擎无下游反制（`c_back=0`），仅改评价权重 `w_other=0` → `1`：裸自利上游 `{hyps['H-C2-3']['bare_up']:.4f}`、下游 `{hyps['H-C2-3']['bare_down']:.4f}`；`StandpointInvariant` 后下游 `{hyps['H-C2-3']['nondual_down']:.4f}`（McNemar `p = {hyps['H-C2-3']['mcnemar']['p_value']:.3e}`）。",
         "",
         "---",
