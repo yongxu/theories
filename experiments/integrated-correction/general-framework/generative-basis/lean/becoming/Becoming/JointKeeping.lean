@@ -63,8 +63,21 @@ variable {S : Type u} {A : Type v}
 /-- **No course leaves two guards together exactly where no course leaves either.** -/
 theorem kernel_and_iff {P : Process S A} {g₁ g₂ : S → Prop} {s : S} :
     Kernel P (fun x => g₁ x ∧ g₂ x) s ↔ Kernel P g₁ s ∧ Kernel P g₂ s :=
-  ⟨fun kept => ⟨Kernel.mono (fun _ both => both.1) kept, Kernel.mono (fun _ both => both.2) kept⟩,
-   fun ⟨kept₁, kept₂⟩ t reach => ⟨kept₁ t reach, kept₂ t reach⟩⟩
+  (kernel_iff_gfp.trans
+      (Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P)
+        (fun x => g₁ x ∧ g₂ x) s)).trans
+    ⟨fun both =>
+       ⟨kernel_iff_gfp.mpr
+          ((Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₁ s).mpr
+            fun y hy => (both y hy).1),
+        kernel_iff_gfp.mpr
+          ((Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₂ s).mpr
+            fun y hy => (both y hy).2)⟩,
+     fun ⟨kept₁, kept₂⟩ y hy =>
+       ⟨(Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₁ s).mp
+          (kernel_iff_gfp.mp kept₁) y hy,
+        (Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₂ s).mp
+          (kernel_iff_gfp.mp kept₂) y hy⟩⟩
 
 /-- All the guards of a list hold at a configuration. -/
 def AllOf : List (S → Prop) → S → Prop

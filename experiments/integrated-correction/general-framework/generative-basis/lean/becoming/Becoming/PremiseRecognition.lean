@@ -3,6 +3,7 @@ import Becoming.MultiScaleViability
 import Becoming.Undecided
 import Becoming.OplaxHistory
 import Becoming.Standpoints
+import Becoming.FinitePrefixFirewall
 
 /-!
 # Premise Recognition Envelope, Graded-Slack Safe Handoff, and Three-Class Refutability
@@ -1483,14 +1484,26 @@ theorem passing_finite_monitors_never_entails_eternal_premise
       have ih' : (downSeq (drainMax + 1) drainMax dBad (T + 1 + k)).1 = 0 := ih
       rw [ih']
       exact Nat.zero_sub _
+  have hBadPrem : ¬ conePlantPremise drainMax trBad := fun h =>
+    Nat.lt_irrefl 0 ((hBadZero 0) ▸ (h (T + 1)).1)
   refine ⟨⟨trGood, trBad, hAgree, hGoodPrem, fun k h => Nat.lt_irrefl 0 ((hBadZero k) ▸ h.1),
       fun m hm t ht => ?_, fun m hm t ht => ?_⟩, ?_⟩
-  · have hngl := no_green_light_from_agreement (conePlantPremise drainMax) conePlantUpObs T
-      trGood trBad hGoodPrem (fun s hs => congrArg conePlantUpObs (hAgree s hs)) m hm t ht
-    exact ⟨hngl.1, hngl.2.1⟩
-  · have hngl := no_green_light_from_agreement (conePlantPremise drainMax) conePlantPortObs T
-      trGood trBad hGoodPrem (fun s hs => congrArg conePlantPortObs (hAgree s hs)) m hm t ht
-    exact ⟨hngl.1, hngl.2.1⟩
+  · have hPrefAgree : tracePrefix (upStreamOf conePlantUpObs trGood) t =
+        tracePrefix (upStreamOf conePlantUpObs trBad) t :=
+      tracePrefix_eq_of_agree fun j hj => congrArg conePlantUpObs (hAgree j (Nat.le_trans hj ht))
+    have hfalse : m.refutes (tracePrefix (upStreamOf conePlantUpObs trBad) t) = false :=
+      FinitePrefixFirewall.sound_prefix_monitor_passes_bad
+        (fun k tr => tracePrefix (upStreamOf conePlantUpObs tr) k) t hPrefAgree hGoodPrem hBadPrem
+        m.refutes (fun tr hp => hm tr t hp)
+    exact ⟨hfalse, by unfold monitorVerdict; rw [hfalse]; rfl⟩
+  · have hPrefAgree : tracePrefix (upStreamOf conePlantPortObs trGood) t =
+        tracePrefix (upStreamOf conePlantPortObs trBad) t :=
+      tracePrefix_eq_of_agree fun j hj => congrArg conePlantPortObs (hAgree j (Nat.le_trans hj ht))
+    have hfalse : m.refutes (tracePrefix (upStreamOf conePlantPortObs trBad) t) = false :=
+      FinitePrefixFirewall.sound_prefix_monitor_passes_bad
+        (fun k tr => tracePrefix (upStreamOf conePlantPortObs tr) k) t hPrefAgree hGoodPrem hBadPrem
+        m.refutes (fun tr hp => hm tr t hp)
+    exact ⟨hfalse, by unfold monitorVerdict; rw [hfalse]; rfl⟩
   · obtain ⟨hHeld, hSelf, hFed, hLiv, hNotSig, hNotNeu, hNotFull, hRel, hNotTrans⟩ :=
       Clearing.center_not_derived
     obtain ⟨_, _, _, _, _, _, _, _, hUndermine, hDead⟩ := Clearing.undermines_within_renewal

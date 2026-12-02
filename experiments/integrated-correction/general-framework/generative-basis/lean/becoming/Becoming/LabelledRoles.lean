@@ -2,6 +2,7 @@ import Becoming.Horizon
 import Becoming.Roles
 import Becoming.Inquiry
 import Becoming.Testing
+import Becoming.FinitePrefixFirewall
 
 /-!
 # Runs read through roles and recurrence
@@ -164,18 +165,28 @@ theorem finite_reading_withholds_renewal (h : Nat) (reading : Run process → Pr
     (sound : ∀ r, reading r → ¬ (conditions.dependence.along r).ConsumingIn .focal) :
     ∃ r, (conditions.dependence.along r).RenewingIn .focal ∧ ¬ reading r :=
   match prefix_does_not_decide h with
-  | ⟨renewing, consuming, agree, _, _, renews, consumes⟩ =>
-    ⟨renewing, renews, fun reads => sound consuming (decided renewing consuming agree reads)
-      consumes⟩
+  | ⟨renewing, _, agree, _, _, renews, consumes⟩ =>
+    ⟨renewing, renews,
+     (FinitePrefixFirewall.agree_refutes_exact_classifier
+       (Agree := Run.AgreeUpTo h)
+       (TailProp := fun r => ¬ (conditions.dependence.along r).ConsumingIn .focal)
+       agree (Web.renewing_not_consuming renews) (fun nc => nc consumes) reading
+       (fun r hr r' ha => decided r r' ha hr)).1
+       sound⟩
 
 /-- **No finite reading is exact.** Where the continuation is open, no reading decided by the
 first `h` steps of a run is the whole-run classification. -/
 theorem no_exact_finite_reading (h : Nat) (reading : Run process → Prop)
     (decided : ∀ r r', r.AgreeUpTo h r' → reading r → reading r') :
     ¬ ∀ r, reading r ↔ (conditions.dependence.along r).RenewingIn .focal :=
-  fun exact => match finite_reading_withholds_renewal h reading decided
-      (fun r reads => Web.renewing_not_consuming ((exact r).mp reads)) with
-    | ⟨r, renews, unread⟩ => unread ((exact r).mpr renews)
+  fun exact => match prefix_does_not_decide h with
+    | ⟨_, _, agree, _, _, renews, consumes⟩ =>
+      (FinitePrefixFirewall.agree_refutes_exact_classifier
+        (Agree := Run.AgreeUpTo h)
+        (TailProp := fun r => (conditions.dependence.along r).RenewingIn .focal)
+        agree renews (fun hren => Web.renewing_not_consuming hren consumes) reading
+        (fun r hr r' ha => decided r r' ha hr)).2.2
+        ⟨fun r hr => (exact r).mpr hr, fun r hr => (exact r).mp hr⟩
 
 end Renewable
 

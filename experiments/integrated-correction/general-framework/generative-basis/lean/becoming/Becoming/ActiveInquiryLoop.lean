@@ -13,6 +13,7 @@ import Becoming.LevelCoupling
 import Becoming.Blanket
 import Becoming.BlanketCouplings
 import Becoming.CoreHelpers
+import Becoming.DeadlineCore
 
 /-!
 # Active Inquiry Loop: Probing Margin, Epistemic Silence, Cascade Capture, Latency/Thresholds, and Blanket Screening
@@ -1047,7 +1048,61 @@ theorem exploration_deadline_impossibility
         have hlt_sub : x_frag t - dSeq t < y_safe := sub_lt_of_lt_add hd_safe hge hlt_b
         exact Nat.lt_of_lt_of_le (short (x_frag t - dSeq t) hlt_sub) hd_safe)
     hT_lt
-  exact ⟨hAlike, T, hT_le, hT_lt, hCol.2⟩
+  let postFeas : (Nat → Nat) → Prop := fun x' =>
+    ∀ t, T ≤ t → x' (t + 1) =
+      if Nat.ble (H_safe + y_safe) (x' t) then H_safe + y_safe
+      else (x' t - dSeq t) + g_frag (x' t - dSeq t)
+  let keepsPost : (Nat → Nat) → Prop := fun x' => ∃ m, 0 < x' (T + x_frag T + m)
+  have hFeasFrag : postFeas x_frag := fun t ht => by
+    obtain ⟨k, hk⟩ := le_dest ht
+    subst hk
+    have hlt_b : x_frag (T + k) < H_safe + y_safe := (hCol.1 k).1
+    have hble : Nat.ble (H_safe + y_safe) (x_frag (T + k)) = false :=
+      Naturals.ble_false_of_lt hlt_b
+    rw [hble]
+    exact step_eq (T + k)
+  have hNoRet : TraceNoReturnAt postFeas keepsPost x_frag T := by
+    refine ⟨fun ⟨x', hF, hAg, m, hPosM⟩ => ?_, fun n hn => ?_⟩
+    · have hxEq : ∀ k, x' (T + k) = x_frag (T + k) := by
+        intro k
+        induction k with
+        | zero => exact hAg T (Nat.le_refl T)
+        | succ k ih =>
+          have hlt_b : x_frag (T + k) < H_safe + y_safe := (hCol.1 k).1
+          have hble : Nat.ble (H_safe + y_safe) (x' (T + k)) = false := by
+            rw [ih]; exact Naturals.ble_false_of_lt hlt_b
+          rw [show T + (k + 1) = (T + k) + 1 from rfl, hF (T + k) (Nat.le_add_right T k), hble,
+            ih]
+          exact (step_eq (T + k)).symm
+      have h0 : x' (T + x_frag T + m) = 0 := by
+        rw [Nat.add_assoc, hxEq (x_frag T + m), ← Nat.add_assoc]
+        exact hCol.2.2 m
+      exact Nat.lt_irrefl 0 (h0 ▸ hPosM)
+    · let x' : Nat → Nat := fun k => if Nat.ble k n then x_frag k else H_safe + y_safe
+      refine ⟨x', fun t ht => ?_, fun t ht => ?_, 0, ?_⟩
+      · have hn_lt_t : n < t := Nat.lt_of_lt_of_le hn ht
+        have hn_lt_succ : n < t + 1 := Nat.lt_trans hn_lt_t (Nat.lt_succ_self t)
+        have hf1 : Nat.ble t n = false := Naturals.ble_false_of_lt hn_lt_t
+        have hf2 : Nat.ble (t + 1) n = false := Naturals.ble_false_of_lt hn_lt_succ
+        have hx1 : x' t = H_safe + y_safe := if_neg (by rw [hf1]; exact Bool.noConfusion)
+        have hx2 : x' (t + 1) = H_safe + y_safe := if_neg (by rw [hf2]; exact Bool.noConfusion)
+        have hble : Nat.ble (H_safe + y_safe) (x' t) = true := by
+          rw [hx1]; exact Nat.ble_eq_true_of_le (Nat.le_refl _)
+        rw [hx2, hble]
+        rfl
+      · have hble : Nat.ble t n = true := Nat.ble_eq_true_of_le ht
+        exact if_pos (by rw [hble])
+      · have hn_lt : n < T + x_frag T + 0 :=
+          Nat.lt_of_lt_of_le hn (Nat.le_add_right T (x_frag T + 0))
+        have hf : Nat.ble (T + x_frag T + 0) n = false := Naturals.ble_false_of_lt hn_lt
+        have hx : x' (T + x_frag T + 0) = H_safe + y_safe :=
+          if_neg (by rw [hf]; exact Bool.noConfusion)
+        rw [hx]
+        exact hPos
+  have hDead : ¬ keepsPost x_frag := hNoRet.past_fails hFeasFrag hT_le
+  have hStay0 : ∀ m, x_frag (T + x_frag T + m) = 0 := fun m =>
+    eq_zero_of_not_pos fun hp => hDead ⟨m, hp⟩
+  exact ⟨hAlike, T, hT_le, hT_lt, hStay0 0, hStay0⟩
 
 /-! ### Witness 1: `ActiveProbeWitness` (Active Probing vs. Passive Silence & Low-Headroom Tradeoff) -/
 
