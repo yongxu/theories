@@ -32,4 +32,8 @@ After reviewing the four-phase plan (Phase 1 `MC2` kernel extensions & `DL2` 30-
 
 > 好的！认可
 
-Reading (AI-written): Authorizes Row `MC1` (`MultiLevelCodes`), Row `MC2` (`MultiLevelCodes.Learning` + `DL2` 30-root glyph alignment), and Row `MC3` (`experiments/multi-level-codes-lab/` pre-registered simulation lab) locally in worktree `.claude/worktrees/mc1-multilevel-codes`.
+After reviewing the completed `MC2` (`79` Lean theorems, `0`-axiom `Core` & `Learning`) and `MC3` (`5/9 PASS`, `4/9 FAIL` preserved with three mechanistic diagnoses), Ren directed proceeding directly to Phase 3 & Phase 4:
+
+> 直接进入 Phase 3 & Phase 4：把现有的 79 条 Lean 定理 + 这套 5/9 诚实留壁的仿真结果收拢，起草 Paper 6（英文学术主稿 + 字 × 数学/逻辑 双生内核版 + 机检伴随套件） 并在本地做跨模型审稿。
+
+Reading (AI-written): Authorizes Rows `MC1` (`MultiLevelCodes`), `MC2` (`MultiLevelCodes.Learning` + `DL2` 30-root glyph alignment), `MC3` (`experiments/multi-level-codes-lab/` pre-registered simulation lab), and `PP3` (Paper 6 English manuscript, `字 × 数学/逻辑` Chinese twin, companion `-O` verifier, and local cross-model peer review) in worktree `.claude/worktrees/mc1-multilevel-codes`.
