@@ -207,6 +207,11 @@ srcDir = "multi-level-codes"
 roots = ["MultiLevelCodes"]
 
 [[lean_lib]]
+name = "HumanAICoLearning"
+srcDir = "human-ai-colearning"
+roots = ["HumanAICoLearning"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]

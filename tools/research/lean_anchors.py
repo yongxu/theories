@@ -283,6 +283,15 @@ def collect_verified_anchor_index(
             if rp_rel:
                 _ingest_receipt(repo_root, lean_base / rp_rel, lean_base, index, strict_sha=strict_sha)
 
+    # 2b. Local HumanAICoLearning 0-axiom L1 receipt (Row ED1)
+    _ingest_receipt(
+        repo_root,
+        lean_base / "human-ai-colearning/human-ai-colearning-verification.json",
+        lean_base,
+        index,
+        strict_sha=strict_sha,
+    )
+
     # 3. Local SharedGrammarCoordination 0-axiom receipt
     sgc_receipt = repo_root / "experiments/shared-grammar-coordination/lean-audit.json"
     sgc_src = repo_root / "experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean"
