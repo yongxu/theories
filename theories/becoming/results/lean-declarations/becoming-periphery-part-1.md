@@ -3802,5 +3802,60 @@ Contains 9 textual `#print axioms` commands; their results belong to the origina
 
 </details>
 
+<a id="module-e0493e5516c5"></a>
+
+<details>
+<summary>GeneratedCones.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean`
+
+Imports: `LayerJoins.PairwiseTables`, `OperationalSpace.Models.ClassicalL2`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.uniqueDecomposition_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L55) | 55 |
+| [LayerJoins.GeneratedBy.pos_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L81) | 81 |
+| [LayerJoins.GeneratedBy.nonneg_on_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L95) | 95 |
+| [LayerJoins.GeneratedBy.state_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L108) | 108 |
+| [LayerJoins.GeneratedBy.state_existsUnique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L124) | 124 |
+| [LayerJoins.effectAt_of_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L133) | 133 |
+| [LayerJoins.effect_of_effectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L148) | 148 |
+| [LayerJoins.jointEffectCompatible_iff_tableAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L154) | 154 |
+| [LayerJoins.all_pairs_joint_iff_allPairsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L190) | 190 |
+| [LayerJoins.all_pairs_joint_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L205) | 205 |
+| [LayerJoins.all_pairs_joint_iff_uniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L216) | 216 |
+| [LayerJoins.generatedBaseNormSpace_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L253) | 253 |
+| [LayerJoins.classical_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L261) | 261 |
+| [LayerJoins.classical_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L273) | 273 |
+| [LayerJoins.classical_all_pairs_of_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L281) | 281 |
+| [LayerJoins.exists_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L293) | 293 |
+| [LayerJoins.all_pairs_joint_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L334) | 334 |
+| [LayerJoins.all_pairs_joint_iff_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L362) | 362 |
+| [LayerJoins.squareForm_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L387) | 387 |
+| [LayerJoins.square_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L392) | 392 |
+| [LayerJoins.square_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L407) | 407 |
+| [LayerJoins.square_exposedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L414) | 414 |
+| [LayerJoins.square_not_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L436) | 436 |
+| [LayerJoins.square_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L454) | 454 |
+| [LayerJoins.square_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L473) | 473 |
+
+Definitions and types:
+
+- `def` [LayerJoins.UniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L48) (L48)
+- `structure` [LayerJoins.GeneratedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L76) (L76)
+- `def` [LayerJoins.effectOfEffectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L138) (L138)
+- `def` [LayerJoins.generatedBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L226) (L226)
+- `def` [LayerJoins.squarePoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L379) (L379)
+- `def` [LayerJoins.squareForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L383) (L383)
+- `def` [LayerJoins.squareBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L402) (L402)
+- `def` [LayerJoins.squareFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L443) (L443)
+- `def` [LayerJoins.squareSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L448) (L448)
+
+Contains 12 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

@@ -137,6 +137,7 @@ CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "
         "Becoming.NormalEquations", "Becoming.CovariationUnits", "Becoming.SampledGenerations", "Becoming.SampledFixation",
         "Becoming.LineageInflow", "Becoming.LineageInflowCases", "Becoming.SelectionPaceCarriers", "Becoming.StepsAhead",
         "Becoming.ReadingsSelected", "Becoming.CatalyticDiagonal", "Becoming.CatalyticBlockViability",
+        "Becoming.PassThroughDiscovery",
         "Becoming"]
 # The instance and applications ring (R35b, 20 October 2026). Instances read general laws of the core
 # on one named carrier (the Changes, place/transition nets, rooms tested by a window, readers by where

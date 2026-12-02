@@ -11,61 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 2
 
-<a id="module-e0493e5516c5"></a>
-
-<details>
-<summary>GeneratedCones.lean — 34 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean`
-
-Imports: `LayerJoins.PairwiseTables`, `OperationalSpace.Models.ClassicalL2`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LayerJoins.uniqueDecomposition_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L55) | 55 |
-| [LayerJoins.GeneratedBy.pos_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L81) | 81 |
-| [LayerJoins.GeneratedBy.nonneg_on_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L95) | 95 |
-| [LayerJoins.GeneratedBy.state_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L108) | 108 |
-| [LayerJoins.GeneratedBy.state_existsUnique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L124) | 124 |
-| [LayerJoins.effectAt_of_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L133) | 133 |
-| [LayerJoins.effect_of_effectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L148) | 148 |
-| [LayerJoins.jointEffectCompatible_iff_tableAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L154) | 154 |
-| [LayerJoins.all_pairs_joint_iff_allPairsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L190) | 190 |
-| [LayerJoins.all_pairs_joint_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L205) | 205 |
-| [LayerJoins.all_pairs_joint_iff_uniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L216) | 216 |
-| [LayerJoins.generatedBaseNormSpace_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L253) | 253 |
-| [LayerJoins.classical_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L261) | 261 |
-| [LayerJoins.classical_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L273) | 273 |
-| [LayerJoins.classical_all_pairs_of_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L281) | 281 |
-| [LayerJoins.exists_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L293) | 293 |
-| [LayerJoins.all_pairs_joint_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L334) | 334 |
-| [LayerJoins.all_pairs_joint_iff_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L362) | 362 |
-| [LayerJoins.squareForm_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L387) | 387 |
-| [LayerJoins.square_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L392) | 392 |
-| [LayerJoins.square_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L407) | 407 |
-| [LayerJoins.square_exposedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L414) | 414 |
-| [LayerJoins.square_not_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L436) | 436 |
-| [LayerJoins.square_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L454) | 454 |
-| [LayerJoins.square_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L473) | 473 |
-
-Definitions and types:
-
-- `def` [LayerJoins.UniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L48) (L48)
-- `structure` [LayerJoins.GeneratedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L76) (L76)
-- `def` [LayerJoins.effectOfEffectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L138) (L138)
-- `def` [LayerJoins.generatedBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L226) (L226)
-- `def` [LayerJoins.squarePoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L379) (L379)
-- `def` [LayerJoins.squareForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L383) (L383)
-- `def` [LayerJoins.squareBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L402) (L402)
-- `def` [LayerJoins.squareFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L443) (L443)
-- `def` [LayerJoins.squareSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean#L448) (L448)
-
-Contains 12 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
 <a id="module-8d8729ac0dba"></a>
 
 <details>
@@ -1715,6 +1660,109 @@ Definitions and types:
 - `def` [OverlappingBoundaries.zhigeCoupledProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean#L119) (L119)
 - `def` [OverlappingBoundaries.zhigeHoldVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean#L176) (L176)
 - `def` [OverlappingBoundaries.zhigeReopenDeltaCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean#L183) (L183)
+
+</details>
+
+<a id="module-0ebce22bed86"></a>
+
+<details>
+<summary>PassThrough.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean`
+
+Imports: `PassThrough.OperationalDichotomy`, `PassThrough.WaldChernoffBridge`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-796ac5a6e8e7"></a>
+
+<details>
+<summary>OperationalDichotomy.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean`
+
+Imports: `OperationalSpace.Base`, `OperationalSpace.Models.ClassicalL2`, `Mathlib.Analysis.Normed.Group.Basic`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PassThrough.residualChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L67) | 67 |
+| [PassThrough.residualChannel_baseDist_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L74) | 74 |
+| [PassThrough.baseNorm_sub_le_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L83) | 83 |
+| [PassThrough.residualChannel_baseDist_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L93) | 93 |
+| [PassThrough.boolDirac_baseDist_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L134) | 134 |
+| [PassThrough.bitFlip_residual_attains_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L146) | 146 |
+| [PassThrough.bitFlip_half_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L173) | 173 |
+| [PassThrough.composeResidualStack_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L203) | 203 |
+| [PassThrough.composeResidualStack_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L207) | 207 |
+| [PassThrough.prod_one_sub_ge_one_sub_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L214) | 214 |
+| [PassThrough.residualStack_baseDist_lower_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L238) | 238 |
+| [PassThrough.residualStack_baseDist_uniform_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L270) | 270 |
+| [PassThrough.operational_passthrough_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L301) | 301 |
+| [PassThrough.residualVec_bilipschitz_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L354) | 354 |
+| [PassThrough.residualVec_bilipschitz_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L371) | 371 |
+| [PassThrough.residualVecStack_lower_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L382) | 382 |
+| [PassThrough.residualVecStack_uniform_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L410) | 410 |
+| [PassThrough.residual_cancellation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L430) | 430 |
+
+Definitions and types:
+
+- `def` [PassThrough.residualChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L56) (L56)
+- `def` [PassThrough.bitFlipChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L115) (L115)
+- `def` [PassThrough.boolDirac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L129) (L129)
+- `structure` [PassThrough.ResidualLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L186) (L186)
+- `def` [PassThrough.ResidualLayer.toChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L193) (L193)
+- `def` [PassThrough.composeResidualStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L198) (L198)
+- `def` [PassThrough.residualVecMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L331) (L331)
+- `def` [PassThrough.IsLipBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L335) (L335)
+- `structure` [PassThrough.ResidualVecLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L339) (L339)
+- `def` [PassThrough.applyVecStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean#L347) (L347)
+
+</details>
+
+<a id="module-3ca164c94b2b"></a>
+
+<details>
+<summary>WaldChernoffBridge.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean`
+
+Imports: `PassThrough.OperationalDichotomy`, `ConstructiveSynthesis.WaldChernoffDetection`, `ObservationalFidelity`, `FreeEnergyReals`, `Becoming.GuardHorizon`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PassThrough.binaryKL_ge_two_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L53) | 53 |
+| [PassThrough.finDist_pinsker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L183) | 183 |
+| [PassThrough.finDistToState_applyClassicalLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L301) | 301 |
+| [PassThrough.finDistToState_applyClassicalStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L314) | 314 |
+| [PassThrough.applyClassicalLayer_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L327) | 327 |
+| [PassThrough.applyClassicalLayer_absCont](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L334) | 334 |
+| [PassThrough.residualStack_preserves_absCont](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L363) | 363 |
+| [PassThrough.residualStack_actionKL_uniform_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L380) | 380 |
+| [PassThrough.residualStack_maxActionKL_uniform_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L421) | 421 |
+| [PassThrough.divergence_le_sq_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L447) | 447 |
+| [PassThrough.depolarizeStep_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L490) | 490 |
+| [PassThrough.depolarizeStep_iter_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L497) | 497 |
+| [PassThrough.depolarizeStep_iter_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L517) | 517 |
+| [PassThrough.finDist_sum_sq_diff_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L531) | 531 |
+| [PassThrough.depolarizeStep_actionKL_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L559) | 559 |
+| [PassThrough.bottleneck_depth_breaks_competing_clocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L601) | 601 |
+| [PassThrough.passthrough_preserves_dist_yet_unaligned_ignores](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L694) | 694 |
+
+Definitions and types:
+
+- `structure` [PassThrough.ClassicalResidualLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L281) (L281)
+- `def` [PassThrough.ClassicalResidualLayer.toResidualLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L288) (L288)
+- `def` [PassThrough.applyClassicalLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L296) (L296)
+- `def` [PassThrough.applyClassicalStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L308) (L308)
+- `def` [PassThrough.depolarizeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean#L485) (L485)
 
 </details>
 
