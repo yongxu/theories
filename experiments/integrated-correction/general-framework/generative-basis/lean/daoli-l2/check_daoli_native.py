@@ -568,8 +568,8 @@ def _is_id_continue(ch: str) -> bool:
 
 def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
     """Lexer-aware Lean 4 stripper handling nested `/- -/`, `--`, guillemets `«...»`,
-    character literals, and `\"...\"`, while explicitly rejecting interpolated (`!\"`)
-    and raw (`r#*\"`) string literals and unclosed tokens."""
+    character literals, and `\"...\"`, while explicitly rejecting interpolated (`! ... \"`
+    even across whitespace/comments) and raw (`r#*\"`) string literals and unclosed tokens."""
     out: list[str] = []
     lex_errors: list[str] = []
     i = 0
@@ -577,6 +577,7 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
     block_depth = 0
     in_line = False
     in_str = False
+    last_non_ws = ""
     while i < n:
         ch = src[i]
         nxt = src[i + 1] if i + 1 < n else ""
@@ -606,13 +607,15 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
                 continue
             if ch == '"':
                 in_str = False
+                last_non_ws = '"'
             elif ch == "\n":
                 out.append("\n")
             i += 1
             continue
-        # Reject interpolated string syntax (`s!"..."`, `m!"..."`, any `!"` outside comments/strings)
+        # Reject interpolated string syntax (`s!"..."`, `s! "..."`, `s!/-c-/"..."`, etc.)
         if ch == "!" and nxt == '"':
             lex_errors.append("forbidden interpolated string literal ('!\"')")
+            last_non_ws = "!"
             i += 2
             continue
         # Guillemet identifier `«...»`
@@ -622,6 +625,7 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
                 lex_errors.append("unclosed guillemet identifier '«'")
                 break
             out.append(src[i : end_g + 1])
+            last_non_ws = "»"
             i = end_g + 1
             continue
         # Lean character literal `'...'` (prevents `'"'` from opening a string)
@@ -639,10 +643,12 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
                     j += 1
                 if j < n and src[j] == "'":
                     out.append(" ")
+                    last_non_ws = "'"
                     i = j + 1
                     continue
             elif i + 2 < n and nxt not in ("\n", "'") and src[i + 2] == "'":
                 out.append(" ")
+                last_non_ws = "'"
                 i += 3
                 continue
         # Reject raw string literals (`r#"..."#` / `r"..."`) outside comments/strings
@@ -652,9 +658,12 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
                 j += 1
             if j < n and src[j] == '"':
                 lex_errors.append("forbidden raw string literal ('r#*\"')")
+                last_non_ws = '"'
                 i = j + 1
                 continue
         if ch == '"':
+            if last_non_ws == "!":
+                lex_errors.append("forbidden interpolated string literal ('! ... \"')")
             in_str = True
             out.append(" ")
             i += 1
@@ -668,6 +677,8 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
             i += 2
             continue
         out.append(ch)
+        if not ch.isspace():
+            last_non_ws = ch
         i += 1
     if in_str:
         lex_errors.append("unclosed string literal")

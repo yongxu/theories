@@ -118,14 +118,15 @@ def _is_lean_id_continue(ch: str) -> bool:
 def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[str] | None = None) -> str:
     """Lexer-aware Lean 4 comment stripper handling nested `/- ... -/`, `-- ...`,
     guillemet identifiers `«...»`, character literals (`'"'`, `'\\''`), and `\"...\"`.
-    When `lex_errors` is provided, explicitly flags interpolated (`!\"`) and raw (`r#*\"`)
-    string literals and unclosed tokens."""
+    When `lex_errors` is provided, explicitly flags interpolated (`! ... \"` across
+    whitespace/comments) and raw (`r#*\"`) string literals and unclosed tokens."""
     out: list[str] = []
     i = 0
     n = len(src)
     block_depth = 0
     in_line_comment = False
     in_string = False
+    last_non_ws = ""
     while i < n:
         ch = src[i]
         nxt = src[i + 1] if i + 1 < n else ""
@@ -158,6 +159,7 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
                 continue
             if ch == '"':
                 in_string = False
+                last_non_ws = '"'
                 if not strip_strings:
                     out.append(ch)
                 i += 1
@@ -168,10 +170,11 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
                 out.append("\n")
             i += 1
             continue
-        # Reject interpolated string syntax (`s!"..."`, `m!"..."`, any `!"`) when auditing native modules
+        # Reject interpolated string syntax (`s!"..."`, `s! "..."`, `s!/-c-/"..."`, etc.)
         if ch == "!" and nxt == '"':
             if lex_errors is not None:
                 lex_errors.append("forbidden interpolated string literal ('!\"')")
+                last_non_ws = "!"
                 i += 2
                 continue
         # Guillemet identifier `«...»`
@@ -179,6 +182,7 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
             end_g = src.find("»", i + 1)
             if end_g != -1:
                 out.append(src[i : end_g + 1])
+                last_non_ws = "»"
                 i = end_g + 1
                 continue
             if lex_errors is not None:
@@ -199,10 +203,12 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
                     j += 1
                 if j < n and src[j] == "'":
                     out.append(" " if strip_strings else src[i : j + 1])
+                    last_non_ws = "'"
                     i = j + 1
                     continue
             elif i + 2 < n and nxt not in ("\n", "'") and src[i + 2] == "'":
                 out.append(" " if strip_strings else src[i : i + 3])
+                last_non_ws = "'"
                 i += 3
                 continue
         # Lean raw string literal `r#"..."#` / `r"..."`
@@ -213,6 +219,7 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
             if j < n and src[j] == '"':
                 if lex_errors is not None:
                     lex_errors.append("forbidden raw string literal ('r#*\"')")
+                    last_non_ws = '"'
                     i = j + 1
                     continue
                 hashes = j - (i + 1)
@@ -224,9 +231,12 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
                         out.append(" " + ("\n" * nl_count))
                     else:
                         out.append(src[i : end_r + len(close_seq)])
+                    last_non_ws = '"'
                     i = end_r + len(close_seq)
                     continue
         if ch == '"':
+            if lex_errors is not None and last_non_ws == "!":
+                lex_errors.append("forbidden interpolated string literal ('! ... \"')")
             in_string = True
             if not strip_strings:
                 out.append(ch)
@@ -243,6 +253,8 @@ def strip_lean_comments(src: str, strip_strings: bool = False, lex_errors: list[
             i += 2
             continue
         out.append(ch)
+        if not ch.isspace():
+            last_non_ws = ch
         i += 1
     if lex_errors is not None:
         if in_string:

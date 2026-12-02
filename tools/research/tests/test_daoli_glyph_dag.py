@@ -328,11 +328,14 @@ class DaoliGlyphDagTests(unittest.TestCase):
         )
         self.assertTrue(any("pinned_abbrev_names mismatch" in e and "界核" in e for e in errs_attr_abb), errs_attr_abb)
 
-        # 18. Interpolated string containing block-comment quote before `#eval` must be rejected
-        errs_interp = run_with_mutated_core(
-            lambda s: s + '\ndef sneaky := s!"{ /- " -/ }"\n#eval IO.println "spoof"\n'
-        )
-        self.assertTrue(any("forbidden interpolated string literal" in e for e in errs_interp), errs_interp)
+        # 18. Interpolated strings (adjacent, whitespace-separated, and comment-separated) before `#eval` must be rejected
+        for variant in (
+            '\ndef sneaky := s!"{ /- " -/ }"\n#eval IO.println "spoof"\n',
+            '\ndef sneaky := s! "{ /- " -/ }"\n#eval IO.println "spoof"\n',
+            '\ndef sneaky := s!/-c-/"{ /- " -/ }"\n#eval IO.println "spoof"\n',
+        ):
+            errs_interp = run_with_mutated_core(lambda s, v=variant: s + v)
+            self.assertTrue(any("forbidden interpolated string literal" in e for e in errs_interp), errs_interp)
 
 
 if __name__ == "__main__":
