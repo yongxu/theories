@@ -1,0 +1,21 @@
+{
+  "experiment": "EL1",
+  "created_utc": "2026-12-02T20:36:00Z",
+  "heldout_seeds": {
+    "e3": [
+      30001,
+      30060
+    ],
+    "e4": [
+      40001,
+      40060
+    ]
+  },
+  "files_sha256": {
+    "PROTOCOL.md": "db963bb63f3768c276f1ef1e0f40b3eac66419828869d1c32069cf7f6cecc649",
+    "README.md": "7f91c674917ec3cf8c232b744db8fc8771aa458020325d3045070e751984df94",
+    "sim_e3.py": "edb1eba89a0ba0020bd7bf4ff310197458564ca7d5febca1b64026dbdaf94d8a",
+    "sim_e4.py": "af51ae343b3d576b0ad35793647beec5ddbf50f541e4e4b5e980e7983ce77097",
+    "run_lab.py": "0b78ec270eaf60c483c195b892bdfeb013108c902b4e2579a60096bdfbba377d"
+  }
+}
