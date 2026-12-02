@@ -126,15 +126,17 @@
       "package": "BecomingQuantum",
       "lake_libs": [
         "QuantumOperatorLayer",
-        "UmegakiDPI"
+        "UmegakiDPI",
+        "QuantumMultiBody"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-extension",
-      "description": "Finite-dimensional non-commutative Type I operator algebra and CPTP quantum channel layer (QuantumOperatorLayer, 7 submodules + root) recovering classical probability via commutative subalgebras.",
+      "description": "Finite-dimensional non-commutative Type I operator algebra, CPTP quantum channels, odd-prime Heisenberg-Weyl irreducibility, n-qubit Pauli span, and coordinate Hilbert tensor coherence & Kronecker naturality (QuantumOperatorLayer 7 submodules + root; QuantumMultiBody 4 submodules + root) recovering classical probability via commutative subalgebras.",
       "modules": [
         "QuantumOperatorLayer",
-        "UmegakiDPI"
+        "UmegakiDPI",
+        "QuantumMultiBody"
       ]
     },
     "bridges-domain": {

@@ -900,6 +900,20 @@
       "receipt": "umegaki-dpi/umegaki-dpi-verification.json",
       "checker": "umegaki-dpi/check_umegaki_dpi.py",
       "record": "quantum-operator-layer-three-layer-architecture"
+    },
+    {
+      "module": "QuantumMultiBody",
+      "region": "map",
+      "layer": "L3-operator",
+      "package": "BecomingQuantum",
+      "role": "operator-extension",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-multi-body/QuantumMultiBody.lean",
+      "receipt": "quantum-multi-body/quantum-multi-body-verification.json",
+      "checker": "quantum-multi-body/check_quantum_multi_body.py",
+      "record": "quantum-operator-layer-three-layer-architecture"
     }
   ]
 }

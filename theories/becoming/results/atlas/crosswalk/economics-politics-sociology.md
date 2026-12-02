@@ -53,7 +53,7 @@ Mostly credits, and each narrower than its source. The capture and commons laws 
 
 ## Its entries
 
-25 entries.
+26 entries.
 
 <a id="cx-econ-goodhart-regularity"></a>
 - **Goodhart: a regularity collapses under control pressure** (carried-in-part, scope). Charles Goodhart, 'Problems of Monetary Management: The U.K. Experience' (1975), the statement of the law; page unverified (paraphrase awaiting verification against the text).
@@ -293,6 +293,14 @@ Mostly credits, and each narrower than its source. The capture and commons laws 
   - Beside it, not carrying it: [05-COLLECTIVES.md#r-the-rest-outruns-the-renewal](../../../chapters/05-COLLECTIVES.md#r-the-rest-outruns-the-renewal); [the-rest-outruns-the-renewal](../../records/the-rest-outruns-the-renewal.md) recorded-checked (theorem): 'Depletion need not be the only equilibrium; what learners reach is tested in CG2'. Record: 'where the rest outruns, restraint by all may also be one'; 'That restraint is better' is not shown.
   - The account adds: Several in turn need not draw as one drawer would; a selection beyond the couplings is unreached whatever anyone's rationality. 05 Open: 'Revision that is not a best response'.
   - The source adds: The existence theorem in general (Nash, through a fixed point) and mixed existence beyond two-by-two games, the pure core's mixes being natural weights of one fixed total; refinements other than perfection; restraint by repeated play, which 08 names as not stated, every horizon here finite.
+<a id="cx-econ-schmitt-friend-enemy-exception"></a>
+- **Schmitt: the political friend-enemy distinction and sovereign exception** (fresh-reading, divergence). Carl Schmitt, The Concept of the Political (1932) and Political Theology (1922), friend-enemy criterion and state of exception; page unverified (paraphrase awaiting verification against the text).
+  - Its own sense: The political reduces to grouping humanity into friend and enemy, and sovereign authority shows itself in declaring an exception that suspends the symmetric rule.
+  - Reading: Formalized in OverlappingBoundaries.ObservableInquiryAndException (harvested from repos/生生不息 into L1 0-axiom Init-only Lean): all three Schmitt pillars—friend-enemy binary classification (IsFriendEnemyBinary), sovereign decisionist asymmetry (IsDecisionistAsymmetry), and unilateral state of exception (IsStateOfException)—break symmetric universal gating without baked-in axioms (schmitt_three_pillars_break_symmetric_open_order): friend-enemy lock destroys OpenFuture back to .peace (friend_enemy_binary_closes_reopening_middle), asymmetric exception draws enable Moloch race-to-the-bottom drain below floor while symmetric careFieldGate keeps Viability.Kernel (exception_puncture_breaks_symmetric_viability), universalized mutual unlimited retaliation collapses both combatants below floor (partisan_total_war_collapses_both_sides), and plural middle reopening separates strictly from both friend-enemy lock and uniform absorbing capture (plural_coexistence_separates_from_uniform_capture).
+  - Read against [non-possessive-support.md#laws--规律](../../records/non-possessive-support.md#laws--规律); [non-possessive-support](../../records/non-possessive-support.md) recorded-checked (theorem): careFieldGate admits bounded vulnerability while blocking healthy extraction from any rank (symmetric_careFieldGate_admits_vulnerability_and_blocks_predation); OverlappingBoundaries.ObservableInquiryAndException extends StoppingConflictCore with friend_enemy_binary_closes_reopening_middle and exception_puncture_breaks_symmetric_viability.
+  - Where the account stops: [07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open](../../../chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open): No statement reading only the dynamics and holding of some dynamics entails the evaluative condition (ReadsOnlyDynamics.not_entails); applied to the anti-Schmitt law in anti_schmitt_dynamics_not_entails_normative.
+  - The account adds: A constructive dynamical counter-mechanism (tolerance stillness + forgiving reopening in StoppingConflictCore, and bounded inquiry hold widening Viability.Kernel headroom in ObservableInquiryAndException) plus the formal proof that binary friend-enemy classification closes future reachability.
+  - The source adds: Historical constitutional jurisprudence, sovereign command psychology, and twentieth-century political theology.
 
 **Found and not mapped:**
 

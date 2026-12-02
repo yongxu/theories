@@ -145,6 +145,11 @@ name = "UmegakiDPI"
 srcDir = "umegaki-dpi"
 roots = ["UmegakiDPI"]
 
+[[lean_lib]]
+name = "QuantumMultiBody"
+srcDir = "quantum-multi-body"
+roots = ["QuantumMultiBody"]
+
 # --- Core Kernel II: Operational State-Effect Space, Donsker-Varadhan & Willems (Mathlib) ---
 
 [[lean_lib]]

@@ -47,11 +47,13 @@ SUBMODULES = [
     "OverlappingBoundaries.DynamicsAndRegimes",
     "OverlappingBoundaries.StoppingConflictCore",
     "OverlappingBoundaries.StoppingConflictDynamics",
+    "OverlappingBoundaries.ObservableInquiryAndException",
 ]
 OB_MODULES = SUBMODULES + [TARGET]
 ZERO_AXIOM_MODULES = frozenset({
     "OverlappingBoundaries.Core",
     "OverlappingBoundaries.StoppingConflictCore",
+    "OverlappingBoundaries.ObservableInquiryAndException",
 })
 FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "Mathlib",
@@ -105,7 +107,7 @@ CTOR_DR_SUFFIXES = ("", ".elim", ".noConfusion")
 CTOR_AUX_SUFFIXES = ("", ".elim", ".noConfusion", "._flat_ctor", ".inj", ".injEq", ".sizeOf_spec")
 
 SCOPE = (
-    "OverlappingBoundaries (Rows OB1 + OB2, L1/L2 join): "
+    "OverlappingBoundaries (Rows OB1 + OB2 + SB1, L1/L2 join): "
     "OverlappingBoundaries.Core (0-axiom Init L1: perceived vs. sustenance boundaries, blind sustenance "
     "overlap drain via Becoming.Flow.joint_excess_ends, over-wide symbolic code imposition vs. plurality, "
     "overlap feasibility & dimensional widening via DivisionAcrossConditions, relative-position zero-sum trap "
@@ -118,7 +120,12 @@ SCOPE = (
     "Clearing Firewall-2 wall); "
     "OverlappingBoundaries.StoppingConflictDynamics (Mathlib L2 zhige: saturated deadband zhigePush "
     "eternal Viability.Kernel even when 1 < k1*k2, 1-step forgiving reopening APS equilibrium zhigeHoldVec "
-    "above delta >= g/(1-gamma), and unified zhige synthesis); and the import-only root OverlappingBoundaries."
+    "above delta >= g/(1-gamma), and unified zhige synthesis); "
+    "OverlappingBoundaries.ObservableInquiryAndException (0-axiom Init L1 SB1 harvest: observable-only "
+    "adjudication via agree_refutes_closed_cert, consistency vs. truth Firewall 2, inquiry-hold vs. "
+    "verdict escalation OpenFuture, graded T-E alignment & asymptotic cultivation, consent sovereignty, "
+    "Schmitt 3-pillar unification = Moloch enabler, partisan total-war dual collapse, plural middle vs. "
+    "uniform capture, and Firewall-2 normative independence); and the import-only root OverlappingBoundaries."
 )
 
 
