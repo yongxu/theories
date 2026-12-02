@@ -532,6 +532,59 @@ theorem boolBounded_separation_witness {Sym : Type w}
     hCover hExactFlat (by decide)
   ⟨hSep.1, hSep.2.2⟩
 
+/-- Explicit unified representation-burden triple under one shared additive accounting functional:
+atomic dictionary count, grammar rule upkeep, and maximum encoded message length. -/
+structure CodeDescriptionModel where
+  dictSize : Nat
+  ruleSize : Nat
+  maxMsgLen : Nat
+
+def unifiedBurden (c : CodeDescriptionModel) : Nat :=
+  c.dictSize + c.ruleSize + c.maxMsgLen
+
+/-- **Unified Burden Separation (`unified_burden_separation`):**
+Under the single shared additive functional `unifiedBurden` combining dictionary size, rule
+upkeep, and message length `k`, a bounded compositional encoder `⟨m + 1, opUpkeep, k⟩` strictly
+beats EVERY flat 1-token exact code `⟨alphFlat.length, 0, 1⟩` whenever
+`(m + 1) + opUpkeep + k < (m + 1) ^ k + 1`. -/
+theorem unified_burden_separation {Sym₀ : Type u} {Sym : Type w} {m : Nat}
+    (enc : BoundedCompEncoder Sym₀ m) (k opUpkeep : Nat)
+    (qFlat : List Nat → Sym) (alphFlat : List Sym)
+    (hCover : ∀ w, w ∈ Becoming.ScaleIrreducibility.allWords k m → qFlat w ∈ alphFlat)
+    (hExactFlat : Kernel.Modal.ExactSummary (levelLive k) qFlat)
+    (hSplit : (m + 1) + opUpkeep + k < (m + 1) ^ k + 1) :
+    (∀ u v, u ∈ Becoming.ScaleIrreducibility.allWords k m →
+      v ∈ Becoming.ScaleIrreducibility.allWords k m →
+      enc.encode u = enc.encode v → u = v) ∧
+    (∀ w, w ∈ Becoming.ScaleIrreducibility.allWords k m → (enc.encode w).length = k) ∧
+    unifiedBurden ⟨m + 1, opUpkeep, k⟩ < unifiedBurden ⟨alphFlat.length, 0, 1⟩ :=
+  have hFlatLower : (m + 1) ^ k ≤ alphFlat.length :=
+    flat_hierarchy_alphabet_exponential_lower_bound m k qFlat alphFlat hCover hExactFlat
+  have hFlatTotal : (m + 1) ^ k + 1 ≤ alphFlat.length + 0 + 1 :=
+    Nat.add_le_add_right hFlatLower 1
+  ⟨fun u v hu hv hEq =>
+     have huM := Becoming.ScaleIrreducibility.allWords_mem_iff.mp hu
+     have hvM := Becoming.ScaleIrreducibility.allWords_mem_iff.mp hv
+     enc.encode_inj_on u v
+       (fun i hi => huM.2 i (huM.1 ▸ hi))
+       (fun i hi => hvM.2 i (hvM.1 ▸ hi)) hEq,
+   fun w hw =>
+     (enc.encode_length w).trans (Becoming.ScaleIrreducibility.allWords_mem_iff.mp hw).1,
+   Nat.lt_of_lt_of_le hSplit hFlatTotal⟩
+
+/-- Concrete unified-burden separation witness (`m = 1, opUpkeep = 2, k = 4`):
+`Bool` compositional encoder has total unified burden `2 + 2 + 4 = 8 < 17 ≤ |alphFlat| + 1`. -/
+theorem unified_burden_bool_witness {Sym : Type w}
+    (qFlat : List Nat → Sym) (alphFlat : List Sym)
+    (hCover : ∀ w, w ∈ Becoming.ScaleIrreducibility.allWords 4 1 → qFlat w ∈ alphFlat)
+    (hExactFlat : Kernel.Modal.ExactSummary (levelLive 4) qFlat) :
+    unifiedBurden ⟨2, 2, 4⟩ < unifiedBurden ⟨alphFlat.length, 0, 1⟩ ∧
+    16 < unifiedBurden ⟨alphFlat.length, 0, 1⟩ :=
+  have hSep := unified_burden_separation boolBoundedEncoder 4 2 qFlat alphFlat hCover hExactFlat (by decide)
+  have hLow : 16 ≤ alphFlat.length :=
+    flat_hierarchy_alphabet_exponential_lower_bound 1 4 qFlat alphFlat hCover hExactFlat
+  ⟨hSep.2.2, Nat.lt_of_lt_of_le (Nat.lt_succ_self 16) (Nat.add_le_add_right hLow 1)⟩
+
 /-! ## Section 3: Semantic Decoupling Phase Transition -/
 
 /-- Communication ecology parameters: initial surface/semantic acquisition efforts, cross-community

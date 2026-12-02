@@ -358,4 +358,124 @@ theorem probed_effective_bias_below_quarter_iff (b pEff : ℝ) :
     b - pEff / 2 < (1 : ℝ) / 4 ↔ 2 * (b - (1 : ℝ) / 4) < pEff := by
   constructor <;> intro h <;> linarith
 
+/-! ## Section 5: General `N`-Interval Crawford–Sobel ↔ Bayes–Nash Equilibrium Equivalence -/
+
+/-- Posterior-mean action of cell `i` (`[a i, a (i + 1)]`) under Uniform[0, 1]. -/
+noncomputable def cellMidpoint (a : Nat → ℝ) (i : Nat) : ℝ :=
+  (a i + a (i + 1)) / 2
+
+/-- **General `N`-Interval Receiver Posterior-Mean Optimality (`csPartition_receiver_best_response`):**
+For ANY `CSPartition b N a` and ANY cell `i < N`, `cellMidpoint a i` uniquely minimizes Uniform[0, 1]
+quadratic loss over `[a i, a (i + 1)]`, achieving exact cell MSE `(a (i + 1) - a i)^3 / 12`. -/
+theorem csPartition_receiver_best_response {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) (i : Nat) (hi : i < N) :
+    (∀ act : ℝ,
+      quadAntideriv (cellMidpoint a i) (a (i + 1)) - quadAntideriv (cellMidpoint a i) (a i) ≤
+        quadAntideriv act (a (i + 1)) - quadAntideriv act (a i)) ∧
+    quadAntideriv (cellMidpoint a i) (a (i + 1)) - quadAntideriv (cellMidpoint a i) (a i) =
+      (a (i + 1) - a i) ^ 3 / 12 := by
+  have hDiff : 0 ≤ a (i + 1) - a i := sub_nonneg.mpr (le_of_lt (P.hMono i hi))
+  refine ⟨fun act => ?_, ?_⟩
+  · rw [quadIntervalLoss_eq_midpoint_plus_variance (cellMidpoint a i) (a i) (a (i + 1)),
+        quadIntervalLoss_eq_midpoint_plus_variance act (a i) (a (i + 1))]
+    have hZ : (a i + a (i + 1)) / 2 - cellMidpoint a i = 0 := by
+      dsimp only [cellMidpoint]
+      ring
+    rw [hZ]
+    have hSq : 0 ≤ (a (i + 1) - a i) * ((a i + a (i + 1)) / 2 - act) ^ 2 :=
+      mul_nonneg hDiff (sq_nonneg _)
+    linarith
+  · rw [quadIntervalLoss_eq_midpoint_plus_variance (cellMidpoint a i) (a i) (a (i + 1))]
+    dsimp only [cellMidpoint]
+    ring
+
+/-- **General `N`-Interval Sender Incentive Compatibility (`csPartition_sender_incentive_compatible`):**
+For ANY `CSPartition b N a` and ANY interior boundary `a (i + 1)` (`i + 2 ≤ N`),
+`senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) = (a (i + 2) - a i) * (s - a (i + 1))`,
+so every type strictly prefers its own interval cell and interior boundaries are exact indifference points. -/
+theorem csPartition_sender_incentive_compatible {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (P : CSPartition b N a) (i : Nat) (hi : i + 2 ≤ N) (s : ℝ) :
+    senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) =
+      (a (i + 2) - a i) * (s - a (i + 1)) ∧
+    (s = a (i + 1) →
+      senderQuadLoss b s (cellMidpoint a i) = senderQuadLoss b s (cellMidpoint a (i + 1))) ∧
+    (s < a (i + 1) →
+      senderQuadLoss b s (cellMidpoint a i) < senderQuadLoss b s (cellMidpoint a (i + 1))) ∧
+    (a (i + 1) < s →
+      senderQuadLoss b s (cellMidpoint a (i + 1)) < senderQuadLoss b s (cellMidpoint a i)) := by
+  have hStep := P.hIndiff i hi
+  have hAlg :
+      senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) -
+        (a (i + 2) - a i) * (s - a (i + 1)) =
+        -((a (i + 2) - a i) / 4) * ((a (i + 2) - a (i + 1)) - ((a (i + 1) - a i) + 4 * b)) := by
+    dsimp only [senderQuadLoss, cellMidpoint]
+    rw [show i + 1 + 1 = i + 2 from rfl]
+    ring
+  have hId :
+      senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) =
+        (a (i + 2) - a i) * (s - a (i + 1)) := by
+    linear_combination hAlg - ((a (i + 2) - a i) / 4) * hStep
+  have hGapPos : 0 < a (i + 2) - a i := by
+    have h1 : a i < a (i + 1) := P.hMono i (Nat.lt_of_lt_of_le (Nat.lt_succ_of_lt (Nat.lt_succ_self i)) hi)
+    have h2 : a (i + 1) < a (i + 2) := P.hMono (i + 1) (Nat.lt_of_lt_of_le (Nat.lt_succ_self (i + 1)) hi)
+    linarith
+  refine ⟨hId, fun hEq => ?_, fun hLt => ?_, fun hGt => ?_⟩
+  · have hZ : senderQuadLoss b s (cellMidpoint a i) - senderQuadLoss b s (cellMidpoint a (i + 1)) = 0 := by
+      rw [hId, hEq, sub_self, mul_zero]
+    exact sub_eq_zero.mp hZ
+  · have hNeg : (a (i + 2) - a i) * (s - a (i + 1)) < 0 :=
+      mul_neg_of_pos_of_neg hGapPos (sub_neg.mpr hLt)
+    linarith
+  · have hPos : 0 < (a (i + 2) - a i) * (s - a (i + 1)) :=
+      mul_pos hGapPos (sub_pos.mpr hGt)
+    linarith
+
+/-- **Converse Bayes–Nash Equilibrium → `CSPartition` Bridge (`monotone_equilibrium_implies_csPartition`):**
+Any strictly increasing Uniform[0, 1] boundary sequence `0 = a 0 < ... < a N = 1` whose interior
+boundaries satisfy sender indifference between adjacent posterior midpoints `cellMidpoint a i` and
+`cellMidpoint a (i + 1)` necessarily obeys the `4 * b` difference equation and forms a `CSPartition`. -/
+theorem monotone_equilibrium_implies_csPartition {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (hb : 0 < b) (h0 : a 0 = 0) (hN : a N = 1)
+    (hMono : ∀ i, i < N → a i < a (i + 1))
+    (hIndiffEq : ∀ i, i + 2 ≤ N →
+      senderQuadLoss b (a (i + 1)) (cellMidpoint a i) =
+        senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1))) :
+    Nonempty (CSPartition b N a) := by
+  refine ⟨⟨hb, h0, hN, hMono, ?_⟩⟩
+  intro i hi
+  have h1 : a i < a (i + 1) := hMono i (Nat.lt_of_lt_of_le (Nat.lt_succ_of_lt (Nat.lt_succ_self i)) hi)
+  have h2 : a (i + 1) < a (i + 2) := hMono (i + 1) (Nat.lt_of_lt_of_le (Nat.lt_succ_self (i + 1)) hi)
+  have hGapNe : a (i + 2) - a i ≠ 0 := ne_of_gt (by linarith)
+  have hZero :
+      senderQuadLoss b (a (i + 1)) (cellMidpoint a i) -
+        senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1)) = 0 :=
+    sub_eq_zero.mpr (hIndiffEq i hi)
+  have hProd : (a (i + 2) - a i) * ((a (i + 2) - a (i + 1)) - ((a (i + 1) - a i) + 4 * b)) = 0 := by
+    have hAlg :
+        (a (i + 2) - a i) * ((a (i + 2) - a (i + 1)) - ((a (i + 1) - a i) + 4 * b)) =
+          -4 * (senderQuadLoss b (a (i + 1)) (cellMidpoint a i) -
+            senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1))) := by
+      dsimp only [senderQuadLoss, cellMidpoint]
+      rw [show i + 1 + 1 = i + 2 from rfl]
+      ring
+    linarith
+  rcases mul_eq_zero.mp hProd with hL | hR
+  · exact absurd hL hGapNe
+  · linarith
+
+/-- **General Monotone Equilibrium Quarter-Bias Babbling (`monotone_equilibrium_quarter_bias_babbling`):**
+Direct corollary uniting equilibrium indifference and `crawford_sobel_quarter_bias_forces_babbling`:
+NO monotone Uniform[0, 1] cheap-talk interval equilibrium with `2 ≤ N` exists whenever `1 / 4 ≤ b`. -/
+theorem monotone_equilibrium_quarter_bias_babbling {b : ℝ} {N : Nat} {a : Nat → ℝ}
+    (hb : (1 : ℝ) / 4 ≤ b) (hN : 2 ≤ N)
+    (h0 : a 0 = 0) (hN1 : a N = 1)
+    (hMono : ∀ i, i < N → a i < a (i + 1))
+    (hIndiffEq : ∀ i, i + 2 ≤ N →
+      senderQuadLoss b (a (i + 1)) (cellMidpoint a i) =
+        senderQuadLoss b (a (i + 1)) (cellMidpoint a (i + 1))) :
+    False :=
+  have ⟨P⟩ := monotone_equilibrium_implies_csPartition
+    (lt_of_lt_of_le (by norm_num) hb) h0 hN1 hMono hIndiffEq
+  crawford_sobel_quarter_bias_forces_babbling hb hN P
+
 end MultiLevelCodes.Dynamics
