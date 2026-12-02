@@ -20,7 +20,7 @@ Audited all 15 files across Lean, lab (`v1`/`v2`), checkers, and EN/ZH maps (`33
 - **#3–#8 [MODERATE]:** `v2` changed the cue-triggered flip branch affecting **both R3 and R4** without single-factor attribution; `v2` reused seeds `7001..7040`; `FullAudit` read `true_ctx` outside `AgentObs` and `corrective_flag` read unlagged reserve delta; paired runs did not share CRNs; `SF-R6` `0.99` aliasing; `amp_state` oscillator docstring vs linear implementation.
 - **#9 [CRITICAL]:** `Mechanisms.lean` `active_immune_rejection_blocks_correction_and_drains` did not feed `acceptsSignal` into the reserve orbit; witness used uncoupled `safeProc`.
 - **#10 [CRITICAL]:** `Tripartite.lean` `write_access_ceiling_sharp_dichotomy` was disconnected from APS PPE (`SymbolicOrgGame`); EN/ZH overstated PPE under `α ≤ α_max`.
-- **#11–#15 [MODERATE]:** (#11) `Core.lean` `SymbolicValenceInterface.toPartition` (`obs x := I.symClass (I.valence (I.emit ctx x))`) left `route`/`flowDraw` unused, and `DualPathSymbolicSystem.flowDraw`/`auditDraw` were unused in `clocks`; (#12) `Mechanisms.lean` `plasticStep` is a scheduled switchover rather than closed-loop; (#13) `echo_chamber` lacked `n ≥ 2` disagreement break & witness; (#14) `CrossBoundaryMismatch` & `zhi_guan` were uncoupled conjunctions; (#15) Crosswalk & Firewall-2 crests needed exact model hypotheses and same-`d` `v₀`.
+- **#11–#15 [MODERATE]:** (#11) `Core.lean` `SymbolicValenceInterface.toPartition` (`obs x := I.symClass (I.valence (I.emit ctx x))`) left `route`/`flowDraw` unused, and `DualPathSymbolicSystem.flowDraw`/`recalDraw` (related by `hFastPathSaves`, while `auditDraw` belongs to `TrustChannel`/`TrustSpiralParams`) were unused in `clocks`; (#12) `Mechanisms.lean` `plasticStep` is a scheduled switchover rather than closed-loop; (#13) `echo_chamber` lacked `n ≥ 2` disagreement break & witness; (#14) `CrossBoundaryMismatch` & `zhi_guan` were uncoupled conjunctions; (#15) Crosswalk & Firewall-2 crests needed exact model hypotheses and same-`d` `v₀`.
 - **#16–#19 [MODERATE]:** (#16) `Core`/`Mechanisms` compiler `.injEq` `[propext]` helpers needed transparent disclosure; (#17) `imports_of_bytes` only parsed column-1 imports; (#18) `test_symbolic_flow_tampers.py` needed typed checks & `Dynamics`/`Tripartite` negative tampers; (#19) freeze verifier checked stored digest string instead of full payload equality.
 - **#20 [MINOR]:** `v2` `SF-R5` had `39/40` survivors (`1/40` collapsed at tick `77`), making `"did not fall below 4.0"` inaccurate.
 
@@ -31,7 +31,7 @@ At commit `9b883ca3de` (`60` = `18 + 42` L1 source decls `[]`; later `67` at `3a
 - **#3 [MODERATE]:** `Mechanisms.lean` decoupled active-rejection (`valGatedStep` needed) and `CrossBoundaryMismatch`, plus un-witnessed `echo_chamber` unanimity breaking.
 - **#4 [MODERATE]:** `FullAudit` bypassed `AgentObs` by reading `true_ctx` directly + `corrective_flag` unlagged delta.
 - **#5 [MODERATE]:** Broken repo link `sources/15-codex-theory-conversations/2026-12-03-complete-symbolic-flow-three-tracks.md` on `SF2` branch.
-- **#6 [MINOR]:** Dead/unused fields (`DualPathSymbolicSystem` / `SymbolicValenceInterface` scope), open-loop `plasticStep` wording, missing inhabited witnesses (`echo_chamber` / `CrossBoundary`), and stale module/Firewall headers.
+- **#6 [MINOR]:** Missing inhabited `SymbolicOrgGame` witness, dead/unused fields (`DualPathSymbolicSystem` / `SymbolicValenceInterface` scope), open-loop `plasticStep` wording, missing `echo_chamber` witness, and stale module/Firewall headers.
 - **#7 [MINOR]:** Import hygiene and manifest checks (`check_symbolic_flow.py` / `test_symbolic_flow_tampers.py`).
 - **#8 [MINOR]:** Dead lab helper code, phase-beat timing note, and undocumented `v2` diff vs `v1` (plus `SF-R5` `1/40` breach at tick `77` and v1 `12.0` raw sum).
 
@@ -49,16 +49,16 @@ At commit `9b883ca3de` (`60` = `18 + 42` L1 source decls `[]`; later `67` at `3a
 Confirmed exact Lean axiom audit (`18/18` Core + `49/49` Mechanisms `[]`), `valGatedStep`, anchored dissent witness, and `v3` `world_state`/CRN fixes, while identifying **2 CRITICAL**, **7 MODERATE**, **3 MINOR** (`#1`–`#12`):
 1. **[CRITICAL] `SF3-R4` causal proxy attribution:** Neither `PureFlow` nor un-proxied `Hijacked` read `corr_action_hint`, so setting `proxy_write_weight = 0` in `v3` still left `Hijacked` at `rejection_rate = 1.0` and `40/40` collapses.
 2. **[CRITICAL] `Tripartite.lean` `writeWeight` vs APS PPE:** `tripartite_write_access_and_aps_ppe_dichotomy` passed `accountability` into APS independently of `writeWeight`, so `S_bad` (`writeWeight = 1`) and `S_good` (`writeWeight = 1/4`) had identical APS PPE feasibility.
-3. **[MODERATE] Uncounted `AgentObsV3` hints & boundary leaks:** `AgentObsV3` populated hints on `FullAudit` ticks (`12,828` unscored agent-tick hints with `7,429` action disagreements; `6,537 / 10,202` episode-tick hints on `used_audit` ticks across `v3`); `used_audit` & `recal_triggered` ran outside `AgentObsV3`.
+3. **[MODERATE] Uncounted `AgentObsV3` hints & boundary leaks:** `AgentObsV3` populated hints on `FullAudit` ticks (`6,537 / 10,202` episode-tick hints on `used_audit` ticks across `v3`: `5,143` `FullAudit` ticks = `61,716` agent-tick hints / `45,697` disagreements across all 7 regimes, of which `SF3-R4` `FullAudit` alone produced `1,069` ticks = `12,828` agent-tick hints / `7,429` disagreements; plus `1,394` on non-`FullAudit` `used_audit` ticks); `used_audit` & `recal_triggered` ran outside `AgentObsV3`.
 4. **[MODERATE] `check_symbolic_flow.py` import & bare-`Std` gaps:** Bare `Std` skip applied to any non-SF transitive module instead of only `GenerativeCore`, and regex missed Lean modifier prefixes (`public import ...`).
 5. **[MODERATE] `test_symbolic_flow_tampers.py` looseness:** Positive checks used untyped `#check @...`; Tamper 2 matched generic `"error:"`; Tamper 4 (`Dynamics`) was mislabeled as `Tripartite` in `REFEREE-AUDIT-LOG.md`.
 6. **[MODERATE] `FREEZE-SPEC-PHASE3.json` omitted `run_symbolic_flow_lab.py`:** Imported helper module was not in `source_sha256`.
 7. **[MODERATE] `Mechanisms.lean` & `Core.lean` cleanups:** §5 header kept stale `SharedPoolProcess` phrasing; `mismatchReactionProcess` clean-decode `true` branch was unreachable under `CrossBoundaryMismatch.hMisreadB`; `Core.lean` #11 needed honest disposition.
 8. **[MODERATE] Crosswalk & EN/ZH accuracy:** `名/实` unread-loss vs reserve drain; `信/伪` coupled `writeWeight` + incentive inequality; `止/观` `judgeStationaryOrbit` vs `judgeMovingOrbit`; `止戈` imperatives (`勿`/`毋`); `道可道` finite-prefix soundness/horizon vs Firewall 1; `和实生物` `world 0 ≠ s₀, j ≠ i₀, t + 1`; ZH Firewall 2 missing `hHolds`.
 9. **[MODERATE] `v2` cue-branch attribution & `v3` `damping_mu = 0` invariance:** `amp_x = amp_y = 0` kept `DualPath` `280/280` identical regardless of `damping_mu = 0.60` vs `0.0`.
-10. **[MINOR] Env-level axioms:** `environment_audit` `axioms` omitted `.injEq` `propext` at env level.
-11. **[MINOR] Regression test helpers:** `test_symbolic_flow_lab.py` reimplemented cue/CRN checks instead of exercising `run_episode`.
-12. **[MINOR] Reporting & log slips:** `RESULTS.md` misquoted v1 R4 as `1.0` instead of `12.0` raw sum; `REFEREE-AUDIT-LOG.md` compressed Pro Round-1 `#1`–`#8` and said `"93 decls zero source axioms"`.
+10. **[MINOR] Env-level `.injEq` axioms & `"93 decls"` wording:** `environment_audit` `axioms` omitted `.injEq` `propext` at env level, and the log phrase `"93 decls zero source axioms"` blurred `67/67` L1 source declarations vs `L2` Mathlib declarations.
+11. **[MINOR] Regression helpers & v1 `12.0` typo:** `test_symbolic_flow_lab.py` reimplemented cue/CRN checks instead of exercising `run_episode`, and `RESULTS.md` misquoted v1 R4 as `1.0` instead of `12.0` raw sum.
+12. **[MINOR] Pro Round-1 summary & original attribution:** `REFEREE-AUDIT-LOG.md` compressed Pro Round-1 `#1`–`#8` and omitted Pro's exact per-finding attribution.
 
 ### 2B. Fresh `research` Pro Subagent (`65744dab-f8b6-458c-a73c-671cc59b46a0`) — **Verdict: `REVISE`**
 Confirmed **0 CRITICAL**, **1 MODERATE**, **3 MINOR**:
@@ -81,7 +81,7 @@ Both Round-3 audits independently confirmed **ZERO CRITICAL FINDINGS** (`0` Crit
 5. **[MODERATE] Nonexistent `SymbolicFlowSystem.toPartition` (`fun _ _ => true`):** Actual `SymbolicValenceInterface.toPartition` (`obs x := I.symClass (I.valence (I.emit ctx x))`) leaves `route`/`flowDraw` unused, alongside unused `DualPathSymbolicSystem` cost fields.
 6. **[MODERATE] Missing general typed positive checks & Tamper 6 specificity:** Positive typed assertions omitted `@tripartite_write_access_and_aps_ppe_dichotomy`, `@cross_boundary_mistrigger_vs_zhige_reopening`, and positive `S_good` PPE projection.
 7. **[MODERATE] Incomplete `v2` & `v4` R3 historical causal notes:** `v2` cue-branch change affected **both R3 and R4** (`13/40` and `11/40` if restored); in `v4` R3 `PureFlow` freezes regardless of `self_refit_lam = 0` vs `1` due to unanimous `w_sym = 0.85`.
-8. **[MODERATE] Audit log provenance & count precision:** Round-1 Pro `#6`–`#8` subjects, L1 declaration progression (`60` -> `67` -> `69`), un-collapsed Round-2 Codex minors, and `v3` uncounted-hint metrics (`12,828` `FullAudit` agent-tick hints / `7,429` disagreements vs `6,537 / 10,202` episode-tick hints).
+8. **[MODERATE] Audit log provenance & count precision:** Round-1 Pro `#6`–`#8` subjects, L1 declaration progression (`60` -> `67` -> `69`), un-collapsed Round-2 Codex minors, and `v3` uncounted-hint metrics (`5,143` `FullAudit` ticks = `61,716` agent-tick hints / `45,697` disagreements across all 7 regimes, with `SF3-R4` `FullAudit` at `12,828` agent-tick hints / `7,429` disagreements; `6,537 / 10,202` episode-tick hints).
 9. **[MINORS x3]:** CRN test checking helper instead of `run_episode_v4`; `FREEZE-SPEC-PHASE4.json` `source_sha256` wording (`v1` imports legacy `sim_core.py`); reporting labels (`99.998%` pooled = `326,795/326,808` pos & `323,999/324,000` neg, `freeze SHA` prefix labels, `DIRECTION.md` `57/97` split, `test_symbolic_flow_tampers.py` header comment).
 
 ### 3B. Fresh `research` Pro Subagent (`430a5b20-5473-4eb2-8c68-ebde461af897`) — **0 CRITICAL, 1 MODERATE, 3 MINOR (`REVISE`)**
@@ -99,6 +99,17 @@ Both Round-3 audits independently confirmed **ZERO CRITICAL FINDINGS** (`0` Crit
 
 ---
 
-## 4. Round 4 — Final Confirmation Audits
+## 4. Round 4 — Confirmation Audits at Commit `3a68d8905d`
 
-*(Appended immediately after Round-4 confirmation `cx -m astra -e high --fresh` and fresh `research` Pro verification complete.)*
+Both Round-4 confirmation audits confirmed **ZERO CRITICAL FINDINGS** (`0` Critical in both Codex `astra/high` and Research Pro) and verified all Round-3 closures (`check_symbolic_flow.py` token parser + cache keys, `symbolic-flow-verification.json`, `test_symbolic_flow_tampers.py` `3/3 OK`, `test_symbolic_flow_lab.py` `8/8 OK`, untouched `v1`–`v4` files & `Becoming/` files), identifying only 4 final surgical fixes (`REVISE`):
+
+- **Codex (`cx -m astra -e high --fresh`, session `01a238c4-1a7c-7792-a040-cd8a935b35ce`, `668s`):** `0` CRITICAL, `4` MODERATE (`#1` guillemet-quoted `import «Std»` / `import «Becoming».Frame` in `imports_of_bytes`; `#2` EN `信/伪` `"violates"` vs `"satisfies"` inequality reversal; `#3` `DualPathSymbolicSystem.auditDraw` -> `recalDraw`; `#4` `v3` `SF3-R4` `12,828`/`7,429` vs all-`v3` `61,716`/`45,697` `FullAudit` agent-ticks), `3` MINOR (ZH `v4` description mentioning `settled`/`recal_lag`/`eff_proxy_w`; `REFEREE-AUDIT-LOG.md` R1 Pro `#6` + R2 Codex `#10`–`#12` slot details; `DIRECTION.md` `"across..."` clause placement).
+- **Research Pro (`003c45fd-dac2-493d-bb4a-3c3393e98b08`):** `0` CRITICAL, `1` MODERATE (EN `信/伪` `"violates"` -> `"satisfies"`), `2` MINOR (`DualPathSymbolicSystem.recalDraw`; `SF3-R4` `12,828`/`7,429` vs all-`v3` `61,716` agent-ticks).
+
+**Resolution:** All `4` Moderate + `3` Minor items resolved in Commit D (with guillemet `import «Std»` & `import «Becoming».Frame` tests added to `test_symbolic_flow_tampers.py` and re-verified).
+
+---
+
+## 5. Round 5 — Final Confirmation Audits
+
+*(Populated in Commit E after Round-5 confirmation checks complete.)*

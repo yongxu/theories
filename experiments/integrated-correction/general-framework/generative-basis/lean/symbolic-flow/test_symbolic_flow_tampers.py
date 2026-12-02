@@ -81,13 +81,15 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "def profitLeak : Nat := 1\n").encode())
         self.assertRaises(RuntimeError, csf.scan_sf_module, "SymbolicFlow.Tmp", (base + "private def hidden : Nat := 1\n").encode())
 
-        # Verify zero-axiom isolation rejects column-1, indented, modifier-prefixed, AND single-line multi-import Mathlib/Std imports
+        # Verify zero-axiom isolation rejects column-1, indented, modifier-prefixed, single-line multi-import, AND guillemet-quoted Mathlib/Std imports
         for target_mod in ("SymbolicFlow.Core", "SymbolicFlow.Mechanisms"):
             for bad_line in (
                 "import Mathlib.Data.Real.Basic\n",
                 "  import Mathlib.Data.Real.Basic\n",
                 "public import Mathlib.Data.Real.Basic\n",
                 "import Init.Prelude import Std\n",
+                "import «Std»\n",
+                "import «Std».Data.HashMap\n",
                 "import Std.Data.HashMap\n",
             ):
                 with tempfile.TemporaryDirectory(prefix="sf-iso-tamper-") as tmp:
@@ -98,8 +100,8 @@ class TestSymbolicFlowImportIsolationAndHygiene(unittest.TestCase):
                     tampered_index[target_mod] = [fake]
                     self.assertRaises(RuntimeError, csf.check_zero_axiom_isolation, tampered_index)
 
-        # Verify cache keys (sf_module_keys) invalidate when Becoming.Frame changes under indented OR public import
-        for import_stmt in ("  import Becoming.Frame\n", "public import Becoming.Frame\n"):
+        # Verify cache keys (sf_module_keys) invalidate when Becoming.Frame changes under indented, public, OR guillemet-quoted import
+        for import_stmt in ("  import Becoming.Frame\n", "public import Becoming.Frame\n", "import «Becoming».Frame\n"):
             srcs_a = {"Becoming.Frame": b"def x := 1\n", "Child": (import_stmt + "def y := x\n").encode("utf-8")}
             srcs_b = {"Becoming.Frame": b"def x := 2\n", "Child": srcs_a["Child"]}
             keys_a = csf.sf_module_keys(["t"], srcs_a, ["Becoming.Frame", "Child"])

@@ -158,13 +158,23 @@ def module_index(require_all: bool = True) -> dict[str, list[Path]]:
     return index
 
 
+_LEAN_IDENT_SEG = r"(?:«[^»\n]+»|[A-Za-z_][A-Za-z0-9_']*)"
+_LEAN_MOD_NAME = rf"{_LEAN_IDENT_SEG}(?:\.{_LEAN_IDENT_SEG})*"
+
+
+def _normalize_lean_mod_name(raw: str) -> str:
+    """Normalize French guillemet-quoted Lean module segments (`«Becoming».Frame` -> `Becoming.Frame`)."""
+    segs = re.findall(_LEAN_IDENT_SEG, raw)
+    return ".".join(s[1:-1] if s.startswith("«") and s.endswith("»") else s for s in segs)
+
+
 def imports_of_bytes(data: bytes) -> list[str]:
     """Parse every Lean `import` module name (including indented, modifier-prefixed,
-    and multiple `import` clauses on one line such as `import Init.Prelude import Std`) (-O-safe)."""
+    single-line multi-import, and guillemet-quoted identifiers such as `import «Std»`) (-O-safe)."""
     code = mc.strict_code_only(data.decode("utf-8"))
     return [
-        m.strip()
-        for m in re.findall(r"\bimport\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_.']*)", code)
+        _normalize_lean_mod_name(m.strip())
+        for m in re.findall(rf"\bimport\s+(?:all\s+)?({_LEAN_MOD_NAME})", code)
         if m.strip()
     ]
 
