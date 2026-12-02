@@ -49,7 +49,7 @@ OUT_PATHS = {
     'zh': OUT_DIR / 'figure-1.zh.svg',
 }
 
-W = 1180
+W = 1380
 MIN_FONT_PX = 10.5
 PAPER = '#fcfcfb'
 WHITE = '#ffffff'
@@ -342,172 +342,193 @@ class SvgBuilder:
 
 SPEC = {
     'en': {
-        'title': 'Figure 1 — The Viability Triangle: Local Checks Pass, Global Composition Separates',
-        'subtitle': 'Equilateral 3-party test (P/2 = 1.5 < √3 < 2) unifying Stratum 1 geometry (FS1), 0-axiom catalytic core (FS2), and held-out oversight (FS3)',
+        'title': 'Figure 1 — The Viability Triangle & Three Separated Systems',
+        'subtitle': 'Strictly separated captions — Panel A: FS1 triangle geometry only; Cards B1–B3: FS1 formal core, FS2 0-axiom catalytic dynamics, FS3 empirical oversight',
         'desc': (
-            'Bilingual Figure 1 for Mapping Wisdom / Theory of Becoming Frontier Synthesis: '
-            'On a unit equilateral triangle A-B-C around shared reserve R, local and pairwise checks pass and interior z in conv(A,B,C) adds zero marginal width, '
-            'while global shared draw separates coded cycles (P/2 = 3/2 = 1.50) from Steiner hub (sqrt(3) ~ 1.732) and uncoded tree (2.00). '
-            'Right cards summarize FS1 ResourceSpectrum (124 theorems), FS2 Becoming Catalytic Core (58 theorems, 0 axioms), and FS3 held-out oversight (6/8 pass, 2 honest Rule 2 misses). '
-            'Bottom bar enforces Firewall 1 (NEVER_CERTIFIED_BY_FINITE_LOGS) and Firewall 2 (ParamIndep.not_entails).'
+            'Bilingual Figure 1 for Mapping Wisdom / Theory of Becoming Frontier Synthesis with strictly separated captions per system: '
+            'Panel A (FS1 SharedObservationGeometry only) shows the unit equilateral triangle A-B-C (P = 3) where projWidth = P/2 = 3/2 is an exact identity '
+            'and z in conv(A,B,C) has Delta-width = 0 (distinct from FS3 Track B directional-maximum attenuation), while sharedDraw <= 3/2 is conditional on HasSemiringThreeAPRestriction '
+            'and bracketed by treeExpLabelSystem (2 > 3/2) and euclidDiamLabelSystem (1 < 3/2); coded_viable_where_steiner_breaches_floor compares 1 withdrawal in [floor+3/2, floor+sqrt(3)) '
+            'against Steiner hubs (>= sqrt(3)) while its Viability.Kernel clause assumes 3/2 replenishment/round. '
+            'Card B1 summarizes FS1 ResourceSpectrum (139 theorems, 205 declarations, 636 env constants, 149 modules, [propext, Classical.choice, Quot.sound], 10/10 -O tests). '
+            'Card B2 summarizes FS2 Becoming.Catalytic* (91 declarations: 34 CatalyticDiagonal + 57 CatalyticBlockViability, 0 axioms [], Init-only; '
+            'stride-1 vs. stride-2 separation on identical symmetric SlackDist.nat, time-free Epoch := True, staticNatProcess; Modal.Gfp trace safety vs. live oscRun). '
+            'Card B3 summarizes FS3 held-out oversight (6/8 PASS, 2/8 honest FAIL H0 and H1b; TV = 0 strictly on split-fiber observation model). '
+            'Bottom bar enforces Firewall 1 (NEVER_CERTIFIED_BY_FINITE_LOGS) and Firewall 2 (ParamIndep.not_entails with all 3 required premises).'
         ),
         'tri': {
-            'title': '10-Second Visual Test: Unit Triangle A–B–C (P = 3)',
-            'sub': 'Every vertex & pairwise edge reads green; global coupling opens a strict gap',
-            'node_a': 'A ✓',
-            'node_b': 'B ✓',
-            'node_c': 'C ✓',
-            'hub_tag': 'S / R',
-            'coded_lbl': 'Coded cycle (P/2)',
+            'title': 'Panel A (FS1 Geometry Only): Unit Triangle A–B–C (P = 3)',
+            'sub': 'Exact projWidth = 3/2 vs. conditional sharedDraw ≤ 3/2 (HasSemiringThreeAPRestriction)',
+            'node_a': 'A',
+            'node_b': 'B',
+            'node_c': 'C',
+            'hub_tag': 'S',
+            'coded_lbl': 'Coded cycle (cond.)',
             'coded_val': 'sharedDraw ≤ 1.500',
             'steiner_lbl': 'Steiner hub S',
-            'steiner_val': '3 spokes = √3 ≈ 1.732',
+            'steiner_val': '3 spokes ≥ √3 ≈ 1.732',
             'interior_lbl': 'z ∈ conv(A,B,C)',
-            'interior_val': 'Δwidth = 0 (free)',
-            'tree_lbl': '2-edge tree: 2.000',
-            'local_note': 'All 1-step & pairwise checks pass (TV = 0 / storage sublevels green)',
-            'ruler_title': 'Global Composition Thresholds (Floor = f)',
-            'band_ok': 'Viable [f+1.5, f+√3)',
+            'interior_val': 'projWidth: Δwidth = 0',
+            'tree_lbl': 'Uncoded tree: 2.000',
+            'local_note1': 'Exact identity: projWidth {A,B,C} = P/2 = 3/2; Δwidth = 0 in conv (≠ FS3 Track B)',
+            'local_note2': 'Countermodels: treeExp = 2 (>3/2, ¬3AP-restr.) & euclidDiam = 1 (<3/2)',
+            'ruler_title': 'FS1 1-Withdrawal Thresholds (Floor = f; Kernel assumes 3/2/round)',
+            'band_ok': '1-draw [f+1.5, f+√3)',
             'band_fail': 'Breaches Floor (≥ f+√3)',
             't_coded_1': 'Coded 1.50',
-            't_coded_2': 'P/2 = 3/2',
+            't_coded_2': 'sharedDraw ≤ 3/2',
             't_steiner_1': 'Steiner √3',
             't_steiner_2': '≈ 1.732',
             't_tree_1': 'Tree 2.00',
             't_tree_2': 'uncoded',
-            'takeaway': 'Coded cycle saves √3 − 3/2 ≈ 0.232; viable where Steiner collapses.',
+            'kernel_note': 'Scope: 1 draw in [f+3/2, f+√3) vs Steiner ≥ √3; Viability.Kernel assumes 3/2/round.',
+            'takeaway1': 'FS1 Caption: Coded cycle saves ≥ √3 − 3/2 ≈ 0.232 if HasSemiringThreeAPRestriction,',
+            'takeaway2': 'bracketed by treeExp (2) & euclidDiam (1). No FS2/FS3 properties assumed here.',
         },
         'cards': [
             {
                 'id': 'fs1',
-                'title': 'FS1 · Compositional Geometry (ResourceSpectrum)',
-                'badge': '124 thms · 3 std axioms',
+                'title': 'B1 · FS1 Geometry & Spectrum (ResourceSpectrum)',
+                'badge': '139 thms · 205 decls',
                 'badge_tone': 'sage',
                 'lines': [
-                    ('sage', 'Asymptotics:', 'strassen_fritz_strict_comparison (4-stage) -> toMulOrderedScale'),
-                    ('sage', 'Coupling:', 'Λ_θ (Donsker–Varadhan) + γ₁γ₂ ≤ 1 (Willems) -> 3/2 < √3 < 2'),
-                    ('ink', 'Interior:', 'projWidth_insert_convexComb_eq: z ∈ conv(A,B,C) has 0 marginal cost'),
+                    ('sage', 'Ordered semiring:', 'Cancellative Archimedean (add_le_cancel, mul_diff_le, ℕ+); ∃k>0, kX≤kY (k=1 if collapsing, spectralSet=∅)'),
+                    ('sage', 'Spectrum & scale:', 'spectral_directSum_branch_bound · SpectralLabelSystem (2^k ≤ q^m ≤ 2^(k+1)) · Λ_θ & γ₁γ₂ ≤ 1'),
+                    ('ink', 'Exact vs. cond.:', 'projWidth = P/2 = 3/2 (exact); sharedDraw ≤ 3/2 (cond. HasSemiringThreeAPRestriction); Δwidth=0'),
+                    ('ink', 'Kernel scope:', 'coded_viable_where_steiner_breaches_floor: 1 draw in [f+3/2, f+√3); Viability.Kernel assumes 3/2/round'),
                 ],
-                'footer': 'commit 806a5e9b · [propext, Classical.choice, Quot.sound] · 0 MARKET_WORDS',
+                'footer': 'commit 98254984 · 636 consts · 149 mods · [propext, Classical.choice, Quot.sound] · 10/10 -O tests',
             },
             {
                 'id': 'fs2',
-                'title': 'FS2 · Catalytic Core (Becoming.Catalytic*)',
-                'badge': '58 thms · 0 axioms []',
+                'title': 'B2 · FS2 Catalytic Dynamics (Becoming.Catalytic*)',
+                'badge': '91 decls · 0 axioms []',
                 'badge_tone': 'sage',
                 'lines': [
-                    ('crimson', 'Diagonal wall:', 'r < δ (1-stage), 2r < δ (packing) & no_catalytic_self_sim'),
-                    ('crimson', '1-step fails:', 'catalytic_stride_two_strict_separation (all storage & LaxSim fail)'),
-                    ('sage', 'Block Gfp:', 'catalytic_block_gfp_viability & handoff network certify Modal.Gfp'),
+                    ('crimson', 'Drain & packing:', 'dissipative_drain_step_far / trace_fuel · natBuffer_drain_witness · packing_sharpness_iff (2r < δ ↔, all δ)'),
+                    ('crimson', 'Symmetric gap:', 'catBuf_stride_two_symmetric_laxSim & _kernel on same SlackDist.nat, Epoch := True, staticNatProcess'),
+                    ('sage', 'Gfp & live run:', 'Modal.Gfp = trace safety (admits deadlock (R,true) if R<B); live oscRun R B starts at (R,false)'),
+                    ('ink', 'Sharp bounds:', 'catalytic_load_moves (with hStep) · approx_gaps_far_slack · no_catalytic_self_sim'),
                 ],
-                'footer': 'commit a716df28 · 77 decls Init-only ([]) · 0 MARKET_WORDS',
+                'footer': 'commit 813cfe3eac · CatalyticDiagonal (34) + CatalyticBlockViability (57) = 91 decls Init-only ([])',
             },
             {
                 'id': 'fs3',
-                'title': 'FS3 · Held-Out Oversight & Rule 2 Walls',
+                'title': 'B3 · FS3 Empirical Oversight & Rule 2 Walls',
                 'badge': '6/8 PASS · 2 FAIL',
                 'badge_tone': 'crimson',
                 'lines': [
-                    ('sage', 'Held-out wins:', 'C₉ 1/60 vs 43/60 · Hull 0/60 vs 57/60 · SQLite WAL 2/30 vs 21/30'),
-                    ('crimson', 'Adversarial W1–W3:', 'lag 2->6 (44/60) · nonconvex (60/60) · Byzantine (60/60 -> 1/60)'),
-                    ('crimson', 'Retained FAIL:', 'H0 4/60 (T=300) & 2/30 (WAL) > 0.05; H1b 4/60 vs 10/60 (p=0.0547)'),
+                    ('sage', 'Held-out wins:', 'H1a C₉ 1/60 vs 43/60 (2.27e-13) · H2 Hull 0/60 vs 57/60 (6.94e-18) · H3 WAL 2/30 vs 21/30 (1.91e-6)'),
+                    ('crimson', 'Adversarial W1–W3:', 'W1 lag 2->6 (44/60) · W2 nonconvex (60/60 vs 0/60) · W3 Byzantine (60/60 -> 1/60)'),
+                    ('crimson', 'Retained 2/8 FAIL:', 'H0 4/60=0.067 (T=300) & 2/30=0.067 (Track C) > 0.05; H1b 4/60 vs 10/60 (p=0.0547 > 0.05)'),
+                    ('ink', 'Model scope:', 'TV = 0 attributed strictly to split-fiber obs model; Track B dir-max attenuation ≠ FS1 projWidth'),
                 ],
-                'footer': 'freeze 52f31cfd (SHA e8a1b2b9…) -> results 18db2ce3 · 9/9 -O tests',
+                'footer': 'freeze 52f31cfd (SHA e8a1b2b9…) -> results 18db2ce3 · 9/9 -O tests pass',
             },
         ],
         'fw1': {
             'title': 'Firewall 1 — Rule 2: NEVER_CERTIFIED_BY_FINITE_LOGS',
             'line1': 'daoli.py audit-trajectory: ONLINE_REFUTED pre-collapse (step 37 Track A, step 54 Track C).',
-            'line2': 'Sound finite monitors refute observed violations; passing prefixes never certify ∞.',
+            'line2': 'Sound finite monitors refute observed violations; finite passing prefixes never certify infinite safety.',
         },
         'fw2': {
             'title': 'Firewall 2 — Evaluative Independence (ParamIndep.not_entails)',
-            'line1': 'ParamIndep law + witness + counter-parameter -> ¬ ∀ d v, law d v → Target d v.',
-            'line2': 'Stratum 3 (生生) stays open beside dynamics with zero lean_anchors.',
+            'line1': 'Needs all 3 premises: (1) param independence, (2) witness law d v, (3) counter-param ¬ Target d v₀',
+            'line2': 'at same dynamics d -> ¬ ∀ d\' v\', law d\' v\' → Target d\' v\'. Stratum 3 (生生) keeps 0 lean_anchors.',
         },
         'footer': 'Generated deterministically by tools/research/frontier_figure1.py (Python stdlib only, zero scripts, zero external URLs). Rule 2 correspondence remains fallible.',
     },
     'zh': {
-        'title': '图 1 — 存续三角形：局部全绿，全局组合分生死',
-        'subtitle': '单位正三角形（P/2 = 1.5 < √3 < 2）贯通第 1 层组合几何（FS1）、零公理催化核心（FS2）与预注册实证检验（FS3）',
+        'title': '图 1 — 存续三角形与三套严格分立的验证系统',
+        'subtitle': '各系统独立标注前提 — 左图 A：仅限 FS1 几何；右卡 B1–B3：FS1 形式核心、FS2 零公理催化动力学、FS3 实证基准',
         'desc': (
-            '道理 / 生灭变化之论前沿综合双语图 1：在围绕共享储备 R 的单位正三角形 A-B-C 中，'
-            '各顶点与成对检验全绿，凸包内点 z 带来零边际宽度，但全局共享提取将编码环路（P/2 = 1.50）、'
-            'Steiner 枢纽（√3 ≈ 1.732）与无编码树（2.00）严格分开。右侧三卡汇总 FS1、FS2、FS3 已验证成果与保留失败，底部锁定双防火墙。'
+            '道理 / 生灭变化之论前沿综合双语图 1（严格分列各系统图注与前提）：'
+            '左图 A 仅展示 FS1 共享观测几何（单位正三角形 A-B-C，P = 3）：projWidth = P/2 = 3/2 为严格恒等式，'
+            '凸包内点 z 满足 Δwidth = 0（区别于 FS3 轨道 B 的方向极大值衰减）；而 sharedDraw <= 3/2 依赖 HasSemiringThreeAPRestriction 前提，'
+            '并被 treeExpLabelSystem (2 > 3/2) 与 euclidDiamLabelSystem (1 < 3/2) 严格夹逼；coded_viable_where_steiner_breaches_floor 比较的是单次提取与 Steiner 枢纽，'
+            '其 Viability.Kernel 分句另假定每轮 3/2 补充。右卡 B1 汇总 FS1（139 定理、205 声明、636 常量、149 模块、3 标准公理、10/10 -O 测试），'
+            'B2 汇总 FS2 零公理催化核心（91 声明 Init-only，同一对称度量 SlackDist.nat 上跨步 1 与跨步 2 分离），'
+            'B3 汇总 FS3 实证基准（6/8 通过、2/8 诚实未达 H0/H1b；TV = 0 严格归因于分纤维观测模型）。底部锁定双防火墙。'
         ),
         'tri': {
-            'title': '10 秒直观检验：单位正三角形 A–B–C（周长 P = 3）',
-            'sub': '顶点与单步检查皆绿；全局耦合拉开严格存续窗口',
-            'node_a': 'A ✓',
-            'node_b': 'B ✓',
-            'node_c': 'C ✓',
-            'hub_tag': 'S / R',
-            'coded_lbl': '编码环路 (P/2)',
+            'title': '图 A（仅 FS1 几何）：单位正三角形 A–B–C（P = 3）',
+            'sub': '严格恒等 projWidth = 3/2 vs. 条件上界 sharedDraw ≤ 3/2（HasSemiringThreeAPRestriction）',
+            'node_a': 'A',
+            'node_b': 'B',
+            'node_c': 'C',
+            'hub_tag': 'S',
+            'coded_lbl': '条件编码环路',
             'coded_val': 'sharedDraw ≤ 1.500',
             'steiner_lbl': 'Steiner 枢纽 S',
-            'steiner_val': '三辐总长 √3 ≈ 1.732',
-            'interior_lbl': '内点 z ∈ conv(A,B,C)',
-            'interior_val': 'Δ宽度 = 0（免费观测）',
-            'tree_lbl': '双边树：2.000',
-            'local_note': '所有单步与成对局部检验全绿（TV = 0 / 存储下水平集不变）',
-            'ruler_title': '全局组合阈值标尺（底线 = f）',
-            'band_ok': '存续区间 [f+1.5, f+√3)',
+            'steiner_val': '三辐总长 ≥ √3 ≈ 1.732',
+            'interior_lbl': 'z ∈ conv(A,B,C)',
+            'interior_val': 'projWidth: Δwidth = 0',
+            'tree_lbl': '无编码树：2.000',
+            'local_note1': '严格恒等：projWidth {A,B,C} = P/2 = 3/2；conv 内 Δwidth = 0（≠ FS3 轨道 B）',
+            'local_note2': '反模型夹逼：treeExp = 2 (>3/2, ¬3AP限制) 与 euclidDiam = 1 (<3/2)',
+            'ruler_title': 'FS1 单次提取阈值标尺（底线 = f；Kernel 假定每轮补充 3/2）',
+            'band_ok': '单次存续 [f+1.5, f+√3)',
             'band_fail': '跌破底线 (≥ f+√3)',
             't_coded_1': '编码 1.50',
-            't_coded_2': 'P/2 = 3/2',
+            't_coded_2': 'sharedDraw ≤ 3/2',
             't_steiner_1': 'Steiner √3',
             't_steiner_2': '≈ 1.732',
             't_tree_1': '双边树 2.00',
             't_tree_2': '无编码',
-            'takeaway': '编码环路较 Steiner 省下 √3 − 3/2 ≈ 0.232，在后者崩塌区间仍可存续。',
+            'kernel_note': '作用域：单次提取比较 [f+3/2, f+√3) 与 Steiner ≥ √3；Viability.Kernel 假定每轮补充 3/2。',
+            'takeaway1': 'FS1 图注：在 HasSemiringThreeAPRestriction 下编码环路省下 ≥ √3 − 3/2 ≈ 0.232，',
+            'takeaway2': '上下由 treeExp(2) 与 euclidDiam(1) 夹逼；本图不混入 FS2 动力学或 FS3 经验模型。',
         },
         'cards': [
             {
                 'id': 'fs1',
-                'title': 'FS1 · 组合几何（ResourceSpectrum）',
-                'badge': '124 定理 · 3 标准公理',
+                'title': 'B1 · FS1 组合几何与谱（ResourceSpectrum）',
+                'badge': '139 定理 · 205 声明',
                 'badge_tone': 'sage',
                 'lines': [
-                    ('sage', '渐近谱：', 'strassen_fritz_strict_comparison (4阶) -> toMulOrderedScale'),
-                    ('sage', '耦合界：', 'Λ_θ (Donsker–Varadhan) + γ₁γ₂ ≤ 1 (Willems) -> 3/2 < √3 < 2'),
-                    ('ink', '免费内点：', 'projWidth_insert_convexComb_eq：conv(A,B,C) 内点零边际开销'),
+                    ('sage', '有序半环：', '可消去阿基米德半环（add_le_cancel, mul_diff_le, ℕ+）；∃k>0, kX≤kY（塌缩时 k=1 且谱为空集）'),
+                    ('sage', '直和与标度：', 'spectral_directSum_branch_bound · SpectralLabelSystem (2^k ≤ q^m ≤ 2^(k+1)) · Λ_θ 与 γ₁γ₂ ≤ 1'),
+                    ('ink', '恒等与条件：', 'projWidth = P/2 = 3/2（恒等）；sharedDraw ≤ 3/2（需 HasSemiringThreeAPRestriction）；conv Δwidth=0'),
+                    ('ink', '存续前提：', 'coded_viable_where_steiner_breaches_floor 比较单次提取；Viability.Kernel 分句假定每轮 3/2 补充'),
                 ],
-                'footer': '提交 806a5e9b · [propext, Classical.choice, Quot.sound] · 零禁用词',
+                'footer': '提交 98254984 · 636 常量 · 149 模块 · [propext, Classical.choice, Quot.sound] · 10/10 -O 单测通过',
             },
             {
                 'id': 'fs2',
-                'title': 'FS2 · 催化核心（Becoming.Catalytic*）',
-                'badge': '58 定理 · 0 公理 []',
+                'title': 'B2 · FS2 催化动力学核心（Becoming.Catalytic*）',
+                'badge': '91 声明 · 0 公理 []',
                 'badge_tone': 'sage',
                 'lines': [
-                    ('crimson', '对角壁垒：', 'r < δ（单步）、2r < δ（装填壁垒）与 no_catalytic_self_sim'),
-                    ('crimson', '单步失效：', 'catalytic_stride_two_strict_separation（仅看储备与 LaxSim 全败）'),
-                    ('sage', '区块证存：', 'catalytic_block_gfp_viability 与交接网络认证 Modal.Gfp'),
+                    ('crimson', '耗散与装填：', 'dissipative_drain_step_far/trace_fuel · natBuffer_drain_witness · packing_sharpness_iff (2r<δ↔，全奇偶 δ)'),
+                    ('crimson', '对称分离：', 'catBuf_stride_two_symmetric_laxSim 与 _kernel 在同一 SlackDist.nat、Epoch:=True、staticNatProcess 上成立'),
+                    ('sage', 'Gfp 作用域：', 'Modal.Gfp 刻画迹安全（R<B 时允许死锁 (R,true)）；显式无穷活运行 oscRun R B 始于 (R,false)'),
+                    ('ink', '精确边界：', 'catalytic_load_moves（含 hStep）· approx_gaps_far_slack · no_catalytic_self_sim'),
                 ],
-                'footer': '提交 a716df28 · 77 条声明纯 Init ([]) · 零禁用词',
+                'footer': '提交 813cfe3eac · CatalyticDiagonal (34) + CatalyticBlockViability (57) = 91 条声明纯 Init ([])',
             },
             {
                 'id': 'fs3',
-                'title': 'FS3 · 留出实证基准与规则 2 壁垒',
+                'title': 'B3 · FS3 留出实证基准与规则 2 壁垒',
                 'badge': '6/8 通过 · 2 项未达标',
                 'badge_tone': 'crimson',
                 'lines': [
-                    ('sage', '留出胜出：', 'C₉ 1/60 vs 43/60 · Hull 0/60 vs 57/60 · SQLite WAL 2/30 vs 21/30'),
-                    ('crimson', '对抗壁垒：', 'W1 滞后 (44/60) · W2 非凸 (60/60) · W3 拜占庭 (60/60 -> 1/60)'),
-                    ('crimson', '保留未达：', 'H0 4/60 (T=300) 与 2/30 (WAL) > 0.05；H1b 4/60 vs 10/60 (p=0.0547)'),
+                    ('sage', '留出胜出：', 'H1a C₉ 1/60 vs 43/60 (p=2.27e-13) · H2 Hull 0/60 vs 57/60 (6.94e-18) · H3 WAL 2/30 vs 21/30 (1.91e-6)'),
+                    ('crimson', '对抗壁垒：', 'W1 滞后 2->6 (44/60) · W2 非凸尖峰 (60/60 vs 0/60) · W3 拜占庭中继 (60/60 -> 1/60)'),
+                    ('crimson', '保留未达：', 'H0 4/60=0.067 (T=300) 与 2/30=0.067 (Track C)；H1b 4/60 vs 10/60 (p=0.0547 > 0.05)'),
+                    ('ink', '模型作用域：', 'TV = 0 严格归因于分纤维观测模型；轨道 B 方向极大值衰减不等同于 FS1 projWidth'),
                 ],
                 'footer': '冻结 52f31cfd (SHA e8a1b2b9…) -> 结果 18db2ce3 · 9/9 -O 单测通过',
             },
         ],
         'fw1': {
             'title': '防火墙 1 — 规则 2：NEVER_CERTIFIED_BY_FINITE_LOGS',
-            'line1': 'daoli.py audit-trajectory：崩塌前 ONLINE_REFUTED（轨道 A 第 37 步，轨道 C 第 54 步）。',
+            'line1': 'daoli.py audit-trajectory：崩塌前触发 ONLINE_REFUTED（轨道 A 第 37 步，轨道 C 第 54 步）。',
             'line2': '可靠有限监视器只反驳已观测违例；有限全绿前缀永不证明无穷安全。',
         },
         'fw2': {
             'title': '防火墙 2 — 评价独立性（ParamIndep.not_entails）',
-            'line1': 'ParamIndep 定理 + 见证 + 反例参数 -> ¬ ∀ d v, law d v → Target d v。',
-            'line2': '第 3 层（生生）公开并置于动力学之旁，禁止声明任何 lean_anchors。',
+            'line1': '必须齐备三前提：(1) 参数独立性，(2) 见证 law d v，(3) 同动力学反例参数 ¬ Target d v₀',
+            'line2': '-> ¬ ∀ d\' v\', law d\' v\' → Target d\' v\'。第 3 层（生生）保持零 lean_anchors。',
         },
         'footer': '由 tools/research/frontier_figure1.py 确定性生成（纯 Python 标准库、零脚本、零外部链接）。规则 2 经验对应仍可被反例推翻。',
     },
@@ -523,7 +544,7 @@ def draw_triangle_panel(svg: SvgBuilder, panel: Box, spec: dict, lang: str) -> N
         panel.x + 12,
         panel.y + 52,
         panel.w - 24,
-        398,
+        458,
         rx=6,
         fill=PAPER,
         stroke=BORDER,
@@ -533,16 +554,16 @@ def draw_triangle_panel(svg: SvgBuilder, panel: Box, spec: dict, lang: str) -> N
     )
 
     # Triangle geometry centered inside plot
-    cx = plot.x + plot.w / 2.0  # 278.0
-    ax, ay = cx, plot.y + 38.0  # (278, 164)
-    side = 188.0
-    tri_h = side * math.sqrt(3.0) / 2.0  # ~162.8
-    bx, by = cx - side / 2.0, ay + tri_h  # (184, 326.8)
-    cx_pt, cy_pt = cx + side / 2.0, by  # (372, 326.8)
+    cx = plot.x + plot.w / 2.0
+    ax, ay = cx, plot.y + 34.0
+    side = 176.0
+    tri_h = side * math.sqrt(3.0) / 2.0  # ~152.4
+    bx, by = cx - side / 2.0, ay + tri_h
+    cx_pt, cy_pt = cx + side / 2.0, by
     # Fermat-Torricelli / Steiner hub S = centroid
-    sx, sy = cx, ay + (2.0 / 3.0) * tri_h  # (278, 272.5)
+    sx, sy = cx, ay + (2.0 / 3.0) * tri_h
     # Interior observer z in open right wedge A-S-C
-    zx, zy = cx + 32.0, sy - 20.0  # (310, 252.5)
+    zx, zy = cx + 28.0, sy - 18.0
 
     # Shaded convex hull conv(A,B,C)
     svg.path(
@@ -564,41 +585,42 @@ def draw_triangle_panel(svg: SvgBuilder, panel: Box, spec: dict, lang: str) -> N
     svg.circle(zx, zy, 5.0, fill=WHITE, stroke=SAGE, stroke_width=2.0)
 
     # Node labels (outside triangle edges, zero overlap)
-    svg.text(ax, ay - 14, t['node_a'], size=11.8, bold=True, anchor='middle', fill=SAGE, box=plot, pad_x=6, text_group='tri_plot')
-    svg.text(bx - 12, by + 5, t['node_b'], size=11.8, bold=True, anchor='end', fill=SAGE, box=plot, pad_x=6, text_group='tri_plot')
-    svg.text(cx_pt + 12, cy_pt + 5, t['node_c'], size=11.8, bold=True, anchor='start', fill=SAGE, box=plot, pad_x=6, text_group='tri_plot')
-    svg.text(sx, sy + 20, t['hub_tag'], size=10.6, bold=True, anchor='middle', fill=CRIMSON, box=plot, pad_x=6, text_group='tri_plot')
+    svg.text(ax, ay - 13, t['node_a'], size=11.6, bold=True, anchor='middle', fill=SAGE, box=plot, pad_x=6, text_group='tri_plot')
+    svg.text(bx - 12, by + 5, t['node_b'], size=11.6, bold=True, anchor='end', fill=SAGE, box=plot, pad_x=6, text_group='tri_plot')
+    svg.text(cx_pt + 12, cy_pt + 5, t['node_c'], size=11.6, bold=True, anchor='start', fill=SAGE, box=plot, pad_x=6, text_group='tri_plot')
+    svg.text(sx, sy + 19, t['hub_tag'], size=10.6, bold=True, anchor='middle', fill=CRIMSON, box=plot, pad_x=6, text_group='tri_plot')
 
     # Left callout 1: Coded cycle P/2 = 1.500 pointing to edge A-B
-    svg.line(plot.x + 150, ay + 54, (ax + bx) / 2.0 - 4, (ay + by) / 2.0, stroke=SAGE, stroke_width=1.4, marker_end='arrow-sage')
-    svg.text(plot.x + 144, ay + 48, t['coded_lbl'], size=11.2, bold=True, anchor='end', fill=SAGE, box=plot, pad_x=8, text_group='tri_plot')
-    svg.text(plot.x + 144, ay + 64, t['coded_val'], size=10.6, anchor='end', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
+    svg.line(plot.x + 174, ay + 52, (ax + bx) / 2.0 - 4, (ay + by) / 2.0, stroke=SAGE, stroke_width=1.4, marker_end='arrow-sage')
+    svg.text(plot.x + 168, ay + 46, t['coded_lbl'], size=11.0, bold=True, anchor='end', fill=SAGE, box=plot, pad_x=8, text_group='tri_plot')
+    svg.text(plot.x + 168, ay + 62, t['coded_val'], size=10.5, anchor='end', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
 
     # Left callout 2: Steiner hub S pointing to spoke S-B
-    svg.line(plot.x + 150, sy + 4, (sx + bx) / 2.0 - 4, (sy + by) / 2.0, stroke=CRIMSON, stroke_width=1.4, marker_end='arrow-crimson')
-    svg.text(plot.x + 144, sy, t['steiner_lbl'], size=11.2, bold=True, anchor='end', fill=CRIMSON, box=plot, pad_x=8, text_group='tri_plot')
-    svg.text(plot.x + 144, sy + 16, t['steiner_val'], size=10.6, anchor='end', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
+    svg.line(plot.x + 174, sy + 2, (sx + bx) / 2.0 - 4, (sy + by) / 2.0, stroke=CRIMSON, stroke_width=1.4, marker_end='arrow-crimson')
+    svg.text(plot.x + 168, sy - 2, t['steiner_lbl'], size=11.0, bold=True, anchor='end', fill=CRIMSON, box=plot, pad_x=8, text_group='tri_plot')
+    svg.text(plot.x + 168, sy + 14, t['steiner_val'], size=10.5, anchor='end', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
 
     # Right callout 1: Interior observer z pointing from z out to right margin
-    svg.line(zx + 7, zy, plot.x + 340, zy, stroke=SAGE, stroke_width=1.4, marker_end='arrow-sage')
-    svg.text(plot.x + 346, zy - 3, t['interior_lbl'], size=11.2, bold=True, anchor='start', fill=SAGE, box=plot, pad_x=8, text_group='tri_plot')
-    svg.text(plot.x + 346, zy + 13, t['interior_val'], size=10.6, anchor='start', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
+    svg.line(zx + 7, zy, plot.x + 344, zy, stroke=SAGE, stroke_width=1.4, marker_end='arrow-sage')
+    svg.text(plot.x + 350, zy - 3, t['interior_lbl'], size=11.0, bold=True, anchor='start', fill=SAGE, box=plot, pad_x=8, text_group='tri_plot')
+    svg.text(plot.x + 350, zy + 13, t['interior_val'], size=10.5, anchor='start', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
 
     # Right callout 2: 2-edge tree reference
-    svg.text(plot.x + 346, sy + 20, t['tree_lbl'], size=10.8, bold=True, anchor='start', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
+    svg.text(plot.x + 350, sy + 18, t['tree_lbl'], size=10.8, bold=True, anchor='start', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
 
-    # Base summary line below B-C
-    svg.text(cx, by + 26, t['local_note'], size=10.6, anchor='middle', fill=SAGE, box=plot, pad_x=10, text_group='tri_plot')
+    # Base summary lines below B-C (strictly FS1 geometry)
+    svg.text(cx, by + 23, t['local_note1'], size=10.5, anchor='middle', fill=SAGE, box=plot, pad_x=8, text_group='tri_plot')
+    svg.text(cx, by + 40, t['local_note2'], size=10.5, anchor='middle', fill=MUTED, box=plot, pad_x=8, text_group='tri_plot')
 
     # Divider inside plot above threshold ruler
-    div_y = plot.y + 242
+    div_y = plot.y + 244
     svg.line(plot.x + 12, div_y, plot.x + plot.w - 12, div_y, stroke=BORDER, stroke_width=0.9)
 
     # 1D Threshold Ruler inside lower half of plot
-    svg.text(plot.x + 14, div_y + 22, t['ruler_title'], size=11.5, bold=True, fill=INK, box=plot, pad_x=14, text_group='tri_ruler')
+    svg.text(plot.x + 14, div_y + 22, t['ruler_title'], size=11.2, bold=True, fill=INK, box=plot, pad_x=12, text_group='tri_ruler')
 
     def rx(val: float) -> float:
-        return plot.x + 56.0 + (val - 1.35) * 465.0
+        return plot.x + 62.0 + (val - 1.35) * 485.0
 
     x_min = rx(1.35)
     x_coded = rx(1.50)
@@ -613,8 +635,8 @@ def draw_triangle_panel(svg: SvgBuilder, panel: Box, spec: dict, lang: str) -> N
     svg.rect(x_steiner, band_y, x_max - x_steiner, band_h, rx=2, fill=CRIMSON_TINT, stroke=CRIMSON, stroke_width=1.1, dash='4,3')
 
     # Band headers above band
-    svg.text((x_coded + x_steiner) / 2.0, band_y - 8, t['band_ok'], size=10.6, bold=True, anchor='middle', fill=SAGE, box=plot, pad_x=4, text_group='tri_ruler')
-    svg.text((x_steiner + x_max) / 2.0, band_y - 8, t['band_fail'], size=10.6, bold=True, anchor='middle', fill=CRIMSON, box=plot, pad_x=4, text_group='tri_ruler')
+    svg.text((x_coded + x_steiner) / 2.0, band_y - 8, t['band_ok'], size=10.5, bold=True, anchor='middle', fill=SAGE, box=plot, pad_x=4, text_group='tri_ruler')
+    svg.text((x_steiner + x_max) / 2.0, band_y - 8, t['band_fail'], size=10.5, bold=True, anchor='middle', fill=CRIMSON, box=plot, pad_x=4, text_group='tri_ruler')
 
     # Axis spine & tick marks
     axis_y = band_y + band_h / 2.0
@@ -631,8 +653,11 @@ def draw_triangle_panel(svg: SvgBuilder, panel: Box, spec: dict, lang: str) -> N
         svg.text(tx, band_y + band_h + 23, lbl1, size=10.8, bold=True, anchor='middle', fill=col, box=plot, pad_x=4, text_group='tri_ruler')
         svg.text(tx, band_y + band_h + 38, lbl2, size=10.5, anchor='middle', fill=MUTED, box=plot, pad_x=4, text_group='tri_ruler')
 
-    # Panel takeaway footer
-    svg.text(panel.x + 14, panel.y + panel.h - 16, t['takeaway'], size=11.0, bold=True, fill=INK, box=panel, pad_x=14, text_group='tri_foot')
+    svg.text(plot.x + 14, band_y + band_h + 62, t['kernel_note'], size=10.5, fill=MUTED, box=plot, pad_x=12, text_group='tri_ruler')
+
+    # Panel takeaway footer (separate FS1 caption)
+    svg.text(panel.x + 14, panel.y + panel.h - 33, t['takeaway1'], size=10.6, bold=True, fill=INK, box=panel, pad_x=14, text_group='tri_foot')
+    svg.text(panel.x + 14, panel.y + panel.h - 15, t['takeaway2'], size=10.6, fill=MUTED, box=panel, pad_x=14, text_group='tri_foot')
 
 
 def draw_pillar_card(svg: SvgBuilder, card: Box, cspec: dict, lang: str) -> None:
@@ -655,18 +680,18 @@ def draw_pillar_card(svg: SvgBuilder, card: Box, cspec: dict, lang: str) -> None
         box_name=f"{cspec['id']}_pill",
     )
     svg.text(pill.x + pill.w / 2.0, pill.y + 15, badge_text, size=10.6, bold=True, anchor='middle', fill=b_stroke, box=pill, pad_x=6, text_group=f"{cspec['id']}_hdr")
-    svg.text(card.x + 14, card.y + 25, cspec['title'], size=13.2, bold=True, fill=INK, box=card, pad_x=14, text_group=f"{cspec['id']}_hdr")
+    svg.text(card.x + 14, card.y + 25, cspec['title'], size=13.0, bold=True, fill=INK, box=card, pad_x=14, text_group=f"{cspec['id']}_hdr")
 
-    y0 = card.y + 52
+    y0 = card.y + 50
     for idx, (row_tone, prefix, body) in enumerate(cspec['lines']):
         ry = y0 + idx * 23
         col = SAGE if row_tone == 'sage' else CRIMSON if row_tone == 'crimson' else INK
         svg.circle(card.x + 20, ry - 4, 3.0, fill=col, stroke='none')
         px = card.x + 30
-        svg.text(px, ry, prefix, size=11.1, bold=True, fill=col, box=card, pad_x=12, text_group=f"{cspec['id']}_row_{idx}")
-        pw = conservative_text_width(prefix, 11.1, bold=True)
-        gap = 5.0 if lang == 'en' else 2.0
-        svg.text(px + pw + gap, ry, body, size=11.1, fill=INK, box=card, pad_x=12, text_group=f"{cspec['id']}_row_{idx}")
+        svg.text(px, ry, prefix, size=10.6, bold=True, fill=col, box=card, pad_x=12, text_group=f"{cspec['id']}_row_{idx}")
+        pw = conservative_text_width(prefix, 10.6, bold=True)
+        gap = 4.0 if lang == 'en' else 2.0
+        svg.text(px + pw + gap, ry, body, size=10.6, fill=INK, box=card, pad_x=12, text_group=f"{cspec['id']}_row_{idx}")
 
     div_y = card.y + card.h - 32
     svg.line(card.x + 14, div_y, card.x + card.w - 14, div_y, stroke=BORDER, stroke_width=0.7)
@@ -680,12 +705,12 @@ def build_svg(lang: str) -> str:
 
     # Header
     svg.text(mx, 34, s['title'], size=19.8, bold=True, fill=INK)
-    svg.text(mx, 56, s['subtitle'], size=11.4, fill=MUTED)
+    svg.text(mx, 56, s['subtitle'], size=11.0, fill=MUTED)
 
     # Main 2-column region
     main_y = 74.0
-    main_h = 492.0
-    left_w = 508.0
+    main_h = 564.0
+    left_w = 570.0
     col_gap = 16.0
     right_x = mx + left_w + col_gap
     right_w = W - mx - right_x
@@ -694,7 +719,7 @@ def build_svg(lang: str) -> str:
     draw_triangle_panel(svg, left_panel, s, lang)
 
     card_gap = 15.0
-    card_h = (main_h - 2.0 * card_gap) / 3.0  # 154.0
+    card_h = (main_h - 2.0 * card_gap) / 3.0  # 178.0
     for i, cspec in enumerate(s['cards']):
         cy = main_y + i * (card_h + card_gap)
         card = svg.rect(right_x, cy, right_w, card_h, rx=8, fill=WHITE, stroke=BORDER, peer_group='right_cards', box_name=cspec['id'])
@@ -702,7 +727,7 @@ def build_svg(lang: str) -> str:
 
     # Bottom Firewall Bar
     fw_y = main_y + main_h + 16.0
-    fw_h = 84.0
+    fw_h = 90.0
     fw_w = (W - 2 * mx - col_gap) / 2.0
 
     fw1 = svg.rect(mx, fw_y, fw_w, fw_h, rx=8, fill=CRIMSON_TINT, stroke=CRIMSON, stroke_width=1.1, peer_group='firewalls', box_name='fw1')

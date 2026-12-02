@@ -84,22 +84,74 @@ class FrontierFigure1Tests(unittest.TestCase):
 
     def test_verified_numbers_and_rule2_misses_present(self) -> None:
         en_svg = frontier_figure1.OUT_PATHS['en'].read_text(encoding='utf-8')
+        zh_svg = frontier_figure1.OUT_PATHS['zh'].read_text(encoding='utf-8')
         for token in (
             '1.500',
             '1.732',
             '2.000',
             'ResourceSpectrum',
+            '139 thms · 205 decls',
+            '98254984',
+            '636 consts',
+            '149 mods',
+            '10/10 -O tests',
+            'HasSemiringThreeAPRestriction',
+            'projWidth = P/2 = 3/2 (exact)',
+            'sharedDraw ≤ 3/2 (cond.',
+            'treeExp = 2',
+            'euclidDiam = 1',
+            '1 draw in [f+3/2, f+√3)',
+            'Viability.Kernel assumes 3/2/round',
             'Becoming.Catalytic*',
-            '0 axioms []',
+            '91 decls · 0 axioms []',
+            '813cfe3eac',
+            'CatalyticDiagonal (34) + CatalyticBlockViability (57)',
+            'catBuf_stride_two_symmetric_laxSim',
+            'SlackDist.nat',
+            'Epoch := True',
+            'staticNatProcess',
+            'Modal.Gfp = trace safety',
+            'oscRun R B',
+            'packing_sharpness_iff',
             '1/60 vs 43/60',
             '0/60 vs 57/60',
             '2/30 vs 21/30',
-            '4/60 (T=300)',
+            'H0 4/60=0.067 (T=300)',
             'p=0.0547',
+            'split-fiber obs model',
+            'Track B dir-max attenuation ≠ FS1 projWidth',
             'NEVER_CERTIFIED_BY_FINITE_LOGS',
             'ParamIndep.not_entails',
+            '(1) param independence',
+            '(2) witness law d v',
+            '(3) counter-param ¬ Target d v₀',
         ):
             self.assertIn(token, en_svg)
+
+        for zh_token in (
+            '139 定理 · 205 声明',
+            '98254984',
+            '91 声明 · 0 公理 []',
+            '813cfe3eac',
+            'catBuf_stride_two_symmetric_laxSim',
+            'SlackDist.nat',
+            'Epoch:=True',
+            'staticNatProcess',
+            'HasSemiringThreeAPRestriction',
+            'Viability.Kernel 分句假定每轮 3/2 补充',
+            'TV = 0 严格归因于分纤维观测模型',
+            'NEVER_CERTIFIED_BY_FINITE_LOGS',
+            'ParamIndep.not_entails',
+            '(1) 参数独立性',
+            '(2) 见证 law d v',
+            '(3) 同动力学反例参数 ¬ Target d v₀',
+        ):
+            self.assertIn(zh_token, zh_svg)
+
+        # Ensure stale SHAs/counts and conflated phrasing are gone
+        for stale in ('806a5e9b', 'a716df28', '124 thms', '58 thms', '77 decls', '0 marginal cost', 'TV = 0 / storage sublevels green'):
+            self.assertNotIn(stale, en_svg)
+            self.assertNotIn(stale, zh_svg)
 
 
 if __name__ == '__main__':
