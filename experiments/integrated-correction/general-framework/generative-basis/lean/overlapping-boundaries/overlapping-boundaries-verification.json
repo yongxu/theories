@@ -1,21 +1,24 @@
 {
   "status": "passed",
-  "utc": "20261202T133334.451665Z",
+  "utc": "20261202T140544.879245Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L1/L2-overlapping-boundaries",
   "package": "OverlappingBoundaries",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T133334.451665Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T140544.879245Z",
   "target_module": "OverlappingBoundaries",
   "bridge_module": "OverlappingBoundaries",
   "overlapping_boundaries_modules": [
     "OverlappingBoundaries.Core",
     "OverlappingBoundaries.DynamicsAndRegimes",
+    "OverlappingBoundaries.StoppingConflictCore",
+    "OverlappingBoundaries.StoppingConflictDynamics",
     "OverlappingBoundaries"
   ],
   "zero_axiom_modules": [
-    "OverlappingBoundaries.Core"
+    "OverlappingBoundaries.Core",
+    "OverlappingBoundaries.StoppingConflictCore"
   ],
   "compile_order": [
     "Becoming.Prelude",
@@ -238,6 +241,13 @@
     "ObservationalFidelity",
     "ConstructiveSynthesis.APSSelfGeneration",
     "OverlappingBoundaries.DynamicsAndRegimes",
+    "Becoming.ReadingSchedule",
+    "Becoming.ChoiceCountCapture",
+    "GenerativeViability.ReserveCoupledReading",
+    "GenerativeViability.HoldBeforeSteering",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "OverlappingBoundaries.StoppingConflictCore",
+    "OverlappingBoundaries.StoppingConflictDynamics",
     "OverlappingBoundaries"
   ],
   "source_paths": {
@@ -461,6 +471,13 @@
     "ObservationalFidelity": "observational-fidelity/ObservationalFidelity.lean",
     "ConstructiveSynthesis.APSSelfGeneration": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
     "OverlappingBoundaries.DynamicsAndRegimes": "overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean",
+    "Becoming.ReadingSchedule": "becoming/Becoming/ReadingSchedule.lean",
+    "Becoming.ChoiceCountCapture": "becoming/Becoming/ChoiceCountCapture.lean",
+    "GenerativeViability.ReserveCoupledReading": "generative-viability/GenerativeViability/ReserveCoupledReading.lean",
+    "GenerativeViability.HoldBeforeSteering": "generative-viability/GenerativeViability/HoldBeforeSteering.lean",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "OverlappingBoundaries.StoppingConflictCore": "overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
+    "OverlappingBoundaries.StoppingConflictDynamics": "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean",
     "OverlappingBoundaries": "overlapping-boundaries/OverlappingBoundaries.lean"
   },
   "source_sha256": {
@@ -684,915 +701,976 @@
     "ObservationalFidelity": "42fd70d26977c45ef5164cc68f10c6c0c6f65c9c06f5fa399748caab7f0000ea",
     "ConstructiveSynthesis.APSSelfGeneration": "ea52ff5ab184d3f95306f340d9860912949599f3b1efcda4462a3c3d0e739d52",
     "OverlappingBoundaries.DynamicsAndRegimes": "b82a5d4b750f156043c0a00c3f9791002b2b737b0056e49e714de992ea772b6a",
-    "OverlappingBoundaries": "cb667428dc8fdebea1c7536089ec631a5ef3a0e0bcf9f406bd89d26ba2366c25"
+    "Becoming.ReadingSchedule": "6e17f500af7d98540fd5a3afb6bd934cebb95e6441c58eab9350b5daf573ca3c",
+    "Becoming.ChoiceCountCapture": "5189a33a8304452975af1d99478a5e2d86539bbb031882640fbcf2658ce05205",
+    "GenerativeViability.ReserveCoupledReading": "54713625c2a7a4ed4b5c6f17a723e84d5d4638bd027ab5d64b5081044aded758",
+    "GenerativeViability.HoldBeforeSteering": "6e599121c4d94c9f7f67f8af65d7b19b96d3e14b2f7596dbf54eeb474553b342",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "fa01d1613f9580f4f5c9742b8e5c10a0f82c1fd71cc2c3b94ce767f0b93faedd",
+    "OverlappingBoundaries.StoppingConflictCore": "1a2f2a15d7e1243136ae4441966f4fc09f869347ba7c13411fa0e8035017134c",
+    "OverlappingBoundaries.StoppingConflictDynamics": "aa4dac6727b064d315f5aa753bfba510fca357b2b4461c23d5a37fc7feb25dd6",
+    "OverlappingBoundaries": "6e6ce2d89eb234693d3a463a5f9fe5129e6121d694ebaa10088cba28e6071d83"
   },
   "checker_sha256": {
-    "check_overlapping_boundaries.py": "100b8a54f1ef7f9edbba527a572522bfd19c54724a504793e9c3c228bd4f7cdd",
+    "check_overlapping_boundaries.py": "7107c50207a6cf0fac74dd62528fca4751b7f8321a73103f137f925c2f5bbf49",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
     "check_becoming.py": "0a2a885bc3dea5416a1f22008fac966a665d7cf82b84daf56de50e6c3ca89a4c",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "7a58fbe8a945acae6b7bdbe037c25cd529eabab0ad247071587a79ab9e8ef8db",
+  "runner_sha256": "17c54527ad7a11951cf66588a41da9207945c6c6cb64ef3562cff5df508bf9af",
   "source_commit": {
-    "main": "6684564c40a477530ce217844dd0cd6663e5a669",
+    "main": "9b5082fb9880c2deb047d8583ee572e51eeef6b0",
     "copied": [
       "OverlappingBoundaries.Core.lean",
       "OverlappingBoundaries.DynamicsAndRegimes.lean",
+      "OverlappingBoundaries.StoppingConflictCore.lean",
+      "OverlappingBoundaries.StoppingConflictDynamics.lean",
       "OverlappingBoundaries.lean",
       "check_overlapping_boundaries.py"
     ]
   },
-  "scope": "OverlappingBoundaries (Row OB1, L1/L2 join): OverlappingBoundaries.Core (0-axiom Init + Becoming.* + GenerativeViability.{Core,NonPossessiveSupport}: perceived vs. sustenance boundaries, blind sustenance overlap drain via Becoming.Flow.joint_excess_ends, over-wide symbolic code imposition vs. plurality via SharedCodes and NonPossessiveSupport, overlap feasibility & dimensional widening via DivisionAcrossConditions, relative-position zero-sum trap vs. jointly rising absolute viability via RelativePosition, and floor-gated open interfaces vs. predation); OverlappingBoundaries.DynamicsAndRegimes (Mathlib L2 join to OperationalSpace.Willems and ConstructiveSynthesis.APS: effective pushback gain k/(1+mu), friction separation between physical and frictionless symbolic overlaps, causal pass-through lowering gc2DeltaCrit and flipping repeated-game cooperation above threshold while preserving Firewall 2 coexistence_preserves_not_entails, and unified 4-regime synthesis); and the import-only root OverlappingBoundaries.",
+  "scope": "OverlappingBoundaries (Rows OB1 + OB2, L1/L2 join): OverlappingBoundaries.Core (0-axiom Init L1: perceived vs. sustenance boundaries, blind sustenance overlap drain via Becoming.Flow.joint_excess_ends, over-wide symbolic code imposition vs. plurality, overlap feasibility & dimensional widening via DivisionAcrossConditions, relative-position zero-sum trap vs. jointly rising absolute viability, and floor-gated open interfaces vs. predation); OverlappingBoundaries.DynamicsAndRegimes (Mathlib L2: pushback gain k/(1+mu), friction separation, causal pass-through lowering gc2DeltaCrit and flipping cooperation, 4-regime synthesis); OverlappingBoundaries.StoppingConflictCore (0-axiom Init L1 zhige: 3-way separation of unguarded vs. grim-trigger vs. reopening defense, security dilemma indistinguishability vs. legible defensiveness, inhibitory-hold de-escalation & revocable off-ramps, and asymmetric-power coalition/complementarity + Clearing Firewall-2 wall); OverlappingBoundaries.StoppingConflictDynamics (Mathlib L2 zhige: saturated deadband zhigePush eternal Viability.Kernel even when 1 < k1*k2, 1-step forgiving reopening APS equilibrium zhigeHoldVec above delta >= g/(1-gamma), and unified zhige synthesis); and the import-only root OverlappingBoundaries.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
       "version.log",
-      "OverlappingBoundaries.Core.log",
-      "OverlappingBoundaries.DynamicsAndRegimes.log",
+      "OverlappingBoundaries.StoppingConflictCore.log",
+      "OverlappingBoundaries.StoppingConflictDynamics.log",
       "OverlappingBoundaries.log",
-      "OverlappingBoundariesCoreAxiomAudit.log",
-      "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log",
+      "OverlappingBoundariesStoppingConflictCoreAxiomAudit.log",
+      "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log",
       "OverlappingBoundariesAxiomAudit.log",
-      "OverlappingBoundariesCoreSignatures.log",
-      "OverlappingBoundariesDynamicsAndRegimesSignatures.log",
+      "OverlappingBoundariesStoppingConflictCoreSignatures.log",
+      "OverlappingBoundariesStoppingConflictDynamicsSignatures.log",
       "OverlappingBoundariesSignatures.log",
-      "OverlappingBoundariesCoreEnvAudit.log",
-      "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log",
+      "OverlappingBoundariesStoppingConflictCoreEnvAudit.log",
+      "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log",
       "OverlappingBoundariesEnvAudit.log"
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PredicateIteration.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.World.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Continuation.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Admission.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.JointPlans.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Exclusion.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Weighted.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Decidedness.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ListFootprints.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.DivisionAcrossConditions.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Regions.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Retaining.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Clearing.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Metaethics.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.EvaluativeIndependence.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Significance.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.RelativePosition.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Recurrence.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Labelled.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Laws.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Joint.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Experiment.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Mechanism.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Unfolding.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Attraction.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Capture.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Branching.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Ideals.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Horizon.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Kernel.Diagonal.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Diagonal.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.LevelsRelated.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Interdependence.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Feedback.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Testing.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Selection.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Learning.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Description.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Refinement.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Identification.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Histories.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Likeness.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Distinguishing.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Lasting.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Parting.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Onward.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.LawAlongRun.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Extension.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Lexical.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Bundles.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Identity.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Persistence.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ContinuedClasses.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.EventualWidening.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ReachableRanges.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Response.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.TimedResponse.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Undecided.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Junctures.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Seeking.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Learnable.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.HistoryLanguages.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.HistoryIdeals.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Verification.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PaceCore.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SeekingRuns.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Enough.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.LimitVerification.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.LearnableRuns.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.LumpingCore.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.LearningRuns.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Commuting.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Segmentation.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.CrossSituational.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "InquirySufficiency.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Inquiry.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Assurance.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Countdown.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Retrodiction.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Gated.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Copying.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Readout.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Courses.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Premises.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Openness.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Resolution.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Entropy.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Imbalance.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.OpeningCarrier.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Novelty.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Gain.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.IdentificationRuns.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SharedCodes.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Settling.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.LastChange.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.BandRest.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.RegimeMargin.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Sampling.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.MultiScaleViability.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.OpenComposition.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.BoundedSignificance.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ValuationFrames.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Correspondence.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Descent.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Standpoints.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Boundaries.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SelectionTerm.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Integers.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Reproduction.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SelectionLevels.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.GroupEnding.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Weightings.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.StrainWorldCore.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Counterfactual.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ProjectedLaws.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.RelSpan.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.CausalAbstraction.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.OplaxHistory.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.DownstreamFirewall.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.CausalConeDownstream.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.StrainWorldConeBridge.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.RuleCapture.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ClosedCapture.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Pace.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Joining.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Granularity.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Keeping.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.JointKeeping.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.WayStepCore.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PacedStock.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.EndogenousDetectionRace.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.EndogenousHeadroomDP.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ShownOrder.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Typicality.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ConditionalWeights.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Blanket.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Narrowing.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ReadingLoop.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.RevisionRoutes.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.RevisionPlans.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.HeldForReading.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PremiseRecognition.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.HandoffOptionEntry.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PolyCompositionCore.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.OpenEndedComposition.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PulseSiteCapDiscovery.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.DynamicSiteCapDiscovery.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.IntegerOrder.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Acceptance.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ControlKernel.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.GuardHorizon.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Stock.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Revision.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.OpenedCorrection.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "GenerativeViability.Core.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Frontier.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.FrontierWorlds.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "GenerativeViability.NonPossessiveSupport.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundaries.Core.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "OperationalSpace.RealScale.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "OperationalSpace.WillemsDissipative.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "FiniteProbKrylov.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.RuleShaping.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PoolFromCourse.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SelectionGap.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SelectionPoolCore.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SelectionPool.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SelectionReach.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.DrawnBeyond.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Optimum.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.CoupledDrawers.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Propagation.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Regulation.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.SetPointOptimum.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.FreeEnergyGuarantees.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Composition.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.AdaptiveLoops.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "AlignmentReals.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.ContingentPlans.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Actuation.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.TreeSearch.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.FaultEnvelopes.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Transactions.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.Reconfiguration.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.PolyComposition.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "Becoming.OplaxHistoryBridges.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "ObservationalFidelity.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       },
       "ConstructiveSynthesis.APSSelfGeneration.log": {
-        "utc": "20261202T132936.623765Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T132936.623765Z"
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundaries.DynamicsAndRegimes.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "Becoming.ReadingSchedule.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "Becoming.ChoiceCountCapture.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "GenerativeViability.ReserveCoupledReading.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "GenerativeViability.HoldBeforeSteering.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundariesCoreAxiomAudit.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundariesCoreSignatures.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundariesDynamicsAndRegimesSignatures.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundariesCoreEnvAudit.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
+      },
+      "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log": {
+        "utc": "20261202T135822.668281Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T135822.668281Z"
       }
     },
     "keys": {
@@ -1816,33 +1894,46 @@
       "ObservationalFidelity.log": "61bc11c57b618c7e9efa48cdd4fbec4ac7590b35d90120f18b69b59284f6b065",
       "ConstructiveSynthesis.APSSelfGeneration.log": "1a612d0d9f8839f1abaf3e7e8a46981b87d90644cc5fbacc319fb498aa0494f9",
       "OverlappingBoundaries.DynamicsAndRegimes.log": "6a4c3bec494dd5857e2a2977c194e3698793034d44ab74d716d64b60dae43e92",
-      "OverlappingBoundaries.log": "8cd33ce371d49889703edcad08096a95250eb2c54ec86527149b4a1160b16a1a",
+      "Becoming.ReadingSchedule.log": "04208c8c0090893c69fdf171ff75f8f8d6c61efe088733a7ea9056f96b1a1571",
+      "Becoming.ChoiceCountCapture.log": "69a988ad94186cddad85a7b07ff546f7a975d4ee511f54ae6a3a034b515e514a",
+      "GenerativeViability.ReserveCoupledReading.log": "cea3e16c0f06628651fb5bbc1c13a1e04d229b651d4811b5ee6ad65b83201139",
+      "GenerativeViability.HoldBeforeSteering.log": "fdb6061037a4a81de6e81607d0ebdb10245e0186f20fad812650d82962eccbc6",
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": "935eab0b14c575f8e4216cca37f4f7d9a6f7c265e5c1f84fd749255f5ee55cc6",
+      "OverlappingBoundaries.StoppingConflictCore.log": "eb19c830dc4b239b1ac7345550b818bdb26f569c71ff4d2b40182fee7a7e6fe2",
+      "OverlappingBoundaries.StoppingConflictDynamics.log": "a063750750b5969898b31c9cd80fd6615542747d9de135de52c5e035a384d5ee",
+      "OverlappingBoundaries.log": "874b01b286e10567728416a664c7e90aa85ecb4d612bc357a0cbd16035ed6c2b",
       "OverlappingBoundariesCoreAxiomAudit.log": "1d15778095bff601c58ced8010c7f474ce3c06a1f57a5c9f1f50299e41669566",
       "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log": "3824a0fbdc7373d071cda674c391848d4424f2ce8ecf42c84363f36b8dde6570",
-      "OverlappingBoundariesAxiomAudit.log": "68ef6081b7e7bb24d9364d74e889e3d47abfb55342db87c6a95298cde77e6956",
+      "OverlappingBoundariesStoppingConflictCoreAxiomAudit.log": "ca38c15fd81f739dc4559cfdf47709abaae40ac673e6e074078d2ebd686b3f69",
+      "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log": "bbbc14a4cbf7d7f4d4af2cb4c6aa9b214ff4bcbb704cb97e073ed965d0310411",
+      "OverlappingBoundariesAxiomAudit.log": "64ef863c3c95458b2a9e4734f364d10d80bc0b8df3a6af5477e0462f6dd31c82",
       "OverlappingBoundariesCoreSignatures.log": "75a0a45e3bd497c325d4f1091356655fde05133d1f1bd6120d0bd850ee51e5a8",
       "OverlappingBoundariesDynamicsAndRegimesSignatures.log": "1b8d6323a7e1f817aefbec4a5848c21a5e1ac7ad10af868860ed7655098d3f8d",
-      "OverlappingBoundariesSignatures.log": "fdd43dd8344168e16d39cbf5e2d11f30b43f9984c684426e5bf1f87a52aa27c9",
+      "OverlappingBoundariesStoppingConflictCoreSignatures.log": "1a79f0c76a94506d5472dc9a3bf168f3f41ed17eb863f9b0bc8fe606879d1911",
+      "OverlappingBoundariesStoppingConflictDynamicsSignatures.log": "31e225ee92a19281e5bddb8087711e4dae7341583de7a6f1f4fbd74f8759ac69",
+      "OverlappingBoundariesSignatures.log": "cd91367996d5fa3322043e18923c2014fa3ae2a709f689eedfef65f8594e4380",
       "OverlappingBoundariesCoreEnvAudit.log": "f947faeaee875534854ac44f579b34d75c56bb1dbd32e932c7142abc8ebb0123",
       "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log": "a2626975485a2823cb550399baa1210194e1a59127e55d8b92d4fe7da835a9a0",
-      "OverlappingBoundariesEnvAudit.log": "6da34aef108050116a932ee0bdd1ed437492a6cc3f42a4abb487291d2453e4f6"
+      "OverlappingBoundariesStoppingConflictCoreEnvAudit.log": "98775da40a0feb88752d6ebb6180ca4bc65f7e40b82ac84e35c3ed914d47c35f",
+      "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log": "406f590a9cfc0f2ed937ebc3907173561d1820ad1e81a1cadd1d0427adc75ee1",
+      "OverlappingBoundariesEnvAudit.log": "fc49c36804f1687b8ba9706461c4354b75f5905842169e1d6c7bbac736046115"
     },
     "seconds": {
-      "version.log": 0.057,
-      "OverlappingBoundaries.Core.log": 0.787,
-      "OverlappingBoundaries.DynamicsAndRegimes.log": 16.697,
-      "OverlappingBoundaries.log": 12.189,
-      "OverlappingBoundariesCoreAxiomAudit.log": 0.977,
-      "OverlappingBoundariesDynamicsAndRegimesAxiomAudit.log": 12.205,
-      "OverlappingBoundariesAxiomAudit.log": 4.616,
-      "OverlappingBoundariesCoreSignatures.log": 1.044,
-      "OverlappingBoundariesDynamicsAndRegimesSignatures.log": 12.237,
-      "OverlappingBoundariesSignatures.log": 4.616,
-      "OverlappingBoundariesCoreEnvAudit.log": 1.997,
-      "OverlappingBoundariesDynamicsAndRegimesEnvAudit.log": 12.9,
-      "OverlappingBoundariesEnvAudit.log": 5.105
+      "version.log": 0.059,
+      "OverlappingBoundaries.StoppingConflictCore.log": 0.653,
+      "OverlappingBoundaries.StoppingConflictDynamics.log": 6.036,
+      "OverlappingBoundaries.log": 4.446,
+      "OverlappingBoundariesStoppingConflictCoreAxiomAudit.log": 0.737,
+      "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log": 4.491,
+      "OverlappingBoundariesAxiomAudit.log": 4.308,
+      "OverlappingBoundariesStoppingConflictCoreSignatures.log": 0.758,
+      "OverlappingBoundariesStoppingConflictDynamicsSignatures.log": 4.491,
+      "OverlappingBoundariesSignatures.log": 4.338,
+      "OverlappingBoundariesStoppingConflictCoreEnvAudit.log": 1.672,
+      "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log": 4.997,
+      "OverlappingBoundariesEnvAudit.log": 4.755
     },
-    "wall_seconds": 36.752
+    "wall_seconds": 17.692
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -10297,6 +10388,30 @@
     ],
     "ConstructiveSynthesis.APSSelfGeneration": [
       "constructive-synthesis/constructive-synthesis-verification.json"
+    ],
+    "Becoming.ReadingSchedule": [
+      "becoming/becoming-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "generative-viability/generative-viability-verification.json"
+    ],
+    "Becoming.ChoiceCountCapture": [
+      "becoming/becoming-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json"
+    ],
+    "GenerativeViability.ReserveCoupledReading": [
+      "generative-viability/generative-viability-verification.json"
+    ],
+    "GenerativeViability.HoldBeforeSteering": [
+      "generative-viability/generative-viability-verification.json"
+    ],
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": [
+      "concern-emergence/concern-emergence-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json"
     ]
   },
   "not_audited_by_name": {
@@ -10319,6 +10434,22 @@
     },
     "OverlappingBoundaries.DynamicsAndRegimes": {
       "module_constants": 67,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "OverlappingBoundaries.StoppingConflictCore": {
+      "module_constants": 37,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 0,
+      "axioms": []
+    },
+    "OverlappingBoundaries.StoppingConflictDynamics": {
+      "module_constants": 16,
       "source_private_declarations": 0,
       "compiler_private_constants": 0,
       "axioms": [
@@ -10589,6 +10720,222 @@
       "kernel_checked": true
     },
     {
+      "module": "OverlappingBoundaries.StoppingConflictCore",
+      "layer": "L1-zero-axiom",
+      "allowed_axioms": [],
+      "theorems": 9,
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "OverlappingBoundaries.DefenseMode"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.peaceTarget"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.grimTriggerWarStep"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.grimTriggerWarProcess"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.grimWarStaticGuard"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.grimTriggerWar_guard_inv"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.permanentWar_absorbing"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.grimTriggerWar_loses_openFuture"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.zhigeReopeningStep"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.zhigeReopeningProcess"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.zhigeReopening_never_war"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.zhigeReopening_preserves_openFuture"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.stopping_conflict_three_way_separation_l1"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.security_dilemma_indistinguishability_and_legible_defense"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.deescalation_via_inhibitory_hold_and_revocable_offramp"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.asymmetric_power_coalition_complementarity_and_firewall"
+        }
+      ],
+      "axiom_dependencies": {
+        "OverlappingBoundaries.DefenseMode": [],
+        "OverlappingBoundaries.peaceTarget": [],
+        "OverlappingBoundaries.grimTriggerWarStep": [],
+        "OverlappingBoundaries.grimTriggerWarProcess": [],
+        "OverlappingBoundaries.grimWarStaticGuard": [],
+        "OverlappingBoundaries.grimTriggerWar_guard_inv": [],
+        "OverlappingBoundaries.permanentWar_absorbing": [],
+        "OverlappingBoundaries.grimTriggerWar_loses_openFuture": [],
+        "OverlappingBoundaries.zhigeReopeningStep": [],
+        "OverlappingBoundaries.zhigeReopeningProcess": [],
+        "OverlappingBoundaries.zhigeReopening_never_war": [],
+        "OverlappingBoundaries.zhigeReopening_preserves_openFuture": [],
+        "OverlappingBoundaries.stopping_conflict_three_way_separation_l1": [],
+        "OverlappingBoundaries.security_dilemma_indistinguishability_and_legible_defense": [],
+        "OverlappingBoundaries.deescalation_via_inhibitory_hold_and_revocable_offramp": [],
+        "OverlappingBoundaries.asymmetric_power_coalition_complementarity_and_firewall": []
+      },
+      "environment_constants": 37,
+      "kernel_checked": true
+    },
+    {
+      "module": "OverlappingBoundaries.StoppingConflictDynamics",
+      "layer": "L2-overlapping-boundaries",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorems": 8,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.zhigePush"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.abs_zhigePush_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.zhigePush_eq_zero_of_abs_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.zhigePush_deters_of_gt"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.zhigeCoupledProcess"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.zhigeHoldVec"
+        },
+        {
+          "kind": "def",
+          "name": "OverlappingBoundaries.zhigeReopenDeltaCrit"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.gc2DeltaCrit_lt_zhigeReopenDeltaCrit"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.zhigeReopen_threshold_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.forgiving_zhige_reopening_in_selfGenSet"
+        },
+        {
+          "kind": "theorem",
+          "name": "OverlappingBoundaries.zhige_stopping_conflict_synthesis"
+        }
+      ],
+      "axiom_dependencies": {
+        "OverlappingBoundaries.zhigePush": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.abs_zhigePush_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.zhigePush_eq_zero_of_abs_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.zhigePush_deters_of_gt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.zhigeCoupledProcess": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.zhigeHoldVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.zhigeReopenDeltaCrit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.gc2DeltaCrit_lt_zhigeReopenDeltaCrit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.zhigeReopen_threshold_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.forgiving_zhige_reopening_in_selfGenSet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OverlappingBoundaries.zhige_stopping_conflict_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 16,
+      "kernel_checked": true
+    },
+    {
       "module": "OverlappingBoundaries",
       "layer": "L2-overlapping-boundaries",
       "allowed_axioms": [
@@ -10623,6 +10970,7 @@
     "Becoming.CausalAbstraction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.CausalConeDownstream.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Change.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.ChoiceCountCapture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Clearing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ClosedCapture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.CommonResponse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10753,6 +11101,7 @@
     "Becoming.PulseSiteCapDiscovery.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ReachableRanges.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ReadingLoop.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.ReadingSchedule.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Readout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Reconfiguration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Recurrence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10813,10 +11162,13 @@
     "Becoming.Witnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.World.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.APSSelfGeneration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeCore.log": "eae342f61e22744208cddbc5144ff1f5b58b3849a5a827563fb58e65833a3257",
     "GenerativeViability.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "GenerativeViability.HoldBeforeSteering.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeViability.NonPossessiveSupport.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "GenerativeViability.ReserveCoupledReading.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InquirySufficiency.log": "34c3b77a268784c2e82a9b368559c1a5ac2ee7c1f32f776b6d03110dbeb4ddf0",
     "ObservationalFidelity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.RealScale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10825,7 +11177,11 @@
     "OverlappingBoundaries.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OverlappingBoundaries.DynamicsAndRegimes.lean": "b82a5d4b750f156043c0a00c3f9791002b2b737b0056e49e714de992ea772b6a",
     "OverlappingBoundaries.DynamicsAndRegimes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OverlappingBoundaries.lean": "cb667428dc8fdebea1c7536089ec631a5ef3a0e0bcf9f406bd89d26ba2366c25",
+    "OverlappingBoundaries.StoppingConflictCore.lean": "1a2f2a15d7e1243136ae4441966f4fc09f869347ba7c13411fa0e8035017134c",
+    "OverlappingBoundaries.StoppingConflictCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlappingBoundaries.StoppingConflictDynamics.lean": "aa4dac6727b064d315f5aa753bfba510fca357b2b4461c23d5a37fc7feb25dd6",
+    "OverlappingBoundaries.StoppingConflictDynamics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlappingBoundaries.lean": "6e6ce2d89eb234693d3a463a5f9fe5129e6121d694ebaa10088cba28e6071d83",
     "OverlappingBoundaries.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OverlappingBoundariesAxiomAudit.lean": "4db4611a49454d1a39822489434eee9f18d1826228221d04065f6e875a1542b6",
     "OverlappingBoundariesAxiomAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -10845,8 +11201,20 @@
     "OverlappingBoundariesEnvAudit.log": "370906f9ca2db1054638bdfec64c3622d9fccb9328ede93e7ad69c45c2c9d1fa",
     "OverlappingBoundariesSignatures.lean": "4db4611a49454d1a39822489434eee9f18d1826228221d04065f6e875a1542b6",
     "OverlappingBoundariesSignatures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlappingBoundariesStoppingConflictCoreAxiomAudit.lean": "9a114219c73d22461c2220d46db72e206e98fca8c9205ce9457aebb1eb2b4be3",
+    "OverlappingBoundariesStoppingConflictCoreAxiomAudit.log": "91abc14d1f5110d13bd0dc656345bac45d416858e2ab9d3e3ed865cfcdd33323",
+    "OverlappingBoundariesStoppingConflictCoreEnvAudit.lean": "26f43f67cd286fb6c6a8969dc5a626868ab2544a0b622fb41ff1ab3d2ac3598e",
+    "OverlappingBoundariesStoppingConflictCoreEnvAudit.log": "d847c7d9cde4244727a6160a7453efee475a9b0e0fc8bced2eb3f69857923a40",
+    "OverlappingBoundariesStoppingConflictCoreSignatures.lean": "42d21807be1d28dd2f104055372d087e169303a693d95b3ab93a968816e45f9a",
+    "OverlappingBoundariesStoppingConflictCoreSignatures.log": "361e29fdbb23ce7c7518be6b4e773ae7e6631b5581614781b27825bb33462be6",
+    "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.lean": "fe3e796e22e67f512dbb977facad15cd3e38af1fd2d72b287561ceb63cad1082",
+    "OverlappingBoundariesStoppingConflictDynamicsAxiomAudit.log": "dfb5c007beef5843cdbefb97932691f3e98ee345fe95d906407ae4b2b60b1e66",
+    "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.lean": "e7cef0799d4c92f5951b360547ed8f95c1e5e4a6a8b7f13785beb83ec1e4fb4a",
+    "OverlappingBoundariesStoppingConflictDynamicsEnvAudit.log": "3b9747d1ffbc2ffaf894b1908e779720d066ba1e01cfe2ad732c539536eeabb8",
+    "OverlappingBoundariesStoppingConflictDynamicsSignatures.lean": "7c2b469ccc1efe24f0f608f27915f1a955b250c6b977558cd61e75fe9be65ce4",
+    "OverlappingBoundariesStoppingConflictDynamicsSignatures.log": "884ba67d8a5f31419fee2890f19970efa5e6f4ac3eb2135b8c92d9ab50a3ff8c",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_overlapping_boundaries.py": "100b8a54f1ef7f9edbba527a572522bfd19c54724a504793e9c3c228bd4f7cdd",
+    "check_overlapping_boundaries.py": "7107c50207a6cf0fac74dd62528fca4751b7f8321a73103f137f925c2f5bbf49",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

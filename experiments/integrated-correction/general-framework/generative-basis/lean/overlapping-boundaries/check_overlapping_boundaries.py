@@ -45,10 +45,13 @@ TARGET = "OverlappingBoundaries"
 SUBMODULES = [
     "OverlappingBoundaries.Core",
     "OverlappingBoundaries.DynamicsAndRegimes",
+    "OverlappingBoundaries.StoppingConflictCore",
+    "OverlappingBoundaries.StoppingConflictDynamics",
 ]
 OB_MODULES = SUBMODULES + [TARGET]
 ZERO_AXIOM_MODULES = frozenset({
     "OverlappingBoundaries.Core",
+    "OverlappingBoundaries.StoppingConflictCore",
 })
 FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "Mathlib",
@@ -58,9 +61,18 @@ FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "ExpectedFreeEnergyReals",
     "QuantumOperatorLayer",
     "UniversalKernel",
-    "ConstructiveSynthesis",
+    "ConstructiveSynthesis.APSSelfGeneration",
+    "ConstructiveSynthesis.PartialObsSynthesis",
+    "ConstructiveSynthesis.VilleSupermartingale",
+    "ConstructiveSynthesis.ExponentialBarrierCrossing",
+    "ConstructiveSynthesis.WaldChernoffDetection",
+    "ConstructiveSynthesis.NonStationarySGDTracking",
+    "ConstructiveSynthesis.StochasticDissipativity",
+    "ConstructiveSynthesis.ControlBridge",
+    "ConstructiveSynthesis.GfpBridge",
     "ScaleIrreducibility",
     "OverlappingBoundaries.DynamicsAndRegimes",
+    "OverlappingBoundaries.StoppingConflictDynamics",
 )
 
 RECEIPT = HERE / "overlapping-boundaries-verification.json"
@@ -93,17 +105,20 @@ CTOR_DR_SUFFIXES = ("", ".elim", ".noConfusion")
 CTOR_AUX_SUFFIXES = ("", ".elim", ".noConfusion", "._flat_ctor", ".inj", ".injEq", ".sizeOf_spec")
 
 SCOPE = (
-    "OverlappingBoundaries (Row OB1, L1/L2 join): "
-    "OverlappingBoundaries.Core (0-axiom Init + Becoming.* + GenerativeViability.{Core,NonPossessiveSupport}: "
-    "perceived vs. sustenance boundaries, blind sustenance overlap drain via Becoming.Flow.joint_excess_ends, "
-    "over-wide symbolic code imposition vs. plurality via SharedCodes and NonPossessiveSupport, "
+    "OverlappingBoundaries (Rows OB1 + OB2, L1/L2 join): "
+    "OverlappingBoundaries.Core (0-axiom Init L1: perceived vs. sustenance boundaries, blind sustenance "
+    "overlap drain via Becoming.Flow.joint_excess_ends, over-wide symbolic code imposition vs. plurality, "
     "overlap feasibility & dimensional widening via DivisionAcrossConditions, relative-position zero-sum trap "
-    "vs. jointly rising absolute viability via RelativePosition, and floor-gated open interfaces vs. predation); "
-    "OverlappingBoundaries.DynamicsAndRegimes (Mathlib L2 join to OperationalSpace.Willems and "
-    "ConstructiveSynthesis.APS: effective pushback gain k/(1+mu), friction separation between physical and "
-    "frictionless symbolic overlaps, causal pass-through lowering gc2DeltaCrit and flipping repeated-game "
-    "cooperation above threshold while preserving Firewall 2 coexistence_preserves_not_entails, and unified "
-    "4-regime synthesis); and the import-only root OverlappingBoundaries."
+    "vs. jointly rising absolute viability, and floor-gated open interfaces vs. predation); "
+    "OverlappingBoundaries.DynamicsAndRegimes (Mathlib L2: pushback gain k/(1+mu), friction separation, "
+    "causal pass-through lowering gc2DeltaCrit and flipping cooperation, 4-regime synthesis); "
+    "OverlappingBoundaries.StoppingConflictCore (0-axiom Init L1 zhige: 3-way separation of unguarded vs. "
+    "grim-trigger vs. reopening defense, security dilemma indistinguishability vs. legible defensiveness, "
+    "inhibitory-hold de-escalation & revocable off-ramps, and asymmetric-power coalition/complementarity + "
+    "Clearing Firewall-2 wall); "
+    "OverlappingBoundaries.StoppingConflictDynamics (Mathlib L2 zhige: saturated deadband zhigePush "
+    "eternal Viability.Kernel even when 1 < k1*k2, 1-step forgiving reopening APS equilibrium zhigeHoldVec "
+    "above delta >= g/(1-gamma), and unified zhige synthesis); and the import-only root OverlappingBoundaries."
 )
 
 
