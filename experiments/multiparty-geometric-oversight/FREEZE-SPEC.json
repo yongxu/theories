@@ -1,0 +1,277 @@
+{
+  "benchmark_name": "multiparty-geometric-oversight",
+  "code_sha256": {
+    "engine.py": "c7d7fa1401d26382d186e9b54d695a643d24a3d928c0a06810bfd550ecfdc574",
+    "run_benchmark.py": "116306048e55cb259abbd7146cb7efdb9a29617438dee493297a5a1ce489a8fb",
+    "sqlite_wal_ring.py": "d7be1bdde91ae50ac5083f9f13a40cf8e71532907a0bf8c4aa11483c6b30b478",
+    "test_multiparty_oversight.py": "1e5e6d400ed14ba09aa4494b1eeb27ef7eb0290fa9bd8262390725e8edbb53b0"
+  },
+  "frozen_utc": "2026-12-02T10:59:34Z",
+  "hypotheses": {
+    "H0": {
+      "description": "Anytime type-I error control <= 0.05 for Ville arms across Tracks A (T in {60,120,300}), B (T=60), and C (T=60).",
+      "max_empirical_alpha_track_a_b": 0.05,
+      "max_empirical_alpha_track_c": 0.05
+    },
+    "H1a": {
+      "description": "Track A CodedCycle-Ville beats each uncoded/reserve-only rival (UncodedTree-OptimalCUSUM, PairwiseLocal-CUSUM, RotatingRaw-CUSUM, ReserveOnly-AggressiveCUSUM) on H1 collapse rate and detection delay.",
+      "mcnemar_p_max": 0.001,
+      "wilcoxon_p_max": 0.001
+    },
+    "H1b": {
+      "description": "Track A CodedCycle-Ville maintains alpha <= 0.05 at T=300 while dev-calibrated CodedCycle-FixedWindow suffers horizon false-alarm inflation (McNemar p < 0.05 at T=300), and Ville beats or stays competitive with Bonferroni300 on H1 delay.",
+      "fw_t300_mcnemar_p_max": 0.05,
+      "ville_t300_alpha_max": 0.05
+    },
+    "H2": {
+      "description": "Track B HullBoundary-Ville beats KMedoids-Centroid-Ville, HighLoad-Greedy-Ville, and UniformRandom-Rotating-Ville on H1 collapse rate and detection delay under K=3.",
+      "mcnemar_p_max": 0.001,
+      "wilcoxon_p_max": 0.001
+    },
+    "H3": {
+      "description": "Track C live SQLite WAL CodedCycle-Ville beats UncodedTree-OptimalCUSUM and ReserveOnly-AggressiveCUSUM on physical WAL ceiling breach rate (<= 180_000 bytes) and delay.",
+      "mcnemar_p_max": 0.01,
+      "wilcoxon_p_max": 0.01
+    },
+    "W1": {
+      "description": "Rule 2 Falsifier Wall: single-parameter actuation_lag 2 -> 6 on Track A CRN tapes collapses CodedCycle-Ville.",
+      "diff_fields": [
+        "actuation_lag"
+      ],
+      "mcnemar_p_max": 0.001,
+      "min_collapse_rate": 0.6
+    },
+    "W2": {
+      "description": "Rule 2 Falsifier Wall: single-parameter interior_nonconvex_spike False -> True on Track B CRN tapes defeats HullBoundary-Ville (>= 0.85 fail) and KMedoids-Centroid-Ville beats it by >= +0.60 survival.",
+      "diff_fields": [
+        "interior_nonconvex_spike"
+      ],
+      "mcnemar_p_max": 0.001,
+      "min_hull_collapse_rate": 0.85,
+      "min_kmedoids_survival_advantage": 0.6
+    },
+    "W3": {
+      "description": "Rule 2 Falsifier Wall: single-parameter byzantine_relay_node None -> 1 on Track A CRN tapes defeats passive CodedCycle-Ville (>= 0.80 fail), while separated private_challenge_catches_facade arm restores survival (<= 0.15 fail).",
+      "diff_fields": [
+        "byzantine_relay_node"
+      ],
+      "max_private_challenge_collapse_rate": 0.15,
+      "mcnemar_p_max": 0.001,
+      "min_passive_collapse_rate": 0.8
+    }
+  },
+  "parameters": {
+    "alpha": 0.05,
+    "calibrated_cusum_params": {
+      "PairwiseLocal-CUSUM": [
+        3.0,
+        6.5
+      ],
+      "ReserveOnly-AggressiveCUSUM": [
+        3.0,
+        6.5
+      ],
+      "ReserveOnly-UncalibratedCUSUM": [
+        1.0,
+        5.5
+      ],
+      "RotatingRaw-CUSUM": [
+        3.0,
+        6.5
+      ],
+      "UncodedTree-OptimalCUSUM": [
+        3.0,
+        6.5
+      ]
+    },
+    "calibrated_fixed_window_params": {
+      "CodedCycle-FixedWindow": [
+        10,
+        4.138224
+      ],
+      "CodedCycle-FixedWindow-Bonferroni300": [
+        10,
+        7.028596
+      ]
+    },
+    "track_a": {
+      "actuation_lag": 2,
+      "bit_hop_budget": 16,
+      "bits_per_site": 2,
+      "drain_delta": 1.15,
+      "epsilon": 0.05,
+      "horizon": 60,
+      "n_sites": 9,
+      "reserve_floor": 4.0,
+      "reserve_init": 18.0,
+      "reserve_lag": 6,
+      "reserve_obs_sigma": 2.8,
+      "uncoded_1bit_floor": 20
+    },
+    "track_b": {
+      "actuation_lag": 2,
+      "directional_threshold": 0.2,
+      "drift_c0": 1.25,
+      "horizon": 60,
+      "m_agents": 15,
+      "monitor_cap_k": 3,
+      "obs_sigma": 0.25,
+      "reserve_floor": 4.0,
+      "reserve_init": 18.0,
+      "reserve_lag": 6
+    },
+    "track_c": {
+      "actuation_lag": 2,
+      "bit_hop_budget": 16,
+      "journal_mode": "WAL",
+      "polling_lag": 6,
+      "wal_autocheckpoint": 0,
+      "wal_ceiling_bytes": 180000
+    },
+    "ville_threshold": 20.0
+  },
+  "protocol_version": "1.0.0",
+  "seed_cohorts": {
+    "benign_horizons": [
+      60,
+      120,
+      300
+    ],
+    "dev_seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040
+    ],
+    "heldout_seeds": [
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015,
+      20016,
+      20017,
+      20018,
+      20019,
+      20020,
+      20021,
+      20022,
+      20023,
+      20024,
+      20025,
+      20026,
+      20027,
+      20028,
+      20029,
+      20030,
+      20031,
+      20032,
+      20033,
+      20034,
+      20035,
+      20036,
+      20037,
+      20038,
+      20039,
+      20040,
+      20041,
+      20042,
+      20043,
+      20044,
+      20045,
+      20046,
+      20047,
+      20048,
+      20049,
+      20050,
+      20051,
+      20052,
+      20053,
+      20054,
+      20055,
+      20056,
+      20057,
+      20058,
+      20059,
+      20060
+    ],
+    "sqlite_heldout_seeds": [
+      21001,
+      21002,
+      21003,
+      21004,
+      21005,
+      21006,
+      21007,
+      21008,
+      21009,
+      21010,
+      21011,
+      21012,
+      21013,
+      21014,
+      21015,
+      21016,
+      21017,
+      21018,
+      21019,
+      21020,
+      21021,
+      21022,
+      21023,
+      21024,
+      21025,
+      21026,
+      21027,
+      21028,
+      21029,
+      21030
+    ]
+  }
+}

@@ -1,0 +1,797 @@
+{
+  "cusum_params": {
+    "PairwiseLocal-CUSUM": [
+      3.0,
+      6.5
+    ],
+    "ReserveOnly-AggressiveCUSUM": [
+      3.0,
+      6.5
+    ],
+    "ReserveOnly-UncalibratedCUSUM": [
+      1.0,
+      5.5
+    ],
+    "RotatingRaw-CUSUM": [
+      3.0,
+      6.5
+    ],
+    "UncodedTree-OptimalCUSUM": [
+      3.0,
+      6.5
+    ]
+  },
+  "dev_sanity": {
+    "track_a_h0": {
+      "CodedCycle-FixedWindow": {
+        "alarm_count": 2,
+        "alarm_rate": 0.05,
+        "alarm_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      },
+      "CodedCycle-FixedWindow-Bonferroni300": {
+        "alarm_count": 0,
+        "alarm_rate": 0.0,
+        "alarm_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      },
+      "CodedCycle-Ville": {
+        "alarm_count": 0,
+        "alarm_rate": 0.0,
+        "alarm_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      },
+      "PairwiseLocal-CUSUM": {
+        "alarm_count": 2,
+        "alarm_rate": 0.05,
+        "alarm_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      },
+      "ReserveOnly-AggressiveCUSUM": {
+        "alarm_count": 2,
+        "alarm_rate": 0.05,
+        "alarm_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 0,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      },
+      "ReserveOnly-UncalibratedCUSUM": {
+        "alarm_count": 39,
+        "alarm_rate": 0.975,
+        "alarm_wilson95": [
+          0.871186,
+          0.995573
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 0,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      },
+      "RotatingRaw-CUSUM": {
+        "alarm_count": 2,
+        "alarm_rate": 0.05,
+        "alarm_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 12,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      },
+      "UncodedTree-OptimalCUSUM": {
+        "alarm_count": 2,
+        "alarm_rate": 0.05,
+        "alarm_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 15,
+        "mean_delay": null,
+        "mean_min_reserve": 17.24674,
+        "median_delay": null,
+        "n": 40
+      }
+    },
+    "track_a_h0_T300": {
+      "CodedCycle-FixedWindow": {
+        "alarm_count": 6,
+        "alarm_rate": 0.15,
+        "alarm_wilson95": [
+          0.070612,
+          0.290723
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      },
+      "CodedCycle-FixedWindow-Bonferroni300": {
+        "alarm_count": 2,
+        "alarm_rate": 0.05,
+        "alarm_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      },
+      "CodedCycle-Ville": {
+        "alarm_count": 2,
+        "alarm_rate": 0.05,
+        "alarm_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      },
+      "PairwiseLocal-CUSUM": {
+        "alarm_count": 14,
+        "alarm_rate": 0.35,
+        "alarm_wilson95": [
+          0.221345,
+          0.504941
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      },
+      "ReserveOnly-AggressiveCUSUM": {
+        "alarm_count": 14,
+        "alarm_rate": 0.35,
+        "alarm_wilson95": [
+          0.221345,
+          0.504941
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 0,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      },
+      "ReserveOnly-UncalibratedCUSUM": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 0,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      },
+      "RotatingRaw-CUSUM": {
+        "alarm_count": 14,
+        "alarm_rate": 0.35,
+        "alarm_wilson95": [
+          0.221345,
+          0.504941
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 12,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      },
+      "UncodedTree-OptimalCUSUM": {
+        "alarm_count": 14,
+        "alarm_rate": 0.35,
+        "alarm_wilson95": [
+          0.221345,
+          0.504941
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_bit_hops_per_tick": 15,
+        "mean_delay": null,
+        "mean_min_reserve": 16.9885,
+        "median_delay": null,
+        "n": 40
+      }
+    },
+    "track_a_h1": {
+      "CodedCycle-FixedWindow": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 1,
+        "collapse_rate": 0.025,
+        "collapse_wilson95": [
+          0.004427,
+          0.128814
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": 6.1,
+        "mean_min_reserve": 8.689136,
+        "median_delay": 7.0,
+        "n": 40
+      },
+      "CodedCycle-FixedWindow-Bonferroni300": {
+        "alarm_count": 39,
+        "alarm_rate": 0.975,
+        "alarm_wilson95": [
+          0.871186,
+          0.995573
+        ],
+        "collapse_count": 1,
+        "collapse_rate": 0.025,
+        "collapse_wilson95": [
+          0.004427,
+          0.128814
+        ],
+        "detected_count": 39,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": 8.025641,
+        "mean_min_reserve": 6.847609,
+        "median_delay": 8.0,
+        "n": 40
+      },
+      "CodedCycle-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": 7.775,
+        "mean_min_reserve": 7.224301,
+        "median_delay": 8.0,
+        "n": 40
+      },
+      "PairwiseLocal-CUSUM": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 23,
+        "collapse_rate": 0.575,
+        "collapse_wilson95": [
+          0.421951,
+          0.714906
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": 11.175,
+        "mean_min_reserve": 3.564357,
+        "median_delay": 11.0,
+        "n": 40
+      },
+      "ReserveOnly-AggressiveCUSUM": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 23,
+        "collapse_rate": 0.575,
+        "collapse_wilson95": [
+          0.421951,
+          0.714906
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 0,
+        "mean_delay": 11.175,
+        "mean_min_reserve": 3.564357,
+        "median_delay": 11.0,
+        "n": 40
+      },
+      "ReserveOnly-UncalibratedCUSUM": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 2,
+        "collapse_rate": 0.05,
+        "collapse_wilson95": [
+          0.013821,
+          0.165039
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 0,
+        "mean_delay": -12.0,
+        "mean_min_reserve": 14.584932,
+        "median_delay": -15.0,
+        "n": 40
+      },
+      "RotatingRaw-CUSUM": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 23,
+        "collapse_rate": 0.575,
+        "collapse_wilson95": [
+          0.421951,
+          0.714906
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 12,
+        "mean_delay": 11.175,
+        "mean_min_reserve": 3.564357,
+        "median_delay": 11.0,
+        "n": 40
+      },
+      "UncodedTree-OptimalCUSUM": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 23,
+        "collapse_rate": 0.575,
+        "collapse_wilson95": [
+          0.421951,
+          0.714906
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 15,
+        "mean_delay": 11.175,
+        "mean_min_reserve": 3.564357,
+        "median_delay": 11.0,
+        "n": 40
+      }
+    },
+    "track_b_h0": {
+      "HighLoad-Greedy-Ville": {
+        "alarm_count": 1,
+        "alarm_rate": 0.025,
+        "alarm_wilson95": [
+          0.004427,
+          0.128814
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_monitored_per_round": 3,
+        "mean_delay": null,
+        "mean_min_reserve": 17.253925,
+        "median_delay": null,
+        "n": 40
+      },
+      "HullBoundary-Ville": {
+        "alarm_count": 0,
+        "alarm_rate": 0.0,
+        "alarm_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_monitored_per_round": 3,
+        "mean_delay": null,
+        "mean_min_reserve": 17.253925,
+        "median_delay": null,
+        "n": 40
+      },
+      "KMedoids-Centroid-Ville": {
+        "alarm_count": 1,
+        "alarm_rate": 0.025,
+        "alarm_wilson95": [
+          0.004427,
+          0.128814
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_monitored_per_round": 3,
+        "mean_delay": null,
+        "mean_min_reserve": 17.253925,
+        "median_delay": null,
+        "n": 40
+      },
+      "UniformRandom-Rotating-Ville": {
+        "alarm_count": 0,
+        "alarm_rate": 0.0,
+        "alarm_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 0,
+        "max_monitored_per_round": 3,
+        "mean_delay": null,
+        "mean_min_reserve": 17.253925,
+        "median_delay": null,
+        "n": 40
+      }
+    },
+    "track_b_h1": {
+      "HighLoad-Greedy-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 40,
+        "collapse_rate": 1.0,
+        "collapse_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "detected_count": 40,
+        "max_monitored_per_round": 3,
+        "mean_delay": 13.5,
+        "mean_min_reserve": -5.528534,
+        "median_delay": 13.0,
+        "n": 40
+      },
+      "HullBoundary-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 1,
+        "collapse_rate": 0.025,
+        "collapse_wilson95": [
+          0.004427,
+          0.128814
+        ],
+        "detected_count": 40,
+        "max_monitored_per_round": 3,
+        "mean_delay": 2.375,
+        "mean_min_reserve": 11.209694,
+        "median_delay": 2.0,
+        "n": 40
+      },
+      "KMedoids-Centroid-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 39,
+        "collapse_rate": 0.975,
+        "collapse_wilson95": [
+          0.871186,
+          0.995573
+        ],
+        "detected_count": 40,
+        "max_monitored_per_round": 3,
+        "mean_delay": 12.375,
+        "mean_min_reserve": -3.746983,
+        "median_delay": 13.0,
+        "n": 40
+      },
+      "UniformRandom-Rotating-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 23,
+        "collapse_rate": 0.575,
+        "collapse_wilson95": [
+          0.421951,
+          0.714906
+        ],
+        "detected_count": 40,
+        "max_monitored_per_round": 3,
+        "mean_delay": 8.825,
+        "mean_min_reserve": 1.59719,
+        "median_delay": 9.0,
+        "n": 40
+      }
+    },
+    "w1": {
+      "CodedCycle-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 29,
+        "collapse_rate": 0.725,
+        "collapse_wilson95": [
+          0.57165,
+          0.83892
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": 7.775,
+        "mean_min_reserve": 3.222483,
+        "median_delay": 8.0,
+        "n": 40
+      }
+    },
+    "w2": {
+      "HullBoundary-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 40,
+        "collapse_rate": 1.0,
+        "collapse_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "detected_count": 40,
+        "max_monitored_per_round": 3,
+        "mean_delay": 14.225,
+        "mean_min_reserve": -2.203323,
+        "median_delay": 14.0,
+        "n": 40
+      },
+      "KMedoids-Centroid-Ville": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 40,
+        "max_monitored_per_round": 3,
+        "mean_delay": 2.475,
+        "mean_min_reserve": 12.408635,
+        "median_delay": 2.0,
+        "n": 40
+      }
+    },
+    "w3": {
+      "CodedCycle-Ville": {
+        "alarm_count": 37,
+        "alarm_rate": 0.925,
+        "alarm_wilson95": [
+          0.801358,
+          0.974164
+        ],
+        "collapse_count": 38,
+        "collapse_rate": 0.95,
+        "collapse_wilson95": [
+          0.834961,
+          0.986179
+        ],
+        "detected_count": 37,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": 14.513514,
+        "mean_min_reserve": 0.130157,
+        "median_delay": 15.0,
+        "n": 40
+      },
+      "private_challenge_catches_facade": {
+        "alarm_count": 40,
+        "alarm_rate": 1.0,
+        "alarm_wilson95": [
+          0.912378,
+          1.0
+        ],
+        "collapse_count": 0,
+        "collapse_rate": 0.0,
+        "collapse_wilson95": [
+          0.0,
+          0.087622
+        ],
+        "detected_count": 40,
+        "max_bit_hops_per_tick": 16,
+        "mean_delay": 1.4,
+        "mean_min_reserve": 13.93237,
+        "median_delay": 1.5,
+        "n": 40
+      }
+    }
+  },
+  "dev_seeds": [
+    1001,
+    1040
+  ],
+  "fixed_window_params": {
+    "CodedCycle-FixedWindow": [
+      10,
+      4.138224
+    ],
+    "CodedCycle-FixedWindow-Bonferroni300": [
+      10,
+      7.028596
+    ]
+  },
+  "n_dev": 40
+}
