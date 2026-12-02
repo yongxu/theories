@@ -204,9 +204,9 @@ Verified directly in [TESTS.md](file:///Users/ren/theories/.claude/worktrees/pp1
   - `OverlappingBoundaries.Core` (`L1`, `18` decls / `9` thms, `0` authored axioms / `*.injEq` `propext`): `BoundarySystem`, `blind_sustenance_overlap_ends_both`, `overwide_symbolic_imposition_vs_plurality`, `overlap_feasibility_iff_reachable_provision`, `widening_boundary_resolves_rival_overlap`, `relative_position_trap_vs_absolute_viability`, `interface_gating_coexistence_and_predation_wall`.
   - `OverlappingBoundaries.DynamicsAndRegimes` (`L2`, `15` decls / `10` thms, `Std 3`): `effectiveGain`, `friction_flips_identical_sensitivity_from_escalation_to_viability`, `wider_passthrough_lowers_deltaCrit`, `wider_coupling_flips_cooperation_threshold`, `strong_passthrough_eliminates_one_shot_temptation`, `overlapping_boundaries_four_regime_synthesis`.
 
-### 5.3 `FS1`–`FS4` — `/Users/ren/theories/.claude/worktrees/train-fs-20261202`
-- **Branch / HEAD:** `antigravity/train-fs-20261202` @ `dc6c9921d79ad960503b72b83f13c084e5262753` (refreshing directory indexes after merging `main` `8bf1a97e29` over receipt-wired `cf5e0b6640` and `FS4` merge `cff82371e5`).
-- **Status:** **`companion-verified`** (clean committed integration train, distinct from `main`).
+### 5.3 `FS1`–`FS4` — **Landed onto `main` (`FS-TRAIN` @ `dc6c9921d7`)**
+- **Integration commit:** `dc6c9921d79ad960503b72b83f13c084e5262753` (merged onto `main` prior to `PP1`).
+- **Status:** **`main`** (landed and verified directly on `main`).
 - **Exact Component Receipts & Numbers:**
   - **`FS1` (`ResourceSpectrum`):** `ResourceSpectrum.AsymptoticSpectrum` (`95` theorems, `132` decls) + `ResourceSpectrum.SharedObservationGeometry` (`44` theorems, `73` decls) = **`139` theorems, `205` declarations**, axioms `['Classical.choice', 'Quot.sound', 'propext']`, `10/10` `-O` tamper tests (`test_resource_spectrum_tampers.py`). Receipt `resource-spectrum/resource-spectrum-verification.json`: `"status": "passed"`, `"utc": "20261202T130722.721620Z"`, `152/152` `source_sha256` matched.
   - **`FS2` (`Becoming.CatalyticDiagonal` & `Becoming.CatalyticBlockViability`):** `29` + `40` = **`69` theorems**, `34` + `57` = **`91` declarations**, strictly **`0` axioms `[]`** (`Init`-only). Receipt `becoming/becoming-verification.json`: `"status": "passed"`, `"utc": "20261202T130650.810973Z"`, `601/601` `source_sha256` matched (`601` closure modules).

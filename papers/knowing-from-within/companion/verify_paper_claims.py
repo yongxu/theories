@@ -1413,13 +1413,12 @@ def main() -> int:
     )
 
     ob1_root = args.ob1_root.resolve() if args.ob1_root else (root.parent / "ob1-overlapping-boundaries")
-    fs_root = args.fs_root.resolve() if args.fs_root else (root.parent / "train-fs-20261202")
     pt_root = args.pt_root.resolve() if args.pt_root else (root.parent / "passthrough-discovery")
 
     if args.ob1_root and not ob1_root.is_dir():
         errors_a.append(f"[OB1] Explicit --ob1-root does not exist: {ob1_root}")
-    if args.fs_root and not fs_root.is_dir():
-        errors_a.append(f"[FS] Explicit --fs-root does not exist: {fs_root}")
+    if args.fs_root:
+        notices.append("NOTE: --fs-root is deprecated; FS1-FS4 are now landed and verified directly on main (--root).")
     if args.pt_root and not pt_root.is_dir():
         errors_a.append(f"[PT] Explicit --pt-root does not exist: {pt_root}")
 
@@ -1461,63 +1460,26 @@ def main() -> int:
     else:
         notices.append(f"SKIPPED companion worktree OB1 (absent: {ob1_root})")
 
-    fs_report = "SKIPPED (worktree absent)"
-    if fs_root.is_dir():
-        fs_reader = SourceReader(fs_root)
-        fs_entries = [
-            e for e in manifest["lean_theorems"]
-            if e["status"] == "companion-verified"
-            and (
-                e["module"].startswith("ResourceSpectrum")
-                or e["module"] in ("Becoming.CatalyticDiagonal", "Becoming.CatalyticBlockViability")
-            )
-        ]
-        fs_recs = [r for r in manifest["companion_receipts"] if r["id"] in ("FS1", "FS2")]
-        r_ok, fs_rec_decls = verify_receipts(
-            fs_recs,
-            fs_reader,
-            lean_subdir,
-            expected_tc,
-            "FS1/FS2-receipts",
-            errors_a,
-            verify_sha=not args.skip_sha,
-        )
-        n_ok, n_files = verify_lean_entries(
-            fs_entries,
-            fs_reader,
-            "FS1/FS2",
-            errors_a,
-            receipt_decls=fs_rec_decls,
-            require_receipt_match=True,
-        )
-        fs3_exhibits = [ex for ex in manifest["empirical_exhibits"] if ex["status"] == "companion-verified"]
-        verify_freeze_code_sha256(
-            "experiments/multiparty-geometric-oversight",
-            "FREEZE-SPEC.json",
-            fs_reader,
-            "FS3-freeze",
-            errors_a,
-        )
-        _, fs3_files, fs3_asserts = verify_empirical_exhibits(fs3_exhibits, fs_reader, errors_a)
-        fs4_files = [
-            "tools/research/frontier_figure1.py",
-            "tools/research/test_frontier_figure1.py",
-            "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-synthesis-2026-12-02/FIGURE-1.md",
-            "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-synthesis-2026-12-02/figure-1.svg",
-            "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-synthesis-2026-12-02/figure-1.zh.svg",
-        ]
-        fs4_ok = sum(1 for f in fs4_files if fs_reader.exists(f))
-        if fs4_ok != len(fs4_files):
-            for f in fs4_files:
-                if not fs_reader.exists(f):
-                    errors_a.append(f"[FS4] Missing figure artifact: {fs_root / f}")
-        fs_report = (
-            f"VERIFIED ({n_ok}/{len(fs_entries)} FS1/2 decls across {n_files} files, "
-            f"{r_ok}/{len(fs_recs)} receipts, FS3 {fs3_asserts} metrics/{fs3_files} files, "
-            f"FS4 {fs4_ok}/{len(fs4_files)} artifacts)"
-        )
-    else:
-        notices.append(f"SKIPPED companion worktree FS1-FS4 (absent: {fs_root})")
+    verify_freeze_code_sha256(
+        "experiments/multiparty-geometric-oversight",
+        "FREEZE-SPEC.json",
+        main_reader,
+        "FS3-freeze",
+        errors_a,
+    )
+    fs4_files = [
+        "tools/research/frontier_figure1.py",
+        "tools/research/test_frontier_figure1.py",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-synthesis-2026-12-02/FIGURE-1.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-synthesis-2026-12-02/figure-1.svg",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-synthesis-2026-12-02/figure-1.zh.svg",
+    ]
+    fs4_ok = sum(1 for f in fs4_files if main_reader.exists(f))
+    if fs4_ok != len(fs4_files):
+        for f in fs4_files:
+            if not main_reader.exists(f):
+                errors_a.append(f"[FS4] Missing figure artifact on main: {root / f}")
+    fs_report = f"LANDED ON MAIN (FS1/FS2 in main 738 decls & 18 receipts; FS3 freeze + metrics checked; FS4 {fs4_ok}/{len(fs4_files)} artifacts)"
 
     pt_report = "SKIPPED (worktree absent)"
     pt2_report = "SKIPPED (worktree absent)"

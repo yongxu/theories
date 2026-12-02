@@ -11,10 +11,10 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261201T132058.226185Z",
+      "utc": "20261202T130650.810973Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
-      "notes": "Groups 1,2,5,6,7 (Core L0/L1 Init-only, 599 closure modules, [] axioms)"
+      "notes": "Groups 1,2,5,6,7 + FS2 (Core L0/L1 Init-only, 601 closure modules / 579 core, 27752 thms / 39497 decls, 0 authored axioms, 458 generated injEq propext)"
     },
     {
       "id": "linear-blankets",
@@ -175,6 +175,16 @@
       "expected_status": "passed",
       "dossier_group_0_core_15": false,
       "notes": "Auxiliary main receipt covering ObservationalFidelity cited across portfolio"
+    },
+    {
+      "id": "resource-spectrum",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
+      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/check_resource_spectrum.py",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "utc": "20261202T130722.721620Z",
+      "expected_status": "passed",
+      "dossier_group_0_core_15": false,
+      "notes": "FS1 landed onto main via FS-TRAIN (dc6c9921d7): AsymptoticSpectrum (95 thms / 132 decls) + SharedObservationGeometry (44 thms / 73 decls) = 139 thms (205 decls), Std 3"
     }
   ],
   "companion_receipts": [
@@ -188,28 +198,6 @@
       "utc": "20261202T133334.451665Z",
       "status": "companion-verified",
       "notes": "Pinned at OB1 commit e5f1ceb81f (OB2 later stacked on worktree HEAD): Core (9 thms / 18 decls, [] authored axioms, *.injEq propext) + DynamicsAndRegimes (10 thms / 15 decls, Std 3)."
-    },
-    {
-      "id": "FS1",
-      "workstream": "ResourceSpectrum",
-      "branch": "antigravity/train-fs-20261202",
-      "commit": "dc6c9921d7",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
-      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/check_resource_spectrum.py",
-      "utc": "20261202T130722.721620Z",
-      "status": "companion-verified",
-      "notes": "AsymptoticSpectrum (95 thms / 132 decls) + SharedObservationGeometry (44 thms / 73 decls) = 139 thms (205 decls), Std 3; wired at cf5e0b6640, train HEAD dc6c9921d7."
-    },
-    {
-      "id": "FS2",
-      "workstream": "Becoming.CatalyticDiagonal & Becoming.CatalyticBlockViability",
-      "branch": "antigravity/train-fs-20261202",
-      "commit": "dc6c9921d7",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
-      "utc": "20261202T130650.810973Z",
-      "status": "companion-verified",
-      "notes": "29 + 40 = 69 theorems (91 decls), strictly [] 0 axioms (Init-only); train closure 601 modules; wired at cf5e0b6640, train HEAD dc6c9921d7."
     },
     {
       "id": "PT1",
@@ -8427,7 +8415,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticLe",
@@ -8446,7 +8434,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.IsExtremeFace",
@@ -8463,7 +8451,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.LocFrac",
@@ -8478,7 +8466,7 @@
       "line": 408,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.LocRaw",
@@ -8497,7 +8485,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.PartialRatFun",
@@ -8516,7 +8504,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.PartialRatFun.neg_mem",
@@ -8535,7 +8523,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.PartialRatFun.sub_mem",
@@ -8554,7 +8542,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.PartialRatFun.val_mono",
@@ -8573,7 +8561,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.PartialRatFun.val_neg",
@@ -8592,7 +8580,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.PartialRatFun.val_sub",
@@ -8611,7 +8599,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.PartialRatFun.val_zero",
@@ -8626,7 +8614,7 @@
       "line": 72,
       "kind": "structure",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder",
@@ -8641,7 +8629,7 @@
       "line": 192,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.NonCollapsing",
@@ -8656,7 +8644,7 @@
       "line": 122,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.add_four",
@@ -8671,7 +8659,7 @@
       "line": 118,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.add_left_comm",
@@ -8686,7 +8674,7 @@
       "line": 195,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.collapsing_le_all",
@@ -8703,7 +8691,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.le_nsmul",
@@ -8718,7 +8706,7 @@
       "line": 114,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.le_of_eq",
@@ -8733,7 +8721,7 @@
       "line": 158,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.mul_nsmul",
@@ -8748,7 +8736,7 @@
       "line": 209,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nonCollapsing_ofNat_add",
@@ -8763,7 +8751,7 @@
       "line": 110,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.npow",
@@ -8778,7 +8766,7 @@
       "line": 101,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul",
@@ -8795,7 +8783,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_add",
@@ -8810,7 +8798,7 @@
       "line": 142,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_add_arg",
@@ -8825,7 +8813,7 @@
       "line": 169,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_eq_mul_ofNat",
@@ -8840,7 +8828,7 @@
       "line": 173,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_le_nsmul",
@@ -8855,7 +8843,7 @@
       "line": 178,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_le_nsmul_of_le",
@@ -8872,7 +8860,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_mul",
@@ -8887,7 +8875,7 @@
       "line": 165,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_mul_left",
@@ -8905,7 +8893,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_npow_le_of_nsmul_le",
@@ -8922,7 +8910,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.nsmul_zero",
@@ -8937,7 +8925,7 @@
       "line": 106,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.ofNat",
@@ -8952,7 +8940,7 @@
       "line": 126,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.ofNat_eq_rec",
@@ -8967,7 +8955,7 @@
       "line": 222,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.ResourceOrder.toMulOrderedScale",
@@ -8986,7 +8974,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint",
@@ -9005,7 +8993,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.eval_mem_spectralSet",
@@ -9024,7 +9012,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.eval_nonneg",
@@ -9043,7 +9031,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.eval_npow",
@@ -9062,7 +9050,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.eval_nsmul",
@@ -9081,7 +9069,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.eval_ofNat",
@@ -9100,7 +9088,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.eval_resourceSum",
@@ -9119,7 +9107,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.ext",
@@ -9138,7 +9126,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.SpectralPoint.ofMem",
@@ -9157,7 +9145,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.asymptoticLe_implies_spectral_le",
@@ -9176,7 +9164,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.collapsing_spectrum_empty",
@@ -9195,7 +9183,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.dualConeSet",
@@ -9214,7 +9202,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.dualConeSet_mono",
@@ -9233,7 +9221,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.exists_multiplicative_in_face",
@@ -9252,7 +9240,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.finNatCoordSpectralPoint",
@@ -9271,7 +9259,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.finNatResourceOrder",
@@ -9290,7 +9278,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.finNatResourceOrder_nonCollapsing",
@@ -9309,7 +9297,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.finNatResourceOrder_strict_witness",
@@ -9328,7 +9316,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.isCompact_dualConeSet",
@@ -9347,7 +9335,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.isCompact_spectralSet",
@@ -9364,7 +9352,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.locCone",
@@ -9382,7 +9370,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.locCone_not_neg_one",
@@ -9401,7 +9389,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.locFrac_archimedean",
@@ -9418,7 +9406,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.locLe",
@@ -9435,7 +9423,7 @@
       "axiom_profile": [
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.locOf",
@@ -9454,7 +9442,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.logRate",
@@ -9473,7 +9461,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.natLogRate",
@@ -9492,7 +9480,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.partialRatFunOne",
@@ -9511,7 +9499,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.partialRatFunOne_one_mem",
@@ -9530,7 +9518,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.partialRatFunOne_val_one",
@@ -9549,7 +9537,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.partialRatFunOne_val_smul_one",
@@ -9568,7 +9556,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.partialRatFun_extend_step",
@@ -9586,7 +9574,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.resourceSum",
@@ -9605,7 +9593,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.riesz_extension_rat",
@@ -9624,7 +9612,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.scaled_logSumExp_eq_dv_add_log_card",
@@ -9643,7 +9631,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.scaled_logSumExp_variational_sSup",
@@ -9662,7 +9650,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.spectralReductionToWillems",
@@ -9681,7 +9669,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.spectralReduction_sublevel_certifies_kernel",
@@ -9700,7 +9688,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.spectralSet",
@@ -9719,7 +9707,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.spectral_directSum_branch_bound",
@@ -9738,7 +9726,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.spectral_sum_branch_bound",
@@ -9757,7 +9745,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.spectrum_nonempty_iff",
@@ -9776,7 +9764,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.strassen_fritz_strict_comparison",
@@ -9795,7 +9783,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.strict_comparison_integer_multiple",
@@ -9810,7 +9798,7 @@
       "line": 234,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.toMulOrderedScale_interchange",
@@ -9829,7 +9817,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.unifPrior",
@@ -9848,7 +9836,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "AsymptoticSpectrum.unifPrior_isFullSupportPrior",
@@ -9863,7 +9851,7 @@
       "line": 334,
       "kind": "inductive",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "GluingTree",
@@ -9878,7 +9866,7 @@
       "line": 338,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "GluingTree.root",
@@ -9897,7 +9885,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "GluingTree.root_mem_verts",
@@ -9916,7 +9904,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "GluingTree.totalWire",
@@ -9935,7 +9923,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "GluingTree.verts",
@@ -9954,7 +9942,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "HasCopyingBound",
@@ -9973,7 +9961,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "HasSemiringThreeAPRestriction",
@@ -9992,7 +9980,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "HasThreeAPTriangleBound",
@@ -10011,7 +9999,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedLabelSystem",
@@ -10030,7 +10018,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedLabelSystem.sharedDraw_nonneg",
@@ -10049,7 +10037,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedLabelSystem.wire",
@@ -10068,7 +10056,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedLabelSystem.wire_nonneg",
@@ -10087,7 +10075,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedLabelSystem.wire_self",
@@ -10106,7 +10094,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedLabelSystem.wire_symm",
@@ -10125,7 +10113,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedLabelSystem.wire_triangle",
@@ -10144,7 +10132,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.SpectralLabelSystem",
@@ -10163,7 +10151,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.SpectralLabelSystem.eval_diag_pow",
@@ -10182,7 +10170,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.SpectralLabelSystem.hasThreeAPTriangleBound_of_semiring",
@@ -10201,7 +10189,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.SpectralLabelSystem.sharedDraw_triple_le_half_perimeter_of_semiring",
@@ -10220,7 +10208,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.SpectralLabelSystem.toSharedLabelSystem",
@@ -10239,7 +10227,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.coded_viable_where_steiner_breaches_floor",
@@ -10258,7 +10246,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.coded_vs_steiner_strict_separation",
@@ -10277,7 +10265,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.continuous_projEval",
@@ -10296,7 +10284,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.continuous_projSpan",
@@ -10315,7 +10303,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.cutCrosses",
@@ -10334,7 +10322,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.cutIndicator",
@@ -10353,7 +10341,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.cutLabelSystem",
@@ -10372,7 +10360,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.cutLabelSystem_copyingBound",
@@ -10391,7 +10379,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.cutLabelSystem_submodular",
@@ -10410,7 +10398,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.diam_le_sharedDraw",
@@ -10429,7 +10417,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.eqTriFermat",
@@ -10448,7 +10436,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.eqTriV₁",
@@ -10467,7 +10455,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.eqTriV₂",
@@ -10486,7 +10474,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.eqTriV₃",
@@ -10505,7 +10493,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.eqTri_side_12",
@@ -10524,7 +10512,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.eqTri_side_13",
@@ -10543,7 +10531,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.eqTri_side_23",
@@ -10562,7 +10550,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.equilateral_steiner_attained",
@@ -10581,7 +10569,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.equilateral_steiner_ge_sqrt_three",
@@ -10600,7 +10588,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDiam",
@@ -10619,7 +10607,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDiamLabelSystem",
@@ -10638,7 +10626,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDiamLabelSystem_threeAPTriangleBound",
@@ -10657,7 +10645,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDiamLabelSystem_wire",
@@ -10676,7 +10664,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDiam_eqTri_eq_one",
@@ -10695,7 +10683,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDiam_eqTri_lt_three_halves",
@@ -10714,7 +10702,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDist",
@@ -10733,7 +10721,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDist_nonneg",
@@ -10752,7 +10740,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDist_self",
@@ -10771,7 +10759,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDist_symm",
@@ -10790,7 +10778,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.euclidDist_triangle",
@@ -10809,7 +10797,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.integral_abs_cos_two_pi",
@@ -10828,7 +10816,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.projEval",
@@ -10847,7 +10835,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.projSpan",
@@ -10866,7 +10854,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.projWidth",
@@ -10885,7 +10873,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.projWidth_insert_convexComb_eq",
@@ -10904,7 +10892,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.projWidth_submodular",
@@ -10923,7 +10911,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.projWidth_triple_eq_half_perimeter",
@@ -10942,7 +10930,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.quarter_integral_abs_projDiff",
@@ -10961,7 +10949,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.sharedDraw",
@@ -10980,7 +10968,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.sharedDraw_gluingTree_verts",
@@ -10999,7 +10987,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.sharedDraw_le_gluingTree",
@@ -11018,7 +11006,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.sharedDraw_submodular_of_copying",
@@ -11037,7 +11025,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.sharedDraw_triple_le_half_perimeter",
@@ -11056,7 +11044,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.spectral_diag_log_scaling",
@@ -11071,7 +11059,7 @@
       "line": 952,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.threeAPTriple",
@@ -11090,7 +11078,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.threeAP_triangle_local_bijection",
@@ -11109,7 +11097,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.three_real_span_eq_half_perimeter",
@@ -11128,7 +11116,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.treeExpLabelSystem",
@@ -11147,7 +11135,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.treeExpLabelSystem_not_threeAPRestriction",
@@ -11166,7 +11154,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.treeExpLabelSystem_triple_eq_two",
@@ -11185,7 +11173,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.treeExpLabelSystem_wire_eq_one",
@@ -11204,7 +11192,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.wireDistinguishability",
@@ -11223,7 +11211,7 @@
         "Quot.sound",
         "propext"
       ],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/resource-spectrum-verification.json",
       "aliases": [
         "SharedObservationGeometry.wireDistinguishability_toQuasiDist_eq",
@@ -11238,7 +11226,7 @@
       "line": 794,
       "kind": "inductive",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.Phase3",
@@ -11253,7 +11241,7 @@
       "line": 349,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catAllowed",
@@ -11268,7 +11256,7 @@
       "line": 334,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf",
@@ -11283,7 +11271,7 @@
       "line": 515,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf_autonomous_epoch_ladder",
@@ -11298,7 +11286,7 @@
       "line": 453,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf_block_borrow",
@@ -11313,7 +11301,7 @@
       "line": 421,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf_block_return",
@@ -11328,7 +11316,7 @@
       "line": 646,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf_stride_two_symmetric_kernel",
@@ -11343,7 +11331,7 @@
       "line": 610,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf_stride_two_symmetric_laxSim",
@@ -11358,7 +11346,7 @@
       "line": 536,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf_two_step_exact_return",
@@ -11373,7 +11361,7 @@
       "line": 572,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catBuf_two_step_excursion",
@@ -11388,7 +11376,7 @@
       "line": 405,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catEpoch",
@@ -11403,7 +11391,7 @@
       "line": 408,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catEpoch_step",
@@ -11418,7 +11406,7 @@
       "line": 109,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalyticBlockSet",
@@ -11433,7 +11421,7 @@
       "line": 123,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalyticBlockSet_closed",
@@ -11448,7 +11436,7 @@
       "line": 88,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalytic_block_excursion",
@@ -11463,7 +11451,7 @@
       "line": 160,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalytic_block_gfp_viability",
@@ -11478,7 +11466,7 @@
       "line": 300,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalytic_block_lax_kernel",
@@ -11493,7 +11481,7 @@
       "line": 70,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalytic_block_return",
@@ -11508,7 +11496,7 @@
       "line": 248,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalytic_block_to_laxSim",
@@ -11523,7 +11511,7 @@
       "line": 1024,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalytic_handoff_network_strict_separation",
@@ -11538,7 +11526,7 @@
       "line": 674,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.catalytic_stride_two_strict_separation",
@@ -11553,7 +11541,7 @@
       "line": 834,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoffAllowed",
@@ -11568,7 +11556,7 @@
       "line": 892,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoffEpoch",
@@ -11583,7 +11571,7 @@
       "line": 895,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoffEpoch_step",
@@ -11598,7 +11586,7 @@
       "line": 802,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoffNet",
@@ -11613,7 +11601,7 @@
       "line": 914,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoffPoolDraw",
@@ -11628,7 +11616,7 @@
       "line": 919,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoffPoolSupply",
@@ -11643,7 +11631,7 @@
       "line": 978,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoff_block_borrow",
@@ -11658,7 +11646,7 @@
       "line": 938,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoff_block_return",
@@ -11673,7 +11661,7 @@
       "line": 924,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoff_pool_draw_eq",
@@ -11688,7 +11676,7 @@
       "line": 931,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.handoff_pool_supply_eq",
@@ -11703,7 +11691,7 @@
       "line": 117,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.lt_or_eq_of_le_nat",
@@ -11718,7 +11706,7 @@
       "line": 361,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mod2_add2",
@@ -11733,7 +11721,7 @@
       "line": 397,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mod2_cases",
@@ -11748,7 +11736,7 @@
       "line": 845,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mod3_add3",
@@ -11763,7 +11751,7 @@
       "line": 370,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mul2_add1_mod2",
@@ -11778,7 +11766,7 @@
       "line": 377,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mul2_mod2",
@@ -11793,7 +11781,7 @@
       "line": 854,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mul3_add1_mod3",
@@ -11808,7 +11796,7 @@
       "line": 861,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mul3_add2_mod3",
@@ -11823,7 +11811,7 @@
       "line": 868,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.mul3_mod3",
@@ -11838,7 +11826,7 @@
       "line": 200,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.network_catalytic_block_gfp_viability",
@@ -11853,7 +11841,7 @@
       "line": 480,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.oscRun",
@@ -11868,7 +11856,7 @@
       "line": 237,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.staticNatProcess",
@@ -11883,7 +11871,7 @@
       "line": 241,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.staticNatProcess_certificate",
@@ -11898,7 +11886,7 @@
       "line": 837,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.strideThree",
@@ -11913,7 +11901,7 @@
       "line": 839,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.strideThree_strict",
@@ -11928,7 +11916,7 @@
       "line": 353,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.strideTwo",
@@ -11943,7 +11931,7 @@
       "line": 355,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.strideTwo_strict",
@@ -11958,7 +11946,7 @@
       "line": 381,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.succ_mod2_eq_one",
@@ -11973,7 +11961,7 @@
       "line": 387,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.succ_mod2_eq_zero",
@@ -11988,7 +11976,7 @@
       "line": 877,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.succ_mod3_of_one",
@@ -12003,7 +11991,7 @@
       "line": 882,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.succ_mod3_of_two",
@@ -12018,7 +12006,7 @@
       "line": 872,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.succ_mod3_of_zero",
@@ -12033,7 +12021,7 @@
       "line": 848,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.three_mul_mod3",
@@ -12048,7 +12036,7 @@
       "line": 59,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.trace_epoch",
@@ -12063,7 +12051,7 @@
       "line": 364,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability.two_mul_mod2",
@@ -12078,7 +12066,7 @@
       "line": 91,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.add_comm_of_interchange",
@@ -12093,7 +12081,7 @@
       "line": 104,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.approx",
@@ -12108,7 +12096,7 @@
       "line": 173,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.approx_gaps_far",
@@ -12123,7 +12111,7 @@
       "line": 149,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.approx_gaps_far_slack",
@@ -12138,7 +12126,7 @@
       "line": 110,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.approx_says_congr",
@@ -12153,7 +12141,7 @@
       "line": 210,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.approx_unfolding_unheld",
@@ -12168,7 +12156,7 @@
       "line": 189,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.approx_unfolding_unheld_slack",
@@ -12183,7 +12171,7 @@
       "line": 132,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.catalytic_compression_diagonal",
@@ -12198,7 +12186,7 @@
       "line": 264,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.catalytic_load_moves",
@@ -12213,7 +12201,7 @@
       "line": 233,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.catalytic_load_step_far",
@@ -12228,7 +12216,7 @@
       "line": 280,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.dissipative_drain_step_far",
@@ -12243,7 +12231,7 @@
       "line": 310,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.dissipative_drain_trace_fuel",
@@ -12258,7 +12246,7 @@
       "line": 120,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.dpi_lifts_moves",
@@ -12273,7 +12261,7 @@
       "line": 448,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.drainTraceInputs",
@@ -12288,7 +12276,7 @@
       "line": 452,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.drainTraceInputs_length",
@@ -12303,7 +12291,7 @@
       "line": 397,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.flipδ",
@@ -12318,7 +12306,7 @@
       "line": 401,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.flipδ_dist",
@@ -12333,7 +12321,7 @@
       "line": 418,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.flipδ_moves",
@@ -12348,7 +12336,7 @@
       "line": 456,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natBuffer_drain_trace",
@@ -12363,7 +12351,7 @@
       "line": 469,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natBuffer_drain_witness",
@@ -12378,7 +12366,7 @@
       "line": 425,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natBuffer_flip_witness",
@@ -12393,7 +12381,7 @@
       "line": 226,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natQuasiDist",
@@ -12408,7 +12396,7 @@
       "line": 489,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natUnfolding",
@@ -12423,7 +12411,7 @@
       "line": 493,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natUnfolding_fresh",
@@ -12438,7 +12426,7 @@
       "line": 554,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natUnfolding_gap_values",
@@ -12453,7 +12441,7 @@
       "line": 507,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natUnfolding_unfolds",
@@ -12468,7 +12456,7 @@
       "line": 521,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natUnfolding_values",
@@ -12483,7 +12471,7 @@
       "line": 500,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.natUnfolding_zero",
@@ -12498,7 +12486,7 @@
       "line": 587,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.packing_sharpness",
@@ -12513,7 +12501,7 @@
       "line": 628,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.packing_sharpness_iff",
@@ -12528,7 +12516,7 @@
       "line": 568,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.single_stage_sharpness",
@@ -12543,7 +12531,7 @@
       "line": 61,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal.stock_unheld_rel",
@@ -12558,7 +12546,7 @@
       "line": 343,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "BoundaryCone.no_self_tracking_catalytic",
@@ -12574,7 +12562,7 @@
       "line": 372,
       "kind": "theorem",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticDiagonal._root_.Becoming.Kernel.Enriched.VSimulation.no_catalytic_self_sim",
@@ -12590,7 +12578,7 @@
       "line": 231,
       "kind": "def",
       "axiom_profile": [],
-      "status": "companion-verified",
+      "status": "main",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "aliases": [
         "CatalyticBlockViability._root_.Becoming.SlackDist.rise",
@@ -15694,17 +15682,17 @@
     },
     {
       "id": "FS3-MULTIPARTY-GEOMETRIC-OVERSIGHT",
-      "tier": "Tier 3 (companion-verified)",
-      "name": "Multi-party geometric oversight benchmark (train-fs-20261202 @ 134a916a3a)",
+      "tier": "Tier 3 (main)",
+      "name": "Multi-party geometric oversight benchmark (FS3, landed on main via FS-TRAIN dc6c9921d7)",
       "files": [
         "experiments/multiparty-geometric-oversight/README.md",
         "experiments/multiparty-geometric-oversight/FREEZE-SPEC.json",
         "experiments/multiparty-geometric-oversight/RESULTS.md",
         "experiments/multiparty-geometric-oversight/RESULTS.json"
       ],
-      "status": "companion-verified",
+      "status": "mixed",
       "key_metrics": "6/8 PASS (H1a 1/60 vs 43/60 p=2.27e-13; H2 0/60 vs 57/60 p=6.94e-18; H3 live SQLite WAL 2/30 vs 21/30 p=1.91e-6; W1 44/60; W2 60/60 vs 0/60; W3 60/60 vs 1/60); 2/8 FAIL (H0 4/60=0.067 T=300 & 2/30=0.067 Track C > 0.05; H1b McNemar p=0.0547 > 0.05); freeze 52f31cfd55.",
-      "caveats": "Lives on companion branch antigravity/train-fs-20261202 (not yet on main); Track A/B synthetic CRN + Track C synthetic WAL workload; emits NEVER_CERTIFIED_BY_FINITE_LOGS.",
+      "caveats": "Landed on main via FS-TRAIN (dc6c9921d7); Track A/B synthetic CRN + Track C synthetic WAL workload; emits NEVER_CERTIFIED_BY_FINITE_LOGS.",
       "metric_assertions": [
         {
           "type": "json",
