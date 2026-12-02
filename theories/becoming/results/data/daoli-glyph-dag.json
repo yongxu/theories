@@ -10940,7 +10940,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K2",
-      "signature_preview": "单请各自守核 ∧ 陈旧快照并发 4→3→1→0 破核 ∧ 序读重验恒守核"
+      "signature_preview": "具体见证（ConcurrentSerialWitness）：单请各自守核 ∧ 并发陈旧快照 4→3→1→0 破核 ∧ 序读重验恒守核"
     },
     {
       "theorem": "中界在粗细间",
@@ -10985,7 +10985,7 @@
       "expected_axioms": "zero",
       "kind": "backend_bridge",
       "rosetta_slot": "K11",
-      "signature_preview": "无单步储量闭集与单步吸收模拟 ∧ 二步催化块认证永续核与振荡活轨"
+      "signature_preview": "catBuf B (0<B) 具体见证：排除储量亚水平集、保卫储量闭集与指定单步松弛模拟证书 ∧ 二步催化块认证永续核与振荡活轨"
     },
     {
       "theorem": "谬证无全合",
@@ -11192,7 +11192,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K9",
-      "signature_preview": "非负上鞅 M ∧ M [] ≤ 1 → 阶率[K, T](穿障[M, 1/α], []) ≤ α"
+      "signature_preview": "0<α ∧ 非负上鞅 M ∧ M [] ≤ 1 → ∀ T, 阶率[K, T](穿障[M, 1/α], []) ≤ α"
     },
     {
       "theorem": "止时下界熵",
@@ -11210,7 +11210,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K10",
-      "signature_preview": "满支 ∧ DV_β ≤ 0 → 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))"
+      "signature_preview": "0<β ∧ 满支 ∧ 每步 DV_β ≤ 0 → ∀ T, 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))"
     },
     {
       "theorem": "协步界守核",
@@ -11228,7 +11228,7 @@
       "expected_axioms": "standard",
       "kind": "backend_bridge",
       "rosetta_slot": "K10",
-      "signature_preview": "2/L < η ∧ w₀ ≠ w* → ∀ R, ∃ t, R < ‖w_t - w*‖"
+      "signature_preview": "一维二次实例（quad1DGrad，0<L ∧ 2/L<η ∧ w₀≠w*）→ 几何发散且 ∀ R, ∃ t, R < ‖w_t - w*‖"
     }
   ]
 }

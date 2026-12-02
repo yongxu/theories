@@ -58,12 +58,12 @@
 | 26 | `«撤接保返»` | `revocable_handoff_preserves_open_future` | `backend_bridge` | `K7` | `返[P, T] s₀ → 可撤 P Q π s₀ c₀ → 返[Q, 升标 π T] c₀` |
 | 27 | `«返大于守»` | `open_future_strictly_stronger_than_safety` | `backend_bridge` | `K7` | `构造性安全陷阱反例：.hub 在 Kernel 内且各目标初可达，但 ¬返[irreversibleBranchProcess, branchTargets] .hub` |
 | 28 | `«复耗必外补»` | `fed_from_beyond` | `backend_bridge` | `K2` | `Balances ∧ Dissipative ∧ Around ∧ 复取 → ¬∀ t ≥ N, ¬外补[L, ds](t)` |
-| 29 | `«并溃序守»` | `concurrent_serial_dichotomy` | `backend_bridge` | `K2` | `单请各自守核 ∧ 陈旧快照并发 4→3→1→0 破核 ∧ 序读重验恒守核` |
+| 29 | `«并溃序守»` | `concurrent_serial_dichotomy` | `backend_bridge` | `K2` | `具体见证（ConcurrentSerialWitness）：单请各自守核 ∧ 并发陈旧快照 4→3→1→0 破核 ∧ 序读重验恒守核` |
 | 30 | `«中界在粗细间»` | `boundary_sweet_spot_sandwich` | `backend_bridge` | `K3` | `粗盲败 ∧ 细维超限败 ∧ 中可行 → classCount O_coarse < classCount O* < classCount O_fine` |
 | 31 | `«常律二限步»` | `pace_law` | `backend_bridge` | `K5` | `x ≠ y → (StretchFixes O N L ↔ 2N - 1 ≤ L)` |
 | 32 | `«私探破伪»` | `private_challenge_catches_facade_before_collapse` | `backend_bridge` | `K9` | `响应有辨 ∧ 伪盲于探 → (∃ c, 探破伪且保底) ∧ (∀ c, 诚恒过且守核)` |
 | 33 | `«借复守核»` | `catalytic_block_gfp_viability` | `backend_bridge` | `K11` | `段内有界借 B ∧ 段末还清 → 闭[步] 借复 ∧ 核[守步] x₀ ∧ 全迹守卫` |
-| 34 | `«二步逾一步»` | `catalytic_stride_two_strict_separation` | `backend_bridge` | `K11` | `无单步储量闭集与单步吸收模拟 ∧ 二步催化块认证永续核与振荡活轨` |
+| 34 | `«二步逾一步»` | `catalytic_stride_two_strict_separation` | `backend_bridge` | `K11` | `catBuf B (0<B) 具体见证：排除储量亚水平集、保卫储量闭集与指定单步松弛模拟证书 ∧ 二步催化块认证永续核与振荡活轨` |
 | 35 | `«谬证无全合»` | `contradicts_noGlobal` | `backend_bridge` | `K12` | `S.Contradicts ws → «无全合» S.support` |
 | 36 | `«及尽即自证»` | `lobAt_iff` | `backend_bridge` | `K12` | `(∀ P, 自证[R, P] x) ↔ (∀ y z, R x y → R y z → R x z) ∧ 尽[R] x` |
 | 37 | `«裕足开界无封»` | `open_ontology_universal_non_sealing` | `backend_bridge` | `K12` | `存活本体阶段 ∧ 一步余裕 → ∃ 合法交接, 不封[ext] ∧ 双向保核且锚定` |
@@ -96,11 +96,11 @@
 | 3 | `«自复即共衡»` | `mem_selfGenSet_iff_ppe` | `backend_bridge` | `K8` | `v₀ ∈ 自复[G, 1] ↔ ∃ σ V, V [] = v₀ ∧ 共衡[G](σ, V)` |
 | 4 | `«单偏止多偏»` | `one_shot_deviation_principle` | `backend_bridge` | `K8` | `共衡[G](σ, V) ∧ 仅 i 偏离 → v' i ≤ (V h).1 i` |
 | 5 | `«折足自协»` | `coop_in_selfGenSet_iff_ge_crit` | `backend_bridge` | `K8` | `gc2CoopVec P ∈ 自复[gc2Game P, 1] ↔ 折限(P.g, P.γ) ≤ P.δ` |
-| 6 | `«正鞅随限误»` | `anytime_ville_inequality` | `backend_bridge` | `K9` | `非负上鞅 M ∧ M [] ≤ 1 → 阶率[K, T](穿障[M, 1/α], []) ≤ α` |
+| 6 | `«正鞅随限误»` | `anytime_ville_inequality` | `backend_bridge` | `K9` | `0<α ∧ 非负上鞅 M ∧ M [] ≤ 1 → ∀ T, 阶率[K, T](穿障[M, 1/α], []) ≤ α` |
 | 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
-| 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `满支 ∧ DV_β ≤ 0 → 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))` |
+| 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `0<β ∧ 满支 ∧ 每步 DV_β ≤ 0 → ∀ T, 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))` |
 | 9 | `«协步界守核»` | `moving_target_sgd_certifies_kernel` | `backend_bridge` | `K10` | `星协强制 ∧ 步缩(μ,L,η)*R + η*b + δ ≤ R → ∀ s ∈ 球, 追核[...] s` |
-| 10 | `«逾步必逸»` | `sgd_overshoot_diverges_wall` | `backend_bridge` | `K10` | `2/L < η ∧ w₀ ≠ w* → ∀ R, ∃ t, R < ‖w_t - w*‖` |
+| 10 | `«逾步必逸»` | `sgd_overshoot_diverges_wall` | `backend_bridge` | `K10` | `一维二次实例（quad1DGrad，0<L ∧ 2/L<η ∧ w₀≠w*）→ 几何发散且 ∀ R, ∃ t, R < ‖w_t - w*‖` |
 
 ## 六、Lean 4 词法、闭集与全脊梁硬规则（Check 17–19 机器守卫）
 

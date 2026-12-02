@@ -341,6 +341,37 @@ class DaoliGlyphDagTests(unittest.TestCase):
             errs_interp = run_with_mutated_core(lambda s, v=variant: s + v)
             self.assertTrue(any("forbidden string literal outside scoped notation header" in e for e in errs_interp), errs_interp)
 
+        # 19. Raw string inside scoped notation header AND split-line `=>` header must be rejected by shared grammar
+        errs_raw_not = run_with_mutated_core(lambda s: s + '\nscoped notation:70 r"foo" => True\n')
+        self.assertTrue(any("forbidden raw string literal" in e for e in errs_raw_not), errs_raw_not)
+
+        errs_split_not = run_with_mutated_core(lambda s: s + '\nscoped notation:70 "foo"\n  => True\n')
+        self.assertTrue(any("must terminate with '=>' on the same line" in e for e in errs_split_not), errs_split_not)
+
+        # 20. Contradictory receipt counts (zeroed env_decls_audited / theorems_type_pinned / mirrors_verified) must fail Check 17
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            tmp_lean = tmp_root / "experiments/integrated-correction/general-framework/generative-basis/lean"
+            tmp_l2 = tmp_lean / "daoli-l2"
+            shutil.copytree(src_l2, tmp_l2)
+            for sub in ("becoming", "generative-viability", "open-ontology", "constructive-synthesis",
+                        "scale-irreducibility", "deeper", "inquiry-root",
+                        "GenerativeCore.lean", "Depletion.lean"):
+                src_p = dgd.LEAN_BASE / sub
+                if src_p.exists():
+                    (tmp_lean / sub).symlink_to(src_p)
+            rec_fp = tmp_l2 / "daoli-native-verification.json"
+            rec_obj = json.loads(rec_fp.read_text(encoding="utf-8"))
+            core_rec = rec_obj["files"]["daoli-l2/DaoliNativeKernel.lean"]
+            core_rec["env_decls_audited"] = 0
+            core_rec["theorems_type_pinned"] = 0
+            core_rec["mirrors_verified"] = 0
+            rec_fp.write_text(json.dumps(rec_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+            errs_rec, _, _ = dgd.verify_data(copy.deepcopy(data), tmp_root, decl_map)
+            self.assertTrue(any("env_decls_audited mismatch" in e for e in errs_rec), errs_rec)
+            self.assertTrue(any("theorems_type_pinned mismatch" in e for e in errs_rec), errs_rec)
+            self.assertTrue(any("mirrors_verified mismatch" in e for e in errs_rec), errs_rec)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -95,6 +95,41 @@ CORE_NOTATION_TARGETS = (
     "独", "遗", "言", "全移", "全序", "储", "补", "耗", "窗同", "返",
     "几", "解锁", "外补", "尽", "自证", "不封", "互逆",
 )
+CORE_EXPECTED_MATCHERS = (
+    "Daoli.Native.«闭之及».match_1_1",
+    "Daoli.Native.«闭之及».match_1_7",
+    "Daoli.Native.«四盲合一».match_1_1",
+    "Daoli.Native.«无实皆可推».match_1_1",
+)
+CORE_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str], ...] = (
+    ("unexpandClosed", "fun (S : Type) (R : S → S → Prop) (P : S → Prop)", "_root_.Daoli.Native.«闭» R P"),
+    ("unexpandAgree", "fun (U : Type) (R : U → U → Prop) (u₁ u₂ : U)", "_root_.Daoli.Native.«同» R u₁ u₂"),
+    ("unexpandContextEq", "fun (C S : Type) (L : C → S → Prop) (s t : S)", "_root_.Daoli.Native.«界同» L s t"),
+    ("unexpandRefines", "fun (U : Type) (R' R : U → U → Prop)", "_root_.Daoli.Native.«细» R' R"),
+    ("unexpandMonotone", "fun (S : Type) (F : (S → Prop) → (S → Prop))", "_root_.Daoli.Native.«保序» F"),
+    ("unexpandGfp", "fun (S : Type) (F : (S → Prop) → (S → Prop)) (x : S)", "_root_.Daoli.Native.«核» F x"),
+    ("unexpandGuardBox", "fun (S : Type) (R : S → S → Prop) (G : S → Prop)", "_root_.Daoli.Native.«守步» R G"),
+    ("unexpandReach", "fun (S : Type) (R : S → S → Prop) (x y : S)", "_root_.Daoli.Native.«及» R x y"),
+    ("unexpandClosure", "fun (S : Type) (R : S → S → Prop) (x y : S)", "_root_.Daoli.Native.«所闭» R x y"),
+    ("unexpandExactSummary", "fun (C S Q : Type) (L : C → S → Prop) (q : S → Q)", "_root_.Daoli.Native.«拟确» L q"),
+    ("unexpandParamIndep", "fun (D V : Type) (law : D → V → Prop)", "_root_.Daoli.Native.«独» law"),
+    ("unexpandGap", "fun (A B : Type) (f : B → B) (ψ : A → A → B)", "_root_.Daoli.Native.«遗» f ψ"),
+    ("unexpandSays", "fun (A B : Type) (E : B → B → Prop) (ψ : A → A → B) (g : A → B)", "_root_.Daoli.Native.«言» E ψ g"),
+    ("unexpandMoves", "fun (B : Type) (E : B → B → Prop) (f : B → B)", "_root_.Daoli.Native.«全移» E f"),
+    ("unexpandTotalOrder", "fun (S : Type) (LE : S → S → Prop)", "_root_.Daoli.Native.«全序» LE"),
+    ("unexpandStorage", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (x : X)", "_root_.Daoli.Native.«储» D x"),
+    ("unexpandSupply", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y)", "_root_.Daoli.Native.«补» D u y"),
+    ("unexpandDraw", "fun (V X U Y : Type) (M : _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V) (D : _root_.Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X U Y) (u : U) (y : Y)", "_root_.Daoli.Native.«耗» D u y"),
+    ("unexpandWindowEq", "fun (S : Type) (T : Nat) (tr₁ tr₂ : Nat → S)", "_root_.Daoli.Native.«窗同» T tr₁ tr₂"),
+    ("unexpandOpenFuture", "fun (S A : Type) (P : _root_.Generative.Process S A) (T : (S → Prop) → Prop) (s : S)", "_root_.Daoli.Native.«返» P T s"),
+    ("unexpandClocks", "fun (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks)", "_root_.Daoli.Native.«几» C"),
+    ("unexpandEscapes", "fun (C : _root_.ConstructiveSynthesis.ReflectiveCapture.CompetingClocks) (π : _root_.ConstructiveSynthesis.ReflectiveCapture.CausalPolicy)", "_root_.Daoli.Native.«解锁» C π"),
+    ("unexpandFedFromBeyond", "fun (F C : Type) (L : _root_.Becoming.Flow F C) (ds : List C) (t : Nat)", "_root_.Daoli.Native.«外补» L ds t"),
+    ("unexpandEnds", "fun (S : Type) (R : S → S → Prop) (x : S)", "_root_.Daoli.Native.«尽» R x"),
+    ("unexpandLobAt", "fun (S : Type) (R : S → S → Prop) (P : S → Prop) (x : S)", "_root_.Daoli.Native.«自证» R P x"),
+    ("unexpandNotSealing", "fun (O O' : _root_.OpenOntology.OntologyStage.{0}) (ext : _root_.OpenOntology.RefiningExtension O O')", "_root_.Daoli.Native.«不封» ext"),
+    ("unexpandBijection", "fun (A B : Type) (f : A → B) (g : B → A)", "_root_.Daoli.Native.«互逆» f g"),
+)
 PERIPH_PINNED_ABBREVS = (
     "距", "渠", "易", "挽", "熵", "潜", "险", "势", "倾", "缓", "维", "交耦", "耦储",
 )
@@ -110,6 +145,22 @@ PERIPH_EXPECTED_PARSERS = (
     "term缓[_,_]", "term维[_,_]_", "term交耦[_,_]", "term耦储[_,_,_,_](_)",
 )
 PERIPH_NOTATION_TARGETS = PERIPH_PINNED_ABBREVS
+PERIPH_EXPECTED_MATCHERS: tuple[str, ...] = ()
+PERIPH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str], ...] = (
+    ("unexpandDist", "fun (V : Type) [AddCommGroup V] [Module _root_.Real V] (B : _root_.OperationalSpace.BaseNormSpace V) (x y : V)", "_root_.Daoli.NativePeriphery.«距» B x y"),
+    ("unexpandChannel", "fun (V₁ V₂ : Type) [AddCommGroup V₁] [Module _root_.Real V₁] [AddCommGroup V₂] [Module _root_.Real V₂] (B₁ : _root_.OperationalSpace.BaseNormSpace V₁) (B₂ : _root_.OperationalSpace.BaseNormSpace V₂) (Φ : _root_.OperationalSpace.OperationalChannel B₁ B₂) (ρ : _root_.OperationalSpace.State B₁)", "_root_.Daoli.NativePeriphery.«渠» Φ ρ"),
+    ("unexpandComm", "fun (n : Type) [_root_.Fintype n] (A B : _root_.Matrix n n _root_.Complex)", "_root_.Daoli.NativePeriphery.«易» A B"),
+    ("unexpandRecover", "fun (X Y : Type) [_root_.Fintype X] [_root_.Fintype Y] (q : _root_.ObservationalFidelity.FinDist X) (K : _root_.ObservationalFidelity.FinKernel X Y) (p : _root_.ObservationalFidelity.FinDist Y)", "_root_.Daoli.NativePeriphery.«挽» q K p"),
+    ("unexpandEntropy", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«熵» S q p"),
+    ("unexpandFreeEnergy", "fun (ι : Type) (S : _root_.Finset ι) (q p : ι → _root_.Real)", "_root_.Daoli.NativePeriphery.«潜» S q p"),
+    ("unexpandRiskSensitive", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«险» S π ℓ θ"),
+    ("unexpandDvObj", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real) (q : U → _root_.Real)", "_root_.Daoli.NativePeriphery.«势» S π ℓ θ q"),
+    ("unexpandTilted", "fun (U : Type) (S : _root_.Finset U) (π ℓ : U → _root_.Real) (θ : _root_.Real)", "_root_.Daoli.NativePeriphery.«倾» S π ℓ θ"),
+    ("unexpandSlowVar", "fun (a s : _root_.Real)", "_root_.Daoli.NativePeriphery.«缓» a s"),
+    ("unexpandViabKernel", "fun (S A : Type) (P : _root_.Generative.Process S A) (G : S → Prop) (s : S)", "_root_.Daoli.NativePeriphery.«维» P G s"),
+    ("unexpandCrossFeedback", "fun (X₁ X₂ : Type) (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real) (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real)", "_root_.Daoli.NativePeriphery.«交耦» C₁ C₂"),
+    ("unexpandSmallGainStorage", "fun (X₁ X₂ : Type) (C₁ : _root_.OperationalSpace.Willems.RelDissipative X₁ _root_.Real _root_.Real) (C₂ : _root_.OperationalSpace.Willems.RelDissipative X₂ _root_.Real _root_.Real) (γ₁ γ₂ : _root_.Real) (x : X₁ × X₂)", "_root_.Daoli.NativePeriphery.«耦储» C₁ C₂ γ₁ γ₂ x"),
+)
 SYNTH_PINNED_ABBREVS = (
     "信核", "守策", "自复", "共衡", "折限", "阶率", "穿障", "止时", "误熵", "极熵", "步缩", "追核",
 )
@@ -124,6 +175,21 @@ SYNTH_EXPECTED_PARSERS = (
     "term极熵(_,_)", "term步缩(_,_,_)", "term追核[_,_,_,_,_]_",
 )
 SYNTH_NOTATION_TARGETS = SYNTH_PINNED_ABBREVS
+SYNTH_EXPECTED_MATCHERS: tuple[str, ...] = ()
+SYNTH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str], ...] = (
+    ("unexpandWinBelief", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs)", "_root_.Daoli.NativeSynthesis.«信核» G"),
+    ("unexpandSafeFrom", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act)", "_root_.Daoli.NativeSynthesis.«守策» G B₀ π"),
+    ("unexpandSelfGen", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat)", "_root_.Daoli.NativeSynthesis.«自复» G k"),
+    ("unexpandPPE", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G) (V : List Y → _root_.ConstructiveSynthesis.APS.BoxVec n G.bound)", "_root_.Daoli.NativeSynthesis.«共衡» G σ V"),
+    ("unexpandDeltaCrit", "fun (g γ : _root_.Real)", "_root_.Daoli.NativeSynthesis.«折限» g γ"),
+    ("unexpandTreeProb", "fun (Obs : Type) [_root_.Fintype Obs] (K : List Obs → _root_.ObservationalFidelity.FinDist Obs) (E : List Obs → Prop) (h : List Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«阶率» K E h T"),
+    ("unexpandCrossed", "fun (Obs : Type) (M : List Obs → _root_.Real) (U : _root_.Real)", "_root_.Daoli.NativeSynthesis.«穿障» M U"),
+    ("unexpandExpectedStop", "fun (Act Obs : Type) [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs] (P : Act → _root_.ObservationalFidelity.FinDist Obs) (test : _root_.ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«止时» P test [] T"),
+    ("unexpandBinKL", "fun (p q : _root_.Real)", "_root_.Daoli.NativeSynthesis.«误熵» p q"),
+    ("unexpandMaxKL", "fun (Act Obs : Type) [_root_.Fintype Act] [Nonempty Act] [_root_.Fintype Obs] (P₁ P₀ : Act → _root_.ObservationalFidelity.FinDist Obs)", "_root_.Daoli.NativeSynthesis.«极熵» P₁ P₀"),
+    ("unexpandContractRate", "fun (μ L η : _root_.Real)", "_root_.Daoli.NativeSynthesis.«步缩» μ L η"),
+    ("unexpandTrackingKernel", "fun (d : Nat) (gradAt : (Fin d → _root_.Real) → (Fin d → _root_.Real) → (Fin d → _root_.Real)) (η b δ R : _root_.Real) (s : (Fin d → _root_.Real) × (Fin d → _root_.Real))", "_root_.Daoli.NativeSynthesis.«追核» gradAt η b δ R s"),
+)
 # Exact Core transitive allowlist — note `Lean` is NOT allowed because BFS isolates candidate imports!
 ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
     "Becoming.",
@@ -549,30 +615,37 @@ end
 FILE_SPECS = [
     (
         "daoli-l2/DaoliNativeKernel.lean", "Daoli.Native", "Daoli.EN.Core", "zero",
-        CORE_TYPE_PINS, CORE_PINNED_ABBREVS, CORE_EXPECTED_UNEXPANDERS, CORE_EXPECTED_PARSERS, CORE_NOTATION_TARGETS, 14,
+        CORE_TYPE_PINS, CORE_PINNED_ABBREVS, CORE_EXPECTED_UNEXPANDERS, CORE_EXPECTED_PARSERS,
+        CORE_NOTATION_TARGETS, CORE_EXPECTED_MATCHERS, CORE_UNEXP_ROUNDTRIPS, 14,
     ),
     (
         "daoli-l2/DaoliNativePeriphery.lean", "Daoli.NativePeriphery", "Daoli.EN.Periphery", "standard",
-        PERIPH_TYPE_PINS, PERIPH_PINNED_ABBREVS, PERIPH_EXPECTED_UNEXPANDERS, PERIPH_EXPECTED_PARSERS, PERIPH_NOTATION_TARGETS, 1,
+        PERIPH_TYPE_PINS, PERIPH_PINNED_ABBREVS, PERIPH_EXPECTED_UNEXPANDERS, PERIPH_EXPECTED_PARSERS,
+        PERIPH_NOTATION_TARGETS, PERIPH_EXPECTED_MATCHERS, PERIPH_UNEXP_ROUNDTRIPS, 1,
     ),
     (
         "daoli-l2/DaoliNativeSynthesis.lean", "Daoli.NativeSynthesis", "Daoli.EN.Synthesis", "standard",
-        SYNTH_TYPE_PINS, SYNTH_PINNED_ABBREVS, SYNTH_EXPECTED_UNEXPANDERS, SYNTH_EXPECTED_PARSERS, SYNTH_NOTATION_TARGETS, 2,
+        SYNTH_TYPE_PINS, SYNTH_PINNED_ABBREVS, SYNTH_EXPECTED_UNEXPANDERS, SYNTH_EXPECTED_PARSERS,
+        SYNTH_NOTATION_TARGETS, SYNTH_EXPECTED_MATCHERS, SYNTH_UNEXP_ROUNDTRIPS, 2,
     ),
 ]
+
+RAW_STR_BEFORE_QUOTE_RE = re.compile(r"(?:^|[^A-Za-z0-9_'»₀₁₂₃₄₅₆₇₈₉])r#*$")
 
 
 def _is_id_continue(ch: str) -> bool:
     return bool(ch) and (ch.isalnum() or ch in "_'»₀₁₂₃₄₅₆₇₈₉")
 
 
-def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
-    """Restricted source-grammar scanner for Native `字 × 数学` modules (`daoli-l2/DaoliNative*.lean`).
-    Strips `-- ...` and nested `/- ... -/` comments while enforcing a tight lexical grammar:
+def strip_native_lean_source(src: str, strip_strings: bool = True) -> tuple[str, list[str]]:
+    """Shared restricted source-grammar scanner for Native `字 × 数学` modules (`daoli-l2/DaoliNative*.lean`).
+    Used identically by BOTH `check_daoli_native.py` and `tools/research/daoli_glyph_dag.py` Check 17.
+    Strips `-- ...` and nested `/- ... -/` comments while enforcing:
       - No character literals (`'` is allowed only as an identifier prime suffix).
-      - No string literals anywhere outside `scoped notation ... =>` headers (blocks ALL
-        string interpolation syntaxes: `s!"..."`, `s! "..."`, `s!/-c-/"..."`, `Macro.trace[...]"..."`,
-        raw strings `r#"..."#`, and any custom interpolation).
+      - No raw strings (`r#*"`) anywhere (even inside `scoped notation` headers).
+      - No string literals anywhere outside a complete single-line `scoped notation ... =>` header
+        (every line containing `"` MUST start with `scoped notation` and contain `=>` on that same line,
+        with every `"` before `=>` and none of `!.[](){}#` before `"`).
       - Notation string tokens must be single-line and contain none of `{`, `}`, `\\`, `--`, `/-`, `-/`.
       - Guillemet identifiers `«...»` must be single-line and contain none of `"`, `'`, `--`, `/-`, `-/`.
     """
@@ -583,6 +656,17 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
     block_depth = 0
     in_line = False
     line_buf: list[str] = []
+    line_had_quote = False
+
+    def _finish_line() -> None:
+        nonlocal line_had_quote
+        if line_had_quote:
+            line_text = "".join(line_buf)
+            if "=>" not in line_text:
+                lex_errors.append("scoped notation header with string literal must terminate with '=>' on the same line")
+        line_buf.clear()
+        line_had_quote = False
+
     while i < n:
         ch = src[i]
         nxt = src[i + 1] if i + 1 < n else ""
@@ -590,7 +674,7 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
             if ch == "\n":
                 in_line = False
                 out.append("\n")
-                line_buf.clear()
+                _finish_line()
             i += 1
             continue
         if block_depth > 0:
@@ -606,7 +690,7 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
             else:
                 if ch == "\n":
                     out.append("\n")
-                    line_buf.clear()
+                    _finish_line()
                 i += 1
             continue
         if ch == "-" and nxt == "-":
@@ -634,33 +718,42 @@ def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
             i += 1
             continue
         if ch == '"':
-            cur_prefix = "".join(line_buf).lstrip()
+            raw_prefix = "".join(line_buf)
+            cur_prefix = raw_prefix.lstrip()
             end_q = src.find('"', i + 1)
             if end_q == -1:
                 lex_errors.append("unclosed string literal")
                 break
             body = src[i + 1 : end_q]
-            if (
+            if RAW_STR_BEFORE_QUOTE_RE.search(raw_prefix):
+                lex_errors.append("forbidden raw string literal ('r#*\"') even in notation header")
+            elif (
                 not cur_prefix.startswith("scoped notation")
                 or "=>" in cur_prefix
-                or any(c in cur_prefix for c in "!.[](){}")
+                or any(c in cur_prefix for c in "!.[](){}#")
             ):
-                lex_errors.append(f"forbidden string literal outside scoped notation header")
+                lex_errors.append("forbidden string literal outside scoped notation header")
             elif any(bad in body for bad in ("{", "}", "\\", "\n", "--", "/-", "-/")):
-                lex_errors.append(f"forbidden characters in notation string literal")
-            out.append(" ")
+                lex_errors.append("forbidden characters in notation string literal")
+            line_had_quote = True
+            out.append(" " if strip_strings else src[i : end_q + 1])
             line_buf.append(" ")
             i = end_q + 1
             continue
         out.append(ch)
         if ch == "\n":
-            line_buf.clear()
+            _finish_line()
         else:
             line_buf.append(ch)
         i += 1
+    _finish_line()
     if block_depth > 0:
         lex_errors.append("unclosed block comment")
     return "".join(out), lex_errors
+
+
+def strip_lean_comments_and_strings(src: str) -> tuple[str, list[str]]:
+    return strip_native_lean_source(src, strip_strings=True)
 
 
 def build_mirror_rfl_pins(ns_prefix: str, en_ns: str, bindings: list[dict]) -> str:
@@ -680,6 +773,7 @@ def build_isolated_verifier(
     en_ns: str,
     bindings: list[dict],
     pin_snippet: str,
+    unexp_roundtrips: tuple[tuple[str, str, str], ...],
 ) -> str:
     pair_items = [
         f'("{b["theorem"]}", `{ns_prefix}.«{b["theorem"]}», `{en_ns}.{b["ascii_mirror"]})'
@@ -687,12 +781,44 @@ def build_isolated_verifier(
     ]
     pairs_lean = "[" + ", ".join(pair_items) + "]"
     mirror_pins = build_mirror_rfl_pins(ns_prefix, en_ns, bindings)
+    rt_calls = "\n".join(
+        f'  _daoli_check_unexp "{nm}" _root_.{ns_prefix}.{nm} {json.dumps(ctx, ensure_ascii=False)} {json.dumps(app, ensure_ascii=False)}'
+        for nm, ctx, app in unexp_roundtrips
+    )
     return f"""import Lean.Elab.Command
 import Lean.Meta.Match.MatcherInfo
 import {mod_name}
 
 {pin_snippet}
 {mirror_pins}
+
+section
+open _root_.{ns_prefix}
+
+def _daoli_check_unexp (nm : String) (u : _root_.Lean.PrettyPrinter.Unexpander) (ctxStr appStr : String) :
+    _root_.Lean.Elab.Command.CommandElabM Unit := do
+  let env ← _root_.Lean.MonadEnv.getEnv
+  let .ok appStx := _root_.Lean.Parser.runParserCategory env `term appStr "<app>"
+    | throwError s!"unexp parse-app failed for {{nm}}"
+  let stxOut ← match (u appStx).run .missing () with
+    | .ok out _ => pure out
+    | .error _ _ => throwError s!"unexpander {{nm}} failed on {{appStr}}"
+  let fmt ← _root_.Lean.Elab.Command.liftCoreM (_root_.Lean.PrettyPrinter.ppTerm ⟨stxOut⟩)
+  let printed := toString fmt
+  let .ok origTerm := _root_.Lean.Parser.runParserCategory env `term s!"{{ctxStr}} => {{appStr}}" "<orig>"
+    | throwError s!"unexp parse-orig failed for {{nm}}"
+  let .ok rtTerm := _root_.Lean.Parser.runParserCategory env `term s!"{{ctxStr}} => {{printed}}" "<rt>"
+    | throwError s!"unexp parse-rt failed for {{nm}}: {{printed}}"
+  _root_.Lean.Elab.Command.liftTermElabM do
+    let e1 ← _root_.Lean.Elab.Term.elabTerm origTerm none
+    let e2 ← _root_.Lean.Elab.Term.elabTerm rtTerm none
+    _root_.Lean.Elab.Term.synthesizeSyntheticMVarsNoPostponing
+    let e1 ← _root_.Lean.instantiateMVars e1
+    let e2 ← _root_.Lean.instantiateMVars e2
+    let eq ← _root_.Lean.Meta.isDefEq e1 e2
+    if !eq then
+      throwError s!"unexpander {{nm}} semantic mismatch: {{appStr}} -> {{printed}}"
+  _root_.IO.println s!"{nonce}:UNEXP_RT_OK:{{nm}}"
 
 #eval show _root_.Lean.Elab.Command.CommandElabM Unit from do
   let env ← _root_.Lean.MonadEnv.getEnv
@@ -741,7 +867,7 @@ import {mod_name}
     if kindTag == "AXIOM" then
       _root_.IO.println s!"{nonce}:CUSTOM_AXIOM:{{n}}"
 
-  -- 3. Kernel-direct `Lean.collectAxioms` + exact mirror `levelParams` & `Expr` type equality
+  -- 3. Kernel-direct `Lean.collectAxioms` + exact mirror `levelParams`, `Expr` type, AND definition body check
   let pairs : List (String × _root_.Lean.Name × _root_.Lean.Name) := {pairs_lean}
   for (thm, natName, enName) in pairs do
     if !targetConstSet.contains natName then
@@ -755,19 +881,24 @@ import {mod_name}
         let axStr := _root_.String.intercalate "," (axs.toList.map _root_.ToString.toString)
         _root_.IO.println s!"{nonce}:AXIOMS:{{thm}}:{{axStr}}"
         match env.find? enName with
-        | some enCi =>
+        | some (.defnInfo enVal) =>
           let lpNat := natVal.levelParams
-          let lpEn := enCi.levelParams
+          let lpEn := enVal.levelParams
+          let expectedBody := _root_.Lean.Expr.const natName (lpEn.map _root_.Lean.Level.param)
           if lpNat.length != lpEn.length then
             _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:levelParams_mismatch:{{lpEn.length}}!={{lpNat.length}}"
+          else if enVal.value != expectedBody then
+            _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:body_not_exact_alias_to_native_const"
           else
             let canon := (List.range lpNat.length).map (fun i => _root_.Lean.Level.param (_root_.Lean.Name.mkSimple s!"_u{{i}}"))
             let tNat := natVal.type.instantiateLevelParams lpNat canon
-            let tEn := enCi.type.instantiateLevelParams lpEn canon
+            let tEn := enVal.type.instantiateLevelParams lpEn canon
             if tNat == tEn then
               _root_.IO.println s!"{nonce}:MIRROR_OK:{{thm}}"
             else
               _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:type_mismatch"
+        | some _ =>
+          _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:en_not_defnInfo"
         | none =>
           _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:missing_en_decl"
       | some _ =>
@@ -775,7 +906,11 @@ import {mod_name}
       | none =>
         _root_.IO.println s!"{nonce}:MIRROR_ERR:{{thm}}:missing_nat_decl"
 
+  -- 4. Direct semantic round-trip execution of ALL @[app_unexpander] definitions
+{rt_calls}
+
   _root_.IO.println "{nonce}:END"
+end
 """
 
 
@@ -844,6 +979,8 @@ def verify_single_file(
     expected_unexpanders: tuple[str, ...],
     expected_parsers: tuple[str, ...],
     expected_notation_targets: tuple[str, ...],
+    expected_matchers: tuple[str, ...],
+    unexp_roundtrips: tuple[tuple[str, str, str], ...],
     theorems_type_pinned: int,
     file_bindings: list[dict],
     lean_bin: str,
@@ -898,7 +1035,9 @@ def verify_single_file(
 
         # Process 2: Separate Lean invocation importing the compiled .olean (no shared FileMap/input buffer)
         nonce = f"DAOLI_AUDIT_{secrets.token_hex(16)}"
-        verifier_src = build_isolated_verifier(mod_name, nonce, ns_prefix, en_ns, file_bindings, pin_snippet)
+        verifier_src = build_isolated_verifier(
+            mod_name, nonce, ns_prefix, en_ns, file_bindings, pin_snippet, unexp_roundtrips
+        )
         p2 = subprocess.run(
             [lean_bin, "-DwarningAsError=true", "--stdin"],
             cwd=str(tmp_p),
@@ -926,6 +1065,7 @@ def verify_single_file(
     kernel_ax_map: dict[str, list[str]] = {}
     mirror_ok: set[str] = set()
     mirror_errs: list[str] = []
+    unexp_rt_ok: set[str] = set()
 
     for ln in audit_lines:
         if not ln.startswith(prefix):
@@ -947,11 +1087,19 @@ def verify_single_file(
             mirror_ok.add(payload)
         elif tag == "MIRROR_ERR":
             mirror_errs.append(payload)
+        elif tag == "UNEXP_RT_OK":
+            unexp_rt_ok.add(payload)
 
     if env_axioms:
         errors.append(f"{rel_path}: Lean env authored custom axiom(s): {sorted(env_axioms)}")
     if mirror_errs:
         errors.append(f"{rel_path}: Lean kernel mirror parity failure(s): {mirror_errs}")
+    if unexp_rt_ok != set(expected_unexpanders):
+        errors.append(
+            f"{rel_path}: unexpander round-trip mismatch: "
+            f"missing={sorted(set(expected_unexpanders) - unexp_rt_ok)}, "
+            f"extra={sorted(unexp_rt_ok - set(expected_unexpanders))}"
+        )
 
     # Exact candidate-only transitive import boundary check for 0-axiom Core (even `Lean` is forbidden!)
     if expected_profile == "zero":
@@ -959,7 +1107,7 @@ def verify_single_file(
         if bad_mods:
             errors.append(f"{rel_path}: candidate transitive imports include forbidden core modules: {bad_mods}")
 
-    # 100% closed accounting of EVERY constant in `md.constNames` (ZERO prefix wildcards!)
+    # 100% closed accounting of EVERY constant in `md.constNames` (ZERO prefix wildcards, exact matcher inventory!)
     en_prefix = en_ns + "."
     expected_thms = [b["theorem"] for b in file_bindings]
     expected_thm_fqns = {f"{ns_prefix}.«{t}»" for t in expected_thms}
@@ -967,6 +1115,7 @@ def verify_single_file(
     expected_abbrev_fqns = {f"{ns_prefix}.«{a}»" for a in expected_pinned_abbrevs}
     expected_unexp_fqns = {f"{ns_prefix}.{u}" for u in expected_unexpanders}
     expected_parser_fqns = {f"{ns_prefix}.«{p}»" for p in expected_parsers}
+    expected_matcher_fqns = set(expected_matchers)
     ns_underscored = ns_prefix.replace(".", "_")
     expected_aux_macro_fqns = {
         f"{ns_prefix}.«_aux_{mod_name}___macroRules_{ns_underscored}_{p}_1»" for p in expected_parsers
@@ -992,6 +1141,7 @@ def verify_single_file(
     authored_aux_unexps_actual: set[str] = set()
     authored_parsers_actual: set[str] = set()
     authored_macros_actual: set[str] = set()
+    authored_matchers_actual: set[str] = set()
     for decl_fqn, kind_tag in sorted(env_decls.items()):
         s3 = sorted(set(decl_fqn) & STRATUM3_GLYPHS)
         if s3:
@@ -1000,9 +1150,7 @@ def verify_single_file(
             errors.append(f"{rel_path}: Lean env declaration '{decl_fqn}' hijacks reserved prefix")
 
         if kind_tag == "MATCHER":
-            m_aux = MATCH_AUX_RE.match(decl_fqn)
-            if not (m_aux and m_aux.group(1) in expected_thm_fqns):
-                errors.append(f"{rel_path}: unexpected compiler matcher '{decl_fqn}'")
+            authored_matchers_actual.add(decl_fqn)
             continue
         if kind_tag == "UNEXPANDER":
             if decl_fqn in expected_aux_unexp_fqns:
@@ -1024,6 +1172,12 @@ def verify_single_file(
         else:
             errors.append(f"{rel_path}: unexpected authored constant kind {kind_tag} for '{decl_fqn}'")
 
+    if authored_matchers_actual != expected_matcher_fqns:
+        errors.append(
+            f"{rel_path}: compiler matchers != pinned matcher inventory: "
+            f"extra={sorted(authored_matchers_actual - expected_matcher_fqns)}, "
+            f"missing={sorted(expected_matcher_fqns - authored_matchers_actual)}"
+        )
     if authored_non_syntax_defs != expected_abbrev_fqns:
         errors.append(
             f"{rel_path}: authored non-syntax definitions != exact pinned abbrev set: "
@@ -1086,6 +1240,7 @@ def verify_single_file(
         "pinned_abbrev_names": sorted(expected_pinned_abbrevs),
         "theorems_type_pinned": theorems_type_pinned,
         "mirrors_verified": len(mirror_ok),
+        "unexpanders_roundtripped": len(unexp_rt_ok),
         "env_modules_count": len(env_mods),
         "env_decls_audited": len(env_decls),
         "authored_defs_closed": True,
@@ -1113,7 +1268,8 @@ def run_check(write_receipt: bool) -> int:
 
     for (
         rel_path, ns_prefix, en_ns, expected_profile, pin_snippet,
-        expected_abbrevs, expected_unexps, expected_parsers, expected_not_targets, thms_pinned,
+        expected_abbrevs, expected_unexps, expected_parsers, expected_not_targets,
+        expected_matchers, unexp_roundtrips, thms_pinned,
     ) in FILE_SPECS:
         fp = LEAN_DIR / rel_path
         file_errs, rep = verify_single_file(
@@ -1127,6 +1283,8 @@ def run_check(write_receipt: bool) -> int:
             expected_unexpanders=expected_unexps,
             expected_parsers=expected_parsers,
             expected_notation_targets=expected_not_targets,
+            expected_matchers=expected_matchers,
+            unexp_roundtrips=unexp_roundtrips,
             theorems_type_pinned=thms_pinned,
             file_bindings=by_file.get(rel_path, []),
             lean_bin=lean_bin,
@@ -1137,8 +1295,9 @@ def run_check(write_receipt: bool) -> int:
             files_report[rel_path] = rep
             print(
                 f"OK {rel_path}: {rep['theorem_count']} thms (separate-input .olean, Lean.collectAxioms, "
-                f"{rep['abbrevs_pinned']}/{rep['abbrevs_pinned']} exact abbrevs closed & pinned, "
-                f"{rep['theorems_type_pinned']} raw thm pins, {rep['mirrors_verified']}/{rep['theorem_count']} mirrors exact), "
+                f"{rep['abbrevs_pinned']}/{rep['abbrevs_pinned']} exact abbrevs, "
+                f"{rep['theorems_type_pinned']} raw thm pins, {rep['mirrors_verified']}/{rep['theorem_count']} exact-body mirrors, "
+                f"{rep['unexpanders_roundtripped']}/{rep['unexpanders_roundtripped']} unexp roundtrips), "
                 f"profile={expected_profile}, candidate_mods={rep['env_modules_count']}, decls={rep['env_decls_audited']}"
             )
 
@@ -1149,13 +1308,14 @@ def run_check(write_receipt: bool) -> int:
         return 1
 
     receipt = {
-        "schema_version": "1.3.0",
+        "schema_version": "1.4.0",
         "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
         "status": "passed",
         "verified_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total_theorems": sum(v["theorem_count"] for v in files_report.values()),
         "total_abbrevs_pinned": sum(v["abbrevs_pinned"] for v in files_report.values()),
         "total_theorems_type_pinned": sum(v["theorems_type_pinned"] for v in files_report.values()),
+        "total_unexpanders_roundtripped": sum(v["unexpanders_roundtripped"] for v in files_report.values()),
         "files": files_report,
     }
     if write_receipt:

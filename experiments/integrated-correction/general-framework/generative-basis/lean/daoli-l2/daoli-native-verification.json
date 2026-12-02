@@ -1,11 +1,12 @@
 {
-  "schema_version": "1.3.0",
+  "schema_version": "1.4.0",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "passed",
-  "verified_utc": "2026-12-02T23:12:18Z",
+  "verified_utc": "2026-12-02T23:27:18Z",
   "total_theorems": 61,
   "total_abbrevs_pinned": 58,
   "total_theorems_type_pinned": 17,
+  "total_unexpanders_roundtripped": 52,
   "files": {
     "daoli-l2/DaoliNativeKernel.lean": {
       "sha256": "6c9a38a472c7cdfc34a06823e8043aaba863c4a349f1cc83646ba582427fe40a",
@@ -50,6 +51,7 @@
       ],
       "theorems_type_pinned": 14,
       "mirrors_verified": 41,
+      "unexpanders_roundtripped": 27,
       "env_modules_count": 1202,
       "env_decls_audited": 227,
       "authored_defs_closed": true,
@@ -125,6 +127,7 @@
       ],
       "theorems_type_pinned": 1,
       "mirrors_verified": 10,
+      "unexpanders_roundtripped": 13,
       "env_modules_count": 5692,
       "env_decls_audited": 85,
       "authored_defs_closed": true,
@@ -208,6 +211,7 @@
       ],
       "theorems_type_pinned": 2,
       "mirrors_verified": 10,
+      "unexpanders_roundtripped": 12,
       "env_modules_count": 5640,
       "env_decls_audited": 80,
       "authored_defs_closed": true,

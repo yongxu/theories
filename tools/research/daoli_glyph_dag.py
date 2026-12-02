@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import re
 import sys
@@ -109,6 +110,38 @@ IMPORT_RE = re.compile(
     re.MULTILINE,
 )
 VALID_NATIVE_KINDS = frozenset({"native_proof", "native_join", "backend_bridge"})
+
+
+EXPECTED_THEOREMS_TYPE_PINNED = {
+    "daoli-l2/DaoliNativeKernel.lean": 14,
+    "daoli-l2/DaoliNativePeriphery.lean": 1,
+    "daoli-l2/DaoliNativeSynthesis.lean": 2,
+}
+EXPECTED_ENV_DECLS_AUDITED = {
+    "daoli-l2/DaoliNativeKernel.lean": 227,
+    "daoli-l2/DaoliNativePeriphery.lean": 85,
+    "daoli-l2/DaoliNativeSynthesis.lean": 80,
+}
+
+_CHECK_DAOLI_NATIVE_MOD = None
+
+
+def _load_native_grammar_stripper(lean_base: Path):
+    """Load the single authoritative `strip_native_lean_source` from `daoli-l2/check_daoli_native.py`
+    so Checks 17-19 and `check_daoli_native.py` share the exact same restricted native source grammar."""
+    global _CHECK_DAOLI_NATIVE_MOD
+    if _CHECK_DAOLI_NATIVE_MOD is not None:
+        return _CHECK_DAOLI_NATIVE_MOD.strip_native_lean_source
+    mod_path = lean_base / "daoli-l2" / "check_daoli_native.py"
+    if not mod_path.is_file():
+        mod_path = LEAN_BASE / "daoli-l2" / "check_daoli_native.py"
+    spec = importlib.util.spec_from_file_location("_daoli_check_native_shared", mod_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Unable to load shared native grammar from {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _CHECK_DAOLI_NATIVE_MOD = mod
+    return mod.strip_native_lean_source
 
 
 def _is_lean_id_continue(ch: str) -> bool:
@@ -1043,6 +1076,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "daoli-l2/DaoliNativeSynthesis.lean": "standard",
     }
     receipt_path = l2_dir / "daoli-native-verification.json"
+    receipt_obj: dict = {}
     receipt_files: dict[str, dict] = {}
     if not receipt_path.is_file():
         errors.append("Missing SHA-256 Lean verification receipt: daoli-l2/daoli-native-verification.json")
@@ -1055,6 +1089,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         except Exception as exc:
             errors.append(f"Invalid daoli-native-verification.json: {exc}")
 
+    strip_native_shared = _load_native_grammar_stripper(lean_base)
     native_parsed: dict[str, dict[str, object]] = {}
     native_unexpanders_total = 0
     native_abbrevs_total = 0
@@ -1074,13 +1109,12 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         raw_bytes = fp.read_bytes()
         txt = raw_bytes.decode("utf-8")
         actual_sha = hashlib.sha256(raw_bytes).hexdigest()
-        code_no_comments = strip_lean_comments(txt, strip_strings=False, strict_native_grammar=True)
-        lex_errs: list[str] = []
-        code_no_str = strip_lean_comments(txt, strip_strings=True, lex_errors=lex_errs, strict_native_grammar=True)
+        code_no_comments, _ = strip_native_shared(txt, strip_strings=False)
+        code_no_str, lex_errs = strip_native_shared(txt, strip_strings=True)
         for le in lex_errs:
             errors.append(f"{rel_path} lexical restriction violation: {le}")
 
-        # SHA-256 receipt parity (guarantees Lean elaboration, -DwarningAsError, type pins, and actual #print axioms output)
+        # SHA-256 receipt parity (guarantees separate-input .olean audit, Lean.collectAxioms, pins, and exact counts)
         rec_entry = receipt_files.get(rel_path)
         if not rec_entry:
             errors.append(f"daoli-native-verification.json missing entry for {rel_path}")
@@ -1158,6 +1192,33 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 errors.append(
                     f"Receipt pinned_abbrev_names mismatch for {rel_path}: "
                     f"extra_unpinned={sorted(abbrevs - pinned_set)}, missing={sorted(pinned_set - abbrevs)}"
+                )
+            if rec_entry.get("theorem_count") != len(thms):
+                errors.append(
+                    f"Receipt theorem_count mismatch for {rel_path}: "
+                    f"receipt={rec_entry.get('theorem_count')} != source={len(thms)}"
+                )
+            if rec_entry.get("mirrors_verified") != len(thms):
+                errors.append(
+                    f"Receipt mirrors_verified mismatch for {rel_path}: "
+                    f"receipt={rec_entry.get('mirrors_verified')} != source={len(thms)}"
+                )
+            if rec_entry.get("unexpanders_roundtripped") != len(unexpanders):
+                errors.append(
+                    f"Receipt unexpanders_roundtripped mismatch for {rel_path}: "
+                    f"receipt={rec_entry.get('unexpanders_roundtripped')} != source={len(unexpanders)}"
+                )
+            exp_pins = EXPECTED_THEOREMS_TYPE_PINNED[rel_path]
+            if rec_entry.get("theorems_type_pinned") != exp_pins:
+                errors.append(
+                    f"Receipt theorems_type_pinned mismatch for {rel_path}: "
+                    f"receipt={rec_entry.get('theorems_type_pinned')} != expected={exp_pins}"
+                )
+            exp_decls = EXPECTED_ENV_DECLS_AUDITED[rel_path]
+            if rec_entry.get("env_decls_audited") != exp_decls:
+                errors.append(
+                    f"Receipt env_decls_audited mismatch for {rel_path}: "
+                    f"receipt={rec_entry.get('env_decls_audited')} != expected={exp_decls}"
                 )
 
         # Firewall-2 lexical lock + 0-OOV check across ALL authored declarations (incl. qualified/private/def/axiom)
@@ -1268,6 +1329,25 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             errors.append(
                 f"native_kernel_bindings != {rel_path} theorems: "
                 f"missing={sorted(parsed_thms - bound_thms)}, extra={sorted(bound_thms - parsed_thms)}"
+            )
+    if receipt_obj:
+        if receipt_obj.get("total_theorems") != len(native_bindings):
+            errors.append(
+                f"Receipt total_theorems={receipt_obj.get('total_theorems')} != {len(native_bindings)}"
+            )
+        if receipt_obj.get("total_abbrevs_pinned") != native_abbrevs_total:
+            errors.append(
+                f"Receipt total_abbrevs_pinned={receipt_obj.get('total_abbrevs_pinned')} != {native_abbrevs_total}"
+            )
+        if receipt_obj.get("total_theorems_type_pinned") != sum(EXPECTED_THEOREMS_TYPE_PINNED.values()):
+            errors.append(
+                f"Receipt total_theorems_type_pinned={receipt_obj.get('total_theorems_type_pinned')} "
+                f"!= {sum(EXPECTED_THEOREMS_TYPE_PINNED.values())}"
+            )
+        if receipt_obj.get("total_unexpanders_roundtripped") != native_unexpanders_total:
+            errors.append(
+                f"Receipt total_unexpanders_roundtripped={receipt_obj.get('total_unexpanders_roundtripped')} "
+                f"!= {native_unexpanders_total}"
             )
 
     # Check 19: Complete 12/12 DAOLI-ROSETTA (K1-K12 + F1 + F2) full-spine slot & anchor pinning
