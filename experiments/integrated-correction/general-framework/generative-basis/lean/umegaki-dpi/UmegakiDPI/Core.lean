@@ -385,7 +385,9 @@ theorem matFunc_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
     IsHermitian (matFunc hA f) :=
   (spectralWitnessOfHermitian hA).funcApply_isHermitian f
 
-/-- Matrix logarithm on Hermitian matrices via real `Real.log` applied on the spectrum. -/
+/-- Matrix logarithm on Hermitian matrices via Mathlib's totalized `Real.log` applied on the
+spectrum (`Real.log 0 = 0`, `Real.log (-x) = Real.log x`). Agrees with the standard Hermitian
+logarithm on `IsPosDef` operators and on the support of any pair satisfying `SupportLe`. -/
 noncomputable def matLog {n : Type*} [Fintype n] [DecidableEq n]
     {A : Matrix n n ℂ} (hA : IsHermitian A) : Matrix n n ℂ :=
   matFunc hA Real.log
@@ -396,12 +398,17 @@ end SpectralCalculus
 
 section RelEntDef
 
-/-- Umegaki quantum relative entropy on Hermitian matrices: `Re Tr(ρ log ρ - ρ log σ)`. -/
+/-- Finite-valued Umegaki quantum relative entropy functional on Hermitian matrices:
+`Re Tr(ρ log ρ - ρ log σ)` using `matLog` (`Real.log 0 = 0`). Matches standard Umegaki relative
+entropy identically on supported PSD pairs (`SupportLe ρ σ`, see `umegakiRelEntMat_spectral` and
+`eig_pos_of_overlap`); outside support, `SupportLe` necessity is exhibited by
+`supportLe_necessary_countermodel`. -/
 noncomputable def umegakiRelEntMat {n : Type*} [Fintype n] [DecidableEq n]
     {ρ σ : Matrix n n ℂ} (hρ : IsHermitian ρ) (hσ : IsHermitian σ) : ℝ :=
   ((ρ * matLog hρ).trace - (ρ * matLog hσ).trace).re
 
-/-- Umegaki quantum relative entropy `D(ρ ‖ σ)` between density states. -/
+/-- Umegaki quantum relative entropy `D(ρ ‖ σ)` between density states (matching standard Umegaki
+entropy on `SupportLe ρ.mat σ.mat`). -/
 noncomputable def umegakiRelEnt {n : Type*} [Fintype n] [DecidableEq n]
     (ρ σ : DensityState n) : ℝ :=
   umegakiRelEntMat ρ.isHermitian σ.isHermitian

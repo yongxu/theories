@@ -367,7 +367,7 @@ theorem cqBlockMat_isPosSemidef {κ n : Type*} [Fintype κ] [DecidableEq κ] [Fi
 theorem cqBlockMat_supportLe {κ n : Type*} [Fintype κ] [DecidableEq κ] [Fintype n]
     (w : κ → ℝ) (hw : ∀ k, 0 ≤ w k) (ρ σ : κ → Matrix n n ℂ)
     (hσ : ∀ k, IsPosSemidef (σ k))
-    (hsupp : ∀ k, SupportLe (ρ k) (σ k)) :
+    (hsupp : ∀ k, 0 < w k → SupportLe (ρ k) (σ k)) :
     SupportLe (cqBlockMat w ρ) (cqBlockMat w σ) := by
   intro v hv0
   have hvRe : ∑ k : κ, w k * (star (fun i => v (k, i)) ⬝ᵥ (σ k *ᵥ fun i => v (k, i))).re = 0 := by
@@ -380,7 +380,10 @@ theorem cqBlockMat_supportLe {κ n : Type*} [Fintype κ] [DecidableEq κ] [Finty
   rw [Complex.re_ofReal_mul]
   rcases mul_eq_zero.mp (heach k (Finset.mem_univ k)) with hwk | hσk
   · simp [hwk]
-  · rw [hsupp k (fun i => v (k, i)) hσk, mul_zero]
+  · by_cases hpos : 0 < w k
+    · rw [hsupp k hpos (fun i => v (k, i)) hσk, mul_zero]
+    · have hzero : w k = 0 := le_antisymm (not_lt.mp hpos) (hw k)
+      simp [hzero]
 
 /-- Partial trace over `κ` as a CPTP `KrausChannel κ (κ × n) n`. -/
 def partialTraceLeft {κ n : Type*} [Fintype κ] [DecidableEq κ] [Fintype n] [DecidableEq n] :
@@ -540,7 +543,7 @@ noncomputable def cqBlockSpectralWitness {κ n : Type*} [Fintype κ] [DecidableE
 
 theorem umegakiRelEntMat_cqBlockMat {κ n : Type*} [Fintype κ] [DecidableEq κ]
     [Fintype n] [DecidableEq n] (w : κ → ℝ) (hw : ∀ k, 0 ≤ w k)
-    (ρ σ : κ → DensityState n) (hsupp : ∀ k, SupportLe (ρ k).mat (σ k).mat) :
+    (ρ σ : κ → DensityState n) (hsupp : ∀ k, 0 < w k → SupportLe (ρ k).mat (σ k).mat) :
     umegakiRelEntMat
         (cqBlockMat_isPosSemidef w hw (fun k => (ρ k).mat) (fun k => (ρ k).psd)).1
         (cqBlockMat_isPosSemidef w hw (fun k => (σ k).mat) (fun k => (σ k).psd)).1 =
@@ -606,8 +609,9 @@ theorem umegakiRelEntMat_cqBlockMat {κ n : Type*} [Fintype κ] [DecidableEq κ]
               · simp [hi]
               · have hi_pos : 0 < (wρ k).eigs i :=
                   lt_of_le_of_ne ((wρ k).eigs_nonneg (ρ k).psd i) (Ne.symm hi)
+                have hwk_pos : 0 < w k := lt_of_le_of_ne (hw k) (Ne.symm hwk)
                 have hj_pos : 0 < (wσ k).eigs j :=
-                  eig_pos_of_overlap (ρ k).psd (σ k).psd (hsupp k) (wρ k) (wσ k) hi_pos hW
+                  eig_pos_of_overlap (ρ k).psd (σ k).psd (hsupp k hwk_pos) (wρ k) (wσ k) hi_pos hW
                 rw [Real.log_mul hwk (ne_of_gt hi_pos), Real.log_mul hwk (ne_of_gt hj_pos)]
                 ring
 
@@ -625,7 +629,7 @@ classical–quantum block partial-trace channel `partialTraceLeft`. -/
 theorem umegakiRelEnt_joint_convex {κ n : Type*} [Fintype κ] [DecidableEq κ]
     [Fintype n] [DecidableEq n]
     (w : κ → ℝ) (hw_nonneg : ∀ k, 0 ≤ w k) (hw_sum : ∑ k, w k = 1)
-    (ρ σ : κ → DensityState n) (hsupp : ∀ k, SupportLe (ρ k).mat (σ k).mat) :
+    (ρ σ : κ → DensityState n) (hsupp : ∀ k, 0 < w k → SupportLe (ρ k).mat (σ k).mat) :
     umegakiRelEnt (DensityState.mix w hw_nonneg hw_sum ρ) (DensityState.mix w hw_nonneg hw_sum σ) ≤
       ∑ k : κ, w k * umegakiRelEnt (ρ k) (σ k) := by
   let P := cqBlockMat w (fun k => (ρ k).mat)
@@ -665,7 +669,7 @@ theorem umegakiRelEnt_joint_convex_two {n : Type*} [Fintype n] [DecidableEq n]
   intro w hw0 hw1
   have h := umegakiRelEnt_joint_convex w hw0 hw1
     (fun b => bif b then ρ₀ else ρ₁) (fun b => bif b then σ₀ else σ₁)
-    (fun b => by cases b <;> simp [hsupp₀, hsupp₁])
+    (fun b _ => by cases b <;> simp [hsupp₀, hsupp₁])
   simpa [w, Fintype.sum_bool, add_comm] using h
 
 end JointConvexity
@@ -1267,21 +1271,32 @@ theorem supportLe_necessary_countermodel :
   exact ⟨hno, hbefore, hafter, by linarith⟩
 
 /-- **Firewall 2 (`umegaki_dpi_firewall`):**
-Even holding full finite-dimensional CPTP Umegaki DPI + Quantum Pinsker across all `SupportLe` pairs,
+Even holding full finite-dimensional CPTP Umegaki DPI and Quantum Pinsker across all finite
+spaces `(Fin m, Fin n)` and `SupportLe` pairs (unconditionally on `Unit` with no vacuous branch),
 the formal dynamical law never entails `Becoming.Unrestricted`, instantiated via
 `OperationalSpace.metaethical_firewall_universal`. -/
 theorem umegaki_dpi_firewall {Pos F : Type} (p : Pos) (f : F)
     (adverse : Pos → Nat → F → Prop) (hadverse : ¬ Becoming.Unrestricted adverse) :
-    ¬ (∀ d' (sig : Pos → Nat → F → Prop),
-        (d' = true → ∀ (ρ σ : DensityState (Fin 2)),
-          SupportLe ρ.mat σ.mat → 2 * traceDist ρ σ ^ 2 ≤ umegakiRelEnt ρ σ) →
+    ¬ (∀ (_ : Unit) (sig : Pos → Nat → F → Prop),
+        ((∀ (ι m n : Nat) (Φ : KrausChannel (Fin ι) (Fin m) (Fin n))
+            (ρ σ : DensityState (Fin m)),
+            SupportLe ρ.mat σ.mat →
+            umegakiRelEnt (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ umegakiRelEnt ρ σ) ∧
+          (∀ (n : Nat) (ρ σ : DensityState (Fin n)),
+            SupportLe ρ.mat σ.mat → 2 * traceDist ρ σ ^ 2 ≤ umegakiRelEnt ρ σ)) →
         Becoming.Unrestricted sig) ∧
     ¬ Becoming.Unrestricted adverse := by
-  let w : MetaethicalFirewallWitness Pos F Bool :=
-    { Law := fun d' => d' = true → ∀ (ρ σ : DensityState (Fin 2)),
-        SupportLe ρ.mat σ.mat → 2 * traceDist ρ σ ^ 2 ≤ umegakiRelEnt ρ σ
-      d := true
-      holds := fun _ ρ σ hsupp => two_mul_traceDist_sq_le_umegakiRelEnt ρ σ hsupp
+  let w : MetaethicalFirewallWitness Pos F Unit :=
+    { Law := fun _ =>
+        (∀ (ι m n : Nat) (Φ : KrausChannel (Fin ι) (Fin m) (Fin n))
+            (ρ σ : DensityState (Fin m)),
+            SupportLe ρ.mat σ.mat →
+            umegakiRelEnt (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ umegakiRelEnt ρ σ) ∧
+        (∀ (n : Nat) (ρ σ : DensityState (Fin n)),
+            SupportLe ρ.mat σ.mat → 2 * traceDist ρ σ ^ 2 ≤ umegakiRelEnt ρ σ)
+      d := ()
+      holds := ⟨fun _ _ _ Φ ρ σ hsupp => umegakiRelEnt_dpi_kraus Φ ρ σ hsupp,
+        fun _ ρ σ hsupp => two_mul_traceDist_sq_le_umegakiRelEnt ρ σ hsupp⟩
       p := p
       f := f
       adverseEval := adverse

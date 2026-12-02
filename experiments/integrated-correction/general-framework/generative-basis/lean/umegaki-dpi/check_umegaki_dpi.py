@@ -173,13 +173,35 @@ def closure(index: dict[str, list[Path]], root: str = TARGET) -> list[str]:
 
 
 def check_import_isolation(index: dict[str, list[Path]]) -> None:
-    """Verify frozen/upstream layers never import `UmegakiDPI`, and `UmegakiDPI` never imports `UniversalKernel`."""
-    for root in ISOLATED_UPSTREAM_ROOTS:
-        if root not in index:
-            continue
-        root_closure = closure(index, root)
-        for mod in UMEGAKI_MODULES:
-            require(mod not in root_closure, ("Upstream layer imports UmegakiDPI module", root, mod))
+    """Verify frozen/upstream layers (including any disconnected submodules under their prefixes)
+    never import `UmegakiDPI`, and `UmegakiDPI` never imports `UniversalKernel`."""
+    upstream_mods = sorted(
+        mod_name
+        for mod_name in index
+        if any(mod_name == root or mod_name.startswith(root + ".") for root in ISOLATED_UPSTREAM_ROOTS)
+    )
+    visited: set[str] = set()
+    for mod_name in upstream_mods:
+        stack: list[str] = []
+
+        def scan_upstream(name: str) -> None:
+            require(name not in stack, ("Import cycle detected", stack + [name]))
+            if name.split(".")[0] in EXTERNAL or name in visited:
+                return
+            for umod in UMEGAKI_MODULES:
+                require(
+                    name != umod and not name.startswith(umod + "."),
+                    ("Upstream module or transitive dependency imports UmegakiDPI", mod_name, name, umod),
+                )
+            paths = index.get(name, [])
+            require(len(paths) == 1, ("Upstream module resolution failed", name, [str(p) for p in paths]))
+            stack.append(name)
+            for dep in imports_of_bytes(paths[0].read_bytes()):
+                scan_upstream(dep)
+            stack.pop()
+            visited.add(name)
+
+        scan_upstream(mod_name)
     for mod in UMEGAKI_MODULES:
         require(mod in index and len(index[mod]) == 1, ("Missing UmegakiDPI module", mod))
         deps = closure(index, mod)
