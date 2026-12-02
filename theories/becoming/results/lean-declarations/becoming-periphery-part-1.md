@@ -3729,5 +3729,78 @@ Contains 6 textual `#print axioms` commands; their results belong to the origina
 
 </details>
 
+<a id="module-0a0a95f9d2cd"></a>
+
+<details>
+<summary>FiniteSeparation.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean`
+
+Imports: `Mathlib`, `LayerJoins.PairwiseTables`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.finite_farkas_fin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L37) | 37 |
+| [LayerJoins.finite_farkas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L110) | 110 |
+| [LayerJoins.not_inCone_of_separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L123) | 123 |
+| [LayerJoins.exposedAt_of_irredundant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L132) | 132 |
+| [LayerJoins.irredundant_of_exposedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L161) | 161 |
+| [LayerJoins.exposedAt_iff_irredundant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L183) | 183 |
+| [LayerJoins.sum_subtype_eq_sum_extend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L193) | 193 |
+| [LayerJoins.inCone_subtype_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L200) | 200 |
+| [LayerJoins.inConeOn_erase_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L216) | 216 |
+| [LayerJoins.exists_irredundant_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L239) | 239 |
+| [LayerJoins.exists_irredundant_subfamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L267) | 267 |
+
+Definitions and types:
+
+- `def` [LayerJoins.InCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L26) (L26)
+- `def` [LayerJoins.Irredundant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L30) (L30)
+- `def` [LayerJoins.InConeOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean#L188) (L188)
+
+Contains 6 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-77994eaed8e2"></a>
+
+<details>
+<summary>FinitelyGeneratedCones.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean`
+
+Imports: `LayerJoins.GeneratedCones`, `LayerJoins.FiniteSeparation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.inCone_comp_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L46) | 46 |
+| [LayerJoins.GeneratedBy.comp_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L57) | 57 |
+| [LayerJoins.ExposedAt.comp_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L62) | 62 |
+| [LayerJoins.GeneratedBy.strictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L69) | 69 |
+| [LayerJoins.strictUnit_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L83) | 83 |
+| [LayerJoins.exists_unit_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L103) | 103 |
+| [LayerJoins.exists_exposed_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L140) | 140 |
+| [LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L156) | 156 |
+| [LayerJoins.strictUnit_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L187) | 187 |
+| [LayerJoins.classical_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L239) | 239 |
+| [LayerJoins.classical_strictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L245) | 245 |
+| [LayerJoins.square_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L250) | 250 |
+| [LayerJoins.square_strictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L255) | 255 |
+| [LayerJoins.square_not_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L262) | 262 |
+
+Definitions and types:
+
+- `def` [LayerJoins.FinitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L37) (L37)
+- `def` [LayerJoins.StrictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L42) (L42)
+- `def` [LayerJoins.quadrantBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean#L172) (L172)
+
+Contains 9 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

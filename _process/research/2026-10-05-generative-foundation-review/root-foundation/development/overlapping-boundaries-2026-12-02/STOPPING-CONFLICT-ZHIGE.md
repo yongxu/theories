@@ -55,8 +55,8 @@ When overlapping systems differ sharply in strength (`asymmetric_power_coalition
 
 - **Command:** `lake +leanprover/lean4:v4.30.0-rc2 build OverlappingBoundaries && python3 -OB .../check_overlapping_boundaries.py`
 - **Status:** `passed` (`python_optimize: true`, Lean `v4.30.0-rc2`, Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`)
-- **Receipt UTC:** `20261202T140544.879245Z`
-- **Retained run:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T140544.879245Z`
+- **Receipt UTC:** `20261202T150545.319428Z`
+- **Retained run:** `/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261202T150545.319428Z`
 - **Package totals:** `36` theorems, `61` declarations, `157` module environment constants across `5` modules (`0` source-private declarations, `0` compiler-private constants, `"zero_axiom_modules_actual_axioms": []`).
 
 | Module | Layer | Theorems | Declarations | Env constants | Actual axioms |

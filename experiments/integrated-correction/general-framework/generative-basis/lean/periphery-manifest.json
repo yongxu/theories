@@ -844,6 +844,20 @@
       "receipt": "resource-spectrum/resource-spectrum-verification.json",
       "checker": "resource-spectrum/check_resource_spectrum.py",
       "record": "universal-process-kernel-and-classicality-separations"
+    },
+    {
+      "module": "OverlappingBoundaries",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "overlapping-boundaries-and-stopping-conflict",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "overlapping-boundaries/OverlappingBoundaries.lean",
+      "receipt": "overlapping-boundaries/overlapping-boundaries-verification.json",
+      "checker": "overlapping-boundaries/check_overlapping_boundaries.py",
+      "record": "non-possessive-support"
     }
   ]
 }

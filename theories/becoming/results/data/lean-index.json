@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2519,
-    "distinct_byte_contents": 2137,
+    "lean_paths": 2524,
+    "distinct_byte_contents": 2142,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1330
+      "working-source": 1335
     },
-    "working_named_theorem_lemma_occurrences": 43244,
-    "working_explicit_named_declaration_occurrences": 64243,
+    "working_named_theorem_lemma_occurrences": 43280,
+    "working_explicit_named_declaration_occurrences": 64304,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 582,
-      "becoming-periphery": 120,
+      "becoming-periphery": 125,
       "becoming-ring": 19,
       "concern": 15,
       "core": 151,
@@ -21323,6 +21323,54 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/KERNEL.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
+      "sha256": "6e6ce2d89eb234693d3a463a5f9fe5129e6121d694ebaa10088cba28e6071d83",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/Core.lean",
+      "sha256": "1bb260411300e7cff6cbb4b9e8a0d47cacc27879fa16c6f67bf2ba8b8c7b2c6e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean",
+      "sha256": "b82a5d4b750f156043c0a00c3f9791002b2b737b0056e49e714de992ea772b6a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
+      "sha256": "1a2f2a15d7e1243136ae4441966f4fc09f869347ba7c13411fa0e8035017134c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean",
+      "sha256": "aa4dac6727b064d315f5aa753bfba510fca357b2b4461c23d5a37fc7feb25dd6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -91164,6 +91212,129 @@
       },
       "print_axioms_commands": 4
     },
+    "1a2f2a15d7e1243136ae4441966f4fc09f869347ba7c13411fa0e8035017134c": {
+      "byte_size": 20592,
+      "line_count": 365,
+      "imports": [
+        "OverlappingBoundaries.Core",
+        "Becoming.Kernel.Modal",
+        "Becoming.RelativePosition",
+        "GenerativeViability.HoldBeforeSteering",
+        "GenerativeViability.NonPossessiveSupport",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "DefenseMode",
+          "qualified_name_hint": "OverlappingBoundaries.DefenseMode",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "peaceTarget",
+          "qualified_name_hint": "OverlappingBoundaries.peaceTarget",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "grimTriggerWarStep",
+          "qualified_name_hint": "OverlappingBoundaries.grimTriggerWarStep",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "grimTriggerWarProcess",
+          "qualified_name_hint": "OverlappingBoundaries.grimTriggerWarProcess",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "grimWarStaticGuard",
+          "qualified_name_hint": "OverlappingBoundaries.grimWarStaticGuard",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "grimTriggerWar_guard_inv",
+          "qualified_name_hint": "OverlappingBoundaries.grimTriggerWar_guard_inv",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "permanentWar_absorbing",
+          "qualified_name_hint": "OverlappingBoundaries.permanentWar_absorbing",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "grimTriggerWar_loses_openFuture",
+          "qualified_name_hint": "OverlappingBoundaries.grimTriggerWar_loses_openFuture",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "zhigeReopeningStep",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeReopeningStep",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "zhigeReopeningProcess",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeReopeningProcess",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "zhigeReopening_never_war",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeReopening_never_war",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "zhigeReopening_preserves_openFuture",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeReopening_preserves_openFuture",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "stopping_conflict_three_way_separation_l1",
+          "qualified_name_hint": "OverlappingBoundaries.stopping_conflict_three_way_separation_l1",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "security_dilemma_indistinguishability_and_legible_defense",
+          "qualified_name_hint": "OverlappingBoundaries.security_dilemma_indistinguishability_and_legible_defense",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "deescalation_via_inhibitory_hold_and_revocable_offramp",
+          "qualified_name_hint": "OverlappingBoundaries.deescalation_via_inhibitory_hold_and_revocable_offramp",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetric_power_coalition_complementarity_and_firewall",
+          "qualified_name_hint": "OverlappingBoundaries.asymmetric_power_coalition_complementarity_and_firewall",
+          "line": 316
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "inductive": 1,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1a4b29e937e1d02ca263e135f53ca7004a52a281263b9c752dbeff534acecaeb": {
       "byte_size": 45773,
       "line_count": 708,
@@ -97001,6 +97172,145 @@
       ],
       "declaration_counts": {
         "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1bb260411300e7cff6cbb4b9e8a0d47cacc27879fa16c6f67bf2ba8b8c7b2c6e": {
+      "byte_size": 25377,
+      "line_count": 447,
+      "imports": [
+        "Becoming.Frame",
+        "Becoming.Viability",
+        "Becoming.Continuation",
+        "Becoming.DivisionAcrossConditions",
+        "Becoming.RelativePosition",
+        "Becoming.SharedCodes",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.OpenComposition",
+        "GenerativeViability.Core",
+        "GenerativeViability.NonPossessiveSupport"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "BoundarySystem",
+          "qualified_name_hint": "OverlappingBoundaries.BoundarySystem",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "perceivedOverlap",
+          "qualified_name_hint": "OverlappingBoundaries.perceivedOverlap",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "sustenanceOverlap",
+          "qualified_name_hint": "OverlappingBoundaries.sustenanceOverlap",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "overWideDefended",
+          "qualified_name_hint": "OverlappingBoundaries.overWideDefended",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "blindSustenance",
+          "qualified_name_hint": "OverlappingBoundaries.blindSustenance",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "blind_sustenance_overlap_ends_both",
+          "qualified_name_hint": "OverlappingBoundaries.blind_sustenance_overlap_ends_both",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "blindWitnessSysA",
+          "qualified_name_hint": "OverlappingBoundaries.blindWitnessSysA",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "blindWitnessSysB",
+          "qualified_name_hint": "OverlappingBoundaries.blindWitnessSysB",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "blindSustenance_disjoint_perceived_witness",
+          "qualified_name_hint": "OverlappingBoundaries.blindSustenance_disjoint_perceived_witness",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "overwide_symbolic_imposition_vs_plurality",
+          "qualified_name_hint": "OverlappingBoundaries.overwide_symbolic_imposition_vs_plurality",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "overlap_feasibility_iff_reachable_provision",
+          "qualified_name_hint": "OverlappingBoundaries.overlap_feasibility_iff_reachable_provision",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "narrowOverlapAccess",
+          "qualified_name_hint": "OverlappingBoundaries.narrowOverlapAccess",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "widenedOverlapAccess",
+          "qualified_name_hint": "OverlappingBoundaries.widenedOverlapAccess",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "widening_boundary_resolves_rival_overlap",
+          "qualified_name_hint": "OverlappingBoundaries.widening_boundary_resolves_rival_overlap",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "widening_rival_overlap_witness",
+          "qualified_name_hint": "OverlappingBoundaries.widening_rival_overlap_witness",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "relative_position_trap_vs_absolute_viability",
+          "qualified_name_hint": "OverlappingBoundaries.relative_position_trap_vs_absolute_viability",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "absolute_viability_both_rise_witness",
+          "qualified_name_hint": "OverlappingBoundaries.absolute_viability_both_rise_witness",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "interface_gating_coexistence_and_predation_wall",
+          "qualified_name_hint": "OverlappingBoundaries.interface_gating_coexistence_and_predation_wall",
+          "line": 418
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 1,
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -312322,6 +312632,26 @@
       },
       "print_axioms_commands": 0
     },
+    "6e6ce2d89eb234693d3a463a5f9fe5129e6121d694ebaa10088cba28e6071d83": {
+      "byte_size": 1142,
+      "line_count": 14,
+      "imports": [
+        "OverlappingBoundaries.Core",
+        "OverlappingBoundaries.DynamicsAndRegimes",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "6ec58296e4837aa1aea7b9cb2fdd85df07890be782912f4916548a2489ea8023": {
       "byte_size": 30889,
       "line_count": 641,
@@ -458717,6 +459047,106 @@
       },
       "print_axioms_commands": 0
     },
+    "aa4dac6727b064d315f5aa753bfba510fca357b2b4461c23d5a37fc7feb25dd6": {
+      "byte_size": 22924,
+      "line_count": 404,
+      "imports": [
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.DynamicsAndRegimes",
+        "OperationalSpace.WillemsDissipative",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "zhigePush",
+          "qualified_name_hint": "OverlappingBoundaries.zhigePush",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_zhigePush_le",
+          "qualified_name_hint": "OverlappingBoundaries.abs_zhigePush_le",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "zhigePush_eq_zero_of_abs_le",
+          "qualified_name_hint": "OverlappingBoundaries.zhigePush_eq_zero_of_abs_le",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "zhigePush_deters_of_gt",
+          "qualified_name_hint": "OverlappingBoundaries.zhigePush_deters_of_gt",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "zhigeCoupledProcess",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeCoupledProcess",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop",
+          "qualified_name_hint": "OverlappingBoundaries.saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "zhigeHoldVec",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeHoldVec",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "zhigeReopenDeltaCrit",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeReopenDeltaCrit",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "gc2DeltaCrit_lt_zhigeReopenDeltaCrit",
+          "qualified_name_hint": "OverlappingBoundaries.gc2DeltaCrit_lt_zhigeReopenDeltaCrit",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "zhigeReopen_threshold_iff",
+          "qualified_name_hint": "OverlappingBoundaries.zhigeReopen_threshold_iff",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "forgiving_zhige_reopening_in_selfGenSet",
+          "qualified_name_hint": "OverlappingBoundaries.forgiving_zhige_reopening_in_selfGenSet",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "zhige_stopping_conflict_synthesis",
+          "qualified_name_hint": "OverlappingBoundaries.zhige_stopping_conflict_synthesis",
+          "line": 351
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "aa501c4ce5ca28b678a212534d5876f54eead6796d180094a02502ddbe008723": {
       "byte_size": 6640,
       "line_count": 119,
@@ -502359,6 +502789,125 @@
         "def": 6,
         "inductive": 1,
         "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "b82a5d4b750f156043c0a00c3f9791002b2b737b0056e49e714de992ea772b6a": {
+      "byte_size": 21023,
+      "line_count": 343,
+      "imports": [
+        "OverlappingBoundaries.Core",
+        "OperationalSpace.WillemsDissipative",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "Becoming.EvaluativeIndependence",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "effectiveGain",
+          "qualified_name_hint": "OverlappingBoundaries.effectiveGain",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "effectiveGain_nonneg",
+          "qualified_name_hint": "OverlappingBoundaries.effectiveGain_nonneg",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "effectiveGain_pos",
+          "qualified_name_hint": "OverlappingBoundaries.effectiveGain_pos",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "effectiveGain_zero_friction",
+          "qualified_name_hint": "OverlappingBoundaries.effectiveGain_zero_friction",
+          "line": 72
+        },
+        {
+          "kind": "structure",
+          "name": "OverlapPushbackParams",
+          "qualified_name_hint": "OverlappingBoundaries.OverlapPushbackParams",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "overlap_pushback_damped_certifies_kernel",
+          "qualified_name_hint": "OverlappingBoundaries.overlap_pushback_damped_certifies_kernel",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "overlap_pushback_undamped_escapes",
+          "qualified_name_hint": "OverlappingBoundaries.overlap_pushback_undamped_escapes",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "friction_flips_identical_sensitivity_from_escalation_to_viability",
+          "qualified_name_hint": "OverlappingBoundaries.friction_flips_identical_sensitivity_from_escalation_to_viability",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "effectiveTemptation",
+          "qualified_name_hint": "OverlappingBoundaries.effectiveTemptation",
+          "line": 175
+        },
+        {
+          "kind": "structure",
+          "name": "WholeSituationSpec",
+          "qualified_name_hint": "OverlappingBoundaries.WholeSituationSpec",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "WholeSituationSpec.toGameSpec",
+          "qualified_name_hint": "OverlappingBoundaries.WholeSituationSpec.toGameSpec",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "wider_passthrough_lowers_deltaCrit",
+          "qualified_name_hint": "OverlappingBoundaries.wider_passthrough_lowers_deltaCrit",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "wider_coupling_flips_cooperation_threshold",
+          "qualified_name_hint": "OverlappingBoundaries.wider_coupling_flips_cooperation_threshold",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_passthrough_eliminates_one_shot_temptation",
+          "qualified_name_hint": "OverlappingBoundaries.strong_passthrough_eliminates_one_shot_temptation",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "overlapping_boundaries_four_regime_synthesis",
+          "qualified_name_hint": "OverlappingBoundaries.overlapping_boundaries_four_regime_synthesis",
+          "line": 289
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "structure": 2,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],
