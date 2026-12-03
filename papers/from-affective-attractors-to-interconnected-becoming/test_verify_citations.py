@@ -22,19 +22,27 @@ class TestPaper11VerifyCitations(unittest.TestCase):
 
     def test_2_strip_comments_handles_nested_blocks_and_strings(self) -> None:
         src = '/- outer /- sorry -/ -/\n-- axiom\ndef s := "unsafe"\ntheorem ok : True := trivial\n'
-        cleaned = vc.strip_lean_comments(src)
+        cleaned = vc.strip_lean_comments(src, strip_strings=True)
         self.assertEqual(cleaned.count("\n"), src.count("\n"))
         self.assertNotIn("sorry", cleaned)
         self.assertNotIn("axiom", cleaned)
         self.assertNotIn("unsafe", cleaned)
         self.assertIn("theorem ok", cleaned)
 
-    def test_3_extract_header_skips_nested_let_assign(self) -> None:
+    def test_3_extract_header_skips_nested_let_and_preserves_strings(self) -> None:
         src = "theorem demo (x : Nat) :\n    let y := x + 1\n    y = x + 1 := by\n  rfl\n"
         sig = vc.extract_complete_header_signature(src, 1)
         self.assertEqual(sig, "theorem demo (x : Nat) : let y := x + 1 y = x + 1")
 
-    def test_4_parse_audit_table_rejects_duplicate_and_malformed_rows(self) -> None:
+        s1 = 'theorem ex : "a" = "a" := rfl\n'
+        s2 = 'theorem ex : "b" = "b" := rfl\n'
+        sig1 = vc.extract_complete_header_signature(s1, 1)
+        sig2 = vc.extract_complete_header_signature(s2, 1)
+        self.assertNotEqual(sig1, sig2)
+        self.assertIn('"a"', sig1)
+        self.assertIn('"b"', sig2)
+
+    def test_4_parse_audit_table_rejects_duplicate_malformed_and_empty_summary(self) -> None:
         dup = (
             "## 8. 机器可核查总账（Audit Table）\n"
             "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
@@ -50,27 +58,71 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Malformed citation row"):
             vc.parse_paper_audit_table(bad)
 
-    def test_5_verify_markdown_links_rejects_broken_and_wrong_lean_anchor(self) -> None:
+        empty_summary = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) |   |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Empty summary cell"):
+            vc.parse_paper_audit_table(empty_summary)
+
+    def test_5_verify_markdown_links_rejects_broken_wrong_decl_malformed_frag_and_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_p11_link_") as td:
             td_path = Path(td)
             lean_file = td_path / "Sample.lean"
-            lean_file.write_text("-- comment\ntheorem real_thm : True := trivial\n", encoding="utf-8")
+            lean_file.write_text(
+                "-- comment\n"
+                "theorem real_thm : True := trivial\n"
+                "theorem other_thm : True := trivial\n",
+                encoding="utf-8",
+            )
             md = td_path / "doc.md"
+
+            md.write_text("   \n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Empty markdown document"):
+                vc.verify_markdown_links(md)
 
             md.write_text("[broken](nope.md)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Broken relative link"):
                 vc.verify_markdown_links(md)
 
-            md.write_text("[bad line](Sample.lean#L1)\n", encoding="utf-8")
+            md.write_text("[`real_thm`](Sample.lean#L1)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"does not land on a declaration"):
                 vc.verify_markdown_links(md)
 
-            md.write_text("[good](Sample.lean#L2)\n", encoding="utf-8")
-            self.assertEqual(vc.verify_markdown_links(md), 1)
+            # Valid declaration line, but wrong theorem name!
+            md.write_text("[`real_thm`](Sample.lean#L3)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"lands on 'other_thm', expected 'real_thm'"):
+                vc.verify_markdown_links(md)
 
-    def test_6_rejects_unclosed_block_comment(self) -> None:
+            # Malformed Lean fragment `#L2x` must be rejected!
+            md.write_text("[`real_thm`](Sample.lean#L2x)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Malformed Lean line fragment"):
+                vc.verify_markdown_links(md)
+
+            # Citation ID bound to wrong line must be rejected!
+            by_id = {"S1.1": {"file": "Sample.lean", "line": 2}}
+            md.write_text("[`S1.1`](Sample.lean#L3)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"points to wrong line L3 != L2"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text("[`real_thm`](Sample.lean#L2) · [`S1.1`](Sample.lean#L2)\n", encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, min_lean_links=2), 2)
+
+    def test_6_rejects_unclosed_comment_and_partial_std3_axioms(self) -> None:
         with self.assertRaisesRegex(RuntimeError, r"Unclosed block comment"):
             vc.strip_lean_comments("/- unclosed\ntheorem ok : True := trivial\n")
+
+        self.assertEqual(vc.axiom_tag_for([]), "[]")
+        self.assertEqual(vc.axiom_tag_for(["Classical.choice", "Quot.sound", "propext"]), "Std 3")
+        with self.assertRaisesRegex(RuntimeError, r"Unexpected non-empty axiom subset"):
+            vc.axiom_tag_for(["propext"])
+
+    def test_7_expected_anchor_binding_covers_all_38_distinct_theorems(self) -> None:
+        self.assertEqual(len(vc.EXPECTED_ANCHOR_BINDING), 38)
+        self.assertEqual(len(set(vc.EXPECTED_ANCHOR_BINDING.values())), 38)
+        self.assertEqual(vc.EXPECTED_ANCHOR_BINDING["S1.1"][0], "EA1")
+        self.assertEqual(vc.EXPECTED_ANCHOR_BINDING["S2.7"][0], "EA2")
+        self.assertEqual(vc.EXPECTED_ANCHOR_BINDING["S5.8"][0], "EA3")
 
 
 if __name__ == "__main__":

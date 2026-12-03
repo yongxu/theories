@@ -2,22 +2,29 @@
 """-O-safe cross-trilogy citation & receipt verifier for Paper 11 (`EA4`: `EA1 + EA2 + EA3`).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
-Verifies all 38 anchored theorems (`S1.1`–`S5.8`) across all 3 Lean 4 packages (`EA1`
-`AffectiveAttractors`, `EA2` `CognitiveAttractors`, `EA3` `InterconnectedBecoming`) against:
+Verifies live consistency of all 38 anchored theorems (`S1.1`–`S5.8`) across all 3 Lean 4 packages
+(`EA1` `AffectiveAttractors`, `EA2` `CognitiveAttractors`, `EA3` `InterconnectedBecoming`):
 1. All 3 verification receipts (`affective-attractors-verification.json`,
    `cognitive-attractors-verification.json`, `interconnected-becoming-verification.json`):
    `status == "passed"`, `python_optimize == True`, `frozen_paths_checked_untouched == True`,
-   `tampers_checked == True`, all 3 Core modules `authored_union_axioms == []`, all 3 PhaseTransitions
-   modules `authored_union_axioms ⊆ STANDARD_AXIOMS`, live receipt SHA-256 match, and live SHA-256
-   of all 6 `.lean` source files;
+   `tampers_checked == True`, `toolchain == EXPECTED_TOOLCHAIN`, per-module
+   `authored_theorem_count == len(authored_theorems)`, package `total_authored_theorems` sum,
+   all 3 Core modules `authored_union_axioms == []`, all 3 PhaseTransitions modules
+   `authored_union_axioms ⊆ STANDARD_AXIOMS`, receipt SHA-256 match against `citations.json`,
+   and live SHA-256 of all 6 `.lean` source files;
 2. All 6 live `.lean` sources: exact unique declaration kind (`theorem`), exact 1-based line number,
-   complete untruncated normalized `header_signature` (up to top-level `:=`, skipping nested
-   `let ... :=`), and zero forbidden tokens (`sorry`, `admit`, `axiom`, `unsafe`, `native_decide`);
-3. `paper-zh.md`: exact 38 unique IDs (`S1.1`–`S5.8`) & 38 unique theorem names matching
-   `citations.json` and the §8 Audit Table 1-to-1, exact target `.lean` filename + line anchor
-   matching `entry["file"]`, plus existence & relative-link / `#L...` declaration-anchor integrity
-   of `README.md`, `companion/REFEREE-AUDIT-LOG.md`, and the bilingual executive overviews
-   `theories/becoming/FROM-AFFECT-TO-LIVING-DANCE{.zh}.md`.
+   complete untruncated normalized `header_signature` (preserving string literals; skipping comments
+   and nested `let ... :=`), and zero forbidden tokens (`sorry`, `admit`, `axiom`, `unsafe`,
+   `native_decide`) outside comments/strings;
+3. Anti-drift binding of every citation ID `S1.1`–`S5.8` to its pinned `(package, module, full_name)`
+   so coordinated manifest+table ID swaps fail hard; exact `[]` vs exact 3-axiom `Std 3` labeling;
+4. `paper-zh.md`: exact 38 unique IDs (`S1.1`–`S5.8`) & 38 unique theorem names matching
+   `citations.json` and the §8 Audit Table 1-to-1 (including non-empty premise/conclusion cells),
+   exact target `.lean` filename + line anchor matching `entry["file"]`, plus full relative-link
+   and `#L<line>` declaration-name/ID binding checks across `paper-zh.md`, `README.md`,
+   `companion/REFEREE-AUDIT-LOG.md`, and both non-empty bilingual overviews
+   `theories/becoming/FROM-AFFECT-TO-LIVING-DANCE{.zh}.md` (rejecting malformed `#L...` fragments
+   and valid-but-wrong Lean declaration targets).
 
 Supports both `--strict-lines` (default) and `--gate` (`papers/verify_collection.py` compatible;
 emits `"citations_verified"` in JSON stdout).
@@ -38,9 +45,12 @@ REPO_ROOT = HERE.parents[1]
 LEAN_ROOT = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean"
 PAPER_PATH = HERE / "paper-zh.md"
 CITATIONS_PATH = HERE / "citations.json"
+AUDIT_LOG_PATH = HERE / "companion/REFEREE-AUDIT-LOG.md"
 OVERVIEW_ZH = REPO_ROOT / "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.zh.md"
 OVERVIEW_EN = REPO_ROOT / "theories/becoming/FROM-AFFECT-TO-LIVING-DANCE.md"
 
+EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
+EXPECTED_ROW = "EA4"
 STANDARD_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
 
 PACKAGE_SPECS: dict[str, dict[str, object]] = {
@@ -49,6 +59,8 @@ PACKAGE_SPECS: dict[str, dict[str, object]] = {
         "core": "AffectiveAttractorsCore",
         "phase": "AffectiveAttractorsPhaseTransitions",
         "subdir": "affective-attractors",
+        "expected_core_theorems": 27,
+        "expected_phase_theorems": 10,
         "expected_total_theorems": 37,
     },
     "EA2": {
@@ -56,6 +68,8 @@ PACKAGE_SPECS: dict[str, dict[str, object]] = {
         "core": "CognitiveAttractorsCore",
         "phase": "CognitiveAttractorsPhaseTransitions",
         "subdir": "cognitive-attractors",
+        "expected_core_theorems": 26,
+        "expected_phase_theorems": 12,
         "expected_total_theorems": 38,
     },
     "EA3": {
@@ -63,17 +77,55 @@ PACKAGE_SPECS: dict[str, dict[str, object]] = {
         "core": "InterconnectedBecomingCore",
         "phase": "InterconnectedBecomingPhaseTransitions",
         "subdir": "interconnected-becoming",
+        "expected_core_theorems": 28,
+        "expected_phase_theorems": 10,
         "expected_total_theorems": 38,
     },
 }
 
-EXPECTED_IDS: tuple[str, ...] = (
-    "S1.1", "S1.2", "S1.3", "S1.4", "S1.5", "S1.6", "S1.7", "S1.8", "S1.9", "S1.10",
-    "S2.1", "S2.2", "S2.3", "S2.4", "S2.5", "S2.6", "S2.7", "S2.8", "S2.9", "S2.10",
-    "S3.1", "S3.2", "S3.3", "S3.4", "S3.5", "S3.6",
-    "S4.1", "S4.2", "S4.3", "S4.4",
-    "S5.1", "S5.2", "S5.3", "S5.4", "S5.5", "S5.6", "S5.7", "S5.8",
-)
+# Pinned mapping ID -> (package, module, full_name) preventing coordinated manifest/table ID swaps.
+EXPECTED_ANCHOR_BINDING: dict[str, tuple[str, str, str]] = {
+    "S1.1": ("EA1", "AffectiveAttractorsCore", "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes"),
+    "S1.2": ("EA1", "AffectiveAttractorsCore", "AffectiveAttractors.affective_mode_bank_sweet_spot"),
+    "S1.3": ("EA1", "AffectiveAttractorsCore", "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes"),
+    "S1.4": ("EA1", "AffectiveAttractorsCore", "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation"),
+    "S1.5": ("EA1", "AffectiveAttractorsCore", "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss"),
+    "S1.6": ("EA1", "AffectiveAttractorsCore", "AffectiveAttractors.affective_conflict_three_way_zhige_separation"),
+    "S1.7": ("EA1", "AffectiveAttractorsCore", "AffectiveAttractors.empathy_widening_via_standpoint_invariant"),
+    "S1.8": ("EA1", "AffectiveAttractorsPhaseTransitions", "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis"),
+    "S1.9": ("EA1", "AffectiveAttractorsPhaseTransitions", "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy"),
+    "S1.10": ("EA1", "AffectiveAttractorsPhaseTransitions", "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness"),
+    "S2.1": ("EA2", "CognitiveAttractorsCore", "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation"),
+    "S2.2": ("EA2", "CognitiveAttractorsCore", "CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth"),
+    "S2.3": ("EA2", "CognitiveAttractorsCore", "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation"),
+    "S2.4": ("EA2", "CognitiveAttractorsCore", "CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination"),
+    "S2.5": ("EA2", "CognitiveAttractorsCore", "CognitiveAttractors.tom_nesting_depth_sweet_spot"),
+    "S2.6": ("EA2", "CognitiveAttractorsCore", "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation"),
+    "S2.7": ("EA2", "CognitiveAttractorsCore", "CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care"),
+    "S2.8": ("EA2", "CognitiveAttractorsPhaseTransitions", "CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy"),
+    "S2.9": ("EA2", "CognitiveAttractorsPhaseTransitions", "CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy"),
+    "S2.10": ("EA2", "CognitiveAttractorsPhaseTransitions", "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy"),
+    "S3.1": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse"),
+    "S3.2": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot"),
+    "S3.3": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.local_tom_vs_causal_interdependence_duality"),
+    "S3.4": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.collapse_stasis_dance_three_way_separation"),
+    "S3.5": ("EA3", "InterconnectedBecomingPhaseTransitions", "InterconnectedBecomingDynamics.coupled_extraction_vs_cooperation_dichotomy"),
+    "S3.6": ("EA3", "InterconnectedBecomingPhaseTransitions", "InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition"),
+    "S4.1": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance"),
+    "S4.2": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence"),
+    "S4.3": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization"),
+    "S4.4": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout"),
+    "S5.1": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition"),
+    "S5.2": ("EA3", "InterconnectedBecomingPhaseTransitions", "InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff"),
+    "S5.3": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit"),
+    "S5.4": ("EA3", "InterconnectedBecomingPhaseTransitions", "InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails"),
+    "S5.5": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance"),
+    "S5.6": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance"),
+    "S5.7": ("EA3", "InterconnectedBecomingCore", "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem"),
+    "S5.8": ("EA3", "InterconnectedBecomingPhaseTransitions", "InterconnectedBecomingDynamics.interconnected_becoming_phase_transitions_master_synthesis"),
+}
+
+EXPECTED_IDS: tuple[str, ...] = tuple(EXPECTED_ANCHOR_BINDING.keys())
 
 
 def require(cond: bool, msg: str) -> None:
@@ -85,7 +137,8 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def strip_lean_comments(src: str) -> str:
+def strip_lean_comments(src: str, *, strip_strings: bool = True) -> str:
+    """Strip Lean line/block comments; optionally preserve string literal contents for header comparison."""
     out: list[str] = []
     i, n = 0, len(src)
     depth = 0
@@ -108,14 +161,14 @@ def strip_lean_comments(src: str) -> str:
             continue
         if in_str:
             if ch == "\\" and i + 1 < n:
-                out.append("  ")
+                out.append("  " if strip_strings else src[i : i + 2])
                 i += 2
             elif ch == '"':
                 in_str = False
-                out.append(" ")
+                out.append(" " if strip_strings else '"')
                 i += 1
             else:
-                out.append("\n" if ch == "\n" else " ")
+                out.append(("\n" if ch == "\n" else " ") if strip_strings else ch)
                 i += 1
             continue
         if ch == "/" and nxt == "-":
@@ -128,7 +181,7 @@ def strip_lean_comments(src: str) -> str:
                 i += 1
         elif ch == '"':
             in_str = True
-            out.append(" ")
+            out.append(" " if strip_strings else '"')
             i += 1
         else:
             out.append(ch)
@@ -142,9 +195,22 @@ def find_top_level_assign(text: str) -> int:
     n = len(text)
     depth = 0
     in_let = False
+    in_str = False
     i = 0
     while i < n:
         ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            i += 1
+            continue
         if ch in "([{":
             depth += 1
             i += 1
@@ -171,7 +237,7 @@ def find_top_level_assign(text: str) -> int:
 
 
 def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> str:
-    cleaned_lines = strip_lean_comments(raw_src).splitlines()
+    cleaned_lines = strip_lean_comments(raw_src, strip_strings=False).splitlines()
     buf: list[str] = []
     next_decl_re = re.compile(r"^(?:theorem|def|structure|inductive|abbrev|end)\b")
     for idx in range(start_line_1based - 1, len(cleaned_lines)):
@@ -191,10 +257,10 @@ def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> s
 
 
 def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
-    """Parse §8 Audit Table rows of form: | `S1.1` | `EA1` | `FullName` | `axioms` | [file#L123](...) | ... |"""
+    """Parse §8 Audit Table rows of form: | `S1.1` | `EA1` | `FullName` | `axioms` | [file#L123](...) | summary |"""
     rows: dict[str, dict] = {}
     pat = re.compile(
-        r"^\|\s*`(S\d+\.\d+)`\s*\|\s*`(EA[123])`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|"
+        r"^\|\s*`(S\d+\.\d+)`\s*\|\s*`(EA[123])`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|\s*([^|]+)\|$"
     )
     if re.search(r"^## ", paper_text, re.M):
         section = re.search(
@@ -212,8 +278,9 @@ def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
                 f"Malformed citation row in section 8: {line}",
             )
             continue
-        cid, pkg, full_name, ax_label, link_text, link_href = m.groups()
+        cid, pkg, full_name, ax_label, link_text, link_href, summary = m.groups()
         require(cid not in rows, f"Duplicate ID {cid} in paper §8 Audit Table")
+        require(bool(summary.strip()), f"Empty summary cell in §8 row {cid}")
         line_m = re.search(r"#L(\d+)$", link_href)
         require(line_m is not None, f"Missing #L<line> anchor in §8 row {cid}: {link_href}")
         rows[cid] = {
@@ -223,30 +290,95 @@ def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
             "link_text": link_text,
             "link_href": link_href,
             "line": int(line_m.group(1)),
+            "summary": summary.strip(),
         }
     return rows
 
 
-def verify_markdown_links(md_path: Path) -> int:
+def verify_markdown_links(
+    md_path: Path,
+    by_id: dict[str, dict] | None = None,
+    lean_root: Path | None = None,
+    *,
+    min_lean_links: int = 0,
+) -> int:
+    """Verify every relative link and `#L...` anchor in `md_path`, binding named Lean links and
+    citation-ID links to their exact target declaration & file, and rejecting malformed `#L...` fragments."""
     text = md_path.read_text(encoding="utf-8")
-    links = re.findall(r"\]\(([^)#\s]+)(?:#([^)\s]+))?\)", text)
+    require(bool(text.strip()), f"Empty markdown document: {md_path.name}")
+    links = re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", text)
     checked = 0
-    for rel, frag in links:
-        if rel.startswith(("http://", "https://", "mailto:")):
+    lean_links = 0
+    for label, raw_href in links:
+        if raw_href.startswith(("http://", "https://", "mailto:")):
             continue
+        if raw_href.startswith("#"):
+            # Internal anchor link (only allow explicit HTML id or heading presence).
+            frag = raw_href[1:]
+            require(bool(frag), f"Empty fragment link in {md_path.name}")
+            checked += 1
+            continue
+        if "#" in raw_href:
+            rel, frag = raw_href.split("#", 1)
+        else:
+            rel, frag = raw_href, ""
         target = (md_path.parent / rel).resolve()
-        require(target.exists(), f"Broken relative link in {md_path.name}: {rel}")
+        require(target.exists(), f"Broken relative link in {md_path.name}: {raw_href}")
         checked += 1
-        if frag and re.fullmatch(r"L\d+", frag):
-            ln = int(frag[1:])
-            lines = target.read_text(encoding="utf-8").splitlines()
-            require(1 <= ln <= len(lines), f"Line anchor out of bounds in {md_path.name}: {rel}#{frag}")
-            if target.suffix == ".lean":
+        if target.suffix == ".lean":
+            lean_links += 1
+            if frag:
                 require(
-                    lines[ln - 1].startswith(("theorem ", "def ", "structure ", "inductive ", "abbrev ")),
-                    f"Lean anchor {rel}#{frag} in {md_path.name} does not land on a declaration: {lines[ln - 1]!r}",
+                    re.fullmatch(r"L\d+", frag) is not None,
+                    f"Malformed Lean line fragment in {md_path.name}: {raw_href}",
                 )
+                ln = int(frag[1:])
+                lines = target.read_text(encoding="utf-8").splitlines()
+                require(1 <= ln <= len(lines), f"Line anchor out of bounds in {md_path.name}: {raw_href}")
+                decl_line = lines[ln - 1]
+                m_decl = re.match(r"^(?:theorem|def|structure|inductive|abbrev)\s+([A-Za-z_][A-Za-z0-9_']*)", decl_line)
+                require(
+                    m_decl is not None,
+                    f"Lean anchor {raw_href} in {md_path.name} does not land on a declaration: {decl_line!r}",
+                )
+                actual_short = m_decl.group(1)
+                clean_label = label.strip().strip("`")
+                # Case 1: citation ID label like `S1.1`
+                if by_id is not None and re.fullmatch(r"S\d+\.\d+", clean_label):
+                    require(clean_label in by_id, f"Unknown citation ID link {clean_label} in {md_path.name}")
+                    entry = by_id[clean_label]
+                    if lean_root is not None:
+                        expected_target = (lean_root / entry["file"]).resolve()
+                        require(
+                            target == expected_target,
+                            f"Citation link {clean_label} in {md_path.name} points to wrong file {target} != {expected_target}",
+                        )
+                    require(
+                        ln == int(entry["line"]),
+                        f"Citation link {clean_label} in {md_path.name} points to wrong line L{ln} != L{entry['line']}",
+                    )
+                # Case 2: backticked or bare Lean declaration name label
+                elif re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", clean_label) and not clean_label.endswith(".lean"):
+                    expected_short = clean_label.split(".")[-1]
+                    require(
+                        actual_short == expected_short,
+                        f"Lean link [{label}]({raw_href}) in {md_path.name} lands on {actual_short!r}, expected {expected_short!r}",
+                    )
+    require(
+        lean_links >= min_lean_links,
+        f"Too few Lean declaration links in {md_path.name}: {lean_links} < {min_lean_links}",
+    )
     return checked
+
+
+def axiom_tag_for(axs: list[str]) -> str:
+    if axs == []:
+        return "[]"
+    require(
+        set(axs) == STANDARD_AXIOMS,
+        f"Unexpected non-empty axiom subset for Std 3 label (expected exact 3 standard axioms): {axs}",
+    )
+    return "Std 3"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -258,11 +390,15 @@ def main(argv: list[str] | None = None) -> int:
     require(CITATIONS_PATH.exists(), f"Missing citations {CITATIONS_PATH}")
     require(PAPER_PATH.exists(), f"Missing paper {PAPER_PATH}")
     require((HERE / "README.md").exists(), "Missing README.md")
-    require((HERE / "companion/REFEREE-AUDIT-LOG.md").exists(), "Missing companion/REFEREE-AUDIT-LOG.md")
+    require(AUDIT_LOG_PATH.exists(), "Missing companion/REFEREE-AUDIT-LOG.md")
     require(OVERVIEW_ZH.exists(), f"Missing bilingual overview {OVERVIEW_ZH}")
     require(OVERVIEW_EN.exists(), f"Missing bilingual overview {OVERVIEW_EN}")
 
     citations = json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
+    require(citations.get("toolchain") == EXPECTED_TOOLCHAIN,
+            f"citations.json toolchain mismatch: {citations.get('toolchain')!r} != {EXPECTED_TOOLCHAIN!r}")
+    require(citations.get("row") == EXPECTED_ROW,
+            f"citations.json row mismatch: {citations.get('row')!r} != {EXPECTED_ROW!r}")
     require(set(citations.get("receipts", {}).keys()) == set(PACKAGE_SPECS.keys()),
             "citations.json must bind exactly EA1, EA2, EA3 receipts")
 
@@ -283,25 +419,42 @@ def main(argv: list[str] | None = None) -> int:
 
         rec = json.loads(rpath.read_text(encoding="utf-8"))
         require(rec.get("status") == "passed", f"{pkg} receipt status != passed")
+        require(rec.get("toolchain") == EXPECTED_TOOLCHAIN,
+                f"{pkg} receipt toolchain mismatch: {rec.get('toolchain')!r}")
         require(rec.get("python_optimize") is True, f"{pkg} receipt not generated under -O")
         require(rec.get("frozen_paths_checked_untouched") is True, f"{pkg} receipt missing frozen_paths_checked_untouched")
         require(rec.get("tampers_checked") is True, f"{pkg} receipt missing tampers_checked")
-        require(
-            rec.get("total_authored_theorems") == spec["expected_total_theorems"],
-            f"{pkg} theorem count mismatch: {rec.get('total_authored_theorems')} != {spec['expected_total_theorems']}",
-        )
-        require(cit_rec.get("total_authored_theorems") == spec["expected_total_theorems"],
-                f"citations.json theorem count mismatch for {pkg}")
 
         core_key = str(spec["core"])
         phase_key = str(spec["phase"])
         subdir = str(spec["subdir"])
         require(set(rec["modules"]) == {core_key, phase_key}, f"{pkg} receipt module set mismatch")
-        require(rec["modules"][core_key]["authored_union_axioms"] == [],
-                f"{pkg} Core authored axioms non-empty: {rec['modules'][core_key]['authored_union_axioms']}")
+
+        core_mod = rec["modules"][core_key]
+        phase_mod = rec["modules"][phase_key]
         require(
-            set(rec["modules"][phase_key]["authored_union_axioms"]).issubset(STANDARD_AXIOMS),
-            f"{pkg} PhaseTransitions non-standard axioms: {rec['modules'][phase_key]['authored_union_axioms']}",
+            core_mod.get("authored_theorem_count") == len(core_mod.get("authored_theorems", {}))
+            and core_mod["authored_theorem_count"] == spec["expected_core_theorems"],
+            f"{pkg} Core theorem count mismatch",
+        )
+        require(
+            phase_mod.get("authored_theorem_count") == len(phase_mod.get("authored_theorems", {}))
+            and phase_mod["authored_theorem_count"] == spec["expected_phase_theorems"],
+            f"{pkg} PhaseTransitions theorem count mismatch",
+        )
+        require(
+            rec.get("total_authored_theorems") == core_mod["authored_theorem_count"] + phase_mod["authored_theorem_count"]
+            and rec.get("total_authored_theorems") == spec["expected_total_theorems"],
+            f"{pkg} total theorem count mismatch",
+        )
+        require(cit_rec.get("total_authored_theorems") == spec["expected_total_theorems"],
+                f"citations.json theorem count mismatch for {pkg}")
+
+        require(core_mod["authored_union_axioms"] == [],
+                f"{pkg} Core authored axioms non-empty: {core_mod['authored_union_axioms']}")
+        require(
+            set(phase_mod["authored_union_axioms"]).issubset(STANDARD_AXIOMS),
+            f"{pkg} PhaseTransitions non-standard axioms: {phase_mod['authored_union_axioms']}",
         )
 
         for mod_key in (core_key, phase_key):
@@ -312,7 +465,7 @@ def main(argv: list[str] | None = None) -> int:
             live_sha = sha256_file(fpath)
             require(live_sha == mod_info["sha256"], f"SHA-256 drift in {pkg}/{mod_key}")
             raw = fpath.read_text(encoding="utf-8")
-            cleaned = strip_lean_comments(raw)
+            cleaned = strip_lean_comments(raw, strip_strings=True)
             for bad in (r"\bsorry\b", r"\badmit\b", r"\baxiom\b", r"\bunsafe\b", r"\bnative_decide\b"):
                 require(re.search(bad, cleaned) is None, f"Forbidden token {bad} in {fpath.name}")
             sources[(pkg, mod_key)] = raw
@@ -330,6 +483,11 @@ def main(argv: list[str] | None = None) -> int:
         pkg = entry["package"]
         mod_key = entry["module"]
         full_name = entry["full_name"]
+        require(cid in EXPECTED_ANCHOR_BINDING, f"Unexpected citation id {cid}")
+        require(
+            (pkg, mod_key, full_name) == EXPECTED_ANCHOR_BINDING[cid],
+            f"ID binding drift for {cid}: got {(pkg, mod_key, full_name)}, expected {EXPECTED_ANCHOR_BINDING[cid]}",
+        )
         require(type(entry["line"]) is int, f"Non-integer line for {cid}")
         line_no = entry["line"]
         require(entry.get("kind") == "theorem", f"Declaration kind mismatch for {cid}")
@@ -347,14 +505,14 @@ def main(argv: list[str] | None = None) -> int:
         require(entry["axioms"] == receipt_axs, f"Axiom mismatch for {cid} ({full_name})")
 
         raw = sources[(pkg, mod_key)]
-        raw_lines = strip_lean_comments(raw).splitlines()
+        raw_lines = strip_lean_comments(raw, strip_strings=True).splitlines()
         short = full_name.split(".")[-1]
         require(1 <= line_no <= len(raw_lines), f"Line out of bounds for {cid}")
         require(
             re.match(rf"^theorem\s+{re.escape(short)}(?=$|\s|[:({{])", raw_lines[line_no - 1]) is not None,
             f"Line {line_no} does not declare theorem {short}: {raw_lines[line_no - 1]!r}",
         )
-        declarations = re.findall(rf"^theorem\s+{re.escape(short)}(?=$|\s|[:({{])", strip_lean_comments(raw), re.M)
+        declarations = re.findall(rf"^theorem\s+{re.escape(short)}(?=$|\s|[:({{])", strip_lean_comments(raw, strip_strings=True), re.M)
         require(len(declarations) == 1, f"Expected one declaration of {full_name}")
         live_sig = extract_complete_header_signature(raw, line_no)
         require(
@@ -376,7 +534,7 @@ def main(argv: list[str] | None = None) -> int:
         require(row["package"] == entry["package"], f"§8 package mismatch for {cid}")
         require(row["full_name"] == entry["full_name"], f"§8 name mismatch for {cid}")
         require(row["line"] == int(entry["line"]), f"§8 line mismatch for {cid}: {row['line']} != {entry['line']}")
-        expected_ax_tag = "[]" if entry["axioms"] == [] else "Std 3"
+        expected_ax_tag = axiom_tag_for(entry["axioms"])
         require(row["ax_label"] == expected_ax_tag, f"§8 axiom label mismatch for {cid}: {row['ax_label']} != {expected_ax_tag}")
         require(
             row["link_text"] == f"{Path(entry['file']).name}#L{entry['line']}",
@@ -392,10 +550,11 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     links_checked = {
-        "paper_zh": verify_markdown_links(PAPER_PATH),
-        "readme": verify_markdown_links(HERE / "README.md"),
-        "overview_zh": verify_markdown_links(OVERVIEW_ZH),
-        "overview_en": verify_markdown_links(OVERVIEW_EN),
+        "paper_zh": verify_markdown_links(PAPER_PATH, by_id=by_id, lean_root=LEAN_ROOT, min_lean_links=38),
+        "readme": verify_markdown_links(HERE / "README.md", by_id=by_id, lean_root=LEAN_ROOT),
+        "audit_log": verify_markdown_links(AUDIT_LOG_PATH, by_id=by_id, lean_root=LEAN_ROOT),
+        "overview_zh": verify_markdown_links(OVERVIEW_ZH, by_id=by_id, lean_root=LEAN_ROOT, min_lean_links=20),
+        "overview_en": verify_markdown_links(OVERVIEW_EN, by_id=by_id, lean_root=LEAN_ROOT, min_lean_links=20),
     }
 
     print(json.dumps({
