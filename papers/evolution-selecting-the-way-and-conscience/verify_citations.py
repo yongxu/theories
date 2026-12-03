@@ -203,7 +203,7 @@ def verify_markdown_links(path: Path) -> int:
                 start_n, end_n = int(m_range.group(1)), int(m_range.group(2))
                 line_count = len(target.read_text().splitlines())
                 require(1 <= start_n <= end_n <= line_count, f'Bad line range link: {dest}')
-            elif re.match(r'L\d', parts.fragment):
+            elif re.match(r'^L(?:\d|-|$)', parts.fragment) or re.search(r'-L(?:\d|-|$)', parts.fragment):
                 require(False, f'Malformed line fragment: {dest}')
         count += 1
     return count
@@ -249,11 +249,16 @@ def verify() -> dict:
     names = [a['full_name'] for a in anchors]
     require(len(names) == len(set(names)), 'Duplicate theorem in manifest')
     paper_text = PAPER_PATH.read_text()
-    s0_match = re.search(
-        r'\[既有机检收据\]\(\.\./\.\./' + re.escape(RECEIPT_REL) + r'\)，文件 SHA-256 为 `([0-9a-f]{64})`',
-        paper_text,
+    s0_sec = re.search(r'(?m)^## 0\.[^\n]*\n(.*?)(?=^## |\Z)', paper_text, re.S)
+    require(s0_sec is not None, 'Paper §0 section missing')
+    s0_body = s0_sec.group(1)
+    receipt_pat = re.compile(
+        r'\[既有机检收据\]\(\.\./\.\./' + re.escape(RECEIPT_REL) + r'\)，文件 SHA-256 为 `([^`\n]+)`'
     )
-    require(s0_match is not None and s0_match.group(1) == RECEIPT_SHA256, 'Paper §0 receipt SHA-256 mismatch')
+    s0_matches = receipt_pat.findall(s0_body)
+    require(len(s0_matches) == 1 and s0_matches[0] == RECEIPT_SHA256, 'Paper §0 receipt SHA-256 mismatch')
+    require(re.findall(r'\b[0-9a-f]{64}\b', s0_body) == [RECEIPT_SHA256],
+            'Unexpected or conflicting SHA-256 digest in Paper §0')
     rows = parse_paper_audit_table(paper_text)
     require(set(rows) == set(ids), 'Section 8 and manifest must match 1-to-1')
     zero, std3 = 0, 0

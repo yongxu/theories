@@ -123,14 +123,27 @@ class CitationTests(unittest.TestCase):
 
     def test_paper_s0_receipt_digest_tamper(self):
         raw = vc.PAPER_PATH.read_text()
-        changed = raw.replace(vc.RECEIPT_SHA256, '0' * 64, 1)
-        self.assertNotEqual(changed, raw)
-        with tempfile.TemporaryDirectory() as td:
-            path = Path(td) / 'paper.md'
-            path.write_text(changed)
-            with patch.object(vc, 'PAPER_PATH', path):
-                with self.assertRaisesRegex(RuntimeError, 'Paper §0 receipt SHA-256 mismatch'):
-                    vc.verify()
+        stmt = f'[既有机检收据](../../{vc.RECEIPT_REL})，文件 SHA-256 为 `{vc.RECEIPT_SHA256}`'
+        bad_stmt = f'[既有机检收据](../../{vc.RECEIPT_REL})，文件 SHA-256 为 `{"0" * 64}`'
+        self.assertIn(stmt, raw)
+        relocated = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'## 1. \n\n{stmt}\n\n', 1)
+        duplicate_conflict = raw.replace(stmt, f'{stmt}；另一版本：{bad_stmt}', 1)
+        stray_hex = raw.replace(stmt, f'{stmt}（冲突摘要 {"f" * 64}）', 1)
+        cases = (
+            ('substituted', raw.replace(vc.RECEIPT_SHA256, '0' * 64, 1), 'Paper §0 receipt SHA-256 mismatch'),
+            ('relocated_to_s1', relocated, 'Paper §0 receipt SHA-256 mismatch'),
+            ('conflicting_duplicate_in_s0', duplicate_conflict, 'Paper §0 receipt SHA-256 mismatch'),
+            ('stray_hex_in_s0', stray_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+        )
+        for label, changed, message in cases:
+            with self.subTest(case=label):
+                self.assertNotEqual(changed, raw)
+                with tempfile.TemporaryDirectory() as td:
+                    path = Path(td) / 'paper.md'
+                    path.write_text(changed)
+                    with patch.object(vc, 'PAPER_PATH', path):
+                        with self.assertRaisesRegex(RuntimeError, message):
+                            vc.verify()
 
     def test_line_range_link_bounds(self):
         with tempfile.TemporaryDirectory() as td:
@@ -139,14 +152,20 @@ class CitationTests(unittest.TestCase):
             target.write_text('line1\nline2\nline3\n')
             links = root / 'links.md'
             with patch.object(vc, 'REPO_ROOT', root):
-                links.write_text('[ok](target.md#L1-L3)\n')
-                self.assertEqual(vc.verify_markdown_links(links), 1)
-                links.write_text('[oob](target.md#L1-L999999)\n')
-                with self.assertRaisesRegex(RuntimeError, 'Bad line range link'):
-                    vc.verify_markdown_links(links)
-                links.write_text('[rev](target.md#L3-L1)\n')
-                with self.assertRaisesRegex(RuntimeError, 'Bad line range link'):
-                    vc.verify_markdown_links(links)
+                links.write_text('[ok](target.md#L1-L3) [h1](target.md#law) [h2](target.md#normal-heading)\n')
+                self.assertEqual(vc.verify_markdown_links(links), 3)
+                for bad, msg in (
+                    ('#L1-L999999', 'Bad line range link'),
+                    ('#L3-L1', 'Bad line range link'),
+                    ('#L-L3', 'Malformed line fragment'),
+                    ('#L1-L', 'Malformed line fragment'),
+                    ('#L1-3', 'Malformed line fragment'),
+                    ('#L', 'Malformed line fragment'),
+                ):
+                    with self.subTest(fragment=bad):
+                        links.write_text(f'[bad](target.md{bad})\n')
+                        with self.assertRaisesRegex(RuntimeError, msg):
+                            vc.verify_markdown_links(links)
 
 
 if __name__ == '__main__':
