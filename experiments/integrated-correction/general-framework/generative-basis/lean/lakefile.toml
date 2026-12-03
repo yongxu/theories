@@ -313,3 +313,8 @@ roots = [
   "RenewalConfigurations",
   "RenewalBridge",
 ]
+
+[[lean_lib]]
+name = "ProjectionAudit"
+srcDir = "projection-audit"
+roots = ["ProjectionAudit"]

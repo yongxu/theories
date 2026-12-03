@@ -1012,6 +1012,19 @@
       "receipt": "daoli-l2/daoli-native-verification.json",
       "checker": "daoli-l2/check_daoli_native.py",
       "record": "daoli-native-glyph-math-spine"
+    },
+    {
+      "module": "ProjectionAudit",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "projection-loss-turn-seam-and-situationality",
+      "axiom_policy": "zero-axiom",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "projection-audit/ProjectionAudit.lean",
+      "receipt": "projection-audit/projection-audit-verification.json",
+      "checker": "projection-audit/check_projection_audit.py"
     }
   ]
 }

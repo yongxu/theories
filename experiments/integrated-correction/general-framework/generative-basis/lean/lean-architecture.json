@@ -211,7 +211,8 @@
         "SymbolicFlow",
         "AffectiveAttractors",
         "ImmanentChain",
-        "DaoliL2"
+        "DaoliL2",
+        "ProjectionAudit"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -231,7 +232,8 @@
         "SymbolicFlow",
         "AffectiveAttractors",
         "ImmanentChain",
-        "DaoliL2"
+        "DaoliL2",
+        "ProjectionAudit"
       ]
     }
   }
