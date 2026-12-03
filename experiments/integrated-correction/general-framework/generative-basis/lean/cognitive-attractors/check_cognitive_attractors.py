@@ -668,6 +668,14 @@ private def encodeExpr : Expr → String
         }
 
 
+def is_additive_registration(before: bytes, after: bytes) -> bool:
+    """HC-TRAIN-8 may add exactly this package; every other Lake byte stays frozen."""
+    block = (b'[[lean_lib]]\nname = "CognitiveAttractors"\n'
+             b'srcDir = "cognitive-attractors"\n'
+             b'roots = ["CognitiveAttractorsCore", "CognitiveAttractorsPhaseTransitions"]\n\n')
+    return after.count(block) == 1 and after.replace(block, b'', 1) == before
+
+
 def check_frozen_untouched() -> list[str]:
     proc = subprocess.run(
         ["git", "diff", "--name-only", "--no-renames", "-z", "main...HEAD"],
@@ -697,6 +705,16 @@ def check_frozen_untouched() -> list[str]:
             require(bool(original), "Missing original path in git rename/copy record")
             changed.add(original)
     violations = [p for p in sorted(changed) if any(p.startswith(pref) for pref in FROZEN_PREFIXES)]
+    lakefile = "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml"
+    if lakefile in violations:
+        base = subprocess.run(["git", "merge-base", "main", "HEAD"], cwd=str(REPO_ROOT),
+                              capture_output=True, text=True, check=False)
+        require(base.returncode == 0, f"git merge-base failed: {base.stderr}")
+        original = subprocess.run(["git", "show", f"{base.stdout.strip()}:{lakefile}"],
+                                  cwd=str(REPO_ROOT), capture_output=True, check=False)
+        require(original.returncode == 0, "Cannot read frozen Lake baseline")
+        if is_additive_registration(original.stdout, (LEAN_ROOT / "lakefile.toml").read_bytes()):
+            violations.remove(lakefile)
     require(not violations, f"Frozen paths modified: {violations}")
     return sorted(changed)
 

@@ -1918,6 +1918,23 @@ class ReceiptTests(GateCase):
         result = gate.receipt_check('main')
         self.assertEqual((result['errors'], result['area_checks_to_rerun']), ([], []))
 
+    def test_nested_periphery_receipt_checks_both_sources_and_ownership(self):
+        receipt_path = gate.LEAN + '/example/receipt.json'
+        second = gate.LEAN + '/example/Phase.lean'
+        receipt = dict(schema_version=3, package='Example', status='passed', modules={
+            'Core': dict(file='example/Core.lean', sha256=sha('core\n')),
+            'Phase': dict(file='example/Phase.lean', sha256=sha('phase\n'))})
+        self.on_main({gate.LEAN + '/example/Core.lean': 'core\n', second: 'phase\n',
+                      receipt_path: json.dumps(receipt),
+                      gate.LEAN + '/periphery-manifest.json': json.dumps(dict(modules=[dict(
+                          module='Example', source='example/Core.lean', receipt='example/receipt.json')]))})
+        self.assertEqual(gate.receipt_check('main')['errors'], [])
+        self.repo.commit({second: 'changed phase\n'})
+        self.assertTrue(any('Phase.lean' in e for e in gate.receipt_check('main')['errors']))
+        receipt['package'] = 'WrongOwner'
+        self.repo.commit({receipt_path: json.dumps(receipt)})
+        self.assertTrue(any('package' in e for e in gate.receipt_check('main')['errors']))
+
     def test_lean_the_core_run_did_not_cover_fails(self):
         self.repo.commit({self.A: 'a, changed\n'})
         result = gate.receipt_check('main')

@@ -6,7 +6,7 @@
 
 ---
 
-## 一、论文总目录（Papers 1–9）
+## 一、论文总目录（Papers 1–10）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -19,8 +19,9 @@
 | **Paper 7** | **从因果穿透到去蔽与扩充：演化蓝图、语言妄想（*Maya*）与王阳明“良知”的机检形式化研究** | ZH | 演化蓝图假说、商盲与自致盲 *Maya* 机制、Firewall 2 阶差、王阳明“良知”H1/H2/H3 对勘与 E1–E4 实验设计 | `PP4` · **`on_main`** | [evolutionary-blueprint-maya-liangzhi/paper-zh.md](evolutionary-blueprint-maya-liangzhi/paper-zh.md) | `papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 8** | **见道与跨物种收敛猜想：非标量良知、环境择压去蔽与无彼我同见的形式化研究** | ZH | `SeeingTheWay`（`78` 零公理定理）、跨物种收敛三地基、反驳单拉智轴、关切之源与同见即道（`JD1` + `PP5`） | `PP5` · **`on_main`** | [seeing-the-way-cross-species-conjecture/paper-zh.md](seeing-the-way-cross-species-conjecture/paper-zh.md) | `papers/seeing-the-way-cross-species-conjecture/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 9** | **情绪与行为吸引子的动力学地图：多维认知对齐的形式机制、相变壁垒与可证伪神经—行为检验** | ZH | `AffectiveAttractors`（`37` 定理：`27` 零公理 + `10` 相变）、内疚 vs 耻辱、代理成瘾、双稳创伤、止戈阻尼与 `v2.0.0` 压力实验室（`EA1`） | `EA1` · **`on_main`** | [affective-attractors-and-moral-alignment/paper-zh.md](affective-attractors-and-moral-alignment/paper-zh.md) | `papers/affective-attractors-and-moral-alignment/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 10** | **认知与心理吸引子的动力学地图：知足与贪求棘轮、妒忌红皇后、递归心智理论与马基雅维利防火墙** | ZH | `CognitiveAttractors`（`38` 定理：`26` 零公理 + `12` 相变）、知足与贪求、妒忌红皇后、递归心智理论与马基雅维利防火墙、预注册压力实验室（`EA2`） | `EA2` · **`on_main`** | [cognitive-attractors-and-theory-of-mind/paper-zh.md](cognitive-attractors-and-theory-of-mind/paper-zh.md) | `papers/cognitive-attractors-and-theory-of-mind/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–9 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 9 篇论文与绑定收据。)*
+*(注：Papers 1–10 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 10 篇论文与绑定收据。)*
 
 ---
 

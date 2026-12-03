@@ -1000,6 +1000,19 @@
       "record": "affective-attractors-and-moral-alignment"
     },
     {
+      "module": "CognitiveAttractors",
+      "region": "collectives",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "cognitive-attractors-and-theory-of-mind",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "cognitive-attractors/CognitiveAttractorsCore.lean",
+      "receipt": "cognitive-attractors/cognitive-attractors-verification.json",
+      "checker": "cognitive-attractors/check_cognitive_attractors.py"
+    },
+    {
       "module": "ImmanentChain",
       "region": "way",
       "layer": "L1-L3-constructive",

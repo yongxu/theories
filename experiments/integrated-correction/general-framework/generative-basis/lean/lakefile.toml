@@ -237,6 +237,11 @@ srcDir = "affective-attractors"
 roots = ["AffectiveAttractorsCore", "AffectiveAttractorsPhaseTransitions"]
 
 [[lean_lib]]
+name = "CognitiveAttractors"
+srcDir = "cognitive-attractors"
+roots = ["CognitiveAttractorsCore", "CognitiveAttractorsPhaseTransitions"]
+
+[[lean_lib]]
 name = "ImmanentChain"
 srcDir = "immanent-chain"
 roots = ["ImmanentChainCore", "ImmanentChainDynamics"]
