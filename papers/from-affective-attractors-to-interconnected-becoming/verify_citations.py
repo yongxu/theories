@@ -32,11 +32,14 @@ emits `"citations_verified"` in JSON stdout).
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
+from urllib.parse import unquote
 
 sys.dont_write_bytecode = True
 
@@ -277,20 +280,32 @@ def normalize_header_preserving_strings(text: str) -> str:
 def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> str:
     cleaned_lines = strip_lean_comments(raw_src, strip_strings=False).splitlines()
     buf: list[str] = []
+    in_str = False
     next_decl_re = re.compile(r"^(?:theorem|def|structure|inductive|abbrev|end)\b")
     for idx in range(start_line_1based - 1, len(cleaned_lines)):
         line = cleaned_lines[idx]
-        if idx > start_line_1based - 1 and next_decl_re.match(line):
+        if idx > start_line_1based - 1 and not in_str and next_decl_re.match(line):
             break
-        if not line.strip():
-            continue
-        buf.append(line.strip())
-        joined = " ".join(buf)
-        pos = find_top_level_assign(joined)
-        if pos != -1:
-            header = normalize_header_preserving_strings(joined[:pos])
-            require(bool(header) and not header.endswith(":"), f"Truncated header at L{start_line_1based}: {header!r}")
-            return header
+        buf.append(line)
+        i, n = 0, len(line)
+        while i < n:
+            ch = line[i]
+            if in_str:
+                if ch == "\\" and i + 1 < n:
+                    i += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+            elif ch == '"':
+                in_str = True
+            i += 1
+        if not in_str:
+            joined = "\n".join(buf)
+            pos = find_top_level_assign(joined)
+            if pos != -1:
+                header = normalize_header_preserving_strings(joined[:pos])
+                require(bool(header) and not header.endswith(":"), f"Truncated header at L{start_line_1based}: {header!r}")
+                return header
     raise RuntimeError(f"Could not locate top-level `:=` for declaration at line {start_line_1based}")
 
 
@@ -333,13 +348,132 @@ def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
     return rows
 
 
-def _extract_internal_anchors(md_text: str) -> set[str]:
-    anchors = set(re.findall(r'<a\s+id="([^"]+)"', md_text))
-    for heading in re.findall(r"^#{1,6}\s+(.+)$", md_text, re.M):
-        slug = re.sub(r"[^\w\u4e00-\u9fff\- ]+", "", heading.strip().lower()).replace(" ", "-")
-        if slug:
-            anchors.add(slug)
-    return anchors
+_MD_HEADING_RE = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
+_MD_ANCHOR_ATTR_RE = re.compile(r"""<[A-Za-z][^>]*?\s(?:id|name)\s*=\s*(["'])([^"']+)\1""")
+
+
+def _fence_mask(text: str) -> str:
+    """Blank fenced code blocks while preserving line lengths and newlines."""
+    out = list(text)
+    pos, fence = 0, None
+    for line in text.splitlines(keepends=True):
+        stripped = line.lstrip(" ")
+        indent = len(line) - len(stripped)
+        m = re.match(r"(`{3,}|~{3,})", stripped) if indent <= 3 else None
+        if fence is None and m:
+            fence = m.group(1)
+            blank = True
+        elif fence is not None:
+            blank = True
+            if (
+                m
+                and m.group(1)[0] == fence[0]
+                and len(m.group(1)) >= len(fence)
+                and not stripped[len(m.group(1)) :].strip()
+            ):
+                fence = None
+        else:
+            blank = False
+        if blank:
+            for i in range(pos, pos + len(line)):
+                if out[i] != "\n":
+                    out[i] = " "
+        pos += len(line)
+    return "".join(out)
+
+
+def _code_mask(text: str) -> str:
+    """Blank both fenced code blocks and inline code spans (matching `tools/research/moves.py`)."""
+    masked = _fence_mask(text)
+    runs = [(m.start(), m.end()) for m in re.finditer(r"`+", masked)]
+    by_length: dict[int, list[int]] = defaultdict(list)
+    for k, (a, b) in enumerate(runs):
+        by_length[b - a].append(k)
+    position = {k: i for ks in by_length.values() for i, k in enumerate(ks)}
+    result, k, done = list(masked), 0, -1
+    while k < len(runs):
+        a, b = runs[k]
+        if a < done:
+            k += 1
+            continue
+        same = by_length[b - a]
+        i = position[k] + 1
+        while i < len(same) and runs[same[i]][0] < done:
+            i += 1
+        if i < len(same) and "\n\n" not in masked[b : runs[same[i]][0]]:
+            end = runs[same[i]][1]
+            for x in range(a, end):
+                if result[x] != "\n":
+                    result[x] = " "
+            done = end
+        k += 1
+    return "".join(result)
+
+
+def _slug_text(heading: str) -> str:
+    heading = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+    heading = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+    heading = re.sub(r"\[([^\]]*)\]\[[^\]]*\]", r"\1", heading)
+    heading = re.sub(r"<[^>]*>", "", heading)
+    heading = heading.replace("`", "")
+    heading = re.sub(r"(?<![\w])[*_]+|[*_]+(?![\w])", "", heading)
+    heading = re.sub(r"&(?:[a-zA-Z]+|#\d+);", "", heading)
+    return heading
+
+
+def _github_slug(heading: str) -> str:
+    text = _slug_text(heading).strip().lower()
+    kept = "".join(
+        c
+        for c in text
+        if c in " -" or unicodedata.category(c)[0] in "LMN" or unicodedata.category(c) == "Pc"
+    )
+    return kept.replace(" ", "-")
+
+
+def _extract_md_anchors(md_text: str) -> set[str]:
+    """Extract GitHub heading anchors (ATX/setext with `-1`, `-2` duplicate suffixes) and HTML ids,
+    ignoring fenced code blocks, inline code spans, and YAML front matter."""
+    masked = _code_mask(md_text)
+    lines = masked.split("\n")
+    start = 0
+    if lines and lines[0].strip() == "---":
+        for k in range(1, len(lines)):
+            if lines[k].strip() in ("---", "..."):
+                start = k + 1
+                break
+    found: set[str] = set()
+    counts: dict[str, int] = {}
+
+    def add(heading: str) -> None:
+        slug = _github_slug(heading)
+        if not slug:
+            return
+        n = counts.get(slug, 0)
+        counts[slug] = n + 1
+        found.add(slug if not n else f"{slug}-{n}")
+
+    previous = ""
+    for k in range(start, len(lines)):
+        line = lines[k]
+        m = _MD_HEADING_RE.match(line)
+        if m:
+            add(m.group(2) or "")
+            previous = ""
+            continue
+        if (
+            previous.strip()
+            and re.match(r"^ {0,3}(=+|-+)[ \t]*$", line)
+            and not re.match(r"^ {0,3}([-*+]|\d+[.)])\s", previous)
+            and not previous.lstrip().startswith(("|", ">"))
+            and not _MD_HEADING_RE.match(previous)
+        ):
+            add(previous.strip())
+            previous = ""
+            continue
+        previous = line
+    found |= {m.group(2) for m in _MD_ANCHOR_ATTR_RE.finditer(masked)}
+    return found
 
 
 def verify_markdown_links(
@@ -349,22 +483,39 @@ def verify_markdown_links(
     *,
     min_lean_links: int = 0,
 ) -> int:
-    """Verify every relative link and `#L...` anchor in `md_path`, binding named Lean links and
-    citation-ID links to their exact target declaration & file, validating internal `#fragment`
-    anchors, rejecting malformed `#L...` fragments, and counting only validated `#L<line>`
-    declaration links toward `min_lean_links`."""
+    """Verify every relative link and `#L...` / `#heading` anchor in `md_path`, binding named
+    Lean links and citation-ID links to their exact target declaration & file (requiring `#L<line>`
+    on every Lean declaration-name, citation-ID, or `File.lean#L...` link), validating both internal
+    and cross-file `.md#fragment` anchors using GitHub heading rules outside code fences, rejecting
+    malformed `#L...` fragments, and counting only validated `#L<line>` declaration links toward
+    `min_lean_links`."""
     text = md_path.read_text(encoding="utf-8")
     require(bool(text.strip()), f"Empty markdown document: {md_path.name}")
-    internal_anchors = _extract_internal_anchors(text)
-    links = re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", text)
+    md_anchor_cache: dict[Path, set[str]] = {md_path.resolve(): _extract_md_anchors(text)}
+
+    def check_md_fragment(target_path: Path, raw_frag: str, raw_href: str) -> None:
+        wanted = unquote(raw_frag)
+        resolved = target_path.resolve()
+        if resolved not in md_anchor_cache:
+            md_anchor_cache[resolved] = _extract_md_anchors(resolved.read_text(encoding="utf-8"))
+        anchors = md_anchor_cache[resolved]
+        ok = bool(wanted) and (
+            wanted in anchors
+            or wanted.lower() in anchors
+            or re.fullmatch(r"L\d+(-L\d+)?", wanted) is not None
+        )
+        require(ok, f"Broken markdown anchor {raw_href} in {md_path.name}")
+
+    fence_masked = _fence_mask(text)
     checked = 0
     validated_lean_decl_links = 0
-    for label, raw_href in links:
+    for m in re.finditer(r"\[([^\]]+)\]\(([^)\s]+)\)", fence_masked):
+        label = text[m.start(1) : m.end(1)]
+        raw_href = text[m.start(2) : m.end(2)]
         if raw_href.startswith(("http://", "https://", "mailto:")):
             continue
         if raw_href.startswith("#"):
-            frag = raw_href[1:]
-            require(bool(frag) and frag in internal_anchors, f"Broken internal anchor {raw_href} in {md_path.name}")
+            check_md_fragment(md_path, raw_href[1:], raw_href)
             checked += 1
             continue
         if "#" in raw_href:
@@ -374,8 +525,23 @@ def verify_markdown_links(
         target = (md_path.parent / rel).resolve()
         require(target.exists(), f"Broken relative link in {md_path.name}: {raw_href}")
         checked += 1
-        if target.suffix == ".lean":
-            if frag:
+        if target.suffix == ".md" and frag:
+            check_md_fragment(target, frag, raw_href)
+        elif target.suffix == ".lean":
+            clean_label = label.strip().strip("`")
+            is_cid_label = bool(re.fullmatch(r"S\d+\.\d+", clean_label))
+            is_file_line_label = bool(re.fullmatch(r"[A-Za-z0-9_.-]+\.lean#L\d+", clean_label))
+            is_decl_label = bool(
+                not is_cid_label
+                and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", clean_label)
+                and not clean_label.endswith(".lean")
+            )
+            if not frag:
+                require(
+                    not (is_cid_label or is_decl_label or is_file_line_label),
+                    f"Missing #L<line> anchor on Lean link [{label}]({raw_href}) in {md_path.name}",
+                )
+            else:
                 require(
                     re.fullmatch(r"L\d+", frag) is not None,
                     f"Malformed Lean line fragment in {md_path.name}: {raw_href}",
@@ -390,23 +556,26 @@ def verify_markdown_links(
                     f"Lean anchor {raw_href} in {md_path.name} does not land on a declaration: {decl_line!r}",
                 )
                 actual_short = m_decl.group(1)
-                clean_label = label.strip().strip("`")
-                # Case 1: citation ID label like `S1.1`
-                if by_id is not None and re.fullmatch(r"S\d+\.\d+", clean_label):
-                    require(clean_label in by_id, f"Unknown citation ID link {clean_label} in {md_path.name}")
-                    entry = by_id[clean_label]
-                    if lean_root is not None:
-                        expected_target = (lean_root / entry["file"]).resolve()
+                if is_cid_label:
+                    if by_id is not None:
+                        require(clean_label in by_id, f"Unknown citation ID link {clean_label} in {md_path.name}")
+                        entry = by_id[clean_label]
+                        if lean_root is not None:
+                            expected_target = (lean_root / entry["file"]).resolve()
+                            require(
+                                target == expected_target,
+                                f"Citation link {clean_label} in {md_path.name} points to wrong file {target} != {expected_target}",
+                            )
                         require(
-                            target == expected_target,
-                            f"Citation link {clean_label} in {md_path.name} points to wrong file {target} != {expected_target}",
+                            ln == int(entry["line"]),
+                            f"Citation link {clean_label} in {md_path.name} points to wrong line L{ln} != L{entry['line']}",
                         )
+                elif is_file_line_label:
                     require(
-                        ln == int(entry["line"]),
-                        f"Citation link {clean_label} in {md_path.name} points to wrong line L{ln} != L{entry['line']}",
+                        clean_label == f"{target.name}#L{ln}",
+                        f"Lean file-line link [{label}]({raw_href}) in {md_path.name} mismatches {target.name}#L{ln}",
                     )
-                # Case 2: backticked or bare Lean declaration name label
-                elif re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", clean_label) and not clean_label.endswith(".lean"):
+                elif is_decl_label:
                     expected_short = clean_label.split(".")[-1]
                     require(
                         actual_short == expected_short,

@@ -36,11 +36,18 @@ class TestPaper11VerifyCitations(unittest.TestCase):
 
         s1 = 'theorem ex : "a b" = "a b" := rfl\n'
         s2 = 'theorem ex : "a  b" = "a  b" := rfl\n'
+        s3 = 'theorem ex : "a\nb" = "a\nb" := rfl\n'
+        s4 = 'theorem ex : "a\n\ntheorem inner\nb" = "a\n\ntheorem inner\nb" := rfl\n'
         sig1 = vc.extract_complete_header_signature(s1, 1)
         sig2 = vc.extract_complete_header_signature(s2, 1)
+        sig3 = vc.extract_complete_header_signature(s3, 1)
+        sig4 = vc.extract_complete_header_signature(s4, 1)
         self.assertNotEqual(sig1, sig2)
+        self.assertNotEqual(sig1, sig3)
         self.assertIn('"a b"', sig1)
         self.assertIn('"a  b"', sig2)
+        self.assertIn('"a\nb"', sig3)
+        self.assertIn('"a\n\ntheorem inner\nb"', sig4)
 
     def test_4_parse_audit_table_rejects_duplicate_malformed_and_empty_summary(self) -> None:
         dup = (
@@ -105,15 +112,40 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"points to wrong line L3 != L2"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
 
-            # Stripping `#L...` fragments must fail `min_lean_links`!
-            md.write_text("[`real_thm`](Sample.lean)\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+            # Stripping `#L...` from a declaration link must fail EVEN when enough other valid anchors remain!
+            md.write_text(
+                "[`real_thm`](Sample.lean) · [`real_thm`](Sample.lean#L2) · [`other_thm`](Sample.lean#L3)\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Missing #L<line> anchor on Lean link"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            # Broken internal `#fragment` must fail!
-            md.write_text("# Real Heading\n[bad](#missing-section)\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Broken internal anchor #missing-section"):
+            # Intentional file-level link (filename label) without `#L...` is allowed beside valid anchors,
+            # while still not counting toward `min_lean_links`.
+            md.write_text("[Sample.lean](Sample.lean)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+            md.write_text("[Sample.lean](Sample.lean) · [`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md, min_lean_links=1), 2)
+
+            # Headings inside fenced code blocks must NOT satisfy `#fragment`,
+            # duplicate headings must accept `#title-1`, and cross-file `.md#fragment` must be validated!
+            other_md = td_path / "other.md"
+            other_md.write_text("# Target Heading\n", encoding="utf-8")
+
+            md.write_text("```md\n# Phantom\n```\n[bad](#phantom)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor #phantom"):
                 vc.verify_markdown_links(md)
+
+            md.write_text("[bad](other.md#absent-heading)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor other\.md#absent-heading"):
+                vc.verify_markdown_links(md)
+
+            md.write_text(
+                "# Title\n## Title\n[dup](#title-1) · [cross](other.md#target-heading)\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(vc.verify_markdown_links(md), 2)
 
             md.write_text("[`real_thm`](Sample.lean#L2) · [`S1.1`](Sample.lean#L2)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, min_lean_links=2), 2)
