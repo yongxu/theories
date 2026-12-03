@@ -775,6 +775,16 @@ def _starts_paragraph_interrupt(lines: list[str], idx: int) -> bool:
     return False
 
 
+def _ends_in_open_paragraph(container_lines: list[str]) -> bool:
+    """Return True iff `container_lines` currently ends inside an open paragraph (CommonMark §5.1/§5.2
+    prerequisite for lazy continuation lines in blockquotes and list items — NEVER true after a
+    fenced/indented code block, HTML block, heading, thematic break, GFM table, ref def, or blank line)."""
+    if not container_lines or _is_ascii_blank(container_lines[-1]):
+        return False
+    sub_blocks = _parse_blocks(container_lines, {}, top_level=False)
+    return bool(sub_blocks) and sub_blocks[-1]["kind"] == "paragraph"
+
+
 def _parse_blocks(
     lines: list[str],
     ref_defs: dict[str, str],
@@ -812,13 +822,27 @@ def _parse_blocks(
             i = k
             continue
 
-        # 2. Blockquote container (`^ {0,3}>`) — strip prefix and recurse!
+        # 2. Blockquote container (`^ {0,3}>`) — strip prefix (plus lazy paragraph continuations only) and recurse!
         if line.lstrip(" ").startswith(">"):
             bq_lines: list[str] = []
             k = i
-            while k < n and _leading_columns(lines[k]) <= 3 and lines[k].lstrip(" ").startswith(">"):
-                bq_lines.append(_strip_bq_prefix(lines[k]))
-                k += 1
+            while k < n:
+                cur = lines[k]
+                if _leading_columns(cur) <= 3 and cur.lstrip(" ").startswith(">"):
+                    bq_lines.append(_strip_bq_prefix(cur))
+                    k += 1
+                    continue
+                if (
+                    not _is_ascii_blank(cur)
+                    and not _starts_paragraph_interrupt(lines, k)
+                    and not _MD_LIST_RE.match(cur)
+                    and not _MD_SETEXT_RE.match(cur)
+                    and _ends_in_open_paragraph(bq_lines)
+                ):
+                    bq_lines.append(cur)
+                    k += 1
+                    continue
+                break
             blocks.extend(_parse_blocks(bq_lines, ref_defs, top_level=False))
             i = k
             continue
@@ -919,10 +943,21 @@ def _parse_blocks(
         if lm is not None:
             marker_end = _leading_columns(lm.group(1)) + len(lm.group(2))
             after = lm.group(3)
-            if after:
-                pad = _leading_columns(lm.group(1) + lm.group(2) + after) - marker_end
+            rest_after = line[lm.end() :]
+            if after and not _is_ascii_blank(rest_after):
+                col = marker_end
+                expanded_after: list[str] = []
+                for ch in after:
+                    if ch == " ":
+                        expanded_after.append(" ")
+                        col += 1
+                    elif ch == "\t":
+                        tw = 4 - (col % 4)
+                        expanded_after.append(" " * tw)
+                        col += tw
+                pad = col - marker_end
                 content_col = marker_end + (1 if pad >= 5 else pad)
-                first_body = _strip_columns(line[len(lm.group(1)) + len(lm.group(2)) :], content_col - marker_end)
+                first_body = "".join(expanded_after)[content_col - marker_end :] + rest_after
             else:
                 content_col = marker_end + 1
                 first_body = ""
@@ -931,6 +966,9 @@ def _parse_blocks(
             while k < n:
                 cur = lines[k]
                 if _is_ascii_blank(cur):
+                    # CommonMark §5.2 Rule 3: an item starting with a blank line ends at a second blank line.
+                    if len(item_lines) == 1 and _is_ascii_blank(item_lines[0]):
+                        break
                     # Include blank line only if another indented line of this item follows.
                     m_next = k + 1
                     while m_next < n and _is_ascii_blank(lines[m_next]):
@@ -944,7 +982,12 @@ def _parse_blocks(
                     item_lines.append(_strip_columns(cur, content_col))
                     k += 1
                     continue
-                if not _starts_paragraph_interrupt(lines, k) and not _MD_LIST_RE.match(cur):
+                if (
+                    not _starts_paragraph_interrupt(lines, k)
+                    and not _MD_LIST_RE.match(cur)
+                    and not _MD_SETEXT_RE.match(cur)
+                    and _ends_in_open_paragraph(item_lines)
+                ):
                     item_lines.append(cur.lstrip(" "))
                     k += 1
                     continue
@@ -1894,8 +1937,7 @@ def _resolve_repo_relative_path(base_dir: Path, rel: str, repo_root: Path, conte
         if seg == "":
             require(idx == len(raw_parts) - 1, f"Empty path segment '//' disallowed in {context}: {rel!r}")
             continue
-        if seg == ".":
-            continue
+        require(seg != ".", f"Dot path segment '.' disallowed in {context}: {rel!r}")
         if seg == "..":
             require(
                 not seen_named,
@@ -2031,9 +2073,11 @@ def verify_markdown_links(
     validated_lean_decl_links = 0
     for label, raw_href in doc["links"]:
         rendered = _rendered_label(label)
-        is_cid_label = bool(re.fullmatch(r"[Ss]\d+\.\d+", rendered))
-        is_file_line_label = bool(re.fullmatch(r"[^\s#]+\.lean\s*#.*", rendered, re.I))
-        is_bare_lean_file_label = bool(re.fullmatch(r"[^\s#]+\.lean", rendered, re.I))
+        is_cid_label = bool(re.fullmatch(r"[Ss]\s*\d+\s*\.\s*\d+", rendered, re.S))
+        is_file_line_label = bool(re.search(r"\.lean\s*#", rendered, re.I | re.S))
+        is_bare_lean_file_label = bool(
+            not is_file_line_label and re.fullmatch(r"[^\s#]+\.lean", rendered, re.I | re.S)
+        )
         if is_cid_label:
             require(
                 re.fullmatch(r"S[1-9][0-9]*\.[1-9][0-9]*", rendered) is not None,

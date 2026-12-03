@@ -521,6 +521,14 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Non-canonical '\.\.' after directory segment"):
                 vc.verify_markdown_links(md, repo_root=td_path)
 
+            md.write_text("[dotseg](Sample.lean/.#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Dot path segment '\.' disallowed"):
+                vc.verify_markdown_links(md, repo_root=td_path)
+
+            md.write_text("[trailing-slash](Sample.lean/#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"trailing '/' on non-directory"):
+                vc.verify_markdown_links(md, repo_root=td_path)
+
             md.write_text("[wrongcase](SaMpLe.LeAn#L2)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"missing or wrong-case segment"):
                 vc.verify_markdown_links(md, repo_root=td_path)
@@ -533,16 +541,32 @@ class TestPaper11VerifyCitations(unittest.TestCase):
 
             for bad_label_md, pat in (
                 ("[Sample.lean#L02](other.md)\n", r"Malformed Lean file-line label"),
+                ("[Sample.lean#L\n02](other.md)\n", r"Malformed Lean file-line label"),
+                ("[Sample.lean\n#L2](other.md)\n", r"Malformed Lean file-line label"),
                 ("[Sample.lean#L\u0662](other.md)\n", r"Malformed Lean file-line label"),
                 ("[Sample.lean#foo](other.md)\n", r"Malformed Lean file-line label"),
                 ("[Sample.lean](other.md)\n", r"must target 'Sample\.lean'"),
                 ("[S01.1](other.md)\n", r"Malformed citation ID label"),
+                ("[S1.\n1](other.md)\n", r"Malformed citation ID label"),
                 ("[S\u0661.\u0661](other.md)\n", r"Malformed citation ID label"),
                 ("[s1.1](other.md)\n", r"Malformed citation ID label"),
             ):
                 md.write_text(bad_label_md, encoding="utf-8")
                 with self.assertRaisesRegex(RuntimeError, pat):
                     vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+
+            # Unindented line after fenced code block inside list item MUST end the list item
+            # (not be absorbed into the fence!), and lazy paragraph continuation across blockquote
+            # lines MUST NOT split a broken citation link!
+            md.write_text("- ~~~\n[S1.1](other.md)\n  ~~~\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Unclosed fenced code block"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            md.write_text("> [S1.1\n](other.md)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"(?s)Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
 
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
