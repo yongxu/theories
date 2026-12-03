@@ -493,8 +493,19 @@ def _norm_ref_label(label: str) -> str:
     return re.sub(r"\s+", " ", label.strip()).casefold()
 
 
+def _is_escaped(text: str, idx: int) -> bool:
+    """Return True iff `text[idx]` is preceded by an odd number of backslashes."""
+    bs = 0
+    k = idx - 1
+    while k >= 0 and text[k] == "\\":
+        bs += 1
+        k -= 1
+    return (bs % 2) == 1
+
+
 def _split_gfm_row(line: str) -> list[str] | None:
-    """Split a GFM §4.10 table row strictly on every unescaped `|` (BEFORE inline code spans)."""
+    """Split a GFM §4.10 table row strictly on every unescaped `|` (BEFORE inline code spans,
+    with exact backslash parity so `\\|` splits while `\\|`-odd escapes a literal pipe)."""
     s = line.strip()
     if "|" not in s:
         return None
@@ -503,11 +514,14 @@ def _split_gfm_row(line: str) -> list[str] | None:
     i, n = 0, len(s)
     while i < n:
         ch = s[i]
-        if ch == "\\" and i + 1 < n and s[i + 1] == "|":
-            buf.append("|")
-            i += 2
-            continue
         if ch == "|":
+            if _is_escaped(s, i):
+                # Replace the escaping backslash already appended to `buf` with literal `|`.
+                if buf and buf[-1] == "\\":
+                    buf.pop()
+                buf.append("|")
+                i += 1
+                continue
             cells.append("".join(buf).strip())
             buf = []
             i += 1
@@ -517,7 +531,7 @@ def _split_gfm_row(line: str) -> list[str] | None:
     cells.append("".join(buf).strip())
     if s.startswith("|") and cells and cells[0] == "":
         cells = cells[1:]
-    if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
+    if s.endswith("|") and not _is_escaped(s, len(s) - 1) and cells and cells[-1] == "":
         cells = cells[:-1]
     return cells if cells else None
 
@@ -643,35 +657,50 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
         raw_dest = rest[:k]
         after_dest = rest[k:]
 
-    # Validate optional title on same line (or next line).
+    def scan_title(t_start_idx: int, t_first_str: str) -> int | None:
+        """Scan a single- or multi-line CommonMark §4.7 reference title. Returns closing line idx
+        (inclusive) if valid with only trailing whitespace on the closing line, else None."""
+        t = t_first_str.lstrip(" \t")
+        if not t or t[0] not in ('"', "'", "("):
+            return None
+        open_c = t[0]
+        close_c = ")" if open_c == "(" else open_c
+        cur_idx = t_start_idx
+        cur_s = t[1:]
+        while cur_idx < len(lines):
+            if cur_idx > t_start_idx and not lines[cur_idx].strip():
+                return None
+            pos_t = 0
+            while pos_t < len(cur_s):
+                ch_t = cur_s[pos_t]
+                if ch_t == "\\" and pos_t + 1 < len(cur_s):
+                    pos_t += 2
+                    continue
+                if open_c == "(" and ch_t == "(":
+                    return None
+                if ch_t == close_c:
+                    if cur_s[pos_t + 1 :].strip():
+                        return None
+                    return cur_idx
+                pos_t += 1
+            cur_idx += 1
+            if cur_idx < len(lines):
+                cur_s = lines[cur_idx]
+        return None
+
+    # Validate optional single- or multi-line title on same line (or next line).
     next_idx = dest_line_idx + 1
     if after_dest.strip():
         if not after_dest[0].isspace():
             return None
-        t = after_dest.lstrip(" \t")
-        if t[0] not in ('"', "'", "("):
+        end_t = scan_title(dest_line_idx, after_dest)
+        if end_t is None:
             return None
-        delim = ")" if t[0] == "(" else t[0]
-        m_end = 1
-        while m_end < len(t) and t[m_end] != delim:
-            if t[m_end] == "\\" and m_end + 1 < len(t):
-                m_end += 2
-                continue
-            m_end += 1
-        if m_end >= len(t) or t[m_end] != delim or t[m_end + 1 :].strip():
-            return None
-    elif next_idx < len(lines):
-        cand = lines[next_idx].lstrip(" \t")
-        if cand and cand[0] in ('"', "'", "("):
-            delim = ")" if cand[0] == "(" else cand[0]
-            m_end = 1
-            while m_end < len(cand) and cand[m_end] != delim:
-                if cand[m_end] == "\\" and m_end + 1 < len(cand):
-                    m_end += 2
-                    continue
-                m_end += 1
-            if m_end < len(cand) and cand[m_end] == delim and not cand[m_end + 1 :].strip():
-                next_idx += 1
+        next_idx = end_t + 1
+    elif next_idx < len(lines) and lines[next_idx].strip():
+        end_t = scan_title(next_idx, lines[next_idx])
+        if end_t is not None:
+            next_idx = end_t + 1
 
     return _norm_ref_label(raw_label), _unescape_md_dest(raw_dest), next_idx
 
@@ -781,10 +810,14 @@ def _parse_blocks(
             continue
 
         if _HTML_TYPE2_OPEN_RE.match(line):
+            chunk = [line]
             k = i
             while "-->" not in lines[k] and k + 1 < n:
                 k += 1
-            blocks.append({"kind": "html_comment"})
+                chunk.append(lines[k])
+            # Emit as `html_raw` so `_extract_html_only` blanks the comment itself while still
+            # inspecting any live HTML (`<a href=...>`) appearing after `-->` on the closing line.
+            blocks.append({"kind": "html_raw", "text": "\n".join(chunk)})
             i = k + 1
             continue
 
@@ -899,8 +932,12 @@ def _parse_blocks(
                         or _match_open_fence(rline) is not None
                         or _MD_ATX_RE.match(rline)
                         or _MD_THEMATIC_RE.match(rline)
+                        or _MD_LIST_RE.match(rline) is not None
                         or _HTML_TYPE1_OPEN_RE.match(rline)
                         or _HTML_TYPE2_OPEN_RE.match(rline)
+                        or _HTML_TYPE3_OPEN_RE.match(rline)
+                        or _HTML_TYPE4_OPEN_RE.match(rline)
+                        or _HTML_TYPE5_OPEN_RE.match(rline)
                         or _HTML_TYPE6_OPEN_RE.match(rline)
                     ):
                         break
@@ -943,11 +980,19 @@ def _parse_blocks(
     return blocks
 
 
-def _inline_non_rendered_mask(text: str) -> str:
-    """Mask inline code spans and inline HTML comments left-to-right in CommonMark precedence order."""
+_AUTOLINK_RE = re.compile(r"<(?:[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*|[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)>")
+
+
+def _inline_non_rendered_mask(text: str, *, mask_html_tags: bool = False) -> str:
+    """Mask inline code spans (respecting backslash-escaped opening backticks per CommonMark §6.1),
+    inline HTML comments, and optionally inline HTML tags & autolinks in left-to-right CommonMark
+    precedence order."""
     out = list(text)
     i, n = 0, len(text)
     while i < n:
+        if text[i] == "\\" and i + 1 < n and text[i + 1] in _ASCII_PUNCT:
+            i += 2
+            continue
         if text[i : i + 4] == "<!--":
             end = text.find("-->", i + 4)
             stop = (end + 3) if end != -1 else n
@@ -982,6 +1027,14 @@ def _inline_non_rendered_mask(text: str) -> str:
                 continue
             i = j
             continue
+        if mask_html_tags and text[i] == "<":
+            tm = _INLINE_HTML_TAG_RE.match(text, i) or _AUTOLINK_RE.match(text, i)
+            if tm is not None:
+                for x in range(i, tm.end()):
+                    if out[x] != "\n":
+                        out[x] = " "
+                i = tm.end()
+                continue
         i += 1
     return "".join(out)
 
@@ -1180,9 +1233,9 @@ def _find_matching_rbracket(scan_masked: str, open_bracket: int) -> int:
     j = open_bracket + 1
     while j < n:
         ch = scan_masked[j]
-        if ch == "[" and scan_masked[j - 1] != "\\":
+        if ch == "[" and not _is_escaped(scan_masked, j):
             depth += 1
-        elif ch == "]" and scan_masked[j - 1] != "\\":
+        elif ch == "]" and not _is_escaped(scan_masked, j):
             if depth == 0:
                 return j
             depth -= 1
@@ -1192,7 +1245,7 @@ def _find_matching_rbracket(scan_masked: str, open_bracket: int) -> int:
 
 class _HTMLAnchorAndIdExtractor(HTMLParser):
     """Stdlib HTML5 attribute parser extracting exact `href` on `<a>` (including empty `""`, never
-    `data-href`, never double-decoding) and exact `id`/`name` anchor attributes."""
+    `data-href`, never double-decoding) and exact `id` on any tag / legacy `name` ONLY on `<a>`."""
 
     def __init__(self, raw_text: str, line_starts: list[int], is_consumed_fn) -> None:
         super().__init__(convert_charrefs=False)
@@ -1216,10 +1269,14 @@ class _HTMLAnchorAndIdExtractor(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         start_off = self._offset()
+        t_low = tag.lower()
         for attr_name, attr_val in attrs:
-            if attr_name.lower() in ("id", "name") and attr_val:
+            aname = attr_name.lower()
+            if aname == "id" and attr_val:
                 self.ids.add(attr_val)
-        if tag.lower() != "a":
+            elif aname == "name" and t_low == "a" and attr_val:
+                self.ids.add(attr_val)
+        if t_low != "a":
             return
         if self._active is not None:
             self._flush_active(start_off)
@@ -1247,7 +1304,7 @@ class _HTMLAnchorAndIdExtractor(HTMLParser):
 
 
 def _extract_html_only(raw_html: str) -> tuple[list[tuple[str, str]], set[str]]:
-    """Extract raw HTML `<a>` hyperlinks and `id`/`name` attributes from an HTML block (ignoring HTML comments)."""
+    """Extract raw HTML `<a>` hyperlinks and `id`/`a[name]` attributes from an HTML block (ignoring HTML comments)."""
     masked = re.sub(
         r"<!--.*?-->|<!--.*\Z",
         lambda m: "".join("\n" if ch == "\n" else " " for ch in m.group(0)),
@@ -1268,9 +1325,11 @@ def _extract_inline_links_and_ids(
     chunk: str,
     ref_defs: dict[str, str],
 ) -> tuple[list[tuple[str, str]], set[str]]:
-    """Extract rendered Markdown hyperlinks, HTML `<a>` tags, and HTML `id`/`name` attrs from an
-    inline Markdown chunk (paragraph, heading, or GFM table cell), consuming images first."""
-    scan_masked = _inline_non_rendered_mask(chunk)
+    """Extract rendered Markdown hyperlinks, HTML `<a>` tags, and HTML `id`/`a[name]` attrs from an
+    inline Markdown chunk (paragraph, heading, or GFM table cell), masking inline HTML tags/autolinks
+    during Markdown link scans and respecting exact backslash parity."""
+    html_masked = _inline_non_rendered_mask(chunk, mask_html_tags=False)
+    scan_masked = _inline_non_rendered_mask(chunk, mask_html_tags=True)
     n = len(scan_masked)
     found: list[tuple[int, str, str]] = []
     consumed: list[tuple[int, int]] = []
@@ -1281,7 +1340,7 @@ def _extract_inline_links_and_ids(
     # 0. Consume ALL Markdown images (`![alt](dest)`, `![alt][ref]`, `![alt][]`, `![alt]`)
     i = 0
     while i < n:
-        if scan_masked[i : i + 2] == "![" and (i == 0 or scan_masked[i - 1] != "\\"):
+        if scan_masked[i : i + 2] == "![" and not _is_escaped(scan_masked, i):
             close_idx = _find_matching_rbracket(scan_masked, i + 1)
             if close_idx != -1:
                 if close_idx + 1 < n and scan_masked[close_idx + 1] == "(":
@@ -1313,16 +1372,16 @@ def _extract_inline_links_and_ids(
         if close_idx == -1:
             break
         pos = close_idx + 2
-        if is_consumed(close_idx):
+        if is_consumed(close_idx) or _is_escaped(scan_masked, close_idx):
             continue
         depth = 0
         open_idx = -1
         j = close_idx - 1
         while j >= 0:
             ch = scan_masked[j]
-            if ch == "]" and (j == 0 or scan_masked[j - 1] != "\\"):
+            if ch == "]" and not _is_escaped(scan_masked, j):
                 depth += 1
-            elif ch == "[" and (j == 0 or scan_masked[j - 1] != "\\"):
+            elif ch == "[" and not _is_escaped(scan_masked, j):
                 if depth == 0:
                     open_idx = j
                     break
@@ -1330,7 +1389,7 @@ def _extract_inline_links_and_ids(
             j -= 1
         if open_idx == -1 or is_consumed(open_idx):
             continue
-        if open_idx > 0 and scan_masked[open_idx - 1] == "!" and (open_idx == 1 or scan_masked[open_idx - 2] != "\\"):
+        if open_idx > 0 and scan_masked[open_idx - 1] == "!" and not _is_escaped(scan_masked, open_idx - 1):
             continue
         parsed = _parse_inline_dest(chunk, close_idx + 2)
         if parsed is None:
@@ -1344,10 +1403,10 @@ def _extract_inline_links_and_ids(
     if ref_defs:
         i = 0
         while i < n:
-            if scan_masked[i] != "[" or (i > 0 and scan_masked[i - 1] == "\\") or is_consumed(i):
+            if scan_masked[i] != "[" or _is_escaped(scan_masked, i) or is_consumed(i):
                 i += 1
                 continue
-            if i > 0 and scan_masked[i - 1] == "!" and (i == 1 or scan_masked[i - 2] != "\\"):
+            if i > 0 and scan_masked[i - 1] == "!" and not _is_escaped(scan_masked, i - 1):
                 i += 1
                 continue
             close_idx = _find_matching_rbracket(scan_masked, i)
@@ -1373,13 +1432,13 @@ def _extract_inline_links_and_ids(
                 continue
             i += 1
 
-    # 3. Raw HTML `<a>` and `id`/`name` outside inline code/comments
+    # 3. Raw HTML `<a>` and `id`/`a[name]` outside inline code/comments
     line_starts = [0]
-    for idx_ch, ch in enumerate(scan_masked):
+    for idx_ch, ch in enumerate(html_masked):
         if ch == "\n":
             line_starts.append(idx_ch + 1)
     ext = _HTMLAnchorAndIdExtractor(chunk, line_starts, is_consumed)
-    ext.feed(scan_masked)
+    ext.feed(html_masked)
     ext.close()
     found.extend(ext.anchors)
 
@@ -1452,24 +1511,20 @@ def parse_markdown_document(md_text: str) -> dict:
 
 
 def parse_paper_audit_table(paper_text: str, *, parsed_doc: dict | None = None) -> dict[str, dict]:
-    """Extract rendered §8 GFM Audit Table rows from the single-parse document, verifying that
-    each expected citation occupies a real GFM table row with its single rendered hyperlink in cell 4."""
+    """Extract rendered §8 GFM Audit Table rows from the single-parse document, unconditionally
+    requiring a visible level-2 `## 8. ... Audit Table` heading and verifying that each expected
+    citation occupies a real GFM table row with its single rendered hyperlink in cell 4."""
     doc = parsed_doc if parsed_doc is not None else parse_markdown_document(paper_text)
-    has_h2 = any(lvl == 2 for lvl, _ in doc["headings"])
-    if has_h2:
-        sec8_exists = any(
-            lvl == 2 and re.match(r"^8\.\s+.*Audit Table", htext) is not None
-            for lvl, htext in doc["headings"]
-        )
-        require(sec8_exists, "Missing visible paper section 8 Audit Table")
-        tables = [
-            tbl
-            for tbl in doc["section_tables"]
-            if tbl["section_h2"] is not None and re.match(r"^8\.\s+.*Audit Table", tbl["section_h2"]) is not None
-        ]
-    else:
-        tables = doc["section_tables"]
-
+    sec8_exists = any(
+        lvl == 2 and re.match(r"^8\.\s+.*Audit Table", htext) is not None
+        for lvl, htext in doc["headings"]
+    )
+    require(sec8_exists, "Missing visible paper section 8 Audit Table")
+    tables = [
+        tbl
+        for tbl in doc["section_tables"]
+        if tbl["section_h2"] is not None and re.match(r"^8\.\s+.*Audit Table", tbl["section_h2"]) is not None
+    ]
     require(bool(tables), "Missing rendered GFM table in section 8 Audit Table")
 
     rows: dict[str, dict] = {}

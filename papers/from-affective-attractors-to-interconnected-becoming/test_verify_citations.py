@@ -143,6 +143,28 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         parsed = vc.parse_paper_audit_table(ref_before_sec8)
         self.assertEqual(parsed["S1.1"]["link_href"], "f.lean#L1")
 
+        # Moving §8 source links inside an HTML `title` attribute, terminating the table with a list
+        # item (`- Notes | Sources`), or removing the `## 8.` heading MUST ALL fail!
+        span_title_src = hdr + '| `S1.1` | `EA1` | `A.t` | `[]` | <span title="[f.lean#L1](f.lean#L1)"></span> | note |\n'
+        with self.assertRaisesRegex(RuntimeError, r"Expected exactly 1 rendered hyperlink in §8 row S1\.1 source cell"):
+            vc.parse_paper_audit_table(span_title_src)
+
+        list_ends_table = (
+            hdr
+            + "- Notes | Sources\n"
+            + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        self.assertEqual(vc.parse_paper_audit_table(list_ends_table), {})
+
+        no_h2_heading = (
+            "### 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Missing visible paper section 8 Audit Table"):
+            vc.parse_paper_audit_table(no_h2_heading)
+
     def test_5_verify_markdown_links_rejects_broken_wrong_decl_malformed_frag_and_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_p11_link_") as td:
             td_path = Path(td)
@@ -258,6 +280,31 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("[S1.1][bqref]\n\n> [bqref]: other.md\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            # Escaped backticks, double backslashes before `[`, multiline reference titles, live
+            # HTML `<a>` after `<!-- ... -->` on the same line, and `<span name=...>` non-anchors!
+            md.write_text(r"\`[S1.1](other.md)\`" + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text(r"\\[S1.1](other.md)" + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text('[S1.1][mlref]\n\n[mlref]: other.md "line 1\nline 2"\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text('<!-- note --> <a href="other.md">S1.1</a>\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text('<span name="unused"></span>\n[bad](#unused)\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor #unused"):
+                vc.verify_markdown_links(md)
+
+            md.write_text('<a name="ok-a"></a>\n[ok](#ok-a)\n', encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md), 1)
 
             md.write_text("[S1.**1**](other.md)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
