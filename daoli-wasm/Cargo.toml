@@ -3,6 +3,8 @@ resolver = "2"
 members = [
     "crates/daoli-kernel",
     "crates/daoli-kernel-wasm",
+    "crates/daoli-core",
+    "crates/daoli-core-wasm",
 ]
 
 [workspace.package]

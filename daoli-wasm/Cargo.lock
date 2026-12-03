@@ -3,6 +3,20 @@
 version = 4
 
 [[package]]
+name = "daoli-core"
+version = "0.1.0"
+dependencies = [
+ "daoli-kernel",
+]
+
+[[package]]
+name = "daoli-core-wasm"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+]
+
+[[package]]
 name = "daoli-kernel"
 version = "0.1.0"
 

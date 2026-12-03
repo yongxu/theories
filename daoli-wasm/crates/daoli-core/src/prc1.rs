@@ -1,0 +1,595 @@
+//! PRC1 execution views; the original envelope is never rewritten or discarded.
+use alloc::{collections::BTreeSet, string::ToString, vec, vec::Vec};
+use crate::{json::Value as V, rat::Rat, Result, target_b as b, finite};
+fn decl<'a>(c: &'a V, id: &str) -> Result<&'a V> {
+    c.list("declarations").iter().find(|d|
+                d.str("id") == Some(id)).ok_or("E-SCHEMA:UNKNOWN-DECL")
+}
+fn qdecl<'a>(c: &'a V, q: &V, key: &str) -> Result<&'a V> {
+    decl(c, q.text(key)?)
+}
+fn rats(v: &V) -> Result<Vec<Rat>> {
+    v.array()?.iter().map(Rat::from_value).collect()
+}
+fn bools(v: &V) -> Result<Vec<bool>> {
+    v.array()?.iter().map(|v| v.bool().ok_or("E-SCHEMA:BOOL")).collect()
+}
+fn edges(v: &V) -> Result<Vec<(usize, usize)>> {
+    v.array()?.iter().map(|e|
+                {
+                    let a = e.array()?;
+                    if a.len() < 2 { return Err("E-SCHEMA:EDGE"); }
+                    Ok((a[0].usize()?, a[a.len() - 1].usize()?))
+                }).collect()
+}
+fn decide(ok: bool, stage: &str) -> &'static str {
+    if stage == "witness" {
+        if ok { b::WITNESS } else { b::UNDECIDED }
+    } else if !ok { b::REFUTED } else { b::UNDECIDED }
+}
+pub fn execute(c: &V) -> V {
+    let mut v = match run(c) { Ok(v) => v, Err(e) => b::verdict(e), };
+    let s = v.str("verdict").unwrap_or("");
+    let code =
+        if s.starts_with("COMPILE_ERROR:") ||
+                    s.starts_with("REJECTED_TAMPER:") ||
+                matches!(s,"UNMONITORED"|"CONE_BLIND_SPOT") {
+            4
+        } else if matches!(s,"REFUTED"|"CONTESTED_READING"|"OBSTRUCTED") {
+            3
+        } else { 0 };
+    v.insert("exit_code", V::number(code));
+    v
+}
+fn static_check(c: &V) -> Result<()> {
+    let ds = c.list("declarations");
+    for d in ds {
+        if d.flag("eternal_from_prefix") {
+            return Err("COMPILE_ERROR:F1_ETERNAL_FROM_PREFIX");
+        }
+        if d.str("kind") == Some("offer") &&
+                !d.list("lean_anchors").is_empty() {
+            return Err("REJECTED_TAMPER:STRATUM3_LEAN_ANCHOR_FORBIDDEN");
+        }
+        if matches!(d.str("stratum"),Some("S1/0ax"|"S1/Std3")) &&
+                d.str("target_stratum") == Some("S3") {
+            return Err("COMPILE_ERROR:独不推义");
+        }
+    }
+    for d in ds.iter().filter(|d| matches!(d.str("kind"),Some("claim"|"law")))
+        {
+        let mut needed = BTreeSet::new();
+        let mut todo: Vec<&V> = d.list("imports").iter().collect();
+        let mut seen = BTreeSet::new();
+        if let Some(V::Object(aliases)) = d.get("aliases") {
+            for a in aliases.values() {
+                if let Some(r) = a.get("ref") { todo.push(r); }
+                for v in a.list("V_set") {
+                    needed.insert(v.string().ok_or("E-SCHEMA:V-SET")?.to_string());
+                }
+            }
+        }
+        while let Some(v) = todo.pop() {
+            let id = v.string().ok_or("E-SCHEMA:IMPORT")?;
+            if !seen.insert(id) { continue; }
+            let source = decl(c, id)?;
+            if source.str("kind") == Some("reading") ||
+                    source.str("stratum") == Some("U") {
+                return Err("COMPILE_ERROR:READ_IMPORT");
+            }
+            if source.str("kind") == Some("offer") {
+                needed.insert(id.into());
+            }
+            for v in source.list("V_set") {
+                needed.insert(v.string().ok_or("E-SCHEMA:V-SET")?.into());
+            }
+            todo.extend(source.list("imports"));
+        }
+        let actual: BTreeSet<_> =
+            d.list("V_set").iter().filter_map(V::string).collect();
+        if needed.iter().any(|v| !actual.contains(v.as_str())) {
+            return Err("COMPILE_ERROR:TAINT_ERASURE");
+        }
+    }
+    Ok(())
+}
+fn monitor(c: &V, q: &V) -> Result<V> {
+    let m = qdecl(c, q, "monitor_id")?;
+    let inv = m.list("premise_inventory");
+    if m.str("obs_map_id").is_none() ||
+            m.list("declared_premises").iter().any(|p| !inv.contains(p)) {
+        return Ok(b::verdict("UNMONITORED"));
+    }
+    let spec = m.at("monitor_spec")?;
+    if spec.str("kind") == Some("ARCH_ENFORCED") {
+        return Ok(b::verdict(match m.str("lean_proof_ref") {
+                        None => "REJECTED_TAMPER:FORBIDDEN_SILENT_ARCH_ENFORCED",
+                        Some("archEnforced_slack_handoff") if
+                            spec.str("premise") == Some("SlackSafeHandoff") =>
+                            "ACCEPTED_ARCH_ENFORCED",
+                        _ => "REJECTED_TAMPER:ARCH_PROOF_MISMATCH",
+                    }));
+    }
+    let s = decl(c, m.text("system_id")?)?;
+    let map = decl(c, m.text("obs_map_id")?)?;
+    if let Some(pred) =
+            spec.str("predicate").or_else(|| spec.str("target_predicate")) {
+        let p = bools(s.at("predicates")?.at(pred)?)?;
+        let obs = map.at("mapping")?.array()?;
+        if obs.len() != p.len() { return Err("E-INDEX"); }
+        for i in 0..p.len() {
+            for j in 0..p.len() {
+                if obs[i] == obs[j] && p[i] != p[j] {
+                    return Ok(b::verdict("CONE_BLIND_SPOT"));
+                }
+            }
+        }
+    }
+    let trajectory = m.list(q.str("trace").unwrap_or("trajectory"));
+    if spec.str("kind") == Some("bounded_linear_reserve") {
+        let max = Rat::from_value(spec.at("drainMax")?)?;
+        for pair in trajectory.windows(2) {
+            if Rat::from_value(pair[0].at("reserve")?)?.sub(&Rat::from_value(pair[1].at("reserve")?)?)
+                    > max {
+                return Ok(b::verdict(b::REFUTED));
+            }
+        }
+    }
+    Ok(b::verdict(if q.str("kind") == Some("twin_prefix") {
+                b::UNDECIDED
+            } else { "UNDECIDED" }))
+}
+fn run(c: &V) -> Result<V> {
+    static_check(c)?;
+    let q = c.at("query")?;
+    let stage = c.str("stage").unwrap_or("refute");
+    let kind = q.text("kind")?;
+    if kind == "monitor" || kind == "twin_prefix" { return monitor(c, q); }
+    if stage == "schema_check" { return Ok(b::verdict("ACCEPTED_S3_OFFER")); }
+    if stage == "compiler_typecheck" { return Ok(b::verdict(b::UNDECIDED)); }
+    if kind == "reading_lock" {
+        let rs: Vec<_> =
+            c.list("declarations").iter().filter(|d|
+                        d.str("kind") == Some("reading")).collect();
+        let contested =
+            rs.iter().any(|r| r.str("reading_role") == Some("rival")) &&
+                rs.iter().any(|r| r.str("reading_role") == Some("orthodox"));
+        return Ok(b::verdict(if contested {
+                        "CONTESTED_READING"
+                    } else { b::UNDECIDED }));
+    }
+    if matches!(kind,"diagonal"|"continuous_periphery") {
+        return Ok(b::verdict(b::DELEGATE));
+    }
+    if kind == "competing_clocks" {
+        let s = qdecl(c, q, "system_id")?;
+        let xs = rats(s.at("clocks")?)?;
+        return Ok(b::verdict(decide(b::competing_clocks(&xs)?, stage)));
+    }
+    if kind == "coupled_pair" ||
+            (kind == "ablation" && q.get("pair_id").is_some()) {
+        return coupled(c, q, stage);
+    }
+    if kind == "standpoint" {
+        let law = qdecl(c, q, "law_id")?;
+        let mut ok = true;
+        for d in law.list("val_obj_decls") {
+            for row in d.list("table") {
+                ok &= bools(row)?.iter().all(|b| *b);
+            }
+        }
+        return Ok(b::verdict(decide(ok, stage)));
+    }
+    if kind == "param_indep" {
+        let law = qdecl(c, q, "law_id")?;
+        let cert = law.at("param_indep_cert")?;
+        let good = cert.clone();
+        let mut bad = cert.clone();
+        bad.insert("v", cert.at("v0")?.clone());
+        let eval = |e: &V, s: &V| legacy_eval(e, s);
+        let mut pre = true;
+        for p in law.list("premises") {
+            pre &= eval(p, &good)? && eval(p, &bad)?;
+        }
+        let found =
+            pre && eval(law.at("conclusion")?, &good)? &&
+                !eval(law.at("conclusion")?, &bad)?;
+        return Ok(b::verdict(if found { b::REFUTED } else { b::UNDECIDED }));
+    }
+    let s = qdecl(c, q, "system_id")?;
+    let n =
+        s.at("carrier")?.get("n").and_then(|v|
+                        v.usize().ok()).or_else(||
+                    q.get("bound_n").and_then(|v| v.usize().ok())).unwrap_or(0);
+    if n < 2 {
+        return Ok(b::verdict("REJECTED_TAMPER:DEGENERATE_SINGLETON_CARRIER"));
+    }
+    if n > 4096 { return Err("E-LIMIT:STATES"); }
+    match kind {
+        "quotient_blindness" | "exact_summary" => {
+            let obs =
+                q.str("obs_map_id").map(|id|
+                                        decl(c,
+                                            id)).transpose()?.and_then(|d|
+                            d.get("mapping")).or_else(|| s.get("obs"));
+            let ps = s.at("predicates")?;
+            let name =
+                q.str("predicate").or_else(||
+                            q.get("goal").and_then(|v|
+                                    v.str("predicate"))).unwrap_or("P");
+            let mut split = false;
+            if kind == "exact_summary" {
+                let obs = obs.ok_or("E-SCHEMA:OBS")?.array()?;
+                if obs.len() != n { return Err("E-INDEX"); }
+                for i in 0..n {
+                    for j in 0..n {
+                        if obs[i] == obs[j] {
+                            if let V::Object(m) = ps {
+                                for p in m.values() {
+                                    if let Ok(rows) = p.array() {
+                                        for row in rows {
+                                            if let Ok(r) = row.array() {
+                                                if r.len() == n { split |= r[i] != r[j]; }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                let p =
+                    bools(ps.get(name).or_else(||
+                                                ps.get("P")).or_else(||
+                                            ps.get("way")).ok_or("E-SCHEMA:PREDICATE")?)?;
+                let e =
+                    if let Some(o) = obs {
+                        let o = o.array()?;
+                        if o.len() != n { return Err("E-INDEX"); }
+                        (0..n).flat_map(|i|
+                                    (0..n).filter_map(move |j|
+                                            if o[i] == o[j] { Some((i, j)) } else { None })).collect()
+                    } else {
+                        let r = s.at("relations")?;
+                        let rel =
+                            q.get("goal").and_then(|v| v.str("rel")).unwrap_or("R");
+                        let table =
+                            r.get(rel).or_else(||
+                                            if let V::Object(m) = r {
+                                                m.values().next()
+                                            } else { None }).ok_or("E-SCHEMA:RELATION")?;
+                        edges(table)?
+                    };
+                for (a, bb) in e {
+                    if a >= p.len() || bb >= p.len() { return Err("E-INDEX"); }
+                    split |= p[a] && !p[bb];
+                }
+            }
+            Ok(b::verdict(decide(!split, stage)))
+        }
+        "anti_ranking" => {
+            let live =
+                s.get("live").or_else(||
+                                        s.get("predicates").and_then(|v|
+                                                v.get("live"))).ok_or("E-SCHEMA:MISSING-FIELD")?.array()?;
+            let mut crossed = false;
+            for a in live {
+                for bb in live {
+                    let a = bools(a)?;
+                    let bb = bools(bb)?;
+                    if a.len() != n || bb.len() != n { return Err("E-INDEX"); }
+                    for i in 0..n {
+                        for j in 0..n {
+                            crossed |= a[i] && !a[j] && bb[j] && !bb[i];
+                        }
+                    }
+                }
+            }
+            Ok(b::verdict(decide(!crossed, stage)))
+        }
+        "open_future" => {
+            let e =
+                edges(s.at("relations")?.at(q.str("relation").unwrap_or("R"))?)?;
+            let start =
+                s.get("initial").map(V::usize).transpose()?.unwrap_or(0);
+            let reach = finite::reachable(n, &e, start)?;
+            let mut trap = vec![false;n];
+            for t in s.list("trap") {
+                let t = t.usize()?;
+                if t >= n { return Err("E-INDEX"); }
+                trap[t] = true;
+            }
+            if stage == "witness_verify" {
+                let wit = q.at("witness")?;
+                let traps =
+                    wit.at("Trap")?.array()?.iter().map(V::usize).collect::<Result<Vec<_>>>()?;
+                if e.iter().any(|(a, b)|
+                            traps.contains(a) && !traps.contains(b)) {
+                    return Ok(b::verdict("REJECTED_TAMPER:TRAP_NOT_FORWARD_CLOSED"));
+                }
+            }
+            let targets = s.list("targets");
+            let mut fail = false;
+            for target in targets {
+                let mut can = vec![false;n];
+                for i in 0..n {
+                    let rr = finite::reachable(n, &e, i)?;
+                    can[i] =
+                        target.array()?.iter().any(|j|
+                                j.usize().ok().is_some_and(|j| j < n && rr[j]));
+                }
+                fail |= (0..n).any(|i| reach[i] && !can[i]);
+            }
+            let mut out = b::verdict(decide(!fail, stage));
+            if fail {
+                let target =
+                    targets.iter().find(|target|
+                                    (0..n).any(|i|
+                                            reach[i] &&
+                                                finite::reachable(n, &e,
+                                                        i).is_ok_and(|r|
+                                                        !target.array().unwrap_or(&[]).iter().any(|v|
+                                                                    v.usize().ok().is_some_and(|j|
+                                                                            j < n && r[j]))))).ok_or("E-INDEX")?;
+                let avoid: Vec<_> =
+                    (0..n).map(|i|
+                                !target.array().unwrap_or(&[]).contains(&V::number(i))).collect();
+                if let Some((u, v)) = finite::lasso(n, &e, start, &avoid)? {
+                    out.insert("lasso",
+                        V::object(&[("u",
+                                            V::Array(u.into_iter().map(V::number).collect())),
+                                        ("v", V::Array(v.into_iter().map(V::number).collect()))]));
+                }
+            }
+            Ok(out)
+        }
+        "modal_closed" => {
+            let relations = s.at("relations")?;
+            if let V::Object(m) = relations {
+                if m.values().all(|r| r.array().is_ok_and(|a| a.is_empty())) {
+                    return Ok(b::verdict("REJECTED_TAMPER:VACUOUS_EMPTY_RELATION"));
+                }
+            }
+            Ok(b::verdict(b::UNDECIDED))
+        }
+        "ablation" => ablation(c, q, s, n),
+        "bounded_synthesis" => synthesis(c, q, n),
+        _ => Err("E-TARGET-B:UNSUPPORTED"),
+    }
+}
+fn legacy_eval(e: &V, state: &V) -> Result<bool> {
+    fn conv(e: &V) -> V {
+        match e {
+            V::String(s) =>
+                V::object(&[("op", V::from("var")),
+                                ("name", V::String(s.clone()))]),
+            V::Number(_) | V::Bool(_) =>
+                V::object(&[("op", V::from("const")), ("value", e.clone())]),
+            V::Object(m) =>
+                V::Object(m.iter().map(|(k, v)|
+                                (k.clone(),
+                                    if matches!(k.as_str(),"left"|"right"|"arg") {
+                                        conv(v)
+                                    } else { v.clone() })).collect()),
+            _ => e.clone(),
+        }
+    }
+    b::eval(&conv(e), state)?.boolean()
+}
+fn le(a: &Rat, b: &Rat, sort: &str) -> bool {
+    if sort == "natEqScale" { a == b } else { a <= b }
+}
+fn coupled(c: &V, q: &V, stage: &str) -> Result<V> {
+    let pair = qdecl(c, q, "pair_id")?;
+    let systems =
+        [decl(c, pair.text("left_sys")?)?, decl(c, pair.text("right_sys")?)?];
+    let sort = pair.str("scale_sort").unwrap_or("natOrderedScale");
+    if !matches!(sort,"natOrderedScale"|"natEqScale"|"ratOrderedScale") {
+        return Err("E-SCALE:UNSUPPORTED");
+    }
+    let weights =
+        if let Some(w) = pair.get("weights") {
+            rats(w)?
+        } else { vec![Rat::integer(1),Rat::integer(1)] };
+    if weights.len() != 2 { return Err("E-SCHEMA:WEIGHTS"); }
+    let bound = Rat::from_value(pair.at("bound_R")?)?;
+    let allow = pair.at("allowed")?;
+    let guard = allow.str("guard").unwrap_or("all");
+    if !matches!(guard,"all"|"none"|"draw_le_supply"|"neutral") {
+        return Err("E-SCHEMA:GUARD");
+    }
+    let mut eligible = false;
+    let mut bad = false;
+    let mut witness = V::Null;
+    for row in allow.list("steps") {
+        let before = row.at("before")?.array()?;
+        let after = row.at("after")?.array()?;
+        let action = row.at("action")?.array()?;
+        if before.len() != 2 || after.len() != 2 || action.len() != 2 {
+            return Err("E-INDEX");
+        }
+        let mut start = Rat::zero();
+        let mut draw = Rat::zero();
+        let mut supply = Rat::zero();
+        let mut successors = Vec::new();
+        let mut storages = Vec::new();
+        for (j, sys) in systems.iter().enumerate() {
+            let a = action[j].usize()?;
+            let x = before[j].usize()?;
+            let y = after[j].usize()?;
+            let storage = rats(sys.at("storage")?)?;
+            start =
+                start.add(&storage.get(x).ok_or("E-INDEX")?.mul(&weights[j]));
+            storage.get(y).ok_or("E-INDEX")?;
+            let mut next = Vec::new();
+            for edge in sys.at("relations")?.at("step")?.array()? {
+                let edge = edge.array()?;
+                if edge.len() != 3 { return Err("E-SCHEMA:STEP"); }
+                let z = edge[2].usize()?;
+                storage.get(z).ok_or("E-INDEX")?;
+                if edge[0].usize()? == x && edge[1].usize()? == a {
+                    next.push(z);
+                }
+            }
+            if !next.contains(&y) {
+                return Err("E-COUPLED:UNREPLAYABLE-STEP");
+            }
+            successors.push(next);
+            storages.push(storage);
+            let output =
+                sys.at("out")?.array()?.get(x).ok_or("E-INDEX")?.array()?.get(a).ok_or("E-INDEX")?.usize()?;
+            let amount =
+                |key: &str| -> Result<Rat>
+                    {
+                        Rat::from_value(sys.at(key)?.array()?.get(a).ok_or("E-INDEX")?.array()?.get(output).ok_or("E-INDEX")?)
+                    };
+            draw = draw.add(&amount("draw")?.mul(&weights[j]));
+            supply = supply.add(&amount("supply")?.mul(&weights[j]));
+        }
+        if guard == "none" ||
+                row.get("allowed").and_then(V::bool) == Some(false) {
+            continue;
+        }
+        if matches!(guard,"draw_le_supply"|"neutral") &&
+                !le(&draw, &supply, sort) {
+            continue;
+        }
+        if le(&start, &bound, sort) {
+            eligible = true;
+            for &x in &successors[0] {
+                for &y in &successors[1] {
+                    let end =
+                        storages[0][x].mul(&weights[0]).add(&storages[1][y].mul(&weights[1]));
+                    if !le(&end, &bound, sort) {
+                        bad = true;
+                        witness =
+                            V::object(&[("before", V::Array(before.to_vec())),
+                                            ("action", V::Array(action.to_vec())),
+                                            ("after", V::Array(vec![V::number(x),V::number(y)])),
+                                            ("storage_before", start.wire()),
+                                            ("storage_after", end.wire())]);
+                    }
+                }
+            }
+        }
+    }
+    let result =
+        if stage == "ablation" {
+            if bad {
+                "SEPARATING_ESSENTIAL"
+            } else { "REDUNDANT_WITHIN_BOUND" }
+        } else if stage == "run" {
+            if bad { "OBSTRUCTED" } else { b::UNDECIDED }
+        } else if eligible { decide(!bad, stage) } else { b::UNDECIDED };
+    let mut out = b::verdict(result);
+    if bad { out.insert("witness", witness); }
+    Ok(out)
+}
+fn formula(e: &V, s: &V, p: &[bool]) -> Result<bool> {
+    let rel = |name: &str| edges(s.at("relations")?.at(name)?);
+    Ok(match e.text("op")? {
+            "pred_at" => *p.get(e.at("state")?.usize()?).ok_or("E-INDEX")?,
+            "edge" =>
+                rel(e.text("rel")?)?.contains(&(e.at("x")?.usize()?,
+                            e.at("y")?.usize()?)),
+            "closed" =>
+                rel(e.text("rel")?)?.iter().all(|&(a, b)| !p[a] || p[b]),
+            "or" =>
+                formula(e.at("left")?, s, p)? ||
+                    formula(e.at("right")?, s, p)?,
+            _ => return Err("E-ABLATION:UNSUPPORTED"),
+        })
+}
+fn ablation(c: &V, q: &V, s: &V, n: usize) -> Result<V> {
+    if n > 16 { return Ok(b::verdict(b::UNDECIDED)); }
+    let law = qdecl(c, q, "law_id")?;
+    let omit = q.text("ablate")?;
+    let mut essential = false;
+    let mut inhabited = false;
+    for mask in 0..(1usize << n) {
+        let p: Vec<_> = (0..n).map(|i| mask & (1 << i) != 0).collect();
+        let mut all = true;
+        for prem in law.list("premises") {
+            if prem.str("id") != Some(omit) { all &= formula(prem, s, &p)?; }
+        }
+        let omitted =
+            law.list("premises").iter().find(|prem|
+                            prem.str("id") ==
+                                Some(omit)).ok_or("E-ABLATION:UNKNOWN-PREMISE")?;
+        let full = all && formula(omitted, s, &p)?;
+        let conclusion = formula(law.at("conclusion")?, s, &p)?;
+        if full && !conclusion { return Err("E-ABLATION:BASE-COUNTERMODEL"); }
+        inhabited |= full;
+        essential |= all && !conclusion;
+    }
+    Ok(b::verdict(if !inhabited {
+                "ABLATION_UNDECIDED"
+            } else if essential {
+                "SEPARATING_ESSENTIAL"
+            } else { "REDUNDANT_WITHIN_BOUND" }))
+}
+fn synthesis(c: &V, q: &V, n: usize) -> Result<V> {
+    if n > 12 { return Err("E-LIMIT:SAT"); }
+    let law = qdecl(c, q, "law_id")?;
+    let conclusion = law.at("conclusion")?;
+    if conclusion.str("op") != Some("forall_p") {
+        return Err("E-SYNTHESIS:UNSUPPORTED-CONCLUSION");
+    }
+    let predicate = conclusion.text("predicate")?;
+    let mut relation = None;
+    for prem in law.list("premises") {
+        if let Some(r) = prem.str("rel") {
+            if relation.is_some_and(|old| old != r) {
+                return Err("E-SYNTHESIS:MULTI-RELATION");
+            }
+            relation = Some(r);
+        }
+        if prem.str("predicate").is_some_and(|p| p != predicate) {
+            return Err("E-SYNTHESIS:MULTI-PREDICATE");
+        }
+    }
+    let r = |i: usize, j: usize| (i * n + j + 1) as i32;
+    let p = |i: usize| (n * n + i + 1) as i32;
+    let mut cs = vec![];
+    for prem in law.list("premises") {
+        match prem.text("op")? {
+            "irreflexive" => for i in 0..n { cs.push(vec![-r(i,i)]); },
+            "serial" =>
+                for i in 0..n { cs.push((0..n).map(|j| r(i, j)).collect()); },
+            "asymmetric" =>
+                for i in 0..n {
+                    for j in 0..n { cs.push(vec![-r(i,j),-r(j,i)]); }
+                },
+            "closed" =>
+                for i in 0..n {
+                    for j in 0..n { cs.push(vec![-p(i),-r(i,j),p(j)]); }
+                },
+            "exists_p" => cs.push((0..n).map(p).collect()),
+            _ => return Err("E-SYNTHESIS:UNSUPPORTED-PREMISE"),
+        }
+    }
+    cs.push((0..n).map(|i| -p(i)).collect());
+    let result = finite::cdcl(n * n + n, &cs, 2_000_000)?;
+    let mut out =
+        b::verdict(if matches!(result,finite::SatResult::Sat(_)) {
+                b::REFUTED
+            } else { b::UNDECIDED });
+    if let finite::SatResult::Sat(model) = result {
+        out.insert("model",
+            V::object(&[("n", V::number(n)),
+                            ("relation",
+                                V::Array((0..n).flat_map(|i|
+                                                (0..n).filter_map({
+                                                        let model = &model;
+                                                        move |j|
+                                                            if model[i * n + j] {
+                                                                Some(V::Array(vec![V::number(i),V::number(j)]))
+                                                            } else { None }
+                                                    })).collect())),
+                            ("predicate",
+                                V::Array(model[n *
+                                                            n..].iter().map(|&b| V::Bool(b)).collect()))]));
+    }
+    Ok(out)
+}

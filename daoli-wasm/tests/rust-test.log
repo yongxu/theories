@@ -1,0 +1,114 @@
+   Compiling daoli-core v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core)
+   Compiling daoli-core-wasm v0.1.0 (/Users/ren/theories/.claude/worktrees/prc4-wasm-bootstrap/daoli-wasm/crates/daoli-core-wasm)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.72s
+     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-core/ee383fb40dd6dc88/out/daoli_core-ee383fb40dd6dc88)
+
+running 32 tests
+test certificate::tests::no_fake_refutation ... ok
+test rat::tests::codecs ... ok
+test finite::tests::graph ... ok
+test json::tests::ordering ... ok
+test json::tests::exact ... ok
+test json::tests::hostile ... ok
+test schema_v4::phase4_tests::disjoint_effects_and_offers ... ok
+test schema_v4::phase4_tests::lexical_binders ... ok
+test schema_v4::phase4_tests::malformed_apply ... ok
+test schema_v4::tests::no_loss ... ok
+test schema_v4::tests::type_zero ... ok
+test target_b::finite_tests::modal_and_greatest_fixed_point ... ok
+test target_b::finite_tests::coupled_pair_keeps_scale ... ok
+test target_c::tests::monitor_run_uses_observations ... ok
+test target_b::finite_tests::enriched_exact_distance ... ok
+test target_b::finite_tests::strict_clock_boundary ... ok
+test target_c::tests::stepper ... ok
+test target_c::tests::explicit_observation ... ok
+test finite::tests::sat_exhaustive ... ok
+test tri_surface::tests::fuel_exact_boundary ... ok
+test tri_surface::tests::pr1_fresh_names ... ok
+test tri_surface::tests::pr3_explicit_roles ... ok
+test tri_surface::tests::pr2_no_type_directed_ambiguity ... ok
+test tri_surface::tests::pr4_nonassociative ... ok
+test tri_surface::tests::unicode_coordinates ... ok
+test tri_surface::tests::pr5_scale_needed ... ok
+test certificate::tests::proof_replayed ... ok
+test rat::tests::division_properties ... ok
+test rat::tests::rational_arithmetic ... ok
+test rat::tests::thousand_digits ... ok
+test tri_surface::tests::caps ... ok
+test certificate::binding_tests::every_small_model_replays_and_goals_bind ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/peer_corpora.rs (daoli-wasm/target/debug/build/daoli-core/0467261d362e4c00/out/peer_corpora-0467261d362e4c00)
+
+running 4 tests
+test prc3_all_15 ... ok
+test dependent_function_domains_and_omitted_binders ... ok
+test prc1_all_67_and_manifest ... ok
+test prc2_all_132 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-core-wasm/f74474eed2de0ca4/out/daoli_core_wasm-f74474eed2de0ca4)
+
+running 5 tests
+test tests::reject_undispatched_declarations ... ok
+test tests::malformed_transport ... ok
+test tests::projection_numeric_boundary ... ok
+test tests::exact_arithmetic_boundary ... ok
+test tests::real_certificate ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-kernel/043d53f4e0accefa/out/daoli_kernel-043d53f4e0accefa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/k_atk_suite.rs (daoli-wasm/target/debug/build/daoli-kernel/b58b023c5f61901a/out/k_atk_suite-b58b023c5f61901a)
+
+running 10 tests
+test test_sha256_nist_vectors ... ok
+test k_atk_4_partial_exiled_from_logical_env ... ok
+test k_atk_1_universe_algebra_and_cycles ... ok
+test k_atk_5_6_7_8_taint_lattice_closure_dead_let_u_and_offers ... ok
+test k_atk_2_strict_positivity_aliases_and_mutual_nested ... ok
+test k_atk_3_subsingleton_elimination_lean4_rule ... ok
+test k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal ... ok
+test wasm_certificate_fixtures ... ok
+test k_atk_10_shared_budget_level_explosion_and_deep_skewed_tree ... ok
+test k_atk_9_acc_rec_callback ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (daoli-wasm/target/debug/build/daoli-kernel-wasm/a4dea5becf5d75a3/out/daoli_kernel_wasm-a4dea5becf5d75a3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests daoli_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests daoli_core_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests daoli_kernel
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests daoli_kernel_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
