@@ -6,7 +6,6 @@ import Becoming.Boundaries
 import Becoming.DownstreamConcernAndMediatedReturn
 import Becoming.PremiseRecognition
 import Becoming.EvaluativeIndependence
-import GenerativeViability.Core
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 
 /-!
@@ -16,7 +15,10 @@ Row ES1, 3 December 2026. All state quantities are natural numbers. These are co
 models of selection and internal evaluation; actual evolution of conscience in animals or
 information systems is an empirical interpretation, not established by these proofs.
 The stranger counterexample and boundary bridge keep normative orientation separately supplied.
-There are 28 public theorems and six private helper theorems.
+The only direct imports are the `Becoming.*` modules listed above and
+`ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`. The core has zero dependencies on
+`Mathlib`, `QuantumOperatorLayer`, `UniversalKernel`, or `GenerativeViability`.
+All 28 public theorems and six private helper theorems have an empty axiom set (`[]`).
 
 ## Orbit and arithmetic foundations
 `det_orbit_shift`, `det_orbit_add`, and `reach_det_iff_orbit` hold for any endomap
@@ -82,9 +84,9 @@ monotonicity, and `configMode_keystone_iff` (keystone exactly when `UnalienatedC
 * `conscience_selection_across_generations`: an unalienated conscience and a comparator
   approving extraction, 0 < floor ≤ pool₀, 0 < rKey, dKey ≤ renew < dExt and strict overdraw
   at K give zero comparator population, positive conscience population and viable pool at K+1+m.
-* `substrate_universal_conscience_isomorphism`: a step-commuting map with pointwise viability
+* `substrate_universal_conscience_simulation`: a step-commuting map with pointwise viability
   equivalence gives orbit commutation and kernel equivalence at each mapped initial state;
-  neither bijectivity nor an inverse map is required.
+  the simulation map may be many-to-one.
 * Each of the three `alienation_by_*` theorems assumes 0 < floor, renew < dExt and strict
   overdraw at K, and concludes extractor mode and failure of viability/AG EF. Proxy override
   assumes open feedback, covered footprint and conscience weight strictly below proxy weight;
@@ -99,7 +101,8 @@ monotonicity, and `configMode_keystone_iff` (keystone exactly when `UnalienatedC
 
 ## Firewalls and witness
 * `evolutionary_firewall1_finite_calm_never_certifies`: any upstream stream, drainMax and T
-  admit two full traces equal through T, one satisfying the plant premise and one violating
+  admit two full traces observing that stream at every step and equal through T. One satisfies
+  the plant premise and the other violates
   its reserve/breach/drain conjunction at all T+1+k; every sound upstream monitor is non-refuting
   and undecided through T on the bad trace. No monitor completeness is assumed.
 * `evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality`:
@@ -116,7 +119,6 @@ namespace EvolutionaryWay
 open Becoming
 open Becoming.Kernel.Modal
 open Generative
-open GenerativeViability
 open ConstructiveSynthesis.ReflectiveCapture
 
 /-! ## §0. Deterministic Process & Orbit Primitives -/
@@ -215,7 +217,9 @@ inductive EcoMode where
   | extractor
   | keystone
 
-/-- Single-step ecological transition with an irreversible extinction basin when `pool < floor`. -/
+/-- Below the floor the next state is `⟨0, 0⟩`. Whenever `floor ≤ s.pool`, population becomes
+`s.pop + rExt` or `s.pop + rKey` according to the mode. A safe `pop₀ = 0` can therefore grow.
+This idealized additive carrying-capacity rule differs from multiplicative birth-death dynamics. -/
 def ecoStep (mode : EcoMode) (floor renew rExt rKey dExt dKey : Nat)
     (s : EcoLineageState) : EcoLineageState :=
   match Nat.decLe floor s.pool with
@@ -307,10 +311,10 @@ theorem keystone_orbit_closed_form
       exact Nat.le_trans (Nat.le_trans h1 h2) (Nat.le_add_left _ pop₀)
 
 /-- **Theorem 1.2 (`short_horizon_favors_extractor`):**
-While the ecosystem buffer absorbs cumulative overdraw (`floor + H * (dExt - renew) ≤ pool₀`),
-the `extractor` remains viable at every `t ≤ H` with exact linear drain
-`pool₀ - t * (dExt - renew)` and STRICTLY out-reproduces `keystone` at every `1 ≤ t ≤ H`
-(`pop_key t < pop_ext t`). -/
+Assume `rKey < rExt`, `renew < dExt`, `dKey ≤ renew`, and `floor + H * (dExt - renew) ≤ pool₀`.
+At every `t ≤ H`, the extractor state is `⟨pop₀ + t * rExt, pool₀ - t * (dExt - renew)⟩`
+and its pool is at least `floor`. Its population strictly exceeds the keystone population at
+every `1 ≤ t ≤ H`. This last comparison is vacuous when `H = 0`. -/
 theorem short_horizon_favors_extractor
     (floor renew rExt rKey dExt dKey pop₀ pool₀ H : Nat)
     (hFaster : rKey < rExt) (hOver : renew < dExt) (hSust : dKey ≤ renew)
@@ -496,11 +500,13 @@ theorem long_horizon_eliminates_extractor
     exact Nat.not_lt_of_ge hGe hFloorPos
 
 /-- **Theorem 1.4 (`horizon_crossover_phase_flip`):**
-Exact two-regime horizon phase flip on the SAME initial ecosystem `⟨pop₀, pool₀⟩`:
-1. At every short evaluation horizon `1 ≤ t ≤ H_short`, `extractor` strictly out-reproduces `keystone`;
-2. At every long evaluation horizon `t = K + 1 + m`, `extractor` is extinct (`pop = 0`) while
-   `keystone` is strictly positive (`0 < pop_key`), preserves `Viability.Kernel`, and preserves
-   `OpenFuture` (whereas `extractor` loses both). -/
+Assume `0 < floor`, `0 < rKey`, `rKey < rExt`, `renew < dExt`, `dKey ≤ renew`,
+`floor + H_short * (dExt - renew) ≤ pool₀`, and `pool₀ < floor + K * (dExt - renew)`.
+From the same `⟨pop₀, pool₀⟩`, the extractor population exceeds the keystone population
+at every `1 ≤ t ≤ H_short` (vacuous for `H_short = 0`). At every `K + 1 + m` the extractor
+population is zero and the keystone population is positive. The keystone initial state satisfies
+the viability kernel for `ecoViable floor` and `OpenFuture` for `ecoFlourishTarget floor popTarget`.
+The extractor initial state fails both properties. -/
 theorem horizon_crossover_phase_flip
     (floor renew rExt rKey dExt dKey pop₀ pool₀ H_short K popTarget : Nat)
     (hFloorPos : 0 < floor) (hGrowKey : 0 < rKey) (hFaster : rKey < rExt)
@@ -929,10 +935,11 @@ theorem reactive_post_hoc_selection_dies_on_single_biosphere
     exact Nat.not_lt_of_ge hGe hFloorPos
 
 /-- **Theorem 2.2 (`parallel_ensemble_vs_single_biosphere_separation`):**
-Contrasts a parallel two-lineage evolutionary ensemble `(extractor_biosphere, keystone_biosphere)`
-(nature's multi-lineage filter: lineage 0 dies past `K`, yet lineage 1 keeps the ensemble alive
-forever!) against a single coupled biosphere (`N = 1`) running `reactiveTrial`, which suffers total
-irreversible extinction (`pool = 0`, `¬ OpenFuture`). -/
+Assume `0 < floor`, `floor ≤ pool₀`, `renew < dExt`, `dKey ≤ renew`, and
+`pool₀ < floor + K * (dExt - renew)`. Compare two independent starts under `reactiveTrial`.
+From `⟨.keystone, pool₀⟩` the pool stays at or above the floor at every step. From
+`⟨.extractor, pool₀⟩` the pool is zero at every `K + 1 + m` and `OpenFuture` fails for
+`biosphereOpenTarget floor`. -/
 theorem parallel_ensemble_vs_single_biosphere_separation
     (floor renew dExt dKey switchCost pool₀ K : Nat)
     (hFloorPos : 0 < floor) (hFloor : floor ≤ pool₀)
@@ -975,10 +982,12 @@ theorem parallel_ensemble_vs_single_biosphere_separation
   exact Nat.le_trans hFloor (Nat.le_add_right pool₀ _)
 
 /-- **Theorem 2.3 (`anticipatory_jiandao_preserves_single_biosphere`):**
-Constructive pre-commit foresight (`anticipatoryJianDao` / *见道*): starting on a single coupled
-biosphere (`N = 1`) in `.extractor` with pre-commit headroom `floor + switchCost ≤ pool₀` and
-sustainable `dKey ≤ renew`, the policy switches at step 0 BEFORE any breach occurs, preserving BOTH
-`Viability.Kernel` and `OpenFuture` for ALL `t : Nat` with ZERO extinctions! -/
+Assume `floor + switchCost ≤ pool₀` and `dKey ≤ renew`. From `⟨.extractor, pool₀⟩`,
+`anticipatoryJianDao` reaches `⟨.keystone, (pool₀ - switchCost) + t * (renew - dKey)⟩`
+at every `t + 1`. The initial state satisfies both the viability kernel and `OpenFuture` for
+`floor ≤ pool`. This gives zero sub-floor breaches. Strictly positive survival follows when
+`0 < floor`. With `floor = pool₀ = switchCost = renew = dKey = 0`, the premises hold and the
+pool stays zero forever. -/
 theorem anticipatory_jiandao_preserves_single_biosphere
     (floor renew dExt dKey switchCost pool₀ : Nat)
     (hHead : floor + switchCost ≤ pool₀) (hSust : dKey ≤ renew) :
@@ -1073,11 +1082,12 @@ theorem join_mediated_latency_overshoot_wall
 /-! ## §3. Limit 2 of Blind Evolution — Uncoupled Beings (`Clearing` / Retired Feeders) & Seat of `生生` -/
 
 /-- **Theorem 3.1 (`infinite_horizon_selection_retains_clearer_over_dweller`):**
-Direct zero-axiom join to `Becoming.Interdependence.Clearing` and
-`Becoming.BoundedSignificance.Clearing.within_closure_yet_loses`: EVEN AT INFINITE HORIZON
-(`∀ t : Nat`), the clearer's entire feeding closure stays supported and active forever while the
-uncoupled `dweller` ceases to be supported from step 2 onward, and feeding-closure significance
-retains the clearer's path while unrestricted `生生` rejects it. -/
+In the fixed Clearing model, assume `l` gives the withheld levels for `Clearing.clearerPart`
+and `sig` is unrestricted. Every formation in the clearer's feeding closure stays supported
+forever, and the clearer stays active forever. The dweller lies outside that closure and lacks
+support at every `n + 2`. Comparing `Clearing.web.level` with `l`, feeding-closure-bounded
+significance satisfies `Retains` at the clearer, while `Retains sig` fails at any supplied
+standpoint `p`. -/
 theorem infinite_horizon_selection_retains_clearer_over_dweller
     {Pos : Type} {l : Nat → Clearing.Place → Nat}
     (without : Clearing.flow.WithheldLevels Clearing.clearerPart Clearing.web l)
@@ -1094,10 +1104,12 @@ theorem infinite_horizon_selection_retains_clearer_over_dweller
   ⟨hSup.1, hSup.2.1, hSup.2.2.1, hSup.2.2.2, hParts.1, hParts.2.1⟩
 
 /-- **Theorem 3.2 (`retired_feeder_excluded_by_dynamic_dependence`):**
-Direct zero-axiom join to `Becoming.BoundedSignificance.Flow.feedingFrom_parts`: any former feeder
-`h ≠ p` that ceases giving from step `T` onward drops out of dynamic dependence-bounded care
-(`WithinFeedingFrom`), which permits ending `h`, whereas unrestricted `生生` counts losing `h` as a
-loss. -/
+Assume `sig` is unrestricted and `p ≠ h`. From time `T` onward, whenever `h` is present it gives
+no positive amount to any condition required by any formation. Compare paths `l` and `l'`.
+The premise `only` says every admission under `l'` also holds under `l`, except possibly
+admissions of `h` from `T` onward. At a witnessed time `t`, assume `admits : W.Admits (l' t) t h`
+and `lost : ¬ W.Admits (l t) t h`. Then `W.Retains` at `p` for `l` versus `l'` holds for
+time-indexed feeding dependence (`WithinFeedingFrom`) and fails for `sig`. -/
 theorem retired_feeder_excluded_by_dynamic_dependence
     {F C : Type} {L : Flow F C} {W : Web F C}
     {sig : F → Nat → F → Prop} (unrestricted : Unrestricted sig) {p h : F}
@@ -1109,16 +1121,15 @@ theorem retired_feeder_excluded_by_dynamic_dependence
     W.Retains (fun q s g => L.WithinFeedingFrom W s q g) p l l' ∧ ¬ W.Retains sig p l l' :=
   Flow.feedingFrom_parts unrestricted ne quits only admits lost
 
-/-- Biosphere state with an ego-keystone coupled core `(egoPool, keystonePool)` PLUS an uncoupled
-non-retaliating peripheral being `strangerPool`. -/
+/-- In the non-entailment countermodel, `(egoPool, keystonePool)` are fixed core coordinates
+held constant by both policies. The policy determines only the evolution of `strangerPool`. -/
 structure UncoupledBiosphereState where
   egoPool : Nat
   keystonePool : Nat
   strangerPool : Nat
 
-/-- Two policies that BOTH eternally sustain the coupled `(egoPool, keystonePool)` core:
-- `protectStranger`: preserves `strangerPool` alongside the coupled core (`生生`);
-- `extractStranger`: drains `strangerPool` to `0` while keeping `(egoPool, keystonePool)` intact. -/
+/-- Both policies hold the core fixed. `protectStranger` preserves the stranger pool and
+`extractStranger` drains it by one per step until it reaches zero. -/
 inductive StrangerPolicy where
   | protectStranger
   | extractStranger
@@ -1137,7 +1148,7 @@ abbrev strangerOrbit (pol : StrangerPolicy) (s₀ : UncoupledBiosphereState) (t 
     UncoupledBiosphereState :=
   detOrbit (strangerStep pol) s₀ t
 
-/-- Infinite-horizon evolutionary viability law on the coupled core `(egoPool, keystonePool)`. -/
+/-- Infinite-horizon viability law on the fixed core coordinates `(egoPool, keystonePool)`. -/
 def InfiniteHorizonCoreViabilityLaw (floor rEgo rKey rStr : Nat) (_ : Unit)
     (pol : StrangerPolicy) : Prop :=
   ∀ t : Nat,
@@ -1149,10 +1160,12 @@ def ProtectUncoupledStranger (floor rEgo rKey rStr : Nat) (pol : StrangerPolicy)
   ∀ t : Nat, floor ≤ (strangerOrbit pol ⟨rEgo, rKey, rStr⟩ t).strangerPool
 
 /-- **Theorem 3.3 (`evolutionary_screening_paramIndep_of_uncoupled_stranger`):**
-Both `protectStranger` and `extractStranger` satisfy eternal infinite-horizon viability of the
-coupled core `(egoPool, keystonePool)`, making `InfiniteHorizonCoreViabilityLaw` `ParamIndep` over
-`StrangerPolicy`; applying `EvaluativeIndependence.Independent.not_entails` proves infinite-horizon
-evolutionary selection NEVER entails protecting an uncoupled non-retaliating stranger. -/
+Assume `0 < floor`, `floor ≤ rEgo`, `floor ≤ rKey`, and `floor ≤ rStr`. Both policies hold
+the core coordinates `(egoPool, keystonePool)` fixed at `(rEgo, rKey)` and satisfy the core
+viability law forever. The protecting policy keeps the stranger at or above the floor forever.
+The extracting policy leaves the stranger pool at zero at time `rStr` and fails protection.
+The core viability law satisfies `ParamIndep` across policies, and its universal implication
+to `ProtectUncoupledStranger` is false. -/
 theorem evolutionary_screening_paramIndep_of_uncoupled_stranger
     (floor rEgo rKey rStr : Nat) (hFloorPos : 0 < floor)
     (hEgo : floor ≤ rEgo) (hKey : floor ≤ rKey) (hStr : floor ≤ rStr) :
@@ -1261,9 +1274,10 @@ def UnalienatedConscience (c : InternalConscience) : Prop :=
   c.approves .keystone = true ∧ c.approves .extractor = false
 
 /-- **Theorem 4.1 (`evolved_conscience_internalizes_long_horizon_viability`):**
-Any bounded information system guided at step 0 by an `UnalienatedConscience` immediately selects
-`.keystone`, preserving BOTH `Viability.Kernel` and `OpenFuture` on `N = 1` eternally—avoiding
-both the long-horizon extractor crash and reactive post-hoc extinction. -/
+Assume `UnalienatedConscience c`, `floor ≤ pool₀`, `dKey ≤ renew`, and `0 < rKey`.
+Then `conscienceSelectedMode c = .keystone`. From `⟨pop₀, pool₀⟩`, the selected ecological
+process satisfies the viability kernel for `ecoViable floor` and `OpenFuture` for
+`ecoFlourishTarget floor popTarget`, for any supplied population target. -/
 theorem evolved_conscience_internalizes_long_horizon_viability
     (c : InternalConscience) (hUnal : UnalienatedConscience c)
     (floor renew rExt rKey dExt dKey pop₀ pool₀ popTarget : Nat)
@@ -1336,12 +1350,12 @@ structure SubstrateMorphism {S₁ S₂ : Type}
   comm : ∀ s, map (step₁ s) = step₂ (map s)
   viable_iff : ∀ s, V₁ s ↔ V₂ (map s)
 
-/-- **Theorem 4.3 (`substrate_universal_conscience_isomorphism`):**
-Substrate universality of evolved conscience across animals and general information systems:
-under any faithful `SubstrateMorphism φ`, `Viability.Kernel` on substrate `S₁` at `s₀` holds
-IF AND ONLY IF `Viability.Kernel` holds on substrate `S₂` at `φ.map s₀` (transporting both
-unalienated viability and alienated collapse identically across physical substrates). -/
-theorem substrate_universal_conscience_isomorphism
+/-- **Theorem 4.3 (`substrate_universal_conscience_simulation`):**
+A faithful step-and-viability simulation morphism `φ` commutes with each step and satisfies
+`V₁ s ↔ V₂ (φ.map s)` at every source state. The map may be many-to-one. For every `s₀` and
+time `t`, it maps the source orbit at `t` to the target orbit from `φ.map s₀` at `t`.
+Source kernel membership at `s₀` is equivalent to target kernel membership at `φ.map s₀`. -/
+theorem substrate_universal_conscience_simulation
     {S₁ S₂ : Type} {step₁ : S₁ → S₁} {V₁ : S₁ → Prop}
     {step₂ : S₂ → S₂} {V₂ : S₂ → Prop}
     (φ : SubstrateMorphism step₁ V₁ step₂ V₂) (s₀ : S₁) :
@@ -1426,10 +1440,11 @@ private theorem configMode_keystone_iff (cfg : ConscienceConfig) :
         exact ⟨fun _ => ⟨rfl, hR, hWLe⟩, fun _ => rfl⟩
 
 /-- **Theorem 5.1 (`alienation_by_proxy_override_reopens_collapse`):**
-Alienation Mode 1 (Proxy / Goodhart Override): even with `channelOpen = true` and
-`rAction ≤ rPerceived`, whenever an external proxy outbids conscience
-(`wC * harmSignal < wP * proxyGain`), the agent overrides conscience into `.extractor` and
-collapses past `K`. -/
+Assume open feedback (`channelOpen = true`), a covered footprint (`rAction ≤ rPerceived`),
+and a proxy override (`wC * harmSignal < wP * proxyGain`).
+With `0 < floor`, `renew < dExt`, and `pool₀ < floor + K * (dExt - renew)`,
+`configMode cfg = .extractor`, and from `⟨pop₀, pool₀⟩` both the viability kernel for
+`ecoViable floor` and `OpenFuture` for `ecoFlourishTarget floor popTarget` fail. -/
 theorem alienation_by_proxy_override_reopens_collapse
     (cfg : ConscienceConfig)
     (hOpen : cfg.channelOpen = true) (hRad : cfg.rAction ≤ cfg.rPerceived)
@@ -1457,10 +1472,11 @@ theorem alienation_by_proxy_override_reopens_collapse
   exact ⟨rfl, hL.2.1, hL.2.2⟩
 
 /-- **Theorem 5.2 (`alienation_by_scale_mismatch_blinds_ancestral_conscience`):**
-Alienation Mode 2 (Scale / Footprint Mismatch): even with `channelOpen = true` and uncorrupted
-conscience weights (`wP * proxyGain ≤ wC * harmSignal`), whenever technological or institutional
-footprint exceeds ancestral perceptual radius (`rPerceived < rAction`), unextended conscience fails
-to register distant harm and collapses past `K`. -/
+Assume `channelOpen = true` and `rPerceived < rAction`. The isolation control hypothesis
+`hWeight : wP * proxyGain ≤ wC * harmSignal` confirms that conscience weighting remains intact.
+With `0 < floor`, `renew < dExt`, and `pool₀ < floor + K * (dExt - renew)`,
+`configMode cfg = .extractor`, and from `⟨pop₀, pool₀⟩` both the viability kernel for
+`ecoViable floor` and `OpenFuture` for `ecoFlourishTarget floor popTarget` fail. -/
 theorem alienation_by_scale_mismatch_blinds_ancestral_conscience
     (cfg : ConscienceConfig)
     (hOpen : cfg.channelOpen = true)
@@ -1487,9 +1503,12 @@ theorem alienation_by_scale_mismatch_blinds_ancestral_conscience
   exact ⟨rfl, hL.2.1, hL.2.2⟩
 
 /-- **Theorem 5.3 (`alienation_by_sealed_feedback_silences_conscience`):**
-Alienation Mode 3 (Sealed Feedback / Rationalization): even when `rAction ≤ rPerceived` and
-`wP * proxyGain ≤ wC * harmSignal`, sealing the feedback channel (`channelOpen = false`) silences
-conscience and induces collapse past `K`. -/
+Assume `channelOpen = false`. The isolation control hypotheses `hRad : rAction ≤ rPerceived`
+and `hWeight : wP * proxyGain ≤ wC * harmSignal` confirm that footprint coverage and conscience
+weighting remain intact.
+With `0 < floor`, `renew < dExt`, and `pool₀ < floor + K * (dExt - renew)`,
+`configMode cfg = .extractor`, and from `⟨pop₀, pool₀⟩` both the viability kernel for
+`ecoViable floor` and `OpenFuture` for `ecoFlourishTarget floor popTarget` fail. -/
 theorem alienation_by_sealed_feedback_silences_conscience
     (cfg : ConscienceConfig)
     (hClosed : cfg.channelOpen = false)
@@ -1574,12 +1593,10 @@ abbrev recoveryOrbit (tTurn floor renew dExt dKey : Nat) (s₀ : RecoveryState) 
   detOrbit (recoveryStep tTurn floor renew dExt dKey) s₀ t
 
 /-- **Theorem 5.5 (`de_alienation_recovery_requires_headroom`):**
-Constructive recovery window for de-alienation (*致良知* / turning in time):
-1. **Early de-alienation (`floor + tTurn * (dExt - renew) ≤ pool₀`):** turning before the floor is
-   breached restores eternal `Viability.Kernel` (`∀ t, floor ≤ pool t`);
-2. **Late de-alienation (`pool₀ < floor + tTurn * (dExt - renew)`):** once the irreversible floor
-   has been crossed by `tTurn`, even complete de-alienation from `tTurn` onward stays trapped
-   at `pool = 0` (`¬ Viability.Kernel`). -/
+Assume `0 < floor`, `dKey ≤ renew`, and `renew < dExt`. From `⟨0, pool₀⟩`, switching at
+`tTurn` with `floor + tTurn * (dExt - renew) ≤ pool₀` gives the viability kernel for
+`floor ≤ pool`. If `pool₀ < floor + tTurn * (dExt - renew)`, the pool is zero at every
+`tTurn + 1 + m` and the initial state fails the kernel. -/
 theorem de_alienation_recovery_requires_headroom
     (tTurn floor renew dExt dKey pool₀ : Nat)
     (hFloorPos : 0 < floor) (hSust : dKey ≤ renew) (hOver : renew < dExt) :
@@ -1758,13 +1775,18 @@ theorem de_alienation_recovery_requires_headroom
 
 /-! ## §6. Firewalls 1 & 2 and Unified L1 Master Theorem -/
 
+open PremiseRecognition in
 /-- **Theorem 6.1 (`evolutionary_firewall1_finite_calm_never_certifies`):**
-Firewall 1 (Rule 2): for every finite horizon `T`, two traces agreeing identically on `0..T`
-separate into eternal compliance `trGood` vs. post-horizon breach `trBad` at every `T + 1 + k`,
-and every sound finite monitor outputs `.u` (undecided) on `trBad` throughout `0..T`. -/
+For every `upStream`, `drainMax`, and finite horizon `T`, both traces observe `upStream`
+at every time and agree as full states through `T`. The good trace satisfies `conePlantPremise`
+forever. At every `T + 1 + k`, the bad trace violates the reserve/breach/drain conjunction.
+On every bad-trace prefix through `T`, each sound upstream monitor returns `refutes = false`
+and verdict `.u`. -/
 theorem evolutionary_firewall1_finite_calm_never_certifies
     (upStream : Nat → Nat) (drainMax T : Nat) :
     ∃ trGood trBad : Nat → PremiseRecognition.ConePlantState,
+      (∀ t, PremiseRecognition.conePlantUpObs (trGood t) = upStream t) ∧
+      (∀ t, PremiseRecognition.conePlantUpObs (trBad t) = upStream t) ∧
       (∀ t, t ≤ T → trGood t = trBad t) ∧
       PremiseRecognition.conePlantPremise drainMax trGood ∧
       (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧
@@ -1780,9 +1802,70 @@ theorem evolutionary_firewall1_finite_calm_never_certifies
             (PremiseRecognition.tracePrefix
               (PremiseRecognition.upStreamOf PremiseRecognition.conePlantUpObs trBad) t) =
             Undecided.Value.u) := by
-  obtain ⟨trG, trB, hEq, hPrem, hFail, hUp, _⟩ :=
-    (PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise upStream drainMax T).1
-  exact ⟨trG, trB, hEq, hPrem, hFail, hUp⟩
+  let dGood : Nat → Nat := fun _ => 0
+  let dBad : Nat → Nat := fun t => if Nat.blt t T then 0 else drainMax + 1
+  let trGood := conePlantRun upStream (drainMax + 1) drainMax dGood
+  let trBad := conePlantRun upStream (drainMax + 1) drainMax dBad
+  have hAgreeDown : ∀ t, t ≤ T →
+      downSeq (drainMax + 1) drainMax dGood t = downSeq (drainMax + 1) drainMax dBad t := by
+    intro t
+    induction t with
+    | zero => intro _; rfl
+    | succ t ih =>
+      intro ht
+      have htLe : t ≤ T := Nat.le_trans (Nat.le_succ t) ht
+      have hlt : t < T := ht
+      have hih := ih htLe
+      have hblt : Nat.blt t T = true := CoreHelpers.natBlt_true_iff.mpr hlt
+      have hd : dBad t = 0 := by
+        show (if Nat.blt t T then 0 else drainMax + 1) = 0
+        rw [hblt]
+        rfl
+      show (let prev := downSeq (drainMax + 1) drainMax dGood t
+            (prev.1 - 0, Nat.blt drainMax (prev.1 - (prev.1 - 0)))) =
+           (let prev := downSeq (drainMax + 1) drainMax dBad t
+            (prev.1 - dBad t, Nat.blt drainMax (prev.1 - (prev.1 - dBad t))))
+      rw [hd, hih]
+  have hAgree : ∀ t, t ≤ T → trGood t = trBad t := by
+    intro t ht
+    unfold trGood trBad conePlantRun
+    rw [hAgreeDown t ht]
+  have hGoodPrem : conePlantPremise drainMax trGood :=
+    conePlantRun_premise_of_zero upStream (Nat.succ_pos drainMax)
+  have hGoodT : (downSeq (drainMax + 1) drainMax dBad T).1 = drainMax + 1 := by
+    have heq := (hAgreeDown T (Nat.le_refl T)).symm
+    have hconst : ∀ s, (downSeq (drainMax + 1) drainMax dGood s).1 = drainMax + 1 := by
+      intro s
+      induction s with
+      | zero => rfl
+      | succ s ih =>
+        show (downSeq (drainMax + 1) drainMax dGood s).1 - 0 = drainMax + 1
+        exact (Nat.sub_zero _).trans ih
+    exact (congrArg Prod.fst heq).trans (hconst T)
+  have hBadT1 : (trBad (T + 1)).downReserve = 0 := by
+    show (downSeq (drainMax + 1) drainMax dBad T).1 - dBad T = 0
+    have hfalse : Nat.blt T T = false := CoreHelpers.natBlt_false_iff.mpr (Nat.le_refl T)
+    have hd : dBad T = drainMax + 1 := by
+      show (if Nat.blt T T then 0 else drainMax + 1) = drainMax + 1
+      rw [hfalse]
+      rfl
+    rw [hGoodT, hd]
+    exact sub_eq_zero_of_le (Nat.le_refl (drainMax + 1))
+  have hBadZero : ∀ k, (trBad (T + 1 + k)).downReserve = 0 := by
+    intro k
+    induction k with
+    | zero => exact hBadT1
+    | succ k ih =>
+      show (downSeq (drainMax + 1) drainMax dBad (T + 1 + k)).1 - dBad (T + 1 + k) = 0
+      have ih' : (downSeq (drainMax + 1) drainMax dBad (T + 1 + k)).1 = 0 := ih
+      rw [ih']
+      exact Nat.zero_sub _
+  refine ⟨trGood, trBad, fun _ => rfl, fun _ => rfl, hAgree, hGoodPrem,
+    fun k h => Nat.lt_irrefl 0 ((hBadZero k) ▸ h.1), ?_⟩
+  intro m hm t ht
+  have hngl := no_green_light_from_agreement (conePlantPremise drainMax) conePlantUpObs T
+    trGood trBad hGoodPrem (fun s hs => congrArg conePlantUpObs (hAgree s hs)) m hm t ht
+  exact ⟨hngl.1, hngl.2.1⟩
 
 /-- **Theorem 6.2 (`evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality`):**
 Firewall 2: any satisfiable descriptive evolutionary law (`ParamIndep law`) together with a
@@ -1879,7 +1962,7 @@ theorem evolutionary_way_core_master_theorem :
     (by decide) (by decide) (by decide)).1 (by decide)
   have hRecLate := (de_alienation_recovery_requires_headroom 4 2 1 2 1 5
     (by decide) (by decide) (by decide)).2 (by decide)
-  obtain ⟨trG, trB, hEq, hPrem, hFail, _⟩ :=
+  obtain ⟨trG, trB, _, _, hEq, hPrem, hFail, _⟩ :=
     evolutionary_firewall1_finite_calm_never_certifies (fun _ => 0) 1 3
   exact ⟨⟨hFlip.1, hFlip.2.1⟩,
     ⟨hShock.1, hShock.2.2.1, hShock.2.2.2⟩,

@@ -107,6 +107,9 @@ def monoPop (mass a : ℝ) (k t : ℕ) : ℝ := if t < k then mass * a ^ t else 
 /-- Diverse population sampled at complete calm/shock cycles. -/
 def diversePop (mass b c : ℝ) (k n : ℕ) : ℝ := mass * (b ^ k * c) ^ n
 
+/-- The calm-prefix comparison ranges over natural times `0 < t < k` and is vacuous for `k ≤ 1`.
+The explicit modeling-domain hypothesis `0 < c` records a positive shock multiplier. It also
+follows from `1 < b` and `1 < b ^ k * c`, since `b ^ k` is positive. -/
 theorem monoculture_vs_diverse_keystone_multiplicative_viability
     (mass a b c : ℝ) (k : ℕ) (hm : 0 < mass) (hb : 1 < b) (ha : b < a)
     (hc : 0 < c) (hcycle : 1 < b ^ k * c) :
@@ -205,6 +208,9 @@ theorem quantitative_alienation_threshold_dichotomy
 def recoveryReserve (r₀ renew dExt dKey tTurn t : ℝ) : ℝ :=
   r₀ - min t tTurn * (dExt - renew) + max (t - tTurn) 0 * (renew - dKey)
 
+/-- The real-time safety conclusion uses `0 ≤ t` as an explicit nonnegative-time modeling-domain
+restriction. Under the headroom condition, the linear reserve lower bound holds algebraically
+for every real `t`. -/
 theorem de_alienation_continuous_headroom_window (r₀ floor renew dExt dKey : ℝ)
     (tTurn : ℕ) (hCap : dKey ≤ renew) (hExt : renew < dExt) :
     (Viability.Kernel (OperationalSpace.detProcess (fun n : ℕ => n + 1))

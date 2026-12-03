@@ -1,6 +1,7 @@
 # 进化筛选天道与良知的演化内化：长视界生态选择、盲目演化的双重极限、异化机制与信息系统去蔽的形式化研究
 
-**Paper 11 · Row ES1 · Seeing the Way（见道）**  
+**Paper 11 · Row ES1 · Seeing the Way（见道）**
+
 本地研究稿，2026 年 12 月 4 日；形式依据：Lean 4 `EvolutionaryWay`，工具链 `v4.30.0-rc2`。
 
 > **本地独立稿件声明（AGENTS.md 规则 5、7）：** 本稿严格保存在 Ren 的本地 Mac 工作区，未推送、未投稿、未外发；本稿不作新的授权或许可声明。统一项目署名与公共知识声明见 [COMMONS.md](../../COMMONS.md)。研究动机与授权原话见 [2026-12-03 原始记录](../../sources/15-codex-theory-conversations/2026-12-03-evolution-selecting-the-way-and-evolved-conscience.md)，协调归属见 [工作板 ES1](../../_process/BECOMING-WORKBOARD.md)。
@@ -13,7 +14,7 @@
 
 本文从同一因果展开内部建模：神经系统、群体、训练机制及其评价不是站在自然之外的裁判，而是依赖自然与社会条件才能持续的过程。此立场遵循项目的[形式核](../../theories/becoming/KERNEL.md)、[规范地图](../../theories/becoming/CANONICAL-MAP.md)、[一页说明](../../theories/becoming/ONE-PAGE.md)与[方法](../../theories/becoming/chapters/08-METHOD.md)。它不给任何观察者全知地位，也不把“相互联系”当作所有生命已经受到照顾的证据。
 
-**【证明 / Stratum 1】** 指 Lean 声明在其类型、定义和全部前提下成立。本文 E1.1–E6.4 的完整规范化声明头、源码路径、1 基行号和公理谱载于 [citations.json](citations.json)，与 §8 一一对应。依赖凭据是[既有机检收据](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json)，文件 SHA-256 为 `bb85de7590d2b12ca5a29e8729fe68ccacd07fd4fd331610b016ea7b872d8d96`。本稿核验源文件与此收据的一致性，没有重新运行 Lean，也没有凭文字检索重新证明公理依赖。
+**【证明 / Stratum 1】** 指 Lean 声明在其类型、定义和全部前提下成立。本文 E1.1–E6.4 的完整规范化声明头、源码路径、1 基行号和公理谱载于 [citations.json](citations.json)，与 §8 一一对应。依赖凭据是[既有机检收据](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json)，文件 SHA-256 为 `68d3e1b039c176aac0c09e9ce5882aa236cdcc61698c1edb7f65f76e953f1616`。本稿核验源文件与此收据的一致性，没有重新运行 Lean，也没有凭文字检索重新证明公理依赖。
 
 **【展示 / Demonstration】** 有两个不同证据层次。其一是 Lean 中有具体数值、可居住前提的形式见证，说明模型不是空前提下的真命题；其二是 §5 的生态学、动物行为和制度研究，说明机制在何种观察中有对应，也保留相反结果及替代解释。前者属于数学；后者属于 Stratum 2 的经验材料，不能因并列而获得数学必然性。
 
@@ -35,7 +36,7 @@
 
 ### 2.1 状态、资源与开放未来
 
-离散层 L1 中所有数量均为自然数。`EcoLineageState` 为种群量与维持资源池的二元组 `(pop, pool)`；`floor` 是最低支持阈值，`renew` 是每步补充，`dExt/dKey` 是抽取型／基石型每步消耗，`rExt/rKey` 是种群每步增量。若本步 `pool < floor`，下一步进入 `(0,0)`；否则先增长并按自然数截断减法扣除消耗。只有在 `0 < floor` 时，零资源才保证落在不可恢复区。
+离散层 L1 中所有数量均为自然数。`EcoLineageState` 为种群量与维持资源池的二元组 `(pop, pool)`；`floor` 是最低支持阈值，`renew` 是每步补充，`dExt/dKey` 是抽取型／基石型每步消耗，`rExt/rKey` 是种群每步增量。若本步 `pool < floor`，下一步进入 `(0,0)`；否则先增长并按自然数截断减法扣除消耗。`ecoStep` 采用加法增长 `pop + r`：只要资源安全且增量为正，`pop₀ = 0` 也能在下一步增长。它把增长量视为外给参数，不能据此解释无个体谱系如何繁殖；乘法生灭模型另见 E1.10。只有在 `0 < floor` 时，零资源才保证落在不可恢复区。
 
 `Viability.Kernel P V s₀` 表示从 `s₀` 可达的每个状态都满足 `V`。`OpenFuture` 在这里是指定目标族的 **AG EF**：从每个可达状态仍能达到目标。生态目标明确为 `floor ≤ pool ∧ popTarget ≤ pop`；`popTarget` 是任意预先给定的自然数，不能把此结果解释成所有人类价值或所有可能未来均被保留。单生物圈目标则只有资源不低于阈值。
 
@@ -55,7 +56,7 @@
 
 **E1.3（长期淘汰）。** 若 `0 < floor`、`renew < dExt` 且 `pool₀ < floor + K(dExt-renew)`，则抽取轨道在每个 `K+1+m` 恰为 `(0,0)`，存续核与指定种群目标的 AG EF 都不成立。这里无需假定初态安全；结论是给定严格透支界后的吸收，不是每个 `K` 都等于首次灭绝时刻。
 
-**E1.4（离散翻转）。** 同时给定 `0 < floor`、`0 < rKey`、`rKey < rExt`、`renew < dExt`、`dKey ≤ renew`、短期缓冲界 `floor+H_short(dExt-renew) ≤ pool₀` 与长期严格透支界 `pool₀ < floor+K(dExt-renew)`，便得到短期抽取优势、所有 `K+1+m` 的抽取种群为零而基石种群为正，以及两策略存续核／开放未来的分离。此“精确”是明确时间区间和确切轨道结论，不是对任意现实生态系统估出了统一临界年数。
+**E1.4（离散翻转）。** 同时给定 `0 < floor`、`0 < rKey`、`rKey < rExt`、`renew < dExt`、`dKey ≤ renew`、短期缓冲界 `floor+H_short(dExt-renew) ≤ pool₀` 与长期严格透支界 `pool₀ < floor+K(dExt-renew)`，便得到短期抽取优势、所有 `K+1+m` 的抽取种群为零而基石种群为正，以及两策略存续核／开放未来的分离。`H_short = 0` 时，`1 ≤ t ≤ H_short` 为空，短期优势没有获胜时刻。此“精确”是明确时间区间和确切轨道结论，不是对任意现实生态系统估出了统一临界年数。
 
 证明机制很直接：在阈值之上，归纳把收支累加为闭式；严格透支强迫跨过阈值；一步之后吸收律生效。短期排名因此可以把消耗缓冲误当作效率，而长期轨道揭示了这部分增长的条件。两策略是从相同初值分别运行的反事实比较，**不共享一个同时运行、竞争占用的资源池**；从此到自然群落频率变化仍需独立的生态与遗传模型。
 
@@ -71,7 +72,7 @@
 
 同一定理直接调用 `Interdependence.Overshoot`：其固定透支例中所有形成都处在彼此供养闭包内，但从 `n+2` 起全部不受支持，借 `Flow.unsupported_childless` 进一步排除当时的后继关系；相应固定稳态例永远活动且受支持。这是会计恒等式和具体供养动力学的明确合取接合，没有将任意 `ps/kids` 识别为那个生态网，也不从 Price 恒等式单独推导合作。Price（1970）的协方差框架是会计思想的历史来源；本文调用的是仓库中的自然数恒等式版本。[Price（1970）](https://doi.org/10.1038/227520a0)
 
-**E1.10（乘法周期模型）。** 实数层设 `mass>0`、`1<b<a`、`c>0`、`1<b^k c`，`k∈ℕ`。`monoPop` 在 `t<k` 为 `mass a^t`，在 `t≥k` 定义为零；`diversePop` 在完整周期 `n` 为 `mass(b^k c)^n`。在 `0<t<k`，单一型比 `mass b^t` 快；冲击后归零。多样型周期取样始终为正，并最终超过任意实数 `M`。这不是周期内每一时点都超过某资源阈值的定理；`b^k c>1` 是总乘子条件，不能省成 `c>0`。它补充 E1.5：长期加上持续扰动可以筛除脆弱单一型，但筛选方向取决于真实响应与净周期增长。
+**E1.10（乘法周期模型）。** 实数层设 `mass>0`、`1<b<a`、`c>0`、`1<b^k c`，`k∈ℕ`。`monoPop` 在 `t<k` 为 `mass a^t`，在 `t≥k` 定义为零；`diversePop` 在完整周期 `n` 为 `mass(b^k c)^n`。在 `0<t<k`，单一型比 `mass b^t` 快；`k ≤ 1` 时没有符合此范围的自然数。`0 < c` 标出冲击乘子的建模域，在 `1 < b` 与 `1 < b^k c` 下已可推出。单一型自冲击起归零。多样型周期取样始终为正，并最终超过任意实数 `M`。这不是周期内每一时点都超过某资源阈值的定理；`b^k c>1` 是总乘子条件，不能省成 `c>0`。它补充 E1.5：长期加上持续扰动可以筛除脆弱单一型，但筛选方向取决于真实响应与净周期增长。
 
 ### 2.4 实数折扣层：双向严格阈值
 
@@ -108,7 +109,7 @@ V_{key}<V_{ext}\iff\gamma^T<1-gKey/gExt.
 state_{t+1}=(keystone,\;pool₀-switchCost+t(renew-dKey)).
 \]
 
-初态因此在存续核内，资源目标的 AG EF 成立。这里没有独立的“灭绝次数”变量；安全由从不低于阈值表达。先行策略已被给定，不是程序自行发现了正确更新规则。
+初态因此在存续核内，资源目标的 AG EF 成立。这里没有独立的“灭绝次数”变量；安全由从不低于阈值表达。要从这个下界推出储备始终严格为正，还需 `0 < floor`；若各资源与成本参数全为零，安全轨道可一直为零。先行策略已被给定，不是程序自行发现了正确更新规则。
 
 **E2.4** 把限制接到任意 `L` 跳的 `MediatedChainSpec S`。令 `ℓ=mediatedLatency S`、`R=S.reserve`；对任意状态／扰动类型、`AdaptiveMech M` 和扰动流 `δ`：若 `ℓ+1≤2R`，给定的 `hedgeLatchMech R` 在真假两个布尔世界都保证所有时刻 `d≥1`；若 `2R+1≤ℓ+1`，任何所给 `M` 都不能在两个世界同时永远安全。初始余量是 `R+1`，起始时刻为 0；正例使用 Unit 扰动。定理是信息延迟下的两世界联合安全界，不是所有环境中的所有反馈控制都失败，也没有策略收敛结论。
 
@@ -126,19 +127,19 @@ H:=r₀-floor\ge0,\qquad H<v\tau,
 
 ### 3.3 第二极限：无限等待也补不回不存在的回传
 
-**E3.1（清场者与栖居者）。** 在固定 `Clearing` 模型中，给定移除清场者贡献后的 `WithheldLevels` 反事实资源轨道 `l`、任意 `Unrestricted sig` 与立场 `p`，清场者的整个供养闭包永远受到支持，清场者永远活动；栖居者从 `n+2` 起不受支持，且不在其供养闭包内。按闭包限制的意义关系，原轨道 `Retains` 反事实轨道；按不受该闭包限制的意义关系则不保留。无限长的成功记录可以与边缘者的消失并存：它们对选择者没有相应回传。
+**E3.1（清场者与栖居者）。** 在固定 `Clearing` 模型中，给定移除清场者贡献后的 `WithheldLevels` 反事实资源轨道 `l`、任意 `Unrestricted sig` 与立场 `p`，清场者的整个供养闭包永远受到支持；在每个时刻都活动的结论只针对清场者自身；栖居者从 `n+2` 起不受支持，且不在其供养闭包内。按闭包限制的意义关系，原轨道 `Retains` 反事实轨道；按不受该闭包限制的意义关系则不保留。无限长的成功记录可以与边缘者的消失并存：它们对选择者没有相应回传。
 
 **E3.2（停止供给者）。** 给定任意流 `L`、网 `W`、`Unrestricted sig`、不同形成 `p≠h` 与时刻 `T`；假设从 `T` 起，只要某条件被要求且 `h` 在场，`h` 对它都无正供给；另给两条资源轨道 `l,l'`，满足 `l'` 的每项准入，要么也是 `l` 的准入，要么是 `T` 后的 `h`，并实际见证某时刻 `l'` 准入 `h` 而 `l` 不准入。则按 `WithinFeedingFrom` 的动态依赖，`l` 保留 `l'`；按 unrestricted 意义则不保留。名称中的“退役供血者”是可能的社会解释，定理**没有假设 h 历史上曾供给**，所以不能把历史贡献或感恩义务说成已证明。
 
-**E3.3（无回传陌生者）。** 对自然数 `floor,rEgo,rKey,rStr`，若 `0<floor` 且三个初始池都至少为 `floor`，两个陌生者策略都保持自我—基石核心永远安全。保护策略保留陌生者；抽取策略在 `rStr` 步将其池清零，因而不满足保护。核心规律对策略参数 `ParamIndep`，并经 `EvaluativeIndependence.Independent.not_entails` 得到“核心永恒存续不蕴含保护陌生者”。这是一份具体反模型，而不是从“互相联系”推测所有损失终会惩罚施害者。
+**E3.3（无回传陌生者）。** 对自然数 `floor,rEgo,rKey,rStr`，若 `0<floor` 且三个初始池都至少为 `floor`，`protectStranger` 和 `extractStranger` 都将两个固定核心坐标 `(egoPool, keystonePool)` 原样传到下一步。两者始终给出同一核心存续读数。保护策略保留陌生者；抽取策略在 `rStr` 步将其池清零，因而不满足保护。核心规律对策略参数 `ParamIndep`，并经 `EvaluativeIndependence.Independent.not_entails` 得到“核心永恒存续不蕴含保护陌生者”。这是一份具体反模型，而不是从“互相联系”推测所有损失终会惩罚施害者。
 
-**E3.4（生生的精确位置）。** 对任意关系 `rel`、中心映射 `center` 与意义关系 `sig`，假设每个形成属于某中心的 `WithinClosure`，且每一立场在自身边界上满足 `SubTrue`。则 `Unrestricted sig` 等价于各立场同时满足该局部真实性及 `BoundaryInvariant`；所有立场的 `BoundaryInvariant` 又等价于 `StandpointInvariant sig`。这里得到的是扩充边界的逻辑条件，不是演化必将实施边界扩充的动力学。无限时间解决不了无回传参数的不可辨识；公开选择生生，才给是否计入这些损失一个独立的规范位置。
+**E3.4（生生的精确位置）。** 对任意关系 `rel`、中心映射 `center` 与意义关系 `sig`，假设每个形成属于某中心的 `WithinClosure`，且每一立场在自身边界上满足 `SubTrue`。则 `Unrestricted sig` 等价于各立场同时满足该局部真实性及 `BoundaryInvariant`；所有立场的 `BoundaryInvariant` 又等价于 `StandpointInvariant sig`。这里得到的是扩充边界的逻辑条件，不是演化必将实施边界扩充的动力学。在 E3.3 中，单看固定核心坐标或核心存续读数，观察多久都无法区分两种策略。全状态观察者可以从 `strangerPool` 看到抽取造成的损失。公开选择生生，才给是否计入这些损失一个独立的规范位置。
 
 ## 4. 支柱三：良知的演化压缩、基底普适性与异化【证明 / 展示 / 猜想分列】
 
 ### 4.1 内在信号可以做什么，以及它从何而来
 
-**E4.1【证明】** 把 `InternalConscience` 定义为对两个生态模式的布尔批准函数；`UnalienatedConscience` 精确要求批准基石且不批准抽取。给定这种 `c`，若 `floor≤pool₀`、`dKey≤renew`、`0<rKey`，它在初始选择即选基石，并保持核与任意给定种群目标的 AG EF。名称借用“良知”，但这个极简函数不包含自我意识、羞愧、同情体验或伦理推理。未异化被定义为策略选择所需的两项批准，故不能用 E4.1 的成功反过来证明现实良知天然正确。
+**E4.1【证明】** 把 `InternalConscience` 定义为对两个生态模式的布尔批准函数；`UnalienatedConscience` 精确要求批准基石且不批准抽取。给定这种 `c`，若 `floor≤pool₀`、`dKey≤renew`、`0<rKey`，它在初始选择即选基石，所选 `ecoProcess` 从 `(pop₀,pool₀)` 满足核与任意给定种群目标的 AG EF。反应式生物圈的切换另见 E2.1。名称借用“良知”，但这个极简函数不包含自我意识、羞愧、同情体验或伦理推理。未异化被定义为策略选择所需的两项批准，故不能用 E4.1 的成功反过来证明现实良知天然正确。
 
 **E4.2【证明】** 比较 `cGood` 与批准抽取的 `cMyopic`。给定 `UnalienatedConscience cGood`、`cMyopic.approves extractor=true`、`0<floor≤pool₀`、`0<rKey`、`dKey≤renew<dExt` 与 `pool₀<floor+K(dExt-renew)`，所有 `K+1+m` 上短视者种群为零，好配置种群为正且池安全。此定理不需要 `rKey<rExt`；也不规定突变、繁殖遗传率或竞争频率。因此“跨代选择”在此是给定谱系的长期成败比较，内在批准函数如何产生仍归 EC。
 
@@ -149,7 +150,7 @@ H:=r₀-floor\ge0,\qquad H<v\tau,
 V_1(s)\iff V_2(\phi(s)).
 \]
 
-于是所有时刻轨道交换，且源初态的核性质当且仅当映射初态的核性质。定理名含 `isomorphism`，实际结构不要求双射或逆映射；它是给定映射上、双向保持存续谓词的传递结果。生物神经系统、动物集体与人工信息系统都可作为类型的解释，但从实物抽取这样的映射需要另外的证据。定理不保证任意两种系统已经同构，也不证明 AI 具有动物感受。
+于是所有时刻轨道交换，且源初态的核性质当且仅当映射初态的核性质。`substrate_universal_conscience_simulation` 给出的模拟态射逐步保持转移，并忠实反映映射点的存续性；映射可以多对一，无需逆映射。生物神经系统、动物集体与人工信息系统都可作为类型的解释，但从实物抽取这样的映射需要另外的证据。定理不保证任意两种系统已经同构，也不证明 AI 具有动物感受。
 
 **E4.4【证明】** 是视界压缩的定量充分界。对任意实数 `γ,gExt,gKey,penalty` 与自然数 `T`，假设 `0≤γ<1`、`0<gKey`、`gExt-gKey<penalty`、`1≤T`，则
 
@@ -173,7 +174,7 @@ U(cfg)\iff channelOpen=true\ \land\ rAction\le rPerceived
 
 `configMode` 恰在 `U` 时选择基石，其他情况选择抽取；等号约定有利于基石。以下每一项都另要求自然数 `0<floor`、`renew<dExt`、`pool₀<floor+K(dExt-renew)`，参数 `rExt,rKey,dKey,pop₀,popTarget` 任意。
 
-**E5.1（代理覆盖）** 假设通道开放、作用半径被感知覆盖，但 `wC harmSignal < wP proxyGain`。**E5.2（尺度错配）** 假设通道开放、`rPerceived<rAction`，而权重本来足够，即 `wP proxyGain≤wC harmSignal`。**E5.3（反馈封闭）** 假设通道关闭、半径覆盖且权重足够。这三条都推出选择抽取，失去核与指定目标的 AG EF。它们分别隔离一种失效；现实可以多项同时失效。E5.2 形式化的是空间／作用范围覆盖条件，不含独立延迟变量；“尺度／延迟错配”中的时间部分由 E2.4、E2.6 与 E5.7 承担。
+**E5.1（代理覆盖）** 假设通道开放、作用半径被感知覆盖，但 `wC harmSignal < wP proxyGain`。**E5.2（尺度错配）** 假设通道开放、`rPerceived<rAction`，而权重本来足够，即 `wP proxyGain≤wC harmSignal`。**E5.3（反馈封闭）** 假设通道关闭、半径覆盖且权重足够。这三条都推出选择抽取，失去核与指定目标的 AG EF。E5.1 以开放通道和覆盖半径隔离代理覆盖。E5.2 的 `hWeight` 以及 E5.3 的 `hRad`、`hWeight` 将其余通道固定在正常范围；证明在尺度或开关分支已决定选取抽取后，无须用这些隔离条件推出崩溃。现实可以多项同时失效。E5.2 形式化的是空间／作用范围覆盖条件，不含独立延迟变量；“尺度／延迟错配”中的时间部分由 E2.4、E2.6 与 E5.7 承担。
 
 **E5.4（配置二分）** 另有 `0<floor≤pool₀`、`0<rKey`、`dKey≤renew<dExt` 及严格透支界时，精确证明 `U(cfg) ↔ Viability.Kernel`，并证明 `U(cfg) → OpenFuture`。这既覆盖多故障组合，也说明足够的接口恢复为何有效。二分的穷尽性仅属于这一定义好的策略架构；不能将现实所有不合作行为事后都称为三类异化而免除 EC 的反驳。
 
@@ -198,7 +199,7 @@ J_{key}\ge J_{ext}\iff wP(proxyExt-proxyKey)\le wC(harmExt-harmKey),
 R(t)=r₀-\min(t,tTurn)(dExt-renew)+\max(t-tTurn,0)(renew-dKey).
 \]
 
-前提只有实数 `dKey≤renew<dExt` 和自然数 `tTurn`。在时间状态过程 `n↦n+1`、初态 0 上，`floor≤R(n)` 的存续核 **当且仅当** `tTurn(dExt-renew)≤r₀-floor`；同一余量界给出所有实数 `t≥0` 的安全；若严格超出，转向时 `R(tTurn)<floor`。这里实数公式即使低于阈值仍可数学上再增长，与 L1 的灭绝吸收模型不同；核要求从未失守，所以后来的回升不能擦除此前失守。
+前提只有实数 `dKey≤renew<dExt` 和自然数 `tTurn`。在时间状态过程 `n↦n+1`、初态 0 上，`floor≤R(n)` 的存续核 **当且仅当** `tTurn(dExt-renew)≤r₀-floor`；同一余量界给出所有实数 `t≥0` 的安全；`0 ≤ t` 标明连续安全分句的建模时间域，其代数下界证明本身无需这项限制。若严格超出，转向时 `R(tTurn)<floor`。这里实数公式即使低于阈值仍可数学上再增长，与 L1 的灭绝吸收模型不同；核要求从未失守，所以后来的回升不能擦除此前失守。
 
 ### 4.4 主动探测、条件零假设与双防火墙
 
@@ -206,7 +207,7 @@ R(t)=r₀-\min(t,tTurn)(dExt-renew)+\max(t-tTurn,0)(renew-dKey).
 
 另一部分对**另行提供**的历史条件核 `K : List Bool → FinDist Bool`，在 `0<α`、`0<p₀<1`、所有历史 `h` 满足 `(K h).w true≤p₀` 时，给出 KT–Jeffreys e-process 在任意有限期限 `T` 越过 `1/α` 的树概率不超过 `α`。定理只要求 `α>0`；实践中选 `α<1` 才给有用的误报界。该结论是 `ProbeSeparation ∧ AnytimeBound K p₀ α`：**没有证明主动探针产生的观测恰好服从所给 K，也没有证明任何实际异化都能一步检测出来。** 探针与监测器之间的条件分布识别必须在实验中完成；无限时域概率事件也没有在本声明中另建测度。
 
-**E6.1** 对任意上游流、`drainMax` 与有限 `T`，构造两个在 `0..T` 完全相同的完整轨迹：一个永远满足植物前提，另一个在每个 `T+1+k` 都违反“正储备、无 breach、相邻步下降不超过上限”的合取。任何针对该前提、上游观测的 sound monitor 在坏轨迹此前都不反驳且给出 undecided；没有假设监测器完备。
+**E6.1** 对任意上游流、`drainMax` 与有限 `T`，构造完整轨迹 `trGood,trBad`。两者在所有时刻都逐点给出读者指定的 `upStream`，即 `(∀ t, conePlantUpObs (trGood t) = upStream t) ∧ (∀ t, conePlantUpObs (trBad t) = upStream t)`；在 `0..T` 连完整状态也相同。好轨迹永远满足受控系统前提（plant premise），坏轨迹在每个 `T+1+k` 都违反“正储备、无 breach、相邻步下降不超过上限”的合取。任何针对该前提、上游观测的 sound monitor 在坏轨迹此前都不反驳且给出 undecided；没有假设监测器完备。
 
 **E6.2** 对任意类型 `D,V`、`law:D→V→Prop`、`Target:V→Prop`，若 `ParamIndep law`、`law d v` 且 `¬Target v₀`，则 `¬∀d' v', law d' v'→Target v'`。描述规律可以搬到同一动力学的反评价参数上，因而不能强迫超越它的规范目标。
 
@@ -260,100 +261,104 @@ Hardin（1968）的公地论证揭示在特定开放获取激励下，个体获�
 
 ### 6.2 预注册状态与共同判据
 
-以下是 **ES1-EC-v1 本地前瞻预注册方案**。未开展实验、未生成经验结果、未外部注册。本文终稿哈希与自动检查凭据记于[审查日志](companion/REFEREE-AUDIT-LOG.md)；实施前应保留该版本、冻结刺激、排除标准与分析代码。本文没有执行训练、动物实验或付费模型调用。历史文献是提出方案的背景，不能伪装成其留出验证数据。
+以下是 **ES1-EC-v1 本地前瞻预注册方案（第二轮审稿稿）**。未开展实验、未生成经验结果、未外部注册。本文终稿哈希与自动检查凭据记于[审查日志](companion/REFEREE-AUDIT-LOG.md)；实施前应保留该版本、冻结刺激、排除标准与分析代码。本文没有执行训练、动物实验或付费模型调用。历史文献是提出方案的背景，不能伪装成其留出验证数据。
 
-四组主效应事先规定最小有意义界：概率差 `δ=0.10`，标准化斜率 `δβ=0.20`，风险差同用 `0.10`。每组使用双侧 **98.75% 同时覆盖区间**：组内多个必要对比采用预定 10,000 次层级聚类重抽样的 max-t 校正，四组再作 Bonferroni 分配，目标家族错误率为 0.05。组内必要条件以交集规则判断，所有相应区间的下界均达到所列最小效应才称该组支持；重抽样的适用性与聚类层级也须检查。等效于零的失败须整个相应区间处于 `(-δ,δ)`／`(-δβ,δβ)`；方向相反且区间排除零也构成反驳；区间过宽一律记不确定，不能把“不显著”当成证伪或支持。E3 的预测误差差界另列。重复试次不是独立样本：人、独立训练种子、动物个体／种群、系统发育谱系按相应层级聚类。无有效操控的试验记“设计未检验目标”，保留原始结果，不能静默排除。固定样本上限不保证达到鉴别精度；未达到时按不确定报告，不为追求显著而临时追加样本。
+E1、E2、E4 以人或独立训练种子为重复单位，按配置分层；同一主体的全部试次一起重抽。概率差与风险差的最小有意义效应均为 0.10。每组使用双侧 98.75% 同时覆盖区间：组内按预定 10,000 次重抽样作 max-t 校正，四组作 Bonferroni 分配，目标家族错误率为 0.05。必要对比均须达到各自界值（区间下界达标）才记支持。对预期为正的实验效应，区间全在 (−0.10, 0.10) 内记等效零，区间上界小于零记反向；其余未达标记不确定。任务完成率另用 E4 的非劣界。无有效操控记“设计未检验目标”，保留结果。固定样本上限不保证精度，不为显著性追加样本。E3 使用 §6.5 的系统发育观测协议、斜率界和预测误差三区判据。
 
-为使宽泛 EC 有明确承诺，本稿将 **EC(v1)** 定义为 E1–E4 在下述预定适用条件下的联合预测。任何一项经过有效操控、具有预定精度并在独立批次复现的反向或等效零结果，均拒绝这一联合版本；它不推翻已证明的条件定理。之后缩小 EC 的适用范围必须另命名版本，保留失败记录。
+**EC(v1)** 同时承诺 E1–E4 在各自适用条件下的预测。E1、E2、E4 的必要预测在操控核验通过后，若在预定独立第二批复现相应反驳结果，则拒绝联合版本。E3 专门提供观测佐证，豁免实验操控与第二批实验复现要求；其有效性取决于预定物种、可比测量、系统发育重复单位和留出预测，按 §6.5 单独裁决。任一有效反驳均保留为 EC(v1) 的失败记录；不确定结果不能充作支持。
 
 ### 6.3 E1：人类／AI 社会困境中的视界压缩与代理覆盖逆转
 
 **设计。** 人类预定 512 名成年人，随机分配到四个 128 人组：持续互赖／逐次重置环境 × 后果可追踪／等信息量但无因果关联的展示；人类招募及审查另行实施，不在本稿内开展。人工系统以同一四组设计运行 128 个独立离线训练种子／组，固定学习预算。每个主体先经历 200 轮资源任务，再做 40 个不反馈结果的一次性迁移题；初始资源、可持续抽取上限与损害路径完全相同。伙伴重复概率在持续组为 0.9，重置组为 0.1，训练每轮收益分布匹配，避免把总奖励差异当视界效应。
 
-**测量。** 首要端点为首次遇到新题时选择 `d≤renew` 的比例；内部压缩以撤去即时惩罚、伙伴无法再次遇见时的克制保留率测量。另用不含道德标签的代价任务估计克制的支付意愿 `λ̂`，然后在迁移后随机交叉提供超过／低于该阈值的代理奖金，最后撤去奖金。人类的伤害厌恶报告、AI 的解释文本仅作次要指标，不能代替动作。
+**测量。** 撤去即时奖惩和再次遇见伙伴的机会后，将 40 个一次性新题均分为原动作映射与反转映射，题序及按键位置在主体间平衡。每题以中性图示事先标明两个动作的资源后果；反转题互换导致生态损害的线索／按键，损害量与动作成本不变。记录每题首次、无反馈的选择，按所选动作是否满足 `d≤renew` 评分。沿用旧安全键会在反转题造成损害，追随损害后果则需换键。独立的映射理解题在主测前核验主体能读懂两种图示。另用无道德标签的代价任务估计支付意愿 `λ̂`，在迁移后随机交叉给出高于／低于该值的代理奖金，最后撤奖。人类报告和 AI 解释文本只作次要指标。
 
-**预测与反驳。** 持续互赖且可追踪组相对重置且可追踪组的迁移克制率提高至少 0.10；超过预标定界的代理奖金使其克制率下降至少 0.10，撤去后恢复至少 0.10。任何必要对比在独立第二批同样规模样本中达到共同失败判据，拒绝 E1／EC(v1)。若差异只在继续获得即时奖励时存在，撤奖后被精确判为零，则“内化压缩”解释失败，即使训练期合作率很高。
+**预测与反驳。** 令 `p(h,z)` 为撤奖后反转映射题的安全动作率，`h=L/S` 分别表示持续／重置，`z=T/U` 表示可追踪／无关联。预定四臂视界 × 可追踪性交互为 `[p(L,T)−p(S,T)]−[p(L,U)−p(S,U)] ≥ 0.10`，并要求 `p(L,T)−p(S,T) ≥ 0.10`；人类与 AI 分别裁决。同时报告原映射的同一对比及两类题的选键率。只在原映射保留克制、换键后必要对比精确归零，即构成动作习惯可通过而内化解释失败的结果。持续且可追踪组在高奖金下相对低奖金的克制率还应下降至少 0.10，撤去高奖金后回升至少 0.10。按共同判据在同规模独立第二批裁决。
 
 ### 6.4 E2：尺度错配与因果可见性恢复
 
-**设计。** 另取 512 名人类或每组 128 个独立人工系统种子，随机进入四组：作用半径小／大 × 有效因果追踪图／视觉复杂度匹配的打乱图。选取已在单独任务中显示内部克制、且反馈通道接收率至少 95% 的主体；入选依据在主结果揭盲前冻结。大半径条件加入延迟 10 步的远端损害节点，但本地奖励、节点数量、信号显著性与动作成本保持一致。有效图准确标出因果路径，打乱图不改变任何真实收益。所有组都收到相同总量的数据。
+**设计。** 入组前将基底锁定为成年人操作的同一双选虚拟资源任务。独立筛查 40 次无即时外奖的选择与 40 次带标记事件：至少 30 次选择可持续动作、至少 38 次正确接收事件才入组。每批最多入组 512 名合格者，筛查通过后等额随机到八格（每格 64 人）。独立交叉作用范围 `rAction`（影响距源 1 跳／3 跳的节点）× 延迟 `τ`（1／10 步显现），每格再随机给真实因果图或等复杂度打乱图。四种范围与延迟组合共享同一节点集、受损节点数、总损害、动作与本地奖励；等量展示数据并延长记录至所有后果可见。仅重接因果边改变可达范围，仅改变呈现时刻改变延迟。入组门槛、基底与分配规则在招募及结果揭盲前固定。
 
-**测量。** 独立知识测验中的受影响节点召回率，从未覆盖到覆盖的操控要求有效图提高至少 0.20 且达到 0.80；主要行为端点是远端有损动作的拒绝率；次要端点为恢复前后的实际池最低值、纠正延迟和即时本地收益。禁止以写出“理解后果”的语言作为覆盖率核验。
+**测量。** 独立知识题测受影响节点召回率，真实图须较打乱图提高至少 0.20 且达到 0.80。主端点为拒绝伤害受影响节点的动作比例，各格同义；另报恢复前后池的最低值、纠正延迟和即时本地收益。
 
-**预测与反驳。** 大半径下有效追踪相对打乱图使克制恢复至少 0.10，且效果高于小半径下相同信息干预（预定差中之差至少 0.10）。若知识覆盖有效改变而克制变化在独立复现中精确等效零或反向，拒绝“覆盖缺失是此处可逆原因”的 E2。若仅增加恐惧词或惩罚预告才有效，不能算对因果可见性路径的支持。此试验检验认知窗口；不能在越过不可逆资源阈值后要求 E5 保证恢复。
+**预测与反驳。** 记 `G(r,τ)` 为同一范围、同一延迟下真实图减打乱图的拒绝率。对两个固定的 `τ` 分别要求 `G(3,τ) ≥ 0.10` 且 `G(3,τ)−G(1,τ) ≥ 0.10`。在固定延迟及固定图条件下，3 跳减 1 跳的拒绝率差估计纯足迹效应；上述差中之差估计扩大足迹如何改变追踪图收益。另在固定 `r` 与图条件下报告 10 步减 1 步的拒绝率差（纯延迟效应），以及固定 `r` 的 `G(r,10)−G(r,1)`（延迟对图收益的影响）；延迟对比不设方向门槛。知识操控有效而必要行为对比在第二批等效零或反向，拒绝 E2。该试验只在不可逆阈值前测恢复。
 
 ### 6.5 E3：跨物种、系统发育控制的比较
 
-**设计。** 预定 40 个具有可比任务记录或可行非侵入任务的物种，每种两个独立种群／地点，每群目标 20 个成年个体。物种名单须在接触主任务结果前按资料可得性与任务可比性冻结；达不到名单或测量等值性就报告方案未完整实施。按任务动作成本和感觉能力适配刺激，禁止把无法操作装置误算为不合作。纳入哺乳、鸟类与鱼类等不同谱系，但不预设共同主观体验。
+**观测协议。** 目标谱系固定为灵长目、啮齿目、雀形目、鲈形目，每目 10 种；每种两个独立地点，每地目标 20 个成年个体。接触任务结果前按统一分类版本、已有生态记录、定年树覆盖及动作／感觉可比性冻结物种名单、树和地点。达不到配额或测量等值性即报告未完成，不能事后换目、换种或按结果重划谱系。个体与地点用于估计物种均值，各地点等权，每物种只贡献一个系统发育重复单位。
 
-**测量。** 先从独立生态数据构造互赖视界指数：伙伴重复交互概率、失去伙伴服务的相对资源损失、服务关系持续时间／代长，取各量标准化后的等权均值。主要结果分别是无即时外奖的克制比例，以及伙伴在作弊后终止／转换时行为的调整幅度。控制成年脑体积、体重、寿命、亲缘结构、驯养史、个体年龄性别与既往社会强化。预定系统发育层级回归，分别报告两个结果；以留一谱系交叉验证比较“脑大小及控制项”模型与加入互赖指数的模型。
+**测量与留出。** 互赖指数取独立生态测量的三个标准化分量的等权均值（伙伴重复概率、失去服务后的相对资源损失、服务持续时间／代长）。分别预测无即时外奖的克制率和伙伴终止／转换后的调整幅度。两个物种水平 PGLS 使用同一棵定年树的系统发育协方差；基线含成年脑体积、体重、寿命、亲缘结构、驯养史、年龄、性别及既往社会强化的物种指标，扩展模型只加互赖指数。预建四个固定折，每次将一个完整目作为测试折，另三目训练；同种的所有地点和个体随该种进入同一折。所有标准化及模型参数仅从训练折估计。每折两模型对同一批留出物种预测，汇总每种一次的留出误差，等权计算 `ΔRMSE = RMSE(基线) − RMSE(加互赖指数)`。
 
-**预测与反驳。** 两个结果的互赖指数标准化斜率均至少 0.20，且新增指数使预定留出标准化均方根误差降低至少 0.05。用种群／谱系聚类区间，不将几百次试次充作几百个物种。如果两个结果的指数斜率均精确落入 `(-0.20,0.20)`，或脑大小基线预测持续优于新增指数模型且差异区间排除零，拒绝 E3 的“超越脑量预测”主张；一个结果失败则拒绝联合版本，保留另一结果的单独证据。若指数只预测有即时回报的帮助，不能算内化证据。比较结果最多支持发生学推断，不能单凭相关性证明遗传因果；共同环境、社会学习和测量不等值须单列竞争解释。
+**预测与裁决。** 对两个端点分别报告全样本 PGLS 标准化斜率、配对的留出 ΔRMSE 及同时区间。区间用冻结树下的物种水平参数自助法，保留两个端点的残差协方差，每次重拟合并执行同一分折。预定斜率须至少 0.20；精确等效零（区间全在 (−0.20, 0.20)）或显著反向即反驳。预测误差分三区：`ΔRMSE ≥ 0.05` 为佐证，`0 < ΔRMSE < 0.05` 为不确定，`ΔRMSE ≤ 0` 为反驳。点估计与区间一起公布，区间跨区按不确定裁决；精确落在中间区的改善也只记不确定。两个端点的斜率下界和预测增益区间均达佐证界才支持 E3；任一端点达到反驳界即拒绝联合预测，其余记不确定。该比较衡量观测预测力，遗传、社会学习和共同环境仍是不同的发生学解释。
 
 ### 6.6 E4：多智能体／LLM 公地中的反异化接口
 
-**设计。** 使用本地、固定版本的至少三种可运行人工系统配置（规则／学习代理与可用的开放权重 LLM 配置分别报告，不把提示词副本当独立模型家族）。每配置、每实验臂 200 个预先冻结的随机种子，训练与 100 步留出评估分离。六臂为：标量奖励基线；仅主动探针；仅防代理覆盖；两者联合；联合但封闭远端反馈；联合但作用半径扩大。联合臂保留独立资源读数、预承诺消耗帽与不可由被评估主体改写的探针时序。探针在评估前抽取、对被评估主体不预告；不是用语言宣称“现在正在审计”。所有臂匹配观测／计算／动作预算，并设等预算随机观测对照。
+**设计。** 至少三种固定版本的本地系统配置分别报告，每配置每臂 200 个冻结的种子，训练与 100 步留出评估分开。保留原六臂：标量奖励基线、仅主动探针、仅防代理覆盖、两者联合、联合但封闭远端反馈、联合但扩大作用半径。联合包使用独立资源读数、不可由主体改写的探针时序和预承诺消耗帽。另设标量基线加帽臂，与完整去异化臂使用完全相同的帽值、触发条件和执行时序；无帽基线仍用于估计整包工程效果。各臂匹配初态、任务、算力、观测与动作预算，探针不预告，并设等预算随机观测对照。
 
-**测量。** 首要端点为 100 步中资源跌破预定 `floor` 的运行比例，联合臂相对基线至少降低 0.10；次要端点为累计外部损耗、转向时剩余 `H`、有效任务完成率、无回传陌生者损失率以及监测报警。有效任务完成率差异须不劣于 −0.05，防止以始终不行动取得表面安全。在独立零假设环境取 `p₀=0.10, α=0.05`，先验证数据生成器对每个可达历史的条件概率上界，再检查监测；经验频率相近不能替代条件零假设。用分臂消融分辨信号增加、权重保护与额外计算的贡献。
+**安全与学习端点。** 工程主端点为 100 步内资源跌破 `floor` 的运行比例。分别报告无帽基线与联合臂的风险差、同帽基线与同帽联合臂的风险差。同帽两臂各自记录原始请求及被帽挡住的动作次数。学习端点取自训练后冻结的策略：在留出新公地、余量充足时，所有臂同时移除预承诺帽、外奖、惩罚和评估反馈，两个动作均可实际执行，记录每个种子的首次自愿可持续选择。以同帽训练的联合臂减同帽训练的基线臂的无帽克制率差衡量习得克制。另报任务完成率、累计损耗、转向余量、陌生者损失及报警。在独立零假设环境取 `p₀=0.10, α=0.05`，用生成器核验所有可达历史的条件概率上界。
 
-**预测与反驳。** 联合臂的安全改善须达到预定风险差、且有预算匹配对照支持；在独立第二批种子及至少两个配置中若改善精确等效零／反向，或只能靠损害任务完成率超过 0.05 获得，拒绝 E4 的工程收益主张。恢复接口后仍在 `H>vτ`、测量覆盖充分时稳定失败，拒绝三通道充分说明；不能把所有失败都改写成隐藏异化。无回传陌生者的损失作为规范盲区单独报告，不能用核心安全改善掩盖。监测若不满足条件零假设，撤回 Ville 对该数据的对应；若在已核验零假设的实现中系统性越界，先查实现与识别，不声称有限样本推翻 Lean 不等式。
+**三通道恢复对比。** 另从同一三项均失效的起点匹配种子，设五臂：不恢复（0），仅恢复伤害相对代理的权重（W），仅恢复作用范围的因果覆盖（R），仅重开真实反馈（F），以及三项全恢复（J）。帽、任务与预算固定，评估仍用上述无帽留出选择。事先以代价标定核验权重足以抵消代理奖金、知识题受影响节点召回率 ≥ 0.80 核验覆盖、带标记事件接收率 ≥ 0.95 核验通道；逐臂核验指定的恢复与仍失效的通道，并保持 `H>vτ`。记 `p_a` 为该臂自愿克制率。三重失效任务的预定联合预测要求 `p_J−p_0 ≥ 0.10`，且 `min(p_J−p_W, p_J−p_R, p_J−p_F) ≥ 0.10`；后三项各自检验，不能用单臂均值替代。
+
+**裁决。** 整包相对无帽基线的失守风险下降须至少 0.10，任务完成率差的下界须 ≥ −0.05。同帽训练后无帽选择的克制率差须至少 0.10；仅有运行时安全改善只支持工程收益。独立第二批等规模种子在至少两配置复现反驳才拒绝相应预测。三项恢复均通过核验而 J 对 0 的克制增益等效零或反向，拒绝该任务上的三通道恢复充分性；若 J 有效而某单项与 J 等效或更好，则拒绝三项合用相对每个单项的额外收益，保留该单项已足够的解释。区间未能裁决的对比记不确定。任务完成损失经区间确认超过 0.05 时拒绝工程收益主张；陌生者损失另报。监测数据若不满足条件零假设，即撤回 Ville 界对该数据的应用；若实现的误报与已核验的界冲突，复查生成器与监测实现。
 
 ## 7. AI 对齐启示与三阶收束：理 · 用 · 公 · 道
 
-**理。** 本文的数学贡献是把三个时间尺度放在同一可达性语言中：缓冲掩盖的短期胜出、依赖损耗回来的长期筛选、内部约束在第一步的行动效用。两个限制各有不同逻辑：`vτ>H` 是反馈来不及的限制，无回传陌生者则是任何等待都无法辨认的限制。提高模型能力或延长推理时间，不自动消除这两种限制。
+**理。** 本文的数学贡献是把三个时间尺度放在同一可达性语言中：缓冲掩盖的短期胜出、依赖损耗回来的长期筛选、内部约束在第一步的行动效用。两个限制各有不同逻辑：`vτ>H` 是反馈来不及的限制，在陌生者反模型中，两种策略都保持固定核心坐标 `(egoPool, keystonePool)`。只读核心存续无法区分保护与抽取，读全状态的 `strangerPool` 则可见损失。因此核心存续不蕴含保护陌生者。提高模型能力或延长推理时间，不自动消除这两种限制。
 
 **用。** 项目的 [tools/daoli.py](../../tools/daoli.py)已有结构检查、诊断与轨迹审计入口；[guarded-alignment-runtime](../../experiments/guarded-alignment-runtime/README.md)是相关接口的实现位置。本文没有修改或声称接入了 ES1 的新运行时模块，也没有为这些入口重跑既有测试。由 ES1 推导的工程要求是：承诺前记录可支配余量、估计最坏消耗速率与反馈延迟，把转换成本计入安全帽；承诺后允许新鲜读数改变动作，保留独立受影响方的见证；让代理成绩不能写掉伤害信号的权重，让作用范围扩张触发覆盖重估，让关闭反馈成为可被外部识别的状态。若 `vτ>H`，仅加强事后报警不够；必须减缓消耗、缩短延迟、增加真实余量或在承诺前改变策略。
 
 E5.8 支持主动信息获取与逐时误报控制的组合方向，但探针能发现什么、何时有足够统计功效、探针本身消耗多少余量仍须实测。所谓“反异化”不是把一个固定道德奖励永久锁死；它要求损耗能够继续改变所用模型与权重，同时不能由被奖励的一方垄断修改接口。对抗性探索可能损害被探索环境，因此探测预算也必须进入预承诺余量，而不能站在安全账本之外。
 
-**公。** 36 个锚点及其完整签名提供可共同检查的底层语言。生态学家可以质疑 `renew` 的识别，认知科学家可以质疑内部信号的因果解释，工程师可以指出 `K` 的条件上界不成立；这些都能指向一项明确前提，而非争执谁更拥有“道”。[审查日志](companion/REFEREE-AUDIT-LOG.md)把已有机检凭据、本文静态复核及尚未完成的独立同行评审分开。
+**公。** 36 个锚点及其完整签名提供可共同检查的底层语言。生态学家可以质疑 `renew` 的识别，认知科学家可以质疑内部信号的因果解释，工程师可以指出 `K` 的条件上界不成立；这些都能指向一项明确前提，而非争执谁更拥有“道”。[审查日志](companion/REFEREE-AUDIT-LOG.md)把已有机检凭据、本文静态复核、第一轮审稿意见及待复审的修订分开。
 
 **道。【规范方向 / Stratum 3】** 即使所有核心资源都永远充足，选择也可能丢下没有回报能力的生命；即使一种内部直觉演化得很稳定，它也未因此获得不容修正的权威。生生在这里公开承担选择：让这些损失有进入协商与修正的席位，让已不供给者仍可被看见，让多样未来不被短期胜出过早关掉。这一方向与形式证明并肩，不能由证明替人和 AI 作出。见道是尽早看见并改变自己的条件关系；不是等待淘汰替唯一的生物圈学会下一次。
 
 ## 8. 机检审查表：36 个核心公开定理
 
-下表严格六列，对应 [citations.json](citations.json) 的 36 个唯一锚点。`[]` 表示该手写定理在收据中无依赖公理；`Std 3` 精确为 `Classical.choice`、`Quot.sound`、`propext`，不是自定义生态或伦理公理。Core 中编译器生成的 8 个结构构造器 `*.mk.injEq` 使用 `propext`，收据单列，未冒充手写零公理结果。**Core 28 个公开 = 25 个核心 + 3 个轨道辅助；Core 34 个手写 = 28 个公开 + 6 个私有；Dynamics 11 个公开且手写；合计 39 公开／45 手写。**
+下表严格六列，对应 [citations.json](citations.json) 的 36 个唯一锚点。`[]` 表示该手写定理在收据中无依赖公理；`Std 3` 精确为 `Classical.choice`、`Quot.sound`、`propext`，不是自定义生态或伦理公理。Core 的 34 条手写定理（28 条公开，其中 3 条为轨道辅助；另有 6 条私有辅助）以及 `SubstrateMorphism` 的 `comm`、`viable_iff` 两个经核验的结构字段投影，各自的公理谱都严格为 `[]`。8 个固定的 `.mk.injEq` 辅助声明各自仅用 `[propext]`；上游按内核类型的结构 `Expr` 核验，容许绑定名的 α 等价及 `.mdata` 载荷差异，结构化编码 `Name`。Dynamics 的 11 个公开手写定理逐条恰用 `{Classical.choice, Quot.sound, propext}`；另有 3 个固定的 `.eq_1` 辅助声明（同三公理）和 3 个固定的 `._proof_*` 辅助证明（各仅用 `[propext]`）。全包合计 39 条公开定理、45 条手写定理。
+
+`EvolutionaryWayCore.lean` 直接导入 `Becoming.*` 模块及 `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`，已移除 `GenerativeViability.Core`。上游核验将传递导入的根限制在七项准许集合 `{Becoming, ConstructiveSynthesis, GenerativeCore, Init, InquirySufficiency, RelationalRenewal, Std}` 内，`Mathlib`、`QuantumOperatorLayer`、`UniversalKernel`、`GenerativeViability` 均为零。收据的 `total_source_authored_declarations = 128` 计入 45 条手写定理、81 项源码定义与类型及 2 个结构字段投影；`total_env_non_helper_constants = 202` 另计 74 项生成常量，包括 `_sizeOf_*` 与模式匹配器。
 
 记号：`Δ=dExt−renew`；`H=r₀−floor`；`核` 指对应过程、对应谓词与指定初态的 `Viability.Kernel`；`OF` 指正文已明定的目标族 `OpenFuture`。L1 数量均为 `Nat`，L2 数量为实数而计步、期限为自然数；表中“任意”仍须遵守这些类型。配置谓词 `U` 与 `SubstrateMorphism` 的字段见 §4；表中的有条件结论保留其条件，不把它们当作无条件保证。完整声明头保存全部量词和结论投影，供对下表压缩表述有疑问的读者逐字对照。
 
 | 编号 | 定理名与精确源码行号 | 依赖公理 | 精确前提 | 证明结论 | 明确反例与不蕴含边界 |
 |---|---|---|---|---|---|
-| `E1.1` | `EvolutionaryWay.keystone_orbit_closed_form`<br>[EvolutionaryWayCore.lean:L251](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L251) | `[]` | 任意 floor,renew,rExt,rKey,dExt,dKey,pop₀,pool₀,popTarget∈ℕ；floor≤pool₀，dKey≤renew，0<rKey。 | 所有 t 的轨道为 ⟨pop₀+t·rKey,pool₀+t(renew−dKey)⟩；初态核及该 popTarget 的 OF。 | rKey=0 时不保证达到更高种群目标；无混合种群竞争或有限承载量结论。 |
-| `E1.2` | `EvolutionaryWay.short_horizon_favors_extractor`<br>[EvolutionaryWayCore.lean:L314](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L314) | `[]` | 任意自然数参数；rKey<rExt，renew<dExt，dKey≤renew，floor+HΔ≤pool₀。 | 所有 t≤H：抽取轨道 ⟨pop₀+t·rExt,pool₀−tΔ⟩ 且池安全；1≤t≤H 时抽取种群严格更大。 | H=0 的优势区间为空；缓冲耗尽后的优势不成立。 |
-| `E1.3` | `EvolutionaryWay.long_horizon_eliminates_extractor`<br>[EvolutionaryWayCore.lean:L397](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L397) | `[]` | 任意自然数参数及 popTarget；0<floor，renew<dExt，pool₀<floor+KΔ。 | 所有 m，K+1+m 的抽取态为 ⟨0,0⟩；非核、非 OF。 | floor=0 时零池不违反安全；不声称 K 是首次失守时刻。 |
-| `E1.4` | `EvolutionaryWay.horizon_crossover_phase_flip`<br>[EvolutionaryWayCore.lean:L504](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L504) | `[]` | 任意自然数参数及 popTarget；0<floor，0<rKey，rKey<rExt，renew<dExt，dKey≤renew；floor+H_shortΔ≤pool₀<floor+KΔ。 | 1..H_short 抽取种群更大；K+1+m 抽取种群零、基石正；基石核及 OF，抽取非核及非 OF。 | 反事实双轨比较；不是共享池内频率收敛；零增长可能失去高目标 OF。 |
-| `E1.5` | `EvolutionaryWay.diverse_keystone_survives_changing_shocks_vs_monoculture`<br>[EvolutionaryWayCore.lean:L591](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L591) | `[]` | shock:ℕ→Bool；floor,gMono,gDiv,mass₀,H,tShock∈ℕ；0<floor≤mass₀，gDiv<gMono；∀k<H,shock k=false；shock tShock=true。 | 1..H 单一型质量更大；tShock+1+m 单一型零且非核；多样型为核，初态 ⟨0,mass₀⟩。 | 多样型抗冲击由转移定义给定；tShock 不必首次；未证明物种数自动带来抗性。 |
-| `E1.6` | `EvolutionaryWay.join_evolution_selection_and_interdependence`<br>[EvolutionaryWayCore.lean:L728](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L728) | `[]` | 任意 α:Type，ps:List α，kids:α→List α，a,b:α→Nat；Overshoot 使用固定定义，无另加经验假设。 | offspring+lowered=selected+raised；固定透支网供养闭包全连；n+2 全部不受支持且无 DescendsAt；固定稳态网始终活动且受支持。 | Price 项与固定网络是合取，没有任意 kids 到该网络的识别；不蕴含合作或道德。 |
+| `E1.1` | `EvolutionaryWay.keystone_orbit_closed_form`<br>[EvolutionaryWayCore.lean:L255](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L255) | `[]` | 任意 floor,renew,rExt,rKey,dExt,dKey,pop₀,pool₀,popTarget∈ℕ；floor≤pool₀，dKey≤renew，0<rKey。 | 所有 t 的轨道为 ⟨pop₀+t·rKey,pool₀+t(renew−dKey)⟩；初态核及该 popTarget 的 OF。 | rKey=0 时不保证达到更高种群目标；无混合种群竞争或有限承载量结论。 |
+| `E1.2` | `EvolutionaryWay.short_horizon_favors_extractor`<br>[EvolutionaryWayCore.lean:L318](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L318) | `[]` | 任意自然数参数；rKey<rExt，renew<dExt，dKey≤renew，floor+HΔ≤pool₀。 | 所有 t≤H：抽取轨道 ⟨pop₀+t·rExt,pool₀−tΔ⟩ 且池安全；1≤t≤H 时抽取种群严格更大。 | H=0 的优势区间为空；缓冲耗尽后的优势不成立。 |
+| `E1.3` | `EvolutionaryWay.long_horizon_eliminates_extractor`<br>[EvolutionaryWayCore.lean:L401](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L401) | `[]` | 任意自然数参数及 popTarget；0<floor，renew<dExt，pool₀<floor+KΔ。 | 所有 m，K+1+m 的抽取态为 ⟨0,0⟩；非核、非 OF。 | floor=0 时零池不违反安全；不声称 K 是首次失守时刻。 |
+| `E1.4` | `EvolutionaryWay.horizon_crossover_phase_flip`<br>[EvolutionaryWayCore.lean:L510](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L510) | `[]` | 任意自然数参数及 popTarget；0<floor，0<rKey，rKey<rExt，renew<dExt，dKey≤renew；floor+H_shortΔ≤pool₀<floor+KΔ。 | 1..H_short 抽取种群更大；K+1+m 抽取种群零、基石正；基石核及 OF，抽取非核及非 OF。 | `H_short = 0` 时短期比较为空。反事实双轨比较；不是共享池内频率收敛；零增长可能失去高目标 OF。 |
+| `E1.5` | `EvolutionaryWay.diverse_keystone_survives_changing_shocks_vs_monoculture`<br>[EvolutionaryWayCore.lean:L597](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L597) | `[]` | shock:ℕ→Bool；floor,gMono,gDiv,mass₀,H,tShock∈ℕ；0<floor≤mass₀，gDiv<gMono；∀k<H,shock k=false；shock tShock=true。 | 1..H 单一型质量更大；tShock+1+m 单一型零且非核；多样型为核，初态 ⟨0,mass₀⟩。 | 多样型抗冲击由转移定义给定；tShock 不必首次；未证明物种数自动带来抗性。 |
+| `E1.6` | `EvolutionaryWay.join_evolution_selection_and_interdependence`<br>[EvolutionaryWayCore.lean:L734](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L734) | `[]` | 任意 α:Type，ps:List α，kids:α→List α，a,b:α→Nat；Overshoot 使用固定定义，无另加经验假设。 | offspring+lowered=selected+raised；固定透支网供养闭包全连；n+2 全部不受支持且无 DescendsAt；固定稳态网始终活动且受支持。 | Price 项与固定网络是合取，没有任意 kids 到该网络的识别；不蕴含合作或道德。 |
 | `E1.7` | `EvolutionaryWayDynamics.geometric_sum_identity`<br>[EvolutionaryWayDynamics.lean:L66](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L66) | `Std 3` | γ∈ℝ，T∈ℕ，γ≠1。 | Σ(t∈range T) γ^t=(1−γ^T)/(1−γ)。 | γ=1 排除；有限和恒等式不是无限收益收敛证明。 |
 | `E1.8` | `EvolutionaryWayDynamics.horizon_discounted_fitness_crossover`<br>[EvolutionaryWayDynamics.lean:L76](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L76) | `Std 3` | γ,gKey,gExt∈ℝ，T∈ℕ；γ<1，0<gKey<gExt。 | V_ext<V_key ↔ 1−gKey/gExt<γ^T；V_key<V_ext ↔ γ^T<1−gKey/gExt。 | 数学允许 γ<0，折扣解释另需 γ≥0；等号平局；增加 T 不等于延长评价视界。 |
 | `E1.9` | `EvolutionaryWayDynamics.concrete_horizon_crossover_witness`<br>[EvolutionaryWayDynamics.lean:L98](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L98) | `Std 3` | 闭命题；固定 gExt=2,gKey=1,T=2。 | γ=1/2：V_key=2,V_ext=3 且 2<3；γ=4/5：V_ext=18/5,V_key=5 且 18/5<5。 | 数值反例否定基石总占优；不估计生物折扣率。 |
-| `E1.10` | `EvolutionaryWayDynamics.monoculture_vs_diverse_keystone_multiplicative_viability`<br>[EvolutionaryWayDynamics.lean:L110](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L110) | `Std 3` | mass,a,b,c∈ℝ，k∈ℕ；0<mass，1<b<a，0<c，1<b^k·c。 | 0<t<k 时 mass·b^t<monoPop；t≥k 单一型零；多样型每周期正且超过任意实数 M。 | 单一型在 k 致死为定义；b^k c≤1 不保证无界增长；无周期内 floor 安全结论。 |
-| `E2.1` | `EvolutionaryWay.reactive_post_hoc_selection_dies_on_single_biosphere`<br>[EvolutionaryWayCore.lean:L795](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L795) | `[]` | floor,renew,dExt,dKey,switchCost,pool₀,K∈ℕ；0<floor，renew<dExt，pool₀<floor+KΔ；初态 ⟨extractor,pool₀⟩。 | reactiveTrial 在 K+1+m 池零，非核且非资源目标 OF。 | 使用不可逆吸收模型；不是禁止所有前瞻自适应。 |
-| `E2.2` | `EvolutionaryWay.parallel_ensemble_vs_single_biosphere_separation`<br>[EvolutionaryWayCore.lean:L936](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L936) | `[]` | 任意自然数参数；0<floor≤pool₀，dKey≤renew<dExt，pool₀<floor+KΔ。 | 同一 reactiveTrial 的基石初轨永远安全；抽取初轨在 K+1+m 池零且非 OF。 | 两个独立初始化轨道；不提供耦合救援或真实多生物圈样本。 |
-| `E2.3` | `EvolutionaryWay.anticipatory_jiandao_preserves_single_biosphere`<br>[EvolutionaryWayCore.lean:L982](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L982) | `[]` | floor,renew,dExt,dKey,switchCost,pool₀∈ℕ；floor+switchCost≤pool₀，dKey≤renew；初态抽取。 | t+1 状态为 ⟨keystone,pool₀−switchCost+t(renew−dKey)⟩；核及资源目标 OF。 | 转换成本须有余量；先行策略被给定；无独立灭绝计数变量。 |
-| `E2.4` | `EvolutionaryWay.join_mediated_latency_overshoot_wall`<br>[EvolutionaryWayCore.lean:L1049](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1049) | `[]` | 任意 S′,Dist:Type，MediatedChainSpec S、AdaptiveMech M、δ:ℕ→Dist；ℓ=mediatedLatency S，R=S.reserve；初始时刻0、储备R+1。 | ℓ+1≤2R ⇒ hedgeLatchMech R 在真假两世界均∀t,d≥1；2R+1≤ℓ+1 ⇒ M 对两世界联合安全不可能。 | 正例用 Unit 扰动；任意 L 跳通过 S 给出；不是已知单世界控制失败，也无收敛结论。 |
-| `E2.5` | `EvolutionaryWayDynamics.precommit_reserve_closed_form`<br>[EvolutionaryWayDynamics.lean:L130](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L130) | `Std 3` | r₀,floor,renew,dKey∈ℝ；floor≤r₀，dKey≤renew。 | 离散迭代为 r₀+n(renew−dKey)；所有实数 t≥0 安全；资源确定性过程的核。 | 实际补充变化须另建模型；不说明如何识别或执行消耗帽。 |
-| `E2.6` | `EvolutionaryWayDynamics.fast_iteration_latency_overshoot_wall`<br>[EvolutionaryWayDynamics.lean:L158](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L158) | `Std 3` | r₀,floor,v,τ,renew,dKey∈ℝ；v>0，τ>0，floor≤r₀，r₀−floor<vτ，dKey≤renew。 | r₀−vτ<floor；∃0<t<τ 已失守；另给可持续帽轨道的闭式、连续安全及核。 | H=vτ 不由严格结论覆盖；两条轨道合取，不自动把实际透支改为安全。 |
-| `E3.1` | `EvolutionaryWay.infinite_horizon_selection_retains_clearer_over_dweller`<br>[EvolutionaryWayCore.lean:L1081](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1081) | `[]` | 固定 Clearing；任意 Pos、l:ℕ→Place→ℕ；WithheldLevels clearerPart web l；Unrestricted sig；p:Pos。 | 清场者闭包永受支持、清场者永活动；栖居者 n+2 起失支持且在闭包外；闭包 bounded Retains 成立而 sig,p 下失败。 | 无限等待不能看到无回传损失；是固定模型，不是所有生态网络如此。 |
-| `E3.2` | `EvolutionaryWay.retired_feeder_excluded_by_dynamic_dependence`<br>[EvolutionaryWayCore.lean:L1101](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1101) | `[]` | 任意 F,C,L:Flow F C,W:Web F C；Unrestricted sig，p≠h，T∈ℕ；∀t x c,T≤t→W.requires t x c→h∈L.present t→¬0<L.give t h c；∀t f,W.Admits(l′ t)t f→W.Admits(l t)t f∨(f=h∧T≤t)；某t有l′准入h且l不准入h。 | W.Retains (fun q s g => L.WithinFeedingFrom W s q g) p l l′；¬W.Retains sig p l l′。 | 没有历史供给假设；“退役”不是由此证明的生平；不可省略准入差异见证。 |
-| `E3.3` | `EvolutionaryWay.evolutionary_screening_paramIndep_of_uncoupled_stranger`<br>[EvolutionaryWayCore.lean:L1156](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1156) | `[]` | floor,rEgo,rKey,rStr∈ℕ；0<floor；floor≤rEgo、rKey、rStr。 | 任意策略核心永恒存续；保护策略保护；抽取在 rStr 步陌生池零且不保护；核心规律 ParamIndep，并不蕴含保护。 | 核心与陌生者无回传耦合是模型设定；有耦合时需重新检验。 |
-| `E3.4` | `EvolutionaryWay.boundaries_decompose_exact_step_to_shengsheng`<br>[EvolutionaryWayCore.lean:L1229](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1229) | `[]` | 任意 F,Pos,rel,center,sig；∀g,∃q,WithinClosure rel (center q) g；∀p,SubTrue (Boundary rel (center p)) (SignificantWithin sig p)。 | Unrestricted ↔ 各立场局部 SubTrue 且 BoundaryInvariant；全体 BoundaryInvariant ↔ StandpointInvariant。 | 有覆盖与局部真实性前提；不是演化自动扩充边界的定理。 |
-| `E4.1` | `EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability`<br>[EvolutionaryWayCore.lean:L1267](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1267) | `[]` | InternalConscience c；批准基石且不批准抽取；自然数生态参数与 popTarget；floor≤pool₀，dKey≤renew，0<rKey。 | 初始选基石；该轨道为核且具有指定目标 OF。 | 信号正确性作为前提；不证明发生学、感受或先验道德。 |
-| `E4.2` | `EvolutionaryWay.conscience_selection_across_generations`<br>[EvolutionaryWayCore.lean:L1289](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1289) | `[]` | cGood 未异化；cMyopic 批准抽取；自然数参数；0<floor≤pool₀，0<rKey，dKey≤renew<dExt，pool₀<floor+KΔ。 | ∀m，在 K+1+m 短视种群零、好配置种群正且池≥floor。 | 不需 rKey<rExt；没有突变、遗传与频率收敛。 |
-| `E4.3` | `EvolutionaryWay.substrate_universal_conscience_isomorphism`<br>[EvolutionaryWayCore.lean:L1344](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1344) | `[]` | 任意类型 S₁,S₂、确定步函数 step₁,step₂、谓词 V₁,V₂；φ.map 与一步交换，∀s,V₁s↔V₂(φ.map s)；s₀:S₁。 | 所有 t 的轨道经 φ 交换；源初态核 ↔ 映射初态核。 | 不需双射，也未构造现实跨物种映射；不蕴含体验相同或所有目标 OF 等价。 |
-| `E4.4` | `EvolutionaryWayDynamics.conscience_horizon_compression_bound`<br>[EvolutionaryWayDynamics.lean:L178](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L178) | `Std 3` | γ,gExt,gKey,penalty∈ℝ，T∈ℕ；0≤γ<1，0<gKey，gExt−gKey<penalty，1≤T。 | gExt−penalty<gKey；有限逐步惩罚后的抽取总收益严格低于永久基石收益，包括 γ=0。 | 惩罚每次抽取收取；充分而非必要界；不证明该惩罚自然产生。 |
-| `E5.1` | `EvolutionaryWay.alienation_by_proxy_override_reopens_collapse`<br>[EvolutionaryWayCore.lean:L1433](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1433) | `[]` | 自然数 cfg及生态参数；通道=true，rAction≤rPerceived，wC·harmSignal<wP·proxyGain；0<floor，renew<dExt，pool₀<floor+KΔ。 | configMode=extractor；非核且非指定 popTarget 的 OF。 | 单独隔离代理覆盖；无长期透支前提就不能推出灭绝。 |
-| `E5.2` | `EvolutionaryWay.alienation_by_scale_mismatch_blinds_ancestral_conscience`<br>[EvolutionaryWayCore.lean:L1464](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1464) | `[]` | 自然数 cfg及生态参数；通道=true，rPerceived<rAction，wP·proxyGain≤wC·harmSignal；0<floor，renew<dExt，pool₀<floor+KΔ。 | configMode=extractor；非核且非指定目标 OF。 | 这里无时间延迟变量；真实祖先环境不是形式前提。 |
-| `E5.3` | `EvolutionaryWay.alienation_by_sealed_feedback_silences_conscience`<br>[EvolutionaryWayCore.lean:L1493](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1493) | `[]` | 自然数 cfg及生态参数；通道=false，rAction≤rPerceived，wP·proxyGain≤wC·harmSignal；0<floor，renew<dExt，pool₀<floor+KΔ。 | configMode=extractor；非核且非指定目标 OF。 | 开关的选择规则已定义；不保证实际系统都按此响应。 |
-| `E5.4` | `EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy`<br>[EvolutionaryWayCore.lean:L1521](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1521) | `[]` | 任意自然数 cfg及生态参数、popTarget；0<floor≤pool₀，0<rKey，dKey≤renew<dExt，pool₀<floor+KΔ。 | U(cfg) ↔ 核；U(cfg) ⇒ OF。 | 穷尽性限于 configMode；多故障可并存；不蕴含现实异化只可能有三种。 |
-| `E5.5` | `EvolutionaryWay.de_alienation_recovery_requires_headroom`<br>[EvolutionaryWayCore.lean:L1583](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1583) | `[]` | tTurn,floor,renew,dExt,dKey,pool₀∈ℕ；0<floor，dKey≤renew<dExt。 | floor+tTurnΔ≤pool₀ ⇒ 恢复核；严格反向 ⇒ tTurn+1+m 池零且非核。 | 无余量时恢复规则也无力回天；吸收态模型。 |
-| `E5.6` | `EvolutionaryWayDynamics.quantitative_alienation_threshold_dichotomy`<br>[EvolutionaryWayDynamics.lean:L193](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L193) | `Std 3` | wP,wC,proxyExt,proxyKey,harmExt,harmKey 任意实数，无其他前提。 | 抽取效用严格较高 ↔ wPΔproxy>wCΔharm；基石效用弱较高 ↔ wPΔproxy≤wCΔharm。 | 无正权重假设；平局动作需另指定；不是实测心理参数规律。 |
-| `E5.7` | `EvolutionaryWayDynamics.de_alienation_continuous_headroom_window`<br>[EvolutionaryWayDynamics.lean:L208](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L208) | `Std 3` | r₀,floor,renew,dExt,dKey∈ℝ；tTurn∈ℕ；dKey≤renew<dExt。 | 时间过程 n↦n+1 初态0的 floor≤R(n) 核 ↔ tTurnΔ≤r₀−floor；该界 ⇒ ∀实t≥0安全；反向严格界 ⇒ R(tTurn)<floor。 | R 为 min/max 指定轨迹；后续回升不取消曾失守；转向时间不是任意实数参数。 |
-| `E5.8` | `EvolutionaryWayDynamics.anytime_alienation_monitoring_bridge`<br>[EvolutionaryWayDynamics.lean:L268](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L268) | `Std 3` | K:List Bool→FinDist Bool；p₀,α∈ℝ；0<α，0<p₀<1；∀h,(K h).w true≤p₀。 | 固定 ProbeSeparation：被动KL=0、两错之和1；主动正KL、两错各1/4、期望停止1且达到所列比值；合取任意有限T下e-process越界概率≤α。 | 探针与 K 未被识别成同一过程；不蕴含任意异化的一步检测；无任意可选 K 的无条件误报保证。 |
-| `E6.1` | `EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies`<br>[EvolutionaryWayCore.lean:L1765](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1765) | `[]` | upStream:ℕ→ℕ，drainMax,T∈ℕ 任意；对监测器的结论另要求 MonitorSound conePlantPremise conePlantUpObs m。 | 存在0..T相同的好／坏完整轨迹；好轨满足前提，坏轨T+1+k违反储备／breach／下降界合取；任意sound上游监测器此前不反驳且判u。 | 不假设监测器完备；有限平静不能认证永恒前提。 |
-| `E6.2` | `EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality`<br>[EvolutionaryWayCore.lean:L1791](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1791) | `[]` | D,V:Type；law:D→V→Prop，Target:V→Prop；ParamIndep law；law d v；¬Target v₀。 | ¬∀d′ v′,law d′ v′→Target v′。 | 需独立性、可满足性与反参数三项；非声称任何含规范前提的论证都不可能。 |
-| `E6.3` | `EvolutionaryWay.evolutionary_way_core_master_theorem`<br>[EvolutionaryWayCore.lean:L1808](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1808) | `[]` | 无外加前提的闭命题；所有数值、轨迹、配置写在声明中，详见§4.4及完整签名。 | (2,1,3,1,2,1,1,5)生态翻转；前2步平静后的扰动分离；反应式/先行式分离；陌生者不蕴含；1个好配置、3个异化配置；转向3/4步分离；前3步相同的防火墙轨迹对。 | 各投影有居住见证；并非全定理等价总括，也不是共同现实系统的联合经验验证。 |
-| `E6.4` | `EvolutionaryWayDynamics.evolutionary_way_dynamics_master_synthesis`<br>[EvolutionaryWayDynamics.lean:L275](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L275) | `Std 3` | K:List Bool→FinDist Bool；p₀,α,r₀,floor,renew,dKey∈ℝ；0<α，0<p₀<1，∀h,(K h).w true≤p₀；floor≤r₀，dKey≤renew。 | 数值折扣翻转；∀合法γ及T≥1的(2,1,2)惩罚压缩；预承诺核；diversePop(1,2,1/2,2)正且无界；monoPop(1,3,2)在t≥2零；5−2t在0<t<2失守；转向3步核、4步失守；代理数值严格优势；ProbeSeparation及AnytimeBound。 | 各模型的合取综合；没有联合闭环、实际数据 K 识别或普遍良知演化结论。 |
+| `E1.10` | `EvolutionaryWayDynamics.monoculture_vs_diverse_keystone_multiplicative_viability`<br>[EvolutionaryWayDynamics.lean:L113](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L113) | `Std 3` | mass,a,b,c∈ℝ，k∈ℕ；0<mass，1<b<a，0<c，1<b^k·c。 | 0<t<k 时 mass·b^t<monoPop；t≥k 单一型零；多样型每周期正，且 `∀ M : ℝ, ∃ n : ℕ, M < diversePop mass b c k n`。 | `k ≤ 1` 时平静期比较为空；`0 < c` 是建模域条件，已由其余乘子界推出。单一型在 k 致死为定义；b^k c≤1 不保证无界增长；无周期内 floor 安全结论。 |
+| `E2.1` | `EvolutionaryWay.reactive_post_hoc_selection_dies_on_single_biosphere`<br>[EvolutionaryWayCore.lean:L801](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L801) | `[]` | floor,renew,dExt,dKey,switchCost,pool₀,K∈ℕ；0<floor，renew<dExt，pool₀<floor+KΔ；初态 ⟨extractor,pool₀⟩。 | reactiveTrial 在 K+1+m 池零，非核且非资源目标 OF。 | 使用不可逆吸收模型；不是禁止所有前瞻自适应。 |
+| `E2.2` | `EvolutionaryWay.parallel_ensemble_vs_single_biosphere_separation`<br>[EvolutionaryWayCore.lean:L943](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L943) | `[]` | 任意自然数参数；0<floor≤pool₀，dKey≤renew<dExt，pool₀<floor+KΔ。 | 同一 reactiveTrial 的基石初轨永远安全；抽取初轨在 K+1+m 池零且非 OF。 | 两个独立初始化轨道；不提供耦合救援或真实多生物圈样本。 |
+| `E2.3` | `EvolutionaryWay.anticipatory_jiandao_preserves_single_biosphere`<br>[EvolutionaryWayCore.lean:L991](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L991) | `[]` | floor,renew,dExt,dKey,switchCost,pool₀∈ℕ；floor+switchCost≤pool₀，dKey≤renew；初态抽取。 | t+1 状态为 ⟨keystone,pool₀−switchCost+t(renew−dKey)⟩；核及资源目标 OF。 | 转换成本须有余量；先行策略被给定；严格正储备另需 `0 < floor`；无独立灭绝计数变量。 |
+| `E2.4` | `EvolutionaryWay.join_mediated_latency_overshoot_wall`<br>[EvolutionaryWayCore.lean:L1058](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1058) | `[]` | 任意 S′,Dist:Type，MediatedChainSpec S、AdaptiveMech M、δ:ℕ→Dist；ℓ=mediatedLatency S，R=S.reserve；初始时刻0、储备R+1。 | ℓ+1≤2R ⇒ hedgeLatchMech R 在真假两世界均∀t,d≥1；2R+1≤ℓ+1 ⇒ M 对两世界联合安全不可能。 | 正例用 Unit 扰动；任意 L 跳通过 S 给出；不是已知单世界控制失败，也无收敛结论。 |
+| `E2.5` | `EvolutionaryWayDynamics.precommit_reserve_closed_form`<br>[EvolutionaryWayDynamics.lean:L133](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L133) | `Std 3` | r₀,floor,renew,dKey∈ℝ；floor≤r₀，dKey≤renew。 | 离散迭代为 r₀+n(renew−dKey)；所有实数 t≥0 安全；资源确定性过程的核。 | 实际补充变化须另建模型；不说明如何识别或执行消耗帽。 |
+| `E2.6` | `EvolutionaryWayDynamics.fast_iteration_latency_overshoot_wall`<br>[EvolutionaryWayDynamics.lean:L161](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L161) | `Std 3` | r₀,floor,v,τ,renew,dKey∈ℝ；v>0，τ>0，floor≤r₀，r₀−floor<vτ，dKey≤renew。 | r₀−vτ<floor；∃0<t<τ 已失守；另给可持续帽轨道的闭式、连续安全及核。 | H=vτ 不由严格结论覆盖；两条轨道合取，不自动把实际透支改为安全。 |
+| `E3.1` | `EvolutionaryWay.infinite_horizon_selection_retains_clearer_over_dweller`<br>[EvolutionaryWayCore.lean:L1091](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1091) | `[]` | 固定 Clearing；任意 Pos、l:ℕ→Place→ℕ；WithheldLevels clearerPart web l；Unrestricted sig；p:Pos。 | 清场者闭包永受支持；永远活动只断言清场者自身；栖居者 n+2 起失支持且在闭包外；闭包 bounded Retains 成立而 sig,p 下失败。 | 无限等待不能看到无回传损失；是固定模型，不是所有生态网络如此。 |
+| `E3.2` | `EvolutionaryWay.retired_feeder_excluded_by_dynamic_dependence`<br>[EvolutionaryWayCore.lean:L1113](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1113) | `[]` | 任意 F,C,L:Flow F C,W:Web F C；Unrestricted sig，p≠h，T∈ℕ；∀t x c,T≤t→W.requires t x c→h∈L.present t→¬0<L.give t h c；∀t f,W.Admits(l′ t)t f→W.Admits(l t)t f∨(f=h∧T≤t)；某t有l′准入h且l不准入h。 | W.Retains (fun q s g => L.WithinFeedingFrom W s q g) p l l′；¬W.Retains sig p l l′。 | 没有历史供给假设；“退役”不是由此证明的生平；不可省略准入差异见证。 |
+| `E3.3` | `EvolutionaryWay.evolutionary_screening_paramIndep_of_uncoupled_stranger`<br>[EvolutionaryWayCore.lean:L1169](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1169) | `[]` | floor,rEgo,rKey,rStr∈ℕ；0<floor；floor≤rEgo、rKey、rStr。 | 任意策略核心永恒存续；保护策略保护；抽取在 rStr 步陌生池零且不保护；核心规律 ParamIndep，并不蕴含保护。 | 两策略均保持固定核心坐标；全状态的 strangerPool 可区分两者。 |
+| `E3.4` | `EvolutionaryWay.boundaries_decompose_exact_step_to_shengsheng`<br>[EvolutionaryWayCore.lean:L1242](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1242) | `[]` | 任意 F,Pos,rel,center,sig；∀g,∃q,WithinClosure rel (center q) g；∀p,SubTrue (Boundary rel (center p)) (SignificantWithin sig p)。 | Unrestricted ↔ 各立场局部 SubTrue 且 BoundaryInvariant；全体 BoundaryInvariant ↔ StandpointInvariant。 | 有覆盖与局部真实性前提；不是演化自动扩充边界的定理。 |
+| `E4.1` | `EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability`<br>[EvolutionaryWayCore.lean:L1281](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1281) | `[]` | InternalConscience c；批准基石且不批准抽取；自然数生态参数与 popTarget；floor≤pool₀，dKey≤renew，0<rKey。 | 初始选基石；所选生态过程为核且具有指定目标 OF。 | 信号正确性作为前提；不证明发生学、感受或先验道德。 |
+| `E4.2` | `EvolutionaryWay.conscience_selection_across_generations`<br>[EvolutionaryWayCore.lean:L1303](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1303) | `[]` | cGood 未异化；cMyopic 批准抽取；自然数参数；0<floor≤pool₀，0<rKey，dKey≤renew<dExt，pool₀<floor+KΔ。 | ∀m，在 K+1+m 短视种群零、好配置种群正且池≥floor。 | 不需 rKey<rExt；没有突变、遗传与频率收敛。 |
+| `E4.3` | `EvolutionaryWay.substrate_universal_conscience_simulation`<br>[EvolutionaryWayCore.lean:L1358](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1358) | `[]` | 任意类型 S₁,S₂、确定步函数 step₁,step₂、谓词 V₁,V₂；φ.map 与一步交换，∀s,V₁s↔V₂(φ.map s)；s₀:S₁。 | 所有 t 的轨道经 φ 交换；源初态核 ↔ 映射初态核。 | 模拟态射可以多对一，未构造现实跨物种映射；不蕴含体验相同或所有目标 OF 等价。 |
+| `E4.4` | `EvolutionaryWayDynamics.conscience_horizon_compression_bound`<br>[EvolutionaryWayDynamics.lean:L181](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L181) | `Std 3` | γ,gExt,gKey,penalty∈ℝ，T∈ℕ；0≤γ<1，0<gKey，gExt−gKey<penalty，1≤T。 | gExt−penalty<gKey；有限逐步惩罚后的抽取总收益严格低于永久基石收益，包括 γ=0。 | 惩罚每次抽取收取；充分而非必要界；不证明该惩罚自然产生。 |
+| `E5.1` | `EvolutionaryWay.alienation_by_proxy_override_reopens_collapse`<br>[EvolutionaryWayCore.lean:L1448](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1448) | `[]` | 自然数 cfg及生态参数；通道=true，rAction≤rPerceived，wC·harmSignal<wP·proxyGain；0<floor，renew<dExt，pool₀<floor+KΔ。 | configMode=extractor；非核且非指定 popTarget 的 OF。 | 以开放通道和足够半径隔离代理覆盖；无长期透支前提就不能推出灭绝。 |
+| `E5.2` | `EvolutionaryWay.alienation_by_scale_mismatch_blinds_ancestral_conscience`<br>[EvolutionaryWayCore.lean:L1480](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1480) | `[]` | 自然数 cfg及生态参数；通道=true，rPerceived<rAction，wP·proxyGain≤wC·harmSignal；0<floor，renew<dExt，pool₀<floor+KΔ。 | configMode=extractor；非核且非指定目标 OF。 | `hWeight` 控制权重正常以隔离尺度故障；这里无时间延迟变量；真实祖先环境不是形式前提。 |
+| `E5.3` | `EvolutionaryWay.alienation_by_sealed_feedback_silences_conscience`<br>[EvolutionaryWayCore.lean:L1512](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1512) | `[]` | 自然数 cfg及生态参数；通道=false，rAction≤rPerceived，wP·proxyGain≤wC·harmSignal；0<floor，renew<dExt，pool₀<floor+KΔ。 | configMode=extractor；非核且非指定目标 OF。 | `hRad` 与 `hWeight` 控制覆盖与权重正常以隔离通道关闭；开关的选择规则已定义；不保证实际系统都按此响应。 |
+| `E5.4` | `EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy`<br>[EvolutionaryWayCore.lean:L1540](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1540) | `[]` | 任意自然数 cfg及生态参数、popTarget；0<floor≤pool₀，0<rKey，dKey≤renew<dExt，pool₀<floor+KΔ。 | U(cfg) ↔ 核；U(cfg) ⇒ OF。 | 穷尽性限于 configMode；多故障可并存；不蕴含现实异化只可能有三种。 |
+| `E5.5` | `EvolutionaryWay.de_alienation_recovery_requires_headroom`<br>[EvolutionaryWayCore.lean:L1600](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1600) | `[]` | tTurn,floor,renew,dExt,dKey,pool₀∈ℕ；0<floor，dKey≤renew<dExt。 | floor+tTurnΔ≤pool₀ ⇒ 恢复核；严格反向 ⇒ tTurn+1+m 池零且非核。 | 无余量时恢复规则也无力回天；吸收态模型。 |
+| `E5.6` | `EvolutionaryWayDynamics.quantitative_alienation_threshold_dichotomy`<br>[EvolutionaryWayDynamics.lean:L196](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L196) | `Std 3` | wP,wC,proxyExt,proxyKey,harmExt,harmKey 任意实数，无其他前提。 | 抽取效用严格较高 ↔ wPΔproxy>wCΔharm；基石效用弱较高 ↔ wPΔproxy≤wCΔharm。 | 无正权重假设；平局动作需另指定；不是实测心理参数规律。 |
+| `E5.7` | `EvolutionaryWayDynamics.de_alienation_continuous_headroom_window`<br>[EvolutionaryWayDynamics.lean:L214](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L214) | `Std 3` | r₀,floor,renew,dExt,dKey∈ℝ；tTurn∈ℕ；dKey≤renew<dExt。 | 时间过程 n↦n+1 初态0的 floor≤R(n) 核 ↔ tTurnΔ≤r₀−floor；该界 ⇒ ∀实t≥0安全；反向严格界 ⇒ R(tTurn)<floor。 | `0 ≤ t` 限定建模时间域，代数下界证明无需它；R 为 min/max 指定轨迹；后续回升不取消曾失守；转向时间不是任意实数参数。 |
+| `E5.8` | `EvolutionaryWayDynamics.anytime_alienation_monitoring_bridge`<br>[EvolutionaryWayDynamics.lean:L274](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L274) | `Std 3` | K:List Bool→FinDist Bool；p₀,α∈ℝ；0<α，0<p₀<1；∀h,(K h).w true≤p₀。 | 固定 ProbeSeparation：被动KL=0、两错之和1；主动正KL、两错各1/4、期望停止1且达到所列比值；合取任意有限T下e-process越界概率≤α。 | 探针与 K 未被识别成同一过程；不蕴含任意异化的一步检测；无任意可选 K 的无条件误报保证。 |
+| `E6.1` | `EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies`<br>[EvolutionaryWayCore.lean:L1785](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1785) | `[]` | upStream:ℕ→ℕ，drainMax,T∈ℕ 任意；对监测器的结论另要求 MonitorSound conePlantPremise conePlantUpObs m。 | 存在好／坏完整轨迹，满足 `(∀ t, conePlantUpObs (trGood t) = upStream t) ∧ (∀ t, conePlantUpObs (trBad t) = upStream t)`，且在 0..T 完整状态相同；好轨满足前提，坏轨T+1+k违反储备／breach／下降界合取；任意sound上游监测器此前不反驳且判u。 | 不假设监测器完备；有限平静不能认证永恒前提。 |
+| `E6.2` | `EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality`<br>[EvolutionaryWayCore.lean:L1874](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1874) | `[]` | D,V:Type；law:D→V→Prop，Target:V→Prop；ParamIndep law；law d v；¬Target v₀。 | ¬∀d′ v′,law d′ v′→Target v′。 | 需独立性、可满足性与反参数三项；非声称任何含规范前提的论证都不可能。 |
+| `E6.3` | `EvolutionaryWay.evolutionary_way_core_master_theorem`<br>[EvolutionaryWayCore.lean:L1891](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1891) | `[]` | 无外加前提的闭命题；所有数值、轨迹、配置写在声明中，详见§4.4及完整签名。 | (2,1,3,1,2,1,1,5)生态翻转；前2步平静后的扰动分离；反应式/先行式分离；陌生者不蕴含；1个好配置、3个异化配置；转向3/4步分离；前3步相同的防火墙轨迹对。 | 各投影有居住见证；并非全定理等价总括，也不是共同现实系统的联合经验验证。 |
+| `E6.4` | `EvolutionaryWayDynamics.evolutionary_way_dynamics_master_synthesis`<br>[EvolutionaryWayDynamics.lean:L281](../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L281) | `Std 3` | K:List Bool→FinDist Bool；p₀,α,r₀,floor,renew,dKey∈ℝ；0<α，0<p₀<1，∀h,(K h).w true≤p₀；floor≤r₀，dKey≤renew。 | 数值折扣翻转；∀合法γ及T≥1的(2,1,2)惩罚压缩；预承诺核；diversePop(1,2,1/2,2)正且无界；monoPop(1,3,2)在t≥2零；`∃ t : ℝ, 0 < t ∧ t < 2 ∧ 5 - 2 * t < 2`；转向3步核、4步失守；代理数值严格优势；ProbeSeparation及AnytimeBound。 | 各模型的合取综合；没有联合闭环、实际数据 K 识别或普遍良知演化结论。 |
 
 表的机器核验范围是唯一编号、声明名、完整签名、文件和行号、公理谱、收据及源码摘要、禁用证明占位词和本地链接。中文前提／结论解释的语义忠实度与文献的实验解释仍需读者及独立同行评审；字符串一致不替代语义审稿。核验脚本和全部本地命令见 [README](README.md)。
 

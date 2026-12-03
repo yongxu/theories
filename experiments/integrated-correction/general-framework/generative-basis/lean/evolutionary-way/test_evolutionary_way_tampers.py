@@ -10,9 +10,12 @@ self-proving identical-render implicit-instance swap on `EvolutionaryWayDynamics
 from __future__ import annotations
 
 from pathlib import Path
+import re
+from subprocess import CompletedProcess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 
@@ -20,6 +23,32 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import check_evolutionary_way as checker  # noqa: E402
+
+
+CORE = "EvolutionaryWayCore"
+DYNAMICS = "EvolutionaryWayDynamics"
+
+
+def audit_const(name, pin, *, kind="theorem", has_range=False, induct=False,
+                definition=False, referenced=False, field=False):
+    parent, levels, pretty, expr, axioms = pin
+    flags = (has_range, induct, definition, referenced, False, False, False, field)
+    return "\t".join(("AUDIT_CONST", kind, name, *(str(flag).lower() for flag in flags),
+                      parent, levels, ",".join(axioms), pretty, expr))
+
+
+def mock_audit(module, lines, *, expected_theorems=frozenset(), **policy):
+    """Exercise the real audit parser and policy with only the two Lean processes replaced."""
+    compiled = CompletedProcess([], 0, stdout="", stderr="")
+    audited = CompletedProcess([], 0, stdout="\n".join(lines), stderr="")
+    with patch.object(checker, "run_lean_cmd", side_effect=[compiled, audited]):
+        return checker.compile_and_audit_module(
+            Path(module + ".lean"), module,
+            allowed_authored=frozenset() if module == CORE else checker.STANDARD_AXIOMS,
+            allowed_compiler=frozenset({"propext"}) if module == CORE else checker.STANDARD_AXIOMS,
+            forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS if module == CORE else checker.DYNAMICS_FORBIDDEN_IMPORTS,
+            expected_theorems=expected_theorems, **policy,
+        )
 
 
 class TestEvolutionaryWayTampers(unittest.TestCase):
@@ -150,67 +179,69 @@ class TestEvolutionaryWayTampers(unittest.TestCase):
         for kind in ("ctor", "recursor"):
             self.assertTrue(helper("T.mk", kind, False, True, False))
             self.assertFalse(helper("T.mk", kind, True, True, False))
-        self.assertTrue(helper("T.mk.injEq", "theorem", False, True, False))
-        self.assertFalse(helper("T.mk.injEq", "theorem", True, True, False))
-        self.assertFalse(helper("T.mk.injEq", "theorem", False, False, True))
-
-        # Core allows ZERO equation helpers and ZERO aux proofs.
-        self.assertEqual(checker.PINNED_EQ_HELPER_INVENTORY["EvolutionaryWayCore"], {})
-        self.assertEqual(checker.PINNED_AUX_PROOF_INVENTORY["EvolutionaryWayCore"], {})
+        for suffix in (".inj", ".sizeOf_spec", ".noConfusion"):
+            self.assertTrue(helper("T.mk" + suffix, "theorem", False, True, False, CORE))
+        self.assertFalse(helper("T.mk.injEq", "theorem", False, True, False, CORE))
+        self.assertEqual(checker.PINNED_EQ_HELPER_INVENTORY[CORE], {})
+        self.assertEqual(checker.PINNED_AUX_PROOF_INVENTORY[CORE], {})
         for suffix in checker.DEF_EQ_SUFFIXES:
-            self.assertFalse(
-                helper(
-                    "EvolutionaryWay.f" + suffix, "theorem", False, False, True,
-                    mod_name="EvolutionaryWayCore", parent_user="EvolutionaryWay.f",
-                    level_params="", pretty_type="Eq.{1} True True", kernel_expr='C("True",[])',
-                )
-            )
+            self.assertFalse(helper("EvolutionaryWay.f" + suffix, "theorem", False, False, True, CORE))
 
-        # Dynamics pins exact (parent, lps, pretty_type, kernel_expr) including Real.instSub & Real.instDivInvMonoid:
-        pinned_mod = "EvolutionaryWayDynamics"
-        pinned_name = "EvolutionaryWayDynamics.V_key.eq_1"
-        pinned_parent, pinned_lps, pinned_ty, pinned_kexpr = checker.PINNED_EQ_HELPER_INVENTORY[pinned_mod][pinned_name]
-        self.assertIn('C("Real.instSub",[])', pinned_kexpr)
-        self.assertIn('C("Real.instDivInvMonoid",[])', pinned_kexpr)
-        self.assertTrue(
-            helper(
-                pinned_name, "theorem", False, False, True,
-                mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
-            )
-        )
-        # Same pretty_type, different implicit Sub instance in kernel_expr -> MUST be rejected!
-        alt_kexpr = pinned_kexpr.replace('C("Real.instSub",[])', 'C("EvolutionaryWayDynamics.badRealSub",[])', 1)
-        self.assertNotEqual(alt_kexpr, pinned_kexpr)
-        self.assertFalse(
-            helper(
-                pinned_name, "theorem", False, False, True,
-                mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=alt_kexpr,
-            )
-        )
-        # Wrong module, wrong parent, wrong level_params, decl_range, or unlisted aux proof -> rejected:
-        self.assertFalse(
-            helper(
-                pinned_name, "theorem", False, False, True,
-                mod_name="EvolutionaryWayCore", parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
-            )
-        )
-        self.assertFalse(
-            helper(
-                pinned_name, "theorem", True, False, True,
-                mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
-            )
-        )
-        self.assertFalse(
-            checker.is_pinned_aux_proof(
-                "EvolutionaryWayDynamics", "EvolutionaryWayDynamics.AnytimeBound._proof_1",
-                "theorem", False, True, True, "EvolutionaryWayDynamics.AnytimeBound",
-                "", "Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} 1 1)", 'C("Bogus",[])', ["propext"],
-            )
-        )
+        name = "EvolutionaryWay.BiosphereState.mk.injEq"
+        pin = checker.PINNED_INDUCT_PROPEXT_INVENTORY[CORE][name]
+        self.assertTrue(helper(name, "theorem", False, True, False, CORE, *pin))
+        self.assertFalse(helper(name, "theorem", False, False, False, CORE, *pin))
+        self.assertFalse(helper(name, "theorem", True, True, False, CORE, *pin))
+        parent, levels, pretty, expr, axs = pin
+        for tampered_name, tampered_pin in (
+            ("T.mk.injEq", pin),
+            (name, ("Wrong.mk", levels, pretty, expr, axs)),
+            (name, (parent, levels, pretty, 'C(S(A,"True"),[])', axs)),
+            (name, (parent, levels, pretty, expr, [])),
+        ):
+            with self.subTest(name=tampered_name, parent=tampered_pin[0], axioms=tampered_pin[-1]):
+                self.assertFalse(helper(tampered_name, "theorem", False, True, False, CORE, *tampered_pin))
+                if tampered_pin[-1]:
+                    row = audit_const(tampered_name, tampered_pin, induct=True)
+                    with self.assertRaisesRegex(RuntimeError, r"Disallowed axioms.*propext.*" + re.escape(tampered_name)):
+                        mock_audit(CORE, [row])
+
+        name = "EvolutionaryWayDynamics.V_key.eq_1"
+        pin = checker.PINNED_EQ_HELPER_INVENTORY[DYNAMICS][name]
+        parent, levels, pretty, expr, axs = pin
+        instance = 'C(S(S(A,"Real"),"instSub"),[])'
+        self.assertIn(instance, expr)
+        self.assertIn('C(S(S(A,"Real"),"instDivInvMonoid"),[])', expr)
+        self.assertTrue(helper(name, "theorem", False, False, True, DYNAMICS, *pin))
+        self.assertFalse(helper(name, "theorem", False, False, True, CORE, *pin))
+        self.assertFalse(helper(name, "theorem", True, False, True, DYNAMICS, *pin))
+        # A single string component containing a dot differs from two components.
+        for tampered in (
+            (parent, levels, pretty, expr.replace(instance, 'C(S(A,"Real.instSub"),[])'), axs),
+            (parent, levels, pretty, expr.replace(instance, 'C(S(S(A,"Real"),"badSub"),[])'), axs),
+            (parent, levels, pretty, expr, []),
+        ):
+            self.assertFalse(helper(name, "theorem", False, False, True, DYNAMICS, *tampered))
+
+        name = "EvolutionaryWayDynamics.AnytimeBound._proof_1"
+        parent, levels, pretty, expr, axs = checker.PINNED_AUX_PROOF_INVENTORY[DYNAMICS][name]
+        self.assertIn('C(S(S(A,"Nat"),"AtLeastTwo"),[])', expr)
+        args = (DYNAMICS, name, "theorem", False, True)
+        self.assertTrue(checker.is_pinned_aux_proof(*args, True, parent, levels, pretty, expr, axs))
+        self.assertFalse(checker.is_pinned_aux_proof(*args, False, parent, levels, pretty, expr, axs))
+        self.assertFalse(checker.is_pinned_aux_proof(*args, True, parent, levels, pretty, expr, []))
+        self.assertFalse(checker.is_pinned_aux_proof(*args, True, parent, levels, pretty, expr + "x", axs))
+
+        name = "EvolutionaryWay.SubstrateMorphism.comm"
+        pin = checker.PINNED_STRUCT_PROJ_INVENTORY[CORE][name]
+        metadata = dict(has_range=True, induct=True, field=True)
+        receipt = mock_audit(CORE, [audit_const(name, pin, **metadata)])
+        self.assertEqual(receipt["struct_prop_projections"], {name: []})
+        for flag in metadata:
+            with self.subTest(missing_flag=flag):
+                row = audit_const(name, pin, **{**metadata, flag: False})
+                with self.assertRaisesRegex(RuntimeError, "Unexpected authored theorems.*" + re.escape(name)):
+                    mock_audit(CORE, [row])
 
     def test_11_rejects_programmatic_run_elab_proof_injection(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_es1_tamper_") as td:
@@ -367,6 +398,83 @@ class TestEvolutionaryWayTampers(unittest.TestCase):
                         forbidden_imports=checker.DYNAMICS_FORBIDDEN_IMPORTS,
                         expected_theorems=frozenset(),
                     )
+
+
+    def test_13_rejects_missing_pinned_inventories_and_exact_axiom_mismatch(self) -> None:
+        families = (
+            ("equation helpers", checker.PINNED_EQ_HELPER_INVENTORY, dict(definition=True)),
+            ("auxiliary proofs", checker.PINNED_AUX_PROOF_INVENTORY, dict(definition=True, referenced=True)),
+            ("structure projections", checker.PINNED_STRUCT_PROJ_INVENTORY, dict(has_range=True, induct=True, field=True)),
+            (".mk.injEq helpers", checker.PINNED_INDUCT_PROPEXT_INVENTORY, dict(induct=True)),
+        )
+        for module, counts in ((CORE, (0, 0, 2, 8)), (DYNAMICS, (3, 3, 0, 0))):
+            expected_axioms = frozenset() if module == CORE else checker.STANDARD_AXIOMS
+            policy = dict(enforce_pinned_inventories=True, expected_theorem_axioms=expected_axioms,
+                          expected_theorems=frozenset({"t"}))
+            ordinary = ("", "", "", "", [])
+            theorem_pin = ("", "", "True", 'C(S(A,"True"),[])', sorted(expected_axioms))
+            rows = {
+                "sourceDef": audit_const("sourceDef", ordinary, kind="def", has_range=True),
+                "_sizeOf_1": audit_const("_sizeOf_1", ordinary, kind="def"),
+                "t": audit_const("t", theorem_pin, has_range=True),
+            }
+            for family, inventory, flags in families:
+                for name, pin in inventory[module].items():
+                    rows[name] = audit_const(name, pin, **flags)
+            receipt = mock_audit(module, rows.values(), **policy)
+            self.assertEqual(tuple(receipt[key] for key in (
+                "pinned_eq_helper_count", "pinned_aux_proof_count", "struct_prop_projection_count",
+                "pinned_induct_propext_count")), counts)
+            self.assertEqual(receipt["source_authored_defs_and_types"], {"sourceDef": []})
+            self.assertEqual(receipt["generated_non_helper_constants"], {"_sizeOf_1": []})
+            self.assertEqual(receipt["authored_theorems"], {"t": sorted(expected_axioms)})
+            for family, inventory, _ in families:
+                for name in inventory[module]:
+                    with self.subTest(module=module, missing=name):
+                        incomplete = [row for key, row in rows.items() if key != name]
+                        message = f"Pinned {family} mismatch in {module}.lean: missing={[name]}"
+                        with self.assertRaisesRegex(RuntimeError, re.escape(message)):
+                            mock_audit(module, incomplete, **policy)
+            if module == DYNAMICS:
+                rows["t"] = audit_const("t", (*theorem_pin[:4], []), has_range=True)
+                with self.assertRaisesRegex(RuntimeError, r"Theorem axiom mismatch for t: expected .*propext.*got \[\]"):
+                    mock_audit(module, rows.values(), **policy)
+
+    def test_14_frozen_path_and_es1_boundary_enforcement(self) -> None:
+        lean = "experiments/integrated-correction/general-framework/generative-basis/lean/"
+        authorized = {
+            lean + "evolutionary-way/EvolutionaryWayCore.lean",
+            "papers/evolution-selecting-the-way-and-conscience/README.md",
+        }
+        self.assertEqual(checker.validate_changed_paths(authorized), sorted(authorized))
+        frozen = (
+            lean + "becoming/Becoming/PremiseRecognition.lean",
+            "_process/FOUNDATION-FREEZE-v1.json", lean + "lakefile.toml", "papers/CATALOG.json",
+            lean + "operational-space/README.md", lean + "quantum-operator-layer/README.md",
+            lean + "periphery-manifest.json", lean + "lean-architecture.json", "papers/README.md",
+            *(lean + package + "/README.md" for package in
+              ("affective-attractors", "cognitive-attractors", "interconnected-becoming")),
+        )
+        outside = ("theories/becoming/ONE-PAGE.md", lean + "evolutionary-way-other/test.py",
+                   "papers/evolution-selecting-the-way-and-conscience-old/README.md")
+        for paths, reason in ((frozen, "Frozen paths modified"), (outside, "Paths outside ES1 allowlist")):
+            for path in paths:
+                with self.subTest(changed=path):
+                    with self.assertRaisesRegex(RuntimeError, re.escape(f"{reason}: {[path]}")):
+                        checker.validate_changed_paths(authorized | {path})
+
+        roots = checker.CORE_ALLOWED_IMPORT_ROOTS
+        for tag in ("AUDIT_IMPORT", "AUDIT_TRANS_IMPORT"):
+            allowed = [f"{tag}\t{root}.Example" for root in roots]
+            mock_audit(CORE, allowed, allowed_import_roots=roots)
+            for root in ("GenerativeViability", "BecomingExtra"):
+                module = root + ".Example"
+                with self.subTest(tag=tag, module=module):
+                    message = f"Disallowed transitive import root {root!r} ({module!r}) in {CORE}.lean"
+                    with self.assertRaisesRegex(RuntimeError, re.escape(message)):
+                        mock_audit(CORE, [*allowed, f"{tag}\t{module}"], allowed_import_roots=roots)
+            with self.assertRaisesRegex(RuntimeError, r"Kernel-reported forbidden .* import 'Mathlib.Example'"):
+                mock_audit(CORE, [f"{tag}\tMathlib.Example"], allowed_import_roots=roots | {"Mathlib"})
 
 
 if __name__ == "__main__":

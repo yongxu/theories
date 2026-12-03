@@ -2,13 +2,17 @@
 
 > **Local-manuscript notice (AGENTS.md Rules 5 and 7):** This manuscript remains on Ren's local Mac. It has not been pushed, submitted, or sent out. No new license is granted here. Project authorship and the commons statement are centralized in [COMMONS.md](../../COMMONS.md).
 
-[paper-zh.md](paper-zh.md) is the Chinese interdisciplinary manuscript: horizon-gated ecological selection, two limits of blind selection, conscience compression, three modeled alienation channels, balanced literature, and prospective EC / E1–E4 tests. Coordination is recorded on the durable [workboard](../../_process/BECOMING-WORKBOARD.md).
+[paper-zh.md](paper-zh.md) is the Chinese interdisciplinary manuscript: horizon-gated ecological selection, two limits of blind selection, conscience compression, three modeled alienation channels, balanced literature, and prospective EC / E1–E4 tests. Row `ES1` records coordination on the durable [workboard](../../_process/BECOMING-WORKBOARD.md).
 
-[citations.json](citations.json) pins 36 core public theorems, with complete normalized signatures, exact source lines and axiom lists: 25 zero-axiom Core anchors and 11 Dynamics anchors with exactly `Classical.choice`, `Quot.sound`, `propext`. The package totals are 39 public / 45 authored theorems, including three public orbit helpers and six private Core helpers. Compiler-generated helpers are separately reported in the original receipt.
+The ledger covers 36 public theorems. Core contributes 25 anchors plus three public orbit lemmas and six private helpers. All 34 authored Core theorems (28 public + 6 private) and both verified `SubstrateMorphism` structure-field projections (`comm`, `viable_iff`) have exactly `[]` axioms. E4.3, `substrate_universal_conscience_simulation`, proves orbit commutation and viability-kernel equivalence for a faithful step-and-viability simulation. Its map may be many-to-one. [Citation ledger](citations.json)
+
+`EvolutionaryWayCore.lean` directly imports `Becoming.*` modules and `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`. The former `GenerativeViability.Core` import was removed. The upstream checker restricts transitive import roots to the seven-root allowlist `{Becoming, ConstructiveSynthesis, GenerativeCore, Init, InquirySufficiency, RelationalRenewal, Std}`. The closure contains zero imports from `Mathlib`, `QuantumOperatorLayer`, `UniversalKernel`, or `GenerativeViability`.
+
+The eight pinned Core `.mk.injEq` helpers each use `[propext]`. The upstream audit checks their kernel types by structural `Expr` modulo alpha-equivalence and `.mdata` payloads, with structural `Name` encoding. Each of the 11 authored Dynamics theorems has exactly `{Classical.choice, Quot.sound, propext}`. Its three pinned `.eq_1` helpers use the same three axioms and its three pinned `._proof_*` auxiliary proofs use `[propext]` each. `total_source_authored_declarations = 128` counts 45 theorems, 81 source definitions and types, and two structure-field projections. `total_env_non_helper_constants = 202` also includes 74 generated constants, among them `_sizeOf_*` declarations and matchers.
 
 [verify_citations.py](verify_citations.py) and [test_verify_citations.py](test_verify_citations.py) use only Python's standard library, work under `-O`, and invoke neither Lean nor Lake. Both verifier modes enforce exact lines. They check the pinned receipt bytes and flags, both live source hashes, all anchor identities/signatures/axioms, the six-column §8 table, prohibited Lean tokens outside comments/strings, zero Python assertion statements, and relative file links in all manuscript and companion Markdown. Header signatures end immediately before the outer `:=` or equation `|`, retaining nested `let ... :=` assignments. All manifest paths are repository-root-relative.
 
-The verifier checks consistency with an existing machine-check receipt; it does not recompile proof terms, re-audit the entire imported source closure, prove Chinese prose faithful, or validate empirical claims. Literature interpretation and independent blind cross-model review remain separate. See [companion/REFEREE-AUDIT-LOG.md](companion/REFEREE-AUDIT-LOG.md) for receipts, digests, scope and review status. EC experiments are prospective local protocols; no empirical results or external registration are claimed.
+The paper verifier compares the manuscript and ledger with the pinned upstream receipt. Semantic review of the Chinese text and assessment of the prospective EC protocols remain separate. The referee log records the Round 1 REVISE decision and the changes prepared for Round 2. [Referee audit log](companion/REFEREE-AUDIT-LOG.md)
 
 Run from the repository root:
 
@@ -26,6 +30,7 @@ if count:
     raise RuntimeError(f'{count} bare assertion statements')
 print('bare_asserts=0; files=2')
 PY
+git diff --check
 ```
 
 The first two commands also check every relative Markdown file link in `*.md` and `companion/*.md`. `--gate` emits collection-compatible JSON including `status`, `python_optimize`, `citations_verified`, `verified_anchors`, both axiom counts and `receipt_sha256`.
@@ -33,7 +38,7 @@ The first two commands also check every relative Markdown file link in `*.md` an
 Pinned upstream receipt SHA-256:
 
 ```text
-bb85de7590d2b12ca5a29e8729fe68ccacd07fd4fd331610b016ea7b872d8d96
+68d3e1b039c176aac0c09e9ce5882aa236cdcc61698c1edb7f65f76e953f1616
 ```
 
-All work in this directory is local and preparatory to independent review; registration in the collection and integration elsewhere are outside this task's scope.
+The revised manuscript and prospective protocols are local to Row `ES1`.

@@ -66,7 +66,7 @@ class CitationTests(unittest.TestCase):
     def check_manifest_tamper(self, change, message):
         data = deepcopy(json.loads(vc.CITATIONS_PATH.read_text()))
         change(data)
-        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+        with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'citations.json'
             path.write_text(json.dumps(data))
             with patch.object(vc, 'CITATIONS_PATH', path):
@@ -83,7 +83,7 @@ class CitationTests(unittest.TestCase):
         self.check_manifest_tamper(lambda d: d.update(receipt_sha256='0' * 64), 'Manifest receipt mismatch')
 
     def test_live_receipt_byte_tamper(self):
-        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+        with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'receipt.json'
             path.write_bytes(vc.RECEIPT_PATH.read_bytes() + b'\n')
             with patch.object(vc, 'RECEIPT_PATH', path):
@@ -104,7 +104,7 @@ class CitationTests(unittest.TestCase):
         raw = vc.PAPER_PATH.read_text()
         a = json.loads(vc.CITATIONS_PATH.read_text())['anchors'][0]
         changed = raw.replace(f"{a['module']}.lean:L{a['line']}", f"{a['module']}.lean:L1")
-        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+        with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'paper.md'
             path.write_text(changed)
             with patch.object(vc, 'PAPER_PATH', path):
@@ -114,11 +114,12 @@ class CitationTests(unittest.TestCase):
             vc.parse_paper_audit_table('| `E1.1` | x | y | z | a | b | extra |')
 
     def test_broken_relative_link(self):
-        with tempfile.TemporaryDirectory(prefix='citation-test-', dir=HERE) as td:
+        with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'links.md'
             path.write_text('[missing](does-not-exist.md)\n')
-            with self.assertRaisesRegex(RuntimeError, 'Broken relative link'):
-                vc.verify_markdown_links(path)
+            with patch.object(vc, 'REPO_ROOT', path.parent.resolve()):
+                with self.assertRaisesRegex(RuntimeError, 'Broken relative link'):
+                    vc.verify_markdown_links(path)
 
 
 if __name__ == '__main__':

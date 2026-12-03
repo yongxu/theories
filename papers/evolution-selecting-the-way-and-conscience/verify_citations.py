@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 LEAN_REL = 'experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way'
 RECEIPT_REL = LEAN_REL + '/evolutionary-way-verification.json'
-RECEIPT_SHA256 = 'bb85de7590d2b12ca5a29e8729fe68ccacd07fd4fd331610b016ea7b872d8d96'
+RECEIPT_SHA256 = '68d3e1b039c176aac0c09e9ce5882aa236cdcc61698c1edb7f65f76e953f1616'
 RECEIPT_PATH = REPO_ROOT / RECEIPT_REL
 CITATIONS_PATH = HERE / 'citations.json'
 PAPER_PATH = HERE / 'paper-zh.md'
@@ -41,7 +41,7 @@ GROUP_NAMES = (
      'evolutionary_screening_paramIndep_of_uncoupled_stranger',
      'boundaries_decompose_exact_step_to_shengsheng'),
     ('evolved_conscience_internalizes_long_horizon_viability',
-     'conscience_selection_across_generations', 'substrate_universal_conscience_isomorphism',
+     'conscience_selection_across_generations', 'substrate_universal_conscience_simulation',
      'conscience_horizon_compression_bound'),
     ('alienation_by_proxy_override_reopens_collapse',
      'alienation_by_scale_mismatch_blinds_ancestral_conscience',
@@ -208,6 +208,8 @@ def verify() -> dict:
             and receipt.get('row') == 'ES1', 'Receipt identity/schema')
     require(receipt.get('toolchain') == 'leanprover/lean4:v4.30.0-rc2', 'Receipt toolchain')
     require((receipt['total_public_theorems'], receipt['total_authored_theorems']) == (39, 45), 'Receipt theorem counts')
+    require(receipt['total_source_authored_declarations'] == 128, 'Source-authored declaration count')
+    require(receipt['total_env_non_helper_constants'] == 202, 'Environment non-helper constant count')
     sources = {}
     for module, public, authored, axioms in (
         ('EvolutionaryWayCore', 28, 34, []), ('EvolutionaryWayDynamics', 11, 11, STANDARD_AXIOMS)):

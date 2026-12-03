@@ -11,18 +11,17 @@ Audits:
    `notation`, `app_unexpander`, `app_delab`).
 3. Unmodified `.olean` compilation under `leanprover/lean4:v4.30.0-rc2` (`-j2`, 0 errors, 0 warnings).
 4. Full Lean kernel `Environment` audit via `Lean.collectAxioms`, `env.getModuleIdxFor?`,
-   **transitive** `env.header.moduleData` DFS traversal (forbidding `Mathlib`/`QuantumOperatorLayer`/
-   `UniversalKernel` anywhere in Core's transitive import closure; forbidding `QuantumOperatorLayer`
-   anywhere in Dynamics's closure), `Lean.isExtern`, `Lean.Compiler.getImplementedBy?`, `isUnsafe`,
-   and strict non-source-ranged inductive-parent / independently reviewed pinned equation-helper and
-   auxiliary-proof inventories matching `(mod_name, name, parent_user, level_params,
-   readable_pretty_type, alpha_canonical_kernel_expr_encoding)`. The structural encoding walks
-   `ti.type : Lean.Expr` directly, retaining every application argument (including implicit
-   typeclass instances such as `Real.instAdd`, `Real.instSub`, `Real.instDivInvMonoid`), fully
-   qualified constant name, binder info, de Bruijn index, literal, projection, `letE` nonDep flag,
-   metadata wrapper (omitting payload), and universe level. Core restricts `[propext]` compiler
-   allowance strictly to `parent_is_induct` + `.mk.injEq`.
-5. Frozen-path integrity check against `main` (NUL-delimited paths, including renames).
+   and a traversal of the direct and transitive imports against Core's allowed roots and
+   each module's forbidden imports. Every constant is checked for unsafe implementations,
+   externs, and implemented-by attributes. Authored theorems have exact axiom sets.
+   Four inventories pin equation helpers, extracted proofs, structure field projections,
+   and Core's eight compiler-generated `.mk.injEq` helpers that may use `propext`.
+   Each pin checks the parent, level parameters, normalized pretty type, structural kernel
+   `Expr` encoding, and axioms. The encoding serializes `Name` structurally and compares
+   expressions modulo alpha-equivalence (omitting non-semantic binder names) and `.mdata`
+   payloads. It retains `.mdata` wrappers (0 such nodes appear in live types), implicit
+   arguments, binder info, de Bruijn indices, literals, projections, let flags, and levels.
+5. Frozen-path and ES1 allowlist checks against `main` and the working tree, including renames.
 6. Execution of `test_evolutionary_way_tampers.py` under `-O` unless `--skip-tampers` is passed.
 7. Supports `--check-only` to validate live sources against the committed receipt WITHOUT overwriting
    `utc` (keeping `verify_citations.py`'s `receipt_sha256` invariant intact across reproduction runs).
@@ -72,20 +71,30 @@ FORBIDDEN_TOKENS = (
     r"\bapp_unexpander\b",
     r"\bapp_delab\b",
 )
+CORE_ALLOWED_IMPORT_ROOTS = frozenset({
+    "Becoming", "ConstructiveSynthesis", "GenerativeCore", "Init", "InquirySufficiency",
+    "RelationalRenewal", "Std",
+})
 CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel")
 DYNAMICS_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer",)
 FROZEN_PREFIXES = (
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
     "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
     "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
     "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/",
+    "_process/FOUNDATION-FREEZE-v1.json",
     "papers/CATALOG.json",
     "papers/README.md",
+)
+
+ALLOWED_ES1_PREFIXES = (
+    "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/",
+    "papers/evolution-selecting-the-way-and-conscience/",
 )
 
 INDUCT_COMPILER_SUFFIXES = (
@@ -137,7 +146,7 @@ EXPECTED_CORE_PUBLIC_THEOREMS = frozenset({
     "EvolutionaryWay.boundaries_decompose_exact_step_to_shengsheng",
     "EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability",
     "EvolutionaryWay.conscience_selection_across_generations",
-    "EvolutionaryWay.substrate_universal_conscience_isomorphism",
+    "EvolutionaryWay.substrate_universal_conscience_simulation",
     "EvolutionaryWay.alienation_by_proxy_override_reopens_collapse",
     "EvolutionaryWay.alienation_by_scale_mismatch_blinds_ancestral_conscience",
     "EvolutionaryWay.alienation_by_sealed_feedback_silences_conscience",
@@ -157,15 +166,6 @@ EXPECTED_CORE_PRIVATE_THEOREMS = frozenset({
     "_private.EvolutionaryWayCore.0.EvolutionaryWay.configMode_keystone_iff",
 })
 
-# Prop-valued structure field projections (strictly obey authored `[]` axiom policy; never counted as paper theorems).
-EXPECTED_STRUCT_PROP_PROJECTIONS: dict[str, frozenset[str]] = {
-    "EvolutionaryWayCore": frozenset({
-        "EvolutionaryWay.SubstrateMorphism.comm",
-        "EvolutionaryWay.SubstrateMorphism.viable_iff",
-    }),
-    "EvolutionaryWayDynamics": frozenset(),
-}
-
 EXPECTED_CORE_THEOREMS = EXPECTED_CORE_PUBLIC_THEOREMS | EXPECTED_CORE_PRIVATE_THEOREMS
 
 EXPECTED_DYNAMICS_THEOREMS = frozenset({
@@ -182,59 +182,49 @@ EXPECTED_DYNAMICS_THEOREMS = frozenset({
     "EvolutionaryWayDynamics.evolutionary_way_dynamics_master_synthesis",
 })
 
-# Independently reviewed exact equation-helper inventory:
-#   mod_name -> {full_const_name: (parent_user_name, level_params_csv, readable_pretty_type, kernel_expr_encoding)}
-PINNED_EQ_HELPER_INVENTORY: dict[str, dict[str, tuple[str, str, str, str]]] = {
-    "EvolutionaryWayCore": {},
-    "EvolutionaryWayDynamics": {
-        "EvolutionaryWayDynamics.V_ext.eq_1": (
-            "EvolutionaryWayDynamics.V_ext",
-            "",
-            "∀ (γ : Real) (T : Nat) (gExt : Real), Eq.{1} (EvolutionaryWayDynamics.V_ext γ T gExt) (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} gExt (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} γ T))) (HSub.hSub.{0, 0, 0} 1 γ))",
-            'Pi(d,C("Real",[]),Pi(d,C("Nat",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(C("EvolutionaryWayDynamics.V_ext",[]),B(2)),B(1)),B(0))),A(A(A(A(A(A(C("HDiv.hDiv",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHDiv",[Z]),C("Real",[])),A(A(C("DivInvMonoid.toDiv",[Z]),C("Real",[])),C("Real.instDivInvMonoid",[])))),A(A(A(A(A(A(C("HMul.hMul",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHMul",[Z]),C("Real",[])),C("Real.instMul",[]))),B(0)),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(C("OfNat.ofNat",[Z]),C("Real",[])),Lit(N(1))),A(A(C("One.toOfNat1",[Z]),C("Real",[])),C("Real.instOne",[])))),A(A(A(A(A(A(C("HPow.hPow",[Z,Z,Z]),C("Real",[])),C("Nat",[])),C("Real",[])),A(A(A(C("instHPow",[Z,Z]),C("Real",[])),C("Nat",[])),A(A(C("Monoid.toPow",[Z]),C("Real",[])),C("Real.instMonoid",[])))),B(2)),B(1))))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(C("OfNat.ofNat",[Z]),C("Real",[])),Lit(N(1))),A(A(C("One.toOfNat1",[Z]),C("Real",[])),C("Real.instOne",[])))),B(2)))))))',
-        ),
-        "EvolutionaryWayDynamics.V_key.eq_1": (
-            "EvolutionaryWayDynamics.V_key",
-            "",
-            "∀ (γ gKey : Real), Eq.{1} (EvolutionaryWayDynamics.V_key γ gKey) (HDiv.hDiv.{0, 0, 0} gKey (HSub.hSub.{0, 0, 0} 1 γ))",
-            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(C("EvolutionaryWayDynamics.V_key",[]),B(1)),B(0))),A(A(A(A(A(A(C("HDiv.hDiv",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHDiv",[Z]),C("Real",[])),A(A(C("DivInvMonoid.toDiv",[Z]),C("Real",[])),C("Real.instDivInvMonoid",[])))),B(0)),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(C("OfNat.ofNat",[Z]),C("Real",[])),Lit(N(1))),A(A(C("One.toOfNat1",[Z]),C("Real",[])),C("Real.instOne",[])))),B(1))))))',
-        ),
-        "EvolutionaryWayDynamics.recoveryReserve.eq_1": (
-            "EvolutionaryWayDynamics.recoveryReserve",
-            "",
-            "∀ (r₀ renew dExt dKey tTurn t : Real), Eq.{1} (EvolutionaryWayDynamics.recoveryReserve r₀ renew dExt dKey tTurn t) (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} r₀ (HMul.hMul.{0, 0, 0} (min.{0} t tTurn) (HSub.hSub.{0, 0, 0} dExt renew))) (HMul.hMul.{0, 0, 0} (max.{0} (HSub.hSub.{0, 0, 0} t tTurn) 0) (HSub.hSub.{0, 0, 0} renew dKey)))",
-            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(A(A(C("EvolutionaryWayDynamics.recoveryReserve",[]),B(5)),B(4)),B(3)),B(2)),B(1)),B(0))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),B(5)),A(A(A(A(A(A(C("HMul.hMul",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHMul",[Z]),C("Real",[])),C("Real.instMul",[]))),A(A(A(A(C("Min.min",[Z]),C("Real",[])),C("Real.instMin",[])),B(0)),B(1))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),B(3)),B(4))))),A(A(A(A(A(A(C("HMul.hMul",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHMul",[Z]),C("Real",[])),C("Real.instMul",[]))),A(A(A(A(C("Max.max",[Z]),C("Real",[])),C("Real.instMax",[])),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),B(0)),B(1))),A(A(A(C("OfNat.ofNat",[Z]),C("Real",[])),Lit(N(0))),A(A(C("Zero.toOfNat0",[Z]),C("Real",[])),C("Real.instZero",[]))))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),B(4)),B(2)))))))))))',
-        ),
+# Reviewed pins, keyed by module and declaration name. Each entry holds the parent,
+# level parameters, normalized pretty type, structural Expr encoding, and sorted axioms.
+PINNED_EQ_HELPER_INVENTORY = {
+    'EvolutionaryWayCore': {
+    },
+    'EvolutionaryWayDynamics': {
+        'EvolutionaryWayDynamics.V_ext.eq_1': ('EvolutionaryWayDynamics.V_ext', '', '∀ (γ : Real) (T : Nat) (gExt : Real), Eq.{1} (EvolutionaryWayDynamics.V_ext γ T gExt) (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} gExt (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} γ T))) (HSub.hSub.{0, 0, 0} 1 γ))', 'Pi(d,C(S(A,"Real"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Real"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Real"),[])),A(A(A(C(S(S(A,"EvolutionaryWayDynamics"),"V_ext"),[]),B(2)),B(1)),B(0))),A(A(A(A(A(A(C(S(S(A,"HDiv"),"hDiv"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHDiv"),[Z]),C(S(A,"Real"),[])),A(A(C(S(S(A,"DivInvMonoid"),"toDiv"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instDivInvMonoid"),[])))),A(A(A(A(A(A(C(S(S(A,"HMul"),"hMul"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHMul"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instMul"),[]))),B(0)),A(A(A(A(A(A(C(S(S(A,"HSub"),"hSub"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHSub"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instSub"),[]))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Real"),[])),Lit(N(1))),A(A(C(S(S(A,"One"),"toOfNat1"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instOne"),[])))),A(A(A(A(A(A(C(S(S(A,"HPow"),"hPow"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Nat"),[])),C(S(A,"Real"),[])),A(A(A(C(S(A,"instHPow"),[Z,Z]),C(S(A,"Real"),[])),C(S(A,"Nat"),[])),A(A(C(S(S(A,"Monoid"),"toPow"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instMonoid"),[])))),B(2)),B(1))))),A(A(A(A(A(A(C(S(S(A,"HSub"),"hSub"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHSub"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instSub"),[]))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Real"),[])),Lit(N(1))),A(A(C(S(S(A,"One"),"toOfNat1"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instOne"),[])))),B(2)))))))', ['Classical.choice', 'Quot.sound', 'propext']),
+        'EvolutionaryWayDynamics.V_key.eq_1': ('EvolutionaryWayDynamics.V_key', '', '∀ (γ gKey : Real), Eq.{1} (EvolutionaryWayDynamics.V_key γ gKey) (HDiv.hDiv.{0, 0, 0} gKey (HSub.hSub.{0, 0, 0} 1 γ))', 'Pi(d,C(S(A,"Real"),[]),Pi(d,C(S(A,"Real"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Real"),[])),A(A(C(S(S(A,"EvolutionaryWayDynamics"),"V_key"),[]),B(1)),B(0))),A(A(A(A(A(A(C(S(S(A,"HDiv"),"hDiv"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHDiv"),[Z]),C(S(A,"Real"),[])),A(A(C(S(S(A,"DivInvMonoid"),"toDiv"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instDivInvMonoid"),[])))),B(0)),A(A(A(A(A(A(C(S(S(A,"HSub"),"hSub"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHSub"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instSub"),[]))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Real"),[])),Lit(N(1))),A(A(C(S(S(A,"One"),"toOfNat1"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instOne"),[])))),B(1))))))', ['Classical.choice', 'Quot.sound', 'propext']),
+        'EvolutionaryWayDynamics.recoveryReserve.eq_1': ('EvolutionaryWayDynamics.recoveryReserve', '', '∀ (r₀ renew dExt dKey tTurn t : Real), Eq.{1} (EvolutionaryWayDynamics.recoveryReserve r₀ renew dExt dKey tTurn t) (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} r₀ (HMul.hMul.{0, 0, 0} (min.{0} t tTurn) (HSub.hSub.{0, 0, 0} dExt renew))) (HMul.hMul.{0, 0, 0} (max.{0} (HSub.hSub.{0, 0, 0} t tTurn) 0) (HSub.hSub.{0, 0, 0} renew dKey)))', 'Pi(d,C(S(A,"Real"),[]),Pi(d,C(S(A,"Real"),[]),Pi(d,C(S(A,"Real"),[]),Pi(d,C(S(A,"Real"),[]),Pi(d,C(S(A,"Real"),[]),Pi(d,C(S(A,"Real"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Real"),[])),A(A(A(A(A(A(C(S(S(A,"EvolutionaryWayDynamics"),"recoveryReserve"),[]),B(5)),B(4)),B(3)),B(2)),B(1)),B(0))),A(A(A(A(A(A(C(S(S(A,"HAdd"),"hAdd"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHAdd"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instAdd"),[]))),A(A(A(A(A(A(C(S(S(A,"HSub"),"hSub"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHSub"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instSub"),[]))),B(5)),A(A(A(A(A(A(C(S(S(A,"HMul"),"hMul"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHMul"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instMul"),[]))),A(A(A(A(C(S(S(A,"Min"),"min"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instMin"),[])),B(0)),B(1))),A(A(A(A(A(A(C(S(S(A,"HSub"),"hSub"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHSub"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instSub"),[]))),B(3)),B(4))))),A(A(A(A(A(A(C(S(S(A,"HMul"),"hMul"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHMul"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instMul"),[]))),A(A(A(A(C(S(S(A,"Max"),"max"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instMax"),[])),A(A(A(A(A(A(C(S(S(A,"HSub"),"hSub"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHSub"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instSub"),[]))),B(0)),B(1))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Real"),[])),Lit(N(0))),A(A(C(S(S(A,"Zero"),"toOfNat0"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instZero"),[]))))),A(A(A(A(A(A(C(S(S(A,"HSub"),"hSub"),[Z,Z,Z]),C(S(A,"Real"),[])),C(S(A,"Real"),[])),C(S(A,"Real"),[])),A(A(C(S(A,"instHSub"),[Z]),C(S(A,"Real"),[])),C(S(S(A,"Real"),"instSub"),[]))),B(4)),B(2)))))))))))', ['Classical.choice', 'Quot.sound', 'propext']),
     },
 }
 
-# Independently reviewed exact auxiliary-proof inventory (routed strictly under authored axiom policy,
-# NEVER granted compiler axiom allowance and NEVER counted as paper theorems):
-#   mod_name -> {full_const_name: (parent_user_name, level_params_csv, readable_pretty_type, kernel_expr_encoding, expected_axioms)}
-PINNED_AUX_PROOF_INVENTORY: dict[str, dict[str, tuple[str, str, str, str, list[str]]]] = {
-    "EvolutionaryWayCore": {},
-    "EvolutionaryWayDynamics": {
-        "EvolutionaryWayDynamics.AnytimeBound._proof_1": (
-            "EvolutionaryWayDynamics.AnytimeBound",
-            "",
-            "Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} 1 1)",
-            'A(C("Nat.AtLeastTwo",[]),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Nat",[])),C("Nat",[])),C("Nat",[])),A(A(C("instHAdd",[Z]),C("Nat",[])),C("instAddNat",[]))),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(1))),A(C("instOfNatNat",[]),Lit(N(1))))),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(1))),A(C("instOfNatNat",[]),Lit(N(1))))))',
-            ["propext"],
-        ),
-        "EvolutionaryWayDynamics.AnytimeBound._proof_2": (
-            "EvolutionaryWayDynamics.AnytimeBound",
-            "",
-            "Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} 9 1)",
-            'A(C("Nat.AtLeastTwo",[]),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Nat",[])),C("Nat",[])),C("Nat",[])),A(A(C("instHAdd",[Z]),C("Nat",[])),C("instAddNat",[]))),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(9))),A(C("instOfNatNat",[]),Lit(N(9))))),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(1))),A(C("instOfNatNat",[]),Lit(N(1))))))',
-            ["propext"],
-        ),
-        "EvolutionaryWayDynamics.ProbeSeparation._proof_1": (
-            "EvolutionaryWayDynamics.ProbeSeparation",
-            "",
-            "Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} 3 1)",
-            'A(C("Nat.AtLeastTwo",[]),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Nat",[])),C("Nat",[])),C("Nat",[])),A(A(C("instHAdd",[Z]),C("Nat",[])),C("instAddNat",[]))),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(3))),A(C("instOfNatNat",[]),Lit(N(3))))),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(1))),A(C("instOfNatNat",[]),Lit(N(1))))))',
-            ["propext"],
-        ),
+PINNED_AUX_PROOF_INVENTORY = {
+    'EvolutionaryWayCore': {
+    },
+    'EvolutionaryWayDynamics': {
+        'EvolutionaryWayDynamics.AnytimeBound._proof_1': ('EvolutionaryWayDynamics.AnytimeBound', '', 'Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} 1 1)', 'A(C(S(S(A,"Nat"),"AtLeastTwo"),[]),A(A(A(A(A(A(C(S(S(A,"HAdd"),"hAdd"),[Z,Z,Z]),C(S(A,"Nat"),[])),C(S(A,"Nat"),[])),C(S(A,"Nat"),[])),A(A(C(S(A,"instHAdd"),[Z]),C(S(A,"Nat"),[])),C(S(A,"instAddNat"),[]))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Nat"),[])),Lit(N(1))),A(C(S(A,"instOfNatNat"),[]),Lit(N(1))))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Nat"),[])),Lit(N(1))),A(C(S(A,"instOfNatNat"),[]),Lit(N(1))))))', ['propext']),
+        'EvolutionaryWayDynamics.AnytimeBound._proof_2': ('EvolutionaryWayDynamics.AnytimeBound', '', 'Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} 9 1)', 'A(C(S(S(A,"Nat"),"AtLeastTwo"),[]),A(A(A(A(A(A(C(S(S(A,"HAdd"),"hAdd"),[Z,Z,Z]),C(S(A,"Nat"),[])),C(S(A,"Nat"),[])),C(S(A,"Nat"),[])),A(A(C(S(A,"instHAdd"),[Z]),C(S(A,"Nat"),[])),C(S(A,"instAddNat"),[]))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Nat"),[])),Lit(N(9))),A(C(S(A,"instOfNatNat"),[]),Lit(N(9))))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Nat"),[])),Lit(N(1))),A(C(S(A,"instOfNatNat"),[]),Lit(N(1))))))', ['propext']),
+        'EvolutionaryWayDynamics.ProbeSeparation._proof_1': ('EvolutionaryWayDynamics.ProbeSeparation', '', 'Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} 3 1)', 'A(C(S(S(A,"Nat"),"AtLeastTwo"),[]),A(A(A(A(A(A(C(S(S(A,"HAdd"),"hAdd"),[Z,Z,Z]),C(S(A,"Nat"),[])),C(S(A,"Nat"),[])),C(S(A,"Nat"),[])),A(A(C(S(A,"instHAdd"),[Z]),C(S(A,"Nat"),[])),C(S(A,"instAddNat"),[]))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Nat"),[])),Lit(N(3))),A(C(S(A,"instOfNatNat"),[]),Lit(N(3))))),A(A(A(C(S(S(A,"OfNat"),"ofNat"),[Z]),C(S(A,"Nat"),[])),Lit(N(1))),A(C(S(A,"instOfNatNat"),[]),Lit(N(1))))))', ['propext']),
+    },
+}
+
+PINNED_STRUCT_PROJ_INVENTORY = {
+    'EvolutionaryWayCore': {
+        'EvolutionaryWay.SubstrateMorphism.comm': ('EvolutionaryWay.SubstrateMorphism', '', '∀ {S₁ S₂ : Type} {step₁ : S₁ → S₁} {V₁ : S₁ → Prop} {step₂ : S₂ → S₂} {V₂ : S₂ → Prop} (self : EvolutionaryWay.SubstrateMorphism step₁ V₁ step₂ V₂) (s : S₁), Eq.{1} (EvolutionaryWay.SubstrateMorphism.map self (step₁ s)) (step₂ (EvolutionaryWay.SubstrateMorphism.map self s))', 'Pi(i,Sort(S(Z)),Pi(i,Sort(S(Z)),Pi(i,Pi(d,B(1),B(2)),Pi(i,Pi(d,B(2),Sort(Z)),Pi(i,Pi(d,B(2),B(3)),Pi(i,Pi(d,B(3),Sort(Z)),Pi(d,A(A(A(A(A(A(C(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),[]),B(5)),B(4)),B(3)),B(2)),B(1)),B(0)),Pi(d,B(6),A(A(A(C(S(A,"Eq"),[S(Z)]),B(6)),A(A(A(A(A(A(A(A(C(S(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),"map"),[]),B(7)),B(6)),B(5)),B(4)),B(3)),B(2)),B(1)),A(B(5),B(0)))),A(B(3),A(A(A(A(A(A(A(A(C(S(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),"map"),[]),B(7)),B(6)),B(5)),B(4)),B(3)),B(2)),B(1)),B(0))))))))))))', []),
+        'EvolutionaryWay.SubstrateMorphism.viable_iff': ('EvolutionaryWay.SubstrateMorphism', '', '∀ {S₁ S₂ : Type} {step₁ : S₁ → S₁} {V₁ : S₁ → Prop} {step₂ : S₂ → S₂} {V₂ : S₂ → Prop} (self : EvolutionaryWay.SubstrateMorphism step₁ V₁ step₂ V₂) (s : S₁), Iff (V₁ s) (V₂ (EvolutionaryWay.SubstrateMorphism.map self s))', 'Pi(i,Sort(S(Z)),Pi(i,Sort(S(Z)),Pi(i,Pi(d,B(1),B(2)),Pi(i,Pi(d,B(2),Sort(Z)),Pi(i,Pi(d,B(2),B(3)),Pi(i,Pi(d,B(3),Sort(Z)),Pi(d,A(A(A(A(A(A(C(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),[]),B(5)),B(4)),B(3)),B(2)),B(1)),B(0)),Pi(d,B(6),A(A(C(S(A,"Iff"),[]),A(B(4),B(0))),A(B(2),A(A(A(A(A(A(A(A(C(S(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),"map"),[]),B(7)),B(6)),B(5)),B(4)),B(3)),B(2)),B(1)),B(0))))))))))))', []),
+    },
+    'EvolutionaryWayDynamics': {
+    },
+}
+
+PINNED_INDUCT_PROPEXT_INVENTORY = {
+    'EvolutionaryWayCore': {
+        'EvolutionaryWay.BiosphereState.mk.injEq': ('EvolutionaryWay.BiosphereState.mk', '', '∀ (mode : EvolutionaryWay.EcoMode) (pool : Nat) (mode_1 : EvolutionaryWay.EcoMode) (pool_1 : Nat), Eq.{1} (Eq.{1} { mode := mode, pool := pool } { mode := mode_1, pool := pool_1 }) (And (Eq.{1} mode mode_1) (Eq.{1} pool pool_1))', 'Pi(d,C(S(S(A,"EvolutionaryWay"),"EcoMode"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(S(A,"EvolutionaryWay"),"EcoMode"),[]),Pi(d,C(S(A,"Nat"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"BiosphereState"),[])),A(A(C(S(S(S(A,"EvolutionaryWay"),"BiosphereState"),"mk"),[]),B(3)),B(2))),A(A(C(S(S(S(A,"EvolutionaryWay"),"BiosphereState"),"mk"),[]),B(1)),B(0)))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"EcoMode"),[])),B(3)),B(1))),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(2)),B(0))))))))', ['propext']),
+        'EvolutionaryWay.ConscienceConfig.mk.injEq': ('EvolutionaryWay.ConscienceConfig.mk', '', '∀ (channelOpen : Bool) (rPerceived rAction wC harmSignal wP proxyGain : Nat) (channelOpen_1 : Bool) (rPerceived_1 rAction_1 wC_1 harmSignal_1 wP_1 proxyGain_1 : Nat), Eq.{1} (Eq.{1} { channelOpen := channelOpen, rPerceived := rPerceived, rAction := rAction, wC := wC, harmSignal := harmSignal, wP := wP, proxyGain := proxyGain } { channelOpen := channelOpen_1, rPerceived := rPerceived_1, rAction := rAction_1, wC := wC_1, harmSignal := harmSignal_1, wP := wP_1, proxyGain := proxyGain_1 }) (And (Eq.{1} channelOpen channelOpen_1) (And (Eq.{1} rPerceived rPerceived_1) (And (Eq.{1} rAction rAction_1) (And (Eq.{1} wC wC_1) (And (Eq.{1} harmSignal harmSignal_1) (And (Eq.{1} wP wP_1) (Eq.{1} proxyGain proxyGain_1)))))))', 'Pi(d,C(S(A,"Bool"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Bool"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"ConscienceConfig"),[])),A(A(A(A(A(A(A(C(S(S(S(A,"EvolutionaryWay"),"ConscienceConfig"),"mk"),[]),B(13)),B(12)),B(11)),B(10)),B(9)),B(8)),B(7))),A(A(A(A(A(A(A(C(S(S(S(A,"EvolutionaryWay"),"ConscienceConfig"),"mk"),[]),B(6)),B(5)),B(4)),B(3)),B(2)),B(1)),B(0)))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Bool"),[])),B(13)),B(6))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(12)),B(5))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(11)),B(4))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(10)),B(3))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(9)),B(2))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(8)),B(1))),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(7)),B(0)))))))))))))))))))))))', ['propext']),
+        'EvolutionaryWay.EcoLineageState.mk.injEq': ('EvolutionaryWay.EcoLineageState.mk', '', '∀ (pop pool pop_1 pool_1 : Nat), Eq.{1} (Eq.{1} { pop := pop, pool := pool } { pop := pop_1, pool := pool_1 }) (And (Eq.{1} pop pop_1) (Eq.{1} pool pool_1))', 'Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"EcoLineageState"),[])),A(A(C(S(S(S(A,"EvolutionaryWay"),"EcoLineageState"),"mk"),[]),B(3)),B(2))),A(A(C(S(S(S(A,"EvolutionaryWay"),"EcoLineageState"),"mk"),[]),B(1)),B(0)))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(3)),B(1))),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(2)),B(0))))))))', ['propext']),
+        'EvolutionaryWay.InternalConscience.mk.injEq': ('EvolutionaryWay.InternalConscience.mk', '', '∀ (approves approves_1 : EvolutionaryWay.EcoMode → Bool), Eq.{1} (Eq.{1} { approves := approves } { approves := approves_1 }) (Eq.{1} approves approves_1)', 'Pi(d,Pi(d,C(S(S(A,"EvolutionaryWay"),"EcoMode"),[]),C(S(A,"Bool"),[])),Pi(d,Pi(d,C(S(S(A,"EvolutionaryWay"),"EcoMode"),[]),C(S(A,"Bool"),[])),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"InternalConscience"),[])),A(C(S(S(S(A,"EvolutionaryWay"),"InternalConscience"),"mk"),[]),B(1))),A(C(S(S(S(A,"EvolutionaryWay"),"InternalConscience"),"mk"),[]),B(0)))),A(A(A(C(S(A,"Eq"),[S(Z)]),Pi(d,C(S(S(A,"EvolutionaryWay"),"EcoMode"),[]),C(S(A,"Bool"),[]))),B(1)),B(0)))))', ['propext']),
+        'EvolutionaryWay.RecoveryState.mk.injEq': ('EvolutionaryWay.RecoveryState.mk', '', '∀ (stepIdx pool stepIdx_1 pool_1 : Nat), Eq.{1} (Eq.{1} { stepIdx := stepIdx, pool := pool } { stepIdx := stepIdx_1, pool := pool_1 }) (And (Eq.{1} stepIdx stepIdx_1) (Eq.{1} pool pool_1))', 'Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"RecoveryState"),[])),A(A(C(S(S(S(A,"EvolutionaryWay"),"RecoveryState"),"mk"),[]),B(3)),B(2))),A(A(C(S(S(S(A,"EvolutionaryWay"),"RecoveryState"),"mk"),[]),B(1)),B(0)))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(3)),B(1))),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(2)),B(0))))))))', ['propext']),
+        'EvolutionaryWay.ShockState.mk.injEq': ('EvolutionaryWay.ShockState.mk', '', '∀ (stepIdx mass stepIdx_1 mass_1 : Nat), Eq.{1} (Eq.{1} { stepIdx := stepIdx, mass := mass } { stepIdx := stepIdx_1, mass := mass_1 }) (And (Eq.{1} stepIdx stepIdx_1) (Eq.{1} mass mass_1))', 'Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"ShockState"),[])),A(A(C(S(S(S(A,"EvolutionaryWay"),"ShockState"),"mk"),[]),B(3)),B(2))),A(A(C(S(S(S(A,"EvolutionaryWay"),"ShockState"),"mk"),[]),B(1)),B(0)))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(3)),B(1))),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(2)),B(0))))))))', ['propext']),
+        'EvolutionaryWay.SubstrateMorphism.mk.injEq': ('EvolutionaryWay.SubstrateMorphism.mk', '', '∀ {S₁ S₂ : Type} {step₁ : S₁ → S₁} {V₁ : S₁ → Prop} {step₂ : S₂ → S₂} {V₂ : S₂ → Prop} (map : S₁ → S₂) (comm : ∀ (s : S₁), Eq.{1} (map (step₁ s)) (step₂ (map s))) (viable_iff : ∀ (s : S₁), Iff (V₁ s) (V₂ (map s))) (map_1 : S₁ → S₂) (comm_1 : ∀ (s : S₁), Eq.{1} (map_1 (step₁ s)) (step₂ (map_1 s))) (viable_iff_1 : ∀ (s : S₁), Iff (V₁ s) (V₂ (map_1 s))), Eq.{1} (Eq.{1} { map := map, comm := comm, viable_iff := viable_iff } { map := map_1, comm := comm_1, viable_iff := viable_iff_1 }) (Eq.{1} map map_1)', 'Pi(i,Sort(S(Z)),Pi(i,Sort(S(Z)),Pi(i,Pi(d,B(1),B(2)),Pi(i,Pi(d,B(2),Sort(Z)),Pi(i,Pi(d,B(2),B(3)),Pi(i,Pi(d,B(3),Sort(Z)),Pi(d,Pi(d,B(5),B(5)),Pi(d,Pi(d,B(6),A(A(A(C(S(A,"Eq"),[S(Z)]),B(6)),A(B(1),A(B(5),B(0)))),A(B(3),A(B(1),B(0))))),Pi(d,Pi(d,B(7),A(A(C(S(A,"Iff"),[]),A(B(5),B(0))),A(B(3),A(B(2),B(0))))),Pi(d,Pi(d,B(8),B(8)),Pi(d,Pi(d,B(9),A(A(A(C(S(A,"Eq"),[S(Z)]),B(9)),A(B(1),A(B(8),B(0)))),A(B(6),A(B(1),B(0))))),Pi(d,Pi(d,B(10),A(A(C(S(A,"Iff"),[]),A(B(8),B(0))),A(B(6),A(B(2),B(0))))),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),A(A(A(A(A(A(C(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),[]),B(11)),B(10)),B(9)),B(8)),B(7)),B(6))),A(A(A(A(A(A(A(A(A(C(S(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),"mk"),[]),B(11)),B(10)),B(9)),B(8)),B(7)),B(6)),B(5)),B(4)),B(3))),A(A(A(A(A(A(A(A(A(C(S(S(S(A,"EvolutionaryWay"),"SubstrateMorphism"),"mk"),[]),B(11)),B(10)),B(9)),B(8)),B(7)),B(6)),B(2)),B(1)),B(0)))),A(A(A(C(S(A,"Eq"),[S(Z)]),Pi(d,B(11),B(11))),B(5)),B(2)))))))))))))))', ['propext']),
+        'EvolutionaryWay.UncoupledBiosphereState.mk.injEq': ('EvolutionaryWay.UncoupledBiosphereState.mk', '', '∀ (egoPool keystonePool strangerPool egoPool_1 keystonePool_1 strangerPool_1 : Nat), Eq.{1} (Eq.{1} { egoPool := egoPool, keystonePool := keystonePool, strangerPool := strangerPool } { egoPool := egoPool_1, keystonePool := keystonePool_1, strangerPool := strangerPool_1 }) (And (Eq.{1} egoPool egoPool_1) (And (Eq.{1} keystonePool keystonePool_1) (Eq.{1} strangerPool strangerPool_1)))', 'Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),Pi(d,C(S(A,"Nat"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),Sort(Z)),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(S(A,"EvolutionaryWay"),"UncoupledBiosphereState"),[])),A(A(A(C(S(S(S(A,"EvolutionaryWay"),"UncoupledBiosphereState"),"mk"),[]),B(5)),B(4)),B(3))),A(A(A(C(S(S(S(A,"EvolutionaryWay"),"UncoupledBiosphereState"),"mk"),[]),B(2)),B(1)),B(0)))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(5)),B(2))),A(A(C(S(A,"And"),[]),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(4)),B(1))),A(A(A(C(S(A,"Eq"),[S(Z)]),C(S(A,"Nat"),[])),B(3)),B(0)))))))))))', ['propext']),
+    },
+    'EvolutionaryWayDynamics': {
     },
 }
 
@@ -353,22 +343,21 @@ def is_compiler_helper(
     level_params: str = "",
     pretty_type: str = "",
     kernel_expr: str = "",
+    axs: list[str] | None = None,
 ) -> bool:
-    """Only range-free kernel constructors/recursors, same-module inductive companions, and
-    independently reviewed pinned equation helpers matching `(mod_name, name, parent_user,
-    level_params, readable_pretty_type, alpha_canonical_kernel_expr_encoding)`."""
+    """Recognize range-free compiler helpers, checking the full pin for reviewed families."""
     if has_decl_range:
         return False
+    pin = (parent_user, level_params, " ".join(pretty_type.split()), kernel_expr, axs)
+    if name.endswith(".mk.injEq") and mod_name in PINNED_INDUCT_PROPEXT_INVENTORY:
+        return (kind == "theorem" and parent_is_induct
+                and pin == PINNED_INDUCT_PROPEXT_INVENTORY[mod_name].get(name))
+    if name.endswith(DEF_EQ_SUFFIXES):
+        return (kind == "theorem" and parent_is_def
+                and pin == PINNED_EQ_HELPER_INVENTORY.get(mod_name, {}).get(name))
     if kind in ("ctor", "recursor"):
         return True
-    if parent_is_induct and name.endswith(INDUCT_COMPILER_SUFFIXES):
-        return True
-    if not (kind == "theorem" and parent_is_def and name.endswith(DEF_EQ_SUFFIXES)):
-        return False
-    expected = PINNED_EQ_HELPER_INVENTORY.get(mod_name, {}).get(name)
-    if expected is None:
-        return False
-    return (parent_user, level_params, " ".join(pretty_type.split()), kernel_expr) == expected
+    return parent_is_induct and name.endswith(INDUCT_COMPILER_SUFFIXES)
 
 
 def is_pinned_aux_proof(
@@ -388,14 +377,7 @@ def is_pinned_aux_proof(
     if has_decl_range or kind != "theorem" or not parent_is_def or not referenced_by_parent:
         return False
     expected = PINNED_AUX_PROOF_INVENTORY.get(mod_name, {}).get(name)
-    if expected is None:
-        return False
-    exp_parent, exp_lps, exp_pretty, exp_kexpr, exp_axs = expected
-    return (
-        (parent_user, level_params, " ".join(pretty_type.split()), kernel_expr)
-        == (exp_parent, exp_lps, exp_pretty, exp_kexpr)
-        and axs == exp_axs
-    )
+    return (parent_user, level_params, " ".join(pretty_type.split()), kernel_expr, axs) == expected
 
 
 def compile_and_audit_module(
@@ -406,6 +388,9 @@ def compile_and_audit_module(
     forbidden_imports: tuple[str, ...],
     expected_theorems: frozenset[str],
     expected_public_theorems: frozenset[str] | None = None,
+    allowed_import_roots: frozenset[str] | None = None,
+    enforce_pinned_inventories: bool = False,
+    expected_theorem_axioms: frozenset[str] | None = None,
 ) -> dict:
     """Compile unmodified `source_path` to a temp `.olean`, then audit direct + transitive imports
     and every constant registered to `mod_name` via the Lean kernel."""
@@ -426,6 +411,7 @@ def compile_and_audit_module(
         audit_driver.write_text(
             f"""import Lean.Elab.Command
 import Lean.Util.CollectAxioms
+import Lean.Structure
 import Lean.Util.FoldConsts
 import Lean.Compiler.ExternAttr
 import Lean.Compiler.ImplementedByAttr
@@ -433,13 +419,18 @@ import {mod_name}
 
 open Lean Elab Command Meta
 
+private def encodeName : Name → String
+  | .anonymous => "A"
+  | .str p s => s!"S({{encodeName p}},{{reprStr s}})"
+  | .num p n => s!"N({{encodeName p}},{{n}})"
+
 private def encodeLevel : Level → String
   | .zero => "Z"
   | .succ u => s!"S({{encodeLevel u}})"
   | .max u v => s!"Max({{encodeLevel u}},{{encodeLevel v}})"
   | .imax u v => s!"IMax({{encodeLevel u}},{{encodeLevel v}})"
-  | .param n => s!"P({{reprStr n.toString}})"
-  | .mvar id => s!"LM({{reprStr id.name.toString}})"
+  | .param n => s!"P({{encodeName n}})"
+  | .mvar id => s!"LM({{encodeName id.name}})"
 
 private def encodeBI : BinderInfo → String
   | .default => "d"
@@ -453,16 +444,16 @@ private def encodeLit : Literal → String
 
 private def encodeExpr : Expr → String
   | .bvar i => s!"B({{i}})"
-  | .fvar id => s!"F({{reprStr id.name.toString}})"
-  | .mvar id => s!"M({{reprStr id.name.toString}})"
+  | .fvar id => s!"F({{encodeName id.name}})"
+  | .mvar id => s!"M({{encodeName id.name}})"
   | .sort u => s!"Sort({{encodeLevel u}})"
-  | .const n us => s!"C({{reprStr n.toString}},[{{String.intercalate "," (us.map encodeLevel)}}])"
+  | .const n us => s!"C({{encodeName n}},[{{String.intercalate "," (us.map encodeLevel)}}])"
   | .app f a => s!"A({{encodeExpr f}},{{encodeExpr a}})"
   | .lam _ t b bi => s!"Lam({{encodeBI bi}},{{encodeExpr t}},{{encodeExpr b}})"
   | .forallE _ t b bi => s!"Pi({{encodeBI bi}},{{encodeExpr t}},{{encodeExpr b}})"
   | .letE _ t v b nd => s!"Let({{nd}},{{encodeExpr t}},{{encodeExpr v}},{{encodeExpr b}})"
   | .lit l => s!"Lit({{encodeLit l}})"
-  | .proj tn idx s => s!"Proj({{reprStr tn.toString}},{{idx}},{{encodeExpr s}})"
+  | .proj tn idx s => s!"Proj({{encodeName tn}},{{idx}},{{encodeExpr s}})"
   | .mdata _ e => s!"MD({{encodeExpr e}})"
 
 #eval show CommandElabM Unit from do
@@ -514,6 +505,9 @@ private def encodeExpr : Expr → String
           let referencedByParent := parentIsDef && (match env.find? parent with
             | some (.defnInfo d) => d.value.getUsedConstants.contains name
             | _ => false)
+          let isStructField := match Lean.getStructureInfo? env parent with
+            | some si => si.fieldInfo.any (fun fi => fi.projFn == name)
+            | none => false
           let isExt := Lean.isExtern env name
           let isImpl := (Lean.Compiler.getImplementedBy? env name).isSome
           let isUns := cinfo.isUnsafe
@@ -534,7 +528,7 @@ private def encodeExpr : Expr → String
             | .axiomInfo _ => "axiom"
             | .opaqueInfo _ => "opaque"
             | .quotInfo _ => "quot"
-          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{parentUser}}\\t{{lpsStr}}\\t{{axStr}}\\t{{flatType}}\\t{{kernelExpr}}"
+          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{isStructField}}\\t{{parentUser}}\\t{{lpsStr}}\\t{{axStr}}\\t{{flatType}}\\t{{kernelExpr}}"
 """,
             encoding="utf-8",
         )
@@ -551,42 +545,48 @@ private def encodeExpr : Expr → String
         header_imports: list[str] = []
         transitive_imports: set[str] = set()
         authored_theorems: dict[str, list[str]] = {}
-        authored_defs: dict[str, list[str]] = {}
+        source_authored_defs_and_types: dict[str, list[str]] = {}
+        generated_non_helper_constants: dict[str, list[str]] = {}
         compiler_helpers: dict[str, list[str]] = {}
-        auxiliary_proofs: dict[str, list[str]] = {}
+        observed_aux_proofs: dict[str, list[str]] = {}
+        observed_struct_projs: dict[str, list[str]] = {}
+        observed_pinned_eq_helpers: set[str] = set()
+        observed_pinned_inj_eq: set[str] = set()
         total_env_constants = 0
         for line in proc.stdout.splitlines():
-            if line.startswith("AUDIT_IMPORT\t"):
-                imp_mod = line.split("\t", 1)[1].strip()
-                header_imports.append(imp_mod)
+            if line.startswith(("AUDIT_IMPORT\t", "AUDIT_TRANS_IMPORT\t")):
+                tag, imp_mod = line.split("\t", 1)
+                imp_mod = imp_mod.strip()
+                if tag == "AUDIT_IMPORT":
+                    header_imports.append(imp_mod)
+                    scope = "direct"
+                else:
+                    transitive_imports.add(imp_mod)
+                    scope = "transitive"
+                root = imp_mod.split(".", 1)[0]
+                if allowed_import_roots is not None:
+                    require(root in allowed_import_roots,
+                            f"Disallowed transitive import root {root!r} ({imp_mod!r}) in {source_path.name}")
                 for bad in forbidden_imports:
                     require(
                         not (imp_mod == bad or imp_mod.startswith(bad + ".")),
-                        f"Kernel-reported forbidden direct import {imp_mod!r} in {source_path.name}",
-                    )
-                continue
-            if line.startswith("AUDIT_TRANS_IMPORT\t"):
-                imp_mod = line.split("\t", 1)[1].strip()
-                transitive_imports.add(imp_mod)
-                for bad in forbidden_imports:
-                    require(
-                        not (imp_mod == bad or imp_mod.startswith(bad + ".")),
-                        f"Kernel-reported forbidden transitive import {imp_mod!r} in {source_path.name}",
+                        f"Kernel-reported forbidden {scope} import {imp_mod!r} in {source_path.name}",
                     )
                 continue
             if not line.startswith("AUDIT_CONST\t"):
                 continue
             parts = line.split("\t")
-            require(len(parts) == 15, f"Malformed AUDIT_CONST line: {line!r}")
+            require(len(parts) == 16, f"Malformed AUDIT_CONST line: {line!r}")
             (_, kind, name, has_dr_str, parent_ind_str, parent_def_str,
-             referenced_str, is_ext_str, is_impl_str, is_uns_str,
+             referenced_str, is_ext_str, is_impl_str, is_uns_str, is_field_str,
              parent_user, level_params, ax_str, pretty_type, kernel_expr) = parts
             total_env_constants += 1
-            require(all(flag in ("true", "false") for flag in parts[3:10]), f"Malformed audit flags: {line!r}")
+            require(all(flag in ("true", "false") for flag in parts[3:11]), f"Malformed audit flags: {line!r}")
             has_dr = has_dr_str == "true"
             parent_is_induct = parent_ind_str == "true"
             parent_is_def = parent_def_str == "true"
             referenced_by_parent = referenced_str == "true"
+            is_struct_field = is_field_str == "true"
             require(is_ext_str != "true", f"Forbidden @[extern] constant {name} in {source_path.name}")
             require(is_impl_str != "true", f"Forbidden @[implemented_by] constant {name} in {source_path.name}")
             require(is_uns_str != "true", f"Forbidden unsafe constant {name} in {source_path.name}")
@@ -603,36 +603,56 @@ private def encodeExpr : Expr → String
                 level_params=level_params,
                 pretty_type=pretty_type,
                 kernel_expr=kernel_expr,
+                axs=axs,
             ):
-                helper_allowed = (
-                    allowed_compiler
-                    if (parent_is_induct and name.endswith(".mk.injEq"))
-                    else allowed_authored
-                )
+                helper_allowed = allowed_authored
+                if name in PINNED_INDUCT_PROPEXT_INVENTORY.get(mod_name, {}):
+                    # is_compiler_helper verified the inductive parent and the full .mk.injEq pin.
+                    observed_pinned_inj_eq.add(name)
+                    helper_allowed = allowed_compiler
+                elif name in PINNED_EQ_HELPER_INVENTORY.get(mod_name, {}):
+                    observed_pinned_eq_helpers.add(name)
                 extra = set(axs) - set(helper_allowed)
                 require(not extra, f"Disallowed axioms {sorted(extra)} on compiler helper {name}")
                 compiler_helpers[name] = axs
+                continue
+            extra = set(axs) - allowed_authored
+            origin = "authored " if has_dr else ""
+            require(not extra, f"Disallowed axioms {sorted(extra)} on {origin}{kind} {name} "
+                    f"(allowed={sorted(allowed_authored)})")
+            pin = (parent_user, level_params, " ".join(pretty_type.split()), kernel_expr, axs)
+            is_pinned_struct_proj = (
+                is_struct_field and kind == "theorem" and parent_is_induct and has_dr
+                and pin == PINNED_STRUCT_PROJ_INVENTORY.get(mod_name, {}).get(name)
+            )
+            if is_pinned_struct_proj:
+                observed_struct_projs[name] = axs
+            elif is_pinned_aux_proof(
+                mod_name, name, kind, has_dr, parent_is_def, referenced_by_parent,
+                parent_user, level_params, pretty_type, kernel_expr, axs,
+            ):
+                observed_aux_proofs[name] = axs
+            elif kind == "theorem":
+                if expected_theorem_axioms is not None:
+                    require(set(axs) == expected_theorem_axioms,
+                            f"Theorem axiom mismatch for {name}: expected {sorted(expected_theorem_axioms)}, got {axs}")
+                authored_theorems[name] = axs
+            elif has_dr:
+                source_authored_defs_and_types[name] = axs
             else:
-                extra = set(axs) - set(allowed_authored)
-                require(
-                    not extra,
-                    f"Disallowed axioms {sorted(extra)} on authored {kind} {name} (allowed={sorted(allowed_authored)})",
-                )
-                if is_pinned_aux_proof(
-                    mod_name, name, kind, has_dr, parent_is_def, referenced_by_parent,
-                    parent_user, level_params, pretty_type, kernel_expr, axs,
-                ):
-                    auxiliary_proofs[name] = axs
-                elif (
-                    kind == "theorem"
-                    and parent_is_induct
-                    and name in EXPECTED_STRUCT_PROP_PROJECTIONS.get(mod_name, frozenset())
-                ):
-                    authored_defs[name] = axs
-                elif kind == "theorem":
-                    authored_theorems[name] = axs
-                else:
-                    authored_defs[name] = axs
+                generated_non_helper_constants[name] = axs
+
+        if enforce_pinned_inventories:
+            for family, observed, inventory in (
+                ("equation helpers", observed_pinned_eq_helpers, PINNED_EQ_HELPER_INVENTORY),
+                ("auxiliary proofs", observed_aux_proofs, PINNED_AUX_PROOF_INVENTORY),
+                ("structure projections", observed_struct_projs, PINNED_STRUCT_PROJ_INVENTORY),
+                (".mk.injEq helpers", observed_pinned_inj_eq, PINNED_INDUCT_PROPEXT_INVENTORY),
+            ):
+                expected = set(inventory.get(mod_name, {}))
+                seen = set(observed)
+                require(seen == expected, f"Pinned {family} mismatch in {source_path.name}: "
+                        f"missing={sorted(expected - seen)}, unexpected={sorted(seen - expected)}")
 
         missing = expected_theorems - set(authored_theorems.keys())
         require(not missing, f"Expected theorems missing from environment in {source_path.name}: {sorted(missing)}")
@@ -650,16 +670,33 @@ private def encodeExpr : Expr → String
             "total_env_constants": total_env_constants,
             "public_theorem_count": len(public_theorems),
             "authored_theorem_count": len(authored_theorems),
-            "authored_def_and_type_count": len(authored_defs),
+            "source_authored_def_and_type_count": len(source_authored_defs_and_types),
+            "generated_non_helper_constant_count": len(generated_non_helper_constants),
+            "struct_prop_projection_count": len(observed_struct_projs),
+            "pinned_eq_helper_count": len(observed_pinned_eq_helpers),
+            "pinned_aux_proof_count": len(observed_aux_proofs),
+            "pinned_induct_propext_count": len(observed_pinned_inj_eq),
             "compiler_helper_count": len(compiler_helpers),
             "authored_theorems": dict(sorted(authored_theorems.items())),
-            "authored_defs": dict(sorted(authored_defs.items())),
+            "source_authored_defs_and_types": dict(sorted(source_authored_defs_and_types.items())),
+            "generated_non_helper_constants": dict(sorted(generated_non_helper_constants.items())),
+            "struct_prop_projections": dict(sorted(observed_struct_projs.items())),
             "authored_union_axioms": sorted(
-                {a for axs in list(authored_theorems.values()) + list(authored_defs.values()) + list(auxiliary_proofs.values()) for a in axs}
+                {a for group in (authored_theorems, source_authored_defs_and_types, observed_struct_projs)
+                 for axs in group.values() for a in axs}
             ),
-            "auxiliary_proofs_under_authored_policy": dict(sorted(auxiliary_proofs.items())),
+            "auxiliary_proofs_under_authored_policy": dict(sorted(observed_aux_proofs.items())),
             "compiler_helpers_with_axioms": dict(sorted((k, v) for k, v in compiler_helpers.items() if v)),
         }
+
+
+def validate_changed_paths(changed: set[str]) -> list[str]:
+    paths = sorted(changed)
+    frozen = [p for p in paths if p.startswith(FROZEN_PREFIXES)]
+    require(not frozen, f"Frozen paths modified: {frozen}")
+    unauthorized = [p for p in paths if not p.startswith(ALLOWED_ES1_PREFIXES)]
+    require(not unauthorized, f"Paths outside ES1 allowlist: {unauthorized}")
+    return paths
 
 
 def check_frozen_untouched() -> list[str]:
@@ -690,9 +727,7 @@ def check_frozen_untouched() -> list[str]:
             original = next(records, "")
             require(bool(original), "Missing original path in git rename/copy record")
             changed.add(original)
-    violations = [p for p in sorted(changed) if any(p.startswith(pref) for pref in FROZEN_PREFIXES)]
-    require(not violations, f"Frozen paths modified: {violations}")
-    return sorted(changed)
+    return validate_changed_paths(changed)
 
 
 def run_tampers() -> bool:
@@ -743,6 +778,9 @@ def main() -> int:
         forbidden_imports=CORE_FORBIDDEN_IMPORTS,
         expected_theorems=EXPECTED_CORE_THEOREMS,
         expected_public_theorems=EXPECTED_CORE_PUBLIC_THEOREMS,
+        allowed_import_roots=CORE_ALLOWED_IMPORT_ROOTS,
+        enforce_pinned_inventories=True,
+        expected_theorem_axioms=frozenset(),
     )
     dyn_audit = compile_and_audit_module(
         dyn_path,
@@ -752,6 +790,8 @@ def main() -> int:
         forbidden_imports=DYNAMICS_FORBIDDEN_IMPORTS,
         expected_theorems=EXPECTED_DYNAMICS_THEOREMS,
         expected_public_theorems=EXPECTED_DYNAMICS_THEOREMS,
+        enforce_pinned_inventories=True,
+        expected_theorem_axioms=STANDARD_AXIOMS,
     )
 
     tampers_ok = False if args.skip_tampers else run_tampers()
@@ -765,7 +805,11 @@ def main() -> int:
         "EvolutionaryWayCore": {
             "file": "evolutionary-way/EvolutionaryWayCore.lean",
             "sha256": sha256_file(core_path),
-            "axiom_policy": "zero-axiom-authored (Init+Becoming transitive closure; compiler .mk.injEq reported transparently; zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel)",
+            "axiom_policy": (
+                "zero-axiom-authored (verified transitive import roots subset of {Becoming, ConstructiveSynthesis, "
+                "GenerativeCore, Init, InquirySufficiency, RelationalRenewal, Std}; zero Mathlib/QuantumOperatorLayer/"
+                "UniversalKernel/GenerativeViability; 8 pinned .mk.injEq [propext] helpers verified by structural Expr)"
+            ),
             **core_audit,
         },
         "EvolutionaryWayDynamics": {
@@ -789,11 +833,13 @@ def main() -> int:
         "modules": new_modules,
         "total_public_theorems": core_audit["public_theorem_count"] + dyn_audit["public_theorem_count"],
         "total_authored_theorems": core_audit["authored_theorem_count"] + dyn_audit["authored_theorem_count"],
-        "total_authored_declarations": (
-            core_audit["authored_theorem_count"]
-            + core_audit["authored_def_and_type_count"]
-            + dyn_audit["authored_theorem_count"]
-            + dyn_audit["authored_def_and_type_count"]
+        "total_source_authored_declarations": sum(
+            m["authored_theorem_count"] + m["source_authored_def_and_type_count"] + m["struct_prop_projection_count"]
+            for m in new_modules.values()
+        ),
+        "total_env_non_helper_constants": sum(
+            m["total_env_constants"] - m["compiler_helper_count"] - m["pinned_aux_proof_count"]
+            for m in new_modules.values()
         ),
     }
     if args.check_only:
