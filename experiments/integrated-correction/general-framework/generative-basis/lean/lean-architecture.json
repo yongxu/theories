@@ -144,6 +144,7 @@
       "lake_libs": [
         "FreeEnergy",
         "EntropyProduction",
+        "CausalFlowPhysics",
         "Representation",
         "SlowingDown",
         "DualGluing",
@@ -154,13 +155,14 @@
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-bridge",
-      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, Perron certificates and the gap below the Perron root, the primitive case and the outer eigenvalues of an irreducible web, slowing down and the fold, gluing by dual witnesses, a universal member among Mathlib's partial recursive codes, its length-first pairing and the halting forms at those codes, the linear internal model, regulation under every coupling of the exosystem and how a controller comes to carry the model, a fixed point on the unit square).",
+      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, Perron certificates and the gap below the Perron root, the primitive case and the outer eigenvalues of an irreducible web, slowing down and the fold, gluing by dual witnesses, a universal member among Mathlib's partial recursive codes, its length-first pairing and the halting forms at those codes, the linear internal model, regulation under every coupling of the exosystem and how a controller comes to carry the model, a fixed point on the unit square). CausalFlowPhysics covers quantum entropy production, pointer-basis decoherence, and Curie–Weiss symmetry breaking.",
       "modules": [
         "FreeEnergyReals",
         "ExpectedFreeEnergyReals",
         "CellsUnderNoise",
         "LinearBlankets",
         "EntropyProduction",
+        "CausalFlowPhysics",
         "Representation",
         "Representation.Perron",
         "Representation.PerronGap",
