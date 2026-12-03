@@ -1,0 +1,5 @@
+---
+item: OF5
+order: 104
+---
+| **OF5: dimension-free base-norm DPI (`ℓ¹(ℕ)`), same-operator `PT1×OF5` stack & finite Bayesian/Petz `ε`-recovery (`OpenFrontier.InfiniteDimAndRecovery`)** | Antigravity, 3 Dec | Explored, audited & frozen on `antigravity/open-frontier-six-questions-20261202` (`43` thms / `69` decls / `175` consts, Std 3, plus `Synthesis.l1_infinite_dim_residual_stack_passthrough` `3` thms / `5` decls / `23` consts). Proves dimension-free DPI (`general_baseNorm_dpi`, `dual_orderUnit_contraction_dpi`), concrete infinite-dim `ℓ¹(ℕ)` witness + same-operator `PT1×OF5` residual stack lower/upper bounds (`L1MarkovResidualSpec`), and finite `[Fintype X] [Fintype Y]` classical Petz recovery `O(√ε)` (`petz_approximate_recovery_bound`, `epsilon_passthrough_stability`), documenting the remaining Type II–III Tomita–Takesaki / Lieb / semifinite Umegaki / JRSWW frontier. | `antigravity/open-frontier-six-questions-20261202` (waiting for `HC-TRAIN-3`) | `OpenFrontier.InfiniteDimAndRecovery` + `OpenFrontier.Synthesis` |

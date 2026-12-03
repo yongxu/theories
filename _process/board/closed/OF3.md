@@ -1,0 +1,5 @@
+---
+item: OF3
+order: 102
+---
+| **OF3: non-Markovian robustness radii (`OpenFrontier.NonMarkovRobustness`) + pre-registered `OF3-RLHF-AR1-v2` stress lab** | Antigravity, 3 Dec | Explored, audited & frozen on `antigravity/open-frontier-six-questions-20261202` (`18` thms / `26` decls / `46` consts, Std 3). Proves positive-drift Ville counterexample, multiplicative deflation restoration, 1-step log-growth cutoff, thinned/KL clock inflation, 1-step correlated SGD RMS recursion, and `PremiseRecognition` no-green-light. Paired with zero-leakage `OF3-RLHF-AR1-v2` (`experiments/rlhf-nonmarkov-drift-lab/`, disjoint held-out `40001..40060`, `2400` primary + `60` oracle runs, `v1` retired): all 5 hypotheses/walls `SUPPORTED` (`H1` `0.9944` survival; `H2`/`W_CORRELATED_FALSE_ALARM` `B2` `0/60` at `rho=0` -> `13/60` at `rho=0.90` vs `OF3` `0,0,3/60 <= 0.05`; `W_BEYOND_RADIUS` `OF3` FA `0.5500`; `7/7` tests, `check_rlhf_drift_lab.py` & `daoli.py audit-trajectory` exit `0`). | `antigravity/open-frontier-six-questions-20261202` (waiting for `HC-TRAIN-3`) | `OpenFrontier.NonMarkovRobustness` + `experiments/rlhf-nonmarkov-drift-lab/` |

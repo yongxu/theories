@@ -1,5 +1,0 @@
----
-item: OF5
-order: 104
----
-| **OF5: dimension-free infinite-dim base-norm DPI (`ℓ¹(ℕ)`) & quantitative Bayesian/Petz $\epsilon$-recovery (`OpenFrontier.InfiniteDimAndRecovery`)** | Antigravity, 2 Dec | Claimed 2 Dec to explore Open Question 5 (`_process/DIRECTION.md` §"What we do not know"): proves dimension-free positive-contractive DPI (`general_baseNorm_dpi`, `dual_orderUnit_contraction_dpi`) without `[Fintype]` plus an infinite-dimensional `ℓ¹(ℕ)` witness (`l1_nat_infinite_dim_operational_dpi`), and formalizes Bayesian transpose / classical Petz recovery (`petzBayesRecovery_exact_on_sufficient`) plus quantitative $O(\sqrt{\epsilon})$ approximate recovery (`petz_approximate_recovery_bound`, `epsilon_passthrough_stability`) upgrading `PassThrough.OperationalDichotomy`, documenting the remaining Mathlib Lieb/CFC wall for Type II/III JRSWW. | `antigravity/open-frontier-six-questions-20261202` (worktree `.claude/worktrees/open-frontier-six-questions`) | `OpenFrontier.InfiniteDimAndRecovery` → `DIRECTION.md` §"What we do not know" #5 |
