@@ -3198,7 +3198,22 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--check', action='store_true', help='compare the generated pages with the files as well')
     ap.add_argument('--json', action='store_true', help='print the resolved atlas')
+    commands = ap.add_subparsers(dest='command')
+    preview = commands.add_parser('wisdom-pages', help='write the wisdom pages for browsing or preview')
+    preview.add_argument('--out', type=Path, default=ROOT / 'theories/becoming/results/wisdom/pages')
     a = ap.parse_args(argv)
+    if a.command == 'wisdom-pages':
+        import sqlite3
+        from tools.research import wisdom
+        conn = sqlite3.connect(':memory:')
+        try:
+            wisdom.index_store(conn)
+            count = wisdom.write_pages(a.out, conn)
+        finally:
+            conn.close()
+        print(json.dumps({'out': str(a.out), 'wisdom_pages': count,
+                          'pages_written': sum(path.is_file() for path in a.out.rglob('*.md'))}))
+        return 0
     records, record_errors = registry.load_records()
     pages, errors = render(records)
     errors = ['records: ' + e for e in record_errors] + errors
