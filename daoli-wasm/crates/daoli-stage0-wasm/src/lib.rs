@@ -93,8 +93,7 @@ pub fn invoke_bytes(op:u32,input:&[u8])->Vec<u8> {
             return Ok(br#"{"stage":"stage0","version":1,"profiles":["mvp","tail-call"],"zero_wasi":true}"#.to_vec())
         }
         let source=core::str::from_utf8(input).map_err(|_|"E-ENCODING")?;
-        let m=daoli_stage0::module_lang::parse(source)?;
-        let a=daoli_stage0::anf::lower(&m)?;
+        let a=daoli_stage0::lower_source(source)?;
         match op {
             1|2=>daoli_stage0::wasm_emit::emit(&a,if op==1 {
                 daoli_stage0::WasmProfile::Mvp

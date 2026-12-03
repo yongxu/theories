@@ -28,7 +28,7 @@ export async function createHandler(readBytes=async name=>{const r=await fetch(n
     const mod=await WebAssembly.compile(bytes);const imports=WebAssembly.Module.imports(mod);if(imports.length)throw new Error('Generated module has imports');
     const result={profile,byteLength:bytes.length,imports:0,valid:true,audit,wasm:bytes};
     if(execute){const e=(await WebAssembly.instantiate(mod)).exports;const data=typeof runtimeInput==='string'?utf8.encode(runtimeInput):new Uint8Array(runtimeInput);const ptr=e.daoli_alloc(data.length)>>>0;new Uint8Array(e.memory.buffer,ptr,data.length).set(data);const out=BigInt.asUintN(64,e.daoli_invoke(op,ptr,data.length));const b=new Uint8Array(e.memory.buffer,Number(out>>32n),Number(out&0xffffffffn)).slice();
-     result.resultBytes=[...b];const type=audit.functions.find(f=>f.name===audit.entry)?.result_type;if(b.length===8&&type!=='Bytes'){result.result=new DataView(b.buffer).getBigInt64(0,true).toString();}else{try{result.result=decoder.decode(b);}catch{result.result=`${b.length} binary bytes`;}}}
+     result.resultBytes=[...b];const type=audit.functions.find(f=>f.name===audit.entry)?.result_type;if(b.length===8&&type!=='Bytes'&&type!=='Nat'){result.result=new DataView(b.buffer).getBigInt64(0,true).toString();}else{try{result.result=decoder.decode(b);}catch{result.result=`${b.length} binary bytes`;}}}
     return result;
    }
    case 'metadata':return json(stage,4,'');

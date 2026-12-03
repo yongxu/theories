@@ -89,14 +89,54 @@ PASS reject overapplication
 PASS reject floating token
 PASS reject malformed JSON
 PASS Phase4B JSON de Bruijn scope and executable lowering
+PASS Phase4B JSON exact Nat beyond machine range
 PASS binder type effect survives erasure
 PASS bootstrap substrate: Wen compiler emits changed executable bytes from input
 PASS lexical shadowing avoids spurious capture taint
 PASS named Phase4B offer IDs retain a deterministic symbol map
+PASS mvp kernel fin_small: exact execution and audited erasure
+PASS mvp kernel fin_small_layout: exact execution and audited erasure
+PASS mvp kernel fin_dynamic: exact execution and audited erasure
+PASS mvp kernel eq_closure: exact execution and audited erasure
+PASS mvp kernel acc_callback: exact execution and audited erasure
+PASS mvp kernel false_delayed: exact execution and audited erasure
+PASS mvp kernel sigma_prop_erased: exact execution and audited erasure
+PASS mvp kernel sigma_layout: retained pointer slots
+PASS mvp kernel eq_adt: retained pointer slots
+PASS mvp kernel subtype_layout: retained pointer slots
+PASS mvp kernel sigma_prop_layout: retained pointer slots
+PASS mvp kernel sigma_snd: normalized dependent Bool result
+PASS mvp kernel eq_dependent_forced: normalized dependent Bool result
+PASS mvp kernel Eq.rec waits for erased proof
+PASS mvp kernel K-ATK-9 rejects forged Fin proof before codegen
+PASS mvp exact literal and dynamic Nat carry arithmetic
+PASS mvp exact Fin.val source, little-endian limbs, proof fast-path boundary
+PASS mvp immediate Nat survives captured closure and DAG promotion
+PASS mvp exact Nat comparison and unsigned machine conversion
+PASS tail-call kernel fin_small: exact execution and audited erasure
+PASS tail-call kernel fin_small_layout: exact execution and audited erasure
+PASS tail-call kernel fin_dynamic: exact execution and audited erasure
+PASS tail-call kernel eq_closure: exact execution and audited erasure
+PASS tail-call kernel acc_callback: exact execution and audited erasure
+PASS tail-call kernel false_delayed: exact execution and audited erasure
+PASS tail-call kernel sigma_prop_erased: exact execution and audited erasure
+PASS tail-call kernel sigma_layout: retained pointer slots
+PASS tail-call kernel eq_adt: retained pointer slots
+PASS tail-call kernel subtype_layout: retained pointer slots
+PASS tail-call kernel sigma_prop_layout: retained pointer slots
+PASS tail-call kernel sigma_snd: normalized dependent Bool result
+PASS tail-call kernel eq_dependent_forced: normalized dependent Bool result
+PASS tail-call kernel Eq.rec waits for erased proof
+PASS tail-call kernel K-ATK-9 rejects forged Fin proof before codegen
+PASS tail-call exact literal and dynamic Nat carry arithmetic
+PASS tail-call exact Fin.val source, little-endian limbs, proof fast-path boundary
+PASS tail-call immediate Nat survives captured closure and DAG promotion
+PASS tail-call exact Nat comparison and unsigned machine conversion
 PASS Worker tab 1: live Tri-Surface roundtrip
 PASS Worker tab 2: real certificate + independent referee + Lean export
 PASS Worker tab 2: live PRC3 audit
 PASS Worker tab 3: FB4 four-observable monitor
 PASS Worker tab 4: compile, audit, instantiate, execute
-100/100 checks passed
-daoli_stage0_wasm.wasm: 274857 bytes, 0 imports, sha256 9ac6490119c20ab6b8b9f0b41100a9f380256ea6a8c99b5df26e96f1476fc45d
+PASS Worker exact Nat outputs, including eight decimal bytes
+140/140 checks passed
+daoli_stage0_wasm.wasm: 479730 bytes, 0 imports, sha256 0ae74592b839a871d4225b48ca5cd4b51d043e5df8e4e34b970d036f67710fbe

@@ -4,7 +4,7 @@ use crate::{ module_lang::{ Module,Kind,Id },erasure::{ Binder,Ty,Saturation },R
 use daoli_core::json::Value as V;
 #[derive(Clone,Debug)]
 pub enum Op {
-    Int(u32,i64),Bytes(u32,Vec<u8>),Move(u32,u32),Closure(u32,usize,Vec<u32>), Apply {
+    Nat(u32,Vec<u32>),SmallNat(u32,u32),Int(u32,i64),Bytes(u32,Vec<u8>),Move(u32,u32),Closure(u32,usize,Vec<u32>), Apply {
         dst:u32,callee:u32,args:Vec<u32>,tail:bool
     }, Prim(u32,String,Vec<u32>),Ctor(u32,u32,Vec<u32>),Field(u32,u32,u32), Branch(u32,usize,usize),Match(u32,Vec<usize>),Jump(usize),Return(u32),
 }
@@ -18,7 +18,7 @@ pub struct AnfFn {
 }
 #[derive(Clone,Debug)]
 pub struct AnfModule {
-    pub functions:Vec<AnfFn>,pub entry:usize,pub memory_pages:u32,pub source_effects:Vec<TaintEffect>,pub effect_symbols:BTreeMap<String,u32>
+    pub functions:Vec<AnfFn>,pub entry:usize,pub memory_pages:u32,pub source_effects:Vec<TaintEffect>,pub effect_symbols:BTreeMap<String,u32>,pub kernel_checked:bool
 }
 #[derive(Clone)]
 struct Binding {
@@ -58,11 +58,11 @@ fn join(a:&TaintEffect,b:&TaintEffect)->Result<TaintEffect> {
 }
 pub(crate) fn prim_arity(s:&str)->Option<usize> {
     Some(match s {
-        "add"|"sub"|"mul"|"div"|"rem"|"eq"|"lt"|"le"|"and"|"or"|"xor"|"shl"|"shr"| "i32.add"|"i32.sub"|"i32.mul"|"i32.div"|"i32.rem"|"i32.eq"|"i32.lt"|"i32.and"|"i32.or"|"i32.xor"|"i32.shl"|"i32.shr"| "bytes.get"|"bytes.concat"|"bytes.eq"|"bytes.u32_le"|"vec.push"|"vec.append"|"bytes.from_buffer"|"fin"|"Fin.mk"|"taint"=>2, "bytes.set"|"bytes.slice"=>3, "bytes.alloc"|"bytes.len"|"bytes.leb128"|"vec.new"|"vec.bytes"|"vec.len"|"promote"|"field0"|"field1"|"Sigma.snd"|"Subtype.property"=>1, "False.rec"|"False.elim"=>1, _=>return None
+        "Nat.add"|"Nat.mul"|"Nat.eq"|"Nat.lt"|"Nat.limb"|"add"|"sub"|"mul"|"div"|"rem"|"eq"|"lt"|"le"|"and"|"or"|"xor"|"shl"|"shr"| "i32.add"|"i32.sub"|"i32.mul"|"i32.div"|"i32.rem"|"i32.eq"|"i32.lt"|"i32.and"|"i32.or"|"i32.xor"|"i32.shl"|"i32.shr"| "bytes.get"|"bytes.concat"|"bytes.eq"|"bytes.u32_le"|"vec.push"|"vec.append"|"bytes.from_buffer"|"fin"|"Fin.mk"|"taint"=>2, "bytes.set"|"bytes.slice"=>3, "Nat.of_u64"|"Nat.from_decimal"|"Nat.to_decimal"|"Nat.limbs"|"Nat.succ"|"Nat.pred"|"Fin.val"|"bytes.alloc"|"bytes.len"|"bytes.leb128"|"vec.new"|"vec.bytes"|"vec.len"|"promote"|"field0"|"field1"|"Sigma.snd"|"Subtype.property"=>1, "False.rec"|"False.elim"=>1, _=>return None
     })
 }
 pub fn lower(m:&Module)->Result<AnfModule> {
-    let checked=crate::typing::check(m)?;
+    let checked=match &m.checked{Some(c)=>c.clone(),None=>crate::typing::check(m)?};
     let mut functions:Vec<_>=m.functions.iter().map(|f|fn_header(f.name.clone(),f.params.clone(),0,f.body)).collect();
     let names:BTreeMap<_,_>=functions.iter().enumerate().map(|(i,f)|(f.name.clone(),i)).collect();
     let mut scopes:Vec<Scope>=Vec::new();
@@ -103,6 +103,8 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                 }, Task::Label(l)=>f.labels[l]=f.code.len(),Task::Emit(id,op)=>push(&mut f,id,op), Task::Expr(id,scope,dst,tail)=> {
                     let e=m.nodes.get(id).ok_or("E-AST:INDEX")?;
                     match &e.kind {
+                        Kind::Nat(limbs)=>push(&mut f,id,Op::Nat(dst,limbs.clone())),
+                        Kind::SmallNat(n)=>push(&mut f,id,Op::SmallNat(dst,*n)),
                         Kind::Int(n)=>push(&mut f,id,Op::Int(dst,*n)),Kind::Bytes(b)=>push(&mut f,id,Op::Bytes(dst,b.clone())), Kind::Var(n)=> {
                             if let Some(b)=scope.get(n) {
                                 if let Some(src)=b.source {
@@ -114,7 +116,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                 deps[id].push(functions[fid].body);
                                 push(&mut f,id,Op::Closure(dst,fid,Vec::new()));
                             }
-                            else if matches!(n.as_str(),"proof"|"Prop"|"Type"|"True"|"False"|"i32"|"i64"|"Bytes") {
+                            else if matches!(n.as_str(),"proof"|"Prop"|"Type"|"True"|"False"|"i32"|"i64"|"Nat"|"Fin"|"Bytes") {
                                 push(&mut f,id,Op::Int(dst,0));
                             }
                             else if let Some(c)=m.ctors.iter().find(|c|c.name==*n&&c.fields.is_empty()) {
@@ -290,12 +292,16 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                         own[id]=join(&own[id],&TaintEffect::s2([offer as u32].into_iter().collect()))?;
                                     }
                                     if matches!(n,"fin"|"Fin.mk") {
-                                        let(Kind::Int(v),Kind::Int(b))=(&m.nodes[args[0]].kind,&m.nodes[args[1]].kind)else {
+                                        let(Kind::Nat(v),Kind::Nat(b))=(&m.nodes[args[0]].kind,&m.nodes[args[1]].kind)else {
                                             return Err("E-FIN:STATIC-PROOF-REQUIRED")
                                         };
-                                        crate::erasure::fin_literal(*v,*b)?;
+                                        let value=crate::erasure::nat_from_limbs(v)?;
+                                        let bound=crate::erasure::nat_from_limbs(b)?;
+                                        let small=crate::fin_literal::verify(&value,&bound)?;
+                                        // The checked evidence disappears only after kernel acceptance.
+                                        tasks.push(Task::Emit(id,if small {Op::SmallNat(dst,v.first().copied().unwrap_or(0))}else{Op::Nat(dst,v.clone())}));
                                     }
-                                    if let Some(projection)=checked.projections.get(&id) {
+                                    else if let Some(projection)=checked.projections.get(&id) {
                                         tasks.push(Task::Emit(id,match projection {
                                             Some(slot)=>Op::Field(dst,rs[0],*slot),None=>Op::Int(dst,0)
                                         }));
@@ -377,7 +383,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
         }
     }
     Ok(AnfModule {
-        entry:*names.get(&m.entry).ok_or("E-ENTRY")?,functions,memory_pages:m.memory_pages,source_effects:own,effect_symbols:m.effect_symbols.clone()
+        entry:*names.get(&m.entry).ok_or("E-ENTRY")?,functions,memory_pages:m.memory_pages,source_effects:own,effect_symbols:m.effect_symbols.clone(),kernel_checked:false
     })
 }
 pub fn effect_json(e:&TaintEffect)->V {
@@ -386,5 +392,5 @@ pub fn effect_json(e:&TaintEffect)->V {
     })),("offers",V::Array(e.offers.iter().map(|&v|V::number(v as usize)).collect())),("eff_vars",V::Array(e.eff_vars.iter().map(|&v|V::number(v as usize)).collect()))])
 }
 pub fn audit(m:&AnfModule)->V {
-    V::object(&[("effect_symbols",V::Object(m.effect_symbols.iter().map(|(k,&v)|(k.clone(),V::number(v as usize))).collect())),("entry",V::from(m.functions[m.entry].name.as_str())),("stage",V::from("stage0")),("functions",V::Array(m.functions.iter().map(|f|V::object(&[("name",V::from(f.name.as_str())),("result_type",V::from(alloc::format!("{:?}",f.result_type).as_str())),("anf_eff",effect_json(&f.anf_eff)),("source_arity",V::number(f.params.len())),("relevance_mask",V::Array(f.saturation.relevance_mask.iter().map(|&b|V::Bool(b)).collect())),("captures",V::number(f.captures)),("nodes",V::Array(f.code.iter().map(|e|V::object(&[("op",V::from(alloc::format!("{:?}",e.op).as_str())),("anf_eff",effect_json(&e.anf_eff))])).collect()))])).collect()))])
+    V::object(&[("kernel_checked",V::Bool(m.kernel_checked)),("effect_symbols",V::Object(m.effect_symbols.iter().map(|(k,&v)|(k.clone(),V::number(v as usize))).collect())),("entry",V::from(m.functions[m.entry].name.as_str())),("stage",V::from("stage0")),("functions",V::Array(m.functions.iter().map(|f|V::object(&[("name",V::from(f.name.as_str())),("result_type",V::from(alloc::format!("{:?}",f.result_type).as_str())),("anf_eff",effect_json(&f.anf_eff)),("source_arity",V::number(f.params.len())),("relevance_mask",V::Array(f.saturation.relevance_mask.iter().map(|&b|V::Bool(b)).collect())),("captures",V::number(f.captures)),("nodes",V::Array(f.code.iter().map(|e|V::object(&[("op",V::from(alloc::format!("{:?}",e.op).as_str())),("anf_eff",effect_json(&e.anf_eff))])).collect()))])).collect()))])
 }

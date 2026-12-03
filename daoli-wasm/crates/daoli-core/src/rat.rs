@@ -16,6 +16,7 @@ impl PartialOrd for BigNat {
     fn partial_cmp(&self, b: &Self) -> Option<Ordering> { Some(self.cmp(b)) }
 }
 impl BigNat {
+    pub fn limbs(&self) -> &[u32] { &self.0 }
     pub fn zero() -> Self { Self(Vec::new()) }
     pub fn one() -> Self { Self(vec![1]) }
     pub fn from_u64(mut n: u64) -> Self {

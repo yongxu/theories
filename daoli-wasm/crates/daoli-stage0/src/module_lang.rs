@@ -5,7 +5,7 @@ use crate::{ erasure::{ self,Binder,Ty }, Result,TaintEffect };
 use daoli_core::json::{ self,Value as V };
 pub type Id=usize;
 #[derive(Clone,Debug)] pub enum Kind {
-    Int(i64), Bytes(Vec<u8>), Var(String), Call(Id,Vec<Id>), Let(Binder,Id,Id), Lam(Vec<Binder>,Id), If(Id,Id,Id), Match(Id,Vec<(String,Vec<String>,Id)>),
+    Nat(Vec<u32>), SmallNat(u32), Int(i64), Bytes(Vec<u8>), Var(String), Call(Id,Vec<Id>), Let(Binder,Id,Id), Lam(Vec<Binder>,Id), If(Id,Id,Id), Match(Id,Vec<(String,Vec<String>,Id)>),
 }
 #[derive(Clone,Debug)] pub struct Expr {
     pub kind:Kind, pub eff:TaintEffect
@@ -17,7 +17,7 @@ pub type Id=usize;
     pub name:String,pub family:String,pub tag:u32,pub fields:Vec<Binder>
 }
 #[derive(Clone,Debug,Default)] pub struct Module {
-    pub nodes:Vec<Expr>,pub functions:Vec<Function>,pub ctors:Vec<Constructor>,pub entry:String,pub memory_pages:u32,pub effect_symbols:BTreeMap<String,u32>
+    pub nodes:Vec<Expr>,pub functions:Vec<Function>,pub ctors:Vec<Constructor>,pub entry:String,pub memory_pages:u32,pub effect_symbols:BTreeMap<String,u32>,pub(crate) checked:Option<crate::typing::Checked>
 }
 #[derive(Clone,Debug)] enum Tok {
     W(String), S(String), G(char,usize)
@@ -160,7 +160,8 @@ fn child(m:&mut Module,t:Vec<Tok>,jobs:&mut Vec<(Id,Vec<Tok>)>)->Id {
     id
 }
 pub fn parse(source:&str)->Result<Module> {
-    let m=if source.trim_start().starts_with('{'){from_json(&json::parse(source)?)?}else{parse_surface(source)?};
+    let mut m=if source.trim_start().starts_with('{'){from_json(&json::parse(source)?)?}else{parse_surface(source)?};
+    coerce_nat_literals(&mut m)?;
     for name in m.functions.iter().map(|f|&f.name).chain(m.ctors.iter().map(|c|&c.name)){
         if crate::anf::prim_arity(name).is_some(){return Err("E-NAME:RESERVED")}
     }
@@ -571,8 +572,8 @@ fn from_phase4(v:&V)->Result<Module> {
                 if n.text("den")?!="1" {
                     return Err("E-TYPE:MACHINE-INTEGER")
                 }
-                Kind::Int(n.text("num")?.parse().map_err(|_|"E-LIMIT:INTEGER")?)
-            }, Some("Int")=>Kind::Int(n.at("value")?.string().ok_or("E-SCHEMA:INTEGER-STRING")?.parse().map_err(|_|"E-LIMIT:INTEGER")?), Some("BytesLit")=>Kind::Bytes(n.at("bytes")?.array()?.iter().map(|b|u8::try_from(b.usize()?).map_err(|_|"E-SCHEMA:BYTE")).collect::<Result<_>>()?), Some("Apply")=> {
+                integer_literal(n.text("num")?)?
+            }, Some("Int")=>integer_literal(n.at("value")?.string().ok_or("E-SCHEMA:INTEGER-STRING")?)?, Some("BytesLit")=>Kind::Bytes(n.at("bytes")?.array()?.iter().map(|b|u8::try_from(b.usize()?).map_err(|_|"E-SCHEMA:BYTE")).collect::<Result<_>>()?), Some("Apply")=> {
                 let c=add(n.at("fn")?,scope.clone());
                 let mut args=Vec::new();
                 let mut roles=BTreeSet::new();
@@ -674,4 +675,33 @@ fn deep() {
         let s=alloc::format!("fn main(){{return {}0{};}}","add(1,".repeat(5000),")".repeat(5000));
         assert!(parse(&s).is_ok());
     }
+}
+
+/// Expected Nat positions elaborate literals exactly, without changing explicit machine arithmetic.
+fn coerce_nat_literals(m:&mut Module)->Result<()> {
+    let mut jobs=Vec::new();for f in &m.functions{jobs.push((f.body,f.ret.clone()));}
+    while let Some((id,expected))=jobs.pop(){
+        let node=m.nodes[id].kind.clone();
+        match node {
+            Kind::Int(n) if expected==Ty::Nat=>{if n<0{return Err("E-NAT:NEGATIVE")}m.nodes[id].kind=Kind::Nat(daoli_core::rat::BigNat::from_u64(n as u64).limbs().to_vec());},
+            Kind::Var(ref n) if !n.is_empty()&&n.bytes().all(|b|b.is_ascii_digit())=>{m.nodes[id].kind=Kind::Nat(daoli_core::rat::BigNat::parse(n)?.limbs().to_vec());},
+            Kind::Let(b,v,body)=>{jobs.push((body,expected));jobs.push((v,b.ty));},
+            Kind::If(c,a,b)=>{jobs.push((c,Ty::I64));jobs.push((a,expected.clone()));jobs.push((b,expected));},
+            Kind::Match(s,bs)=>{jobs.push((s,Ty::Auto));for(_,_,b)in bs{jobs.push((b,expected.clone()));}},
+            Kind::Lam(_,b)=>jobs.push((b,Ty::Auto)),
+            Kind::Call(c,args)=>{
+                let name=if let Kind::Var(n)=&m.nodes[c].kind{n.as_str()}else{""};
+                let types=if let Some(f)=m.functions.iter().find(|f|f.name==name){f.params.iter().map(|p|p.ty.clone()).collect::<Vec<_>>()}
+                else if let Some(c)=m.ctors.iter().find(|f|f.name==name){c.fields.iter().map(|p|p.ty.clone()).collect()}
+                else if matches!(name,"fin"|"Fin.mk"|"Nat.add"|"Nat.mul"|"Nat.eq"|"Nat.lt"|"Nat.succ"|"Nat.pred"|"Nat.to_decimal"|"Nat.limbs"|"Fin.val"){vec![Ty::Nat;args.len()]}
+                else if name=="Nat.limb"{vec![Ty::Nat,Ty::I64]}else{vec![Ty::Auto;args.len()]};
+                jobs.push((c,Ty::Auto));for(i,a)in args.into_iter().enumerate(){jobs.push((a,types.get(i).cloned().unwrap_or(Ty::Auto)));}
+            },_=>{}
+        }
+    }Ok(())
+}
+
+fn integer_literal(text:&str)->Result<Kind>{
+    if let Ok(n)=text.parse::<i64>(){return Ok(Kind::Int(n))}
+    Ok(Kind::Nat(daoli_core::rat::BigNat::parse(text)?.limbs().to_vec()))
 }

@@ -7,7 +7,7 @@ pub struct Info {
     pub ty:Ty,pub call:Option<(Vec<Ty>,Ty,usize,Vec<alloc::string::String>)>
 }
 impl Info {
-    fn ty(ty:Ty)->Self {
+    pub(crate) fn ty(ty:Ty)->Self {
         Self {
             ty,call:None
         }
@@ -28,6 +28,7 @@ fn require(a:&Ty,b:&Ty)->Result<()> {
 enum Work {
     Enter(Id,Scope),Exit(Id),Let(Id,Scope),Lam(Id),Match(Id,Scope),Call(Id,Option<alloc::string::String>)
 }
+#[derive(Clone,Debug)]
 pub struct Checked {
     pub info:Vec<Info>,pub projections:BTreeMap<Id,Option<u32>>,pub masks:BTreeMap<Id,Vec<bool>>
 }
@@ -48,6 +49,7 @@ pub fn check(m:&Module)->Result<Checked> {
                 if let Work::Enter(_,scope)=&w{if scope.len()>256{return Err("E-LIMIT:SCOPE")}}
                 match w {
                     Work::Enter(id,scope)=>match &m.nodes[id].kind {
+                        Kind::Nat(_)|Kind::SmallNat(_)=>infos[id]=Info::ty(Ty::Nat),
                         Kind::Int(_)=>infos[id]=Info::ty(Ty::I64),Kind::Bytes(_)=>infos[id]=Info::ty(Ty::Bytes), Kind::Var(n)=> {
                             infos[id]=if let Some(i)=scope.get(n) {
                                 i.clone()
@@ -57,7 +59,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                     ty:Ty::Closure,call:Some((f.params.iter().map(|p|p.ty.clone()).collect(),rets[ix].clone(),0,f.params.iter().map(|p|p.name.clone()).collect()))
                                 }
                             }
-                            else if matches!(n.as_str(),"Prop"|"Type"|"True"|"False"|"i32"|"i64"|"Bytes") {
+                            else if matches!(n.as_str(),"Prop"|"Type"|"True"|"False"|"i32"|"i64"|"Nat"|"Fin"|"Bytes") {
                                 Info::ty(Ty::Sort(if matches!(n.as_str(),"True"|"False") {
                                     0
                                 }
@@ -188,6 +190,13 @@ pub fn check(m:&Module)->Result<Checked> {
                                     return Err("E-ARITY")
                                 }
                                 let ty=match n.as_str() {
+                                    "Nat.of_u64"=>{require(&infos[args[0]].ty,&Ty::I64)?;Ty::Nat},
+                                    "Nat.from_decimal"=>{require(&infos[args[0]].ty,&Ty::Bytes)?;Ty::Nat},
+                                    "Nat.to_decimal"|"Nat.limbs"=>{require(&infos[args[0]].ty,&Ty::Nat)?;Ty::Bytes},
+                                    "fin"|"Fin.mk"|"Nat.add"|"Nat.mul"=>{for &a in args{require(&infos[a].ty,&Ty::Nat)?}Ty::Nat},
+                                    "Nat.succ"|"Nat.pred"|"Fin.val"=>{require(&infos[args[0]].ty,&Ty::Nat)?;Ty::Nat},
+                                    "Nat.eq"|"Nat.lt"=>{for &a in args{require(&infos[a].ty,&Ty::Nat)?}Ty::I64},
+                                    "Nat.limb"=>{require(&infos[args[0]].ty,&Ty::Nat)?;require(&infos[args[1]].ty,&Ty::I64)?;Ty::I64},
                                     "taint"=> {
                                         require(&infos[args[0]].ty,&Ty::I64)?;
                                         infos[args[1]].ty.clone()

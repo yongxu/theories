@@ -1,6 +1,7 @@
 //! Direct deterministic binary emitter. Native CFG dispatch plus heap continuation frames.
 //! No WAT compiler, binary template, host import or package dependency.
 use alloc::{ vec,vec::Vec };
+#[path="nat_emit.rs"] mod nat;
 use crate::{ anf::{ AnfModule,Op },Result };
 #[derive(Clone,Copy,Debug,Default,PartialEq,Eq)]
 pub enum WasmProfile {
@@ -213,6 +214,7 @@ fn copy()->Func {
 // globals 7 map,8 mask,9 queue,10 count,11 source-end. Hash table entries are (source,target).
 fn intern(sbase:u32)->Func {
     let mut c=Code::default();
+    c.get(0).i(3).op(0x71).i(1).op(0x46).if_().get(0).op(0x0f).end();
     c.get(0).i(sbase).op(0x49).if_().get(0).op(0x0f).end();
     c.get(0).gg(11).op(0x4f).if_().fail().i(0).op(0x0f).end();
     c.get(0).i(3).op(0x76).i(2654435761).op(0x6c).gg(8).op(0x71).set(1);
@@ -228,6 +230,7 @@ fn intern(sbase:u32)->Func {
 }
 fn promote(sbase:u32)->Func {
     let mut c=Code::default();
+    c.get(0).i(3).op(0x71).i(1).op(0x46).if_().get(0).op(0x0f).end();
     c.get(0).i(sbase).op(0x49).if_().get(0).op(0x0f).end();
     // locals saved result=1,saved scratch=2,capacity=3,i=4,src=5,dst=6,j=7,root=8,child=9.
     c.gg(0).set(1).gg(1).tee(2).gs(11).i(16).set(3);
@@ -295,6 +298,7 @@ fn trap_bounds(c:&mut Code,r:u32,offset:u32) {
     c.r(r).ld(8).get(offset).op(0x4d).if_().op(0).end();
 }
 fn primitive(c:&mut Code,d:u32,n:&str,a:&[u32])->Result<()> {
+    if nat::primitive(c,d,n,a){return Ok(())}
     let small=n.starts_with("i32.");
     let arith=n.strip_prefix("i32.").unwrap_or(n);
     let opcode=match arith {
@@ -492,7 +496,12 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
             let mut flow=false;
             let mut indirect=false;
             match &e.op {
-                Op::Int(d,n)=> {
+                Op::Nat(d,limbs)=>{
+                let mut raw=(limbs.len()as u32).to_le_bytes().to_vec();for limb in limbs{if *limb>=(1<<30){return Err("E-NAT:LIMB")}raw.extend(limb.to_le_bytes());}
+                let p=data_obj(&mut data,3,1,&[],&raw)?;c.dest(*d).i(p).st(0);
+            },
+            Op::SmallNat(d,n)=>{if *n>=(1<<30){return Err("E-NAT:SMALL-BOUND")}c.dest(*d).i((n<<2)|1).st(0);},
+            Op::Int(d,n)=> {
                     let p=data_obj(&mut data,3,0,&[],&n.to_le_bytes())?;
                     c.dest(*d).i(p).st(0);
                 }, Op::Bytes(d,b)=> {
@@ -622,6 +631,9 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
         }
     }
     run.call(7).call(4).tee(0).gs(5);
+    run.get(0).i(3).op(0x71).i(1).op(0x46).if_().get(0).i(2).op(0x76).op(0xad).op(0x0f).end();
+    run.get(0).ld(0).i(0x30010000).op(0x46).if_();
+    run.get(0).call(19).i(2).op(0x4d).if_().get(0).i(0).call(20).op(0xad).get(0).i(1).call(20).op(0xad).j(30).op(0x86).op(0x84).op(0x0f).end().get(0).op(0xad).op(0x0f).end();
     run.get(0).ld(0).i(28).op(0x76).i(3).op(0x46).if_().get(0).ld64(8).op(0x0f).end().get(0).op(0xad).end();
     funcs.push(fun(&[],&[0x7e],1,run));
     let mut a=Code::default();
@@ -636,13 +648,19 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
     }
     invoke.call(8).set(3);
     invoke.gg(2).if_().j(((28u64<<32)|crate::arena::ERROR.len()as u64)as i64).op(0x0f).end();
+    // Nat outputs are exact decimal bytes, including when nested arithmetic grew beyond a machine word.
+    invoke.gg(5).i(3).op(0x71).i(1).op(0x46).if_().i(1).set(4).else_().gg(5).ld(0).i(0x30010000).op(0x46).set(4).end();
+    invoke.get(4).if_().gg(5).call(18).set(4);
+    invoke.gg(2).if_().j(((28u64<<32)|crate::arena::ERROR.len()as u64)as i64).op(0x0f).end();
+    invoke.get(4).i(12).op(0x6a).op(0xad).j(32).op(0x86).get(4).ld(8).op(0xad).op(0x84).op(0x0f).end();
     invoke.gg(5).ld(0).i(28).op(0x76).i(4).op(0x46).if_();
     invoke.gg(5).i(12).op(0x6a).op(0xad).j(32).op(0x86).gg(5).ld(8).op(0xad).op(0x84).op(0x0f).end();
     invoke.i(64).get(3).st64(0).j(((64u64<<32)|8)as i64).end();
     funcs.push(Func {
         params:vec![0x7f;
-        3],result:vec![0x7e],locals:vec![(1,0x7e)],code:invoke
+        3],result:vec![0x7e],locals:vec![(1,0x7e),(1,0x7f)],code:invoke
     });
+    funcs.extend(nat::functions());
     // One deterministic type slot per function; exec's type index is deliberately fixed at 7.
     let mut out=b"\0asm\x01\0\0\0".to_vec();
     let mut b=Vec::new();

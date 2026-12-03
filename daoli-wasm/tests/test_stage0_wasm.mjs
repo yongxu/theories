@@ -85,17 +85,92 @@ for(const[name,s,code]of[
 const term=node=>({tag:'Term',node}),nat={tag:'NamedTy',id:'Nat'};
 const phase4={schema_id:'prc-zh-grammar-v1',version:1,phase4b_hooks:[{tag:'FunctionDecl',id:'main',totality:'partial',params:[],ret:nat,body:term({tag:'Let',ty:nat,value:term({tag:'Rat',num:'42',den:'1'}),body:term({tag:'Bound',index:0})})}]};
 await check('Phase4B JSON de Bruijn scope and executable lowering',()=>{for(const p of [1,2])assert.equal(verified(JSON.stringify(phase4),p).e.run(),42n);const bad=structuredClone(phase4);bad.phase4b_hooks[0].body.node.body.node.index=1;assert.equal(JSON.parse(decoder.decode(c.call(1,JSON.stringify(bad)))).error.code,'E-SCOPE');});
-await check('binder type effect survives erasure',()=>{const m=structuredClone(phase4);m.phase4b_hooks[0].body.node.ty.effect={stratum:'S2',offers:[17],eff_vars:[2]};const a=audit(JSON.stringify(m));assert.deepEqual(a.functions.find(f=>f.name==='main').anf_eff,{stratum:'S2',offers:[17],eff_vars:[2]});});
+await check('Phase4B JSON exact Nat beyond machine range',()=>{
+ const m=structuredClone(phase4);m.phase4b_hooks[0].body.node.value.node.num='36893488147419103239';
+ for(const p of [1,2])assert.equal(decoder.decode(invoke(verified(JSON.stringify(m),p).e)),'36893488147419103239');
+});
+await check('binder type effect survives erasure' ,()=>{const m=structuredClone(phase4);m.phase4b_hooks[0].body.node.ty.effect={stratum:'S2',offers:[17],eff_vars:[2]};const a=audit(JSON.stringify(m));assert.deepEqual(a.functions.find(f=>f.name==='main').anf_eff,{stratum:'S2',offers:[17],eff_vars:[2]});});
 await check('bootstrap substrate: Wen compiler emits changed executable bytes from input',()=>{
  const source=readFileSync(new URL('../examples/byte-emitter.wen',import.meta.url),'utf8');
  for(const p of [1,2]){const a=verified(source,p);const binaries=[];for(const digit of [7,9]){const bytes=invoke(a.e,1,new TextEncoder().encode(String(digit)));assert.ok(WebAssembly.validate(bytes));const mod=new WebAssembly.Module(bytes);assert.deepEqual(WebAssembly.Module.imports(mod),[]);assert.equal(new WebAssembly.Instance(mod).exports.run(),BigInt(digit));binaries.push(bytes);}assert.notDeepEqual(binaries[0],binaries[1]);}
 });
 await check('lexical shadowing avoids spurious capture taint',()=>{const r=audit('fn main(){let x=taint(7,1);return lam(y:i64){let x=42;return add(x,y);};}');const f=r.functions.find(f=>f.name.startsWith('main$lam'));assert.equal(f.captures,0);assert.deepEqual(f.anf_eff,{stratum:'S1',offers:[],eff_vars:[]});});
 await check('named Phase4B offer IDs retain a deterministic symbol map',()=>{const v=structuredClone(phase4);v.phase4b_hooks[0].body.node.ty.effect={stratum:'S2',offers:['V'],eff_vars:['e']};const r=audit(JSON.stringify(v));assert.deepEqual(r.functions.find(f=>f.name==='main').anf_eff.offers,[r.effect_symbols['offers:V']]);assert.deepEqual(r.functions.find(f=>f.name==='main').anf_eff.eff_vars,[r.effect_symbols['eff_vars:e']]);});
+// Genuine μCIC certificates are replayed inside the compiler WASM, then lowered.
+const ucic=name=>JSON.stringify({schema_id:'wen-ucic-v1',version:1,certificate:[...readFileSync(new URL(`./fixtures/step5b/${name}.dcert`,import.meta.url))]});
+function inspectResult(bytes){
+ const leb=n=>{const a=[];do{const b=n&127;n>>>=7;a.push(b|(n?128:0));}while(n);return a;};let out=[...bytes.slice(0,8)];
+ for(const s of sections(bytes)){const b=[...bytes.slice(s.start,s.end)];if(s.id===7){assert.equal(b[0],5);b[0]=6;const n=[...new TextEncoder().encode('result_word')];b.push(...leb(n.length),...n,3,5);}out.push(s.id,...leb(b.length),...b);}
+ return new WebAssembly.Instance(new WebAssembly.Module(new Uint8Array(out))).exports;
+}
+function naturalAt(view,word){
+ if((word&3)===1)return BigInt(word>>>2);
+ assert.equal(view.getUint32(word,true),0x30010000);const count=view.getUint32(word+8,true);let n=0n;
+ for(let i=count-1;i>=0;i--){const limb=view.getUint32(word+12+4*i,true);assert.ok(limb<2**30);if(i===count-1)assert.notEqual(limb,0);n=(n<<30n)+BigInt(limb);}return n;
+}
+for(const p of [1,2]){
+ const profile=p===1?'mvp':'tail-call';
+ for(const [name,value]of [['fin_small','2'],['fin_small_layout','2'],['fin_dynamic','36893488147419103239'],['eq_closure','3'],['acc_callback','2'],['false_delayed','42'],['sigma_prop_erased','42']]){
+  await check(`${profile} kernel ${name}: exact execution and audited erasure`,()=>{
+   const source=ucic(name),a=verified(source,p),e=inspectResult(a.bytes);e.run();const word=e.result_word.value>>>0,v=new DataView(e.memory.buffer);
+   assert.equal(naturalAt(v,word).toString(),value);assert.equal(decoder.decode(invoke(e)),value);
+   if(name==='fin_small_layout')assert.equal(word&3,1,'small bound permits tagged Nat');
+   if(name==='fin_dynamic'){assert.equal(word&3,0);assert.equal(v.getUint32(word+8,true),3);assert.deepEqual([0,1,2].map(i=>v.getUint32(word+12+4*i,true)),[7,0,32]);}
+   const report=audit(source);assert.equal(report.kernel_checked,true);assert.ok(report.functions.every(f=>f.anf_eff.stratum==='S1'&&f.anf_eff.offers.length===0));
+  });
+ }
+ for(const [name,pointers]of [['sigma_layout',2],['eq_adt',2],['subtype_layout',1],['sigma_prop_layout',1]])await check(`${profile} kernel ${name}: retained pointer slots`,()=>{
+  const a=verified(ucic(name),p),ptr=Number(a.e.run()),v=new DataView(a.e.memory.buffer);assert.equal(v.getUint32(ptr,true)&65535,pointers);
+  assert.equal(v.getUint32(ptr,true)>>>28,0);assert.equal(naturalAt(v,v.getUint32(ptr+8,true)),name==='subtype_layout'||name==='sigma_prop_layout'?2n:0n);
+  if(pointers===2){const snd=v.getUint32(ptr+12,true);assert.equal((v.getUint32(snd,true)>>>16)&4095,1,'Bool.yes second field survives normalization');}
+ });
+ for(const name of ['sigma_snd','eq_dependent_forced'])await check(`${profile} kernel ${name}: normalized dependent Bool result`,()=>{
+  const a=verified(ucic(name),p),ptr=Number(a.e.run());assert.equal(new DataView(a.e.memory.buffer).getUint32(ptr,true),1<<16);
+ });
+ await check(`${profile} kernel Eq.rec waits for erased proof`,()=>{
+  const a=verified(ucic('eq_wait'),p),ptr=Number(a.e.run()),v=new DataView(a.e.memory.buffer);assert.equal(v.getUint32(ptr,true)>>>28,2);
+  const r=audit(ucic('eq_wait'));assert.ok(r.functions.some(f=>f.source_arity===6&&f.relevance_mask.at(-1)===false));
+ });
+ await check(`${profile} kernel K-ATK-9 rejects forged Fin proof before codegen`,()=>{
+  for(const op of [p,3])assert.equal(JSON.parse(decoder.decode(c.call(op,ucic('fin_bad')))).error.code,'E-KERNEL-TYPE-MISMATCH');
+ });
+ await check(`${profile} exact literal and dynamic Nat carry arithmetic`,()=>{
+  const values=[0n,1n,2n**30n-1n,2n**30n,2n**60n-1n,2n**64n+7n,2n**65n+7n,2n**127n-1n,2n**256n-1n];
+  for(const x of values){
+   const s=`fn main(op:i32,ptr:i32,len:i32) -> Nat { let x=Nat.from_decimal(bytes.from_buffer(ptr,len)); return Nat.add(Nat.mul(x,x),Nat.succ(x)); }`;
+   const a=verified(s,p),actual=decoder.decode(invoke(a.e,0,new TextEncoder().encode(String(x))));assert.equal(actual,String(x*x+x+1n));
+   assert.equal(decoder.decode(invoke(verified(`fn main() -> Nat { Nat.pred(${x}) }`,p).e)),String(x===0n?0n:x-1n));
+  }
+ });
+ await check(`${profile} exact Fin.val source, little-endian limbs, proof fast-path boundary`,()=>{
+  for(const [value,bound]of [[2n,5n],[2n**30n-2n,2n**30n-1n],[2n**30n-1n,2n**30n],[2n**65n+7n,2n**65n+8n]]){
+   const s=`fn main() -> Nat { Fin.val(Fin.mk(${value},${bound})) }`,a=verified(s,p),e=inspectResult(a.bytes);e.run();const word=e.result_word.value>>>0;
+   assert.equal((word&3)===1,bound<2n**30n);assert.equal(naturalAt(new DataView(e.memory.buffer),word),value);assert.equal(decoder.decode(invoke(e)),String(value));
+  }
+  const a=verified('fn main() -> Bytes { Nat.limbs(Nat.from_decimal(bytes("36893488147419103239"))) }',p);
+  assert.deepEqual(invoke(a.e),new Uint8Array([7,0,0,0,0,0,0,0,32,0,0,0]));
+  for(const s of ['fn main(){Fin.mk(5,3)}','fn main(){Fin.mk(36893488147419103239,36893488147419103239)}'])assert.equal(JSON.parse(decoder.decode(c.call(p,s))).error.code,'E-FIN:BOUND');
+ });
+ await check(`${profile} immediate Nat survives captured closure and DAG promotion`,()=>{
+  const s='inductive Box { Wrap(n:Nat); } fn main() -> Nat { let box=promote(Wrap(Fin.mk(2,5))); let f=lam(x:Nat){Nat.add(field0(box),x)}; return f(Nat.of_u64(40)); }';
+  assert.equal(decoder.decode(invoke(verified(s,p).e)),'42');
+ });
+ await check(`${profile} exact Nat comparison and unsigned machine conversion`,()=>{
+  assert.equal(verified('fn main(){Nat.limb(36893488147419103239,4294967296)}',p).e.run(),0n);
+  assert.equal(verified('fn main(){Nat.lt(36893488147419103239,36893488147419103240)}',p).e.run(),1n);
+  assert.equal(verified('fn main(){Nat.eq(Nat.add(36893488147419103239,1),36893488147419103240)}',p).e.run(),1n);
+  assert.equal(decoder.decode(invoke(verified('fn main() -> Nat { Nat.of_u64(-1) }',p).e)),'18446744073709551615');
+ });
+}
 const handler=await createHandler(name=>readFileSync(new URL(`../target/wasm32-unknown-unknown/release/${name}.wasm`,import.meta.url)));
 await check('Worker tab 1: live Tri-Surface roundtrip',async()=>{const r=await handler({tab:'surface',input:examples.surface});assert.ok(r.ok);for(const s of ['math','zh','ascii'])assert.deepEqual((await handler({tab:'surface',input:{...examples.surface,source:r.ok[s]}})).ok.ast,r.ok.ast);});
 await check('Worker tab 2: real certificate + independent referee + Lean export',async()=>{const r=await handler({tab:'referee',input:examples.referee});assert.equal(r.verdict,'REFUTED');assert.equal(r.kernel.ok,true);assert.match(r.lean4,/#print axioms/);assert.ok(r.certificate.length>100);});
 await check('Worker tab 2: live PRC3 audit',async()=>{const input=JSON.parse(readFileSync(new URL('../web/audit-example.json',import.meta.url)));const r=await handler({tab:'audit',input});assert.equal(r.verdict,'REFUTED');assert.equal(r.situational_class,'SITUATIONAL_TYPE_1_PREMISE');});
 await check('Worker tab 3: FB4 four-observable monitor',async()=>{const r=await handler({tab:'monitor',input:examples.monitor});assert.equal(r.verdict,'REFUTED');assert.equal(r.triggering_observable,'witnessDivergence');const input=structuredClone(examples.monitor);input.trajectory.pop();assert.equal((await handler({tab:'monitor',input})).verdict,'UNDECIDED_BOUNDED');});
 await check('Worker tab 4: compile, audit, instantiate, execute',async()=>{for(const profile of ['mvp','tail-call']){const r=await handler({tab:'stage0',input:examples.stage0,profile});assert.equal(r.result,'42');assert.equal(r.imports,0);assert.ok(r.audit.functions.length>0);}});
+await check('Worker exact Nat outputs, including eight decimal bytes',async()=>{
+ for(const input of ['fn main() -> Nat { 12345678 }','fn main() -> Nat { Fin.val(Fin.mk(36893488147419103239,36893488147419103240)) }',ucic('fin_dynamic')]){
+  const r=await handler({tab:'stage0',input,profile:'mvp'});assert.equal(r.result,input.includes('12345678')?'12345678':'36893488147419103239');
+ }
+});
 const receipt={node:process.version,checks,passed:checks-failures.length,failures,stage0:{bytes:c.bytes.length,sha256:createHash('sha256').update(c.bytes).digest('hex'),imports:0},profiles:['mvp','tail-call']};writeFileSync(new URL('./step5_verification.json',import.meta.url),JSON.stringify(receipt,null,2)+'\n');console.log(`${receipt.passed}/${checks} checks passed`);console.log(`daoli_stage0_wasm.wasm: ${c.bytes.length} bytes, 0 imports, sha256 ${receipt.stage0.sha256}`);if(failures.length)process.exitCode=1;
