@@ -1,0 +1,12 @@
+[package]
+name = "daoli-kernel-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure zero-WASI wasm32 binary wrapper for Daoli-μCIC micro-kernel (<150 KB)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+daoli-kernel = { path = "../daoli-kernel" }
