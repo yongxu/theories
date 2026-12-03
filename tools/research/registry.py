@@ -665,14 +665,22 @@ def receipt_declaration_names(data):
     """Declaration names a receipt lists for its modules, in any of the receipt formats in use:
     `declarations` and `audits` entries (names or objects with a `name`), `audited_declarations`
     and `empty_axiom_audits` lists, and the keys of `axioms_by_declaration`, `axiom_dependencies`,
-    `standard_axiom_audits`, `standard_dependency_audits`, `nonempty_audits` and `empty_axiom_audits`."""
+    `standard_axiom_audits`, `standard_dependency_audits`, `nonempty_audits`, `empty_axiom_audits`,
+    and `authored_theorems` (for dict-keyed package receipts)."""
     names = set()
-    for m in data.get('modules', []) if isinstance(data.get('modules'), list) else []:
+    raw_mods = data.get('modules', [])
+    if isinstance(raw_mods, dict):
+        mod_list = [v for v in raw_mods.values() if isinstance(v, dict)]
+    elif isinstance(raw_mods, list):
+        mod_list = raw_mods
+    else:
+        mod_list = []
+    for m in mod_list:
         if not isinstance(m, dict):
             continue
         for key in ('declarations', 'audits', 'audited_declarations', 'empty_axiom_audits',
                     'axioms_by_declaration', 'axiom_dependencies', 'standard_axiom_audits',
-                    'standard_dependency_audits', 'nonempty_audits'):
+                    'standard_dependency_audits', 'nonempty_audits', 'authored_theorems'):
             value = m.get(key)
             if isinstance(value, dict):
                 names |= {k for k in value if isinstance(k, str)}

@@ -501,19 +501,31 @@ def main() -> int:
 
     tampers_ok = False if args.skip_tampers else run_tampers()
 
+    core_sha = sha256_file(core_path)
+    phase_sha = sha256_file(phase_path)
     new_modules = {
         "AffectiveAttractorsCore": {
             "file": "affective-attractors/AffectiveAttractorsCore.lean",
-            "sha256": sha256_file(core_path),
+            "sha256": core_sha,
             "axiom_policy": "zero-axiom-authored (Std transitive import via GenerativeCore; compiler .mk.injEq reported transparently; zero transitive Mathlib)",
             **core_audit,
         },
         "AffectiveAttractorsPhaseTransitions": {
             "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-            "sha256": sha256_file(phase_path),
+            "sha256": phase_sha,
             "axiom_policy": "standard-mathlib",
             **phase_audit,
         },
+    }
+    source_paths = {
+        "AffectiveAttractors": "affective-attractors/AffectiveAttractorsCore.lean",
+        "AffectiveAttractorsCore": "affective-attractors/AffectiveAttractorsCore.lean",
+        "AffectiveAttractorsPhaseTransitions": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+    }
+    source_sha256 = {
+        "AffectiveAttractors": core_sha,
+        "AffectiveAttractorsCore": core_sha,
+        "AffectiveAttractorsPhaseTransitions": phase_sha,
     }
 
     if args.check_only:
@@ -540,6 +552,7 @@ def main() -> int:
     receipt = {
         "schema_version": 3,
         "package": "AffectiveAttractors",
+        "bridge_module": "AffectiveAttractors",
         "row": "EA1",
         "status": "passed",
         "python_optimize": not __debug__,
@@ -547,6 +560,8 @@ def main() -> int:
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "frozen_paths_checked_untouched": True,
         "tampers_checked": tampers_ok,
+        "source_paths": source_paths,
+        "source_sha256": source_sha256,
         "modules": new_modules,
         "total_authored_theorems": core_audit["authored_theorem_count"] + phase_audit["authored_theorem_count"],
         "total_authored_declarations": (
