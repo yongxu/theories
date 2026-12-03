@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/doxography
 
 - <span lang="grc-Grek">Ἔτι ἀρέσκει αὐτοῖς μηδὲν εἶναι ἡμῖν δίκαιον πρὸς τὰ ἄλλα ζῷα, διὰ τὴν ἀνομοιότητα, καθά φησι Χρύσιππος ἐν τῷ πρώτῳ Περὶ δικαιοσύνης</span>  
-  Diogenes Laertius, Lives of Eminent Philosophers, VII.129, 3rd century CE; stored, verbatim through `tei` at `exact`; saying `s-greek-diogenes-animal-justice`, independent line 500
+  Diogenes Laertius, Lives of Eminent Philosophers, VII.129, 3rd century CE; stored, verbatim through `tei` at `exact`; saying `s-greek-diogenes-animal-justice`, independent line s-greek-diogenes-animal-justice
   - rendering (eng, R. D. Hicks): <span lang="eng">their unlikeness</span>
   - **divergence**: According to Diogenes the Stoics deny that justice obtains between humans and other animals on account of their dissimilarity; the law gives a condition under which significance reaches another formation. — The law speaks to the saying's matter, whether concern reaches across beings unlike one another, and relates formations by co-participation in a condition, not by likeness; it proves that a common condition connects, and that significance then carries along the connection only under relational neutrality, a hypothesis whose normative standing the record leaves open. The Stoics assert a ground for justice (likeness) and its denial toward animals; the law proves neither nor their negation. Theophrastus's opposing reading in Porphyry, On Abstinence III.25, is read in its own link. Version 7 re-read r-ur3-04: Even when a shared condition connects beings of unlike kinds, transmission of significance requires a neutrality premise and gives no criterion for owing them justice. (read by UR-L05 (Claude Opus))
   - not read by a second reader
@@ -29,7 +29,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/neoplatonic
 
 - <span lang="grc-Grek">Θεόφραστος δὲ καὶ τοιούτῳ κέχρηται λόγῳ.</span>  
-  Porphyry, On Abstinence, III.25, 3rd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-porphyry-animal-kinship`, independent line 510
+  Porphyry, On Abstinence, III.25, 3rd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-porphyry-animal-kinship`, independent line s-greek-porphyry-animal-kinship
   - rendering (eng, Thomas Taylor): <span lang="eng">But Theophrastus employs the following reasoning</span>
   - **divergence**: Porphyry reports Theophrastus arguing from common origins, shared ways of life and likeness of bodies and souls to kinship between humans and other animals. — The law speaks to the saying's matter, relation through what beings share, and makes co-participation in a common condition the relation that connects a whole; that this is kinship, or that seed and flesh are such a condition, is the reading the record calls a disclosed choice. The argument's purpose in III.26, that harming kin is unjust and impious, is a duty the law does not carry, since significance passes along the connection only under relational neutrality, a hypothesis. The Stoic denial at Diogenes VII.129 is read against the same law in its own link. Version 7 re-read r-ur3-05: Co-participation in one condition connects living events under the record’s reading, while common descent, likeness in kind and the kinship inferred from them are distinct elements of Theophrastus’s argument. (read by UR-L05 (Claude Opus))
   - not read by a second reader
@@ -39,6 +39,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/christian/catholic
 
 - *the original is withheld (copyright)*  
-  Second Vatican Council, Gaudium et spes, §26, 1965; withheld (copyright), Vatican, official English edition; saying `s-abrahamic-common-good`, independent line 276
+  Second Vatican Council, Gaudium et spes, §26, 1965; withheld (copyright), Vatican, official English edition; saying `s-abrahamic-common-good`, independent line s-abrahamic-common-good
   - **divergence**: The prior account of Gaudium et spes §26 connects shared conditions for human fulfilment with duties extending to the whole human family. — The Council defines the common good, assigns rights and duties and grounds them in the dignity of the person and in God's Spirit; the law proves how a shared condition connects the formations taking part in it and how a valuation travels along co-participation once neutrality is granted as a premise. That interdependence is in fact growing is a recognition the law does not give. Version 7 re-read r-ur3-01: Only the citation and prior account are available for the withheld passage, and co-participation proves connection under the law’s definition while the Council’s account of human fulfilment supplies the normative criterion. (read by UR-L01 (Claude Opus))
   - **checked** by a second reader

@@ -21,11 +21,11 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/yogacara
 
 - <span lang="san-Latn">sarvabījaṃ hi vijñānaṃ pariṇāmastathā tathā / yātyanyonyavaśād yena vikalpaḥ sa sa jāyate</span>  
-  Vasubandhu, Triṃśikā, 18, c. 4th–5th century CE; cited; saying `s-buddhist-seeds-and-discrimination`, independent line 309
+  Vasubandhu, Triṃśikā, 18, c. 4th–5th century CE; cited; saying `s-buddhist-seeds-and-discrimination`, independent line s-buddhist-seeds-and-discrimination
   - **scope**: Stored dispositions condition subsequent discrimination. — A difference between dispositions matters to prediction if an identical manifest state and input give different next states. The verse identifies consciousness and karmic traces as the bearers. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">karmaṇo vāsanā grāhadvayavāsanayā saha / kṣīṇe pūrvavipāke &#x27;nyadvipākaṃ janayanti tat</span>  
-  Vasubandhu, Triṃśikā, 19, c. 4th–5th century CE; cited; saying `s-buddhist-seeds-and-ripening`, independent line 309
+  Vasubandhu, Triṃśikā, 19, c. 4th–5th century CE; cited; saying `s-buddhist-seeds-and-ripening`, independent line s-buddhist-seeds-and-discrimination
   - **scope**: Earlier traces affect a later ripening. — A difference between dispositions matters to prediction if an identical manifest state and input give different next states. The verse identifies consciousness and karmic traces as the bearers. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
 
@@ -34,6 +34,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/yogacara/faxiang
 
 - <span lang="lzh-Hant">然種自類因果不俱，種、現相生決定俱有</span>  
-  成唯識論 (Cheng weishi lun), compiled and translated by Xuanzang, T1585, juan 4, T31.19c4–9, 659 CE; stored, verbatim; saying `s-buddhist-seeds-and-manifestation`, independent line 309
+  成唯識論 (Cheng weishi lun), compiled and translated by Xuanzang, T1585, juan 4, T31.19c4–9, 659 CE; stored, verbatim; saying `s-buddhist-seeds-and-manifestation`, independent line s-buddhist-seeds-and-discrimination
   - **scope**: A seed as a disposition that may be absent from the description of manifest activity. — The commentary says how seeds and manifestations condition one another. Projection onto the manifest state works only when the omitted difference leaves the next manifestation unchanged. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader

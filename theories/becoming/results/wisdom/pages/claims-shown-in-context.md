@@ -21,23 +21,23 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/jain/digambara
 
 - <span lang="san-Latn">nirapekṣā nayā mithyā</span>  
-  Āptamīmāṃsā, 108, excerpt, first millennium CE, dating disputed; cited; saying `s-indian-am-absolute`, independent line 584
+  Āptamīmāṃsā, 108, excerpt, first millennium CE, dating disputed; cited; saying `s-indian-am-absolute`, independent line s-indian-am-absolute
   - **scope**: What goes wrong with an unqualified standpoint. — Qualification alone supplies no reason to accept every claim. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="san-Latn">bhedaḥ sākṣādasākṣācca</span>  
-  Āptamīmāṃsā, 105, excerpt, first millennium CE, dating disputed; cited; saying `s-indian-am-mediation`, independent line 578
+  Āptamīmāṃsā, 105, excerpt, first millennium CE, dating disputed; cited; saying `s-indian-am-mediation`, independent line s-indian-am-mediation
   - **scope**: Direct and indirect disclosure. — Indirect expression introduces a distinction alongside omniscience. The gluing result asks only about the compatibility of local answers. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">syānnipāto &#x27;rthayogitvāttava kevalināmapi</span>  
-  Āptamīmāṃsā, 101–103, opening of 103, first millennium CE, dating disputed; cited; saying `s-indian-am-omniscient-speech`, independent line 578
+  Āptamīmāṃsā, 101–103, opening of 103, first millennium CE, dating disputed; cited; saying `s-indian-am-omniscient-speech`, independent line s-indian-am-mediation
   - **scope**: Even the omniscient speaker qualifies assertions. — The source distinguishes a speaker’s complete vision from what an utterance can convey. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">tathobhayamavācyaṃ ca nayayogānna sarvathā</span>  
-  Āptamīmāṃsā, 14–15, second half of 14, first millennium CE, dating disputed; cited; saying `s-indian-am-respect`, independent line 584
+  Āptamīmāṃsā, 14–15, second half of 14, first millennium CE, dating disputed; cited; saying `s-indian-am-respect`, independent line s-indian-am-absolute
   - **scope**: Qualified affirmation and denial. — The text retains the respect in which something is said. The theorem characterizes when a single answer can ignore the respect. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">kramārpitadvayād dvaitaṃ sahāvācyamaśaktitaḥ</span>  
-  Āptamīmāṃsā, 16, first half, first millennium CE, dating disputed; cited; saying `s-indian-am-successive`, independent line 584
+  Āptamīmāṃsā, 16, first half, first millennium CE, dating disputed; cited; saying `s-indian-am-successive`, independent line s-indian-am-absolute
   - **scope**: Successive assertion and simultaneous expression. — The two descriptions can be uttered in turn. A single report may fail where local answers disagree. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 
@@ -46,7 +46,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/korea/hwajaeng
 
 - <span lang="lzh-Kore">前說實是有者、是不異空之有。後說不墮有者、 不墮異空之有。</span>  
-  Wŏnhyo, 十門和諍論 (Ten Approaches to the Harmonization of Doctrinal Disputes), Surviving fragment, §2.2, “Existence and Emptiness”, 7th century CE; cited; saying `s-buddhist-wonhyo-being-and-emptiness`, independent line 327
+  Wŏnhyo, 十門和諍論 (Ten Approaches to the Harmonization of Doctrinal Disputes), Surviving fragment, §2.2, “Existence and Emptiness”, 7th century CE; cited; saying `s-buddhist-wonhyo-being-and-emptiness`, independent line s-buddhist-wonhyo-being-and-emptiness
   - **scope**: Affirmation and denial when the predicates differ. — Wŏnhyo distinguishes being inseparable from emptiness from being apart from emptiness. The theorem tests agreement on genuine overlaps once claims and their covering contexts are specified. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
 
@@ -57,21 +57,21 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/madhyamaka
 
 - <span lang="san-Latn">dve satye samupāśritya buddhānāṃ dharmadeśanā / lokasaṃvṛtisatyaṃ ca satyaṃ ca paramārthataḥ</span>  
-  Nāgārjuna, Mūlamadhyamakakārikā, 24.8, c. 2nd–3rd century CE; cited; saying `s-buddhist-two-truths`, independent line 314
+  Nāgārjuna, Mūlamadhyamakakārikā, 24.8, c. 2nd–3rd century CE; cited; saying `s-buddhist-two-truths`, independent line s-buddhist-convention-and-teaching
   - **divergence**: The Buddhas rely on both worldly conventional truth and truth in the ultimate sense in teaching the dharma. — The source asserts that the teaching rests on two truths, a ground of teaching. The account proves when readings shown in contexts glue into one context-free frame and that some systems glue nowhere; it defines neither a conventional nor an ultimate truth and does not prove that a teaching rests on two, so the claim is neither proved nor denied. Whether the two truths are two contexts in the account's sense is a reading. Version 7 re-read r-ur3-08: Agreement on overlapping claims can make contextual readings fit one assignment, but the verse asserts a ground for teaching and asserts no such agreement or gluing. (read by UR-L09 (Claude Opus))
   - **checked** by a second reader
 
 #### indian/jain
 
 - <span lang="san-Latn">sarvadravya-paryāyeṣu kevalasya</span>  
-  Tattvārthasūtra, 1.30, c. 2nd–5th century CE; cited; saying `s-indian-ts-kevala`, independent line 578
+  Tattvārthasūtra, 1.30, c. 2nd–5th century CE; cited; saying `s-indian-ts-kevala`, independent line s-indian-am-mediation
   - **divergence**: Knowing all substances and their modes. — The source claims direct complete knowledge. Gluing finite local answers requires agreement on overlaps. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">matiśrutāvadhimanaḥ paryaya kevalāni jñānam</span>  
-  Tattvārthasūtra, 1.9–12, classification of knowledge, c. 2nd–5th century CE; cited; saying `s-indian-ts-kevala-kind`, independent line 578
+  Tattvārthasūtra, 1.9–12, classification of knowledge, c. 2nd–5th century CE; cited; saying `s-indian-ts-kevala-kind`, independent line s-indian-am-mediation
   - **divergence**: Perfect knowledge counted among kinds of cognition. — The classification includes kevala. The corresponding passage on its range claims a knowledge of every substance and mode; agreement on shared questions is a different condition. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">mohakṣayāj jñāna darśanāvaraṇāntarāyakṣayāc ca kevalam</span>  
-  Tattvārthasūtra, 10.1, arising of perfect knowledge, c. 2nd–5th century CE; cited; saying `s-indian-ts-perfect-knowledge`, independent line 578
+  Tattvārthasūtra, 10.1, arising of perfect knowledge, c. 2nd–5th century CE; cited; saying `s-indian-ts-perfect-knowledge`, independent line s-indian-am-mediation
   - **divergence**: The removal of impediments to perfect knowledge. — A freed soul's perfected knowledge goes beyond the model of finite answers that can be combined. (read by WT-indian (Codex astra ultra))
   - not read by a second reader

@@ -21,10 +21,10 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/epistemology/pramana
 
 - <span lang="san-Latn">svārtham anyāpohena bhāṣate</span>  
-  Dignāga, Pramāṇasamuccaya, V.1cd, c. 5th–6th century CE; cited; saying `s-buddhist-words-by-exclusion`, independent line 317
+  Dignāga, Pramāṇasamuccaya, V.1cd, c. 5th–6th century CE; cited; saying `s-buddhist-words-by-exclusion`, independent line s-buddhist-blue-lotus-exclusion
   - **agreement**: Distinguishing an admissible reading by excluding competing readings. — In a finite repertoire a unique candidate survives when every relevant record admits it and each rival is excluded somewhere. Dignāga treats verbal knowledge as inferential. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">nīlotpalâdi-śabdā arthântara-nivṛtti-viśiṣṭān arthān āhuḥ</span>  
-  Dignāga, Pramāṇasamuccayavṛtti, attributed Sanskrit quotation preserved in the Prameyakamalamārtaṇḍa, V, Peking fol. 159a6–7. Sanskrit witness in Hattori fragment 12, printed p. 326, Dignāga c. 5th–6th century CE, preserved in a later Sanskrit witness; cited; saying `s-buddhist-blue-lotus-exclusion`, independent line 317
+  Dignāga, Pramāṇasamuccayavṛtti, attributed Sanskrit quotation preserved in the Prameyakamalamārtaṇḍa, V, Peking fol. 159a6–7. Sanskrit witness in Hattori fragment 12, printed p. 326, Dignāga c. 5th–6th century CE, preserved in a later Sanskrit witness; cited; saying `s-buddhist-blue-lotus-exclusion`, independent line s-buddhist-blue-lotus-exclusion
   - **agreement**: Different contrasts ruling out different rivals. — The fragment supplies a qualified description. Hattori illustrates the exclusions with white lotus and blue cloth. The law tests whether the supplied records jointly separate the alternatives. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader

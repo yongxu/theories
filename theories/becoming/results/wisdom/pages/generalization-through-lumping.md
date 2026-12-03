@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/lokayata/doxography
 
 - <span lang="san-Latn">tasya saṃprayuktaviṣayajñānajanakatvena bhavati prasarasaṃbhave ’pi bhūtabhaviṣyatos tadasaṃbhavena sarvopasaṃhāravatyā vyāpter durjñānatvāt/</span>  
-  Mādhava, Sarvadarśanasaṃgraha, I, Cārvāka objection to establishing universal concomitance by perception, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-unseen`, independent line 616
+  Mādhava, Sarvadarśanasaṃgraha, I, Cārvāka objection to establishing universal concomitance by perception, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-unseen`, independent line s-indian-madhava-unseen
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">there can never be such contact in the case of the past or the future</span>
   - **agreement**: No sensory contact with every unobserved case. — Unrestricted alternatives can agree on all observations and differ at the unseen input. The challenge comes to us through an opponent. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
@@ -29,34 +29,34 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/nyaya
 
 - <span lang="san-Latn">atha tatpūrvakaṃ trividham anumānaṃ</span>  
-  Nyāyasūtra, 1.1.5, opening, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-inference`, independent line 598
+  Nyāyasūtra, 1.1.5, opening, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-inference`, independent line s-indian-nyaya-inference
   - **scope**: Inference following prior apprehension. — The later river example makes concrete how a sign may fail to discriminate. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">pratyakṣānumānopamānaśabdāḥ pramāṇāni</span>  
-  Nyāyasūtra, 1.1.3–5, four means in 1.1.3, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-means`, independent line 598
+  Nyāyasūtra, 1.1.3–5, four means in 1.1.3, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-means`, independent line s-indian-nyaya-inference
   - **scope**: Inference as one source of knowledge. — The theorem tests an inference transferred between cases. Nyāya also recognizes perception, comparison and testimony. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">naikadeśatrāsasādṛśyebhyo &#x27;rthāntarabhāvāt</span>  
-  Nyāyasūtra, 2.1.38, reply, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-river-answer`, independent line 599
+  Nyāyasūtra, 2.1.38, reply, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-river-answer`, independent line s-indian-nyaya-river-answer
   - **scope**: A misleading case does not discredit every inference. — The response turns on discriminating signs, a question illustrated in the commentary. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="san-Latn">rodhopaghātasādṛśyebhyo vyabhicārād anumānam apramāṇam</span>  
-  Nyāyasūtra, 2.1.37, pūrvapakṣa, examples, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-river-objection`, independent line 599
+  Nyāyasūtra, 2.1.37, pūrvapakṣa, examples, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-river-objection`, independent line s-indian-nyaya-river-answer
   - **scope**: An apparent sign may have an alternative cause. — The objection challenges inference by cases of apparent failure. The next sūtra and commentary answer it. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">rodhād api nadī pūrṇā gṛhyate</span>  
-  Vātsyāyana, Nyāyabhāṣya, Bhāṣya on 2.1.37, river example, c. 4th–5th century CE; cited; saying `s-indian-vatsyayana-blockage`, independent line 599
+  Vātsyāyana, Nyāyabhāṣya, Bhāṣya on 2.1.37, river example, c. 4th–5th century CE; cited; saying `s-indian-vatsyayana-blockage`, independent line s-indian-nyaya-river-answer
   - **agreement**: A blocked river and a rain-fed river can share a high water level. — Using level alone transfers the same answer. The theorem specifies exactly when a fitted answer transfers correctly. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">nāviśiṣṭo liṅgaṃ bhavitum arhati</span>  
-  Vātsyāyana, Nyāyabhāṣya, Bhāṣya on 2.1.38, reply, c. 4th–5th century CE; cited; saying `s-indian-vatsyayana-sign`, independent line 599
+  Vātsyāyana, Nyāyabhāṣya, Bhāṣya on 2.1.38, reply, c. 4th–5th century CE; cited; saying `s-indian-vatsyayana-sign`, independent line s-indian-nyaya-river-answer
   - **agreement**: A useful mark must discriminate. — The commentary refines the sign using current and debris. A predictor shared across cases succeeds when their true outcomes agree. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 
 #### indian/skepticism/jayarashi
 
 - <span lang="san-Latn">tal liṅgājahadvṛttitvena pūrvam avadhāritaṃ vā na vā</span>  
-  Jayarāśi, Tattvopaplavasiṃha, 2.22–24, question in 2.22, c. 8th–9th century CE; cited; saying `s-indian-jayarashi-sign`, independent line 619
+  Jayarāśi, Tattvopaplavasiṃha, 2.22–24, question in 2.22, c. 8th–9th century CE; cited; saying `s-indian-jayarashi-sign`, independent line s-indian-jayarashi-sign
   - **scope**: Was the sign’s connection already established?. — The dilemma tests what warrants the transfer. The stock theorem isolates the freedom to vary the answer if there is no restriction. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 
@@ -65,7 +65,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/pyrrhonist
 
 - <span lang="grc-Grek">ἀβέβαιος ἔσται ἡ ἐπαγωγή</span>  
-  Sextus Empiricus, Outlines of Pyrrhonism, II.204, late 2nd–early 3rd century CE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-sextus-induction`, independent line 509
+  Sextus Empiricus, Outlines of Pyrrhonism, II.204, late 2nd–early 3rd century CE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-sextus-induction`, independent line s-greek-sextus-induction
   - **agreement**: A case omitted from the survey may reverse the universal conclusion. — With two possible values and unrestricted assignments the omitted value is undetermined. A known class constraint supplies a precise exception. Sextus puts its warrant in question. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
@@ -76,7 +76,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/poetry/zhou-odes
 
 - <span lang="lzh-Hant">殷鑒不遠，在夏后之世。</span>  
-  詩經, 大雅·蕩, final stanza, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-dang-mirror`, independent line 355
+  詩經, 大雅·蕩, final stanza, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-dang-mirror`, independent line s-chinese-shijing-dang-mirror
   - **divergence**: The ode's King Wen points Shang to the age of Xia as a nearby historical warning. — The ode puts in King Wen's mouth that the warning for Shang lies in Xia's recent fall. Its matter is an earlier house's ending read as a lesson for a later one. Searched for a law in which one formation's ending is evidence for another's course or a precedent near at hand; none states it. The nearest laws read a loss in time within one course (a-loss-read-before-its-point-of-no-return), read through another's couplings while it lives (reading-anothers-couplings-is-pooling), or eliminate readings refuted by a history (learning-by-refutation, what-a-finite-history-refutes); none carries a lesson from a past ending to a different bearer, which would need a likeness between the two that the saying supplies. Version 7 re-read r-ur3-10: The transfer theorem gives a condition for an observed outcome to carry to a further case, while the ode presents Xia as an instructive precedent without saying that Shang must repeat its outcome. (read by UR-L11 (Claude Opus))
   - **checked** by a second reader
 
@@ -85,6 +85,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/epistemology/pramana
 
 - <span lang="san-Latn">anyat sāmānyalakṣaṇam</span>  
-  Dharmakīrti, Nyāyabindu, I.16–17, quoted I.16, c. 7th century CE; cited; saying `s-buddhist-inference-generality`, independent line 320
+  Dharmakīrti, Nyāyabindu, I.16–17, quoted I.16, c. 7th century CE; cited; saying `s-buddhist-inference-generality`, independent line s-buddhist-inference-generality
   - **divergence**: The generally characterized, contrasted with the perceptual particular, is the object of inference. — The source defines the object of inference as the general characteristic, against perception's particular. The account proves that an extension from data to an unobserved case reaches it only through a lumping and fixes only the value common to the lump; that inference is such an extension, and that its object is therefore the general, is a reading the law does not give, so the definition is neither proved nor denied. The near fit is worth a second reading, with the law's premise of a lumping supplied from outside the learning. Version 7 re-read r-ur3-08: Agreement across a supplied grouping can determine a value at an unobserved input, but that theorem gives no definition of what inference in general takes as its object. (read by UR-L09 (Claude Opus))
   - not read by a second reader

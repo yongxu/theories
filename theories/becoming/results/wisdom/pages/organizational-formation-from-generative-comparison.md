@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/political-thought/liu-zongyuan
 
 - <span lang="lzh-Hant">其德在人者，死必求其嗣而奉之，故封建非聖人意也，勢也。</span>  
-  柳宗元《封建論》, 封建論, opening reconstruction, 全唐文 582, late 8th–early 9th century CE; stored, verbatim; saying `s-chinese-liu-zongyuan-enfeoffment`, independent line 363
+  柳宗元《封建論》, 封建論, opening reconstruction, 全唐文 582, late 8th–early 9th century CE; stored, verbatim; saying `s-chinese-liu-zongyuan-enfeoffment`, independent line s-chinese-liu-zongyuan-enfeoffment
   - **scope**: Dispute settlement gives people reasons to seek an adjudicator. — If all arrangements lacking a feature can be improved, every undefeated arrangement in the stated finite range possesses it. Liu adds persistence of allegiance after death as his explanation of heredity. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader

@@ -21,11 +21,11 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/nyaya
 
 - <span lang="san-Latn">pramāṇataḥ siddheḥ pramāṇānāṃ pramāṇāntarasiddhiprasaṅgaḥ</span>  
-  Nyāyasūtra, 2.1.17–18, objection in 17, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-warrant-regress`, independent line 603
+  Nyāyasūtra, 2.1.17–18, objection in 17, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-warrant-regress`, independent line s-indian-nyaya-lamp
   - **scope**: Whether every source of warrant needs a further source. — The objection demands fresh warrant. The model bounds the depth of a completed delivery and supplies no theory of warrant. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="san-Latn">pratyakṣāntareṇa cakṣuṣaḥ sannikarṣeṇa gṛhyate</span>  
-  Vātsyāyana, Nyāyabhāṣya, Bhāṣya on 2.1.19, excerpt, c. 4th–5th century CE; cited; saying `s-indian-vatsyayana-lamp`, independent line 603
+  Vātsyāyana, Nyāyabhāṣya, Bhāṣya on 2.1.19, excerpt, c. 4th–5th century CE; cited; saying `s-indian-vatsyayana-lamp`, independent line s-indian-nyaya-lamp
   - **scope**: An existing kind of warrant can assess another token. — The lamp case distinguishes another occasion of perception from an additional kind of means. A bounded execution alone does not settle how a warrant is justified. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 
@@ -36,20 +36,20 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/nyaya
 
 - <span lang="san-Latn">na pradīpaprakāśasiddhivat tatsiddheḥ</span>  
-  Nyāyasūtra, 2.1.19–20, reply in 19, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-lamp`, independent line 603
+  Nyāyasūtra, 2.1.19–20, reply in 19, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-lamp`, independent line s-indian-nyaya-lamp
   - **divergence**: The Nyāya reply appeals to the establishment of a lamp's light in answering the regress objection about means of knowledge. — The source grounds the end of the regress in the lamp, which shows itself and others: a mechanism the record does not have; the record's regress ends because a delivery is finite and the upper levels are held. Recognition set aside: establishing a means of knowing read as a delivery on a tower. Sibling s-indian-vatsyayana-lamp was read as scope against this record by row WT. Version 7 re-read r-ur3-08: A finite delivery on a tower needs only finitely many acting levels, whereas the reply claims an epistemic regress can be answered by analogy with how a lamp's light is established. (read by UR-L08 (Claude Opus))
   - **checked** by a second reader
 
 #### indian/vedanta
 
 - <span lang="san-Latn">samavāyābhyupagamāc ca sāmyād anavasthiteḥ</span>  
-  Brahmasūtra, 2.2.13, c. early first millennium CE, dating disputed; cited; saying `s-indian-bs-inherence`, independent line 609
+  Brahmasūtra, 2.2.13, c. early first millennium CE, dating disputed; cited; saying `s-indian-bs-inherence`, independent line s-indian-bs-inherence
   - **divergence**: The demand for a connector repeats. — An explanatory regress raises a different question from the finite height needed for one execution. [v7 re-read WS2] Reclassified contrary-reading → divergence: tasks-and-what-performs-them proves finite delivery height on sequential RuleTower processes (tower_reach_held, tower_delivers_iff_held) and its failure under synchronous updates (FlipTower.not_held), but neither models ontological inherence (samavāya) nor proves or refutes the explanatory-regress critique of positing an independent connector between static relata (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - not read by a second reader
 
 #### indian/vedanta/advaita
 
 - <span lang="san-Latn">tataśca tasya tasyānyonyaḥ saṃbandhaḥ kalpayitavya ityanavasthaiva prasajyeta</span>  
-  Śaṅkara, Brahmasūtrabhāṣya, Śārīrakamīmāṃsābhāṣya on 2.2.13, excerpt, c. 8th century CE; cited; saying `s-indian-shankara-inherence`, independent line 609
+  Śaṅkara, Brahmasūtrabhāṣya, Śārīrakamīmāṃsābhāṣya on 2.2.13, excerpt, c. 8th century CE; cited; saying `s-indian-shankara-inherence`, independent line s-indian-bs-inherence
   - **divergence**: The bond between the atomic pair and its atoms. — If the bond were a further independent item, the same question of connection would recur. [v7 re-read WS2] Reclassified contrary-reading → divergence: tasks-and-what-performs-them proves finite delivery height on sequential RuleTower processes (tower_reach_held, tower_delivers_iff_held) and its failure under synchronous updates (FlipTower.not_held), but neither models ontological inherence (samavāya) nor proves or refutes the explanatory-regress critique of positing an independent connector between static relata (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - not read by a second reader

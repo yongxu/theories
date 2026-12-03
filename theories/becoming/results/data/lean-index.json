@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2578,
-    "distinct_byte_contents": 2196,
+    "lean_paths": 2583,
+    "distinct_byte_contents": 2201,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1389
+      "working-source": 1394
     },
-    "working_named_theorem_lemma_occurrences": 44372,
-    "working_explicit_named_declaration_occurrences": 66147,
+    "working_named_theorem_lemma_occurrences": 44403,
+    "working_explicit_named_declaration_occurrences": 66199,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 167,
+      "becoming-periphery": 172,
       "becoming-ring": 19,
       "concern": 15,
       "core": 159,
@@ -21842,6 +21842,51 @@
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit.lean",
+      "sha256": "f5e37a0fd123a6758126fc385521510b385b3c43cc22b78c8cb0c77fd5d081ed",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Core.lean",
+      "sha256": "9ad84dfb1ef8ee20ec55779079a214f23a2784940b271e4edbf010c12efea1e3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/Instances.lean",
+      "sha256": "1d70f2ec85e71b99c9f67a295945ea768db5f3f44c53eab3ddb87b88f1e2b829",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/SeamAndTurn.lean",
+      "sha256": "16fed8f743fcfb755bcb4f3a2be7af7bbcc6ab0a9068feaa986f048642d9258b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit/TwoProjections.lean",
+      "sha256": "3e05c5015598194a30e6cf479aa99bc57c4d740ea8aa50d53a0ff312dc3b13fb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -85126,6 +85171,113 @@
       },
       "print_axioms_commands": 0
     },
+    "16fed8f743fcfb755bcb4f3a2be7af7bbcc6ab0a9068feaa986f048642d9258b": {
+      "byte_size": 8577,
+      "line_count": 162,
+      "imports": [
+        "ProjectionAudit.Core",
+        "Becoming.Kernel.DissipativeOpen"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ReasoningStep",
+          "qualified_name_hint": "ProjectionAudit.ReasoningStep",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "SeamAligned",
+          "qualified_name_hint": "ProjectionAudit.SeamAligned",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "composeStep",
+          "qualified_name_hint": "ProjectionAudit.composeStep",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "ChainAligned",
+          "qualified_name_hint": "ProjectionAudit.ChainAligned",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "chainPost",
+          "qualified_name_hint": "ProjectionAudit.chainPost",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "chain_sound",
+          "qualified_name_hint": "ProjectionAudit.chain_sound",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "SeamDeficit",
+          "qualified_name_hint": "ProjectionAudit.SeamDeficit",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "SeamLeak",
+          "qualified_name_hint": "ProjectionAudit.SeamLeak",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "seamLeak_refutes_composition",
+          "qualified_name_hint": "ProjectionAudit.seamLeak_refutes_composition",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "seamLeak_compatible_with_verbal_match",
+          "qualified_name_hint": "ProjectionAudit.seamLeak_compatible_with_verbal_match",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "StructuralTurn",
+          "qualified_name_hint": "ProjectionAudit.StructuralTurn",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "structuralTurn_implies_situational",
+          "qualified_name_hint": "ProjectionAudit.structuralTurn_implies_situational",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "unscoped_contradictory_turn_refuted",
+          "qualified_name_hint": "ProjectionAudit.unscoped_contradictory_turn_refuted",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "orderedThresholdTurn",
+          "qualified_name_hint": "ProjectionAudit.orderedThresholdTurn",
+          "line": 151
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1702082d3b015067f4f9caabf2189e729d114d689da2c4db8746b3138f136b00": {
       "byte_size": 18799,
       "line_count": 320,
@@ -103594,6 +103746,106 @@
       "declaration_counts": {
         "def": 20,
         "theorem": 43
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1d70f2ec85e71b99c9f67a295945ea768db5f3f44c53eab3ddb87b88f1e2b829": {
+      "byte_size": 8746,
+      "line_count": 165,
+      "imports": [
+        "ProjectionAudit.TwoProjections",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "k1Projection",
+          "qualified_name_hint": "ProjectionAudit.Instances.k1Projection",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "k1Viable",
+          "qualified_name_hint": "ProjectionAudit.Instances.k1Viable",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "k1_lossless",
+          "qualified_name_hint": "ProjectionAudit.Instances.k1_lossless",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "k1_verbal_blindness_and_widening",
+          "qualified_name_hint": "ProjectionAudit.Instances.k1_verbal_blindness_and_widening",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "k7FastClocks",
+          "qualified_name_hint": "ProjectionAudit.Instances.k7FastClocks",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "k7SlowClocks",
+          "qualified_name_hint": "ProjectionAudit.Instances.k7SlowClocks",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "k7VerbalMaxim",
+          "qualified_name_hint": "ProjectionAudit.Instances.k7VerbalMaxim",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "k7Escapes",
+          "qualified_name_hint": "ProjectionAudit.Instances.k7Escapes",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "k7_competing_clocks_structural_turn",
+          "qualified_name_hint": "ProjectionAudit.Instances.k7_competing_clocks_structural_turn",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "k2StepLocalSafe",
+          "qualified_name_hint": "ProjectionAudit.Instances.k2StepLocalSafe",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "k2StepCompositeSafe",
+          "qualified_name_hint": "ProjectionAudit.Instances.k2StepCompositeSafe",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "k2_concurrent_seam_leak",
+          "qualified_name_hint": "ProjectionAudit.Instances.k2_concurrent_seam_leak",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "f2_value_smuggling_turn_witness",
+          "qualified_name_hint": "ProjectionAudit.Instances.f2_value_smuggling_turn_witness",
+          "line": 155
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -179158,6 +179410,66 @@
         "unsafe": []
       },
       "print_axioms_commands": 15
+    },
+    "3e05c5015598194a30e6cf479aa99bc57c4d740ea8aa50d53a0ff312dc3b13fb": {
+      "byte_size": 9209,
+      "line_count": 149,
+      "imports": [
+        "ProjectionAudit.Core",
+        "ProjectionAudit.SeamAndTurn",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "two_projection_attribution_dichotomy",
+          "qualified_name_hint": "ProjectionAudit.two_projection_attribution_dichotomy",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "model_fiber_split_refutes_every_verbal_refinement",
+          "qualified_name_hint": "ProjectionAudit.model_fiber_split_refutes_every_verbal_refinement",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_audit_never_certifies_global_invariance",
+          "qualified_name_hint": "ProjectionAudit.finite_audit_never_certifies_global_invariance",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "verbal_catalog_diagonal_unsaid",
+          "qualified_name_hint": "ProjectionAudit.verbal_catalog_diagonal_unsaid",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "crossed_contexts_force_scalar_verbal_situational",
+          "qualified_name_hint": "ProjectionAudit.crossed_contexts_force_scalar_verbal_situational",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "evaluative_turn_smuggling_refuted",
+          "qualified_name_hint": "ProjectionAudit.evaluative_turn_smuggling_refuted",
+          "line": 138
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "3e242fb4d0db44bf5c21ac506a75c9e9526981e33a20e93c1f74888b4c95c75c": {
       "byte_size": 17255,
@@ -432297,6 +432609,136 @@
       },
       "print_axioms_commands": 17
     },
+    "9ad84dfb1ef8ee20ec55779079a214f23a2784940b271e4edbf010c12efea1e3": {
+      "byte_size": 14427,
+      "line_count": 240,
+      "imports": [
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "VerbalProjection",
+          "qualified_name_hint": "ProjectionAudit.VerbalProjection",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "VerbalEq",
+          "qualified_name_hint": "ProjectionAudit.VerbalEq",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "Situational",
+          "qualified_name_hint": "ProjectionAudit.Situational",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "VerbalInvariant",
+          "qualified_name_hint": "ProjectionAudit.VerbalInvariant",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "LosslessPairing",
+          "qualified_name_hint": "ProjectionAudit.LosslessPairing",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "verbal_cert_closed",
+          "qualified_name_hint": "ProjectionAudit.verbal_cert_closed",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "verbalInvariant_iff_closed",
+          "qualified_name_hint": "ProjectionAudit.verbalInvariant_iff_closed",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "situational_refutes_verbal_cert",
+          "qualified_name_hint": "ProjectionAudit.situational_refutes_verbal_cert",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "situational_not_verbalInvariant",
+          "qualified_name_hint": "ProjectionAudit.situational_not_verbalInvariant",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "situational_witnesses_dropped_diff",
+          "qualified_name_hint": "ProjectionAudit.situational_witnesses_dropped_diff",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_diff_fin_coord",
+          "qualified_name_hint": "ProjectionAudit.exists_diff_fin_coord",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "situational_localizes_dropped_coord",
+          "qualified_name_hint": "ProjectionAudit.situational_localizes_dropped_coord",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "paired_projection_verbalInvariant",
+          "qualified_name_hint": "ProjectionAudit.paired_projection_verbalInvariant",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "widening_by_dropped_restores_exactness",
+          "qualified_name_hint": "ProjectionAudit.widening_by_dropped_restores_exactness",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "benign_drop_preserves_equivalence",
+          "qualified_name_hint": "ProjectionAudit.benign_drop_preserves_equivalence",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "benign_drop_preserves_verbalInvariant",
+          "qualified_name_hint": "ProjectionAudit.benign_drop_preserves_verbalInvariant",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "ablation_split_certifies_situational",
+          "qualified_name_hint": "ProjectionAudit.ablation_split_certifies_situational",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "ablation_individual_necessity",
+          "qualified_name_hint": "ProjectionAudit.ablation_individual_necessity",
+          "line": 232
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 1,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9af081aa1897e9579b5137a58d10b65023eb526aa9883ae6305f541ff1383bec": {
       "byte_size": 23708,
       "line_count": 485,
@@ -681135,6 +681577,35 @@
         "def": 6,
         "inductive": 1,
         "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f5e37a0fd123a6758126fc385521510b385b3c43cc22b78c8cb0c77fd5d081ed": {
+      "byte_size": 2787,
+      "line_count": 47,
+      "imports": [
+        "ProjectionAudit.Core",
+        "ProjectionAudit.SeamAndTurn",
+        "ProjectionAudit.TwoProjections",
+        "ProjectionAudit.Instances"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "projection_audit_master_witnesses",
+          "qualified_name_hint": "ProjectionAudit.projection_audit_master_witnesses",
+          "line": 32
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],

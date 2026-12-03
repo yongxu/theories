@@ -21,22 +21,22 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/tamil/kural
 
 - <span lang="tam-Taml">உழவினார் கைம்மடங்கின் இல்லை விழைவதூஉம்</span>  
-  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1036, first line, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-farmers`, independent line 627
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1036, first line, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-farmers`, independent line s-indian-kural-farmers
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">When they with folded hands remain who till the ground.</span>
   - **agreement**: Renunciation still depends on replenishment by cultivators. — A finite stock bounds how long the renunciant can continue consuming once every feeder stops. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="tam-Taml">உழுவார் உலகத்தார்க்கு ஆணிஅஃ</span>  
-  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1032, opening, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-feeder-gifts`, independent line 627
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1032, opening, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-feeder-gifts`, independent line s-indian-kural-farmers
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">The ploughers are the linch-pin of the world</span>
   - **scope**: Cultivators as the support of others. — The poet gives the feeding role a particular social bearer. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="tam-Taml">உழந்தும் உழவே தலை</span>  
-  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1031–34, words of 1031, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-plough`, independent line 627
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1031–34, words of 1031, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-plough`, independent line s-indian-kural-farmers
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">culture of the ground as noblest toil esteem</span>
   - **scope**: Primacy of cultivation. — The poet identifies a material dependency behind other pursuits. The formal bound needs ongoing positive consumption and absence of replenishment. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 - <span lang="tam-Taml">உழுதுண்டு வாழ்வாரே வாழ்வார்மற் றெல்லாம்</span>  
-  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1033, opening, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-plough-eat`, independent line 627
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1033, opening, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-plough-eat`, independent line s-indian-kural-farmers
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">Who ploughing eat their food, they truly live</span>
   - **scope**: Depending on those who eat by ploughing. — Agricultural production supports other occupations under the dependence described in this chapter. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
@@ -46,7 +46,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### persian/adab/royal-conduct
 
 - <span lang="fas-Arab" dir="rtl">چون رعیت کم شد ارتفاع ولایت نقصان پذیرفت و خزانه تهی ماند و دشمنان زور آوردند</span>  
-  Saʿdī, Gulistān, I, On the conduct of kings, story VI, the subjects who leave, 1258 CE; stored, verbatim through `mediawiki` at `ws-even`; saying `s-persian-gulistan-exiles-and-treasury`, independent line 774
+  Saʿdī, Gulistān, I, On the conduct of kings, story VI, the subjects who leave, 1258 CE; stored, verbatim through `mediawiki` at `ws-even`; saying `s-persian-gulistan-exiles-and-treasury`, independent line s-persian-gulistan-exiles-and-treasury
   - rendering (eng, Sir Richard Burton, as credited on the 1928 title page): <span lang="eng">the treasury remained empty</span>
   - **agreement**: The fiscal effect of losing contributors. — For a balanced treasury the law gives the exact threshold for keeping a reserve. The story explains why people leave and whom the exiles may support next. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
@@ -56,7 +56,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/islamic/history
 
 - <span lang="arb-Arab" dir="rtl">اعلم أنّ العدوان على النّاس في أموالهم ذاهب بآمالهم في تحصيلها واكتسابها</span>  
-  Ibn Khaldūn, al-Muqaddimah, III.41, 1377 CE, with later revisions; stored, verbatim; saying `s-abrahamic-khaldun-takings`, independent line 255
+  Ibn Khaldūn, al-Muqaddimah, III.41, 1377 CE, with later revisions; stored, verbatim; saying `s-abrahamic-khaldun-takings`, independent line s-abrahamic-khaldun-takings
   - **scope**: Muqaddimah III.41 in Rosenthal's numbering (Arabic edition: chapter 43, that injustice heralds the ruin of civilization): the part read is that when people withdraw from earning, markets stagnate and people scatter, and the state of the dynasty and the ruler is disordered with it, since the dynasty is the form of civilization and decays with the decay of its matter, necessarily. Restricted to the record's premises (a balanced flow, only active formations giving, activity needing support, a taker drawing from a condition that nothing supported gives to), the record proves, as consequences, that the taker stays active for at most as many consecutive steps as the condition's level, and that one keeping its own support can still end through its feeder (first and second laws). The saying states this case, the ruler's dynasty ending with the civilization that feeds it, not the bound by the level. — That the dynasty draws only on what its subjects produce, and that they have stopped giving, is the saying's recognition, set aside. The chapter's first claim, that seizing people's property takes away their hope of gain so that they stop seeking it, in proportion to the seizure, is a claim about why the feeders stop, which the account does not model; the moral (injustice ruins civilization), the story of the Mobedhan and the owls, and the ground that religious law forbids injustice to protect five goods are the source's. The account adds the bound: a larger stock lets the taker last longer before its end, which agrees with Ibn Khaldūn's remark, later in the chapter, that in large cities the damage shows only slowly. Version 6 re-read r-ur2-v6-2026-12-01: point A, read in the Arabic (stored): 'فإذا قعد الناس عن المعاش ... كسدت أسواق العمران ... واختلّ باختلاله حال الدولة والسلطان لما أنّها صورة للعمران تفسد بفساد مادّتها ضرورة'. إذا (when) gives people's withdrawing from earning as the condition: not asserted of an actual people. لما أنّها (because it is) is a ground: the speaker is committed to it and to the join, that the dynasty is disordered because it is the form of civilization, necessarily corrupted with the corruption of its matter. Read as a claim about the dynamics, the ground is that the dynasty takes its being from what civilization produces, the record's premise that g takes from c at every step it is active. The law entails the join, since its proof needs the ground: in a situation meeting the other premises without it, the grounded side fails. Argued witness, not stated in Lean: a balanced flow on one condition c that nothing supported gives to, with a formation g having no dependence (so supported, activity needing support met) that neither takes from nor gives to c, active at every step (only active formations give: g gives nothing); g does not end, while the bound of unfed_consumption_ends applies to whatever takes from c. Form and matter, as Aristotle's terms, are the source's; that the dynasty's relation to civilization is this taking is the saying's recognition, as recorded. Point B: the condition that the feeders stop giving is a premise stated with the consequence (unfed_consumption_ends is no exactly-where law), set aside. The chapter's first claim, that seizing property takes away hope of gain so that people stop seeking it, is joined to this sentence by إذا ... and its causes (لما يرونه) and is another claim, as the note says. (read by UR-L03 (Claude Opus))
   - not read by a second reader
 
@@ -67,14 +67,14 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/ritual/monthly-ordinances
 
 - <span lang="lzh-Hant">禁止伐木。毋覆巢，毋殺孩蟲、胎、夭、飛鳥，毋麛，毋卵。</span>  
-  禮記, 月令, 孟春, received Han collection, c. 2nd–1st century BCE; stored, verbatim; saying `s-chinese-liji-spring-nests`, independent line 391
+  禮記, 月令, 孟春, received Han collection, c. 2nd–1st century BCE; stored, verbatim; saying `s-chinese-liji-spring-nests`, independent line s-chinese-liji-spring-nests
   - **divergence**: The Liji's ordinance forbids felling trees and taking nests, eggs and young animals in the first month of spring. — A command in the monthly ordinances, with no purpose in the quoted sentence; the record's does_not_show says no ought follows. The law gives the mechanism the ordinance protects against, an ending through one's feeders; the ordinance adds the season, the list of creatures and the ruler's command, and the ordinance's frame sets them in the order of the five phases and the months. The same prohibition stands in the Lüshi chunqiu as s-chinese-lushi-spring-nests. Version 7 re-read r-ur3-10: The feeder theorem derives a bound when feeding conditions fail, while the calendar commands seasonal restraint and does not assert that any particular act of taking meets those premises. (read by UR-L11 (Claude Opus))
   - **checked** by a second reader
 
 #### chinese/syncretic/lushi-chunqiu
 
 - <span lang="lzh-Hant">無覆巢，無殺孩蟲胎夭飛鳥，無麛無卵</span>  
-  呂氏春秋, 孟春紀, 孟春, opening month, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-spring-nests`, independent line 392
+  呂氏春秋, 孟春紀, 孟春, opening month, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-spring-nests`, independent line s-chinese-lushi-spring-nests
   - **divergence**: The Lüshi chunqiu's first-month ordinance forbids disturbing nests and taking young animals or eggs. — A command in the monthly ordinances; no ought follows from the record, as its does_not_show says. Gao You's interlinear gloss in the stored edition gives a purpose (蕃庶物也, to let creatures multiply), which is commentary and not the base text read here; with it the prohibition would be a practice justified by a purpose, still divergence. The same prohibition stands in the Liji's Yueling as s-chinese-liji-spring-nests. Version 7 re-read r-ur3-10: The base text issues the injunction while Gao You supplies multiplication as its purpose in a gloss, and the feeder theorem proves a conditional loss without establishing the calendar rule. (read by UR-L11 (Claude Opus))
   - not read by a second reader
 
@@ -83,7 +83,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/platonic
 
 - <span lang="grc-Grek">δεσπόται δʼ ἐχθροὶ ἀντὶ συμμάχων τῶν ἄλλων πολιτῶν γενήσονται</span>  
-  Plato, Republic, III 416a–417b, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-plato-guardians`, independent line 421
+  Plato, Republic, III 416a–417b, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-plato-guardians`, independent line s-greek-plato-guardians
   - rendering (eng, Benjamin Jowett): <span lang="eng">savage tyrants instead of friends and allies</span>
   - **divergence**: Socrates asks that the city guard against its stronger auxiliaries turning from allies into savage masters. — Read on the stored Greek; the English rendering cited in the store is Jowett's. The saying is a demanded practice (guard against it), grounded in the guardians' greater strength; a demand is not entailed by the dynamics. The record speaks to the matter beneath it: a formation taking from a condition fed only by unsupported feeders stays active at most as many steps as that level, and, keeping its own support, can still end through its feeder (Overshoot). The saying does not state that ending. Plato states something close in another sentence (417a-b): guardians who acquire land, houses and money become hostile masters, and they and the city run nearest to ruin. Version 7 re-read r-ur3-06: The Overshoot consumer undermines its feeder and loses its own support downstream, while Socrates' instruction to safeguard the citizens rests on the auxiliaries' greater strength. (read by UR-L07 (Claude Opus))
   - not read by a second reader
@@ -93,6 +93,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/christian/thomist
 
 - <span lang="lat-Latn">perfectio universi requirit ut sint quaedam quae a bonitate deficere possint; ad quod sequitur ea interdum deficere.</span>  
-  Thomas Aquinas, Summa theologiae, I.48.2, response and ad 3, c. 1265–1268 CE; stored, verbatim through `mediawiki` at `exact`; saying `s-abrahamic-aquinas-perish`, independent line 270
+  Thomas Aquinas, Summa theologiae, I.48.2, response and ad 3, c. 1265–1268 CE; stored, verbatim through `mediawiki` at `exact`; saying `s-abrahamic-aquinas-perish`, independent line s-abrahamic-aquinas-perish
   - **divergence**: Summa I.48.2 ad 3: many goods would be taken away if God allowed no evil: fire would not be generated unless air were corrupted, nor the lion's life kept unless the ass were killed. It meets the law: under balance, a formation taking from a condition fed by nothing supported is active for at most as many consecutive steps as that level, so a consumer's continuation needs a feeder. — The law proves that the lion's life, as a formation taking at every step, needs its condition fed; it does not prove that the feeding must be another's ending. Aquinas adds that the perfection of the whole requires things that can fail and that sometimes fail, that what can fail sometimes does by nature (response and ad 3), and that the whole is better for it, a value and a ground in providence the law does not carry. Version 7 re-read r-ur3-01: Loss of an unsupported feeder bounds a consumer’s consecutive activity, while Aquinas’s lion example claims the specific necessity of prey dying and his argument gives divine permission of evil a purpose. (read by UR-L01 (Claude Opus))
   - not read by a second reader
