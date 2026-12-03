@@ -1,0 +1,56 @@
+{
+  "id": "w-reversal",
+  "name": {
+    "en": "Reversal at an extreme",
+    "zh": "物极必反"
+  },
+  "statement": {
+    "en": "A sustained rise or extraction that outstrips inflow or reserve breaks order, draws unseen from beyond, slows before tipping, and turns into collapse or oscillation; reversal is not automatic everywhere, but follows where a step breaks monotone order or exhausts its sustaining reserve.",
+    "zh": "超出补给或余量的持续扩张会打破序保、暗耗外部所依、在临界前减速并转向倾覆或震荡；反并非处处必然，而是发生于越界破序或耗竭存续余量之处。"
+  },
+  "cases": [
+    {
+      "record": "where-a-run-turns",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Order-breaking criterion: characterizes exactly when a trajectory turns rather than staying monotone."
+    },
+    {
+      "record": "where-a-rising-take-ends",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Bounded-inflow escalation case: an ever-rising take exhausts inflow and reserve in finitely many steps."
+    },
+    {
+      "record": "when-success-spends-its-reserve",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Capped-inflow reserve-exhaustion case: initial growth empties reserve and turns take downward."
+    },
+    {
+      "record": "what-demand-leaves-of-renewal",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Overshoot-regime dichotomy: strictly rising demand against non-rising renewal yields collapse or unending alternation."
+    },
+    {
+      "record": "a-rise-past-the-inflow-is-drawn-from-beyond",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "External-drain part: rising past inflow draws from beyond, hidden from selections rewarding the rise."
+    },
+    {
+      "record": "slowing-down-before-an-own-end",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Pre-tipping signal part: variance and lag-1 autocorrelation rise as return contraction approaches unity (second-reader downgrade to case: Rising variance and autocorrelation are established in a stationary one-variable linearization near a fold or transcritical end.)"
+    }
+  ],
+  "families": [],
+  "parts": [],
+  "aliases": [
+    "wd-3-reversal"
+  ],
+  "owner": "WD",
+  "checked_by": "r-ws-stage3-second-reader-2026-12-03"
+}

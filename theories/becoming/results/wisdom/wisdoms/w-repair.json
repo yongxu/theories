@@ -1,0 +1,56 @@
+{
+  "id": "w-repair",
+  "name": {
+    "en": "Repair and forgiveness after a breach",
+    "zh": "修补与恕道"
+  },
+  "statement": {
+    "en": "Unforgiving retaliation locks a single error or breach into permanent mutual withholding, whereas bounded tolerance windows, probabilistic pardon, and supported net giving restore sustaining reciprocity without inviting indefinite exploitation.",
+    "zh": "无恕之报复会将一次失误或破约锁死为永久互拒；有界宽容窗口、概率宽宥与受支撑的净补给，可在防持续掠夺的同时恢复互济。"
+  },
+  "cases": [
+    {
+      "record": "mutual-giving-after-a-breach",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Probabilistic-pardon part: bounded pardon and clean delivery restore mutual giving from every start with a non-vanishing share (second-reader downgrade to case: The recovery floor applies to one paired rule with independent pardon and delivery draws. Resistance to exploitation is outside the result.)"
+    },
+    {
+      "record": "a-pair-tolerates-only-within-a-window",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Windowed-forgiveness tradeoff: separates absorbing spaced errors from answering relentless withholding."
+    },
+    {
+      "record": "giving-that-waits-on-giving",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Grim-trigger lock case: memory-bearing conditional giving turns one withholding into permanent cessation across reached dependents."
+    },
+    {
+      "record": "errors-by-chance-in-a-pair-keeping-mutual-withholding",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Stochastic-noise collapse case: without pardon, chance consecutive errors drive mutual giving geometrically toward zero."
+    },
+    {
+      "record": "restoring-giving-from-the-worst-start",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Worst-start recovery criterion: characterizes restoration within n steps from total withholding."
+    },
+    {
+      "record": "supported-renewal-recovery",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Material-restoration part: sustained joint net giving raises a depleted relation back to any target level."
+    }
+  ],
+  "families": [],
+  "parts": [],
+  "aliases": [
+    "wd-5-repair"
+  ],
+  "owner": "WD",
+  "checked_by": "r-ws-stage3-second-reader-2026-12-03"
+}

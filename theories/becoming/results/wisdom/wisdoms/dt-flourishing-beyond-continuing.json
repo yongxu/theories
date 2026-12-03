@@ -1,0 +1,40 @@
+{
+  "id": "dt-flourishing-beyond-continuing",
+  "name": {
+    "en": "Flourishing beyond mere continuing",
+    "zh": "生生与超越单纯延续"
+  },
+  "statement": {
+    "en": "An opening that keeps widening beyond mere cyclic repetition continually brings in new kinds, pairs arising with ceasing under bounded censuses, and requires counted carriers to grow or receive net exchange from beyond.",
+    "zh": "超越机械循环而持续敞开之势，必不断引出新类、在有界普查下使生灭相随，并要求承载之计数水平持续增长或得外部净补。"
+  },
+  "cases": [
+    {
+      "record": "renewal-from-an-opening",
+      "role": "part",
+      "read": "r-dt-deeper-themes",
+      "why": "Opening-and-ceasing criterion: characterizes widening via unending new kinds and recurring cessation under bounded census."
+    },
+    {
+      "record": "counted-levels-that-carry-an-opening",
+      "role": "part",
+      "read": "r-dt-deeper-themes",
+      "why": "Carrier-growth part: proves counted carriers of a widening opening exceed every bound and draw net exchange or open boundaries."
+    },
+    {
+      "record": "where-the-possible-grows",
+      "role": "case",
+      "read": "r-dt-deeper-themes",
+      "why": "Held-change case: relative possibility grows only across steps that alter what is held."
+    }
+  ],
+  "families": [
+    "census"
+  ],
+  "parts": [],
+  "aliases": [
+    "dt-2-flourishing-beyond-continuing"
+  ],
+  "owner": "DT",
+  "checked_by": "r-ws-stage3-second-reader-2026-12-03"
+}

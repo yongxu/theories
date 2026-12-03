@@ -29,7 +29,7 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/islamic/quran
 
-- <span lang="arb-Arab" dir="rtl">وَإِن كَانَ ذُو عُسۡرَةٖ فَنَظِرَةٌ إِلَىٰ مَيۡسَرَةٖۚ</span>  
-  Qur’an, 2:280, early 7th century CE; cited; saying `s-abrahamic-q-debtor`, independent line 222
+- <span lang="arb-Arab" dir="rtl">وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ ۚ</span>  
+  Qur’an, 2:280, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-debtor`, independent line 222
   - **divergence**: Give a debtor in hardship time until ease; a period of drawing nothing also occurs when every optimum rebuilds a renewing base below the reachable target. — The verse commands the respite and adds that remitting the debt as charity is better for you, if you knew: a duty and a value. The law proves what the optima of an order do, given a renewal law, a rising gain and a far-sighted weighting; it has no debt, and its record says that no evaluation enters, so it does not say the creditor ought to wait. That a debtor's means renew as the law's base does is a recognition. Packet text in the Madani orthography; read against the stored Tanzil Arabic. Version 7 re-read r-ur3-04: The verse makes hardship sufficient reason for respite and separately commends remission, whereas the optimum's pause depends on renewal, horizon and how gains are weighted. (read by UR-L04 (Claude Opus))
   - not read by a second reader

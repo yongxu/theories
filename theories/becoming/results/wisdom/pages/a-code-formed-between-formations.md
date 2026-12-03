@@ -39,8 +39,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/torah
 
-- <span lang="hbo-Hebr" dir="rtl">אֲשֶׁר לֹא יִשְׁמְעוּ, אִישׁ שְׂפַת רֵעֵהוּ.</span>  
-  Genesis, 11:6–9, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-gen-babel`, independent line 171
+- <span lang="hbo-Hebr" dir="rtl">אֲשֶׁר֙ לֹ֣א יִשְׁמְע֔וּ אִ֖ישׁ שְׂפַ֥ת רֵעֵֽהוּ׃</span>  
+  Genesis, 11:6–9, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-gen-babel`, independent line 171
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">that they may not understand one another&#x27;s speech.&#x27;</span>
   - **divergence**: "Come, let us go down and there confuse their language, that they may not understand one another's speech" (11:7): a confusion of codes done for the purpose that they no longer read one another. It meets the law's consequence that a formation reads another's form for a sense as that sense exactly where their codes agree there, and otherwise as another sense. — The sentence gives an act of God with its purpose, so the saying is a practice justified by a stated purpose, with an agent the saying adds. The necessity it carries is the law's: where codes no longer agree, hearing reads another sense. The verse before (11:6) adds a further claim, that one people with one language will find nothing they plan withheld from them; the law proves reading across where codes agree, not what agreement makes possible. The scattering and the ceasing to build (11:8-9) are the narrative's outcome. Version 7 re-read r-ur3-02: The cited purpose clause makes loss of mutual understanding the aim of the proposed confusion, while agreement of sense-distinguishing codes characterizes successful reading without explaining that proposal. (read by UR-L02 (Claude Opus))
   - not read by a second reader
