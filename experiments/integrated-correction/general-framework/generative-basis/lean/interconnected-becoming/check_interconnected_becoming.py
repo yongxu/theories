@@ -16,12 +16,13 @@ Audits:
    `UniversalKernel` anywhere in Core's transitive import closure!), `Lean.isExtern`,
    `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict non-source-ranged inductive-parent /
    independently reviewed pinned equation-helper inventory matching `(mod_name, name, parent_user,
-   level_params, readable_pretty_type, lossless_kernel_expr_encoding)` where `encodeExpr` walks
+   level_params, readable_pretty_type, structural_kernel_expr_encoding)` where `encodeExpr` walks
    `ti.type : Lean.Expr` directly (alpha-canonical over de Bruijn indices `B(i)`, retaining every
    application argument including implicit typeclass instances, fully qualified constant names,
    binder info, projections, literals, `letE` nonDep flags, universe levels, and `.mdata` wrappers
    while omitting metadata payloads; never relying on `Meta.getEqnsFor?`/`getUnfoldEqnFor?` or
    pretty-printed text alone, never granting helper allowance to any source-ranged declaration,
+   enforcing bidirectional completeness `observed_pinned_eq_helpers == PINNED_EQ_HELPER_INVENTORY[mod]`,
    and restricting Core's `[propext]` helper allowance strictly to `parent_is_induct` + `.mk.injEq`).
 5. Frozen-path integrity check against `main` (NUL-delimited paths, including renames).
 6. Execution of `test_interconnected_becoming_tampers.py` under `-O` unless `--skip-tampers` is passed.
@@ -84,6 +85,9 @@ FROZEN_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
     "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/",
+    "papers/CATALOG.json",
+    "papers/README.md",
+    "_process/architecture/FOUNDATION-FREEZE-v1.json",
 )
 
 INDUCT_COMPILER_SUFFIXES = (
@@ -118,7 +122,8 @@ DEF_EQ_SUFFIXES = (
 EXPECTED_CORE_THEOREMS = frozenset({
     "InterconnectedBecoming.alternatingEnv_double",
     "InterconnectedBecoming.alternatingEnv_double_succ",
-    "InterconnectedBecoming.cognitive_boundary_blindspot_iff_uncovered_feeder",
+    "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition",
+    "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot",
     "InterconnectedBecoming.collapse_never_living_dance",
     "InterconnectedBecoming.collapse_stasis_dance_three_way_separation",
     "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future",
@@ -131,6 +136,7 @@ EXPECTED_CORE_THEOREMS = frozenset({
     "InterconnectedBecoming.frozen_monoculture_fails_dance_and_crashes_on_shift",
     "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem",
     "InterconnectedBecoming.local_tom_vs_causal_interdependence_duality",
+    "InterconnectedBecoming.natMin_le_right",
     "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse",
     "InterconnectedBecoming.reach_det_iff_orbit",
     "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence",
@@ -140,6 +146,7 @@ EXPECTED_CORE_THEOREMS = frozenset({
     "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit",
     "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance",
     "InterconnectedBecoming.stasis_never_living_dance",
+    "InterconnectedBecoming.sub_natMin_eq_sub",
     "InterconnectedBecoming.widening_boundary_meets_unrestricted_on_connected_whole",
 })
 
@@ -390,7 +397,7 @@ def is_compiler_helper(
 ) -> bool:
     """Only range-free kernel constructors/recursors, same-module inductive companions, and
     independently reviewed pinned equation helpers matching `(mod_name, name, parent_user,
-    level_params, readable_pretty_type, lossless_kernel_expr_encoding)`."""
+    level_params, readable_pretty_type, structural_kernel_expr_encoding)`."""
     if has_decl_range:
         return False
     if kind in ("ctor", "recursor"):
@@ -412,6 +419,7 @@ def compile_and_audit_module(
     allowed_compiler: frozenset[str],
     forbidden_imports: tuple[str, ...],
     expected_theorems: frozenset[str],
+    require_all_pinned_eq_helpers: bool = True,
 ) -> dict:
     """Compile unmodified `source_path` with `-DwarningAsError=true` to a temp `.olean`, then audit
     direct + transitive imports and every constant registered to `mod_name` via the Lean kernel."""
@@ -560,16 +568,18 @@ private def encodeExpr : Expr → String
             f"Unexpected Lean warning in audit of {source_path.name}:\n{proc.stdout}\n{proc.stderr}",
         )
 
-        header_imports: list[str] = []
+        header_imports: set[str] = set()
         transitive_imports: set[str] = set()
         authored_theorems: dict[str, list[str]] = {}
         authored_defs: dict[str, list[str]] = {}
+        compiler_generated_defs: dict[str, list[str]] = {}
         compiler_helpers: dict[str, list[str]] = {}
+        observed_pinned_eq_helpers: set[str] = set()
         total_env_constants = 0
         for line in proc.stdout.splitlines():
             if line.startswith("AUDIT_IMPORT\t"):
                 imp_mod = line.split("\t", 1)[1].strip()
-                header_imports.append(imp_mod)
+                header_imports.add(imp_mod)
                 for bad in forbidden_imports:
                     require(
                         not (imp_mod == bad or imp_mod.startswith(bad + ".")),
@@ -622,6 +632,8 @@ private def encodeExpr : Expr → String
                 extra = set(axs) - set(helper_allowed)
                 require(not extra, f"Disallowed axioms {sorted(extra)} on compiler helper {name}")
                 compiler_helpers[name] = axs
+                if kind == "theorem" and parent_is_def and name.endswith(DEF_EQ_SUFFIXES):
+                    observed_pinned_eq_helpers.add(name)
             else:
                 extra = set(axs) - set(allowed_authored)
                 require(
@@ -630,13 +642,22 @@ private def encodeExpr : Expr → String
                 )
                 if kind == "theorem":
                     authored_theorems[name] = axs
-                else:
+                elif has_dr:
                     authored_defs[name] = axs
+                else:
+                    compiler_generated_defs[name] = axs
 
         missing = expected_theorems - set(authored_theorems.keys())
         require(not missing, f"Expected theorems missing from environment in {source_path.name}: {sorted(missing)}")
         unexpected = set(authored_theorems) - expected_theorems
         require(not unexpected, f"Unexpected authored theorems in {source_path.name}: {sorted(unexpected)}")
+        if require_all_pinned_eq_helpers:
+            expected_pinned = set(PINNED_EQ_HELPER_INVENTORY.get(mod_name, {}).keys())
+            missing_pinned = expected_pinned - observed_pinned_eq_helpers
+            require(
+                not missing_pinned,
+                f"Missing pinned equation helpers in {source_path.name}: {sorted(missing_pinned)}",
+            )
 
         return {
             "header_imports": sorted(header_imports),
@@ -644,11 +665,22 @@ private def encodeExpr : Expr → String
             "total_env_constants": total_env_constants,
             "authored_theorem_count": len(authored_theorems),
             "authored_def_and_type_count": len(authored_defs),
+            "compiler_generated_def_count": len(compiler_generated_defs),
             "compiler_helper_count": len(compiler_helpers),
+            "pinned_eq_helper_count": len(observed_pinned_eq_helpers),
             "authored_theorems": dict(sorted(authored_theorems.items())),
             "authored_defs": dict(sorted(authored_defs.items())),
+            "compiler_generated_defs": dict(sorted(compiler_generated_defs.items())),
             "authored_union_axioms": sorted(
-                {a for axs in list(authored_theorems.values()) + list(authored_defs.values()) for a in axs}
+                {
+                    a
+                    for axs in (
+                        list(authored_theorems.values())
+                        + list(authored_defs.values())
+                        + list(compiler_generated_defs.values())
+                    )
+                    for a in axs
+                }
             ),
             "compiler_helpers_with_axioms": dict(sorted((k, v) for k, v in compiler_helpers.items() if v)),
         }
@@ -700,6 +732,15 @@ def run_tampers() -> bool:
     require(
         proc.returncode == 0,
         f"Negative tamper suite failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
+    )
+    m = re.search(r"Ran (\d+) tests? in ", proc.stderr)
+    require(
+        m is not None and int(m.group(1)) >= 13,
+        f"Unexpected tamper discovery count (expected >= 13):\nSTDERR:\n{proc.stderr}",
+    )
+    require(
+        "skipped" not in proc.stderr.lower(),
+        f"Unexpected skipped tamper tests:\nSTDERR:\n{proc.stderr}",
     )
     return True
 
@@ -755,13 +796,13 @@ def main() -> int:
         "InterconnectedBecomingCore": {
             "file": "interconnected-becoming/InterconnectedBecomingCore.lean",
             "sha256": sha256_file(core_path),
-            "axiom_policy": "zero-axiom-authored (Init + Becoming.* transitive imports only; compiler .mk.injEq reported transparently; zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel)",
+            "axiom_policy": "zero-axiom-authored (transitive imports restricted to Init/Std/Becoming/ConstructiveSynthesis/GenerativeCore/InquirySufficiency/RelationalRenewal; compiler .mk.injEq reported transparently; zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel)",
             **core_audit,
         },
         "InterconnectedBecomingPhaseTransitions": {
             "file": "interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
             "sha256": sha256_file(phase_path),
-            "axiom_policy": "standard-mathlib",
+            "axiom_policy": "standard-mathlib (upper-bound subset of {Classical.choice, Quot.sound, propext}; zero transitive QuantumOperatorLayer)",
             **phase_audit,
         },
     }

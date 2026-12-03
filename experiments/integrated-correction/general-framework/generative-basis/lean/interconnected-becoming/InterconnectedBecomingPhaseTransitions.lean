@@ -5,52 +5,56 @@ import Mathlib.Tactic.Ring
 import Becoming.EvaluativeIndependence
 
 /-!
-# Interconnected Becoming — Continuous Real-Valued Phase Transitions (`InterconnectedBecomingPhaseTransitions`)
+# Interconnected Becoming — Discrete-Time Real-Valued Phase Transitions (`InterconnectedBecomingPhaseTransitions`)
 
-3 December 2026 (Row `EA3`). L2 continuous real-valued dynamical phase-transition companion to
-`InterconnectedBecomingCore` (standard Mathlib Lean axioms `{propext, Classical.choice, Quot.sound}`,
+3 December 2026 (Row `EA3`). L2 discrete-time real-valued (`ℝ`) dynamical phase-transition companion
+to `InterconnectedBecomingCore` (standard Mathlib Lean axioms `{propext, Classical.choice, Quot.sound}`,
 `0` custom axioms, `0` `sorry`, `0` `QuantumOperatorLayer` imports):
 
 1. **Coupled Extraction Overshoot: Initial Ego Gain → Delayed Mutual Collapse (§1):**
-   - `coupledRealOrbit`: two-agent coupled reserve system `(r_A, r_B) ∈ ℝ × ℝ` where ego enjoys
-     immediate extraction gain `+extract` while partner remains alive (`floor ≤ r_B`), but loses
-     partner-fed renewal and bleeds `-upkeep` once `r_B < floor`.
+   - `coupledRealOrbit`: discrete-time two-agent coupled reserve recurrence `(r_A, r_B) ∈ ℝ × ℝ`
+     where ego enjoys immediate extraction gain `+extract` while partner remains alive (`floor ≤ r_B`),
+     but loses partner-fed renewal and bleeds `-upkeep` once `r_B < floor`.
    - `coupled_extraction_initial_gain_then_delayed_ego_collapse`: under `0 < upkeep`, `0 < extract`,
-     `floor ≤ r₀A`, `floor ≤ r₀B`:
-     (i) at step `t = 1`, ego strictly profits (`r_A(1) = r₀A + extract > r₀A` — short-term temptation);
-     (ii) at explicit finite time `T_p`, partner breaches `r_B(T_p) < floor`;
-     (iii) at explicit finite time `T_e ≥ T_p`, **ego itself breaches `r_A(T_e) < floor`** (delayed
-     self-collapse!).
-   - `coupled_extraction_vs_cooperation_dichotomy`: exact real-valued dichotomy between `extract = 0`
-     (eternal joint viability for every `t : ℕ`) and `extract > 0` (initial gain followed by finite-time
-     breach of both partner and ego below `floor`).
+     and initially viable partner `floor ≤ r₀B`:
+     (i) at step `t = 1`, ego strictly gains (`r_A(1) = r₀A + extract > r₀A`);
+     (ii) at finite time `T_p`, partner breaches `r_B(T_p) < floor`;
+     (iii) at finite time `T_e ≥ T_p`, ego breaches `r_A(T_e) < floor`.
+   - `coupled_extraction_vs_cooperation_dichotomy`: starting from joint viability (`floor ≤ r₀A`,
+     `floor ≤ r₀B`) and `0 < upkeep`, contrasts `extract = 0` (eternal joint viability for every
+     `t : ℕ`) against any `0 < extract` (initial gain at `t = 1` followed by finite-time breach of
+     both partner and ego below `floor`).
 
-2. **Monoculture Extinction vs. Diverse Living Dance Shock-Resilience Phase Transition (§2):**
-   - `monocultureCycleOrbit` & `diverseDanceOrbit`: alternating two-regime real ecosystem (`regime 0`
-     favors niche A with `g_hi` and stresses niche B with `g_lo`; `regime 1` swaps them).
-   - `monoculture_cycle_closed_form_and_collapse`: exact 2-step closed form
-     `r(2k) = r₀ + k * (g_hi + g_lo - 2 * upkeep)` and finite-time breach below `floor` whenever
+2. **Monoculture Extinction vs. Diverse Living Dance Drift Comparison (§2):**
+   - `monocultureCycleOrbit` & `diverseDanceOrbit`: discrete-time real recurrences comparing a
+     static single-niche cycle against an alternating two-mode recurrence.
+   - `monoculture_cycle_closed_form_and_collapse`: exact 2-step cycle closed form
+     `r(k) = r₀ + k * (g_hi + g_lo - 2 * upkeep)` and finite-time breach below `floor` whenever
      `g_hi + g_lo < 2 * upkeep`.
    - `diverse_dance_closed_form_and_headroom`: exact closed form `r(t) = r₀ + t * (g_hi - u_div)`,
-     preserving `floor ≤ r(t)`, growing headroom past ANY finite `margin > 0`, and oscillating active
-     mode `false ↔ true` at every step whenever `u_div < g_hi`.
-   - `monoculture_vs_diverse_dance_phase_transition`: unified threshold dichotomy in `ℝ`.
+     preserving `floor ≤ r(t)`, growing headroom past ANY finite `margin`, and toggling active mode
+     `false ↔ true` at every step whenever `u_div < g_hi` and `floor ≤ r₀`.
+   - `monoculture_vs_diverse_dance_phase_transition`: sufficient drift-inequality separation
+     (`g_hi + g_lo < 2 * upkeep` vs. `u_div < g_hi`) on the same initial reserve `r₀ ≥ floor`.
 
-3. **Horizon-Discount Phase Boundary (`β_crit`: Myopic Extraction vs. Patient Interconnected Dance) (§3):**
-   - `pvCoop` (`v_coop / (1 - β)`) vs. `pvExtract` (`(v_coop + bonus) + β * v_post / (1 - β)`).
-   - `horizon_discount_phase_boundary_iff`: proves the exact closed-form critical discount factor
-     `β_crit = bonus / (bonus + (v_coop - v_post)) ∈ (0, 1)` and exact `↔` trichotomy:
-     - `β_crit < β ↔ pvExtract < pvCoop` (patient interconnected rationality strictly chooses the dance);
-     - `β < β_crit ↔ pvCoop < pvExtract` (myopic optimization STILL chooses extraction even in a coupled world!);
-     - `β = β_crit → pvCoop = pvExtract` (exact phase boundary).
+3. **Horizon-Discount Payoff Threshold (`β_crit`: Algebraic Ranking of Present Values) (§3):**
+   - `pvCoop` (`v_coop / (1 - β)`) vs. `pvExtract` (`(v_coop + bonus) + β * v_post / (1 - β)`),
+     representing closed-form discounted sums over `β ∈ [0, 1)`.
+   - `horizon_discount_phase_boundary_iff`: under `0 ≤ β ∧ β < 1`, `0 < bonus`, `v_post < v_coop`,
+     proves `β_crit = bonus / (bonus + (v_coop - v_post)) ∈ (0, 1)` and the exact algebraic ranking:
+     - `β_crit < β ↔ pvExtract < pvCoop`;
+     - `β < β_crit ↔ pvCoop < pvExtract`;
+     - `pvCoop = pvExtract` at `β = β_crit` (linking payoff ranking to agent choice requires an
+       explicit present-value maximization rule outside the algebra).
 
-4. **Continuous One-Way Downstream Drain Firewall (L2 Firewall 2) & Master Synthesis (§4):**
-   - `continuous_downstream_firewall_not_entails`: proves that continuous ego+partner `LivingDance`
-     with strictly growing headroom is `ParamIndep` of downstream drain rate `d_down ≥ 0` and strictly
-     refutes entailment (`EvaluativeIndependence.Independent.not_entails`) to downstream viability.
+4. **Real-Valued One-Way Downstream Drain Firewall (L2 Firewall 2) & Master Synthesis (§4):**
+   - `continuous_downstream_firewall_not_entails`: proves that `ContinuousOwnDanceLaw` (own real
+     reserve `≥ floor` + toggling `Bool` phase) is `ParamIndep` of downstream drain rate `d_down : ℝ`
+     and strictly refutes entailment (`EvaluativeIndependence.Independent.not_entails`) to downstream
+     viability.
    - `interconnected_becoming_phase_transitions_master_synthesis`: concrete real-valued master witness
-     combining all four phase transitions (`β_crit = 1/2`, coupled initial gain + delayed collapse,
-     monoculture extinction vs. diverse dance headroom, and continuous downstream Firewall 2).
+     combining coupled extraction overshoot, zero-extraction cooperation, monoculture extinction vs.
+     diverse dance, `β_crit = 1/2`, and downstream Firewall 2.
 -/
 
 namespace InterconnectedBecomingDynamics
@@ -95,10 +99,12 @@ theorem coupledRealOrbit_ego_upper_bound (floor upkeep extract r₀A r₀B : ℝ
     split_ifs <;> simp only [Nat.cast_add, Nat.cast_one] <;> linarith
 
 /-- **Theorem 1.1 (`coupled_extraction_initial_gain_then_delayed_ego_collapse`):**
-Under `0 < upkeep`, `0 < extract`, `floor ≤ r₀A`, `floor ≤ r₀B`:
-1. At `t = 1`, ego **strictly gains** (`r_A(1) = r₀A + extract > r₀A` — deceptive short-term profit);
+Under `0 < upkeep`, `0 < extract`, and initially viable partner `floor ≤ r₀B`:
+1. At `t = 1`, ego strictly gains (`r_A(1) = r₀A + extract > r₀A`);
 2. There exists finite `T_p : ℕ` where partner breaches `r_B(T_p) < floor`;
-3. There exists finite `T_e : ℕ` (`T_p ≤ T_e`) where **ego itself breaches `r_A(T_e) < floor`**! -/
+3. There exists finite `T_e : ℕ` (`T_p ≤ T_e`) where ego breaches `r_A(T_e) < floor`
+   (for a collapse starting from joint viability `floor ≤ r₀A ∧ floor ≤ r₀B`, see
+   `coupled_extraction_vs_cooperation_dichotomy`). -/
 theorem coupled_extraction_initial_gain_then_delayed_ego_collapse
     (floor upkeep extract r₀A r₀B : ℝ)
     (hUp : 0 < upkeep) (hExt : 0 < extract) (hB : floor ≤ r₀B) :
@@ -282,22 +288,24 @@ noncomputable def betaCrit (v_coop v_post bonus : ℝ) : ℝ :=
   bonus / (bonus + (v_coop - v_post))
 
 /-- **Theorem 3.1 (`horizon_discount_phase_boundary_iff`):**
-Exact quantitative phase boundary between **myopic extraction** and **patient interconnected
-rationality** under `β < 1`, `0 < bonus`, `v_post < v_coop`:
+Exact algebraic ranking of the two discounted present-value functions `pvCoop` and `pvExtract`
+under `0 ≤ β ∧ β < 1`, `0 < bonus`, `v_post < v_coop`:
 1. `0 < β_crit ∧ β_crit < 1`;
-2. `β_crit < β ↔ pvExtract < pvCoop` (patient agent chooses the living dance!);
-3. `β < β_crit ↔ pvCoop < pvExtract` (myopic agent STILL extracts even in a coupled world!);
-4. Exact indifference at `β = β_crit`: `pvCoop = pvExtract`. -/
+2. `β_crit < β ↔ pvExtract < pvCoop`;
+3. `β < β_crit ↔ pvCoop < pvExtract`;
+4. Exact indifference at `β = β_crit`: `pvCoop = pvExtract`.
+(Interpreting `pvCoop` / `pvExtract` as discounted ecological payoffs and assuming an agent selects
+the higher present value are explicit modeling and decision-rule premises.) -/
 theorem horizon_discount_phase_boundary_iff
     (v_coop v_post bonus β : ℝ)
-    (hB1 : β < 1) (hBonus : 0 < bonus) (hDrop : v_post < v_coop) :
+    (hB : 0 ≤ β ∧ β < 1) (hBonus : 0 < bonus) (hDrop : v_post < v_coop) :
     (0 < betaCrit v_coop v_post bonus ∧ betaCrit v_coop v_post bonus < 1) ∧
     (betaCrit v_coop v_post bonus < β ↔ pvExtract v_coop v_post bonus β < pvCoop v_coop β) ∧
     (β < betaCrit v_coop v_post bonus ↔ pvCoop v_coop β < pvExtract v_coop v_post bonus β) ∧
     (pvCoop v_coop (betaCrit v_coop v_post bonus) =
       pvExtract v_coop v_post bonus (betaCrit v_coop v_post bonus)) := by
   have hDenPos : 0 < bonus + (v_coop - v_post) := by linarith
-  have h1mB : 0 < 1 - β := by linarith
+  have h1mB : 0 < 1 - β := by linarith [hB.2]
   have hCrit0 : 0 < betaCrit v_coop v_post bonus := div_pos hBonus hDenPos
   have hCrit1 : betaCrit v_coop v_post bonus < 1 := by
     unfold betaCrit
@@ -442,7 +450,8 @@ Concrete real-valued master synthesis uniting all four L2 continuous phase trans
    chooses the living dance (`pvExtract < pvCoop`), exact indifference at `β = 1/2`;
 4. Continuous one-way downstream Firewall 2 (`not_entails`). -/
 theorem interconnected_becoming_phase_transitions_master_synthesis :
-    ((coupledRealOrbit 2 1 1 3 3 1).1 = 4 ∧
+    ((∀ t : ℕ, 2 ≤ (coupledRealOrbit 2 1 0 3 3 t).1 ∧ 2 ≤ (coupledRealOrbit 2 1 0 3 3 t).2) ∧
+     (coupledRealOrbit 2 1 1 3 3 1).1 = 4 ∧
      ∃ T_p T_e : ℕ, T_p ≤ T_e ∧
        (coupledRealOrbit 2 1 1 3 3 T_p).2 < 2 ∧
        (coupledRealOrbit 2 1 1 3 3 T_e).1 < 2) ∧
@@ -455,21 +464,23 @@ theorem interconnected_becoming_phase_transitions_master_synthesis :
      pvCoop 2 (1 / 2) = pvExtract 2 1 1 (1 / 2)) ∧
     ¬ (∀ u d_down, ContinuousOwnDanceLaw 3 2 3 3 2 u d_down →
         ContinuousDownstreamSafe 3 2 3 3 2 d_down) := by
+  have hDich := coupled_extraction_vs_cooperation_dichotomy 2 1 3 3
+    (by norm_num) (by norm_num) (by norm_num)
   have hCoup := coupled_extraction_initial_gain_then_delayed_ego_collapse 2 1 1 3 3
     (by norm_num) (by norm_num) (by norm_num)
   have hPhase := monoculture_vs_diverse_dance_phase_transition 3 0 2 2 3 2
     (by norm_num) (by norm_num) (by norm_num)
   have hCritVal : betaCrit 2 1 1 = 1 / 2 := by unfold betaCrit; norm_num
   have hMyop := (horizon_discount_phase_boundary_iff 2 1 1 (1 / 4)
-    (by norm_num) (by norm_num) (by norm_num)).2.2.1.mp (by rw [hCritVal]; norm_num)
+    (by constructor <;> norm_num) (by norm_num) (by norm_num)).2.2.1.mp (by rw [hCritVal]; norm_num)
   have hPat := (horizon_discount_phase_boundary_iff 2 1 1 (3 / 4)
-    (by norm_num) (by norm_num) (by norm_num)).2.1.mp (by rw [hCritVal]; norm_num)
+    (by constructor <;> norm_num) (by norm_num) (by norm_num)).2.1.mp (by rw [hCritVal]; norm_num)
   have hEq := (horizon_discount_phase_boundary_iff 2 1 1 (1 / 2)
-    (by norm_num) (by norm_num) (by norm_num)).2.2.2
+    (by constructor <;> norm_num) (by norm_num) (by norm_num)).2.2.2
   rw [hCritVal] at hEq
   have hFw := (continuous_downstream_firewall_not_entails 3 2 3 3 2
     (by norm_num) (by norm_num) (by norm_num)).2.2.2.2
-  refine ⟨⟨by linarith [hCoup.1], hCoup.2.2⟩,
+  refine ⟨⟨hDich.1, by linarith [hCoup.1], hCoup.2.2⟩,
     hPhase.1,
     fun t => ⟨hPhase.2.1 t, hPhase.2.2 t⟩,
     ⟨hCritVal, hMyop, hPat, hEq⟩,

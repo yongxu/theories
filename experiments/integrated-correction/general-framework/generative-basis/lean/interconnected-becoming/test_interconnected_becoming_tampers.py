@@ -429,6 +429,34 @@ class TestInterconnectedBecomingTampers(unittest.TestCase):
                         forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS, expected_theorems=frozenset(),
                     )
 
+    def test_13_rejects_missing_pinned_eq_helper(self) -> None:
+        """Bidirectional pinned-helper completeness check rejects a module missing pinned equation helpers."""
+        with tempfile.TemporaryDirectory(prefix="_ea3_tamper_") as td:
+            p = Path(td) / "InterconnectedBecomingPhaseTransitions.lean"
+            p.write_text("theorem t : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                RuntimeError,
+                r"Missing pinned equation helpers.*InterconnectedBecomingDynamics\.coupledRealStep\.eq_1",
+            ):
+                checker.compile_and_audit_module(
+                    p,
+                    "InterconnectedBecomingPhaseTransitions",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"t"}),
+                )
+            audit = checker.compile_and_audit_module(
+                p,
+                "InterconnectedBecomingPhaseTransitions",
+                allowed_authored=checker.STANDARD_AXIOMS,
+                allowed_compiler=checker.STANDARD_AXIOMS,
+                forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                expected_theorems=frozenset({"t"}),
+                require_all_pinned_eq_helpers=False,
+            )
+            self.assertEqual(audit["pinned_eq_helper_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

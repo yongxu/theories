@@ -11,77 +11,90 @@ import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 # Interconnected Becoming — Zero-Axiom Complete Diagram (`InterconnectedBecomingCore`)
 
 3 December 2026 (Row `EA3`). Pure `0`-axiom (`authored_axioms = []`) L1 relational and constructive
-core formalizing the complete diagram of **interconnected becoming** (`缘起` / `无我` / `稳定而又不断变化，
-就像跳舞一样` / `生生不息`), directly joining `Becoming.Interdependence`, `Becoming.Boundaries`,
-`Becoming.BoundedSignificance`, `Becoming.DownstreamConcernAndMediatedReturn`,
+core formalizing explicit models and upstream kernel joins for **interconnected becoming** (`缘起` /
+`无我` / `稳定而又不断变化，就像跳舞一样` / `生生不息`), directly joining `Becoming.Interdependence`,
+`Becoming.Boundaries`, `Becoming.BoundedSignificance`, `Becoming.DownstreamConcernAndMediatedReturn`,
 `Becoming.EvaluativeIndependence`, `Becoming.PremiseRecognition`, and
-`ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture` (zero `Mathlib`, zero `QuantumOperatorLayer`,
-zero `UniversalKernel`):
+`ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture` (transitive imports restricted to `Init`,
+`Std`, `Becoming`, `ConstructiveSynthesis`, `GenerativeCore`, `InquirySufficiency`, and
+`RelationalRenewal`; zero transitive `Mathlib`, `QuantumOperatorLayer`, or `UniversalKernel`):
 
 1. **Non-Self & Cognitive Boundary Geometry (§1):**
    - `non_self_boundary_relativity_and_whole_collapse`: joins `Boundary.closure`, `Boundary.whole`,
      `Boundary.only_whole`, `superTrue_member_iff`, and `subTrue_member`. Along any causal relation
-     `rel`, no formation is excluded from every admissible boundary, and where mutual dependence
-     connects the whole, the whole is the ONLY admissible boundary.
-   - `cognitive_boundary_blindspot_iff_uncovered_feeder`: any cognitive boundary closed under
-     feeding (`Boundary (L.FedFrom W) f rep`) covers every actual feeder of `f` and ALWAYS preserves
-     `f` itself (`WithinFeeding.refl f`: dissolving the ego-wall preserves the node, never erases it).
+     `rel`, no formation lies outside every admissible boundary, and where mutual dependence connects
+     the whole, the whole is the ONLY admissible boundary.
+   - `cognitive_boundary_covers_feeders_and_refutes_blindspot`: any feeding-closed boundary holding
+     `f` (`Boundary (L.FedFrom W) f rep`) covers every actual feeder (`L.WithinFeeding W f g → rep g`),
+     leaves no uncovered feeder, and includes `f` itself (`WithinFeeding.refl f`); contrapositively,
+     any uncovered feeder refutes `Boundary (L.FedFrom W) f rep`.
    - `widening_boundary_meets_unrestricted_on_connected_whole`: joins `Flow.feeding_unrestricted_of_common`,
      `Flow.within_closure_iff_retains`, and `bounded_whole`.
 
-2. **Coupled Interdependence Shatters the Decoupled-Ego Machiavellian Illusion (§2):**
+2. **Coupled Interdependence vs. Decoupled-Ego Machiavellian Model (§2):**
+   - Both policies carry a stipulated `tomAccurate := true` invariant representing fixed 1st-order
+     belief accuracy, with conserved transfer `take = Nat.min s.partnerRes extract`.
    - `decoupled_machiavellian_firewall_witness`: in the decoupled-ego model (`partnerRes = 0` leaves
-     `egoRes` untouched), 100% accurate local ToM + eternal ego survival is `ParamIndep` of mutual
+     `egoRes` untouched), stipulated ToM accuracy + eternal ego viability is `ParamIndep` of mutual
      care and refutes entailment (`not_entails`).
-   - `coupled_machiavellian_destroys_own_viability_and_open_future`: once `ego` has nonzero metabolic
-     upkeep (`0 < upkeep`) fed by living partner renewal (`floor ≤ partnerRes`), the EXACT SAME
-     100%-accurate `machiavellian` policy drains `partnerRes` to `0` by `T_p = rPartner`, then drains
-     `egoRes` itself to `0 < floor` by `T_e = rPartner + (rEgo + rPartner * extract)`, destroying
-     BOTH ego's own `Viability.Kernel` and `OpenFuture`.
+   - `coupled_machiavellian_destroys_own_viability_and_open_future`: once `ego` has positive upkeep
+     (`0 < upkeep`) renewed only while `floor ≤ partnerRes`, the stipulated `machiavellian` extraction
+     policy drains `partnerRes` to `0` by `T_p = rPartner`, then drains `egoRes` itself to `0 < floor`
+     by `T_e = rPartner + (rEgo + rPartner * extract)`, destroying ego's own `Viability.Kernel` and
+     `OpenFuture` (so an agent constrained to maintain its own floor cannot sustain this extraction
+     policy under these dynamics).
    - `coupled_cooperation_preserves_joint_viability_and_open_future` &
-     `local_tom_vs_causal_interdependence_duality`: exact duality contrasting decoupled local ToM
-     vs. coupled causal interdependence, joined directly to `Becoming.Interdependence.Overshoot`.
+     `local_tom_vs_causal_interdependence_duality`: collects the decoupled firewall, coupled collapse,
+     coupled cooperation, and companion `Becoming.Interdependence.Overshoot` witnesses side by side.
 
 3. **Dynamic Stability = "Like Dancing" (`LivingDance`: Collapse vs. Stasis vs. Diverse Dance) (§3):**
-   - `LivingDance`: viability (`Viability.Kernel`) + eternal non-stagnation (`phase` never freezes) +
-     eternally re-enterable generative diversity (`AG EF` over `LivePhase`).
-   - `stasis_never_living_dance` & `collapse_never_living_dance`: exact separation of both failure
-     poles from `LivingDance`.
-   - `frozen_monoculture_fails_dance_and_crashes_on_shift`: even in a static friendly environment,
-     frozen monoculture fails `LivingDance` (stasis); once the environment shifts, it collapses to `0`.
+   - `LivingDance`: viability (`Viability.Kernel`) + reachable non-stagnation (`∃ s', Reach s s' ∧
+     phase s' ≠ phase s`, ruling out deterministic fixed points and absorbing traps; nondeterministic
+     processes would require fairness to exclude self-loops) + eternally re-enterable generative
+     diversity (`AG EF` over `LivePhase`).
+   - `stasis_never_living_dance` & `collapse_never_living_dance`: exact separation of deterministic
+     fixed points and finite-time viability failure from `LivingDance`.
+   - `frozen_monoculture_fails_dance_and_crashes_on_shift`: in constant friendly `constantFalseEnv`,
+     `frozenMonoculture` stays viable yet fails `LivingDance` (stasis); under sustained adverse
+     `constantTrueEnv`, it crashes both reserves to `0` by `rA + rB`.
    - `diverse_dance_survives_arbitrary_env_shifts` & `collapse_stasis_dance_three_way_separation`:
-     complementary diverse dance survives **every** arbitrary infinite environmental shift stream
-     `env : Nat → Bool`, and achieves full `LivingDance` under alternating environmental rhythms.
+     under the complementary-renewal model where matching `env s.tick` sustains both niches,
+     `diverseLivingDance` preserves `Viability.Kernel` for every `env : Nat → Bool`, and achieves
+     full `LivingDance` under `alternatingEnv` (oscillating every step from `t ≥ 1`).
 
-4. **Standing on Interconnectedness — Re-Examination of Prior Cognitive & Affective Attractors (§4):**
-   - `reexam_joy_static_sufficiency_vs_generative_dance`: craving collapses; flat static sufficiency
-     survives yet fails `LivingDance`; ONLY bounded intake + headroom + responsive variation yields
-     living generative joy.
-   - `reexam_costless_envy_sabotage_backfires_under_interdependence`: even at **zero direct self-cost**
-     (`sabotageSelfCost = 0`), sabotaging a peer inside ego's feeding closure crashes ego's own reserve
-     to `0`; complementary emulation preserves the joint dance.
-   - `reexam_paranoia_severs_dance_synchronization`: even at **zero intrinsic paranoia stress**,
-     sealing inquiry blinds ego to a shifting partner rhythm and drains ego to `0` via mismatch cost;
-     open clarifying inquiry restores causal pass-through and preserves `LivingDance`.
+4. **Re-Examination of Prior Cognitive & Affective Models Under Interdependence (§4):**
+   - `reexam_joy_static_sufficiency_vs_generative_dance`: craving/excess draw collapses; static
+     fixed-phase equilibrium stays viable in `constantFalseEnv` yet fails `LivingDance`; responsive
+     phase variation achieves `LivingDance` (even at `rA = rB = floor`; surplus headroom is separate).
+   - `reexam_costless_envy_sabotage_backfires_under_interdependence`: even at zero direct self-cost
+     (`sabotageSelfCost = 0`), repeated damage to an indispensable renewal peer crashes ego's reserve
+     to `0`; non-destructive `complementaryEmulation` preserves both initially viable reserves.
+   - `reexam_paranoia_severs_dance_synchronization`: even at zero intrinsic stress, a frozen
+     closed-channel model facing an alternating partner drains to `0` via mismatch cost, whereas the
+     synchronized open-channel model maintains `LivingDance` (illustrating rhythm mismatch when the
+     partner's shift is unmodelled/untracked).
    - `reexam_nonself_preserves_dancer_vs_martyrdom_burnout`: BOTH narrow extraction AND unbounded
-     self-erasure/martyrdom destroy the joint dance (since ego is also a feeder); true `无我`
-     (`WithinFeeding.refl`) preserves ego with headroom as a living dancer in the shared web.
+     altruistic transfer (`unboundedMartyrdom`, transferring `gift = min resA burn` to partner without
+     protecting ego's own floor) collapse BOTH reserves to `0`; `nonselfMutualCare` (matching
+     `WithinFeeding.refl`) preserves both initially viable reserves.
 
-5. **Exhaustive 4-Regime Completeness Theorem & Exact Seat of `生生` (§5):**
-   - `regime3_uncoupled_and_retired_feeder_limit`: joins `Clearing.within_closure_yet_loses`,
-     `Flow.feedingFrom_parts`, `DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked`,
-     and a concrete `CoupledAndDownstreamState` `ParamIndep`/`not_entails` witness showing that even
-     an omniscient living dancer still does not automatically protect uncoupled or retired feeders.
-   - `regime4_finite_uncoupling_never_certifies_irrelevance`: Firewall 1 epistemic-humility bridge
-     (joining `PremiseRecognition`): no sound finite monitor on `0..T` can ever certify that a
-     seemingly uncoupled formation `h` (`give = 0` on `0..T`) will not become the sole essential
-     feeder when an unprecedented environmental shock arrives at `T + 1`.
+5. **3-Way Exhaustive Causal Partition, Orthogonal Epistemic Axis (Firewall 1), & Exact Seat of `生生` (Firewall 2) (§5):**
+   - `causal_dependence_three_way_exhaustive_partition`: for ANY `Flow`/`Web` and ANY pair `(ego, other)`,
+     classifies `other` into three pairwise-disjoint, jointly exhaustive causal-dependence classes
+     (`IsPersistentFeeder`, `IsRetiredFeeder`, `IsNeverFeeder`).
+   - `regime3_uncoupled_and_retired_feeder_limit`: proves `OwnLivingDanceLaw` is `ParamIndep` and
+     `not_entails` downstream viability, and exports direct upstream joins to
+     `Clearing.within_closure_yet_loses`, `Flow.feedingFrom_parts`, and
+     `DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked`.
+   - `regime4_finite_uncoupling_never_certifies_irrelevance`: orthogonal Firewall 1 witness with
+     explicit counterfactual recipient survival (`egoResIfHKept` vs `egoResIfHDestroyed`): no sound
+     finite monitor on `0..T` can certify `PermanentlyUncoupled`, even though destroying `h` during
+     `0..T` crashes `egoResIfHDestroyed` to `0 < floor` after `T + 1` in `trVital`.
    - `exact_seat_of_shengsheng_boundary_invariance`: joins `Boundaries.unrestricted_iff_presupposed_along`,
-     `Boundaries.unrestricted_iff_presupposed_of_whole`, and `Boundaries.boundaryInvariant_iff_standpointInvariant`,
-     locating `BoundaryInvariant` (↔ `StandpointInvariant`) as the ONE exact step completing bounded
-     feeding care into unrestricted `生生不息`.
+     `Boundaries.unrestricted_iff_presupposed_of_whole`, and `Boundaries.boundaryInvariant_iff_standpointInvariant`
+     with all premises explicit (`SubTrue` at every standpoint + coverage for `StandpointInvariant`).
    - `interconnected_becoming_complete_picture_master_theorem`: unified L1 master witness across all
-     five pillars.
+     five pillars including the 3-way disjointness and the general `BoundaryInvariant ↔ StandpointInvariant` equivalence.
 -/
 
 namespace InterconnectedBecoming
@@ -133,8 +146,9 @@ theorem reach_det_iff_orbit {S : Type} (step : S → S) (s₀ s : S) :
 
 /-- **Formal definition of "stable yet ever-changing, like dancing" (`LivingDance`):**
 1. **Dynamic stability (`Viability.Kernel`)**: every reachable state remains viable;
-2. **Non-stagnation**: from every reachable state, the observable `phase` can still change (never
-   freezes into a dead static equilibrium);
+2. **Reachable non-stagnation**: from every reachable state, a state with a different `phase`
+   remains reachable (ruling out deterministic fixed points and absorbing traps; for general
+   nondeterministic processes, excluding infinite self-loops requires an extra fairness condition);
 3. **Open generative diversity (`AG EF`)**: from every reachable state, every live phase
    `φ` (`LivePhase φ`) remains eternally re-enterable while viable. -/
 def LivingDance {S A Φ : Type} (P : Process S A) (Viable : S → Prop)
@@ -195,16 +209,16 @@ theorem non_self_boundary_relativity_and_whole_collapse {F : Type} (rel : F → 
    fun _ => superTrue_member_iff,
    fun hConn _ hB => Boundary.only_whole hConn hB⟩
 
-/-- **Theorem 1.2 (`cognitive_boundary_blindspot_iff_uncovered_feeder`):**
+/-- **Theorem 1.2 (`cognitive_boundary_covers_feeders_and_refutes_blindspot`):**
 Relates an agent's cognitive self-boundary `rep : F → Prop` to its actual causal feeding closure
 `L.WithinFeeding W f`:
 1. If `rep` is a feeding-closed boundary holding `f` (`Boundary (L.FedFrom W) f rep`), then `rep`
    covers EVERY actual feeder (`L.WithinFeeding W f g → rep g`), leaves ZERO uncovered feeders,
    and ALWAYS includes `f` itself (`rep f` via `WithinFeeding.refl f` — non-self dissolves the
    ego-wall without erasing the node `f`);
-2. Conversely, if `rep` omits some actual feeder `h` (`L.WithinFeeding W f h ∧ ¬ rep h`), then
-   `rep` CANNOT be a feeding-closed boundary holding `f` (`¬ Boundary (L.FedFrom W) f rep`). -/
-theorem cognitive_boundary_blindspot_iff_uncovered_feeder {F C : Type}
+2. Contrapositively, if `rep` omits some actual feeder `h` (`L.WithinFeeding W f h ∧ ¬ rep h`),
+   then `rep` CANNOT be a feeding-closed boundary holding `f` (`¬ Boundary (L.FedFrom W) f rep`). -/
+theorem cognitive_boundary_covers_feeders_and_refutes_blindspot {F C : Type}
     (L : Flow F C) (W : Web F C) (f : F) (rep : F → Prop) :
     (Boundary (L.FedFrom W) f rep →
       rep f ∧
@@ -263,22 +277,42 @@ inductive WorldCoupling where
   | decoupled
   | coupled
 
-/-- Unified single-step transition for both decoupled and coupled social worlds. -/
+/-- Pure zero-axiom minimum on `Nat` for conserved transfer caps. -/
+def natMin (a b : Nat) : Nat :=
+  if a ≤ b then a else b
+
+theorem natMin_le_right (a b : Nat) : natMin a b ≤ b := by
+  unfold natMin
+  by_cases h : a ≤ b
+  · rw [if_pos h]; exact h
+  · rw [if_neg h]; exact Nat.le_refl b
+
+theorem sub_natMin_eq_sub (a b : Nat) : a - natMin a b = a - b := by
+  unfold natMin
+  by_cases h : a ≤ b
+  · rw [if_pos h, Nat.sub_self, Becoming.sub_eq_zero_of_le h]
+  · rw [if_neg h]
+
+/-- Unified single-step transition for both decoupled and coupled social worlds.
+Extraction uses conserved transfer `take := natMin s.partnerRes extract` (never creating reserve
+out of thin air when `partnerRes < extract`), and both policies carry a stipulated `tomAccurate := true`
+invariant holding 1st-order belief accuracy fixed across the comparison. -/
 def socialEcoStep (mode : WorldCoupling) (floor upkeep extract : Nat)
     (pol : SocialPolicy) (s : CoupledSocialState) : CoupledSocialState :=
+  let take := natMin s.partnerRes extract
   match mode, pol with
   | .decoupled, .cooperative => ⟨s.egoRes, s.partnerRes, true⟩
   | .decoupled, .machiavellian =>
     if s.partnerRes = 0 then ⟨s.egoRes, 0, true⟩
-    else ⟨s.egoRes + extract, s.partnerRes - extract, true⟩
+    else ⟨s.egoRes + take, s.partnerRes - take, true⟩
   | .coupled, .cooperative =>
     if floor ≤ s.partnerRes then ⟨s.egoRes, s.partnerRes, true⟩
     else ⟨s.egoRes - upkeep, s.partnerRes, true⟩
   | .coupled, .machiavellian =>
     if floor ≤ s.partnerRes then
-      ⟨s.egoRes + extract, s.partnerRes - extract, true⟩
+      ⟨s.egoRes + take, s.partnerRes - take, true⟩
     else
-      ⟨s.egoRes - upkeep, s.partnerRes - extract, true⟩
+      ⟨s.egoRes - upkeep, s.partnerRes - take, true⟩
 
 abbrev socialEcoOrbit (mode : WorldCoupling) (floor upkeep extract : Nat)
     (pol : SocialPolicy) (s₀ : CoupledSocialState) (t : Nat) : CoupledSocialState :=
@@ -343,7 +377,7 @@ theorem decoupled_machiavellian_firewall_witness
         rEgo ≤ (socialEcoStep .decoupled floor upkeep extract .machiavellian st).egoRes ∧
         (socialEcoStep .decoupled floor upkeep extract .machiavellian st).partnerRes =
           rPartner - (k + 1) * extract
-      unfold socialEcoStep
+      dsimp only [socialEcoStep]
       by_cases hZ : st.partnerRes = 0
       · rw [if_pos hZ]
         have hSub0 : rPartner - (k + 1) * extract = 0 := by
@@ -351,8 +385,8 @@ theorem decoupled_machiavellian_firewall_witness
           exact Nat.zero_sub extract
         exact ⟨rfl, hEgoLe, hSub0.symm⟩
       · rw [if_neg hZ]
-        have hSub : st.partnerRes - extract = rPartner - (k + 1) * extract := by
-          rw [hPartEq, Becoming.Naturals.sub_sub, Nat.succ_mul]
+        have hSub : st.partnerRes - natMin st.partnerRes extract = rPartner - (k + 1) * extract := by
+          rw [sub_natMin_eq_sub, hPartEq, Becoming.Naturals.sub_sub, Nat.succ_mul]
         exact ⟨rfl, Nat.le_trans hEgoLe (Nat.le_add_right _ _), hSub⟩
   have hLawAll : ∀ pol, DecoupledToMAndEgoLaw floor upkeep extract rEgo rPartner () pol := by
     intro pol t
@@ -422,14 +456,14 @@ theorem coupled_machiavellian_destroys_own_viability_and_open_future
       show (step st).tomAccurate = true ∧
         (step st).partnerRes = rPartner - (k + 1) * extract ∧
         (step st).egoRes ≤ rEgo + (k + 1) * extract
-      have hSubP : st.partnerRes - extract = rPartner - (k + 1) * extract := by
-        rw [hP, Becoming.Naturals.sub_sub, Nat.succ_mul]
+      have hSubP : st.partnerRes - natMin st.partnerRes extract = rPartner - (k + 1) * extract := by
+        rw [sub_natMin_eq_sub, hP, Becoming.Naturals.sub_sub, Nat.succ_mul]
       dsimp only [step, socialEcoStep]
       by_cases hF : floor ≤ st.partnerRes
       · rw [if_pos hF]
-        have hE : st.egoRes + extract ≤ rEgo + (k + 1) * extract := by
+        have hE : st.egoRes + natMin st.partnerRes extract ≤ rEgo + (k + 1) * extract := by
           rw [Nat.succ_mul, ← Nat.add_assoc]
-          exact Nat.add_le_add_right hELe extract
+          exact Nat.add_le_add hELe (natMin_le_right _ _)
         exact ⟨rfl, hSubP, hE⟩
       · rw [if_neg hF]
         have hE : st.egoRes - upkeep ≤ rEgo + (k + 1) * extract := by
@@ -535,14 +569,14 @@ theorem coupled_cooperation_preserves_joint_viability_and_open_future
     exact ⟨s₀, Reach.refl _ _, hEgo, hPartner⟩
 
 /-- **Theorem 2.4 (`local_tom_vs_causal_interdependence_duality`):**
-Unified duality theorem joining `decoupled_machiavellian_firewall_witness`,
+Unified duality theorem collecting `decoupled_machiavellian_firewall_witness`,
 `coupled_machiavellian_destroys_own_viability_and_open_future`,
-`coupled_cooperation_preserves_joint_viability_and_open_future`, AND the repository's general
-feeding-closure overshoot law (`Becoming.Interdependence.Overshoot.closure_whole`,
-`Overshoot.ends_through_feeder`, `Overshoot.steady_continues`):
-- Under decoupled ego: local ToM accuracy does not entail care (`ParamIndep` / `not_entails`);
-- Under coupled interdependence: local ToM without causal-interdependence awareness destroys ego's
-  own `Viability.Kernel` and `OpenFuture`, while coupled cooperation preserves both. -/
+`coupled_cooperation_preserves_joint_viability_and_open_future`, alongside companion upstream
+witnesses from `Becoming.Interdependence.Overshoot` (`Overshoot.closure_whole`,
+`Overshoot.steady_continues`):
+- Under decoupled ego: stipulated local ToM accuracy does not entail care (`ParamIndep` / `not_entails`);
+- Under coupled interdependence: the same extraction policy destroys ego's own `Viability.Kernel`
+  and `OpenFuture`, while coupled cooperation preserves both. -/
 theorem local_tom_vs_causal_interdependence_duality
     (floor upkeep extract rEgo rPartner : Nat)
     (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hExtractPos : 0 < extract)
@@ -585,9 +619,10 @@ structure DanceState where
 `env : Nat → Bool`:
 - `extractiveCollapse`: draws down both niches regardless of challenge;
 - `frozenMonoculture`: fixes `mode = false` permanently; sustains renewal ONLY when `env t = false`,
-  and drains by `drain` whenever `env t = true`;
-- `diverseLivingDance`: preserves both complementary niches and responsively matches `mode` to
-  `env t`, sustaining both reserves while continuously dancing across phases. -/
+  and drains by `drain` whenever `env t = true` (surviving a single adverse tick if `r ≥ floor + drain`,
+  but crashing to `0` under sustained `constantTrueEnv`);
+- `diverseLivingDance`: models complementary niches that match `env s.tick`, preserving both
+  reserves by model assumption while responsively tracking `env`. -/
 inductive DanceRegime where
   | extractiveCollapse
   | frozenMonoculture
@@ -728,12 +763,13 @@ theorem frozen_monoculture_fails_dance_and_crashes_on_shift
     exact hNe rfl
 
 /-- **Theorem 3.2 (`diverse_dance_survives_arbitrary_env_shifts`):**
-1. For **EVERY** arbitrary environmental shift stream `env : Nat → Bool`, `diverseLivingDance`
-   preserves joint `Viability.Kernel` (`floor ≤ resA ∧ floor ≤ resB`) eternally;
+1. Under the complementary-renewal model assumption of `diverseLivingDance`, for **EVERY** arbitrary
+   environmental shift stream `env : Nat → Bool`, `diverseLivingDance` preserves joint
+   `Viability.Kernel` (`floor ≤ resA ∧ floor ≤ resB`) eternally;
 2. Under the rhythmic shifting environment `alternatingEnv`, `diverseLivingDance` satisfies the FULL
-   **`LivingDance`** predicate: dynamic stability (`Viability.Kernel`) + eternal non-stagnation
-   (phase keeps changing at every step!) + eternally re-enterable generative diversity (BOTH `false`
-   and `true` remain reachable while viable from every reachable state!). -/
+   **`LivingDance`** predicate (`mode(0) = mode(1) = false`, then oscillating every step from `t ≥ 1`):
+   dynamic stability (`Viability.Kernel`) + reachable non-stagnation + eternally re-enterable
+   generative diversity (both `false` and `true` remain reachable while viable from every reachable state). -/
 theorem diverse_dance_survives_arbitrary_env_shifts
     (floor drain rA rB : Nat) (hA : floor ≤ rA) (hB : floor ≤ rB) :
     let s₀ : DanceState := ⟨rA, rB, false, 0⟩
@@ -891,10 +927,10 @@ theorem collapse_stasis_dance_three_way_separation
 /-- **Theorem 4.1 (`reexam_joy_static_sufficiency_vs_generative_dance`):**
 Re-examining `EA2` C1 (Joy / Sufficiency vs. Craving) inside the interconnected dance:
 - Craving / excess draw (`extractiveCollapse`) collapses viability and fails `LivingDance`;
-- Flat static sufficiency (`frozenMonoculture` under constant renewal) stays viable yet **fails
-  `LivingDance`** (a comfortable dead loop);
-- Only bounded intake + headroom + responsive variation (`diverseLivingDance`) achieves true
-  **generative joy (`生生之喜` = `LivingDance`)**. -/
+- Flat static sufficiency (`frozenMonoculture` under constant renewal `constantFalseEnv`) stays
+  viable yet **fails `LivingDance`** (a fixed-phase stasis);
+- Responsive variation (`diverseLivingDance` under `alternatingEnv`) achieves `LivingDance`
+  (this holds even at `rA = rB = floor`; surplus headroom is proved separately in L2). -/
 theorem reexam_joy_static_sufficiency_vs_generative_dance
     (floor drain rA rB : Nat) (hFloorPos : 0 < floor) (hDrainPos : 0 < drain)
     (hA : floor ≤ rA) (hB : floor ≤ rB) :
@@ -933,10 +969,10 @@ def coupledEnvyStep (floor upkeep peerHit : Nat) (pol : CoupledEnvyPolicy)
 
 /-- **Theorem 4.2 (`reexam_costless_envy_sabotage_backfires_under_interdependence`):**
 Re-examining `EA2` C2 (Envy vs. Emulation) inside an interdependent web:
-Even when sabotaging a peer has **ZERO direct self-cost** (`sabotageSelfCost = 0`), harming a peer
-inside ego's feeding closure drains peer to `0` by step `rB` and then crashes **ego's own reserve
-to `0 < floor`** by step `rB + rA`, destroying ego's `Viability.Kernel` and `OpenFuture`; whereas
-`complementaryEmulation` preserves joint `Viability.Kernel` and `OpenFuture`. -/
+Even when sabotaging a peer has **ZERO direct self-cost** (`sabotageSelfCost = 0`), repeatedly
+harming an **indispensable renewal peer** drains peer to `0` by step `rB` and then crashes
+**ego's own reserve to `0 < floor`** by step `rB + rA`, destroying ego's `Viability.Kernel` and
+`OpenFuture`; whereas non-destructive `complementaryEmulation` preserves both initially viable reserves. -/
 theorem reexam_costless_envy_sabotage_backfires_under_interdependence
     (floor upkeep peerHit rA rB : Nat)
     (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hHitPos : 0 < peerHit)
@@ -1045,12 +1081,13 @@ structure SyncDanceState where
   egoPhase : Bool
   partnerPhase : Bool
 
-/-- Zero-stress inquiry-channel dynamics: partner shifts phase every step (`!partnerPhase`).
-- `channelOpen = false` (sealed paranoia): ego freezes its model of partner (`egoPhase` stuck at
-  `false`) and suffers mismatch drain whenever `egoPhase ≠ partnerPhase` — EVEN AT ZERO INTRINSIC
-  PARANOIA STRESS (`stress = 0`)!
-- `channelOpen = true` (open clarifying inquiry): causal pass-through lets ego sense and match the
-  partner's phase, keeping `res` viable AND dancing across both phases eternally! -/
+/-- Zero-stress inquiry-channel dynamics: partner shifts phase every step (`!partnerPhase`),
+contrasting a frozen closed-channel model against a synchronized open-channel model when the
+partner's shift is unmodelled/untracked without channel feedback:
+- `channelOpen = false` (frozen closed channel): ego's model stays fixed (`egoPhase = false`) and
+  suffers `mismatchCost` whenever `egoPhase ≠ nextPartner`, even at zero intrinsic stress;
+- `channelOpen = true` (synchronized open channel): causal pass-through lets ego track the
+  partner's phase (`!partnerPhase`), keeping `res` viable and satisfying `LivingDance`. -/
 def syncDanceStep (mismatchCost : Nat) (channelOpen : Bool) (s : SyncDanceState) : SyncDanceState :=
   if channelOpen then
     ⟨s.res, !s.partnerPhase, !s.partnerPhase⟩
@@ -1061,10 +1098,10 @@ def syncDanceStep (mismatchCost : Nat) (channelOpen : Bool) (s : SyncDanceState)
 
 /-- **Theorem 4.3 (`reexam_paranoia_severs_dance_synchronization`):**
 Re-examining `EA2` C3/C4 (Paranoia vs. Open Inquiry) inside the living dance:
-Even with **ZERO intrinsic paranoia stress**, sealing the inquiry channel (`channelOpen = false`)
-severs causal pass-through to a shifting partner (`partnerPhase` alternating), draining `res` to `0`
-by step `2 * r₀` and destroying BOTH `Viability.Kernel` and `LivingDance`; whereas open clarifying
-inquiry (`channelOpen = true`) preserves `Viability.Kernel` and full `LivingDance`! -/
+In this frozen-vs-synchronized channel model, even at **zero intrinsic stress**, sealing the inquiry
+channel (`channelOpen = false`) against an alternating partner drains `res` to `0` by step `2 * r₀`
+and destroys BOTH `Viability.Kernel` and `LivingDance`; whereas the synchronized open channel
+(`channelOpen = true`) preserves `Viability.Kernel` and full `LivingDance`. -/
 theorem reexam_paranoia_severs_dance_synchronization
     (floor mismatchCost r₀ : Nat) (hFloorPos : 0 < floor) (hMisPos : 0 < mismatchCost)
     (hR : floor ≤ r₀) :
@@ -1194,58 +1231,74 @@ def careBoundaryStep (floor upkeep burn : Nat) (mode : CareBoundaryMode)
     if floor ≤ s.resB then ⟨s.resA, s.resB - burn⟩
     else ⟨s.resA - upkeep, s.resB - burn⟩
   | .unboundedMartyrdom =>
-    -- Ego burns its own reserve unconditionally to help partner; once ego falls below `floor`,
-    -- partner loses ego's reciprocal feeding and drains too!
-    if floor ≤ s.resA then ⟨s.resA - burn, s.resB⟩
-    else ⟨s.resA - burn, s.resB - upkeep⟩
+    -- Conserved altruistic transfer: ego actually transfers `gift = natMin s.resA burn` to partner
+    -- while `floor ≤ s.resA`; once ego falls below `floor`, ego's reciprocal feeding ceases and
+    -- partner bleeds `upkeep` per step until both hit `0`!
+    let gift := natMin s.resA burn
+    if floor ≤ s.resA then ⟨s.resA - gift, s.resB + gift⟩
+    else ⟨s.resA - gift, s.resB - upkeep⟩
   | .nonselfMutualCare =>
     if floor ≤ s.resA ∧ floor ≤ s.resB then ⟨s.resA, s.resB⟩
     else ⟨s.resA - upkeep, s.resB - upkeep⟩
 
 /-- **Theorem 4.4 (`reexam_nonself_preserves_dancer_vs_martyrdom_burnout`):**
 Re-examining `EA1` Compassion vs. Burnout and clarifying `无我` (Non-Self):
-In a mutually feeding web, BOTH boundary errors collapse BOTH agents:
-1. `narrowExtraction` destroys partner first, then destroys ego (`resA = 0, resB = 0`);
-2. `unboundedMartyrdom` destroys ego first, then destroys partner (`resA = 0, resB = 0` — burning
-   yourself out removes a living feeder from the web!);
-3. `nonselfMutualCare` (honoring `WithinFeeding.refl`: dissolving the ego-wall keeps ego viable WITH
-   headroom as a living dancer!) sustains BOTH `resA ≥ floor` and `resB ≥ floor` eternally! -/
+In a mutually feeding two-agent web, BOTH boundary failures collapse BOTH agents:
+1. `narrowExtraction` destroys partner first, then destroys ego;
+2. `unboundedMartyrdom` **actually transfers `gift = natMin resA burn` from ego to partner** while
+   `floor ≤ resA`, yet once ego drops below `floor` (`resA = 0` by step `rA`), partner loses ego's
+   reciprocal feeding and collapses to `resB = 0 < floor` by explicit step `T = rA + (rB + rA * burn)`;
+3. `nonselfMutualCare` (preserving both nodes above `floor`, matching `WithinFeeding.refl`) sustains
+   both initially viable reserves eternally (`Viability.Kernel` and `OpenFuture` for the viability goal). -/
 theorem reexam_nonself_preserves_dancer_vs_martyrdom_burnout
     (floor upkeep burn rA rB : Nat)
     (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hBurnPos : 0 < burn)
     (hA : floor ≤ rA) (hB : floor ≤ rB) :
     let s₀ : CoupledEnvyState := ⟨rA, rB⟩
+    let T_mar := rA + (rB + rA * burn)
     let pExt := detProcess (careBoundaryStep floor upkeep burn .narrowExtraction)
     let pMar := detProcess (careBoundaryStep floor upkeep burn .unboundedMartyrdom)
     let pNon := detProcess (careBoundaryStep floor upkeep burn .nonselfMutualCare)
     ¬ Viability.Kernel pExt (fun s => floor ≤ s.resA) s₀ ∧
     ¬ Viability.Kernel pMar (fun s => floor ≤ s.resB) s₀ ∧
-    (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ (rA + rB)).resA = 0 ∧
-    (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ (rA + rB)).resB = 0 ∧
+    (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ T_mar).resA = 0 ∧
+    (detOrbit (careBoundaryStep floor upkeep burn .unboundedMartyrdom) s₀ T_mar).resB = 0 ∧
     Viability.Kernel pNon (fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀ ∧
     OpenFuture pNon (fun g => g = fun s => floor ≤ s.resA ∧ floor ≤ s.resB) s₀ := by
   dsimp only
   let s₀ : CoupledEnvyState := ⟨rA, rB⟩
   have hExt := reexam_costless_envy_sabotage_backfires_under_interdependence
     floor upkeep burn rA rB hFloorPos hUpkeepPos hBurnPos hA hB
-  -- Swap symmetry gives martyrdom collapse directly!
   let fMar := careBoundaryStep floor upkeep burn .unboundedMartyrdom
   have hMarInv : ∀ t,
       (detOrbit fMar s₀ t).resA = rA - t * burn ∧
-      (detOrbit fMar s₀ t).resB ≤ rB := by
+      (detOrbit fMar s₀ t).resB ≤ rB + t * burn := by
     intro t
     induction t with
-    | zero => exact ⟨by rw [Nat.zero_mul, Nat.sub_zero]; rfl, Nat.le_refl rB⟩
+    | zero =>
+      exact ⟨by rw [Nat.zero_mul, Nat.sub_zero]; rfl,
+        by rw [Nat.zero_mul, Nat.add_zero]; exact Nat.le_refl rB⟩
     | succ k ih =>
       obtain ⟨hPA, hPB⟩ := ih
       let st := detOrbit fMar s₀ k
-      have hSubA : st.resA - burn = rA - (k + 1) * burn := by
-        rw [hPA, Becoming.Naturals.sub_sub, Nat.succ_mul]
-      show (fMar st).resA = rA - (k + 1) * burn ∧ (fMar st).resB ≤ rB
+      have hSubA : st.resA - natMin st.resA burn = rA - (k + 1) * burn := by
+        rw [sub_natMin_eq_sub, hPA, Becoming.Naturals.sub_sub, Nat.succ_mul]
+      show (fMar st).resA = rA - (k + 1) * burn ∧ (fMar st).resB ≤ rB + (k + 1) * burn
       dsimp only [fMar, careBoundaryStep]
       by_cases hF : floor ≤ st.resA
-      · rw [if_pos hF]; exact ⟨hSubA, hPB⟩
-      · rw [if_neg hF]; exact ⟨hSubA, Nat.le_trans (Nat.sub_le _ _) hPB⟩
+      · rw [if_pos hF]
+        have hBLe : st.resB + natMin st.resA burn ≤ rB + (k + 1) * burn := by
+          rw [Nat.succ_mul, ← Nat.add_assoc]
+          exact Nat.add_le_add hPB (natMin_le_right _ _)
+        exact ⟨hSubA, hBLe⟩
+      · rw [if_neg hF]
+        have hBLe : st.resB - upkeep ≤ rB + (k + 1) * burn := by
+          have h1 : st.resB - upkeep ≤ st.resB := Nat.sub_le _ _
+          have h2 : rB + k * burn ≤ rB + (k + 1) * burn := by
+            rw [Nat.succ_mul, ← Nat.add_assoc]
+            exact Nat.le_add_right _ _
+          exact Nat.le_trans h1 (Nat.le_trans hPB h2)
+        exact ⟨hSubA, hBLe⟩
   have hAZeroAfter : ∀ m, (detOrbit fMar s₀ (rA + m)).resA = 0 := by
     intro m
     rw [(hMarInv (rA + m)).1]
@@ -1271,18 +1324,19 @@ theorem reexam_nonself_preserves_dancer_vs_martyrdom_burnout
       rw [if_neg hNotF]
       show st.resB - upkeep = _
       rw [ih, Becoming.Naturals.sub_sub, Nat.succ_mul]
-  have hMarBZ : (detOrbit fMar s₀ (rA + rB)).resB = 0 := by
-    rw [hBDrain rB]
-    have hle : (detOrbit fMar s₀ rA).resB ≤ rB * upkeep := by
-      have hm := Nat.mul_le_mul_left rB hUpkeepPos
+  let B := rB + rA * burn
+  have hMarBZ : (detOrbit fMar s₀ (rA + B)).resB = 0 := by
+    rw [hBDrain B]
+    have hle : (detOrbit fMar s₀ rA).resB ≤ B * upkeep := by
+      have hm := Nat.mul_le_mul_left B hUpkeepPos
       rw [Nat.mul_one] at hm
       exact Nat.le_trans (hMarInv rA).2 hm
     exact Becoming.sub_eq_zero_of_le hle
-  have hMarAZ : (detOrbit fMar s₀ (rA + rB)).resA = 0 := hAZeroAfter rB
+  have hMarAZ : (detOrbit fMar s₀ (rA + B)).resA = 0 := hAZeroAfter B
   have hMarNotKer : ¬ Viability.Kernel (detProcess fMar) (fun s => floor ≤ s.resB) s₀ := by
     intro hKer
-    have hGe : floor ≤ (detOrbit fMar s₀ (rA + rB)).resB :=
-      hKer _ ((reach_det_iff_orbit fMar s₀ _).mpr ⟨rA + rB, rfl⟩)
+    have hGe : floor ≤ (detOrbit fMar s₀ (rA + B)).resB :=
+      hKer _ ((reach_det_iff_orbit fMar s₀ _).mpr ⟨rA + B, rfl⟩)
     rw [hMarBZ] at hGe
     exact Nat.not_lt_of_ge hGe hFloorPos
   let fNon := careBoundaryStep floor upkeep burn .nonselfMutualCare
@@ -1306,7 +1360,55 @@ theorem reexam_nonself_preserves_dancer_vs_martyrdom_burnout
     rw [← ht, hNonOrb t]
     exact ⟨s₀, Reach.refl _ _, hA, hB⟩
 
-/-! ## §5. Pillar 5 — Exhaustive 4-Regime Completeness Theorem & Exact Seat of `生生` -/
+/-! ## §5. Pillar 5 — 3-Way Exhaustive Causal Partition, Orthogonal Epistemic Axis (Firewall 1), & Exact Seat of `生生` (Firewall 2) -/
+
+/-- Causal-dependence Class 1 (Persistent Feeder): `other` lies in `ego`'s feeding closure from
+EVERY step `t` onward (`∀ t, L.WithinFeedingFrom W t ego other`). -/
+def IsPersistentFeeder {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F) : Prop :=
+  ∀ t : Nat, L.WithinFeedingFrom W t ego other
+
+/-- Causal-dependence Class 2 (Retired Feeder): `other` lies in `ego`'s overall feeding closure
+(`L.WithinFeeding W ego other`), yet ceases to feed `ego` after some horizon (`¬ ∀ t, WithinFeedingFrom`). -/
+def IsRetiredFeeder {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F) : Prop :=
+  L.WithinFeeding W ego other ∧ ¬ (∀ t : Nat, L.WithinFeedingFrom W t ego other)
+
+/-- Causal-dependence Class 3 (Never Feeder / Uncoupled): `other` lies outside `ego`'s feeding
+closure across all steps (`¬ L.WithinFeeding W ego other`). -/
+def IsNeverFeeder {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F) : Prop :=
+  ¬ L.WithinFeeding W ego other
+
+/-- **Theorem 5.0 (`causal_dependence_three_way_exhaustive_partition`):**
+Genuine constructive **3-way exhaustive and pairwise-disjoint classification** of ANY formation
+`other` relative to ANY formation `ego` in ANY `(L : Flow F C, W : Web F C)`:
+1. Every `IsPersistentFeeder` lies in `L.WithinFeeding W ego other` (via `withinFeedingFrom_zero`);
+2. The three classes (`IsPersistentFeeder`, `IsRetiredFeeder`, `IsNeverFeeder`) are **pairwise
+   disjoint** unconditionally (requiring zero decidability or classical axioms);
+3. Given decidability of `L.WithinFeeding W ego other` and `∀ t, L.WithinFeedingFrom W t ego other`,
+   every pair `(ego, other)` belongs to **at least one** (hence **exactly one**) of the three classes! -/
+theorem causal_dependence_three_way_exhaustive_partition {F C : Type}
+    (L : Flow F C) (W : Web F C) (ego other : F) :
+    (IsPersistentFeeder L W ego other → L.WithinFeeding W ego other) ∧
+    (¬ (IsPersistentFeeder L W ego other ∧ IsRetiredFeeder L W ego other)) ∧
+    (¬ (IsPersistentFeeder L W ego other ∧ IsNeverFeeder L W ego other)) ∧
+    (¬ (IsRetiredFeeder L W ego other ∧ IsNeverFeeder L W ego other)) ∧
+    (Decidable (L.WithinFeeding W ego other) →
+     Decidable (∀ t : Nat, L.WithinFeedingFrom W t ego other) →
+      IsPersistentFeeder L W ego other ∨
+      IsRetiredFeeder L W ego other ∨
+      IsNeverFeeder L W ego other) := by
+  have hPersToFeed : IsPersistentFeeder L W ego other → L.WithinFeeding W ego other :=
+    fun hPers => (Flow.withinFeedingFrom_zero (L := L) (W := W)).mp (hPers 0)
+  refine ⟨hPersToFeed,
+    fun ⟨hP, _, hNotP⟩ => hNotP hP,
+    fun ⟨hP, hN⟩ => hN (hPersToFeed hP),
+    fun ⟨⟨hF, _⟩, hN⟩ => hN hF,
+    fun hDecFeed hDecPers => ?_⟩
+  cases hDecFeed with
+  | isFalse hN => exact Or.inr (Or.inr hN)
+  | isTrue hF =>
+    cases hDecPers with
+    | isTrue hP => exact Or.inl hP
+    | isFalse hNotP => exact Or.inr (Or.inl ⟨hF, hNotP⟩)
 
 /-- Three-party state for Regime 3: ego + partner sustain a full `LivingDance` together, while a
 third party (`downstreamRes`) receives one-way impact with ZERO return coupling to ego or partner. -/
@@ -1340,14 +1442,19 @@ def IncludesDownstreamCare (floor drain rA rB rDown : Nat) (pol : DownstreamPoli
   ∀ t, floor ≤ (detOrbit (danceDownstreamStep drain pol) ⟨rA, rB, false, 0, rDown⟩ t).downstreamRes
 
 /-- **Theorem 5.1 (`regime3_uncoupled_and_retired_feeder_limit`):**
-Honest mathematical ceiling of self-based interconnectedness (Regime 3):
+Honest mathematical ceiling of self-based interconnectedness (Class 2 `IsRetiredFeeder` & Class 3
+`IsNeverFeeder`):
 1. Even when ego + partner satisfy the FULL `OwnLivingDanceLaw` (`LivingDance` eternally!), that law
    is `ParamIndep` over `DownstreamPolicy` and **NEVER entails** `IncludesDownstreamCare`
    (`EvaluativeIndependence.Independent.not_entails`): `drainDownstream` keeps ego+partner dancing
    forever while draining the uncoupled downstream party to `0 < floor`;
-2. Directly joins `Becoming.BoundedSignificance.Clearing.within_closure_yet_loses` (uncoupled dweller),
-   `Becoming.BoundedSignificance.Flow.feedingFrom_parts` (retired feeder that stops giving from `T`),
-   and `Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked`. -/
+2. Directly exports three upstream kernel theorems:
+   - `Becoming.BoundedSignificance.Flow.feedingFrom_parts` (conditional on `Unrestricted sig`,
+     quitting from `T`, differing admissions restricted to `h` from `T`, and an actual lost admission);
+   - `Becoming.BoundedSignificance.Clearing.within_closure_yet_loses` (uncoupled dweller lost while
+     feeding-bounded significance retains);
+   - `Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked` (epistemic
+     harm detection + self-concerned return leave `cFull` and `cSafe` unranked at every step). -/
 theorem regime3_uncoupled_and_retired_feeder_limit
     (floor drain rA rB rDown : Nat)
     (hFloorPos : 0 < floor) (hDrainPos : 0 < drain)
@@ -1365,7 +1472,18 @@ theorem regime3_uncoupled_and_retired_feeder_limit
       ∀ {l l' : Nat → Bool → Nat},
       (∀ t f, W.Admits (l' t) t f → W.Admits (l t) t f ∨ (f = h ∧ T ≤ t)) →
       ∀ {t : Nat}, W.Admits (l' t) t h → ¬ W.Admits (l t) t h →
-      W.Retains (fun q s g => L.WithinFeedingFrom W s q g) p l l' ∧ ¬ W.Retains sig p l l') := by
+      W.Retains (fun q s g => L.WithinFeedingFrom W s q g) p l l' ∧ ¬ W.Retains sig p l l') ∧
+    (∀ {l : Nat → Clearing.Place → Nat},
+      Clearing.flow.WithheldLevels Clearing.clearerPart Clearing.web l →
+      ∀ {sig : Bool → Nat → Clearing.Formation → Prop}, Unrestricted sig →
+      ∀ (p : Bool),
+        Clearing.web.Retains (bounded (Clearing.flow.WithinFeeding Clearing.web)) .clearer Clearing.web.level l ∧
+        ¬ Clearing.web.Retains sig p Clearing.web.level l) ∧
+    (∀ (sys : DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem),
+      sys.updater.items = EndogenousEmergence.emergenceItems →
+      ∀ t : Nat,
+        ¬ sys.updater.ranksAt sys.feedback t EndogenousEmergence.cSafe EndogenousEmergence.cFull ∧
+        ¬ sys.updater.ranksAt sys.feedback t EndogenousEmergence.cFull EndogenousEmergence.cSafe) := by
   let s₀ : DanceWithDownstreamState := ⟨rA, rB, false, 0, rDown⟩
   have hProj : ∀ pol t,
       (detOrbit (danceDownstreamStep drain pol) s₀ t).resA = rA ∧
@@ -1469,46 +1587,60 @@ theorem regime3_uncoupled_and_retired_feeder_limit
     exact Nat.not_lt_of_ge hGe hFloorPos
   have hInd : ParamIndep (OwnLivingDanceLaw floor drain rA rB rDown) :=
     fun _ _ pol' _ => hLawAll pol'
-  refine ⟨hLawAll, hProt, hNotDrain, hInd, ?_, ?_⟩
+  refine ⟨hLawAll, hProt, hNotDrain, hInd, ?_, ?_, ?_, ?_⟩
   · intro hEnt
     exact EvaluativeIndependence.Independent.not_entails hInd hEnt hNotDrain (hLawAll .protectDownstream)
   · intro L W sig hU p h hNe T hQuits l l' hOnly t hAdm hLost
     exact Flow.feedingFrom_parts hU hNe hQuits hOnly hAdm hLost
+  · intro l hWith sig hU p
+    have hCl := Clearing.within_closure_yet_loses hWith hU p
+    exact ⟨hCl.1, hCl.2.1⟩
+  · intro sys hItems t
+    exact DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked sys hItems t
 
-/-- Trace state for Regime 4 (Epistemic Humility Bridge): records whether formation `h` gives
-renewal to ego (`hGives : Nat`) and whether an unprecedented shock has arrived (`shock : Bool`). -/
+/-- Trace state for the orthogonal Firewall 1 Epistemic Axis: records whether formation `h` gives
+renewal (`hGives`), whether an unprecedented shock has arrived (`shock`), and the counterfactual
+recipient reserves under keeping `h` (`egoResIfHKept`) versus destroying `h` (`egoResIfHDestroyed`). -/
 structure BoundaryTraceState where
   hGives : Nat
   shock : Bool
+  egoResIfHKept : Nat
+  egoResIfHDestroyed : Nat
 
-/-- Premise asserting that formation `h` remains permanently causally uncoupled (`hGives = 0` forever). -/
-def PermanentlyUncoupled (tr : Nat → BoundaryTraceState) : Prop :=
-  ∀ t, (tr t).hGives = 0
+/-- Premise asserting that formation `h` remains permanently causally uncoupled (`hGives = 0` forever)
+and that destroying `h` never breaches `floor` (`∀ t, floor ≤ egoResIfHDestroyed`). -/
+def PermanentlyUncoupled (floor : Nat) (tr : Nat → BoundaryTraceState) : Prop :=
+  ∀ t, (tr t).hGives = 0 ∧ floor ≤ (tr t).egoResIfHDestroyed
 
-/-- Observable channel seen by any finite monitor up to horizon `T`. -/
-def boundaryObs (s : BoundaryTraceState) : Nat := s.hGives
+/-- Observable channel seen by any finite monitor up to horizon `T`: `(hGives, egoResIfHKept)`. -/
+def boundaryObs (s : BoundaryTraceState) : Nat × Nat := (s.hGives, s.egoResIfHKept)
 
 /-- **Theorem 5.2 (`regime4_finite_uncoupling_never_certifies_irrelevance`):**
-Firewall 1 Epistemic-Humility Bridge (joining `PremiseRecognition`):
-For EVERY finite horizon `T`, there exist two ecological traces `trIrrel` and `trVital` such that:
-1. On EVERY tick `0..T`, `trIrrel t = trVital t` AND `hGives = 0` (formation `h` looks 100%
-   causally uncoupled / "useless" across the entire observed history `0..T`!);
-2. `trIrrel` satisfies `PermanentlyUncoupled` forever;
-3. In `trVital`, an unprecedented shock arrives at `T + 1` where `h` becomes an essential feeder
-   (`(trVital (T + 1 + k)).hGives = 1 > 0` for all `k`, refuting `PermanentlyUncoupled`);
-4. EVERY sound finite monitor `m` for `PermanentlyUncoupled` outputs `.u` (`Undecided`) on `trVital`
-   throughout `0..T` — **no finite observation can EVER certify that any seemingly uncoupled
-   formation or diversity niche is permanently irrelevant to future survival**!
-5. Also joined directly to `PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`. -/
+Orthogonal Firewall 1 Epistemic Axis (joining `PremiseRecognition`):
+For EVERY finite horizon `T`, positive `floor`, and initial reserve `r₀ ≥ floor`, there exist two
+ecological traces `trIrrel` and `trVital` such that:
+1. On EVERY tick `0..T`, `trIrrel t = trVital t`, `hGives = 0`, and `egoResIfHKept = egoResIfHDestroyed = r₀`
+   (formation `h` looks completely uncoupled and makes zero observable difference across `0..T`);
+2. `trIrrel` satisfies `PermanentlyUncoupled floor` forever (`egoResIfHDestroyed = r₀ ≥ floor`);
+3. In `trVital`, an unprecedented shock arrives at `T + 1` where `h` gives `1 > 0`, keeping `h`
+   preserves `egoResIfHKept = r₀ ≥ floor`, while destroying `h` drops **`egoResIfHDestroyed = 0 < floor`**
+   (refuting `PermanentlyUncoupled floor`);
+4. EVERY sound finite monitor `m` for `PermanentlyUncoupled floor` outputs `.u` (`Undecided`) on
+   `trVital` throughout `0..T` — no finite observation certifies permanent causal irrelevance!
+   (Translating this epistemic undecidability into a precautionary policy is a separate Stratum 2–3 step.)
+5. Also exports `PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise` on `drainMax, T`. -/
 theorem regime4_finite_uncoupling_never_certifies_irrelevance
-    (upStream : Nat → Nat) (drainMax T : Nat) :
+    (floor r₀ drainMax T : Nat) (hFloorPos : 0 < floor) (hR : floor ≤ r₀) :
     (∃ trIrrel trVital : Nat → BoundaryTraceState,
-      (∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0) ∧
-      PermanentlyUncoupled trIrrel ∧
-      (∀ k, (trVital (T + 1 + k)).shock = true ∧ 0 < (trVital (T + 1 + k)).hGives) ∧
-      ¬ PermanentlyUncoupled trVital ∧
-      (∀ m : PremiseRecognition.PremiseMonitor Nat,
-        PremiseRecognition.MonitorSound PermanentlyUncoupled boundaryObs m →
+      (∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0 ∧
+        (trVital t).egoResIfHKept = r₀ ∧ (trVital t).egoResIfHDestroyed = r₀) ∧
+      PermanentlyUncoupled floor trIrrel ∧
+      (∀ k, (trVital (T + 1 + k)).shock = true ∧ 0 < (trVital (T + 1 + k)).hGives ∧
+        floor ≤ (trVital (T + 1 + k)).egoResIfHKept ∧
+        (trVital (T + 1 + k)).egoResIfHDestroyed = 0) ∧
+      ¬ PermanentlyUncoupled floor trVital ∧
+      (∀ m : PremiseRecognition.PremiseMonitor (Nat × Nat),
+        PremiseRecognition.MonitorSound (PermanentlyUncoupled floor) boundaryObs m →
         ∀ t, t ≤ T →
           m.refutes (PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf boundaryObs trVital) t) = false ∧
           PremiseRecognition.monitorVerdict m
@@ -1520,40 +1652,48 @@ theorem regime4_finite_uncoupling_never_certifies_irrelevance
       (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧
         (trBad (T + 1 + k)).downBreach = false ∧
         (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ drainMax))) := by
-  let trIrrel : Nat → BoundaryTraceState := fun _ => ⟨0, false⟩
-  let trVital : Nat → BoundaryTraceState := fun t => if t ≤ T then ⟨0, false⟩ else ⟨1, true⟩
-  have hAgree : ∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0 := by
+  let trIrrel : Nat → BoundaryTraceState := fun _ => ⟨0, false, r₀, r₀⟩
+  let trVital : Nat → BoundaryTraceState := fun t =>
+    if t ≤ T then ⟨0, false, r₀, r₀⟩ else ⟨1, true, r₀, 0⟩
+  have hAgree : ∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0 ∧
+      (trVital t).egoResIfHKept = r₀ ∧ (trVital t).egoResIfHDestroyed = r₀ := by
     intro t ht
-    show (⟨0, false⟩ : BoundaryTraceState) = (if t ≤ T then (⟨0, false⟩ : BoundaryTraceState) else ⟨1, true⟩) ∧
-      (if t ≤ T then (⟨0, false⟩ : BoundaryTraceState) else ⟨1, true⟩).hGives = 0
+    show (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) =
+        (if t ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩) ∧
+      (if t ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩).hGives = 0 ∧
+      (if t ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩).egoResIfHKept = r₀ ∧
+      (if t ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩).egoResIfHDestroyed = r₀
     rw [if_pos ht]
-    exact ⟨rfl, rfl⟩
-  have hIrrelPrem : PermanentlyUncoupled trIrrel := fun _ => rfl
-  have hVitalPost : ∀ k, (trVital (T + 1 + k)).shock = true ∧ 0 < (trVital (T + 1 + k)).hGives := by
+    exact ⟨rfl, rfl, rfl, rfl⟩
+  have hIrrelPrem : PermanentlyUncoupled floor trIrrel := fun _ => ⟨rfl, hR⟩
+  have hVitalPost : ∀ k, (trVital (T + 1 + k)).shock = true ∧ 0 < (trVital (T + 1 + k)).hGives ∧
+      floor ≤ (trVital (T + 1 + k)).egoResIfHKept ∧
+      (trVital (T + 1 + k)).egoResIfHDestroyed = 0 := by
     intro k
     have hNotLe : ¬ (T + 1 + k ≤ T) := by
       have hGt : T < T + 1 + k := by
         rw [Nat.add_assoc]
         exact Nat.lt_add_of_pos_right (Nat.add_pos_left Nat.zero_lt_one k)
       exact Nat.not_le_of_lt hGt
-    show (if T + 1 + k ≤ T then (⟨0, false⟩ : BoundaryTraceState) else ⟨1, true⟩).shock = true ∧
-      0 < (if T + 1 + k ≤ T then (⟨0, false⟩ : BoundaryTraceState) else ⟨1, true⟩).hGives
+    show (if T + 1 + k ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩).shock = true ∧
+      0 < (if T + 1 + k ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩).hGives ∧
+      floor ≤ (if T + 1 + k ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩).egoResIfHKept ∧
+      (if T + 1 + k ≤ T then (⟨0, false, r₀, r₀⟩ : BoundaryTraceState) else ⟨1, true, r₀, 0⟩).egoResIfHDestroyed = 0
     rw [if_neg hNotLe]
-    exact ⟨rfl, Nat.zero_lt_one⟩
-  have hNotPrem : ¬ PermanentlyUncoupled trVital := by
+    exact ⟨rfl, Nat.zero_lt_one, hR, rfl⟩
+  have hNotPrem : ¬ PermanentlyUncoupled floor trVital := by
     intro hP
-    have hZ := hP (T + 1 + 0)
-    have hPos := (hVitalPost 0).2
-    rw [hZ] at hPos
-    exact Nat.lt_irrefl 0 hPos
+    have hGe := (hP (T + 1 + 0)).2
+    rw [(hVitalPost 0).2.2.2] at hGe
+    exact Nat.not_lt_of_ge hGe hFloorPos
   have hPrefixEq : ∀ t, t ≤ T →
       PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf boundaryObs trVital) t =
       PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf boundaryObs trIrrel) t := by
     intro t ht
     exact PremiseRecognition.tracePrefix_eq_of_agree (fun s hs =>
       congrArg boundaryObs (hAgree s (Nat.le_trans hs ht)).1.symm)
-  have hMon : ∀ m : PremiseRecognition.PremiseMonitor Nat,
-      PremiseRecognition.MonitorSound PermanentlyUncoupled boundaryObs m →
+  have hMon : ∀ m : PremiseRecognition.PremiseMonitor (Nat × Nat),
+      PremiseRecognition.MonitorSound (PermanentlyUncoupled floor) boundaryObs m →
       ∀ t, t ≤ T →
         m.refutes (PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf boundaryObs trVital) t) = false ∧
         PremiseRecognition.monitorVerdict m
@@ -1569,7 +1709,7 @@ theorem regime4_finite_uncoupling_never_certifies_irrelevance
     rw [hVitNoRefute]
     rfl
   obtain ⟨trG, trB, hEq, hPrem, hFail, _, _⟩ :=
-    (PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise upStream drainMax T).1
+    (PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise (fun _ => 0) drainMax T).1
   exact ⟨⟨trIrrel, trVital, hAgree, hIrrelPrem, hVitalPost, hNotPrem, hMon⟩,
     ⟨trG, trB, hEq, hPrem, hFail⟩⟩
 
@@ -1577,15 +1717,12 @@ theorem regime4_finite_uncoupling_never_certifies_irrelevance
 Directly joins `Becoming.Boundaries.unrestricted_iff_presupposed_along`,
 `Becoming.Boundaries.unrestricted_iff_presupposed_of_whole`, and
 `Becoming.Boundaries.boundaryInvariant_iff_standpointInvariant`:
-Locates the **EXACT, ONE irreducible step** from bounded causal-closure care (`SubTrue`) to
-unrestricted `生生不息` (`Unrestricted`):
-1. Along ANY relation `rel`, `Unrestricted sig` holds ↔ every center's presupposition is `SubTrue`
-   AND `BoundaryInvariant` (invariant however the self-boundary is drawn);
-2. On a fully connected whole (`∀ p g, WithinClosure rel (center p) g`), `BoundaryInvariant` is
-   automatic and `Unrestricted` reduces directly to `SubTrue`;
-3. Whenever every formation lies inside some center's closure and every center holds `SubTrue`,
-   `BoundaryInvariant` is logically equivalent to **`StandpointInvariant`** (taking non-self
-   symmetry across all standpoints!). -/
+1. Along ANY relation `rel`, `Unrestricted sig` holds ↔ BOTH `SubTrue` AND `BoundaryInvariant` hold
+   at every standpoint `p`;
+2. On a fully connected whole (`∀ p g, WithinClosure rel (center p) g`), `BoundaryInvariant` holds
+   automatically and `Unrestricted sig` reduces to `∀ p, SubTrue ...`;
+3. **Given BOTH** coverage (`∀ g, ∃ q, WithinClosure rel (center q) g`) AND `SubTrue` at every
+   standpoint `p`, `∀ p, BoundaryInvariant ...` is equivalent to `StandpointInvariant sig`. -/
 theorem exact_seat_of_shengsheng_boundary_invariance {F Pos : Type}
     (rel : F → F → Prop) (center : Pos → F) {sig : Pos → Nat → F → Prop} :
     (Unrestricted sig ↔
@@ -1602,17 +1739,15 @@ theorem exact_seat_of_shengsheng_boundary_invariance {F Pos : Type}
    fun hCov hPres => boundaryInvariant_iff_standpointInvariant hCov hPres⟩
 
 /-- **Theorem 5.4 (`interconnected_becoming_complete_picture_master_theorem`):**
-Unified L1 zero-axiom master witness collecting all five pillars of the complete diagram of
-interconnected becoming on concrete canonical witnesses:
-1. Non-self boundary relativity & whole collapse (`Overshoot.closure_whole` → whole is only boundary);
+Unified L1 zero-axiom master witness collecting all five pillars:
+1. Non-self boundary relativity & whole collapse on `Overshoot`;
 2. Decoupled Machiavellian firewall vs. coupled interdependence boomeranging (`floor=2, upkeep=1, extract=1, rEgo=3, rPartner=3`);
 3. Collapse vs. Static Monoculture Stasis vs. Responsive Diverse `LivingDance` 3-way trichotomy;
-4. Re-examination of `EA1+EA2` cognition inside the dance: costless envy sabotage backfires,
-   zero-stress sealed paranoia breaks dance synchronization, unbounded martyrdom collapses partner
-   too while `无我` (`nonselfMutualCare`) preserves both dancers;
-5. Exhaustive completeness boundaries: Regime 3 uncoupled-downstream `not_entails` even under full
-   `LivingDance`, Regime 4 Firewall 1 epistemic-humility bridge (`finite_uncoupling_never_certifies_irrelevance`),
-   and exact seat of `生生` via `BoundaryInvariant` ↔ `StandpointInvariant`. -/
+4. Re-examination of costless envy, zero-stress sealed paranoia, & conserved-transfer martyrdom vs. non-self mutual care;
+5. Pairwise disjointness of the 3-way causal partition (`IsPersistentFeeder`, `IsRetiredFeeder`,
+   `IsNeverFeeder`), Regime 3 downstream Firewall 2 (`not_entails`), orthogonal Firewall 1 epistemic
+   humility witness with counterfactual recipient collapse, and the general
+   `BoundaryInvariant ↔ StandpointInvariant` equivalence (with explicit coverage & `SubTrue` premises). -/
 theorem interconnected_becoming_complete_picture_master_theorem :
     -- Pillar 1: On interconnected Overshoot web, the whole is every formation's ONLY boundary
     (∀ f region, Boundary (Overshoot.flow.FedFrom Overshoot.web) f region → ∀ g, region g) ∧
@@ -1632,7 +1767,7 @@ theorem interconnected_becoming_complete_picture_master_theorem :
       ¬ Viability.Kernel (danceProcess constantTrueEnv 1 .frozenMonoculture) (danceViable 2) ⟨3, 3, false, 0⟩) ∧
      LivingDance (danceProcess alternatingEnv 1 .diverseLivingDance)
         (danceViable 2) DanceState.mode allBoolPhases ⟨3, 3, false, 0⟩) ∧
-    -- Pillar 4: Re-examination of costless envy, zero-stress sealed paranoia, & martyrdom vs. non-self
+    -- Pillar 4: Re-examination of costless envy, zero-stress sealed paranoia, & conserved martyrdom vs. non-self
     (¬ Viability.Kernel (detProcess (coupledEnvyStep 2 1 1 .costlessSabotage))
         (fun s => 2 ≤ s.resA) ⟨3, 3⟩ ∧
      ¬ LivingDance (detProcess (syncDanceStep 1 false))
@@ -1643,16 +1778,24 @@ theorem interconnected_becoming_complete_picture_master_theorem :
         (fun s => 2 ≤ s.resB) ⟨3, 3⟩ ∧
      Viability.Kernel (detProcess (careBoundaryStep 2 1 1 .nonselfMutualCare))
         (fun s => 2 ≤ s.resA ∧ 2 ≤ s.resB) ⟨3, 3⟩) ∧
-    -- Pillar 5: Regime 3 downstream Firewall 2 + Regime 4 Firewall 1 epistemic humility + exact seat of 生生
-    (¬ (∀ d pol, OwnLivingDanceLaw 2 1 3 3 3 d pol →
+    -- Pillar 5: 3-way causal disjointness + Regime 3 Firewall 2 + orthogonal Firewall 1 + general BoundaryInvariant ↔ StandpointInvariant
+    ((∀ {F C : Type} (L : Flow F C) (W : Web F C) (ego other : F),
+        ¬ (IsPersistentFeeder L W ego other ∧ IsRetiredFeeder L W ego other) ∧
+        ¬ (IsPersistentFeeder L W ego other ∧ IsNeverFeeder L W ego other) ∧
+        ¬ (IsRetiredFeeder L W ego other ∧ IsNeverFeeder L W ego other)) ∧
+     ¬ (∀ d pol, OwnLivingDanceLaw 2 1 3 3 3 d pol →
         IncludesDownstreamCare 2 1 3 3 3 pol) ∧
      (∀ T, ∃ trIrrel trVital : Nat → BoundaryTraceState,
-        (∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0) ∧
-        PermanentlyUncoupled trIrrel ∧
-        ¬ PermanentlyUncoupled trVital) ∧
-     (∀ (sig : Bool → Nat → Bool → Prop),
-        Unrestricted sig ↔
-          ∀ p, SubTrue (Boundary (Overshoot.flow.FedFrom Overshoot.web) p) (SignificantWithin sig p))) := by
+        (∀ t, t ≤ T → trIrrel t = trVital t ∧ (trVital t).hGives = 0 ∧
+          (trVital t).egoResIfHKept = 3 ∧ (trVital t).egoResIfHDestroyed = 3) ∧
+        PermanentlyUncoupled 2 trIrrel ∧
+        (∀ k, (trVital (T + 1 + k)).egoResIfHDestroyed = 0) ∧
+        ¬ PermanentlyUncoupled 2 trVital) ∧
+     (∀ {F Pos : Type} (rel : F → F → Prop) (center : Pos → F) (sig : Pos → Nat → F → Prop),
+        (∀ g, ∃ q, WithinClosure rel (center q) g) →
+        (∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) →
+        ((∀ p, BoundaryInvariant (Boundary rel (center p)) (SignificantWithin sig p)) ↔
+          StandpointInvariant sig))) := by
   have hDual := local_tom_vs_causal_interdependence_duality 2 1 1 3 3
     (by decide) (by decide) (by decide) (by decide) (by decide)
   have hTri := collapse_stasis_dance_three_way_separation 2 1 3 3
@@ -1669,10 +1812,15 @@ theorem interconnected_becoming_complete_picture_master_theorem :
     ⟨hDual.1, hDual.2.1.1, hDual.2.2.1.1⟩,
     ⟨hTri.1.2, hTri.2.1, hTri.2.2.2⟩,
     ⟨hEnvy.2.2.1, hSync.2.2.1, hSync.2.2.2, hCare.2.1, hCare.2.2.2.2.1⟩,
-    ⟨hReg3.2.2.2.2.1, ?_, fun sig => unrestricted_iff_presupposed_of_whole Overshoot.closure_whole⟩⟩
+    ⟨fun L W ego other =>
+        let hPart := causal_dependence_three_way_exhaustive_partition L W ego other
+        ⟨hPart.2.1, hPart.2.2.1, hPart.2.2.2.1⟩,
+     hReg3.2.2.2.2.1,
+     ?_,
+     fun rel center sig hCov hPres => (exact_seat_of_shengsheng_boundary_invariance rel center).2.2 hCov hPres⟩⟩
   intro T
-  obtain ⟨trI, trV, hAg, hP, _, hNP, _⟩ :=
-    (regime4_finite_uncoupling_never_certifies_irrelevance (fun _ => 0) 1 T).1
-  exact ⟨trI, trV, hAg, hP, hNP⟩
+  obtain ⟨trI, trV, hAg, hP, hPost, hNP, _⟩ :=
+    (regime4_finite_uncoupling_never_certifies_irrelevance 2 3 1 T (by decide) (by decide)).1
+  exact ⟨trI, trV, hAg, hP, fun k => (hPost k).2.2.2, hNP⟩
 
 end InterconnectedBecoming
