@@ -39,8 +39,8 @@ fn test_a1_mentions_const_normalized_binder_let_positivity() {
         // hands the full `Pi`/`Let` domain directly to `mentions_const_normalized`.
         let inner = Term::let_in(Term::type0(), if negative { c(20) } else { c(1) }, pi(v(0), c(1)));
         let dom_with_binder_let = pi(c(1), inner);
-        let field = pi(dom_with_binder_let, c(20));
-        let result = env.add_decl(family(20, Term::type0(), vec![field]), &mut KernelBudget::default());
+        let field = pi(dom_with_binder_let, c(1));
+        let result = env.add_decl(family(20, Term::type0(), vec![pi(field, c(20))]), &mut KernelBudget::default());
         if negative { assert_eq!(result, Err(KernelError::NonStrictlyPositive)); }
         else { result.expect("a local let beneath a binder must not cause a false positivity rejection"); }
     }
