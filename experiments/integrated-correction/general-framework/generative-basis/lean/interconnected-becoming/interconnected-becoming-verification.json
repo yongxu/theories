@@ -1,0 +1,575 @@
+{
+  "schema_version": 3,
+  "package": "InterconnectedBecoming",
+  "row": "EA3",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261203T183818.400380Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "modules": {
+    "InterconnectedBecomingCore": {
+      "file": "interconnected-becoming/InterconnectedBecomingCore.lean",
+      "sha256": "4cdc2d42a647451bae9a93a9194a6eb0ca3ec50e0dcc4adad3ca45cdf69f12e5",
+      "axiom_policy": "zero-axiom-authored (enforced denylist: zero transitive Mathlib/QuantumOperatorLayer/UniversalKernel; observed transitive_root_namespaces recorded in receipt; compiler .mk.injEq reported transparently)",
+      "header_imports": [
+        "Becoming.Boundaries",
+        "Becoming.BoundedSignificance",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Interdependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init"
+      ],
+      "transitive_import_count": 1268,
+      "transitive_root_namespaces": [
+        "Becoming",
+        "ConstructiveSynthesis",
+        "GenerativeCore",
+        "Init",
+        "InquirySufficiency",
+        "RelationalRenewal",
+        "Std"
+      ],
+      "total_env_constants": 305,
+      "authored_theorem_count": 28,
+      "authored_def_and_type_count": 81,
+      "compiler_generated_def_count": 80,
+      "compiler_helper_count": 116,
+      "pinned_eq_helper_count": 0,
+      "authored_theorems": {
+        "InterconnectedBecoming.alternatingEnv_double": [],
+        "InterconnectedBecoming.alternatingEnv_double_succ": [],
+        "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition": [],
+        "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot": [],
+        "InterconnectedBecoming.collapse_never_living_dance": [],
+        "InterconnectedBecoming.collapse_stasis_dance_three_way_separation": [],
+        "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future": [],
+        "InterconnectedBecoming.coupled_machiavellian_destroys_own_viability_and_open_future": [],
+        "InterconnectedBecoming.decoupled_machiavellian_firewall_witness": [],
+        "InterconnectedBecoming.det_orbit_add": [],
+        "InterconnectedBecoming.det_orbit_shift": [],
+        "InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts": [],
+        "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance": [],
+        "InterconnectedBecoming.frozen_monoculture_fails_dance_and_crashes_on_shift": [],
+        "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem": [],
+        "InterconnectedBecoming.local_tom_vs_causal_interdependence_duality": [],
+        "InterconnectedBecoming.natMin_le_right": [],
+        "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse": [],
+        "InterconnectedBecoming.reach_det_iff_orbit": [],
+        "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence": [],
+        "InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance": [],
+        "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout": [],
+        "InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization": [],
+        "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit": [],
+        "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance": [],
+        "InterconnectedBecoming.stasis_never_living_dance": [],
+        "InterconnectedBecoming.sub_natMin_eq_sub": [],
+        "InterconnectedBecoming.widening_boundary_meets_unrestricted_on_connected_whole": []
+      },
+      "authored_defs": {
+        "InterconnectedBecoming.BoundaryTraceState": [],
+        "InterconnectedBecoming.BoundaryTraceState.egoResIfHDestroyed": [],
+        "InterconnectedBecoming.BoundaryTraceState.egoResIfHKept": [],
+        "InterconnectedBecoming.BoundaryTraceState.hGives": [],
+        "InterconnectedBecoming.BoundaryTraceState.mk": [],
+        "InterconnectedBecoming.BoundaryTraceState.shock": [],
+        "InterconnectedBecoming.CareBoundaryMode": [],
+        "InterconnectedBecoming.CareBoundaryMode.narrowExtraction": [],
+        "InterconnectedBecoming.CareBoundaryMode.nonselfMutualCare": [],
+        "InterconnectedBecoming.CareBoundaryMode.unboundedMartyrdom": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy.complementaryEmulation": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy.costlessSabotage": [],
+        "InterconnectedBecoming.CoupledEnvyState": [],
+        "InterconnectedBecoming.CoupledEnvyState.mk": [],
+        "InterconnectedBecoming.CoupledEnvyState.resA": [],
+        "InterconnectedBecoming.CoupledEnvyState.resB": [],
+        "InterconnectedBecoming.CoupledSocialState": [],
+        "InterconnectedBecoming.CoupledSocialState.egoRes": [],
+        "InterconnectedBecoming.CoupledSocialState.mk": [],
+        "InterconnectedBecoming.CoupledSocialState.partnerRes": [],
+        "InterconnectedBecoming.CoupledSocialState.tomAccurate": [],
+        "InterconnectedBecoming.DanceRegime": [],
+        "InterconnectedBecoming.DanceRegime.diverseLivingDance": [],
+        "InterconnectedBecoming.DanceRegime.extractiveCollapse": [],
+        "InterconnectedBecoming.DanceRegime.frozenMonoculture": [],
+        "InterconnectedBecoming.DanceState": [],
+        "InterconnectedBecoming.DanceState.mk": [],
+        "InterconnectedBecoming.DanceState.mode": [],
+        "InterconnectedBecoming.DanceState.resA": [],
+        "InterconnectedBecoming.DanceState.resB": [],
+        "InterconnectedBecoming.DanceState.tick": [],
+        "InterconnectedBecoming.DanceWithDownstreamState": [],
+        "InterconnectedBecoming.DanceWithDownstreamState.downstreamRes": [],
+        "InterconnectedBecoming.DanceWithDownstreamState.mk": [],
+        "InterconnectedBecoming.DanceWithDownstreamState.mode": [],
+        "InterconnectedBecoming.DanceWithDownstreamState.resA": [],
+        "InterconnectedBecoming.DanceWithDownstreamState.resB": [],
+        "InterconnectedBecoming.DanceWithDownstreamState.tick": [],
+        "InterconnectedBecoming.DecoupledToMAndEgoLaw": [],
+        "InterconnectedBecoming.DownstreamPolicy": [],
+        "InterconnectedBecoming.DownstreamPolicy.drainDownstream": [],
+        "InterconnectedBecoming.DownstreamPolicy.protectDownstream": [],
+        "InterconnectedBecoming.IncludesDownstreamCare": [],
+        "InterconnectedBecoming.IsNeverFeeder": [],
+        "InterconnectedBecoming.IsPersistentFeeder": [],
+        "InterconnectedBecoming.IsRetiredFeeder": [],
+        "InterconnectedBecoming.JointCareTarget": [],
+        "InterconnectedBecoming.LivingDance": [],
+        "InterconnectedBecoming.OwnLivingDanceLaw": [],
+        "InterconnectedBecoming.PermanentlyUncoupled": [],
+        "InterconnectedBecoming.SocialPolicy": [],
+        "InterconnectedBecoming.SocialPolicy.cooperative": [],
+        "InterconnectedBecoming.SocialPolicy.machiavellian": [],
+        "InterconnectedBecoming.SyncDanceState": [],
+        "InterconnectedBecoming.SyncDanceState.egoPhase": [],
+        "InterconnectedBecoming.SyncDanceState.mk": [],
+        "InterconnectedBecoming.SyncDanceState.partnerPhase": [],
+        "InterconnectedBecoming.SyncDanceState.res": [],
+        "InterconnectedBecoming.WorldCoupling": [],
+        "InterconnectedBecoming.WorldCoupling.coupled": [],
+        "InterconnectedBecoming.WorldCoupling.decoupled": [],
+        "InterconnectedBecoming.allBoolPhases": [],
+        "InterconnectedBecoming.alternatingEnv": [],
+        "InterconnectedBecoming.boundaryObs": [],
+        "InterconnectedBecoming.careBoundaryStep": [],
+        "InterconnectedBecoming.constantFalseEnv": [],
+        "InterconnectedBecoming.constantTrueEnv": [],
+        "InterconnectedBecoming.coupledEnvyStep": [],
+        "InterconnectedBecoming.danceDownstreamStep": [],
+        "InterconnectedBecoming.danceOrbit": [],
+        "InterconnectedBecoming.danceProcess": [],
+        "InterconnectedBecoming.danceStep": [],
+        "InterconnectedBecoming.danceViable": [],
+        "InterconnectedBecoming.detOrbit": [],
+        "InterconnectedBecoming.detProcess": [],
+        "InterconnectedBecoming.natMin": [],
+        "InterconnectedBecoming.socialEcoOrbit": [],
+        "InterconnectedBecoming.socialEcoProcess": [],
+        "InterconnectedBecoming.socialEcoStep": [],
+        "InterconnectedBecoming.syncDanceStep": []
+      },
+      "compiler_generated_defs": {
+        "InterconnectedBecoming.BoundaryTraceState._sizeOf_1": [],
+        "InterconnectedBecoming.BoundaryTraceState._sizeOf_inst": [],
+        "InterconnectedBecoming.BoundaryTraceState.mk._flat_ctor": [],
+        "InterconnectedBecoming.CareBoundaryMode._sizeOf_1": [],
+        "InterconnectedBecoming.CareBoundaryMode._sizeOf_inst": [],
+        "InterconnectedBecoming.CareBoundaryMode.ctorElim": [],
+        "InterconnectedBecoming.CareBoundaryMode.ctorElimType": [],
+        "InterconnectedBecoming.CareBoundaryMode.narrowExtraction.elim": [],
+        "InterconnectedBecoming.CareBoundaryMode.nonselfMutualCare.elim": [],
+        "InterconnectedBecoming.CareBoundaryMode.unboundedMartyrdom.elim": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy._sizeOf_1": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy._sizeOf_inst": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy.complementaryEmulation.elim": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy.costlessSabotage.elim": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy.ctorElim": [],
+        "InterconnectedBecoming.CoupledEnvyPolicy.ctorElimType": [],
+        "InterconnectedBecoming.CoupledEnvyState._sizeOf_1": [],
+        "InterconnectedBecoming.CoupledEnvyState._sizeOf_inst": [],
+        "InterconnectedBecoming.CoupledEnvyState.mk._flat_ctor": [],
+        "InterconnectedBecoming.CoupledSocialState._sizeOf_1": [],
+        "InterconnectedBecoming.CoupledSocialState._sizeOf_inst": [],
+        "InterconnectedBecoming.CoupledSocialState.mk._flat_ctor": [],
+        "InterconnectedBecoming.DanceRegime._sizeOf_1": [],
+        "InterconnectedBecoming.DanceRegime._sizeOf_inst": [],
+        "InterconnectedBecoming.DanceRegime.ctorElim": [],
+        "InterconnectedBecoming.DanceRegime.ctorElimType": [],
+        "InterconnectedBecoming.DanceRegime.diverseLivingDance.elim": [],
+        "InterconnectedBecoming.DanceRegime.extractiveCollapse.elim": [],
+        "InterconnectedBecoming.DanceRegime.frozenMonoculture.elim": [],
+        "InterconnectedBecoming.DanceState._sizeOf_1": [],
+        "InterconnectedBecoming.DanceState._sizeOf_inst": [],
+        "InterconnectedBecoming.DanceState.mk._flat_ctor": [],
+        "InterconnectedBecoming.DanceWithDownstreamState._sizeOf_1": [],
+        "InterconnectedBecoming.DanceWithDownstreamState._sizeOf_inst": [],
+        "InterconnectedBecoming.DanceWithDownstreamState.mk._flat_ctor": [],
+        "InterconnectedBecoming.DownstreamPolicy._sizeOf_1": [],
+        "InterconnectedBecoming.DownstreamPolicy._sizeOf_inst": [],
+        "InterconnectedBecoming.DownstreamPolicy.ctorElim": [],
+        "InterconnectedBecoming.DownstreamPolicy.ctorElimType": [],
+        "InterconnectedBecoming.DownstreamPolicy.drainDownstream.elim": [],
+        "InterconnectedBecoming.DownstreamPolicy.protectDownstream.elim": [],
+        "InterconnectedBecoming.SocialPolicy._sizeOf_1": [],
+        "InterconnectedBecoming.SocialPolicy._sizeOf_inst": [],
+        "InterconnectedBecoming.SocialPolicy.cooperative.elim": [],
+        "InterconnectedBecoming.SocialPolicy.ctorElim": [],
+        "InterconnectedBecoming.SocialPolicy.ctorElimType": [],
+        "InterconnectedBecoming.SocialPolicy.machiavellian.elim": [],
+        "InterconnectedBecoming.SyncDanceState._sizeOf_1": [],
+        "InterconnectedBecoming.SyncDanceState._sizeOf_inst": [],
+        "InterconnectedBecoming.SyncDanceState.mk._flat_ctor": [],
+        "InterconnectedBecoming.WorldCoupling._sizeOf_1": [],
+        "InterconnectedBecoming.WorldCoupling._sizeOf_inst": [],
+        "InterconnectedBecoming.WorldCoupling.coupled.elim": [],
+        "InterconnectedBecoming.WorldCoupling.ctorElim": [],
+        "InterconnectedBecoming.WorldCoupling.ctorElimType": [],
+        "InterconnectedBecoming.WorldCoupling.decoupled.elim": [],
+        "InterconnectedBecoming.alternatingEnv._f": [],
+        "InterconnectedBecoming.alternatingEnv._sunfold": [],
+        "InterconnectedBecoming.alternatingEnv._unsafe_rec": [],
+        "InterconnectedBecoming.alternatingEnv_double._f": [],
+        "InterconnectedBecoming.alternatingEnv_double.match_1_1": [],
+        "InterconnectedBecoming.careBoundaryStep.match_1": [],
+        "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition.match_1_1": [],
+        "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition.match_1_3": [],
+        "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition.match_1_5": [],
+        "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot.match_1_1": [],
+        "InterconnectedBecoming.coupledEnvyStep.match_1": [],
+        "InterconnectedBecoming.danceDownstreamStep.match_1": [],
+        "InterconnectedBecoming.danceStep.match_1": [],
+        "InterconnectedBecoming.detOrbit._f": [],
+        "InterconnectedBecoming.detOrbit._sunfold": [],
+        "InterconnectedBecoming.detOrbit._unsafe_rec": [],
+        "InterconnectedBecoming.detOrbit.match_1": [],
+        "InterconnectedBecoming.det_orbit_add._f": [],
+        "InterconnectedBecoming.det_orbit_add.match_1_1": [],
+        "InterconnectedBecoming.det_orbit_shift._f": [],
+        "InterconnectedBecoming.det_orbit_shift.match_1_1": [],
+        "InterconnectedBecoming.reach_det_iff_orbit.match_1_1": [],
+        "InterconnectedBecoming.reach_det_iff_orbit.match_1_3": [],
+        "InterconnectedBecoming.socialEcoStep.match_1": []
+      },
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "InterconnectedBecoming.BoundaryTraceState.mk.injEq": [
+          "propext"
+        ],
+        "InterconnectedBecoming.CoupledEnvyState.mk.injEq": [
+          "propext"
+        ],
+        "InterconnectedBecoming.CoupledSocialState.mk.injEq": [
+          "propext"
+        ],
+        "InterconnectedBecoming.DanceState.mk.injEq": [
+          "propext"
+        ],
+        "InterconnectedBecoming.DanceWithDownstreamState.mk.injEq": [
+          "propext"
+        ],
+        "InterconnectedBecoming.SyncDanceState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    "InterconnectedBecomingPhaseTransitions": {
+      "file": "interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+      "sha256": "3ea7f47939dbe9136f4594f2f13c093eed23ad8a8509aa7abbda679d9b4f4930",
+      "axiom_policy": "standard-mathlib (upper-bound subset of {Classical.choice, Quot.sound, propext}; zero transitive QuantumOperatorLayer)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Init",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "transitive_import_count": 3009,
+      "transitive_root_namespaces": [
+        "Aesop",
+        "Batteries",
+        "Becoming",
+        "GenerativeCore",
+        "ImportGraph",
+        "Init",
+        "Lean",
+        "LeanSearchClient",
+        "Mathlib",
+        "Plausible",
+        "ProofWidgets",
+        "Qq",
+        "Std"
+      ],
+      "total_env_constants": 58,
+      "authored_theorem_count": 10,
+      "authored_def_and_type_count": 13,
+      "compiler_generated_def_count": 17,
+      "compiler_helper_count": 18,
+      "pinned_eq_helper_count": 18,
+      "authored_theorems": {
+        "InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit_ego_upper_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit_partner_closed_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupled_extraction_initial_gain_then_delayed_ego_collapse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupled_extraction_vs_cooperation_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverse_dance_closed_form_and_headroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.interconnected_becoming_phase_transitions_master_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monoculture_cycle_closed_form_and_collapse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "InterconnectedBecomingDynamics.ContinuousDownstreamSafe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.ContinuousOwnDanceLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.betaCrit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.contDownstreamOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.contDownstreamStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.pvCoop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.pvExtract": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "compiler_generated_defs": {
+        "InterconnectedBecomingDynamics.contDownstreamOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.contDownstreamOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.contDownstreamOrbit._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit.match_1": [],
+        "InterconnectedBecomingDynamics.coupledRealOrbit_ego_upper_bound._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit_ego_upper_bound.match_1_1": [],
+        "InterconnectedBecomingDynamics.coupledRealOrbit_partner_closed_form._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit_partner_closed_form.match_1_1": [],
+        "InterconnectedBecomingDynamics.diverseDanceOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceOrbit._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleOrbit._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.InterconnectedBecomingPhaseTransitions.0.InterconnectedBecomingDynamics.coupledRealOrbit.match_1.splitter": []
+      },
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "InterconnectedBecomingDynamics.contDownstreamOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.contDownstreamOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.contDownstreamOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.contDownstreamStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.coupledRealStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.diverseDanceStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InterconnectedBecomingDynamics.monocultureCycleStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  },
+  "total_authored_theorems": 38,
+  "total_authored_declarations": 132
+}
