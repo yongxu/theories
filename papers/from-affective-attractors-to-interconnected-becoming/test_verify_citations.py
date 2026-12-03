@@ -683,6 +683,60 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             self.assertEqual(len(parsed_q["section_tables"][0]["rows"]), 1)
             self.assertEqual(vc.verify_markdown_links(md, repo_root=td_path), 1)
 
+            # Round 17 regressions:
+            # 1. `- - -` is a thematic break (NOT 3 nested list items!), so a 6-space-indented table
+            #    after `- - -` is an indented code block (0 §8 rows -> fails under both modes!).
+            hr_then_ind6 = (
+                "## 8. 机器可核查总账（Audit Table）\n"
+                "- - -\n"
+                "      | 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+                "      |---|---|---|---|---|---|\n"
+                "      | `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed indented code block"):
+                vc.parse_paper_audit_table(hr_then_ind6, strict_canonical=True)
+            with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+                vc.parse_paper_audit_table(hr_then_ind6, strict_canonical=False)
+
+            # 2. 4-space-indented table header after `Note` must fail under BOTH modes!
+            ind4_hdr = (
+                "## 8. 机器可核查总账（Audit Table）\n"
+                "Note\n"
+                "    | 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+                "|---|---|---|---|---|---|\n"
+                "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed 4\+ column indented paragraph continuation"):
+                vc.parse_paper_audit_table(ind4_hdr, strict_canonical=True)
+            with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+                vc.parse_paper_audit_table(ind4_hdr, strict_canonical=False)
+
+            # 3. `01.` ordered list marker interrupts a paragraph per CommonMark §5.2!
+            md.write_text("prefix `\n01. [S1.1](other.md) `\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            # 4. Pipe-free body rows in an open GFM table stay separate table rows (no cross-row backtick hiding!).
+            md.write_text("| a | b |\n|---|---|\nrow1 `\n[S1.1](other.md) `\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            # 5. One-column GFM tables (`| a |` over `|---|`) are recognized as real tables!
+            md.write_text("| a |\n|---|\n| ` |\n| [S1.1](other.md) ` |\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            # Ambiguous pipeless colon delimiter (`:---`) rejected in strict canonical mode!
+            md.write_text("Header\n:---\nbody\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed ambiguous pipeless GFM table delimiter"):
+                vc.verify_markdown_links(md, repo_root=td_path)
+
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"lands on 'other_thm', expected 'real_thm'"):

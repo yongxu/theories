@@ -513,11 +513,15 @@ def _is_ascii_blank(line: str) -> bool:
     return line.strip(" \t") == ""
 
 
-def _split_gfm_row(line: str) -> list[str] | None:
+def _split_gfm_row(line: str, *, allow_no_pipe: bool = False) -> list[str] | None:
     """Split a GFM §4.10 table row strictly on `|` BEFORE inline code spans, matching `cmark-gfm`
-    and `markdown-it-py` (ASCII space/tab trimming ONLY; any immediately preceding `\\` escapes `|`)."""
+    and `markdown-it-py` (ASCII space/tab trimming ONLY; any immediately preceding `\\` escapes `|`).
+    When `allow_no_pipe=True` (valid for body rows of an open table and 1-column headers paired
+    with a pipe-bearing delimiter), a pipe-free non-blank line forms a single cell."""
     s = line.strip(" \t")
     if "|" not in s:
+        if allow_no_pipe and s:
+            return [s]
         return None
     cells: list[str] = []
     buf: list[str] = []
@@ -543,12 +547,14 @@ def _split_gfm_row(line: str) -> list[str] | None:
     return cells if cells else None
 
 
-def _split_gfm_raw_cells(line: str) -> list[str] | None:
+def _split_gfm_raw_cells(line: str, *, allow_no_pipe: bool = False) -> list[str] | None:
     """Split a GFM §4.10 table row on unescaped `|` while preserving `\\|` verbatim inside each
     cell (ASCII space/tab trimming ONLY) so strict canonical validation checks every cell
     independently without letting code spans cross cell boundaries."""
     s = line.strip(" \t")
     if "|" not in s:
+        if allow_no_pipe and s:
+            return [s]
         return None
     cells: list[str] = []
     buf: list[str] = []
@@ -814,7 +820,10 @@ def _can_open_new_block(rem: str, *, tip_is_para: bool, interrupting_para: bool)
     if lm is not None:
         if not interrupting_para:
             return True
-        if (lm.group(2) in ("-", "*", "+") or lm.group(2) in ("1.", "1)")) and not _is_ascii_blank(rem[lm.end() :]):
+        m_tok = lm.group(2)
+        is_bullet = m_tok in ("-", "*", "+")
+        is_ord_one = (not is_bullet) and int(m_tok[:-1]) == 1
+        if (is_bullet or is_ord_one) and not _is_ascii_blank(rem[lm.end() :]):
             return True
     return False
 
@@ -840,11 +849,15 @@ def _strip_leading_ref_defs(
     return para_entries[pos:]
 
 
+_PIPELESS_COLON_DELIM_RE = re.compile(r"^ {0,3}(?::+-+:?|-+:)[ \t]*$")
+
+
 def _parse_blocks(
     lines: list[str],
     ref_defs: dict[str, str],
     *,
     lazy_seen: list[str] | None = None,
+    canonical_violations: list[str] | None = None,
     top_level: bool = False,
     allow_front_matter: bool = False,
 ) -> list[dict]:
@@ -976,14 +989,12 @@ def _parse_blocks(
                     continue
                 close_from(len(open_stack) - 1)
             elif tkind == "gfm_table":
-                if (
-                    _is_ascii_blank(rem)
-                    or _leading_columns(rem) > 3
-                    or _can_open_new_block(rem, tip_is_para=False, interrupting_para=False)
-                ):
+                if _is_ascii_blank(rem) or _can_open_new_block(rem, tip_is_para=True, interrupting_para=False):
                     close_from(len(open_stack) - 1)
                 else:
-                    cells = _split_gfm_row(rem)
+                    if _leading_columns(rem) >= 4 and canonical_violations is not None:
+                        canonical_violations.append(f"Disallowed 4+ column indented table row: {line!r}")
+                    cells = _split_gfm_row(rem, allow_no_pipe=True)
                     if cells is None:
                         close_from(len(open_stack) - 1)
                     else:
@@ -1028,35 +1039,39 @@ def _parse_blocks(
                 tip = open_stack[-1]
                 tip_is_para = False
                 in_matched_para = False
+            elif _PIPELESS_COLON_DELIM_RE.match(rem) is not None and canonical_violations is not None:
+                canonical_violations.append(f"Disallowed ambiguous pipeless GFM table delimiter: {line!r}")
             elif tip["lines"] and not tip["lines"][-1][1] and "|" in rem and "-" in rem:
-                raw_hdr = _split_gfm_row(tip["lines"][-1][0])
-                if raw_hdr is not None and len(raw_hdr) >= 2 and _is_gfm_delimiter_row(rem, len(raw_hdr)):
-                    # Strip any leading ref defs first so a ref-def line cannot be stolen as a table header.
-                    rem_entries = _strip_leading_ref_defs(tip["lines"], ref_defs)
-                    tip["lines"] = rem_entries
-                    if not rem_entries:
-                        open_stack.pop()
-                        tip = open_stack[-1]
-                        tip_is_para = False
-                        in_matched_para = False
-                    elif not rem_entries[-1][1]:
-                        cand_hdr_line = rem_entries[-1][0]
-                        hdr = _split_gfm_row(cand_hdr_line)
-                        if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(rem, len(hdr)):
-                            rem_entries.pop()
+                cand_raw = tip["lines"][-1][0]
+                if _leading_columns(cand_raw) <= 3:
+                    raw_hdr = _split_gfm_row(cand_raw, allow_no_pipe=True)
+                    if raw_hdr is not None and len(raw_hdr) >= 1 and _is_gfm_delimiter_row(rem, len(raw_hdr)):
+                        # Strip any leading ref defs first so a ref-def line cannot be stolen as a table header.
+                        rem_entries = _strip_leading_ref_defs(tip["lines"], ref_defs)
+                        tip["lines"] = rem_entries
+                        if not rem_entries:
                             open_stack.pop()
-                            if rem_entries:
-                                blocks.append({"kind": "paragraph", "text": "\n".join(t for t, _ in rem_entries)})
-                            open_stack.append(
-                                {
-                                    "kind": "gfm_table",
-                                    "header": hdr,
-                                    "rows": [],
-                                    "raw_lines": [cand_hdr_line, rem],
-                                    "ncols": len(hdr),
-                                }
-                            )
-                            continue
+                            tip = open_stack[-1]
+                            tip_is_para = False
+                            in_matched_para = False
+                        elif not rem_entries[-1][1] and _leading_columns(rem_entries[-1][0]) <= 3:
+                            cand_hdr_line = rem_entries[-1][0]
+                            hdr = _split_gfm_row(cand_hdr_line, allow_no_pipe=True)
+                            if hdr is not None and len(hdr) >= 1 and _is_gfm_delimiter_row(rem, len(hdr)):
+                                rem_entries.pop()
+                                open_stack.pop()
+                                if rem_entries:
+                                    blocks.append({"kind": "paragraph", "text": "\n".join(t for t, _ in rem_entries)})
+                                open_stack.append(
+                                    {
+                                        "kind": "gfm_table",
+                                        "header": hdr,
+                                        "rows": [],
+                                        "raw_lines": [cand_hdr_line, rem],
+                                        "ncols": len(hdr),
+                                    }
+                                )
+                                continue
 
         # Step 5: Decide between lazy paragraph continuation, matched paragraph continuation, or new blocks.
         if not all_containers_matched and tip_is_para and not _can_open_new_block(rem, tip_is_para=True, interrupting_para=False):
@@ -1067,6 +1082,8 @@ def _parse_blocks(
             continue
 
         if in_matched_para and not _can_open_new_block(rem, tip_is_para=True, interrupting_para=True):
+            if _leading_columns(rem) >= 4 and canonical_violations is not None:
+                canonical_violations.append(f"Disallowed 4+ column indented paragraph continuation: {line!r}")
             tip["lines"].append((rem, False))
             continue
 
@@ -1078,6 +1095,9 @@ def _parse_blocks(
                 open_stack.append({"kind": "bq"})
                 rem = _strip_bq_prefix(rem)
                 continue
+            # CommonMark §4.1: thematic breaks (`- - -`, `* * *`, `_ _ _`) take precedence over list items!
+            if _MD_THEMATIC_RE.match(rem):
+                break
             lm_info = _extract_list_marker(rem)
             if lm_info is not None:
                 lkind, ccol, fbody = lm_info
@@ -1785,10 +1805,12 @@ def parse_markdown_document(
             require(False, f"Disallowed YAML/TOML front matter / leading {first_trimmed!r} in {doc_name}")
     ref_defs: dict[str, str] = {}
     lazy_seen: list[str] = []
+    canonical_violations: list[str] = []
     blocks = _parse_blocks(
         lines,
         ref_defs,
         lazy_seen=lazy_seen,
+        canonical_violations=canonical_violations,
         top_level=True,
         allow_front_matter=not strict_canonical,
     )
@@ -1800,6 +1822,8 @@ def parse_markdown_document(
                 False,
                 f"Disallowed lazy continuation line in blockquote/list in {doc_name}: {lazy_seen[0]!r}",
             )
+        if canonical_violations:
+            require(False, f"{canonical_violations[0]} in {doc_name}")
 
     anchors: set[str] = set()
     slug_counts: dict[str, int] = {}
@@ -1854,7 +1878,7 @@ def parse_markdown_document(
                         if ch in _DISALLOWED_UNICODE_WS:
                             require(False, f"Disallowed Unicode whitespace {ch!r} in GFM table in {doc_name}")
                     require(r"\|" not in raw_ln, f"Disallowed Markdown backslash escape '\\\\|' in GFM table in {doc_name}")
-                    raw_cells = _split_gfm_raw_cells(raw_ln)
+                    raw_cells = _split_gfm_raw_cells(raw_ln, allow_no_pipe=True)
                     require(raw_cells is not None, f"Malformed GFM table row in {doc_name}: {raw_ln!r}")
                     for raw_cell in raw_cells:
                         _check_canonical_inline(raw_cell, doc_name)
