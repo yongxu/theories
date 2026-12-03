@@ -9,7 +9,7 @@
 
 - **L1 零公理核心**（[InterconnectedBecomingCore.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean)）：**28/28 条 authored 定理严格 `[]` 零公理**（`81` 条带源码区间的定义/类型与 `80` 条编译器生成的辅助定义亦严格 `[]`；`116` 条编译器辅助项中含 `0` 条方程辅助项，仅 `6` 条结构体 `.mk.injEq` 伴随项使用 `[propext]`；强制黑名单禁止传递导入 `Mathlib` / `QuantumOperatorLayer` / `UniversalKernel`，并将本轮实测的 `7` 个传递根命名空间 `Becoming`、`ConstructiveSynthesis`、`GenerativeCore`、`Init`、`InquirySufficiency`、`RelationalRenewal`、`Std` 如实记录于回执）。
 - **L2 离散时间实数（`ℝ`）相变与动态二分**（[InterconnectedBecomingPhaseTransitions.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean)）：**10/10 条 authored 定理**，遵循标准 Mathlib 公理上界策略 `{Classical.choice, Quot.sound, propext}`（当前 10/10 均用到全部 3 条；`13` 条带源码区间的定义/类型、`17` 条编译器辅助定义、`18/18` 双向锚定方程辅助项、零辅助定理证明、零 `QuantumOperatorLayer` 传递导入）。
-- **硬化验证与反篡改**：[check_interconnected_becoming.py](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py) + [test_interconnected_becoming_tampers.py](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py)（`-DwarningAsError=true`、保留 `.mdata` 包裹而省略载荷的结构化 alpha 规范内核 `Expr` 锚定清单、双向方程辅助项完备性校验、`13` 个 unittest 反篡改方法含 `6` 个现场 Lean 4.30 编译回归——方法 `6, 7, 8, 11, 12, 13`，其中 `test_12` 含 `6` 个子测试——并核验 `Ran >= 13` 且 `0` 跳过；基于最新依赖复现的回执见 [interconnected-becoming-verification.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json)，`receipt_sha256: e427894647ebc4fdb81e74604dd582e7833d848dd49bafca03f927efe25c1608`）。
+- **硬化验证与反篡改**：[check_interconnected_becoming.py](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py) + [test_interconnected_becoming_tampers.py](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py)（`-DwarningAsError=true`、保留 `.mdata` 包裹而省略载荷的结构化 alpha 规范内核 `Expr` 锚定清单、双向方程辅助项完备性校验、`13` 个 unittest 反篡改方法含 `6` 个现场 Lean 4.30 编译回归——方法 `6, 7, 8, 11, 12, 13`，其中 `test_12` 含 `6` 个子测试——并核验 `Ran >= 13` 且 `0` 跳过；基于最新依赖复现的回执见 [interconnected-becoming-verification.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json)，`receipt_sha256: 6119ea7adf18d0ce6629124739c165304e0de1f5adc5e8cf75635804ac249cdf`）。
 
 ---
 
@@ -21,9 +21,9 @@ flowchart TD
     A --> B1["狭隘 / 解耦小我模型<br/>固定局部 ToM 设定，对供养闭包盲视"]
     A --> B2["看见因果相互依存<br/>边界覆盖实际供养闭包 WithinFeeding（支柱 2）"]
     B1 --> C1["解耦虚构中：局部读心 ≠ 关爱<br/>（EA2 防火墙 2）"]
-    B1 --> C2["耦合现实中：榨取在 t=1 先甜，<br/>跌破供养底线触发反噬耗竭，双方至迟于 T_p / T_e 归零"]
+    B1 --> C2["耦合现实中：在 floor ≤ r₀B 下榨取于 t=1 先甜，<br/>跌破供养底线触发反噬耗竭，双方至迟于 T_p / T_e 归零"]
     B2 --> D1["静态单一种群 / 僵化知足<br/>在常稳友好环境可行，绝非共舞，<br/>持续逆境下耗尽崩塌"]
-    B2 --> D2["生生共舞 LivingDance（支柱 3）<br/>可行域 + 可达非僵死 + 多元相态永可重入<br/>跨环境变动存活；0 ≤ β < 1、0 < bonus、v_post < v_coop 下 β > β_crit"]
+    B2 --> D2["生生共舞 LivingDance（支柱 3）<br/>可行域 + 可达非僵死 + 多元相态永可重入<br/>跨环境变动存活；在 0 ≤ β < 1、0 < bonus、v_post < v_coop 下，pvCoop > pvExtract 当且仅当 β > β_crit"]
     D2 --> E1["因果类别 2 & 3：退役供养者 / 永不供养者<br/>即便自身完整共舞，仍推不出对无反制下游的关爱"]
     D2 --> E2["正交认知轴（防火墙 1）：<br/>没有任何有限监测器能证明某存在永不相关"]
     E1 --> F["生生不息的精确落座（三阶，支柱 5）：<br/>在覆盖与各立场 SubTrue 前提下，BoundaryInvariant ↔ StandpointInvariant"]

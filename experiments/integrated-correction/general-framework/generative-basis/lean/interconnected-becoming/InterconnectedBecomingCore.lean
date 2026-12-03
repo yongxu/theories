@@ -39,10 +39,10 @@ recorded in `interconnected-becoming-verification.json`):
      care and refutes entailment (`not_entails`).
    - `coupled_machiavellian_destroys_own_viability_and_open_future`: once `ego` has positive upkeep
      (`0 < upkeep`) renewed only while `floor ≤ partnerRes`, the stipulated `machiavellian` extraction
-     policy drains `partnerRes` to `0` by `T_p = rPartner`, then drains `egoRes` itself to `0 < floor`
-     by `T_e = rPartner + (rEgo + rPartner * extract)`, destroying ego's own `Viability.Kernel` and
-     `OpenFuture` (so an agent constrained to maintain its own floor cannot sustain this extraction
-     policy under these dynamics).
+     breaches `partnerRes < floor` (triggering `upkeep` drain on `egoRes`), hitting `partnerRes = 0`
+     by `T_p = rPartner` and `egoRes = 0 < floor` by `T_e = rPartner + (rEgo + rPartner * extract)`,
+     destroying ego's own `Viability.Kernel` and `OpenFuture` (so an agent constrained to maintain
+     its own floor cannot sustain this extraction policy under these dynamics).
    - `coupled_cooperation_preserves_joint_viability_and_open_future` &
      `local_tom_vs_causal_interdependence_duality`: collects the decoupled firewall, coupled collapse,
      coupled cooperation, and companion `Becoming.Interdependence.Overshoot` witnesses side by side.
@@ -423,8 +423,8 @@ theorem decoupled_machiavellian_firewall_witness
 Once the decoupled-ego fiction is removed (`mode = .coupled`, `0 < floor`, `0 < extract`, `0 < upkeep`),
 the EXACT SAME 100%-accurate `machiavellian` policy:
 1. Still maintains `tomAccurate = true` at every step `t`;
-2. Drains `partnerRes` to `0 < floor` by step `T_p = rPartner`;
-3. Once `partnerRes < floor`, loses renewal and drains **`egoRes` itself to `0 < floor`** by explicit
+2. Reaches `partnerRes = 0 < floor` by upper-bound step `T_p = rPartner`;
+3. Once `partnerRes < floor`, loses renewal and reaches **`egoRes = 0 < floor`** by upper-bound
    step `T_e = rPartner + (rEgo + rPartner * extract)` (and keeps both `= 0` at every `T_e + m`);
 4. Destroys BOTH ego's own `Viability.Kernel` AND ego's own `OpenFuture` (`floor ≤ s.egoRes`)! -/
 theorem coupled_machiavellian_destroys_own_viability_and_open_future
@@ -971,9 +971,9 @@ def coupledEnvyStep (floor upkeep peerHit : Nat) (pol : CoupledEnvyPolicy)
 /-- **Theorem 4.2 (`reexam_costless_envy_sabotage_backfires_under_interdependence`):**
 Re-examining `EA2` C2 (Envy vs. Emulation) inside an interdependent web:
 Even when sabotaging a peer has **ZERO direct self-cost** (`sabotageSelfCost = 0`), repeatedly
-harming an **indispensable renewal peer** drains peer to `0` by step `rB` and then crashes
-**ego's own reserve to `0 < floor`** by step `rB + rA`, destroying ego's `Viability.Kernel` and
-`OpenFuture`; whereas non-destructive `complementaryEmulation` preserves both initially viable reserves. -/
+harming an **indispensable renewal peer** breaches `resB < floor` (triggering `upkeep` drain on
+ego), hitting `resA = 0` and `resB = 0` by upper-bound step `rB + rA` and destroying ego's
+`Viability.Kernel` & `OpenFuture`; `complementaryEmulation` preserves both initially viable reserves. -/
 theorem reexam_costless_envy_sabotage_backfires_under_interdependence
     (floor upkeep peerHit rA rB : Nat)
     (hFloorPos : 0 < floor) (hUpkeepPos : 0 < upkeep) (hHitPos : 0 < peerHit)
@@ -1245,10 +1245,10 @@ def careBoundaryStep (floor upkeep burn : Nat) (mode : CareBoundaryMode)
 /-- **Theorem 4.4 (`reexam_nonself_preserves_dancer_vs_martyrdom_burnout`):**
 Re-examining `EA1` Compassion vs. Burnout and clarifying `无我` (Non-Self):
 In a mutually feeding two-agent web, BOTH boundary failures collapse BOTH agents:
-1. `narrowExtraction` destroys partner first, then destroys ego;
-2. `unboundedMartyrdom` **actually transfers `gift = natMin resA burn` from ego to partner** while
-   `floor ≤ resA`, yet once ego drops below `floor` (`resA = 0` by step `rA`), partner loses ego's
-   reciprocal feeding and collapses to `resB = 0 < floor` by explicit step `T = rA + (rB + rA * burn)`;
+1. `narrowExtraction` breaches `resB < floor` (triggering `upkeep` drain) and breaks ego's `Viability.Kernel`;
+2. `unboundedMartyrdom` **transfers `gift = natMin resA burn` from ego to partner** while `floor ≤ resA`,
+   yet once `resA < floor` (reaching `0` by `rA`), partner loses reciprocal feeding and drains by `upkeep`,
+   with BOTH reserves reaching `0` by upper-bound step `T_mar = rA + (rB + rA * burn)`;
 3. `nonselfMutualCare` (preserving both nodes above `floor`, matching `WithinFeeding.refl`) sustains
    both initially viable reserves eternally (`Viability.Kernel` and `OpenFuture` for the viability goal). -/
 theorem reexam_nonself_preserves_dancer_vs_martyrdom_burnout
