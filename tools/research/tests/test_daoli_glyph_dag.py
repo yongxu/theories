@@ -28,8 +28,26 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["treatise_stratum3"], 3)
         self.assertEqual(metrics["role_counts"], {"map": 133, "projection": 54, "construction": 43, "orientation": 3})
         self.assertEqual(data.get("schema_version"), "2.4.0")
-        self.assertEqual(metrics["reduplicatives_count"], 10)
+        self.assertEqual(metrics["reduplicatives_count"], 7)
         self.assertEqual(metrics["structural_compounds_count"], 22)
+        compounds = data["compounds"]
+        self.assertEqual(
+            [row["word"] for row in compounds["reduplicatives"]],
+            ["步步", "代代", "阶阶", "环环", "时时", "轮轮", "生生"],
+        )
+        signatures = {row["word"]: row["l2_signature"] for row in compounds["structural_compounds"]}
+        self.assertEqual(
+            set(signatures),
+            {
+                "界盲", "晦盲", "静读无异", "偏锁", "晦锁", "锁而失增", "闭锁", "察转",
+                "储耗", "补耗", "粗细", "纵横", "止戈", "私探", "实情", "撤后自持",
+                "撤后失守", "互助", "贯通", "潜同于熵", "对易", "计失",
+            },
+        )
+        self.assertEqual(
+            signatures["储耗"],
+            "[y = D.out x u ∧ D.step x u x′] ⊢ 储[D](x′) + 补[D](u,y) ≤ 储[D](x) + 耗[D](u,y)",
+        )
         self.assertEqual(metrics["legacy_bridge_count"], 7)
         self.assertEqual(metrics["sa_rows"], 6)
         self.assertEqual(metrics["l2_bindings"], 20)

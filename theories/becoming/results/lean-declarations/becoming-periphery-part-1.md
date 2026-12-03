@@ -546,6 +546,97 @@ Definitions and types:
 
 </details>
 
+<a id="module-1a8203e3ab26"></a>
+
+<details>
+<summary>CognitiveAttractorsCore.lean — 72 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean) · [Theory](../../AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.RelativePosition`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveAttractors.det_orbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L91) | 91 |
+| [CognitiveAttractors.det_orbit_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L97) | 97 |
+| [CognitiveAttractors.reach_det_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L103) | 103 |
+| [CognitiveAttractors.live_joy_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L162) | 162 |
+| [CognitiveAttractors.craving_ratchet_zero_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L188) | 188 |
+| [CognitiveAttractors.live_joy_sufficiency_stays_viable_with_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L298) | 298 |
+| [CognitiveAttractors.hedonic_neutral_trap_lacks_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L342) | 342 |
+| [CognitiveAttractors.craving_ratchet_drains_any_finite_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L379) | 379 |
+| [CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L424) | 424 |
+| [CognitiveAttractors.desire_loop_locks_when_reading_craving_share](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L452) | 452 |
+| [CognitiveAttractors.positional_zero_sum_and_level_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L491) | 491 |
+| [CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L520) | 520 |
+| [CognitiveAttractors.benign_emulation_preserves_joint_viability_and_skill_catchup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L608) | 608 |
+| [CognitiveAttractors.malicious_envy_sabotage_crashes_both_reserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L679) | 679 |
+| [CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L764) | 764 |
+| [CognitiveAttractors.tom_router_preserves_gfp_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L873) | 873 |
+| [CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L934) | 934 |
+| [CognitiveAttractors.first_order_tom_preserves_coordination_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L993) | 993 |
+| [CognitiveAttractors.tom_nesting_depth_sweet_spot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1104) | 1104 |
+| [CognitiveAttractors.open_inquiry_clears_false_suspicion_and_stays_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1200) | 1200 |
+| [CognitiveAttractors.sealed_paranoia_closes_inquiry_and_drains_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1255) | 1255 |
+| [CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1323) | 1323 |
+| [CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1437) | 1437 |
+| [CognitiveAttractors.cognitive_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1518) | 1518 |
+| [CognitiveAttractors.cognitive_firewall2_dynamics_never_entail_normative_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1543) | 1543 |
+| [CognitiveAttractors.cognitive_core_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1559) | 1559 |
+
+Definitions and types:
+
+- `def` [CognitiveAttractors.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L82) (L82)
+- `def` [CognitiveAttractors.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L86) (L86)
+- `structure` [CognitiveAttractors.SufficiencyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L126) (L126)
+- `inductive` [CognitiveAttractors.DesireMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L134) (L134)
+- `def` [CognitiveAttractors.desireStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L140) (L140)
+- `abbrev` [CognitiveAttractors.desireProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L148) (L148)
+- `abbrev` [CognitiveAttractors.desireOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L153) (L153)
+- `def` [CognitiveAttractors.headroomTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L158) (L158)
+- `def` [CognitiveAttractors.PosBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L512) (L512)
+- `structure` [CognitiveAttractors.EnvyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L561) (L561)
+- `inductive` [CognitiveAttractors.EnvyMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L572) (L572)
+- `def` [CognitiveAttractors.envyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L578) (L578)
+- `abbrev` [CognitiveAttractors.envyProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L591) (L591)
+- `abbrev` [CognitiveAttractors.envyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L596) (L596)
+- `def` [CognitiveAttractors.mutualHighSkillTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L601) (L601)
+- `structure` [CognitiveAttractors.ToMWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L843) (L843)
+- `inductive` [CognitiveAttractors.ToMAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L849) (L849)
+- `structure` [CognitiveAttractors.ToMRouter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L855) (L855)
+- `def` [CognitiveAttractors.ToMViabCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L860) (L860)
+- `def` [CognitiveAttractors.tomRouterOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L864) (L864)
+- `def` [CognitiveAttractors.tomWorldNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L900) (L900)
+- `def` [CognitiveAttractors.tomAligned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L908) (L908)
+- `def` [CognitiveAttractors.tomCoordStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L912) (L912)
+- `def` [CognitiveAttractors.egocentricEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L917) (L917)
+- `def` [CognitiveAttractors.firstOrderToMRouter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L922) (L922)
+- `inductive` [CognitiveAttractors.ToMMicroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1048) (L1048)
+- `def` [CognitiveAttractors.tomMicroStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1055) (L1055)
+- `def` [CognitiveAttractors.tomMicroActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1059) (L1059)
+- `def` [CognitiveAttractors.tomStepDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1064) (L1064)
+- `def` [CognitiveAttractors.tom0EgocentricPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1075) (L1075)
+- `def` [CognitiveAttractors.tom1PerspectivePartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1079) (L1079)
+- `def` [CognitiveAttractors.tomFullNestingPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1087) (L1087)
+- `def` [CognitiveAttractors.cognitiveUpkeepDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1095) (L1095)
+- `inductive` [CognitiveAttractors.MentalizingMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1145) (L1145)
+- `structure` [CognitiveAttractors.MentalizingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1151) (L1151)
+- `def` [CognitiveAttractors.clarifyCue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1158) (L1158)
+- `def` [CognitiveAttractors.mentalizingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1164) (L1164)
+- `abbrev` [CognitiveAttractors.mentalizingProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1182) (L1182)
+- `abbrev` [CognitiveAttractors.mentalizingOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1187) (L1187)
+- `def` [CognitiveAttractors.clearTrustTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1192) (L1192)
+- `structure` [CognitiveAttractors.SocialOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1390) (L1390)
+- `inductive` [CognitiveAttractors.SocialToMPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1398) (L1398)
+- `def` [CognitiveAttractors.socialToMStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1403) (L1403)
+- `abbrev` [CognitiveAttractors.socialToMOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1412) (L1412)
+- `def` [CognitiveAttractors.ToMAccuracyAndEgoSurvivalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1417) (L1417)
+- `def` [CognitiveAttractors.MutualCare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean#L1423) (L1423)
+
+</details>
+
 <a id="module-b3f5dd8cb3fc"></a>
 
 <details>

@@ -147,6 +147,22 @@
       "manifest": "papers/affective-attractors-and-moral-alignment/citations.json",
       "verifier": "papers/affective-attractors-and-moral-alignment/verify_citations.py",
       "notes": "EA1 AffectiveAttractors paper (29/29 citations verified against 37-theorem AffectiveAttractors receipt + pre-registered v2.0.0 lab 9/10, double independent ACCEPT: Codex R4 & Pro R2); landed onto main via HC-TRAIN-5."
+    },
+    {
+      "id": "paper10",
+      "series_number": 10,
+      "title": "认知与心理吸引子的动力学地图：知足与贪求棘轮、妒忌红皇后、递归心智理论与马基雅维利防火墙",
+      "language": "zh",
+      "row": "EA2",
+      "status": "on_main",
+      "directory": "papers/cognitive-attractors-and-theory-of-mind",
+      "manuscripts": [
+        "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/cognitive-attractors-and-theory-of-mind/citations.json",
+      "verifier": "papers/cognitive-attractors-and-theory-of-mind/verify_citations.py",
+      "notes": "EA2 CognitiveAttractors paper (31/31 citations against 38-theorem receipt + pre-registered lab 10/10, independent Codex R5 ACCEPT); integrated locally via HC-TRAIN-8."
     }
   ]
 }

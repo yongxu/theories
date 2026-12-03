@@ -34,6 +34,9 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
+from tools.research.lean_receipts import normalize_sources
+
 LEAN_ROOT = Path(__file__).resolve().parent
 MANIFEST = LEAN_ROOT / "periphery-manifest.json"
 TOOLCHAIN_FILE = LEAN_ROOT / "lean-toolchain"
@@ -62,6 +65,10 @@ def audit_entry(entry: dict, workspace_toolchain: str | None = None) -> dict:
         problems.append("missing receipt")
     else:
         data = json.loads(receipt_path.read_text(encoding="utf-8"))
+        try:
+            data = normalize_sources(data, entry["module"], entry["source"])
+        except ValueError as exc:
+            problems.append(str(exc))
         status = data.get("status")
         utc = data.get("utc")
         if status != "passed":
@@ -144,6 +151,11 @@ def read_before(targets: list[dict]) -> dict[str, set[str]]:
     out: dict[str, set[str]] = {}
     for a in targets:
         receipt = read_receipt(a)
+        try:
+            receipt = normalize_sources(receipt, a["module"], a["source"])
+        except ValueError:
+            # Invalid bindings are rejected by audit_entry; do not invent dependencies.
+            receipt = {}
         paths, hashes = receipt.get("source_paths"), receipt.get("source_sha256")
         paths, hashes = (paths if isinstance(paths, dict) else {}), (hashes if isinstance(hashes, dict) else {})
         changed = set()

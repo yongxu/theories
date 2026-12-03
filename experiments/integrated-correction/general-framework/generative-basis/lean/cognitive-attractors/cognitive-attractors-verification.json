@@ -1,0 +1,546 @@
+{
+  "schema_version": 3,
+  "package": "CognitiveAttractors",
+  "row": "EA2",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261203T133923.267641Z",
+  "frozen_paths_checked_untouched": true,
+  "tampers_checked": true,
+  "modules": {
+    "CognitiveAttractorsCore": {
+      "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
+      "sha256": "bec22a0be4342d611aeff47f632827ffa4c039d4fc4ab77ad829e724bd41a2ee",
+      "axiom_policy": "zero-axiom-authored (Std transitive import; compiler .mk.injEq reported transparently; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.ClosedCapture",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.PremiseRecognition",
+        "Becoming.RelativePosition",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "GenerativeViability.Core",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 1193,
+      "total_env_constants": 318,
+      "authored_theorem_count": 26,
+      "authored_def_and_type_count": 173,
+      "compiler_helper_count": 119,
+      "authored_theorems": {
+        "CognitiveAttractors.benign_emulation_preserves_joint_viability_and_skill_catchup": [],
+        "CognitiveAttractors.cognitive_core_master_theorem": [],
+        "CognitiveAttractors.cognitive_firewall1_finite_calm_never_certifies": [],
+        "CognitiveAttractors.cognitive_firewall2_dynamics_never_entail_normative_care": [],
+        "CognitiveAttractors.craving_ratchet_drains_any_finite_renewal": [],
+        "CognitiveAttractors.craving_ratchet_zero_after": [],
+        "CognitiveAttractors.desire_loop_locks_when_reading_craving_share": [],
+        "CognitiveAttractors.det_orbit_add": [],
+        "CognitiveAttractors.det_orbit_shift": [],
+        "CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination": [],
+        "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation": [],
+        "CognitiveAttractors.first_order_tom_preserves_coordination_gfp": [],
+        "CognitiveAttractors.hedonic_neutral_trap_lacks_headroom": [],
+        "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation": [],
+        "CognitiveAttractors.live_joy_orbit_eq": [],
+        "CognitiveAttractors.live_joy_sufficiency_stays_viable_with_headroom": [],
+        "CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care": [],
+        "CognitiveAttractors.malicious_envy_sabotage_crashes_both_reserves": [],
+        "CognitiveAttractors.open_inquiry_clears_false_suspicion_and_stays_viable": [],
+        "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation": [],
+        "CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth": [],
+        "CognitiveAttractors.positional_zero_sum_and_level_blindness": [],
+        "CognitiveAttractors.reach_det_iff_orbit": [],
+        "CognitiveAttractors.sealed_paranoia_closes_inquiry_and_drains_to_zero": [],
+        "CognitiveAttractors.tom_nesting_depth_sweet_spot": [],
+        "CognitiveAttractors.tom_router_preserves_gfp_core": []
+      },
+      "authored_defs": {
+        "CognitiveAttractors.DesireMode": [],
+        "CognitiveAttractors.DesireMode._sizeOf_1": [],
+        "CognitiveAttractors.DesireMode._sizeOf_inst": [],
+        "CognitiveAttractors.DesireMode.cravingRatchet": [],
+        "CognitiveAttractors.DesireMode.cravingRatchet.elim": [],
+        "CognitiveAttractors.DesireMode.ctorElim": [],
+        "CognitiveAttractors.DesireMode.ctorElimType": [],
+        "CognitiveAttractors.DesireMode.hedonicNeutralTrap": [],
+        "CognitiveAttractors.DesireMode.hedonicNeutralTrap.elim": [],
+        "CognitiveAttractors.DesireMode.liveJoySufficiency": [],
+        "CognitiveAttractors.DesireMode.liveJoySufficiency.elim": [],
+        "CognitiveAttractors.EnvyMode": [],
+        "CognitiveAttractors.EnvyMode._sizeOf_1": [],
+        "CognitiveAttractors.EnvyMode._sizeOf_inst": [],
+        "CognitiveAttractors.EnvyMode.benignEmulation": [],
+        "CognitiveAttractors.EnvyMode.benignEmulation.elim": [],
+        "CognitiveAttractors.EnvyMode.ctorElim": [],
+        "CognitiveAttractors.EnvyMode.ctorElimType": [],
+        "CognitiveAttractors.EnvyMode.maliciousEnvy": [],
+        "CognitiveAttractors.EnvyMode.maliciousEnvy.elim": [],
+        "CognitiveAttractors.EnvyMode.passiveResentment": [],
+        "CognitiveAttractors.EnvyMode.passiveResentment.elim": [],
+        "CognitiveAttractors.EnvyState": [],
+        "CognitiveAttractors.EnvyState._sizeOf_1": [],
+        "CognitiveAttractors.EnvyState._sizeOf_inst": [],
+        "CognitiveAttractors.EnvyState.mk": [],
+        "CognitiveAttractors.EnvyState.mk._flat_ctor": [],
+        "CognitiveAttractors.EnvyState.resA": [],
+        "CognitiveAttractors.EnvyState.resB": [],
+        "CognitiveAttractors.EnvyState.skillA": [],
+        "CognitiveAttractors.EnvyState.skillB": [],
+        "CognitiveAttractors.MentalizingMode": [],
+        "CognitiveAttractors.MentalizingMode._sizeOf_1": [],
+        "CognitiveAttractors.MentalizingMode._sizeOf_inst": [],
+        "CognitiveAttractors.MentalizingMode.ctorElim": [],
+        "CognitiveAttractors.MentalizingMode.ctorElimType": [],
+        "CognitiveAttractors.MentalizingMode.openInquiryToM": [],
+        "CognitiveAttractors.MentalizingMode.openInquiryToM.elim": [],
+        "CognitiveAttractors.MentalizingMode.passiveSuspicion": [],
+        "CognitiveAttractors.MentalizingMode.passiveSuspicion.elim": [],
+        "CognitiveAttractors.MentalizingMode.sealedParanoia": [],
+        "CognitiveAttractors.MentalizingMode.sealedParanoia.elim": [],
+        "CognitiveAttractors.MentalizingState": [],
+        "CognitiveAttractors.MentalizingState._sizeOf_1": [],
+        "CognitiveAttractors.MentalizingState._sizeOf_inst": [],
+        "CognitiveAttractors.MentalizingState.inquiryOpen": [],
+        "CognitiveAttractors.MentalizingState.mk": [],
+        "CognitiveAttractors.MentalizingState.mk._flat_ctor": [],
+        "CognitiveAttractors.MentalizingState.res": [],
+        "CognitiveAttractors.MentalizingState.suspicion": [],
+        "CognitiveAttractors.MentalizingState.trueHostile": [],
+        "CognitiveAttractors.MutualCare": [],
+        "CognitiveAttractors.PosBetter": [],
+        "CognitiveAttractors.SocialOutcome": [],
+        "CognitiveAttractors.SocialOutcome._sizeOf_1": [],
+        "CognitiveAttractors.SocialOutcome._sizeOf_inst": [],
+        "CognitiveAttractors.SocialOutcome.egoRes": [],
+        "CognitiveAttractors.SocialOutcome.mk": [],
+        "CognitiveAttractors.SocialOutcome.mk._flat_ctor": [],
+        "CognitiveAttractors.SocialOutcome.partnerRes": [],
+        "CognitiveAttractors.SocialOutcome.tomAccurate": [],
+        "CognitiveAttractors.SocialToMPolicy": [],
+        "CognitiveAttractors.SocialToMPolicy._sizeOf_1": [],
+        "CognitiveAttractors.SocialToMPolicy._sizeOf_inst": [],
+        "CognitiveAttractors.SocialToMPolicy.cooperativeToMPolicy": [],
+        "CognitiveAttractors.SocialToMPolicy.cooperativeToMPolicy.elim": [],
+        "CognitiveAttractors.SocialToMPolicy.ctorElim": [],
+        "CognitiveAttractors.SocialToMPolicy.ctorElimType": [],
+        "CognitiveAttractors.SocialToMPolicy.machiavellianToMPolicy": [],
+        "CognitiveAttractors.SocialToMPolicy.machiavellianToMPolicy.elim": [],
+        "CognitiveAttractors.SufficiencyState": [],
+        "CognitiveAttractors.SufficiencyState._sizeOf_1": [],
+        "CognitiveAttractors.SufficiencyState._sizeOf_inst": [],
+        "CognitiveAttractors.SufficiencyState.mk": [],
+        "CognitiveAttractors.SufficiencyState.mk._flat_ctor": [],
+        "CognitiveAttractors.SufficiencyState.ref": [],
+        "CognitiveAttractors.SufficiencyState.res": [],
+        "CognitiveAttractors.ToMAccuracyAndEgoSurvivalLaw": [],
+        "CognitiveAttractors.ToMAction": [],
+        "CognitiveAttractors.ToMAction._sizeOf_1": [],
+        "CognitiveAttractors.ToMAction._sizeOf_inst": [],
+        "CognitiveAttractors.ToMAction.clarify": [],
+        "CognitiveAttractors.ToMAction.clarify.elim": [],
+        "CognitiveAttractors.ToMAction.ctorElim": [],
+        "CognitiveAttractors.ToMAction.ctorElimType": [],
+        "CognitiveAttractors.ToMAction.direct": [],
+        "CognitiveAttractors.ToMAction.direct.elim": [],
+        "CognitiveAttractors.ToMMicroState": [],
+        "CognitiveAttractors.ToMMicroState._sizeOf_1": [],
+        "CognitiveAttractors.ToMMicroState._sizeOf_inst": [],
+        "CognitiveAttractors.ToMMicroState.alignedBusy": [],
+        "CognitiveAttractors.ToMMicroState.alignedBusy.elim": [],
+        "CognitiveAttractors.ToMMicroState.alignedCalm": [],
+        "CognitiveAttractors.ToMMicroState.alignedCalm.elim": [],
+        "CognitiveAttractors.ToMMicroState.ctorElim": [],
+        "CognitiveAttractors.ToMMicroState.ctorElimType": [],
+        "CognitiveAttractors.ToMMicroState.falseBeliefBenign": [],
+        "CognitiveAttractors.ToMMicroState.falseBeliefBenign.elim": [],
+        "CognitiveAttractors.ToMMicroState.falseBeliefUrgent": [],
+        "CognitiveAttractors.ToMMicroState.falseBeliefUrgent.elim": [],
+        "CognitiveAttractors.ToMRouter": [],
+        "CognitiveAttractors.ToMRouter._sizeOf_1": [],
+        "CognitiveAttractors.ToMRouter._sizeOf_inst": [],
+        "CognitiveAttractors.ToMRouter.act": [],
+        "CognitiveAttractors.ToMRouter.encode": [],
+        "CognitiveAttractors.ToMRouter.mk": [],
+        "CognitiveAttractors.ToMRouter.mk._flat_ctor": [],
+        "CognitiveAttractors.ToMViabCore": [],
+        "CognitiveAttractors.ToMWorld": [],
+        "CognitiveAttractors.ToMWorld._sizeOf_1": [],
+        "CognitiveAttractors.ToMWorld._sizeOf_inst": [],
+        "CognitiveAttractors.ToMWorld.mk": [],
+        "CognitiveAttractors.ToMWorld.mk._flat_ctor": [],
+        "CognitiveAttractors.ToMWorld.ownObs": [],
+        "CognitiveAttractors.ToMWorld.partnerBelief": [],
+        "CognitiveAttractors.clarifyCue": [],
+        "CognitiveAttractors.clearTrustTarget": [],
+        "CognitiveAttractors.cognitiveUpkeepDraw": [],
+        "CognitiveAttractors.desireOrbit": [],
+        "CognitiveAttractors.desireProcess": [],
+        "CognitiveAttractors.desireStep": [],
+        "CognitiveAttractors.desireStep.match_1": [],
+        "CognitiveAttractors.detOrbit": [],
+        "CognitiveAttractors.detOrbit._f": [],
+        "CognitiveAttractors.detOrbit._sunfold": [],
+        "CognitiveAttractors.detOrbit._unsafe_rec": [],
+        "CognitiveAttractors.detOrbit.match_1": [],
+        "CognitiveAttractors.detProcess": [],
+        "CognitiveAttractors.det_orbit_add._f": [],
+        "CognitiveAttractors.det_orbit_add.match_1_1": [],
+        "CognitiveAttractors.det_orbit_shift._f": [],
+        "CognitiveAttractors.det_orbit_shift.match_1_1": [],
+        "CognitiveAttractors.egocentricEncode": [],
+        "CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination.match_1_1": [],
+        "CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination.match_1_3": [],
+        "CognitiveAttractors.envyOrbit": [],
+        "CognitiveAttractors.envyProcess": [],
+        "CognitiveAttractors.envyStep": [],
+        "CognitiveAttractors.envyStep.match_1": [],
+        "CognitiveAttractors.envyStep.match_3": [],
+        "CognitiveAttractors.firstOrderToMRouter": [],
+        "CognitiveAttractors.first_order_tom_preserves_coordination_gfp.match_1_1": [],
+        "CognitiveAttractors.headroomTarget": [],
+        "CognitiveAttractors.live_joy_orbit_eq._f": [],
+        "CognitiveAttractors.live_joy_orbit_eq.match_1_1": [],
+        "CognitiveAttractors.mentalizingOrbit": [],
+        "CognitiveAttractors.mentalizingProcess": [],
+        "CognitiveAttractors.mentalizingStep": [],
+        "CognitiveAttractors.mentalizingStep.match_1": [],
+        "CognitiveAttractors.mentalizingStep.match_3": [],
+        "CognitiveAttractors.mutualHighSkillTarget": [],
+        "CognitiveAttractors.reach_det_iff_orbit.match_1_1": [],
+        "CognitiveAttractors.reach_det_iff_orbit.match_1_3": [],
+        "CognitiveAttractors.socialToMOrbit": [],
+        "CognitiveAttractors.socialToMStep": [],
+        "CognitiveAttractors.socialToMStep.match_1": [],
+        "CognitiveAttractors.tom0EgocentricPartition": [],
+        "CognitiveAttractors.tom1PerspectivePartition": [],
+        "CognitiveAttractors.tom1PerspectivePartition.match_1": [],
+        "CognitiveAttractors.tomAligned": [],
+        "CognitiveAttractors.tomCoordStep": [],
+        "CognitiveAttractors.tomFullNestingPartition": [],
+        "CognitiveAttractors.tomMicroActs": [],
+        "CognitiveAttractors.tomMicroStates": [],
+        "CognitiveAttractors.tomRouterOrbit": [],
+        "CognitiveAttractors.tomRouterOrbit._f": [],
+        "CognitiveAttractors.tomRouterOrbit._sunfold": [],
+        "CognitiveAttractors.tomRouterOrbit._unsafe_rec": [],
+        "CognitiveAttractors.tomStepDebit": [],
+        "CognitiveAttractors.tomStepDebit.match_1": [],
+        "CognitiveAttractors.tomWorldNext": [],
+        "CognitiveAttractors.tomWorldNext.match_1": [],
+        "CognitiveAttractors.tom_router_preserves_gfp_core.match_1_1": []
+      },
+      "authored_union_axioms": [],
+      "auxiliary_proofs_under_authored_policy": {},
+      "compiler_helpers_with_axioms": {
+        "CognitiveAttractors.EnvyState.mk.injEq": [
+          "propext"
+        ],
+        "CognitiveAttractors.MentalizingState.mk.injEq": [
+          "propext"
+        ],
+        "CognitiveAttractors.SocialOutcome.mk.injEq": [
+          "propext"
+        ],
+        "CognitiveAttractors.SufficiencyState.mk.injEq": [
+          "propext"
+        ],
+        "CognitiveAttractors.ToMRouter.mk.injEq": [
+          "propext"
+        ],
+        "CognitiveAttractors.ToMWorld.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    "CognitiveAttractorsPhaseTransitions": {
+      "file": "cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
+      "sha256": "867aa1b5e373d40c720610755250d40813a5c8ff58f35b231898a732e199c4e1",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "Init",
+        "Init",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic",
+        "OperationalSpace.WillemsDissipative",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "PassThrough.OperationalDichotomy",
+        "PassThrough.WaldChernoffBridge"
+      ],
+      "transitive_import_count": 5672,
+      "total_env_constants": 54,
+      "authored_theorem_count": 12,
+      "authored_def_and_type_count": 22,
+      "compiler_helper_count": 19,
+      "authored_theorems": {
+        "CognitiveAttractorsDynamics.bounded_sufficiency_preserves_reserve_and_headroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cognitive_phase_transitions_master_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveOrbit_closed_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.craving_ratchet_breaches_any_finite_renewal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomOrbit_error_closed_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "CognitiveAttractorsDynamics.betaCrit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingRef": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.eStar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.positionalUtility": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1": [],
+        "CognitiveAttractorsDynamics.sufficiencyReserveStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomOrbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomOrbit._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomOrbit._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.CognitiveAttractorsPhaseTransitions.0.CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.splitter": []
+      },
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "auxiliary_proofs_under_authored_policy": {
+        "CognitiveAttractorsDynamics.positionalUtility._proof_1": [
+          "propext"
+        ]
+      },
+      "compiler_helpers_with_axioms": {
+        "CognitiveAttractorsDynamics.cravingRef.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.cravingReserveStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.pairReserveStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.sufficiencyReserveStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomOrbit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomOrbit.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomOrbit.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CognitiveAttractorsDynamics.tomStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  },
+  "total_authored_theorems": 38,
+  "total_authored_declarations": 233
+}
