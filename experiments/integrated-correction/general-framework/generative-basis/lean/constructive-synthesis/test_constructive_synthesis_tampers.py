@@ -128,7 +128,7 @@ def hydrate_live_oleans(command: list[str], mpaths: list[Path]) -> Path:
         HERE / "check_constructive_synthesis.py",
         LEAN_ROOT / "module_checker.py",
         LEAN_ROOT / "becoming/check_becoming.py",
-        LEAN_ROOT / "universal-ethics/generative-capacity/check.py",
+        LEAN_ROOT / "audit_support.py",
     ]
     helpers = {p.name: p.read_bytes() for p in helper_paths}
     runner_id = digest(
@@ -137,7 +137,7 @@ def hydrate_live_oleans(command: list[str], mpaths: list[Path]) -> Path:
                 "checker": digest(helpers["check_constructive_synthesis.py"]),
                 "engine": digest(helpers["module_checker.py"]),
                 "check_becoming": digest(helpers["check_becoming.py"]),
-                "scanner": digest(helpers["check.py"]),
+                "scanner": digest(helpers["audit_support.py"]),
                 "core_runner": core.RUNNER,
             },
             sort_keys=True,

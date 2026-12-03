@@ -87,8 +87,9 @@ import tokenize
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 LEAN_ROOT = HERE.parent
-sys.path.insert(0, str(LEAN_ROOT / "universal-ethics" / "generative-capacity"))
-import check as audit_support  # noqa: E402
+if str(LEAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(LEAN_ROOT))
+import audit_support  # noqa: E402
 
 # The foundation the core builds on: three modules, checked with the core and not counted in it, in
 # no layer (08 §3).
@@ -5205,7 +5206,7 @@ def main():
     core_closure = closure(index, CORE)
     paths = {name: index[name][0] for name in order}
     sources = {name: paths[name].read_bytes() for name in order}
-    helper_paths = [Path(__file__).resolve(), LEAN_ROOT / "universal-ethics" / "generative-capacity" / "check.py"]
+    helper_paths = [Path(__file__).resolve(), LEAN_ROOT / "audit_support.py"]
     helpers = {p.name: p.read_bytes() for p in helper_paths}
     commit, held = held_in_main({**{p: helpers[p.name] for p in helper_paths},
                                  **{paths[name]: sources[name] for name in order}})

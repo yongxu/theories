@@ -204,6 +204,8 @@ def proof_uses_sources() -> tuple:
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
     'test_atlas': (),
+    'test_anti_drift_gates': (LEAN + '/lakefile.toml', LEAN + '/periphery-manifest.json',
+                              LEAN + '/*/*verification.json', LEAN + '/**/*.lean', LEAN + '/**/check_*.py'),
     'test_lean_catalogue_links': (),
     'test_connection_map': (DATA + 'shared-laws.json',),
     # the Chinese fronts' navigation line: the fronts, their English editions and the line's targets
@@ -225,7 +227,7 @@ TESTS = {
                       DATA + 'shared-laws.json', DATA + 'standard-boundaries.json', ROOTF + '/THEOREM-CONNECTIVITY-DUMP.lean',
                       ROOTF + '/THEOREM-CONNECTIVITY.py', ROOTF + '/development/ou3b-master-laws-on-the-grammar/measure_grammar.py',
                       BECOMING + '/lean-toolchain'),
-    'test_checker_steps': (BECOMING + '/check_becoming.py', LEAN + '/universal-ethics/generative-capacity/check.py'),
+    'test_checker_steps': (BECOMING + '/check_becoming.py', LEAN + '/audit_support.py'),
     # The three classical-text verifiers it runs, what each reads (their maps, the preserved texts, the records, 06,
     # the frozen 易传 chapter, the newest core receipt and the receipts beside it, the modules they name), and
     # beyond the tree only RO's atlas archives, read where present and bound by their SHA-256.
@@ -250,7 +252,8 @@ TESTS = {
                      '_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SESSION-OUTCOME-SNAPSHOT.json',
                      '_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SESSION-PROOF-OVERLAP.json'),
     'test_law_families': (),
-    'test_lean_manifest_sync': (LEAN + '/lakefile.toml', LEAN + '/lean-architecture.json', LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
+    'test_lean_manifest_sync': (LEAN + '/lakefile.toml', LEAN + '/lean-architecture.json', LEAN + '/periphery-manifest.json',
+                                LEAN + '/*/*verification.json', LEAN + '/**/*.lean'),
     'test_links': (),
     'test_map_sheet': ('tools/research/map_sheet.html', 'theories/becoming/results/map/**',
                        'theories/becoming/results/atlas/entries/dynamics.json', DATA + 'tests.json',
@@ -274,7 +277,7 @@ TESTS = {
     'test_split_languages': (),
     'test_strict_fresh': ('theories/becoming/results/completion/**', BECOMING + '/becoming-verification.json', ROOTF + '/THEOREM-CONNECTIVITY.json',
                           'theories/becoming/chapters/08-METHOD.md', RECORDS),
-    'test_style': (BECOMING + '/check_becoming.py', LEAN + '/universal-ethics/generative-capacity/check.py', DATA + 'standard-boundaries.json', RECORDS),
+    'test_style': (BECOMING + '/check_becoming.py', LEAN + '/audit_support.py', DATA + 'standard-boundaries.json', RECORDS),
     'test_the_map': ('tools/research/the_map.html', 'theories/becoming/results/map/**',
                      'theories/becoming/results/atlas/entries/dynamics.json',
                      'theories/becoming/results/atlas/entries/premises.json', DATA + 'tests.json',
@@ -312,7 +315,7 @@ TESTS = {
                                   LEAN + '/module_checker.py', LEAN + '/check_periphery.py',
                                   LEAN + '/periphery-manifest.json',
                                   f'{TEST_DIR}/test_map_sheet.py', f'{TEST_DIR}/test_the_map.py',
-                                  LEAN + '/universal-ethics/generative-capacity/check.py',
+                                  LEAN + '/audit_support.py',
                                   'experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/fetch_sources.py'),
 }
 TEST_DERIVED = {'test_featured_results': 'timed_paths', 'test_registry': 'registry_sources', 'test_schema2': 'draft_paths',
