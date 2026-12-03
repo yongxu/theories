@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor — verifier hardening only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 5 referee verdict and the verifier hardening prepared for Round 6; a Round 6 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor — §0 extractor hardening only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 6 referee verdict and the §0 extractor hardening prepared for Round 7; a Round 7 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -193,6 +193,31 @@ All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `REA
 | `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
 | `test_verify_citations.py` | `d37ec0ae2c6bb9204aa832b89e5d1fe5a5260abba92648a17e79e332bc60b46f` |
 | `verify_citations.py` | `7bf4157df9d66a983eb8c11422593c4e2ff855e3c7ef2495172fd459654c2557` |
+| `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
+| `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
+| `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 6 — REVISE (`6b88cee37f`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026. Local run log `/Users/ren/.cache/cx/runs/20261204-033046-54623` contains the referee decision in `last.md`. Zero Critical findings; all Round 5 regressions (including percent-encoded line fragments), all 98 relative links, and all eight snapshot hashes were verified. Two Moderate and one Minor finding remained in `extract_visible_section_0` and are closed for Round 7 (zero changes to `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, or `README.md`):
+
+### Findings closed for Round 7
+
+1. **Moderate 1 — Indented code blocks and inline code spans excluded from canonical receipt matching.** [verify_citations.py:L265-L371](../verify_citations.py#L265-L371) and [verify_citations.py:L414-L426](../verify_citations.py#L414-L426) exclude 4-space/tab indented code blocks (when not continuing an open paragraph) and fenced code blocks from `s0_prose_lines` (while retaining them in `s0_visible` for digest scanning), and require canonical receipt matches to start outside inline code spans.
+2. **Moderate 2 — Subsection headings retained in visible scan and Setext eligibility restricted to plain paragraphs.** [verify_citations.py:L318-L358](../verify_citations.py#L318-L358) appends §0 subsection headings (`###`–`######`) and the `## 0.` heading to `s0_visible`, and restricts Setext underlines (`===`/`---`) strictly to eligible paragraph lines (never list items, blockquotes, or thematic breaks). Both `subsection_heading_hex_in_s0` and `list_then_hr_hex_in_s0` are added in [test_verify_citations.py:L124-L171](../test_verify_citations.py#L124-L171).
+3. **Minor 1 — Code-aware HTML comment stripping.** `_strip_comments_line` ([verify_citations.py:L213-L262](../verify_citations.py#L213-L262)) ignores `<!--` inside fenced code blocks, indented code blocks, and inline code spans while still rejecting unclosed HTML comments in prose; all three cases are tested in [test_verify_citations.py:L124-L171](../test_verify_citations.py#L124-L171).
+
+## Round 7 verification & SHA-256 snapshot
+
+All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `README.md` are byte-identical to Round 4 (`573ca5f8ea`). Both citation gates (`--strict-lines` and `--gate`), all 14 `-O` citation tests, the 4-file AST check (`bare_asserts=0; files=4`), and `git diff --check` exited `0`.
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `39c27f6945bb6d17b8525b7e3a3d11f865c4878e8aded6efc66fdf9aebcda5a0` |
+| `citations.json` | `46bd729b94b8bd3ab91cd960874a14a540142b188ca3cb966e691034ff03856b` |
+| `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
+| `test_verify_citations.py` | `8d8a8052f71de01d0d19a760977b59847c432da2bed69aaae28c58750cebb99b` |
+| `verify_citations.py` | `1c724f624c2c1f6d216f7228a2add3dbe4935b097a0c965db5049a9aebfb3080` |
 | `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
 | `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |

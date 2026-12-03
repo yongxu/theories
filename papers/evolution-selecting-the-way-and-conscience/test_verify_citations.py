@@ -129,17 +129,25 @@ class CitationTests(unittest.TestCase):
         relocated = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'## 1. \n\n{stmt}\n\n', 1)
         relocated_indented = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'  ## 1. \n\n{stmt}\n\n', 1)
         html_commented = raw.replace(stmt, f'<!-- {stmt} -->', 1)
+        indented_code_block = raw.replace(stmt, f'\n\n    {stmt}\n\n', 1)
         duplicate_conflict = raw.replace(stmt, f'{stmt}；另一版本：{bad_stmt}', 1)
         mixed_case_hex = raw.replace(stmt, f'{stmt}（冲突摘要 {"Ab" * 32}）', 1)
         cjk_adjacent_hex = raw.replace(stmt, f'{stmt}（冲突摘要{"f" * 64}）', 1)
+        subhead_hex = raw.replace('## 1. ', f'### 0.1 冲突 {"a" * 64}\n\n## 1. ', 1)
+        list_hr_hex = raw.replace('## 1. ', f'- 列表项\n---\n冲突 {"b" * 64}\n\n## 1. ', 1)
+        unclosed_comment = raw + '\n<!-- unclosed comment\n'
         cases = (
             ('substituted', raw.replace(vc.RECEIPT_SHA256, '0' * 64, 1), 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_to_s1', relocated, 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_to_indented_s1', relocated_indented, 'Paper §0 receipt SHA-256 mismatch'),
             ('hidden_in_html_comment', html_commented, 'Paper §0 receipt SHA-256 mismatch'),
+            ('indented_code_block_in_s0', indented_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('conflicting_duplicate_in_s0', duplicate_conflict, 'Paper §0 receipt SHA-256 mismatch'),
             ('mixed_case_hex_in_s0', mixed_case_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
             ('cjk_adjacent_hex_in_s0', cjk_adjacent_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+            ('subsection_heading_hex_in_s0', subhead_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+            ('list_then_hr_hex_in_s0', list_hr_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
+            ('unclosed_html_comment', unclosed_comment, 'Unclosed HTML comment in manuscript'),
         )
         for label, changed, message in cases:
             with self.subTest(case=label):
@@ -150,6 +158,16 @@ class CitationTests(unittest.TestCase):
                     with patch.object(vc, 'PAPER_PATH', path):
                         with self.assertRaisesRegex(RuntimeError, message):
                             vc.verify()
+        for label, suffix in (
+            ('fenced_literal_comment_opener', '\n```html\n<!-- literal\n```\n'),
+            ('inline_literal_comment_opener', '\n示例 `<!--` 文本。\n'),
+        ):
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    path = Path(td) / 'paper.md'
+                    path.write_text(raw + suffix)
+                    with patch.object(vc, 'PAPER_PATH', path):
+                        self.assertEqual(vc.verify()['status'], 'passed')
 
     def test_line_range_link_bounds(self):
         with tempfile.TemporaryDirectory() as td:

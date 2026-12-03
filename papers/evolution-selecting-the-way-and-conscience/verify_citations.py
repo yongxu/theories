@@ -210,57 +210,165 @@ def verify_markdown_links(path: Path) -> int:
     return count
 
 
-def extract_visible_section_0(markdown_text: str) -> tuple[str, str]:
-    visible = re.sub(r'<!--.*?-->', '', markdown_text, flags=re.S)
-    require('<!--' not in visible, 'Unclosed HTML comment in manuscript')
-    lines = visible.splitlines()
+def _strip_comments_line(line: str, in_comment: bool) -> tuple[str, list[tuple[int, int]], bool]:
+    out: list[str] = []
+    spans: list[tuple[int, int]] = []
+    i = 0
+    n = len(line)
+    while i < n:
+        if in_comment:
+            end = line.find('-->', i)
+            if end == -1:
+                return ''.join(out), spans, True
+            i = end + 3
+            in_comment = False
+            continue
+        if line[i] == '\\' and i + 1 < n:
+            out.append(line[i:i + 2])
+            i += 2
+            continue
+        if line[i] == '`':
+            j = i
+            while j < n and line[j] == '`':
+                j += 1
+            ticks = line[i:j]
+            k = j
+            close = -1
+            while k < n:
+                pos = line.find(ticks, k)
+                if pos == -1:
+                    break
+                end_pos = pos + len(ticks)
+                if (pos == 0 or line[pos - 1] != '`') and (end_pos == n or line[end_pos] != '`'):
+                    close = end_pos
+                    break
+                k = pos + 1
+            if close != -1:
+                start_out = sum(len(s) for s in out)
+                chunk = line[i:close]
+                out.append(chunk)
+                spans.append((start_out, start_out + len(chunk)))
+                i = close
+                continue
+            out.append(ticks)
+            i = j
+            continue
+        if line.startswith('<!--', i):
+            in_comment = True
+            i += 4
+            continue
+        out.append(line[i])
+        i += 1
+    return ''.join(out), spans, in_comment
+
+
+def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[tuple[int, int]]]], str]:
+    lines = markdown_text.splitlines()
     s0_all_lines: list[str] = []
-    s0_prose_lines: list[str] = []
+    s0_prose_lines: list[tuple[str, list[tuple[int, int]]]] = []
     in_s0 = False
     found_s0 = 0
+    in_comment = False
     fence_char = ''
     fence_len = 0
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        m_fence = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+    in_para = False
+    in_block_container = False
+    prev_can_be_setext = False
+    para_lines: list[str] = []
+    para_all_start = 0
+    para_prose_start = 0
+    for line in lines:
         if fence_char:
             if re.match(rf'^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$', line):
                 fence_char, fence_len = '', 0
             if in_s0:
                 s0_all_lines.append(line)
-            i += 1
+            in_para = False
+            in_block_container = False
+            prev_can_be_setext = False
             continue
-        if m_fence:
-            fence_char, fence_len = m_fence.group(1)[0], len(m_fence.group(1))
-            if in_s0:
-                s0_all_lines.append(line)
-            i += 1
+        if not in_comment:
+            if not in_para and re.match(r'^(?: {4}|\t)', line):
+                if in_s0:
+                    s0_all_lines.append(line)
+                prev_can_be_setext = False
+                continue
+            m_bt = re.match(r'^ {0,3}(`{3,})[^`]*$', line)
+            m_tl = re.match(r'^ {0,3}(~{3,})', line)
+            m_fence = m_bt or m_tl
+            if m_fence:
+                fence_char, fence_len = m_fence.group(1)[0], len(m_fence.group(1))
+                if in_s0:
+                    s0_all_lines.append(line)
+                in_para = False
+                in_block_container = False
+                prev_can_be_setext = False
+                continue
+        vis, spans, in_comment = _strip_comments_line(line, in_comment)
+        if not vis.strip():
+            in_para = False
+            in_block_container = False
+            prev_can_be_setext = False
             continue
-        m_atx = re.match(r'^ {0,3}(#{1,6})(?:[ \t]+(.*)|[ \t]*$)', line)
-        is_setext = (
-            bool(line.strip())
-            and i + 1 < len(lines)
-            and re.match(r'^ {0,3}(?:=+|-+)[ \t]*$', lines[i + 1]) is not None
-        )
-        if m_atx or is_setext:
-            level = len(m_atx.group(1)) if m_atx else (1 if lines[i + 1].lstrip().startswith('=') else 2)
-            title = (m_atx.group(2) or '').strip() if m_atx else line.strip()
+        m_atx = re.match(r'^ {0,3}(#{1,6})(?:[ \t]+(.*)|[ \t]*$)', vis)
+        if m_atx:
+            in_para = False
+            in_block_container = False
+            prev_can_be_setext = False
+            level = len(m_atx.group(1))
+            title = (m_atx.group(2) or '').strip()
             if level == 2 and title.startswith('0.'):
                 found_s0 += 1
                 in_s0 = True
-                i += 2 if is_setext else 1
-                continue
-            if in_s0 and level <= 2:
+                s0_all_lines.append(vis)
+            elif in_s0 and level <= 2:
                 in_s0 = False
-            i += 2 if is_setext else 1
+            elif in_s0:
+                s0_all_lines.append(vis)
             continue
+        if prev_can_be_setext and re.match(r'^ {0,3}(?:=+|-+)[ \t]*$', vis):
+            level = 1 if vis.lstrip().startswith('=') else 2
+            title = ' '.join(para_lines).strip()
+            if level == 2 and title.startswith('0.'):
+                found_s0 += 1
+                in_s0 = True
+                s0_all_lines.append(title)
+            elif in_s0 and level <= 2:
+                del s0_all_lines[para_all_start:]
+                del s0_prose_lines[para_prose_start:]
+                in_s0 = False
+            in_para = False
+            in_block_container = False
+            prev_can_be_setext = False
+            continue
+        if re.match(r'^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$', vis):
+            in_para = False
+            in_block_container = False
+            prev_can_be_setext = False
+            if in_s0:
+                s0_all_lines.append(vis)
+            continue
+        if re.match(r'^ {0,3}(?:>|(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$))', vis):
+            in_para = False
+            in_block_container = True
+            prev_can_be_setext = False
+            if in_s0:
+                s0_all_lines.append(vis)
+                s0_prose_lines.append((vis, spans))
+            continue
+        if not in_para:
+            para_all_start = len(s0_all_lines)
+            para_prose_start = len(s0_prose_lines)
+            para_lines = []
+        in_para = True
+        prev_can_be_setext = not in_block_container
+        para_lines.append(vis.strip())
         if in_s0:
-            s0_all_lines.append(line)
-            s0_prose_lines.append(line)
-        i += 1
+            s0_all_lines.append(vis)
+            s0_prose_lines.append((vis, spans))
+    require(not in_comment, 'Unclosed HTML comment in manuscript')
     require(found_s0 == 1, 'Paper §0 section missing or duplicated')
-    return '\n'.join(s0_prose_lines), '\n'.join(s0_all_lines)
+    return s0_prose_lines, '\n'.join(s0_all_lines)
 
 
 def verify() -> dict:
@@ -303,11 +411,16 @@ def verify() -> dict:
     names = [a['full_name'] for a in anchors]
     require(len(names) == len(set(names)), 'Duplicate theorem in manifest')
     paper_text = PAPER_PATH.read_text()
-    s0_prose, s0_visible = extract_visible_section_0(paper_text)
+    s0_prose_lines, s0_visible = extract_visible_section_0(paper_text)
     receipt_pat = re.compile(
         r'\[既有机检收据\]\(\.\./\.\./' + re.escape(RECEIPT_REL) + r'\)，文件 SHA-256 为 `([^`\n]+)`'
     )
-    s0_matches = receipt_pat.findall(s0_prose)
+    s0_matches = [
+        m.group(1)
+        for prose_line, code_spans in s0_prose_lines
+        for m in receipt_pat.finditer(prose_line)
+        if not any(a <= m.start() < b for a, b in code_spans)
+    ]
     require(len(s0_matches) == 1 and s0_matches[0] == RECEIPT_SHA256, 'Paper §0 receipt SHA-256 mismatch')
     hex64_pat = re.compile(r'(?<![0-9A-Fa-f])[0-9A-Fa-f]{64}(?![0-9A-Fa-f])')
     require(hex64_pat.findall(s0_visible) == [RECEIPT_SHA256],
