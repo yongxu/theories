@@ -63,9 +63,14 @@ Route B is maintained strictly as a **rejection filter**, not an active proof-at
 
 ---
 
-## 5. Convergence Gate & Active Coordination Checklist
+## 5. Convergence Gate & Live Governance for In-Flight `CB1`–`CB4`
 
-No new heavy complexity Lean builds should start from this charter until the active 3 December convergence wave clears (`HC-TRAIN-8` / `EA2`, `PRC2`, `PRC1`, `LR0`, `SH1` Window B) and macOS swap headroom stabilizes below `24 GiB`. Known cross-session items logged for convergence ([`_process/DIRECTION.md`](../../../_process/DIRECTION.md)):
+Authorized by Ren's 4 December delegation ([Option 1 & Governance Record](../../../sources/15-codex-theory-conversations/2026-12-04-complexity-route-option1-audit-and-charter.md)), this charter governs both the convergence pause and the four complexity worktrees (`CB1`–`CB4`) already in flight on 3–4 December:
 
-- Resolve Paper 10 numbering collision (`EA2` vs. `CFP2`) and `FB2`/`LR2` Tsirelson overlap; sync front-page periphery counts (`75/75` on `main` post-`HC-TRAIN-7C`).
-- Reconcile concurrent complexity rows `CB1`–`CB4` explicitly with Ren's Option 1 pause/narrowing decision (and keep all new frontier essays under `theories/becoming/topics/` per `SH1` Layout Contract Rule 1 rather than top-level `theories/becoming/*.md`).
+1. **Let in-flight `CB1`–`CB4` finish and freeze locally (no wasted sunk compute):** `CB1`–`CB4` already hold substantial Lean and lab work in isolated worktrees; do not abort them mid-flight or edit another session's board row (Board Rule 4). Each finishes and freezes cleanly on its own branch.
+2. **Strict merge-train ordering (convergence wave first):** All `CB1`–`CB4` landings wait behind the active 3 December convergence wave (`HC-TRAIN-8` / `EA2`, `PRC2`, `PRC1`, `LR0`, `SH1` Window B) and until host swap stabilizes below `24 GiB` ([`_process/DIRECTION.md`](../../../_process/DIRECTION.md)). Resolve Paper 10 numbering (`EA2` vs. `CFP2`), `FB2`/`LR2` Tsirelson overlap, and front-page periphery counts (`75/75`) during convergence.
+3. **Three non-negotiable landing gates before `HC1` integrates any `CB` branch:**
+   - **Layout gate (`SH1` Rule 1):** All guides (`COMPLEXITY-BARRIERS`, `COMPUTATIONAL-ARROW`, `ALGEBRAIC-CANCELLATION`, `COMPOSITIONAL-DEPTH`, EN/ZH) live under `theories/becoming/topics/` — zero new top-level `theories/becoming/*.md` files — with this charter as their shared boundary index.
+   - **Blind non-vacuity & honesty gate (Rules 1–2):** Independent cross-model audit must verify bit-accurate non-vacuous models and genuine lower bounds in `CB1` (no abstract `ClockedUniversalModel` axioms, no unit-cost `Nat` RAM collapse, no naive BSW $2^{O(1)}$ `PHP` bug, no general `LinearGluing.support_exchange ⇒ Mal'tsev` claim), strictly non-axiomatic `NPHardnessPostulate` in `CB2`, explicit `VP ≠ VNP ⇏ P ≠ NP` and `Statement.lean` semantic-gap honesty in `CB3`, sharp separation of proved bounds vs. conditional `KRW` in `CB4`, and zero `MARKET_WORDS` in Lean names.
+   - **Stratum-2 runtime bridge:** Ensure the $C_6$ vs. $K_4 + 2K_1$ fiber split (`Ker ≠ 0` vs. `Ker = 0`) is wired into [`projection_audit.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/projection_audit.py) either in `CB1` or immediately post-convergence.
+4. **Hard freeze on new complexity claims:** No `CB5+` or new heavy complexity rows open until convergence and `CB1`–`CB4` blind audits complete.
