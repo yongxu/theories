@@ -102,8 +102,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### chinese/medicine/neijing
 
-- <span lang="lzh-Hans">亢则害，承乃制，制则生化</span>  
-  黃帝內經素問, 素問 68, 六微旨大論, §4, received Tang recension of a composite medical text, 8th century CE; cited; saying `s-chinese-suwen-six-positions-restraint`, independent line 386
+- <span lang="lzh-Hans">亢則害，承迺制，制則生化</span>  
+  黃帝內經素問, 素問 68, 六微旨大論, §4, received Tang recension of a composite medical text, 8th century CE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-suwen-six-positions-restraint`, independent line 386
   - **divergence**: Qibo says that excess harms, what bears it from beneath checks it, and restraint permits generation and transformation. — Read within the premises, a check opposing an excess within its gap does bring the level back, which is the law's. The saying adds that the check yields generation and transformation, a notion no law defines, and that excess as such harms, which the cap law (a-need-with-a-cap) has only as its band's definition. It also names the check as the succeeding qi of each position, an order of the six qi and five phases the law does not include. regulation-from-one-side-and-locally bears on the same claim: one formation opposing on each condition regulates it. Stored at sources/world-traditions-texts/zh.wikisource.org/黃帝內經__素問第十九卷.json; the medicine pass holds the same passage as s-chinese-suwen-excess-and-restraint. Version 7 re-read r-ur3-10: The stored passage assigns each position a particular checking qi, while convergence to a level needs bounded correction and establishes neither the harms of excess nor the generative result ascribed to restraint. (read by UR-L11 (Claude Opus))
   - not read by a second reader
 

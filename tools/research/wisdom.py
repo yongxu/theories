@@ -36,10 +36,13 @@ STORE = os.path.join(ROOT, 'theories', 'becoming', 'results', 'wisdom')
 PAGES = os.path.join(STORE, 'pages')
 PASSES = os.path.join(STORE, 'passes')
 MAPS = os.path.join(STORE, 'maps')
+WISDOMS = os.path.join(STORE, 'wisdoms')
 REGISTRY = os.path.join(STORE, 'registry.json')
 STANDARDS = os.path.join(ROOT, 'sources', 'standards-2026-11-30')
 SAYING_ID = re.compile(r'^s-[a-z0-9]+(?:-[a-z0-9]+)*$')
 TERM_ID = re.compile(r'^t-[a-z0-9]+(?:-[a-z0-9]+)*$')
+WISDOM_ID = re.compile(r'^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$')
+WISDOM_CASE_ROLES = ('states', 'case', 'part')
 LANG = re.compile(r'^[a-z]{3}$')
 SCRIPT = re.compile(r'^[A-Z][a-z]{3}$')
 SYSTEM = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*$')
@@ -750,7 +753,145 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
         rep.err(where, 'credits says what the saying itself says brings its outcome, beside what the laws show decides')
 
 
-def check_links(rows, reg, said, recs, rep, elsewhere=None, root=None, maps=None):
+def load_wisdoms(root=ROOT):
+    """Curated wisdom nodes (Stage 3) under theories/becoming/results/wisdom/wisdoms/*.json, keyed by stem."""
+    d = os.path.join(root, os.path.relpath(WISDOMS, ROOT)) if root else WISDOMS
+    out = {}
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.json'):
+                fp = os.path.join(d, f)
+                try:
+                    out[f[:-5]] = (fp, _json(fp))
+                except (ValueError, OSError):
+                    out[f[:-5]] = (fp, None)
+    return out
+
+
+def load_law_families(root=ROOT):
+    """Valid law-family IDs from theories/becoming/results/data/law-families.json, or None if absent."""
+    p = os.path.join(root or ROOT, 'theories', 'becoming', 'results', 'data', 'law-families.json')
+    if not os.path.isfile(p):
+        return None
+    try:
+        data = _json(p)
+    except (ValueError, OSError):
+        return None
+    fams = data.get('families') if isinstance(data, dict) else None
+    if not isinstance(fams, list):
+        return None
+    return {f['id'] for f in fams if isinstance(f, dict) and isinstance(f.get('id'), str)}
+
+
+def wisdom_standing(w):
+    """Computed standing for a curated wisdom node (DESIGN.md, Stage 3; never typed in JSON):
+    'anchored' iff at least one case has role 'states' AND checked_by names an independent second reader;
+    'in-part' iff at least one case or part exists; 'no-law' otherwise."""
+    if not isinstance(w, dict):
+        return 'no-law'
+    cases = [c for c in (w.get('cases') or []) if isinstance(c, dict)]
+    parts = [p for p in (w.get('parts') or []) if isinstance(p, str) and p]
+    has_states = any(c.get('role') == 'states' for c in cases)
+    if has_states and bool(w.get('checked_by')):
+        return 'anchored'
+    if cases or parts:
+        return 'in-part'
+    return 'no-law'
+
+
+def _norm_ws(text):
+    return ' '.join(str(text or '').split()).casefold()
+
+
+def check_wisdoms(wisdoms, recs, rep, root=None):
+    """Validate Stage 3 curated wisdom nodes (DESIGN.md & PLAN.md Stage 3):
+    1. No dangling cases (every case.record is a live result record).
+    2. Standing is computed, never typed; a 'states' case must give 'why' and awaits checked_by before anchored.
+    3. Laws are not copied (a wisdom's statement must not copy a case record's statement verbatim)."""
+    families_known = load_law_families(root)
+    rec_dir = os.path.join(root or ROOT, 'theories', 'becoming', 'results', 'records')
+    for wid, (path, w) in (wisdoms or {}).items():
+        if not isinstance(w, dict):
+            rep.err(path, 'a wisdom node is a JSON object')
+            continue
+        if 'standing' in w:
+            rep.err(path, 'standing is computed, never typed')
+        if w.get('id') != wid or not WISDOM_ID.match(wid):
+            rep.err(path, f'id {w.get("id")!r} must match filename {wid!r} and ASCII slug format')
+        for field in ('name', 'statement'):
+            val = w.get(field)
+            if not isinstance(val, dict) or not (isinstance(val.get('en'), str) and val['en'].strip()) or not (
+                isinstance(val.get('zh'), str) and val['zh'].strip()
+            ):
+                rep.err(path, f'{field} requires nonempty en and zh (Tier 2)')
+        if not (isinstance(w.get('owner'), str) and w['owner'].strip()):
+            rep.err(path, 'owner names the row that keeps this wisdom')
+        crest = w.get('crest')
+        if crest is not None:
+            if not isinstance(crest, dict) or not (isinstance(crest.get('text'), str) and crest['text'].strip()) or crest.get('coined') is not True:
+                rep.err(path, 'crest must be {"text": "...", "coined": true} (Tier 3 is always coined)')
+        fams = w.get('families')
+        if fams is not None:
+            if not isinstance(fams, list) or not all(isinstance(x, str) and x for x in fams):
+                rep.err(path, 'families must be a list of law-family ids')
+            elif families_known is not None:
+                for fid in fams:
+                    if fid not in families_known:
+                        rep.err(path, f'family {fid!r} is not in law-families.json')
+        parts = w.get('parts')
+        if parts is not None:
+            if not isinstance(parts, list) or not all(isinstance(x, str) and x for x in parts):
+                rep.err(path, 'parts must be a list of narrower wisdom ids')
+            else:
+                for pid in parts:
+                    if pid == wid:
+                        rep.err(path, f'parts cannot include self {wid!r}')
+                    elif pid not in wisdoms:
+                        rep.err(path, f'part {pid!r} is not a curated wisdom in wisdoms/')
+        aliases = w.get('aliases')
+        if aliases is not None and (not isinstance(aliases, list) or not all(isinstance(x, str) and x for x in aliases)):
+            rep.err(path, 'aliases must be a list of strings')
+        cases = w.get('cases')
+        if not isinstance(cases, list) or not all(isinstance(c, dict) for c in cases):
+            rep.err(path, 'cases must be a list of {record, role, read} objects')
+            continue
+        seen_recs = set()
+        stmt_en_norm = _norm_ws((w.get('statement') or {}).get('en', '')) if isinstance(w.get('statement'), dict) else ''
+        has_states = False
+        for c in cases:
+            rec = c.get('record')
+            role = c.get('role')
+            read_id = c.get('read')
+            if not isinstance(rec, str) or not rec:
+                rep.err(path, 'case missing record id')
+                continue
+            if rec in seen_recs:
+                rep.err(path, f'duplicate case record {rec!r}')
+            seen_recs.add(rec)
+            if recs is not None and rec not in recs:
+                rep.err(path, f'case {rec!r} is not a live result record')
+            if role not in WISDOM_CASE_ROLES:
+                rep.err(path, f'case {rec!r}: role {role!r} must be one of {WISDOM_CASE_ROLES}')
+            if role == 'states':
+                has_states = True
+                if not (isinstance(c.get('why'), str) and c['why'].strip()):
+                    rep.err(path, f'case {rec!r}: states role requires non-empty why')
+            if not (isinstance(read_id, str) and READ_ID.match(read_id)):
+                rep.err(path, f'case {rec!r}: read {read_id!r} must be a pass id starting r-')
+            rp = os.path.join(rec_dir, f'{rec}.json')
+            if stmt_en_norm and os.path.isfile(rp):
+                try:
+                    rdata = _json(rp)
+                    r_stmt = (rdata.get('statement') or rdata.get('claim') or {}).get('en', '')
+                    if r_stmt and _norm_ws(r_stmt) == stmt_en_norm:
+                        rep.err(path, f'statement copies record {rec!r} verbatim; laws are not copied')
+                except (ValueError, OSError):
+                    pass
+        if has_states and not w.get('checked_by'):
+            rep.warn(path, 'states case awaits second reader (checked_by) before standing becomes anchored')
+
+
+def check_links(rows, reg, said, recs, rep, elsewhere=None, root=None, maps=None, wisdoms=None):
     for where, d in rows:
         if not isinstance(d, dict):
             rep.err(where, 'a link is a JSON object')
@@ -774,7 +915,7 @@ def check_links(rows, reg, said, recs, rep, elsewhere=None, root=None, maps=None
         if rel == 'no-counterpart' and d.get('cases'):
             rep.warn(where, 'no-counterpart names a law under cases')
         for x in ([w] if isinstance(w, str) else (w or [])):
-            if recs is not None and isinstance(x, str) and x not in recs:
+            if recs is not None and isinstance(x, str) and x not in recs and (not wisdoms or x not in wisdoms):
                 rep.warn(where, 'wisdom is not a record id (a page or new node?)')
         cases = d.get('cases')       # a link to a wisdom node may name the laws that are its cases (DESIGN.md, wisdoms)
         if cases is not None:
@@ -887,7 +1028,9 @@ def check_folders(folders, others, reg, root, rep):
     """Check each folder against all the others. An id held twice is reported once, at the later folder."""
     recs = record_ids(root)
     maps = load_maps(root)
+    wisdoms = load_wisdoms(root)
     check_maps(maps, recs, rep, root)
+    check_wisdoms(wisdoms, recs, rep, root)
     folders = [os.path.abspath(f) for f in folders]
     rows_by = {f: gather(f, rep) for f in folders}
     extra = {os.path.abspath(o): gather(o, Report()) for o in others or [] if os.path.abspath(o) not in rows_by}
@@ -905,7 +1048,7 @@ def check_folders(folders, others, reg, root, rep):
             held = [h for h in ids[('sayings', sid)] if h[0] != f]
             if held and (held[0][0] in extra or folders.index(held[0][0]) < folders.index(f)):
                 rep.err(w0, f'saying {sid} is also held at {held[0][1]}: cite it from one folder, do not copy it')
-        check_links(rows['links'], reg, said, recs, rep, elsewhere, root, maps)
+        check_links(rows['links'], reg, said, recs, rep, elsewhere, root, maps, wisdoms)
         termed = check_terms(rows['terms'], reg, recs, rep)
         check_read(f, said, rep)
         for tid, w0 in termed.items():
@@ -949,6 +1092,11 @@ CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass 
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
   sense_en TEXT, sense_zh TEXT, origin TEXT NOT NULL);
 CREATE TABLE wisdom_term_notion (term TEXT NOT NULL, notion TEXT NOT NULL, relation TEXT NOT NULL CHECK (relation IN ({nrel})));
+CREATE TABLE wisdom_node (id TEXT PRIMARY KEY, name_en TEXT NOT NULL, name_zh TEXT NOT NULL, statement_en TEXT NOT NULL,
+  statement_zh TEXT NOT NULL, standing TEXT NOT NULL CHECK (standing IN ('anchored', 'in-part', 'no-law')),
+  owner TEXT, checked_by TEXT, crest TEXT, families TEXT, parts TEXT, aliases TEXT, origin TEXT NOT NULL);
+CREATE TABLE wisdom_node_case (wisdom TEXT NOT NULL, record TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('states', 'case', 'part')),
+  read TEXT, why TEXT, PRIMARY KEY (wisdom, record));
 CREATE INDEX wisdom_saying_lang ON wisdom_saying(lang, system);
 CREATE INDEX wisdom_link_wisdom ON wisdom_link(wisdom, relation);
 CREATE INDEX wisdom_link_case_record ON wisdom_link_case(record);
@@ -1016,13 +1164,31 @@ def second_reads(store=STORE):
     return out
 
 
-def index_tables(conn, rows_by, reg, recs, checks=None, maps=None):
+def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None):
     """Fill the wisdom tables into an open SQLite connection (the map's index, or a file of its own)."""
     conn.executescript(SCHEMA.format(forms=_q(reg['forms']), bases=_q(reg['bases']), withheld=_q(reg['withheld']),
                                      kinds=_q(reg['derive_kinds']), relations=_q(reg['relations']),
                                      nrel=_q(reg['notion_relations']), situation_kinds=_q(SITUATION_KINDS)))
     checks = second_reads() if checks is None else checks
     maps = maps or {}
+    wisdoms = wisdoms or {}
+    for wid, (wpath, w) in sorted(wisdoms.items()):
+        if not isinstance(w, dict):
+            continue
+        nm, st = _en_zh(w.get('name')), _en_zh(w.get('statement'))
+        crest_obj = w.get('crest') if isinstance(w.get('crest'), dict) else {}
+        checked_by = w.get('checked_by')
+        if isinstance(checked_by, dict):
+            checked_by = json.dumps(checked_by, ensure_ascii=False)
+        conn.execute('INSERT OR REPLACE INTO wisdom_node VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                     (wid, nm.get('en') or wid, nm.get('zh') or wid, st.get('en') or '', st.get('zh') or '',
+                      wisdom_standing(w), w.get('owner'), checked_by, crest_obj.get('text'),
+                      ', '.join(w.get('families') or []), ', '.join(w.get('parts') or []),
+                      ', '.join(w.get('aliases') or []), os.path.relpath(wpath, ROOT) if wpath else ''))
+        for c in w.get('cases') or []:
+            if isinstance(c, dict) and isinstance(c.get('record'), str) and c.get('role') in WISDOM_CASE_ROLES:
+                conn.execute('INSERT OR IGNORE INTO wisdom_node_case VALUES (?,?,?,?,?)',
+                             (wid, c['record'], c['role'], c.get('read'), c.get('why')))
     for rec, (_, m) in maps.items():
         pt = _en_zh((m or {}).get('partial'))
         conn.execute('INSERT OR IGNORE INTO wisdom_map VALUES (?,?,?,?)', (rec, (m or {}).get('owner'), pt.get('en'), pt.get('zh')))
@@ -1136,7 +1302,7 @@ def index_store(conn, root=ROOT):
     """Fill the wisdom tables from every pass in the store into an open connection (the map's index, full mode)."""
     reg = load_registry()
     rows_by = check_folders(store_passes(), [], reg, root, Report())
-    index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root))
+    index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
 
 
 SEMITIC_MARKS = re.compile('[\u0591-\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
@@ -1384,15 +1550,18 @@ def frontier_page(conn):
     for r in ('agreement', 'scope', 'situational', 'divergence', 'contrary-reading', 'no-counterpart'):
         if r in tot:
             out.append(f'| {r} | {tot[r]} | {100 * tot[r] / n:.0f}% |')
+    curated_standing = dict(conn.execute('SELECT id, standing FROM wisdom_node').fetchall())
     out += ['', '## Each wisdom node: how much of it the laws prove', '',
             'A wisdom node gathers sayings of many traditions on one matter, read against the laws that are its cases.', '',
-            '| Wisdom | Independent lines | Languages | Links | Proved | Beside | Contrary | Unreached |', '|---|---:|---:|---:|---:|---:|---:|---:|']
+            '| Wisdom | Standing | Independent lines | Languages | Links | Proved | Beside | Contrary | Unreached |', '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     q = ('SELECT l.wisdom, COUNT(DISTINCT s.line_id), COUNT(DISTINCT s.lang), COUNT(*), SUM(l.relation IN (\'agreement\', \'scope\')), '
          'SUM(l.relation = \'divergence\'), SUM(l.relation = \'contrary-reading\'), SUM(l.relation = \'no-counterpart\') '
          'FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.is_record = 0 AND l.wisdom IS NOT NULL '
          'AND l.wisdom NOT LIKE \'%/%\' GROUP BY l.wisdom HAVING COUNT(*) >= 3 ORDER BY 2 DESC, 1')
     for w, lines, langs, links, met, beside, contra, nc in conn.execute(q).fetchall():
-        out.append(f'| `{w}` | {lines} | {langs} | {links} | {met} | {beside} | {contra} | {nc} |')
+        st = curated_standing.get(w)
+        label = f'[{w}]({w}.md)' if st else f'`{w}`'
+        out.append(f'| {label} | {st or "—"} | {lines} | {langs} | {links} | {met} | {beside} | {contra} | {nc} |')
     out += ['', '## The laws the sayings say most beside', '',
             'Laws that many sayings bear on but most of which they say more than, or other than, the law proves: by links beside.', '',
             '| Law | Links | Proved | Beside | Contrary |', '|---|---:|---:|---:|---:|']
@@ -1435,17 +1604,124 @@ def frontier_page(conn):
     return '\n'.join(out).rstrip() + '\n'
 
 
+def curated_wisdom_page(conn, wid, root=ROOT):
+    """One generated Markdown page for a curated Stage-3 wisdom node: name, computed standing, pattern statement,
+    case laws (pointing to results/records/ without copying their statements), and linked sayings."""
+    row = conn.execute(
+        'SELECT name_en, name_zh, statement_en, statement_zh, standing, owner, checked_by, crest, families, parts, aliases '
+        'FROM wisdom_node WHERE id = ?', (wid,)).fetchone()
+    if not row:
+        return ''
+    name_en, name_zh, stmt_en, stmt_zh, standing, owner, checked_by, crest, families, parts, aliases = row
+    names = dict(conn.execute('SELECT code, name FROM wisdom_lang').fetchall())
+    reach = conn.execute(
+        'SELECT COUNT(DISTINCT s.line_id), COUNT(DISTINCT s.lang), COUNT(DISTINCT s.system), COUNT(*) '
+        'FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.wisdom = ?', (wid,)).fetchone()
+    n_lines, n_langs, n_sys, n_links = reach or (0, 0, 0, 0)
+    out = [GENERATED, '', f'# {name_en} ({name_zh})', '',
+           f'**Node:** `{wid}` · **Computed standing:** `{standing}` · **Owner:** {owner or "—"}  ',
+           f'**Reach:** {n_lines} independent lines across {n_langs} languages and {n_sys} systems ({n_links} links).', '',
+           f'{stmt_en}', '', f'{stmt_zh}', '']
+    if crest:
+        out += [f'> *Coined crest (Tier 3):* {crest}', '']
+    if checked_by:
+        out += [f'*Cases second-read by:* {checked_by}', '']
+    if families:
+        out += [f'*Law families:* {families}', '']
+    if parts:
+        plinks = ', '.join(f'[{p.strip()}]({p.strip()}.md)' for p in parts.split(',') if p.strip())
+        out += [f'*Narrower wisdom parts:* {plinks}', '']
+    cases = conn.execute(
+        "SELECT record, role, read, why FROM wisdom_node_case WHERE wisdom = ? "
+        "ORDER BY CASE role WHEN 'states' THEN 1 WHEN 'case' THEN 2 ELSE 3 END, record", (wid,)).fetchall()
+    out += ['## Laws that are its cases', '',
+            'Nothing about a law is copied here; each link goes to the canonical result record and its checked Lean declarations.', '',
+            '| Law record | Role | Recognized in | Note |', '|---|---|---|---|']
+    for rec_id, role, read_id, why in cases:
+        rp = os.path.join(root, 'theories', 'becoming', 'results', 'records', rec_id + '.json')
+        rtitle = (_json(rp).get('title') or {}).get('en', rec_id) if os.path.isfile(rp) else rec_id
+        law_page = f' ([sayings]({rec_id}.md))' if conn.execute('SELECT 1 FROM wisdom_law_reach WHERE law = ?', (rec_id,)).fetchone() else ''
+        out.append(f'| [{rtitle}](../../records/{rec_id}.md){law_page} | `{role}` | `{read_id or ""}` | {(why or "").strip()} |')
+    out.append('')
+    q = ('SELECT s.id, s.text, s.lang, s.script, s.system, s.work, s.locator, s.period, s.basis, s.withheld, s.edition, '
+         's.decoder, s.match, l.relation, l.part, l.note, l.read_by, l.second, l.second_relation, l.second_reason, s.line_id, '
+         'l.link_id FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.wisdom = ? '
+         'ORDER BY s.lang, s.system, s.id')
+    all_rows = conn.execute(q, (wid,)).fetchall()
+    groups = [('Where sayings agree or meet a case law in scope', ('agreement', 'scope')),
+              ('Where sayings hold in some situations and fail in others', ('situational',)),
+              ('Where sayings diverge from the case laws', ('divergence',)),
+              ('Where a case law reads a saying against it', ('contrary-reading',)),
+              ('Sayings with no counterpart law', ('no-counterpart',))]
+    for title, rels in groups:
+        rows = [r for r in all_rows if r[13] in rels]
+        if not rows:
+            continue
+        out += [f'## {title}', '']
+        by_lang = {}
+        for r in rows:
+            by_lang.setdefault(r[2], []).append(r)
+        for lang in sorted(by_lang, key=lambda k: (-len(by_lang[k]), names.get(k) or k)):
+            out += [f"### {names.get(lang) or lang} (`{lang}`)", '']
+            by_sys = {}
+            for r in by_lang[lang]:
+                by_sys.setdefault(r[4], []).append(r)
+            for sysp in sorted(by_sys):
+                out += [f'#### {sysp}', '']
+                for (sid, text, lg, script, _, work, loc, period, basis, withheld, edition, dec, match, relation, part, note,
+                     read_by, sec, sec_rel, sec_reason, line, lid) in by_sys[sysp]:
+                    where = ', '.join(x for x in (work, loc, period) if x)
+                    if text:
+                        held = 'stored, verbatim' + (f' through `{dec}` at `{match or "exact"}`' if dec else '') if basis == 'stored' else basis
+                        out.append(f'- {_span(text, lg, script)}  ')
+                    elif withheld:
+                        held = f'withheld ({withheld})' + (f', {edition}' if edition else '')
+                        out.append(f'- *the original is withheld ({withheld})*  ')
+                    else:
+                        held = 'text owed'
+                        out.append('- *the original text is owed*  ')
+                    out.append(f'  {where}; {held}; saying `{sid}`, independent line {line}')
+                    for rl, rt, tr in conn.execute('SELECT lang, text, translator FROM wisdom_rendering WHERE saying = ?', (sid,)).fetchall():
+                        if rt:
+                            out.append(f'  - rendering ({rl}{", " + tr if tr else ""}): {_span(rt, rl or "und", None)}')
+                    out += _situations(conn, lid)
+                    said_of = ' — '.join(x.strip().rstrip('.') + '.' for x in (part, note) if x and x.strip())
+                    out.append(f"  - **{relation}**" + (f': {said_of}' if said_of else '') + (f' (read by {read_by})' if read_by else ''))
+                    out.append(f"  - {_second({'second': sec, 'second_relation': sec_rel, 'second_reason': sec_reason}, relation)}")
+                out.append('')
+    return '\n'.join(out).rstrip() + '\n'
+
+
 def write_pages(out_dir, conn, root=ROOT):
-    """Write one page per wisdom that is a result record and has at least one link, the page of contrary readings,
-    and a list of them."""
+    """Write one page per wisdom that is a result record and has at least one link, one page per curated wisdom node
+    (Stage 3), the page of contrary readings, the frontier page, and a list of them."""
     os.makedirs(out_dir, exist_ok=True)
     rows = conn.execute('SELECT r.law, r.lines, r.languages, r.systems, r.links FROM wisdom_law_reach r '
                         'ORDER BY r.lines DESC, r.languages DESC, r.law').fetchall()
+    curated = conn.execute(
+        'SELECT n.id, n.name_en, n.name_zh, n.standing, '
+        '  (SELECT COUNT(*) FROM wisdom_node_case c WHERE c.wisdom = n.id), '
+        '  COUNT(DISTINCT s.line_id), COUNT(DISTINCT s.lang), COUNT(l.link_id) '
+        'FROM wisdom_node n '
+        'LEFT JOIN wisdom_link l ON l.wisdom = n.id '
+        'LEFT JOIN wisdom_saying s ON s.id = l.saying '
+        'GROUP BY n.id ORDER BY 6 DESC, n.id').fetchall()
     listing = [GENERATED, '', '# Wisdoms with their sayings', '',
                'One page per law that sayings in some language and system of thought bear on, most independent lines first. '
                'Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md); where the laws '
-               'stop short of the wisdom, across the whole store, on [another](frontier.md).', '',
-               '| Wisdom | Independent lines | Languages | Systems | Links |', '|---|---:|---:|---:|---:|']
+               'stop short of the wisdom, across the whole store, on [another](frontier.md).', '']
+    if curated:
+        listing += ['## Curated wisdoms (Stage 3)', '',
+                    'Each pattern names its case laws once (links to `results/records/`, never copying law statements); '
+                    '`standing` is computed from verified cases and second-reader acceptance, never typed.', '',
+                    '| Wisdom | Standing | Case laws | Independent lines | Languages | Links |',
+                    '|---|---|---:|---:|---:|---:|']
+        for wid, nm_en, nm_zh, standing, n_cases, n_lines, n_langs, n_links in curated:
+            with open(os.path.join(out_dir, wid + '.md'), 'w', encoding='utf-8') as fh:
+                fh.write(curated_wisdom_page(conn, wid, root))
+            listing.append(f'| [{nm_en} ({nm_zh})]({wid}.md) | `{standing}` | {n_cases} | {n_lines} | {n_langs} | {n_links} |')
+        listing += ['', '## Wisdoms by law', '']
+    listing += ['| Wisdom | Independent lines | Languages | Systems | Links |', '|---|---:|---:|---:|---:|']
     with open(os.path.join(out_dir, 'contrary.md'), 'w', encoding='utf-8') as fh:
         fh.write(contrary_page(conn, root))
     with open(os.path.join(out_dir, 'frontier.md'), 'w', encoding='utf-8') as fh:
@@ -1457,11 +1733,11 @@ def write_pages(out_dir, conn, root=ROOT):
         listing.append(f"| [{(rec.get('title') or {}).get('en', wisdom)}]({wisdom}.md) | {lines} | {langs} | {systems} | {links} |")
     with open(os.path.join(out_dir, 'README.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(listing) + '\n')
-    written = {w + '.md' for w, *_ in rows} | {'README.md', 'contrary.md', 'frontier.md'}
+    written = {w + '.md' for w, *_ in rows} | {c[0] + '.md' for c in curated} | {'README.md', 'contrary.md', 'frontier.md'}
     for f in os.listdir(out_dir):                     # the folder is the writer's: a page no law reaches now goes
         if f.endswith('.md') and f not in written:
             os.remove(os.path.join(out_dir, f))
-    return len(rows)
+    return len(rows) + len(curated)
 
 
 def pages_behind(conn, pages_dir, root=ROOT):
@@ -1668,7 +1944,7 @@ def cmd_find(argv, default_root=ROOT):
                             if os.path.isfile(os.path.join(root, os.path.relpath(REGISTRY, ROOT))) else REGISTRY)
         conn = sqlite3.connect(':memory:')
         rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks={}, maps=load_maps(root))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks={}, maps=load_maps(root), wisdoms=load_wisdoms(root))
         sids = search(conn, a.query, limit=a.limit)
         print(f'Store sayings matching {a.query!r}: {len(sids)}')
         for sid in sids:
@@ -1808,7 +2084,7 @@ def cmd_land(argv, default_root=ROOT):
         store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
         conn = sqlite3.connect(':memory:')
         rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store_dir), maps=load_maps(root))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store_dir), maps=load_maps(root), wisdoms=load_wisdoms(root))
         n_pages = write_pages(pages_dir, conn, root)
     print(f'Landed {a.read_id} at {dest} ({n_pages} pages updated)')
     return 0
@@ -1850,7 +2126,7 @@ def main(argv=None):
         if target != ':memory:' and os.path.exists(target):
             os.remove(target)
         conn = sqlite3.connect(target)
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
         if a.command == 'pages':
             if not a.out:
                 ap.error('pages needs --out')
@@ -1860,7 +2136,7 @@ def main(argv=None):
             print(f'index written to {a.db}')
     elif not a.folders and os.path.isdir(os.path.join(root, os.path.relpath(PAGES, ROOT))):
         conn = sqlite3.connect(':memory:')       # the committed pages must be what the store writes now
-        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root))
+        index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
         stale = pages_behind(conn, os.path.join(root, os.path.relpath(PAGES, ROOT)), root)
         if stale:
             rep.err(os.path.relpath(PAGES, ROOT), f'{len(stale)} pages are behind the store (e.g. {", ".join(stale[:3])}): '

@@ -215,13 +215,34 @@ def _ingest_receipt(
     source_sha: dict[str, str] = data.get("source_sha256") or {}
     receipt_rel = receipt_path.relative_to(repo_root).as_posix()
 
-    for mod_entry in data.get("modules", []):
+    raw_modules = data.get("modules", [])
+    if isinstance(raw_modules, dict):
+        mod_iter = [
+            {
+                "module": mk,
+                "layer": data.get("architecture_layer", data.get("package", "")),
+                "file": mv.get("file", ""),
+                "axiom_dependencies": mv.get("authored_theorems") or {},
+                "declarations": [
+                    {"name": d_name, "kind": "theorem", "axioms": d_ax if isinstance(d_ax, list) else []}
+                    for d_name, d_ax in (mv.get("authored_theorems") or {}).items()
+                ],
+            }
+            for mk, mv in raw_modules.items()
+            if isinstance(mv, dict)
+        ]
+    elif isinstance(raw_modules, list):
+        mod_iter = raw_modules
+    else:
+        mod_iter = []
+
+    for mod_entry in mod_iter:
         if not isinstance(mod_entry, dict):
             continue
         mod_name = str(mod_entry.get("module", ""))
         layer = str(mod_entry.get("layer", data.get("architecture_layer", "")))
         ax_map = mod_entry.get("axiom_dependencies") or {}
-        rel_in_lean = source_paths.get(mod_name, "")
+        rel_in_lean = source_paths.get(mod_name, "") or str(mod_entry.get("file", ""))
         expected_sha = str(source_sha.get(mod_name, ""))
         full_src = (lean_base / rel_in_lean) if rel_in_lean else None
         if strict_sha and full_src is not None and expected_sha:

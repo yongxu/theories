@@ -1,8 +1,1110 @@
 {
   "schema_version": "1.4.0",
+  "package": "DaoliL2",
+  "bridge_module": "DaoliL2",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "status": "passed",
-  "verified_utc": "2026-12-02T23:39:48Z",
+  "utc": "20261203T072912.393219Z",
+  "verified_utc": "2026-12-03T07:29:12Z",
+  "source_paths": {
+    "DaoliL2": "daoli-l2/DaoliNativeKernel.lean",
+    "DaoliNativeKernel": "daoli-l2/DaoliNativeKernel.lean",
+    "DaoliNativePeriphery": "daoli-l2/DaoliNativePeriphery.lean",
+    "DaoliNativeSynthesis": "daoli-l2/DaoliNativeSynthesis.lean"
+  },
+  "source_sha256": {
+    "DaoliL2": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
+    "DaoliNativeKernel": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
+    "DaoliNativePeriphery": "a6d6b9f6d441aa0c1a9bfc001e4152ce7d26c526a5a609500fbbf765ace68106",
+    "DaoliNativeSynthesis": "5d33a954eb91a27d462d6801b8f5051d2c181d3d70af1227fb53ea43a6e30008"
+  },
+  "modules": [
+    {
+      "module": "DaoliNativeKernel",
+      "theorems": 41,
+      "declarations": [
+        {
+          "name": "Daoli.Native.«闭之及»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭即所闭»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«核即自守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«核为至大守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«核即全步守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭不推»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«同盲不可两全»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«同盲三判»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭证即标闭»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«拟确即分同»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«宽界必分盲»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«错局无全序»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«限秩必同»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«移遗不言»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«自指无全言»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«限态不尽异»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«步储补耗衡»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«偶环中和守核»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭核合一»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«窗验不证全»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«窗验无常证»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«独不推义»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«四盲合一»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«验独并锁»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«察转早于三限»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«撤接保返»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«返大于守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«复耗必外补»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«并溃序守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«中界在粗细间»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«常律二限步»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«私探破伪»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«借复守核»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«二步逾一步»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«谬证无全合»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«及尽即自证»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«裕足开界无封»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«码易律不异»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«无实皆可推»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«通而不封»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«四盾判真伪»",
+          "kind": "theorem",
+          "axioms": []
+        }
+      ],
+      "axiom_dependencies": {
+        "Daoli.Native.«闭之及»": [],
+        "Daoli.Native.«闭即所闭»": [],
+        "Daoli.Native.«核即自守»": [],
+        "Daoli.Native.«核为至大守»": [],
+        "Daoli.Native.«核即全步守»": [],
+        "Daoli.Native.«闭不推»": [],
+        "Daoli.Native.«同盲不可两全»": [],
+        "Daoli.Native.«同盲三判»": [],
+        "Daoli.Native.«闭证即标闭»": [],
+        "Daoli.Native.«拟确即分同»": [],
+        "Daoli.Native.«宽界必分盲»": [],
+        "Daoli.Native.«错局无全序»": [],
+        "Daoli.Native.«限秩必同»": [],
+        "Daoli.Native.«移遗不言»": [],
+        "Daoli.Native.«自指无全言»": [],
+        "Daoli.Native.«限态不尽异»": [],
+        "Daoli.Native.«步储补耗衡»": [],
+        "Daoli.Native.«偶环中和守核»": [],
+        "Daoli.Native.«闭核合一»": [],
+        "Daoli.Native.«窗验不证全»": [],
+        "Daoli.Native.«窗验无常证»": [],
+        "Daoli.Native.«独不推义»": [],
+        "Daoli.Native.«四盲合一»": [],
+        "Daoli.Native.«验独并锁»": [],
+        "Daoli.Native.«察转早于三限»": [],
+        "Daoli.Native.«撤接保返»": [],
+        "Daoli.Native.«返大于守»": [],
+        "Daoli.Native.«复耗必外补»": [],
+        "Daoli.Native.«并溃序守»": [],
+        "Daoli.Native.«中界在粗细间»": [],
+        "Daoli.Native.«常律二限步»": [],
+        "Daoli.Native.«私探破伪»": [],
+        "Daoli.Native.«借复守核»": [],
+        "Daoli.Native.«二步逾一步»": [],
+        "Daoli.Native.«谬证无全合»": [],
+        "Daoli.Native.«及尽即自证»": [],
+        "Daoli.Native.«裕足开界无封»": [],
+        "Daoli.Native.«码易律不异»": [],
+        "Daoli.Native.«无实皆可推»": [],
+        "Daoli.Native.«通而不封»": [],
+        "Daoli.Native.«四盾判真伪»": []
+      }
+    },
+    {
+      "module": "DaoliNativePeriphery",
+      "theorems": 10,
+      "declarations": [
+        {
+          "name": "Daoli.NativePeriphery.«正渠不增距»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«非易孤不可传»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«对易即相通»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«非易实证»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«无差确可挽»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«险差即熵»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«潜即熵差»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«趋拐缓升»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«小耦环守核»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«逾耦环必逸»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "axiom_dependencies": {
+        "Daoli.NativePeriphery.«正渠不增距»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«非易孤不可传»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«对易即相通»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«非易实证»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«无差确可挽»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«险差即熵»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«潜即熵差»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«趋拐缓升»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«小耦环守核»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«逾耦环必逸»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "DaoliNativeSynthesis",
+      "theorems": 10,
+      "declarations": [
+        {
+          "name": "Daoli.NativeSynthesis.«守信即有策»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«余足探乃守»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«自复即共衡»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«单偏止多偏»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«折足自协»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«正鞅随限误»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«止时下界熵»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«势障限穿率»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«协步界守核»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«逾步必逸»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "axiom_dependencies": {
+        "Daoli.NativeSynthesis.«守信即有策»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«余足探乃守»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«自复即共衡»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«单偏止多偏»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«折足自协»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«正鞅随限误»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«止时下界熵»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«势障限穿率»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«协步界守核»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«逾步必逸»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "DaoliL2",
+      "theorems": 61,
+      "declarations": [
+        {
+          "name": "Daoli.Native.«闭之及»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭即所闭»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«核即自守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«核为至大守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«核即全步守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭不推»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«同盲不可两全»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«同盲三判»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭证即标闭»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«拟确即分同»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«宽界必分盲»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«错局无全序»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«限秩必同»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«移遗不言»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«自指无全言»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«限态不尽异»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«步储补耗衡»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«偶环中和守核»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«闭核合一»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«窗验不证全»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«窗验无常证»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«独不推义»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«四盲合一»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«验独并锁»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«察转早于三限»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«撤接保返»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«返大于守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«复耗必外补»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«并溃序守»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«中界在粗细间»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«常律二限步»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«私探破伪»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«借复守核»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«二步逾一步»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«谬证无全合»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«及尽即自证»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«裕足开界无封»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«码易律不异»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«无实皆可推»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«通而不封»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.Native.«四盾判真伪»",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Daoli.NativePeriphery.«正渠不增距»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«非易孤不可传»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«对易即相通»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«非易实证»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«无差确可挽»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«险差即熵»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«潜即熵差»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«趋拐缓升»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«小耦环守核»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativePeriphery.«逾耦环必逸»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«守信即有策»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«余足探乃守»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«自复即共衡»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«单偏止多偏»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«折足自协»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«正鞅随限误»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«止时下界熵»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«势障限穿率»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«协步界守核»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Daoli.NativeSynthesis.«逾步必逸»",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "axiom_dependencies": {
+        "Daoli.Native.«闭之及»": [],
+        "Daoli.Native.«闭即所闭»": [],
+        "Daoli.Native.«核即自守»": [],
+        "Daoli.Native.«核为至大守»": [],
+        "Daoli.Native.«核即全步守»": [],
+        "Daoli.Native.«闭不推»": [],
+        "Daoli.Native.«同盲不可两全»": [],
+        "Daoli.Native.«同盲三判»": [],
+        "Daoli.Native.«闭证即标闭»": [],
+        "Daoli.Native.«拟确即分同»": [],
+        "Daoli.Native.«宽界必分盲»": [],
+        "Daoli.Native.«错局无全序»": [],
+        "Daoli.Native.«限秩必同»": [],
+        "Daoli.Native.«移遗不言»": [],
+        "Daoli.Native.«自指无全言»": [],
+        "Daoli.Native.«限态不尽异»": [],
+        "Daoli.Native.«步储补耗衡»": [],
+        "Daoli.Native.«偶环中和守核»": [],
+        "Daoli.Native.«闭核合一»": [],
+        "Daoli.Native.«窗验不证全»": [],
+        "Daoli.Native.«窗验无常证»": [],
+        "Daoli.Native.«独不推义»": [],
+        "Daoli.Native.«四盲合一»": [],
+        "Daoli.Native.«验独并锁»": [],
+        "Daoli.Native.«察转早于三限»": [],
+        "Daoli.Native.«撤接保返»": [],
+        "Daoli.Native.«返大于守»": [],
+        "Daoli.Native.«复耗必外补»": [],
+        "Daoli.Native.«并溃序守»": [],
+        "Daoli.Native.«中界在粗细间»": [],
+        "Daoli.Native.«常律二限步»": [],
+        "Daoli.Native.«私探破伪»": [],
+        "Daoli.Native.«借复守核»": [],
+        "Daoli.Native.«二步逾一步»": [],
+        "Daoli.Native.«谬证无全合»": [],
+        "Daoli.Native.«及尽即自证»": [],
+        "Daoli.Native.«裕足开界无封»": [],
+        "Daoli.Native.«码易律不异»": [],
+        "Daoli.Native.«无实皆可推»": [],
+        "Daoli.Native.«通而不封»": [],
+        "Daoli.Native.«四盾判真伪»": [],
+        "Daoli.NativePeriphery.«正渠不增距»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«非易孤不可传»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«对易即相通»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«非易实证»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«无差确可挽»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«险差即熵»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«潜即熵差»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«趋拐缓升»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«小耦环守核»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativePeriphery.«逾耦环必逸»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«守信即有策»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«余足探乃守»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«自复即共衡»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«单偏止多偏»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«折足自协»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«正鞅随限误»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«止时下界熵»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«势障限穿率»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«协步界守核»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Daoli.NativeSynthesis.«逾步必逸»": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
   "total_theorems": 61,
   "total_abbrevs_pinned": 58,
   "total_theorems_type_pinned": 17,
@@ -52,7 +1154,7 @@
       "theorems_type_pinned": 14,
       "mirrors_verified": 41,
       "unexpanders_roundtripped": 27,
-      "env_modules_count": 1202,
+      "env_modules_count": 1215,
       "env_decls_audited": 227,
       "authored_defs_closed": true,
       "separate_input_olean_audit": true,
@@ -128,7 +1230,7 @@
       "theorems_type_pinned": 1,
       "mirrors_verified": 10,
       "unexpanders_roundtripped": 13,
-      "env_modules_count": 5692,
+      "env_modules_count": 5693,
       "env_decls_audited": 85,
       "authored_defs_closed": true,
       "separate_input_olean_audit": true,

@@ -1346,11 +1346,58 @@ def run_check(write_receipt: bool) -> int:
             print(" -", e)
         return 1
 
+    now_utc = datetime.now(timezone.utc)
+    source_paths = {
+        "DaoliL2": "daoli-l2/DaoliNativeKernel.lean",
+        "DaoliNativeKernel": "daoli-l2/DaoliNativeKernel.lean",
+        "DaoliNativePeriphery": "daoli-l2/DaoliNativePeriphery.lean",
+        "DaoliNativeSynthesis": "daoli-l2/DaoliNativeSynthesis.lean",
+    }
+    source_sha256 = {
+        "DaoliL2": files_report["daoli-l2/DaoliNativeKernel.lean"]["sha256"],
+        "DaoliNativeKernel": files_report["daoli-l2/DaoliNativeKernel.lean"]["sha256"],
+        "DaoliNativePeriphery": files_report["daoli-l2/DaoliNativePeriphery.lean"]["sha256"],
+        "DaoliNativeSynthesis": files_report["daoli-l2/DaoliNativeSynthesis.lean"]["sha256"],
+    }
+    module_entries: list[dict] = []
+    all_decls: list[dict] = []
+    all_ax: dict[str, list[str]] = {}
+    for rel_path, rep in files_report.items():
+        mod_stem = Path(rel_path).stem
+        ns_pref = rep["namespace"]
+        mod_decls: list[dict] = []
+        mod_ax: dict[str, list[str]] = {}
+        for thm, axs in rep["axioms"].items():
+            fqn = f"{ns_pref}.«{thm}»"
+            mod_decls.append({"name": fqn, "kind": "theorem", "axioms": axs})
+            mod_ax[fqn] = axs
+            all_decls.append({"name": fqn, "kind": "theorem", "axioms": axs})
+            all_ax[fqn] = axs
+        module_entries.append({
+            "module": mod_stem,
+            "theorems": rep["theorem_count"],
+            "declarations": mod_decls,
+            "axiom_dependencies": mod_ax,
+        })
+    module_entries.append({
+        "module": "DaoliL2",
+        "theorems": sum(v["theorem_count"] for v in files_report.values()),
+        "declarations": all_decls,
+        "axiom_dependencies": all_ax,
+    })
+
     receipt = {
         "schema_version": "1.4.0",
+        "package": "DaoliL2",
+        "bridge_module": "DaoliL2",
+        "toolchain": "leanprover/lean4:v4.30.0-rc2",
         "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
         "status": "passed",
-        "verified_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "utc": now_utc.strftime("%Y%m%dT%H%M%S.%fZ"),
+        "verified_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source_paths": source_paths,
+        "source_sha256": source_sha256,
+        "modules": module_entries,
         "total_theorems": sum(v["theorem_count"] for v in files_report.values()),
         "total_abbrevs_pinned": sum(v["abbrevs_pinned"] for v in files_report.values()),
         "total_theorems_type_pinned": sum(v["theorems_type_pinned"] for v in files_report.values()),
@@ -2059,11 +2106,26 @@ def run_compiler_target_check(write_receipt: bool) -> int:
             consumers.append("DSL")
 
         if write_receipt:
+            now_utc = datetime.now(timezone.utc)
+            source_paths = {
+                mod: f"compiler-target/{rel.as_posix()}"
+                for mod, (rel, _) in sources.items()
+            }
+            source_sha256 = {
+                mod: reports[mod]["source_sha256"]
+                for mod in sources
+            }
             receipt = {
                 "schema": "daoli.compiler-target-verification.v1",
+                "package": "CompilerTarget",
+                "bridge_module": "CompilerTarget",
+                "toolchain": "leanprover/lean4:v4.30.0-rc2",
                 "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-                "verified_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "utc": now_utc.strftime("%Y%m%dT%H%M%S.%fZ"),
+                "verified_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "status": "passed",
+                "source_paths": source_paths,
+                "source_sha256": source_sha256,
                 "modules": reports,
                 "mirrors": {n: e for n, e, _, _ in CT_API},
                 "consumers": consumers,
@@ -2100,11 +2162,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check-compiler-target", action="store_true",
                         help="Run the isolated CompilerTarget / Periphery / Way / DaoliDSL 3-layer audit")
     parser.add_argument("--write-receipt", action="store_true",
-                        help="Write the verification JSON receipt for the selected mode")
+                        help="Write the verification JSON receipt for the selected mode (default for DaoliL2 unless --check-only)")
+    parser.add_argument("--check-only", action="store_true",
+                        help="Verify without overwriting daoli-native-verification.json")
     args = parser.parse_args(argv)
     if args.check_compiler_target:
         return run_compiler_target_check(write_receipt=args.write_receipt)
-    return run_check(write_receipt=args.write_receipt)
+    return run_check(write_receipt=args.write_receipt or not args.check_only)
 
 
 if __name__ == "__main__":

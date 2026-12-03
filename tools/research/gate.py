@@ -73,7 +73,7 @@ QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[�
 
 # The repository's areas. A changed path outside all of them (a new top-level area) is placed by no rule, so it
 # selects every check until a rule says what reads it.
-AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'drafts/**', 'experiments/**', 'output/**', 'sources/**', 'theories/**',
+AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'drafts/**', 'experiments/**', 'output/**', 'papers/**', 'sources/**', 'theories/**',
          'tools/**', 'worldbuilding/**')
 
 
@@ -262,6 +262,7 @@ TESTS = {
                      '_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SESSION-OUTCOME-SNAPSHOT.json',
                      '_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SESSION-PROOF-OVERLAP.json'),
     'test_law_families': (),
+    'test_lean_manifest_sync': (LEAN + '/lakefile.toml', LEAN + '/lean-architecture.json', LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
     'test_links': (),
     'test_map_sheet': ('tools/research/map_sheet.html', 'theories/becoming/results/map/**',
                        'theories/becoming/results/atlas/entries/dynamics.json', DATA + 'tests.json',

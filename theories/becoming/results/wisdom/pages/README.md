@@ -4,6 +4,24 @@
 
 One page per law that sayings in some language and system of thought bear on, most independent lines first. Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md); where the laws stop short of the wisdom, across the whole store, on [another](frontier.md).
 
+## Curated wisdoms (Stage 3)
+
+Each pattern names its case laws once (links to `results/records/`, never copying law statements); `standing` is computed from verified cases and second-reader acceptance, never typed.
+
+| Wisdom | Standing | Case laws | Independent lines | Languages | Links |
+|---|---|---:|---:|---:|---:|
+| [Passing wisdom and structure on (传承与继起)](w-passing-on.md) | `in-part` | 6 | 43 | 10 | 49 |
+| [Judging together (兼听共判)](w-judging-together.md) | `in-part` | 5 | 39 | 9 | 42 |
+| [Ruin and time (余地与时间)](w-ruin-and-time.md) | `in-part` | 7 | 35 | 8 | 36 |
+| [Reversal at an extreme (物极必反)](w-reversal.md) | `in-part` | 6 | 33 | 7 | 43 |
+| [Measure and knowing when to stop (中节与知止)](w-measure.md) | `in-part` | 6 | 26 | 8 | 26 |
+| [Repair and forgiveness after a breach (修补与恕道)](w-repair.md) | `in-part` | 6 | 25 | 9 | 28 |
+| [Ending and letting go (终局与日损放手)](dt-ending-and-letting-go.md) | `in-part` | 3 | 8 | 4 | 10 |
+| [Practical wisdom: rule and weighing (经权与时中)](dt-practical-wisdom.md) | `in-part` | 3 | 7 | 4 | 7 |
+| [Flourishing beyond mere continuing (生生与超越单纯延续)](dt-flourishing-beyond-continuing.md) | `in-part` | 3 | 4 | 2 | 8 |
+
+## Wisdoms by law
+
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|
 | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 45 | 13 | 28 | 61 |
