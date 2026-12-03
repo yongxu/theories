@@ -210,8 +210,8 @@ def verify_markdown_links(path: Path) -> int:
     return count
 
 
-def _leading_columns(line: str) -> tuple[int, str]:
-    col = 0
+def _leading_columns(line: str, start_col: int = 0) -> tuple[int, str]:
+    col = start_col
     i = 0
     while i < len(line):
         ch = line[i]
@@ -223,46 +223,96 @@ def _leading_columns(line: str) -> tuple[int, str]:
             i += 1
         else:
             break
-    return col, line[i:]
+    return col - start_col, line[i:]
 
 
-def _strip_bq_prefixes(line: str) -> tuple[int, str]:
-    depth = 0
-    rest = line
-    while True:
-        col, after = _leading_columns(rest)
-        if col <= 3 and after.startswith('>'):
-            depth += 1
-            after_gt = after[1:]
-            if after_gt.startswith(' '):
-                rest = after_gt[1:]
-            elif after_gt.startswith('\t'):
-                # In CommonMark, a tab after '>' advances to the next 4-column stop;
-                # the optional space consumes 1 column, leaving remaining spaces.
-                gt_col = col + 1
-                next_stop = (gt_col // 4 + 1) * 4
-                rem = max(0, next_stop - gt_col - 1)
-                rest = (' ' * rem) + after_gt[1:]
-            else:
-                rest = after_gt
-            continue
-        return depth, rest
+def _consume_columns(line: str, req: int, start_col: int = 0) -> tuple[bool, str, int]:
+    col = start_col
+    target = start_col + req
+    i = 0
+    while i < len(line) and col < target:
+        ch = line[i]
+        if ch == ' ':
+            col += 1
+            i += 1
+        elif ch == '\t':
+            next_col = (col // 4 + 1) * 4
+            if next_col > target:
+                return True, (' ' * (next_col - target)) + line[i + 1:], target
+            col = next_col
+            i += 1
+        else:
+            return False, line, start_col
+    return col >= target, line[i:], target
 
 
-def _scan_inline(text: str, in_comment: bool = False) -> tuple[str, list[tuple[int, int]], bool]:
+def _consume_one_bq(line: str, start_col: int = 0) -> tuple[bool, str, int]:
+    rel_col, after = _leading_columns(line, start_col)
+    if rel_col <= 3 and after.startswith('>'):
+        gt_col = start_col + rel_col + 1
+        after_gt = after[1:]
+        if after_gt.startswith(' '):
+            return True, after_gt[1:], gt_col + 1
+        if after_gt.startswith('\t'):
+            next_stop = (gt_col // 4 + 1) * 4
+            rem = max(0, next_stop - gt_col - 1)
+            return True, (' ' * rem) + after_gt[1:], gt_col + 1
+        return True, after_gt, gt_col
+    return False, line, start_col
+
+
+def _consume_one_list(line: str, start_col: int = 0) -> tuple[bool, int, str, int]:
+    rel_col, after = _leading_columns(line, start_col)
+    if rel_col > 3:
+        return False, 0, line, start_col
+    m = re.match(r'^([-+*]|\d{1,9}[.)])([ \t]+|$)', after)
+    if not m:
+        return False, 0, line, start_col
+    marker = m.group(1)
+    sep = m.group(2)
+    rest = after[m.end():]
+    marker_end_abs = start_col + rel_col + len(marker)
+    if not sep or not rest:
+        req = rel_col + len(marker) + 1
+        return True, req, rest, start_col + req
+    c = marker_end_abs
+    for ch in sep:
+        c = (c // 4 + 1) * 4 if ch == '\t' else c + 1
+    sep_cols = c - marker_end_abs
+    if sep_cols >= 5:
+        req = rel_col + len(marker) + 1
+        return True, req, (' ' * (sep_cols - 1)) + rest, start_col + req
+    req = c - start_col
+    return True, req, rest, c
+
+
+HTML_BLOCK_TYPE1_OPEN = re.compile(r'^<(?:pre|script|style|textarea)(?:[\s>]|$)', re.I)
+HTML_BLOCK_TYPE1_CLOSE = re.compile(r'</(?:pre|script|style|textarea)>', re.I)
+HTML_BLOCK_TYPE6_OPEN = re.compile(
+    r'^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|'
+    r'dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|'
+    r'h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|'
+    r'optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)'
+    r'(?:[\s/>]|$)',
+    re.I,
+)
+HTML_BLOCK_TYPE7_OPEN = re.compile(
+    r'^<(?:[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"\'=<>`]+|\'[^\']*\'|"[^"]*"))?)*\s*/?|'
+    r'/[A-Za-z][A-Za-z0-9-]*\s*)>[ \t]*$'
+)
+INLINE_HTML_TAG = re.compile(
+    r'<(?:[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"\'=<>`]+|\'[^\']*\'|"[^"]*"))?)*\s*/?|'
+    r'/[A-Za-z][A-Za-z0-9-]*\s*|\?[\s\S]*?\?|![A-Za-z][^>]*|!\[CDATA\[[\s\S]*?\]\]|[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*)>'
+)
+
+
+def _scan_inline(text: str) -> tuple[str, list[tuple[int, int]], bool]:
     out: list[str] = []
     spans: list[tuple[int, int]] = []
     out_len = 0
     i = 0
     n = len(text)
     while i < n:
-        if in_comment:
-            end = text.find('-->', i)
-            if end == -1:
-                return ''.join(out), spans, True
-            i = end + 3
-            in_comment = False
-            continue
         if text[i] == '\\' and i + 1 < n:
             chunk = text[i:i + 2]
             out.append(chunk)
@@ -297,13 +347,28 @@ def _scan_inline(text: str, in_comment: bool = False) -> tuple[str, list[tuple[i
             i = j
             continue
         if text.startswith('<!--', i):
-            in_comment = True
-            i += 4
+            end = text.find('-->', i + 4)
+            if end == -1:
+                return ''.join(out), spans, True
+            # Replace comment with a non-empty boundary sentinel so deleting a comment
+            # can never splice adjacent tokens into a valid Markdown link or hex digest.
+            out.append('\x00')
+            out_len += 1
+            i = end + 3
             continue
+        if text[i] == '<':
+            m_tag = INLINE_HTML_TAG.match(text, i)
+            if m_tag:
+                chunk = m_tag.group(0)
+                out.append(chunk)
+                spans.append((out_len, out_len + len(chunk)))
+                out_len += len(chunk)
+                i = m_tag.end()
+                continue
         out.append(text[i])
         out_len += 1
         i += 1
-    return ''.join(out), spans, in_comment
+    return ''.join(out), spans, False
 
 
 def _is_unescaped_link_start(text: str, pos: int) -> bool:
@@ -331,85 +396,208 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
     s0_prose_blocks: list[tuple[str, list[tuple[int, int]]]] = []
     in_s0 = False
     found_s0 = 0
-    in_comment = False
+    in_html_comment = False
+    html_block_type = 0
+    html_block_depth = 0
     fence_char = ''
     fence_len = 0
-    fence_bq_depth = 0
+    fence_depth = 0
+    containers: list[tuple[str, int]] = []
     para_lines: list[str] = []
-    para_bq_depth = 0
     para_can_be_setext = False
-    in_list_item = False
 
     def flush_para() -> None:
-        nonlocal in_comment, para_lines, para_can_be_setext
+        nonlocal in_html_comment, para_lines, para_can_be_setext
         if not para_lines:
             return
         raw_para = '\n'.join(para_lines)
         para_lines = []
         para_can_be_setext = False
-        vis, spans, in_comment = _scan_inline(raw_para, in_comment)
+        vis, spans, unclosed = _scan_inline(raw_para)
+        if unclosed:
+            in_html_comment = True
         if in_s0 and vis.strip():
             s0_all_lines.append(vis)
             s0_prose_blocks.append((vis, spans))
 
     for raw_line in lines:
-        if in_comment:
-            end = raw_line.find('-->')
-            if end == -1:
-                continue
-            in_comment = False
-            raw_line = raw_line[end + 3:]
-            if not raw_line.strip():
-                continue
-
-        bq_depth, inner = _strip_bq_prefixes(raw_line)
-        indent_cols, stripped = _leading_columns(inner)
-
-        if fence_char:
-            if bq_depth < fence_bq_depth:
-                fence_char, fence_len, fence_bq_depth = '', 0, 0
-            else:
-                if indent_cols <= 3 and re.fullmatch(rf'{re.escape(fence_char)}{{{fence_len},}}[ \t]*', stripped):
-                    fence_char, fence_len, fence_bq_depth = '', 0, 0
+        if in_html_comment:
+            end_pos = raw_line.find('-->')
+            if end_pos != -1:
+                in_html_comment = False
                 if in_s0:
-                    s0_all_lines.append(inner)
-                continue
-
-        if not stripped:
-            flush_para()
-            in_list_item = False
+                    s0_all_lines.append(raw_line[end_pos + 3:])
             continue
 
-        if para_lines and bq_depth != para_bq_depth:
-            flush_para()
-            if in_comment:
+        # Match active containers up to active leaf block depth or all open containers.
+        if fence_char:
+            max_match = fence_depth
+        elif html_block_type:
+            max_match = html_block_depth
+        else:
+            max_match = len(containers)
+        rest = raw_line
+        cur_col = 0
+        matched = 0
+        for kind, req in containers[:max_match]:
+            if kind == 'bq':
+                ok, rest, cur_col = _consume_one_bq(rest, cur_col)
+                if not ok:
+                    break
+                matched += 1
+            else:
+                if not rest.strip():
+                    matched += 1
+                    rest = ''
+                    cur_col += req
+                else:
+                    ok, rest, cur_col = _consume_columns(rest, req, cur_col)
+                    if not ok:
+                        break
+                    matched += 1
+
+        if html_block_type:
+            if matched < html_block_depth:
+                html_block_type, html_block_depth = 0, 0
+                containers = containers[:matched]
+            elif html_block_type in (6, 7) and not rest.strip():
+                html_block_type, html_block_depth = 0, 0
+                containers = containers[:matched]
+                continue
+            else:
+                if in_s0:
+                    s0_all_lines.append(rest)
+                if (
+                    (html_block_type == 1 and HTML_BLOCK_TYPE1_CLOSE.search(rest))
+                    or (html_block_type == 3 and '?>' in rest)
+                    or (html_block_type == 4 and '>' in rest)
+                    or (html_block_type == 5 and ']]>' in rest)
+                ):
+                    html_block_type, html_block_depth = 0, 0
                 continue
 
+        if fence_char:
+            if matched < fence_depth:
+                fence_char, fence_len, fence_depth = '', 0, 0
+                containers = containers[:matched]
+            else:
+                col, stripped = _leading_columns(rest, cur_col)
+                if col <= 3 and re.fullmatch(rf'{re.escape(fence_char)}{{{fence_len},}}[ \t]*', stripped):
+                    fence_char, fence_len, fence_depth = '', 0, 0
+                if in_s0:
+                    s0_all_lines.append(rest)
+                continue
+
+        if not rest.strip():
+            flush_para()
+            containers = containers[:matched]
+            continue
+
+        if matched < len(containers):
+            flush_para()
+            containers = containers[:matched]
+            if in_html_comment:
+                continue
+
+        # Open any new containers (blockquotes / list items) on this line.
+        while True:
+            ok_bq, after_bq, next_col = _consume_one_bq(rest, cur_col)
+            if ok_bq:
+                flush_para()
+                if in_html_comment:
+                    break
+                containers.append(('bq', 0))
+                rest, cur_col = after_bq, next_col
+                continue
+            ok_list, req_indent, after_list, next_col = _consume_one_list(rest, cur_col)
+            if ok_list:
+                # In CommonMark, a list item can open on a fresh line or interrupt a paragraph
+                # (for unordered lists or ordered lists starting at 1 with content).
+                if not para_lines or not re.match(r'^\s*\d', rest) or (
+                    re.match(r'^\s*1[.)][ \t]+\S', rest) is not None
+                ):
+                    flush_para()
+                    if in_html_comment:
+                        break
+                    containers.append(('list', req_indent))
+                    rest, cur_col = after_list, next_col
+                    continue
+            break
+
+        if in_html_comment:
+            continue
+
+        if not rest.strip():
+            continue
+
+        indent_cols, stripped = _leading_columns(rest, cur_col)
+
+        # Indented code block (only when not continuing an open paragraph).
         if not para_lines and indent_cols >= 4:
             if in_s0:
-                s0_all_lines.append(inner)
+                s0_all_lines.append(rest)
             continue
 
         if indent_cols <= 3:
+            # CommonMark §4.6 HTML blocks (Types 1–7): Markdown links are not parsed inside them.
+            if stripped.startswith('<!--'):
+                flush_para()
+                if in_html_comment:
+                    continue
+                end_pos = stripped.find('-->')
+                if end_pos == -1:
+                    in_html_comment = True
+                elif in_s0:
+                    s0_all_lines.append(stripped[end_pos + 3:])
+                continue
+            new_html_type = 0
+            if HTML_BLOCK_TYPE1_OPEN.match(stripped):
+                new_html_type = 1
+            elif stripped.startswith('<?'):
+                new_html_type = 3
+            elif re.match(r'^<![A-Za-z]', stripped):
+                new_html_type = 4
+            elif stripped.startswith('<![CDATA['):
+                new_html_type = 5
+            elif HTML_BLOCK_TYPE6_OPEN.match(stripped):
+                new_html_type = 6
+            elif not para_lines and HTML_BLOCK_TYPE7_OPEN.match(stripped):
+                new_html_type = 7
+            if new_html_type:
+                flush_para()
+                if in_html_comment:
+                    continue
+                if in_s0:
+                    s0_all_lines.append(rest)
+                closes_same_line = (
+                    (new_html_type == 1 and HTML_BLOCK_TYPE1_CLOSE.search(stripped) is not None)
+                    or (new_html_type == 3 and '?>' in stripped)
+                    or (new_html_type == 4 and '>' in stripped)
+                    or (new_html_type == 5 and ']]>' in stripped)
+                )
+                if not closes_same_line:
+                    html_block_type, html_block_depth = new_html_type, len(containers)
+                continue
+
             m_bt = re.match(r'^(`{3,})[^`]*$', stripped)
             m_tl = re.match(r'^(~{3,})', stripped)
             m_fence = m_bt or m_tl
             if m_fence:
                 flush_para()
-                if in_comment:
+                if in_html_comment:
                     continue
-                fence_char, fence_len, fence_bq_depth = m_fence.group(1)[0], len(m_fence.group(1)), bq_depth
-                in_list_item = False
+                fence_char, fence_len, fence_depth = m_fence.group(1)[0], len(m_fence.group(1)), len(containers)
                 if in_s0:
-                    s0_all_lines.append(inner)
+                    s0_all_lines.append(rest)
                 continue
 
-            if bq_depth == 0 and para_lines and para_can_be_setext and re.fullmatch(r'(?:=+|-+)[ \t]*', stripped):
+            if not containers and para_lines and para_can_be_setext and re.fullmatch(r'(?:=+|-+)[ \t]*', stripped):
                 raw_title = '\n'.join(para_lines)
                 para_lines = []
                 para_can_be_setext = False
-                vis_title, _, in_comment = _scan_inline(raw_title, False)
-                if in_comment:
+                vis_title, _, unclosed = _scan_inline(raw_title)
+                if unclosed:
+                    in_html_comment = True
                     continue
                 level = 1 if stripped.startswith('=') else 2
                 title = ' '.join(vis_title.split())
@@ -424,11 +612,12 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
             m_atx = re.match(r'^(#{1,6})(?:[ \t]+(.*)|[ \t]*$)', stripped)
             if m_atx:
                 flush_para()
-                if in_comment:
+                if in_html_comment:
                     continue
-                in_list_item = False
-                vis_head, _, in_comment = _scan_inline(stripped, False)
-                if bq_depth == 0:
+                vis_head, _, unclosed = _scan_inline(stripped)
+                if unclosed:
+                    in_html_comment = True
+                if not containers:
                     level = len(m_atx.group(1))
                     m_vh = re.match(r'^#{1,6}(?:[ \t]+(.*)|[ \t]*$)', vis_head.strip())
                     title = (m_vh.group(1) or '').strip() if m_vh else ''
@@ -446,30 +635,18 @@ def extract_visible_section_0(markdown_text: str) -> tuple[list[tuple[str, list[
 
             if re.fullmatch(r'(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})', stripped):
                 flush_para()
-                if in_comment:
+                if in_html_comment:
                     continue
-                in_list_item = False
                 if in_s0:
-                    s0_all_lines.append(inner)
-                continue
-
-            if re.match(r'^(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)', stripped):
-                flush_para()
-                if in_comment:
-                    continue
-                in_list_item = True
-                para_bq_depth = bq_depth
-                para_can_be_setext = False
-                para_lines.append(inner)
+                    s0_all_lines.append(rest)
                 continue
 
         if not para_lines:
-            para_bq_depth = bq_depth
-            para_can_be_setext = (bq_depth == 0 and not in_list_item)
-        para_lines.append(inner)
+            para_can_be_setext = (len(containers) == 0)
+        para_lines.append(rest)
 
     flush_para()
-    require(not in_comment, 'Unclosed HTML comment in manuscript')
+    require(not in_html_comment, 'Unclosed HTML comment in manuscript')
     require(found_s0 == 1, 'Paper §0 section missing or duplicated')
     return s0_prose_blocks, '\n'.join(s0_all_lines)
 

@@ -132,8 +132,19 @@ class CitationTests(unittest.TestCase):
         indented_code_block = raw.replace(stmt, f'\n\n    {stmt}\n\n', 1)
         space_tab_code_block = raw.replace(stmt, f'\n\n \t{stmt}\n\n', 1)
         bq_fenced_code_block = raw.replace(stmt, f'\n\n> ```\n> {stmt}\n> ```\n\n', 1)
+        bq_nested_fence_marker = raw.replace(stmt, f'\n\n> ~~~\n> > ~~~\n> {stmt}\n> ~~~\n\n', 1)
+        list_fence_code_block = raw.replace(stmt, f'\n\n- ~~~\n  {stmt}\n  ~~~\n\n', 1)
         multiline_code_span = raw.replace(stmt, f'``前缀\n{stmt}\n后缀``', 1)
         escaped_link_bracket = raw.replace(stmt, '\\' + stmt, 1)
+        comment_spliced_link = raw.replace(
+            f'[既有机检收据](../../{vc.RECEIPT_REL})',
+            f'[既有机检收据]<!-- annotation -->(../../{vc.RECEIPT_REL})',
+            1,
+        )
+        html_block_receipt = raw.replace(stmt, f'\n\n<pre>\n{stmt}\n</pre>\n\n', 1)
+        html_attr_receipt = raw.replace(stmt, f'<span title="{stmt}">x</span>', 1)
+        block_comment_before_receipt = raw.replace(stmt, f'示例 `前\n<!--\n后` 文本。\n{stmt}\n-->', 1)
+        block_comment_after_backtick = raw + '\n示例 `前\n<!--\n后` 文本。\n'
         duplicate_conflict = raw.replace(stmt, f'{stmt}；另一版本：{bad_stmt}', 1)
         mixed_case_hex = raw.replace(stmt, f'{stmt}（冲突摘要 {"Ab" * 32}）', 1)
         cjk_adjacent_hex = raw.replace(stmt, f'{stmt}（冲突摘要{"f" * 64}）', 1)
@@ -148,8 +159,15 @@ class CitationTests(unittest.TestCase):
             ('indented_code_block_in_s0', indented_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('space_tab_code_block_in_s0', space_tab_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('blockquote_fenced_code_in_s0', bq_fenced_code_block, 'Paper §0 receipt SHA-256 mismatch'),
+            ('blockquote_nested_fence_marker_in_s0', bq_nested_fence_marker, 'Paper §0 receipt SHA-256 mismatch'),
+            ('list_marker_fenced_code_in_s0', list_fence_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('multiline_code_span_in_s0', multiline_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('escaped_link_bracket_in_s0', escaped_link_bracket, 'Paper §0 receipt SHA-256 mismatch'),
+            ('comment_spliced_link_in_s0', comment_spliced_link, 'Paper §0 receipt SHA-256 mismatch'),
+            ('html_block_pre_receipt_in_s0', html_block_receipt, 'Paper §0 receipt SHA-256 mismatch'),
+            ('html_attr_receipt_in_s0', html_attr_receipt, 'Paper §0 receipt SHA-256 mismatch'),
+            ('block_comment_swallows_receipt_in_s0', block_comment_before_receipt, 'Paper §0 receipt SHA-256 mismatch'),
+            ('block_comment_interrupts_backtick', block_comment_after_backtick, 'Unclosed HTML comment in manuscript'),
             ('conflicting_duplicate_in_s0', duplicate_conflict, 'Paper §0 receipt SHA-256 mismatch'),
             ('mixed_case_hex_in_s0', mixed_case_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
             ('cjk_adjacent_hex_in_s0', cjk_adjacent_hex, 'Unexpected or conflicting SHA-256 digest in Paper §0'),
@@ -168,9 +186,10 @@ class CitationTests(unittest.TestCase):
                             vc.verify()
         for label, suffix in (
             ('fenced_literal_comment_opener', '\n```html\n<!-- literal\n```\n'),
-            ('indented_literal_comment_opener', '\n\n    <!-- literal\n'),
+            ('indented_literal_comment_opener', '\n\n附录：\n\n    <!-- literal\n'),
+            ('list_nested_indented_literal_comment_opener', '\n\n        <!-- literal\n'),
             ('inline_literal_comment_opener', '\n示例 `<!--` 文本。\n'),
-            ('multiline_inline_literal_comment_opener', '\n示例 `前\n<!--\n后` 文本。\n'),
+            ('multiline_inline_literal_comment_opener', '\n示例 `前\n文字 <!--\n后` 文本。\n'),
         ):
             with self.subTest(case=label):
                 with tempfile.TemporaryDirectory() as td:

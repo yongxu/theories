@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor — §0 inline/container parser hardening only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 7 referee verdict and the §0 parser hardening prepared for Round 8; a Round 8 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 8 decision (`f6d1e47b28`) was **REVISE** (0 Critical, 3 Moderate — CommonMark block/container/comment-boundary hardening in `verify_citations.py` only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 8 referee verdict and the CommonMark parser hardening prepared for Round 9; a Round 9 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -243,6 +243,31 @@ All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `REA
 | `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
 | `test_verify_citations.py` | `fac54daa997863f52ae86a97865b752aa838592b9e049f86c87106b3935e4f58` |
 | `verify_citations.py` | `36fef79f7f4f8217c3c659dd4802cf5a969aa7a478a785b34856817a229495fa` |
+| `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
+| `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
+| `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 8 — REVISE (`f6d1e47b28`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026. Local run log `/Users/ren/.cache/cx/runs/20261204-034020-64954` contains the referee decision in `last.md`. Zero Critical findings; committed manuscript, all 112 relative links, all 14 citation tests, and all eight snapshot hashes were verified. Three Moderate CommonMark-conformance findings remained in `verify_citations.py` / `test_verify_citations.py` and are closed for Round 9 (zero changes to `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, or `README.md`):
+
+### Findings closed for Round 9
+
+1. **Moderate 1 — CommonMark §4.6 Type 1–7 HTML blocks before inline spans.** `extract_visible_section_0` ([verify_citations.py:L393-L651](../verify_citations.py#L393-L651)) recognizes CommonMark Type 2 HTML comment blocks (`<!--` at line start, `indent ≤ 3`) and HTML blocks Types 1 & 3–7 (`<pre>`, `<div>`, `<![CDATA[`, etc.) at block level before paragraph inline resolution, so `<!--` at the start of a line interrupts an unmatched backtick rather than being absorbed into a code span. [test_verify_citations.py:L146-L200](../test_verify_citations.py#L146-L200) keeps `<!--` at line start as rejection cases (`block_comment_swallows_receipt_in_s0`, `block_comment_interrupts_backtick`) and tests `文字 <!--` on a continuation line as the positive multiline inline code fixture.
+2. **Moderate 2 — Non-splicing comment sentinel & inline HTML tag spans.** `_scan_inline` ([verify_citations.py:L309-L371](../verify_citations.py#L309-L371)) replaces inline `<!-- ... -->` comments with a `\x00` boundary sentinel instead of `""` (preventing comment deletion from splicing `]` and `(` into a fake link) and records inline HTML tags/autolinks in `spans` (preventing links inside tag attributes from matching prose). Both `comment_spliced_link_in_s0` and `html_attr_receipt_in_s0` (plus `html_block_pre_receipt_in_s0`) are covered in [test_verify_citations.py:L140-L185](../test_verify_citations.py#L140-L185).
+3. **Moderate 3 — Container-stack tracking for blockquotes, lists, nested fences, and absolute-column tab stops.** `_leading_columns`, `_consume_columns`, `_consume_one_bq`, and `_consume_one_list` ([verify_citations.py:L213-L286](../verify_citations.py#L213-L286)) track active containers (`bq` / `list`) with absolute-column 4-stop tab expansion and match open fences strictly at `fence_depth`, so `- ~~~` opens a list-nested fence and `> > ~~~` inside a depth-1 `> ~~~` fence stays literal code rather than closing the fence. Both `blockquote_nested_fence_marker_in_s0` and `list_marker_fenced_code_in_s0` (plus top-level and list-nested indented literal `<!--` fixtures) are covered in [test_verify_citations.py:L134-L200](../test_verify_citations.py#L134-L200).
+
+## Round 9 verification & SHA-256 snapshot
+
+All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `README.md` are byte-identical to Round 4 (`573ca5f8ea`). Both citation gates (`--strict-lines` and `--gate`), all 14 `-O` citation tests (covering 22 negative and 5 positive §0 cases), the 4-file AST check (`bare_asserts=0; files=4`), and `git diff --check` exited `0`.
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `39c27f6945bb6d17b8525b7e3a3d11f865c4878e8aded6efc66fdf9aebcda5a0` |
+| `citations.json` | `46bd729b94b8bd3ab91cd960874a14a540142b188ca3cb966e691034ff03856b` |
+| `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
+| `test_verify_citations.py` | `3af61e23dd6c50c717eec44d3264a98637c684585ddd5fe9bfd734a2ad66fc95` |
+| `verify_citations.py` | `70b3c59a72bc3ebf11c2dc898169670d1868aff72b5087f2e95841cb6fb97354` |
 | `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
 | `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
