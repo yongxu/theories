@@ -4,7 +4,7 @@ use crate::{json::Value as V, Result};
 use daoli_kernel::{
     Term as T, RoleSlot as R, Level, DeclInput, InductiveInput, CtorInput,
     Totality, TaintEffect as E, CertBundle, KernelBudget, encode_dcert,
-    verify_dcert,
+    verify_dcert_against_goal_bundle,
 };
 fn pi(a: T, b: T) -> T { T::pi_clean(R::Value, a, b) }
 fn lam(a: T, b: T) -> T { T::lam_clean(R::Value, a, b) }
@@ -125,8 +125,6 @@ pub fn modal(n: usize, edges: &[(usize, usize)], p: &[bool])
     let bytes =
         encode_dcert(&bundle,
                     &mut KernelBudget::default()).map_err(|_| "E-CERT:ENCODE")?;
-    verify_dcert(&bytes, &root_ty, &E::clean_s1(),
-                &mut KernelBudget::default()).map_err(|_| "E-CERT:REPLAY")?;
     // Goal bundle is independently decoded by the ABI; its root type binds this exact table.
     let mut goal_bundle = bundle.clone();
     if let Some(DeclInput::Thm { proof, .. }) = goal_bundle.decls.last_mut() {
@@ -135,6 +133,7 @@ pub fn modal(n: usize, edges: &[(usize, usize)], p: &[bool])
     let goal =
         encode_dcert(&goal_bundle,
                     &mut KernelBudget::default()).map_err(|_| "E-CERT:ENCODE")?;
+    verify_dcert_against_goal_bundle(&bytes, &goal, &mut KernelBudget::default()).map_err(|_| "E-CERT:REPLAY")?;
     let table =
         p.iter().enumerate().map(|(i, b)|
                         format!("| {i} => {}",if
@@ -204,14 +203,7 @@ mod binding_tests {
                 let p = [bits & 1 != 0, bits & 2 != 0];
                 if e.iter().any(|&(a, b)| p[a] && !p[b]) {
                     let c = modal(2, &e, &p).unwrap();
-                    let (other, _) =
-                        daoli_kernel::decode_dcert(&c.goal,
-                                &mut KernelBudget::default()).unwrap();
-                    let goal = other.decls.last().unwrap();
-                    if let DeclInput::Thm { ty, .. } = goal {
-                        verify_dcert(&c.certificate, ty, &E::clean_s1(),
-                                &mut KernelBudget::default()).unwrap();
-                    }
+                    verify_dcert_against_goal_bundle(&c.certificate, &c.goal, &mut KernelBudget::default()).unwrap();
                     count += 1;
                 }
             }
@@ -219,12 +211,6 @@ mod binding_tests {
         assert_eq!(count,16);
         let a = modal(3, &[(0, 1)], &[true, false, false]).unwrap();
         let bb = modal(3, &[(0, 2)], &[true, false, false]).unwrap();
-        let (other, _) =
-            daoli_kernel::decode_dcert(&bb.goal,
-                    &mut KernelBudget::default()).unwrap();
-        if let DeclInput::Thm { ty, .. } = other.decls.last().unwrap() {
-            assert!(verify_dcert(&a.certificate,ty,&E::clean_s1(),&mut
-            KernelBudget::default()).is_err());
-        } else { panic!("root theorem"); }
+        assert!(verify_dcert_against_goal_bundle(&a.certificate, &bb.goal, &mut KernelBudget::default()).is_err());
     }
 }

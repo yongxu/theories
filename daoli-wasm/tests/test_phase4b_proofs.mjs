@@ -23,7 +23,7 @@ function verify(cert, goal) {
 function checkGoalBound(goal) {
   assert.equal(goal.subarray(0, 6).toString('ascii'), 'DCERT\x01');
   assert.equal(goal.readUInt32LE(6), 1);
-  assert.equal(goal.readUInt32LE(14), 1, 'one expected signature');
+  assert.ok(goal.readUInt32LE(14) >= 1, 'expected signature and vocabulary');
   assert.equal(goal[18], 2, 'theorem goal');
   assert.equal(goal.readUInt32LE(19), goal.readUInt32LE(10));
   const levelOffset = 27 + goal.readUInt32LE(23);

@@ -10,6 +10,7 @@ pub const FB4_OBSERVABLES: [&str; 4] =
 /// A transition run obtains observations from an explicit table. Monitoring and
 /// stepping share the same premise checks; neither can certify an eternal claim.
 pub fn execute(c: &V) -> Result<V> {
+    if c.str("mode") == Some("ville") { return ville(c); }
     if c.str("mode") == Some("run") {
         let transitions =
             c.at("transitions")?.array()?.iter().map(|v|
@@ -34,6 +35,38 @@ pub fn execute(c: &V) -> Result<V> {
         return Ok(out);
     }
     monitor(c)
+}
+
+/// On [0,1] the lab bets a fraction of the maximum nonnegative stake 1/mu0.
+fn ville(c: &V) -> Result<V> {
+    let one = Rat::integer(1);
+    let mu = Rat::from_value(c.at("mu0")?)?;
+    let alpha = Rat::from_value(c.at("alpha")?)?;
+    if mu.sign() <= 0 || mu > one || alpha.sign() <= 0 || alpha >= one {
+        return Err("E-VILLE:PARAMETERS");
+    }
+    let stake = match (c.get("bet_fraction"), c.get("coefficient")) {
+        (Some(f), None) => Rat::from_value(f)?.div(&mu)?,
+        (None, Some(k)) => Rat::from_value(k)?,
+        _ => return Err("E-VILLE:PARAMETERS"),
+    };
+    if stake.sign() < 0 || stake.mul(&mu) > one { return Err("E-VILLE:PARAMETERS"); }
+    let threshold = one.div(&alpha)?;
+    let mut wealth = one.clone();
+    let rows = c.at("observations")?.array()?;
+    let mut out = target_b::verdict(UNDECIDED);
+    for (step, row) in rows.iter().enumerate() {
+        let x = Rat::from_value(row)?;
+        if x.sign() < 0 || x > one { return Err("E-VILLE:OBSERVATION"); }
+        wealth = wealth.mul(&one.add(&stake.mul(&x.sub(&mu))));
+        if wealth >= threshold {
+            out = target_b::verdict(REFUTED);
+            out.insert("step", V::number(step));
+            break;
+        }
+    }
+    out.insert("wealth", wealth.wire());
+    Ok(out)
 }
 
 fn monitor(c: &V) -> Result<V> {

@@ -250,6 +250,7 @@ fn whnf_owned(
                                                     id,
                                                     &lvls,
                                                     &effs,
+                                                    &decl.declared_eff,
                                                     rec_prefix,
                                                     &margs,
                                                     cinfo.num_params,
@@ -299,6 +300,7 @@ fn build_rec_ih_callback(
     rec_id: ConstId,
     rec_lvls: &[Level],
     rec_effs: &[TaintEffect],
+    declared_eff: &TaintEffect,
     rec_prefix: &[Term],
     ctor_args: &[&Term],
     num_params: u32,
@@ -313,7 +315,7 @@ fn build_rec_ih_callback(
         // In `t`, `Var(kept_inner + 0)` is the LAST field before `rf.field_idx`, ...,
         // `Var(kept_inner + rf.field_idx + num_params - 1)` is `param_0`.
         let sub_count = (num_params + rf.field_idx) as usize;
-        t.rewrite_vars(kept_inner, budget, &|index, depth, budget| {
+        t.inst_levels_and_effs(rec_lvls, rec_effs, budget)?.rewrite_vars(kept_inner, budget, &|index, depth, budget| {
             if index < depth {
                 return Ok(Term::Var(index));
             }
@@ -348,12 +350,16 @@ fn build_rec_ih_callback(
         budget,
     )?;
 
-    for (b_idx, (role, dom_eff, _leff, dom)) in rf.binders.iter().enumerate().rev() {
+    let mut captures = declared_eff.subst_eff_vars(rec_effs)?;
+    for eff in rec_effs { captures = captures.join(eff)?; }
+    for (b_idx, (role, dom_eff, latent_eff, dom)) in rf.binders.iter().enumerate().rev() {
         let inst_dom = subst_prefix(dom, b_idx as u32, budget)?;
+        let domain = dom_eff.subst_eff_vars(rec_effs)?;
+        captures = captures.join(&domain)?.join(&latent_eff.subst_eff_vars(rec_effs)?)?;
         body = Term::Lam {
             role: *role,
-            dom_eff: dom_eff.clone(),
-            capture_eff: TaintEffect::clean_s1(),
+            dom_eff: domain,
+            capture_eff: captures.clone(),
             dom: Box::new(inst_dom),
             body: Box::new(body),
         };
@@ -485,22 +491,32 @@ fn is_def_eq_inner(
                             false
                         } else {
                             stack.push(EqFrame::PopCtx);
-                            stack.push(EqFrame::Check((**c1).clone(), (**c2).clone(), depth + 1));
+                            stack.push(EqFrame::Check(c1.clone_budgeted(budget)?, c2.clone_budgeted(budget)?, depth + 1));
                             stack.push(EqFrame::PushCtx(LocalEntry {
-                                ty: (**d1).clone(),
+                                ty: d1.clone_budgeted(budget)?,
                                 eff: de1.clone(),
                                 val: None,
                             }));
-                            stack.push(EqFrame::Check((**d1).clone(), (**d2).clone(), depth + 1));
+                            stack.push(EqFrame::Check(d1.clone_budgeted(budget)?, d2.clone_budgeted(budget)?, depth + 1));
                             true
                         }
                     }
                     // Eta compares the lambda body and the other term applied
                     // to the fresh bound variable, in their original order.
-                    (Term::Lam { dom_eff, dom, body, .. }, other)
-                    | (other, Term::Lam { dom_eff, dom, body, .. }) => {
+                    (Term::Lam { dom_eff, capture_eff, dom, body, .. }, other)
+                    | (other, Term::Lam { dom_eff, capture_eff, dom, body, .. }) => {
+                        let (other_ty, _) = infer_type_inner(env, ctx, other, depth + 1, budget)?;
+                        let other_ty = whnf_inner(env, ctx, &other_ty, depth + 1, budget)?;
+                        let Term::Pi { dom_eff: de, latent_eff: le, dom: other_dom, .. } = other_ty else {
+                            ctx.truncate(saved_len);
+                            return Ok(false);
+                        };
+                        if &de != dom_eff || &le != capture_eff || !is_def_eq_inner(env, ctx, dom, &other_dom, depth + 1, budget)? {
+                            ctx.truncate(saved_len);
+                            return Ok(false);
+                        }
                         let applied = Term::app(other.shift(1, 0, budget)?, Term::Var(0));
-                        let body = (**body).clone();
+                        let body = body.clone_budgeted(budget)?;
                         let (left, right) = if matches!(n1, Term::Lam { .. }) {
                             (body, applied)
                         } else {
@@ -509,7 +525,7 @@ fn is_def_eq_inner(
                         stack.push(EqFrame::PopCtx);
                         stack.push(EqFrame::Check(left, right, depth + 1));
                         stack.push(EqFrame::PushCtx(LocalEntry {
-                            ty: (**dom).clone(),
+                            ty: dom.clone_budgeted(budget)?,
                             eff: dom_eff.clone(),
                             val: None,
                         }));
@@ -983,4 +999,42 @@ pub fn check_closed_term(
         return Err(KernelError::ReadImport);
     }
     Ok(eff)
+}
+
+#[cfg(test)]
+mod callback_tests {
+    use super::*;
+    use crate::{CtorInput, DeclInput, InductiveInput};
+
+    #[test]
+    fn indexed_recursive_callback_instantiates_the_family_parameters() {
+        let mut budget = KernelBudget::default();
+        let u = Level::Param(0);
+        let effect = TaintEffect::eff_var(Stratum::S1,0);
+        let index = Term::Sort(u.clone());
+        let family = Term::const_with(1, vec![u.clone()], vec![effect.clone()]);
+        let indexed = Term::app(family, index.clone());
+        let recursive = Term::Pi {
+            role: RoleSlot::Value, dom_eff: effect.clone(), latent_eff: effect.clone(),
+            dom: Box::new(index), cod: Box::new(indexed.clone()),
+        };
+        let mut env = Env::new();
+        let upper = Level::succ(u);
+        env.add_decl(DeclInput::Inductive(InductiveInput {
+            id:1, name:"Tree".into(), level_params:1, eff_params:1, declared_eff:effect.clone(),
+            num_params:0, mutual_count:1, ty:Term::pi_clean(RoleSlot::Value,Term::Sort(upper.clone()),Term::Sort(upper)),
+            ctors:vec![CtorInput{id:2,name:"node".into(),ty:Term::pi_clean(RoleSlot::Value,recursive,indexed)}],
+            rec_id:3, rec_name:"Tree.rec".into(), level_constraints:vec![],
+        }), &mut budget).unwrap();
+        let DeclKind::Ctor(info) = &env.get(2).unwrap().kind else { unreachable!() };
+        let concrete = TaintEffect::s2([17].into());
+        let callback = build_rec_ih_callback(3, &[Level::one(),Level::Zero], &[concrete.clone()], &effect,
+            &[], &[&Term::var(0)],0,&info.rec_fields[0], &mut budget).unwrap();
+        let Term::Lam{dom,dom_eff,capture_eff,body,..}=callback else { panic!("callback") };
+        assert_eq!(*dom,Term::type0());
+        assert_eq!(dom_eff,concrete);
+        assert_eq!(capture_eff,concrete);
+        let (_, args) = body.unfold_apps(&mut budget).unwrap();
+        assert_eq!(args[0], &Term::type0());
+    }
 }

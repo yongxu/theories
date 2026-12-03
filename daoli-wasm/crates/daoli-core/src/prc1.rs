@@ -35,6 +35,8 @@ pub fn execute(c: &V) -> V {
                     s.starts_with("REJECTED_TAMPER:") ||
                 matches!(s,"UNMONITORED"|"CONE_BLIND_SPOT") {
             4
+        } else if s == "INVALID_INPUT" {
+            2
         } else if matches!(s,"REFUTED"|"CONTESTED_READING"|"OBSTRUCTED") {
             3
         } else { 0 };
@@ -93,22 +95,176 @@ fn static_check(c: &V) -> Result<()> {
     }
     Ok(())
 }
+fn observe(map: &V, state: &V) -> Result<V> {
+    if map.string() == Some("identity") { return Ok(state.clone()); }
+    if let V::Array(rows) = map { return rows.get(state.usize()?).cloned().ok_or("E-INDEX"); }
+    if let Some(field) = map.str("field") { return Ok(state.at(field)?.clone()); }
+    if let Some(fields) = map.get("fields") {
+        let mut out = V::object(&[]);
+        for f in fields.array()? {
+            let key = f.string().ok_or("E-SCHEMA:FIELD")?;
+            out.insert(key, state.at(key)?.clone());
+        }
+        return Ok(out);
+    }
+    map.at(&crate::json::stringify(state)).cloned()
+}
+
+fn architectural(c: &V, q: &V, m: &V, spec: &V) -> Result<V> {
+    let inv = m.list("premise_inventory");
+    let names: BTreeSet<_> = inv.iter().map(|v| v.string().ok_or("E-SCHEMA:PREMISE")).collect::<Result<_>>()?;
+    let finish = |verdict, fields: &[(&str,V)]| {
+        let mut result = b::verdict(verdict);
+        result.insert("overall_certification", V::from("NEVER_CERTIFIED_BY_FINITE_LOGS"));
+        result.insert("monitor_id", m.get("id").cloned().unwrap_or(V::Null));
+        result.insert("premise_inventory", V::Array(inv.to_vec()));
+        for (k,v) in fields { result.insert(k,v.clone()); }
+        Ok(result)
+    };
+    let missing = |ids: BTreeSet<&str>| finish("UNMONITORED", &[("missing_premises", V::Array(ids.into_iter().map(V::from).collect()))]);
+    let mut sources: BTreeSet<_> = m.list("imports").iter().filter_map(V::string).collect();
+    for obj in [m, q, spec] {
+        for key in ["law_id","claim_id","target_law_id","target_claim_id"] {
+            sources.extend(obj.str(key));
+        }
+    }
+    let ds = c.list("declarations");
+    for d in ds {
+        if d.str("kind") == Some("claim") && d.str("monitor_id") == m.str("id") { sources.extend(d.str("id")); }
+    }
+    if sources.is_empty() {
+        let mut laws = ds.iter().filter(|d| d.str("kind")==Some("law"));
+        if let (Some(law),None) = (laws.next(),laws.next()) { sources.extend(law.str("id")); }
+    }
+    let map = m.str("obs_map_id").and_then(|id| decl(c,id).ok());
+    let sys_id = m.str("system_id").or_else(|| map.and_then(|d| d.str("source")));
+    sources.extend(sys_id);
+    let mut required: BTreeSet<_> = m.list("declared_premises").iter().filter_map(V::string).collect();
+    for id in sources {
+        let d = decl(c,id)?;
+        for p in d.list("declared_premises").iter().chain(d.list("premises")) {
+            required.insert(p.string().or_else(|| ["id","premise_id","name","op"].iter().find_map(|k|p.str(k))).ok_or("E-SCHEMA:PREMISE")?);
+        }
+    }
+    let absent: BTreeSet<_> = required.difference(&names).copied().collect();
+    if !absent.is_empty() { return missing(absent); }
+    let Some(map) = map.filter(|m| m.str("map_kind")==Some("obs")) else {
+        return finish("UNMONITORED",&[("reason",V::from("Missing observation map"))]);
+    };
+    let mapping = map.get("mapping");
+    if matches!(mapping,None|Some(V::Null)) || matches!(mapping,Some(V::Array(a)) if a.is_empty())
+        || matches!(mapping,Some(V::Object(o)) if o.is_empty()) {
+        return finish("UNMONITORED",&[("reason",V::from("Missing observation map"))]);
+    }
+    if map.str("source").is_some_and(|s|Some(s)!=sys_id) {
+        return finish("UNMONITORED",&[("reason",V::from("Observation map belongs to another system"))]);
+    }
+    let mapping = mapping.ok_or("E-SCHEMA:MAP")?;
+    let premise = spec.str("premise_id").or_else(||spec.str("premise")).or_else(||spec.str("predicate"))
+        .or_else(|| if names.len()==1 { names.first().copied() } else { None });
+    let invalid = |reason| {
+        let mut result = b::verdict("INVALID_INPUT");
+        result.insert("overall_certification", V::from("NEVER_CERTIFIED_BY_FINITE_LOGS"));
+        result.insert("reason", V::from(reason));
+        Ok(result)
+    };
+    if spec.flag("peeks_raw_state") { return finish("REJECTED_TAMPER:HIDDEN_STATE_PEEK",&[]); }
+    let n = m.get("horizon_T").map(V::usize).transpose()?.unwrap_or(0).saturating_add(1);
+    let mut observed = Vec::new();
+    for stream in ["trajectory", "twin_trajectory"] {
+        let mut prefix = Vec::new();
+        let limit = if stream == "trajectory" { n } else { usize::MAX };
+        for (i,row) in m.list(stream).iter().take(limit).enumerate() {
+            if row.get("t").is_some_and(|t| t.usize() != Ok(i)) {
+                return invalid("Trace times must start at zero and be consecutive");
+            }
+            let x = if let Some(state) = row.get("state").or_else(||row.get("reserve")) {
+                let x = observe(mapping,state)?;
+                if row.get("obs").is_some_and(|o| *o != x) {
+                    return invalid("Recorded observation disagrees with the observation map");
+                }
+                x
+            } else if let Some(obs) = row.get("obs") {
+                if matches!(mapping, V::Array(xs) if !xs.contains(obs)) {
+                    return invalid("Observation outside the image of the finite table");
+                }
+                obs.clone()
+            } else { return invalid("Trace row requires a state or observation"); };
+            prefix.push(x);
+        }
+        observed.push((stream, prefix));
+    }
+    let predicates = sys_id.and_then(|id| decl(c,id).ok()).and_then(|d| d.get("predicates"));
+    let mut tables = alloc::collections::BTreeMap::new();
+    for name in inv.iter().filter_map(V::string) {
+        let mut seen = alloc::collections::BTreeMap::new();
+        if let Some(values) = predicates.and_then(|p|p.get(name)) {
+            for (i,truth) in bools(values)?.into_iter().enumerate() {
+                let obs = observe(mapping,&V::number(i))?;
+                if seen.insert(crate::json::stringify(&obs),truth).is_some_and(|old| old != truth) {
+                    return finish("CONE_BLIND_SPOT",&[("premise_id",V::from(name)),("observation",obs)]);
+                }
+            }
+            tables.insert(name,seen.clone());
+        }
+        for (stream, prefix) in &observed {
+            for (row, obs) in m.list(stream).iter().zip(prefix) {
+                let truth = match row.get("premise_truth") {
+                    Some(V::Object(table)) => table.get(name),
+                    value if Some(name) == premise => value,
+                    _ => continue,
+                }.or_else(||row.get("state").and_then(|state|state.get(name))).and_then(V::bool);
+                if let Some(t) = truth {
+                    if seen.insert(crate::json::stringify(obs),t).is_some_and(|old| old != t) {
+                        return finish("CONE_BLIND_SPOT",&[("premise_id",V::from(name)),("observation",obs.clone())]);
+                    }
+                }
+            }
+        }
+    }
+    let proof = m.str("lean_proof_ref").unwrap_or("").trim();
+    if proof.is_empty() { return finish("REJECTED_TAMPER:FORBIDDEN_SILENT_ARCH_ENFORCED",&[]); }
+    let target = spec.str("claim_target").or_else(||m.str("claim_target")).or(premise);
+    let proof_target = spec.str("proof_target").or_else(||m.str("proof_target")).or(target);
+    if !matches!(proof, "archEnforced_slack_handoff" | "Becoming.PremiseRecognition.archEnforced_slack_handoff")
+        || target != Some("SlackSafeHandoff") || proof_target != target
+        || premise.is_some_and(|p| Some(p) != target) || !names.contains("SlackSafeHandoff") {
+        return finish("REJECTED_TAMPER:ARCH_PROOF_MISMATCH",&[]);
+    }
+    let mut others = names;
+    others.remove("SlackSafeHandoff");
+    let absent = others.iter().copied().filter(|p| !tables.contains_key(p)).collect::<BTreeSet<_>>();
+    if !absent.is_empty() { return missing(absent); }
+    let mut result = finish("ACCEPTED_ARCH_ENFORCED",&[("lean_proof_ref",V::from(proof)),("premise_id",V::from("SlackSafeHandoff"))])?;
+    if others.is_empty() { return Ok(result); }
+    for (stream,prefix) in observed {
+        for (i,obs) in prefix.iter().enumerate() {
+            let key = crate::json::stringify(obs);
+            for &name in &others {
+                match tables[name].get(&key) {
+                    Some(true) => (),
+                    Some(false) => return finish(b::REFUTED,&[("premise_id",V::from(name)),("t_refuted",V::number(i)),("prefix",V::Array(prefix[..=i].to_vec())),("trace_source",V::from(stream))]),
+                    None => return finish("UNMONITORED",&[("premise_id",V::from(name)),("reason",V::from("Observation outside premise table"))]),
+                }
+            }
+        }
+        if stream=="trajectory" { result.insert("prefix",V::Array(prefix)); }
+    }
+    if m.list("trajectory").len()<n { return finish("UNMONITORED",&[("reason",V::from("Incomplete observation prefix"))]); }
+    result.insert("monitored_premises",V::Array(others.into_iter().map(V::from).collect()));
+    Ok(result)
+}
+
 fn monitor(c: &V, q: &V) -> Result<V> {
     let m = qdecl(c, q, "monitor_id")?;
+    let spec = m.at("monitor_spec")?;
+    if spec.str("mode").or_else(||spec.str("kind")) == Some("ARCH_ENFORCED") {
+        return architectural(c,q,m,spec);
+    }
     let inv = m.list("premise_inventory");
     if m.str("obs_map_id").is_none() ||
             m.list("declared_premises").iter().any(|p| !inv.contains(p)) {
         return Ok(b::verdict("UNMONITORED"));
-    }
-    let spec = m.at("monitor_spec")?;
-    if spec.str("kind") == Some("ARCH_ENFORCED") {
-        return Ok(b::verdict(match m.str("lean_proof_ref") {
-                        None => "REJECTED_TAMPER:FORBIDDEN_SILENT_ARCH_ENFORCED",
-                        Some("archEnforced_slack_handoff") if
-                            spec.str("premise") == Some("SlackSafeHandoff") =>
-                            "ACCEPTED_ARCH_ENFORCED",
-                        _ => "REJECTED_TAMPER:ARCH_PROOF_MISMATCH",
-                    }));
     }
     let s = decl(c, m.text("system_id")?)?;
     let map = decl(c, m.text("obs_map_id")?)?;

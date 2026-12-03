@@ -29,3 +29,7 @@ cargo test -p daoli-kernel -p daoli-kernel-wasm -p daoli-core -p daoli-core-wasm
 cargo build -p daoli-kernel-wasm -p daoli-core-wasm --target wasm32-unknown-unknown --release
 /opt/homebrew/Cellar/node/23.11.0/bin/node tests/diff_harness.mjs
 ```
+
+From the repository root, run all twelve verification stages with `node daoli-wasm/tests/run_all.mjs`.
+
+Core WASM op 4 accepts `mode: "ville"` with exact rational observations. For the landed FB4 trace, `bet_fraction` is the fraction of the maximum nonnegative stake, so the coefficient multiplying `x - mu0` is `bet_fraction / mu0`. Pass `coefficient` to specify that multiplier directly. The response reports wealth and the zero-based index of the first crossing.

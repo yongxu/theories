@@ -3,7 +3,7 @@
 //! (DESIGN.md §1.3 & §1.4, K-ATK-2, K-ATK-3, K-ATK-4, K-ATK-8).
 
 use alloc::boxed::Box;
-use alloc::collections::BTreeMap;
+
 use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
@@ -15,10 +15,23 @@ use crate::check::{
 };
 use crate::error::KernelError;
 use crate::level::{
-    check_constraints_acyclic, level_can_be_zero, level_is_always_zero, level_leq, Level,
+    check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,
 };
 use crate::taint::{MetadataTable, OfferId, ReadingId, TaintEffect};
 use crate::term::{ConstId, RoleSlot, Term};
+
+pub(crate) const MAX_ARITY: u32 = 256;
+
+pub(crate) fn check_parameters(levels: u32, effects: u32, constraints: &[(u32, Level)], budget: &mut KernelBudget) -> Result<(), KernelError> {
+    if levels > MAX_ARITY || effects > MAX_ARITY {
+        return Err(KernelError::LimitMemoryBudget);
+    }
+    for (param, rhs) in constraints {
+        Level::Param(*param).check_scope(levels, budget)?;
+        rhs.check_scope(levels, budget)?;
+    }
+    check_constraints_acyclic(constraints, budget)
+}
 
 /// Totality annotation on incoming declarations.
 /// `Partial` is physically exiled from `Daoli-μCIC` logical `Env` (K-ATK-4).
@@ -174,7 +187,7 @@ pub struct Decl {
 /// Bodyless `[S3]` offers and `[U]` readings stay strictly isolated in `metadata`.
 #[derive(Clone, Debug, Default)]
 pub struct Env {
-    decls: BTreeMap<ConstId, Decl>,
+    decls: Vec<Decl>,
     order: Vec<ConstId>,
     pub metadata: MetadataTable,
 }
@@ -185,7 +198,12 @@ impl Env {
     }
 
     pub fn get(&self, id: ConstId) -> Option<&Decl> {
-        self.decls.get(&id)
+        self.decls.binary_search_by_key(&id, |d| d.id).ok().map(|i| &self.decls[i])
+    }
+
+    fn insert(&mut self, decl: Decl) {
+        let slot = self.decls.partition_point(|d| d.id < decl.id);
+        self.decls.insert(slot, decl);
     }
 
     pub fn decl_order(&self) -> &[ConstId] {
@@ -228,7 +246,7 @@ impl Env {
                 val,
                 transparent,
                 level_constraints,
-            } => self.add_def(
+            } => self.add_value(
                 id,
                 name,
                 level_params,
@@ -237,7 +255,7 @@ impl Env {
                 totality,
                 ty,
                 val,
-                transparent,
+                Some(transparent),
                 &level_constraints,
                 budget,
             ),
@@ -251,7 +269,7 @@ impl Env {
                 ty,
                 proof,
                 level_constraints,
-            } => self.add_thm(
+            } => self.add_value(
                 id,
                 name,
                 level_params,
@@ -260,6 +278,7 @@ impl Env {
                 totality,
                 ty,
                 proof,
+                None,
                 &level_constraints,
                 budget,
             ),
@@ -268,7 +287,7 @@ impl Env {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn add_def(
+    fn add_value(
         &mut self,
         id: ConstId,
         name: String,
@@ -278,17 +297,17 @@ impl Env {
         totality: Totality,
         ty: Term,
         val: Term,
-        transparent: bool,
+        transparency: Option<bool>,
         level_constraints: &[(u32, Level)],
         budget: &mut KernelBudget,
     ) -> Result<(), KernelError> {
         if totality == Totality::Partial {
             return Err(KernelError::PartialInLogicalEnv);
         }
-        if self.decls.contains_key(&id) {
+        if self.get(id).is_some() {
             return Err(KernelError::DuplicateConstId { id });
         }
-        check_constraints_acyclic(level_constraints, budget)?;
+        check_parameters(level_params, eff_params, level_constraints, budget)?;
         declared_eff.validate(eff_params)?;
         declared_eff.forbid_reading_u()?;
 
@@ -303,7 +322,11 @@ impl Env {
 
         // Verify `ty : Sort(_)`
         let mut ctx = Vec::new();
-        let _ty_lvl = check_term_is_sort(self, &mut ctx, &ty, budget)?;
+        let ty_lvl = check_term_is_sort(self, &mut ctx, &ty, budget)?;
+
+        if transparency.is_none() && !level_is_always_zero(&ty_lvl, budget)? {
+            return Err(KernelError::NotASort);
+        }
 
         // Verify `val : val_ty` and `val_ty == ty` and `val_eff <= declared_eff`
         let (val_ty, val_eff) = infer_type_with_ctx(self, &mut ctx, &val, budget)?;
@@ -314,8 +337,7 @@ impl Env {
             return Err(KernelError::TypeMismatch);
         }
 
-        self.decls.insert(
-            id,
+        self.insert(
             Decl {
                 id,
                 name,
@@ -323,69 +345,10 @@ impl Env {
                 eff_params,
                 declared_eff,
                 ty,
-                kind: DeclKind::Def { val, transparent },
-            },
-        );
-        self.order.push(id);
-        Ok(())
-    }
-
-    #[allow(clippy::too_many_arguments)]
-    fn add_thm(
-        &mut self,
-        id: ConstId,
-        name: String,
-        level_params: u32,
-        eff_params: u32,
-        declared_eff: TaintEffect,
-        totality: Totality,
-        ty: Term,
-        proof: Term,
-        level_constraints: &[(u32, Level)],
-        budget: &mut KernelBudget,
-    ) -> Result<(), KernelError> {
-        if totality == Totality::Partial {
-            return Err(KernelError::PartialInLogicalEnv);
-        }
-        if self.decls.contains_key(&id) {
-            return Err(KernelError::DuplicateConstId { id });
-        }
-        check_constraints_acyclic(level_constraints, budget)?;
-        declared_eff.validate(eff_params)?;
-        declared_eff.forbid_reading_u()?;
-
-        let ty_scan_eff =
-            scan_term_taint_and_scope(self, &ty, id, level_params, eff_params, None, budget)?;
-        let proof_scan_eff =
-            scan_term_taint_and_scope(self, &proof, id, level_params, eff_params, None, budget)?;
-        if !ty_scan_eff.le_taint(&declared_eff) || !proof_scan_eff.le_taint(&declared_eff) {
-            return Err(KernelError::TaintDrop);
-        }
-
-        let mut ctx = Vec::new();
-        let ty_lvl = check_term_is_sort(self, &mut ctx, &ty, budget)?;
-        if !level_is_always_zero(&ty_lvl, budget)? {
-            return Err(KernelError::NotASort);
-        }
-
-        let (proof_ty, proof_eff) = infer_type_with_ctx(self, &mut ctx, &proof, budget)?;
-        if !proof_eff.le_taint(&declared_eff) {
-            return Err(KernelError::TaintDrop);
-        }
-        if !is_def_eq_with_ctx(self, &mut ctx, &proof_ty, &ty, budget)? {
-            return Err(KernelError::TypeMismatch);
-        }
-
-        self.decls.insert(
-            id,
-            Decl {
-                id,
-                name,
-                level_params,
-                eff_params,
-                declared_eff,
-                ty,
-                kind: DeclKind::Thm { proof },
+                kind: match transparency {
+                    Some(transparent) => DeclKind::Def { val, transparent },
+                    None => DeclKind::Thm { proof: val },
+                },
             },
         );
         self.order.push(id);
@@ -400,22 +363,25 @@ impl Env {
         if ind.mutual_count > 1 {
             return Err(KernelError::UnsupportedMutualOrNested);
         }
-        check_constraints_acyclic(&ind.level_constraints, budget)?;
+        if ind.num_params > MAX_ARITY || ind.ctors.len() > MAX_ARITY as usize {
+            return Err(KernelError::LimitMemoryBudget);
+        }
+        check_parameters(ind.level_params, ind.eff_params, &ind.level_constraints, budget)?;
         ind.declared_eff.validate(ind.eff_params)?;
         ind.declared_eff.forbid_reading_u()?;
 
         // Check all IDs are fresh and mutually distinct.
-        if self.decls.contains_key(&ind.id) {
+        if self.get(ind.id).is_some() {
             return Err(KernelError::DuplicateConstId { id: ind.id });
         }
         let mut new_ids: Vec<ConstId> = vec![ind.id];
         for c in &ind.ctors {
-            if self.decls.contains_key(&c.id) || new_ids.contains(&c.id) {
+            if self.get(c.id).is_some() || new_ids.contains(&c.id) {
                 return Err(KernelError::DuplicateConstId { id: c.id });
             }
             new_ids.push(c.id);
         }
-        if self.decls.contains_key(&ind.rec_id) || new_ids.contains(&ind.rec_id) {
+        if self.get(ind.rec_id).is_some() || new_ids.contains(&ind.rec_id) {
             return Err(KernelError::DuplicateConstId { id: ind.rec_id });
         }
 
@@ -451,9 +417,9 @@ impl Env {
                 } => {
                     let _ = check_term_is_sort(self, &mut ctx, &dom, budget)?;
                     if total_binders < ind.num_params {
-                        param_binders.push((role, dom_eff.clone(), latent_eff.clone(), (*dom).clone()));
+                        param_binders.push((role, dom_eff.clone(), latent_eff.clone(), dom.clone_budgeted(budget)?));
                     } else {
-                        index_binders.push((role, dom_eff.clone(), latent_eff.clone(), (*dom).clone()));
+                        index_binders.push((role, dom_eff.clone(), latent_eff.clone(), dom.clone_budgeted(budget)?));
                     }
                     ctx.push(LocalEntry {
                         ty: *dom,
@@ -474,8 +440,8 @@ impl Env {
         let res_is_prop = level_is_always_zero(&res_level, budget)?;
         let res_can_be_prop = level_can_be_zero(&res_level, budget)?;
 
-        // Temporarily insert type former `I` into a tentative clone or directly with rollback.
-        let mut temp_env = self.clone();
+        // Make the family available while checking constructor types.
+
         let placeholder_info = InductiveInfo {
             num_params: ind.num_params,
             num_indices,
@@ -484,149 +450,159 @@ impl Env {
             ctor_ids: ind.ctors.iter().map(|c| c.id).collect(),
             rec_id: ind.rec_id,
         };
-        temp_env.decls.insert(
-            ind.id,
+        self.insert(
             Decl {
                 id: ind.id,
                 name: ind.name.clone(),
                 level_params: ind.level_params,
                 eff_params: ind.eff_params,
                 declared_eff: ind.declared_eff.clone(),
-                ty: ind.ty.clone(),
+                ty: ind.ty.clone_budgeted(budget)?,
                 kind: DeclKind::Inductive(placeholder_info),
             },
         );
 
-        let mut parsed_ctors: Vec<(ConstId, String, Term, CtorInfo, Vec<bool>)> = Vec::new();
-        for (ctor_idx, ctor) in ind.ctors.iter().enumerate() {
-            // Scan constructor type (allowing self-reference to `ind.id`, rejecting other forward refs).
-            let c_scan_eff = scan_term_taint_and_scope(
-                &temp_env,
-                &ctor.ty,
-                ctor.id,
-                ind.level_params,
-                ind.eff_params,
-                Some(ind.id),
-                budget,
-            )?;
-            if !c_scan_eff.le_taint(&ind.declared_eff) {
-                return Err(KernelError::TaintDrop);
-            }
-
-            // Check constructor type is a well-formed telescope matching params, strictly positive fields, and I head.
-            let mut cctx: Vec<LocalEntry> = Vec::new();
-            let mut ccur = ctor.ty.clone_budgeted(budget)?;
-
-            // 1. Check uniform parameter prefix matches I's parameters.
-            for p_idx in 0..(ind.num_params as usize) {
-                let norm = whnf_with_ctx(&temp_env, &mut cctx, &ccur, budget)?;
-                let Term::Pi {
-                    role,
-                    dom_eff,
-                    latent_eff,
-                    dom,
-                    cod,
-                } = norm
-                else {
-                    return Err(KernelError::InvalidUniformParam);
-                };
-                let (p_role, p_deff, p_leff, p_dom) = &param_binders[p_idx];
-                if role != *p_role || dom_eff != *p_deff || latent_eff != *p_leff {
-                    return Err(KernelError::InvalidUniformParam);
+        // Remove the provisional family on both success and error.
+        let checked = (|| {
+            let mut parsed_ctors: Vec<(ConstId, String, Term, CtorInfo, Vec<bool>)> = Vec::new();
+            for (ctor_idx, ctor) in ind.ctors.iter().enumerate() {
+                // Scan constructor type (allowing self-reference to `ind.id`, rejecting other forward refs).
+                let c_scan_eff = scan_term_taint_and_scope(
+                    self,
+                    &ctor.ty,
+                    ctor.id,
+                    ind.level_params,
+                    ind.eff_params,
+                    Some(ind.id),
+                    budget,
+                )?;
+                if !c_scan_eff.le_taint(&ind.declared_eff) {
+                    return Err(KernelError::TaintDrop);
                 }
-                let _ = check_term_is_sort(&temp_env, &mut cctx, &dom, budget)?;
-                if !is_def_eq_with_ctx(&temp_env, &mut cctx, &dom, p_dom, budget)? {
-                    return Err(KernelError::InvalidUniformParam);
-                }
-                cctx.push(LocalEntry {
-                    ty: *dom,
-                    eff: dom_eff,
-                    val: None,
-                });
-                ccur = *cod;
-            }
 
-            // 2. Unpack non-param fields, enforcing universe constraint & normalized strict positivity.
-            let mut fields: Vec<(RoleSlot, TaintEffect, TaintEffect, Term)> = Vec::new();
-            let mut field_is_prop: Vec<bool> = Vec::new();
-            let mut rec_fields: Vec<RecFieldInfo> = Vec::new();
-            let ret_term = loop {
-                let norm = whnf_with_ctx(&temp_env, &mut cctx, &ccur, budget)?;
-                match norm {
-                    Term::Pi {
+                // Check constructor type is a well-formed telescope matching params, strictly positive fields, and I head.
+                let mut cctx: Vec<LocalEntry> = Vec::new();
+                let mut ccur = ctor.ty.clone_budgeted(budget)?;
+
+                // 1. Check uniform parameter prefix matches I's parameters.
+                for p_idx in 0..(ind.num_params as usize) {
+                    let norm = whnf_with_ctx(self, &mut cctx, &ccur, budget)?;
+                    let Term::Pi {
                         role,
                         dom_eff,
                         latent_eff,
                         dom,
                         cod,
-                    } => {
-                        let f_lvl = check_term_is_sort(&temp_env, &mut cctx, &dom, budget)?;
-                        if !res_is_prop && !level_leq(&f_lvl, &res_level, budget)? {
-                            return Err(KernelError::InvalidConstructorType);
-                        }
-                        let is_prop_field = level_is_always_zero(&f_lvl, budget)?;
-
-                        // Normalized strict positivity check on `dom` (K-ATK-2).
-                        let field_idx = fields.len() as u32;
-                        if let Some(rec_info) = check_strict_positivity(
-                            &temp_env,
-                            &mut cctx,
-                            &dom,
-                            ind.id,
-                            ind.num_params,
-                            num_indices,
-                            ind.level_params,
-                            ind.eff_params,
-                            field_idx,
-                            budget,
-                        )? {
-                            rec_fields.push(rec_info);
-                        }
-
-                        fields.push((role, dom_eff.clone(), latent_eff.clone(), (*dom).clone()));
-                        field_is_prop.push(is_prop_field);
-                        cctx.push(LocalEntry {
-                            ty: *dom,
-                            eff: dom_eff,
-                            val: None,
-                        });
-                        ccur = *cod;
+                    } = norm
+                    else {
+                        return Err(KernelError::InvalidUniformParam);
+                    };
+                    let (p_role, p_deff, p_leff, p_dom) = &param_binders[p_idx];
+                    if role != *p_role || dom_eff != *p_deff || latent_eff != *p_leff {
+                        return Err(KernelError::InvalidUniformParam);
                     }
-                    other => break other,
+                    let _ = check_term_is_sort(self, &mut cctx, &dom, budget)?;
+                    if !is_def_eq_with_ctx(self, &mut cctx, &dom, p_dom, budget)? {
+                        return Err(KernelError::InvalidUniformParam);
+                    }
+                    cctx.push(LocalEntry {
+                        ty: *dom,
+                        eff: dom_eff,
+                        val: None,
+                    });
+                    ccur = *cod;
                 }
-            };
 
-            // 3. Verify constructor return type is `I params ret_indices` with uniform params & no `I` in indices.
-            let ret_indices = check_inductive_app(
-                &temp_env,
-                &mut cctx,
-                &ret_term,
-                ind.id,
-                ind.num_params,
-                num_indices,
-                ind.level_params,
-                ind.eff_params,
-                fields.len() as u32,
-                budget,
-            )?;
+                // 2. Unpack non-param fields, enforcing universe constraint & normalized strict positivity.
+                let mut fields: Vec<(RoleSlot, TaintEffect, TaintEffect, Term)> = Vec::new();
+                let mut field_is_prop: Vec<bool> = Vec::new();
+                let mut rec_fields: Vec<RecFieldInfo> = Vec::new();
+                let ret_term = loop {
+                    let norm = whnf_with_ctx(self, &mut cctx, &ccur, budget)?;
+                    match norm {
+                        Term::Pi {
+                            role,
+                            dom_eff,
+                            latent_eff,
+                            dom,
+                            cod,
+                        } => {
+                            let f_lvl = check_term_is_sort(self, &mut cctx, &dom, budget)?;
+                            if !res_is_prop && !level_leq(&f_lvl, &res_level, budget)? {
+                                return Err(KernelError::InvalidConstructorType);
+                            }
+                            let is_prop_field = level_is_always_zero(&f_lvl, budget)?;
 
-            let ctor_info = CtorInfo {
-                ind_id: ind.id,
-                ctor_idx: ctor_idx as u32,
-                num_params: ind.num_params,
-                num_fields: fields.len() as u32,
-                fields,
-                rec_fields,
-                ret_indices,
-            };
-            parsed_ctors.push((
-                ctor.id,
-                ctor.name.clone(),
-                ctor.ty.clone(),
-                ctor_info,
-                field_is_prop,
-            ));
-        }
+                            // Normalized strict positivity check on `dom` (K-ATK-2).
+                            let field_idx = fields.len() as u32;
+                            if let Some(rec_info) = check_strict_positivity(
+                                self,
+                                &mut cctx,
+                                &dom,
+                                ind.id,
+                                ind.num_params,
+                                num_indices,
+                                ind.level_params,
+                                ind.eff_params,
+                                field_idx,
+                                budget,
+                            )? {
+                                rec_fields.push(rec_info);
+                            }
+
+                            fields.push((role, dom_eff.clone(), latent_eff.clone(), dom.clone_budgeted(budget)?));
+                            field_is_prop.push(is_prop_field);
+                            cctx.push(LocalEntry {
+                                ty: *dom,
+                                eff: dom_eff,
+                                val: None,
+                            });
+                            ccur = *cod;
+                        }
+                        other => break other,
+                    }
+                };
+
+                // 3. Verify constructor return type is `I params ret_indices` with uniform params & no `I` in indices.
+                let ret_lvl = check_term_is_sort(self, &mut cctx, &ccur, budget)?;
+                if !level_eq(&ret_lvl, &res_level, budget)? {
+                    return Err(KernelError::InvalidConstructorType);
+                }
+                let ret_indices = check_inductive_app(
+                    self,
+                    &mut cctx,
+                    &ret_term,
+                    ind.id,
+                    ind.num_params,
+                    num_indices,
+                    ind.level_params,
+                    ind.eff_params,
+                    fields.len() as u32,
+                    budget,
+                )?;
+
+                let ctor_info = CtorInfo {
+                    ind_id: ind.id,
+                    ctor_idx: ctor_idx as u32,
+                    num_params: ind.num_params,
+                    num_fields: fields.len() as u32,
+                    fields,
+                    rec_fields,
+                    ret_indices,
+                };
+                parsed_ctors.push((
+                    ctor.id,
+                    ctor.name.clone(),
+                    ctor.ty.clone_budgeted(budget)?,
+                    ctor_info,
+                    field_is_prop,
+                ));
+            }
+            Ok(parsed_ctors)
+        })();
+        let slot = self.decls.partition_point(|d| d.id < ind.id);
+        self.decls.remove(slot);
+        let parsed_ctors = checked?;
 
         // 4. Lean 4 `inductive.cpp:440-495` subsingleton elimination check (K-ATK-3).
         let allows_large_elim = if !res_can_be_prop {
@@ -659,6 +635,7 @@ impl Env {
 
         // 5. Synthesize `I.rec` type and register atomically.
         let rec_level_params = if allows_large_elim {
+            if ind.level_params == MAX_ARITY { return Err(KernelError::LimitMemoryBudget); }
             ind.level_params + 1
         } else {
             ind.level_params
@@ -699,8 +676,7 @@ impl Env {
         };
 
         // Commit all declarations atomically to `self`.
-        self.decls.insert(
-            ind.id,
+        self.insert(
             Decl {
                 id: ind.id,
                 name: ind.name,
@@ -714,8 +690,7 @@ impl Env {
         self.order.push(ind.id);
 
         for (cid, cname, cty, cinfo, _) in parsed_ctors {
-            self.decls.insert(
-                cid,
+            self.insert(
                 Decl {
                     id: cid,
                     name: cname,
@@ -729,8 +704,7 @@ impl Env {
             self.order.push(cid);
         }
 
-        self.decls.insert(
-            ind.rec_id,
+        self.insert(
             Decl {
                 id: ind.rec_id,
                 name: ind.rec_name,
@@ -782,7 +756,7 @@ fn check_strict_positivity(
                     ctx.truncate(saved_ctx_len);
                     return Err(KernelError::NonStrictlyPositive);
                 }
-                binders.push((role, dom_eff.clone(), latent_eff.clone(), (*dom).clone()));
+                binders.push((role, dom_eff.clone(), latent_eff.clone(), dom.clone_budgeted(budget)?));
                 ctx.push(LocalEntry {
                     ty: *dom,
                     eff: dom_eff,
@@ -924,6 +898,11 @@ fn check_inductive_app(
     }
     for i in 0..level_params {
         if lvls[i as usize] != Level::Param(i) {
+            return Err(KernelError::InvalidInductiveHead);
+        }
+    }
+    for i in 0..eff_params {
+        if effs[i as usize] != TaintEffect::eff_var(crate::taint::Stratum::S1, i) {
             return Err(KernelError::InvalidInductiveHead);
         }
     }
@@ -1096,14 +1075,17 @@ fn synthesize_recursor_type(
             let mut ih_ty = Term::mk_apps(ih_motive_var, ih_ret_args, budget)?;
 
             // Wrap `rf.binders` in reverse.
+            let mut capture = ind.declared_eff.clone();
+            for eff in &id_effs { capture = capture.join(eff)?; }
             for (b_idx, (b_role, b_deff, b_leff, b_dom)) in rf.binders.iter().enumerate().rev() {
                 let b_u32 = b_idx as u32;
                 let s1 = b_dom.shift(shift_above_params, b_u32 + rf.field_idx, budget)?;
                 let s2 = s1.shift(fields_after + ih_pos_u32, b_u32, budget)?;
+                capture = capture.join(b_deff)?.join(b_leff)?;
                 ih_ty = Term::Pi {
                     role: *b_role,
                     dom_eff: b_deff.clone(),
-                    latent_eff: b_leff.clone(),
+                    latent_eff: capture.clone(),
                     dom: Box::new(s2),
                     cod: Box::new(ih_ty),
                 };

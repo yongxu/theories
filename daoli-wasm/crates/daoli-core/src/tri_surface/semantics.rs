@@ -255,34 +255,22 @@ pub(super) fn particle(w: &World, op: &str, v: Typed, span: Span)
     if name.is_empty() { return Err(err("E-PARTICLE-TYPE", v.span)); }
     Ok(make(&name, vec![(role,v)], target, span, decl))
 }
-pub(super) fn attach(ast: &V, sc: &V) -> V { // explicit postorder rebuild
-    let mut work = vec![(ast,false)];
-    let mut vals: Vec<V> = vec![];
-    while let Some((v, done)) = work.pop() {
-        let aa = args(v);
-        if aa.is_empty() { vals.push(v.clone()); continue; }
-        if !done {
-            work.push((v, true));
-            for (_, a) in aa.iter().rev() { work.push((a, false)); }
-            continue;
+pub(super) fn attach(ast: &mut V, sc: &V) {
+    let mut work = vec![ast];
+    while let Some(term) = work.pop() {
+        let needs_scale = opname(term) == "core.add";
+        let V::Object(term) = term else { continue };
+        let Some(V::Object(node)) = term.get_mut("node") else { continue };
+        let Some(V::Array(bindings)) = node.get_mut("bindings") else { continue };
+        if needs_scale && !bindings.iter().any(|b| b.str("role") == Some("scale")) {
+            bindings.insert(0, V::object(&[("role", "scale".into()), ("value", sc.clone())]));
         }
-        let children = vals.split_off(vals.len() - aa.len());
-        let mut bindings: Vec<V> =
-            aa.iter().zip(children).map(|((r, _), v)|
-                        V::object(&[("role", V::from(*r)),
-                                        ("value", v)])).collect();
-        if opname(v) == "core.add" && !aa.iter().any(|(r, _)| *r == "scale") {
-            bindings.insert(0,
-                V::object(&[("role", V::from("scale")),
-                                ("value", sc.clone())]));
+        for binding in bindings {
+            if let V::Object(b) = binding {
+                if let Some(value) = b.get_mut("value") { work.push(value); }
+            }
         }
-        let mut n = node(v).clone();
-        n.insert("bindings", V::Array(bindings));
-        let mut v = v.clone();
-        v.insert("node", n);
-        vals.push(v);
     }
-    vals.pop().unwrap()
 }
 pub(super) fn builtin(w: &World, op: &str, vs: Vec<(String, Typed)>,
     span: Span) -> R<Typed> {
@@ -375,7 +363,7 @@ pub(super) fn builtin(w: &World, op: &str, vs: Vec<(String, Typed)>,
         if let Some(s) = &sc {
             for (r, v) in &mut a {
                 if *r == "left" || *r == "right" {
-                    v.ast = attach(&v.ast, &s.ast);
+                    attach(&mut v.ast, &s.ast);
                 }
             }
             if key != "div" && !m.contains_key("scale") {

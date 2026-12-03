@@ -71,3 +71,22 @@ fn fixture(name:&str,decls:Vec<DeclInput>,env:daoli_kernel::Env,term:Term){
   let a=lower_ucic_to_anf(&f.env,&t,&mut KernelBudget::default()).unwrap();assert_eq!(a.functions[a.entry].anf_eff,effect);
  }
 }
+
+#[test]
+fn an_unrelated_let_body_effect_does_not_taint_a_captured_value() {
+    let mut fixture = base();
+    let marked = TaintEffect::s2([17].into());
+    let mut declaration = def(150, "marked", c(10), num(0));
+    if let DeclInput::Def { declared_eff, .. } = &mut declaration {
+        *declared_eff = marked.clone();
+    }
+    fixture.add(declaration);
+    let closure = lam(c(10), v(1));
+    let body = Term::let_in(pi(c(10), c(10)), closure, c(150));
+    let term = Term::let_in(c(10), num(0), body);
+    let module = lower_ucic_to_anf(&fixture.env, &term, &mut KernelBudget::default()).unwrap();
+    assert_eq!(module.functions[module.entry].anf_eff, marked);
+    let workers: Vec<_> = module.functions.iter().filter(|f| f.name.contains("$lam")).collect();
+    assert_eq!(workers.len(), 1);
+    assert!(workers[0].anf_eff.is_clean_s1());
+}

@@ -156,7 +156,11 @@ theorem lowering_preserves_correspondence (Γ : Scope) (e : Expr) (s : Erase.Sco
   · unfold lower_all lowerWith
     rw [h]
   · rw [TaintPreservation.effects_agree]
-    exact related
+    cases resolved with
+    | checked q tree t typed _ =>
+      change SameEffects _ (Erase.codeEffect (Erase.lowerTree q tree))
+      rw [Erase.typed_effect typed]
+      exact related
 
 inductive Fixture where
   | closure | deadLet | erasedArg
@@ -192,7 +196,7 @@ theorem three_sources_correspond (f : Fixture) :
   cases f with
   | closure =>
     refine ⟨refute_mutant_closure_capture_drop.1, .checked _ _ (.arrow .value .value) ?_ ?_, ?_⟩
-    · exact ⟨rfl, .value, rfl, rfl, rfl, rfl⟩
+    · exact .lam rfl (.var _ _ _ rfl rfl)
     · intro h
       rcases h with (h | h) | (h | h) <;> exact h
     · intro k
@@ -200,14 +204,14 @@ theorem three_sources_correspond (f : Fixture) :
         h.elim (fun v => v.elim id False.elim) (fun v => v.elim False.elim id)⟩
   | deadLet =>
     refine ⟨refute_mutant_dead_let_drop.1, .checked _ _ .value ?_ ?_, ?_⟩
-    · exact ⟨rfl, rfl, rfl⟩
+    · exact .letE rfl (.evidence _) (.lit _)
     · intro h
       rcases h with h | (h | h) <;> exact h
     · intro k
       exact ⟨fun h => .inr (.inl h), fun h => h.elim False.elim (fun v => v.elim id False.elim)⟩
   | erasedArg =>
     refine ⟨refute_mutant_erased_prop_arg_drop.1, .checked _ _ .value ?_ ?_, ?_⟩
-    · exact ⟨⟨rfl, .value, rfl, rfl⟩, rfl⟩
+    · exact .app (.lam rfl (.lit _)) (.evidence _)
     · intro h
       rcases h with (h | (h | h)) | h <;> exact h
     · intro k

@@ -565,14 +565,20 @@ fn decode_constraints(
     Ok(out)
 }
 
+fn read_arity(r: &mut Reader<'_>) -> Result<u32, KernelError> {
+    let count = r.read_u32()?;
+    if count > crate::env::MAX_ARITY { return Err(KernelError::LimitMemoryBudget); }
+    Ok(count)
+}
+
 fn decode_decl(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<DeclInput, KernelError> {
     let tag = r.read_u8()?;
     match tag {
         1 | 2 => {
             let id = r.read_u32()?;
             let name = r.read_str(budget)?;
-            let level_params = r.read_u32()?;
-            let eff_params = r.read_u32()?;
+            let level_params = read_arity(r)?;
+            let eff_params = read_arity(r)?;
             let declared_eff = decode_taint(r, budget)?;
             let totality = if r.read_bool()? { Totality::Partial } else { Totality::Total };
             // Only a definition carries a transparency flag.
@@ -595,16 +601,16 @@ fn decode_decl(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<DeclInpu
         3 => {
             let id = r.read_u32()?;
             let name = r.read_str(budget)?;
-            let level_params = r.read_u32()?;
-            let eff_params = r.read_u32()?;
+            let level_params = read_arity(r)?;
+            let eff_params = read_arity(r)?;
             let declared_eff = decode_taint(r, budget)?;
-            let num_params = r.read_u32()?;
+            let num_params = read_arity(r)?;
             let mutual_count = r.read_u32()?;
             let rec_id = r.read_u32()?;
             let rec_name = r.read_str(budget)?;
             let level_constraints = decode_constraints(r, budget)?;
             let ty = decode_term(r, budget)?;
-            let ctor_count = r.read_u32()? as usize;
+            let ctor_count = read_arity(r)? as usize;
             budget.charge_alloc(ctor_count as u64 * 48)?;
             let mut ctors = Vec::with_capacity(ctor_count.min(256));
             for _ in 0..ctor_count {
@@ -706,17 +712,37 @@ fn decode_bundle(r: &mut Reader<'_>, budget: &mut KernelBudget) -> Result<CertBu
     Ok(CertBundle { root_id, decls })
 }
 
-/// Full independent certificate verification (K-ATK-11):
-/// 1. Decodes & authenticates `"DCERT\x01"` bytes under `budget`.
-/// 2. Typechecks & taint-checks every declaration sequentially into a fresh `Env`.
-/// 3. Verifies `root_id` exists in `Env`, its type matches `expected_root_type`
-///    (definitional equality), and its taint satisfies `root.declared_eff <= expected_root_eff`.
-pub fn verify_dcert(
+/// Check a certificate against the independently supplied vocabulary and signature.
+/// Only the goal root's body is a placeholder. Every dependency is kernel checked.
+pub fn verify_dcert_against_goal_bundle(
     bytes: &[u8],
-    expected_root_type: &Term,
-    expected_root_eff: &TaintEffect,
+    goal_bytes: &[u8],
     budget: &mut KernelBudget,
 ) -> Result<(VerifiedCert, Env), KernelError> {
+    use crate::env::DeclKind;
+    let (goal, _) = decode_dcert(goal_bytes, budget)?;
+    let mut vocabulary = Env::new();
+    let mut signature = None;
+    for decl in goal.decls {
+        match decl {
+            DeclInput::Thm { id, ty, declared_eff, level_params, eff_params, level_constraints, .. } |
+            DeclInput::Def { id, ty, declared_eff, level_params, eff_params, level_constraints, .. }
+                if id == goal.root_id => {
+                    if signature.is_some() { return Err(KernelError::DuplicateConstId { id }); }
+                    crate::env::check_parameters(level_params, eff_params, &level_constraints, budget)?;
+                    declared_eff.validate(eff_params)?;
+                    declared_eff.forbid_reading_u()?;
+                    signature = Some((ty, declared_eff, level_params, eff_params));
+                }
+            _ => vocabulary.add_decl(decl, budget)?,
+        }
+    }
+    if vocabulary.get(goal.root_id).is_some() { return Err(KernelError::CertRootGoalMismatch); }
+    let (ty, eff, levels, effects) = signature.ok_or(KernelError::CertRootGoalMismatch)?;
+    let scan = crate::check::scan_term_taint_and_scope(&vocabulary, &ty, goal.root_id, levels, effects, None, budget)?;
+    if !scan.le_taint(&eff) { return Err(KernelError::TaintDrop); }
+    crate::check::check_term_is_sort(&vocabulary, &mut Vec::new(), &ty, budget)?;
+
     let (bundle, sha256) = decode_dcert(bytes, budget)?;
     let mut env = Env::new();
     for decl in bundle.decls {
@@ -727,12 +753,15 @@ pub fn verify_dcert(
         .ok_or(KernelError::CertMissingRoot {
             root_id: bundle.root_id,
         })?;
-    if !root_decl.declared_eff.le_taint(expected_root_eff) {
-        return Err(KernelError::TaintDrop);
+    if !matches!(root_decl.kind, DeclKind::Def { .. } | DeclKind::Thm { .. })
+        || root_decl.level_params != levels || root_decl.eff_params != effects {
+        return Err(KernelError::CertRootGoalMismatch);
     }
-    let mut ctx = Vec::new();
-    let root_ty = root_decl.ty.clone_budgeted(budget)?;
-    if !is_def_eq_with_ctx(&env, &mut ctx, &root_ty, expected_root_type, budget)? {
+    for &id in vocabulary.decl_order() {
+        if vocabulary.get(id) != env.get(id) { return Err(KernelError::CertRootGoalMismatch); }
+    }
+    if !root_decl.declared_eff.le_taint(&eff) { return Err(KernelError::TaintDrop); }
+    if !is_def_eq_with_ctx(&env, &mut Vec::new(), &root_decl.ty, &ty, budget)? {
         return Err(KernelError::CertRootGoalMismatch);
     }
     let verified = VerifiedCert {

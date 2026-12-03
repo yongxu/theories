@@ -513,6 +513,23 @@ fn from_phase4(v:&V)->Result<Module> {
             return Err("E-LIMIT:MEMORY-PAGES")
         }
     }
+    let mut uid = 0;
+    let mut fresh = || {
+        uid += 1;
+        alloc::format!("\0b{uid}")
+    };
+    let mut bind_params = |v: &V| -> Result<Vec<Binder>> {
+        let mut ps = wire_params(v)?;
+        let mut resolved = BTreeMap::new();
+        for p in &mut ps {
+            if let Ty::Proof(ref mut name) = p.ty {
+                if let Some(local) = resolved.get(name) { *name = String::clone(local); }
+            }
+            let symbol = fresh();
+            resolved.insert(core::mem::replace(&mut p.name, symbol.clone()), symbol);
+        }
+        Ok(ps)
+    };
     let mut jobs:Vec<(Id,&V,Vec<String>)>=Vec::new();
     for d in declarations {
         match d.str("tag") {
@@ -520,7 +537,7 @@ fn from_phase4(v:&V)->Result<Module> {
                 if !matches!(d.str("totality"),Some("total"|"partial")) {
                     return Err("E-SCHEMA:TOTALITY")
                 }
-                let ps=wire_params(d.at("params")?)?;
+                let ps=bind_params(d.at("params")?)?;
                 let body=reserve(&mut m);
                 let mut eff=wire_effect(d.at("ret")?)?;
                 if let Some(e)=d.get("effect") {
@@ -565,9 +582,13 @@ fn from_phase4(v:&V)->Result<Module> {
             id
         };
         let kind=match n.str("tag") {
-            Some("Global")=>Kind::Var(n.text("id")?.into()), Some("Bound")=> {
+            Some("Global")=>{
+                let name=n.text("id")?;
+                if name.starts_with('\0') { return Err("E-NAME:UNKNOWN"); }
+                Kind::Var(name.into())
+            }, Some("Bound")=> {
                 let i=n.at("index")?.usize()?;
-                Kind::Var(scope.get(scope.len().checked_sub(i+1).ok_or("E-SCOPE")?).ok_or("E-SCOPE")?.clone())
+                Kind::Var(scope.get(scope.len().checked_sub(i.checked_add(1).ok_or("E-SCOPE")?).ok_or("E-SCOPE")?).ok_or("E-SCOPE")?.clone())
             }, Some("Rat")=> {
                 if n.text("den")?!="1" {
                     return Err("E-TYPE:MACHINE-INTEGER")
@@ -585,13 +606,13 @@ fn from_phase4(v:&V)->Result<Module> {
                 }
                 Kind::Call(c,args)
             }, Some("Lam")=> {
-                let ps=wire_params(n.at("params")?)?;
+                let ps=bind_params(n.at("params")?)?;
                 let mut inside=scope;
                 inside.extend(ps.iter().map(|p|p.name.clone()));
                 Kind::Lam(ps,add(n.at("body")?,inside))
             }, Some("Let")=> {
                 let val=add(n.at("value")?,scope.clone());
-                let name=alloc::format!("$let{}",id);
+                let name=alloc::format!("\0let{}",id);
                 let mut inside=scope;
                 inside.push(name.clone());
                 Kind::Let(Binder {
@@ -600,12 +621,12 @@ fn from_phase4(v:&V)->Result<Module> {
             }, Some("If")=>Kind::If(add(n.at("condition")?,scope.clone()),add(n.at("then")?,scope.clone()),add(n.at("else")?,scope)), Some("Match")=> {
                 let scr=add(n.at("scrutinee")?,scope.clone());
                 let mut bs=Vec::new();
-                for b in n.at("branches")?.array()? {
+                for (branch,b) in n.at("branches")?.array()?.iter().enumerate() {
                     let count=b.at("arity")?.usize()?;
                     if count>256 {
                         return Err("E-LIMIT:ARITY")
                     }
-                    let vars:Vec<_>=(0..count).map(|i|alloc::format!("$match{}_{}",id,i)).collect();
+                    let vars:Vec<_>=(0..count).map(|i|alloc::format!("\0match{id}_{branch}_{i}")).collect();
                     let mut inner=scope.clone();
                     inner.extend(vars.clone());
                     bs.push((b.text("constructor")?.into(),vars,add(b.at("body")?,inner)));

@@ -166,47 +166,14 @@ theorem sameByte_self (a : Byte) : sameByte a a = true :=
     (fun x y => (show band (sameDigit x x) (sameDigit y y) = true from
       bandSelf _ _ (sameDigit_self x) (sameDigit_self y))) a
 
--- The ROM consists of shared DCERT-v1 byte substrings. High nibbles are
--- opcodes; a low nibble and the following substring are the operands.
+-- Shared byte substrings form an acyclic representation of the closed template fields.
 inductive Rope where
-  | empty | join (left right : Rope)
-  | b0 (low : Digit) (rest : Rope)
-  | b1 (low : Digit) (rest : Rope)
-  | b2 (low : Digit) (rest : Rope)
-  | b3 (low : Digit) (rest : Rope)
-  | b4 (low : Digit) (rest : Rope)
-  | b5 (low : Digit) (rest : Rope)
-  | b6 (low : Digit) (rest : Rope)
-  | b7 (low : Digit) (rest : Rope)
-  | b8 (low : Digit) (rest : Rope)
-  | b9 (low : Digit) (rest : Rope)
-  | ba (low : Digit) (rest : Rope)
-  | bb (low : Digit) (rest : Rope)
-  | bc (low : Digit) (rest : Rope)
-  | bd (low : Digit) (rest : Rope)
-  | be (low : Digit) (rest : Rope)
-  | bf (low : Digit) (rest : Rope)
+  | empty | join (left right : Rope) | byte (high low : Digit) (rest : Rope)
 
 def render : Rope → Bytes → Bytes :=
   Rope.rec (motive := fun _ => Bytes → Bytes) (fun tail => tail)
     (fun _ _ l r tail => l (r tail))
-    (fun low _ rest tail => Byte.mk .x0 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x1 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x2 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x3 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x4 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x5 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x6 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x7 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x8 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .x9 low :: rest tail)
-    (fun low _ rest tail => Byte.mk .xa low :: rest tail)
-    (fun low _ rest tail => Byte.mk .xb low :: rest tail)
-    (fun low _ rest tail => Byte.mk .xc low :: rest tail)
-    (fun low _ rest tail => Byte.mk .xd low :: rest tail)
-    (fun low _ rest tail => Byte.mk .xe low :: rest tail)
-    (fun low _ rest tail => Byte.mk .xf low :: rest tail)
-
+    (fun high low _ rest tail => Byte.mk high low :: rest tail)
 
 -- A row dictionary is a complete finite trie indexed by the measured bit vector.
 inductive Trie where
@@ -216,10 +183,6 @@ def findRow : Trie → List Bool → Rope :=
   Trie.rec (motive := fun _ => List Bool → Rope) (fun _ => .empty) (fun r _ => r)
     (fun _ _ z o => List.rec (motive := fun _ => Rope) .empty
       (fun bit bits _ => Bool.rec (z bits) (o bits) bit))
-
-abbrev Dictionary := Kind → Trie
-def payload (dict : Dictionary) (cl : ClaimCore) : Bytes :=
-  render (findRow (dict (kind cl)) (profile cl)) []
 
 def prepend : Bytes → Bytes → Bytes :=
   List.rec (motive := fun _ => Bytes → Bytes) (fun tail => tail) (fun x _ f tail => x :: f tail)
@@ -240,32 +203,61 @@ theorem consume_prepend (p : Bytes) (k : Bytes → Bool) (tail : Bytes) :
   List.rec (motive := fun q => consume q k (prepend q tail) = k tail) rfl
     (fun b q ih => (show band (sameByte b b) (consume q k (prepend q tail)) = k tail from sameByte_self b ▸ ih)) p
 
-def headerOf (cl : ClaimCore) : Bytes :=
-  Kind.rec header header header header header header header (kind cl)
-def frame (dict : Dictionary) (cl : ClaimCore) := prepend (headerOf cl) (payload dict cl)
+def rootWord (cl : ClaimCore) : Bytes :=
+  let low := Kind.rec Digit.x5 Digit.x6 Digit.x7 Digit.x8 Digit.x9 Digit.xa Digit.xb (kind cl)
+  [⟨.x0,low⟩, ⟨.x0,.x0⟩, ⟨.x0,.x0⟩, ⟨.x0,.x0⟩]
+
+def measurement : List Bool → Bytes :=
+  List.rec [] (fun bit _ tail => Byte.mk .x3 (Bool.rec Digit.x0 Digit.x1 bit) :: tail)
+
+inductive Result (α : Type) where | ok (a : α) | error
+inductive Effect where | cleanS1
+def require {α : Type} (b : Bool) (value : Result α) : Result α := Bool.rec .error value b
+inductive Goal where | negatedClosed (cl : ClaimCore)
+def negated_closed_goal (cl : ClaimCore) : Goal := .negatedClosed cl
+
+-- The static byte count folds the template layout, without emitting bytes.
+def octets : Bytes → Rope :=
+  List.rec .empty (fun b _ tail => Byte.rec (fun high low => Rope.byte high low tail) b)
+
+def width : Rope → Nat → Nat :=
+  Rope.rec (motive := fun _ => Nat → Nat) (fun n => n) (fun _ _ l r n => l (r n))
+    (fun _ _ _ rest n => Nat.succ (rest n))
+
 def length : Bytes → Nat := List.rec 0 (fun _ _ n => Nat.succ n)
+theorem render_width (r : Rope) (tail : Bytes) : length (render r tail) = width r (length tail) := by
+  induction r generalizing tail with
+  | empty => rfl
+  | join a b ia ib => exact (ia _).trans (congrArg (width a) (ib tail))
+  | byte _ _ r ih => exact congrArg Nat.succ (ih tail)
+
 def enough : Bytes → Nat → Bool := List.rec (motive := fun _ => Nat → Bool) (fun _ => true)
   (fun _ _ rest => Nat.rec false (fun n _ => rest n))
 theorem enough_self (xs : Bytes) : enough xs (length xs) = true :=
   List.rec (motive := fun x => enough x (length x) = true) rfl (fun _ _ ih => ih) xs
 
-inductive Result (α : Type) where | ok (a : α) | error
-inductive Effect where | cleanS1
-def require {α : Type} (b : Bool) (value : Result α) : Result α := Bool.rec .error value b
+theorem consume_render (r : Rope) (k : Bytes → Bool) (tail : Bytes) :
+    consume (render r []) k (render r tail) = k tail := by
+  have append_render (q : Rope) (xs ys : Bytes) :
+      render q (prepend xs ys) = prepend (render q xs) ys := by
+    induction q generalizing xs with
+    | empty => rfl
+    | join a b ia ib => exact (congrArg (render a) (ib xs)).trans (ia _)
+    | byte _ _ r ih => exact congrArg (List.cons _) (ih xs)
+  exact (congrArg (consume (render r []) k) (append_render r [] tail)).trans (consume_prepend _ _ _)
 
-def emitWith (dict : Dictionary) (m : FinModel) (cl : ClaimCore) : Result Bytes :=
-  require (regular m cl) (require (bounded m) (require (b1_replay m cl) (.ok (frame dict cl))))
+def emitParts : List Rope → Bytes := List.rec [] (fun r _ tail => render r tail)
+def byteBudget : List Rope → Nat := List.rec 0 (fun r _ tail => width r tail)
+def checkParts : List Rope → Bytes → Bool :=
+  List.rec (List.rec true (fun _ _ _ => false)) (fun r _ next => consume (render r []) next)
 
-/-- Lookup uses both the template and each measured bit. Its row contains the
-closed negation at the DCERT root; the expected goal comes from the caller. -/
-inductive Goal where | negatedClosed (cl : ClaimCore)
-def negated_closed_goal (cl : ClaimCore) : Goal := .negatedClosed cl
-def budgetWith (dict : Dictionary) (_ : FinModel) (cl : ClaimCore) := length (frame dict cl)
-def checkRow (p row : Bytes) (valid : Bool) (budget : Nat) (bytes : Bytes) : Result Effect :=
-  require (enough bytes budget) (require valid (require (consume p (compareList sameByte row) bytes) (.ok .cleanS1)))
-def checkWith (dict : Dictionary) (budget : Nat) (expected : Goal) (bytes : Bytes) : Result Effect :=
-  Goal.rec (motive := fun _ => Result Effect)
-    (fun cl => checkRow (headerOf cl) (payload dict cl) (violation cl) budget bytes) expected
+theorem partsWidth (rs : List Rope) : length (emitParts rs) = byteBudget rs :=
+  List.rec (motive := fun rs => length (emitParts rs) = byteBudget rs) rfl
+    (fun r tail ih => (render_width r (emitParts tail)).trans (congrArg (width r) ih)) rs
+
+theorem partsChecked (rs : List Rope) : checkParts rs (emitParts rs) = true :=
+  List.rec (motive := fun rs => checkParts rs (emitParts rs) = true) rfl
+    (fun r tail ih => (consume_render r (checkParts tail) (emitParts tail)).trans ih) rs
 
 theorem firstOfBoth (a b : Bool) : band a b = true → a = true :=
   Bool.rec (motive := fun x => band x b = true → x = true) (fun h => h) (fun _ => rfl) a
@@ -276,29 +268,29 @@ theorem require3 {α : Type} (a b c : Bool) (ha : a = true) (hb : b = true) (hc 
     (@Eq.rec Bool true (fun y _ => require y (require c v) = v)
       (@Eq.rec Bool true (fun z _ => require z v = v) rfl c hc.symm) b hb.symm) a ha.symm
 
-theorem eqThrough (a b c : Bool) (h : a = b) (j : b = c) : a = c := Eq.trans h j
+def emitRow (rs : List Rope) (m : FinModel) (cl : ClaimCore) : Result Bytes :=
+  require (regular m cl) (require (bounded m) (require (b1_replay m cl) (.ok (emitParts rs))))
+def acceptRow (rs : List Rope) (valid : Bool) (budget : Nat) (bytes : Bytes) : Result Effect :=
+  require (enough bytes budget) (require valid (require (checkParts rs bytes) (.ok .cleanS1)))
 
-theorem frameConsumed (p bytes : Bytes) :
-    consume p (compareList sameByte bytes) (prepend p bytes) = true :=
-  eqThrough _ _ _ (consume_prepend p (compareList sameByte bytes) bytes) (compareSelf sameByte sameByte_self bytes)
+-- One-field parser vectors distinguish equality, truncation, a changed
+-- octet, trailing data and an insufficient statically supplied budget.
+private def oneField : List Rope := [.byte .x4 .x4 .empty]
+example : acceptRow oneField true 1 [⟨.x4,.x4⟩] = .ok .cleanS1 := rfl
+example : acceptRow oneField true 1 [] = .error := rfl
+example : acceptRow oneField true 1 [⟨.x4,.x5⟩] = .error := rfl
+example : acceptRow oneField true 2 [⟨.x4,.x4⟩, ⟨.x0,.x0⟩] = .error := rfl
+example : acceptRow oneField true 0 [⟨.x4,.x4⟩] = .error := rfl
 
-theorem rowAccepted (p row : Bytes) (v : Bool) (hv : v = true) :
-    checkRow p row v (length (prepend p row)) (prepend p row) = .ok .cleanS1 :=
-  require3 _ _ _ (enough_self _) hv (frameConsumed p row) _
-
-theorem checkFrame (dict : Dictionary) (m : FinModel) (cl : ClaimCore) (hr : b1_replay m cl = true) :
-  checkWith dict (budgetWith dict m cl) (negated_closed_goal cl) (frame dict cl) = .ok .cleanS1 :=
-  rowAccepted (headerOf cl) (payload dict cl) (violation cl) (firstOfBoth _ _ hr)
-
-theorem emitFrame (dict : Dictionary) (m : FinModel) (cl : ClaimCore)
+theorem emitOK (rs : List Rope) (m : FinModel) (cl : ClaimCore)
     (hn : NonDegenerate m cl) (hi : IndicesInBounds m) (hr : b1_replay m cl = true) :
-    emitWith dict m cl = .ok (frame dict cl) :=
-  require3 _ _ _ hn hi hr _
+    emitRow rs m cl = .ok (emitParts rs) := require3 _ _ _ hn hi hr _
 
-theorem replaySound (dict : Dictionary) (m : FinModel) (cl : ClaimCore)
-    (hn : NonDegenerate m cl) (hi : IndicesInBounds m) (hr : b1_replay m cl = true) :
-    ∃ bytes, emitWith dict m cl = .ok bytes ∧
-      checkWith dict (budgetWith dict m cl) (negated_closed_goal cl) bytes = .ok .cleanS1 :=
-  ⟨_, emitFrame dict m cl hn hi hr, checkFrame dict m cl hr⟩
+theorem acceptOK (rs : List Rope) (valid : Bool) (hv : valid = true) :
+    acceptRow rs valid (byteBudget rs) (emitParts rs) = .ok .cleanS1 :=
+  let fits := (congrArg (enough (emitParts rs)) (partsWidth rs)).symm.trans (enough_self _)
+  require3 _ _ _ fits hv (partsChecked rs) _
+
+
 end
 end FW

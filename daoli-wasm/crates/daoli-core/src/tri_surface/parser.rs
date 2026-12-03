@@ -709,7 +709,7 @@ pub(super) fn parse(t: &[Tok], w: &World, expected: &V, mut fuel: usize)
     let mut v = vals.pop().unwrap();
     if let Some(s) = scale(expected) {
         if v.ty == named("Rat") {
-            v.ast = attach(&v.ast, s);
+            attach(&mut v.ast, s);
             if opname(&v.ast) == "core.add" {
                 v.ty = expected.clone();
             } else {

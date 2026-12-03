@@ -22,7 +22,7 @@ pub mod term;
 
 pub use budget::KernelBudget;
 pub use check::{check_closed_term, infer_type_with_ctx, is_def_eq_with_ctx, whnf_with_ctx};
-pub use dcert::{decode_dcert, encode_dcert, verify_dcert, CertBundle, VerifiedCert};
+pub use dcert::{decode_dcert, encode_dcert, verify_dcert_against_goal_bundle, CertBundle, VerifiedCert};
 pub use env::{CtorInput, Decl, DeclInput, DeclKind, Env, InductiveInput, Totality};
 pub use error::KernelError;
 pub use lean_export::export_env_to_lean4;

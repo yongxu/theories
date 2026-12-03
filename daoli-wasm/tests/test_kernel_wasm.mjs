@@ -27,6 +27,8 @@ function invoke(op, input = Buffer.alloc(0)) {
 }
 
 daoli_reset();
+assert.equal(daoli_invoke(1, memory.buffer.byteLength - 1, 2), 0n);
+assert.equal(daoli_invoke(1, 0xffffffff, 4), 0n);
 const first = daoli_alloc(32);
 assert.notEqual(daoli_alloc(32), first);
 daoli_reset();
@@ -68,6 +70,7 @@ const tampered = Buffer.from(cert);
 tampered[12] ^= 1;
 for (const [label, input, expected, code] of [
   ['wrong goal', cert, fixture('wrong_goal'), 'E-CERT-ROOT-MISMATCH'],
+  ['changed vocabulary', cert, fixture('different_vocabulary'), 'E-CERT-ROOT-MISMATCH'],
   ['tampered byte', tampered, goal, 'E-CERT-BAD-CHECKSUM'],
   ['trailing byte', Buffer.concat([cert, Buffer.from([42])]), goal, 'E-CERT-TRAILING-BYTES'],
   ['partial', fixture('partial'), goal, 'E-KERNEL-PARTIAL-LOGICAL'],

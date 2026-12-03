@@ -1,11 +1,11 @@
 {
   "node": "v23.11.0",
-  "checks": 140,
-  "passed": 140,
+  "checks": 159,
+  "passed": 159,
   "failures": [],
   "stage0": {
-    "bytes": 479730,
-    "sha256": "0ae74592b839a871d4225b48ca5cd4b51d043e5df8e4e34b970d036f67710fbe",
+    "bytes": 479894,
+    "sha256": "998f783c43778a0b9045b9de3072f74e1f676e6deea0800020331597c970e325",
     "imports": 0
   },
   "profiles": [

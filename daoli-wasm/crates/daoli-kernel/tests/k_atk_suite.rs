@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use daoli_kernel::{
     check_constraints_acyclic, decode_dcert, encode_dcert, export_env_to_lean4, is_def_eq_with_ctx,
-    level_can_be_zero, level_eq, level_leq, verify_dcert, whnf_with_ctx, CertBundle, CtorInput,
+    level_can_be_zero, level_eq, level_leq, verify_dcert_against_goal_bundle, whnf_with_ctx, CertBundle, CtorInput,
     DeclInput, DeclKind, Env, InductiveInput, KernelBudget, KernelError, Level, MetadataTable,
     RoleSlot, Sha256, Stratum, TaintEffect, Term, Totality,
 };
@@ -986,15 +986,19 @@ fn k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal() {
 
     // 1. Valid goal -> PASS
     let mut b1 = KernelBudget::default();
-    let (v, env) = verify_dcert(&bytes, &goal_0_eq_0, &TaintEffect::clean_s1(), &mut b1)
+    let (v, env) = verify_dcert_against_goal_bundle(&bytes, &bytes, &mut b1)
         .expect("valid cert must pass");
     assert_eq!(v.root_id, 25);
     assert!(is_def_eq_with_ctx(&env, &mut vec![], &nat_lit(0), &nat_lit(0), &mut b1).unwrap());
 
     // 2. Wrong expected root goal -> MUST FAIL `CertRootGoalMismatch`!
+    let mut wrong_bundle = bundle.clone();
+    let DeclInput::Thm { ty, .. } = wrong_bundle.decls.last_mut().unwrap() else { unreachable!() };
+    *ty = wrong_goal_0_eq_1;
+    let wrong = encode_dcert(&wrong_bundle, &mut b).unwrap();
     let mut b2 = KernelBudget::default();
     assert_eq!(
-        verify_dcert(&bytes, &wrong_goal_0_eq_1, &TaintEffect::clean_s1(), &mut b2).unwrap_err(),
+        verify_dcert_against_goal_bundle(&bytes, &wrong, &mut b2).unwrap_err(),
         KernelError::CertRootGoalMismatch
     );
 
@@ -1024,10 +1028,9 @@ fn k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal() {
     dup_bundle.decls.push(bundle.decls[2].clone());
     let dup_bytes = encode_dcert(&dup_bundle, &mut KernelBudget::default()).unwrap();
     assert_eq!(
-        verify_dcert(
+        verify_dcert_against_goal_bundle(
             &dup_bytes,
-            &goal_0_eq_0,
-            &TaintEffect::clean_s1(),
+            &bytes,
             &mut KernelBudget::default()
         )
         .unwrap_err(),
@@ -1052,10 +1055,9 @@ fn k_atk_11_dcert_root_binding_tamper_trailing_and_wrong_goal() {
     };
     let fwd_bytes = encode_dcert(&fwd_bundle, &mut KernelBudget::default()).unwrap();
     assert_eq!(
-        verify_dcert(
+        verify_dcert_against_goal_bundle(
             &fwd_bytes,
-            &Term::prop(),
-            &TaintEffect::clean_s1(),
+            &bytes,
             &mut KernelBudget::default()
         )
         .unwrap_err(),
@@ -1153,15 +1155,24 @@ fn wasm_certificate_fixtures() {
     };
     let valid = arithmetic_bundle();
     let cert = fixture("add_2_3_eq_5", &valid);
-    let root = valid.decls.last().unwrap().clone();
-    let DeclInput::Thm { ty, .. } = &root else { unreachable!() };
-    let (_, env) = verify_dcert(&cert, ty, &TaintEffect::clean_s1(), &mut KernelBudget::default()).unwrap();
+    let (_, env) = verify_dcert_against_goal_bundle(&cert, &cert, &mut KernelBudget::default()).unwrap();
     let lean = export_env_to_lean4(&env, valid.root_id).unwrap();
     assert!(lean.contains("set_option genInjectivity false"));
     assert!(lean.contains("#print axioms add_2_3_eq_5"));
-    let mut goal = CertBundle { root_id: valid.root_id, decls: vec![root] };
+    let mut goal = valid.clone();
     fixture("goal", &goal);
-    let DeclInput::Thm { ty, .. } = &mut goal.decls[0] else { unreachable!() };
+    // A well-typed change in the trusted vocabulary must fail even when the
+    // identical certificate and goal previously passed conversion.
+    let mut different = goal.clone();
+    let add = different.decls.iter_mut().find_map(|decl| match decl {
+        DeclInput::Def { transparent, .. } => Some(transparent),
+        _ => None,
+    }).unwrap();
+    *add = !*add;
+    let other = fixture("different_vocabulary", &different);
+    assert_eq!(verify_dcert_against_goal_bundle(&cert, &other, &mut KernelBudget::default()).unwrap_err(),
+               KernelError::CertRootGoalMismatch);
+    let DeclInput::Thm { ty, .. } = goal.decls.last_mut().unwrap() else { unreachable!() };
     let Term::App(_, rhs) = ty else { unreachable!() };
     **rhs = nat_lit(6);
     fixture("wrong_goal", &goal);
@@ -1187,5 +1198,104 @@ fn wasm_certificate_fixtures() {
         let mut bundle = valid.clone();
         bundle.decls.extend(extra);
         fixture(name, &bundle);
+    }
+}
+
+#[test]
+fn constructor_results_are_well_sorted_and_uniform() {
+    for (arg, expected) in [(Term::var(0), "E-KERNEL-UNBOUND-VAR"), (Term::type0(), "E-KERNEL-TYPE-MISMATCH")] {
+        let DeclInput::Inductive(mut ind) = nat_decl() else { unreachable!() };
+        ind.ty = Term::pi_clean(RoleSlot::Value, Term::prop(), Term::type0());
+        ind.ctors.truncate(1);
+        ind.ctors[0].ty = Term::app(Term::const_simple(ind.id), arg);
+        let mut env = Env::new();
+        assert_eq!(env.add_decl(DeclInput::Inductive(ind), &mut KernelBudget::default()).unwrap_err().code(), expected);
+        assert!(env.is_empty());
+    }
+    let DeclInput::Inductive(mut ind) = nat_decl() else { unreachable!() };
+    ind.eff_params = 1;
+    ind.ctors.truncate(1);
+    ind.ctors[0].ty = Term::const_with(ind.id, vec![], vec![TaintEffect::clean_s1()]);
+    assert_eq!(Env::new().add_decl(DeclInput::Inductive(ind), &mut KernelBudget::default()),
+               Err(KernelError::InvalidInductiveHead));
+}
+
+#[test]
+fn constraints_and_arities_are_bounded() {
+    let DeclInput::Inductive(mut many) = nat_decl() else { unreachable!() };
+    many.ctors.resize(257, many.ctors[0].clone());
+    assert_eq!(Env::new().add_decl(DeclInput::Inductive(many), &mut KernelBudget::default()),
+               Err(KernelError::LimitMemoryBudget));
+    let DeclInput::Inductive(mut full) = nat_decl() else { unreachable!() };
+    full.ctors.clear();
+    full.level_params = 256;
+    assert_eq!(Env::new().add_decl(DeclInput::Inductive(full), &mut KernelBudget::default()),
+               Err(KernelError::LimitMemoryBudget));
+    for (l, e, n, constraints, err) in [
+        (257,0,0,vec![],KernelError::LimitMemoryBudget),
+        (0,257,0,vec![],KernelError::LimitMemoryBudget),
+        (0,0,u32::MAX,vec![],KernelError::LimitMemoryBudget),
+        (1,0,0,vec![(1,Level::Zero)],KernelError::LevelParamOutOfScope {param:1,scope:1}),
+        (1,0,0,vec![(0,Level::Param(1))],KernelError::LevelParamOutOfScope {param:1,scope:1}),
+    ] {
+        let DeclInput::Inductive(mut ind) = nat_decl() else { unreachable!() };
+        ind.level_params=l; ind.eff_params=e; ind.num_params=n; ind.level_constraints=constraints;
+        assert_eq!(Env::new().add_decl(DeclInput::Inductive(ind), &mut KernelBudget::default()), Err(err));
+    }
+}
+
+#[test]
+fn eta_checks_domain_and_effects_in_both_directions() {
+    use daoli_kernel::check::LocalEntry;
+    let effect = TaintEffect::s2([17].into());
+    let pi = Term::Pi {role:RoleSlot::Value, dom_eff:effect.clone(), latent_eff:effect.clone(),
+        dom:Box::new(Term::prop()), cod:Box::new(Term::prop())};
+    let mut ctx = vec![LocalEntry {ty:pi, eff:effect.clone(), val:None}];
+    for (dom,de,ce,ok) in [
+        (Term::prop(), effect.clone(), effect.clone(), true),
+        (Term::type0(), effect.clone(), effect.clone(), false),
+        (Term::prop(), TaintEffect::clean_s1(), effect.clone(), false),
+        (Term::prop(), effect.clone(), TaintEffect::clean_s1(), false),
+    ] {
+        let eta = Term::Lam {role:RoleSlot::Value, dom_eff:de, capture_eff:ce, dom:Box::new(dom),
+                             body:Box::new(Term::app(Term::var(1),Term::var(0)))};
+        let f=Term::var(0);
+        for (a,b) in [(&eta,&f),(&f,&eta)] {
+            assert_eq!(is_def_eq_with_ctx(&Env::new(), &mut ctx, a,b,&mut KernelBudget::default()),Ok(ok));
+        }
+    }
+}
+
+#[test]
+fn exporter_resolves_identifiers_and_qualified_roots() {
+    let DeclInput::Inductive(mut ind) = nat_decl() else { unreachable!() };
+    ind.ctors[0].name="甲".into(); ind.ctors[1].name="DNat.乙".into();
+    let mut env=Env::new();
+    env.add_decl(DeclInput::Inductive(ind), &mut KernelBudget::default()).unwrap();
+    let source=export_env_to_lean4(&env,12).unwrap();
+    assert!(source.contains("#print axioms DNat.d__c12"));
+    assert!(export_env_to_lean4(&env,13).unwrap().contains("#print axioms DNat.rec"));
+}
+
+#[test]
+fn a_caller_goal_binds_dependencies_and_requires_a_value_root() {
+    let bundle = arithmetic_bundle();
+    let encode = |bundle: &CertBundle| encode_dcert(bundle, &mut KernelBudget::default()).unwrap();
+    let goal = encode(&bundle);
+    let verify = |cert: &[u8], goal: &[u8]| verify_dcert_against_goal_bundle(cert, goal, &mut KernelBudget::default());
+    for id in [10, 11, 13] {
+        let mut non_value = bundle.clone();
+        non_value.root_id = id;
+        assert_eq!(verify(&encode(&non_value), &goal).unwrap_err(), KernelError::CertRootGoalMismatch);
+        assert_eq!(verify(&goal, &encode(&non_value)).unwrap_err(), KernelError::CertRootGoalMismatch);
+    }
+    let mut missing = bundle.clone();
+    missing.decls = vec![missing.decls.pop().unwrap()];
+    assert!(verify(&goal, &encode(&missing)).is_err());
+    for effect_param in [true, false] {
+        let mut arity = bundle.clone();
+        let DeclInput::Thm { level_params, eff_params, .. } = arity.decls.last_mut().unwrap() else { unreachable!() };
+        if effect_param { *eff_params += 1; } else { *level_params += 1; }
+        assert_eq!(verify(&goal, &encode(&arity)).unwrap_err(), KernelError::CertRootGoalMismatch);
     }
 }

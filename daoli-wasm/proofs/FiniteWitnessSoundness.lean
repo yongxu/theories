@@ -206,7 +206,7 @@ def sha256 (data : Bytes) : Bytes :=
   let padded := data ++ [128] ++ List.replicate ((119 - data.length % 64) % 64) 0 ++ beBytes 8 (8 * data.length)
   let h := hashBlocks (padded.length / 64) padded
     [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]
-  h.flatMap (beBytes 4)
+  (List.range 8).flatMap (fun i => beBytes 4 (atWord i h))
 
 namespace Wire
 def le32 (n : Nat) : Bytes := (beBytes 4 n).reverse
@@ -457,8 +457,39 @@ allocations, traversals, reduction and depth. -/
 def kernel_check_bytes (budget : Nat) (goal : Goal) (xs : Bytes) : Result Effect :=
   if xs.length ≤ budget then Decoder.check goal xs else .error .budget
 
-def budget_for (m : FinModel) (cl : ClaimCore) : Nat :=
-  (Wire.frame cl (observations m cl.kind)).length
+-- Reserve the declaration layout, one ASCII measurement byte per bit,
+-- a 13-byte constant per observation, and the 32-byte SHA-256 trailer.
+def budget_for (_m : FinModel) (cl : ClaimCore) : Nat :=
+  Wire.magic.length + ((Wire.beforeProfile cl.kind).length +
+    (cl.measured.length + ((Wire.proofHead cl).length +
+    (13 * arity cl.kind + (Wire.trueProof.length + 32)))) + 1)
+
+private theorem append_width {α : Type} (xs ys : List α) :
+    (xs ++ ys).length = xs.length + ys.length := by
+  induction xs with
+  | nil => exact (Nat.zero_add _).symm
+  | cons x xs ih => exact (congrArg Nat.succ ih).trans (Nat.succ_add ..).symm
+
+private theorem digest_width (bytes : Bytes) : (sha256 bytes).length = 32 := rfl
+
+private theorem profile_width (xs : List Bool) : (Wire.profile xs).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => exact congrArg Nat.succ ih
+
+private theorem arg_width (xs : List Bool) : (Wire.args xs).length = 13 * xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [Wire.args, append_width, List.length_cons, ih]
+    have h : (Wire.bitVal x).length = 13 := by cases x <;> rfl
+    rw [h, Nat.mul_succ, Nat.add_comm]
+
+private theorem frame_fits (m : FinModel) (cl : ClaimCore) :
+    (Wire.frame cl (observations m cl.kind)).length ≤ budget_for m cl := by
+  simp only [Wire.frame, budget_for, append_width, List.length_cons, profile_width,
+    arg_width, observations_length, digest_width]
+  exact Nat.le_refl _
 
 private theorem emit_success (m : FinModel) (cl : ClaimCore)
     (hn : NonDegenerate m cl) (hi : IndicesInBounds m) (hr : b1_replay m cl = true) :
@@ -471,8 +502,8 @@ theorem target_b_replay_and_kernel_soundness (m : FinModel) (cl : ClaimCore)
     ∃ bytes, emit_dcert_bytes m cl = .ok bytes ∧
       kernel_check_bytes (budget_for m cl) (negated_closed_goal cl) bytes = .ok cleanS1 := by
   refine ⟨_, emit_success m cl hn hi hr, ?_⟩
-  unfold kernel_check_bytes budget_for
-  rw [if_pos (Nat.le_refl _)]
+  unfold kernel_check_bytes
+  rw [if_pos (frame_fits m cl)]
   have ⟨hm,hv⟩ := both_true _ _ hr
   exact Decoder.check_frame cl _ (observations_length m cl.kind) (of_decide_eq_true hm) hv
 
@@ -486,8 +517,8 @@ theorem wrong_goal_cert_rejected (m : FinModel) (cl other : ClaimCore) (bytes : 
   split at he <;> try cases he
   split at he <;> try cases he
   split at he <;> try cases he
-  unfold kernel_check_bytes budget_for
-  rw [if_pos (Nat.le_refl _)]
+  unfold kernel_check_bytes
+  rw [if_pos (frame_fits m cl)]
   rename_i hr
   have hm : observations m cl.kind = cl.measured := of_decide_eq_true (both_true _ _ hr).1
   exact Decoder.wrong_frame cl other _ h (hm ▸ observations_length m cl.kind)

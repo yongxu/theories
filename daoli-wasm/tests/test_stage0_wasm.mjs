@@ -1,3 +1,4 @@
+import {checkCapturedBinder} from './stage0_helpers.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync}from'node:fs';
 import {createHash}from'node:crypto';
@@ -76,12 +77,38 @@ for(const[name,s,code]of[
  ['Fin false bound','fn main(){return fin(42,42);}','E-FIN:BOUND'],
  ['fake proof','fn f(h:True){return 1;}fn main(){return f(42);}','E-TYPE:MISMATCH'],
  ['proof used as integer','fn f(h:True){return add(h,1);}fn main(){return f(proof);}','E-TYPE:MISMATCH'],
+ ['if closure signature','fn main(){return if(1,lam(x:i64){return x;},lam(x:Bytes){return x;});}','E-TYPE:CLOSURE-SIGNATURE'],
+ ['match closure signature','inductive T{A;B;} fn main(){return match A{A=>lam(x:i64){return x;};B=>lam(x:i64){return bytes [1];};};}','E-TYPE:CLOSURE-SIGNATURE'],
  ['alias cycle','alias A=B;alias B=A;fn main(x:A){return 0;}','E-TYPE:ALIAS-CYCLE'],
  ['non-exhaustive match','inductive T{A;B;}fn main(){return match A{A=>1;};}','E-MATCH:EXHAUSTIVE'],
  ['overapplication','fn f(x:i64){return x;}fn main(){return f(1,2);}','E-ARITY'],
  ['floating token','fn main(){return 1.25;}','E-NAME:UNKNOWN'],
  ['malformed JSON','{"schema_id":"unknown","version":1}','E-SCHEMA:MODULE'],
 ])await check('reject '+name,()=>assert.equal(JSON.parse(decoder.decode(c.call(1,s))).error.code,code));
+await check('annotated binder capture', () => checkCapturedBinder(c));
+for (const profile of [1, 2]) {
+  await check('literal allocation across reset ' + profile, () => {
+    const e = compile(c, 'fn main(){let a=bytes [65];let b=bytes.set(a,0,add(bytes.get(a,0),1));return bytes.get(b,0);}', profile).e;
+    for (let i = 0; i < 2; i++) { e.daoli_reset(); assert.equal(e.run(), 66n); }
+  });
+  await check('shadowed JSON lambda ' + profile, () => {
+    const module = JSON.parse(readFileSync(new URL('./fixtures/captured_binder.json', import.meta.url)));
+    const decl = module.phase4b_hooks[0];
+    const ty = {tag:'NamedTy', id:'i64'};
+    const lam = body => ({tag:'Lam', params:[{role:'x',ty}], body});
+    const apply = (fn,value) => ({tag:'Apply',fn,bindings:[{role:'x',value:{tag:'Int',value}}]});
+    decl.body = apply(apply(lam(lam({tag:'Bound',index:1})), '41'), '7');
+    decl.ret = ty;
+    assert.equal(compile(c, JSON.stringify(module), profile).e.run(), 41n);
+  });
+  for (const expr of ['bytes.get(bytes [65],4294967296)', 'bytes.set(bytes [65],4294967296,0)',
+    'bytes.slice(bytes [65],4294967296,0)', 'bytes.slice(bytes [65],0,4294967296)',
+    'bytes.from_buffer(4294967296,1)', 'bytes.from_buffer(0,4294967296)']) {
+    await check('reject wide byte operand ' + expr + profile, () => {
+      assert.throws(() => compile(c, 'fn main(){return ' + expr + ';}', profile).e.run(), WebAssembly.RuntimeError);
+    });
+  }
+}
 const term=node=>({tag:'Term',node}),nat={tag:'NamedTy',id:'Nat'};
 const phase4={schema_id:'prc-zh-grammar-v1',version:1,phase4b_hooks:[{tag:'FunctionDecl',id:'main',totality:'partial',params:[],ret:nat,body:term({tag:'Let',ty:nat,value:term({tag:'Rat',num:'42',den:'1'}),body:term({tag:'Bound',index:0})})}]};
 await check('Phase4B JSON de Bruijn scope and executable lowering',()=>{for(const p of [1,2])assert.equal(verified(JSON.stringify(phase4),p).e.run(),42n);const bad=structuredClone(phase4);bad.phase4b_hooks[0].body.node.body.node.index=1;assert.equal(JSON.parse(decoder.decode(c.call(1,JSON.stringify(bad)))).error.code,'E-SCOPE');});

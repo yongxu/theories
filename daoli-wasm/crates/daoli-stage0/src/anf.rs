@@ -22,7 +22,7 @@ pub struct AnfModule {
 }
 #[derive(Clone)]
 struct Binding {
-    reg:u32,source:Option<Id>,ty:Ty
+    reg:u32,source:Option<Id>,annotation:TaintEffect,ty:Ty
 }
 type Scope=BTreeMap<String,Binding>;
 enum Task {
@@ -70,7 +70,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
         let mut scope=Scope::new();
         for(i,p)in f.params.iter().enumerate() {
             if scope.insert(p.name.clone(),Binding {
-                reg:i as u32,source:None,ty:p.ty.clone()
+                reg:i as u32,source:None,annotation:p.eff.clone(),ty:p.ty.clone()
             }).is_some() {
                 return Err("E-NAME:DUPLICATE-BINDER")
             }
@@ -107,6 +107,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                         Kind::SmallNat(n)=>push(&mut f,id,Op::SmallNat(dst,*n)),
                         Kind::Int(n)=>push(&mut f,id,Op::Int(dst,*n)),Kind::Bytes(b)=>push(&mut f,id,Op::Bytes(dst,b.clone())), Kind::Var(n)=> {
                             if let Some(b)=scope.get(n) {
+                                own[id]=join(&own[id],&b.annotation)?;
                                 if let Some(src)=b.source {
                                     deps[id].push(src)
                                 }
@@ -131,7 +132,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                             let r=reg(&mut f)?;
                             let mut inside=scope.clone();
                             inside.insert(b.name.clone(),Binding {
-                                reg:r,source:Some(*v),ty:checked.info[*v].ty.clone()
+                                reg:r,source:Some(*v),annotation:b.eff.clone(),ty:checked.info[*v].ty.clone()
                             });
                             tasks.push(Task::Expr(*body,inside,dst,tail));
                             if checked.info[*v].ty.relevant() {
@@ -186,7 +187,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                             let mut inner=Scope::new();
                             for(i,p)in ps.iter().enumerate() {
                                 inner.insert(p.name.clone(),Binding {
-                                    reg:i as u32,source:None,ty:p.ty.clone()
+                                    reg:i as u32,source:None,annotation:p.eff.clone(),ty:p.ty.clone()
                                 });
                             }
                             let retained=captures.iter().filter(|(_,b)|b.ty.relevant()).count();
@@ -204,7 +205,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                     slot
                                 };
                                 inner.insert((*n).clone(),Binding {
-                                    reg:slot,source:b.source,ty:b.ty.clone()
+                                    reg:slot,source:b.source,annotation:b.annotation.clone(),ty:b.ty.clone()
                                 });
                                 if let Some(src)=b.source {
                                     deps[id].push(src)
@@ -242,7 +243,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                 for (v,p)in vars.iter().zip(&c.fields) {
                                     let r=reg(&mut f)?;
                                     inner.insert(v.clone(),Binding {
-                                        reg:r,source:Some(*s),ty:p.ty.clone()
+                                        reg:r,source:Some(*s),annotation:p.eff.clone(),ty:p.ty.clone()
                                     });
                                     if p.ty.relevant() {
                                         fields.push(Task::Emit(id,Op::Field(r,sr,slot)));
@@ -393,4 +394,27 @@ pub fn effect_json(e:&TaintEffect)->V {
 }
 pub fn audit(m:&AnfModule)->V {
     V::object(&[("kernel_checked",V::Bool(m.kernel_checked)),("effect_symbols",V::Object(m.effect_symbols.iter().map(|(k,&v)|(k.clone(),V::number(v as usize))).collect())),("entry",V::from(m.functions[m.entry].name.as_str())),("stage",V::from("stage0")),("functions",V::Array(m.functions.iter().map(|f|V::object(&[("name",V::from(f.name.as_str())),("result_type",V::from(alloc::format!("{:?}",f.result_type).as_str())),("anf_eff",effect_json(&f.anf_eff)),("source_arity",V::number(f.params.len())),("relevance_mask",V::Array(f.saturation.relevance_mask.iter().map(|&b|V::Bool(b)).collect())),("captures",V::number(f.captures)),("nodes",V::Array(f.code.iter().map(|e|V::object(&[("op",V::from(alloc::format!("{:?}",e.op).as_str())),("anf_eff",effect_json(&e.anf_eff))])).collect()))])).collect()))])
+}
+
+#[cfg(test)]
+mod capture_tests {
+    use super::*;
+
+    #[test]
+    fn annotated_capture_reaches_creation_and_worker() {
+        let m = crate::lower_source(include_str!("../../../tests/fixtures/captured_binder.json")).unwrap();
+        let entry = &m.functions[m.entry];
+        let effect = TaintEffect {
+            stratum: daoli_kernel::Stratum::S2,
+            offers: [17].into(),
+            eff_vars: [2].into(),
+        };
+        let (creation, worker) = entry.code.iter().find_map(|node| match &node.op {
+            Op::Closure(_, id, _) => Some((node, &m.functions[*id])),
+            _ => None,
+        }).unwrap();
+        assert_eq!(entry.anf_eff, effect);
+        assert_eq!(creation.anf_eff, effect);
+        assert_eq!(worker.anf_eff, effect);
+    }
 }

@@ -83,8 +83,17 @@ inductive Expr where
 inductive AnfExpr where
   | emit (q : Effect) (code : Anf q)
 
+def codeEffect : ∀ {q}, Anf q → Effect :=
+  @Anf.rec (fun _ _ => Effect)
+    (fun _ => clean) (fun q => q) (fun _ q => q)
+    (fun _ b _ _ _ _ v k => join b (join v k))
+    (fun b v _ _ k => join b (join v k))
+    (fun _ _ c b _ _ k => join c (join b k))
+    (fun _ _ _ _ f a => join f a)
+    (fun _ a _ f => join f a)
+
 def anf_eff : AnfExpr → Effect :=
-  AnfExpr.rec (motive := fun _ => Effect) (fun q _ => q)
+  AnfExpr.rec (motive := fun _ => Effect) (fun _ code => codeEffect code)
 def expr_eff (_s : Scope) : Expr → Effect :=
   Expr.rec (motive := fun _ => Effect) (fun q _ => q)
 
@@ -109,19 +118,49 @@ def hasType (s : Scope) : ∀ q, Source q → Ty → Prop :=
     (fun x _ _ c xs _ k t => c = capture_eff s xs ∧ ∃ r, t = .arrow (typeOf (s x)) r ∧ k r)
     (fun d _ _ _ _ f a t => f (.arrow d t) ∧ a d)
 
-inductive WellTypedLowerable (s : Scope) : Expr → Prop where
-  | checked (q : Effect) (term : Source q) (t : Ty) :
-      hasType s q term t → (q .reading → False) →
-      WellTypedLowerable s (.resolved q term)
+-- A typing derivation contains a derivation for each lowered subtree.
+inductive Typed (s : Scope) : ∀ {q}, Source q → Ty → Prop where
+  | lit (n : Nat) : Typed s (.lit n) .value
+  | evidence (q : Effect) : Typed s (.evidence q) .proof
+  | var (i : Nat) (t : Ty) (q : Effect) : t = typeOf (s i) → q = effectOf (s i) →
+      Typed s (.var i t q) t
+  | letE {x d b v k t} {a : Source v} {z : Source k} : typeOf (s x) = d →
+      Typed s a d → Typed s z t → Typed s (.letE x d b v k a z) t
+  | lam {x b k c xs t} {z : Source k} : c = capture_eff s xs → Typed s z t →
+      Typed s (.lam x b k c xs z) (.arrow (typeOf (s x)) t)
+  | app {d f a t} {g : Source f} {x : Source a} :
+      Typed s g (.arrow d t) → Typed s x d → Typed s (.app d f a g x) t
 
-theorem emit_sound (q : Effect) (code : Anf q) :
-    ∃ a, Result.ok (.emit q code) = .ok a ∧ le_taint q (anf_eff a) :=
-  ⟨.emit q code, rfl, (fun h => h), (fun _ h => h)⟩
+inductive WellTypedLowerable (s : Scope) : Expr → Prop where
+  | checked (q : Effect) (tree : Source q) (t : Ty) :
+      Typed s tree t → (q .reading → False) → WellTypedLowerable s (.resolved q tree)
+
+theorem joinEq {a b x y : Effect} (ha : a = x) (hb : b = y) : join a b = join x y :=
+  ha ▸ hb ▸ rfl
+
+theorem typed_effect {s : Scope} {q : Effect} {tree : Source q} {t : Ty}
+    (h : Typed s tree t) : codeEffect (lowerTree q tree) = q := by
+  induction h with
+  | lit | evidence => rfl
+  | var _ t _ _ _ => cases t <;> rfl
+  | @letE x d b v k t a z hd _ _ iv ik =>
+    cases d <;> first
+      | exact congrArg (join b) (joinEq iv ik)
+      | exact congrArg (fun z => join b (join v z)) ik
+  | @lam x b k c xs t z _ _ ih => exact congrArg (fun k => join c (join b k)) ih
+  | @app d f a t g x _ _ ih ia =>
+    cases d <;> first | exact joinEq ih ia | exact congrArg (fun f => join f a) ih
 
 theorem taint_preserved_across_erasure_and_lowering (s : Scope) (e : Expr) :
     WellTypedLowerable s e →
-    ∃ a, lower_all s e = .ok a ∧ le_taint (expr_eff s e) (anf_eff a) :=
-  fun _ => emit_sound (expr_eff s e) (checkedCode s e)
+    ∃ a, lower_all s e = .ok a ∧ le_taint (expr_eff s e) (anf_eff a) := by
+  intro h
+  induction h with
+  | checked q tree t typed logical =>
+    refine ⟨.emit q (lowerTree q tree), rfl, ?_⟩
+    change le_taint q (codeEffect (lowerTree q tree))
+    rw [typed_effect typed]
+    exact ⟨fun hr => False.elim (logical hr), fun _ hk => hk⟩
 
 end
 end Erase

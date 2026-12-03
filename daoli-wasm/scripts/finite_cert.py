@@ -1,4 +1,4 @@
-"""Specialize the checked finite-witness emitter to its complete DCERT-v1 byte dictionary."""
+"""Construct the compact finite-witness DCERT-v1 grammar and check its seven templates."""
 from hashlib import sha256
 from heapq import heappop, heappush
 from pathlib import Path
@@ -96,7 +96,7 @@ def rope(seq):
             groups.append((0, f"seg{token}"))
         else:
             depth, rest = groups.pop() if groups and groups[-1][0] < 4 else (0, "Rope.empty")
-            groups.append((depth + 1, f"(Rope.b{token >> 4:x} Digit.x{token & 15:x} {rest})"))
+            groups.append((depth + 1, f"(Rope.byte Digit.x{token >> 4:x} Digit.x{token & 15:x} {rest})"))
 
     def join(parts):
         if len(parts) == 1:
@@ -108,46 +108,102 @@ def rope(seq):
 
 
 def table_source(rows):
-    streams = []
-    keys = []
-    for kind, mask, raw, _goal in rows:
-        frame = bytes(raw)
-        if not frame.startswith(HEADER) or frame[-32:] != sha256(frame[:-32]).digest():
-            raise ValueError(f"bad DCERT framing for {(kind, mask)}")
-        if int.from_bytes(frame[10:14], "little") != kind:
-            raise ValueError(f"bad root binding for {(kind, mask)}")
-        streams.append(frame[len(HEADER):])
-        keys.append((kind, mask))
-    if len(set(keys)) != len(keys) or len(keys) != 73:
-        raise ValueError("expected all 73 distinct refuting measurement profiles")
-    segments, compressed = compress(streams)
+    # Factor each checked row at DCERT grammar boundaries. The independent
+    # goal supplies the closed proposition. The witness is constructed from
+    # that type and the measured Boolean arguments, without a proof-byte ROM.
+    streams = {}
+    keys = set()
+    clean = b"\x01" + bytes(8)
+    binder = lambda tag: bytes([tag, 4]) + clean * 2
+    var0 = bytes([1]) + bytes(4)
+    prop_bytes = bytes(2)
+    false_ty = binder(3) + prop_bytes + var0
+    true_proof = binder(4) + prop_bytes + binder(4) + var0 * 2
+    stem = b"finite_refutation_"
+    for kind, mask, raw, goal in rows:
+        width = ARITIES[kind - 5]
+        bits = [(mask >> i) & 1 for i in range(width)]
+        profile = bytes(48 + bit for bit in bits)
+        frame, goal = bytes(raw), bytes(goal)
+        for data in (frame, goal):
+            if not data.startswith(HEADER + kind.to_bytes(4, "little")) or data[-32:] != sha256(data[:-32]).digest():
+                raise ValueError(f"invalid checked row {(kind, mask)}")
+        prelude, rest = goal[14:-32].split(stem + profile, 1)
+        declaration = bytes(8) + clean + bytes(5)
+        prefix = declaration + binder(3)
+        suffix = false_ty + prop_bytes
+        if not rest.startswith(prefix) or not rest.endswith(suffix):
+            raise ValueError("unexpected goal declaration")
+        closed = rest[len(prefix):-len(suffix)]
+        args = b"".join(bytes([2]) + (bit + 2).to_bytes(4, "little") + bytes(8) for bit in bits)
+        call = bytes([5]) * (width + 1) + var0
+        body = binder(4) + closed + call + args + true_proof
+        if frame[:-32] != goal[:-34] + body:
+            raise ValueError(f"witness differs from the closed goal / measured argument layout {(kind,mask)}")
+        streams.update({f"prelude{kind}": prelude + stem, f"call{kind}": call,
+                        f"domain{kind}x{mask}": closed, f"digest{kind}x{mask}": frame[-32:]})
+        keys.add((kind,mask))
+    if len(keys) != 73 or len(rows) != 73:
+        raise ValueError("expected 73 distinct witness rows")
+    streams.update(piHead=declaration + binder(3), falseTy=false_ty, lamHead=binder(4), trueProof=true_proof,
+                   off=bytes([2,2])+bytes(11), on=bytes([2,3])+bytes(11))
+    segments, compressed = compress(list(streams.values()))
     lines = ["namespace FW", "noncomputable section"]
     for i, pair in enumerate(segments, 256):
         lines.append(f"def seg{i} : Rope := {rope(pair)}")
-    for (kind, mask), sequence in zip(keys, compressed, strict=True):
-        lines.append(f"def row{kind}x{mask} : Rope := {rope(sequence)}")
-    keys = set(keys)
+    for name, sequence in zip(streams, compressed, strict=True):
+        lines.append(f"def {name} : Rope := {rope(sequence)}")
 
-    def trie(kind, width, bit=0, mask=0):
+    def trie(field, kind, width, bit=0, mask=0):
         if bit == width:
-            return f"(Trie.entry row{kind}x{mask})" if (kind, mask) in keys else "Trie.absent"
-        lo = trie(kind, width, bit+1, mask)
-        hi = trie(kind, width, bit+1, mask | (1 << bit))
+            return f"(Trie.entry {field}{kind}x{mask})" if (kind, mask) in keys else "Trie.absent"
+        lo = trie(field, kind, width, bit+1, mask)
+        hi = trie(field, kind, width, bit+1, mask | (1 << bit))
         return "Trie.absent" if lo == hi == "Trie.absent" else f"(Trie.split {lo} {hi})"
 
-    for index, width in enumerate(ARITIES, 5):
-        lines.append(f"def trie{index} : Trie := {trie(index, width)}")
-    lines.append("def dictionary : Dictionary := Kind.rec " + " ".join(f"trie{i}" for i in range(5,12)))
+    for field in ("domain", "digest"):
+        for k, width in enumerate(ARITIES, 5):
+            lines.append(f"def {field}Trie{k} : Trie := {trie(field,k,width)}")
+        lines.append(f"def {field} (cl : ClaimCore) := findRow (Kind.rec " +
+                     " ".join(f"{field}Trie{k}" for k in range(5,12)) + " (kind cl)) (profile cl)")
+    for field in ("prelude", "call"):
+        lines.append(f"def {field} (cl : ClaimCore) : Rope := Kind.rec " +
+                     " ".join(f"{field}{k}" for k in range(5,12)) + " (kind cl)")
     lines.append("""
-def emit_dcert_bytes := emitWith dictionary
-def budget_for := budgetWith dictionary
-def kernel_check_bytes := checkWith dictionary
+def arguments : List Bool → Rope :=
+  List.rec .empty (fun b _ tail => Rope.join (Bool.rec off on b) tail)
+
+-- Check magic/version/root, both declarations, the independently expected
+-- domain, lambda and witness arguments, then the pinned digest and EOF.
+def layout (cl : ClaimCore) : List Rope :=
+  [octets header, octets (rootWord cl), prelude cl, octets (measurement (profile cl)),
+   piHead, domain cl, falseTy, lamHead, domain cl, call cl, arguments (profile cl), trueProof, digest cl]
+
+-- Prove the framing lemma once with the layout abstract, then specialize
+-- both public algorithms to the concrete wire grammar above.
+def emitWith (fields : ClaimCore → List Rope) (m : FinModel) (cl : ClaimCore) :=
+  emitRow (fields cl) m cl
+def checkWith (fields : ClaimCore → List Rope) (budget : Nat) (goal : Goal) (bytes : Bytes) : Result Effect :=
+  Goal.rec (fun cl => acceptRow (fields cl) (violation cl) budget bytes) goal
+def boundWith (fields : ClaimCore → List Rope) (_m : FinModel) (cl : ClaimCore) :=
+  byteBudget (fields cl)
+
+theorem framing (fields : ClaimCore → List Rope) (m : FinModel) (cl : ClaimCore)
+    (hn : NonDegenerate m cl) (hi : IndicesInBounds m) (hr : b1_replay m cl = true) :
+    ∃ bytes, emitWith fields m cl = .ok bytes ∧
+      checkWith fields (boundWith fields m cl) (negated_closed_goal cl) bytes = .ok .cleanS1 :=
+  ⟨emitParts (fields cl), emitOK (fields cl) m cl hn hi hr,
+   acceptOK (fields cl) (violation cl) (firstOfBoth _ _ hr)⟩
+
+def emit_dcert_bytes := emitWith layout
+def budget_for := boundWith layout
+def kernel_check_bytes := checkWith layout
 
 theorem target_b_replay_and_kernel_soundness (m : FinModel) (cl : ClaimCore)
     (hn : NonDegenerate m cl) (hi : IndicesInBounds m) (hr : b1_replay m cl = true) :
     ∃ bytes, emit_dcert_bytes m cl = .ok bytes ∧
       kernel_check_bytes (budget_for m cl) (negated_closed_goal cl) bytes = .ok .cleanS1 :=
-  replaySound dictionary m cl hn hi hr
+  framing layout m cl hn hi hr
 end
 end FW
 """)

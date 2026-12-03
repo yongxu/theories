@@ -69,10 +69,11 @@ theorem concrete_scope (m : EntryMode) :
   refine ⟨⟨rfl, ?_, rfl, rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨?_, ?_, ?_⟩, ?_⟩
   · cases m <;> rfl
   · rw [power_is_pow]
-    exact WithinDepth.leaf 255 .p
+    exact depthFits_of (WithinDepth.leaf 255 .p)
   · rw [power_is_pow]
-    exact (show 1 ≤ 2 ^ 16 by decide)
+    exact fits_of_le _ _ (show 1 ≤ 2 ^ 16 by decide)
   · intro s
+    apply fits_of_le
     rw [power_is_pow]
     cases s <;> exact (show 8 ≤ 2 ^ 23 by decide)
   · exact physical_dictionary_spelling
@@ -268,6 +269,129 @@ theorem scope_agrees (e : RichExpr) (b : Bool) :
     rw [ix, iy]
     cases h : TriSurfaceRoundtrip.inScope b x <;> rfl
 
+private theorem within_of_depth (e : RichExpr) (n : Nat) (h : TriSurfaceRoundtrip.depth e ≤ n) :
+    WithinDepth n (resolved e) := by
+  induction e generalizing n with
+  | group e ih =>
+    apply ih
+    exact Nat.le_trans (Nat.le_succ _) h
+  | neg e ih | all e ih =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ h)
+    | succ n => exact .unary n _ _ (ih n (Nat.le_of_succ_le_succ h))
+  | iff l r il ir =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ h)
+    | succ n =>
+      apply WithinDepth.iff
+      apply il
+      change (if _ then _ else _) + 1 ≤ n + 1 at h
+      split at h
+      next le => exact Nat.le_trans le (Nat.le_of_succ_le_succ h)
+      next _ => exact Nat.le_of_succ_le_succ h
+      apply ir
+      change (if _ then _ else _) + 1 ≤ n + 1 at h
+      split at h
+      next _ => exact Nat.le_of_succ_le_succ h
+      next gt => exact Nat.le_trans (Nat.le_of_lt (Nat.lt_of_not_ge gt)) (Nat.le_of_succ_le_succ h)
+  | p | globalV0 | bound | agentReading | exactSummary | leN =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero 0 h)
+    | succ n => exact .leaf n _
+
+private theorem token_agrees (e : RichExpr) : tokenCount (resolved e) = TriSurfaceRoundtrip.tokens e := by
+  induction e with
+  | p | globalV0 | bound | agentReading | exactSummary | leN => rfl
+  | group _ ih => exact ih
+  | neg _ ih => exact (plus_is_add _ _).trans (congrArg (3 + ·) ih)
+  | all _ ih => exact (plus_is_add _ _).trans (congrArg (7 + ·) ih)
+  | iff l r il ir =>
+    change plus 3 (plus (tokenCount (resolved l)) (tokenCount (resolved r))) = _
+    rw [plus_is_add, plus_is_add, il, ir]
+    exact (Nat.add_assoc ..).symm
+
+-- Bound the physical UTF-8 bit count by the lexer's conservative token charge.
+-- Each of the finitely many literal spellings costs at most 128 bits per charged token.
+private noncomputable def putSize (s : Surface) (u : UnitText) := bitCount (put (physicalDictionary s) u .nil)
+private theorem put_size (s : Surface) (u : UnitText) (k : Bits) :
+    bitCount (put (physicalDictionary s) u k) = putSize s u + bitCount k := by
+  rw [Nat.add_comm]
+  cases s <;> cases u with
+  | atom a => cases a <;> rfl
+  | start d x => cases d <;> cases x <;> rfl
+  | iffOp d => cases d <;> rfl
+  | openIff | close | bad => rfl
+
+private def weight : UnitText → Nat
+  | .atom .agent | .atom .exactSummary => 10
+  | .atom .leN => 7
+  | .start _ .quant => 5
+  | .start _ .neg => 2
+  | _ => 1
+
+private def chargeText : Text → Nat
+  | .empty => 0
+  | .cons u t => weight u + chargeText t
+
+private theorem word_bound (s : Surface) (u : UnitText) : putSize s u ≤ 128 * weight u := by
+  cases s <;> cases u with
+  | atom a => cases a <;> decide
+  | start d x => cases d <;> cases x <;> decide
+  | iffOp d => cases d <;> decide
+  | openIff | close | bad => decide
+
+private theorem enc_bound (s : Surface) (t : Text) :
+    bitCount (enc (physicalDictionary s) t) ≤ 128 * chargeText t := by
+  induction t with
+  | empty => cases s <;> exact Nat.le_refl 0
+  | cons u t ih =>
+    rw [cons_eq, put_size, chargeText, Nat.mul_add]
+    exact Nat.add_le_add (word_bound s u) ih
+
+private theorem moveCharge (n x m t : Nat) : n + (x + (m + t)) = (n + m + x) + t := by
+  rw [Nat.add_left_comm x m t, Nat.add_assoc (n+m) x t, Nat.add_assoc n m (x+t)]
+
+private theorem write_charge (s : Surface) (e : Expr) (t : Text) :
+    chargeText (write s e t) = tokenCount e + chargeText t := by
+  induction e generalizing t with
+  | leaf a =>
+    cases a <;> first | rfl | exact (Nat.add_assoc 1 7 _).symm
+  | unary u e ih =>
+    cases u with
+    | neg =>
+      change 2 + chargeText (write s e (.cons .close t)) = plus 3 (tokenCount e) + _
+      rw [ih, plus_is_add]
+      change 2 + (_ + (1 + _)) = (2 + 1 + _) + _
+      exact moveCharge 2 _ 1 _
+    | quant =>
+      change 1 + (5 + chargeText (write s e (.cons .close t))) = plus 7 (tokenCount e) + _
+      rw [ih, plus_is_add]
+      change 1 + (5 + (_ + (1 + _))) = (1 + 5 + 1 + _) + _
+      exact (Nat.add_assoc 1 5 _).symm.trans (moveCharge 6 _ 1 _)
+  | iff a b ia ib =>
+    change 1 + chargeText (write s a (.cons (.iffOp s) (write s b (.cons .close t)))) =
+      plus 3 (plus (tokenCount a) (tokenCount b)) + _
+    rw [ia, chargeText, ib, plus_is_add, plus_is_add]
+    change 1 + (_ + (1 + (_ + (1 + _)))) = (1 + 1 + 1 + (_ + _)) + _
+    rw [moveCharge 1 (tokenCount b) 1, Nat.add_assoc (1+1) (tokenCount b),
+        moveCharge 1 (tokenCount a) (1+1), ← Nat.add_assoc _ (tokenCount b),
+        Nat.add_assoc 3 (tokenCount a)]
+
+private theorem shared_limits (g : RichScope) (m : TriSurfaceRoundtrip.EntryMode)
+    (ty : Option TriSurfaceRoundtrip.Ty) (e : RichExpr)
+    (r : TriSurfaceRoundtrip.CanonicalRepresentable g m ty e) : Limits physicalScope (resolved e) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [power_is_pow]
+    exact depthFits_of (within_of_depth _ _ r.nesting)
+  · rw [power_is_pow, token_agrees]
+    exact fits_of_le _ _ r.tokenCount
+  · intro s
+    apply fits_of_le
+    have cost := enc_bound s (write s (resolved e) .empty)
+    rw [write_charge, show chargeText .empty = 0 from rfl, Nat.add_zero, token_agrees] at cost
+    rw [power_is_pow]
+    exact Nat.le_trans cost (Nat.mul_le_mul_left 128 r.tokenCount)
+
 theorem shared_roundtrip (s : Surface) (g : RichScope) (m : TriSurfaceRoundtrip.EntryMode)
     (ty : Option TriSurfaceRoundtrip.Ty) (e : RichExpr)
     (r : TriSurfaceRoundtrip.CanonicalRepresentable g m ty e) (labels : Labels g e) :
@@ -287,11 +411,9 @@ theorem shared_roundtrip (s : Surface) (g : RichScope) (m : TriSurfaceRoundtrip.
   have valid : scopeOK physicalScope.rules (mode m) = true := by cases m <;> rfl
   have tf := (type_agrees ty).trans r.typed
   have closed := (scope_agrees e false).trans r.closed
-  refine ⟨_, out, hp, parsed, guard_true _ _ valid, ?_, canonical_words s g e
+  refine ⟨_, out, hp, parsed, print_ok _ _ _ _ valid (shared_limits _ _ _ _ r) physical_dictionary_spelling, ?_, canonical_words s g e
     ⟨r.fresh, r.roles, r.grouped, r.scale⟩ labels⟩
-  exact Eq.trans (guard_true _ _ valid)
-    (Eq.trans (congrArg (checked (expected ty)) (read_output s (physicalDictionary s) (resolved e)))
-      (Eq.trans (guard_true _ _ tf) (guard_true _ _ closed)))
+  exact parse_ok _ _ _ _ _ valid (shared_limits _ _ _ _ r) physical_dictionary_spelling tf closed
 
 end SurfaceCorrespondence.Shared
 
@@ -309,7 +431,16 @@ theorem physical_fuel_boundary :
     fuel_bound printedP = steps 80 ∧
     parse_S .ascii physicalScope .ordinary (some .prop) (steps 80) printedP = .ok (.leaf .p) ∧
     parse_S .ascii physicalScope .ordinary (some .prop) (steps 79) printedP = .error :=
-  ⟨rfl, rfl, rfl, rfl⟩
+  by
+    have h := concrete_scope EntryMode.ordinary
+    have ok : scopeOK physicalScope.rules .ordinary = true := rfl
+    refine ⟨print_ok .ascii physicalScope .ordinary (.leaf .p) ok h.2.2.1 h.2.2.2, rfl,
+      parse_ok .ascii physicalScope .ordinary (some .prop) (.leaf .p) ok h.2.2.1 h.2.2.2 rfl rfl, ?_⟩
+    unfold parse_S
+    rw [guard_true _ _ ok, guard_true _ _ (vocabOK_of _ _ h.2.2.2)]
+    have fit : bitsOK printedP = true := h.2.2.1.2.2 .ascii
+    rw [guard_true _ _ fit]
+    rfl
 
 end SurfaceCorrespondence
 
@@ -348,14 +479,13 @@ theorem replay_agrees (s : Surface) (g : RichScope) (m : TriSurfaceRoundtrip.Ent
     rw [hr]
   have valid : scopeOK physicalScope.rules (mode m) = true := by cases m <;> rfl
   let b := outputBits s (physicalDictionary s) (resolved e)
-  have physical : print_S s physicalScope (mode m) (resolved e) = .ok b := guard_true _ _ valid
+  have physical : print_S s physicalScope (mode m) (resolved e) = .ok b :=
+    print_ok _ _ _ _ valid (shared_limits _ _ _ _ r) physical_dictionary_spelling
   refine ⟨character, ?_⟩
   rw [character]
   unfold bitReplay
   rw [physical]
-  exact Eq.trans (guard_true _ _ valid)
-    (Eq.trans (congrArg (checked (expected ty)) (read_output s (physicalDictionary s) (resolved e)))
-      (Eq.trans (guard_true _ _ ((type_agrees ty).trans r.typed))
-        (guard_true _ _ ((scope_agrees e false).trans r.closed))))
+  exact parse_ok _ _ _ _ _ valid (shared_limits _ _ _ _ r) physical_dictionary_spelling
+    ((type_agrees ty).trans r.typed) ((scope_agrees e false).trans r.closed)
 
 end SurfaceCorrespondence.Shared

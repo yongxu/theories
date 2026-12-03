@@ -112,7 +112,8 @@ impl Lower<'_>{
    Term::Let{dom,val,body}=>{
     let ty=self.repr(dom,&mut ctx)?;let value=self.expr(val,&ctx,&scope)?;let name=self.fresh("let");
     let(_,dom_eff)=k(daoli_kernel::infer_type_with_ctx(self.env,&mut ctx,dom,self.budget))?;
-    ctx.push(LocalEntry{ty:k(dom.clone_budgeted(self.budget))?,eff:effect.clone(),val:Some(k(val.clone_budgeted(self.budget))?)});
+    let (_,val_eff)=k(daoli_kernel::infer_type_with_ctx(self.env,&mut ctx,val,self.budget))?;
+    ctx.push(LocalEntry{ty:k(dom.clone_budgeted(self.budget))?,eff:val_eff,val:Some(k(val.clone_budgeted(self.budget))?)});
     let mut inside=scope;inside.push(name.clone());let body=self.expr(body,&ctx,&inside)?;
     self.m.nodes[out].kind=Kind::Let(Binder{name,ty,eff:dom_eff},value,body);
    },

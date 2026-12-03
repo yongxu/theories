@@ -25,6 +25,16 @@ fn require(a:&Ty,b:&Ty)->Result<()> {
         Err("E-TYPE:MISMATCH")
     }
 }
+fn check_branch(a: &Info, b: &Info) -> Result<()> {
+    require(&a.ty, &b.ty)?;
+    if a.ty == Ty::Closure && b.ty == Ty::Closure {
+        match (&a.call, &b.call) {
+            (Some((p, r, n, _)), Some((q, s, m, _))) if p[*n..] == q[*m..] && r == s => {}
+            _ => return Err("E-TYPE:CLOSURE-SIGNATURE"),
+        }
+    }
+    Ok(())
+}
 enum Work {
     Enter(Id,Scope),Exit(Id),Let(Id,Scope),Lam(Id),Match(Id,Scope),Call(Id,Option<alloc::string::String>)
 }
@@ -154,7 +164,7 @@ pub fn check(m:&Module)->Result<Checked> {
                         infos[id]=match &m.nodes[id].kind {
                             Kind::Let(_,_,b)=>infos[*b].clone(),Kind::If(c,a,b)=> {
                                 require(&infos[*c].ty,&Ty::I64)?;
-                                require(&infos[*a].ty,&infos[*b].ty)?;
+                                check_branch(&infos[*a],&infos[*b])?;
                                 if infos[*a].ty==Ty::Auto {
                                     infos[*b].clone()
                                 }
@@ -164,7 +174,7 @@ pub fn check(m:&Module)->Result<Checked> {
                             }, Kind::Match(_,bs)=> {
                                 let first=bs.first().ok_or("E-MATCH:EMPTY")?.2;
                                 for b in bs {
-                                    require(&infos[b.2].ty,&infos[first].ty)?
+                                    check_branch(&infos[b.2],&infos[first])?
                                 }
                                 infos[first].clone()
                             },_=>return Err("E-TYPE:INTERNAL")

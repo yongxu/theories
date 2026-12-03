@@ -131,6 +131,10 @@ impl Code {
     fn scalar(&mut self,r:u32)->&mut Self {
         self.r(r).ld64(8)
     }
+    fn checked_u32(&mut self, reg:u32)->&mut Self {
+        self.scalar(reg).j(u32::MAX as i64).op(0x56).if_().op(0).end();
+        self.scalar(reg).op(0xa7)
+    }
     fn dest(&mut self,r:u32)->&mut Self {
         self.gg(3).i(12+r*4).op(0x6a)
     }
@@ -192,8 +196,11 @@ fn allocator(sbase:u32)->Func {
     f.locals.push((1,0x7e));
     f
 }
-fn boxer()->Func {
+fn boxer(small_scalars:u32)->Func {
     let mut c=Code::default();
+    // Boxed scalars are immutable. Byte loads and predicates can reuse these
+    // canonical objects while mutable byte-string evaluations stay distinct.
+    c.get(0).j(255).op(0x58).if_().get(0).op(0xa7).i(4).op(0x74).i(small_scalars).op(0x6a).op(0x0f).end();
     c.alloc(16).set(1).ret_zero_if_failed();
     c.get(1).i(3<<28).st(0).get(1).i(4<<16).st(4).get(1).get(0).st64(8).get(1).end();
     fun(&[0x7e],&[0x7f],1,c)
@@ -400,16 +407,16 @@ fn primitive(c:&mut Code,d:u32,n:&str,a:&[u32])->Result<()> {
             c.gg(2).op(0x45).if_().get(0).get(3).st(8).end().end().end().end();
             c.gg(2).op(0x45).if_().get(3).i(12).op(0x6a).get(1).op(0x6a).get(4).get(5).call(3).get(0).get(2).st(12).dest(d).get(0).st(0).end();
         }, "bytes.from_buffer"=> {
-            c.scalar(a[0]).op(0xa7).set(0).scalar(a[1]).op(0xa7).set(1);
+            c.checked_u32(a[0]).set(0).checked_u32(a[1]).set(1);
             c.get(0).op(0xad).get(1).op(0xad).op(0x7c).op(0x3f).op(0).op(0xad).j(16).op(0x86).op(0x56).if_().op(0).end();
             c.get(1).call(2).set(2);
             c.gg(2).op(0x45).if_().get(2).i(12).op(0x6a).get(0).get(1).call(3).dest(d).get(2).st(0).end();
         }, "bytes.get"=> {
-            c.scalar(a[1]).op(0xa7).set(0);
+            c.checked_u32(a[1]).set(0);
             trap_bounds(c,a[0],0);
             c.dest(d).r(a[0]).get(0).op(0x6a).ld8(12).op(0xad).call(1).st(0);
         }, "bytes.set"=> {
-            c.scalar(a[1]).op(0xa7).set(0);
+            c.checked_u32(a[1]).set(0);
             trap_bounds(c,a[0],0);
             c.r(a[0]).get(0).op(0x6a).scalar(a[2]).op(0xa7).st8(12);
             c.dest(d).r(a[0]).st(0);
@@ -426,29 +433,19 @@ fn primitive(c:&mut Code,d:u32,n:&str,a:&[u32])->Result<()> {
                 c.dest(d).r(a[0]).get(0).op(0x6a).ld(12).op(0xad).call(1).st(0);
             }
         }, "bytes.slice"=> {
-            c.scalar(a[1]).op(0xa7).set(0).scalar(a[2]).op(0xa7).set(1);
+            c.checked_u32(a[1]).set(0).checked_u32(a[2]).set(1);
             c.get(0).op(0xad).get(1).op(0xad).op(0x7c).r(a[0]).ld(8).op(0xad).op(0x56).if_().op(0).end();
             c.get(1).call(2).set(2);
             c.gg(2).op(0x45).if_().get(2).i(12).op(0x6a).r(a[0]).i(12).op(0x6a).get(0).op(0x6a).get(1).call(3).end();
             c.dest(d).get(2).st(0);
         }, "bytes.concat"=> {
             c.r(a[0]).ld(8).set(0);
-            if n=="vec.push" {
-                c.i(1).set(1);
-            }
-            else {
-                c.r(a[1]).ld(8).set(1);
-            }
+            c.r(a[1]).ld(8).set(1);
             c.get(0).get(1).op(0x6a).call(2).set(2);
             c.gg(2).op(0x45).if_();
             c.get(2).i(12).op(0x6a).r(a[0]).i(12).op(0x6a).get(0).call(3);
             c.get(2).get(0).op(0x6a).i(12).op(0x6a);
-            if n=="vec.push" {
-                c.scalar(a[1]).op(0xa7).st8(0);
-            }
-            else {
-                c.r(a[1]).i(12).op(0x6a).get(1).call(3);
-            }
+            c.r(a[1]).i(12).op(0x6a).get(1).call(3);
             c.end().dest(d).get(2).st(0);
         }, "bytes.eq"=> {
             c.i(1).set(0);
@@ -489,6 +486,10 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
     data.resize(80,0);
     let meta=80;
     data.resize(80+m.functions.len()*16,0);
+    let small_scalars=data.len() as u32;
+    for n in 0..=255u64 {
+        data_obj(&mut data,3,0,&[],&n.to_le_bytes())?;
+    }
     for(i,f)in m.functions.iter().enumerate() {
         let mask=data.len()as u32;
         data.extend(f.saturation.relevance_mask.iter().map(|&r|r as u8));
@@ -530,7 +531,9 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
                     let mut raw=(b.len()as u32).to_le_bytes().to_vec();
                     raw.extend(b);
                     let p=data_obj(&mut data,4,0,&[],&raw)?;
-                    c.dest(*d).i(p).st(0);
+                    let len=b.len() as u32;
+                    c.i(len).call(2).set(0);
+                    c.gg(2).op(0x45).if_().get(0).i(12).op(0x6a).i(p+12).i(len).call(3).dest(*d).get(0).st(0).end();
                 }, Op::Move(d,r)=> {
                     c.dest(*d).r(*r).st(0);
                 }, Op::Ctor(d,tag,rs)=> {
@@ -641,7 +644,7 @@ pub fn emit(m:&AnfModule,profile:WasmProfile)->Result<Vec<u8>> {
     if scratch_start>=m.memory_pages*65536 {
         return Err("E-LIMIT:STATIC-DATA")
     }
-    let mut funcs=vec![allocator(sbase),boxer(),bytes_new(),copy(),promote(sbase),intern(sbase),apply(meta,regs,sbase),exec];
+    let mut funcs=vec![allocator(sbase),boxer(small_scalars),bytes_new(),copy(),promote(sbase),intern(sbase),apply(meta,regs,sbase),exec];
     // Entry wrapper: zero arguments, or exactly the buffer ABI (op,ptr,len).
     let entry=&m.functions[m.entry];
     if !matches!(entry.params.len(),0|3) {

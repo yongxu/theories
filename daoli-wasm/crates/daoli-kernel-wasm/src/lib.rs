@@ -30,7 +30,7 @@ use alloc::vec::Vec;
 use daoli_kernel::decimal::push_decimal;
 use daoli_kernel::lean_export::export_env_to_lean4_with_budget;
 use daoli_kernel::{
-    decode_dcert, verify_dcert, DeclInput, KernelBudget, KernelError, Sha256,
+    decode_dcert, verify_dcert_against_goal_bundle, KernelBudget, KernelError, Sha256,
 };
 
 #[cfg(target_arch = "wasm32")]
@@ -231,33 +231,12 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                     if max_steps == 0 { 200_000 } else { max_steps },
                     if max_branches == 0 { 4_096 } else { max_branches },
                     if max_traversals == 0 { 2_000_000 } else { max_traversals },
-                    if max_depth == 0 { 1024 } else { max_depth },
+                    if max_depth == 0 { 1024 } else { max_depth.min(2048) },
                 );
 
-                // Decode expected goal bundle (caller-supplied goal spec).
-                let (goal_bundle, _) = decode_dcert(goal_bytes, &mut budget)?;
-                let goal_decl = goal_bundle
-                    .decls
-                    .iter()
-                    .find(|d| match d {
-                        DeclInput::Def { id, .. } | DeclInput::Thm { id, .. } => {
-                            *id == goal_bundle.root_id
-                        }
-                        _ => false,
-                    })
-                    .ok_or(KernelError::CertRootGoalMismatch)?;
-                let (expected_ty, expected_eff) = match goal_decl {
-                    DeclInput::Def {
-                        ty, declared_eff, ..
-                    }
-                    | DeclInput::Thm {
-                        ty, declared_eff, ..
-                    } => (ty, declared_eff),
-                    _ => return Err(KernelError::CertRootGoalMismatch),
-                };
-
-                let (verified, _env) =
-                    verify_dcert(dcert_bytes, expected_ty, expected_eff, &mut budget)?;
+                // Cumulative allocation work includes both independently checked bundles.
+                budget.max_alloc_bytes = 32 * 1024 * 1024;
+                let (verified, _) = verify_dcert_against_goal_bundle(dcert_bytes, goal_bytes, &mut budget)?;
                 let mut out = success(verified.root_id, &verified.sha256);
                 out.push_str(",\"steps\":");
                 push_decimal(&mut out, verified.steps_used);
@@ -274,7 +253,8 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
             }
         }
         2 => {
-            let mut budget = KernelBudget::default();
+            // Export checks the full environment and traverses it again to print it.
+            let mut budget = KernelBudget { max_alloc_bytes: 32 * 1024 * 1024, ..KernelBudget::default() };
             let res = (|| -> Result<Vec<u8>, KernelError> {
                 let (bundle, sha) = decode_dcert(input, &mut budget)?;
                 let mut env = daoli_kernel::Env::new();
@@ -304,6 +284,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
     }
 }
 
+#[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn daoli_alloc(len: u32) -> u32 {
     let mut buf = Vec::<u8>::with_capacity(len as usize);
@@ -312,6 +293,7 @@ pub extern "C" fn daoli_alloc(len: u32) -> u32 {
     ptr as u32
 }
 
+#[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn daoli_reset() {
     #[cfg(target_arch = "wasm32")]
@@ -320,8 +302,13 @@ pub extern "C" fn daoli_reset() {
     }
 }
 
+#[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn daoli_invoke(op: u32, ptr: u32, len: u32) -> u64 {
+    let memory_bytes = core::arch::wasm32::memory_size(0) as u64 * 65_536;
+    if u64::from(ptr) + u64::from(len) > memory_bytes || len > i32::MAX as u32 || (len != 0 && ptr == 0) {
+        return 0;
+    }
     let input = if len == 0 {
         &[][..]
     } else {

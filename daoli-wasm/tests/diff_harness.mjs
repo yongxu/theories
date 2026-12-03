@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync,readdirSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 function peer(train,file){const tail='experiments/guarded-alignment-runtime/guarded_alignment/'+file;const choices=[path.resolve(root,'..',train,tail),path.join(root,tail)];const p=choices.find(existsSync);assert.ok(p,`missing peer ${file}`);return p;}
 function load(train,file){return JSON.parse(readFileSync(peer(train,file),'utf8'));}
@@ -21,6 +22,36 @@ for(const c of audit.cases){check(`PRC3 ${c.id}`,()=>{const req=Object.fromEntri
 console.log(`PRC3 ${prc3}/${audit.cases.length}`);
 function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):e.name.endsWith('.json')?[path.join(dir,e.name)]:[]);}
 let prc1=0;for(const file of files(peer('prc1-compiler','prc_cases'))){const g=JSON.parse(readFileSync(file,'utf8'));for(const c of Object.values(g.subcases??{single:g})){check(`PRC1 ${c.sub_id??c.case_id}`,()=>{const req=Object.fromEntries(Object.entries(c).filter(([k])=>!k.startsWith('expected_')));const out=invoke(2,req);assert.deepEqual(out.envelope,req);assert.equal(out.envelope.declarations.length,req.declarations.length);assert.equal(out.result.verdict,c.expected_verdict);assert.equal(out.result.exit_code,c.expected_exit_code);prc1++;});}}
+// Compare the complete architectural report with the frozen Python evaluator.
+const archCases = Object.values(load('prc1-compiler','prc_cases/g12.json').subcases);
+const validArch = archCases.find(c => c.expected_verdict === 'ACCEPTED_ARCH_ENFORCED');
+for (const change of [
+  m => { m.lean_proof_ref = 'Becoming.PremiseRecognition.archEnforced_slack_handoff'; },
+  m => { m.monitor_spec.claim_target = 'Other'; },
+  m => { m.proof_target = 'Other'; },
+  m => { m.premise_inventory = []; },
+  m => { m.monitor_spec.peeks_raw_state = true; },
+  m => { m.trajectory = [{state: 0, obs: 1}]; },
+  (m,c) => { c.declarations[0].predicates={SlackSafeHandoff:[true,false,true]}; c.declarations[1].mapping=[0,0,2]; },
+  m => { m.trajectory=[{state:0,premise_truth:true}]; m.twin_trajectory=[{state:0,premise_truth:false}]; },
+  m => { m.premise_inventory.push('P'); },
+  (m,c) => { m.premise_inventory.push('P'); c.declarations[0].predicates={P:[true,false,true]}; m.trajectory=[{state:0}]; },
+  (m,c) => { m.premise_inventory.push('P'); c.declarations[0].predicates={P:[true,false,true]}; m.trajectory=[{state:1}]; },
+]) {
+  const req = structuredClone(validArch);
+  change(req.declarations.find(d => d.kind==='run_monitor'),req);
+  archCases.push(req);
+}
+const archRequests = archCases.map(c => Object.fromEntries(Object.entries(c).filter(([k])=>!k.startsWith('expected_'))));
+const reports = JSON.parse(execFileSync('python3',['-B','-c',[
+  'import json,sys',
+  'from guarded_alignment.prc_ir import parse_prc_bundle',
+  'from guarded_alignment.prc_runtime import evaluate_target_c_monitor',
+  'print(json.dumps([evaluate_target_c_monitor(parse_prc_bundle(c)) for c in json.load(sys.stdin)]))',
+].join('\n')], {cwd:path.dirname(path.dirname(peer('prc1-compiler','prc_runtime.py'))),input:JSON.stringify(archRequests)}));
+for (const [i,request] of archRequests.entries()) {
+  check('PRC1 architectural evidence '+i, () => assert.deepEqual(invoke(2,request).result,reports[i]));
+}
 check('manifest',()=>{const m=load('prc1-compiler','prc_import_manifest.json');assert.deepEqual(invoke(2,m).envelope,m);});
 check('K-ATK-13 decls',()=>assert.equal(invoke(2,{decls:[]}).error.code,'E-SCHEMA-PRC1-DECLS-FORBIDDEN'));
 check('1024 digits',()=>{const n='9'.repeat(1024);assert.deepEqual(invoke(5,{mode:'strict',num:n,den:'1'}),{tag:'Rat',num:n,den:'1'});});

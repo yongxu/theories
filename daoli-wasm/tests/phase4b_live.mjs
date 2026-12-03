@@ -8,7 +8,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bundle } from '../wen-compiler/bundle.mjs';
-import { compile, load } from './stage0_helpers.mjs';
+import { checkCapturedBinder, compile, load } from './stage0_helpers.mjs';
 
 const decoder = new TextDecoder('utf-8', { fatal: true });
 const json = (bytes) => JSON.parse(decoder.decode(bytes));
@@ -55,6 +55,7 @@ const mutations = [
 ];
 
 function checkLowering(stage0) {
+  checkCapturedBinder(stage0);
   const compilerSource = bundle();
   const baseline = compile(stage0, compilerSource).e;
   for (const { site, source, from, to, select, offer } of mutations) {

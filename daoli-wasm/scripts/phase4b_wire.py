@@ -101,6 +101,8 @@ class Wire:
     def __init__(self):
         self.ids = {}
         self.declarations = []
+        self.owners = {}
+        self.dependencies = []
 
     def reserve(self, name):
         if name in self.ids:
@@ -149,14 +151,38 @@ class Wire:
     def bundle(self, root):
         return frame(self.ids[root], self.declarations)
 
+    def references(self, node):
+        if isinstance(node, dict):
+            for item in node.values():
+                yield from self.references(item)
+        elif isinstance(node, list):
+            if node and node[0] == "const":
+                yield node[1]
+            else:
+                for item in node:
+                    yield from self.references(item)
+
     def goal(self, ty):
-        # Op 1 decodes only the caller's expected signature and effect from
-        # this frame. No proof of that proposition is trusted or required.
-        header = b"\x02" + u32(0) + string("expected") + u32(0) * 2 + CLEAN
-        return frame(0, [header + b"\x00" + u32(0) + self.term(ty) + self.term(prop)])
+        needed = set()
+        pending = list(self.references(ty))
+        while pending:
+            owner = self.owners[pending.pop()]
+            if owner not in needed:
+                needed.add(owner)
+                pending.extend(self.dependencies[owner])
+        root = len(self.ids) + 1
+        header = b"\x02" + u32(root) + string("expected") + u32(0) * 2 + CLEAN
+        signature = header + b"\x00" + u32(0) + self.term(ty) + self.term(prop)
+        return frame(root, [signature, *(self.declarations[i] for i in sorted(needed))])
 
     def add_elaborated(self, decl):
         kind = decl["kind"]
+        index = len(self.declarations)
+        self.owners[decl["name"]] = index
+        if kind == "ind":
+            for child in [decl["rec"], *(c["name"] for c in decl["ctors"])]:
+                self.owners[child] = index
+        self.dependencies.append(set(self.references(decl)))
         if kind == "ind":
             if decl["rec"] != decl["name"] + ".rec":
                 raise ValueError(f"unsupported recursor: {decl['rec']}")

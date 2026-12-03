@@ -159,6 +159,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                         V::object(&[("error", V::object(&[("code", V::from(e))]))]),
                 }).into_bytes()
 }
+#[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn daoli_alloc(len: u32) -> u32 {
     let mut buf = Vec::<u8>::with_capacity(len as usize);
@@ -167,6 +168,7 @@ pub extern "C" fn daoli_alloc(len: u32) -> u32 {
     ptr as u32
 }
 
+#[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn daoli_reset() {
 
@@ -174,8 +176,13 @@ pub extern "C" fn daoli_reset() {
     unsafe { wasm_alloc::reset_arena(); }
 }
 
+#[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn daoli_invoke(op: u32, ptr: u32, len: u32) -> u64 {
+    let memory_bytes = core::arch::wasm32::memory_size(0) as u64 * 65_536;
+    if u64::from(ptr) + u64::from(len) > memory_bytes || len > i32::MAX as u32 || (len != 0 && ptr == 0) {
+        return 0;
+    }
     let input =
         if len == 0 {
             &[][..]
