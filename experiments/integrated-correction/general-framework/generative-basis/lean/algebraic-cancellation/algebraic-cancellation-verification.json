@@ -19,8 +19,8 @@
   "frozen": {
     "branch": "antigravity/cb3-algebraic-cancellation-20261203",
     "diff_merge_base": [],
-    "head": "08edb2175754065fbbc96e3d7f9a744e3d775a30",
-    "main": "b22dfa3c3c06676f01fa6dd0230ee2f805090d39",
+    "head": "c5e5822d59ab492c514d52b40a2f0c64fbd589ae",
+    "main": "c59ee49f0d5d83b32cf1bf3743bbf73d06a48739",
     "paths": [
       "becoming/Becoming",
       "operational-space/OperationalSpace",
@@ -3285,5 +3285,5 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T202841Z"
+  "utc": "20261203T204354Z"
 }
