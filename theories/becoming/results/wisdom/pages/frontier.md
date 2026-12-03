@@ -21,17 +21,17 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 
 A wisdom node gathers sayings of many traditions on one matter, read against the laws that are its cases.
 
-| Wisdom | Independent lines | Languages | Links | Proved | Beside | Contrary | Unreached |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `w-passing-on` | 43 | 10 | 49 | 6 | 43 | 0 | 0 |
-| `w-judging-together` | 39 | 9 | 42 | 6 | 34 | 2 | 0 |
-| `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 1 | 0 |
-| `w-reversal` | 33 | 7 | 43 | 4 | 30 | 2 | 0 |
-| `w-measure` | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
-| `w-repair` | 25 | 9 | 28 | 2 | 22 | 1 | 2 |
-| `dt-ending-and-letting-go` | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
-| `dt-practical-wisdom` | 7 | 4 | 7 | 1 | 4 | 0 | 2 |
-| `dt-flourishing-beyond-continuing` | 4 | 2 | 8 | 0 | 8 | 0 | 0 |
+| Wisdom | Standing | Independent lines | Languages | Links | Proved | Beside | Contrary | Unreached |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [w-passing-on](w-passing-on.md) | in-part | 43 | 10 | 49 | 6 | 43 | 0 | 0 |
+| [w-judging-together](w-judging-together.md) | in-part | 39 | 9 | 42 | 6 | 34 | 2 | 0 |
+| [w-ruin-and-time](w-ruin-and-time.md) | in-part | 35 | 8 | 36 | 7 | 26 | 1 | 0 |
+| [w-reversal](w-reversal.md) | in-part | 33 | 7 | 43 | 4 | 30 | 2 | 0 |
+| [w-measure](w-measure.md) | in-part | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
+| [w-repair](w-repair.md) | in-part | 25 | 9 | 28 | 2 | 22 | 1 | 2 |
+| [dt-ending-and-letting-go](dt-ending-and-letting-go.md) | in-part | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
+| [dt-practical-wisdom](dt-practical-wisdom.md) | in-part | 7 | 4 | 7 | 1 | 4 | 0 | 2 |
+| [dt-flourishing-beyond-continuing](dt-flourishing-beyond-continuing.md) | in-part | 4 | 2 | 8 | 0 | 8 | 0 | 0 |
 
 ## The laws the sayings say most beside
 
@@ -182,9 +182,9 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-abrahamic-deut-remission` (abrahamic/hebrew-bible/torah): קָֽרְבָ֣ה שְׁנַֽת־הַשֶּׁ֘בַע֮ שְׁנַ֣ת הַשְּׁמִטָּה֒
 - `s-abrahamic-ex-covenant-blood` (abrahamic/hebrew-bible/torah): כֹּ֛ל אֲשֶׁר־דִּבֶּ֥ר יְהֹוָ֖ה נַעֲשֶׂ֥ה וְנִשְׁמָֽע׃
 - `s-abrahamic-ex-freedom` (abrahamic/hebrew-bible/torah): אָֽנֹכִ֖י֙ יְהֹוָ֣ה אֱלֹהֶ֑֔יךָ אֲשֶׁ֧ר הוֹצֵאתִ֛יךָ מֵאֶ֥רֶץ מִצְרַ֖יִם מִבֵּ֣֥ית עֲבָדִ֑…
-- `s-abrahamic-gen-dominion` (abrahamic/hebrew-bible/torah): וַיִּבְרָא אֱלֹהִים אֶת-הָאָדָם בְּצַלְמוֹ, בְּצֶלֶם אֱלֹהִים בָּרָא אֹתוֹ:
-- `s-abrahamic-lev-jubilee` (abrahamic/hebrew-bible/torah): כִּי מִסְפַּר תְּבוּאֹת, הוּא מֹכֵר לָךְ.
-- `s-abrahamic-lev-ownership` (abrahamic/hebrew-bible/torah): וְהָאָרֶץ, לֹא תִמָּכֵר לִצְמִתֻת--כִּי-לִי, הָאָרֶץ:
+- `s-abrahamic-gen-dominion` (abrahamic/hebrew-bible/torah): וַיִּבְרָ֨א אֱלֹהִ֤ים ׀ אֶת־הָֽאָדָם֙ בְּצַלְמ֔וֹ בְּצֶ֥לֶם אֱלֹהִ֖ים בָּרָ֣א אֹת֑וֹ
+- `s-abrahamic-lev-jubilee` (abrahamic/hebrew-bible/torah): כִּ֚י מִסְפַּ֣ר תְּבוּאֹ֔ת ה֥וּא מֹכֵ֖ר לָֽךְ׃
+- `s-abrahamic-lev-ownership` (abrahamic/hebrew-bible/torah): וְהָאָ֗רֶץ לֹ֤א תִמָּכֵר֙ לִצְמִתֻ֔ת כִּי־לִ֖י הָאָ֑רֶץ
 - `s-abrahamic-lev-servants` (abrahamic/hebrew-bible/torah): וְכִֽי־יָמ֥וּךְ אָחִ֛יךָ עִמָּ֖ךְ וְנִמְכַּר־לָ֑ךְ לֹא־תַעֲבֹ֥ד בּ֖וֹ עֲבֹ֥דַת עָֽבֶד׃ כְּ…
 - `s-abrahamic-job-friends` (abrahamic/hebrew-bible/wisdom): חָרָ֨ה אַפִּ֤י בְךָ֙ וּבִשְׁנֵ֣י רֵעֶ֔יךָ כִּ֠י לֹ֣א דִבַּרְתֶּ֥ם אֵלַ֛י נְכוֹנָ֖ה כְּעַבְ…
 - `s-abrahamic-job-without-cause` (abrahamic/hebrew-bible/wisdom): לְבַלְּע֥וֹ חִנָּֽם׃
@@ -195,8 +195,8 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-abrahamic-khaldun-religious-call` (abrahamic/islamic/history): كلّ أمر تحمل عليه الكافّة فلا بدّ له من العصبيّة
 - `s-abrahamic-q-animals` (abrahamic/islamic/quran): وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ وَلَا طَـٰٓئِرٍ يَطِيرُ بِجَنَاحَيْهِ إِلَّآ أُمَمٌ أَمْث…
 - `s-abrahamic-q-balance` (abrahamic/islamic/quran): وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ
-- `s-abrahamic-q-community-duty` (abrahamic/islamic/quran): وَلۡتَكُن مِّنكُمۡ أُمَّةٞ
-- `s-abrahamic-q-incomparable` (abrahamic/islamic/quran): لَيۡسَ كَمِثۡلِهِۦ شَيۡءٞۖ
+- `s-abrahamic-q-community-duty` (abrahamic/islamic/quran): وَلْتَكُن مِّنكُمْ أُمَّةٌ
+- `s-abrahamic-q-incomparable` (abrahamic/islamic/quran): لَيْسَ كَمِثْلِهِۦ شَىْءٌ ۖ
 - `s-abrahamic-q-khalifa` (abrahamic/islamic/quran): إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً
 - `s-abrahamic-q-multiplied` (abrahamic/islamic/quran): يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوا۟ ٱلرِّبَوٰٓا۟ أَضْعَـٰفًا مُّضَـٰعَفَةً …
 - `s-abrahamic-q-mutual-duty` (abrahamic/islamic/quran): وَٱلْمُؤْمِنُونَ وَٱلْمُؤْمِنَـٰتُ بَعْضُهُمْ أَوْلِيَآءُ بَعْضٍ ۚ يَأْمُرُونَ بِٱلْمَعْر…

@@ -117,8 +117,8 @@ The situations its laws tell apart, written once and read against the Lean; each
 
 #### abrahamic/hebrew-bible/torah
 
-- <span lang="hbo-Hebr" dir="rtl">עַיִן תַּחַת עַיִן, שֵׁן תַּחַת שֵׁן, יָד תַּחַת יָד, רֶגֶל תַּחַת רָגֶל.</span>  
-  Exodus, 21:23–25, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-ex-talion`, independent line 159
+- <span lang="hbo-Hebr" dir="rtl">עַ֚יִן תַּ֣חַת עַ֔יִן שֵׁ֖ן תַּ֣חַת שֵׁ֑ן יָ֚ד תַּ֣חַת יָ֔ד רֶ֖גֶל תַּ֥חַת רָֽגֶל׃</span>  
+  Exodus, 21:23–25, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-ex-talion`, independent line 159
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">eye for eye, tooth for tooth, hand for hand, foot for foot,</span>
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Redress takes its measure from the injury received. In a repeated pair, strict answering likewise takes withholding on one move as grounds to withhold on the next (g=0). — Exodus prescribes what the injured party is owed. Proportionate redress can govern a judicial award even if the parties never resume exchange. Row WD asks whether answering each injury in kind restores mutual giving. At zero pardon weight, PairForgiveness.zero_pardon_trap keeps mutual withholding fixed on every supported round. With independent draws of positive total weight, strict_joint gives zero endpoint share for mutual giving from any start after a breach. (read by astra (row WD))
   - **checked** by a second reader
