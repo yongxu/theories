@@ -26,10 +26,10 @@ Verifies live consistency of all 38 anchored theorems (`S1.1`–`S5.8`) across a
      reference-style link definitions, Markdown images, indented code blocks, unclosed fences,
      and backslash-escaped Markdown markup punctuation so parser-differential citation smuggling
      fails hard);
-   - recursively parses YAML front matter, blockquotes, lists, fenced code blocks, headings
+   - parses YAML front matter, blockquotes, lists, fenced code blocks, headings
      (resetting section context on level <= 2 and matching rendered heading text), and GFM §4.10
-     tables (strict `\|` splitting matching `cmark-gfm` / `markdown-it-py`, unconditional `## 8.`
-     heading, binding every row's cell-4 hyperlink);
+     tables in a single non-recursive pass (strict `\|` splitting matching `cmark-gfm` /
+     `markdown-it-py`, unconditional `## 8.` heading, binding every row's cell-4 hyperlink);
    - label-first canonical binding of citation IDs, `File.lean#L...` labels, and all 255 modifier-
      & namespace-aware Lean declarations across all 6 `.lean` sources regardless of destination syntax.
 
@@ -420,59 +420,70 @@ _ASCII_PUNCT = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
 _GFM_DELIM_CELL_RE = re.compile(r"^:?-{1,}:?$")
 
 
-def _leading_columns(line: str) -> int:
-    col = 0
-    for ch in line:
-        if ch == " ":
-            col += 1
-        elif ch == "\t":
-            col += 4 - (col % 4)
-        else:
-            break
-    return col
-
-
-def _strip_columns(line: str, cols: int) -> str:
-    """Strip up to `cols` leading visual columns (expanding tabs to multiples of 4)."""
-    col = 0
-    i = 0
-    n = len(line)
-    while i < n and col < cols:
+def _expand_leading_tabs(line: str, col: int = 0) -> str:
+    """Expand ONLY leading spaces/tabs of `line` into exact ASCII spaces relative to 0-based
+    CommonMark §2.2 column `col` (tab stop = 4), preserving content after leading whitespace."""
+    i, n = 0, len(line)
+    out: list[str] = []
+    c = col
+    while i < n:
         ch = line[i]
         if ch == " ":
-            col += 1
+            out.append(" ")
+            c += 1
             i += 1
         elif ch == "\t":
-            tab_w = 4 - (col % 4)
-            if col + tab_w > cols:
-                rem = (col + tab_w) - cols
-                return (" " * rem) + line[i + 1 :]
-            col += tab_w
+            tw = 4 - (c % 4)
+            out.append(" " * tw)
+            c += tw
             i += 1
         else:
             break
-    return line[i:]
+    return "".join(out) + line[i:]
 
 
-def _strip_bq_prefix(line: str) -> str:
-    """Strip one CommonMark blockquote marker `^ {0,3}>[ \\t]?` preserving remaining tab alignment."""
-    col = 0
+def _leading_columns(line: str, col: int = 0) -> int:
+    c = col
+    for ch in line:
+        if ch == " ":
+            c += 1
+        elif ch == "\t":
+            c += 4 - (c % 4)
+        else:
+            break
+    return c - col
+
+
+def _strip_columns(line: str, cols: int, col: int = 0) -> tuple[str, int]:
+    """Strip up to `cols` leading visual columns starting at 0-based CommonMark §2.2 column `col`,
+    returning `(remaining_text_with_leading_tabs_expanded, new_col)`."""
+    exp = _expand_leading_tabs(line, col)
+    avail = 0
+    n = len(exp)
+    while avail < n and avail < cols and exp[avail] == " ":
+        avail += 1
+    return exp[avail:], col + avail
+
+
+def _strip_bq_prefix(line: str, col: int = 0) -> tuple[str, int]:
+    """Strip one CommonMark §5.1 blockquote marker `^ {0,3}>[ \\t]?` tracking exact 0-based
+    CommonMark §2.2 tab-stop column `col` and expanding any newly exposed leading tabs."""
+    exp = _expand_leading_tabs(line, col)
+    c = col
     i = 0
-    n = len(line)
-    while i < n and col < 3 and line[i] == " ":
-        col += 1
+    n = len(exp)
+    while i < n and (c - col) < 3 and exp[i] == " ":
+        c += 1
         i += 1
-    if i >= n or line[i] != ">":
-        return line
-    col += 1
+    if i >= n or exp[i] != ">":
+        return exp, col
+    c += 1
     i += 1
-    if i < n:
-        if line[i] == " ":
-            i += 1
-        elif line[i] == "\t":
-            tab_w = 4 - (col % 4)
-            return (" " * (tab_w - 1)) + line[i + 1 :]
-    return line[i:]
+    rest = _expand_leading_tabs(exp[i:], c)
+    if rest.startswith(" "):
+        rest = rest[1:]
+        c += 1
+    return rest, c
 
 
 def _unescape_md_dest(raw: str) -> str:
@@ -513,11 +524,17 @@ def _is_ascii_blank(line: str) -> bool:
     return line.strip(" \t") == ""
 
 
-def _split_gfm_row(line: str, *, allow_no_pipe: bool = False) -> list[str] | None:
+def _split_gfm_row(
+    line: str,
+    *,
+    allow_no_pipe: bool = False,
+    allow_empty_row: bool = False,
+) -> list[str] | None:
     """Split a GFM §4.10 table row strictly on `|` BEFORE inline code spans, matching `cmark-gfm`
     and `markdown-it-py` (ASCII space/tab trimming ONLY; any immediately preceding `\\` escapes `|`).
-    When `allow_no_pipe=True` (valid for body rows of an open table and 1-column headers paired
-    with a pipe-bearing delimiter), a pipe-free non-blank line forms a single cell."""
+    When `allow_no_pipe=True` (body rows of an open table), a pipe-free non-blank line forms a
+    single cell; when `allow_empty_row=True`, a bare-pipe body row (`|`) returns `[]` so the caller
+    pads it to `ncols` empty cells without prematurely closing the open table."""
     s = line.strip(" \t")
     if "|" not in s:
         if allow_no_pipe and s:
@@ -544,10 +561,17 @@ def _split_gfm_row(line: str, *, allow_no_pipe: bool = False) -> list[str] | Non
         cells = cells[1:]
     if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
         cells = cells[:-1]
-    return cells if cells else None
+    if cells:
+        return cells
+    return [] if allow_empty_row else None
 
 
-def _split_gfm_raw_cells(line: str, *, allow_no_pipe: bool = False) -> list[str] | None:
+def _split_gfm_raw_cells(
+    line: str,
+    *,
+    allow_no_pipe: bool = False,
+    allow_empty_row: bool = False,
+) -> list[str] | None:
     """Split a GFM §4.10 table row on unescaped `|` while preserving `\\|` verbatim inside each
     cell (ASCII space/tab trimming ONLY) so strict canonical validation checks every cell
     independently without letting code spans cross cell boundaries."""
@@ -577,7 +601,9 @@ def _split_gfm_raw_cells(line: str, *, allow_no_pipe: bool = False) -> list[str]
         cells = cells[1:]
     if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
         cells = cells[:-1]
-    return cells if cells else None
+    if cells:
+        return cells
+    return [] if allow_empty_row else None
 
 
 def _is_gfm_delimiter_row(line: str, expected_cols: int) -> bool:
@@ -753,35 +779,32 @@ def _list_marker_kind(marker: str) -> str:
     return marker if marker in ("-", "*", "+") else marker[-1]
 
 
-def _extract_list_marker(line: str) -> tuple[str, int, str] | None:
-    """If `line` opens a CommonMark list item at indent <= 3, return
-    `(marker_kind, content_col, first_body)` per §5.2; else None."""
-    if _leading_columns(line) > 3:
+def _extract_list_marker(line: str, col: int = 0) -> tuple[str, int, str, int] | None:
+    """If `line` (starting at 0-based CommonMark §2.2 column `col`) opens a list item at
+    relative indent <= 3, return `(marker_kind, rel_content_col, first_body, new_col)` per §5.2."""
+    exp = _expand_leading_tabs(line, col)
+    lead = _leading_columns(exp)
+    if lead > 3:
         return None
-    lm = _MD_LIST_RE.match(line)
+    lm = _MD_LIST_RE.match(exp)
     if lm is None:
         return None
-    marker_end = _leading_columns(lm.group(1)) + len(lm.group(2))
+    marker_rel_end = lead + len(lm.group(2))
+    marker_abs_end = col + marker_rel_end
     after = lm.group(3)
-    rest_after = line[lm.end() :]
+    rest_after = exp[lm.end() :]
     if after and not _is_ascii_blank(rest_after):
-        col = marker_end
-        expanded_after: list[str] = []
-        for ch in after:
-            if ch == " ":
-                expanded_after.append(" ")
-                col += 1
-            elif ch == "\t":
-                tw = 4 - (col % 4)
-                expanded_after.append(" " * tw)
-                col += tw
-        pad = col - marker_end
-        content_col = marker_end + (1 if pad >= 5 else pad)
-        first_body = "".join(expanded_after)[content_col - marker_end :] + rest_after
+        expanded_after = _expand_leading_tabs(after, marker_abs_end)
+        pad = len(expanded_after)
+        rel_pad = 1 if pad >= 5 else pad
+        rel_content_col = marker_rel_end + rel_pad
+        new_col = col + rel_content_col
+        first_body = expanded_after[rel_pad:] + rest_after
     else:
-        content_col = marker_end + 1
+        rel_content_col = marker_rel_end + 1
+        new_col = col + rel_content_col
         first_body = ""
-    return _list_marker_kind(lm.group(2)), content_col, first_body
+    return _list_marker_kind(lm.group(2)), rel_content_col, first_body, new_col
 
 
 def _can_open_new_block(rem: str, *, tip_is_para: bool, interrupting_para: bool) -> bool:
@@ -925,15 +948,17 @@ def _parse_blocks(
         line = lines[i]
         i += 1
 
-        # Step 1: Match open containers on `open_stack[1:]` from outer to inner (single pass).
+        # Step 1: Match open containers on `open_stack[1:]` from outer to inner (single pass,
+        # preserving exact 0-based CommonMark §2.2 tab-stop column `col`).
         matched = 1
-        rem = line
+        col = 0
+        rem = _expand_leading_tabs(line, 0)
         while matched < len(open_stack):
             node = open_stack[matched]
             nkind = node["kind"]
             if nkind == "bq":
                 if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
-                    rem = _strip_bq_prefix(rem)
+                    rem, col = _strip_bq_prefix(rem, col)
                     matched += 1
                     continue
                 break
@@ -944,7 +969,7 @@ def _parse_blocks(
                     matched += 1
                     continue
                 if _leading_columns(rem) >= node["content_col"]:
-                    rem = _strip_columns(rem, node["content_col"])
+                    rem, col = _strip_columns(rem, node["content_col"], col)
                     node["empty_first"] = False
                     matched += 1
                     continue
@@ -994,7 +1019,7 @@ def _parse_blocks(
                 else:
                     if _leading_columns(rem) >= 4 and canonical_violations is not None:
                         canonical_violations.append(f"Disallowed 4+ column indented table row: {line!r}")
-                    cells = _split_gfm_row(rem, allow_no_pipe=True)
+                    cells = _split_gfm_row(rem, allow_no_pipe=True, allow_empty_row=True)
                     if cells is None:
                         close_from(len(open_stack) - 1)
                     else:
@@ -1044,34 +1069,38 @@ def _parse_blocks(
             elif tip["lines"] and not tip["lines"][-1][1] and "|" in rem and "-" in rem:
                 cand_raw = tip["lines"][-1][0]
                 if _leading_columns(cand_raw) <= 3:
-                    raw_hdr = _split_gfm_row(cand_raw, allow_no_pipe=True)
-                    if raw_hdr is not None and len(raw_hdr) >= 1 and _is_gfm_delimiter_row(rem, len(raw_hdr)):
-                        # Strip any leading ref defs first so a ref-def line cannot be stolen as a table header.
-                        rem_entries = _strip_leading_ref_defs(tip["lines"], ref_defs)
-                        tip["lines"] = rem_entries
-                        if not rem_entries:
-                            open_stack.pop()
-                            tip = open_stack[-1]
-                            tip_is_para = False
-                            in_matched_para = False
-                        elif not rem_entries[-1][1] and _leading_columns(rem_entries[-1][0]) <= 3:
-                            cand_hdr_line = rem_entries[-1][0]
-                            hdr = _split_gfm_row(cand_hdr_line, allow_no_pipe=True)
-                            if hdr is not None and len(hdr) >= 1 and _is_gfm_delimiter_row(rem, len(hdr)):
-                                rem_entries.pop()
+                    if "|" not in cand_raw:
+                        if _is_gfm_delimiter_row(rem, 1) and canonical_violations is not None:
+                            canonical_violations.append(f"Disallowed ambiguous pipeless GFM table header: {cand_raw!r}")
+                    else:
+                        raw_hdr = _split_gfm_row(cand_raw)
+                        if raw_hdr is not None and len(raw_hdr) >= 1 and _is_gfm_delimiter_row(rem, len(raw_hdr)):
+                            # Strip any leading ref defs first so a ref-def line cannot be stolen as a table header.
+                            rem_entries = _strip_leading_ref_defs(tip["lines"], ref_defs)
+                            tip["lines"] = rem_entries
+                            if not rem_entries:
                                 open_stack.pop()
-                                if rem_entries:
-                                    blocks.append({"kind": "paragraph", "text": "\n".join(t for t, _ in rem_entries)})
-                                open_stack.append(
-                                    {
-                                        "kind": "gfm_table",
-                                        "header": hdr,
-                                        "rows": [],
-                                        "raw_lines": [cand_hdr_line, rem],
-                                        "ncols": len(hdr),
-                                    }
-                                )
-                                continue
+                                tip = open_stack[-1]
+                                tip_is_para = False
+                                in_matched_para = False
+                            elif not rem_entries[-1][1] and _leading_columns(rem_entries[-1][0]) <= 3:
+                                cand_hdr_line = rem_entries[-1][0]
+                                hdr = _split_gfm_row(cand_hdr_line)
+                                if hdr is not None and len(hdr) >= 1 and _is_gfm_delimiter_row(rem, len(hdr)):
+                                    rem_entries.pop()
+                                    open_stack.pop()
+                                    if rem_entries:
+                                        blocks.append({"kind": "paragraph", "text": "\n".join(t for t, _ in rem_entries)})
+                                    open_stack.append(
+                                        {
+                                            "kind": "gfm_table",
+                                            "header": hdr,
+                                            "rows": [],
+                                            "raw_lines": [cand_hdr_line, rem],
+                                            "ncols": len(hdr),
+                                        }
+                                    )
+                                    continue
 
         # Step 5: Decide between lazy paragraph continuation, matched paragraph continuation, or new blocks.
         if not all_containers_matched and tip_is_para and not _can_open_new_block(rem, tip_is_para=True, interrupting_para=False):
@@ -1093,14 +1122,14 @@ def _parse_blocks(
         while True:
             if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
                 open_stack.append({"kind": "bq"})
-                rem = _strip_bq_prefix(rem)
+                rem, col = _strip_bq_prefix(rem, col)
                 continue
             # CommonMark §4.1: thematic breaks (`- - -`, `* * *`, `_ _ _`) take precedence over list items!
             if _MD_THEMATIC_RE.match(rem):
                 break
-            lm_info = _extract_list_marker(rem)
+            lm_info = _extract_list_marker(rem, col)
             if lm_info is not None:
-                lkind, ccol, fbody = lm_info
+                lkind, ccol, fbody, col = lm_info
                 open_stack.append(
                     {
                         "kind": "list_item",
@@ -1878,7 +1907,7 @@ def parse_markdown_document(
                         if ch in _DISALLOWED_UNICODE_WS:
                             require(False, f"Disallowed Unicode whitespace {ch!r} in GFM table in {doc_name}")
                     require(r"\|" not in raw_ln, f"Disallowed Markdown backslash escape '\\\\|' in GFM table in {doc_name}")
-                    raw_cells = _split_gfm_raw_cells(raw_ln, allow_no_pipe=True)
+                    raw_cells = _split_gfm_raw_cells(raw_ln, allow_no_pipe=True, allow_empty_row=True)
                     require(raw_cells is not None, f"Malformed GFM table row in {doc_name}: {raw_ln!r}")
                     for raw_cell in raw_cells:
                         _check_canonical_inline(raw_cell, doc_name)

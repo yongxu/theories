@@ -632,9 +632,9 @@ class TestPaper11VerifyCitations(unittest.TestCase):
                 prefixed_doc = "".join(f"{prefix}line {k}\n" for k in range(20))
                 strip_calls = [0]
 
-                def counted_strip(ln: str) -> str:
+                def counted_strip(*args, **kwargs):
                     strip_calls[0] += 1
-                    return orig_strip_bq(ln)
+                    return orig_strip_bq(*args, **kwargs)
 
                 vc._strip_bq_prefix = counted_strip
                 try:
@@ -736,6 +736,42 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("Header\n:---\nbody\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Disallowed ambiguous pipeless GFM table delimiter"):
                 vc.verify_markdown_links(md, repo_root=td_path)
+
+            # Round 18 regressions:
+            # 1. Bare-pipe body row `|` keeps an open GFM table open (padded empty cells, never closes table!).
+            md.write_text(
+                "| a | b |\n|---|---|\n|\n| ` | x |\n| [S1.1](other.md) | y |\n| ` | z |\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            # 2. CommonMark §2.2 tab-stop column tracking across blockquote & list containers!
+            for tab_fence_md in (
+                "> ```\n> code\n> \t```\n> [S1.1](other.md)\n> ```\n",
+                " > ```\n > code\n > \t```\n > [S1.1](other.md)\n > ```\n",
+                ">> ```\n>> code\n>> \t```\n>> [S1.1](other.md)\n>> ```\n",
+                "- ```\n  code\n  \t```\n  [S1.1](other.md)\n  ```\n",
+                "1. ```\n   code\n   \t```\n   [S1.1](other.md)\n   ```\n",
+            ):
+                md.write_text(tab_fence_md, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, r"Unclosed fenced code block|Citation ID link"):
+                    vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+                with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                    vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            # Valid tab-separated list inside blockquote (`> -\tfoo\n>   bar`) must NOT be falsely rejected as lazy!
+            md.write_text("> -\tfoo\n>   [ok](other.md)\n", encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md, repo_root=td_path), 1)
+
+            # 3. Pipeless 1-column header (`Header\n|---|`) rejected in strict mode & kept as paragraph in non-strict!
+            md.write_text("Header\n|---|\n[S1.1\n](other.md)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed ambiguous pipeless GFM table header"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"(?s)Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
 
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
