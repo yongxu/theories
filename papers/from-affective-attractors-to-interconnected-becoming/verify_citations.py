@@ -18,15 +18,18 @@ Verifies live consistency of all 38 anchored theorems (`S1.1`–`S5.8`) across a
    `native_decide`) outside comments/strings;
 3. Anti-drift binding of every citation ID `S1.1`–`S5.8` to its pinned `(package, module, full_name)`
    so coordinated manifest+table ID swaps fail hard; exact `[]` vs exact 3-axiom `Std 3` labeling;
-4. Single-parse CommonMark+GFM document verification across `paper-zh.md`, `README.md`,
-   `companion/REFEREE-AUDIT-LOG.md`, and both non-empty bilingual overviews
-   `theories/becoming/FROM-AFFECT-TO-LIVING-DANCE{.zh}.md`:
-   - recursive block parsing (YAML front matter, blockquotes, lists, fenced & indented code blocks,
-     CommonMark §4.6 HTML blocks Types 1–7, ATX/setext headings, link reference definitions, and
-     GFM §4.10 tables with strict unescaped-pipe splitting);
-   - single-pass rendered hyperlink extraction (inline, reference, HTML `<a>` via stdlib
-     `HTMLParser` with single-decoded exact `href`, excluding images/code/comments) and full
-     CommonMark+GFM inline visible-text rendering;
+4. Single-parse canonical CommonMark+GFM document verification across Paper 11's 5 controlled
+   documents (`paper-zh.md`, `README.md`, `companion/REFEREE-AUDIT-LOG.md`, and both bilingual
+   overviews `theories/becoming/FROM-AFFECT-TO-LIVING-DANCE{.zh}.md`):
+   - restricts controlled manuscripts to an unambiguous canonical inline-Markdown subset outside
+     fenced & inline code spans (rejecting raw HTML tags/comments, HTML character entities,
+     reference-style link definitions, Markdown images, indented code blocks, unclosed fences,
+     and backslash-escaped Markdown markup punctuation so parser-differential citation smuggling
+     fails hard);
+   - recursively parses YAML front matter, blockquotes, lists, fenced code blocks, headings
+     (resetting section context on level <= 2 and matching rendered heading text), and GFM §4.10
+     tables (strict `\|` splitting matching `cmark-gfm` / `markdown-it-py`, unconditional `## 8.`
+     heading, binding every row's cell-4 hyperlink);
    - label-first canonical binding of citation IDs, `File.lean#L...` labels, and all 255 modifier-
      & namespace-aware Lean declarations across all 6 `.lean` sources regardless of destination syntax.
 
@@ -504,8 +507,8 @@ def _is_escaped(text: str, idx: int) -> bool:
 
 
 def _split_gfm_row(line: str) -> list[str] | None:
-    """Split a GFM §4.10 table row strictly on every unescaped `|` (BEFORE inline code spans,
-    with exact backslash parity so `\\|` splits while `\\|`-odd escapes a literal pipe)."""
+    """Split a GFM §4.10 table row strictly on `|` BEFORE inline code spans, matching `cmark-gfm`
+    and `markdown-it-py` (any immediately preceding `\\` escapes `|`, including in `\\\\|`)."""
     s = line.strip()
     if "|" not in s:
         return None
@@ -514,14 +517,11 @@ def _split_gfm_row(line: str) -> list[str] | None:
     i, n = 0, len(s)
     while i < n:
         ch = s[i]
+        if ch == "\\" and i + 1 < n and s[i + 1] == "|":
+            buf.append("|")
+            i += 2
+            continue
         if ch == "|":
-            if _is_escaped(s, i):
-                # Replace the escaping backslash already appended to `buf` with literal `|`.
-                if buf and buf[-1] == "\\":
-                    buf.pop()
-                buf.append("|")
-                i += 1
-                continue
             cells.append("".join(buf).strip())
             buf = []
             i += 1
@@ -531,7 +531,7 @@ def _split_gfm_row(line: str) -> list[str] | None:
     cells.append("".join(buf).strip())
     if s.startswith("|") and cells and cells[0] == "":
         cells = cells[1:]
-    if s.endswith("|") and not _is_escaped(s, len(s) - 1) and cells and cells[-1] == "":
+    if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
         cells = cells[:-1]
     return cells if cells else None
 
@@ -768,7 +768,7 @@ def _parse_blocks(
             k = i + 1
             while k < n and (not lines[k].strip() or _leading_columns(lines[k]) >= 4):
                 k += 1
-            blocks.append({"kind": "code_block"})
+            blocks.append({"kind": "code_block", "subkind": "indented"})
             i = k
             continue
 
@@ -790,7 +790,7 @@ def _parse_blocks(
             k = i + 1
             while k < n and not _is_close_fence(lines[k], fchar, flen):
                 k += 1
-            blocks.append({"kind": "code_block"})
+            blocks.append({"kind": "code_block", "subkind": "fenced" if k < n else "unclosed_fence"})
             i = (k + 1) if k < n else n
             continue
 
@@ -804,8 +804,14 @@ def _parse_blocks(
             while not end_re.search(lines[k]) and k + 1 < n:
                 k += 1
                 chunk.append(lines[k])
-            kind = "html_raw" if tag == "pre" else "html_opaque"
-            blocks.append({"kind": kind, "text": "\n".join(chunk)})
+            raw_joined = "\n".join(chunk)
+            if tag == "pre":
+                blocks.append({"kind": "html_raw", "text": raw_joined})
+            else:
+                blocks.append({"kind": "html_opaque", "text": raw_joined})
+                m_end = end_re.search(lines[k])
+                if m_end is not None and lines[k][m_end.end() :].strip():
+                    blocks.append({"kind": "html_raw", "text": lines[k][m_end.end() :]})
             i = k + 1
             continue
 
@@ -1446,12 +1452,79 @@ def _extract_inline_links_and_ids(
     return [(lbl, dest) for _off, lbl, dest in found], ext.ids
 
 
-def parse_markdown_document(md_text: str) -> dict:
+_CANONICAL_HTML_RE = re.compile(
+    r"<!--|-->|<!\[|<\?|<![A-Z]|</?[A-Za-z][A-Za-z0-9-]*(?:[\s/>]|$)|<[A-Za-z][A-Za-z0-9+.-]*:",
+)
+_CANONICAL_BS_ESCAPE_RE = re.compile(r"\\[\\|\[\]`<>!*_~()]")
+_CANONICAL_REF_LINE_RE = re.compile(r"^ {0,3}\[[^\]\n]+\]:", re.M)
+
+
+def _check_canonical_inline(chunk: str, doc_name: str) -> None:
+    """Enforce the unambiguous canonical inline-Markdown subset outside inline code spans:
+    forbids backslash-escaped Markdown punctuation, raw HTML tags/comments/autolinks, HTML
+    character entities, Markdown image syntax, and reference-link definitions."""
+    outside_parts: list[str] = []
+    i, n = 0, len(chunk)
+    while i < n:
+        ch = chunk[i]
+        if ch == "\\" and i + 1 < n and chunk[i + 1] in _ASCII_PUNCT and chunk[i + 1] not in "{}$%,;":
+            require(False, f"Disallowed Markdown backslash escape {chunk[i : i + 2]!r} in {doc_name}")
+        if ch == "`":
+            j = i
+            while j < n and chunk[j] == "`":
+                j += 1
+            run_len = j - i
+            k = j
+            close_end = -1
+            while k < n:
+                if chunk[k] == "`":
+                    m = k
+                    while m < n and chunk[m] == "`":
+                        m += 1
+                    if m - k == run_len:
+                        close_end = m
+                        break
+                    k = m
+                    continue
+                k += 1
+            if close_end != -1:
+                outside_parts.append(" ")
+                i = close_end
+                continue
+            outside_parts.append(chunk[i:j])
+            i = j
+            continue
+        outside_parts.append(ch)
+        i += 1
+    prose = "".join(outside_parts)
+    m_html = _CANONICAL_HTML_RE.search(prose)
+    if m_html is not None:
+        require(False, f"Disallowed raw HTML/comment/autolink {m_html.group(0)!r} outside code spans in {doc_name}")
+    m_ent = _HTML_ENTITY_RE.search(prose)
+    if m_ent is not None:
+        require(False, f"Disallowed HTML character entity {m_ent.group(0)!r} outside code spans in {doc_name}")
+    require("![" not in prose, f"Disallowed Markdown image syntax '![' outside code spans in {doc_name}")
+    m_ref = _CANONICAL_REF_LINE_RE.search(prose)
+    if m_ref is not None:
+        require(False, f"Disallowed reference-link definition {m_ref.group(0)!r} outside code spans in {doc_name}")
+
+
+def parse_markdown_document(
+    md_text: str,
+    *,
+    strict_canonical: bool = True,
+    doc_name: str = "<markdown>",
+) -> dict:
     """Single-parse CommonMark + GFM representation of `md_text`, providing consistent rendered
-    headings, anchors, document-wide references, hyperlinks, and section-tagged GFM tables."""
+    headings, anchors, document-wide references, hyperlinks, and section-tagged GFM tables.
+    When `strict_canonical=True` (default for Paper 11's 5 controlled documents), enforces the
+    unambiguous canonical inline-Markdown subset outside fenced and inline code spans."""
     lines = _split_source_lines(md_text)
     ref_defs: dict[str, str] = {}
     blocks = _parse_blocks(lines, ref_defs, top_level=True)
+
+    if strict_canonical:
+        require(not ref_defs, f"Disallowed reference-link definitions in {doc_name}: {sorted(ref_defs)}")
 
     anchors: set[str] = set()
     slug_counts: dict[str, int] = {}
@@ -1462,12 +1535,29 @@ def parse_markdown_document(md_text: str) -> dict:
 
     for blk in blocks:
         kind = blk["kind"]
+        if kind == "code_block":
+            if strict_canonical:
+                subkind = blk.get("subkind", "fenced")
+                require(subkind != "indented", f"Disallowed indented code block in {doc_name} (use fenced code)")
+                require(subkind != "unclosed_fence", f"Unclosed fenced code block in {doc_name}")
+            continue
+        if kind in ("html_raw", "html_opaque", "html_comment"):
+            if strict_canonical:
+                require(False, f"Disallowed raw HTML / HTML comment block ({kind}) in {doc_name}")
+            if kind == "html_raw":
+                h_links, h_ids = _extract_html_only(blk["text"])
+                links.extend(h_links)
+                anchors |= h_ids
+            continue
         if kind == "heading":
             lvl = blk["level"]
             htext = blk["text"]
-            headings.append((lvl, htext))
-            if lvl == 2:
-                current_h2 = htext
+            if strict_canonical:
+                _check_canonical_inline(htext, doc_name)
+            rendered_h = _rendered_label(htext)
+            headings.append((lvl, rendered_h))
+            if lvl <= 2:
+                current_h2 = rendered_h if lvl == 2 else None
             slug = _github_slug(htext)
             if slug:
                 cnt = slug_counts.get(slug, 0)
@@ -1477,28 +1567,30 @@ def parse_markdown_document(md_text: str) -> dict:
             links.extend(h_links)
             anchors |= h_ids
         elif kind == "paragraph":
+            if strict_canonical:
+                _check_canonical_inline(blk["text"], doc_name)
             p_links, p_ids = _extract_inline_links_and_ids(blk["text"], ref_defs)
             links.extend(p_links)
             anchors |= p_ids
         elif kind == "gfm_table":
             parsed_rows: list[list[tuple[str, list[tuple[str, str]]]]] = []
             for hcell in blk["header"]:
+                if strict_canonical:
+                    _check_canonical_inline(hcell, doc_name)
                 c_links, c_ids = _extract_inline_links_and_ids(hcell, ref_defs)
                 links.extend(c_links)
                 anchors |= c_ids
             for row in blk["rows"]:
                 parsed_row: list[tuple[str, list[tuple[str, str]]]] = []
                 for cell in row:
+                    if strict_canonical:
+                        _check_canonical_inline(cell, doc_name)
                     c_links, c_ids = _extract_inline_links_and_ids(cell, ref_defs)
                     links.extend(c_links)
                     anchors |= c_ids
                     parsed_row.append((cell, c_links))
                 parsed_rows.append(parsed_row)
             section_tables.append({"section_h2": current_h2, "header": blk["header"], "rows": parsed_rows})
-        elif kind == "html_raw":
-            h_links, h_ids = _extract_html_only(blk["text"])
-            links.extend(h_links)
-            anchors |= h_ids
 
     return {
         "ref_defs": ref_defs,
@@ -1510,11 +1602,21 @@ def parse_markdown_document(md_text: str) -> dict:
     }
 
 
-def parse_paper_audit_table(paper_text: str, *, parsed_doc: dict | None = None) -> dict[str, dict]:
+def parse_paper_audit_table(
+    paper_text: str,
+    *,
+    parsed_doc: dict | None = None,
+    strict_canonical: bool = True,
+) -> dict[str, dict]:
     """Extract rendered §8 GFM Audit Table rows from the single-parse document, unconditionally
-    requiring a visible level-2 `## 8. ... Audit Table` heading and verifying that each expected
-    citation occupies a real GFM table row with its single rendered hyperlink in cell 4."""
-    doc = parsed_doc if parsed_doc is not None else parse_markdown_document(paper_text)
+    requiring a visible rendered level-2 `## 8. ... Audit Table` heading (reset on any level-1
+    heading) and verifying that each expected citation occupies a real GFM table row with its
+    single rendered hyperlink in cell 4."""
+    doc = (
+        parsed_doc
+        if parsed_doc is not None
+        else parse_markdown_document(paper_text, strict_canonical=strict_canonical, doc_name="paper-zh.md")
+    )
     sec8_exists = any(
         lvl == 2 and re.match(r"^8\.\s+.*Audit Table", htext) is not None
         for lvl, htext in doc["headings"]
@@ -1576,11 +1678,17 @@ def verify_markdown_links(
     decl_index: dict[str, set[tuple[Path, int]]] | None = None,
     min_lean_links: int = 0,
     parsed_doc: dict | None = None,
+    strict_canonical: bool = True,
 ) -> int:
-    """Verify every rendered hyperlink node in `md_path` using the single-parse CommonMark+GFM AST."""
+    """Verify every rendered hyperlink node in `md_path` using the single-parse canonical
+    CommonMark+GFM AST."""
     text = md_path.read_text(encoding="utf-8")
     require(bool(text.strip()), f"Empty markdown document: {md_path.name}")
-    doc = parsed_doc if parsed_doc is not None else parse_markdown_document(text)
+    doc = (
+        parsed_doc
+        if parsed_doc is not None
+        else parse_markdown_document(text, strict_canonical=strict_canonical, doc_name=md_path.name)
+    )
 
     md_cache: dict[Path, tuple[set[str], int]] = {
         md_path.resolve(): (doc["anchors"], doc["total_lines"])
@@ -1610,7 +1718,11 @@ def verify_markdown_links(
         wanted = unquote(raw_frag)
         resolved = target_path.resolve()
         if resolved not in md_cache:
-            target_doc = parse_markdown_document(resolved.read_text(encoding="utf-8"))
+            target_doc = parse_markdown_document(
+                resolved.read_text(encoding="utf-8"),
+                strict_canonical=False,
+                doc_name=resolved.name,
+            )
             md_cache[resolved] = (target_doc["anchors"], target_doc["total_lines"])
         anchors, total_lines = md_cache[resolved]
         line_m = re.fullmatch(r"L(\d+)(?:-L(\d+))?", wanted)
@@ -1923,7 +2035,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # Single parse of `paper-zh.md` shared by both §8 GFM Audit Table validation and link checking.
     paper_text = PAPER_PATH.read_text(encoding="utf-8")
-    paper_doc = parse_markdown_document(paper_text)
+    paper_doc = parse_markdown_document(paper_text, strict_canonical=True, doc_name=PAPER_PATH.name)
     table_rows = parse_paper_audit_table(paper_text, parsed_doc=paper_doc)
     require(
         set(table_rows.keys()) == set(EXPECTED_IDS),

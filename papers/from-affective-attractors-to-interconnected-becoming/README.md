@@ -10,7 +10,7 @@ One continuous three-act narrative organized around a single question — *what 
 
 ## Local Verification Commands & Assurance Boundary (`AGENTS.md` Rule 7: local only)
 
-`verify_citations.py` checks live structural consistency between `citations.json`, all 3 verification receipts, all 6 `.lean` source files, `paper-zh.md` §8 (binding every ID `S1.1`–`S5.8` to its pinned theorem and exact axiom set), and all relative links / `#L<line>` declaration anchors across Paper 11 and both bilingual executive overviews. Independent kernel provenance of each frozen Lean receipt is verified separately by the three package checkers (`check_affective_attractors.py`, `check_cognitive_attractors.py`, and `check_interconnected_becoming.py` with `--check-only`).
+`verify_citations.py` checks live structural consistency between `citations.json`, all 3 verification receipts, all 6 `.lean` source files, `paper-zh.md` §8 (binding every ID `S1.1`–`S5.8` to its pinned theorem and exact axiom set), and all relative links / `#L<line>` declaration anchors across Paper 11's 5 controlled Markdown files (enforcing a strict canonical inline-Markdown subset outside fenced & inline code spans — rejecting raw HTML, HTML comments, HTML entities, Markdown images, reference-style link definitions, indented code blocks, unclosed fences, and backslash-escaped Markdown punctuation so parser-differential smuggling fails hard). Independent kernel provenance of each frozen Lean receipt is verified separately by the three package checkers (`check_affective_attractors.py`, `check_cognitive_attractors.py`, and `check_interconnected_becoming.py` with `--check-only`).
 
 Run from the repository root:
 

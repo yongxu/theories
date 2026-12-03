@@ -94,7 +94,7 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             "    |---|---|---|---|---|---|\n"
             "    | `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
         )
-        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed indented code block"):
             vc.parse_paper_audit_table(indented_table)
 
         commented_table = (
@@ -105,15 +105,15 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
             "-->\n"
         )
-        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed raw HTML / HTML comment block"):
             vc.parse_paper_audit_table(commented_table)
 
         no_src_link = hdr + "| `S1.1` | `EA1` | `A.t` | `[]` | f.lean#L1 | note |\n"
         with self.assertRaisesRegex(RuntimeError, r"Expected exactly 1 rendered hyperlink in §8 row S1\.1 source cell"):
             vc.parse_paper_audit_table(no_src_link)
 
-        # Wrapping §8 table in `<div>` without a blank line (CommonMark Type-6 HTML block)
-        # OR putting an unescaped `|` inside backticks in the header MUST fail!
+        # Wrapping §8 table in `<div>`, putting `\\|` or unescaped `|` inside backticks in the
+        # header, moving table under `# Appendix`, or hiding `Audit Table` in `<!-- -->` MUST fail!
         div_wrapped = (
             "## 8. 机器可核查总账（Audit Table）\n"
             "<div>\n"
@@ -122,7 +122,7 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
             "</div>\n"
         )
-        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed raw HTML / HTML comment block"):
             vc.parse_paper_audit_table(div_wrapped)
 
         pipe_in_code_hdr = (
@@ -134,20 +134,59 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
             vc.parse_paper_audit_table(pipe_in_code_hdr)
 
-        # Document-wide reference link defined before §8 MUST succeed inside §8!
+        double_bs_pipe_hdr = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号\\\\| 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table|Disallowed Markdown backslash escape"):
+            vc.parse_paper_audit_table(double_bs_pipe_hdr)
+
+        h1_resets_sec8 = (
+            "## 8. 机器可核查总账（Audit Table）\n\n"
+            "# Appendix\n\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table in section 8 Audit Table"):
+            vc.parse_paper_audit_table(h1_resets_sec8)
+
+        commented_heading = (
+            "## 8. <!-- Audit Table -->\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed raw HTML/comment"):
+            vc.parse_paper_audit_table(commented_heading)
+        with self.assertRaisesRegex(RuntimeError, r"Missing visible paper section 8 Audit Table"):
+            vc.parse_paper_audit_table(commented_heading, strict_canonical=False)
+
+        # Strict canonical gate rejects reference definitions in controlled docs; non-canonical
+        # mode still resolves document-wide references cleanly.
         ref_before_sec8 = (
             "[r-s11]: f.lean#L1\n\n"
             + hdr
             + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1][r-s11] | note |\n"
         )
-        parsed = vc.parse_paper_audit_table(ref_before_sec8)
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed reference-link definitions"):
+            vc.parse_paper_audit_table(ref_before_sec8)
+        parsed = vc.parse_paper_audit_table(ref_before_sec8, strict_canonical=False)
         self.assertEqual(parsed["S1.1"]["link_href"], "f.lean#L1")
 
-        # Moving §8 source links inside an HTML `title` attribute, terminating the table with a list
-        # item (`- Notes | Sources`), or removing the `## 8.` heading MUST ALL fail!
+        # Moving §8 source links inside an HTML `title` attribute, escaping `\<a ...>`, terminating
+        # the table with a list item (`- Notes | Sources`), or removing `## 8.` MUST ALL fail!
         span_title_src = hdr + '| `S1.1` | `EA1` | `A.t` | `[]` | <span title="[f.lean#L1](f.lean#L1)"></span> | note |\n'
-        with self.assertRaisesRegex(RuntimeError, r"Expected exactly 1 rendered hyperlink in §8 row S1\.1 source cell"):
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed raw HTML"):
             vc.parse_paper_audit_table(span_title_src)
+        with self.assertRaisesRegex(RuntimeError, r"Expected exactly 1 rendered hyperlink in §8 row S1\.1 source cell"):
+            vc.parse_paper_audit_table(span_title_src, strict_canonical=False)
+
+        escaped_html_src = hdr + r'| `S1.1` | `EA1` | `A.t` | `[]` | \<a href="f.lean#L1">f.lean#L1</a> | note |' + "\n"
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed Markdown backslash escape"):
+            vc.parse_paper_audit_table(escaped_html_src)
 
         list_ends_table = (
             hdr
@@ -221,98 +260,64 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("[Sample.lean](Sample.lean) · [`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md, min_lean_links=1), 2)
 
-            # Wrapping Lean citations in inline code spans, HTML comments, or Markdown image syntax
-            # must NOT count as live clickable links!
+            # Wrapping Lean citations in inline code spans, HTML comments, images, indented code,
+            # or blockquote-fenced code must ALL fail!
             md.write_text("``[`real_thm`](Sample.lean#L2)`` · `[other_thm](Sample.lean#L3)`\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
             md.write_text("<!-- [`real_thm`](Sample.lean#L2) -->\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed raw HTML / HTML comment block"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
             md.write_text("![`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed Markdown image syntax"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            # Reference-style images (`![alt][ref]`, `![alt][]`, `![alt]`) and 4-space indented code
-            # blocks must NOT count as hyperlinks!
             md.write_text("![`real_thm`][real_thm]\n\n[real_thm]: Sample.lean#L2\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed reference-link definitions"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
             md.write_text("    [`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed indented code block"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            # Fenced code inside a blockquote must NOT count as hyperlinks!
             md.write_text("> ```\n> [`real_thm`](Sample.lean#L2)\n> ```\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            # HTML `data-href` must NEVER spoof exact `href`, HTML `href` must NOT double-decode
-            # `&amp;#35;`, quoted `>` inside HTML attributes (`<span title=">">`), empty destinations
-            # (`[S1.1]()` and `<a href="">S1.1</a>`), blockquote ref defs, partial emphasis, and
-            # HTML entities must ALL bind canonically!
+            # All raw HTML smuggling, entity smuggling, backslash-escape smuggling, reference-def
+            # smuggling, empty destinations, and partial emphasis MUST fail!
             other_md = td_path / "other.md"
-            other_md.write_text("# Target Heading\nline 2\n", encoding="utf-8")
+            other_md.write_text('# Target Heading\nline 2\n<a name="ok-a"></a>\n<span name="unused"></span>\n', encoding="utf-8")
 
-            md.write_text('<a data-href="Sample.lean#L2" href="other.md">S1.1</a>\n', encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+            for bad_md in (
+                '<a data-href="Sample.lean#L2" href="other.md">S1.1</a>\n',
+                '<a href="Sample.lean&amp;#35;L2">S1.1</a>\n',
+                '<a title="<!--" href="other.md">S1.1</a>\n',
+                '<textarea>Note</textarea> <a href="other.md">S1.1</a>\n',
+                '[S1.<span title=">">1</span>](other.md)\n',
+                "[S1.1]()\n",
+                '<a href="">S1.1</a>\n',
+                "[S1.1][bqref]\n\n> [bqref]: other.md\n",
+                r"\`[S1.1](other.md)\`" + "\n",
+                r"\\[S1.1](other.md)" + "\n",
+                '[S1.1][mlref]\n\n[mlref]: other.md "line 1\n# [S1.1](other.md)\nline 3"\n',
+                '<!-- note --> <a href="other.md">S1.1</a>\n',
+                "[S1.**1**](other.md)\n",
+                "[S1&#46;1](other.md)\n",
+            ):
+                md.write_text(bad_md, encoding="utf-8")
+                with self.assertRaises(RuntimeError, msg=f"Should have failed: {bad_md!r}"):
+                    vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
 
-            md.write_text('<a href="Sample.lean&amp;#35;L2">S1.1</a>\n', encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Broken relative link"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text('[S1.<span title=">">1</span>](other.md)\n', encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text("[S1.1]()\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text('<a href="">S1.1</a>\n', encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text("[S1.1][bqref]\n\n> [bqref]: other.md\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            # Escaped backticks, double backslashes before `[`, multiline reference titles, live
-            # HTML `<a>` after `<!-- ... -->` on the same line, and `<span name=...>` non-anchors!
-            md.write_text(r"\`[S1.1](other.md)\`" + "\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text(r"\\[S1.1](other.md)" + "\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text('[S1.1][mlref]\n\n[mlref]: other.md "line 1\nline 2"\n', encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text('<!-- note --> <a href="other.md">S1.1</a>\n', encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text('<span name="unused"></span>\n[bad](#unused)\n', encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor #unused"):
+            # Cross-file HTML anchors on external target files recognize `a[name]` but reject `span[name]`!
+            md.write_text("[bad](other.md#unused)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor other\.md#unused"):
                 vc.verify_markdown_links(md)
 
-            md.write_text('<a name="ok-a"></a>\n[ok](#ok-a)\n', encoding="utf-8")
+            md.write_text("[ok](other.md#ok-a)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md), 1)
-
-            md.write_text("[S1.**1**](other.md)\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
-
-            md.write_text("[S1&#46;1](other.md)\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
-                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
 
             # `noncomputable def` and namespace-qualified names must be indexed & enforced!
             ns_lean = td_path / "NsDemo.lean"
@@ -339,11 +344,13 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("Use `<!--` literally.\n\n## Real heading\n[ok](#real-heading)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md), 1)
 
-            # Reference-style links must be resolved and validated against canonical citation targets!
-
+            # Reference-style links are rejected under strict_canonical=True, and still caught by
+            # canonical citation binding under strict_canonical=False!
             md.write_text("[`S1.1`][badref]\n\n[badref]: other.md\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed reference-link definitions"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, strict_canonical=False)
 
             md.write_text("[`S1.1`](https://example.com)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
