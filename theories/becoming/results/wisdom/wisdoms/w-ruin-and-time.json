@@ -1,0 +1,62 @@
+{
+  "id": "w-ruin-and-time",
+  "name": {
+    "en": "Ruin and time",
+    "zh": "余地与时间"
+  },
+  "statement": {
+    "en": "Compounding losses, impatient discounting faster than renewal, and unbuffered draws exhaust a sustaining base before expected averages warn of ruin; keeping a margin defers ending and preserves the typical course.",
+    "zh": "复利损耗、快于再生的短视折现与无余量索取，会在平均值示警之前耗尽所依之本；留有余地推迟终局并守护典型历程。"
+  },
+  "cases": [
+    {
+      "record": "mean-and-typical-growth-on-a-course",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Directly states the core compounding-versus-mean separation on shared independent courses: the larger geometric block dominates typical courses while sub-holding blocks collapse below any fixed fraction regardless of mean (second-reader downgrade to part: The record establishes the mean-versus-typical compounding component. Discounted renewal and reserve-delayed exhaustion lie outside its results.)"
+    },
+    {
+      "record": "a-weighting-faster-than-renewal-ends-the-base",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Deterministic discounting case: impatience faster than every positive renewal rate makes ending the base optimal on step one."
+    },
+    {
+      "record": "horizon-optima-hold-the-greatest-renewal",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Horizon accounting part: finite-horizon optima hold the greatest renewal level and leave nothing beyond the horizon (second-reader downgrade to case: Depletion follows in a finite-horizon draw-maximization regime with sufficient capacity and no terminal-stock value in the objective.)"
+    },
+    {
+      "record": "re-optimizing-above-a-renewal-ends-it",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Stepwise re-optimization case: drawing above renewal destroys the external condition permanently."
+    },
+    {
+      "record": "reserve-defers-ending",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Reserve-buffer part: a reserve delays exhaustion along chains without preventing it when net drain persists."
+    },
+    {
+      "record": "exit-from-a-margin",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Counting-ruin bound: bounds the weight of balanced courses crossing a margin m within n steps."
+    },
+    {
+      "record": "a-loss-read-before-its-point-of-no-return",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Deadline part: selection can avert loss only when distinguishing signals arrive before the point of no return."
+    }
+  ],
+  "families": [],
+  "parts": [],
+  "aliases": [
+    "wd-1-ruin-and-time"
+  ],
+  "owner": "WD",
+  "checked_by": "r-ws-stage3-second-reader-2026-12-03"
+}

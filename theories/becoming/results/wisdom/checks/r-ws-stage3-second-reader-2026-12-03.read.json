@@ -1,0 +1,33 @@
+{
+  "id": "r-ws-stage3-second-reader-2026-12-03",
+  "owner": "Row WS",
+  "reader": "Codex gpt-6.2-sol (medium effort, fresh read-only session 01a23ab8-0622-7b83-8416-f7e5144f3326)",
+  "date": "2026-12-03",
+  "scope": "Independent second read of all 52 (wisdom, record, role) assignments across the 9 curated Stage-3 wisdom nodes (6 WD domains + 3 DT themes) under theories/becoming/results/wisdom/wisdoms/.",
+  "method": [
+    "Every curated wisdom JSON was compared against the referenced Lean result records under theories/becoming/results/records/*.json (statement, laws, does_not_show, and scope).",
+    "Checked all 3 Stage-3 PLAN.md failure criteria: no dangling links, no verbatim copied law statements, and strict role discipline (states only if the record genuinely states the whole wisdom, part for a structural component, case for an instance/regime, remove if tangential).",
+    "Verdicts across 52 assignments: 40 accept, 2 downgrade_to_part (both proposed states downgraded honestly to part), 3 downgrade_to_case, 7 remove.",
+    "All 12 downgrades and removals were applied verbatim to wisdoms/*.json; standing is computed strictly from the revised cases (all 9 compute to in-part)."
+  ],
+  "absent": [],
+  "results": {
+    "WS_stage3": {
+      "wisdoms": 9,
+      "assignments": 52,
+      "distinct_records": 50,
+      "dangling_links": 0,
+      "verbatim_statement_copies": 0,
+      "accept": 40,
+      "downgrade_to_part": 2,
+      "downgrade_to_case": 3,
+      "remove": 7,
+      "revisions_taken": 12
+    }
+  },
+  "summary": {
+    "en": "Independent Codex gpt-6.2-sol second read of all 52 case-role assignments across the 9 curated Stage-3 wisdoms (6 WD domains, 3 DT themes): 40 accepted, 2 proposed states downgraded to part, 3 parts downgraded to case, and 7 tangential records removed. All 12 revisions applied; computed standing for all 9 wisdoms is in-part.",
+    "zh": "Codex gpt-6.2-sol 独立复审第三阶段 9 个精选智慧节点（6 个 WD 域、3 个 DT 主题）的全部 52 条案例角色归类：40 条维持，2 条 states 诚实降级为 part，3 条 part 降级为 case，7 条外围记录移除。12 项修订已全部采纳，9 个节点的计算立脚点均为 in-part。"
+  },
+  "recheck": []
+}

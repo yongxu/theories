@@ -1,0 +1,56 @@
+{
+  "id": "w-measure",
+  "name": {
+    "en": "Measure and knowing when to stop",
+    "zh": "中节与知止"
+  },
+  "statement": {
+    "en": "Persistence sits inside a two-sided band between shortfall and excess: overshooting, chasing proxies past a peak, or correcting late breaks stability, while two-sided regulation within the band and stopping at enough preserve viability.",
+    "zh": "存续居于不足与过溢之间的双侧区间：越界过纠、逐标过峰或迟滞反馈皆破安定，而区间内的双侧调节与适度知止方保生机。"
+  },
+  "cases": [
+    {
+      "record": "a-need-with-a-cap",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Two-sided viability band: states both lower need and upper cap constraints under balance."
+    },
+    {
+      "record": "stopping-at-a-peak-of-intake",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Diminishing-benefit and proxy-overshoot case: bounded intake yields one beneficial interval and proxy escalation past the peak harms."
+    },
+    {
+      "record": "two-sided-regulation-and-late-reading",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Feedback-settling and latency part: non-overshooting two-sided opposition settles, whereas delayed reading requires a wider band."
+    },
+    {
+      "record": "regulation-from-one-side-and-locally",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Overcorrection obstruction: one-sided omission or overcorrecting never settles at the target."
+    },
+    {
+      "record": "what-a-set-point-optimum-does-beyond",
+      "role": "case",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Set-point sufficiency case: a nearing order rests once the set point is reached, asking nothing further from beyond."
+    },
+    {
+      "record": "the-boundary-of-enough-under-undetermined-laws",
+      "role": "part",
+      "read": "r-wd-six-wisdoms-2026-11-29",
+      "why": "Stopping-criterion part: separates when some or every undetermined run comes to rest with its target met."
+    }
+  ],
+  "families": [],
+  "parts": [],
+  "aliases": [
+    "wd-4-measure"
+  ],
+  "owner": "WD",
+  "checked_by": "r-ws-stage3-second-reader-2026-12-03"
+}
