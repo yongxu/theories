@@ -21,11 +21,11 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/literary-thought/li-zhi
 
 - <span lang="lzh-Hant">有道理從聞見而入，而以為主於其內而童心失。</span>  
-  焚書, 卷三 童心說, hearing and reputation, late 16th century CE; stored, verbatim; saying `s-chinese-li-zhi-borrowed-judgment`, independent line 375
+  焚書, 卷三 童心說, hearing and reputation, late 16th century CE; stored, verbatim; saying `s-chinese-li-zhi-borrowed-judgment`, independent line s-chinese-li-zhi-borrowed-judgment
   - **scope**: Later judgments can repeat what has been received from earlier speakers. — If later agents read only earlier acts, initially indistinguishable histories yield identical later acts. Li asks whether a voice expresses its author’s own experience. (read by WT-chinese-beyond (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="lzh-Hant">絕假純真，最初一念之本心也。</span>  
-  焚書, 卷三 童心說, opening definition, late 16th century CE; stored, verbatim; saying `s-chinese-li-zhi-child-heart`, independent line 374
+  焚書, 卷三 童心說, opening definition, late 16th century CE; stored, verbatim; saying `s-chinese-li-zhi-child-heart`, independent line s-chinese-li-zhi-child-heart
   - **scope**: The personal judgment placed at risk by a cascade. — The theorem can describe repetition. Li supplies the positive ideal of an unfeigned first heart. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader
 
@@ -36,6 +36,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/historiography/zuo-zhuan
 
 - <span lang="lzh-Hans">仪刑文王．万邦作孚．</span>  
-  春秋左氏傳, 昭公六年, Shuxiang quotes 文王 in his letter (P07:128), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-cites-wenwang`, independent line 394
+  春秋左氏傳, 昭公六年, Shuxiang quotes 文王 in his letter (P07:128), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-cites-wenwang`, independent line s-chinese-shijing-wenwang-example
   - **divergence**: Shuxiang quotes the ode urging imitation of King Wen and connecting that example with trust among the states. — The ode commands imitation of a model and promises an outcome, the trust of all states; trust is a notion no law defines, and the command and promise are never entailed by the dynamics. The law says what a chain of imitation carries (only what reached its first members), not that imitation brings trust. In the letter Shuxiang draws from it that a ruler so modelled needs no penal code (如是何辟之有), another claim of the passage. Version 7 re-read r-ur3-10: The cascade law bounds what passes through members who follow earlier acts regardless of their own observations, while the quoted ode commends one exemplar and promises trust. (read by UR-L11 (Claude Opus))
   - not read by a second reader

@@ -11,8 +11,8 @@ measuring what such ids would join, without adding any entry.
 
 The index is generated, never committed: `python3 -B tools/research/atlas_index.py` writes it to tmp/ (scratch the
 repository ignores), with the Lean catalogue's declarations and a full-text table added for queries. The page reads
-only what a render has in hand, the records, this render's atlas data and theory graph, the tests table, COVERAGE and
-the core receipt, so it is a function of those, as the other generated pages are. Nothing here is a result: a join
+the records, this render's atlas data and theory graph, the tests table, COVERAGE, the core receipt and the wisdom store.
+Nothing here is a result: a join
 counted is a key matched, not a correspondence checked. AI-written (9 November 2026)."""
 import argparse
 import json
@@ -28,7 +28,7 @@ from pathlib import Path
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from tools.research import atlas, registry, tests_page, theory_graph
+from tools.research import atlas, registry, tests_page, theory_graph, wisdom
 
 ROOT = registry.ROOT
 REPORT = atlas.ATLAS + '/JOINS.md'
@@ -134,7 +134,11 @@ def _read(path: str):
 def inputs() -> set:
     """What the page reads beside the records and what the render writes in the same run (the atlas data, the graph),
     for research.py's input snapshot."""
-    return {ROOT / TESTS, ROOT / COVERAGE, ROOT / SESSION_MAP, ROOT / registry.CORE_RECEIPT}
+    store = Path(wisdom.STORE)
+    return {ROOT / TESTS, ROOT / COVERAGE, ROOT / SESSION_MAP, ROOT / registry.CORE_RECEIPT, Path(wisdom.REGISTRY),
+            *Path(wisdom.STANDARDS).glob('*.txt'), Path(wisdom.STANDARDS) / 'iso-639-3.tab',
+            *(store / 'passes').rglob('*.jsonl'), *(store / 'passes').rglob('read.json'), *(store / 'wisdoms').glob('*.json'),
+            *(store / 'maps').glob('*.json'), *(store / 'checks').glob('*.jsonl')}
 
 
 # --- loading -------------------------------------------------------------------------------------------------------
@@ -250,7 +254,7 @@ def build(conn: sqlite3.Connection, src: dict, full: bool = False) -> None:
         for b in base_ids(t.get('id') or ''):
             bases.append((n, b))
             pattern = mentions(b)
-            said.extend((n, rid) for rid, body in texts.items() if pattern.search(body))
+            said.extend((n, rid) for rid, body in texts.items() if b in body and pattern.search(body))
     conn.executemany('INSERT INTO test VALUES (?,?,?,?,?,?,?,?,?)', tests)
     conn.executemany('INSERT INTO test_base_id VALUES (?,?)', bases)
     conn.executemany('INSERT INTO test_mention VALUES (?,?)', sorted(set(said)))
@@ -297,10 +301,7 @@ def build(conn: sqlite3.Connection, src: dict, full: bool = False) -> None:
         fts += [('correspondence', c['id'], 'reading', _en(c.get('reading'))) for c in data.get('correspondences') or []]
         fts += [('test', t.get('id'), 'gloss', t.get('gloss') or '') for t in src['tests']]
         conn.executemany('INSERT INTO text_fts VALUES (?,?,?,?)', fts)
-        # Row WS's wisdom store: its passes, sayings, links and terms as tables of this one index, so that a query can go
-        # from a saying in any language to the record its link names, that record's declarations and its tests.
-        from tools.research import wisdom
-        wisdom.index_store(conn)
+    wisdom.index_store(conn)
     conn.commit()
 
 
@@ -322,6 +323,10 @@ def measure(conn: sqlite3.Connection) -> dict:
     """Every count and list the page shows, from the index alone."""
     m = {}
     q = lambda sql, *a: _one(conn, sql, *a)  # noqa: E731
+    m['wisdom_no_law'] = q("SELECT count(*) FROM wisdom_node WHERE standing = 'no-law'")
+    m['teachings_no_counterpart'] = q("SELECT count(DISTINCT item) FROM wisdom_gaps WHERE kind = 'no-counterpart'")
+    m['texts_owed'] = q("SELECT count(*) FROM wisdom_gaps WHERE kind = 'text-owed'")
+    m['probable_duplicates'] = q('SELECT count(*) FROM probable_duplicates')
     # Exits and transitions.
     m['dynamics'] = q('SELECT count(*) FROM dynamic')
     m['exits'] = q('SELECT count(*) FROM exit')
@@ -522,7 +527,11 @@ def page(m: dict, atlas_data: dict, family_names: dict) -> str:
             f'| Live theorem records the atlas\'s dynamics do not cite | {_pct(m["uncited"], m["live_theorems"])} |',
             f'| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | {_n(m["graph_atlas_nodes"])} of {_n(m["graph_nodes"])} |',
             f'| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | {_pct(m["graph_formal_reuse_edges"], m["graph_edges"])} |',
-            f'| Live hypotheses, and their distinct wordings | {_n(m["hypotheses"])}, {_n(m["hypothesis_wordings"])} |', '']
+            f'| Live hypotheses, and their distinct wordings | {_n(m["hypotheses"])}, {_n(m["hypothesis_wordings"])} |',
+            f'| Wisdoms with no law | {_n(m["wisdom_no_law"])} |',
+            f'| Teachings with no counterpart | {_n(m["teachings_no_counterpart"])} |',
+            f'| Texts owed | {_n(m["texts_owed"])} |',
+            f'| Probable duplicates (saying pairs) | {_n(m["probable_duplicates"])} |', '']
 
     out += ['## Exits and transitions', '',
             f'{_n(m["exits"])} exits on {_n(m["dynamics"])} dynamics. {_n(m["exits_to_dynamic"])} name another dynamic as their '

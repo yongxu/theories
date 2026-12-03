@@ -21,14 +21,14 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/confucian/five-phases
 
 - <span lang="lzh-Hant">木生火，火生土，土生金，金生水，水生木</span>  
-  Chunqiu fanlu, Juan 11, ch. 42, Wuxing zhi yi, the five parent–child relations, Han period, 206 BCE–220 CE, composite text; stored, verbatim; saying `s-chinese-chunqiu-fanlu-five-generations`, independent line 714
+  Chunqiu fanlu, Juan 11, ch. 42, Wuxing zhi yi, the five parent–child relations, Han period, 206 BCE–220 CE, composite text; stored, verbatim; saying `s-chinese-chunqiu-fanlu-five-generations`, independent line s-chinese-chunqiu-fanlu-filial-conduct
   - **scope**: Generation supplies the two like-polarity edges in the proposed wood–fire–earth reading. — The text supplies the generation sequence. Combining it with the restraint in Nanjing 75 produces a cycle with one unlike edge. Under this encoding the parity theorem rules out a consistent binary labeling. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
 
 #### chinese/medicine/nanjing
 
 - <span lang="lzh-Hant">木欲實，金當平之；火欲實，水當平之；土欲實，木當平之；金欲實，火當平之；水欲實，土當平之。</span>  
-  Nanjing, Difficulty 75, the checks on wood, fire, earth, metal and water, Early imperial China, approximately 1st–2nd century CE; 14th-century commentary edition; stored, verbatim; saying `s-chinese-nanjing-five-checks-on-excess`, independent line 715
+  Nanjing, Difficulty 75, the checks on wood, fire, earth, metal and water, Early imperial China, approximately 1st–2nd century CE; 14th-century commentary edition; stored, verbatim; saying `s-chinese-nanjing-five-checks-on-excess`, independent line s-chinese-nanjing-five-checks-on-excess
   - **scope**: Wood checks earth, completing a cycle with two generative links read as like and one restraint read as unlike. — The source identifies the specific check on excess. The theorem rules out a common binary labeling of that triangle. The mapping assumes a fixed meaning for each sign. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
 
@@ -37,6 +37,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/artha/statecraft
 
 - <span lang="san-Latn">bhūmy.eka.antarā mitra.prakṛtiḥ</span>  
-  Kauṭilya, Arthaśāstra, 6.2.15, position of the ally, late first millennium BCE–early first millennium CE, composite; cited; saying `s-indian-kautilya-ally`, independent line 622
+  Kauṭilya, Arthaśāstra, 6.2.15, position of the ally, late first millennium BCE–early first millennium CE, composite; cited; saying `s-indian-kautilya-ally`, independent line s-indian-kautilya-ally
   - **scope**: Hypothetical division into two camps. — The theorem applies to fixed requirements of same or opposite allegiance. The text gives a geographical position without imposing such a division. (read by WT-indian (Codex astra ultra))
   - not read by a second reader

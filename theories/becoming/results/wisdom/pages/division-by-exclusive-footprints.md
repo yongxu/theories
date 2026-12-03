@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/statecraft/qingzhong
 
 - <span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>  
-  管子, 國蓄 73, V3M04:23, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-held-grain`, independent line 334
+  管子, 國蓄 73, V3M04:23, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-held-grain`, independent line s-chinese-guanzi-held-grain
   - **scope**: Distinct accessible units in an allocation already achieved. — A plan with disjoint assigned units stays within provision. The chapter asks who actually has access to those units. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader

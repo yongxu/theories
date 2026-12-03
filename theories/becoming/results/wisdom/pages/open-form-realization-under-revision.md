@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/korea/seon
 
 - <span lang="lzh-Kore">無始習氣難卒頓除。故依悟而修。</span>  
-  Chinul, 修心訣 (Secrets on Cultivating the Mind), Taishō 48 no. 2020, 1006c11–20, quoted c16–17, late 12th–early 13th century CE; cited; saying `s-buddhist-chinul-awakening-cultivation`, independent line 328
+  Chinul, 修心訣 (Secrets on Cultivating the Mind), Taishō 48 no. 2020, 1006c11–20, quoted c16–17, late 12th–early 13th century CE; cited; saying `s-buddhist-chinul-awakening-cultivation`, independent line s-buddhist-chinul-awakening-cultivation
   - **scope**: Continued cultivation once awakening has occurred. — Chinul points to persistent habits. The theorem supplies a deadline only given a decidable event and a bounded natural rank that falls on every unfinished step. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader

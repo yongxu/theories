@@ -30,7 +30,7 @@ The situations its laws tell apart, written once and read against the Lean; each
 #### abrahamic/hebrew-bible/wisdom
 
 - <span lang="hbo-Hebr" dir="rtl">מַה־שֶּֽׁהָיָה֙ ה֣וּא שֶׁיִּהְיֶ֔ה וּמַה־שֶּׁנַּֽעֲשָׂ֔ה ה֖וּא שֶׁיֵּעָשֶׂ֑ה וְאֵ֥ין כׇּל־חָדָ֖שׁ תַּ֥חַת הַשָּֽׁמֶשׁ׃</span>  
-  Ecclesiastes, 1:4–11, c. 4th–3rd century BCE; stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-eccl-recurring`, independent line 195
+  Ecclesiastes, 1:4–11, c. 4th–3rd century BCE; stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-eccl-recurring`, independent line s-abrahamic-eccl-recurring
   - *About one actual bearer: only class laws decide; which side it is on is a recognition.*
   - **The saying credits** The speaker points to familiar recurring events in the world under the sun and gives no test for the return of every kind of occurrence (说者举出日光之下熟悉的重复现象，没有给出判断每一类事是否必定复现的准则。).
   - **Holds** (on every course) where List the finitely many kinds that occur on the course. If each kind determines the next and distinct occurring kinds have distinct successors, each occurrence is followed, after one or more steps, by another of its kind (把这段历程中实际出现的种类全部列入一张有限表。若每一类都决定下一类，且不同类的后继不同，那么每次出现之后，过一步或多步，同类就会再次出现。). By [recurrence-without-premise](../../records/recurrence-without-premise.md) (`Becoming.Law.lossless_iff_returns`); witness argued, not in Lean: List the two kinds A and B, with A followed by B and B by A: the list is exhaustive, the rule is determined and injective, and both return after two steps..
