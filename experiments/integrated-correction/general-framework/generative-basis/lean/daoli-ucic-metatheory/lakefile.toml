@@ -1,0 +1,7 @@
+name = "daoli-ucic-metatheory"
+version = "0.1.0"
+defaultTargets = ["DaoliUCIC"]
+
+[[lean_lib]]
+name = "DaoliUCIC"
+roots = ["DaoliUCIC"]
