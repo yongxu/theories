@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3787,
   "formal_reuse_edges": 1903,
-  "total_edges": 9248,
+  "total_edges": 9245,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1373,
    "confirmed_reverse_only": 69,
@@ -40652,11 +40652,6 @@
    "type": "imports"
   },
   {
-   "from": "module:Becoming.Kernel.Diagonal",
-   "to": "module:Becoming.Prelude",
-   "type": "imports"
-  },
-  {
    "from": "module:Becoming.Kernel.DissipativeOpen",
    "to": "module:Becoming.CoreHelpers",
    "type": "imports"
@@ -40669,11 +40664,6 @@
   {
    "from": "module:Becoming.Kernel.DissipativeOpen",
    "to": "module:Becoming.Prelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.Kernel.Enriched",
-   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
@@ -40704,11 +40694,6 @@
   {
    "from": "module:Becoming.Kernel.Modal",
    "to": "module:Becoming.GrammarLaws",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.Kernel.Modal",
-   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {

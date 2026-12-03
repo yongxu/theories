@@ -4,10 +4,10 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "5eb99ea65e605c0f6cb378fce5e5d7f9ad03089a",
-  "core_run": "20261202T164633.825741Z"
+  "commit": "009b442cb071d417f50e508ab095470097fdadd0",
+  "core_run": "20261203T133131.197834Z"
  },
- "core_sources_sha256": "61121a3c4935282d6a4839cf8061cea1f6d70d6812dcceec9525573abe2b72d5",
+ "core_sources_sha256": "61ff954cfb23fa18fe839ec575f98c5f4c9feb6eef87bb10e5c14118394e4804",
  "modules": {
   "Becoming": {
    "source_sha256": "a83f504f46cb90bb56a8d98fb243b1df4c271fb2fb964e25f8514af56722e3d6",
@@ -1006,7 +1006,7 @@
    "theorems": 63
   },
   "Becoming.Kernel.Diagonal": {
-   "source_sha256": "dfc54d7c774d201f0d90fd8bee87537693878b12bf6b39307c6419acd0df9d91",
+   "source_sha256": "6271fc7e4a699b54fdf7c5689e9533ad3fa3010e5b8d2711a58889d7ef217a8d",
    "theorems": 20
   },
   "Becoming.Kernel.DissipativeOpen": {
@@ -1014,7 +1014,7 @@
    "theorems": 36
   },
   "Becoming.Kernel.Enriched": {
-   "source_sha256": "4d71ce57db181eccf90cfd8a220e3bfb35b4d3abafe405849a7912853c62aa60",
+   "source_sha256": "f66f88a89f9b3624423c81b4175a6bbda0eb3198966a6c6ea36c5277adbb7532",
    "theorems": 51
   },
   "Becoming.Kernel.FiniteCounting": {
@@ -1022,7 +1022,7 @@
    "theorems": 17
   },
   "Becoming.Kernel.Modal": {
-   "source_sha256": "62f503d6ee17e05a0898fa397ce75f86e8259ba9e2e10f1e1af718c6cc9f6aaa",
+   "source_sha256": "bb51bf137c8e6bf350b46a5a7d1423549676cf1361a437b18046eaff702c1f8f",
    "theorems": 52
   },
   "Becoming.Labelled": {
@@ -2418,7 +2418,7 @@
    "theorems": 34
   },
   "GenerativeCore": {
-   "source_sha256": "e3daca1b729118fc309585a5d3ba1af60ac99cd80bab41e477aed204177069e8",
+   "source_sha256": "d5f0bc032e3933d80911fec46fc26c4a38f99d68b0f46cb13f99f05d64ac7046",
    "theorems": 24
   },
   "InquirySufficiency": {

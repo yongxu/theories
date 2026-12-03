@@ -4906,36 +4906,34 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean`
 
-Imports: `Becoming.Prelude`
-
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.Kernel.Diagonal.gap_unsaid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L46) | 46 |
-| [Becoming.Kernel.Diagonal.fixed_of_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L52) | 52 |
-| [Becoming.Kernel.Diagonal.Says.congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L58) | 58 |
-| [Becoming.Kernel.Diagonal.moves_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L68) | 68 |
-| [Becoming.Kernel.Diagonal.claims_incomplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L74) | 74 |
-| [Becoming.Kernel.Diagonal.claims_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L79) | 79 |
-| [Becoming.Kernel.Diagonal.alike_of_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L85) | 85 |
-| [Becoming.Kernel.Diagonal.complete_of_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L97) | 97 |
-| [Becoming.Kernel.Diagonal.complete_iff_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L102) | 102 |
-| [Becoming.Kernel.Diagonal.Unfolds.keeps_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L119) | 119 |
-| [Becoming.Kernel.Diagonal.Unfolds.incomplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L125) | 125 |
-| [Becoming.Kernel.Diagonal.Unfolds.gap_new](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L130) | 130 |
-| [Becoming.Kernel.Diagonal.Unfolds.gaps_differ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L135) | 135 |
-| [Becoming.Kernel.Diagonal.Unfolds.never_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L141) | 141 |
-| [Becoming.Kernel.Diagonal.unfolding_fresh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L154) | 154 |
-| [Becoming.Kernel.Diagonal.unfolding_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L161) | 161 |
-| [Becoming.Kernel.Diagonal.flip_moves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L167) | 167 |
-| [Becoming.Kernel.Diagonal.unfolding_unfolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L172) | 172 |
+| [Becoming.Kernel.Diagonal.gap_unsaid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L44) | 44 |
+| [Becoming.Kernel.Diagonal.fixed_of_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L50) | 50 |
+| [Becoming.Kernel.Diagonal.Says.congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L56) | 56 |
+| [Becoming.Kernel.Diagonal.moves_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L66) | 66 |
+| [Becoming.Kernel.Diagonal.claims_incomplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L72) | 72 |
+| [Becoming.Kernel.Diagonal.claims_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L77) | 77 |
+| [Becoming.Kernel.Diagonal.alike_of_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L83) | 83 |
+| [Becoming.Kernel.Diagonal.complete_of_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L95) | 95 |
+| [Becoming.Kernel.Diagonal.complete_iff_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L100) | 100 |
+| [Becoming.Kernel.Diagonal.Unfolds.keeps_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L117) | 117 |
+| [Becoming.Kernel.Diagonal.Unfolds.incomplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L123) | 123 |
+| [Becoming.Kernel.Diagonal.Unfolds.gap_new](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L128) | 128 |
+| [Becoming.Kernel.Diagonal.Unfolds.gaps_differ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L133) | 133 |
+| [Becoming.Kernel.Diagonal.Unfolds.never_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L139) | 139 |
+| [Becoming.Kernel.Diagonal.unfolding_fresh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L152) | 152 |
+| [Becoming.Kernel.Diagonal.unfolding_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L159) | 159 |
+| [Becoming.Kernel.Diagonal.flip_moves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L165) | 165 |
+| [Becoming.Kernel.Diagonal.unfolding_unfolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L170) | 170 |
 
 Definitions and types:
 
-- `def` [Becoming.Kernel.Diagonal.Says](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L34) (L34)
-- `def` [Becoming.Kernel.Diagonal.gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L38) (L38)
-- `def` [Becoming.Kernel.Diagonal.Moves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L42) (L42)
-- `structure` [Becoming.Kernel.Diagonal.Unfolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L110) (L110)
-- `def` [Becoming.Kernel.Diagonal.unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L150) (L150)
+- `def` [Becoming.Kernel.Diagonal.Says](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L32) (L32)
+- `def` [Becoming.Kernel.Diagonal.gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L36) (L36)
+- `def` [Becoming.Kernel.Diagonal.Moves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L40) (L40)
+- `structure` [Becoming.Kernel.Diagonal.Unfolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L108) (L108)
+- `def` [Becoming.Kernel.Diagonal.unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L148) (L148)
 
 </details>
 

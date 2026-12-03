@@ -246,7 +246,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
       "role": "proof",
-      "sha256": "0f66316f09f076403cebb64a960d6e7ac74e4fdb86e8bb024112b791671c8f88",
+      "sha256": "ac0b28b14d026dba6fba83d8c7f47b446594d0401f9cf5cfaa8b6173044ccdde",
       "declarations": [
         "LayerJoins.allPairsAt_of_linearIndependent",
         "LayerJoins.exposedAt_of_linearIndependent",
@@ -259,7 +259,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
       "role": "proof",
-      "sha256": "ec6d6a992d2fc0ae3a515f0b41d7d6c0b153260ecb2ab9e7b098c0b221a873a2",
+      "sha256": "b839ef1286d7ccb01194a2f9354d478d308be65bed75c727a5b7361f73d3eba8",
       "declarations": [
         "LayerJoins.jointEffectCompatible_iff_tableAt",
         "LayerJoins.all_pairs_joint_iff_allPairsAt",
@@ -282,7 +282,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
       "role": "proof",
-      "sha256": "2644b6e298bc21e5dc60ec603a986b9416b37414698700fc470f5cd58a56f297",
+      "sha256": "e2a68055709ffa01d5dc6597322f59e8dda8fe145e50976866fc427c78d3231b",
       "declarations": [
         "LayerJoins.finite_farkas",
         "LayerJoins.not_inCone_of_separated",
@@ -295,7 +295,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
       "role": "proof",
-      "sha256": "1171c7186d6a9bde6ea642d32a7992e7758112497338dd017c8ce67c7e180c6c",
+      "sha256": "b1d23222e0b20292cffe5bfb8e7b45f2a26e7d1d0a2b654e1db3c72d484a77b3",
       "declarations": [
         "LayerJoins.GeneratedBy.strictUnit",
         "LayerJoins.strictUnit_of_classical_equiv",
@@ -310,7 +310,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
       "role": "proof",
-      "sha256": "9d8e1577b395143093469b5b750a273dddce302deaf3311f0f028333b3d9b7e9",
+      "sha256": "12c477149b181725d39a0499599b28d0f4b38bc333d5972e7a76402e35fd69c7",
       "declarations": [
         "LayerJoins.strictUnit_of_boundedStates",
         "LayerJoins.exists_atom",
@@ -321,7 +321,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
       "role": "proof",
-      "sha256": "39c6acaad851f72be5de564d80c501864f9b20932209b83e2a565c929f414054",
+      "sha256": "56a9e24cba119a28e96b4666c918a9a888d35ce0c9de127130c4ddc88974ed85",
       "declarations": [
         "LayerJoins.exists_apex_of_allPairs",
         "LayerJoins.dualClosed_faceSpace",
@@ -343,7 +343,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
       "role": "proof",
-      "sha256": "f9a3d68f12f7e8ed38d2e61811e4fd85dd46e58155e640ce0c11dbdc25ed5031",
+      "sha256": "f2b9be8ff2a76b6ab2d92bec6f0815ea440cfbdf02aa8693ca5c0ce63f624c03",
       "declarations": [
         "LayerJoins.disc_boundedStates",
         "LayerJoins.disc_dualClosed",
@@ -356,7 +356,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
       "role": "proof",
-      "sha256": "78f8cece1b58dc9ed2aa8a4139a167ad4da673393843dbd30d45b6740cbfa384",
+      "sha256": "9792c5c7ea12669aeaa7ce76ae34750ecef936c61392418b9f8bba963c48bd87",
       "declarations": [
         "LayerJoins.quantum_classical_equiv_iff_subsingleton",
         "LayerJoins.quantum_dualClosed",
@@ -407,42 +407,42 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
       "role": "receipt",
-      "sha256": "bfeb1c8453c8ab446345453dddfd1fc284b102cbb040ff7838b363213e1c6135"
+      "sha256": "fd0277ee32b957e8053f9bd23ccf8fbe715d9040ecc1b4bba619e279ac877a31"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "571fc8be000c4a84599ff4b9d9da44b8074d8727ce16252577e75bce8606ce07"
+      "sha256": "a8f51280550529b032efec5551ac04c6607840ac9302015a611fb1b4dc2d0d89"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
       "role": "receipt",
-      "sha256": "6d46b4d5ec876862f34e207dca8acc93ad13341188a4a5b8aaf1945f66fe887b"
+      "sha256": "564ef83ad6a749db9b9bfe58a668a8608316411bc6cbb92fccff9d23def6ef4e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "04af9de39d493d8a8de1152ef17be0f66d86ca73bf674c0e0aa66c5ff1e06884"
+      "sha256": "39b73144c15705a99c0c660166f9a56cf61b259c2ffbb98d368b1a6dae33d640"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
       "role": "receipt",
-      "sha256": "862a7e457b45160baa1ed3e6410fb7dfc3f4cfd8b73064b8ac93b92f6f7662c1"
+      "sha256": "4908ee571dfccd277f18ae0b8e7a1e856ac257d9f2aaee8a4d8373386748e575"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
       "role": "receipt",
-      "sha256": "0e5b712bad36d7d931bf917ed9b28ca3061e9131f2e15c8ba338f72be7dd76e0"
+      "sha256": "c859ec721d16fc5aead2edc63c61aff7023355ffb23a00519ccb65032dcca6ff"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
       "role": "receipt",
-      "sha256": "56bc854e5ca0ccddf17a2ec1e83984a5d9c0ca3ca13324448b69811138d1b340"
+      "sha256": "0893e2b4794834c85450e9df0d444c7025eeafc5ffa8606a1e5a9d74b45ac070"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
       "role": "receipt",
-      "sha256": "169734d253d0679e94df58050bf3e529063774bfb98cca0e83dcf7e3bcf928db"
+      "sha256": "046fe4ef7fce05611565fca047d5291b2ab016baa28b3e1e5b8700adc437c91a"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",

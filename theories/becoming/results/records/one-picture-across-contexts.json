@@ -119,7 +119,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
       "role": "proof",
-      "sha256": "0ec11ab38207e096b246d925b73c7be411bf01ed381f641d0af6f31ad1901b92",
+      "sha256": "92cecffa1182cc5cd41ec9bd0a0a5c60fa422352dfbbcc352d641e85cae8774a",
       "declarations": [
         "LayerJoins.GlobalTables.hasGlobalTable_of_sharp",
         "LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal",
@@ -139,7 +139,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
       "role": "receipt",
-      "sha256": "28fd6fa523194827bf84131220fecb2bac1808a5b1acb6574e8ec43f84b4eefa"
+      "sha256": "f5194dd3cd70cc706008498fb15798f6d008ce637f7aa36ce426fb9d2959bb9e"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/global-tables-2026-12-01/README.md",

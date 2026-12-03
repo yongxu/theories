@@ -220027,10 +220027,10 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "5eb99ea65e605c0f6cb378fce5e5d7f9ad03089a",
-   "core_run": "20261202T164633.825741Z"
+   "commit": "009b442cb071d417f50e508ab095470097fdadd0",
+   "core_run": "20261203T133131.197834Z"
   },
-  "core_sources_sha256": "61121a3c4935282d6a4839cf8061cea1f6d70d6812dcceec9525573abe2b72d5",
+  "core_sources_sha256": "61ff954cfb23fa18fe839ec575f98c5f4c9feb6eef87bb10e5c14118394e4804",
   "counts": {
    "modules": 605,
    "theorems": 29120,
