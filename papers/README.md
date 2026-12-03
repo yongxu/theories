@@ -6,7 +6,7 @@
 
 ---
 
-## 一、论文总目录（Papers 1–7）
+## 一、论文总目录（Papers 1–8）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -17,8 +17,9 @@
 | **Paper 5** | *Beyond Prestated Frames: Cross-Substrate Resource Spectra, Unbounded Open-Catalog Discovery, and Pre-Commit Causal Oversight* | EN | 跨基底资源谱、开放目录发现、因果穿透与 AgentDojo 前置溯源审计（`FS1–FS3`, `PT1–PT2`, `S1A–S1D`, `AD1`） | `PP2` · **`on_main`** | [beyond-prestated-frames/paper5-beyond-prestated-frames.md](beyond-prestated-frames/paper5-beyond-prestated-frames.md) | `papers/beyond-prestated-frames/companion/verify_paper5_claims.py` + `papers/verify_collection.py --gate` |
 | **Paper 6** | *The Universal Grammar of Multi-Level Codes (多层级编码通用语法)*（含 `字 × 数学/逻辑` 中文姊妹篇） | EN+ZH | 多层级编码语法内核（`MultiLevelCodes` `140` 定理）、遗传密码 / Unicode / REINFORCE 基准（`MC3`/`MC3-R2`/`MC4`） | `PP3` / `MC4` · **`on_main`** | [multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md](multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md) | `papers/multilevel-optimal-codes/companion/verify_paper6_claims.py` + `papers/verify_collection.py --gate` |
 | **Paper 7** | **从因果穿透到去蔽与扩充：演化蓝图、语言妄想（*Maya*）与王阳明“良知”的机检形式化研究** | ZH | 演化蓝图假说、商盲与自致盲 *Maya* 机制、Firewall 2 阶差、王阳明“良知”H1/H2/H3 对勘与 E1–E4 实验设计 | `PP4` · **`on_main`** | [evolutionary-blueprint-maya-liangzhi/paper-zh.md](evolutionary-blueprint-maya-liangzhi/paper-zh.md) | `papers/evolutionary-blueprint-maya-liangzhi/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 8** | **见道与跨物种收敛猜想：非标量良知、环境择压去蔽与无彼我同见的形式化研究** | ZH | `SeeingTheWay`（`78` 零公理定理）、跨物种收敛三地基、反驳单拉智轴、关切之源与同见即道（`JD1` + `PP5`） | `PP5` · **`on_main`** | [seeing-the-way-cross-species-conjecture/paper-zh.md](seeing-the-way-cross-species-conjecture/paper-zh.md) | `papers/seeing-the-way-cross-species-conjecture/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–7 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 7 篇论文与绑定收据。)*
+*(注：Papers 1–8 现已全部并入本地 `main`；`papers/verify_collection.py --gate` 会自动校验全部 8 篇论文与绑定收据。)*
 
 ---
 

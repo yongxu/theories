@@ -20,6 +20,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -287,6 +288,33 @@ def verify_paper7(gate_mode: bool, errors: list[str], notices: list[str]) -> tup
     return len(citations) - len(p7_errors), len(citations)
 
 
+def verify_citations_script(
+    pid: str, verifier_rel: str, gate_mode: bool, errors: list[str]
+) -> tuple[int, int]:
+    vpath = REPO_ROOT / verifier_rel
+    if not vpath.is_file():
+        errors.append(f"[{pid}] Missing verifier script: {verifier_rel}")
+        return 0, 0
+    flag = "--gate" if gate_mode else "--strict-lines"
+    proc = subprocess.run(
+        [sys.executable, "-B", "-O", str(vpath), flag],
+        cwd=str(REPO_ROOT),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or ["exit != 0"]
+        errors.append(f"[{pid}] {verifier_rel} {flag} failed (exit {proc.returncode}): {detail[0]}")
+        return 0, 1
+    try:
+        payload = json.loads(proc.stdout)
+        cnt = int(payload.get("citations_verified", 0))
+        return cnt, cnt
+    except Exception:
+        return 1, 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify Mapping Wisdom Paper Collection.")
     mode = parser.add_mutually_exclusive_group()
@@ -348,6 +376,9 @@ def main(argv: list[str] | None = None) -> int:
         mrel = p.get("manifest")
         if mkind == "paper7_citations_json":
             v_ok, v_tot = verify_paper7(gate_mode, errors, notices)
+            paper_summaries.append(f"  - {pid} (Paper {num}, {p['row']}): PRESENT ({v_ok}/{v_tot} Lean decls verified)")
+        elif mkind == "citations_json_script":
+            v_ok, v_tot = verify_citations_script(pid, verifier_rel or "", gate_mode, errors)
             paper_summaries.append(f"  - {pid} (Paper {num}, {p['row']}): PRESENT ({v_ok}/{v_tot} Lean decls verified)")
         elif mkind == "citation_manifest_v1":
             if mrel not in checked_manifests:
