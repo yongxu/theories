@@ -804,7 +804,27 @@ private def encodeExpr : Expr → String
                 observed_partial_rec_defs.add(name)
             axs = sorted([a for a in ax_str.split(",") if a])
             require(kind not in ("axiom", "opaque"), f"Forbidden {kind} declaration {name} in {source_path.name}")
-            if is_compiler_helper(
+            if kind == "theorem" and not has_dr:
+                extra = set(axs) - set(allowed_compiler)
+                require(not extra, f"Disallowed axioms {sorted(extra)} on range-free theorem {name}")
+                require(
+                    is_compiler_helper(
+                        name,
+                        kind,
+                        has_dr,
+                        parent_is_induct,
+                        parent_is_def,
+                        mod_name=mod_name,
+                        parent_user=parent_user,
+                        level_params=level_params,
+                        pretty_type=pretty_type,
+                        kernel_expr=kernel_expr,
+                    ),
+                    f"Unpinned range-free theorem {name} in {source_path.name} (missing source declaration range)",
+                )
+                compiler_helpers[name] = axs
+                observed_pinned_generated.add(name)
+            elif is_compiler_helper(
                 name,
                 kind,
                 has_dr,
@@ -819,8 +839,6 @@ private def encodeExpr : Expr → String
                 extra = set(axs) - set(allowed_compiler)
                 require(not extra, f"Disallowed axioms {sorted(extra)} on compiler helper {name}")
                 compiler_helpers[name] = axs
-                if kind == "theorem":
-                    observed_pinned_generated.add(name)
             else:
                 extra = set(axs) - set(allowed_authored)
                 require(
@@ -828,6 +846,10 @@ private def encodeExpr : Expr → String
                     f"Disallowed axioms {sorted(extra)} on authored {kind} {name} (allowed={sorted(allowed_authored)})",
                 )
                 if kind == "theorem":
+                    require(
+                        has_dr,
+                        f"Authored theorem {name} in {source_path.name} lacks a source declaration range",
+                    )
                     authored_theorems[name] = axs
                 else:
                     authored_defs[name] = axs
@@ -910,8 +932,37 @@ def check_frozen_untouched() -> list[str]:
 def run_tampers() -> bool:
     tamper_script = HERE / "test_societal_allostasis_tampers.py"
     require(tamper_script.exists(), f"Missing tamper suite {tamper_script}")
+    runner_code = (
+        "import io, json, sys, unittest\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "import test_societal_allostasis_tampers as mod\n"
+        "class RecordingResult(unittest.TextTestResult):\n"
+        "    def __init__(self, *a, **kw):\n"
+        "        super().__init__(*a, **kw)\n"
+        "        self.passed_methods = []\n"
+        "    def addSuccess(self, test):\n"
+        "        super().addSuccess(test)\n"
+        "        self.passed_methods.append(test._testMethodName)\n"
+        "suite = unittest.defaultTestLoader.loadTestsFromModule(mod)\n"
+        "buf = io.StringIO()\n"
+        "runner = unittest.TextTestRunner(stream=buf, verbosity=2, resultclass=RecordingResult)\n"
+        "res = runner.run(suite)\n"
+        "payload = {\n"
+        "    'was_successful': res.wasSuccessful(),\n"
+        "    'tests_run': res.testsRun,\n"
+        "    'passed_methods': sorted(res.passed_methods),\n"
+        "    'failures': len(res.failures),\n"
+        "    'errors': len(res.errors),\n"
+        "    'skipped': len(res.skipped),\n"
+        "    'expected_failures': len(res.expectedFailures),\n"
+        "    'unexpected_successes': len(res.unexpectedSuccesses),\n"
+        "    'log': buf.getvalue(),\n"
+        "}\n"
+        "print(json.dumps(payload))\n"
+        "sys.exit(0 if res.wasSuccessful() else 1)\n"
+    )
     proc = subprocess.run(
-        [sys.executable, "-B", "-O", "-m", "unittest", str(tamper_script), "-v"],
+        [sys.executable, "-B", "-O", "-c", runner_code, str(HERE)],
         cwd=str(HERE),
         capture_output=True,
         text=True,
@@ -921,17 +972,30 @@ def run_tampers() -> bool:
         proc.returncode == 0,
         f"Negative tamper suite failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
     )
-    combined = proc.stdout + "\n" + proc.stderr
+    stdout_lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
+    require(bool(stdout_lines), f"Tamper runner produced no structured report:\nSTDERR:\n{proc.stderr}")
+    try:
+        report = json.loads(stdout_lines[-1])
+    except Exception as exc:
+        raise RuntimeError(
+            f"VERIFICATION FAILURE: Malformed tamper runner JSON report: {exc}\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+        ) from exc
+    require(report.get("was_successful") is True, f"Tamper runner reported unsuccessful run: {report}")
+    require(report.get("failures") == 0 and report.get("errors") == 0, f"Tamper failures/errors: {report}")
+    require(report.get("skipped") == 0, f"Skipped tamper tests are forbidden: {report}")
+    require(report.get("expected_failures") == 0, f"Expected-failure tamper tests are forbidden: {report}")
+    require(report.get("unexpected_successes") == 0, f"Unexpected-success tamper tests are forbidden: {report}")
     require(
-        f"Ran {len(EXPECTED_TAMPER_TESTS)} tests in " in combined,
-        f"Unexpected tamper test count (expected {len(EXPECTED_TAMPER_TESTS)}):\n{combined}",
+        report.get("tests_run") == len(EXPECTED_TAMPER_TESTS),
+        f"Unexpected tamper test count {report.get('tests_run')} (expected {len(EXPECTED_TAMPER_TESTS)})",
     )
-    require("skipped=" not in combined.lower(), f"Skipped tamper tests are forbidden:\n{combined}")
-    for test_name in EXPECTED_TAMPER_TESTS:
-        require(
-            re.search(rf"(?m)^{re.escape(test_name)}\b.*?\.{{3}} ok$", combined, re.DOTALL) is not None,
-            f"Expected passing tamper test {test_name!r} not observed in unittest output:\n{combined}",
-        )
+    passed = report.get("passed_methods", [])
+    require(
+        isinstance(passed, list)
+        and len(passed) == len(EXPECTED_TAMPER_TESTS)
+        and set(passed) == set(EXPECTED_TAMPER_TESTS),
+        f"Passed tamper methods mismatch: observed={passed}, expected={sorted(EXPECTED_TAMPER_TESTS)}",
+    )
     return True
 
 

@@ -295,7 +295,7 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                     "  addDecl (.thmDecl { name := `realParent.eq_1, levelParams := [], type := ty, value := pf })\n",
                     encoding="utf-8",
                 )
-                with self.assertRaisesRegex(RuntimeError, r"Unexpected authored theorems.*realParent\.eq_1"):
+                with self.assertRaisesRegex(RuntimeError, r"Unpinned range-free theorem realParent\.eq_1"):
                     checker.compile_and_audit_module(
                         p, "LiveEq1Zero",
                         allowed_authored=frozenset(), allowed_compiler=frozenset(),
@@ -316,11 +316,34 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                     "  addDecl (.thmDecl { name := `realParent.eq_def, levelParams := [], type := ty, value := pf })\n",
                     encoding="utf-8",
                 )
-                with self.assertRaisesRegex(RuntimeError, r"Unexpected authored theorems.*realParent\.eq_def"):
+                with self.assertRaisesRegex(RuntimeError, r"Unpinned range-free theorem realParent\.eq_def"):
                     checker.compile_and_audit_module(
                         p, "LiveEqDefZero",
                         allowed_authored=frozenset(), allowed_compiler=frozenset(),
                         forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS, expected_theorems=frozenset(),
+                    )
+
+            # 2b. Range-free theorem bearing an expected authored theorem name MUST be rejected:
+            with self.subTest(case="expected_authored_theorem_without_source_range_rejected"):
+                p = td_path / "LiveRangeFreeAuthored.lean"
+                p.write_text(
+                    "import Lean.Elab.Command\n"
+                    "open Lean in\n"
+                    "run_elab do\n"
+                    "  let t := mkConst ``True\n"
+                    "  let pf := mkConst ``True.intro\n"
+                    "  addDecl (.thmDecl { name := `expectedAuthoredName, levelParams := [], type := t, value := pf })\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    r"Unpinned range-free theorem expectedAuthoredName.*missing source declaration range",
+                ):
+                    checker.compile_and_audit_module(
+                        p, "LiveRangeFreeAuthored",
+                        allowed_authored=frozenset(), allowed_compiler=frozenset(),
+                        forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset({"expectedAuthoredName"}),
                     )
 
             # 3. Missing pinned generated theorem (bidirectional inventory enforcement):
@@ -356,18 +379,27 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                         expected_theorems=frozenset(), allow_partial_rec_def=True,
                     )
 
-            # 4b. Unexpected `DefinitionSafety.partial` (`._unsafe_rec`) definition rejected even when allow_partial_rec_def=True:
+            # 4b. Unexpected `DefinitionSafety.partial` definition rejected even when allow_partial_rec_def=True:
             with self.subTest(case="unexpected_partial_def_rejected"):
                 sub = td_path / "part_spoof"
                 sub.mkdir()
                 p = sub / "SocietalAllostasisDynamics.lean"
                 p.write_text(
-                    "def rogueWf : Nat → Nat\n"
-                    "  | 0 => 0\n"
-                    "  | n + 1 => rogueWf (n / 2)\n",
+                    "import Lean.Elab.Command\n"
+                    "def roguePartial (n : Nat) : Nat := n\n"
+                    "open Lean in\n"
+                    "run_elab do\n"
+                    "  addDecl (.defnDecl {\n"
+                    "    name := `roguePartial._unsafe_rec,\n"
+                    "    levelParams := [],\n"
+                    "    type := mkConst ``Nat,\n"
+                    "    value := mkConst ``Nat.zero,\n"
+                    "    hints := .opaque,\n"
+                    "    safety := .partial\n"
+                    "  })\n",
                     encoding="utf-8",
                 )
-                with self.assertRaisesRegex(RuntimeError, r"Forbidden partial constant rogueWf\._unsafe_rec"):
+                with self.assertRaisesRegex(RuntimeError, r"Forbidden partial constant roguePartial\._unsafe_rec"):
                     checker.compile_and_audit_module(
                         p, "SocietalAllostasisDynamics",
                         allowed_authored=checker.STANDARD_AXIOMS, allowed_compiler=checker.STANDARD_AXIOMS,
@@ -395,7 +427,7 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                     encoding="utf-8",
                 )
                 with self.assertRaisesRegex(
-                    RuntimeError, r"Unexpected authored theorems.*SocietalAllostasisDynamics\.movingTarget\.eq_1"
+                    RuntimeError, r"Unpinned range-free theorem SocietalAllostasisDynamics\.movingTarget\.eq_1"
                 ):
                     checker.compile_and_audit_module(
                         p, "SocietalAllostasisDynamics",
@@ -450,7 +482,7 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(
                     RuntimeError,
-                    r"Unexpected authored theorems.*SocietalAllostasisDynamics\.movingTarget\.eq_1",
+                    r"Unpinned range-free theorem SocietalAllostasisDynamics\.movingTarget\.eq_1",
                 ):
                     checker.compile_and_audit_module(
                         p, "SocietalAllostasisDynamics",
