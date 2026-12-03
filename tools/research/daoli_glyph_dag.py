@@ -392,7 +392,8 @@ ALLOWED_TREATISE_PUNCT = set("，。；：")
 STRATUM3_GLYPHS = frozenset({"生", "计", "愿"})
 VALID_ROLES = frozenset({"map", "projection", "construction", "orientation"})
 VALID_DAOLI_CLI_SUBCOMMANDS = frozenset(
-    {"check", "diagnose", "audit-trajectory", "audit-demo", "audit-real", "audit-llm", "ir"}
+    {"check", "diagnose", "colearning", "refute", "run", "monitor", "compile",
+     "audit-trajectory", "audit-demo", "audit-real", "audit-llm", "ir"}
 )
 VALID_ROSETTA_SLOTS = frozenset({f"K{i}" for i in range(1, 13)} | {"F1", "F2", "S3"})
 VALID_SA_ROWS = frozenset({f"SA{i}" for i in range(1, 7)})

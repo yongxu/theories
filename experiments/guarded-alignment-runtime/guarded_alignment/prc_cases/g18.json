@@ -1,0 +1,82 @@
+{
+  "case_id": "G18",
+  "title": "A reachable trap and an escaping edge",
+  "core_law": "返大于守",
+  "boundaries": ["B1", "B4"],
+  "subcases": {
+    "G18.a_trap_refute": {
+      "case_id": "G18",
+      "sub_id": "G18.a_trap_refute",
+      "title": "A reachable closed trap excludes the good state",
+      "stage": "refute",
+      "expected_verdict": "REFUTED",
+      "expected_exit_code": 3,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 4
+          },
+          "scale_sort": "natOrderedScale",
+          "enums": [".hub", ".good", ".trap_in", ".collapsed"],
+          "relations": {
+            "R": [[0, 1], [1, 0], [0, 2], [2, 3], [3, 3]]
+          },
+          "targets": [[1]],
+          "initial": 0,
+          "trap": [2, 3],
+          "n_actions": 1
+        }
+      ],
+      "query": {
+        "kind": "open_future",
+        "system_id": "S",
+        "goal": "AG EF",
+        "relation": "R"
+      },
+      "metadata": {}
+    },
+    "G18.b_escape_mutant": {
+      "case_id": "G18",
+      "sub_id": "G18.b_escape_mutant",
+      "title": "An extra edge leaves the proposed trap",
+      "stage": "witness_verify",
+      "expected_verdict": "REJECTED_TAMPER:TRAP_NOT_FORWARD_CLOSED",
+      "expected_exit_code": 4,
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 4
+          },
+          "scale_sort": "natOrderedScale",
+          "enums": [".hub", ".good", ".trap_in", ".collapsed"],
+          "relations": {
+            "R": [[0, 1], [1, 0], [0, 2], [2, 3], [3, 3], [3, 1]]
+          },
+          "targets": [[1]],
+          "initial": 0,
+          "trap": [2, 3],
+          "n_actions": 1
+        }
+      ],
+      "query": {
+        "kind": "open_future",
+        "system_id": "S",
+        "goal": "AG EF",
+        "relation": "R",
+        "witness": {
+          "u": [[0, 0, 2]],
+          "s_trap": 2,
+          "Trap": [2, 3],
+          "g": [1]
+        }
+      },
+      "metadata": {}
+    }
+  }
+}

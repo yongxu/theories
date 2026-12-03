@@ -25,6 +25,7 @@ from typing import Any, Sequence
 
 from .diagnostics import DiagnosticReport, collect_report_lean_anchors, evaluate_pipeline_spec
 from .examples import builtin_example_specs, run_builtin_example
+from . import prc_ir
 from .structural_cases import (
     DEFAULT_REPO_ROOT,
     STRUCTURAL_CASES,
@@ -47,6 +48,95 @@ from .trajectory_audit import (
 )
 
 
+def add_prc_commands(sub: argparse._SubParsersAction, *, builtin_run: bool = False) -> None:
+    descriptions = {
+        "refute": "Evaluate a PRC query with Target B.",
+        "run": "Replay a PRC process." + (" Also accepts a built-in example or 'all'." if builtin_run else ""),
+        "monitor": "Evaluate a finite observation prefix with Target C.",
+    }
+    for name, description in descriptions.items():
+        cmd = sub.add_parser(name, help=description)
+        cmd.add_argument("target", help=description)
+        cmd.add_argument("--sub", help="Select a subcase by ID.")
+        cmd.add_argument("--stage", choices=sorted(prc_ir.VALID_STAGES))
+        cmd.add_argument("--bound-n", type=int)
+        cmd.add_argument("--bound-k", type=int)
+        cmd.add_argument("--smt", choices=("auto", "off", "z3", "cvc5", "yices"), default="auto")
+        cmd.add_argument("--verify-lean", action=argparse.BooleanOptionalAction, default=name == "refute")
+        cmd.add_argument("--steps", type=int, help="Maximum number of process steps.")
+        cmd.add_argument("--trace-out", type=Path, help="Write the JSON trace report.")
+        cmd.add_argument("--trace", nargs="?", const=True, type=Path, help="Show the trace or read a JSON trajectory.")
+        cmd.add_argument("--json", action="store_true", help="Emit the full JSON report.")
+
+
+def _select_subcase(data: Any, sub_id: str | None) -> dict[str, Any]:
+    if not isinstance(data, dict):
+        raise ValueError("Expected a PRC case object")
+    cases = data.get("subcases")
+    if cases is None:
+        if sub_id and sub_id != data.get("sub_id", data.get("case_id")):
+            raise ValueError(f"Unknown subcase {sub_id!r}")
+        return data
+    if isinstance(cases, dict):
+        if not all(isinstance(row, dict) and row.get("sub_id", key) == key for key, row in cases.items()):
+            raise ValueError("Each subcase key must name its declaration")
+        cases = [dict(row, sub_id=key) for key, row in cases.items()]
+    if not isinstance(cases, list) or not all(isinstance(row, dict) for row in cases):
+        raise ValueError("Expected subcase objects")
+    matches = [row for row in cases if sub_id is None or row.get("sub_id") == sub_id]
+    if len(matches) != 1:
+        raise ValueError("Select exactly one subcase with --sub")
+    return {**{k: v for k, v in data.items() if k != "subcases"}, **matches[0]}
+
+
+def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROOT) -> int:
+    from .prc_runtime import evaluate_target_c_monitor, execute_run_step_semantics
+
+    try:
+        raw = _select_subcase(prc_ir.load_exact_json_file(args.target), args.sub)
+        if args.stage:
+            raw = {**raw, "stage": args.stage}
+        if isinstance(args.trace, Path):
+            trace = prc_ir.load_exact_json_file(args.trace)
+            rows = trace.get("trajectory", trace.get("trace")) if isinstance(trace, dict) else trace
+            if not isinstance(rows, list):
+                raise ValueError("Expected a trajectory array in --trace")
+            declarations = [dict(d) for d in raw.get("declarations", ())]
+            query = raw.get("query", {})
+            selected = query.get("monitor_id", query.get("run_id"))
+            monitors = [d for d in declarations if d.get("kind") == "run_monitor"
+                        and (selected is None or d.get("id") == selected)]
+            if len(monitors) != 1:
+                raise ValueError("--trace requires one run_monitor declaration")
+            monitors[0]["trajectory"] = rows
+            raw = {**raw, "declarations": declarations}
+        bundle = prc_ir.parse_prc_bundle(raw)
+        if args.command == "run":
+            report = execute_run_step_semantics(bundle, steps=args.steps)
+        elif args.command == "monitor":
+            report = evaluate_target_c_monitor(bundle, verify_lean=args.verify_lean, repo_root=repo_root)
+        else:
+            from .target_b import evaluate_target_b
+
+            opts = {k: getattr(args, k) for k in ("bound_n", "bound_k") if getattr(args, k) is not None}
+            report = evaluate_target_b(bundle, smt_mode=args.smt, verify_lean=args.verify_lean,
+                                       repo_root=repo_root, **opts)
+    except prc_ir.PrcCompileError as exc:
+        report = {"verdict": exc.code, **exc.to_dict()}
+    except (ValueError, TypeError, OSError, KeyError) as exc:
+        report = {"verdict": "INVALID_INPUT", "reason": str(exc)}
+    report["exit_code"] = prc_ir.verdict_exit_code(report["verdict"])
+    serialized = json.dumps(prc_ir.json_safe(report), indent=2, ensure_ascii=False, allow_nan=False)
+    if args.trace_out:
+        try:
+            args.trace_out.write_text(serialized + "\n", encoding="utf-8")
+        except OSError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+    print(serialized if args.json or args.trace else report.get("reason", report["verdict"]))
+    return report["exit_code"]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="guarded-alignment",
@@ -59,14 +149,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("list", help="List built-in alignment and categorical witness examples.")
 
-    p_run = sub.add_parser("run", help="Run a built-in example (or 'all').")
-    p_run.add_argument("example", help="Built-in example name or 'all'.")
-    p_run.add_argument("--json", action="store_true", help="Emit JSON report.")
-    p_run.add_argument(
-        "--verify-lean",
-        action="store_true",
-        help="Verify every Lean anchor against passed receipts via tools/research/lean_anchors.py.",
-    )
+    add_prc_commands(sub, builtin_run=True)
 
     p_check = sub.add_parser(
         "check",
@@ -172,8 +255,8 @@ def _emit_reports(
             if ver is not None:
                 d["lean_anchor_verification"] = ver
             dicts.append(d)
-        payload: Any = dicts[0] if len(dicts) == 1 else dicts
-        return json.dumps(payload, indent=2, sort_keys=True), any_missing
+        report_data: Any = dicts[0] if len(dicts) == 1 else dicts
+        return json.dumps(report_data, indent=2, sort_keys=True), any_missing
 
     blocks: list[str] = []
     for rep, ver in zip(reports, verifications):
@@ -217,8 +300,8 @@ def _emit_diagnoses(
             if ver is not None:
                 d["lean_anchor_verification"] = ver
             dicts.append(d)
-        payload: Any = dicts[0] if len(dicts) == 1 else dicts
-        return json.dumps(payload, indent=2, ensure_ascii=False), any_missing
+        report_data: Any = dicts[0] if len(dicts) == 1 else dicts
+        return json.dumps(report_data, indent=2, ensure_ascii=False), any_missing
 
     blocks = [
         format_diagnosis_text(rep, anchor_verification=ver)
@@ -229,8 +312,8 @@ def _emit_diagnoses(
 
 def _emit_ledgers(ledgers: list[dict[str, Any]], as_json: bool) -> str:
     if as_json:
-        payload = to_jsonable(ledgers[0]) if len(ledgers) == 1 else to_jsonable(ledgers)
-        return json.dumps(payload, indent=2, sort_keys=True)
+        report_data = to_jsonable(ledgers[0]) if len(ledgers) == 1 else to_jsonable(ledgers)
+        return json.dumps(report_data, indent=2, sort_keys=True)
     return "\n\n".join(format_premise_ledger_text(lg) for lg in ledgers)
 
 
@@ -251,13 +334,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(specs[args.example], indent=2, sort_keys=True))
         return 0
 
+    if args.command in {"refute", "monitor"} or (
+        args.command == "run" and (args.sub is not None or Path(args.target).suffix.lower() == ".json")
+    ):
+        return run_prc_command(args)
+
     if args.command == "run":
-        if args.example == "all":
+        if args.target == "all":
             reports = [run_builtin_example(name) for name in sorted(specs)]
-        elif args.example in specs:
-            reports = [run_builtin_example(args.example)]
+        elif args.target in specs:
+            reports = [run_builtin_example(args.target)]
         else:
-            print(f"Unknown example {args.example!r}", file=sys.stderr)
+            print(f"Unknown example {args.target!r}", file=sys.stderr)
             return 2
         out_text, any_missing = _emit_reports(reports, args.json, verify_lean=args.verify_lean)
         print(out_text)
@@ -334,13 +422,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         try:
             audit = build_llm_audit()
-            payload = json.dumps(to_jsonable(audit), indent=2, sort_keys=True, allow_nan=False)
-            report = payload if args.json else format_llm_audit_text(audit)
+            report_data = json.dumps(to_jsonable(audit), indent=2, sort_keys=True, allow_nan=False)
+            report = report_data if args.json else format_llm_audit_text(audit)
         except TrajectoryAuditError as exc:
             print(str(exc), file=sys.stderr)
             return 2
         if args.write:
-            DEFAULT_LEDGER_PATH.write_text(payload + "\n", encoding="utf-8")
+            DEFAULT_LEDGER_PATH.write_text(report_data + "\n", encoding="utf-8")
         print(report)
         return 0
 
@@ -353,10 +441,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
 
         ledger = build_real_audit(n_seeds=args.seeds)
-        payload = json.dumps(real_audit_json(ledger), indent=2, sort_keys=True)
+        report_data = json.dumps(real_audit_json(ledger), indent=2, sort_keys=True)
         if args.write:
-            DEFAULT_LEDGER_PATH.write_text(payload + "\n", encoding="utf-8")
-        print(payload if args.json else format_real_audit_text(ledger))
+            DEFAULT_LEDGER_PATH.write_text(report_data + "\n", encoding="utf-8")
+        print(report_data if args.json else format_real_audit_text(ledger))
         return 0
 
     return 2

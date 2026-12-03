@@ -35,7 +35,7 @@ for _p in (str(RUNTIME_DIR), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from guarded_alignment.cli import main as guarded_cli_main  # noqa: E402
+from guarded_alignment.cli import add_prc_commands, main as guarded_cli_main, run_prc_command  # noqa: E402
 from guarded_alignment.colearning_audit import (  # noqa: E402
     COLEARNING_PRESETS,
     CoLearningAuditReport,
@@ -657,6 +657,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_col_guide.add_argument("--verify-lean", action="store_true", help="Attach live SHA-256 Lean receipt table.")
     p_col_guide.add_argument("--out", help="Write generated Markdown to file path instead of stdout.")
 
+    add_prc_commands(sub)
     sub.add_parser("audit-trajectory", add_help=False, help="Delegate to guarded_alignment audit-trajectory.")
     sub.add_parser("audit-demo", add_help=False, help="Delegate to guarded_alignment audit-demo.")
     sub.add_parser("audit-real", add_help=False, help="Delegate to guarded_alignment audit-real.")
@@ -677,6 +678,8 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
     parser = build_parser()
     args = parser.parse_args(arg_list)
 
+    if args.command in {"refute", "run", "monitor"}:
+        return run_prc_command(args, repo_root)
     if args.command == "check":
         return _handle_check(args, repo_root)
     if args.command == "diagnose":

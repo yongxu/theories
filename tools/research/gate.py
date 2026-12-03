@@ -203,6 +203,8 @@ def proof_uses_sources() -> tuple:
 # imports below, and TOOLS covers the research tools. Live assertions already made by strict stay there.
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
+    'test_daoli_compiler_runtime': ('tools/daoli.py', 'experiments/guarded-alignment-runtime/**',
+                                   LEAN + '/lean-toolchain', BECOMING + '/Becoming/Kernel/**'),
     'test_atlas': (),
     'test_lean_catalogue_links': (),
     'test_connection_map': (DATA + 'shared-laws.json',),
