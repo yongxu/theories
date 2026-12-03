@@ -30,16 +30,20 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
         for mod in self.CHECKERS:
             mod.regression_self_test()
 
-    def test_named_public_instance_and_public_eq_outside_namespace(self) -> None:
+    def test_named_declarations_outside_package_namespace(self) -> None:
         src = (
             "namespace ExternalNs\n"
             "public instance instExternalNat : Inhabited Nat := ⟨0⟩\n"
             "public theorem custom.eq_1 : True := trivial\n"
+            "lemma namedLemma : True := trivial\n"
+            "class Foo where\n  value : Nat\n"
             "end ExternalNs\n"
         )
         expected = [
             {"kind": "instance", "name": "ExternalNs.instExternalNat"},
             {"kind": "theorem", "name": "ExternalNs.custom.eq_1"},
+            {"kind": "lemma", "name": "ExternalNs.namedLemma"},
+            {"kind": "class", "name": "ExternalNs.Foo"},
         ]
         for mod in self.CHECKERS:
             decls = mod.strict_scan(src)
@@ -50,8 +54,6 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
         bad_sources = (
             "private opaque foo : Nat",
             "opaque market_price : Nat",
-            "lemma bad : True := trivial",
-            "class Foo where",
             "instance : Inhabited Nat := ⟨0⟩",
             "public instance : Inhabited Nat := ⟨0⟩",
             "open Nat in\nvariable {α : Type} in\ninstance [Inhabited α] : Inhabited α := ⟨default⟩",
