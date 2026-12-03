@@ -340,7 +340,29 @@ def _clocks(data):
 def _firewall(data):
     nd, nv = _carrier(data, "nd", "n_d"), _carrier(data, "nv", "n_v")
     law = _relation(_get(data, "law"), nd, nv)
-    target = _relation(_get(data, "Target", "target"), nd, nv)
+    unary = data.get("target_arity") == 1 or str(data.get("theorem", "")).endswith("cannot_entail")
+    raw_target = _get(data, "Target", "target")
+    if unary:
+        if isinstance(raw_target, (list, tuple)) and raw_target and isinstance(raw_target[0], (list, tuple)):
+            d_idx = _index(data["d"], nd)
+            target = _relation(raw_target[d_idx], nv)
+        else:
+            target = _relation(raw_target, nv)
+        src = [
+            f"abbrev D := Fin {nd}\nabbrev V := Fin {nv}",
+            _bits("law", (nd, nv), law),
+            _bits("Target", (nv,), target),
+            *(_each(n) for n in sorted({nd, nv})),
+        ]
+        independent = _forall([nd, nv, nv], "intro h <;> first | rfl | exact (bool_clash h).elim")
+        src.append(f"theorem independent : {_MODAL}.ParamIndep law := by\n  {independent}")
+        for k, n in (("d", nd), ("v", nv), ("v0", nv)):
+            src.append(f"def {k} := {_fin(data[k], n)}")
+        sig = "¬ (∀ x y, law x y → Target y)"
+        proof = f"""{_MODAL}.ParamIndep.cannot_entail independent
+  (show law d v from rfl) (show ¬ Target v0 from bool_clash)"""
+        return [_MODAL], src, sig, proof
+    target = _relation(raw_target, nd, nv)
     src = [
         f"abbrev D := Fin {nd}\nabbrev V := Fin {nv}",
         _bits("law", (nd, nv), law),

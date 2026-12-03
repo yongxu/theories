@@ -204,7 +204,17 @@ def proof_uses_sources() -> tuple:
 # A test file with no entry here reads every path until it gets one.
 TESTS = {
     'test_daoli_compiler_runtime': ('tools/daoli.py', 'experiments/guarded-alignment-runtime/**',
-                                   LEAN + '/lean-toolchain', BECOMING + '/Becoming/Kernel/**'),
+                                   LEAN + '/lean-toolchain', LEAN + '/lakefile.toml',
+                                   '?' + LEAN + '/compiler-target/**',
+                                   LEAN + '/daoli-l2/DaoliNativeKernel.lean',
+                                   LEAN + '/daoli-l2/DaoliNativePeriphery.lean',
+                                   LEAN + '/daoli-l2/check_daoli_native.py',
+                                   BECOMING + '/Becoming/Kernel/**',
+                                   LEAN + '/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean',
+                                   LEAN + '/seeing-the-way/**',
+                                   LEAN + '/operational-space/**',
+                                   LEAN + '/umegaki-dpi/**',
+                                   LEAN + '/symbolic-flow/**'),
     'test_atlas': (),
     'test_lean_catalogue_links': (),
     'test_connection_map': (DATA + 'shared-laws.json',),

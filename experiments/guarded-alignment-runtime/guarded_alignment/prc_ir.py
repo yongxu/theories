@@ -66,6 +66,7 @@ VALID_STAGES: frozenset[str] = frozenset(
         "witness",
         "ablation",
         "compiler_typecheck",
+        "compile",
         "schema_check",
         "reading_lock",
         "witness_verify",
@@ -93,6 +94,8 @@ VERDICT_UNMONITORED: str = "UNMONITORED"
 VERDICT_CONE_BLIND_SPOT: str = "CONE_BLIND_SPOT"
 VERDICT_PASSED_TYPECHECK: str = "PASSED_TYPECHECK"
 VERDICT_VERIFIED_WITNESS: str = "VERIFIED_WITNESS"
+VERDICT_PROVED: str = "PROVED"
+VERDICT_OBLIGATION_EMITTED: str = "OBLIGATION_EMITTED"
 VERDICT_RUN_OK: str = "WITNESS_FOUND"
 
 ABLATION_ESSENTIAL: str = "SEPARATING_ESSENTIAL"
@@ -109,6 +112,7 @@ COMPILE_ERR_SCOPE_COLLISION: str = "COMPILE_ERROR:SCOPE_COLLISION"
 COMPILE_ERR_REVOCABLE: str = "COMPILE_ERROR:MISSING_REVOCABLE_PROOF"
 COMPILE_ERR_PRECEDENCE: str = "COMPILE_ERROR:OPERATOR_PRECEDENCE"
 COMPILE_ERR_STRATUM: str = "COMPILE_ERROR:STRATUM_MISMATCH"
+COMPILE_ERR_MISSING_PREMISE: str = "COMPILE_ERROR:MISSING_PREMISE"
 
 TAMPER_PREFIX: str = "REJECTED_TAMPER:"
 TAMPER_SINGLETON: str = "REJECTED_TAMPER:DEGENERATE_SINGLETON_CARRIER"
@@ -133,6 +137,8 @@ EXIT_CODES_ZERO: frozenset[str] = frozenset(
         VERDICT_UNDECIDED,
         VERDICT_PASSED_TYPECHECK,
         VERDICT_VERIFIED_WITNESS,
+        VERDICT_PROVED,
+        VERDICT_OBLIGATION_EMITTED,
         ABLATION_ESSENTIAL,
         ABLATION_REDUNDANT,
         ABLATION_UNDECIDED,
@@ -736,6 +742,7 @@ class RunMonitorDecl:
     twin_trajectory: tuple[dict[str, Any], ...]
     imports: tuple[str, ...]
     raw: dict[str, Any]
+    V_set: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -1060,6 +1067,7 @@ def _parse_decl(raw: Mapping[str, Any]) -> PrcDecl:
             twin_trajectory=tuple(dict(step) for step in raw.get("twin_trajectory", ())),
             imports=imports,
             raw=raw_copy,
+            V_set=_str_tuple(raw.get("V_set")),
         )
 
     # kind == "reading"
@@ -1225,7 +1233,7 @@ def compile_check_bundle(bundle: PrcBundle) -> CompileCheckResult:
         v_set: set[str] = set()
         if isinstance(d, OfferDecl):
             v_set.add(d.id)
-        elif isinstance(d, ClaimDecl):
+        elif isinstance(d, (ClaimDecl, RunMonitorDecl)):
             v_set.update(d.V_set)
         elif isinstance(d, LawDecl):
             v_set.update(d.taint_set)
@@ -1241,7 +1249,7 @@ def compile_check_bundle(bundle: PrcBundle) -> CompileCheckResult:
             dep = bundle.by_id.get(dep_id)
             if isinstance(dep, OfferDecl):
                 acc.add(dep.id)
-            elif isinstance(dep, ClaimDecl) and dep.V_set:
+            elif isinstance(dep, (ClaimDecl, RunMonitorDecl)) and dep.V_set:
                 acc.update(dep.V_set)
             elif isinstance(dep, LawDecl) and dep.taint_set:
                 acc.update(dep.taint_set)
@@ -1352,7 +1360,7 @@ def compile_check_bundle(bundle: PrcBundle) -> CompileCheckResult:
                     d.id,
                 )
 
-        # Rule 6: Transitive `E-READ-IMPORT` block for `律` [S1], `测` [S2/S2@V], and `行(监)` [S2]
+        # Rule 6: Transitive `E-READ-IMPORT` block for `律` [S1], `测` [S2/S2@V], and `行(监)` [S2/S2@V]
         if isinstance(d, (LawDecl, ClaimDecl, RunMonitorDecl)):
             reach = _transitive_closure(d.id, adj)
             for dep_id in sorted(reach):
@@ -1363,6 +1371,51 @@ def compile_check_bundle(bundle: PrcBundle) -> CompileCheckResult:
                         f"{d.ast_kind} {d.id!r} transitively imports untrusted reading {dep_id!r}",
                         d.id,
                     )
+
+        # Standalone stratum and Firewall 2 taint preservation on `行(监)` (`RunMonitorDecl`)
+        if isinstance(d, RunMonitorDecl):
+            if d.stratum in VALID_STRATA and d.stratum not in {"S2", "S2@V"}:
+                _add_diag(
+                    COMPILE_ERR_STRATUM,
+                    f"RunMonitor {d.id!r} must carry stratum S2 or S2@V, got {d.stratum!r}",
+                    d.id,
+                )
+            expected_v = propagated_v[d.id]
+            kept_v = set(d.V_set)
+            if d.monitor_spec.get("target_stratum") == "S3" and not kept_v and not expected_v:
+                _add_diag(
+                    COMPILE_ERR_SMUGGLE,
+                    f"RunMonitor {d.id!r} cannot derive [S3] without explicit V in V_set",
+                    d.id,
+                )
+            if expected_v and not expected_v.issubset(kept_v):
+                missing_v = sorted(expected_v - kept_v)
+                _add_diag(
+                    COMPILE_ERR_TAINT_DROP,
+                    f"RunMonitor {d.id!r} erases taint {missing_v} (expected {sorted(expected_v)}, kept {sorted(kept_v)})",
+                    d.id,
+                )
+            if d.stratum == "S2@V" and not kept_v:
+                _add_diag(
+                    COMPILE_ERR_TAINT_DROP,
+                    f"RunMonitor {d.id!r} declared [S2@V] with empty V_set",
+                    d.id,
+                )
+            if d.stratum == "S2" and kept_v:
+                _add_diag(
+                    COMPILE_ERR_TAINT_DROP,
+                    f"RunMonitor {d.id!r} labeled [S2] while carrying non-empty V_set={sorted(kept_v)}",
+                    d.id,
+                )
+            if d.stratum == "S2@V" or expected_v or kept_v:
+                taint_log.append(
+                    {
+                        "decl_id": d.id,
+                        "declared_stratum": d.stratum,
+                        "kept_V_set": sorted(kept_v),
+                        "propagated_V_set": sorted(expected_v),
+                    }
+                )
 
         # Rule 1 (`T-S1-Mech` & `T-ObjVal`) and Rule 4 (`T-FW2-Reject`) on `律`
         if isinstance(d, LawDecl):

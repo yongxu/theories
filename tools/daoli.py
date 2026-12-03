@@ -678,7 +678,7 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
     parser = build_parser()
     args = parser.parse_args(arg_list)
 
-    if args.command in {"refute", "run", "monitor"}:
+    if args.command in {"refute", "run", "monitor", "compile"}:
         return run_prc_command(args, repo_root)
     if args.command == "check":
         return _handle_check(args, repo_root)

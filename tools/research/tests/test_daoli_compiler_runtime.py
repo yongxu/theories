@@ -35,7 +35,7 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
 
     def test_cli_help_and_exit_codes(self):
-        for cmd in ("refute", "run", "monitor"):
+        for cmd in ("refute", "run", "monitor", "compile"):
             with self.subTest(cmd=cmd):
                 self.assertIn("--sub", self.daoli(cmd, "--help"))
                 error = json.loads(self.daoli(cmd, CASES / "absent.json", "--json", code=2))
@@ -130,3 +130,50 @@ class TestDaoliCompilerRuntime(unittest.TestCase):
             source.write_text(json.dumps(case))
             report = json.loads(self.daoli("monitor", source, "--json", code=4))
             self.assertEqual(report["verdict"], "REJECTED_TAMPER:HIDDEN_STATE_PEEK")
+
+    def test_daoli_compile_cli_and_compiler_target_audit(self):
+        # Exit 0 (PROVED), Exit 3 (REFUTED fallback), Exit 4 (COMPILE_ERROR:*), Exit 1 (broken Lean PATH)
+        proved = self.case("compile", "G01.a_orthodox", "--verify-lean", code=0)
+        self.assertEqual(proved["verdict"], "PROVED")
+        self.assertEqual(proved["lean_verification"]["axioms"], [])
+
+        refuted = self.case("compile", "G02.b_rival", "--verify-lean", code=3)
+        self.assertEqual(refuted["verdict"], "REFUTED")
+        self.assertEqual(refuted["lean_verification"]["axioms"], [])
+
+        taint_err = self.case("compile", "G14.b_taint_drop", "--no-verify-lean", code=4)
+        self.assertEqual(taint_err["verdict"], "COMPILE_ERROR:TAINT_ERASURE")
+
+        with tempfile.TemporaryDirectory() as path:
+            failed = json.loads(
+                self.daoli(
+                    "compile",
+                    CASES / "g01.json",
+                    "--sub",
+                    "G01.a_orthodox",
+                    "--verify-lean",
+                    "--json",
+                    code=1,
+                    env={**os.environ, "PATH": path},
+                )
+            )
+            self.assertEqual(failed["verdict"], "LEAN_VERIFICATION_FAILED")
+
+        # 3-layer CompilerTarget + DaoliDSL isolation audit
+        check_script = (
+            ROOT
+            / "experiments"
+            / "integrated-correction"
+            / "general-framework"
+            / "generative-basis"
+            / "lean"
+            / "daoli-l2"
+            / "check_daoli_native.py"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", str(check_script), "--check-compiler-target"],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)

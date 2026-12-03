@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2576,
-    "distinct_byte_contents": 2194,
+    "lean_paths": 2580,
+    "distinct_byte_contents": 2198,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1387
+      "working-source": 1391
     },
-    "working_named_theorem_lemma_occurrences": 44335,
-    "working_explicit_named_declaration_occurrences": 66079,
+    "working_named_theorem_lemma_occurrences": 44352,
+    "working_explicit_named_declaration_occurrences": 66166,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
       "becoming-periphery": 142,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 182,
+      "core": 186,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -17735,6 +17735,42 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget.lean",
+      "sha256": "472ec3a0846f6a2dec981656c2ad9ed433623d6e6100566cd8373f9351271f12",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Periphery.lean",
+      "sha256": "71542e78509505b22846a885a2e2120638b69264122f88a6bcfe9fee10aeb089",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/CompilerTarget/Way.lean",
+      "sha256": "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean",
+      "sha256": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -206928,6 +206964,343 @@
       },
       "print_axioms_commands": 0
     },
+    "472ec3a0846f6a2dec981656c2ad9ed433623d6e6100566cd8373f9351271f12": {
+      "byte_size": 11215,
+      "line_count": 223,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.PremiseRecognition",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "OpenOntology.Core",
+        "DaoliNativeKernel"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "agree",
+          "qualified_name_hint": "Daoli.Target.agree",
+          "line": 35
+        },
+        {
+          "kind": "abbrev",
+          "name": "«际»",
+          "qualified_name_hint": "Daoli.Target.«际»",
+          "line": 36
+        },
+        {
+          "kind": "abbrev",
+          "name": "«同»",
+          "qualified_name_hint": "Daoli.Target.«同»",
+          "line": 37
+        },
+        {
+          "kind": "abbrev",
+          "name": "«界同»",
+          "qualified_name_hint": "Daoli.Target.«界同»",
+          "line": 38
+        },
+        {
+          "kind": "abbrev",
+          "name": "«拟确»",
+          "qualified_name_hint": "Daoli.Target.«拟确»",
+          "line": 39
+        },
+        {
+          "kind": "abbrev",
+          "name": "«承»",
+          "qualified_name_hint": "Daoli.Target.«承»",
+          "line": 40
+        },
+        {
+          "kind": "abbrev",
+          "name": "«闭»",
+          "qualified_name_hint": "Daoli.Target.«闭»",
+          "line": 41
+        },
+        {
+          "kind": "abbrev",
+          "name": "«核»",
+          "qualified_name_hint": "Daoli.Target.«核»",
+          "line": 42
+        },
+        {
+          "kind": "abbrev",
+          "name": "«守步»",
+          "qualified_name_hint": "Daoli.Target.«守步»",
+          "line": 43
+        },
+        {
+          "kind": "abbrev",
+          "name": "«独»",
+          "qualified_name_hint": "Daoli.Target.«独»",
+          "line": 44
+        },
+        {
+          "kind": "abbrev",
+          "name": "«返»",
+          "qualified_name_hint": "Daoli.Target.«返»",
+          "line": 45
+        },
+        {
+          "kind": "abbrev",
+          "name": "«几»",
+          "qualified_name_hint": "Daoli.Target.«几»",
+          "line": 46
+        },
+        {
+          "kind": "abbrev",
+          "name": "«解锁»",
+          "qualified_name_hint": "Daoli.Target.«解锁»",
+          "line": 47
+        },
+        {
+          "kind": "abbrev",
+          "name": "«可撤»",
+          "qualified_name_hint": "Daoli.Target.«可撤»",
+          "line": 48
+        },
+        {
+          "kind": "abbrev",
+          "name": "ObsMap",
+          "qualified_name_hint": "Daoli.Target.ObsMap",
+          "line": 81
+        },
+        {
+          "kind": "structure",
+          "name": "HandoffMap",
+          "qualified_name_hint": "Daoli.Target.HandoffMap",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "admissibleHandoffProj",
+          "qualified_name_hint": "Daoli.Target.admissibleHandoffProj",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "admissibleHandoffProj_preserves",
+          "qualified_name_hint": "Daoli.Target.admissibleHandoffProj_preserves",
+          "line": 97
+        },
+        {
+          "kind": "abbrev",
+          "name": "SimMap",
+          "qualified_name_hint": "Daoli.Target.SimMap",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "coupledPairScale",
+          "qualified_name_hint": "Daoli.Target.coupledPairScale",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "«偶环中和守核_泛»",
+          "qualified_name_hint": "Daoli.Target.«偶环中和守核_泛»",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "«偶环中和守核»",
+          "qualified_name_hint": "Daoli.Target.«偶环中和守核»",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "«同盲不可两全»",
+          "qualified_name_hint": "Daoli.Target.«同盲不可两全»",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "«察转早于三限»",
+          "qualified_name_hint": "Daoli.Target.«察转早于三限»",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "«独不推义»",
+          "qualified_name_hint": "Daoli.Target.«独不推义»",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "«独不推义_定»",
+          "qualified_name_hint": "Daoli.Target.«独不推义_定»",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "«窗验不证全»",
+          "qualified_name_hint": "Daoli.Target.«窗验不证全»",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "«错局无全序»",
+          "qualified_name_hint": "Daoli.Target.«错局无全序»",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "«返大于守»",
+          "qualified_name_hint": "Daoli.Target.«返大于守»",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "«撤接保返»",
+          "qualified_name_hint": "Daoli.Target.«撤接保返»",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "«自指无全言»",
+          "qualified_name_hint": "Daoli.Target.«自指无全言»",
+          "line": 190
+        },
+        {
+          "kind": "abbrev",
+          "name": "agree",
+          "qualified_name_hint": "Daoli.EN.Target.agree",
+          "line": 201
+        },
+        {
+          "kind": "abbrev",
+          "name": "window_open",
+          "qualified_name_hint": "Daoli.EN.Target.window_open",
+          "line": 202
+        },
+        {
+          "kind": "abbrev",
+          "name": "escapes",
+          "qualified_name_hint": "Daoli.EN.Target.escapes",
+          "line": 203
+        },
+        {
+          "kind": "abbrev",
+          "name": "ObsMap",
+          "qualified_name_hint": "Daoli.EN.Target.ObsMap",
+          "line": 204
+        },
+        {
+          "kind": "abbrev",
+          "name": "HandoffMap",
+          "qualified_name_hint": "Daoli.EN.Target.HandoffMap",
+          "line": 205
+        },
+        {
+          "kind": "abbrev",
+          "name": "admissibleHandoffProj",
+          "qualified_name_hint": "Daoli.EN.Target.admissibleHandoffProj",
+          "line": 206
+        },
+        {
+          "kind": "abbrev",
+          "name": "SimMap",
+          "qualified_name_hint": "Daoli.EN.Target.SimMap",
+          "line": 207
+        },
+        {
+          "kind": "abbrev",
+          "name": "coupledPairScale",
+          "qualified_name_hint": "Daoli.EN.Target.coupledPairScale",
+          "line": 208
+        },
+        {
+          "kind": "abbrev",
+          "name": "admissibleHandoffProj_preserves",
+          "qualified_name_hint": "Daoli.EN.Target.admissibleHandoffProj_preserves",
+          "line": 210
+        },
+        {
+          "kind": "abbrev",
+          "name": "cyclic_pair_scale_invariant",
+          "qualified_name_hint": "Daoli.EN.Target.cyclic_pair_scale_invariant",
+          "line": 211
+        },
+        {
+          "kind": "abbrev",
+          "name": "cyclic_pair_neutral_gfp",
+          "qualified_name_hint": "Daoli.EN.Target.cyclic_pair_neutral_gfp",
+          "line": 212
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotient_blindness_no_exact_cert",
+          "qualified_name_hint": "Daoli.EN.Target.quotient_blindness_no_exact_cert",
+          "line": 213
+        },
+        {
+          "kind": "abbrev",
+          "name": "reflective_competing_clocks_iff",
+          "qualified_name_hint": "Daoli.EN.Target.reflective_competing_clocks_iff",
+          "line": 214
+        },
+        {
+          "kind": "abbrev",
+          "name": "param_indep_cannot_entail_dep",
+          "qualified_name_hint": "Daoli.EN.Target.param_indep_cannot_entail_dep",
+          "line": 215
+        },
+        {
+          "kind": "abbrev",
+          "name": "param_indep_cannot_entail",
+          "qualified_name_hint": "Daoli.EN.Target.param_indep_cannot_entail",
+          "line": 216
+        },
+        {
+          "kind": "abbrev",
+          "name": "finite_prefix_monitor_cannot_certify_eternal",
+          "qualified_name_hint": "Daoli.EN.Target.finite_prefix_monitor_cannot_certify_eternal",
+          "line": 217
+        },
+        {
+          "kind": "abbrev",
+          "name": "total_refutes_crossed_relations",
+          "qualified_name_hint": "Daoli.EN.Target.total_refutes_crossed_relations",
+          "line": 218
+        },
+        {
+          "kind": "abbrev",
+          "name": "open_future_strictly_stronger_than_safety",
+          "qualified_name_hint": "Daoli.EN.Target.open_future_strictly_stronger_than_safety",
+          "line": 219
+        },
+        {
+          "kind": "abbrev",
+          "name": "revocable_handoff_preserves_open_future",
+          "qualified_name_hint": "Daoli.EN.Target.revocable_handoff_preserves_open_future",
+          "line": 220
+        },
+        {
+          "kind": "abbrev",
+          "name": "diagonal_unfolds_incomplete",
+          "qualified_name_hint": "Daoli.EN.Target.diagonal_unfolds_incomplete",
+          "line": 221
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 36,
+        "def": 2,
+        "structure": 1,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "4736a037a3cfa6ee0d0edc6e38bf0854dbfe6b46367b3a809e0b43d7706fe148": {
       "byte_size": 11858,
       "line_count": 225,
@@ -327310,6 +327683,104 @@
       },
       "print_axioms_commands": 16
     },
+    "71542e78509505b22846a885a2e2120638b69264122f88a6bcfe9fee10aeb089": {
+      "byte_size": 3499,
+      "line_count": 79,
+      "imports": [
+        "CompilerTarget",
+        "OperationalSpace.Base",
+        "OperationalSpace.DonskerVaradhan",
+        "UmegakiDPI.Core",
+        "SymbolicFlow.Tripartite",
+        "DaoliNativePeriphery"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "«渠映»",
+          "qualified_name_hint": "Daoli.Target.Periphery.«渠映»",
+          "line": 23
+        },
+        {
+          "kind": "abbrev",
+          "name": "«量渠映»",
+          "qualified_name_hint": "Daoli.Target.Periphery.«量渠映»",
+          "line": 24
+        },
+        {
+          "kind": "theorem",
+          "name": "«渠映取值»",
+          "qualified_name_hint": "Daoli.Target.Periphery.«渠映取值»",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "«险差即熵»",
+          "qualified_name_hint": "Daoli.Target.Periphery.«险差即熵»",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "umegakiRelEnt_dpi_kraus",
+          "qualified_name_hint": "Daoli.Target.Periphery.umegakiRelEnt_dpi_kraus",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_passthrough_contracts_and_tracks_moving_ground",
+          "qualified_name_hint": "Daoli.Target.Periphery.residual_passthrough_contracts_and_tracks_moving_ground",
+          "line": 48
+        },
+        {
+          "kind": "abbrev",
+          "name": "operationalChannelMap",
+          "qualified_name_hint": "Daoli.EN.TargetPeriphery.operationalChannelMap",
+          "line": 69
+        },
+        {
+          "kind": "abbrev",
+          "name": "krausChannelMap",
+          "qualified_name_hint": "Daoli.EN.TargetPeriphery.krausChannelMap",
+          "line": 70
+        },
+        {
+          "kind": "abbrev",
+          "name": "operationalChannelMap_val",
+          "qualified_name_hint": "Daoli.EN.TargetPeriphery.operationalChannelMap_val",
+          "line": 71
+        },
+        {
+          "kind": "abbrev",
+          "name": "dv_gap_eq_kl",
+          "qualified_name_hint": "Daoli.EN.TargetPeriphery.dv_gap_eq_kl",
+          "line": 72
+        },
+        {
+          "kind": "abbrev",
+          "name": "umegakiRelEnt_dpi_kraus",
+          "qualified_name_hint": "Daoli.EN.TargetPeriphery.umegakiRelEnt_dpi_kraus",
+          "line": 73
+        },
+        {
+          "kind": "abbrev",
+          "name": "residual_passthrough_contracts_and_tracks_moving_ground",
+          "qualified_name_hint": "Daoli.EN.TargetPeriphery.residual_passthrough_contracts_and_tracks_moving_ground",
+          "line": 74
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 8,
+        "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "71609f26a343b22682696815900f0d7ff971035aaaa781134986a8eee1fe74a3": {
       "byte_size": 23063,
       "line_count": 381,
@@ -375724,6 +376195,138 @@
       },
       "print_axioms_commands": 15
     },
+    "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f": {
+      "byte_size": 15004,
+      "line_count": 376,
+      "imports": [
+        "CompilerTarget",
+        "Lean"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "CausalPolicy",
+          "qualified_name_hint": "Daoli.DSL.CausalPolicy",
+          "line": 17
+        },
+        {
+          "kind": "structure",
+          "name": "Reading",
+          "qualified_name_hint": "Daoli.DSL.Reading",
+          "line": 19
+        },
+        {
+          "kind": "structure",
+          "name": "Offer",
+          "qualified_name_hint": "Daoli.DSL.Offer",
+          "line": 25
+        },
+        {
+          "kind": "structure",
+          "name": "CheckedMonitor",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor",
+          "line": 29
+        },
+        {
+          "kind": "def",
+          "name": "CheckedMonitor.atTime",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor.atTime",
+          "line": 34
+        },
+        {
+          "kind": "inductive",
+          "name": "Grade",
+          "qualified_name_hint": "Daoli.DSL.Grade",
+          "line": 60
+        },
+        {
+          "kind": "structure",
+          "name": "Origin",
+          "qualified_name_hint": "Daoli.DSL.Origin",
+          "line": 64
+        },
+        {
+          "kind": "abbrev",
+          "name": "Marks",
+          "qualified_name_hint": "Daoli.DSL.Marks",
+          "line": 69
+        },
+        {
+          "kind": "abbrev",
+          "name": "Entry",
+          "qualified_name_hint": "Daoli.DSL.Entry",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "insertMark",
+          "qualified_name_hint": "Daoli.DSL.insertMark",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "closeMarks",
+          "qualified_name_hint": "Daoli.DSL.closeMarks",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "termRefs",
+          "qualified_name_hint": "Daoli.DSL.termRefs",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "collectAdoptedOffers",
+          "qualified_name_hint": "Daoli.DSL.collectAdoptedOffers",
+          "line": 123
+        },
+        {
+          "kind": "inductive",
+          "name": "Check",
+          "qualified_name_hint": "Daoli.DSL.Check",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "declareChecked",
+          "qualified_name_hint": "Daoli.DSL.declareChecked",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "suffixed",
+          "qualified_name_hint": "Daoli.DSL.suffixed",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "sectionRef",
+          "qualified_name_hint": "Daoli.DSL.sectionRef",
+          "line": 257
+        },
+        {
+          "kind": "def",
+          "name": "atomicDecls",
+          "qualified_name_hint": "Daoli.DSL.atomicDecls",
+          "line": 268
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 9,
+        "inductive": 2,
+        "structure": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "831daf41605a3eed8309e250460d70969dccd1e577b04164f16d2619bfda5dc0": {
       "byte_size": 57223,
       "line_count": 825,
@@ -393121,6 +393724,64 @@
         }
       ],
       "declaration_counts": {
+        "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b": {
+      "byte_size": 3992,
+      "line_count": 74,
+      "imports": [
+        "CompilerTarget",
+        "SeeingTheWay.NonDualityAndWay"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "«同观»",
+          "qualified_name_hint": "Daoli.Target.Way.«同观»",
+          "line": 16
+        },
+        {
+          "kind": "abbrev",
+          "name": "«十合见道结论»",
+          "qualified_name_hint": "Daoli.Target.Way.«十合见道结论»",
+          "line": 22
+        },
+        {
+          "kind": "theorem",
+          "name": "«跨种同道收敛»",
+          "qualified_name_hint": "Daoli.Target.Way.«跨种同道收敛»",
+          "line": 44
+        },
+        {
+          "kind": "abbrev",
+          "name": "coObservation",
+          "qualified_name_hint": "Daoli.EN.TargetWay.coObservation",
+          "line": 70
+        },
+        {
+          "kind": "abbrev",
+          "name": "SeeingTheWayBundle",
+          "qualified_name_hint": "Daoli.EN.TargetWay.SeeingTheWayBundle",
+          "line": 71
+        },
+        {
+          "kind": "abbrev",
+          "name": "cross_species_way_converges",
+          "qualified_name_hint": "Daoli.EN.TargetWay.cross_species_way_converges",
+          "line": 72
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 5,
         "theorem": 1
       },
       "textual_markers": {

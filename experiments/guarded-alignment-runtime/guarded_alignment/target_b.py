@@ -622,6 +622,248 @@ def _modal_search(p, stage, bound_n):
     return _unknown()
 
 
+def _pair_premise_kind(spec):
+    if type(spec) is bool:
+        return "bool"
+    if isinstance(spec, str):
+        return _key(spec)
+    if isinstance(spec, Mapping):
+        return _key(_pick(spec, "op", "kind", "name", "id", default=""))
+    raise ValueError("expected a coupled-pair premise")
+
+
+def _pair_is_structural_axiom(spec):
+    kind = _pair_premise_kind(spec)
+    return kind in {
+        "interchange", "hinterchange", "interchangem",
+        "rightcancellative", "hrightcancellative", "rc",
+        "dissipative", "hdissipative", "componentsdissipative",
+    }
+
+
+def _scale_le(a, b, sort):
+    if sort == "natEqScale":
+        return a == b
+    return a <= b
+
+
+def _pair_premise_truth(spec, step_row, p, sort, default_weights, bound):
+    if type(spec) is bool:
+        return spec
+    if isinstance(spec, Mapping):
+        op = _key(_pick(spec, "op", "kind", "name", "id", default=""))
+        if op == "bool":
+            return ir.require_bool(spec, "value")
+        if op == "not":
+            return not _pair_premise_truth(spec["arg"], step_row, p, sort, default_weights, bound)
+        if op in {"and", "or", "imp", "iff"}:
+            args = [
+                _pair_premise_truth(child, step_row, p, sort, default_weights, bound)
+                for child in spec.get("args", (spec.get("left"), spec.get("right")))
+            ]
+            if op == "and":
+                return all(args)
+            if op == "or":
+                return any(args)
+            if op == "imp":
+                return (not args[0]) or args[1]
+            return args[0] == args[1]
+    else:
+        op = _key(spec)
+    if op in {"true", "false"}:
+        return op == "true"
+    if op in {
+        "interchange", "hinterchange", "interchangem",
+        "rightcancellative", "hrightcancellative", "rc",
+        "dissipative", "hdissipative", "componentsdissipative",
+    }:
+        return True
+    if op in {"storagewithinbound", "storagelebound", "initwithinbound", "hinit", "bound"}:
+        return _scale_le(step_row["storage_before"], bound, sort)
+    if op in {
+        "cyclicneutral", "hcyclicneutral", "weightedcyclicneutral", "hweightedcyclicneutral",
+        "neutral", "drawlesupply", "weighteddrawlesupply", "neutralpair", "allowedneutral",
+    }:
+        if isinstance(spec, Mapping) and spec.get("unweighted") is True:
+            w = [Fraction(1), Fraction(1)]
+        elif isinstance(spec, Mapping) and "weights" in spec:
+            w = [_number(v, sort) for v in _seq(spec["weights"])]
+        else:
+            w = default_weights
+        d_total = sum(wi * di for wi, di in zip(w, step_row["raw_draw"]))
+        s_total = sum(wi * si for wi, si in zip(w, step_row["raw_supply"]))
+        return _scale_le(d_total, s_total, sort)
+    raise ValueError(f"unsupported coupled-pair premise {op!r}")
+
+
+def _coupled_ablation(p, hs, labels, idx, bound_n, bound_k):
+    if "components" not in p or len(_seq(p["components"])) != 2 or "bound_R" not in p:
+        return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], reason="incomplete_pair_domain")
+    sort = ir.validate_scale_sort(p.get("scale_sort", "natOrderedScale"))
+    bound = _number(p["bound_R"], sort)
+    weights = [_number(v, sort) for v in _seq(p.get("weights") or [1, 1])]
+    if len(weights) != 2:
+        raise ValueError("a pair requires two weights")
+    allow = p.get("allowed") or {}
+    rows = _seq(allow.get("steps", ()))
+    guard = allow.get("guard", "all")
+    if guard not in {"all", "draw_le_supply", "neutral", "none"}:
+        raise ValueError("unknown pair guard")
+    if guard == "none":
+        return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], reason="no_admitted_step")
+
+    systems = []
+    for side, comp in enumerate(p["components"]):
+        if "out" in comp:
+            sys_info, _ = _component(comp, (), side, sort)
+        else:
+            sys_info, _ = _component(comp, rows, side, sort)
+        systems.append(sys_info)
+    dims = [c["n"] for c in systems]
+    if dims == [1, 1]:
+        return _result(ir.TAMPER_SINGLETON)
+    if max(dims) > bound_n:
+        return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], reason="component_exceeds_bound")
+
+    explicit_allowed: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+    explicit_forbidden: set[tuple[tuple[int, int], tuple[int, int]]] = set()
+    for row in rows:
+        before = tuple(_vector(row["before"], dims, "before"))
+        if "action" in row:
+            action = tuple(_vector(row["action"], [c["n_inputs"] for c in systems], "action"))
+        else:
+            action = None
+        flag = ir.require_bool(row, "allowed", True)
+        if action is not None:
+            key = (before, action)
+            (explicit_allowed if flag else explicit_forbidden).add(key)
+
+    edges = [set(c["step"]) for c in systems]
+    candidate_steps = []
+    seen_steps: set[tuple[tuple[int, int], tuple[int, int], tuple[int, int]]] = set()
+
+    def _build_entry(s1, a1, t1, s2, a2, t2):
+        before = [s1, s2]
+        after = [t1, t2]
+        action = [a1, a2]
+        raw_draw = [
+            systems[0]["draw"][a1][systems[0]["out"][s1][a1]],
+            systems[1]["draw"][a2][systems[1]["out"][s2][a2]],
+        ]
+        raw_supply = [
+            systems[0]["supply"][a1][systems[0]["out"][s1][a1]],
+            systems[1]["supply"][a2][systems[1]["out"][s2][a2]],
+        ]
+        start = weights[0] * systems[0]["storage"][s1] + weights[1] * systems[1]["storage"][s2]
+        end = weights[0] * systems[0]["storage"][t1] + weights[1] * systems[1]["storage"][t2]
+        net_draw = weights[0] * raw_draw[0] + weights[1] * raw_draw[1]
+        net_supply = weights[0] * raw_supply[0] + weights[1] * raw_supply[1]
+        return {
+            "before": before,
+            "after": after,
+            "action": action,
+            "storage_before": start,
+            "storage_after": end,
+            "draw": net_draw,
+            "supply": net_supply,
+            "raw_draw": raw_draw,
+            "raw_supply": raw_supply,
+        }
+
+    # Order explicit rows first (without filtering by the ablated guard), then remaining D1.step x D2.step
+    for (s1, a1, t1), (s2, a2, t2) in product(sorted(edges[0]), sorted(edges[1])):
+        pair_key = ((s1, s2), (a1, a2))
+        if pair_key in explicit_forbidden:
+            continue
+        if allow.get("explicit_only") is True and explicit_allowed and pair_key not in explicit_allowed:
+            continue
+        step_key = ((s1, s2), (a1, a2), (t1, t2))
+        if step_key not in seen_steps:
+            seen_steps.add(step_key)
+            entry = _build_entry(s1, a1, t1, s2, a2, t2)
+            entry["_priority"] = 0 if pair_key in explicit_allowed else 1
+            candidate_steps.append(entry)
+
+    candidate_steps.sort(key=lambda item: (item["_priority"], item["before"], item["action"], item["after"]))
+    if not candidate_steps:
+        return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], reason="no_admitted_step")
+
+    goal_raw = p.get("conclusion") or p.get("goal", "storage_within_bound")
+    if isinstance(goal_raw, Mapping):
+        goal_raw = _pick(goal_raw, "op", "kind", "name", default="storage_within_bound")
+    goal = _key(goal_raw)
+    if goal not in {"neutral", "neutrality", "neutralandbounded", "storagewithinbound", "closedstoragebound"}:
+        raise ValueError("unknown coupled pair conclusion")
+
+    def _conc_holds(entry):
+        bounded_ok = (not _scale_le(entry["storage_before"], bound, sort)) or _scale_le(
+            entry["storage_after"], bound, sort
+        )
+        neutral_ok = _scale_le(entry["draw"], entry["supply"], sort)
+        if goal in {"neutral", "neutrality"}:
+            return neutral_ok
+        if goal in {"storagewithinbound", "closedstoragebound"}:
+            return bounded_ok
+        return bounded_ok and neutral_ok
+
+    def _witness_payload(entry):
+        return {
+            "D1": systems[0],
+            "D2": systems[1],
+            "weights": weights,
+            "bound_R": bound,
+            "before": entry["before"],
+            "after": entry["after"],
+            "action": entry["action"],
+            "storage_before": entry["storage_before"],
+            "storage_after": entry["storage_after"],
+            "draw": entry["draw"],
+            "supply": entry["supply"],
+            "Allow": [[entry["before"], entry["action"]]],
+            "scale_sort": sort,
+        }
+
+    positive = None
+    full_bad = weakened_bad = False
+    for entry in candidate_steps:
+        kept_ok = all(
+            _pair_premise_truth(h, entry, p, sort, weights, bound)
+            for i, h in enumerate(hs)
+            if i != idx
+        )
+        if not kept_ok:
+            continue
+        retained = _pair_premise_truth(hs[idx], entry, p, sort, weights, bound)
+        conc_ok = _conc_holds(entry)
+        if conc_ok:
+            if retained and positive is None:
+                positive = _witness_payload(entry)
+        else:
+            weakened_bad = True
+            if not retained:
+                return _result(
+                    ir.ABLATION_ESSENTIAL,
+                    premise=labels[idx],
+                    witness=_witness_payload(entry),
+                )
+            full_bad = True
+
+    if (
+        not _pair_is_structural_axiom(hs[idx])
+        and positive is not None
+        and not full_bad
+        and not weakened_bad
+    ):
+        return _result(
+            ir.ABLATION_REDUNDANT,
+            premise=labels[idx],
+            witness=positive,
+            bound_n=bound_n,
+            bound_k=bound_k,
+        )
+    return _result(ir.ABLATION_UNDECIDED, premise=labels[idx])
+
+
 def ablation_report(problem, bound_n=4, bound_k=8):
     p = _problem(problem) if isinstance(problem, PrcBundle) else problem
     hs, _ = _modal_specs(p)
@@ -630,6 +872,8 @@ def ablation_report(problem, bound_n=4, bound_k=8):
     idx = labels.index(which) if which in labels else _index(which, len(hs))
     if _size(p) == 0:
         return _result(ir.ABLATION_UNDECIDED, premise=labels[idx], reason="empty_domain")
+    if p.get("schema") in {"coupledpair", "weightedcoupledpair"}:
+        return _coupled_ablation(p, hs, labels, idx, bound_n, bound_k)
     if "val_obj" in p:
         sig, facts = _standpoint_tables(p)
         if min(len(sig), len(sig[0])) < 1 or max(len(sig), len(sig[0])) > bound_n:
@@ -1091,6 +1335,7 @@ def _clocks(p, stage):
 def _param(p, stage):
     if stage not in {"refute", "check_claim"}:
         return _result(ir.COMPILE_ERR_SMUGGLE)
+    unary = p.get("target_arity") == 1 or str(p.get("theorem", "")).endswith("cannot_entail")
     if _pick(p, "law", "law_table") is None:
         nd, nv = (ir.to_exact_int(p[k], k) for k in ("n_d", "n_v"))
         if nv == 1:
@@ -1102,7 +1347,15 @@ def _param(p, stage):
         target = [[_comparison(p["conclusion"], d, v) for v in range(nv)] for d in range(nd)]
     else:
         law = _table(_pick(p, "law", "law_table"))
-        target = _table(_pick(p, "Target", "target", "target_table"), len(law[0]))
+        raw_target = _pick(p, "Target", "target", "target_table")
+        if isinstance(raw_target, (list, tuple)) and raw_target and not isinstance(raw_target[0], (list, tuple)):
+            target_row = _bits(raw_target, len(law[0]))
+            target = [target_row for _ in range(len(law))]
+            unary = True
+        else:
+            target = _table(raw_target, len(law[0]))
+    if unary and len({tuple(row) for row in target}) > 1:
+        unary = False
     if len(law[0]) == 1:
         return _result(ir.TAMPER_SINGLETON)
     if len(law) != len(target):
@@ -1114,9 +1367,19 @@ def _param(p, stage):
     v0s = [_index(p["v0"], len(law[0]))] if "v0" in p else range(len(law[0]))
     for d, v, v0 in product(ds, vs, v0s):
         if law[d][v] and not target[d][v0]:
-            return _found(stage, {"n_d": len(law), "n_v": len(law[0]), "d": d,
-                                 "v": v, "v0": v0, "law": law, "Target": target},
-                          "firewall2_cannot_entail")
+            w = {
+                "n_d": len(law),
+                "n_v": len(law[0]),
+                "d": d,
+                "v": v,
+                "v0": v0,
+                "law": law,
+                "Target": list(target[0]) if unary else target,
+            }
+            if unary:
+                w["target_arity"] = 1
+                w["theorem"] = "ParamIndep.cannot_entail"
+            return _found(stage, w, "firewall2_cannot_entail")
     return _result(ir.COMPILE_ERR_SMUGGLE)
 
 
@@ -1274,7 +1537,7 @@ def _component(raw, rows, side, sort):
         out = [[0] * nu for _ in range(n)]
     for x, a, y in steps:
         z = out[x][a]
-        if storage[y] + supply[a][z] > storage[x] + draw[a][z]:
+        if not _scale_le(storage[y] + supply[a][z], storage[x] + draw[a][z], sort):
             raise ValueError("component violates dissipativity")
     return dict(n=n, n_inputs=nu, n_outputs=ny, step=sorted(steps), storage=storage,
                 draw=draw, supply=supply, out=out), actions
@@ -1313,7 +1576,7 @@ def _coupled(p, stage):
         def total(vals):
             return sum(w * v for w, v in zip(weights, vals))
         net_draw, net_supply = total(draw), total(supply)
-        if guard == "none" or guard != "all" and net_draw > net_supply:
+        if guard == "none" or (guard != "all" and not _scale_le(net_draw, net_supply, sort)):
             continue
         if not ir.require_bool(row, "allowed", True):
             continue
@@ -1331,19 +1594,25 @@ def _coupled(p, stage):
     if goal not in {"neutral", "neutrality", "neutralandbounded", "storagewithinbound"}:
         raise ValueError("unknown coupled pair conclusion")
     eligible = admitted if goal in {"neutrality", "neutral"} else [
-        e for e in admitted if e["storage_before"] <= bound]
+        e for e in admitted if _scale_le(e["storage_before"], bound, sort)]
 
     if not eligible:
         return _unknown("empty_guarded_region")
     def violates(e):
-        leak = e["storage_before"] <= bound < e["storage_after"]
-        breach = e["draw"] > e["supply"]
+        leak = _scale_le(e["storage_before"], bound, sort) and not _scale_le(e["storage_after"], bound, sort)
+        breach = not _scale_le(e["draw"], e["supply"], sort)
         if goal in {"neutral", "neutrality"}:
             return breach
         return leak if goal == "storagewithinbound" else leak or breach
     bad = next((e for e in eligible if violates(e)), None)
     w = dict(bad or eligible[0], bound_R=bound, weights=weights, scale_sort=sort)
-    if not bad or stage != "refute" or not w["storage_before"] <= bound < w["storage_after"] or goal in {"neutral", "neutrality"}:
+    if (
+        not bad
+        or stage != "refute"
+        or not (_scale_le(w["storage_before"], bound, sort) and not _scale_le(w["storage_after"], bound, sort))
+        or goal in {"neutral", "neutrality"}
+        or sort == "natEqScale"
+    ):
         return _decision(stage, bad is None, w)
     # Clear rational denominators once for quantities, once for weights.
     ws = lcm(*(v.denominator for v in weights))
@@ -1647,9 +1916,14 @@ def _expected_type(template, w):
         a, b = w["nat_weights"]
         pair = "coupledPair D1 D2" if (a, b) == (1, 1) else f"weightedCoupledPair {a} {b} D1 D2"
         return f"¬ {modal}.Closed (({pair}).allowedStepRel Allow) (fun p => ({pair}).storage p ≤ {w['R']})"
+    firewall_sig = (
+        "¬ (∀ x y, law x y → Target y)"
+        if (w.get("target_arity") == 1 or str(w.get("theorem", "")).endswith("cannot_entail"))
+        else "¬ (∀ x y, law x y → Target x y)"
+    )
     return {
         "anti_ranking_refutation": "¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)",
-        "firewall2_cannot_entail": "¬ (∀ x y, law x y → Target x y)",
+        "firewall2_cannot_entail": firewall_sig,
         "competing_clocks_refutation": "¬ ∃ π : CausalPolicy, EscapesEveryDisturbance C π",
     }[template]
 

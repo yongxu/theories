@@ -53,6 +53,7 @@ def add_prc_commands(sub: argparse._SubParsersAction, *, builtin_run: bool = Fal
         "refute": "Evaluate a PRC query with Target B.",
         "run": "Replay a PRC process." + (" Also accepts a built-in example or 'all'." if builtin_run else ""),
         "monitor": "Evaluate a finite observation prefix with Target C.",
+        "compile": "Compile a PRC obligation targeting CompilerTarget.lean (Target A).",
     }
     for name, description in descriptions.items():
         cmd = sub.add_parser(name, help=description)
@@ -61,8 +62,11 @@ def add_prc_commands(sub: argparse._SubParsersAction, *, builtin_run: bool = Fal
         cmd.add_argument("--stage", choices=sorted(prc_ir.VALID_STAGES))
         cmd.add_argument("--bound-n", type=int)
         cmd.add_argument("--bound-k", type=int)
-        cmd.add_argument("--smt", choices=("auto", "off", "z3", "cvc5", "yices"), default="auto")
-        cmd.add_argument("--verify-lean", action=argparse.BooleanOptionalAction, default=name == "refute")
+        cmd.add_argument("--smt", choices=("auto", "off", "z3", "cvc5", "yices"), default="off" if name == "compile" else "auto")
+        cmd.add_argument("--verify-lean", action=argparse.BooleanOptionalAction, default=name in {"refute", "compile"})
+        cmd.add_argument("--refutation-fallback", action=argparse.BooleanOptionalAction, default=True, help="Synthesize Fin n refutation when Target A detects missing premises.")
+        cmd.add_argument("--use-dsl", action="store_true", help="Import DaoliDSL in emitted Target A Lean output.")
+        cmd.add_argument("--emit-lean", type=Path, help="Write emitted Target A Lean module to a file.")
         cmd.add_argument("--steps", type=int, help="Maximum number of process steps.")
         cmd.add_argument("--trace-out", type=Path, help="Write the JSON trace report.")
         cmd.add_argument("--trace", nargs="?", const=True, type=Path, help="Show the trace or read a JSON trajectory.")
@@ -115,6 +119,20 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
             report = execute_run_step_semantics(bundle, steps=args.steps)
         elif args.command == "monitor":
             report = evaluate_target_c_monitor(bundle, verify_lean=args.verify_lean, repo_root=repo_root)
+        elif args.command == "compile":
+            from .target_a import compile_target_a
+
+            opts = {k: getattr(args, k) for k in ("bound_n", "bound_k") if getattr(args, k) is not None}
+            report = compile_target_a(
+                bundle,
+                verify_lean=args.verify_lean,
+                allow_refutation_fallback=getattr(args, "refutation_fallback", True),
+                smt_mode=args.smt,
+                use_dsl=getattr(args, "use_dsl", False),
+                emit_lean_path=getattr(args, "emit_lean", None),
+                repo_root=repo_root,
+                **opts,
+            )
         else:
             from .target_b import evaluate_target_b
 
@@ -334,7 +352,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(specs[args.example], indent=2, sort_keys=True))
         return 0
 
-    if args.command in {"refute", "monitor"} or (
+    if args.command in {"refute", "monitor", "compile"} or (
         args.command == "run" and (args.sub is not None or Path(args.target).suffix.lower() == ".json")
     ):
         return run_prc_command(args)

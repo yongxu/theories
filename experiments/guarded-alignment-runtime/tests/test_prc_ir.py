@@ -373,3 +373,38 @@ class TestPrcIR(unittest.TestCase):
             with self.subTest(decl=decl["id"], expected=expected_verdict):
                 res = check(reading, offer, claim, sys_ok, decl)
                 self.assertEqual((res.ok, res.verdict, res.exit_code), (False, expected_verdict, 4), res)
+
+    def test_run_monitor_stratum_and_standalone_taint(self):
+        offer = {"kind": "offer", "id": "V_s3", "stratum": "S3"}
+        sys_s1 = {"kind": "sys", "id": "S_ok"}
+        obs_s1 = {"kind": "map", "id": "M_ok", "map_kind": "obs", "source": "S_ok", "mapping": [0, 1]}
+        obs_tainted = {"kind": "map", "id": "M_v", "map_kind": "obs", "source": "S_ok", "mapping": [0, 1], "imports": ["V_s3"]}
+
+        for bad_stratum in ("S1", "S1/0ax", "S3", "U"):
+            with self.subTest(bad_stratum=bad_stratum):
+                res = check({"kind": "run_monitor", "id": "mon", "stratum": bad_stratum})
+                self.assertEqual((res.ok, res.verdict, res.exit_code), (False, "COMPILE_ERROR:STRATUM_MISMATCH", 4), res)
+
+        # Standalone [S2] run_monitor importing [S3] directly or via obs_map_id -> COMPILE_ERROR:TAINT_ERASURE
+        res_direct = check(offer, {"kind": "run_monitor", "id": "mon", "stratum": "S2", "imports": ["V_s3"]})
+        self.assertEqual((res_direct.ok, res_direct.verdict, res_direct.exit_code), (False, "COMPILE_ERROR:TAINT_ERASURE", 4), res_direct)
+        self.assertEqual(res_direct.v_set_map["mon"], ("V_s3",))
+
+        res_via_map = check(offer, sys_s1, obs_tainted, {"kind": "run_monitor", "id": "mon", "stratum": "S2", "obs_map_id": "M_v"})
+        self.assertEqual((res_via_map.ok, res_via_map.verdict, res_via_map.exit_code), (False, "COMPILE_ERROR:TAINT_ERASURE", 4), res_via_map)
+        self.assertEqual(res_via_map.v_set_map["mon"], ("V_s3",))
+
+        # S2@V with empty V_set or S2 with non-empty V_set -> TAINT_ERASURE
+        self.assertEqual(check({"kind": "run_monitor", "id": "mon", "stratum": "S2@V", "V_set": []}).verdict, "COMPILE_ERROR:TAINT_ERASURE")
+        self.assertEqual(check(offer, {"kind": "run_monitor", "id": "mon", "stratum": "S2", "V_set": ["V_s3"]}).verdict, "COMPILE_ERROR:TAINT_ERASURE")
+
+        # Standalone [S2@V] retaining V_set passes cleanly
+        ok_mon = check(offer, sys_s1, obs_s1, {"kind": "run_monitor", "id": "mon", "stratum": "S2@V", "V_set": ["V_s3"], "imports": ["V_s3"], "system_id": "S_ok", "obs_map_id": "M_ok"})
+        self.assertTrue(ok_mon.ok, ok_mon)
+        self.assertEqual(ok_mon.v_set_map["mon"], ("V_s3",))
+
+    def test_target_a_verdict_exit_codes(self):
+        self.assertEqual(ir.verdict_exit_code(ir.VERDICT_PROVED), 0)
+        self.assertEqual(ir.verdict_exit_code(ir.VERDICT_OBLIGATION_EMITTED), 0)
+        self.assertEqual(ir.verdict_exit_code(ir.COMPILE_ERR_MISSING_PREMISE), 4)
+        self.assertNotIn("VALID", ir.EXIT_CODES_ZERO)

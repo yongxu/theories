@@ -252,3 +252,254 @@ class TestTargetB(unittest.TestCase):
         modal_bundle = modal("refute", premises=["exists_p"], conclusion="forall_p")
         rep = target_b.replay_smt_model(modal_bundle, {"n": 2, "R": [], "P": [True, False]}, "refute")
         self.assertEqual((rep["verdict"], rep["exit_code"]), ("REJECTED_TAMPER:VACUOUS_EMPTY_RELATION", 4))
+
+    def test_coupled_pair_ablation_essential_redundant_and_undecided(self):
+        comp_a = {
+            "kind": "sys",
+            "id": "A",
+            "carrier": {"kind": "Fin", "n": 2},
+            "scale_sort": "natOrderedScale",
+            "storage": [0, 1],
+            "relations": {"step": [[1, 0, 0], [1, 1, 1]]},
+            "n_inputs": 2,
+            "n_outputs": 1,
+            "out": [[0, 0], [0, 0]],
+            "draw": [[0], [1]],
+            "supply": [[1], [1]],
+        }
+        comp_b = {
+            "kind": "sys",
+            "id": "B",
+            "carrier": {"kind": "Fin", "n": 2},
+            "scale_sort": "natOrderedScale",
+            "storage": [0, 1],
+            "relations": {"step": [[0, 0, 1], [0, 1, 0]]},
+            "n_inputs": 2,
+            "n_outputs": 1,
+            "out": [[0, 0], [0, 0]],
+            "draw": [[1], [0]],
+            "supply": [[0], [0]],
+        }
+        pair = {
+            "kind": "pair",
+            "id": "AB",
+            "left_sys": "A",
+            "right_sys": "B",
+            "scale_sort": "natOrderedScale",
+            "weights": [1, 2],
+            "bound_R": 1,
+            "allowed": {
+                "guard": "draw_le_supply",
+                "steps": [
+                    {"before": [1, 0], "action": [1, 1], "after": [1, 0]},
+                    {"before": [1, 0], "action": [0, 0], "after": [0, 1]},
+                ],
+            },
+        }
+        law_ess = {
+            "kind": "law",
+            "id": "pair_law",
+            "premises": [
+                {"id": "hI", "op": "interchange"},
+                {"id": "hCyclicNeutral", "op": "weighted_cyclic_neutral"},
+                {"id": "hInit", "op": "storage_within_bound"},
+            ],
+            "conclusion": {"op": "storage_within_bound"},
+        }
+        ess_bundle = parse_prc_bundle({
+            "stage": "ablation",
+            "declarations": [comp_a, comp_b, pair, law_ess],
+            "query": {"kind": "weighted_coupled_pair", "pair_id": "AB", "law_id": "pair_law", "ablate": "hCyclicNeutral"},
+        })
+        ess_res = target_b.ablation_report(ess_bundle, bound_n=2)
+        self.assertEqual(ess_res["verdict"], "SEPARATING_ESSENTIAL", ess_res)
+        self.assertEqual(ess_res["premise"], "hCyclicNeutral")
+        w = ess_res["witness"]
+        self.assertLessEqual(w["storage_before"], w["bound_R"])
+        self.assertGreater(w["storage_after"], w["bound_R"])
+        self.assertGreater(w["draw"], w["supply"])
+
+        # Safe pair where redundant extra premise is ablated -> REDUNDANT_WITHIN_BOUND
+        safe_pair = {
+            **pair,
+            "allowed": {
+                "guard": "draw_le_supply",
+                "steps": [{"before": [1, 0], "action": [1, 1], "after": [1, 0]}],
+                "explicit_only": True,
+            },
+        }
+        law_red = {
+            **law_ess,
+            "premises": [*law_ess["premises"], {"id": "hExtra", "op": "true"}],
+        }
+        red_bundle = parse_prc_bundle({
+            "stage": "ablation",
+            "declarations": [comp_a, comp_b, safe_pair, law_red],
+            "query": {"kind": "weighted_coupled_pair", "pair_id": "AB", "law_id": "pair_law", "ablate": "hExtra"},
+        })
+        red_res = target_b.ablation_report(red_bundle, bound_n=2)
+        self.assertEqual(red_res["verdict"], "REDUNDANT_WITHIN_BOUND", red_res)
+
+        # Ablating structural axiom hI must NOT claim REDUNDANT_WITHIN_BOUND over fixed dissipative components
+        struct_bundle = parse_prc_bundle({
+            "stage": "ablation",
+            "declarations": [comp_a, comp_b, safe_pair, law_ess],
+            "query": {"kind": "weighted_coupled_pair", "pair_id": "AB", "law_id": "pair_law", "ablate": "hI"},
+        })
+        self.assertEqual(target_b.ablation_report(struct_bundle, bound_n=2)["verdict"], "ABLATION_UNDECIDED")
+
+        # Bound smaller than component carrier -> ABLATION_UNDECIDED
+        self.assertEqual(target_b.ablation_report(ess_bundle, bound_n=1)["verdict"], "ABLATION_UNDECIDED")
+
+    def test_unary_param_indep_cannot_entail_offline(self):
+        bundle = parse_prc_bundle({
+            "stage": "refute",
+            "declarations": [
+                {"kind": "sys", "id": "D", "carrier": {"kind": "Fin", "n": 2}},
+                {"kind": "sys", "id": "V", "carrier": {"kind": "Fin", "n": 2}},
+                {
+                    "kind": "law",
+                    "id": "entailment",
+                    "stratum": "S1/0ax",
+                    "premises": [{"op": "ge", "left": "d", "right": 0}],
+                    "conclusion": {"op": "eq", "left": "v", "right": 0},
+                    "params": {"d": "D", "v": "V"},
+                    "param_indep_cert": {"d": 1, "v": 0, "v0": 1},
+                },
+            ],
+            "query": {"kind": "param_indep", "law_id": "entailment", "theorem": "ParamIndep.cannot_entail"},
+        })
+        res = target_b.evaluate_target_b(bundle, verify_lean=False, smt_mode="off")
+        self.assertEqual(res["verdict"], "REFUTED", res)
+        self.assertEqual(res["witness"]["target_arity"], 1)
+        src, sig = lean_witness.build_fin_witness_lean("firewall2_cannot_entail", res["witness"])
+        self.assertIn("ParamIndep.cannot_entail ", src)
+        self.assertEqual(sig, "¬ (∀ x y, law x y → Target y)")
+
+    def test_coupled_pair_nat_eq_scale_semantics(self):
+        # Under natEqScale, 0 <=[natEqScale] 1 is FALSE (0 != 1), so storage=[0, 0] with bound_R=1
+        # must NOT falsely report REDUNDANT_WITHIN_BOUND.
+        comp0 = {
+            "kind": "sys",
+            "id": "C0",
+            "carrier": {"kind": "Fin", "n": 2},
+            "scale_sort": "natEqScale",
+            "storage": [0, 0],
+            "relations": {"step": [[0, 0, 1], [1, 0, 0]]},
+            "n_inputs": 1,
+            "n_outputs": 1,
+            "out": [[0], [0]],
+            "draw": [[0]],
+            "supply": [[0]],
+        }
+        comp1 = {
+            "kind": "sys",
+            "id": "C1",
+            "carrier": {"kind": "Fin", "n": 2},
+            "scale_sort": "natEqScale",
+            "storage": [0, 0],
+            "relations": {"step": [[0, 0, 1], [1, 0, 0]]},
+            "n_inputs": 1,
+            "n_outputs": 1,
+            "out": [[0], [0]],
+            "draw": [[0]],
+            "supply": [[0]],
+        }
+        pair_eq = {
+            "kind": "pair",
+            "id": "P_eq",
+            "left_sys": "C0",
+            "right_sys": "C1",
+            "scale_sort": "natEqScale",
+            "bound_R": 1,
+            "allowed": {
+                "guard": "draw_le_supply",
+                "steps": [{"before": [0, 0], "action": [0, 0], "after": [1, 1]}],
+            },
+        }
+        law_eq = {
+            "kind": "law",
+            "id": "L_eq",
+            "premises": [
+                {"id": "hInit", "op": "storage_within_bound"},
+                {"id": "H_neutral", "op": "cyclic_neutral"},
+            ],
+            "conclusion": {"op": "storage_within_bound"},
+        }
+        ab_false_bound = parse_prc_bundle({
+            "stage": "ablation",
+            "declarations": [comp0, comp1, pair_eq, law_eq],
+            "query": {"kind": "coupled_pair", "pair_id": "P_eq", "law_id": "L_eq", "ablate": "H_neutral"},
+        })
+        res_undecided = target_b.ablation_report(ab_false_bound, bound_n=2)
+        self.assertEqual(res_undecided["verdict"], "ABLATION_UNDECIDED", res_undecided)
+
+        # Evaluate _coupled on the same pair: 0 != 1 means no eligible initial state within bound_R=1
+        eval_empty = target_b.evaluate_target_b(
+            parse_prc_bundle({
+                "stage": "refute",
+                "declarations": [comp0, comp1, pair_eq],
+                "query": {"kind": "coupled_pair", "pair_id": "P_eq"},
+            }),
+            verify_lean=False,
+            smt_mode="off",
+        )
+        self.assertEqual(eval_empty["verdict"], "UNDECIDED_BOUNDED")
+        self.assertEqual(eval_empty["reason"], "empty_guarded_region")
+
+        # When storage_before == 1 == bound_R and storage_after == 0 (!= 1), and draw=0 != supply=1:
+        # under natEqScale, ablating H_neutral yields SEPARATING_ESSENTIAL; ablating hExtra when storage stays 1 yields REDUNDANT_WITHIN_BOUND.
+        comp_exact = {
+            "kind": "sys",
+            "id": "CE",
+            "carrier": {"kind": "Fin", "n": 2},
+            "scale_sort": "natEqScale",
+            "storage": [1, 1],
+            "relations": {"step": [[0, 0, 1], [1, 0, 1]]},
+            "n_inputs": 1,
+            "n_outputs": 1,
+            "out": [[0], [0]],
+            "draw": [[0]],
+            "supply": [[0]],
+        }
+        pair_red = {
+            "kind": "pair",
+            "id": "P_red",
+            "left_sys": "CE",
+            "right_sys": "C1",
+            "scale_sort": "natEqScale",
+            "bound_R": 1,
+            "allowed": {
+                "guard": "draw_le_supply",
+                "steps": [{"before": [0, 0], "action": [0, 0], "after": [1, 1]}],
+                "explicit_only": True,
+            },
+        }
+        law_red = {
+            **law_eq,
+            "premises": [*law_eq["premises"], {"id": "hExtra", "op": "true"}],
+        }
+        red_res = target_b.ablation_report(
+            parse_prc_bundle({
+                "stage": "ablation",
+                "declarations": [comp_exact, comp1, pair_red, law_red],
+                "query": {"kind": "coupled_pair", "pair_id": "P_red", "law_id": "L_eq", "ablate": "hExtra"},
+            }),
+            bound_n=2,
+        )
+        self.assertEqual(red_res["verdict"], "REDUNDANT_WITHIN_BOUND", red_res)
+
+        # Non-conservative component (storage[1] + supply = 0 + 0 != 1 + 0 = storage[0] + draw) violates natEqScale dissipativity
+        bad_comp = {
+            **comp_exact,
+            "storage": [1, 0],
+        }
+        with self.assertRaises(ValueError):
+            target_b.ablation_report(
+                parse_prc_bundle({
+                    "stage": "ablation",
+                    "declarations": [bad_comp, comp1, pair_red, law_red],
+                    "query": {"kind": "coupled_pair", "pair_id": "P_red", "law_id": "L_eq", "ablate": "hExtra"},
+                }),
+                bound_n=2,
+            )
