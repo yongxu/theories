@@ -47,6 +47,7 @@ _process/
   history/                    retired studies, the September corpus pages, handoffs, board log
 
 sources/                      imported originals only, with README, GROUPS.json, SOURCES.md
+papers/                       self-contained research papers (`CATALOG.json`, Papers 1–N) with citation manifests and verifiers
 tools/research/               shared infrastructure (paths, moves, landing, scanners, tests)
 tools/publishing/             PDF and site builders
 drafts/                       dated drafts + generated index
@@ -73,7 +74,11 @@ tmp/, work/                   scratch; nothing tracked
 
 **`tools/`.** Shared infrastructure in `tools/research/` (path roles, moves, landing, scanners, tests), publishing builders in `tools/publishing/`. Old dated tool paths stay as compatibility entry points.
 
+**`papers/`.** Self-contained research papers (`CATALOG.json`, `README.md`, and per-paper directories with `CITATION-MANIFEST.json` / `citations.json` and claim verifiers checked by `test_paper_collection.py`).
+
 **`drafts/`, `output/`, `worldbuilding/`.** Dated drafts, exports with their builder named, and the worldbuilding subproject. Each is to have a README index; on 4 November 2026 only `worldbuilding/` has one.
+
+**Active layout contract (Row `SH1`, [RESTRUCTURING-PLAN.md](RESTRUCTURING-PLAN.md)).** Do not add new top-level `.md` files to `theories/becoming/` (route new domain essays to `theories/becoming/topics/` or `papers/`, and new bilingual/Classical-Chinese lexicon specs to `theories/becoming/daoli/`); register every new Lean package in `lakefile.toml`, `lean-architecture.json`, and `periphery-manifest.json` in the same landing (checked by `test_lean_manifest_sync.py`); never commit files under `tmp/` or create `.venv` directories inside `experiments/`.
 
 **Scratch.** `tmp/`, `work/`, `.claude/worktrees/`, `.lake/` and caches are not tracked. Unique scratch work is saved into the right area before delivery.
 
@@ -113,6 +118,8 @@ New imports larger than 10–20 MB go to LFS or an external store with a committ
 | A new or changed authorization | `_process/goals/<id>.json` (with Ren) |
 | Shared tooling | `tools/research/`, with tests |
 | An experiment or empirical check | `experiments/<name>/` with its README and receipts |
+| A self-contained paper | `papers/<slug>/` registered in `papers/CATALOG.json` with a claim verifier |
+| A new domain or lexicon note | `theories/becoming/topics/` or `theories/becoming/daoli/` (not a new top-level `theories/becoming/*.md`) |
 | A draft for Ren | `drafts/<date>-<topic>/` |
 | A Chinese edition of a live document | `NAME.zh.md` beside the English `NAME.md` |
 | A superseded version | the sibling `history/`, via `research.py move` |
