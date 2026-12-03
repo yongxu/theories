@@ -1,0 +1,4734 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bridge_module": "CausalSpaceProjection",
+  "checker_files": {
+    "HeadlineContracts.lean": "60891acb85707a5d00fc836a1334e9da649fe61a49bf1c819ed046ad3d2a0fae",
+    "check_causal_space_projection.py": "7767420cde9402e3bfb041c9a57d24512591d760117c9682117df17e4075c475",
+    "test_causal_space_projection_tampers.py": "28388300c54b83f496bc126eb7389e2c724077de220f8cc48fa23609187467de"
+  },
+  "counts": {
+    "def": 92,
+    "theorem": 151,
+    "type": 7
+  },
+  "frozen": {
+    "diff_main_tip": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
+    ],
+    "diff_merge_base": [],
+    "head": "a1317b6b4b70108fbcecceb72792e3730a484503",
+    "main": "e87c41c8bcccae4c53749dbe283968eeb7ab7229",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contracts_verified": true,
+  "modules": {
+    "CausalSpaceProjection": {
+      "authored": {
+        "CausalSpaceProjection.CausalSpaceProjectionLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalSpaceProjection.causalSpaceFirewallWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.causalSpaceProjectionLaw_inhabited": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.causalSpaceSystemWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.causal_space_projection_cannot_entail_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.causal_space_projection_firewall2_not_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 2,
+      "authored_theorem_count": 4,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "CausalSpaceProjection.causalSpaceProjectionLaw_inhabited",
+        "CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall",
+        "CausalSpaceProjection.causal_space_projection_firewall2_not_entails",
+        "CausalSpaceProjection.causal_space_projection_cannot_entail_target"
+      ],
+      "file": "CausalSpaceProjection.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CausalSpaceProjection.ComplexNecessity",
+        "CausalSpaceProjection.RenouNetwork",
+        "CausalSpaceProjection.SpaceHierarchy",
+        "CausalSpaceProjection.ProjectionTaxonomy",
+        "CausalSpaceProjection.SituationalDiscrimination"
+      ],
+      "other_constants": {
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.basisLossless": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.pointerClassicality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceProjectionLaw.renouComplexCeiling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.basisU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.basisUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.bath": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalSpaceProjection.CausalSpaceSystem.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.causalSpaceFirewallWitness._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.causalSpaceSystemWitness._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalSpaceProjection.ComplexNecessity": {
+      "authored": {
+        "CausalSpaceProjection.RealIsPosSemidef": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.RealSymMat": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.RealSymmetricInvolution": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.complexHermCoordinates": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.complexHermDim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.complexHermDim_exact_product": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complex_generator_observable_bijection": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complex_local_tomography_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complex_local_tomography_holds_effects": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complex_unique_local_tomography_dim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexifyReal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.complexifyReal_injective": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexifyReal_kronecker": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexifyReal_trace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexifyReal_transpose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.finrank_complexHermMat": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.finrank_realSymMat": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.isPosSemidef_le_trace_add_one_mul_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.linearProbe_single_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.positive_matrix_effect_rescaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quatHermDim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.quatHermDim_strict_deficit": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.qubitPhaseUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.qubitPhaseUnitary_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.qubitPhaseUnitary_continuous": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.qubitPhaseUnitary_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBellPhiPlus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBellPhiPlus_complexify": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBellPhiPlus_pure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBellPhiPlus_valid": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindEffectPlus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBlindPOVMMinus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBlindPOVMPlus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBlindPOVM_gram": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindPOVM_sum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindPOVM_trace_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStateMinus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBlindStateMinusState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBlindStatePlus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBlindStatePlusState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realBlindStates_global_separation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStates_ne": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStates_povm_and_baseDist_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStates_product_blind": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStates_valid": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realChshA₀": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realChshA₁": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realChshB₀": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realChshB₁": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realChsh_complexify": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realChsh_involutions": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realQuantumBaseNormSpace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realRot2D": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realRot2D_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realRot2D_orthogonal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realRotGen": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realRotGen_no_real_eigenvalue": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realRotGen_skew": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realRotGen_sq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSigmaYTensorSigmaY": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realSigmaYTensorSigmaY_sq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSigmaYTensorSigmaY_symm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSigmaYTensorSigmaY_trace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realSymDim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realSymDim_strict_excess": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymSubmodule": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.real_gram_psd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_gram_trace_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_half_involution_gram": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_one_add_involution_psd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_psd_of_complexify": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_psd_smul": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyEffect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realifyEffect_valid": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realifyMat_conjTranspose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat_injective": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat_mul": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat_preserves_psd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat_sub": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat_trace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realifyUnitary_orthogonal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.single_source_chsh_real_attains_tsirelson": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.single_system_real_probability_bounds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.single_system_real_reproduces_complex": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 30,
+      "authored_theorem_count": 59,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "CausalSpaceProjection.realRotGen_no_real_eigenvalue",
+        "CausalSpaceProjection.complex_generator_observable_bijection",
+        "CausalSpaceProjection.single_system_real_reproduces_complex",
+        "CausalSpaceProjection.single_system_real_probability_bounds",
+        "CausalSpaceProjection.finrank_realSymMat",
+        "CausalSpaceProjection.finrank_complexHermMat",
+        "CausalSpaceProjection.complex_unique_local_tomography_dim",
+        "CausalSpaceProjection.complex_local_tomography_holds",
+        "CausalSpaceProjection.complex_local_tomography_holds_effects",
+        "CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness",
+        "CausalSpaceProjection.realBlindStates_povm_and_baseDist_one",
+        "CausalSpaceProjection.single_source_chsh_real_attains_tsirelson"
+      ],
+      "file": "CausalSpaceProjection/ComplexNecessity.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "Mathlib.Data.Sym.Card"
+      ],
+      "other_constants": {
+        "CausalSpaceProjection.complexHermCoordinates._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexHermCoordinates._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexHermCoordinates._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexHermCoordinates._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexHermCoordinates._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexHermCoordinates._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexHermCoordinates._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complexHermCoordinates.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.complexHermDim.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complex_local_tomography_holds._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.complex_local_tomography_holds.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.isPosSemidef_le_trace_add_one_mul_one._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.linearProbe_single_zero._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.linearProbe_single_zero._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quatHermDim_strict_deficit._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quatHermDim_strict_deficit._proof_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quatHermDim_strict_deficit._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.qubitPhaseUnitary.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.qubitPhaseUnitary_isUnitary._simp_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.qubitPhaseUnitary_isUnitary._simp_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBellPhiPlus.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindEffectPlus._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindEffectPlus._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindEffectPlus._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindEffectPlus._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindPOVMMinus.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindPOVMPlus.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStateMinus.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStateMinusState._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStateMinusState._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStateMinusState._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStatePlus._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStatePlus.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStatePlusState._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStatePlusState._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realBlindStatePlusState._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realChshA₀.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realChshA₁.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realChshB₀.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realChshB₁.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realQuantumBaseNormSpace._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realQuantumBaseNormSpace._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realQuantumBaseNormSpace._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realQuantumBaseNormSpace._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realQuantumBaseNormSpace._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realQuantumBaseNormSpace._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realRot2D.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realRotGen.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSigmaYTensorSigmaY.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymCoordinates._proof_9": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymDim.eq_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymDim_strict_excess._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymSubmodule._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymSubmodule._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realSymSubmodule._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_psd_of_complexify._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.real_psd_of_complexify._simp_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyMat.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.realifyMat_mul._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyState._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyState._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyState._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realifyState._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.single_system_real_probability_bounds._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "OperationalSpace.Models.QuantumL3.elemMat.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "23fb5293419ae2349882439f844737a38b4ce2ff282c5cda053d6a0767d55c43",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalSpaceProjection.ProjectionTaxonomy": {
+      "authored": {
+        "CausalSpaceProjection.CWSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalSpaceProjection.CWSystem.centralMode": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.zeroFieldMean": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.MeasurementInterpretation": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.MeasurementInterpretation.collapse": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.MeasurementInterpretation.everett": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.MeasurementInterpretation.hiddenVariable": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalMeasurementLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ketMinusState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ludersConditionedState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.mixedPair": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.operationalMeasurementLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.pauliZ_plus_born": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.plusZBranch": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.plusZBranch_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.projective_born_one_iff_supported": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage1_unitary_projection_zero_loss": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage2_partial_trace_collapses_distinguishability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage2_partial_trace_lossy_and_entropy_accounting": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage3_biased_records_not_idempotent": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage3_orthogonal_phase_collision": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage3_orthogonal_records_classical_interface": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage3_pinching_idempotent_and_classical": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage4_luders_distance_and_coincidence": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage4_measurement_interpretation_firewall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage4_strictly_separated_from_stage3_decoherence": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage5_bell_release_verbal_ceiling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage5_macro_mean_projection_hides_bimodal_peaks": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage5_unified_two_projection_bridge": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 11,
+      "authored_theorem_count": 17,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "CausalSpaceProjection.stage1_unitary_projection_zero_loss",
+        "CausalSpaceProjection.stage2_partial_trace_collapses_distinguishability",
+        "CausalSpaceProjection.stage2_partial_trace_lossy_and_entropy_accounting",
+        "CausalSpaceProjection.stage3_pinching_idempotent_and_classical",
+        "CausalSpaceProjection.stage3_orthogonal_phase_collision",
+        "CausalSpaceProjection.stage3_biased_records_not_idempotent",
+        "CausalSpaceProjection.stage3_orthogonal_records_classical_interface",
+        "CausalSpaceProjection.stage4_strictly_separated_from_stage3_decoherence",
+        "CausalSpaceProjection.stage4_measurement_interpretation_firewall",
+        "CausalSpaceProjection.stage5_macro_mean_projection_hides_bimodal_peaks",
+        "CausalSpaceProjection.stage5_unified_two_projection_bridge",
+        "CausalSpaceProjection.stage5_bell_release_verbal_ceiling"
+      ],
+      "file": "CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OperationalSpace.Base",
+        "OperationalSpace.Models.QuantumL3",
+        "LayerJoins.Dephasing",
+        "CausalFlowPhysics",
+        "ProjectionAudit",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "other_constants": {
+        "CausalSpaceProjection.CWSystem.J": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.N": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalSpaceProjection.CWSystem.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CWSystem.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CWSystem.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.CWSystem.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalSpaceProjection.CWSystem.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.CWSystem.β": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.MeasurementInterpretation.collapse._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.OperationalMeasurementLaw._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ketMinusState._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ketMinusState._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ketMinusState.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ludersConditionedState._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ludersConditionedState._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ludersConditionedState._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ludersConditionedState._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.mixedPair._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.mixedPair.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.plusZBranch._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.plusZBranch._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.projective_born_one_iff_supported._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.projective_born_one_iff_supported._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage4_luders_distance_and_coincidence._abel_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.stage4_luders_distance_and_coincidence._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "5028a3253bea75a8c3e764b93132c836391d91119c5955d1adc81125a4bf2aba",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalSpaceProjection.RenouNetwork": {
+      "authored": {
+        "CausalSpaceProjection.ChshFrame": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalSpaceProjection.ChshFrame.gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.gap_expansion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.gap_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.rigidity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.zero_terms": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ComplexNetworkModel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalSpaceProjection.Op": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.RealNetworkModel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.bellProj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.bellProj0_trace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellProj_posSemidef": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellProj_sum_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellProj_zero_eq_bellPhiPlus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellVec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.bellVec_star": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.blockGap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.blockGap_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.chshOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.chshSlack": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.expectation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.expectation_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.expectation_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.expectation_smul": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.expectation_sub": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.hermitian_square_psd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.kronecker_sub_right": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.leftLift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.lift_cross": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.partialTraceA_real": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.partialTraceB_real": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.postBobState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.postBobState_posSemidef": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.postBobState_sum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouBlockOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouComplexA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouComplexA_herm_and_sq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouComplexC_herm_and_sq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexScore": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouComplexWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouComplexWitness_postBob": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouPair": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouRealScore": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouScale": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouScale_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouScale_sq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouScore": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouSign": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouSignX": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouSignY": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouSignZ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.renouSign_square": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_chsh_sos_left": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_chsh_sos_right": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_complex_strictly_beats_every_real_network": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_marginal_traces": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_network_le_six_sqrt_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_real_network_lt_six_sqrt_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_real_network_strictly_below_six_sqrt_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_sign_table": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_total_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_trace_gram_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_trace_product_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_trace_psd_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rightLift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.signedAlice": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 30,
+      "authored_theorem_count": 38,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "CausalSpaceProjection.postBobState_sum",
+        "CausalSpaceProjection.postBobState_posSemidef",
+        "CausalSpaceProjection.renou_network_le_six_sqrt_two",
+        "CausalSpaceProjection.renou_real_network_lt_six_sqrt_two",
+        "CausalSpaceProjection.renou_real_network_strictly_below_six_sqrt_two",
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two",
+        "CausalSpaceProjection.renou_complex_strictly_beats_every_real_network"
+      ],
+      "file": "CausalSpaceProjection/RenouNetwork.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.Tactic.Module",
+        "Mathlib.Tactic.NoncommRing"
+      ],
+      "other_constants": {
+        "CausalSpaceProjection.ChshFrame.P": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.Q": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.U": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.V": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.bP": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.bQ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.bU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.bV": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.gap.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.hP": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.hQ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.hU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.hV": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalSpaceProjection.ChshFrame.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.ChshFrame.pu": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.pv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.qu": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.qv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.ChshFrame.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalSpaceProjection.ChshFrame.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.A": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.C": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.N": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.boundA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.boundC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.complete": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.effectPSD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.hermA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.hermC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.leftPSD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.leftTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalSpaceProjection.NetworkModel.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.mk.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalSpaceProjection.NetworkModel.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.rightPSD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.rightTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.NetworkModel.ρAB₁": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.NetworkModel.ρB₂C": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.bellProj.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellProj_sum_one._simp_1_7": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellProj_zero_eq_bellPhiPlus._simp_1_7": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellVec._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellVec.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellVec.eq_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellVec.eq_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellVec.eq_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellVec.match_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.chshOp.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.chshSlack.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.expectation.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.leftLift.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.leftLift.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.lift_cross._simp_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame._simp_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.networkFrame._simp_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.partialTraceA_real.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.partialTraceB_real.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.postBobState.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.postBobState_posSemidef._simp_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.postBobState_sum._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.postBobState_sum._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouBlockOp._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouBlockOp._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouBlockOp.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexC.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexWitness._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexWitness._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexWitness._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexWitness._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouComplexWitness.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouPair.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouScale._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouScale.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouSign.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouSignX.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouSignY.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renouSignZ.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two._simp_1_11": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two._simp_1_16": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two._simp_1_17": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two._simp_1_19": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rightLift.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rightLift.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.signedAlice.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalSpaceProjection.RenouNetwork.0.CausalSpaceProjection.bellVec.match_1.eq_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalSpaceProjection.RenouNetwork.0.CausalSpaceProjection.bellVec.match_1.eq_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalSpaceProjection.RenouNetwork.0.CausalSpaceProjection.bellVec.match_1.eq_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalSpaceProjection.RenouNetwork.0.CausalSpaceProjection.bellVec.match_1.eq_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.CausalSpaceProjection.RenouNetwork.0.CausalSpaceProjection.bellVec.match_1.splitter": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "sha256": "5109b40248673de16fd92d7a467b86abe1e2022c523c5e1eeb83bc9b3e2e5fb3",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalSpaceProjection.SituationalDiscrimination": {
+      "authored": {
+        "CausalSpaceProjection.BinarySCM": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "CausalSpaceProjection.hadamardU_hermitian": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.operationalSplit_refutes_coarse_and_widening_separates": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.realProductReadout": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.rung1ClassicalSplit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.rung1_passive_prefix_vs_causal_intervention": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung2_classical_vs_quantum_four_criteria": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung3RealLocalTomographySplit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.rung3_real_vs_complex_quantum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung4_quantum_vs_postquantum_gpt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung5PureVsMixedSplit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.rung5_pure_wavefunction_vs_open_mixed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung6_isolated_basis_symmetry_vs_einselection": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.scmDoXFalseY": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.scmPassiveJoint": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.scmYRespondsToX": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.xPinchApply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.xPinchApply_ket0State": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.xPinchApply_maxMixed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 9,
+      "authored_theorem_count": 10,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "CausalSpaceProjection.operationalSplit_refutes_coarse_and_widening_separates",
+        "CausalSpaceProjection.rung1_passive_prefix_vs_causal_intervention",
+        "CausalSpaceProjection.rung2_classical_vs_quantum_four_criteria",
+        "CausalSpaceProjection.rung3_real_vs_complex_quantum",
+        "CausalSpaceProjection.rung4_quantum_vs_postquantum_gpt",
+        "CausalSpaceProjection.rung5_pure_wavefunction_vs_open_mixed",
+        "CausalSpaceProjection.rung6_isolated_basis_symmetry_vs_einselection"
+      ],
+      "file": "CausalSpaceProjection/SituationalDiscrimination.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CausalSpaceProjection.ComplexNecessity",
+        "CausalSpaceProjection.RenouNetwork",
+        "CausalSpaceProjection.SpaceHierarchy",
+        "CausalSpaceProjection.ProjectionTaxonomy",
+        "FrontierB.PostQuantumUniversality",
+        "OperationalSpace.CommutingBroadcast",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core"
+      ],
+      "other_constants": {
+        "CausalSpaceProjection.OperationalSituationSplit._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.coarse": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.coarse_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.left": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.not_target_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.right": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.target": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.target_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.wide": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.OperationalSituationSplit.wide_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.basisReprChannel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung1ClassicalSplit._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung1ClassicalSplit._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung1ClassicalSplit._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung1ClassicalSplit._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung3RealLocalTomographySplit._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung3RealLocalTomographySplit._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung3RealLocalTomographySplit._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung3RealLocalTomographySplit._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung5PureVsMixedSplit._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung5PureVsMixedSplit._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung5PureVsMixedSplit._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung5PureVsMixedSplit._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung5PureVsMixedSplit._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.rung5PureVsMixedSplit._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.scmDoXFalseY.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.scmPassiveJoint._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.scmYRespondsToX.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "17dca0d5f997faecfda3115ac6e7e096cd6f4374176c8a023a9705aa621c1818",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CausalSpaceProjection.SpaceHierarchy": {
+      "authored": {
+        "CausalSpaceProjection.ActsLocallyOnRight": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive"
+        },
+        "CausalSpaceProjection.IsExtremeOpState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.MarginalCompatibleLeft": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.basisReprChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.bellPhiPlus_has_pure_ket": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.causality_implies_no_signaling_effects": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalFairCoin": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.classicalRightChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.classical_bipartite_extreme_marginal_is_extreme": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classical_extreme_iff_dirac": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classical_fair_coin_no_purification": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classical_local_channel_no_signaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classical_mixed_no_purification": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.coupling_breaks_basis_symmetry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.exists_unitary_of_mul_conjTranspose_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.hadamardU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.hadamardU_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.hadamard_position_momentum_equiv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.idTensorKraus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.idTensorKraus_acts_locally": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.idTensorKraus_apply_block": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.isolated_no_privileged_basis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.pureKetDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.pureKetDensity_marginal_gram": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.purification_dichotomy_fair_coin": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quantum_composite_marginal_no_signaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quantum_local_channel_no_signaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quantum_marginal_compatible_left": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quantum_purification_exists": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.quantum_purification_unique_unitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.wavefunctionCoords": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.wavefunction_basis_lossless_traceDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.wavefunction_basis_preserves_inner": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 10,
+      "authored_theorem_count": 23,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "CausalSpaceProjection.causality_implies_no_signaling_effects",
+        "CausalSpaceProjection.classical_local_channel_no_signaling",
+        "CausalSpaceProjection.quantum_marginal_compatible_left",
+        "CausalSpaceProjection.quantum_local_channel_no_signaling",
+        "CausalSpaceProjection.quantum_purification_exists",
+        "CausalSpaceProjection.quantum_purification_unique_unitary",
+        "CausalSpaceProjection.classical_extreme_iff_dirac",
+        "CausalSpaceProjection.classical_mixed_no_purification",
+        "CausalSpaceProjection.purification_dichotomy_fair_coin",
+        "CausalSpaceProjection.wavefunction_basis_preserves_inner",
+        "CausalSpaceProjection.wavefunction_basis_lossless_traceDist",
+        "CausalSpaceProjection.hadamard_position_momentum_equiv",
+        "CausalSpaceProjection.isolated_no_privileged_basis",
+        "CausalSpaceProjection.coupling_breaks_basis_symmetry"
+      ],
+      "file": "CausalSpaceProjection/SpaceHierarchy.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.ClassicalL2",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "Mathlib.LinearAlgebra.Matrix.Vec",
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.Convex.Extreme",
+        "Mathlib.Analysis.Convex.StdSimplex"
+      ],
+      "other_constants": {
+        "CausalSpaceProjection.ActsLocallyOnRight._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.BasisRepresentation.U": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation.hU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.BasisRepresentation.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "CausalSpaceProjection.BasisRepresentation.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.BasisRepresentation.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.BasisRepresentation.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.BasisRepresentation.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.BasisRepresentation.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "CausalSpaceProjection.BasisRepresentation.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalSpaceProjection.basisReprChannel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.bellPhiPlus_has_pure_ket._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalFairCoin._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalFairCoin._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalFairCoin._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalFairCoin.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalRightChannel._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalRightChannel._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalRightChannel._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.classicalRightChannel._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.hadamardU.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.hadamardU_isUnitary._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.hadamardU_isUnitary._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.idTensorKraus._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.idTensorKraus._simp_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.idTensorKraus._simp_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.idTensorKraus.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.isolated_no_privileged_basis._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.pureKetDensity.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalSpaceProjection.wavefunctionCoords.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LinearIsometry.extend.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "OperationalSpace.State.mk.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumOperatorLayer.DensityState.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "73d7d8910851fba6541bea00a556edc48d91e8dbc0bf829b74ab67b94cbabb21",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "CausalSpaceProjection",
+  "python_optimize": 1,
+  "row": "CFP2",
+  "source_paths": {
+    "CausalSpaceProjection": "causal-space-projection/CausalSpaceProjection.lean",
+    "CausalSpaceProjection.ComplexNecessity": "causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean",
+    "CausalSpaceProjection.ProjectionTaxonomy": "causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+    "CausalSpaceProjection.RenouNetwork": "causal-space-projection/CausalSpaceProjection/RenouNetwork.lean",
+    "CausalSpaceProjection.SituationalDiscrimination": "causal-space-projection/CausalSpaceProjection/SituationalDiscrimination.lean",
+    "CausalSpaceProjection.SpaceHierarchy": "causal-space-projection/CausalSpaceProjection/SpaceHierarchy.lean"
+  },
+  "source_sha256": {
+    "CausalSpaceProjection": "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a",
+    "CausalSpaceProjection.ComplexNecessity": "23fb5293419ae2349882439f844737a38b4ce2ff282c5cda053d6a0767d55c43",
+    "CausalSpaceProjection.ProjectionTaxonomy": "5028a3253bea75a8c3e764b93132c836391d91119c5955d1adc81125a4bf2aba",
+    "CausalSpaceProjection.RenouNetwork": "5109b40248673de16fd92d7a467b86abe1e2022c523c5e1eeb83bc9b3e2e5fb3",
+    "CausalSpaceProjection.SituationalDiscrimination": "17dca0d5f997faecfda3115ac6e7e096cd6f4374176c8a023a9705aa621c1818",
+    "CausalSpaceProjection.SpaceHierarchy": "73d7d8910851fba6541bea00a556edc48d91e8dbc0bf829b74ab67b94cbabb21"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "classical_purification_wall": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence_wall": "passed",
+    "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
+    "lexical_injection": "passed",
+    "measurement_interpretation_firewall_wall": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "partial_decoherence_idempotence_wall": "passed",
+    "positive_control": "passed",
+    "real_local_tomography_wall": "passed",
+    "renou_real_ceiling_wall": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261203T205649Z"
+}
