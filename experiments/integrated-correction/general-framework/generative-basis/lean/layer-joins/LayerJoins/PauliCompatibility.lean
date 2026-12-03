@@ -153,6 +153,3 @@ theorem unsharp_xz_joint_iff (η : ℝ) (h0 : 0 ≤ η) (h1 : η ≤ 1) :
     · exact unsharpTableAt_col η false
 
 end LayerJoins
-
-#print axioms LayerJoins.unsharpTableAt_isPosSemidef
-#print axioms LayerJoins.unsharp_xz_joint_iff

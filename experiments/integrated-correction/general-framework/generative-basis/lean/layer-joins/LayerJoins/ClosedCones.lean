@@ -634,21 +634,3 @@ theorem boundedStates_needed :
     strictUnit_needed.2.2.1, strictUnit_needed.2.2.2⟩
 
 end LayerJoins
-
-#print axioms LayerJoins.pos_sub_smul_of_atom
-#print axioms LayerJoins.exists_apex_of_allPairs
-#print axioms LayerJoins.dualClosed_faceSpace
-#print axioms LayerJoins.boundedStates_faceSpace
-#print axioms LayerJoins.allPairs_faceSpace
-#print axioms LayerJoins.exists_independent_presentation
-#print axioms LayerJoins.all_pairs_joint_iff_classical_of_dualClosed
-#print axioms LayerJoins.dualClosed_of_finitelyGenerated
-#print axioms LayerJoins.boundedStates_of_finitelyGenerated
-#print axioms LayerJoins.dualClosed_of_classical_equiv
-#print axioms LayerJoins.dualClosed_needed
-#print axioms LayerJoins.quadrant_not_boundedStates
-#print axioms LayerJoins.allPairs_iff_exists_independent_presentation
-#print axioms LayerJoins.finitelyGenerated_of_allPairs
-#print axioms LayerJoins.exists_incompatible_pair_of_not_finitelyGenerated
-#print axioms LayerJoins.finiteDimensional_of_finitelyGenerated
-#print axioms LayerJoins.boundedStates_needed

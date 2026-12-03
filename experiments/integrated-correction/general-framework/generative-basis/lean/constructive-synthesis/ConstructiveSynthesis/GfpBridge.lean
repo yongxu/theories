@@ -83,17 +83,17 @@ variable {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
 
 /-- `SelfGenSet G k` is the kernel's greatest fixed point of the APS operator. -/
-theorem selfGenSet_eq_modalGfp (G : PublicGame n A Y) (k : ℕ) :
+theorem selfGenSet_eq_modalGfp (G : PublicGame n A Y) (k : ℕ+) :
     SelfGenSet G k = {v | Modal.Gfp (predOp (apsOrderHom G k)) v} :=
   gfp_eq_modalGfp (apsOrderHom G k)
 
 /-- APS unfold `SelfGenSet G k = apsOp G k (SelfGenSet G k)`, through `Modal.gfp_fixed`. -/
-theorem selfGenSet_unfold_via_modal (G : PublicGame n A Y) (k : ℕ) :
+theorem selfGenSet_unfold_via_modal (G : PublicGame n A Y) (k : ℕ+) :
     SelfGenSet G k = apsOp G k (SelfGenSet G k) :=
   gfp_unfold_via_modal (apsOrderHom G k)
 
 /-- APS self-generation `W ⊆ apsOp G k W → W ⊆ SelfGenSet G k`, through `Modal.gfp_greatest`. -/
-theorem aps_self_generation_via_modal (G : PublicGame n A Y) (k : ℕ)
+theorem aps_self_generation_via_modal (G : PublicGame n A Y) (k : ℕ+)
     {W : Set (BoxVec n G.bound)} (hW : W ⊆ apsOp G k W) : W ⊆ SelfGenSet G k :=
   le_gfp_via_modal (apsOrderHom G k) hW
 

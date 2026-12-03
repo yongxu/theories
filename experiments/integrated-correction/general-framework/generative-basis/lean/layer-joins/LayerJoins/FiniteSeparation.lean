@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
 import LayerJoins.PairwiseTables
 
 /-!
@@ -273,10 +276,3 @@ theorem exists_irredundant_subfamily [Fintype ι] (x : ι → V) :
   exact htcone b
 
 end LayerJoins
-
-#print axioms LayerJoins.finite_farkas
-#print axioms LayerJoins.not_inCone_of_separated
-#print axioms LayerJoins.exposedAt_of_irredundant
-#print axioms LayerJoins.irredundant_of_exposedAt
-#print axioms LayerJoins.exposedAt_iff_irredundant
-#print axioms LayerJoins.exists_irredundant_subfamily

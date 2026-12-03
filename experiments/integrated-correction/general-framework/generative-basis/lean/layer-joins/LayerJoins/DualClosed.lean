@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.KreinMilman
 import LayerJoins.FinitelyGeneratedCones
 
 /-!
@@ -277,10 +278,3 @@ theorem exists_maximizing_state [FiniteDimensional ℝ V] [Nontrivial V] {B : Ba
   simpa using hmax hzS
 
 end LayerJoins
-
-#print axioms LayerJoins.strictUnit_of_boundedStates
-#print axioms LayerJoins.unit_ne_zero_of_nontrivial
-#print axioms LayerJoins.exists_dominating_vector
-#print axioms LayerJoins.exists_atom
-#print axioms LayerJoins.exists_state
-#print axioms LayerJoins.exists_maximizing_state

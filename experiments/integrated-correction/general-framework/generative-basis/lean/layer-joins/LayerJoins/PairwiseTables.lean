@@ -1,4 +1,15 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Real.Basic
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
 /-!
 # All pairs of effects have a joint table exactly where finitely many exposed unit points are
@@ -360,11 +371,5 @@ theorem exposed_premise_needed :
       all_goals norm_num) 0
     norm_num at this
 
-#print axioms allPairsAt_of_linearIndependent
-#print axioms exposedAt_of_linearIndependent
-#print axioms linearIndependent_of_exposedAt_allPairsAt
-#print axioms allPairsAt_iff_linearIndependent
-#print axioms unit_premise_needed
-#print axioms exposed_premise_needed
 
 end LayerJoins

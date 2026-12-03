@@ -285,10 +285,3 @@ theorem projZ0_mul_projXPlus_ne : projZ0 * projXPlus ≠ projXPlus * projZ0 := b
   norm_num [Matrix.mul_apply, Fin.sum_univ_two, projZ0, projXPlus] at h01
 
 end LayerJoins
-
-#print axioms LayerJoins.below_sharp_absorbed
-#print axioms LayerJoins.sharp_effect_joint_iff_commute
-#print axioms LayerJoins.sharp_joint_iff_commute
-#print axioms LayerJoins.sharp_effect_joint_iff_commute_all
-
-#print axioms LayerJoins.commuting_effects_joint

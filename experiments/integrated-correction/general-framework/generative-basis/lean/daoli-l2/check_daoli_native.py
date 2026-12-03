@@ -180,7 +180,7 @@ SYNTH_EXPECTED_MATCHERS: tuple[str, ...] = ()
 SYNTH_UNEXP_ROUNDTRIPS: tuple[tuple[str, str, str, str], ...] = (
     ("unexpandWinBelief", "信核", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs)", "_root_.Daoli.NativeSynthesis.«信核» G"),
     ("unexpandSafeFrom", "守策", "fun (X Act Obs : Type) (G : _root_.ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act)", "_root_.Daoli.NativeSynthesis.«守策» G B₀ π"),
-    ("unexpandSelfGen", "自复", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat)", "_root_.Daoli.NativeSynthesis.«自复» G k"),
+    ("unexpandSelfGen", "自复", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : PNat)", "_root_.Daoli.NativeSynthesis.«自复» G k"),
     ("unexpandPPE", "共衡", "fun (n : Nat) (A : Fin n → Type) (Y : Type) [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y] (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G) (V : List Y → _root_.ConstructiveSynthesis.APS.BoxVec n G.bound)", "_root_.Daoli.NativeSynthesis.«共衡» G σ V"),
     ("unexpandDeltaCrit", "折限", "fun (g γ : _root_.Real)", "_root_.Daoli.NativeSynthesis.«折限» g γ"),
     ("unexpandTreeProb", "阶率", "fun (Obs : Type) [_root_.Fintype Obs] (K : List Obs → _root_.ObservationalFidelity.FinDist Obs) (E : List Obs → Prop) (h : List Obs) (T : Nat)", "_root_.Daoli.NativeSynthesis.«阶率» K E h T"),
@@ -585,7 +585,7 @@ example {X : Type u} {Act : Type v} {Obs : Type w} (G : _root_.ConstructiveSynth
     (B₀ : Set X) (π : _root_.ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act) :
     (守策[G, B₀] π) = _root_.Daoli.NativeSynthesis.«守策» G B₀ π := rfl
 example {n : Nat} {A : Fin n → Type} {Y : Type} [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y]
-    (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : Nat) :
+    (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (k : PNat) :
     (自复[G, k]) = _root_.Daoli.NativeSynthesis.«自复» G k := rfl
 example {n : Nat} {A : Fin n → Type} {Y : Type} [∀ i, _root_.Fintype (A i)] [∀ i, Nonempty (A i)] [_root_.Fintype Y]
     (G : _root_.ConstructiveSynthesis.APS.PublicGame n A Y) (σ : _root_.ConstructiveSynthesis.APS.PublicStrategy G)
@@ -1395,6 +1395,17 @@ def run_check(write_receipt: bool) -> int:
         "status": "passed",
         "utc": now_utc.strftime("%Y%m%dT%H%M%S.%fZ"),
         "verified_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "scope": (
+            "Closed 307-character 0-OOV native Chinese glyph×math Lean 4 layer covering 41 zero-axiom "
+            "theorems in DaoliNativeKernel (Core Kernel I, Firewalls 1–2, OpenFuture), 10 theorems in "
+            "DaoliNativePeriphery (OperationalSpace, Donsker–Varadhan, Willems small-gain, quantum "
+            "no-broadcasting and Petz/Bayes reversibility, FreeEnergyReals, SlowingDown), and 10 theorems "
+            "in DaoliNativeSynthesis (PartialObs, APS with k : ℕ+, Ville, Wald–Chernoff, BarrierCrossing, "
+            "moving-target SGD), each with 1:1 ASCII mirror and app_unexpander roundtrip. Not proved: "
+            "no normative Stratum-3 commitments are derived (Firewall 2 forbids lean_anchors on normative "
+            "claims), and whether any physical, neural, or social system satisfies these theorem premises "
+            "is an empirical correspondence, not checked."
+        ),
         "source_paths": source_paths,
         "source_sha256": source_sha256,
         "modules": module_entries,

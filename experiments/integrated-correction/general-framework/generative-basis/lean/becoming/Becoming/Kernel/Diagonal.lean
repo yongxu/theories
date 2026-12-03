@@ -1,5 +1,3 @@
-import Becoming.Prelude
-
 /-!
 # Core Kernel I — Lawvere Cartesian Diagonal Core (`Becoming.Kernel.Diagonal`)
 

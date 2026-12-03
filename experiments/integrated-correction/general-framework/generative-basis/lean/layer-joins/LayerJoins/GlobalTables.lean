@@ -339,13 +339,3 @@ theorem rankings_nine_tenths :
 
 end
 end LayerJoins.GlobalTables
-
-#print axioms LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal
-#print axioms LayerJoins.GlobalTables.hasGlobalTable_of_sharp
-#print axioms LayerJoins.GlobalTables.not_noGlobal_of_sharp
-#print axioms LayerJoins.GlobalTables.sharp_needed
-#print axioms LayerJoins.GlobalTables.triangle_agreement_bound
-#print axioms LayerJoins.GlobalTables.noisy_triangle
-#print axioms LayerJoins.GlobalTables.rankings_weights_reproduce
-#print axioms LayerJoins.GlobalTables.rankings_mixture_iff
-#print axioms LayerJoins.GlobalTables.rankings_nine_tenths

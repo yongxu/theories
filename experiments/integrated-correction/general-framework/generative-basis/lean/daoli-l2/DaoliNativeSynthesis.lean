@@ -47,7 +47,7 @@ abbrev «守策» {X : Type u} {Act : Type v} {Obs : Type w}
 /-- 重复博弈无守门人自生成价值集（`rfl` 同构于 `SelfGenSet`）。 -/
 abbrev «自复» {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
-    (G : PublicGame n A Y) (k : ℕ) : Set (BoxVec n G.bound) :=
+    (G : PublicGame n A Y) (k : ℕ+) : Set (BoxVec n G.bound) :=
   SelfGenSet G k
 
 /-- 完美公共均衡条件（`rfl` 同构于 `IsPublicPerfectEq`）。 -/
@@ -217,10 +217,10 @@ theorem «正鞅随限误» {Obs : Type*} [Fintype Obs]
     阶率[K, T](穿障[M, 1 / α], []) ≤ α :=
   anytime_ville_inequality K M hα hSM hInit T
 
-/-- **止时下界熵（`K9`）**：在逐行动绝对连续（`ActionAbsCont P₁ P₀`）、错误上限 `alarmProb P₀ ≤ αBar`、
+/-- **止时不低于熵率（`K9`）**：在逐行动绝对连续（`ActionAbsCont P₁ P₀`）、错误上限 `alarmProb P₀ ≤ αBar`、
 `1 - alarmProb P₁ ≤ βBar`、`αBar + βBar ≤ 1` 且 `0 < 极熵(P₁, P₀)` 下，
 `P₁` 分布下视界截断至 `T` 之期望停止时 `止时[P₁, test, T]` 必不低于 `误熵(1 - βBar, αBar) / 极熵(P₁, P₀)`。 -/
-theorem «止时下界熵» {Act Obs : Type}
+theorem «止时不低于熵率» {Act Obs : Type}
     [Fintype Act] [Nonempty Act] [Fintype Obs]
     (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs)
     (hAC : ActionAbsCont P₁ P₀) (test : SeqTest Act Obs) (T : ℕ)
@@ -293,7 +293,7 @@ abbrev mem_selfGenSet_iff_ppe := @«自复即共衡»
 abbrev one_shot_deviation_principle := @«单偏止多偏»
 abbrev coop_in_selfGenSet_iff_ge_crit := @«折足自协»
 abbrev anytime_ville_inequality := @«正鞅随限误»
-abbrev wald_chernoff_lower_bound := @«止时下界熵»
+abbrev wald_chernoff_lower_bound := @«止时不低于熵率»
 abbrev crossing_le_exp_of_dvObjective := @«势障限穿率»
 abbrev moving_target_sgd_certifies_kernel := @«协步界守核»
 abbrev sgd_overshoot_diverges_wall := @«逾步必逸»
@@ -308,7 +308,7 @@ end EN.Synthesis
 #print axioms Daoli.NativeSynthesis.«单偏止多偏»
 #print axioms Daoli.NativeSynthesis.«折足自协»
 #print axioms Daoli.NativeSynthesis.«正鞅随限误»
-#print axioms Daoli.NativeSynthesis.«止时下界熵»
+#print axioms Daoli.NativeSynthesis.«止时不低于熵率»
 #print axioms Daoli.NativeSynthesis.«势障限穿率»
 #print axioms Daoli.NativeSynthesis.«协步界守核»
 #print axioms Daoli.NativeSynthesis.«逾步必逸»

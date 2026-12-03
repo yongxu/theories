@@ -63,7 +63,3 @@ theorem quantum_classical_equiv_iff_subsingleton (n : Type*) [Fintype n] [Decida
     (quantum_boundedStates n)).symm.trans all_pairs_joint_iff_subsingleton
 
 end LayerJoins
-
-#print axioms LayerJoins.quantum_dualClosed
-#print axioms LayerJoins.quantum_boundedStates
-#print axioms LayerJoins.quantum_classical_equiv_iff_subsingleton
