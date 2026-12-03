@@ -11,6 +11,95 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 3
 
+<a id="module-010590d3456b"></a>
+
+<details>
+<summary>PureMarginalFactorization.lean — 70 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean`
+
+Imports: `QuantumOperatorLayer`, `Mathlib.Tactic`, `Mathlib.LinearAlgebra.Matrix.Rank`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Quantum.partialTraceRight_eq_partialTraceB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L54) | 54 |
+| [OperationalSpace.Quantum.partialTraceLeft_eq_partialTraceA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L59) | 59 |
+| [OperationalSpace.Quantum.partialTraceRight_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L64) | 64 |
+| [OperationalSpace.Quantum.partialTraceLeft_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L69) | 69 |
+| [OperationalSpace.Quantum.partialTraceRight_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L74) | 74 |
+| [OperationalSpace.Quantum.partialTraceLeft_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L80) | 80 |
+| [OperationalSpace.Quantum.partialTraceRight_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L86) | 86 |
+| [OperationalSpace.Quantum.partialTraceLeft_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L92) | 92 |
+| [OperationalSpace.Quantum.partialTraceRight_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L98) | 98 |
+| [OperationalSpace.Quantum.partialTraceLeft_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L104) | 104 |
+| [OperationalSpace.Quantum.partialTraceRight_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L110) | 110 |
+| [OperationalSpace.Quantum.partialTraceLeft_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L115) | 115 |
+| [OperationalSpace.Quantum.partialTraceRight_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L120) | 120 |
+| [OperationalSpace.Quantum.partialTraceLeft_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L125) | 125 |
+| [OperationalSpace.Quantum.partialTraceRight_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L130) | 130 |
+| [OperationalSpace.Quantum.partialTraceLeft_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L135) | 135 |
+| [OperationalSpace.Quantum.partialTraceRightDensity_eq_partialTraceB_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L154) | 154 |
+| [OperationalSpace.Quantum.partialTraceLeftDensity_eq_partialTraceA_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L160) | 160 |
+| [OperationalSpace.Quantum.partialTraceRightChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L191) | 191 |
+| [OperationalSpace.Quantum.partialTraceRightChannel_applyDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L206) | 206 |
+| [OperationalSpace.Quantum.partialTraceLeftChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L236) | 236 |
+| [OperationalSpace.Quantum.partialTraceLeftChannel_applyDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L251) | 251 |
+| [OperationalSpace.Quantum.partialTraceRight_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L262) | 262 |
+| [OperationalSpace.Quantum.partialTraceLeft_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L270) | 270 |
+| [OperationalSpace.Quantum.partialTraceRightDensity_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L278) | 278 |
+| [OperationalSpace.Quantum.partialTraceLeftDensity_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L285) | 285 |
+| [OperationalSpace.Quantum.IsPosSemidef.mulVec_eq_zero_of_quadForm_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L296) | 296 |
+| [OperationalSpace.Quantum.quadForm_vecMulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L363) | 363 |
+| [OperationalSpace.Quantum.mulVec_sliceRight_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L379) | 379 |
+| [OperationalSpace.Quantum.quadForm_partialTraceRight_eq_sum_sliceRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L395) | 395 |
+| [OperationalSpace.Quantum.pure_right_marginal_factorization_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L447) | 447 |
+| [OperationalSpace.Quantum.swapBipartite_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L536) | 536 |
+| [OperationalSpace.Quantum.pure_left_marginal_factorization_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L566) | 566 |
+| [OperationalSpace.Quantum.pure_marginals_force_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L589) | 589 |
+| [OperationalSpace.Quantum.pure_left_marginal_force_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L601) | 601 |
+| [OperationalSpace.Quantum.pure_both_marginals_eq_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L614) | 614 |
+| [OperationalSpace.Quantum.pure_broadcasting_eq_cloning](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L627) | 627 |
+| [OperationalSpace.Quantum.broadcastSplitP_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L651) | 651 |
+| [OperationalSpace.Quantum.broadcastSplitQ_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L665) | 665 |
+| [OperationalSpace.Quantum.zeroQubit_sub_plusState_eq_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L679) | 679 |
+| [OperationalSpace.Quantum.traceDist_zeroQubit_plusState_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L687) | 687 |
+| [OperationalSpace.Quantum.broadcastSepInvolution_hermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L706) | 706 |
+| [OperationalSpace.Quantum.broadcastSepInvolution_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L711) | 711 |
+| [OperationalSpace.Quantum.traceDist_prod_zeroQubit_plusState_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L718) | 718 |
+| [OperationalSpace.Quantum.l3_no_universal_quantum_broadcasting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L746) | 746 |
+| [OperationalSpace.Quantum.zBasisBroadcast_broadcasts_orthogonal_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L773) | 773 |
+| [OperationalSpace.Quantum.thirdMixture_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L811) | 811 |
+| [OperationalSpace.Quantum.thirdMixture_qubit_determinants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L819) | 819 |
+| [OperationalSpace.Quantum.thirdMixture_qubit_faithful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L826) | 826 |
+| [OperationalSpace.Quantum.thirdMixture_qubit_full_rank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L836) | 836 |
+| [OperationalSpace.Quantum.thirdMixture_qubit_not_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L846) | 846 |
+| [OperationalSpace.Quantum.thirdMixture_qubit_noncommuting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L857) | 857 |
+| [OperationalSpace.Quantum.fixes_thirdMixtures_endpoints](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L865) | 865 |
+| [OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L883) | 883 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Quantum.partialTraceRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L45) (L45)
+- `def` [OperationalSpace.Quantum.partialTraceLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L50) (L50)
+- `def` [OperationalSpace.Quantum.partialTraceRightDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L141) (L141)
+- `def` [OperationalSpace.Quantum.partialTraceLeftDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L148) (L148)
+- `def` [OperationalSpace.Quantum.partialTraceRightChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L167) (L167)
+- `def` [OperationalSpace.Quantum.partialTraceLeftChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L212) (L212)
+- `abbrev` [OperationalSpace.Quantum.prodDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L257) (L257)
+- `def` [OperationalSpace.Quantum.sliceRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L376) (L376)
+- `def` [OperationalSpace.Quantum.swapBipartite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L533) (L533)
+- `abbrev` [OperationalSpace.Quantum.zeroQubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L640) (L640)
+- `def` [OperationalSpace.Quantum.broadcastSplitP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L644) (L644)
+- `def` [OperationalSpace.Quantum.broadcastSplitQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L648) (L648)
+- `def` [OperationalSpace.Quantum.broadcastSepVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L699) (L699)
+- `def` [OperationalSpace.Quantum.broadcastSepInvolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L703) (L703)
+- `def` [OperationalSpace.Quantum.zBasisBroadcastChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L763) (L763)
+- `def` [OperationalSpace.Quantum.thirdMixture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean#L805) (L805)
+
+</details>
+
 <a id="module-026017f28d59"></a>
 
 <details>

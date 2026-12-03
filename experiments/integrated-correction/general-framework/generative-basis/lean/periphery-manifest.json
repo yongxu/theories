@@ -90,6 +90,20 @@
       "record": "entropy-production-over-reals"
     },
     {
+      "module": "CausalFlowPhysics",
+      "region": "root",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "causal-flow-physics/CausalFlowPhysics.lean",
+      "receipt": "causal-flow-physics/causal-flow-physics-verification.json",
+      "checker": "causal-flow-physics/check_causal_flow_physics.py",
+      "tamper_test": "causal-flow-physics/test_causal_flow_physics_tampers.py"
+    },
+    {
       "module": "RegimeReals",
       "region": "map",
       "layer": "L2-continuous",

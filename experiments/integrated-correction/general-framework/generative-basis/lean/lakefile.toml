@@ -264,6 +264,11 @@ srcDir = "physics"
 roots = ["EntropyProduction"]
 
 [[lean_lib]]
+name = "CausalFlowPhysics"
+srcDir = "causal-flow-physics"
+roots = ["CausalFlowPhysics"]
+
+[[lean_lib]]
 name = "Representation"
 srcDir = "representation"
 roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive", "Representation.PerronIrreducible"]
