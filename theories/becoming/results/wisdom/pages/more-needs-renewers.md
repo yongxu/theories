@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/statecraft/hong-liangji
 
 - <span lang="lzh-Hant">是田與屋之數常處其不足而户與口之數常處其有餘也</span>  
-  洪亮吉《治平篇》, 卷施閣文甲集一, 意言·治平篇, late 18th century CE; cited; saying `s-chinese-hong-mouths-and-fields`, independent line 389
+  洪亮吉《治平篇》, 卷施閣文甲集一, 意言·治平篇, late 18th century CE; cited; saying `s-chinese-hong-mouths-and-fields`, independent line s-chinese-hong-mouths-and-fields
   - **divergence**: Hong contrasts the limited increase of houses and fields with faster household growth and draws a conclusion of persistent shortage. — Hong's claim is about rates: households multiply faster than fields and houses can be extended. The law gives the direction of his conclusion (takers growing past what is renewed cannot all be met under balance) but not his figures, and a claim about how fast each grows is a further claim about the matter. He goes on to land engrossment by one household taking a hundred households' fields, another claim of the passage (own-count-misses-joint-excess bears on it). Reached at the url's Wikisource edition (洪北江詩文集 甲集卷第一, 意言·治平篇); ctext refused automated access. Version 7 re-read r-ur3-10: Under balance, unbounded growth in the number taking positive amounts requires unbounded replenishment, but that necessity supplies neither Hong's relative growth rates nor a continuing shortage of land and housing. (read by UR-L11 (Claude Opus))
   - not read by a second reader

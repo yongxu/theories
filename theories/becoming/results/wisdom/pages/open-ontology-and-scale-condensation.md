@@ -17,7 +17,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - <span lang="grc-Grek">πολιτείαν γὰρ οὐ ῥάδιον ὑπάρχειν</span>  
-  Aristotle, Politics, VII.4, 1326a–b, 4th century BCE; stored, verbatim through `raw` at `exact`; saying `s-greek-aristotle-city-size`, independent line 446
+  Aristotle, Politics, VII.4, 1326a–b, 4th century BCE; stored, verbatim through `raw` at `exact`; saying `s-greek-aristotle-city-size`, independent line s-greek-aristotle-city-size
   - rendering (eng, Benjamin Jowett): <span lang="eng">almost incapable of constitutional government</span>
   - **divergence**: Aristotle says that governing a very populous city well is difficult and perhaps impossible, explaining that judging and assigning offices require knowledge of the citizens' characters. — Searched for a law relating how many members a whole has to what its members can know of one another or to its order: under size, many, populous, know one another, tell apart, census, region, center, notice; opened what-a-center-can-know-by-a-step (knowledge grows one coupling link a step, a bound in time, not in number) and whole-and-regions-and-bounded-centers. None states a bound of mutual acquaintance by number or a size beyond which a whole loses its order. The source's measure of size for cities, animals and tools stays beside the map. Version 7 re-read r-ur3-06: The tower with B + 1 distinguishable live cases and at most B codes proves a limit on identification, while Aristotle supplies the connection from increased population to limited acquaintance and from acquaintance to good government. (read by UR-L06 (Claude Opus))
   - **checked** by a second reader

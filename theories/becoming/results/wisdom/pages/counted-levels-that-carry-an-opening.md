@@ -17,7 +17,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/yijing/yizhuan
 
 - <span lang="lzh-Hans">富有之谓大业，日新之谓盛德，生生之谓易</span>  
-  《易传·系辞上》, 第五章, c. 3rd–2nd c. BCE; stored, verbatim; saying `s-chinese-xici-shengsheng`, independent line 6
+  《易传·系辞上》, 第五章, c. 3rd–2nd c. BCE; stored, verbatim; saying `s-chinese-xici-shengsheng`, independent line s-chinese-xici-shengsheng
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">Rich possession is called the great work; daily renewal is called the full virtue; generating and generating again is called change.</span>
   - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): 生生之谓易. — Step 2: daily renewal and generating again state part of a course that keeps widening as kinds arise outside every finite list (Reaching.keepsWidening_iff_kindsAriseOutside). What remains is an evaluation and a naming: renewal is called flourishing virtue (盛德), abundance the great work, generation change itself. Step 3: adds, denies nothing: divergence. Earlier marked scope, as the second reader judged. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader

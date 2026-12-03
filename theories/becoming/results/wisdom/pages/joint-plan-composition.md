@@ -21,20 +21,20 @@ An independent line counts sayings that come from one another (translation, comm
 #### science/anthropology/balinese-irrigation
 
 - *the original is withheld (copyright)*  
-  J. Stephen Lansing and James N. Kremer, Emergent Properties of Balinese Water Temple Networks, pp. 105–108, figs. 7–10, annual comparison and emergence of planting clusters, 1993; withheld (copyright), American Anthropologist 95, pp. 97–114; saying `s-science-lansing-kremer-calendar-imitation`, independent line 764
+  J. Stephen Lansing and James N. Kremer, Emergent Properties of Balinese Water Temple Networks, pp. 105–108, figs. 7–10, annual comparison and emergence of planting clusters, 1993; withheld (copyright), American Anthropologist 95, pp. 97–114; saying `s-science-lansing-kremer-calendar-imitation`, independent line s-science-janssen-subak-reanalysis
   - **scope**: Emergence of some coordinated schedules under local imitation. — The theorem assumes a compatible plan. The simulation tests how coordination could arise amid water competition and pests, and twenty subaks continued to switch schedules. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
 
 #### science/irrigation-modeling
 
 - *the original is withheld (copyright)*  
-  Marco A. Janssen, Coordination in Irrigation Systems: An Analysis of the Lansing–Kremer Model of Bali, §§4–5, sensitivity to pest dynamics and the decision rule, 2007; withheld (copyright), Agricultural Systems, author’s proof, §§4–5; saying `s-science-janssen-subak-reanalysis`, independent line 764
+  Marco A. Janssen, Coordination in Irrigation Systems: An Analysis of the Lansing–Kremer Model of Bali, §§4–5, sensitivity to pest dynamics and the decision rule, 2007; withheld (copyright), Agricultural Systems, author’s proof, §§4–5; saying `s-science-janssen-subak-reanalysis`, independent line s-science-janssen-subak-reanalysis
   - **scope**: Conditions under which the simulated irrigation patterns emerge. — Janssen varies the mechanism that produces schedules. The formal guarantee starts once compatibility has been supplied. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
 
 #### southeast-asian/balinese/tri-hita-karana
 
 - *the original is withheld (copyright)*  
-  Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy, Brief synthesis and criterion (vi), water temples, subaks and the three relationships, 2012; withheld (copyright), UNESCO World Heritage Statement of Outstanding Universal Value, English text; saying `s-southeast-asian-subak-temples-and-water`, independent line 763
+  Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy, Brief synthesis and criterion (vi), water temples, subaks and the three relationships, 2012; withheld (copyright), UNESCO World Heritage Statement of Outstanding Universal Value, English text; saying `s-southeast-asian-subak-temples-and-water`, independent line s-southeast-asian-subak-temples-and-water
   - **scope**: The water and crop plans that neighboring subaks can jointly carry out. — The theorem assumes compatible actions and local conditions that each plan maintains. The temple account adds the spiritual meaning of receiving rice and distributing water. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader

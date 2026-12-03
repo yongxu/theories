@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/pyrrhonist
 
 - <span lang="grc-Grek">ἀβέβαιος ἔσται ἡ ἐπαγωγή</span>  
-  Sextus Empiricus, Outlines of Pyrrhonism, II.204, late 2nd–early 3rd century CE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-sextus-induction`, independent line 509
+  Sextus Empiricus, Outlines of Pyrrhonism, II.204, late 2nd–early 3rd century CE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-sextus-induction`, independent line s-greek-sextus-induction
   - **scope**: Incomplete observation before a universal or predictive claim. — A bound on states can eventually make prediction exact in the model, even though early ambiguity remains. Sextus asks where an incomplete survey gets its universal warrant. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader

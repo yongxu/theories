@@ -21,13 +21,13 @@ An independent line counts sayings that come from one another (translation, comm
 #### indigenous/martu
 
 - *the original is withheld (copyright)*  
-  Kanyirninpa Jukurrpa, Waru (fire) program, Opening program account, on activities connected with waru, Jukurrpa and patches at different stages of regrowth., contemporary Martu account; withheld (copyright), Kanyirninpa Jukurrpa, English program page; saying `s-indigenous-martu-waru`, independent line 671
+  Kanyirninpa Jukurrpa, Waru (fire) program, Opening program account, on activities connected with waru, Jukurrpa and patches at different stages of regrowth., contemporary Martu account; withheld (copyright), Kanyirninpa Jukurrpa, English program page; saying `s-indigenous-martu-waru`, independent line s-indigenous-martu-waru
   - **scope**: Patches of regrowth may limit the spread of one fire. — The crossing theorem requires an outward step for a fire to leave a decidable region. The Martu account explains how patches form and why people care for them. (read by WT-indigenous-african (Codex astra ultra))
   - not read by a second reader
 
 #### science/ecology/fire
 
 - *the original is withheld (copyright)*  
-  R. Bliege Bird and colleagues, Aboriginal hunting buffers climate-driven fire-size variability in Australia’s spinifex grasslands, Results, Tables 1–2, comparing individual fire size and seasonal area burned in Martu hunting and lightning regimes., 2012; withheld (copyright), PNAS 109 (2012), Martu hunting landscapes study; saying `s-science-martu-fire-size-study`, independent line 672
+  R. Bliege Bird and colleagues, Aboriginal hunting buffers climate-driven fire-size variability in Australia’s spinifex grasslands, Results, Tables 1–2, comparing individual fire size and seasonal area burned in Martu hunting and lightning regimes., 2012; withheld (copyright), PNAS 109 (2012), Martu hunting landscapes study; saying `s-science-martu-fire-size-study`, independent line s-science-martu-fire-size-study
   - **scope**: An event’s extent in differently connected fuel patches. — The study reports smaller individual fires and distinguishes seasonal total area. The theorem provides a necessary crossing step for a path to leave a region. (read by WT-indigenous-african (Codex astra ultra))
   - not read by a second reader

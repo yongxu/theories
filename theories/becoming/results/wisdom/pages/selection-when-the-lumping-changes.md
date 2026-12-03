@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/christian/gospels
 
 - <span lang="grc-Grek">οὐχὶ πρῶτον καθίσας ψηφίζει τὴν δαπάνην</span>  
-  Luke, 14:25–33, especially 28, late 1st century CE; stored, verbatim through `html` at `ws-even`; saying `s-abrahamic-luke-tower`, independent line 256
+  Luke, 14:25–33, especially 28, late 1st century CE; stored, verbatim through `html` at `ws-even`; saying `s-abrahamic-luke-tower`, independent line s-abrahamic-luke-tower
   - rendering (eng, King James Version translators): <span lang="eng">whether he have sufficient to finish it</span>
   - **agreement**: Financing the sequence of building costs. — A feasible course must cover each draw as it falls due. The builder’s unfinished tower makes visible a cost of beginning without the means to finish. Luke applies it to discipleship. (read by WT-abrahamic (Codex astra ultra))
   - not read by a second reader
@@ -31,7 +31,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### mesoamerican/maya/calendar-education
 
 - *the original is withheld (copyright)*  
-  The Maya Calendar System, p. 8, Calendar Round, and pp. 9–10, the Long Count and Quiriguá example, 21st century; withheld (copyright), Smithsonian National Museum of the American Indian, Living Maya Time, pp. 8–10; saying `s-mesoamerican-calendar-round-return`, independent line 783
+  The Maya Calendar System, p. 8, Calendar Round, and pp. 9–10, the Long Count and Quiriguá example, 21st century; withheld (copyright), Smithsonian National Museum of the American Indian, Living Maya Time, pp. 8–10; saying `s-mesoamerican-calendar-round-return`, independent line s-mesoamerican-calendar-round-return
   - **agreement**: Distinctions added by retaining a Haab reading with a Tzolk’in reading. — The museum gives the 18,980-day return and shows why the Long Count matters. The theorem establishes the gain in distinctions when the fresh reading separates previously identical cases. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
 
@@ -40,6 +40,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### mesoamerican/maya/quirigua
 
 - *the original text is owed*  
-  Quiriguá Stela C, A3–A8, Long Count, Calendar Round and the setting of the creation hearth, 8th century CE; text owed; saying `s-mesoamerican-quirigua-calendar-hearth`, independent line 783
+  Quiriguá Stela C, A3–A8, Long Count, Calendar Round and the setting of the creation hearth, 8th century CE; text owed; saying `s-mesoamerican-quirigua-calendar-hearth`, independent line s-mesoamerican-calendar-round-return
   - **agreement**: The two day designations accompanying the Long Count. — The monument dates a sacred event. Keeping both readings distinguishes days that either reading alone merges. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader

@@ -653,6 +653,19 @@ class MainTests(AtlasCase):
         self.assertTrue(result['errors'])
 
 
+class WisdomJoinsPageTests(unittest.TestCase):
+    def test_committed_counts_match_the_generated_joins_table(self):
+        from tools.research import atlas_index
+        pages, errors = atlas_index.render(None, None, None)
+        self.assertEqual(errors, [])
+        committed = (ROOT / atlas.JOINS).read_text().splitlines()
+        counts = pages[atlas.JOINS].split('## The counts\n', 1)[1].split('\n## ', 1)[0].splitlines()
+        for label in ('Wisdoms with no law', 'Teachings with no counterpart', 'Texts owed', 'Probable duplicates (saying pairs)'):
+            row, = [line for line in counts if line.startswith(f'| {label} |')]
+            self.assertRegex(row.split('|')[2].strip(), r'^\d[\d,]*$')
+            self.assertEqual(committed.count(row), 1)
+
+
 class PageSizeTests(unittest.TestCase):
     """The atlas's Markdown pages as they stand in this checkout, each within what GitHub shows."""
 

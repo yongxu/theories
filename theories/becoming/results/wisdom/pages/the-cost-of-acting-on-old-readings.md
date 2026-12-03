@@ -17,7 +17,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/syncretic/lushi-chunqiu
 
 - <span lang="lzh-Hant">凡先王之法，有要於時也，時不與法俱至。</span>  
-  呂氏春秋, 慎大覽, 察今, 卷十五, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-laws-and-time`, independent line 346
+  呂氏春秋, 慎大覽, 察今, 卷十五, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-laws-and-time`, independent line s-chinese-lushi-laws-and-time
   - **scope** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): Step 4: the former kings' laws fitted their time and the time does not come with the law: the theme law's point that an act fixed once loses its fit when the course moves (d > 0), stated for laws of state, without the condition for when a rule serves everywhere or the three ways, and with nothing added. Version 2 takes the law's point as everything its statement asserts, so scope, not agreement, as round 2's blind reader read. Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); relation as round 2's blind reader (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader
 
@@ -28,7 +28,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/confucian/mencian
 
 - <span lang="lzh-Hans">子莫‘执中’，执中为近之。执中无权，犹执一也。所恶执一者，为其贼道也，举一而废百也。</span>  
-  《孟子·尽心上》, 7A26, c. 300 BCE; stored, verbatim; saying `s-chinese-mengzi-7a26-zhizhong-wuquan`, independent line 2
+  《孟子·尽心上》, 7A26, c. 300 BCE; stored, verbatim; saying `s-chinese-mengzi-7a26-zhizhong-wuquan`, independent line s-chinese-mengzi-7a26-zhizhong-wuquan
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">Zimo holds the middle, and holding the middle is nearer. But holding the middle without weighing is like holding to one point. What is hateful in holding to one point is that it robs the Way: it lifts up one and discards a hundred.</span>
   - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 执中无权. — Step 2: holding a middle without weighing is holding one point, which lifts one and discards a hundred: a fixed act failing what moves, part of initial_reading_margin_iff (a fixed act keeps a margin on every course moving at most d per step only when d = 0), there over positions rather than times. What remains is an evaluation: it is hated because it injures the way. Step 3: adds, denies nothing: divergence. Earlier marked scope; the second reader read agreement. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader
@@ -36,7 +36,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/confucian/zhongyong
 
 - <span lang="lzh-Hant">君子中庸，小人反中庸。君子之中庸也，君子而時中；小人之中庸也，小人而無忌憚也。</span>  
-  《中庸》, 第二章, c. 3rd c. BCE; stored, verbatim; saying `s-chinese-zhongyong-shizhong`, independent line 3
+  《中庸》, 第二章, c. 3rd c. BCE; stored, verbatim; saying `s-chinese-zhongyong-shizhong`, independent line s-chinese-zhongyong-shizhong
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">The noble person keeps the mean; the petty person goes against it. The noble person&#x27;s mean is being timely in the mean; the petty person&#x27;s is having no restraint.</span>
   - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 时中. — Step 2: 时中, the mean that moves with the time, is part of the law that an act must move with the course (late_reading_margin_iff, a case of ReadingAge's drift-times-age law). What remains is a contrast of bearers and virtue: the gentleman keeps the mean in time, the petty man is without restraint. Step 3: adds, denies nothing: divergence. Earlier marked scope, as the second reader judged. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader
@@ -44,6 +44,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/statecraft/qingzhong
 
 - <span lang="lzh-Hant">輕重無數。物發而應之，聞聲而乘之。</span>  
-  管子, 輕重甲 80, opening reply, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-qingzhong-no-fixed-calculation`, independent line 336
+  管子, 輕重甲 80, opening reply, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-qingzhong-no-fixed-calculation`, independent line s-chinese-guanzi-qingzhong-no-fixed-calculation
   - **divergence**: The Guanzi denies a fixed calculation for qingzhong and counsels response to developments as they are heard. — The law gives what is lost by acting on old readings; the Guanzi gives a practice, responding at once to what arises, justified by the claim before it that there is no fixed number. The practice and its use in the ruler's interest are the text's; the law does not demand it, and it does not say that responding at once suffices to manage prices. Version 7 re-read r-ur3-10: The age bound quantifies worst-case error from delayed noiseless observations, while neither that bound nor the cases in which older noisy readings help decides the advice to respond as affairs arise. (read by UR-L11 (Claude Opus))
   - not read by a second reader

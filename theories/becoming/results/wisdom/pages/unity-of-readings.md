@@ -21,18 +21,18 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/platonic
 
 - <span lang="grc-Grek">πάντων χρημάτων μέτρον ἄνθρωπον εἶναι</span>  
-  Plato, Theaetetus, 151e–152c, 4th century BCE; stored, verbatim; saying `s-greek-plato-measure`, independent line 430
+  Plato, Theaetetus, 151e–152c, 4th century BCE; stored, verbatim; saying `s-greek-plato-measure`, independent line s-greek-plato-dissenter
   - **divergence**: Socrates reports Protagoras' human measure doctrine and explains it through the same wind feeling cold to one person and otherwise to another. — The sentence reports Protagoras' view through Plato's testimony. The record proves that claims read with their contexts are the relata of one world (law 0) and that a context-free description exists just where the readings glue, which they do for standing and exchange with the rest counted (law 2) and do not for what quantum measurements show. The saying asserts, for all things, that what is is what appears to each; the record neither proves that nor proves its negation, since it does not define truth or appearance. The record adds the condition, gluing, under which readings in context give one reading free of context. Version 7 re-read r-ur3-06: Recording each appearance with its context permits both reports in one world, while Protagoras as interpreted by Socrates makes the appearance authoritative about how things are for each person. (read by UR-L07 (Claude Opus))
   - not read by a second reader
 
 #### greek/presocratic/heraclitean
 
 - <span lang="grc-Grek">λόγον</span>  
-  Heraclitus, Fragments, DK 22 B1 (the logos and the ambiguity of “always”), c. 500 BCE; cited; saying `s-greek-heraclitus-b1`, independent line 403
+  Heraclitus, Fragments, DK 22 B1 (the logos and the ambiguity of “always”), c. 500 BCE; cited; saying `s-greek-heraclitus-b1`, independent line s-greek-aristotle-heraclitus-punctuation
   - **divergence**: DK B1, the accusative logos in the clause that all things come to pass according to this account. — The record proves that every world, the rest counted, is a run of one law of exchange; Heraclitus' all things coming to be according to one account meets that matter. The saying adds a particular account (this logos, which he sets out), that it is always (the word's attachment is ambiguous, as Aristotle noted), and that people fail to grasp it even after hearing; the record proves none of these and denies none. It also does not claim that the law of exchange is the logos Heraclitus meant. Version 7 re-read r-ur3-07: Counting residual exchange represents every world under one exchange law, while identification with the particular account Heraclitus expounds goes beyond that representation, independently of where “always” attaches in the opening clause. (read by UR-L07 (Claude Opus))
   - not read by a second reader
 - <span lang="grc-Grek">ἓν πάντα</span>  
-  Heraclitus, Fragments, DK 22 B50 (hearing that all things are one), c. 500 BCE; cited; saying `s-greek-heraclitus-b50`, independent line 405
+  Heraclitus, Fragments, DK 22 B50 (hearing that all things are one), c. 500 BCE; cited; saying `s-greek-heraclitus-b50`, independent line s-greek-heraclitus-b50
   - **divergence**: DK B50, the content assented to, that all things are one, distinguished from Heraclitus’ commendation of assent. — A name of praise is not entailed by the dynamics. The record proves that readings in context are relata of one world, and that a context-free description exists only where they glue (it does not for quantum measurements); the saying's all things are one goes beyond that, and the logos it asks us to hear is a notion no law defines. Version 7 re-read r-ur3-07: The construction gathers distinct contextual relata into one world without a context-free assignment, leaving open how far the fragment’s oneness means belonging to a whole or a stronger unity. (read by UR-L07 (Claude Opus))
   - **checked** by a second reader
 
@@ -41,11 +41,11 @@ An independent line counts sayings that come from one another (translation, comm
 #### japanese/nishida/pure-experience
 
 - <span lang="jpn-Jpan">個人あって経験あるにあらず、経験あって個人あるのである</span>  
-  Nishida Kitarō, 善の研究 (An Inquiry into the Good), First preface, account of the starting point of the inquiry, 1911; stored, verbatim; saying `s-japanese-nishida-individual-from-experience`, independent line 746
+  Nishida Kitarō, 善の研究 (An Inquiry into the Good), First preface, account of the starting point of the inquiry, 1911; stored, verbatim; saying `s-japanese-nishida-individual-from-experience`, independent line s-japanese-nishida-individual-from-experience
   - **divergence**: The dependence of the experiencing individual on experience. — Nishida gives experience priority. The theorem puts indexed readings in one world without deriving the individual who reads. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
 - <span lang="jpn-Jpan">未だ主もなく客もない、知識とその対象とが全く合一している。</span>  
-  Nishida Kitarō, 善の研究 (An Inquiry into the Good), I.1, 純粋経験, opening paragraph, 1911; stored, verbatim; saying `s-japanese-nishida-pure-experience`, independent line 746
+  Nishida Kitarō, 善の研究 (An Inquiry into the Good), I.1, 純粋経験, opening paragraph, 1911; stored, verbatim; saying `s-japanese-nishida-pure-experience`, independent line s-japanese-nishida-individual-from-experience
   - **divergence**: Experience before a subject and an object have been distinguished. — Nishida describes what it is like to perceive. The formal construction begins with a context, a claim and a value already available. (read by WT-unopened (Codex astra ultra))
   - **checked** by a second reader
 
@@ -54,6 +54,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/islamic/sufi
 
 - <span lang="arb-Arab" dir="rtl">وإن قلت بالأمرين كنت مسدداً</span>  
-  Ibn ʿArabī, Fuṣūṣ al-ḥikam, Wisdom of Noah, I.70, 13th century CE; cited; saying `s-abrahamic-arabi-noah`, independent line 212
+  Ibn ʿArabī, Fuṣūṣ al-ḥikam, Wisdom of Noah, I.70, 13th century CE; cited; saying `s-abrahamic-arabi-noah`, independent line s-abrahamic-arabi-noah
   - **divergence**: If you affirm both, you will be rightly guided. — The packet's own text was read; the source page at the packet's URL refused the fetch (403) and no stored edition holds the Fuṣūṣ, so the preceding lines were taken from the first reader's report. Every claim concerns how God is to be spoken of. Searched for laws of two readings held together or of one reading whichever model holds (one-reading-whichever-model-holds, unity-of-readings, process-and-frame-as-readings): their matter is readings of one unfolding, not incomparability and likeness of God. Version 7 re-read r-ur3-04: The packet preserves the short Arabic conditional while its two referents come from the earlier reading, and contextual descriptions that glue do not decide this theological judgment. Blind read: The Noah verse commends holding both descriptions of God, conventionally transcendence and likeness. The quoted line leaves «both» anaphoric. Indexing two readings in one world does not certify their theological truth or commend affirming them. It also does not require the readings to glue. Decision: A theological commendation and the compatibility of two descriptions are distinct readings of the short conditional. Gluing contextual readings bears only on the latter; the missing antecedent limits the comparison. (read by UR-L04 (Claude Opus))
   - relation adopted from the second reader by the link's owner (The Noah verse commends holding both descriptions of God, conventionally transcendence and likeness. The quoted line leaves «both» anaphoric. Indexing two readings in one world does not certify their theological truth or commend affirming them. It also does not require the readings to glue.)

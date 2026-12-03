@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/correlative/five-powers
 
 - <span lang="lzh-Hant">五德轉移，治各有宜，而符應若茲。</span>  
-  史記, 卷七十四 孟子荀卿列傳, account of Zou Yan, c. 100 BCE, reporting 3rd-century BCE teaching; stored, verbatim; saying `s-chinese-shiji-zouyan-five-powers`, independent line 351
+  史記, 卷七十四 孟子荀卿列傳, account of Zou Yan, c. 100 BCE, reporting 3rd-century BCE teaching; stored, verbatim; saying `s-chinese-shiji-zouyan-five-powers`, independent line s-chinese-shiji-zouyan-five-powers
   - **scope**: A reported fit between cosmic powers and corresponding governments. — Sima Qian attributes a doctrine to Zou Yan. A dynamical regularity alone leaves the authority of a policy open. (read by WT-chinese-beyond (Codex astra ultra))
   - second reader reads it as **contrary-reading** (disagree): 'The five powers revolve and each order of rule has what is fitting' reads what is fitting in government off the cosmic cycle, against the law.
 
@@ -32,75 +32,75 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/brahmanical/bhagavad-gita
 
 - <span lang="san-Latn">tasmād asaktaḥ satataṃ kāryaṃ karma samācara</span>  
-  Bhagavad Gītā, 3.19, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-act-unattached`, independent line 560
+  Bhagavad Gītā, 3.19, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-act-unattached`, independent line s-indian-gita-act-unattached
   - **divergence**: Bhagavadgītā 3.19, Kṛṣṇa’s injunction to perform the work that ought to be done continually and without attachment. — The source adds a command, a practice justified by its promised outcome (the highest), and the notion of attachment, which no law defines. The record reaches this only as a statement about dynamics that never entails such a duty. Sibling saying s-indian-gita-fruit was read as divergence against the-move-alone-underdetermines. Version 7 re-read r-ur3-07: Kṛṣṇa urges a practice and separately grounds it in attaining the highest, while the evaluative independence theorem supplies neither the obligation nor the promised attainment. (read by UR-L08 (Claude Opus))
   - not read by a second reader
 - <span lang="san-Latn">paricaryātmakaṃ karma śūdrasyāpi svabhāvajam</span>  
-  Bhagavad Gītā, 18.41–44, close of 18.44, c. 200 BCE–200 CE; cited; saying `s-indian-gita-assigned-service`, independent line 563
+  Bhagavad Gītā, 18.41–44, close of 18.44, c. 200 BCE–200 CE; cited; saying `s-indian-gita-assigned-service`, independent line s-indian-gita-assigned-service
   - **divergence**: Varṇa as the content assigned to duty. — The passage identifies service as the śūdra’s assigned work. A universal assignment of obligations cannot be extracted from a value-independent dynamics. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves dynamics do not entail assigned obligations and does not refute a varṇa-duty claim (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - **checked** by a second reader
 - <span lang="san-Latn">yathecchasi tathā kuru</span>  
-  Bhagavad Gītā, 18.63, last words, c. 200 BCE–200 CE; cited; saying `s-indian-gita-choose`, independent line 570
+  Bhagavad Gītā, 18.63, last words, c. 200 BCE–200 CE; cited; saying `s-indian-gita-choose`, independent line s-indian-gita-choose
   - **divergence**: Bhagavadgītā 18.63, Kṛṣṇa leaves action to Arjuna’s wish after reflection on the teaching. — The source gives a permission, a practice (reflect, then choose), and leaves the act to the hearer. The record proves that a dynamics-only statement entails no target that does not hold for every parameter; it proves nothing about a hearer choosing, so the two are kept side by side. Version 7 re-read r-ur3-07: The instruction grants the hearer discretion and does not claim that a dynamics-only description logically guarantees his freedom or vindicates the outcome he chooses. (read by UR-L08 (Claude Opus))
   - not read by a second reader
 - <span lang="san-Latn">mayi sarvāṇi karmāṇi saṃnyasyādhyātmacetasā</span>  
-  Bhagavad Gītā, 3.30, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-dedicate`, independent line 560
+  Bhagavad Gītā, 3.30, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-dedicate`, independent line s-indian-gita-act-unattached
   - **divergence**: Bhagavadgītā 3.30, the renunciation of acts to Kṛṣṇa qualifies his instruction to Arjuna. — The source adds a command, a practice, and an addressee to whom acts are surrendered; no law models surrendering acts to a person. The record only says no dynamics-only statement entails a duty; it neither grounds nor denies this one. Version 7 re-read r-ur3-07: The verse prescribes a manner of acting in relation to a particular divine recipient, while the independence theorem gives a condition for failure of entailment and leaves that religious commitment open. (read by UR-L08 (Claude Opus))
   - not read by a second reader
 - <span lang="san-Latn">ātmaupamyena sarvatra samaṃ paśyati yorjuna</span>  
-  Bhagavad Gītā, 6.30–32, opening of 6.32, c. 200 BCE–200 CE; cited; saying `s-indian-gita-likeness`, independent line 567
+  Bhagavad Gītā, 6.30–32, opening of 6.32, c. 200 BCE–200 CE; cited; saying `s-indian-gita-likeness`, independent line s-indian-gita-likeness
   - **divergence**: Another’s pleasure and pain judged by analogy with oneself. — Analogy with one's own experience gives a distinct route to wider concern. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="san-Latn">parasparaṃ bhāvayantaḥ</span>  
-  Bhagavad Gītā, 3.10–13, words of 3.11, c. 200 BCE–200 CE; cited; saying `s-indian-gita-offering`, independent line 556
+  Bhagavad Gītā, 3.10–13, words of 3.11, c. 200 BCE–200 CE; cited; saying `s-indian-gita-offering`, independent line s-indian-gita-example
   - **divergence**: A divine gift grounds an obligation to give back. — Sacred obligation supplies the normative premise for an act which the dependence cycle alone cannot require. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves dynamics alone do not entail obligations and does not refute a sacred duty of reciprocal offering (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner ('Nourishing one another' is the creator's injunction to reciprocal sacrifice with the promise of the highest good, which the law does not carry, though it sits near the law's dependence-drawn scope.)
 - <span lang="san-Latn">svadharme nidhanaṃ śreyaḥ</span>  
-  Bhagavad Gītā, 3.35, excerpt, c. 200 BCE–200 CE; cited; saying `s-indian-gita-own-duty`, independent line 562
+  Bhagavad Gītā, 3.35, excerpt, c. 200 BCE–200 CE; cited; saying `s-indian-gita-own-duty`, independent line s-indian-gita-own-duty
   - **divergence**: The authority of one’s own duty. — The verse supplies the duty under which action is to be assessed. The independence result gives no such ordering of actions. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal leaves action orderings open and does not refute the normative authority of svadharma (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner ('Better death in one's own duty' asserts a norm of station the law does not carry; this verse does not derive it from nature.)
 - <span lang="san-Latn">sarvabhūtastham ātmānaṃ sarvabhūtāni cātmani</span>  
-  Bhagavad Gītā, 6.29, first half, c. 200 BCE–200 CE; cited; saying `s-indian-gita-self-in-all`, independent line 567
+  Bhagavad Gītā, 6.29, first half, c. 200 BCE–200 CE; cited; saying `s-indian-gita-self-in-all`, independent line s-indian-gita-likeness
   - **divergence**: Seeing beings in the self and the self in beings. — The verse grounds equal vision in a way of seeing. The independence theorem leaves the ground of concern open. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="san-Latn">dharmyād dhi yuddhāc chreyonyat kṣatriyasya na
 vidyate</span>  
-  Bhagavad Gītā, 2.31–37, second half of 2.31, c. 200 BCE–200 CE; cited; saying `s-indian-gita-warrior-duty`, independent line 566
+  Bhagavad Gītā, 2.31–37, second half of 2.31, c. 200 BCE–200 CE; cited; saying `s-indian-gita-warrior-duty`, independent line s-indian-gita-warrior-duty
   - **divergence**: Bhagavadgītā 2.31, Kṛṣṇa’s ranking for a warrior of conflict undertaken in accord with dharma. — The source asserts a value and a duty tied to varṇa; it does not claim that the dynamics entail them. The record proves that a statement reading only the dynamics entails a target only where the target holds for every parameter, so it neither yields nor denies this ranking. Same reading as the registry's worked case of Luke's neighbour. Version 7 re-read r-ur3-07: The verse takes a station-specific duty as its standard of better, while a satisfiable parameter-independent law with a counter-parameter cannot establish that ranking. (read by UR-L08 (Claude Opus))
   - not read by a second reader
 
 #### indian/jain
 
 - <span lang="san-Latn">pramattayogāt prāṇavyaparopaṇaṃ hiṃsā</span>  
-  Tattvārthasūtra, 7.13, c. 2nd–5th century CE; cited; saying `s-indian-ts-harm`, independent line 581
+  Tattvārthasūtra, 7.13, c. 2nd–5th century CE; cited; saying `s-indian-ts-harm`, independent line s-indian-ts-harm
   - **divergence**: Injury through carelessness. — The text makes injury answerable to a vow, which requires an ethical premise. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves parameter-independent dynamics do not entail ethical premises and does not refute defining injury answerable to a vow (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner (Defining harm as severing vitalities through careless activity makes harm turn on the agent's state, a definition the law does not carry.)
 - <span lang="san-Latn">māraṇantikīṃ saṃlekhanāṃ joṣitā</span>  
-  Tattvārthasūtra, 7.19–22, sūtra 22, c. 2nd–5th century CE; cited; saying `s-indian-ts-last-vow`, independent line 581
+  Tattvārthasūtra, 7.19–22, sūtra 22, c. 2nd–5th century CE; cited; saying `s-indian-ts-last-vow`, independent line s-indian-ts-harm
   - **divergence**: Tattvārthasūtra 7.22, the final undertaking in the cited householder’s vows. — The source sets out a demanded practice at the end of life. It makes no claim that the dynamics entail it, so the record bears on it only as a statement that entails no such practice. Sibling vows (s-indian-ts-vows and others) were read as contrary-reading against this record by row WT, where the report read the vows as claimed to bind; this sūtra alone states the practice without that claim. Version 7 re-read r-ur3-07: The vow specifies a religious commitment for a particular circumstance, without asserting that the physical circumstances alone entail an obligation. (read by UR-L08 (Claude Opus))
   - not read by a second reader
 - <span lang="san-Latn">pr̥thivyambuvanaspatayaḥ sthāvarāḥ</span>  
-  Tattvārthasūtra, 2.13, earth-bodied and other living beings, c. 2nd–5th century CE; cited; saying `s-indian-ts-life`, independent line 579
+  Tattvārthasūtra, 2.13, earth-bodied and other living beings, c. 2nd–5th century CE; cited; saying `s-indian-ts-life`, independent line s-indian-ts-life
   - **divergence**: Extension of the vow to life with limited capacities. — The classification includes forms of life easily overlooked. The Jain vow supplies the obligation to protect them independently of any returning effect. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal neither entails nor refutes extending a protective vow to stationary life forms (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner (The sutra only classifies earth, water and plant bodies as immobile living beings; the extension of the vow is not in the line, so it diverges from the law rather than reading against it.)
 - <span lang="san-Latn">mūrchhā parigrahaḥ</span>  
-  Tattvārthasūtra, 7.17, c. 2nd–5th century CE; cited; saying `s-indian-ts-possession`, independent line 581
+  Tattvārthasūtra, 7.17, c. 2nd–5th century CE; cited; saying `s-indian-ts-possession`, independent line s-indian-ts-harm
   - **divergence**: Attachment as possession. — Aparigraha governs one's relation to possessions even when holding them has no harmful effect in a given dynamics. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal leaves normative vows open and does not refute governing attachment/possession under aparigraha (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner ('Possession is attachment' locates possession in the inner clinging, which the law does not carry.)
 - <span lang="san-Latn">deśasarvato&#x27;ṇumahatī</span>  
-  Tattvārthasūtra, 7.1–2, sūtra 2, c. 2nd–5th century CE; cited; saying `s-indian-ts-vows`, independent line 581
+  Tattvārthasūtra, 7.1–2, sūtra 2, c. 2nd–5th century CE; cited; saying `s-indian-ts-vows`, independent line s-indian-ts-harm
   - **divergence**: Limited and complete vows. — The text sets different extents for binding obligations. A law independent of ethical appraisal cannot determine the extent of a vow. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves parameter-independent dynamics do not entail ethical obligations or vows (Independent.not_entails) and does not refute a Jain vow or its extent (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - **checked** by a second reader
 
 #### indian/lokayata/doxography
 
 - <span lang="san-Latn">yāvajjīvaṃ sukhaṃ jīven nāsti mṛtyor agocaraḥ/ bhasmībhūtasya dehasya punar āgamanaṃ kutaḥ//</span>  
-  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-enjoyment`, independent line 618
+  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-enjoyment`, independent line s-indian-madhava-enjoyment
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
   - **divergence**: Enjoyment during this embodied life is the proposed end. — The passage supplies an end one can value. The dynamics alone do not select an end. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves dynamics alone do not select ends and does not refute proposing embodied enjoyment as an end (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner (Judged from the fragment and the located passage: pleasure as man's end, to be taken despite the pain mixed with it, is asserted, not derived from a dynamics-only statement, and the law does not carry it.)
 - <span lang="san-Latn">yāvajjīvaṃ sukhaṃ jīven nāsti mṛtyor agocaraḥ/ bhasmībhūtasya dehasya punar āgamanaṃ kutaḥ//</span>  
-  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-enjoyment`, independent line 618
+  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-enjoyment`, independent line s-indian-madhava-enjoyment
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
   - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): Meets the record's consequence that a satisfiable law reading only the dynamics entails an evaluative target only where the target holds under every valuation; the saying asserts such a target, enjoyment as the end, without itself claiming the dynamics entail it. — A link of its own, as version 3's step 1 gives a law that speaks to the saying more exactly. Read in its verse (Cowell and Gough, chapter I, the opening verse, not where the stored locator puts it): 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' Step 1: evaluative-independence-universal speaks to it, whether a law of the dynamics alone entails an evaluative target. Step 3, under version 5: the saying is an imperative asserting a value and demanding a practice; death's finality is offered in the verse as its ground, but the saying does not itself claim the dynamics entail the imperative, so the law, which proves that no such target is entailed, does not prove the saying's negation: divergence. Row DT first read it as contrary-reading (a course of action read off death's finality); round 6's reader agreed, not blind; round 7's blind reader (r-ws-second-reader-round-7-2026-11-30) read divergence at step 3 under version 5's rule that a norm read off the dynamics is contrary only where the saying itself claims the entailment, and its relation is taken. (read by Claude (row DT), 30 Nov 2026, after round 4's blind reader (r-ws-second-reader-round-4-2026-11-30); relation as round 7's blind reader (r-ws-second-reader-round-7-2026-11-30))
   - relation adopted from the second reader by the link's owner (Sarvadarśanasaṃgraha I, in Cowell and Gough's translation. The words 'live joyously' occur once, in the opening verse that the majority hold as a refrain: 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' They do not occur in the reply about pleasure mixed with pain that the locator names. The saying is 'While life is yours, live joyously': an imperative, asserting a value (enjoyment as the end) and demanding a practice. The ground (death ends all, with no return) is another claim of the verse, so the practice is justified by a principle that stands outside the quoted words. Step 1: evaluative-independence-universal speaks to it: whether a law of the dynamics alone entails an evaluative target. Step 3: a value or a demanded practice is never entailed (not_entails). A contrary-reading would need the saying itself to claim that the dynamics entail it. The clause does not, although the verse offers the dynamics as its ground. The law proves that a satisfiable dynamics-only law entails a target only where the target holds universally; that bears on the verse's ground, not on the imperative. Divergence.)
@@ -108,42 +108,42 @@ vidyate</span>
 #### indian/mimamsa
 
 - <span lang="san-Latn">virodhe tv anapekṣaṃ syāt, asati hy anumānam</span>  
-  Mīmāṃsāsūtra, 1.3.2–4, ruling in 1.3.3, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-custom`, independent line 606
+  Mīmāṃsāsūtra, 1.3.2–4, ruling in 1.3.3, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-custom`, independent line s-indian-mimamsa-custom
   - **divergence**: Defeasible inference from custom. — An explicit contrary prescription defeats an inference to an unwritten one. The authority comes from the text. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal does not adjudicate normative priority between explicit Vedic text and custom (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - **checked** by a second reader
 - <span lang="san-Latn">codanālakṣaṇo &#x27;rtho dharmaḥ</span>  
-  Mīmāṃsāsūtra, 1.1.2, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-injunction`, independent line 606
+  Mīmāṃsāsūtra, 1.1.2, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-injunction`, independent line s-indian-mimamsa-custom
   - **divergence**: Vedic injunction discloses obligation. — The source treats the prescription as a means of knowing dharma. The formal result leaves values open once dynamics are given. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves parameter-independent dynamics do not entail duties and does not refute Vedic injunction as disclosing dharma (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - second reader reads it as **scope** (disagree): Defining dharma as the good known by injunction separates what is to be done from what is otherwise known, matching the law's evaluative independence within the frame of Vedic injunction.
 - <span lang="san-Latn">athāto dharmajijñāsā</span>  
-  Mīmāṃsāsūtra, 1.1.1, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-inquiry`, independent line 605
+  Mīmāṃsāsūtra, 1.1.1, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-inquiry`, independent line s-indian-mimamsa-inquiry
   - **divergence**: Inquiry into obligation. — The opening announces the question the next sūtra answers through injunction. Dynamics alone cannot decide the obligations being investigated. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal leaves normative inquiry open and does not refute Mīmāṃsā's inquiry into dharma (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner ('Now, therefore, the inquiry into dharma' opens an inquiry and states nothing the law carries.)
 - <span lang="san-Latn">vidyamānopalaṃbhanatvāt</span>  
-  Mīmāṃsāsūtra, 1.1.4, excerpt, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-perception`, independent line 607
+  Mīmāṃsāsūtra, 1.1.4, excerpt, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-perception`, independent line s-indian-mimamsa-perception
   - **divergence**: What present perception can disclose. — Dharma’s warrant must go beyond seeing what presently exists. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal leaves normative epistemology open and does not refute Mīmāṃsā's claim that perception of what presently exists cannot ground dharma (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - second reader reads it as **agreement** (disagree): Perception is no means to dharma 'because it apprehends what is present': knowing what is does not reach what is to be done, which is what the law states.
 - <span lang="san-Latn">autpattikas tu śabdasyārthena saṃbandhas</span>  
-  Mīmāṃsāsūtra, 1.1.5, excerpt, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-word`, independent line 608
+  Mīmāṃsāsūtra, 1.1.5, excerpt, late first millennium BCE, dating disputed; cited; saying `s-indian-mimamsa-word`, independent line s-indian-mimamsa-teachers
   - **divergence**: An original connection between word and meaning. — The argument gives Vedic speech an authority independent of an individual's preference. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves dynamics do not entail obligations and does not refute Vedic word-meaning authority for dharma (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner (An inborn relation of word to meaning, making instruction valid for what is not perceived, is a theory of the word the law does not carry.)
 - <span lang="san-Latn">codaneti kriyāyāḥ pravartakaṃ vacanam āhuḥ</span>  
-  Śabara, Śābarabhāṣya, Śābarabhāṣya on 1.1.2, definition, c. 5th–6th century CE; cited; saying `s-indian-sabara-injunction`, independent line 606
+  Śabara, Śābarabhāṣya, Śābarabhāṣya on 1.1.2, definition, c. 5th–6th century CE; cited; saying `s-indian-sabara-injunction`, independent line s-indian-mimamsa-custom
   - **divergence**: How an injunction moves one to act. — The distinction between a duty and a means to an already desired end supplies an independent ground for action. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal leaves normative grounds open and does not refute an injunction impelling action independently of desired ends (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner (Defining injunction as the statement that impels action is a gloss on a speech act the law does not carry.)
 - <span lang="san-Latn">audumbarīṃ spṛṣṭvodgāyed iti śrutyā viruddham</span>  
-  Śabara, Śābarabhāṣya, Śābarabhāṣya on 1.3.3, ritual post example, c. 5th–6th century CE; cited; saying `s-indian-sabara-post`, independent line 606
+  Śabara, Śābarabhāṣya, Śābarabhāṣya on 1.3.3, ritual post example, c. 5th–6th century CE; cited; saying `s-indian-sabara-post`, independent line s-indian-mimamsa-custom
   - **divergence**: Conflict of custom and a stated prescription. — Wrapping the post can prevent the touch that the explicit prescription requires. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal neither proves nor refutes ritual prescription overriding custom (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner (The udumbara post example shows a remembered rule overruled by a Vedic one, a ranking of normative sources the law does not carry.)
 
 #### indian/upanishadic
 
 - <span lang="san-Latn">tatra ko mohaḥ kaḥ śoka ekatvam anupaśyataḥ</span>  
-  Īśā Upaniṣad, 7, excerpt, first millennium BCE, dating disputed; cited; saying `s-indian-isa-one`, independent line 555
+  Īśā Upaniṣad, 7, excerpt, first millennium BCE, dating disputed; cited; saying `s-indian-isa-one`, independent line s-indian-isa-one
   - **divergence**: Seeing oneness and the end of grief. — The source gives recognition of unity ethical and affective force. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="san-Latn">sarvabhūteṣu cātmānaṃ tato na vijugupsate</span>  
-  Īśā Upaniṣad, 6, excerpt, first millennium BCE, dating disputed; cited; saying `s-indian-isa-self-in-all`, independent line 555
+  Īśā Upaniṣad, 6, excerpt, first millennium BCE, dating disputed; cited; saying `s-indian-isa-self-in-all`, independent line s-indian-isa-one
   - **divergence**: Concern through seeing the self in all. — The passage supplies a spiritual ground for concern that a parameter-independent dynamics leaves open. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
 
@@ -152,31 +152,31 @@ vidyate</span>
 #### abrahamic/hebrew-bible/prophets
 
 - <span lang="hbo-Hebr" dir="rtl">וְיִגַּ֥ל כַּמַּ֖יִם מִשְׁפָּ֑ט וּצְדָקָ֖ה כְּנַ֥חַל אֵיתָֽן׃</span>  
-  Amos, 5:21–24, 8th century BCE (prophetic activity); stored, verbatim; saying `s-abrahamic-amos-justice`, independent line 172
+  Amos, 5:21–24, 8th century BCE (prophetic activity); stored, verbatim; saying `s-abrahamic-amos-justice`, independent line s-abrahamic-amos-justice
   - **divergence**: The ground for requiring justice. — Amos gives God’s verdict on worship amid injustice. The theorem shows why an otherwise valuation-independent description cannot entail this verdict. [v7 re-read WS2: Under v7 Step 3, Amos’s divine verdict and demand for justice are neither entailed nor refuted by evaluative-independence-universal (Independent.not_entails shows parameter-independent laws do not entail an evaluative target without ruling out divine commands), so this is divergence.]. (read by WT-abrahamic (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - **checked** by a second reader
 - <span lang="hbo-Hebr" dir="rtl">כִּ֛י חֶ֥סֶד חָפַ֖צְתִּי וְלֹא־זָ֑בַח וְדַ֥עַת אֱלֹהִ֖ים מֵעֹלֽוֹת׃</span>  
-  Hosea, 6:6, 8th century BCE (prophetic activity); stored, verbatim; saying `s-abrahamic-hosea-mercy`, independent line 185
+  Hosea, 6:6, 8th century BCE (prophetic activity); stored, verbatim; saying `s-abrahamic-hosea-mercy`, independent line s-abrahamic-hosea-mercy
   - **divergence**: "For I desire steadfast love, not sacrifice, and knowledge of God more than burnt offerings" (6:6): a ranking of what God values, steadfast love over offerings. It meets the law's matter, what a statement that does not vary with the valuation can entail of a valuation's target. — Hosea asserts a value and grounds it in God's desire. The law proves that a satisfiable statement invariant under the valuation, with a rival valuation at the same dynamics, does not entail such a target; it neither states nor denies Hosea's ranking. The account adds that a count of offerings alone cannot settle the ranking; Hosea supplies the ranking and the one whose desire it is. Version 7 re-read r-ur3-02: Hosea gives the speaker’s preference for steadfast love and knowledge of God, whereas the independence theorem leaves different preferences possible at the same dynamics when its rival-valuation premise holds. (read by UR-L02 (Claude Opus))
   - not read by a second reader
 - <span lang="hbo-Hebr" dir="rtl">שִׁפְט֣וּ יָת֔וֹם רִ֖יבוּ אַלְמָנָֽה׃</span>  
-  Isaiah, 1:13–17, 8th century BCE and later transmission; stored, verbatim; saying `s-abrahamic-isa-orphan-widow`, independent line 173
+  Isaiah, 1:13–17, 8th century BCE and later transmission; stored, verbatim; saying `s-abrahamic-isa-orphan-widow`, independent line s-abrahamic-isa-orphan-widow
   - **divergence**: Divine demand to hear people who are wronged. — Isaiah names the widow and the orphan. A census of offerings leaves their treatment and the duty to hear them open. [v7 re-read WS2: Under v7 Step 3, Isaiah’s divine command and duty to defend the orphan and widow are neither proved nor refuted by evaluative-independence-universal (Independent.not_entails leaves duties open rather than denying them), so this is divergence.]. (read by WT-abrahamic (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - **checked** by a second reader
 - <span lang="hbo-Hebr" dir="rtl">וַֽאֲנִי֙ לֹ֣א אָח֔וּס עַל־נִינְוֵ֖ה הָעִ֣יר הַגְּדוֹלָ֑ה</span>  
-  Jonah, 4:10–11, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-jonah-cattle`, independent line 192
+  Jonah, 4:10–11, first millennium BCE (composition and transmission); stored, verbatim through `sefaria` at `exact`; saying `s-abrahamic-jonah-cattle`, independent line s-abrahamic-jonah-cattle
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">and should not I have pity on Nineveh, that great city</span>
   - **divergence**: "And should I not have pity on Nineveh, that great city, in which there are more than a hundred and twenty thousand persons who do not know their right hand from their left, and much cattle?" (4:11), set against Jonah's pity for the plant he did not labour for (4:10): God's valuation of the city's people and beasts, argued from how many they are and from the plant Jonah valued. It meets the law's matter, what a statement not varying with the valuation can entail of a valuation's target. — The question asserts a valuation (pity owed to the many, beasts included) and argues it a fortiori from Jonah's own. The law proves that a satisfiable dynamics-only statement with a rival valuation at the same dynamics does not entail such a target, and so neither proves nor denies God's pity. The source adds the count of those who would bear the loss and their not knowing right from left; the account adds that the count alone, as a description, carries the valuation only under a further premise of valuation. Version 7 re-read r-ur3-02: In the cited dialogue God appeals to Jonah’s own pity for a plant in defending pity for Nineveh, so the argument already has an evaluative premise before it mentions the city’s people and animals. (read by UR-L02 (Claude Opus))
   - not read by a second reader
 - <span lang="hbo-Hebr" dir="rtl">וּמָֽה־יְהֹוָ֞ה דּוֹרֵ֣שׁ מִמְּךָ֗ כִּ֣י אִם־עֲשׂ֤וֹת מִשְׁפָּט֙ וְאַ֣הֲבַת חֶ֔סֶד וְהַצְנֵ֥עַ לֶ֖כֶת עִם־אֱלֹהֶֽיךָ׃</span>  
-  Micah, 6:6–8, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-micah-requires`, independent line 186
+  Micah, 6:6–8, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-micah-requires`, independent line s-abrahamic-micah-requires
   - **divergence**: "He has told you, O man, what is good, and what does the LORD require of you but to do justice, to love kindness and to walk humbly with your God" (6:8), after the questions whether the LORD will be pleased with thousands of rams, rivers of oil or a firstborn (6:6-7): what is good and required, grounded in its having been told, set against any count of offerings. It meets the law's matter, what a valuation-invariant statement can entail of a target. — Micah asserts a duty and a ground for it (God has told it and requires it). The law proves that a satisfiable statement not varying with the valuation does not entail a target that a rival valuation at the same dynamics fails; it neither proves nor denies Micah's requirement. The account adds why no amount of offering, as a description, settles what is required; Micah supplies the requirement and the one who requires it. Version 7 re-read r-ur3-02: Micah grounds justice, kindness and humble conduct in what God has disclosed and requires, adding the standard by which the proposed offerings are being judged. (read by UR-L02 (Claude Opus))
   - not read by a second reader
 
 #### abrahamic/hebrew-bible/torah
 
 - <span lang="hbo-Hebr" dir="rtl">וַיַּ֤רְא אֱלֹהִים֙ אֶת־כׇּל־אֲשֶׁ֣ר עָשָׂ֔ה וְהִנֵּה־ט֖וֹב מְאֹ֑ד</span>  
-  Genesis, 1:31, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-gen-good`, independent line 166
+  Genesis, 1:31, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-gen-good`, independent line s-abrahamic-gen-good
   - rendering (eng, King James Version translators): <span lang="eng">and, behold, it was very good</span>
   - **divergence**: "And God saw every thing that He had made, and, behold, it was very good" (1:31): a valuation of the whole made world, given upon seeing it. It meets the law's matter, what a description of the dynamics can entail of a valuation's target. — Genesis asserts a value of the whole, and its evaluator is God. The law proves that a satisfiable statement not varying with the valuation does not entail a target that a rival valuation at the same dynamics fails; it neither proves nor denies the verdict. The source adds the evaluator and the verdict; the account adds that seeing all that was made, as description, carries "very good" only under a valuation. Version 7 re-read r-ur3-02: Genesis attributes the verdict of great goodness to God upon seeing the creation, without asserting that bare observation commits every evaluator to that verdict. (read by UR-L02 (Claude Opus))
   - not read by a second reader
@@ -184,7 +184,7 @@ vidyate</span>
 #### abrahamic/hebrew-bible/wisdom
 
 - <span lang="hbo-Hebr" dir="rtl">כִּ֣י אִם־לִשְׂמ֔וֹחַ וְלַעֲשׂ֥וֹת ט֖וֹב בְּחַיָּֽיו׃</span>  
-  Ecclesiastes, 3:12–13, c. 4th–3rd century BCE; stored, verbatim; saying `s-abrahamic-eccl-enjoyment`, independent line 200
+  Ecclesiastes, 3:12–13, c. 4th–3rd century BCE; stored, verbatim; saying `s-abrahamic-eccl-enjoyment`, independent line s-abrahamic-eccl-enjoyment
   - **divergence**: Ecclesiastes 3:12 identifies rejoicing and doing or enjoying good in one's life as good, a value judgment distinct from the adjoining identification of enjoyment as God's gift. — The source asserts what is good for a human being in life and grounds enjoyment of one's toil in God's giving. The theorem says that no statement of the dynamics entails such a value; it neither affirms nor denies Qoheleth's verdict, and the verdict does not rest on a claim that the dynamics entail it. The report hands this passage to the theme of flourishing. Version 7 re-read r-ur3-03: Qoheleth states his own judgment of the human good and calls enjoyment of toil a gift in the next verse, while the independence theorem concerns entailment from a law insensitive to the valuation. (read by UR-L03 (Claude Opus))
   - not read by a second reader
 
@@ -193,32 +193,32 @@ vidyate</span>
 #### abrahamic/islamic/scholarship
 
 - *the original is withheld (copyright)*  
-  George F. Hourani, Reason and Tradition in Islamic Ethics, chapter 7, pp. 98–108, opening, 1985; withheld (copyright), Cambridge University Press, chapter 7; saying `s-abrahamic-hourani`, independent line 279
+  George F. Hourani, Reason and Tradition in Islamic Ethics, chapter 7, pp. 98–108, opening, 1985; withheld (copyright), Cambridge University Press, chapter 7; saying `s-abrahamic-hourani`, independent line s-abrahamic-hourani
   - **divergence**: Hourani sets out two Islamic accounts of ethical value: for the Muʿtazila, good and evil are objective and known by reason; for the Ashʿarīs, value consists in obedience to divine command, so right and wrong are known only through revelation and what depends on it. Its matter, whether value is read off how things are, meets the law: a satisfiable statement that does not vary with the valuation never entails a target that fails at a counter-valuation. — Withheld (copyright): read at the chapter's opening as Cambridge Core displays it, in my own words; the full chapter was not reached. The saying reports two positions; each adds a ground the dynamics do not include (objective value known by intellect; divine command), and the law entails neither nor their negations: it proves only that no value-invariant statement about the dynamics settles the target. The Ashʿarī denial that value is read off nature agrees in direction with the law's non-entailment, but grounds value in command, which is the saying's own. Version 7 re-read r-ur3-04: On the prior rendering of the withheld chapter opening, neither school claims that a satisfiable parameter-independent premise entails a target with a countervaluation at the same dynamics. Blind read: With the passage withheld and no descriptive locator beyond page numbers, the packet identifies neither the ethical thesis nor its holder. Parameter independence plus a same-dynamics countervaluation defeats an entailment, but one would first need to establish that someone asserts such an entailment. Decision: The blind reader could not recover the claim independently from the supplied sources. The original relation and binding remain provisional. (read by UR-L04 (Claude Opus))
   - second reader could not judge (With the passage withheld and no descriptive locator beyond page numbers, the packet identifies neither the ethical thesis nor its holder. Parameter independence plus a same-dynamics countervaluation defeats an entailment, but one would first need to establish that someone asserts such an entailment.)
 
 #### indigenous/inuit/nunavut
 
 - *the original is withheld (copyright)*  
-  Shirley Tagalik, Inuit Qaujimajatuqangit: The Role of Indigenous Knowledge in Supporting Wellness in Inuit Communities in Nunavut, P. 1, four maligait named by elders, including respect for life, the common good and preparation., early 21st century; withheld (copyright), National Collaborating Centre for Aboriginal Health, English edition; saying `s-indigenous-nunavut-four-laws`, independent line 659
+  Shirley Tagalik, Inuit Qaujimajatuqangit: The Role of Indigenous Knowledge in Supporting Wellness in Inuit Communities in Nunavut, P. 1, four maligait named by elders, including respect for life, the common good and preparation., early 21st century; withheld (copyright), National Collaborating Centre for Aboriginal Health, English edition; saying `s-indigenous-nunavut-four-laws`, independent line s-indigenous-nunavut-four-laws
   - **divergence**: The purpose of living well and the reasons the elders give for it. — The elders state commitments to other lives and to future people. The theorem explains what a law independent of evaluation leaves open. (read by WT-indigenous-african (Codex astra ultra))
   - second reader could not judge (Text withheld for copyright and no rendering supplied, so the saying cannot be read.)
 - *the original is withheld (copyright)*  
-  Shirley Tagalik, Inuit Qaujimajatuqangit: The Role of Indigenous Knowledge in Supporting Wellness in Inuit Communities in Nunavut, P. 2, six guiding principles, including deliberation to consensus, learning skills and care for the environment., early 21st century; withheld (copyright), National Collaborating Centre for Aboriginal Health, English edition; saying `s-indigenous-nunavut-guiding-principles`, independent line 660
+  Shirley Tagalik, Inuit Qaujimajatuqangit: The Role of Indigenous Knowledge in Supporting Wellness in Inuit Communities in Nunavut, P. 2, six guiding principles, including deliberation to consensus, learning skills and care for the environment., early 21st century; withheld (copyright), National Collaborating Centre for Aboriginal Health, English edition; saying `s-indigenous-nunavut-guiding-principles`, independent line s-indigenous-nunavut-guiding-principles
   - **divergence**: Practices through which elders say people learn to live well. — The account separates evaluative premises from dynamics. Tagalik identifies the specific practical and social purposes that guide learning. (read by WT-indigenous-african (Codex astra ultra))
   - second reader could not judge (Text withheld for copyright and no rendering supplied, so the saying cannot be read.)
 
 #### lineage/theway
 
 - <span lang="eng-Latn">These are not necessarily moral questions at first. They are questions about the dynamics of existence. And I suspect that much of what we understand as goodness emerges from our experience of these relationships, although the dynamics alone cannot establish every ethical conclusion.</span>  
-  THEWAY.md, line 105, 27 November 2026; stored, verbatim; saying `s-lineage-theway-dynamics-and-goodness`, independent line 20
+  THEWAY.md, line 105, 27 November 2026; stored, verbatim; saying `s-lineage-theway-dynamics-and-goodness`, independent line s-lineage-theway-dynamics-and-goodness
   - **divergence**: the dynamics alone cannot establish every ethical conclusion. — Step 1: the saying is about what statements of the dynamics alone settle, the law's matter. Step 2: its last clause states part of the law, more weakly (the law: a satisfiable statement that does not vary with a parameter entails a target on it only if the target holds for every value); what remains is a further claim, that much of what we understand as goodness emerges from our experience of these relationships. Step 3: it adds; it does not read a norm off the dynamics: divergence. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
   - **checked** by a second reader
 
 #### science/ecology/deep-ecology
 
 - *the original is withheld (copyright)*  
-  Arne Næss, Ecosophy T: Deep Versus Shallow Ecology, pp. 224–25, discussion of Bhagavad Gītā 6.29 and Gandhi’s translation, late 20th century CE; withheld (copyright), English excerpt, Manchester University hosted copy, pp. 224–25; saying `s-science-naess-gita`, independent line 567
+  Arne Næss, Ecosophy T: Deep Versus Shallow Ecology, pp. 224–25, discussion of Bhagavad Gītā 6.29 and Gandhi’s translation, late 20th century CE; withheld (copyright), English excerpt, Manchester University hosted copy, pp. 224–25; saying `s-science-naess-gita`, independent line s-indian-gita-likeness
   - **divergence**: Ecological widening of the self. — Næss reads the verse through identification with living beings, a modern interpretation of the source of concern. (read by WT-indian (Codex astra ultra))
   - second reader could not judge (Text withheld for copyright with no rendering supplied.)
 
@@ -227,14 +227,14 @@ vidyate</span>
 #### chinese/confucian/five-phases
 
 - <span lang="lzh-Hant">故五行者，乃孝子忠臣之行也</span>  
-  Chunqiu fanlu, Juan 11, ch. 42, Wuxing zhi yi, moral reading of the five phases, Han period, 206 BCE–220 CE, composite text; stored, verbatim; saying `s-chinese-chunqiu-fanlu-filial-conduct`, independent line 714
+  Chunqiu fanlu, Juan 11, ch. 42, Wuxing zhi yi, moral reading of the five phases, Han period, 206 BCE–220 CE, composite text; stored, verbatim; saying `s-chinese-chunqiu-fanlu-filial-conduct`, independent line s-chinese-chunqiu-fanlu-filial-conduct
   - **divergence**: Reading filial conduct and ministerial loyalty as duties expressed by the five phases. — The source treats the duties as part of Heaven's order. The theorem requires an additional evaluative premise to obtain a duty from a satisfiable law that allows other valuations. [v7 re-read WS2: Under v7 Step 3, reading filial conduct and ministerial loyalty as duties expressed in Heaven's five-phase order asserts a normative order neither proved nor refuted by evaluative-independence-universal (Independent.not_entails), so this is divergence.]. (read by WT-medicine (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - **checked** by a second reader
 
 #### chinese/historiography/hanshu
 
 - <span lang="lzh-Hant">伐秦繼周。木生火，故為火德。</span>  
-  漢書, 卷二十一下 律曆志, 世經, Han’s succession, 1st–early 2nd century CE; stored, verbatim; saying `s-chinese-hanshu-han-fire`, independent line 380
+  漢書, 卷二十一下 律曆志, 世經, Han’s succession, 1st–early 2nd century CE; stored, verbatim; saying `s-chinese-hanshu-han-fire`, independent line s-chinese-hanshu-han-fire
   - *About one actual bearer: only class laws decide; which side it is on is a recognition.*
   - **The saying credits** The generative order of the phases: wood generates fire, and Han follows Zhou, whose power was wood; therefore (故) Han holds the power of fire (五行相生之序：木生火，汉承以木德王的周，故汉为火德。).
   - **Fails** (on every course) where Read as the source reads it, a phase's power as the successor's legitimate standing: an order of succession through the cycle of the phases, a statement that does not read who has standing and holds at that cycle, does not entail the standing, since at the same cycle a valuation can withhold it (按出处的读法，某一德是继承者的正统地位：五行相生的继承之序是一个不读取谁有地位、且在该循环下成立的陈述，它不蕴涵这一地位，因为在同一个循环之下，某种评价可以不给予它。). By [evaluative-independence-universal](../../records/evaluative-independence-universal.md) (`Becoming.EvaluativeIndependence.Independent.not_entails_dep, Becoming.EvaluativeIndependence.Independent.not_entails`); witness argued, not in Lean: D = phase cycles, V = valuations of succession; law d v := Zhou at wood and Han next by wood-generates-fire, independent of v; it holds at the actual cycle d; Target d v := Han holds the standing of fire; v₀ withholds it at d. By Independent.not_entails_dep no law so independent and holding at d entails Target. Argued, not stated in Lean..
@@ -246,21 +246,21 @@ vidyate</span>
 #### chinese/statecraft/qin/five-powers
 
 - <span lang="lzh-Hant">更名河曰德水，以為水德之始。剛毅戾深，事皆決於法，刻削毋仁恩和義，然後合五德之數。</span>  
-  史記, 卷六 秦始皇本紀, year 26, water and penal policy, c. 100 BCE, reporting 221 BCE; stored, verbatim; saying `s-chinese-shiji-qin-water-rule`, independent line 352
+  史記, 卷六 秦始皇本紀, year 26, water and penal policy, c. 100 BCE, reporting 221 BCE; stored, verbatim; saying `s-chinese-shiji-qin-water-rule`, independent line s-chinese-shiji-qin-water-rule
   - **divergence**: Qin treats severity as fitted to the ascendant cosmic power. — The annal gives a historical claim of warrant. A satisfiable statement independent of valuation cannot entail a policy rejected by a valuation at the same dynamics. [v7 re-read WS2] Reclassified from contrary-reading to divergence: evaluative-independence-universal proves non-entailment from parameter-independent statements to an evaluative target (Independent.not_entails). The passage reports Qin Shi Huang adopting harsh legalism to accord with the Five Powers reckoning (五德之數), an added correlative cosmological norm rather than a claim that bare parameter-independent dynamics entail severity; the law neither proves nor refutes it. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - **checked** by a second reader
 
 #### korean/neo-confucian/toegye
 
 - <span lang="lzh-Kore">理發而氣隨之</span>  
-  Yi Hwang (T’oegye), Ten Diagrams of Sage Learning, Diagram 6, lower figure commentary, the four beginnings, 1568; stored, verbatim; saying `s-korean-toegye-principle-and-feelings`, independent line 756
+  Yi Hwang (T’oegye), Ten Diagrams of Sage Learning, Diagram 6, lower figure commentary, the four beginnings, 1568; stored, verbatim; saying `s-korean-toegye-principle-and-feelings`, independent line s-korean-toegye-principle-and-feelings
   - **divergence**: The moral principle expressed in the four beginnings. — T’oegye explains how goodness issues with a feeling. The theorem requires a law invariant under a change of value and a countervalue at the same dynamics. [v7 re-read WS2: Under v7 Step 3, T’oegye’s li/qi account of moral principle (理發而氣隨之) is neither proved nor refuted by evaluative-independence-universal, so this is divergence.]. (read by WT-unopened (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - relation adopted from the second reader by the link's owner ('Principle issues and material force follows' gives the moral beginnings a source in principle beyond material force, a metaphysics the law does not carry.)
 
 #### korean/neo-confucian/yulgok
 
 - <span lang="lzh-Kore">發者氣也。所以發者理也。</span>  
-  Yi I (Yulgok), Reply to Sŏng Hon, Reply marked 壬申, what issues in all feeling, 1572; stored, verbatim; saying `s-korean-yulgok-what-issues`, independent line 756
+  Yi I (Yulgok), Reply to Sŏng Hon, Reply marked 壬申, what issues in all feeling, 1572; stored, verbatim; saying `s-korean-yulgok-what-issues`, independent line s-korean-toegye-principle-and-feelings
   - **divergence**: Material force issues and principle explains its issuing. — Yulgok gives the four and the seven one source in feeling. His account calls into question the separation of goodness from nature presupposed in the proposed comparison. [v7 re-read WS2: Under v7 Step 3, Yulgok’s li/qi account (發者氣也。所以發者理也。) is neither proved nor refuted by evaluative-independence-universal (Independent.not_entails does not deny Neo-Confucian li/qi metaphysics), so this is divergence.]. (read by WT-unopened (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - relation adopted from the second reader by the link's owner ('What issues is material force; that by which it issues is principle' is a metaphysics of principle and material force that the law does not carry.)
 
@@ -269,12 +269,12 @@ vidyate</span>
 #### abrahamic/christian/gospels
 
 - <span lang="grc-Grek">Ὁ ποιήσας τὸ ἔλεος μετʼ αὐτοῦ.</span>  
-  Luke, 10:25–37, especially 27 and 36–37, late 1st century CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-luke-neighbour`, independent line 159
+  Luke, 10:25–37, especially 27 and 36–37, late 1st century CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-luke-neighbour`, independent line s-abrahamic-damages
   - rendering (eng, King James Version translators): <span lang="eng">He that shewed mercy on him.</span>
   - **divergence**: The duty to act as neighbour. — People can see the wounded man and pass by. The parable calls the hearer to show mercy. The theorem separates observations from an obligation to respond. (read by WT-abrahamic (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="grc-Grek">Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.</span>  
-  Mark, 12:28–34, c. 65–75 CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-mark-commandments`, independent line 159
+  Mark, 12:28–34, c. 65–75 CE; stored, verbatim through `html` at `ws-free`; saying `s-abrahamic-mark-commandments`, independent line s-abrahamic-damages
   - rendering (eng, King James Version translators): <span lang="eng">Thou shalt love thy neighbour as thyself.</span>
   - **divergence**: Jesus commands love of one’s neighbour as oneself in answering which commandments have priority, and the scribe endorses that priority over offerings. — The passage gives commands and ranks them above the offerings; the law proves that a satisfiable valuation-independent statement entails such a target only where the target holds under every valuation. Mark grounds the commands in the one God of the Shema; the law keeps a command beside the dynamics and neither proves nor refutes it. This is the same reading as the store's worked divergence for Luke's neighbour. Version 7 re-read r-ur3-01: A command specifies what the hearer owes while the independence theorem requires a satisfied valuation-independent law and a rival valuation to deny entailment of a target. (read by UR-L01 (Claude Opus))
   - not read by a second reader
@@ -282,7 +282,7 @@ vidyate</span>
 #### greek/medicine/hippocratic
 
 - <span lang="grc-Grek">ἀσκεῖν περὶ τὰ νοσήματα δύο, ὠφελεῖν ἢ μὴ βλάπτειν.</span>  
-  Epidemics, I.11 (Jones I.2.11, Adams Second Constitution §5), Late 5th–early 4th century BCE; stored, verbatim; saying `s-greek-epidemics-help-or-avoid-harm`, independent line 727
+  Epidemics, I.11 (Jones I.2.11, Adams Second Constitution §5), Late 5th–early 4th century BCE; stored, verbatim; saying `s-greek-epidemics-help-or-avoid-harm`, independent line s-greek-epidemics-help-or-avoid-harm
   - rendering (eng, Francis Adams (1886)): <span lang="eng">to do good or to do no harm</span>
   - **divergence**: The professional obligation to benefit the patient or avoid harm. — The text calls the patient a participant in care. The law explains why a description of possible outcomes leaves the physician's duty an additional commitment. (read by WT-medicine (Codex astra ultra))
   - **checked** by a second reader
@@ -290,7 +290,7 @@ vidyate</span>
 #### greek/peripatetic
 
 - <span lang="grc-Grek">ἔστι γὰρ φύσει δοῦλος ὁ δυνάμενος ἄλλου εἶναι (διὸ καὶ ἄλλου ἐστίν) καὶ ὁ κοινωνῶν λόγου τοσοῦτον ὅσον αἰσϑάνεσθαι ἀλλὰ μὴ ἔχειν</span>  
-  Aristotle, Politics, I.4–6, 1254a–1255b, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-slavery`, independent line 440
+  Aristotle, Politics, I.4–6, 1254a–1255b, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-slavery`, independent line s-greek-aristotle-slavery
   - rendering (eng, Benjamin Jowett): <span lang="eng">a slave by nature</span>
   - **The saying credits** Nature, in the capacities: one who can belong to another and shares in reason so far as to perceive it but not to have it therefore (διό) belongs to another (天性，即能力：能够属于他人、对理性只分有到能感知而不能具有的人，因此（διό）就属于他人。).
   - **Fails** (on every course) where Read as the source means it, that by their capacities some are rightly another's: a description of capacities, which does not read the valuation and holds at those capacities, does not entail that standing, since at the same capacities a valuation can withhold it (按出处的意思来读，即有些人凭其能力理应属于他人：对能力的描述不读取评价、且在这些能力下成立，它不蕴涵这一地位，因为在同样的能力之下，某种评价可以不给予它。). By [evaluative-independence-universal](../../records/evaluative-independence-universal.md) (`Becoming.EvaluativeIndependence.Independent.not_entails_dep, Becoming.EvaluativeIndependence.Independent.not_entails`); witness argued, not in Lean: D = populations with their capacities, V = evaluative parameters; law d v := some in d share in reason to perceive and not to have it, independent of v, true at d; Target d v := those so endowed are rightly another's; v₀ withholds it at d. Independent.not_entails_dep gives that no such law holding at d entails Target. Argued, not stated in Lean..
@@ -304,17 +304,17 @@ vidyate</span>
 #### persian/zoroastrian/gathic
 
 - *the original text is owed*  
-  Ahunavaiti Gāthā, Yasna, 31.7–8, Mazda’s creation of Right and judgment of action, late second to early first millennium BCE, dating disputed; text owed; saying `s-persian-yasna-creator-and-judge`, independent line 773
+  Ahunavaiti Gāthā, Yasna, 31.7–8, Mazda’s creation of Right and judgment of action, late second to early first millennium BCE, dating disputed; text owed; saying `s-persian-yasna-creator-and-judge`, independent line s-persian-yasna-creator-and-judge
   - rendering (eng, J. H. Moulton (1913), following C. Bartholomae): <span lang="eng">to judge the actions of life</span>
   - **divergence**: Mazda’s authority to judge what a person chooses. — Mazda creates Right in this address. If the hymn is right, the claim that there is no should beyond becoming fails, while the conditional independence theorem still holds. [v7 re-read WS2: Under v7 Step 3, Mazda’s creation of Right and judgment of actions contest the unproved philosophical thesis in 07-SIGNIFICANCE.md rather than any Lean law in evaluative-independence-universal, which neither proves nor refutes Mazda’s authority, so this is divergence.]. (read by WT-unopened (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - **checked** by a second reader
 - *the original text is owed*  
-  Ahunavaiti Gāthā, Yasna, 30.2–5, hearing, choosing and the two spirits, late second to early first millennium BCE, dating disputed; text owed; saying `s-persian-yasna-hear-and-choose`, independent line 771
+  Ahunavaiti Gāthā, Yasna, 30.2–5, hearing, choosing and the two spirits, late second to early first millennium BCE, dating disputed; text owed; saying `s-persian-yasna-hear-and-choose`, independent line s-persian-yasna-hear-and-choose
   - rendering (eng, J. H. Moulton (1913), following C. Bartholomae): <span lang="eng">for decision between the two Beliefs, each man for himself</span>
   - **divergence**: The chooser faces an already binding distinction between Right and the Lie. — The hymn asks hearers to deliberate and choose. The conditional theorem allows evaluative parameters to vary only where the law is independent of them. [v7 re-read WS2: Under v7 Step 3, the Gāthic call to choose between Right and the Lie asserts a binding cosmic distinction neither proved nor refuted by evaluative-independence-universal, so this is divergence.]. (read by WT-unopened (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - second reader reads it as **scope** (disagree): Judged from the fragments and the located passage: hearing the two spirits and deciding between them 'each man for himself' matches, in moral choice, the law's point that the same world leaves the valuation open.
 - *the original text is owed*  
-  Ahunavaiti Gāthā, Yasna, 30.11, outcomes of adhering to Right or the Lie, late second to early first millennium BCE, dating disputed; text owed; saying `s-persian-yasna-ordained-outcomes`, independent line 772
+  Ahunavaiti Gāthā, Yasna, 30.11, outcomes of adhering to Right or the Lie, late second to early first millennium BCE, dating disputed; text owed; saying `s-persian-yasna-ordained-outcomes`, independent line s-persian-yasna-ordained-outcomes
   - rendering (eng, J. H. Moulton (1913), following C. Bartholomae): <span lang="eng">those commandments that Mazdah hath ordained</span>
   - **divergence**: The source of the distinction governing the outcomes. — The verse assigns the ordering to Mazda. It contests the philosophical ground of evaluation and adds a premise outside the theorem. [v7 re-read WS2: Under v7 Step 3, Mazda’s ordained ordering of Right and the Lie is neither proved nor refuted by evaluative-independence-universal, so this is divergence.]. (read by WT-unopened (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - **checked** by a second reader
@@ -324,17 +324,17 @@ vidyate</span>
 #### african/egyptian
 
 - <span lang="egy-Latn">én ertat Sexem Amemet am -f</span>  
-  Papyrus of Ani, Weighing of the Heart, V. The gods accept the verdict and spare Ani the devourer., c. 1250 BCE; stored, verbatim through `raw` at `exact`; saying `s-african-ani-divine-assembly`, independent line 640
+  Papyrus of Ani, Weighing of the Heart, V. The gods accept the verdict and spare Ani the devourer., c. 1250 BCE; stored, verbatim through `raw` at `exact`; saying `s-african-ani-divine-assembly`, independent line s-african-ani-divine-assembly
   - rendering (eng, E. A. Wallis Budge): <span lang="eng">The devourer Am-mit shall not be permitted to prevail over him.</span>
   - **divergence**: The assembly’s verdict conditions Ani’s continued existence. — The decree supplies the authority that makes the judgment binding in this text. The theorem requires extra premises to fix an evaluation. [v7 re-read WS2: Under v7 Step 3, the divine assembly’s authoritative decree conditioning Ani’s survival is neither proved nor refuted by evaluative-independence-universal, so this is divergence.]. (read by WT-indigenous-african (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - relation adopted from the second reader by the link's owner (The gods' acceptance of the verdict, with Ammit kept from Ani, is a divine judgment the law does not carry, not a claim that the dynamics entail it.)
 - <span lang="egy-Latn">nek Ausdr Ani b -f maa pert em — maxait</span>  
-  Papyrus of Ani, Weighing of the Heart, VI. Horus introduces Ani to Osiris after the weighing., c. 1250 BCE; stored, verbatim through `raw` at `exact`; saying `s-african-ani-horus`, independent line 640
+  Papyrus of Ani, Weighing of the Heart, VI. Horus introduces Ani to Osiris after the weighing., c. 1250 BCE; stored, verbatim through `raw` at `exact`; saying `s-african-ani-horus`, independent line s-african-ani-divine-assembly
   - rendering (eng, E. A. Wallis Budge): <span lang="eng">His heart is righteous</span>
   - **divergence**: Horus appeals to the test ordered by the gods. — Ani’s admission rests on a judgment of justice. A law that admits rival evaluations leaves this judgment open. [v7 re-read WS2: Under v7 Step 3, Horus’s appeal to the gods’ test of righteousness asserts a divine-order evaluation neither proved nor refuted by evaluative-independence-universal, so this is divergence.]. (read by WT-indigenous-african (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - **checked** by a second reader
 - <span lang="egy-Latn">Ausér setem-ten tetet pen em un maa au uta en ab en</span>  
-  Papyrus of Ani, Weighing of the Heart, III. Thoth reports the result of Ani’s weighing., c. 1250 BCE; stored, verbatim through `raw` at `exact`; saying `s-african-ani-thoth`, independent line 640
+  Papyrus of Ani, Weighing of the Heart, III. Thoth reports the result of Ani’s weighing., c. 1250 BCE; stored, verbatim through `raw` at `exact`; saying `s-african-ani-thoth`, independent line s-african-ani-divine-assembly
   - rendering (eng, E. A. Wallis Budge): <span lang="eng">right by the trial in the Great Balance</span>
   - **divergence**: The judgment of rightness in Thoth’s report. — The text assigns a binding judgment to a divine court. The theorem specifies what follows from dynamics when an evaluation can vary. [v7 re-read WS2: Under v7 Step 3, a binding verdict of Maʿat in Thoth’s report is neither proved nor refuted by evaluative-independence-universal (Independent.not_entails shows dynamics-only laws do not fix evaluative targets without denying divine-court judgment), so this is divergence.]. (read by WT-indigenous-african (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - **checked** by a second reader
@@ -344,12 +344,12 @@ vidyate</span>
 #### indian/jain/shvetambara
 
 - *the original text is owed*  
-  Ācārāṅga Sūtra, I.4.1.2, standing of the command, early strata in the first millennium BCE; text owed; saying `s-indian-ac-everlasting`, independent line 583
+  Ācārāṅga Sūtra, I.4.1.2, standing of the command, early strata in the first millennium BCE; text owed; saying `s-indian-ac-everlasting`, independent line s-indian-ac-everlasting
   - rendering (eng, Hermann Jacobi (1884)): <span lang="eng">This is the pure, unchangeable, eternal law</span>
   - **divergence**: The standing of non-injury. — An eternal law binds the agent in this text. The map presents protection of one-way dependents as an ethical offer. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal leaves ethical commitments open and does not refute an eternal normative law of non-injury (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - **checked** by a second reader
 - *the original text is owed*  
-  Ācārāṅga Sūtra, I.4.1.1, command concerning living creatures, early strata in the first millennium BCE; text owed; saying `s-indian-ac-noninjury`, independent line 583
+  Ācārāṅga Sūtra, I.4.1.1, command concerning living creatures, early strata in the first millennium BCE; text owed; saying `s-indian-ac-noninjury`, independent line s-indian-ac-everlasting
   - rendering (eng, Hermann Jacobi (1884)): <span lang="eng">should not be slain, nor treated with violence</span>
   - **divergence**: Non-injury binds toward every living being. — The injunction reaches creatures whose injury never returns to the agent. No parameter-independent law compels that choice. [v7 re-read WS2] Reclassified contrary-reading → divergence: evaluative-independence-universal proves parameter-independent dynamics do not compel moral injunctions toward all beings and does not refute the non-injury command (v7 Step 3). (read by WT-indian (Codex astra ultra); [v7 re-read WS2])
   - relation adopted from the second reader by the link's owner (Judged from the fragment and the located passage: the command that no living being be slain or harmed enjoins unrestricted concern, which the law does not carry, without claiming it follows from the dynamics.)
@@ -359,12 +359,12 @@ vidyate</span>
 #### african/ethiopian/hatata
 
 - *the original text is owed*  
-  Ḥatäta attributed to Zärʾa Yaʿəqob, First inquiry, ch. VI, opening affirmation of equality and the ensuing question about revelation to Israel alone., traditionally 17th century; attribution disputed; text owed; saying `s-african-hatata-equal-before-god`, independent line 642
+  Ḥatäta attributed to Zärʾa Yaʿəqob, First inquiry, ch. VI, opening affirmation of equality and the ensuing question about revelation to Israel alone., traditionally 17th century; attribution disputed; text owed; saying `s-african-hatata-equal-before-god`, independent line s-african-hatata-equal-before-god
   - rendering (lat, Enno Littmann; print word division restored in the cited reading): <span lang="lat">Omnes homines aequales sunt coram Deo</span>
   - **divergence**: The Creator as the ground of equal standing. — The text supplies an independent reason to count each person. The theorem explains why a parameter-independent statement alone cannot supply that reason. [v7 re-read WS2: Under v7 Step 3, grounding equal human standing in the Creator is neither proved nor refuted by evaluative-independence-universal, so this is divergence.]. (read by WT-indigenous-african (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - relation adopted from the second reader by the link's owner (Equality before God supplies a ground beyond the dynamics for counting each person, which the law does not carry but does not read against.)
 - *the original text is owed*  
-  Ḥatäta attributed to Zärʾa Yaʿəqob, First inquiry, ch. V, on the alleged permission to buy and sell people., traditionally 17th century; attribution disputed; text owed; saying `s-african-hatata-sale-of-persons`, independent line 641
+  Ḥatäta attributed to Zärʾa Yaʿəqob, First inquiry, ch. V, on the alleged permission to buy and sell people., traditionally 17th century; attribution disputed; text owed; saying `s-african-hatata-sale-of-persons`, independent line s-african-hatata-sale-of-persons
   - **divergence**: The speaker tests a purported permission against the Creator’s justice. — A society can approve the sale while the speaker finds it unjust. The theorem identifies the added evaluative premise in that argument. [v7 re-read WS2: Under v7 Step 3, testing custom against the Creator’s justice asserts an evaluative ground neither proved nor refuted by evaluative-independence-universal, so this is divergence.]. (read by WT-indigenous-african (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - second reader could not judge (No text is stored and the rendering is empty, so the saying itself cannot be read (treated as row WT's Sriharsa and row DT's Gilgamesh lines).)
 
@@ -373,7 +373,7 @@ vidyate</span>
 #### japanese/sekimon-shingaku
 
 - <span lang="jpn-Jpan">外物の損をなし、心を養ふて利を得。</span>  
-  Ishida Baigan, Tohi mondō, II, A scholar reproaches merchants’ learning, cotton example, Yoshida p. 113, 1739; cited; saying `s-japanese-baigan-better-cloth`, independent line 752
+  Ishida Baigan, Tohi mondō, II, A scholar reproaches merchants’ learning, cotton example, Yoshida p. 113, 1739; cited; saying `s-japanese-baigan-better-cloth`, independent line s-japanese-baigan-better-cloth
   - **divergence**: Sustain a loss in external goods and obtain a benefit by cultivating the heart. — The source asserts that an outward loss can be an inward gain. Searched for laws on a giving that returns or on a gain of another kind than what is given (giving-that-waits-on-giving, what-giving-that-waits-draws-on, valuing-what-is-left-at-any-worth, keeping-forgoes-the-renewal-at-the-need; loss, gain, profit, give, mind, character): the account's giving laws count what returns in the same units, and no law defines nourishing the mind or a gain in what a person becomes. Kept with the Japanese node of merchant learning. Version 7 re-read r-ur3-09: The cited Japanese sentence names both an outward loss and the cultivation of the mind, while changing the value assigned to retained stock cannot explain that cultivation and the surrounding cotton episode is available here only through the prior account. Blind read: The sentence changes what is counted as gain, from external possession to cultivation of the heart. Parameter independence explains how the same dynamics can coexist with different evaluations. It does not choose this evaluation or establish that a particular commercial loss cultivates the heart. Terminal worth attached to remaining material stock would index a different good. Decision: The locally cited sentence contrasts loss of outward goods with gain in cultivating the heart. This admits a comparison of evaluations at the same dynamics and a reading about actual cultivation. Changing the valuation does not establish that cultivation. (read by UR-L09 (Claude Opus))
   - relation adopted from the second reader by the link's owner (The sentence changes what is counted as gain, from external possession to cultivation of the heart. Parameter independence explains how the same dynamics can coexist with different evaluations. It does not choose this evaluation or establish that a particular commercial loss cultivates the heart. Terminal worth attached to remaining material stock would index a different good.)
 
@@ -382,7 +382,7 @@ vidyate</span>
 #### abrahamic/islamic/jurisprudence
 
 - <span lang="arb-Arab" dir="rtl">الْحُكْمَ عِنْدَنَا عِبَارَةٌ عَنْ خِطَابِ الشَّرْعِ إذَا تَعَلَّقَ بِأَفْعَالِ الْمُكَلَّفِينَ</span>  
-  Al-Ghazālī, al-Mustaṣfā, First aspect, introduction and discussion I, I.55–56, early 12th century CE; stored, verbatim; saying `s-abrahamic-ghazali-lawgiver`, independent line 244
+  Al-Ghazālī, al-Mustaṣfā, First aspect, introduction and discussion I, I.55–56, early 12th century CE; stored, verbatim; saying `s-abrahamic-ghazali-lawgiver`, independent line s-abrahamic-ghazali-lawgiver
   - **divergence**: The Lawgiver’s address as the ground of obligation. — The theorem leaves a target open under valuation-independent premises. Al-Ghazālī supplies an authoritative source of obligation beyond an individual’s or community’s valuation. [v7 re-read WS2: Under v7 Step 3, grounding obligation in the Lawgiver’s address is neither proved nor refuted by evaluative-independence-universal (Independent.not_entails shows parameter-independent laws do not entail obligations, without denying the Lawgiver’s address), so this is divergence.]. (read by WT-abrahamic (Codex astra ultra); [v7 re-read WS2] reclassified from contrary-reading to divergence)
   - second reader could not judge (No text is stored and the rendering is empty, so the saying itself cannot be read (treated as row WT's Sriharsa and row DT's Gilgamesh lines).)
 
@@ -391,7 +391,7 @@ vidyate</span>
 #### indian/tamil/kural
 
 - <span lang="tam-Taml">பகுத்துஉண்டு பல்உயிர் ஓம்புதல்</span>  
-  Tiruvaḷḷuvar, Tirukkuṟaḷ, 322, opening, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-share`, independent line 628
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 322, opening, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-share`, independent line s-indian-kural-share
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">guard every-thing that lives</span>
   - **divergence**: Sharing food to protect living beings. — The poet ranks this conduct first among gathered precepts. The independence result leaves such priorities open. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
@@ -401,6 +401,6 @@ vidyate</span>
 #### indigenous/inuit/nunavut
 
 - *the original is withheld (copyright)*  
-  Mariano Aupilaarjuq, remarks on Inuit Qaujimajatuqangit, Aupilaarjuq’s remarks on reasoning, knowledge and living in harmony, quoted on p. 2 of Tagalik., c. 2000; withheld (copyright), Government of Nunavut, Department of Education (2000a), as quoted on p. 2 by Tagalik in the English edition; source language unverified; saying `s-indigenous-aupilaarjuq-wisdom`, independent line 661
+  Mariano Aupilaarjuq, remarks on Inuit Qaujimajatuqangit, Aupilaarjuq’s remarks on reasoning, knowledge and living in harmony, quoted on p. 2 of Tagalik., c. 2000; withheld (copyright), Government of Nunavut, Department of Education (2000a), as quoted on p. 2 by Tagalik in the English edition; source language unverified; saying `s-indigenous-aupilaarjuq-wisdom`, independent line s-indigenous-aupilaarjuq-wisdom
   - **divergence**: The purpose for which knowledge is used. — Aupilaarjuq relates wisdom to collective wellbeing. The theorem leaves purposes open until evaluative premises are given. (read by WT-indigenous-african (Codex astra ultra))
   - second reader could not judge (Text withheld for copyright and no rendering supplied, so the saying cannot be read.)

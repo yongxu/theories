@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - <span lang="grc-Grek">ταῦτα μὲν ἐσώθη ἀπὸ τοῦ αὐτομάτου συστάντα ἐπι- τήδείως</span>  
-  Aristotle, Physics, II.8, 198b–199a, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-coincidence-objection`, independent line 476
+  Aristotle, Physics, II.8, 198b–199a, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-coincidence-objection`, independent line s-greek-aristotle-coincidence-objection
   - rendering (eng, R. P. Hardie and R. K. Gaye): <span lang="eng">such things survived, being organized spontaneously in a fitting way</span>
   - **scope**: An interlocutor proposes fitness by coincidence as an explanation of surviving forms. — The support theorem excludes descent without necessary support. Aristotle tests the inference from survival to an account of regular organization. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
@@ -31,7 +31,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### roman/epicurean
 
 - <span lang="lat-Latn">nec reperire cibum nec iungi per Veneris res</span>  
-  Lucretius, De rerum natura, V.837–877, 1st century BCE; stored, verbatim; saying `s-roman-lucretius-reproductive-support`, independent line 490
+  Lucretius, De rerum natura, V.837–877, 1st century BCE; stored, verbatim; saying `s-roman-lucretius-reproductive-support`, independent line s-roman-lucretius-reproductive-support
   - **agreement**: Failure of feeding or mating prevents some kinds from leaving descendants. — The theorem requires parental activity for a contribution and support for activity. Lucretius names food, mating and human protection among the different routes to continuation. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
@@ -42,7 +42,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - <span lang="grc-Grek">Ἔμπεδοκλῆς λέγει τὰ βουγενῆ, ἀνδρόπρωρα.</span>  
-  Aristotle, Physics, II.8, 198b, report of the man-faced oxen, 4th century BCE; stored, verbatim through `raw` at `exact`; saying `s-greek-aristotle-empedocles-oxen`, independent line 475
+  Aristotle, Physics, II.8, 198b, report of the man-faced oxen, 4th century BCE; stored, verbatim through `raw` at `exact`; saying `s-greek-aristotle-empedocles-oxen`, independent line s-greek-aristotle-empedocles-oxen
   - rendering (eng, R. P. Hardie and R. K. Gaye): <span lang="eng">man-faced ox-progeny</span>
   - **The saying credits** How a thing is constituted: those not suitably constituted perished and still perish (构成是否合宜：构成不合宜的，过去灭亡，现在也仍在灭亡。).
   - **Holds** (on every course) where Where only active formations give and activity needs support: a formation unsupported at a step (not constituted to meet its support there) leaves no descendant across it (在只有活跃形成给予、且活动需要支持之处：一个在某一步不受支持（其构成不能满足其所需支持）的形成，不会跨过这一步留下后代。). By [evolution-on-descent](../../records/evolution-on-descent.md) (`Becoming.Flow.unsupported_childless, Becoming.Flow.DescendsAt.supported, Becoming.Flow.never_supported_childless`); witness `Becoming.Drawdown.same_unsupported` in Lean.
@@ -58,7 +58,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - <span lang="grc-Grek">εἰ οὖν ἢ ὡς ἀπὸ συμπτώματος δοκεῖ ἢ ἕνεκά του εἶναι</span>  
-  Aristotle, Physics, II.8, reply from regularity, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-natural-ends`, independent line 477
+  Aristotle, Physics, II.8, reply from regularity, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-natural-ends`, independent line s-greek-aristotle-natural-ends
   - rendering (eng, R. P. Hardie and R. K. Gaye): <span lang="eng">action for an end</span>
   - **divergence**: Aristotle argues from what happens always or for the most part in nature to its happening for the sake of an end, excluding coincidence in the cases at issue. — The law proves that only supported formations leave descendants and that what is transmitted within a bound was selected within it, a source of regularity in descent with no end acting; its record defines no fitness and no goal. Aristotle infers from regularity an end as a cause in nature: a cause the law neither includes nor excludes. a-goal-along-a-lineage states when a goal, if carried, passes down a lineage and does not derive that any goal passes; it was searched and gives no proof either way. Version 7 re-read r-ur3-06: The descent laws derive support constraints on transmission and the lineage law takes transfer of a goal as a condition, leaving open Aristotle's inference from regularity to a final cause. (read by UR-L06 (Claude Opus))
   - not read by a second reader

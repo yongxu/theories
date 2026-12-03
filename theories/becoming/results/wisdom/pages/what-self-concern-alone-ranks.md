@@ -21,10 +21,10 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/political-thought/huang-zongxi
 
 - <span lang="lzh-Hant">然則其所謂法者，一家之法，而非天下之法也。</span>  
-  明夷待訪錄, 原法, V3Q02:39–40, c. 1663 CE; stored, verbatim; saying `s-chinese-huang-yuanfa-household-laws`, independent line 365
+  明夷待訪錄, 原法, V3Q02:39–40, c. 1663 CE; stored, verbatim; saying `s-chinese-huang-yuanfa-household-laws`, independent line s-chinese-huang-yuanfa-household-laws
   - **scope**: A family’s security becomes the purpose of public laws. — The theorem distinguishes gain to a particular holder from a widening that preserves everyone’s listed interests. Huang traces this distinction into legislation. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader
 - <span lang="lzh-Hant">以我之大私為天下之大公。</span>  
-  明夷待訪錄, 原君, V3Q02:27, c. 1663 CE; stored, verbatim; saying `s-chinese-huang-yuanjun-private-estate`, independent line 364
+  明夷待訪錄, 原君, V3Q02:27, c. 1663 CE; stored, verbatim; saying `s-chinese-huang-yuanjun-private-estate`, independent line s-chinese-huang-yuanjun-private-estate
   - **scope**: A ruling household counts its own gain as public benefit. — On finite listed interests, adding to the ruler’s continuation yields agreement across the specified orders only if other admissions are kept. Huang identifies who bears what the ruler loses sight of. (read by WT-chinese-beyond (Codex astra ultra))
   - **checked** by a second reader

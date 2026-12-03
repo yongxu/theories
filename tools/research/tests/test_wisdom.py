@@ -138,6 +138,71 @@ class StoreCheck(unittest.TestCase):
                              [('w-measure', 'law-gone'), ('w-measure', 'law-x')])
 
 
+class StageTwoIndex(unittest.TestCase):
+    def index(self, passes):
+        conn = sqlite3.connect(':memory:')
+        self.addCleanup(conn.close)
+        rows = {folder: {kind: [(folder, row) for row in data.get(kind, [])] for kind in ('sayings', 'links', 'terms')}
+                for folder, data in passes.items()}
+        wisdom.index_tables(conn, rows, REG, set(), checks={})
+        return conn
+
+    def test_line_ids_survive_an_earlier_unrelated_pass(self):
+        sayings = [saying('s-z'), saying('s-b', derives_from=[{'saying': 's-z', 'kind': 'quotation'}]),
+                   saying('s-c', derives_from=[{'saying': 's-b', 'kind': 'commentary'}]), saying('s-y')]
+        expected = {'s-z': 's-b', 's-b': 's-b', 's-c': 's-b', 's-y': 's-y'}
+        for passes in ({'r-old': {'sayings': sayings}},
+                       {'r-first': {'sayings': [saying('s-a')]}, 'r-old': {'sayings': sayings[::-1]}}):
+            rows = self.index(passes).execute("SELECT id, line_id FROM wisdom_saying WHERE pass = 'r-old'")
+            self.assertEqual(dict(rows), expected)
+
+    def test_word_senses_by_language_and_direct_pair_only(self):
+        families = [('arb', ['ميزان', 'ٱلْمِيزَانَ']), ('san', ['dharma', 'धर्म']),
+                    ('san', ['pramāṇa', 'प्रमाण']), ('san', ['ṛta', 'r̥ta', 'ऋत']),
+                    ('san', ['kṛ', 'kr̥', 'कृ']), ('san', ['śīla', 'शील']), ('san', ['jñāna', 'ज्ञान']),
+                    ('pli', ['saṃgha', 'saṁgha', 'संघ'])]
+        singles = [('fas', 'ميزان'), ('urd', 'ميزان'), ('arb', 'الله'), ('arb', 'له'), ('pli', 'dharma')]
+        words = [(lang, word) for lang, family in families for word in family] + singles
+        words += [('lzh', word) for word in '說説為为臺台颱爲匱饋']
+        terms = [dict(id=f't-{idx}', word=word, lang=lang, system=f'system-{idx}') for idx, (lang, word) in enumerate(words)]
+        select = 'SELECT lang, word, other_word, terms FROM wisdom_word_senses'
+        expected = {(lang, family[0], family[0], len(family)) for lang, family in families}
+        expected |= {('lzh', *sorted(pair), 2) for pair in ('說説', '為为', '爲为', '臺台', '颱台')}
+        self.assertEqual(set(self.index({'r-terms': {'terms': terms}}).execute(select)), expected)
+        for term in terms:
+            if term['word'] in ('爲', '饋'):
+                term['variants'] = [{'爲': '為', '饋': '匱'}[term['word']]]
+        expected |= {('lzh', *sorted(pair), 2) for pair in ('爲為', '匱饋')}
+        conn = self.index({'r-terms': {'terms': terms}})
+        self.assertEqual(set(conn.execute(select)), expected)
+        self.assertCountEqual(conn.execute('SELECT lang, word FROM wisdom_term'), words)
+
+    def test_substring_in_ten_scripts(self):
+        phrases = [('lzh', 'Hant', '天命靡常', '命'), ('jpn', 'Kana', 'カタカナ', 'タカ'),
+                   ('kor', 'Hang', '한글로 쓰다', '글로'), ('san', 'Deva', 'प्रमाण', 'माण'),
+                   ('bod', 'Tibt', 'སྟོང་པས་', 'ོང་པ'), ('arb', 'Arab', 'ٱلْمِيزَانَ', 'ميزان'),
+                   ('hbo', 'Hebr', 'מִשְׁפָּט', 'שפט'), ('grc', 'Grek', 'ὁ θάνατος', 'άνατ'),
+                   ('tha', 'Thai', 'ภาษาไทย', 'ษาไ'), ('gez', 'Ethi', 'በጥበብ', 'ጥበ')]
+        conn = self.index({'r-scripts': {'sayings': [saying(f's-{lang}', text, lang, script=script)
+                                                     for lang, script, text, _ in phrases]}})
+        for lang, _, _, query in phrases:
+            with self.subTest(query=query):
+                self.assertEqual(wisdom.search(conn, query), [f's-{lang}'])
+
+    def test_duplicate_candidates_are_unordered_nonempty_and_unresolved(self):
+        items = [saying('s-a', 'ά。', locator='a'), saying('s-b', 'ά', locator='b'),
+                 saying('s-c', 'another witness', locator='b'),
+                 saying('s-d', '', locator=''), saying('s-e', '', locator=''),
+                 saying('s-f', '欄', locator='f'), saying('s-g', '欄', locator='g')]
+        items[0]['derives_from'] = [{'saying': 's-b', 'kind': 'quotation'}]
+        def pairs():
+            return list(self.index({'r-pass': {'sayings': items}}).execute('SELECT * FROM probable_duplicates ORDER BY 1, 2'))
+        self.assertEqual(pairs(), [('s-a', 's-b'), ('s-b', 's-c')])
+        items[2]['derives_from'] = [{'saying': 's-b', 'kind': 'translation'}]
+        items[0]['locator'] = 'b'
+        self.assertEqual(pairs(), [('s-a', 's-b'), ('s-a', 's-c')])
+
+
 class IndexAndPages(unittest.TestCase):
     def build(self, d):
         rec = Path(d, 'theories', 'becoming', 'results', 'records')
@@ -175,6 +240,7 @@ class IndexAndPages(unittest.TestCase):
             self.assertIn('**checked** by a second reader', text)
             self.assertIn('not read by a second reader', text)
             self.assertIn('<span lang="lzh-Hant">天命靡常</span>', text)
+            self.assertIn('saying `s-chinese-c`, independent line s-chinese-a', text)
 
     def test_a_saying_read_under_a_wisdom_node_shows_on_each_case_law_page_and_two_links_do_not_cross(self):
         with tempfile.TemporaryDirectory() as d:
