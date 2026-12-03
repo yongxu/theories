@@ -21,12 +21,12 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/epicurean
 
 - <span lang="grc-Grek">μὴ βλάπτειν ἀλλήλους μηδὲ βλάπτεσθαι</span>  
-  Epicurus, Principal Doctrines, 31, 4th–3rd century BCE; cited; saying `s-greek-epicurus-compact`, independent line 478
+  Epicurus, Principal Doctrines, 31, 4th–3rd century BCE; cited; saying `s-greek-epicurus-compact`, independent line s-greek-epicurus-compact
   - rendering (eng, R. D. Hicks): <span lang="eng">Natural justice is a contract of expediency</span>
   - **scope**: The mutual advantage available from refraining from reciprocal injury. — The two-action example shows how enforceable mutual restraint can benefit both parties. Epicurus gives a criterion of justice and asks who participates in the agreement. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 - <span lang="grc-Grek">Κατὰ μὲν 〈τὸ〉 κοινὸν πᾶσι τὸ δίκαιον τὸ αὐτό, συμφέρον γάρ τι ἦν ἐν τῇ πρὸς ἀλλήλους κοινωνίᾳ· κατὰ δὲ τὸ ἴδιον χώρας καὶ ὅσων δή ποτε αἰτιῶν οὐ πᾶσι συνέπεται τὸ αὐτὸ δίκαιον εἶναι.</span>  
-  Epicurus, Principal Doctrines, 33–38, esp. 36, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-justice-use`, independent line 480
+  Epicurus, Principal Doctrines, 33–38, esp. 36, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-justice-use`, independent line s-greek-epicurus-justice-use
   - rendering (eng, R. D. Hicks): <span lang="eng">it varies under different circumstances</span>
   - **scope**: A compact retains its standing as just while it serves mutual advantage. — The example compares returns to joint restraint and taking. Epicurus makes usefulness in dealings part of what justice means. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
@@ -34,7 +34,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/platonic
 
 - <span lang="grc-Grek">μήτʼ ἀδικεῖν μήτʼ ἀδικεῖσθαι</span>  
-  Plato, Republic, II 358e–359b, 4th century BCE; stored, verbatim; saying `s-greek-plato-compact`, independent line 419
+  Plato, Republic, II 358e–359b, 4th century BCE; stored, verbatim; saying `s-greek-plato-compact`, independent line s-greek-plato-compact
   - **scope**: Glaucon rehearses the advantage of agreeing neither to injure others nor be injured. — The payoff example exhibits a reason for mutual restraint. Glaucon puts that reason forward for Socrates to examine. (read by WT-greek-roman (Codex astra ultra))
   - **checked** by a second reader
 
@@ -45,7 +45,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/epicurean
 
 - <span lang="grc-Grek">ὡσαύτως δὲ καὶ τῶν ἐθνῶν ὅσα μὴ ἠδύνατο ἢ μὴ ἐβούλετο τὰς συνθήκας ποιεῖσθαι τὰς ὑπὲρ τοῦ μὴ βλάπτειν μηδὲ βλάπτεσθαι.</span>  
-  Epicurus, Principal Doctrines, 32, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-no-compact`, independent line 479
+  Epicurus, Principal Doctrines, 32, 4th–3rd century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-epicurus-no-compact`, independent line s-greek-epicurus-no-compact
   - rendering (eng, R. D. Hicks): <span lang="eng">could not or would not</span>
   - **divergence**: The scope of justice where a group cannot or will not enter a compact. — The payoff comparison requires participants. Epicurus also gives an account of why the predicates just and unjust cease to apply. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader

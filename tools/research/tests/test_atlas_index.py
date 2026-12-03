@@ -5,12 +5,14 @@ chapter, the pilots measure without adding data, and the repository's own stores
 from pathlib import Path
 import sqlite3
 import sys
+import time
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools.research import atlas_index  # noqa: E402
+from tools.research import atlas_index, wisdom  # noqa: E402
 
 CH = 'theories/becoming/chapters/'
 
@@ -174,6 +176,44 @@ class AtlasIndexTests(unittest.TestCase):
         self.assertIn('Honesty warning (machine-generated)', body)
         self.assertIn('non-Lean-verified record metadata links', body)
         self.assertTrue(body.endswith('\n') and not body.endswith('\n\n'))
+
+    def test_wisdom_gap_counts_count_teachings_not_readings(self):
+        items = [{'id': 's-' + key, 'lang': 'eng', 'system': 'science', 'basis': 'cited', 'text': text, **extra}
+                 for key, text, extra in [('a', 'same', {}), ('b', 'same', {}), ('c', '', {}),
+                                          ('d', '', {'withheld': 'copyright'}), ('e', '', {'form': 'figure'})]]
+        links = [{'saying': 's-a', 'relation': 'no-counterpart'}] * 2
+        rows = {'r-test': {'sayings': [('test', item) for item in items], 'links': [('test', link) for link in links], 'terms': []}}
+        nodes = {'w-open': ('test', {}), 'w-partial': ('test', {'parts': ['part']})}
+        conn = sqlite3.connect(':memory:')
+        self.addCleanup(conn.close)
+        with mock.patch.object(wisdom, 'index_store', side_effect=lambda db: wisdom.index_tables(
+                db, rows, wisdom.load_registry(), set(), checks={}, wisdoms=nodes)):
+            atlas_index.build(conn, self.src)
+        measured = atlas_index.measure(conn)
+        for key in ['wisdom_no_law', 'teachings_no_counterpart', 'texts_owed', 'probable_duplicates']:
+            self.assertEqual(measured[key], 1, key)
+
+    def test_full_index_budget_and_store_counts(self):
+        started = time.monotonic()
+        conn = sqlite3.connect(':memory:')
+        self.addCleanup(conn.close)
+        atlas_index.build(conn, atlas_index.load(), full=True)
+        self.assertLess(time.monotonic() - started, 10, 'Stage 2 full index build budget')
+        report = wisdom.Report()
+        passes = wisdom.check_folders(wisdom.store_passes(), [], wisdom.load_registry(), wisdom.ROOT, report)
+        self.assertFalse(report.errors, report.errors[:3])
+        self.assertEqual(conn.execute('SELECT count(*) FROM wisdom_pass').fetchone()[0], len(passes))
+        for kind, table in [('sayings', 'wisdom_saying'), ('links', 'wisdom_link'), ('terms', 'wisdom_term')]:
+            actual = dict(conn.execute(f'SELECT pass, count(*) FROM {table} GROUP BY pass'))
+            for folder, rows in passes.items():
+                self.assertEqual(actual.get(wisdom.pass_id(folder), 0), len(rows[kind]), (folder, kind))
+        self.assertEqual({(lang, system.split('/')[0]) for lang, system in conn.execute('SELECT lang, system FROM wisdom_saying')},
+                         {(item['lang'], item['system'].split('/')[0]) for rows in passes.values() for _, item in rows['sayings']})
+
+    def test_reviewed_passage_despite_different_citations(self):
+        """The hand-checked pair in the 50 sayings sampled from sorted IDs (seed 126, b5b76f9172)."""
+        pair = ('s-buddhist-agama-end-of-succession', 's-buddhist-end-of-succession')
+        self.assertIn(pair, self.conn.execute('SELECT saying, other_saying FROM probable_duplicates'))
 
     def test_the_repository_builds_and_renders(self):
         pages, errors = atlas_index.render(None, None, None)

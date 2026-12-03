@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/brahmanical/bhagavad-gita
 
 - <span lang="san-Latn">anubandhaṃ kṣayaṃ hiṃsām anapekṣya ca pauruṣam</span>  
-  Bhagavad Gītā, 18.25, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-injury`, independent line 561
+  Bhagavad Gītā, 18.25, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-injury`, independent line s-indian-gita-injury
   - **divergence**: Bhagavadgītā 18.25, the classification of an act begun in delusion without considering consequences, loss, injury and one’s capacity. — The source gives a name of blame (tāmasa) and a classification of acts by the agent's disposition. The record proves that a selection is right exactly where what matters is read; it does not say any act is to be blamed, and which map a selector uses it leaves open. Version 7 re-read r-ur3-07: Exact selection through an observation requires the target to be readable from it, whereas this verse classifies the way a particular act is undertaken and adds a judgment about its quality. (read by UR-L08 (Claude Opus))
   - not read by a second reader

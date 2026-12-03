@@ -21,10 +21,10 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/pali/samyutta
 
 - <span lang="pli-Latn">Tasmātiha, bhikkhave, yaṁ kiñci rūpaṁ atītānāgatapaccuppannaṁ ajjhattaṁ vā bahiddhā vā oḷārikaṁ vā sukhumaṁ vā hīnaṁ vā paṇītaṁ vā yaṁ dūre santike vā, sabbaṁ rūpaṁ: ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</span>  
-  Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §7.1, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-appropriating-the-aggregates`, independent line 292
+  Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §7.1, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-appropriating-the-aggregates`, independent line s-buddhist-appropriating-the-aggregates
   - **divergence**: Taking changing form as mine or self. — Preserving support under a change of names can coexist with the discourse’s reasons for giving up appropriation. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
 - <span lang="pli-Latn">Rūpaṁ, bhikkhave, anattā. Rūpañca hidaṁ, bhikkhave, attā abhavissa, nayidaṁ rūpaṁ ābādhāya saṁvatteyya, labbhetha ca rūpe: ‘evaṁ me rūpaṁ hotu, evaṁ me rūpaṁ mā ahosī’ti.</span>  
-  Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §2.1–2.3, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-form-resists-command`, independent line 292
+  Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §2.1–2.3, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-form-resists-command`, independent line s-buddhist-appropriating-the-aggregates
   - **divergence**: Form as a proposed self. — The discourse tests mastery and susceptibility to affliction. The law tracks which dependencies survive reidentification at a step. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader

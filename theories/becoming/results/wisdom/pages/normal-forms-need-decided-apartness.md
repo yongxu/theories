@@ -21,6 +21,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/grammar/paninian
 
 - <span lang="san-Latn">vā kyaṣaḥ</span>  
-  Pāṇini, Aṣṭādhyāyī, 1.3.90, c. 5th–4th century BCE; cited; saying `s-indian-panini-option`, independent line 636
+  Pāṇini, Aṣṭādhyāyī, 1.3.90, c. 5th–4th century BCE; cited; saying `s-indian-panini-option`, independent line s-indian-panini-option
   - **scope**: An explicit optional operation limits claims about derivations. — The record compares reorderings of an existing stretch. This sūtra licenses a choice and gives no assurance that all permitted branches end in one form. (read by WT-indian (Codex astra ultra))
   - not read by a second reader

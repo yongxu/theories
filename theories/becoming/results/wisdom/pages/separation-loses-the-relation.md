@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### japanese/ethics/watsuji
 
 - *the original is withheld (copyright)*  
-  Watsuji Tetsurō, Ethics as the Study of the Human, I §1, the meaning of rinri and the relationship of friends, 1934; withheld (copyright), Collected works 9:7–13, chapter translated by Takeshi Morisato; saying `s-japanese-watsuji-fidelity-between-friends`, independent line 748
+  Watsuji Tetsurō, Ethics as the Study of the Human, I §1, the meaning of rinri and the relationship of friends, 1934; withheld (copyright), Collected works 9:7–13, chapter translated by Takeshi Morisato; saying `s-japanese-watsuji-fidelity-between-friends`, independent line s-japanese-watsuji-fidelity-between-friends
   - **agreement**: Separate descriptions of possible partners can lose which partners are friends. — The map gives the exact cross-pairing condition for recovery. Watsuji asks how fidelity constitutes a particular friendship and its obligations. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
 
@@ -32,13 +32,13 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/christian/orthodox
 
 - <span lang="rus-Cyrl">единство Божией благодати</span>  
-  Aleksei Khomiakov, Церковь одна (The Church Is One), §1, mid-19th century CE; stored, verbatim; saying `s-abrahamic-khomiakov-unity`, independent line 273
+  Aleksei Khomiakov, Церковь одна (The Church Is One), §1, mid-19th century CE; stored, verbatim; saying `s-abrahamic-khomiakov-unity`, independent line s-abrahamic-khomiakov-unity
   - rendering (eng, English edition edited by W. J. Birkbeck (1895)): <span lang="eng">a unity of the grace of God</span>
   - **divergence**: In the stored Russian §1 the Church’s unity follows from God’s unity and consists in divine grace living in many persons, while separate descriptions can lose a relation that holds of a whole. — The law proves that a whole need not be given back by its parts taken separately; Khomiakov names what holds the whole together, the grace of God, an agent and ground the law does not include, and says the unity follows from God's unity. That the Church is such a whole is his recognition; the packet's words alone (единство Божией благодати) hang on this sentence, read whole here. Version 7 re-read r-ur3-01: Khomiakov explicitly calls this unity real and attributes it to grace, whereas nonrectangularity identifies a missing constraint without specifying what unites the persons. (read by UR-L01 (Claude Opus))
   - not read by a second reader
 - <span lang="rus-Cyrl">ни одна община и ни один пастыpь не могyт быть пpизнанными за
 хpанителей всей веpы</span>  
-  Aleksei Khomiakov, Церковь одна (The Church Is One), §4, mid-19th century CE; stored, verbatim through `mediawiki` at `exact`; saying `s-abrahamic-khomiakov-whole`, independent line 274
+  Aleksei Khomiakov, Церковь одна (The Church Is One), §4, mid-19th century CE; stored, verbatim through `mediawiki` at `exact`; saying `s-abrahamic-khomiakov-whole`, independent line s-abrahamic-khomiakov-whole
   - **divergence**: In the stored Russian §4 no community or pastor may be recognized as keeper of the whole faith, a limitation on ecclesial authority compared with the failure of pairwise data to determine parity. — The law proves that some wholes are not held by any part; Khomiakov says the Church's faith is such a whole, a recognition, and says no part may be recognised as its keeper, a denial of authority that grounds his claim that no local church may impose its interpretation. The law gives no such right or its absence. In the edition the text is printed with Latin p and y inside Cyrillic words, read here as Cyrillic. Version 7 re-read r-ur3-01: Khomiakov allows local changes of rite while reserving doctrinal authority beyond any one community, and incomplete pairwise information gives neither ecclesial permission. (read by UR-L01 (Claude Opus))
   - not read by a second reader
 
@@ -47,7 +47,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - *the original text is owed*  
-  Aristotle, Metaphysics, VII.17, 4th century BCE; text owed; saying `s-greek-aristotle-one-substance`, independent line 468
+  Aristotle, Metaphysics, VII.17, 4th century BCE; text owed; saying `s-greek-aristotle-one-substance`, independent line s-greek-aristotle-one-substance
   - rendering (eng, W. D. Ross): <span lang="eng">why are these materials</span>
   - **divergence**: Aristotle answers the question why the materials are a house by invoking form as the cause of unity, and illustrates the difference between a compound and its separate elements with a syllable. — The law speaks to the saying's matter, a whole that is more than its parts taken apart, and proves exactly when separated parts give the whole back and gives witnesses where they do not. Aristotle names a cause of the unity, the form or essence, as substance and principle; the law proves no such cause and states the relation only for wholes of two parts by rectangularity. Version 7 re-read r-ur3-05: Ross’s cited chapter asks for the cause that makes the materials one thing, whereas the parity example proves that separate descriptions can omit a constraint without identifying such a cause. (read by UR-L05 (Claude Opus))
   - not read by a second reader

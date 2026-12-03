@@ -21,10 +21,10 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/literary-thought/gong-zizhen
 
 - <span lang="lzh-Hant">予購三百盆，皆病者，無完者</span>  
-  病梅館記, 病梅館記, Gong’s purchases, 19th century CE; stored, verbatim; saying `s-chinese-gong-plums-observation`, independent line 377
+  病梅館記, 病梅館記, Gong’s purchases, 19th century CE; stored, verbatim; saying `s-chinese-gong-plums-observation`, independent line s-chinese-gong-plums-observation
   - **scope**: The sample of diseased trees purchased by the essayist. — His purchases document the case he describes. They do not establish the theorem’s premise about every feasible tree. (read by WT-chinese-beyond (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="lzh-Hant">鋤其直，遏其生氣，以求重價</span>  
-  病梅館記, 定庵續集, 病梅館記, opening account of sellers, 19th century CE; stored, verbatim; saying `s-chinese-gong-plums-premium`, independent line 376
+  病梅館記, 定庵續集, 病梅館記, opening account of sellers, 19th century CE; stored, verbatim; saying `s-chinese-gong-plums-premium`, independent line s-chinese-gong-plums-premium
   - **scope**: Buyers reward visible shape while growers suppress vitality. — If healthier outcomes can always be surpassed on the rewarded traits and a feasible tree falls below the health threshold, no price optimum is healthy. Gong describes how the preference reached growers. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader

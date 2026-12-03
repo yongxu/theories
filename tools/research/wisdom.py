@@ -8,7 +8,7 @@ Design: _process/research/2026-10-05-generative-foundation-review/root-foundatio
 
     python3 -B tools/research/wisdom.py check [<folder> ...] [--with <folder> ...]
         every pass in the store, or the folders given (a row's draft), each against all the others;
-    python3 -B tools/research/wisdom.py pages --out <dir>
+    python3 -B tools/research/wisdom.py pages [--out <dir>]
         one page per wisdom with a law, written by the train, never committed by a writer;
     python3 -B tools/research/wisdom.py index --db <file>
         the wisdom tables alone; atlas_index.py adds the same tables to the map's one index;
@@ -30,6 +30,7 @@ Standard library only; check and index read files and write nothing in the repos
 """
 import argparse, collections, datetime, functools, hashlib, html as _html, json, math, os, random, re, shutil, sqlite3, sys, tempfile, unicodedata
 import xml.etree.ElementTree as _ET
+from itertools import combinations
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STORE = os.path.join(ROOT, 'theories', 'becoming', 'results', 'wisdom')
@@ -56,6 +57,12 @@ COMPAT = re.compile('([\uF900-\uFAFF\U0002F800-\U0002FA1F])')
 def canon(s):
     """Text up to canonical equivalence (Greek oxia and tonos alike), with CJK compatibility ideographs kept as written."""
     return ''.join(p if COMPAT.fullmatch(p) else unicodedata.normalize('NFC', p) for p in COMPAT.split(s))
+
+
+def passage_key(text):
+    """Candidate evidence, not identity: canon with even whitespace and optional final sentence punctuation."""
+    text = ' '.join(canon(text).split())
+    return text.rstrip('。.!?！？') or text or None
 
 
 class Report:
@@ -958,6 +965,9 @@ def check_terms(rows, reg, recs, rep):
         for f in d.get('forms') or []:
             if not isinstance(f, dict) or not f.get('text'):
                 rep.err(where, 'a form needs text (the surface form as a saying has it) and, where known, saying')
+        variants = d.get('variants', [])
+        if not isinstance(variants, list) or any(not isinstance(v, str) or not v.strip() for v in variants):
+            rep.err(where, 'variants must be a list of nonempty headword spellings')
         check_lang_script(where, d, reg, rep, need_script=False)
         check_system(where, d, reg, rep)
         sense = d.get('sense')
@@ -1070,7 +1080,7 @@ CREATE TABLE wisdom_lang (code TEXT PRIMARY KEY, name TEXT);
 CREATE TABLE wisdom_saying (id TEXT PRIMARY KEY, pass TEXT, text TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, scheme TEXT,
   form TEXT NOT NULL DEFAULT 'text' CHECK (form IN ({forms})), system TEXT NOT NULL, work TEXT, locator TEXT, period TEXT,
   basis TEXT NOT NULL CHECK (basis IN ({bases})), withheld TEXT CHECK (withheld IS NULL OR withheld IN ({withheld})),
-  edition TEXT, url TEXT, path TEXT, sha256 TEXT, decoder TEXT, match TEXT, line_id INTEGER, origin TEXT NOT NULL,
+  edition TEXT, url TEXT, path TEXT, sha256 TEXT, decoder TEXT, match TEXT, line_id TEXT, origin TEXT NOT NULL, text_key TEXT,
   CHECK (withheld IS NULL OR text = ''));
 CREATE TABLE wisdom_rendering (saying TEXT NOT NULL, lang TEXT, text TEXT, translator TEXT, source TEXT);
 CREATE TABLE wisdom_derivation (saying TEXT NOT NULL, from_saying TEXT, from_work TEXT, kind TEXT NOT NULL CHECK (kind IN ({kinds})));
@@ -1092,12 +1102,16 @@ CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass 
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
   sense_en TEXT, sense_zh TEXT, origin TEXT NOT NULL);
 CREATE TABLE wisdom_term_notion (term TEXT NOT NULL, notion TEXT NOT NULL, relation TEXT NOT NULL CHECK (relation IN ({nrel})));
+CREATE TABLE wisdom_term_match (word TEXT NOT NULL, other_word TEXT NOT NULL, term TEXT NOT NULL,
+  PRIMARY KEY (word, other_word, term));
 CREATE TABLE wisdom_node (id TEXT PRIMARY KEY, name_en TEXT NOT NULL, name_zh TEXT NOT NULL, statement_en TEXT NOT NULL,
   statement_zh TEXT NOT NULL, standing TEXT NOT NULL CHECK (standing IN ('anchored', 'in-part', 'no-law')),
   owner TEXT, checked_by TEXT, crest TEXT, families TEXT, parts TEXT, aliases TEXT, origin TEXT NOT NULL);
 CREATE TABLE wisdom_node_case (wisdom TEXT NOT NULL, record TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('states', 'case', 'part')),
   read TEXT, why TEXT, PRIMARY KEY (wisdom, record));
 CREATE INDEX wisdom_saying_lang ON wisdom_saying(lang, system);
+CREATE INDEX wisdom_text_key ON wisdom_saying(text_key) WHERE text_key IS NOT NULL;
+CREATE INDEX wisdom_passage ON wisdom_saying(work, locator);
 CREATE INDEX wisdom_link_wisdom ON wisdom_link(wisdom, relation);
 CREATE INDEX wisdom_link_case_record ON wisdom_link_case(record);
 CREATE VIRTUAL TABLE wisdom_text USING fts5(id UNINDEXED, text, renderings, folded, tokenize='trigram');
@@ -1117,7 +1131,17 @@ CREATE VIEW wisdom_gaps AS
   UNION ALL SELECT 'text-owed', id, lang, system, work FROM wisdom_saying WHERE text = '' AND withheld IS NULL AND form = 'text'
   UNION ALL SELECT 'withheld-' || withheld, id, lang, system, work FROM wisdom_saying WHERE withheld IS NOT NULL;
 CREATE VIEW wisdom_word_senses AS
-  SELECT word, COUNT(*) AS terms, GROUP_CONCAT(lang || ':' || system, ' | ') AS systems FROM wisdom_term GROUP BY word HAVING COUNT(*) > 1;
+  SELECT m.word, COUNT(*) AS terms, GROUP_CONCAT(t.lang || ':' || t.system, ' | ') AS systems, t.lang, m.other_word
+  FROM wisdom_term_match m JOIN wisdom_term t ON t.id = m.term GROUP BY t.lang, m.word, m.other_word HAVING COUNT(*) > 1;
+CREATE VIEW probable_duplicates AS
+  WITH candidates AS (
+    SELECT a.id AS saying, b.id AS other_saying FROM wisdom_saying a JOIN wisdom_saying b
+      ON a.text_key = b.text_key AND a.id < b.id
+    UNION SELECT a.id, b.id FROM wisdom_saying a JOIN wisdom_saying b
+      ON a.work = b.work AND a.locator = b.locator AND a.work != '' AND a.locator != '' AND a.id < b.id
+  ) SELECT * FROM candidates c WHERE NOT EXISTS (
+    SELECT 1 FROM wisdom_derivation d WHERE d.kind IN ('translation', 'variant', 'parallel', 'same-passage') AND
+      ((d.saying = c.saying AND d.from_saying = c.other_saying) OR (d.saying = c.other_saying AND d.from_saying = c.saying)));
 CREATE VIEW wisdom_law_link AS
   SELECT l.wisdom AS law, NULL AS via, l.link_id, l.saying, l.pass, l.relation, l.part, l.note, l.read_by, l.second,
          l.second_relation, l.second_reason FROM wisdom_link l WHERE l.is_record = 1
@@ -1136,7 +1160,7 @@ CREATE VIEW wisdom_contrary AS
 
 
 def lines_of(sayings, derivations):
-    """Independent lines: sayings joined by derives_from (any kind) fall in one line."""
+    """Independent lines: each derives_from component is named by its least saying ID, irrespective of pass order."""
     parent = {x: x for x in sayings}
 
     def find(x):
@@ -1146,9 +1170,9 @@ def lines_of(sayings, derivations):
         return x
     for a, b in derivations:
         if a in parent and b in parent:
-            parent[find(a)] = find(b)
-    roots = {}
-    return {x: roots.setdefault(find(x), len(roots) + 1) for x in sayings}
+            left, right = find(a), find(b)
+            parent[max(left, right)] = min(left, right)
+    return {sid: find(sid) for sid in parent}
 
 
 def second_reads(store=STORE):
@@ -1205,6 +1229,7 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
     langs = set()
     link_id = 0
     said, derivs = [], []
+    headwords = collections.defaultdict(list)
     for folder, rows in rows_by.items():
         pid = pass_id(folder)
         meta = {}
@@ -1222,11 +1247,12 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
                 continue
             src = d.get('source') if isinstance(d.get('source'), dict) else {}
             conn.execute('INSERT OR IGNORE INTO wisdom_saying (id,pass,text,lang,script,scheme,form,system,work,locator,period,basis,withheld,'
-                         'edition,url,path,sha256,decoder,match,origin) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                         'edition,url,path,sha256,decoder,match,origin,text_key) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                          (d['id'], pid, d.get('text') or '', d.get('lang'), d.get('script'), d.get('scheme'), d.get('form', 'text'),
                           d.get('system'), d.get('work'), d.get('locator'), d.get('period'), d.get('basis'), d.get('withheld'),
                           d.get('edition') or src.get('edition'), d.get('url') or src.get('url'), d.get('path') or src.get('path'),
-                          d.get('sha256') or src.get('sha256'), src.get('decoder'), src.get('match'), os.path.relpath(where, ROOT)))
+                          d.get('sha256') or src.get('sha256'), src.get('decoder'), src.get('match'), os.path.relpath(where, ROOT),
+                          passage_key(d.get('text') or '')))
             said.append(d['id'])
             langs.add(d.get('lang'))
             texts = []
@@ -1287,6 +1313,10 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
             for n in d.get('notions') or []:
                 if isinstance(n, dict) and n.get('relation') in reg['notion_relations']:
                     conn.execute('INSERT INTO wisdom_term_notion VALUES (?,?,?)', (d['id'], n.get('notion'), n['relation']))
+            spellings = d.get('variants') or []
+            variants = {headword_key(d['lang'], v) for v in spellings if isinstance(v, str)} if isinstance(spellings, list) else set()
+            headwords[d['lang']].append((d['id'], headword_key(d['lang'], d['word']), variants))
+    conn.executemany('INSERT INTO wisdom_term_match VALUES (?,?,?)', term_matches(headwords))
     for c in sorted(x for x in langs if x):
         conn.execute('INSERT OR IGNORE INTO wisdom_lang VALUES (?,?)', (c, (reg.get('iso639') or {}).get(c)))
     for sid, lid in lines_of(said, derivs).items():
@@ -1299,10 +1329,14 @@ def _en_zh(v):
 
 
 def index_store(conn, root=ROOT):
-    """Fill the wisdom tables from every pass in the store into an open connection (the map's index, full mode)."""
+    """Index every pass for JOINS or the full database; `wisdom.py check` separately verifies the source evidence."""
     reg = load_registry()
-    rows_by = check_folders(store_passes(), [], reg, root, Report())
-    index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
+    store = os.path.join(root, os.path.relpath(STORE, ROOT))
+    report = Report()
+    rows_by = {folder: gather(folder, report) for folder in store_passes(os.path.join(store, 'passes'))}
+    if report.errors:
+        raise ValueError(report.errors[0])
+    index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store), maps=load_maps(root), wisdoms=load_wisdoms(root))
 
 
 SEMITIC_MARKS = re.compile('[\u0591-\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
@@ -1313,6 +1347,70 @@ def fold(text):
     """For matching only, never stored as a saying: Arabic and Hebrew vowel, cantillation and Qur'anic marks and tatweel
     dropped, the Arabic alef forms (ٱ أ إ آ) taken as ا, and case folded. Latin diacritics (IAST, ISO 15919) are kept."""
     return SEMITIC_MARKS.sub('', canon(text)).translate(ALEF).casefold()
+
+
+DEVA_CONSONANTS = dict(zip('कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ',
+                          'k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h ḻ'.split()))
+DEVA_SIGNS = dict(zip('ािीुूृॄॢॣेैोौ', 'ā i ī u ū ṛ ṝ ḷ ḹ e ai o au'.split()))
+DEVA_SIGNS['्'] = ''
+DEVA_LETTERS = dict(zip('अआइईउऊऋॠऌॡएऐओऔंःँऽ', 'a ā i ī u ū ṛ ṝ ḷ ḹ e ai o au ṃ ḥ m̐ ’'.split()))
+
+
+def headword_key(lang, word):
+    """Dictionary spelling for comparison within a language; never rewrite the source word or its surface forms."""
+    key = fold(word.strip())
+    if lang in ARABIC and key.startswith('ال') and key not in LEXICALIZED:
+        return key[2:]
+    if lang not in ('san', 'pli'):
+        return key
+    result = []
+    inherent = False
+    for char in key:
+        if inherent and char not in DEVA_SIGNS:
+            result.append('a')
+        result.append(DEVA_CONSONANTS.get(char, DEVA_SIGNS.get(char, DEVA_LETTERS.get(char, char))))
+        inherent = char in DEVA_CONSONANTS
+    if inherent:
+        result.append('a')
+    key = ''.join(result)
+    for source, target in (('r̥̄', 'ṝ'), ('l̥̄', 'ḹ'), ('r̥', 'ṛ'), ('l̥', 'ḷ'), ('ē', 'e'), ('ō', 'o'), ('ṁ', 'ṃ')):
+        key = key.replace(source, target)
+    return key
+
+
+@functools.lru_cache(maxsize=1)
+def unihan_pairs():
+    """Only immediate glyph and traditional/simplified edges, in either direction."""
+    pairs = set()
+    with open(os.path.join(STANDARDS, 'Unihan_Variants.txt'), encoding='utf-8') as source:
+        for line in source:
+            if not line.startswith('U+'):
+                continue
+            point, field, targets = line.split('\t')
+            if field in ('kZVariant', 'kSimplifiedVariant', 'kTraditionalVariant'):
+                left = chr(int(point[2:], 16))
+                for target in targets.split():
+                    right = chr(int(target.partition('<')[0][2:], 16))
+                    pairs.update(((left, right), (right, left)))
+    return pairs
+
+
+def term_matches(headwords):
+    """Membership by one spelling or one direct spelling pair, never by connected component."""
+    pairs = unihan_pairs()
+    for terms in headwords.values():
+        groups = collections.defaultdict(set)
+        for tid, word, _ in terms:
+            groups[word, word].add(tid)
+        for (left, word, variants), (right, other, aliases) in combinations(terms, 2):
+            if word == other:
+                continue
+            if (other in variants or word in aliases or
+                    (len(word) == len(other) and all(a == b or (a, b) in pairs for a, b in zip(word, other)))):
+                groups[tuple(sorted((word, other)))].update((left, right))
+        for (word, other), members in groups.items():
+            for tid in sorted(members):
+                yield word, other, tid
 
 
 def search(conn, query, limit=50):
@@ -2128,6 +2226,8 @@ def main(argv=None):
         conn = sqlite3.connect(target)
         index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root))
         if a.command == 'pages':
+            if not a.out and not a.folders and not a.repo and a.registry == REGISTRY:
+                a.out = PAGES
             if not a.out:
                 ap.error('pages needs --out')
             n = write_pages(a.out, conn, root)

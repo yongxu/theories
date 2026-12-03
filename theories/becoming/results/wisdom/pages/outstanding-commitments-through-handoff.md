@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### indigenous/andes/huatta
 
 - *the original is withheld (copyright)*  
-  Clark L. Erickson, An Archaeological Investigation of Raised Field Agriculture in the Lake Titicaca Basin of Peru, §6.2.1.1, pp. 317–318, reciprocity in labour and short, coincident seasonal work windows., 1988; withheld (copyright), Doctoral dissertation, Huatta field study, English text; saying `s-indigenous-huatta-ayni`, independent line 662
+  Clark L. Erickson, An Archaeological Investigation of Raised Field Agriculture in the Lake Titicaca Basin of Peru, §6.2.1.1, pp. 317–318, reciprocity in labour and short, coincident seasonal work windows., 1988; withheld (copyright), Doctoral dissertation, Huatta field study, English text; saying `s-indigenous-huatta-ayni`, independent line s-indigenous-huatta-ayni
   - **scope**: Fulfilling delayed labour obligations when workdays compete. — Erickson explains why multiple households need labour at once. The theorem verifies timely service given a fitting common schedule. (read by WT-indigenous-african (Codex astra ultra))
   - not read by a second reader
 
@@ -30,7 +30,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### indigenous/andes/inca
 
 - <span lang="spa-Latn">Labradas las tierras de los pobres, labraba cada uno las suyas, ayudándose uñosa otros como dicen, a torna peón.</span>  
-  Inca Garcilaso de la Vega, Comentarios reales de los Incas, first part, Book V, ch. 2, vol. II of Markham, p. 6, neighbors assisting on their fields., 1609; stored, verbatim through `raw` at `ws-even`; saying `s-indigenous-garcilaso-neighbours-work`, independent line 663
+  Inca Garcilaso de la Vega, Comentarios reales de los Incas, first part, Book V, ch. 2, vol. II of Markham, p. 6, neighbors assisting on their fields., 1609; stored, verbatim through `raw` at `ws-even`; saying `s-indigenous-garcilaso-neighbours-work`, independent line s-indigenous-garcilaso-neighbours-work
   - rendering (eng, Clements R. Markham): <span lang="eng">the neighbours assisting each other</span>
   - **scope**: The narrower description of mutual help in cultivation. — Garcilaso records the sequence of collective work. A scheduling theorem needs named obligations and fitting slots; this passage does not give the deferred repayment rule observed at Huatta. (read by WT-indigenous-african (Codex astra ultra))
   - not read by a second reader

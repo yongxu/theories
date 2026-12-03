@@ -21,40 +21,40 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/agama/samyukta
 
 - <span lang="lzh-Hant">滅於相續，相續滅，是名苦邊。</span>  
-  雜阿含經 (Saṃyuktāgama), T99, Discourse 293, Chinese translation c. 435–443 CE; stored, verbatim; saying `s-buddhist-end-of-succession`, independent line 302
+  雜阿含經 (Saṃyuktāgama), T99, Discourse 293, Chinese translation c. 435–443 CE; stored, verbatim; saying `s-buddhist-end-of-succession`, independent line s-buddhist-end-of-succession
   - **divergence**: What is sought in the cessation of this succession. — The source values the ending of suffering. With its independence and satisfiability premises, the theorem leaves a universal valuation underdetermined. (read by WT-buddhist (Codex astra ultra))
   - **checked** by a second reader
 - <span lang="lzh-Hant">滅於相續，相續滅，是名苦邊。</span>  
-  雜阿含經 (Saṃyuktāgama), T99, Discourse 293, Chinese translation c. 435–443 CE; stored, verbatim; saying `s-buddhist-end-of-succession`, independent line 302
+  雜阿含經 (Saṃyuktāgama), T99, Discourse 293, Chinese translation c. 435–443 CE; stored, verbatim; saying `s-buddhist-end-of-succession`, independent line s-buddhist-end-of-succession
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): The cessation of continuation is named the end of suffering: continuing read as suffering, its ending as the good. Step 1: it speaks to the law's matter, whether continuing has significance. Step 2: it states none of the law. Step 3: the law shows that no satisfiable statement reading only the dynamics excludes a rival significance, one under which some point lacks significance; the line asserts such a rival as the good sought and does not read it off the dynamics, so it denies nothing the law states: divergence. It stands against the offered direction 生生 (THEWAY.md), which is not a law. Earlier kept as a contrary-reading of the account's root. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - relation adopted from the second reader by the link's owner (The cessation of continuity as the end of suffering concerns ending the stream itself, which the drift-times-age law about the cost of old readings neither carries nor addresses.)
 
 #### chinese/confucian/mencian
 
 - <span lang="lzh-Hans">上帝既命，侯于周服。侯服于周，天命靡常。</span>  
-  孟子, 離婁上 4A7, quotation from 文王 (R02:478), 4th–3rd century BCE; stored, verbatim; saying `s-chinese-mengzi-cites-wenwang`, independent line 353
+  孟子, 離婁上 4A7, quotation from 文王 (R02:478), 4th–3rd century BCE; stored, verbatim; saying `s-chinese-mengzi-cites-wenwang`, independent line s-chinese-mengzi-cites-wenwang
   - **divergence**: Mencius quotes the ode on Shangdi’s command and its change of bearer. — The mandate is a normative premise in this quotation. Its reuse carries the earlier witness into a new argument. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Mencius's quotation invokes Shangdi's command and Heaven's changing mandate as normative authority; what-the-dynamics-leave-open proves only non-entailment from bare dynamics and neither proves nor refutes Heaven's mandate. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - **checked** by a second reader
 
 #### chinese/poetry/zhou-odes
 
 - <span lang="lzh-Hant">無念爾祖，聿脩厥德。永言配命，自求多福。</span>  
-  詩經, 大雅·文王, stanza 6, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-wenwang-ancestor`, independent line 354
+  詩經, 大雅·文王, stanza 6, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-wenwang-ancestor`, independent line s-chinese-shijing-wenwang-ancestor
   - **divergence**: The heirs are told to make their conduct worthy of the mandate. — The strongest reading gives that obligation independent authority. Conditional mathematics about dynamics leaves its source open. [v7 re-read WS2] Reclassified from contrary-reading to divergence: the ode exhorts ancestral remembrance, virtue, and accord with Heaven's mandate without claiming that bare dynamics entail them; what-the-dynamics-leave-open neither proves nor refutes that normative demand. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lzh-Hant">侯服于周，天命靡常。</span>  
-  詩經, 大雅·文王, stanza 5, Western Zhou, c. 11th–8th century BCE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-shijing-wenwang-changing-mandate`, independent line 353
+  詩經, 大雅·文王, stanza 5, Western Zhou, c. 11th–8th century BCE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-shijing-wenwang-changing-mandate`, independent line s-chinese-mengzi-cites-wenwang
   - **divergence**: A divine commission can change hands even while its authority binds its recipients. — The ode asks Zhou to remember what happened to Shang. The formal result leaves normative authority undetermined by a description of dynastic turnover. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements (ReadsOnlyDynamics.not_entails) and neither proves nor refutes Heaven's changing mandate (天命靡常) or its authority. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lzh-Hant">上帝既命，侯于周服。</span>  
-  詩經, 大雅·文王, stanza 4, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-wenwang-command`, independent line 353
+  詩經, 大雅·文王, stanza 4, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-wenwang-command`, independent line s-chinese-mengzi-cites-wenwang
   - **divergence**: Shangdi’s command obliges a ruling house. — The ode puts a speaker behind the demand on Zhou. The theorem sets a limit on what a law indifferent to significance could entail. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves only that ReadsOnlyDynamics statements do not entail Unrestricted (ReadsOnlyDynamics.not_entails); it neither proves nor refutes the ode's claim that Shangdi's mandate binds Zhou. (read by WT-chinese-beyond (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 
 #### chinese/syncretic/lushi-chunqiu
 
 - <span lang="lzh-Hant">所謂迫生者，六欲莫得其宜也，皆獲其所甚惡者，服是也，辱是也。</span>  
-  呂氏春秋, 仲春紀 貴生, chapter’s explanation after 子華子’s words, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-forced-life`, independent line 381
+  呂氏春秋, 仲春紀 貴生, chapter’s explanation after 子華子’s words, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-forced-life`, independent line s-chinese-lushi-forced-life
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Forced life, where no desire gets its due and one meets submission and disgrace, is ranked below death in its chapter: a valuation of continuing, the matter of what-the-dynamics-leave-open. Step 2: it states none of that law and asserts a value (some continuing is worse than ending). Step 3: the law leaves such a rival open and the line reads it off nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
 
@@ -63,12 +63,12 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - <span lang="grc-Grek">ἀλλʼ ἐπεὶ ὁ μὲν κακῶς βουλευόμενος ἁμαρτάνει, ὁ δʼ εὖ ὀρθῶς βουλεύεται, δῆλον ὅτι ὀρθότης τις ἡ εὐβουλία ἐστίν</span>  
-  Aristotle, Nicomachean Ethics, VI.9–11, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-deliberating`, independent line 459
+  Aristotle, Nicomachean Ethics, VI.9–11, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-deliberating`, independent line s-greek-aristotle-deliberating
   - rendering (eng, W. D. Ross): <span lang="eng">correctness of deliberation</span>
   - **divergence**: Aristotle calls good deliberation a particular kind of correctness and gives the bad deliberator who calculates successfully as his reason for qualifying the term. — The law proves that success at a course's own target, a statement about the dynamics, never by itself carries significance; the source's point that correct means-end calculation can yield a great evil has this shape. But the source names the outcome a great evil and makes the good of the end part of good deliberation: a value and a name of blame, which the law does not prove or deny. The law's significance is the account's continuation condition, not Aristotle's good. Version 7 re-read r-ur3-06: Admitting a rival significance explains why success alone cannot entail the continuation condition, while Aristotle judges the outcome of the successful calculation by his own account of the human good. (read by UR-L06 (Claude Opus))
   - not read by a second reader
 - <span lang="grc-Grek">τὸ ἀνθρώπινον ἀγαθὸν ψυχῆς ἐνέργεια γίνεται κατʼ ἀρετήν, εἰ δὲ πλείους αἱ ἀρεταί, κατὰ τὴν ἀρίστην καὶ τελειοτάτην. ἔτι δʼ ἐν βίῳ τελείῳ.</span>  
-  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-function`, independent line 449
+  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-function`, independent line s-greek-aristotle-function
   - rendering (eng, W. D. Ross): <span lang="eng">in a complete life</span>
   - **divergence**: Excellent rational activity over a complete life supplies a natural human end. — Aristotle derives the standard for human good from function. The formal independence result constrains inferences from a law independent of evaluative scope. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Aristotle's function argument asserts an ethical/teleological end (excellent rational activity in a complete life) rather than claiming that bare ReadsOnlyDynamics statements entail Unrestricted; what-the-dynamics-leave-open (does_not_show) explicitly leaves practical judgment's own premises open. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
@@ -76,14 +76,14 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/platonic
 
 - <span lang="grc-Grek">ἐπέκεινα τῆς οὐσίας</span>  
-  Plato, Republic, VI 508e–509b, 4th century BCE; stored, verbatim; saying `s-greek-plato-good`, independent line 417
+  Plato, Republic, VI 508e–509b, 4th century BCE; stored, verbatim; saying `s-greek-plato-good`, independent line s-greek-plato-good
   - **divergence**: The Good has priority over what is known and grounds knowledge. — The theorem specifies the independence required to leave evaluative scope open. Plato argues for a ground that has priority over particular judgments. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements and notes in does_not_show that ethics has premises of its own; it neither proves nor refutes Plato's metaphysical claim that the Good is beyond being and grounds knowledge. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - **checked** by a second reader
 
 #### greek/stoic/epictetan
 
 - <span lang="grc-Grek">ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα· οἷον ὁ θάνατος οὐδὲν δεινόν (ἐπεὶ καὶ Σωκράτει ἂν ἐφαίνετο), ἀλλὰ τὸ δόγμα τὸ περὶ τοῦ θανάτου, διότι δεινόν, ἐκεῖνο τὸ δεινόν ἐστιν.</span>  
-  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-epictetus-death-judgment`, independent line 492
+  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-epictetus-death-judgment`, independent line s-greek-epictetus-death-judgment
   - rendering (eng, Elizabeth Carter): <span lang="eng">Death, for instance, is not terrible</span>
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Death is not terrible; the judgment that it is, is: an event does not carry its own value, which speaks to the matter of what-the-dynamics-leave-open (no statement reading only the dynamics excludes a rival significance). Step 2: what remains is a value asserted (death is not terrible) and a further claim (the terror lies in the judgment). Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
@@ -93,7 +93,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/christian/latin-patristic
 
 - <span lang="lat-Latn">quam Marcus Tullius in libro de re publica tertio paene diuina uoce depinxit: cuius ego, ne plura dicerem, uerba subieci.</span>  
-  Lactantius, Divine Institutes, VI.8, quotation of Cicero, Republic III.22.33, early 4th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-abrahamic-lactantius-cites-cicero`, independent line 529
+  Lactantius, Divine Institutes, VI.8, quotation of Cicero, Republic III.22.33, early 4th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-abrahamic-lactantius-cites-cicero`, independent line s-abrahamic-lactantius-cites-cicero
   - rendering (eng, William Fletcher): <span lang="eng">almost with a divine voice</span>
   - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Lactantius transmits and endorses Cicero's divine/natural law; what-the-dynamics-leave-open proves only that ReadsOnlyDynamics statements do not entail Unrestricted and neither proves nor refutes that divine normative ground. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - **checked** by a second reader
@@ -101,15 +101,15 @@ An independent line counts sayings that come from one another (translation, comm
 #### roman/philosophy/ciceronian
 
 - <span lang="lat-Latn">ratio est recta summi Iovis</span>  
-  Cicero, De legibus, II.8–13, esp. II.10, 1st century BCE; stored, verbatim; saying `s-roman-cicero-divine-law`, independent line 531
+  Cicero, De legibus, II.8–13, esp. II.10, 1st century BCE; stored, verbatim; saying `s-roman-cicero-divine-law`, independent line s-roman-cicero-divine-law
   - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements (ReadsOnlyDynamics.not_entails) and does not refute Cicero's grounding of law in divine reason (summi Iovis). (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lat-Latn">lex est ratio summa, insita in natura</span>  
-  Cicero, De legibus, I.18–19, 1st century BCE; stored, verbatim; saying `s-roman-cicero-reason-in-nature`, independent line 530
+  Cicero, De legibus, I.18–19, 1st century BCE; stored, verbatim; saying `s-roman-cicero-reason-in-nature`, independent line s-roman-cicero-reason-in-nature
   - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves that bare dynamics-only statements do not entail Unrestricted (ReadsOnlyDynamics.not_entails); it does not refute Cicero's normative claim that highest reason implanted in nature commands and forbids. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 - <span lang="lat-Latn">vera lex recta ratio naturae congruens</span>  
-  Cicero, De re publica, III.22.33, preserved in Lactantius, Divine Institutes VI.8, 1st century BCE; cited; saying `s-roman-cicero-natural-law`, independent line 529
+  Cicero, De re publica, III.22.33, preserved in Lactantius, Divine Institutes VI.8, 1st century BCE; cited; saying `s-roman-cicero-natural-law`, independent line s-abrahamic-lactantius-cites-cicero
   - **divergence**: Right reason or divine law obliges across human judgments. — The theorem needs a satisfiable dynamics-only premise and an independently variable valuation. The cited account claims that reason in nature already carries normative authority. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves only that no satisfiable ReadsOnlyDynamics statement entails Unrestricted (ReadsOnlyDynamics.not_entails) and notes in does_not_show that practical judgment has premises of its own; it neither proves nor refutes Cicero's claim that right reason in nature is binding law. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
   - not read by a second reader
 
@@ -118,7 +118,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/lokayata/doxography
 
 - <span lang="san-Latn">yāvajjīvaṃ sukhaṃ jīven nāsti mṛtyor agocaraḥ/ bhasmībhūtasya dehasya punar āgamanaṃ kutaḥ//</span>  
-  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-enjoyment`, independent line 618
+  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; stored, verbatim through `tei` at `ws-even`; saying `s-indian-madhava-enjoyment`, independent line s-indian-madhava-enjoyment
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
   - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): Swept in the map's own words: chapter 06 records 'pleasure and pain as valued' (作为有值之苦乐) among the evaluations a saying asserts and the map does not force, and 07 §1 says every evaluation is with respect to something, a life's concern among them; the law whose statement speaks to a value asserted of a life is what-the-dynamics-leave-open (no satisfiable statement reading only the dynamics excludes a rival significance). Step 2: 'live joyously', in the reply on pleasure mixed with pain, states none of that law and asserts a value, enjoyment as what a life is for. Step 3: the law leaves such a significance open and the line reads it off nothing: divergence, as Epictetus and the Lüshi's forced life against the same law. Earlier no-counterpart, from a search in the saying's own words only. Agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30). (read by Claude (row DT), 30 Nov 2026, swept in the map's own words under version 3's amended step 1 (registry.json, e20cf05d5); agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30))
   - relation adopted from the second reader by the link's owner (Sarvadarśanasaṃgraha I, in Cowell and Gough's translation. The words 'live joyously' occur once, in the opening verse that the majority hold as a refrain: 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' They do not occur in the reply about pleasure mixed with pain that the locator names. The saying is 'While life is yours, live joyously': an imperative, asserting a value (enjoyment as the end) and demanding a practice. The ground (death ends all, with no return) is another claim of the verse, so the practice is justified by a principle that stands outside the quoted words. Step 1: evaluative-independence-universal speaks to it: whether a law of the dynamics alone entails an evaluative target. Step 3: a value or a demanded practice is never entailed (not_entails). A contrary-reading would need the saying itself to claim that the dynamics entail it. The clause does not, although the verse offers the dynamics as its ground. The law proves that a satisfiable dynamics-only law entails a target only where the target holds universally; that bears on the verse's ground, not on the imperative. Divergence.)
@@ -126,18 +126,18 @@ An independent line counts sayings that come from one another (translation, comm
 #### indian/samkhya
 
 - <span lang="san-Latn">aikāntikamātyantikamubhayaṃ kaivalyamāpnoti</span>  
-  Sāṃkhyakārikā, 68, close, c. 4th–5th century CE; cited; saying `s-indian-sk-isolation`, independent line 589
+  Sāṃkhyakārikā, 68, close, c. 4th–5th century CE; cited; saying `s-indian-sk-isolation`, independent line s-indian-sk-isolation
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Isolation (kaivalya), final and absolute, is attained: the end of continuation as the goal. Step 1: it speaks to the law's matter, whether continuing has significance. Step 2: it states none of the law. Step 3: the law shows that no satisfiable statement reading only the dynamics excludes a rival significance, one under which some point lacks significance; the line asserts such a rival as the good sought and does not read it off the dynamics, so it denies nothing the law states: divergence. It stands against the offered direction 生生 (THEWAY.md), which is not a law. Earlier kept as a contrary-reading of the account's root. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - not read by a second reader
 - <span lang="san-Latn">saṃsarati badhyate mucyate ca nānāśrayā prakṛtiḥ</span>  
-  Sāṃkhyakārikā, 62, closing line, c. 4th–5th century CE; cited; saying `s-indian-sk-nature-released`, independent line 589
+  Sāṃkhyakārikā, 62, closing line, c. 4th–5th century CE; cited; saying `s-indian-sk-nature-released`, independent line s-indian-sk-isolation
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Nature, not the witness, transmigrates, is bound and is released: a bearer of continuation and of its release. Step 1: it speaks to the law's matter, whether continuing has significance. Step 2: it states none of the law. Step 3: the law shows that no satisfiable statement reading only the dynamics excludes a rival significance, one under which some point lacks significance; the line asserts such a rival as the good sought and does not read it off the dynamics, so it denies nothing the law states: divergence. It stands against the offered direction 生生 (THEWAY.md), which is not a law. Earlier kept as a contrary-reading of the account's root. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - relation adopted from the second reader by the link's owner (That prakrti alone transmigrates, is bound and is released, the witness never, is a metaphysics of release the reading-lag law does not carry.)
 
 #### indian/yoga
 
 - <span lang="san-Latn">svarūpapratiṣṭhā vā citiśaktir iti</span>  
-  Yoga Sūtra, 4.34, final clause, c. 4th–5th century CE, dating disputed; cited; saying `s-indian-ys-release`, independent line 592
+  Yoga Sūtra, 4.34, final clause, c. 4th–5th century CE, dating disputed; cited; saying `s-indian-ys-release`, independent line s-indian-ys-practice
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Kaivalya, the power of consciousness established in its own form, is the end of entanglement held as what is attained, which speaks to whether continuing has significance (what-the-dynamics-leave-open), as Sāṃkhya's isolation does. Step 2: it states none of that law and adds a ground (consciousness) and a further claim (final release). Step 3: the law leaves such a rival open and the line reads it off nothing, so it denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
 
@@ -146,6 +146,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/pali/samyutta
 
 - <span lang="pli-Latn">Evaṁ passaṁ, bhikkhave, sutavā ariyasāvako rūpasmimpi nibbindati, vedanāyapi nibbindati, saññāyapi nibbindati, saṅkhāresupi nibbindati, viññāṇasmimpi nibbindati. Nibbindaṁ virajjati; virāgā vimuccati. Vimuttasmiṁ vimuttamiti ñāṇaṁ hoti.</span>  
-  Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §11.1–11.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-disenchantment-and-release`, independent line 292
+  Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §11.1–11.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-disenchantment-and-release`, independent line s-buddhist-appropriating-the-aggregates
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Seeing thus, the hearer is disenchanted, dispassionate, released: a path to the end of continuation and its goal. Step 1: it speaks to the law's matter, whether continuing has significance. Step 2: it states none of the law. Step 3: the law shows that no satisfiable statement reading only the dynamics excludes a rival significance, one under which some point lacks significance; the line asserts such a rival as the good sought and does not read it off the dynamics, so it denies nothing the law states: divergence. It stands against the offered direction 生生 (THEWAY.md), which is not a law. Earlier kept as a contrary-reading of the account's root. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - not read by a second reader

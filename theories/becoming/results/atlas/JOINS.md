@@ -32,6 +32,10 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,787 |
 | `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,903 of 9,248 |
 | Live hypotheses, and their distinct wordings | 1,863, 1,779 |
+| Wisdoms with no law | 0 |
+| Teachings with no counterpart | 128 |
+| Texts owed | 28 |
+| Probable duplicates (saying pairs) | 4 |
 
 ## Exits and transitions
 

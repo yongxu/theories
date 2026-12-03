@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/yogacara/faxiang
 
 - <span lang="lzh-Hant">然種自類因果不俱，種、現相生決定俱有</span>  
-  成唯識論 (Cheng weishi lun), compiled and translated by Xuanzang, T1585, juan 4, T31.19c4–9, 659 CE; stored, verbatim; saying `s-buddhist-seeds-and-manifestation`, independent line 309
+  成唯識論 (Cheng weishi lun), compiled and translated by Xuanzang, T1585, juan 4, T31.19c4–9, 659 CE; stored, verbatim; saying `s-buddhist-seeds-and-manifestation`, independent line s-buddhist-seeds-and-discrimination
   - **scope**: Same-instant conditioning between seed and manifestation. — The Chinese commentary distinguishes co-production from the succession of seeds. Reciprocal edges ensure mutual reach while leaving their timing open. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
 
@@ -30,7 +30,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/abhidharma/vaibhasika
 
 - <span lang="san-Latn">sahabhūrye mithaḥphalāḥ</span>  
-  Vasubandhu, Abhidharmakośa, II.50 (within II.49–52), c. 4th–5th century CE; cited; saying `s-buddhist-coexistent-causes`, independent line 305
+  Vasubandhu, Abhidharmakośa, II.50 (within II.49–52), c. 4th–5th century CE; cited; saying `s-buddhist-coexistent-causes`, independent line s-buddhist-coexistent-causes
   - **scope**: Reciprocal causation. — The theorem gives reciprocal reach and a cycle. The classification also requires causes that produce their fruits together. (read by WT-buddhist (Codex astra ultra))
   - **checked** by a second reader
 
@@ -41,7 +41,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/japan/soto
 
 - <span lang="jpn-Jpan">いはゆる有時は、時すでにこれ有なり、有はみな時なり。</span>  
-  Dōgen, Shōbōgenzō, “Uji”, §2, exposition of the opening Chan saying, 1240 CE; cited; saying `s-buddhist-dogen-being-time`, independent line 325
+  Dōgen, Shōbōgenzō, “Uji”, §2, exposition of the opening Chan saying, 1240 CE; cited; saying `s-buddhist-dogen-being-time`, independent line s-buddhist-dogen-being-time
   - **divergence**: Being itself as time. — The theorem characterizes precedence by the absence of return paths. Dōgen’s reading of being-time identifies what beings themselves are. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
 
@@ -50,6 +50,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### buddhist/abhidharma/vaibhasika
 
 - <span lang="san-Latn">kāraṇaṃ sahabhūścaiva sabhāgaḥ saṃprayuktakaḥ / sarvatrago vipākākhyaḥ ṣaḍvidho heturiṣyate</span>  
-  Vasubandhu, Abhidharmakośa, II.49, c. 4th–5th century CE; cited; saying `s-buddhist-six-causes`, independent line 304
+  Vasubandhu, Abhidharmakośa, II.49, c. 4th–5th century CE; cited; saying `s-buddhist-six-causes`, independent line s-buddhist-six-causes
   - **divergence**: The Kośa reports a sixfold classification of causes that includes a coexistent cause. — The source asserts a classification of causes into six kinds, among them a coexistent cause and a like cause that precedes its result (II.50–52, read by the same work's other links). The account has one conditioning relation and proves when its conditions precede and when they are co-present; it states no division of conditions into six kinds and proves neither the sixfold count nor its denial. The co-present cluster of law 4 is the account's nearest counterpart of the coexistent cause. Version 7 re-read r-ur3-08: The record connects precedence with acyclicity and gives co-presence on a cycle, while the verse reports a taxonomy whose six members are neither counted nor distinguished by those results. (read by UR-L09 (Claude Opus))
   - not read by a second reader

@@ -21,7 +21,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/stoic/epictetan
 
 - <span lang="grc-Grek">τὰ μέν ἐστιν ἐφʼ ἡμῖν, τὰ δὲ οὐκ ἐφʼ ἡμῖν</span>  
-  Epictetus, Handbook (compiled by Arrian), 1.1–5, late 1st–early 2nd century CE; stored, verbatim through `html` at `exact`; saying `s-greek-epictetus-control`, independent line 491
+  Epictetus, Handbook (compiled by Arrian), 1.1–5, late 1st–early 2nd century CE; stored, verbatim through `html` at `exact`; saying `s-greek-epictetus-control`, independent line s-greek-epictetus-control
   - rendering (eng, Elizabeth Carter): <span lang="eng">Some things are in our control and others not.</span>
   - **scope**: Owning a choice versus being able to secure the external outcome. — The theorem asks whether an enabled action meets the goal in every possible successor. Epictetus locates moral freedom in the agent’s own judgments. (read by WT-greek-roman (Codex astra ultra))
   - **checked** by a second reader
@@ -33,12 +33,12 @@ An independent line counts sayings that come from one another (translation, comm
 #### greek/peripatetic
 
 - <span lang="grc-Grek">ἔστι δὴ δύναμις ἣν καλοῦσι δεινότητα· αὕτη δʼ ἐστὶ τοιαύτη ὥστε τὰ πρὸς τὸν ὑποτεθέντα σκοπὸν συντείνοντα δύνασθαι ταῦτα πράττειν καὶ τυγχάνειν αὐτοῦ.</span>  
-  Aristotle, Nicomachean Ethics, VI.12–13, 1144a–b, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-cleverness`, independent line 460
+  Aristotle, Nicomachean Ethics, VI.12–13, 1144a–b, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-cleverness`, independent line s-greek-aristotle-cleverness
   - rendering (eng, W. D. Ross): <span lang="eng">the mark we have set before ourselves</span>
   - **divergence**: For Aristotle, the ability to hit a given target earns praise if the target is noble and a different name if it is base. — The law makes ensuring a goal relative to whatever goal is given (goals are any predicates of configurations) and ranks no goal; its record says covering more goals is not shown to be a gain. The source attaches praise or blame to the faculty according to the goal: a name of praise and of blame, which no statement of the dynamics entails. The law agrees that the capacity itself is the same whatever the goal; that agreement concerns the premise, not the praise. Version 7 re-read r-ur3-06: The enabled move in ensures_iff can guarantee an arbitrary predicate, while Aristotle makes the end itself determine whether the cleverness deserves praise. (read by UR-L06 (Claude Opus))
   - not read by a second reader
 - <span lang="grc-Grek">δοκεῖ δὴ φρονίμου εἶναι τὸ δύνασθαι καλῶς βουλεύσασθαι περὶ τὰ αὑτῷ ἀγαθὰ καὶ συμφέροντα</span>  
-  Aristotle, Nicomachean Ethics, VI.5, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-practical-wisdom`, independent line 457
+  Aristotle, Nicomachean Ethics, VI.5, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-practical-wisdom`, independent line s-greek-aristotle-practical-wisdom
   - rendering (eng, W. D. Ross): <span lang="eng">able to deliberate well</span>
   - **divergence**: Aristotle describes deliberating well about living well as a whole as a mark of practical wisdom, beyond deliberation about a particular end such as health. — The law proves when a goal can be ensured and, in its witnesses, that goals ensured separately need not be ensured together, which bears on the source's contrast between partial ends and the good life as a whole. The source gives a mark of a virtue and an end (living well as a whole) that no law defines; the account neither proves nor denies that such deliberation is wisdom. The record practical-judgment-under-living-significance takes its commitments as premises and gives no law to read this against. Version 7 re-read r-ur3-06: The separate-goal witness distinguishes ensuring two ends separately from ensuring them together, while the good life in the Greek passage supplies a standard for deliberation that neither move covering nor its witness specifies. (read by UR-L06 (Claude Opus))
   - not read by a second reader
@@ -48,6 +48,6 @@ An independent line counts sayings that come from one another (translation, comm
 #### abrahamic/islamic/hadith
 
 - <span lang="arb-Arab" dir="rtl">فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ</span>  
-  Ṣaḥīḥ Muslim, Book of Faith, 49a, 9th century CE (compilation); cited; saying `s-abrahamic-graded-duty`, independent line 233
+  Ṣaḥīḥ Muslim, Book of Faith, 49a, 9th century CE (compilation); cited; saying `s-abrahamic-graded-duty`, independent line s-abrahamic-cook-privacy
   - **divergence**: The report moves from acting to speaking and then to inward response as capacity runs out; the one-move law distinguishes availability of a move from its guaranteeing an outcome. — The saying commands a response to a wrong, graded by what one is able to do; the condition if he cannot is the matter of what moves are open and what they ensure. The account defines and orders what moves ensure and when one process's moves cover another's; it does not command any response, nor rank hand, tongue and heart, nor say that the heart's response discharges the duty. The report gives the hadith as grading the response by capacity; Ibn Khaldūn reads it to say that God commanded the change only where there is the power to make it. Version 7 re-read r-ur3-03: The two conditional commands in the report also quoted in Muqaddimah III.6 prescribe a response within one's capacity, while enabled moves and their possible outcomes alone specify no duty. (read by UR-L03 (Claude Opus))
   - not read by a second reader
