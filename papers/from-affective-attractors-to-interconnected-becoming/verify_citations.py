@@ -778,233 +778,83 @@ def _extract_list_marker(line: str) -> tuple[str, int, str] | None:
     return _list_marker_kind(lm.group(2)), content_col, first_body
 
 
-def _starts_single_line_interrupt(line: str) -> bool:
-    if _is_ascii_blank(line):
+def _can_open_new_block(rem: str, *, tip_is_para: bool, interrupting_para: bool) -> bool:
+    """CommonMark Appendix A Phase 1 block-opener predicate on remaining line `rem`.
+    - When `interrupting_para=True` (matched container directly hitting an open paragraph):
+      only non-empty `-`/`*`/`+` or `1.`/`1)` list markers can interrupt, and indented code /
+      HTML Type 7 never interrupt.
+    - When `interrupting_para=False` (no open paragraph OR unmatched container):
+      ANY list marker (`-`, `*`, `+`, `2. `, empty `-`, etc.) opens a new list block at the
+      parent container (matching `cmark-gfm` and `markdown-it-py`), while GFM tables never
+      interrupt an unmatched container and indented code / HTML Type 7 still never interrupt
+      an open paragraph."""
+    if _is_ascii_blank(rem):
+        return False
+    ind = _leading_columns(rem)
+    if ind >= 4:
+        return not tip_is_para
+    if rem.lstrip(" ").startswith(">"):
         return True
-    ind = _leading_columns(line)
-    if ind <= 3:
-        if line.lstrip(" ").startswith(">"):
+    if _match_open_fence(rem) is not None:
+        return True
+    if _MD_ATX_RE.match(rem) or _MD_THEMATIC_RE.match(rem):
+        return True
+    if (
+        _HTML_TYPE1_OPEN_RE.match(rem)
+        or _HTML_TYPE2_OPEN_RE.match(rem)
+        or _HTML_TYPE3_OPEN_RE.match(rem)
+        or _HTML_TYPE4_OPEN_RE.match(rem)
+        or _HTML_TYPE5_OPEN_RE.match(rem)
+        or _HTML_TYPE6_OPEN_RE.match(rem)
+    ):
+        return True
+    if not tip_is_para and _HTML_TYPE7_OPEN_RE.match(rem):
+        return True
+    lm = _MD_LIST_RE.match(rem)
+    if lm is not None:
+        if not interrupting_para:
             return True
-        if _match_open_fence(line) is not None:
+        if (lm.group(2) in ("-", "*", "+") or lm.group(2) in ("1.", "1)")) and not _is_ascii_blank(rem[lm.end() :]):
             return True
-        if _MD_ATX_RE.match(line) or _MD_THEMATIC_RE.match(line):
-            return True
-        if (
-            _HTML_TYPE1_OPEN_RE.match(line)
-            or _HTML_TYPE2_OPEN_RE.match(line)
-            or _HTML_TYPE3_OPEN_RE.match(line)
-            or _HTML_TYPE4_OPEN_RE.match(line)
-            or _HTML_TYPE5_OPEN_RE.match(line)
-            or _HTML_TYPE6_OPEN_RE.match(line)
-        ):
-            return True
-        lm = _MD_LIST_RE.match(line)
-        if lm is not None and (lm.group(2) in ("-", "*", "+") or lm.group(2) in ("1.", "1)")):
-            if not _is_ascii_blank(line[lm.end() :]):
-                return True
     return False
 
 
-def _starts_paragraph_interrupt(
-    lines: list[str],
-    idx: int,
-    lazy_flags: list[bool] | None = None,
-) -> bool:
-    line = lines[idx]
-    if _starts_single_line_interrupt(line):
-        return True
-    if _leading_columns(line) <= 3 and idx + 1 < len(lines):
-        if lazy_flags is None or (not lazy_flags[idx] and not lazy_flags[idx + 1]):
-            hdr = _split_gfm_row(line)
-            if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[idx + 1], len(hdr)):
-                return True
-    return False
-
-
-class _ContainerTipState:
-    """O(1)-per-line incremental open-block tracker for a blockquote or list item container.
-    Eliminates quadratic/exponential prefix reparsing while accurately distinguishing lazy
-    continuation lines (which never form GFM tables, Setext headings, or fences) from genuine
-    structural container lines."""
-
-    def __init__(self) -> None:
-        self.containers: list[list] = []
-        self.leaf: tuple | None = None
-
-    def is_open_para(self) -> bool:
-        return self.leaf is not None and self.leaf[0] == "para"
-
-    def feed(self, s: str, *, is_lazy: bool = False) -> None:
-        if is_lazy:
-            if self.leaf is not None and self.leaf[0] == "para":
-                self.leaf = ("para", self.leaf[1] + 1, self.leaf[2])
-            return
-
-        # 1. Match existing nested containers from outer to inner.
-        matched = 0
-        rem = s
-        for frame in self.containers:
-            kind = frame[0]
-            if kind == "bq":
-                if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
-                    rem = _strip_bq_prefix(rem)
-                    matched += 1
-                    continue
-                break
-            else:  # ("list", list_kind, content_col, empty_first)
-                if _is_ascii_blank(rem):
-                    if frame[3]:
-                        break
-                    matched += 1
-                    continue
-                if _leading_columns(rem) >= frame[2]:
-                    rem = _strip_columns(rem, frame[2])
-                    frame[3] = False
-                    matched += 1
-                    continue
-                break
-
-        if matched < len(self.containers):
-            unmatched_first = self.containers[matched]
-            is_sibling = False
-            if unmatched_first[0] == "list" and _leading_columns(rem) <= 3:
-                lm = _MD_LIST_RE.match(rem)
-                if lm is not None and _list_marker_kind(lm.group(2)) == unmatched_first[1]:
-                    is_sibling = True
-            if (
-                self.is_open_para()
-                and not _is_ascii_blank(rem)
-                and not is_sibling
-                and not _starts_single_line_interrupt(rem)
-            ):
-                self.leaf = ("para", self.leaf[1] + 1, self.leaf[2])
-                return
-            self.containers = self.containers[:matched]
-            self.leaf = None
-
-        # 2. Advance currently open leaf block at the matched container depth.
-        if self.leaf is not None:
-            lkind = self.leaf[0]
-            if lkind == "fence":
-                if _is_close_fence(rem, self.leaf[1], self.leaf[2]):
-                    self.leaf = None
-                return
-            if lkind == "html_end":
-                if self.leaf[1].search(rem):
-                    self.leaf = None
-                return
-            if lkind == "html_substr":
-                if self.leaf[1] in rem:
-                    self.leaf = None
-                return
-            if lkind == "html_blank":
-                if _is_ascii_blank(rem):
-                    self.leaf = None
-                return
-            if lkind == "indented":
-                if _is_ascii_blank(rem) or _leading_columns(rem) >= 4:
-                    return
-                self.leaf = None
-            elif lkind == "table":
-                if (
-                    _is_ascii_blank(rem)
-                    or _leading_columns(rem) > 3
-                    or _starts_single_line_interrupt(rem)
-                    or _MD_LIST_RE.match(rem) is not None
-                    or _split_gfm_row(rem) is None
-                ):
-                    self.leaf = None
-                else:
-                    return
-            elif lkind == "para":
-                if _is_ascii_blank(rem):
-                    self.leaf = None
-                    return
-                if _MD_SETEXT_RE.match(rem):
-                    self.leaf = None
-                    return
-                if self.leaf[1] == 1:
-                    hdr = _split_gfm_row(self.leaf[2])
-                    if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(rem, len(hdr)):
-                        self.leaf = ("table", len(hdr))
-                        return
-                if _starts_single_line_interrupt(rem):
-                    self.leaf = None
-                else:
-                    self.leaf = ("para", self.leaf[1] + 1, self.leaf[2])
-                    return
-
-        # 3. Open any nested containers (`>` or list markers) then the new leaf block.
-        if _is_ascii_blank(rem):
-            return
-        while True:
-            if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
-                self.containers.append(["bq"])
-                rem = _strip_bq_prefix(rem)
-                continue
-            lm_info = _extract_list_marker(rem)
-            if lm_info is not None:
-                lkind, ccol, fbody = lm_info
-                self.containers.append(["list", lkind, ccol, _is_ascii_blank(fbody)])
-                rem = fbody
-                continue
+def _strip_leading_ref_defs(
+    para_entries: list[tuple[str, bool]],
+    ref_defs: dict[str, str],
+) -> list[tuple[str, bool]]:
+    """Strip any leading non-lazy CommonMark §4.7 link reference definitions from a paragraph's
+    accumulated `(line_text, is_lazy)` entries, storing first definitions in `ref_defs`."""
+    raw_lines = [t for t, _ in para_entries]
+    pos = 0
+    while pos < len(para_entries) and not para_entries[pos][1]:
+        parsed = _try_parse_ref_def(raw_lines, pos)
+        if parsed is None:
             break
-
-        if _is_ascii_blank(rem):
-            self.leaf = None
-            return
-        if _leading_columns(rem) >= 4:
-            self.leaf = ("indented",)
-            return
-        fence = _match_open_fence(rem)
-        if fence is not None:
-            self.leaf = ("fence", fence[0], fence[1])
-            return
-        m_t1 = _HTML_TYPE1_OPEN_RE.match(rem)
-        if m_t1 is not None:
-            end_re = re.compile(rf"</{m_t1.group(1).lower()}>", re.I)
-            self.leaf = None if end_re.search(rem) else ("html_end", end_re)
-            return
-        if _HTML_TYPE2_OPEN_RE.match(rem):
-            self.leaf = None if "-->" in rem else ("html_substr", "-->")
-            return
-        if _HTML_TYPE3_OPEN_RE.match(rem):
-            self.leaf = None if "?>" in rem else ("html_substr", "?>")
-            return
-        if _HTML_TYPE4_OPEN_RE.match(rem):
-            self.leaf = None if ">" in rem else ("html_substr", ">")
-            return
-        if _HTML_TYPE5_OPEN_RE.match(rem):
-            self.leaf = None if "]]>" in rem else ("html_substr", "]]>")
-            return
-        if _HTML_TYPE6_OPEN_RE.match(rem) or _HTML_TYPE7_OPEN_RE.match(rem):
-            self.leaf = ("html_blank",)
-            return
-        if _MD_ATX_RE.match(rem) or _MD_THEMATIC_RE.match(rem):
-            self.leaf = None
-            return
-        if _try_parse_ref_def([rem], 0) is not None:
-            self.leaf = None
-            return
-        self.leaf = ("para", 1, rem)
+        rkey, rdest, next_pos = parsed
+        if any(para_entries[j][1] for j in range(pos, next_pos)):
+            break
+        if rkey not in ref_defs:
+            ref_defs[rkey] = rdest
+        pos = next_pos
+    return para_entries[pos:]
 
 
 def _parse_blocks(
     lines: list[str],
     ref_defs: dict[str, str],
     *,
-    lazy_flags: list[bool] | None = None,
     lazy_seen: list[str] | None = None,
     top_level: bool = False,
     allow_front_matter: bool = False,
 ) -> list[dict]:
-    """Recursive CommonMark + GFM block parser producing rendered AST blocks and collecting
-    document-wide link reference definitions (including inside blockquotes and lists) in linear
-    time with explicit `lazy_flags` tracking."""
+    """Single-pass, non-recursive CommonMark Appendix A + GFM §4.10 block parser.
+    Processes each input line once across the open-container stack in strict O(N * depth) time,
+    collecting document-wide link reference definitions, distinguishing lazy continuation lines
+    from structural lines, and matching `cmark-gfm` and `markdown-it-py` on container/table/list
+    boundaries."""
     blocks: list[dict] = []
     i, n = 0, len(lines)
-    if lazy_flags is None:
-        lazy_flags = [False] * n
 
     # Skip YAML front matter ONLY when explicitly allowed (`not strict_canonical`) and delimited
     # strictly at column 0 (`lines[0] == "---"`, closing `lines[k] in ("---", "...")` with zero indent).
@@ -1014,294 +864,292 @@ def _parse_blocks(
                 i = k + 1
                 break
 
-    while i < n:
-        line = lines[i]
-        if _is_ascii_blank(line):
-            i += 1
-            continue
+    open_stack: list[dict] = [{"kind": "doc"}]
 
-        ind = _leading_columns(line)
-
-        # 1. Indented code block (4+ leading columns at block start)
-        if ind >= 4:
-            k = i + 1
-            while k < n and (_is_ascii_blank(lines[k]) or _leading_columns(lines[k]) >= 4):
-                k += 1
+    def finalize_node(node: dict) -> None:
+        kind = node["kind"]
+        if kind == "para":
+            rem_entries = _strip_leading_ref_defs(node["lines"], ref_defs)
+            if rem_entries:
+                blocks.append({"kind": "paragraph", "text": "\n".join(t for t, _ in rem_entries)})
+        elif kind == "fence":
+            blocks.append({"kind": "code_block", "subkind": "fenced" if node["closed"] else "unclosed_fence"})
+        elif kind == "indented":
             blocks.append({"kind": "code_block", "subkind": "indented"})
-            i = k
-            continue
-
-        # 2. Blockquote container (`^ {0,3}>`) — O(1)-per-line incremental open-paragraph tracking!
-        if line.lstrip(" ").startswith(">"):
-            bq_lines: list[str] = []
-            bq_lazy: list[bool] = []
-            tip = _ContainerTipState()
-            k = i
-            while k < n:
-                cur = lines[k]
-                cur_outer_lazy = lazy_flags[k]
-                if not cur_outer_lazy and _leading_columns(cur) <= 3 and cur.lstrip(" ").startswith(">"):
-                    stripped = _strip_bq_prefix(cur)
-                    bq_lines.append(stripped)
-                    bq_lazy.append(False)
-                    tip.feed(stripped, is_lazy=False)
-                    k += 1
-                    continue
-                if (
-                    not _is_ascii_blank(cur)
-                    and (cur_outer_lazy or not _starts_paragraph_interrupt(lines, k, lazy_flags))
-                    and tip.is_open_para()
-                ):
-                    bq_lines.append(cur)
-                    bq_lazy.append(True)
-                    tip.feed(cur, is_lazy=True)
-                    if lazy_seen is not None:
-                        lazy_seen.append(cur)
-                    k += 1
-                    continue
-                break
-            blocks.extend(
-                _parse_blocks(
-                    bq_lines,
-                    ref_defs,
-                    lazy_flags=bq_lazy,
-                    lazy_seen=lazy_seen,
-                    top_level=False,
-                )
-            )
-            i = k
-            continue
-
-        # 3. Fenced code block
-        fence = _match_open_fence(line)
-        if fence is not None:
-            fchar, flen = fence
-            k = i + 1
-            while k < n and not _is_close_fence(lines[k], fchar, flen):
-                k += 1
-            blocks.append({"kind": "code_block", "subkind": "fenced" if k < n else "unclosed_fence"})
-            i = (k + 1) if k < n else n
-            continue
-
-        # 4. CommonMark §4.6 HTML Blocks Types 1–7
-        m_t1 = _HTML_TYPE1_OPEN_RE.match(line)
-        if m_t1 is not None:
-            tag = m_t1.group(1).lower()
-            end_re = re.compile(rf"</{tag}>", re.I)
-            chunk = [line]
-            k = i
-            while not end_re.search(lines[k]) and k + 1 < n:
-                k += 1
-                chunk.append(lines[k])
-            raw_joined = "\n".join(chunk)
-            if tag == "pre":
+        elif kind == "html_t1":
+            raw_joined = "\n".join(node["lines"])
+            if node["tag"] == "pre":
                 blocks.append({"kind": "html_raw", "text": raw_joined})
             else:
                 blocks.append({"kind": "html_opaque", "text": raw_joined})
-                m_end = end_re.search(lines[k])
-                if m_end is not None and not _is_ascii_blank(lines[k][m_end.end() :]):
-                    blocks.append({"kind": "html_raw", "text": lines[k][m_end.end() :]})
-            i = k + 1
-            continue
-
-        if _HTML_TYPE2_OPEN_RE.match(line):
-            chunk = [line]
-            k = i
-            while "-->" not in lines[k] and k + 1 < n:
-                k += 1
-                chunk.append(lines[k])
-            # Emit as `html_raw` so `_extract_html_only` blanks the comment itself while still
-            # inspecting any live HTML (`<a href=...>`) appearing after `-->` on the closing line.
-            blocks.append({"kind": "html_raw", "text": "\n".join(chunk)})
-            i = k + 1
-            continue
-
-        if _HTML_TYPE3_OPEN_RE.match(line):
-            k = i
-            while "?>" not in lines[k] and k + 1 < n:
-                k += 1
+                last_ln = node["lines"][-1]
+                m_end = node["end_re"].search(last_ln)
+                if m_end is not None and not _is_ascii_blank(last_ln[m_end.end() :]):
+                    blocks.append({"kind": "html_raw", "text": last_ln[m_end.end() :]})
+        elif kind == "html_t2":
+            blocks.append({"kind": "html_raw", "text": "\n".join(node["lines"])})
+        elif kind == "html_t345":
             blocks.append({"kind": "html_opaque"})
-            i = k + 1
+        elif kind == "html_t67":
+            blocks.append({"kind": "html_raw", "text": "\n".join(node["lines"])})
+        elif kind == "gfm_table":
+            blocks.append(
+                {
+                    "kind": "gfm_table",
+                    "header": node["header"],
+                    "rows": node["rows"],
+                    "raw_lines": node["raw_lines"],
+                }
+            )
+
+    def close_from(stack_idx: int) -> None:
+        while len(open_stack) > stack_idx:
+            finalize_node(open_stack.pop())
+
+    container_kinds = ("doc", "bq", "list_item")
+
+    while i < n:
+        line = lines[i]
+        i += 1
+
+        # Step 1: Match open containers on `open_stack[1:]` from outer to inner (single pass).
+        matched = 1
+        rem = line
+        while matched < len(open_stack):
+            node = open_stack[matched]
+            nkind = node["kind"]
+            if nkind == "bq":
+                if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
+                    rem = _strip_bq_prefix(rem)
+                    matched += 1
+                    continue
+                break
+            if nkind == "list_item":
+                if _is_ascii_blank(rem):
+                    if node["empty_first"]:
+                        break
+                    matched += 1
+                    continue
+                if _leading_columns(rem) >= node["content_col"]:
+                    rem = _strip_columns(rem, node["content_col"])
+                    node["empty_first"] = False
+                    matched += 1
+                    continue
+                break
+            # Reached open leaf block at `open_stack[-1]`.
+            break
+
+        tip = open_stack[-1]
+        tip_is_container = tip["kind"] in container_kinds
+        all_containers_matched = (matched == len(open_stack)) if tip_is_container else (matched == len(open_stack) - 1)
+
+        # Step 2: Leaf continuation when all containers matched and tip is a non-paragraph leaf.
+        if all_containers_matched and not tip_is_container and tip["kind"] != "para":
+            tkind = tip["kind"]
+            if tkind == "fence":
+                if _is_close_fence(rem, tip["char"], tip["len"]):
+                    tip["closed"] = True
+                    close_from(len(open_stack) - 1)
+                continue
+            if tkind == "html_t1":
+                tip["lines"].append(rem)
+                if tip["end_re"].search(rem):
+                    close_from(len(open_stack) - 1)
+                continue
+            if tkind == "html_t2":
+                tip["lines"].append(rem)
+                if "-->" in rem:
+                    close_from(len(open_stack) - 1)
+                continue
+            if tkind == "html_t345":
+                if tip["end_tok"] in rem:
+                    close_from(len(open_stack) - 1)
+                continue
+            if tkind == "html_t67":
+                if _is_ascii_blank(rem):
+                    close_from(len(open_stack) - 1)
+                    continue
+                tip["lines"].append(rem)
+                continue
+            if tkind == "indented":
+                if _is_ascii_blank(rem) or _leading_columns(rem) >= 4:
+                    continue
+                close_from(len(open_stack) - 1)
+            elif tkind == "gfm_table":
+                if (
+                    _is_ascii_blank(rem)
+                    or _leading_columns(rem) > 3
+                    or _can_open_new_block(rem, tip_is_para=False, interrupting_para=False)
+                ):
+                    close_from(len(open_stack) - 1)
+                else:
+                    cells = _split_gfm_row(rem)
+                    if cells is None:
+                        close_from(len(open_stack) - 1)
+                    else:
+                        ncols = tip["ncols"]
+                        if len(cells) < ncols:
+                            cells = cells + [""] * (ncols - len(cells))
+                        elif len(cells) > ncols:
+                            cells = cells[:ncols]
+                        tip["raw_lines"].append(rem)
+                        tip["rows"].append(cells)
+                        continue
+            # Refresh tip after closing `indented` or `gfm_table`.
+            tip = open_stack[-1]
+            tip_is_container = tip["kind"] in container_kinds
+            all_containers_matched = (matched == len(open_stack)) if tip_is_container else (matched == len(open_stack) - 1)
+
+        # Step 3: Blank line closes any open leaf and any unmatched containers.
+        if _is_ascii_blank(rem):
+            close_from(matched)
             continue
 
-        if _HTML_TYPE4_OPEN_RE.match(line):
-            k = i
-            while ">" not in lines[k] and k + 1 < n:
-                k += 1
-            blocks.append({"kind": "html_opaque"})
-            i = k + 1
+        tip_is_para = tip["kind"] == "para"
+        in_matched_para = all_containers_matched and tip_is_para
+
+        # Step 4: In-paragraph Setext heading underline or GFM §4.10 table delimiter (SAME container only!).
+        if in_matched_para:
+            sm = _MD_SETEXT_RE.match(rem)
+            if sm is not None:
+                rem_entries = _strip_leading_ref_defs(tip["lines"], ref_defs)
+                open_stack.pop()
+                if rem_entries:
+                    lvl = 1 if sm.group(1)[0] == "=" else 2
+                    blocks.append(
+                        {
+                            "kind": "heading",
+                            "level": lvl,
+                            "text": " ".join(t.strip(" \t") for t, _ in rem_entries),
+                        }
+                    )
+                    continue
+                # All lines of the paragraph were link reference definitions; let `rem` parse freshly.
+                tip = open_stack[-1]
+                tip_is_para = False
+                in_matched_para = False
+            elif tip["lines"] and not tip["lines"][-1][1] and "|" in rem and "-" in rem:
+                raw_hdr = _split_gfm_row(tip["lines"][-1][0])
+                if raw_hdr is not None and len(raw_hdr) >= 2 and _is_gfm_delimiter_row(rem, len(raw_hdr)):
+                    # Strip any leading ref defs first so a ref-def line cannot be stolen as a table header.
+                    rem_entries = _strip_leading_ref_defs(tip["lines"], ref_defs)
+                    tip["lines"] = rem_entries
+                    if not rem_entries:
+                        open_stack.pop()
+                        tip = open_stack[-1]
+                        tip_is_para = False
+                        in_matched_para = False
+                    elif not rem_entries[-1][1]:
+                        cand_hdr_line = rem_entries[-1][0]
+                        hdr = _split_gfm_row(cand_hdr_line)
+                        if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(rem, len(hdr)):
+                            rem_entries.pop()
+                            open_stack.pop()
+                            if rem_entries:
+                                blocks.append({"kind": "paragraph", "text": "\n".join(t for t, _ in rem_entries)})
+                            open_stack.append(
+                                {
+                                    "kind": "gfm_table",
+                                    "header": hdr,
+                                    "rows": [],
+                                    "raw_lines": [cand_hdr_line, rem],
+                                    "ncols": len(hdr),
+                                }
+                            )
+                            continue
+
+        # Step 5: Decide between lazy paragraph continuation, matched paragraph continuation, or new blocks.
+        if not all_containers_matched and tip_is_para and not _can_open_new_block(rem, tip_is_para=True, interrupting_para=False):
+            lazy_text = rem.lstrip(" ") if open_stack[-2]["kind"] == "list_item" else rem
+            tip["lines"].append((lazy_text, True))
+            if lazy_seen is not None:
+                lazy_seen.append(line)
             continue
 
-        if _HTML_TYPE5_OPEN_RE.match(line):
-            k = i
-            while "]]>" not in lines[k] and k + 1 < n:
-                k += 1
-            blocks.append({"kind": "html_opaque"})
-            i = k + 1
+        if in_matched_para and not _can_open_new_block(rem, tip_is_para=True, interrupting_para=True):
+            tip["lines"].append((rem, False))
             continue
 
-        if _HTML_TYPE6_OPEN_RE.match(line) or _HTML_TYPE7_OPEN_RE.match(line):
-            chunk = [line]
-            k = i + 1
-            while k < n and not _is_ascii_blank(lines[k]):
-                chunk.append(lines[k])
-                k += 1
-            blocks.append({"kind": "html_raw", "text": "\n".join(chunk)})
-            i = k
-            continue
+        # Step 6: Close unmatched containers / interrupted leaf, then open new container(s) & leaf on `rem`.
+        close_from(matched)
 
-        # 5. ATX heading
-        m_atx = _MD_ATX_RE.match(line)
+        while True:
+            if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
+                open_stack.append({"kind": "bq"})
+                rem = _strip_bq_prefix(rem)
+                continue
+            lm_info = _extract_list_marker(rem)
+            if lm_info is not None:
+                lkind, ccol, fbody = lm_info
+                open_stack.append(
+                    {
+                        "kind": "list_item",
+                        "list_kind": lkind,
+                        "content_col": ccol,
+                        "empty_first": _is_ascii_blank(fbody),
+                    }
+                )
+                rem = fbody
+                continue
+            break
+
+        if _is_ascii_blank(rem):
+            continue
+        if _leading_columns(rem) >= 4:
+            open_stack.append({"kind": "indented"})
+            continue
+        fence = _match_open_fence(rem)
+        if fence is not None:
+            open_stack.append({"kind": "fence", "char": fence[0], "len": fence[1], "closed": False})
+            continue
+        m_t1 = _HTML_TYPE1_OPEN_RE.match(rem)
+        if m_t1 is not None:
+            tag = m_t1.group(1).lower()
+            end_re = re.compile(rf"</{tag}>", re.I)
+            node = {"kind": "html_t1", "tag": tag, "end_re": end_re, "lines": [rem]}
+            if end_re.search(rem):
+                finalize_node(node)
+            else:
+                open_stack.append(node)
+            continue
+        if _HTML_TYPE2_OPEN_RE.match(rem):
+            node = {"kind": "html_t2", "lines": [rem]}
+            if "-->" in rem:
+                finalize_node(node)
+            else:
+                open_stack.append(node)
+            continue
+        if _HTML_TYPE3_OPEN_RE.match(rem):
+            if "?>" in rem:
+                blocks.append({"kind": "html_opaque"})
+            else:
+                open_stack.append({"kind": "html_t345", "end_tok": "?>"})
+            continue
+        if _HTML_TYPE4_OPEN_RE.match(rem):
+            if ">" in rem:
+                blocks.append({"kind": "html_opaque"})
+            else:
+                open_stack.append({"kind": "html_t345", "end_tok": ">"})
+            continue
+        if _HTML_TYPE5_OPEN_RE.match(rem):
+            if "]]>" in rem:
+                blocks.append({"kind": "html_opaque"})
+            else:
+                open_stack.append({"kind": "html_t345", "end_tok": "]]>"})
+            continue
+        if _HTML_TYPE6_OPEN_RE.match(rem) or _HTML_TYPE7_OPEN_RE.match(rem):
+            open_stack.append({"kind": "html_t67", "lines": [rem]})
+            continue
+        m_atx = _MD_ATX_RE.match(rem)
         if m_atx is not None:
             blocks.append({"kind": "heading", "level": len(m_atx.group(1)), "text": (m_atx.group(2) or "").strip(" \t")})
-            i += 1
             continue
-
-        # 6. Thematic break
-        if _MD_THEMATIC_RE.match(line):
+        if _MD_THEMATIC_RE.match(rem):
             blocks.append({"kind": "hr"})
-            i += 1
             continue
+        open_stack.append({"kind": "para", "lines": [(rem, False)]})
 
-        # 7. List item container (`- `, `* `, `+ `, `1. `, `1) `) — O(1)-per-line incremental open-paragraph tracking!
-        lm_info = _extract_list_marker(line)
-        if lm_info is not None:
-            open_list_kind, content_col, first_body = lm_info
-            item_lines = [first_body]
-            item_lazy = [False]
-            tip = _ContainerTipState()
-            tip.feed(first_body, is_lazy=False)
-            k = i + 1
-            while k < n:
-                cur = lines[k]
-                cur_outer_lazy = lazy_flags[k]
-                if not cur_outer_lazy and _is_ascii_blank(cur):
-                    # CommonMark §5.2 Rule 3: an item starting with a blank line ends at a second blank line.
-                    if len(item_lines) == 1 and _is_ascii_blank(item_lines[0]):
-                        break
-                    # Include blank line only if another indented line of this item follows.
-                    m_next = k + 1
-                    while m_next < n and not lazy_flags[m_next] and _is_ascii_blank(lines[m_next]):
-                        m_next += 1
-                    if m_next < n and not lazy_flags[m_next] and _leading_columns(lines[m_next]) >= content_col:
-                        item_lines.append("")
-                        item_lazy.append(False)
-                        tip.feed("", is_lazy=False)
-                        k += 1
-                        continue
-                    break
-                if not cur_outer_lazy and _leading_columns(cur) >= content_col:
-                    stripped = _strip_columns(cur, content_col)
-                    item_lines.append(stripped)
-                    item_lazy.append(False)
-                    tip.feed(stripped, is_lazy=False)
-                    k += 1
-                    continue
-                cur_lm = None if cur_outer_lazy else _MD_LIST_RE.match(cur)
-                is_sibling = (
-                    cur_lm is not None
-                    and _leading_columns(cur) <= 3
-                    and _list_marker_kind(cur_lm.group(2)) == open_list_kind
-                )
-                if (
-                    not _is_ascii_blank(cur)
-                    and (cur_outer_lazy or (not is_sibling and not _starts_paragraph_interrupt(lines, k, lazy_flags)))
-                    and tip.is_open_para()
-                ):
-                    stripped_lazy = cur.lstrip(" ")
-                    item_lines.append(stripped_lazy)
-                    item_lazy.append(True)
-                    tip.feed(stripped_lazy, is_lazy=True)
-                    if lazy_seen is not None:
-                        lazy_seen.append(cur)
-                    k += 1
-                    continue
-                break
-            blocks.extend(
-                _parse_blocks(
-                    item_lines,
-                    ref_defs,
-                    lazy_flags=item_lazy,
-                    lazy_seen=lazy_seen,
-                    top_level=False,
-                )
-            )
-            i = k
-            continue
-
-        # 8. Link reference definition (`[label]: dest [title]`)
-        ref_parsed = _try_parse_ref_def(lines, i) if not lazy_flags[i] else None
-        if ref_parsed is not None and not any(lazy_flags[j] for j in range(i, ref_parsed[2])):
-            rkey, rdest, next_i = ref_parsed
-            if rkey not in ref_defs:
-                ref_defs[rkey] = rdest
-            i = next_i
-            continue
-
-        # 9. GFM §4.10 Table (`header` + matching delimiter row — never formed by lazy continuation lines!)
-        if i + 1 < n and not lazy_flags[i] and not lazy_flags[i + 1]:
-            hdr = _split_gfm_row(line)
-            if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[i + 1], len(hdr)):
-                ncols = len(hdr)
-                body_rows: list[list[str]] = []
-                raw_table_lines = [line, lines[i + 1]]
-                k = i + 2
-                while k < n:
-                    rline = lines[k]
-                    if lazy_flags[k] or _is_ascii_blank(rline) or _leading_columns(rline) > 3:
-                        break
-                    if (
-                        rline.lstrip(" ").startswith(">")
-                        or _match_open_fence(rline) is not None
-                        or _MD_ATX_RE.match(rline)
-                        or _MD_THEMATIC_RE.match(rline)
-                        or _MD_LIST_RE.match(rline) is not None
-                        or _HTML_TYPE1_OPEN_RE.match(rline)
-                        or _HTML_TYPE2_OPEN_RE.match(rline)
-                        or _HTML_TYPE3_OPEN_RE.match(rline)
-                        or _HTML_TYPE4_OPEN_RE.match(rline)
-                        or _HTML_TYPE5_OPEN_RE.match(rline)
-                        or _HTML_TYPE6_OPEN_RE.match(rline)
-                    ):
-                        break
-                    cells = _split_gfm_row(rline)
-                    if cells is None:
-                        break
-                    if len(cells) < ncols:
-                        cells = cells + [""] * (ncols - len(cells))
-                    elif len(cells) > ncols:
-                        cells = cells[:ncols]
-                    raw_table_lines.append(rline)
-                    body_rows.append(cells)
-                    k += 1
-                blocks.append({"kind": "gfm_table", "header": hdr, "rows": body_rows, "raw_lines": raw_table_lines})
-                i = k
-                continue
-
-        # 10. Paragraph or Setext heading (lazy continuation lines stay literal text — never Setext underlines!)
-        para_lines = [line]
-        k = i + 1
-        setext_level: int | None = None
-        while k < n:
-            cur = lines[k]
-            if _is_ascii_blank(cur):
-                break
-            if not lazy_flags[k]:
-                sm = _MD_SETEXT_RE.match(cur)
-                if sm is not None:
-                    setext_level = 1 if sm.group(1)[0] == "=" else 2
-                    k += 1
-                    break
-                if _starts_paragraph_interrupt(lines, k, lazy_flags):
-                    break
-            para_lines.append(cur)
-            k += 1
-        if setext_level is not None:
-            blocks.append({"kind": "heading", "level": setext_level, "text": " ".join(x.strip(" \t") for x in para_lines)})
-        else:
-            blocks.append({"kind": "paragraph", "text": "\n".join(para_lines)})
-        i = k
-
+    close_from(1)
     return blocks
 
 

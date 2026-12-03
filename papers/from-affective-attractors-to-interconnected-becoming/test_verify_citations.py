@@ -608,7 +608,8 @@ class TestPaper11VerifyCitations(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
                     vc.parse_paper_audit_table(bad_lazy_tbl, strict_canonical=False)
 
-            # Deeply nested blockquote with 20 lazy continuation lines must stay O(N) (no exponential reparse!).
+            # Deeply nested blockquote with 20 lazy continuation lines AND 20 fully prefixed lines
+            # at depths 4, 8, 16 must stay strictly single-pass O(N * depth)!
             deep_bq = "> > > > start\n" + "".join(f"cont line {k}\n" for k in range(20))
             orig_parse_blocks = vc._parse_blocks
             calls = [0]
@@ -622,8 +623,65 @@ class TestPaper11VerifyCitations(unittest.TestCase):
                 doc_deep = vc.parse_markdown_document(deep_bq, strict_canonical=False)
             finally:
                 vc._parse_blocks = orig_parse_blocks
-            self.assertLessEqual(calls[0], 10)
+            self.assertEqual(calls[0], 1)
             self.assertEqual(len(doc_deep["links"]), 0)
+
+            orig_strip_bq = vc._strip_bq_prefix
+            for depth in (4, 8, 16):
+                prefix = "> " * depth
+                prefixed_doc = "".join(f"{prefix}line {k}\n" for k in range(20))
+                strip_calls = [0]
+
+                def counted_strip(ln: str) -> str:
+                    strip_calls[0] += 1
+                    return orig_strip_bq(ln)
+
+                vc._strip_bq_prefix = counted_strip
+                try:
+                    vc.parse_markdown_document(prefixed_doc, strict_canonical=True)
+                finally:
+                    vc._strip_bq_prefix = orig_strip_bq
+                self.assertEqual(strip_calls[0], depth * 20)
+
+            # Moderate 1: `> Note` or `- Note` directly before a §8 table absorbs the table into the
+            # preceding container's paragraph (zero rendered table rows -> MUST fail under both modes!).
+            for lead_prefix in ("> Note\n", "- Note\n"):
+                absorbed_tbl = (
+                    "## 8. 机器可核查总账（Audit Table）\n"
+                    + lead_prefix
+                    + "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+                    + "|---|---|---|---|---|---|\n"
+                    + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+                )
+                with self.assertRaisesRegex(RuntimeError, r"Disallowed lazy continuation line"):
+                    vc.parse_paper_audit_table(absorbed_tbl, strict_canonical=True)
+                with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+                    vc.parse_paper_audit_table(absorbed_tbl, strict_canonical=False)
+
+            # Moderate 2: `2. [Source](other.md)` after `> First.` or `- First.` starts a separate
+            # ordered list (NOT lazy -> passes!); splitting `[proof\n2. details](missing.md)` produces 0 links!
+            for lead_obs in ("> First observation.\n", "- First observation.\n"):
+                md.write_text(lead_obs + "2. [Source](other.md)\n", encoding="utf-8")
+                self.assertEqual(vc.verify_markdown_links(md, repo_root=td_path), 1)
+            for lead_split in ("> [proof\n", "- [proof\n"):
+                md.write_text(lead_split + "2. details](missing.md)\n", encoding="utf-8")
+                self.assertEqual(vc.verify_markdown_links(md, repo_root=td_path), 0)
+                self.assertEqual(vc.verify_markdown_links(md, repo_root=td_path, strict_canonical=False), 0)
+
+            # Moderate 3: A fully quoted table following `> Note` without a blank line closes the
+            # paragraph, forms a real GFM table, and closes the quote before an unquoted `[Source](other.md)`!
+            quoted_after_note = (
+                "> Note\n"
+                "> | ColA | ColB |\n"
+                "> |---|---|\n"
+                "> | v1 | v2 |\n"
+                "[Source](other.md)\n"
+            )
+            md.write_text(quoted_after_note, encoding="utf-8")
+            parsed_q = vc.parse_markdown_document(quoted_after_note, strict_canonical=True)
+            self.assertEqual(len(parsed_q["section_tables"]), 1)
+            self.assertEqual(len(parsed_q["section_tables"][0]["rows"]), 1)
+            self.assertEqual(vc.verify_markdown_links(md, repo_root=td_path), 1)
 
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
