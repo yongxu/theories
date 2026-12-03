@@ -102,6 +102,8 @@ Formalizes how bounded adaptive systems with open entity/state carriers carry a 
 - related, not a proved adapter: [downstream-concern-and-mediated-return](downstream-concern-and-mediated-return.md). The greedy multi-entity trap, mediated-return cutoffs and one-way downstream indifference are proved in Becoming.DownstreamConcernAndMediatedReturn and sit beside the open-concern laws; no OpenConcern theorem calls them since the conjunction that gathered them was retired.
 - related, not a proved adapter: [endogenous-order-scope-coevolution-and-nash](endogenous-order-scope-coevolution-and-nash.md). The adaptive-order, reciprocal-commons and Nash-gate regimes are proved in Becoming.EndogenousOrder and Becoming.ScopeDynamics and sit beside the careFieldGate handoff; no OpenConcern theorem calls them since the conjunction that gathered them was retired.
 
+**Used by:** [open-frontier-morphogenesis-and-asymmetric-zhige](open-frontier-morphogenesis-and-asymmetric-zhige.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

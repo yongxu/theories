@@ -35,10 +35,10 @@
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 142,
+      "becoming-periphery": 167,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 184,
+      "core": 159,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -7846,11 +7846,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
       "sha256": "dcea88f4ccb49665ed2fc2e141fc110f60d9d522a559c4f81c5a59858ca601ba",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
         "theories/becoming/AFFECTIVE-ATTRACTORS.md",
-        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18217,9 +18219,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean",
       "sha256": "1f27fa6826f54f436c35e801d10e5b4a0f273372ff87b6176436abcbf8624ae8",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/DAOLI-GLYPH-ATLAS.zh.md",
         "theories/becoming/DAOLI-NATIVE-KERNEL.zh.md"
       ],
@@ -19830,16 +19834,18 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning.lean",
       "sha256": "3993ec44c4a958e65ab620912b543a6feef8d69d2f9c3bce065834054057dec9",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "RESULTS.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean",
       "sha256": "19c8ad61f225962cbaf7d565201c646fa00306c4ecd727205717cb191b810466",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HUMAN-AI-COLEARNING-SA.zh.md"
@@ -19850,9 +19856,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean",
       "sha256": "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
         "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md"
       ],
@@ -21332,10 +21340,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
       "sha256": "c5e4076774595dabe78d18411e02969fc666fc8ed3dea72c0247e57c4128a3f5",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+        "RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -21343,7 +21353,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean",
       "sha256": "3ffd1d54336db3ef4a10b34c83dd1ea99e472ce4f99c714bdac1eea35dede4ce",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -21354,7 +21364,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean",
       "sha256": "2db90a569dea9436fd697e67ac6abafcdb5e813e1d42f1a9c3a95ca6493d9869",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -21365,7 +21375,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/ConcernMorphogenesis.lean",
       "sha256": "3c4dda1415592d1cd595353d04de12955cfa0eac252774d300dc4b220318c7a2",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -21376,7 +21386,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificates.lean",
       "sha256": "154e0e4b51d34d45ef3b81d01bc23329c5828356d4955f9a35f8ac0dfe660666",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -21387,7 +21397,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCore.lean",
       "sha256": "cb689a8d4b7e3c2c12d3301d83557e804fc5e2fd477f95e86fb95e1be7a54448",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -21398,7 +21408,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean",
       "sha256": "23fea1ae00ee4934676e44573f8e692e3f0d5c7c5ff0d5f73fabe1084812ca0d",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -21409,7 +21419,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean",
       "sha256": "193b63049c4918a0d5962d87e726dcf58cd2b8b0080202b22abefc2f9eecda09",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -21420,7 +21430,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/Synthesis.lean",
       "sha256": "b6c3d6165b70c5f2325dab00be8109b73a9290255f82a692b36cec3d1f4b5b44",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
@@ -22156,16 +22166,18 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean",
       "sha256": "e5f848e91a0d10a8726a68cc7085fb81cdba06c7020bc48780c468856b52ff78",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "RESULTS.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/FirewallsAndWitnesses.lean",
       "sha256": "d3a7c18e14f90df774181d2f88ff450f990f4c103f7ff1a3cc0ad7b3443f857a",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
@@ -22174,7 +22186,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/Glyphs.lean",
       "sha256": "1cc216efe85e935f2358bfddae99ddfc833fbe8248ea08079d372fabbfd4ca40",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
@@ -22183,7 +22195,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/MindAndContext.lean",
       "sha256": "be856cfa02a273ef3402023d86efc34d9dbabd4b46b4608c93b58787303f9357",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
@@ -22192,7 +22204,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/NonDualityAndWay.lean",
       "sha256": "a6810e21b4847a9c598e0a5cc17762ddefba444443caf70f11b25242488eb311",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
@@ -22201,7 +22213,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/SelectionAndShift.lean",
       "sha256": "a83b2980bd3e4a03866336fe82932751ef1b64c0fa2bfbc6b65c8655fa7ec516",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
@@ -22223,9 +22235,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean",
       "sha256": "b3e463a351da83caed8302b05d841f27d9e99abeb9eb8db77aa89cbfe5e1c684",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
         "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.zh.md"
       ],
@@ -22235,7 +22249,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean",
       "sha256": "97245f6db37b961d3abf5d9d35d04b3a981a61597dd799e6459b0b65f194269a",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
@@ -22247,7 +22261,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean",
       "sha256": "d4a861b1f2ca67ef6913c914913dd5dccaa3f8d8580fa4e14aa2686054dec53c",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md",
@@ -22259,7 +22273,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean",
       "sha256": "d21c4c6d6da08fa05a88d2dae03cbfe700d6265b19844324eb1d588f0109c19a",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md",
@@ -22272,7 +22286,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean",
       "sha256": "88a0416613833a4e08263ba3b7e3249fcf4669696ce7e90022f5d51c6eb8c6c0",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md",
