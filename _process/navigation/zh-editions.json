@@ -13,23 +13,29 @@
    "chinese": "66a850bb0a5cae8a6f312381e1b51aa0f6316792b95a3e083b8e9a866c4f581a",
    "english_commit": "e715be03f0"
   },
+  "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md": {
+   "revised": "2026-12-04",
+   "english": "8639c21fa7e1a59da6cf51a974c1fda54b93e0c37ad24c3863953be96ea9e0d1",
+   "chinese": "51da25417c0e4566e09dd7e61366b25dec9730d4de94f54eaff9ba92ae0d1eca",
+   "english_commit": "c5e5822d59"
+  },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
-   "revised": "2026-12-01",
-   "english": "fbf065a728700ca96a42e048f5b73ce01ee03cbc4b943363ddf01aaedfae113e",
-   "chinese": "4fea64566197bfeeb0d28b7d6067cf9f23919b0a2f26e435c6c1665cce4cd635",
-   "english_commit": "5a792da3ad"
+   "revised": "2026-12-04",
+   "english": "dad636b39f4461b01a1734341606b50fb84306c2d150ad02eada1325cc06d8a8",
+   "chinese": "c08e08ff380623c12188075b05a5527ddb9460c8aeb99f39a991ddbd970e9e59",
+   "english_commit": "ec8f91a9fb"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
-   "revised": "2026-12-01",
-   "english": "44622f6b3f244ed84cb5eee9477f7295a7343b5ac380909997b86e34b66fbc41",
-   "chinese": "d97d06fa3056a8c8759c89581b51b2bd0dd35bff4521c935a2fe89692cac9ce3",
-   "english_commit": "5a792da3ad"
+   "revised": "2026-12-04",
+   "english": "688343118149056640b64568bb5ff87690e4e54f6fc74b4429f2b42836000ff9",
+   "chinese": "e52068354eb9630c62b98548a1c2e5d3396403fb2b212ae448db7df425f73a28",
+   "english_commit": "ec8f91a9fb"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
-   "revised": "2026-12-01",
-   "english": "b08cbf278b81021d337617d9a26c673a50e95b57d8fafe97b8781e5018fa6003",
-   "chinese": "dd64689d9957b0bb42becc01dd87934e9a34f7de9993d77681a323c66ee6fcb3",
-   "english_commit": "5a792da3ad"
+   "revised": "2026-12-04",
+   "english": "44739402c3d414e97e6a2de331ba05890828c0ff832aa6a0a19f37d823e02fb8",
+   "chinese": "a0e19ee5a736a766bc8fb274b9cead730345045dd41406d700c5862e3b103424",
+   "english_commit": "ec8f91a9fb"
   },
   "theories/becoming/INTERCONNECTED-BECOMING.zh.md": {
    "revised": "2026-12-04",
