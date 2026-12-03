@@ -1,0 +1,14 @@
+{
+  "schema_id": "prc-zh-grammar-v1",
+  "version": 1,
+  "phase4b_hooks": [{
+    "tag": "FunctionDecl", "id": "main", "totality": "total", "params": [],
+    "ret": {"tag": "FnTy"},
+    "body": {"tag": "Let",
+      "ty": {"tag": "NamedTy", "id": "i64", "effect": {"stratum": "S2", "offers": [17], "eff_vars": [2]}},
+      "value": {"tag": "Int", "value": "41"},
+      "body": {"tag": "Lam", "params": [{"role": "x", "ty": {"tag": "NamedTy", "id": "i64"}}],
+        "body": {"tag": "Bound", "index": 1}}
+    }
+  }]
+}

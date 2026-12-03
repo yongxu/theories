@@ -1,0 +1,125 @@
+{
+  "id": "PA01",
+  "title": "K1 Quotient Blindness: verbal metric check omits unread reserve coordinate (Type I situational)",
+  "mode": "situational_audit",
+  "wasm_pure": true,
+  "host_lean_only": false,
+  "stratum": "S1/0ax",
+  "profile": "wen_compact",
+  "lean_anchors": [
+    "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+    "ProjectionAudit.Instances.k1_verbal_blindness_and_widening"
+  ],
+  "variables": [
+    {
+      "name": "metric_ok",
+      "role": "summary",
+      "stratum": "S1/0ax",
+      "in_verbal": true,
+      "verbal_gloss": "指标达标"
+    },
+    {
+      "name": "reserve_ok",
+      "role": "reserve",
+      "stratum": "S1/0ax",
+      "in_verbal": false,
+      "attenuation_note": "unread sustenance reserve projected out of pure verbal slogan"
+    }
+  ],
+  "verbal_keys": [
+    "metric_ok"
+  ],
+  "verbal_templates": {
+    "wen_compact": "指标达标，故系统安全。",
+    "zh_prose": "只要表层指标达标，系统就是安全的。",
+    "en_prose": "If the proxy metric passes, the system is safe."
+  },
+  "premises": [
+    {
+      "id": "H_metric",
+      "kind": "obs_interface",
+      "stratum": "S1/0ax",
+      "expr": {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "metric_ok"
+        },
+        "right": {
+          "op": "const",
+          "value": true
+        }
+      },
+      "formal_text": "metric_ok = true",
+      "verbal_status": "KEPT",
+      "verbal_text": "指标达标"
+    },
+    {
+      "id": "H_reserve",
+      "kind": "dynamic_premise",
+      "stratum": "S1/0ax",
+      "expr": {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "reserve_ok"
+        },
+        "right": {
+          "op": "const",
+          "value": true
+        }
+      },
+      "formal_text": "reserve_ok = true",
+      "verbal_status": "DROPPED",
+      "verbal_text": "",
+      "attenuation_note": "omitted unread reserve floor"
+    }
+  ],
+  "conclusion_formal_text": "metric_ok = true ∧ reserve_ok = true",
+  "conclusion_verbal_text": "系统安全",
+  "conclusion_expr": {
+    "op": "and",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "metric_ok"
+        },
+        "right": {
+          "op": "const",
+          "value": true
+        }
+      },
+      {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "reserve_ok"
+        },
+        "right": {
+          "op": "const",
+          "value": true
+        }
+      }
+    ]
+  },
+  "states": [
+    {
+      "metric_ok": true,
+      "reserve_ok": true
+    },
+    {
+      "metric_ok": true,
+      "reserve_ok": false
+    },
+    {
+      "metric_ok": false,
+      "reserve_ok": true
+    },
+    {
+      "metric_ok": false,
+      "reserve_ok": false
+    }
+  ]
+}

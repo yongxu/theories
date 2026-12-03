@@ -1,0 +1,244 @@
+// Recursive descent over delimiter groups. Each expression consumes a prefix and
+// returns its unused suffix. Source offsets never serve as names or bindings.
+型 ParsedExpr { TookExpr(value:Expr, rest:Tokens); }
+
+函 parseHead(xs:Tokens) -> Token {
+  返 配 xs { NoTokens => Symbol(0); MoreTokens(x,tail) => x; };
+}
+函 parseTail(xs:Tokens) -> Tokens {
+  返 配 xs { NoTokens => NoTokens; MoreTokens(x,tail) => tail; };
+}
+函 parseKind(xs:Tokens) -> i64 {
+  返 配 parseHead(xs) {
+    Word(x) => 300; NumberToken(n) => 301; StringToken(s) => 302;
+    Symbol(code) => code; Group(open,items) => open;
+  };
+}
+函 parseWord(xs:Tokens) -> Bytes {
+  返 配 parseHead(xs) {
+    Word(x) => x; NumberToken(n) => ""; StringToken(s) => "";
+    Symbol(c) => ""; Group(o,ts) => "";
+  };
+}
+函 parseRequire(test:i64, code:i64, err:Bytes) -> Bytes {
+  返 若(or(test,bytes.get(err,0)),err,bytes.set(err,0,code));
+}
+函 parseName(xs:Tokens,err:Bytes) -> Bytes {
+  令 name = parseWord(xs);
+  令 check = parseRequire(bytes.len(name),1,err);
+  返 name;
+}
+函 parseType(xs:Tokens,err:Bytes) -> Bytes {
+  令 t = parseName(xs,err);
+  返 若(bytes.eq(t,"字节"),"Bytes",t);
+}
+函 parseExpect(xs:Tokens, code:i64, err:Bytes) -> Tokens {
+  令 check = parseRequire(eq(parseKind(xs),code),2,err);
+  返 parseTail(xs);
+}
+函 parseGroup(xs:Tokens, code:i64, err:Bytes) -> Tokens {
+  令 check = parseRequire(eq(parseKind(xs),code),2,err);
+  返 配 parseHead(xs) { Group(open,items) => items; Word(x) => NoTokens;
+      NumberToken(n) => NoTokens; StringToken(s) => NoTokens; Symbol(c) => NoTokens; };
+}
+函 parseIs(w:Bytes,en:Bytes,zh:Bytes) -> i64 {
+  返 or(bytes.eq(w,en),bytes.eq(w,zh));
+}
+// Depth counts recursive syntax edges, including postfix chains and comma lists.
+函 parseWithin(depth:i64,err:Bytes) -> i64 {
+  返 若(lt(depth,128),1,{
+    令 bad = parseRequire(0,7,err);
+    返 0;
+  });
+}
+函 parseListTail(xs:Tokens, err:Bytes) -> Tokens {
+  令 tail = parseExpect(xs,44,err);
+  令 check = parseRequire(parseKind(tail),3,err);
+  返 tail;
+}
+函 parseParams(xs:Tokens, err:Bytes,depth:i64) -> Params {
+  返 若(parseWithin(depth,err),若(parseKind(xs),parseParam(xs,err,depth),NoParams),NoParams);
+}
+函 parseParam(xs:Tokens, err:Bytes,depth:i64) -> Params {
+  令 name = parseName(xs,err);
+  令 typeTok = parseExpect(parseTail(xs),58,err);
+  令 ty = parseType(typeTok,err);
+  令 rest = parseTail(typeTok);
+  返 Param(name,ty,若(parseKind(rest),parseParams(parseListTail(rest,err),err,add(depth,1)),NoParams));
+}
+函 parseNames(xs:Tokens, err:Bytes,depth:i64) -> Names {
+  返 若(parseWithin(depth,err),若(parseKind(xs),parsePatternName(xs,err,depth),NoNames),NoNames);
+}
+函 parsePatternName(xs:Tokens, err:Bytes,depth:i64) -> Names {
+  令 n = parseName(xs,err);
+  令 rest = parseTail(xs);
+  返 Name(n,若(parseKind(rest),parseNames(parseListTail(rest,err),err,add(depth,1)),NoNames));
+}
+
+函 parseArgs(xs:Tokens, err:Bytes,depth:i64) -> Exprs {
+  返 若(parseWithin(depth,err),若(parseKind(xs),配 parseExpr(xs,err,add(depth,1)) { TookExpr(e,rest) =>
+        Arg(e,若(parseKind(rest),parseArgs(parseListTail(rest,err),err,add(depth,1)),NoExprs)); },NoExprs),NoExprs);
+}
+函 parsePostfix(e:Expr, xs:Tokens, err:Bytes,depth:i64) -> ParsedExpr {
+  返 若(parseWithin(depth,err),若(eq(parseKind(xs),40),
+      parsePostfix(Apply(e,parseArgs(parseGroup(xs,40,err),err,add(depth,1))),parseTail(xs),err,add(depth,1)),TookExpr(e,xs)),TookExpr(e,NoTokens));
+}
+函 parseExpr(xs:Tokens, err:Bytes,depth:i64) -> ParsedExpr {
+  返 若(parseWithin(depth,err),配 parseAtom(parseHead(xs),parseTail(xs),err,depth) { TookExpr(e,tail) => parsePostfix(e,tail,err,depth); },TookExpr(Integer(0),NoTokens));
+}
+函 parseWhole(xs:Tokens, err:Bytes,depth:i64) -> Expr {
+  返 配 parseExpr(xs,err,add(depth,1)) { TookExpr(e,tail) => {
+    令 end = parseRequire(eq(parseKind(tail),0),4,err);
+    返 e;
+  }; };
+}
+函 parseAtom(t:Token, xs:Tokens, err:Bytes,depth:i64) -> ParsedExpr {
+  返 配 t {
+    Word(w) => parseWordExpr(w,xs,err,depth);
+    NumberToken(n) => TookExpr(Integer(n),xs);
+    StringToken(s) => TookExpr(Literal(s),xs);
+    Symbol(c) => parseBadExpr(xs,err);
+    Group(k,items) => 若(eq(k,40),TookExpr(parseWhole(items,err,depth),xs),
+       若(eq(k,123),TookExpr(parseBlock(items,err,add(depth,1)),xs),parseBadExpr(xs,err)));
+  };
+}
+函 parseBadExpr(xs:Tokens,err:Bytes) -> ParsedExpr {
+  令 bad = parseRequire(0,4,err);
+  返 TookExpr(Integer(0),xs);
+}
+函 parseWordExpr(w:Bytes,xs:Tokens,err:Bytes,depth:i64) -> ParsedExpr {
+  返 若(parseIs(w,"match","配"),parseMatch(xs,err,add(depth,1)),
+      若(parseIs(w,"if","若"),TookExpr(parseCond(parseGroup(xs,40,err),err,add(depth,1)),parseTail(xs)),
+      若(or(parseIs(w,"lam","λ"),bytes.eq(w,"函")),parseLambda(xs,err,add(depth,1)),
+      若(and(parseIs(w,"bytes","字节"),eq(parseKind(xs),91)),
+         TookExpr(Literal(parseByteList(parseGroup(xs,91,err),vec.new(16),err)),parseTail(xs)),
+         TookExpr(Variable(w),xs)))));
+}
+函 parseLambda(xs:Tokens, err:Bytes,depth:i64) -> ParsedExpr {
+  令 ps = parseParams(parseGroup(xs,40,err),err,depth);
+  令 body = parseTail(xs);
+  返 TookExpr(Lambda(ps,parseBlock(parseGroup(body,123,err),err,add(depth,1))),parseTail(body));
+}
+函 parseCond(xs:Tokens, err:Bytes,depth:i64) -> Expr {
+  返 配 parseExpr(xs,err,depth) { TookExpr(c,t1) =>
+     配 parseExpr(parseExpect(t1,44,err),err,depth) { TookExpr(y,t2) =>
+       Cond(c,y,parseWhole(parseExpect(t2,44,err),err,depth)); }; };
+}
+函 parseByteList(xs:Tokens, v:Vec, err:Bytes) -> Bytes {
+  返 若(parseKind(xs),配 parseHead(xs) {
+     NumberToken(n) => {
+       令 bound = parseRequire(le(n,255),5,err);
+       令 next = vec.push(v,n);
+       令 rest = parseTail(xs);
+       返 若(parseKind(rest),parseByteList(parseListTail(rest,err),next,err),vec.bytes(next));
+     };
+     Word(w) => parseBadBytes(err); StringToken(s) => parseBadBytes(err);
+     Symbol(c) => parseBadBytes(err); Group(k,ts) => parseBadBytes(err);
+  }, vec.bytes(v));
+}
+函 parseBadBytes(err:Bytes) -> Bytes {
+  令 bad = parseRequire(0,5,err);
+  返 "";
+}
+函 parseMatch(xs:Tokens, err:Bytes,depth:i64) -> ParsedExpr {
+  返 配 parseExpr(xs,err,add(depth,1)) { TookExpr(obj,rest) => {
+     令 arms = parseGroup(rest,123,err);
+     令 check = parseRequire(parseKind(arms),6,err);
+     返 TookExpr(Cases(obj,parseArms(arms,err,add(depth,1))),parseTail(rest));
+  }; };
+}
+函 parseArms(xs:Tokens, err:Bytes,depth:i64) -> Arms {
+  返 若(parseWithin(depth,err),若(parseKind(xs),parseArm(xs,err,depth),NoArms),NoArms);
+}
+函 parseArm(xs:Tokens, err:Bytes,depth:i64) -> Arms {
+  令 ctor = parseName(xs,err);
+  令 tail = parseTail(xs);
+  令 fields = eq(parseKind(tail),40);
+  令 names = 若(fields,parseNames(parseGroup(tail,40,err),err,depth),NoNames);
+  令 start = parseExpect(若(fields,parseTail(tail),tail),256,err);
+  返 配 parseExpr(start,err,add(depth,1)) { TookExpr(value,end) =>
+       Arm(ctor,names,value,若(parseKind(end),parseArms(parseExpect(end,59,err),err,add(depth,1)),NoArms)); };
+}
+函 parseBlock(xs:Tokens, err:Bytes,depth:i64) -> Expr {
+  令 w = parseWord(xs);
+  返 若(parseWithin(depth,err),若(parseIs(w,"let","令"),parseLet(parseTail(xs),err,depth),
+      配 parseExpr(若(parseIs(w,"return","返"),parseTail(xs),xs),err,add(depth,1)) {
+        TookExpr(e,rest) => {
+          令 end = 若(eq(parseKind(rest),59),parseTail(rest),rest);
+          令 check = parseRequire(eq(parseKind(end),0),4,err);
+          返 e;
+        }; }),Integer(0));
+}
+函 parseLet(xs:Tokens, err:Bytes,depth:i64) -> Expr {
+  令 n = parseName(xs,err);
+  令 t = parseTail(xs);
+  令 typed = eq(parseKind(t),58);
+  令 ty = 若(typed,parseType(parseTail(t),err),"");
+  令 op = 若(typed,parseTail(parseTail(t)),t);
+  令 assign = parseKind(op);
+  令 check = parseRequire(or(eq(assign,61),eq(assign,258)),2,err);
+  返 配 parseExpr(parseTail(op),err,add(depth,1)) { TookExpr(v,rest) =>
+       LetIn(n,ty,v,parseBlock(parseExpect(rest,59,err),err,add(depth,1))); };
+}
+
+函 parseReverse(ds:Decls, acc:Decls) -> Decls {
+  返 配 ds {
+    NoDecls => acc;
+    Function(n,p,t,b,rest) => parseReverse(rest,Function(n,p,t,b,acc));
+    Constructor(n,f,tag,p,rest) => parseReverse(rest,Constructor(n,f,tag,p,acc));
+  };
+}
+函 parseCtors(xs:Tokens, family:Bytes, tag:i64, acc:Decls, err:Bytes) -> Decls {
+  返 若(eq(parseKind(xs),0),acc,parseCtor(xs,family,tag,acc,err));
+}
+函 parseCtor(xs:Tokens,family:Bytes,tag:i64,acc:Decls,err:Bytes) -> Decls {
+  令 n = parseName(xs,err);
+  令 tail = parseTail(xs);
+  令 has = eq(parseKind(tail),40);
+  令 ps = 若(has,parseParams(parseGroup(tail,40,err),err,0),NoParams);
+  令 rest = 若(has,parseTail(tail),tail);
+  令 ds = Constructor(n,family,tag,ps,acc);
+  返 若(parseKind(rest),parseCtors(parseExpect(rest,59,err),family,add(tag,1),ds,err),ds);
+}
+函 parseFunction(xs:Tokens,entry:Bytes,acc:Decls,err:Bytes) -> Parsed {
+  令 n = parseName(xs,err);
+  令 ps = parseParams(parseGroup(parseTail(xs),40,err),err,0);
+  令 tail = parseTail(parseTail(xs));
+  令 typed = eq(parseKind(tail),257);
+  令 ty = 若(typed,parseType(parseTail(tail),err),"");
+  令 body = 若(typed,parseTail(parseTail(tail)),tail);
+  令 value = parseBlock(parseGroup(body,123,err),err,0);
+  返 parseDecls(parseTail(body),entry,Function(n,ps,ty,value,acc),err);
+}
+函 parseDecls(xs:Tokens,entry:Bytes,acc:Decls,err:Bytes) -> Parsed {
+  令 k = parseKind(xs);
+  令 w = parseWord(xs);
+  令 rest = parseTail(xs);
+  返 若(bytes.get(err,0),ParseError(parseReason(bytes.get(err,0))),
+      若(eq(k,0),ParsedModule(entry,parseReverse(acc,NoDecls)),
+      若(eq(k,59),parseDecls(rest,entry,acc,err),
+      若(parseIs(w,"fn","函"),parseFunction(rest,entry,acc,err),
+      若(parseIs(w,"inductive","型"),parseInductive(rest,entry,acc,err),
+      若(parseIs(w,"entry","入口"),parseEntry(rest,acc,err),ParseError("E-PARSE:DECLARATION")))))));
+}
+函 parseEntry(xs:Tokens,acc:Decls,err:Bytes) -> Parsed {
+  令 n = parseName(xs,err);
+  返 parseDecls(parseExpect(parseTail(xs),59,err),n,acc,err);
+}
+函 parseInductive(xs:Tokens,entry:Bytes,acc:Decls,err:Bytes) -> Parsed {
+  令 family = parseName(xs,err);
+  令 groupTok = parseTail(xs);
+  令 members = parseGroup(groupTok,123,err);
+  令 check = parseRequire(parseKind(members),1,err);
+  返 parseDecls(parseTail(groupTok),entry,parseCtors(members,family,0,acc,err),err);
+}
+函 parseReason(code:i64) -> Bytes {
+  返 若(eq(code,1),"E-PARSE:NAME",若(eq(code,2),"E-PARSE:EXPECTED",
+      若(eq(code,3),"E-PARSE:LIST",若(eq(code,5),"E-PARSE:BYTE",若(eq(code,6),"E-PARSE:MATCH",若(eq(code,7),"E-LIMIT:PARSE-DEPTH","E-PARSE:EXPR"))))));
+}
+函 parseModule(source:Bytes) -> Parsed {
+  返 配 lex(source) {
+     LexError(message) => ParseError(message);
+     Lexed(ts) => parseDecls(ts,"main",NoDecls,bytes.alloc(1));
+  };
+}

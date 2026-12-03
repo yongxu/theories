@@ -1,0 +1,29 @@
+{
+  "rust_tests_passed": 51,
+  "node_runtime": "23.11.0",
+  "differential": {
+    "checks": 264,
+    "prc1": 67,
+    "prc2": 132,
+    "prc3": 15,
+    "failures": []
+  },
+  "prc2_wasm_pure": 131,
+  "prc2_host_lean_only": 1,
+  "extended_grammar_cases": 27,
+  "finite_lean_version": "4.30.0-rc2",
+  "finite_lean_axioms": [],
+  "host_umegaki_replayed": false,
+  "wasm": {
+    "daoli_core_wasm": {
+      "bytes": 515699,
+      "imports": 0,
+      "sha256": "e3462e0ca0b57789fb456ae5716802ad57951e6d1815208890a6cccc706e8bd7"
+    },
+    "daoli_kernel_wasm": {
+      "bytes": 148560,
+      "imports": 0,
+      "sha256": "531db23137b971526caa3c1e2781bc91301f593172cf505ef58b69500a09899c"
+    }
+  }
+}

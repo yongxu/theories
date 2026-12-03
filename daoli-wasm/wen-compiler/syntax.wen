@@ -1,0 +1,34 @@
+// The parser keeps arguments, declarations and arms in source order.
+// Empty return and let annotations denote inference.
+型 Names { NoNames; Name(value:Bytes, rest:Names); }
+型 Params { NoParams; Param(name:Bytes, ty:Bytes, rest:Params); }
+型 Exprs { NoExprs; Arg(value:Expr, rest:Exprs); }
+型 Arms { NoArms; Arm(ctor:Bytes, fields:Names, value:Expr, rest:Arms); }
+型 Expr {
+  Integer(value:i64); Literal(value:Bytes); Variable(name:Bytes);
+  Apply(callee:Expr, args:Exprs); Lambda(params:Params, body:Expr);
+  LetIn(name:Bytes, ty:Bytes, value:Expr, body:Expr);
+  Cond(test:Expr, yes:Expr, no:Expr); Cases(value:Expr, arms:Arms);
+}
+型 Decls {
+  NoDecls; Function(name:Bytes, params:Params, result:Bytes, body:Expr, rest:Decls);
+  Constructor(name:Bytes, family:Bytes, tag:i64, fields:Params, rest:Decls);
+}
+型 Parsed { ParsedModule(entry:Bytes, decls:Decls); ParseError(message:Bytes); }
+
+// Each value-producing instruction assigns a fresh virtual register.
+// Function parameters occupy the first registers, captures first, then retained arguments.
+// Branch arms assign to the shared destination register.
+型 Regs { NoRegs; Reg(index:i64, rest:Regs); }
+型 CasesIR { NoCases; CaseIR(tag:i64, code:Ops, rest:CasesIR); }
+型 Ops {
+  Done; ConstI(dst:i64, value:i64, next:Ops); ConstB(dst:i64, value:Bytes, next:Ops);
+  CopyReg(dst:i64, src:i64, next:Ops); Primitive(dst:i64, name:Bytes, args:Regs, next:Ops);
+  MakeCtor(dst:i64, tag:i64, args:Regs, next:Ops); GetField(dst:i64, obj:i64, slot:i64, next:Ops);
+  MakeClosure(dst:i64, fid:i64, arity:i64, captures:Regs, next:Ops);
+  Direct(dst:i64, fid:i64, args:Regs, tail:i64, next:Ops);
+  Invoke(dst:i64, callee:i64, args:Regs, supplied:i64, tail:i64, next:Ops);
+  Branch(test:i64, yes:Ops, no:Ops, next:Ops); Switch(obj:i64, arms:CasesIR, next:Ops);
+}
+型 Funcs { NoFuncs; Worker(name:Bytes, id:i64, captures:i64, params:i64, registers:i64, result:Bytes, code:Ops, value:i64, rest:Funcs); }
+型 Lowered { Checked(entry:i64, entryArity:i64, result:Bytes, workers:Funcs, audit:Bytes); LowerError(message:Bytes); }

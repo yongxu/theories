@@ -1,0 +1,322 @@
+// Native runtime function table. Worker indices follow this table.
+// All computational values cross calls as i64 words. Heap addresses are unsigned wasm32 offsets.
+
+// Entries within a bucket have the same byte length. Lookups compare complete names.
+函 rtLookup(name:Bytes, keys:Bytes, values:Bytes, i:i64) -> i64 {
+  令 width = bytes.len(name);
+  返 若(eq(i,bytes.len(values)),999,{
+    令 key = bytes.slice(keys,mul(i,add(width,1)),width);
+    返 若(bytes.eq(name,key),bytes.get(values,i),rtLookup(name,keys,values,add(i,1)));
+  });
+}
+
+函 primIndex(name:Bytes) -> i64 {
+  令 width = bytes.len(name);
+  返 若(eq(width,2), rtLookup(name,"eq lt le or",字节 [17,18,19,21],0),
+      若(eq(width,3), rtLookup(name,"add sub mul div rem and xor shl shr",字节 [12,13,14,15,16,20,22,23,24],0),
+      若(eq(width,6), rtLookup(name,"i32.eq i32.lt i32.or",字节 [30,31,33],0),
+      若(eq(width,7), rtLookup(name,"i32.add i32.sub i32.mul i32.div i32.rem i32.and i32.xor i32.shl i32.shr vec.new vec.len",字节 [25,26,27,28,29,32,34,35,36,48,49],0),
+      若(eq(width,8), rtLookup(name,"bytes.eq vec.push",字节 [46,51],0),
+      若(eq(width,9), rtLookup(name,"bytes.len bytes.get bytes.set vec.bytes",字节 [38,39,40,50],0),
+      若(eq(width,10), rtLookup(name,"vec.append",字节 [52],0),
+      若(eq(width,11), rtLookup(name,"bytes.alloc bytes.slice",字节 [37,44],0),
+      若(eq(width,12), rtLookup(name,"bytes.u32_le bytes.concat bytes.leb128",字节 [41,45,47],0),
+      若(eq(width,16), rtLookup(name,"bytes.put_u32_le",字节 [42],0),
+      若(eq(width,17), rtLookup(name,"bytes.from_buffer",字节 [43],0),
+      999)))))))))));
+}
+
+函 tailApplyIndex() -> i64 { 返 53; }
+函 runtimeCount() -> i64 { 返 add(tailApplyIndex(),1); }
+
+// Four character signatures are result, then parameters. A dash ends the parameter list.
+// Arithmetic occupies indices 12..36. The remaining rows follow the byte and Vec primitives.
+函 primSignature(i:i64) -> Bytes {
+  返 若(lt(i,37),"III-",bytes.slice(
+    "BI-- IB-- IBI- BBII IBI- BBII BII- BBII BBB- IBB- BI-- VI-- IV-- BV-- VVI- VVB-",
+    mul(sub(i,37),5),4));
+}
+函 primArity(i:i64) -> i64 {
+  令 signature = primSignature(i);
+  返 若(eq(bytes.get(signature,2),45),1,若(eq(bytes.get(signature,3),45),2,3));
+}
+函 rtTypeName(c:i64) -> Bytes {
+  返 若(eq(c,66),"Bytes",若(eq(c,86),"Vec","i64"));
+}
+函 primParam(i:i64, slot:i64) -> Bytes {
+  // Arity errors are reported by the checker before emission.
+  返 若(lt(slot,3),rtTypeName(bytes.get(primSignature(i),add(slot,1))),"");
+}
+函 primResult(i:i64) -> Bytes {
+  返 rtTypeName(bytes.get(primSignature(i),0));
+}
+函 runtimeType(i:i64) -> i64 {
+  返 若(lt(i,12), bytes.get(字节 [1,3,3,4,5,6,0,2,3,3,2,2],i),
+      若(eq(i,tailApplyIndex()),3,primArity(i)));
+}
+
+// Mnemonics below use the WASM stack order. get/set/tee refer to locals, gg/gs to globals.
+// ld/st take byte offsets. A suffix after @ is an integer operand or a public primitive name.
+
+函 rtOpcode(name:Bytes) -> i64 {
+  令 width = bytes.len(name);
+  返 若(eq(width,1), rtLookup(name,"i j",字节 [65,66],0),
+      若(eq(width,2), rtLookup(name,"gg gs ld st if br",字节 [35,36,40,54,4,12],0),
+      若(eq(width,3), rtLookup(name,"get set tee ld8 st8 end ret eqz",字节 [32,33,34,45,58,11,15,69],0),
+      若(eq(width,4), rtLookup(name,"call ld64 st64 loop else trap drop size grow wrap eq32 ne32 lt32 gt32 ge32 eq64 ne64 lt64 gt64 or64",字节 [16,41,55,3,5,0,26,63,64,167,70,71,73,75,79,81,82,84,86,132],0),
+      若(eq(width,5), rtLookup(name,"block br_if add32 sub32 mul32 shr32 and32 add64 sub64 mul64 and64 shl64 shr64",字节 [2,13,106,107,108,118,113,124,125,126,131,134,136],0),
+      若(eq(width,6), rtLookup(name,"select extend",字节 [27,173],0),
+      若(eq(width,8), rtLookup(name,"indirect",字节 [17],0),
+      999)))))));
+}
+
+函 rtTokenEnd(s:Bytes, at:i64) -> i64 {
+  返 若(eq(at,bytes.len(s)),at,若(le(bytes.get(s,at),32),at,rtTokenEnd(s,add(at,1))));
+}
+
+函 rtOperandAt(s:Bytes, at:i64, stop:i64) -> i64 {
+  返 若(eq(at,stop),stop,若(eq(bytes.get(s,at),64),at,rtOperandAt(s,add(at,1),stop)));
+}
+
+函 rtDecimal(s:Bytes, at:i64, stop:i64, n:i64) -> i64 {
+  返 若(eq(at,stop),n,rtDecimal(s,add(at,1),stop,add(mul(n,10),sub(bytes.get(s,at),48))));
+}
+
+函 rtOperand(s:Bytes, at:i64, stop:i64) -> i64 {
+  返 若(eq(at,stop),0,若(eq(bytes.get(s,at),45),sub(0,rtDecimal(s,add(at,1),stop,0)),
+      若(le(bytes.get(s,at),57),rtDecimal(s,at,stop,0),primIndex(bytes.slice(s,at,sub(stop,at))))));
+}
+
+函 rtInstruction(v:Vec, op:i64, arg:i64) -> Vec {
+  返 若(eq(op,65),emitI(v,arg),若(eq(op,66),emitJ(v,arg),
+      若(and(le(40,op),le(op,58)),emitField(v,op,若(or(eq(op,45),eq(op,58)),0,若(or(eq(op,41),eq(op,55)),3,2)),arg),
+      若(eq(op,17),vec.push(emitOp(v,17,arg),0),
+      若(or(eq(op,2),or(eq(op,3),eq(op,4))),vec.push(vec.push(v,op),64),
+      若(or(or(eq(op,12),eq(op,13)),or(eq(op,16),or(and(le(32,op),le(op,36)),or(eq(op,63),eq(op,64))))),
+         emitOp(v,op,arg),vec.push(v,op)))))));
+}
+
+函 rtAssemble(v:Vec, s:Bytes, at:i64) -> Vec {
+  返 若(eq(at,bytes.len(s)),v,若(le(bytes.get(s,at),32),rtAssemble(v,s,add(at,1)),{
+    令 stop = rtTokenEnd(s,at);
+    令 split = rtOperandAt(s,at,stop);
+    令 op = rtOpcode(bytes.slice(s,at,sub(split,at)));
+    令 arg = rtOperand(s,若(eq(split,stop),stop,add(split,1)),stop);
+    返 rtAssemble(rtInstruction(v,op,arg),s,stop);
+  }));
+}
+
+函 rtCode(v:Vec, s:Bytes) -> Vec {
+  返 rtAssemble(v,s,0);
+}
+
+函 rtLocals(n:i64, ty:i64) -> Vec {
+  令 v = vec.new(128);
+  返 若(eq(n,0),vec.push(v,0),vec.push(emitU(vec.push(v,1),n),ty));
+}
+
+// Bump allocation. Grow only after the aligned end fits the 512 MiB address budget.
+函 rtAlloc() -> Vec {
+  返 rtCode(rtLocals(3,127), "get@0 j@536870912 gt64 if trap end
+    gg@0 tee@1 extend get@0 add64 j@7 add64 j@-8 and64
+    tee@0 j@536870912 gt64 if trap end
+    get@0 wrap tee@2 i@65535 add32 i@16 shr32 set@3
+    get@3 size gt32 if get@3 size sub32 grow i@-1 eq32 if trap end end
+    get@2 gs@0 get@1 extend");
+}
+
+// Closure header holds table index, missing source arity, and retained word count.
+函 rtClosure() -> Vec {
+  返 rtCode(rtLocals(2,126), "get@2 wrap ld64@0 set@3
+    get@3 j@8 mul64 j@24 add64 call@0 set@4
+    get@4 wrap get@0 st64@0 get@4 wrap get@1 st64@8 get@4 wrap get@3 st64@16
+    get@4 j@24 add64 get@2 j@8 add64 get@3 j@8 mul64 call@8 drop get@4");
+}
+
+// Partial application tracks source saturation independently of retained argument count.
+函 rtApply(tail:i64,nativeTail:i64) -> Vec {
+  令 gathered = rtCode(rtLocals(5,126), "get@0 wrap ld64@8 set@3 get@1 get@3 gt64 if trap end
+    get@0 wrap ld64@16 j@8 mul64 set@4 get@2 wrap ld64@0 j@8 mul64 set@5
+    get@4 get@5 add64 j@8 add64 call@0 set@6
+    get@6 wrap get@4 get@5 add64 j@3 shr64 st64@0
+    get@6 j@8 add64 get@0 j@24 add64 get@4 call@8 drop
+    get@6 j@8 add64 get@4 add64 get@2 j@8 add64 get@5 call@8 drop
+    get@0 wrap ld64@0 set@7 get@1 get@3 lt64 if
+      get@7 get@3 get@1 sub64 get@6 call@1 ret end");
+  // return_call_indirect selects the worker signature (type 1) and table 0.
+  返 若(and(tail,nativeTail),
+      vec.append(rtCode(gathered,"get@6 j@8 add64 get@7 wrap"),字节 [19,1,0]),
+      若(tail,rtCode(gathered,"get@7 wrap gs@1 get@6 j@8 add64 wrap gs@2 j@0"),
+      rtCode(gathered,"get@7 get@6 j@8 add64 call@7")));
+}
+
+// Workers schedule a mutual tail call by publishing the table index and argument address in globals 1 and 2.
+函 rtTrampoline() -> Vec {
+  返 rtCode(rtLocals(1,126), "loop
+      i@-1 gs@1 get@1 get@0 wrap indirect@1 set@2
+      gg@1 i@-1 eq32 if get@2 ret end
+      gg@1 extend set@0 gg@2 extend set@1 br@0
+    end trap");
+}
+
+// Copy between disjoint regions. The third argument is a byte count.
+函 rtCopy() -> Vec {
+  返 rtCode(rtLocals(1,126), "block loop get@3 get@2 eq64 br_if@1
+      get@0 get@3 add64 wrap get@1 get@3 add64 wrap ld8@0 st8@0
+      get@3 j@1 add64 set@3 br@0 end end get@0");
+}
+
+// Validate offset and width before forming a byte address.
+函 rtRange() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@1 get@0 wrap ld@0 extend gt64 if trap end
+    get@2 get@0 wrap ld@0 extend get@1 sub64 gt64 if trap end
+    get@0 j@4 add64 get@1 add64");
+}
+
+// Reserve an append span, returning its start and advancing the used length.
+函 rtVecRoom() -> Vec {
+  返 rtCode(rtLocals(3,126), "get@0 wrap ld@0 extend get@1 add64 set@2
+    get@0 wrap ld@4 extend set@3 get@2 get@3 gt64 if
+      get@3 j@2 mul64 tee@3 get@2 lt64 if get@2 set@3 end
+      get@3 call@0 set@4
+      get@4 get@0 wrap ld@8 extend get@0 wrap ld@0 extend call@8 drop
+      get@0 wrap get@4 wrap st@8 get@0 wrap get@3 wrap st@4 end
+    get@0 wrap ld@8 extend get@0 wrap ld@0 extend add64
+    get@0 wrap get@2 wrap st@0");
+}
+
+// Construct an owned Bytes value from a raw span.
+函 rtSnapshot() -> Vec {
+  返 rtCode(rtLocals(1,126), "get@1 call@bytes.alloc set@2 get@2 j@4 add64 get@0 get@1 call@8 drop get@2");
+}
+
+函 rtNewBytes() -> Vec {
+  返 rtCode(rtLocals(2,126), "get@0 j@536870908 gt64 if trap end get@0 j@4 add64 call@0 set@1
+    get@1 wrap get@0 wrap st@0 block loop
+      get@2 get@0 eq64 br_if@1 get@1 get@2 add64 wrap i@0 st8@4
+      get@2 j@1 add64 set@2 br@0 end end get@1");
+}
+
+函 rtBytesLen() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 wrap ld@0 extend");
+}
+
+函 rtBytesGet() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 get@1 j@1 call@9 wrap ld8@0 extend");
+}
+
+函 rtBytesSet() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 get@1 j@1 call@9 wrap get@2 wrap st8@0 get@0");
+}
+
+函 rtBytesU32Le() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 get@1 j@4 call@9 wrap ld@0 extend");
+}
+
+函 rtBytesPutU32Le() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 get@1 j@4 call@9 wrap get@2 wrap st@0 get@0");
+}
+
+函 rtBytesFromBuffer() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 size extend j@16 shl64 gt64 if trap end
+    get@1 size extend j@16 shl64 get@0 sub64 gt64 if trap end get@0 get@1 call@11");
+}
+
+函 rtBytesSlice() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 get@1 get@2 call@9 get@2 call@11");
+}
+
+函 rtBytesConcat() -> Vec {
+  返 rtCode(rtLocals(2,126), "get@0 call@bytes.len set@2 get@2 get@1 call@bytes.len add64 call@bytes.alloc set@3
+    get@3 j@4 add64 get@0 j@4 add64 get@2 call@8 drop
+    get@3 j@4 add64 get@2 add64 get@1 j@4 add64 get@1 call@bytes.len call@8 drop get@3");
+}
+
+函 rtBytesEq() -> Vec {
+  返 rtCode(rtLocals(2,126), "get@0 call@bytes.len tee@2 get@1 call@bytes.len ne64 if j@0 ret end
+    block loop get@3 get@2 eq64 br_if@1
+      get@0 get@3 add64 wrap ld8@4 get@1 get@3 add64 wrap ld8@4 ne32 if j@0 ret end
+      get@3 j@1 add64 set@3 br@0 end end j@1");
+}
+
+函 rtBytesLeb128() -> Vec {
+  返 rtCode(rtLocals(3,126), "j@10 call@bytes.alloc set@1 loop
+      get@0 j@127 and64 set@3 get@0 j@7 shr64 tee@0 j@0 ne64 if get@3 j@128 or64 set@3 end
+      get@1 get@2 add64 wrap get@3 wrap st8@4 get@2 j@1 add64 set@2
+      get@0 j@0 ne64 br_if@0 end get@1 wrap get@2 wrap st@0 get@1");
+}
+
+函 rtVecNew() -> Vec {
+  返 rtCode(rtLocals(1,126), "j@12 call@0 set@1 get@1 wrap i@0 st@0 get@1 wrap get@0 wrap st@4
+    get@1 wrap get@0 call@0 wrap st@8 get@1");
+}
+
+函 rtVecLen() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 wrap ld@0 extend");
+}
+
+函 rtVecBytes() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 wrap ld@8 extend get@0 call@vec.len call@11");
+}
+
+函 rtVecPush() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 j@1 call@10 wrap get@1 wrap st8@0 get@0");
+}
+
+函 rtVecAppend() -> Vec {
+  返 rtCode(rtLocals(0,126), "get@0 get@1 call@bytes.len call@10 get@1 j@4 add64 get@1 call@bytes.len call@8 drop get@0");
+}
+
+函 rtEntry(v:Vec, entryIndex:i64, arity:i64, invoke:i64) -> Vec {
+  令 id = emitJ(v,sub(entryIndex,runtimeCount()));
+  返 若(eq(arity,0),rtCode(id,"j@0 call@7"),{
+    返 若(invoke,rtCode(id,"j@24 call@0 tee@3 wrap get@0 extend st64@0
+      get@3 wrap get@1 extend st64@8 get@3 wrap get@2 extend st64@16 get@3 call@7"),
+      rtCode(id,"j@24 call@0 tee@0 wrap j@0 st64@0 get@0 wrap j@0 st64@8
+      get@0 wrap j@0 st64@16 get@0 call@7"));
+  });
+}
+
+函 rtABI(i:i64, heap:i64, entryIndex:i64, arity:i64, byteResult:i64) -> Vec {
+  返 若(eq(i,3),rtCode(rtLocals(0,127),"get@0 extend call@0 wrap"),
+      若(eq(i,4),rtCode(emitI(rtLocals(0,127),heap),"gs@0 i@-1 gs@1 i@32 gs@2"),
+      若(eq(i,6),rtEntry(rtLocals(1,126),entryIndex,arity,0),{
+        令 v = rtEntry(rtLocals(1,126),entryIndex,arity,1);
+        返 若(byteResult,rtCode(v,"tee@3 j@4 add64 j@32 shl64 get@3 wrap ld@0 extend or64"),
+          rtCode(v,"set@3 i@16 get@3 st64@0 j@68719476744"));
+      })));
+}
+
+函 rtArithmetic(i:i64) -> Vec {
+  令 v = rtLocals(0,126);
+  返 若(lt(i,25),{
+    令 opcode = 若(eq(i,22),xorOpcode(),bytes.get(字节 [124,125,126,128,130,81,84,88,131,132,133,134,136],sub(i,12)));
+    令 applied = vec.push(rtCode(v,"get@0 get@1"),opcode);
+    返 若(and(le(17,i),le(i,19)),vec.push(applied,173),applied);
+  },{
+    令 opcode = bytes.get(字节 [106,107,108,110,112,70,73,113,114,115,116,118],sub(i,25));
+    返 vec.push(vec.push(rtCode(v,"get@0 wrap get@1 wrap"),opcode),173);
+  });
+}
+
+函 rtInternal(i:i64) -> Vec {
+  返 若(eq(i,0),rtAlloc(),若(eq(i,1),rtClosure(),若(eq(i,2),rtApply(0,0),
+      若(eq(i,7),rtTrampoline(),若(eq(i,8),rtCopy(),若(eq(i,9),rtRange(),
+      若(eq(i,10),rtVecRoom(),rtSnapshot())))))));
+}
+函 rtByteBody(i:i64) -> Vec {
+  返 若(eq(i,37),rtNewBytes(),若(eq(i,38),rtBytesLen(),若(eq(i,39),rtBytesGet(),
+      若(eq(i,40),rtBytesSet(),若(eq(i,41),rtBytesU32Le(),若(eq(i,42),rtBytesPutU32Le(),
+      若(eq(i,43),rtBytesFromBuffer(),若(eq(i,44),rtBytesSlice(),若(eq(i,45),rtBytesConcat(),
+      若(eq(i,46),rtBytesEq(),rtBytesLeb128()))))))))));
+}
+函 rtVectorBody(i:i64) -> Vec {
+  返 若(eq(i,48),rtVecNew(),若(eq(i,49),rtVecLen(),若(eq(i,50),rtVecBytes(),
+      若(eq(i,51),rtVecPush(),rtVecAppend()))));
+}
+函 runtimeBody(i:i64, heap:i64, entryIndex:i64, arity:i64, byteResult:i64, nativeTail:i64) -> Bytes {
+  令 body = 若(and(le(3,i),le(i,6)),rtABI(i,heap,entryIndex,arity,byteResult),
+      若(lt(i,12),rtInternal(i),若(lt(i,37),rtArithmetic(i),
+      若(lt(i,48),rtByteBody(i),若(lt(i,tailApplyIndex()),rtVectorBody(i),rtApply(1,nativeTail))))));
+  返 vec.bytes(vec.push(body,11));
+}

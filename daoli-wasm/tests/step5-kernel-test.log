@@ -1,0 +1,11 @@
+WASM 148560 bytes, valid, 0 imports, exports: daoli_alloc, daoli_invoke, daoli_reset, memory
+PASS arena reset, kernel info, SHA-256 empty and abc
+PASS add_2_3_eq_5, root 25
+PASS wrong goal: E-CERT-ROOT-MISMATCH
+PASS tampered byte: E-CERT-BAD-CHECKSUM
+PASS trailing byte: E-CERT-TRAILING-BYTES
+PASS partial: E-KERNEL-PARTIAL-LOGICAL
+PASS dead let: E-FW2-TAINT-DROP
+PASS [U] signature: E-READ-IMPORT
+PASS bodyless [S3]: E-FW2-OFFER-LOGICAL
+PASS OP_EXPORT_LEAN4 add_2_3_eq_5

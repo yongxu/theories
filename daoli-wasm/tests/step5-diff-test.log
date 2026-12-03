@@ -1,0 +1,6 @@
+daoli_core_wasm: 515699 bytes, 0 imports
+daoli_kernel_wasm: 148560 bytes, 0 imports
+PRC2 132/132
+PRC3 15/15
+PRC1 67 lossless envelopes + execution
+264/264 checks passed

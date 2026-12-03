@@ -1,0 +1,10 @@
+[package]
+name = "daoli-stage0-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+daoli-stage0 = { path = "../daoli-stage0" }
+daoli-core = { path = "../daoli-core" }
