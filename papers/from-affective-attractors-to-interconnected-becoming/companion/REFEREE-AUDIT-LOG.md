@@ -23,4 +23,8 @@
    - Addressed in Round 5 (`027594c551`).
 5. **Round 5 (`027594c551`, 4 Dec 2026, log `/Users/ren/.cache/cx/runs/20261204-032631-51160`) — `REVISE` (0 Critical, 2 Moderate, 2 Minor):**
    - Confirmed all `212/212` relative links, `146/146` Lean line links, `38/38` anchors, `(38, 38)` collection adapter, `7/7` `-O` tests, and Round 4 tamper rejections; flagged 2 verifier Moderates (rendered hyperlink parser excluding HTML comments and Markdown images while resolving reference-style and HTML `<a>` hyperlinks; label-first canonical binding of all indexed Lean declarations including definitions like `LivingDance` and citation IDs before external/same-page/non-Lean branches) plus 2 Minors (`F11` opening phrasing clarifying endpoint-stream reproduction and $C + \beta^k(E - C)$ extension; CRLF/LF source-line counting for Markdown `#L` bounds without splitting on U+2028).
-   - Addressed in Round 6 commit (awaiting Round 6 referee check).
+   - Addressed in Round 6 (`b2eb02d004`).
+6. **Round 6 (`b2eb02d004`, 4 Dec 2026, log `/Users/ren/.cache/cx/runs/20261204-033542-58579`) — `REVISE` (0 Critical, 4 Moderate, 1 Minor; all verifier-only):**
+   - Confirmed `F11` formula and timing exact, all `212/212` relative links & `146/146` Lean declaration links matching an independent CommonMark renderer, `38/38` anchors, `(38, 38)` collection adapter, and `gate.py` `failed: []`.
+   - Flagged 4 verifier Moderates (reference-style images `![alt][ref]` leaking `[ref]` as shortcut links; HTML `data-href` spoofing `href` and HTML character entities `S5&#46;7` in labels; declaration index omitting 21 `noncomputable def` declarations and dropping namespace identity on qualified labels; §8 audit table parsed from raw text rather than visible non-commented Markdown) plus 1 Minor (`<!--` inside inline code hiding subsequent headings).
+   - Addressed in Round 7 commit (awaiting Round 7 referee check).

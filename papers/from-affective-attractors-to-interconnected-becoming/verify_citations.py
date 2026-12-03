@@ -34,6 +34,8 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import hashlib
+from html import unescape as html_unescape
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -321,20 +323,22 @@ def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> s
 
 
 def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
-    """Parse §8 Audit Table rows of form: | `S1.1` | `EA1` | `FullName` | `axioms` | [file#L123](...) | summary |"""
+    """Parse visible (non-commented, non-fenced) §8 Audit Table rows of form:
+    | `S1.1` | `EA1` | `FullName` | `axioms` | [file#L123](...) | summary |"""
+    visible_text = _mask_fences_and_comments(paper_text)
     rows: dict[str, dict] = {}
     pat = re.compile(
         r"^\|\s*`(S\d+\.\d+)`\s*\|\s*`(EA[123])`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|\s*([^|]+)\|$"
     )
-    if re.search(r"^## ", paper_text, re.M):
+    if re.search(r"^## ", visible_text, re.M):
         section = re.search(
             r"^## 8\. [^\n]*Audit Table[^\n]*\n(.*?)(?=^## |\Z)",
-            paper_text,
+            visible_text,
             re.M | re.S,
         )
         require(section is not None, "Missing paper section 8 Audit Table")
-        paper_text = section.group(1)
-    for line in paper_text.splitlines():
+        visible_text = section.group(1)
+    for line in _split_source_lines(visible_text):
         m = pat.match(line.strip())
         if not m:
             require(
@@ -443,9 +447,9 @@ def _github_slug(heading: str) -> str:
 
 
 def _rendered_label(label: str) -> str:
-    """Strip Markdown emphasis, inline code, HTML tags, backslash punctuation escapes, and
-    surrounding whitespace from a link label while preserving internal underscores in identifiers."""
-    s = re.sub(r"<[^>]*>", "", label).replace("`", "")
+    """Strip HTML tags, backticks, HTML character entities, backslash punctuation escapes, and
+    matched Markdown emphasis markers from a link label while preserving internal underscores."""
+    s = html_unescape(re.sub(r"<[^>]*>", "", label).replace("`", ""))
     s = re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", s).strip()
     while True:
         prev = s
@@ -457,14 +461,46 @@ def _rendered_label(label: str) -> str:
     return s
 
 
-def _blank_match_preserving_newlines(m: re.Match[str]) -> str:
-    return "".join("\n" if ch == "\n" else " " for ch in m.group(0))
-
-
-def _mask_html_comments(text: str) -> str:
-    """Blank HTML comments (`<!-- ... -->` and unclosed `<!--` to EOF) while preserving newlines."""
-    masked = re.sub(r"<!--.*?-->", _blank_match_preserving_newlines, text, flags=re.S)
-    return re.sub(r"<!--.*\Z", _blank_match_preserving_newlines, masked, flags=re.S)
+def _mask_fences_and_comments(text: str) -> str:
+    """Blank fenced code blocks and real HTML comments in CommonMark left-to-right precedence
+    order, keeping inline code spans visible so literal `<!--` inside inline code never blanks
+    subsequent headings or table rows."""
+    fenced = _fence_mask(text)
+    out = list(fenced)
+    i, n = 0, len(fenced)
+    while i < n:
+        if fenced[i] == "`":
+            j = i
+            while j < n and fenced[j] == "`":
+                j += 1
+            run_len = j - i
+            k = j
+            close_end = -1
+            while k < n:
+                if fenced[k : k + 2] == "\n\n":
+                    break
+                if fenced[k] == "`":
+                    m = k
+                    while m < n and fenced[m] == "`":
+                        m += 1
+                    if m - k == run_len:
+                        close_end = m
+                        break
+                    k = m
+                    continue
+                k += 1
+            i = close_end if close_end != -1 else j
+            continue
+        if fenced[i : i + 4] == "<!--":
+            end = fenced.find("-->", i + 4)
+            stop = (end + 3) if end != -1 else n
+            for x in range(i, stop):
+                if out[x] != "\n":
+                    out[x] = " "
+            i = stop
+            continue
+        i += 1
+    return "".join(out)
 
 
 def _non_rendered_mask(text: str) -> str:
@@ -522,19 +558,145 @@ _REF_DEF_RE = re.compile(
     r"""^ {0,3}\[([^\]\n]+)\]:[ \t]*(?:\n[ \t]*)?(?:<([^>\n]+)>|(\S+))(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*$""",
     re.M,
 )
-_HTML_ANCHOR_TAG_RE = re.compile(
-    r"""<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))[^>]*>(.*?)</a>""",
-    re.I | re.S,
-)
+
+
+def _parse_inline_dest(text: str, start_after_lparen: int) -> tuple[str, int] | None:
+    """Parse `(dest [title])` starting immediately after `(`. Returns `(unescaped_dest, close_paren_idx)` or None."""
+    n = len(text)
+    k = start_after_lparen
+    while k < n and text[k] in " \t\n":
+        k += 1
+    if k >= n:
+        return None
+    if text[k] == "<":
+        k += 1
+        dest_start = k
+        while k < n and text[k] not in ">\n":
+            if text[k] == "\\" and k + 1 < n:
+                k += 2
+                continue
+            k += 1
+        if k >= n or text[k] != ">":
+            return None
+        dest = text[dest_start:k]
+        k += 1
+    else:
+        dest_start = k
+        pdepth = 0
+        while k < n and text[k] not in " \t\n":
+            if text[k] == "\\" and k + 1 < n:
+                k += 2
+                continue
+            if text[k] == "(":
+                pdepth += 1
+            elif text[k] == ")":
+                if pdepth == 0:
+                    break
+                pdepth -= 1
+            k += 1
+        dest = text[dest_start:k]
+    if not dest:
+        return None
+    while k < n and text[k] in " \t\n":
+        k += 1
+    if k < n and text[k] in ('"', "'", "("):
+        delim = ")" if text[k] == "(" else text[k]
+        k += 1
+        while k < n and text[k] != delim:
+            if text[k] == "\\" and k + 1 < n:
+                k += 2
+                continue
+            k += 1
+        if k >= n or text[k] != delim:
+            return None
+        k += 1
+        while k < n and text[k] in " \t\n":
+            k += 1
+    if k >= n or text[k] != ")":
+        return None
+    dest = html_unescape(re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", dest))
+    return dest, k
+
+
+def _find_matching_rbracket(scan_masked: str, open_bracket: int) -> int:
+    """Find matching `]` for `[` at `open_bracket` within the same paragraph, or -1."""
+    n = len(scan_masked)
+    depth = 0
+    j = open_bracket + 1
+    while j < n:
+        if j > open_bracket + 1 and scan_masked[j] == "\n" and scan_masked[j - 1] == "\n":
+            return -1
+        ch = scan_masked[j]
+        if ch == "[" and scan_masked[j - 1] != "\\":
+            depth += 1
+        elif ch == "]" and scan_masked[j - 1] != "\\":
+            if depth == 0:
+                return j
+            depth -= 1
+        j += 1
+    return -1
+
+
+class _HTMLAnchorExtractor(HTMLParser):
+    """Stdlib HTML5 attribute parser for `<a>` elements: reads ONLY exact `href` (never `data-href`)
+    and slices visible inner text from the original source using line/column offsets."""
+
+    def __init__(self, raw_text: str, line_starts: list[int], is_consumed_fn) -> None:
+        super().__init__(convert_charrefs=False)
+        self._raw = raw_text
+        self._line_starts = line_starts
+        self._is_consumed = is_consumed_fn
+        self._active: tuple[int, int, str] | None = None
+        self.anchors: list[tuple[int, str, str]] = []
+
+    def _offset(self) -> int:
+        ln, col = self.getpos()
+        return self._line_starts[ln - 1] + col
+
+    def _flush_active(self, end_off: int) -> None:
+        if self._active is None:
+            return
+        start_off, inner_start, href = self._active
+        inner_raw = self._raw[inner_start:end_off]
+        self.anchors.append((start_off, inner_raw, href))
+        self._active = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "a":
+            return
+        start_off = self._offset()
+        if self._active is not None:
+            self._flush_active(start_off)
+        if self._is_consumed(start_off):
+            return
+        href: str | None = None
+        for attr_name, attr_val in attrs:
+            if attr_name.lower() == "href" and attr_val is not None:
+                href = html_unescape(attr_val).strip()
+                break
+        if href:
+            raw_tag = self.get_starttag_text() or ""
+            self._active = (start_off, start_off + len(raw_tag), href)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() != "a" or self._active is None:
+            return
+        self._flush_active(self._offset())
+
+    def close(self) -> None:
+        super().close()
+        if self._active is not None:
+            self._flush_active(len(self._raw))
 
 
 def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
     """Extract rendered Markdown & HTML hyperlink nodes `(raw_label, destination)` outside fenced
     code blocks, inline code spans, and HTML comments:
-    - skips Markdown images (`![...](...)` and `![...][ref]`);
+    - consumes ALL Markdown images (`![...](...)`, `![...][ref]`, `![...][]`, `![...]`) first so
+      neither image alt text nor image reference keys are ever mistaken for hyperlinks;
     - parses inline links `[label](dest "title")` with `<dest>` and balanced parens;
     - resolves full `[label][ref]`, collapsed `[label][]`, and shortcut `[label]` reference links;
-    - extracts HTML `<a href="...">inner</a>` hyperlinks."""
+    - extracts HTML `<a href="...">inner</a>` via stdlib `HTMLParser` (exact `href` only)."""
     masked = _non_rendered_mask(text)
     ref_defs: dict[str, str] = {}
     ref_def_spans: list[tuple[int, int]] = []
@@ -542,7 +704,9 @@ def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
         raw_key = text[m.start(1) : m.end(1)]
         norm_key = _norm_ref_label(raw_key)
         dest_grp = 2 if m.group(2) is not None else 3
-        raw_dest = text[m.start(dest_grp) : m.end(dest_grp)]
+        raw_dest = html_unescape(
+            re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", r"\1", text[m.start(dest_grp) : m.end(dest_grp)])
+        )
         if norm_key and norm_key not in ref_defs:
             ref_defs[norm_key] = raw_dest
         ref_def_spans.append((m.start(), m.end()))
@@ -561,13 +725,45 @@ def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
     def is_consumed(idx: int) -> bool:
         return any(a <= idx < b for a, b in consumed)
 
-    # 1. Inline hyperlinks `[label](dest ...)` (excluding images `![...](...)`)
+    # 0. Consume ALL Markdown images (`![alt](dest)`, `![alt][ref]`, `![alt][]`, `![alt]`)
+    i = 0
+    while i < n:
+        if scan_masked[i : i + 2] == "![" and (i == 0 or scan_masked[i - 1] != "\\"):
+            close_idx = _find_matching_rbracket(scan_masked, i + 1)
+            if close_idx != -1:
+                if close_idx + 1 < n and scan_masked[close_idx + 1] == "(":
+                    parsed = _parse_inline_dest(text, close_idx + 2)
+                    if parsed is not None:
+                        _dest, end_paren = parsed
+                        consumed.append((i, end_paren + 1))
+                        i = end_paren + 1
+                        continue
+                if close_idx + 1 < n and scan_masked[close_idx + 1] == "[":
+                    r_end = _find_matching_rbracket(scan_masked, close_idx + 1)
+                    if r_end != -1:
+                        raw_alt = text[i + 2 : close_idx]
+                        raw_ref = text[close_idx + 2 : r_end]
+                        key = _norm_ref_label(raw_alt if not raw_ref.strip() else raw_ref)
+                        if key in ref_defs:
+                            consumed.append((i, r_end + 1))
+                            i = r_end + 1
+                            continue
+                raw_alt = text[i + 2 : close_idx]
+                if _norm_ref_label(raw_alt) in ref_defs:
+                    consumed.append((i, close_idx + 1))
+                    i = close_idx + 1
+                    continue
+        i += 1
+
+    # 1. Inline hyperlinks `[label](dest ...)` (excluding already-consumed images)
     pos = 0
     while True:
         close_idx = scan_masked.find("](", pos)
         if close_idx == -1:
             break
         pos = close_idx + 2
+        if is_consumed(close_idx):
+            continue
         depth = 0
         open_idx = -1
         j = close_idx - 1
@@ -583,65 +779,18 @@ def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
                     break
                 depth -= 1
             j -= 1
-        if open_idx == -1:
+        if open_idx == -1 or is_consumed(open_idx):
             continue
         if open_idx > 0 and scan_masked[open_idx - 1] == "!" and (open_idx == 1 or scan_masked[open_idx - 2] != "\\"):
             continue
-        k = close_idx + 2
-        while k < n and text[k] in " \t\n":
-            k += 1
-        if k >= n:
+        parsed = _parse_inline_dest(text, close_idx + 2)
+        if parsed is None:
             continue
-        if text[k] == "<":
-            k += 1
-            dest_start = k
-            while k < n and text[k] not in ">\n":
-                if text[k] == "\\" and k + 1 < n:
-                    k += 2
-                    continue
-                k += 1
-            if k >= n or text[k] != ">":
-                continue
-            dest = text[dest_start:k]
-            k += 1
-        else:
-            dest_start = k
-            pdepth = 0
-            while k < n and text[k] not in " \t\n":
-                if text[k] == "\\" and k + 1 < n:
-                    k += 2
-                    continue
-                if text[k] == "(":
-                    pdepth += 1
-                elif text[k] == ")":
-                    if pdepth == 0:
-                        break
-                    pdepth -= 1
-                k += 1
-            dest = text[dest_start:k]
-        if not dest:
-            continue
-        while k < n and text[k] in " \t\n":
-            k += 1
-        if k < n and text[k] in ('"', "'", "("):
-            delim = ")" if text[k] == "(" else text[k]
-            k += 1
-            while k < n and text[k] != delim:
-                if text[k] == "\\" and k + 1 < n:
-                    k += 2
-                    continue
-                k += 1
-            if k >= n or text[k] != delim:
-                continue
-            k += 1
-            while k < n and text[k] in " \t\n":
-                k += 1
-        if k >= n or text[k] != ")":
-            continue
+        dest, end_paren = parsed
         raw_label = text[open_idx + 1 : close_idx]
         found.append((open_idx, raw_label, dest))
-        consumed.append((open_idx, k + 1))
-        pos = k + 1
+        consumed.append((open_idx, end_paren + 1))
+        pos = end_paren + 1
 
     # 2. Reference-style hyperlinks `[label][ref]`, `[label][]`, and shortcut `[label]`
     if ref_defs:
@@ -653,29 +802,14 @@ def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
             if i > 0 and scan_masked[i - 1] == "!" and (i == 1 or scan_masked[i - 2] != "\\"):
                 i += 1
                 continue
-            # Find matching `]` within the same paragraph
-            depth = 0
-            j = i + 1
-            close_idx = -1
-            while j < n:
-                if j > i + 1 and scan_masked[j] == "\n" and scan_masked[j - 1] == "\n":
-                    break
-                ch = scan_masked[j]
-                if ch == "[" and scan_masked[j - 1] != "\\":
-                    depth += 1
-                elif ch == "]" and scan_masked[j - 1] != "\\":
-                    if depth == 0:
-                        close_idx = j
-                        break
-                    depth -= 1
-                j += 1
-            if close_idx == -1:
+            close_idx = _find_matching_rbracket(scan_masked, i)
+            if close_idx == -1 or is_consumed(close_idx):
                 i += 1
                 continue
             raw_label = text[i + 1 : close_idx]
             if close_idx + 1 < n and scan_masked[close_idx + 1] == "[":
-                r_end = scan_masked.find("]", close_idx + 2)
-                if r_end != -1 and "\n\n" not in scan_masked[close_idx + 2 : r_end]:
+                r_end = _find_matching_rbracket(scan_masked, close_idx + 1)
+                if r_end != -1 and not is_consumed(r_end):
                     raw_ref = text[close_idx + 2 : r_end]
                     key = _norm_ref_label(raw_label if not raw_ref.strip() else raw_ref)
                     if key in ref_defs:
@@ -691,15 +825,15 @@ def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
                 continue
             i += 1
 
-    # 3. Rendered HTML `<a href="...">inner</a>` hyperlinks outside code/comments
-    for m in _HTML_ANCHOR_TAG_RE.finditer(scan_masked):
-        if is_consumed(m.start()):
-            continue
-        href_grp = 1 if m.group(1) is not None else (2 if m.group(2) is not None else 3)
-        raw_href = text[m.start(href_grp) : m.end(href_grp)]
-        raw_inner = text[m.start(4) : m.end(4)]
-        if raw_href:
-            found.append((m.start(), raw_inner, raw_href))
+    # 3. Rendered HTML `<a href="...">inner</a>` via stdlib HTMLParser (exact `href` attribute only)
+    line_starts = [0]
+    for idx_ch, ch in enumerate(scan_masked):
+        if ch == "\n":
+            line_starts.append(idx_ch + 1)
+    extractor = _HTMLAnchorExtractor(text, line_starts, is_consumed)
+    extractor.feed(scan_masked)
+    extractor.close()
+    found.extend(extractor.anchors)
 
     found.sort(key=lambda item: item[0])
     return [(lbl, dest) for _off, lbl, dest in found]
@@ -707,10 +841,10 @@ def _iter_rendered_links(text: str) -> list[tuple[str, str]]:
 
 def _extract_md_anchors(md_text: str) -> set[str]:
     """Extract GitHub heading anchors (ATX/setext with `-1`, `-2` duplicate suffixes, preserving
-    visible inline-code text in headings) and HTML ids outside YAML front matter, code, and
-    HTML comments."""
-    fence_and_comment_masked = _mask_html_comments(_fence_mask(md_text))
-    lines = _split_source_lines(fence_and_comment_masked)
+    visible inline-code text in headings and never letting literal `<!--` inside inline code hide
+    later headings) and HTML ids outside YAML front matter, code, and HTML comments."""
+    visible = _mask_fences_and_comments(md_text)
+    lines = _split_source_lines(visible)
     start = 0
     if lines and lines[0].strip() == "---":
         for k in range(1, len(lines)):
@@ -752,22 +886,52 @@ def _extract_md_anchors(md_text: str) -> set[str]:
     return found
 
 
+_LEAN_DECL_RE = re.compile(
+    r"^(?:(?:noncomputable|private|protected|partial|unsafe|scoped|local)\s+)*"
+    r"(?:theorem|def|structure|inductive|abbrev|class|instance)\s+([A-Za-z_][A-Za-z0-9_'.]*)"
+)
+_LEAN_NS_RE = re.compile(r"^(namespace|end)\s+([A-Za-z_][A-Za-z0-9_'.]*)")
+
+
+def _parse_lean_file_decls(raw_src: str) -> dict[int, tuple[str, str]]:
+    """Map 1-based declaration line numbers in `raw_src` to `(short_name, qualified_full_name)`."""
+    lines = _split_source_lines(strip_lean_comments(raw_src, strip_strings=True))
+    ns: list[str] = []
+    out: dict[int, tuple[str, str]] = {}
+    for idx, line in enumerate(lines, start=1):
+        nm = _LEAN_NS_RE.match(line)
+        if nm:
+            parts = nm.group(2).split(".")
+            if nm.group(1) == "namespace":
+                ns.extend(parts)
+            elif len(parts) <= len(ns) and ns[-len(parts) :] == parts:
+                del ns[-len(parts) :]
+            continue
+        m = _LEAN_DECL_RE.match(line)
+        if m:
+            raw_name = m.group(1)
+            short_name = raw_name.split(".")[-1]
+            full_name = ".".join(ns + [raw_name]) if ns else raw_name
+            out[idx] = (short_name, full_name)
+    return out
+
+
 def build_lean_decl_index(
     sources: dict[tuple[str, str], str],
     receipts_data: dict[str, dict],
     lean_root: Path,
 ) -> dict[str, set[tuple[Path, int]]]:
-    """Index every Lean declaration (`theorem`/`def`/`structure`/`inductive`/`abbrev`) across all
-    loaded `.lean` sources by short name -> set of canonical `(resolved_path, 1based_line)` pairs."""
+    """Index every Lean declaration (including `noncomputable`/`private`/`protected` modifiers)
+    across all loaded `.lean` sources by BOTH short name and qualified name (including dotted
+    suffixes) -> set of canonical `(resolved_path, 1based_line)` pairs."""
     decl_index: dict[str, set[tuple[Path, int]]] = defaultdict(set)
-    decl_re = re.compile(r"^(?:theorem|def|structure|inductive|abbrev)\s+([A-Za-z_][A-Za-z0-9_']*)")
     for (pkg, mod_key), raw in sources.items():
         fpath = (lean_root / receipts_data[pkg]["modules"][mod_key]["file"]).resolve()
-        lines = _split_source_lines(strip_lean_comments(raw, strip_strings=True))
-        for idx, line in enumerate(lines, start=1):
-            m = decl_re.match(line)
-            if m:
-                decl_index[m.group(1)].add((fpath, idx))
+        for ln, (short_name, full_name) in _parse_lean_file_decls(raw).items():
+            decl_index[short_name].add((fpath, ln))
+            parts = full_name.split(".")
+            for k in range(len(parts) - 1):
+                decl_index[".".join(parts[k:])].add((fpath, ln))
     return dict(decl_index)
 
 
@@ -780,11 +944,12 @@ def verify_markdown_links(
     min_lean_links: int = 0,
 ) -> int:
     """Verify every rendered hyperlink node and `#L...` / `#heading` anchor in `md_path`:
-    - ignores fenced code blocks, inline code spans, HTML comments, and Markdown images;
-    - resolves inline links (including optional titles), reference-style links, and HTML `<a>` tags;
-    - binds recognized citation-ID (`S#.#`), `File.lean#L...`, and known Lean declaration labels
-      (including definitions like `LivingDance`) BEFORE any destination-syntax branch (`http://`,
-      `#same-page`, `.md`, `.lean`), requiring exact canonical `.lean#L<line>` targeting;
+    - ignores fenced code blocks, inline code spans, HTML comments, and Markdown images (inline & ref);
+    - resolves inline links (including optional titles), reference-style links, and HTML `<a>` tags
+      via stdlib `HTMLParser` (exact `href` attribute only);
+    - binds recognized citation-ID (`S#.#`), `File.lean#L...`, and indexed Lean declaration labels
+      (including `noncomputable def` and namespace-qualified names) BEFORE destination-syntax
+      branches, requiring exact canonical `.lean#L<line>` targeting;
     - validates both internal and cross-file `.md#fragment` anchors and CRLF/LF bounds-checked
       `#L<n>` / `#L<a>-L<b>` line ranges."""
     text = md_path.read_text(encoding="utf-8")
@@ -792,6 +957,7 @@ def verify_markdown_links(
     md_cache: dict[Path, tuple[set[str], int]] = {
         md_path.resolve(): (_extract_md_anchors(text), len(_split_source_lines(text)))
     }
+    lean_decl_cache: dict[Path, tuple[int, dict[int, tuple[str, str]]]] = {}
     known_decls: dict[str, set[tuple[Path, int]]] = {}
     if decl_index is not None:
         for k, v in decl_index.items():
@@ -799,8 +965,18 @@ def verify_markdown_links(
     if by_id is not None and lean_root is not None:
         for entry in by_id.values():
             if "full_name" in entry and "file" in entry and "line" in entry:
-                short = entry["full_name"].split(".")[-1]
-                known_decls.setdefault(short, set()).add(((lean_root / entry["file"]).resolve(), int(entry["line"])))
+                loc = ((lean_root / entry["file"]).resolve(), int(entry["line"]))
+                full_name = entry["full_name"]
+                short = full_name.split(".")[-1]
+                known_decls.setdefault(short, set()).add(loc)
+                known_decls.setdefault(full_name, set()).add(loc)
+
+    def get_lean_decls(target_path: Path) -> tuple[int, dict[int, tuple[str, str]]]:
+        resolved = target_path.resolve()
+        if resolved not in lean_decl_cache:
+            raw_lean = resolved.read_text(encoding="utf-8")
+            lean_decl_cache[resolved] = (len(_split_source_lines(raw_lean)), _parse_lean_file_decls(raw_lean))
+        return lean_decl_cache[resolved]
 
     def check_md_fragment(target_path: Path, raw_frag: str, raw_href: str) -> None:
         wanted = unquote(raw_frag)
@@ -829,13 +1005,13 @@ def verify_markdown_links(
             and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", rendered)
             and not rendered.endswith(".lean")
         )
+        has_ns = "." in rendered
         short_candidate = rendered.split(".")[-1] if is_ident_label else ""
-        is_known_decl_label = bool(is_ident_label and short_candidate in known_decls)
+        is_known_decl_label = bool(
+            is_ident_label and (rendered in known_decls or short_candidate in known_decls)
+        )
 
         is_external = raw_href.lower().startswith(("http://", "https://", "mailto:"))
-        # Label-first canonical binding: recognized citation IDs, `File.lean#L...` labels, and known
-        # Lean declarations MUST target their canonical local `.lean#L<line>` source regardless of
-        # whether the link uses an external URL, same-page `#anchor`, or non-Lean path.
         if is_cid_label and by_id is not None:
             require(
                 not is_external and not raw_href.startswith("#"),
@@ -896,15 +1072,13 @@ def verify_markdown_links(
                     f"Malformed Lean line fragment in {md_path.name}: {raw_href}",
                 )
                 ln = int(frag[1:])
-                lines = _split_source_lines(target.read_text(encoding="utf-8"))
-                require(1 <= ln <= len(lines), f"Line anchor out of bounds in {md_path.name}: {raw_href}")
-                decl_line = lines[ln - 1]
-                m_decl = re.match(r"^(?:theorem|def|structure|inductive|abbrev)\s+([A-Za-z_][A-Za-z0-9_']*)", decl_line)
+                total_lean_lines, decl_map = get_lean_decls(target)
+                require(1 <= ln <= total_lean_lines, f"Line anchor out of bounds in {md_path.name}: {raw_href}")
                 require(
-                    m_decl is not None,
-                    f"Lean anchor {raw_href} in {md_path.name} does not land on a declaration: {decl_line!r}",
+                    ln in decl_map,
+                    f"Lean anchor {raw_href} in {md_path.name} does not land on a declaration",
                 )
-                actual_short = m_decl.group(1)
+                actual_short, actual_full = decl_map[ln]
                 if is_cid_label:
                     if by_id is not None:
                         require(rendered in by_id, f"Unknown citation ID link {rendered} in {md_path.name}")
@@ -927,15 +1101,26 @@ def verify_markdown_links(
                     )
                     validated_lean_decl_links += 1
                 elif is_ident_label:
-                    require(
-                        actual_short == short_candidate,
-                        f"Lean link [{label}]({raw_href}) in {md_path.name} lands on {actual_short!r}, expected {short_candidate!r}",
-                    )
-                    if is_known_decl_label:
+                    if has_ns:
                         require(
-                            (target, ln) in known_decls[short_candidate],
-                            f"Lean declaration link [{label}]({raw_href}) in {md_path.name} does not match canonical declaration location",
+                            actual_full == rendered or actual_full.endswith("." + rendered),
+                            f"Lean link [{label}]({raw_href}) in {md_path.name} lands on {actual_full!r}, expected {rendered!r}",
                         )
+                        if rendered in known_decls:
+                            require(
+                                (target, ln) in known_decls[rendered],
+                                f"Lean declaration link [{label}]({raw_href}) in {md_path.name} does not match canonical declaration location",
+                            )
+                    else:
+                        require(
+                            actual_short == short_candidate,
+                            f"Lean link [{label}]({raw_href}) in {md_path.name} lands on {actual_short!r}, expected {short_candidate!r}",
+                        )
+                        if short_candidate in known_decls:
+                            require(
+                                (target, ln) in known_decls[short_candidate],
+                                f"Lean declaration link [{label}]({raw_href}) in {md_path.name} does not match canonical declaration location",
+                            )
                     validated_lean_decl_links += 1
     require(
         validated_lean_decl_links >= min_lean_links,
@@ -1120,6 +1305,26 @@ def main(argv: list[str] | None = None) -> int:
         require(
             resolved_target == expected_target,
             f"§8 target file mismatch for {cid}: {resolved_target} != {expected_target}",
+        )
+
+    # Double-lock §8: verify all 38 pinned links are actually rendered hyperlinks inside §8 itself.
+    visible_paper = _mask_fences_and_comments(paper_text)
+    sec8_match = re.search(r"^## 8\. [^\n]*Audit Table[^\n]*\n(.*?)(?=^## |\Z)", visible_paper, re.M | re.S)
+    require(sec8_match is not None, "Missing visible section 8 Audit Table")
+    sec8_rendered = set()
+    for lbl, href in _iter_rendered_links(sec8_match.group(1)):
+        if "#" in href and not href.lower().startswith(("http://", "https://", "mailto:")):
+            rel_p, frag_p = href.split("#", 1)
+            sec8_rendered.add((_rendered_label(lbl), (HERE / rel_p).resolve(), frag_p))
+    for cid, entry in by_id.items():
+        expected_tuple = (
+            f"{Path(entry['file']).name}#L{entry['line']}",
+            (LEAN_ROOT / entry["file"]).resolve(),
+            f"L{entry['line']}",
+        )
+        require(
+            expected_tuple in sec8_rendered,
+            f"§8 rendered hyperlink missing for {cid}: expected {expected_tuple[0]}",
         )
 
     decl_index = build_lean_decl_index(sources, receipts_data, LEAN_ROOT)

@@ -80,6 +80,14 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Empty summary cell"):
             vc.parse_paper_audit_table(empty_summary)
 
+        commented_table = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "<!--\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+            "-->\n"
+        )
+        self.assertEqual(vc.parse_paper_audit_table(commented_table), {})
+
     def test_5_verify_markdown_links_rejects_broken_wrong_decl_malformed_frag_and_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_p11_link_") as td:
             td_path = Path(td)
@@ -150,9 +158,49 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
-            # Reference-style links must be resolved and validated against canonical citation targets!
+            # Reference-style images (`![alt][ref]`, `![alt][]`, `![alt]`) must NOT count as hyperlinks!
+            md.write_text("![`real_thm`][real_thm]\n\n[real_thm]: Sample.lean#L2\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            # HTML `data-href` must NEVER spoof exact `href`, and HTML entities (`S1&#46;1`) must unescape!
             other_md = td_path / "other.md"
             other_md.write_text("# Target Heading\nline 2\n", encoding="utf-8")
+
+            md.write_text('<a data-href="Sample.lean#L2" href="other.md">S1.1</a>\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text("[S1&#46;1](other.md)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            # `noncomputable def` and namespace-qualified names must be indexed & enforced!
+            ns_lean = td_path / "NsDemo.lean"
+            ns_lean.write_text(
+                "namespace Alpha\nnoncomputable def helper : Nat := 1\nend Alpha\n"
+                "namespace Beta\ndef helper : Nat := 2\nend Beta\n",
+                encoding="utf-8",
+            )
+            ns_decls = vc._parse_lean_file_decls(ns_lean.read_text(encoding="utf-8"))
+            self.assertEqual(ns_decls[2], ("helper", "Alpha.helper"))
+            self.assertEqual(ns_decls[5], ("helper", "Beta.helper"))
+            ns_index = {
+                "helper": {(ns_lean.resolve(), 2), (ns_lean.resolve(), 5)},
+                "Alpha.helper": {(ns_lean.resolve(), 2)},
+                "Beta.helper": {(ns_lean.resolve(), 5)},
+            }
+            md.write_text("[`Alpha.helper`](NsDemo.lean#L2)\n", encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md, decl_index=ns_index, min_lean_links=1), 1)
+            md.write_text("[`Alpha.helper`](NsDemo.lean#L5)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"lands on 'Beta\.helper', expected 'Alpha\.helper'"):
+                vc.verify_markdown_links(md, decl_index=ns_index, min_lean_links=1)
+
+            # Literal `<!--` inside inline code must NOT hide subsequent headings!
+            md.write_text("Use `<!--` literally.\n\n## Real heading\n[ok](#real-heading)\n", encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md), 1)
+
+            # Reference-style links must be resolved and validated against canonical citation targets!
 
             md.write_text("[`S1.1`][badref]\n\n[badref]: other.md\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
