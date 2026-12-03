@@ -664,8 +664,10 @@ class SlotTests(GateCase):
 
     def hold(self, label='holder', kind='run'):
         """Another process holding a slot of a kind through gate.slot, on this repository's tree, until it is killed."""
+        # The helper tests slot locking, never host headroom (HeadroomTests mocks gate.headroom in-process only).
+        env = {**os.environ, 'GATE_HEADROOM': 'off'}
         holder = subprocess.Popen([sys.executable, '-B', '-c', HOLDER, str(REPOSITORY), str(self.repo.root), label, kind],
-                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
         self.addCleanup(self.end, holder)
         ready, _, _ = select.select([holder.stdout], [], [], 30)
         line = holder.stdout.readline() if ready else ''

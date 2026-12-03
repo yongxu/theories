@@ -1163,12 +1163,15 @@ def check_tier_b_periphery(
                             f"receipt bridge_module={rdata.get('bridge_module')!r} != {mod_name!r}"
                         )
                     rmods = rdata.get("modules")
-                    if not isinstance(rmods, list) or len(rmods) == 0:
-                        problems.append("receipt missing nonempty 'modules' list")
-                    else:
+                    if isinstance(rmods, list) and len(rmods) > 0:
                         rmod_names = {m.get("module") for m in rmods if isinstance(m, dict)}
                         if mod_name not in rmod_names:
                             problems.append(f"module {mod_name!r} absent from receipt modules[]")
+                    elif isinstance(rmods, dict) and len(rmods) > 0 and all(isinstance(v, dict) for v in rmods.values()):
+                        if rdata.get("package") != mod_name and mod_name not in rmods:
+                            problems.append(f"module {mod_name!r} absent from receipt modules{{}}")
+                    else:
+                        problems.append("receipt missing nonempty 'modules' list")
                     expected_hashes = rdata.get("source_sha256")
                     source_paths = rdata.get("source_paths")
                     if (
