@@ -49236,7 +49236,8 @@
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
-    "standing_without_record": null
+    "standing_without_record": null,
+    "premises": []
   },
   {
     "id": "guilt-pullback-vs-toxic-shame-port-closure",
@@ -49349,7 +49350,8 @@
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
-    "standing_without_record": null
+    "standing_without_record": null,
+    "premises": []
   },
   {
     "id": "affective-bistable-trust-hysteresis-and-recalibration",
@@ -49461,7 +49463,8 @@
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems"
     ],
-    "standing_without_record": null
+    "standing_without_record": null,
+    "premises": []
   },
   {
     "id": "joy-sufficiency-vs-craving-ratchet",
@@ -49533,7 +49536,8 @@
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
-    "standing_without_record": "argued"
+    "standing_without_record": "argued",
+    "premises": []
   },
   {
     "id": "benign-emulation-vs-malicious-envy-red-queen",
@@ -49605,7 +49609,8 @@
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
-    "standing_without_record": "argued"
+    "standing_without_record": "argued",
+    "premises": []
   },
   {
     "id": "recursive-tom-paranoia-and-machiavellian-firewall",
@@ -49677,6 +49682,7 @@
       "theories/becoming/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
       "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
     ],
-    "standing_without_record": "argued"
+    "standing_without_record": "argued",
+    "premises": []
   }
 ]
