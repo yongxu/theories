@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2639,
-    "distinct_byte_contents": 2257,
+    "lean_paths": 2645,
+    "distinct_byte_contents": 2263,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1445
+      "working-source": 1451
     },
-    "working_named_theorem_lemma_occurrences": 46286,
-    "working_explicit_named_declaration_occurrences": 69724,
+    "working_named_theorem_lemma_occurrences": 46373,
+    "working_explicit_named_declaration_occurrences": 69885,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 186,
+      "becoming-periphery": 191,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 178,
+      "core": 179,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -8072,6 +8072,84 @@
       "direct_documentation_links_from": [
         "theories/becoming/AFFECTIVE-ATTRACTORS.md",
         "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+      "sha256": "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+      "sha256": "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+      "sha256": "1cc433c39eec326861c190ab6c55ce07eaa8cd59f620e1348a1916a97d03e1dd",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+      "sha256": "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+      "sha256": "2ad5ed52fcd28dba5a643d056a15053d23c0f632d5473b0474f13878e0f48aeb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
+      "sha256": "76a5abdc954c51a7d32f9c4700b615e71c41f67b9b818332a269f6ad9ebf5236",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -106136,6 +106214,202 @@
       },
       "print_axioms_commands": 0
     },
+    "1cc433c39eec326861c190ab6c55ce07eaa8cd59f620e1348a1916a97d03e1dd": {
+      "byte_size": 8659,
+      "line_count": 216,
+      "imports": [
+        "Becoming.FieldElimination",
+        "Mathlib.LinearAlgebra.Matrix.Permanent",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.CharP.Two",
+        "Mathlib.Tactic.Ring"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Gate",
+          "qualified_name_hint": "AlgebraicCancellation.Gate",
+          "line": 11
+        },
+        {
+          "kind": "inductive",
+          "name": "Program",
+          "qualified_name_hint": "AlgebraicCancellation.Program",
+          "line": 17
+        },
+        {
+          "kind": "def",
+          "name": "Gate.eval",
+          "qualified_name_hint": "AlgebraicCancellation.Gate.eval",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "Program.values",
+          "qualified_name_hint": "AlgebraicCancellation.Program.values",
+          "line": 28
+        },
+        {
+          "kind": "structure",
+          "name": "ArithDAG",
+          "qualified_name_hint": "AlgebraicCancellation.ArithDAG",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "ArithDAG.size",
+          "qualified_name_hint": "AlgebraicCancellation.ArithDAG.size",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "ArithDAG.evalWith",
+          "qualified_name_hint": "AlgebraicCancellation.ArithDAG.evalWith",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "ArithDAG.eval",
+          "qualified_name_hint": "AlgebraicCancellation.ArithDAG.eval",
+          "line": 45
+        },
+        {
+          "kind": "abbrev",
+          "name": "MonotoneArithDAG",
+          "qualified_name_hint": "AlgebraicCancellation.MonotoneArithDAG",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "det_row_add_invariant",
+          "qualified_name_hint": "AlgebraicCancellation.det_row_add_invariant",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "det_zero_of_two_rows_eq",
+          "qualified_name_hint": "AlgebraicCancellation.det_zero_of_two_rows_eq",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "allOnes",
+          "qualified_name_hint": "AlgebraicCancellation.allOnes",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "perm_allOnes_eq_factorial",
+          "qualified_name_hint": "AlgebraicCancellation.perm_allOnes_eq_factorial",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "perm_allOnes_pos",
+          "qualified_name_hint": "AlgebraicCancellation.perm_allOnes_pos",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "det_allOnes_eq_zero",
+          "qualified_name_hint": "AlgebraicCancellation.det_allOnes_eq_zero",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "permanent_eq_det_of_charTwo",
+          "qualified_name_hint": "AlgebraicCancellation.permanent_eq_det_of_charTwo",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "permanent_fin_two",
+          "qualified_name_hint": "AlgebraicCancellation.permanent_fin_two",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "twinRows",
+          "qualified_name_hint": "AlgebraicCancellation.twinRows",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "twinRows_permanent",
+          "qualified_name_hint": "AlgebraicCancellation.twinRows_permanent",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "perm_not_row_add_invariant",
+          "qualified_name_hint": "AlgebraicCancellation.perm_not_row_add_invariant",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "field_elimination_row_cancellation_bridge",
+          "qualified_name_hint": "AlgebraicCancellation.field_elimination_row_cancellation_bridge",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "products2",
+          "qualified_name_hint": "AlgebraicCancellation.products2",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "perm2_slp",
+          "qualified_name_hint": "AlgebraicCancellation.perm2_slp",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "det2_slp",
+          "qualified_name_hint": "AlgebraicCancellation.det2_slp",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "perm2_slp_eval",
+          "qualified_name_hint": "AlgebraicCancellation.perm2_slp_eval",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "det2_slp_eval",
+          "qualified_name_hint": "AlgebraicCancellation.det2_slp_eval",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "det3_slp",
+          "qualified_name_hint": "AlgebraicCancellation.det3_slp",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "det3_slp_eval",
+          "qualified_name_hint": "AlgebraicCancellation.det3_slp_eval",
+          "line": 207
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 11,
+        "inductive": 2,
+        "structure": 1,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1ced79ea156fa47a5a63fc4930f83a9d821d3a41a87e388f8280eb3d4d164c74": {
       "byte_size": 40230,
       "line_count": 730,
@@ -140971,6 +141245,530 @@
         "unsafe": []
       },
       "print_axioms_commands": 21
+    },
+    "2ad5ed52fcd28dba5a643d056a15053d23c0f632d5473b0474f13878e0f48aeb": {
+      "byte_size": 32240,
+      "line_count": 694,
+      "imports": [
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "Mathlib.Tactic.LinearCombination",
+        "Becoming.Kernel.FiniteCounting",
+        "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+        "Mathlib.Data.Matrix.ColumnRowPartitioned",
+        "Mathlib.LinearAlgebra.Matrix.Hadamard",
+        "Mathlib.Algebra.MvPolynomial.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Rank",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.Nat.Choose.Central",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Logic.Equiv.Fintype",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.GroupTheory.Perm.Sign"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "polya_sign_flip_works_n2",
+          "qualified_name_hint": "AlgebraicCancellation.polya_sign_flip_works_n2",
+          "line": 25
+        },
+        {
+          "kind": "theorem",
+          "name": "polya_charTwo_escape",
+          "qualified_name_hint": "AlgebraicCancellation.polya_charTwo_escape",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "permanent_first_column",
+          "qualified_name_hint": "AlgebraicCancellation.permanent_first_column",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "permanent_fin_three",
+          "qualified_name_hint": "AlgebraicCancellation.permanent_fin_three",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "polya_three_with_scalar",
+          "qualified_name_hint": "AlgebraicCancellation.polya_three_with_scalar",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "polya_impossibility_n3",
+          "qualified_name_hint": "AlgebraicCancellation.polya_impossibility_n3",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "border",
+          "qualified_name_hint": "AlgebraicCancellation.border",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "permanent_border",
+          "qualified_name_hint": "AlgebraicCancellation.permanent_border",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "det_border",
+          "qualified_name_hint": "AlgebraicCancellation.det_border",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamard_border",
+          "qualified_name_hint": "AlgebraicCancellation.hadamard_border",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "polya_impossibility_ge_three",
+          "qualified_name_hint": "AlgebraicCancellation.polya_impossibility_ge_three",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "grenetMiddle",
+          "qualified_name_hint": "AlgebraicCancellation.grenetMiddle",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "grenetIndex",
+          "qualified_name_hint": "AlgebraicCancellation.grenetIndex",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "grenetMatrix3",
+          "qualified_name_hint": "AlgebraicCancellation.grenetMatrix3",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "IsAffineMatrixMap",
+          "qualified_name_hint": "AlgebraicCancellation.IsAffineMatrixMap",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "grenetMatrix3_isAffine",
+          "qualified_name_hint": "AlgebraicCancellation.grenetMatrix3_isAffine",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "grenet_det7_computes_perm3",
+          "qualified_name_hint": "AlgebraicCancellation.grenet_det7_computes_perm3",
+          "line": 169
+        },
+        {
+          "kind": "abbrev",
+          "name": "Exponent",
+          "qualified_name_hint": "AlgebraicCancellation.Exponent",
+          "line": 194
+        },
+        {
+          "kind": "abbrev",
+          "name": "Poly",
+          "qualified_name_hint": "AlgebraicCancellation.Poly",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "permMonomial",
+          "qualified_name_hint": "AlgebraicCancellation.permMonomial",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "permPoly",
+          "qualified_name_hint": "AlgebraicCancellation.permPoly",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "permPoly_eq_matrix_permanent",
+          "qualified_name_hint": "AlgebraicCancellation.permPoly_eq_matrix_permanent",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "perm_support",
+          "qualified_name_hint": "AlgebraicCancellation.perm_support",
+          "line": 224
+        },
+        {
+          "kind": "def",
+          "name": "rowDegree",
+          "qualified_name_hint": "AlgebraicCancellation.rowDegree",
+          "line": 228
+        },
+        {
+          "kind": "def",
+          "name": "colDegree",
+          "qualified_name_hint": "AlgebraicCancellation.colDegree",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "monomialDegree",
+          "qualified_name_hint": "AlgebraicCancellation.monomialDegree",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "rowDegree_add",
+          "qualified_name_hint": "AlgebraicCancellation.rowDegree_add",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "colDegree_add",
+          "qualified_name_hint": "AlgebraicCancellation.colDegree_add",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "monomialDegree_add",
+          "qualified_name_hint": "AlgebraicCancellation.monomialDegree_add",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "rowDegree_perm",
+          "qualified_name_hint": "AlgebraicCancellation.rowDegree_perm",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "colDegree_perm",
+          "qualified_name_hint": "AlgebraicCancellation.colDegree_perm",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "monomialDegree_var",
+          "qualified_name_hint": "AlgebraicCancellation.monomialDegree_var",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "Completes",
+          "qualified_name_hint": "AlgebraicCancellation.Completes",
+          "line": 257
+        },
+        {
+          "kind": "def",
+          "name": "BalancedWitness",
+          "qualified_name_hint": "AlgebraicCancellation.BalancedWitness",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "supported_add",
+          "qualified_name_hint": "AlgebraicCancellation.supported_add",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "supported_product",
+          "qualified_name_hint": "AlgebraicCancellation.supported_product",
+          "line": 269
+        },
+        {
+          "kind": "abbrev",
+          "name": "registers",
+          "qualified_name_hint": "AlgebraicCancellation.registers",
+          "line": 276
+        },
+        {
+          "kind": "inductive",
+          "name": "FeedsProduct",
+          "qualified_name_hint": "AlgebraicCancellation.FeedsProduct",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "balanced_register",
+          "qualified_name_hint": "AlgebraicCancellation.balanced_register",
+          "line": 286
+        },
+        {
+          "kind": "def",
+          "name": "rowSet",
+          "qualified_name_hint": "AlgebraicCancellation.rowSet",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "colSet",
+          "qualified_name_hint": "AlgebraicCancellation.colSet",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "mask_for_parse",
+          "qualified_name_hint": "AlgebraicCancellation.mask_for_parse",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "active_register_degrees",
+          "qualified_name_hint": "AlgebraicCancellation.active_register_degrees",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "same_masks",
+          "qualified_name_hint": "AlgebraicCancellation.same_masks",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_injection_bound",
+          "qualified_name_hint": "AlgebraicCancellation.finite_injection_bound",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "rectangle_card",
+          "qualified_name_hint": "AlgebraicCancellation.rectangle_card",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "balanced_choose",
+          "qualified_name_hint": "AlgebraicCancellation.balanced_choose",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "balanced_register_capacity",
+          "qualified_name_hint": "AlgebraicCancellation.balanced_register_capacity",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "two_pow_le_choose",
+          "qualified_name_hint": "AlgebraicCancellation.two_pow_le_choose",
+          "line": 459
+        },
+        {
+          "kind": "theorem",
+          "name": "jerrum_snir",
+          "qualified_name_hint": "AlgebraicCancellation.jerrum_snir",
+          "line": 473
+        },
+        {
+          "kind": "abbrev",
+          "name": "Letter",
+          "qualified_name_hint": "Letter",
+          "line": 500
+        },
+        {
+          "kind": "abbrev",
+          "name": "OrderedWord",
+          "qualified_name_hint": "OrderedWord",
+          "line": 501
+        },
+        {
+          "kind": "structure",
+          "name": "NonCommABP",
+          "qualified_name_hint": "NonCommABP",
+          "line": 503
+        },
+        {
+          "kind": "def",
+          "name": "forward",
+          "qualified_name_hint": "NonCommABP.forward",
+          "line": 512
+        },
+        {
+          "kind": "def",
+          "name": "backward",
+          "qualified_name_hint": "NonCommABP.backward",
+          "line": 516
+        },
+        {
+          "kind": "def",
+          "name": "coeff",
+          "qualified_name_hint": "NonCommABP.coeff",
+          "line": 520
+        },
+        {
+          "kind": "theorem",
+          "name": "contract",
+          "qualified_name_hint": "NonCommABP.contract",
+          "line": 522
+        },
+        {
+          "kind": "theorem",
+          "name": "forward_congr",
+          "qualified_name_hint": "NonCommABP.forward_congr",
+          "line": 532
+        },
+        {
+          "kind": "theorem",
+          "name": "backward_congr",
+          "qualified_name_hint": "NonCommABP.backward_congr",
+          "line": 543
+        },
+        {
+          "kind": "def",
+          "name": "splice",
+          "qualified_name_hint": "splice",
+          "line": 556
+        },
+        {
+          "kind": "def",
+          "name": "hankel",
+          "qualified_name_hint": "hankel",
+          "line": 560
+        },
+        {
+          "kind": "theorem",
+          "name": "ncABP_hankel_factorizes",
+          "qualified_name_hint": "ncABP_hankel_factorizes",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "ncABP_hankel_rank_le_width",
+          "qualified_name_hint": "ncABP_hankel_rank_le_width",
+          "line": 577
+        },
+        {
+          "kind": "def",
+          "name": "wordHankel",
+          "qualified_name_hint": "wordHankel",
+          "line": 588
+        },
+        {
+          "kind": "theorem",
+          "name": "full_word_hankel_rank_le_width",
+          "qualified_name_hint": "full_word_hankel_rank_le_width",
+          "line": 594
+        },
+        {
+          "kind": "def",
+          "name": "orderedCoeff",
+          "qualified_name_hint": "orderedCoeff",
+          "line": 602
+        },
+        {
+          "kind": "def",
+          "name": "ncPerm",
+          "qualified_name_hint": "ncPerm",
+          "line": 607
+        },
+        {
+          "kind": "def",
+          "name": "ncDet",
+          "qualified_name_hint": "ncDet",
+          "line": 608
+        },
+        {
+          "kind": "abbrev",
+          "name": "Slice",
+          "qualified_name_hint": "Slice",
+          "line": 610
+        },
+        {
+          "kind": "def",
+          "name": "initialRows",
+          "qualified_name_hint": "initialRows",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_initialRows",
+          "qualified_name_hint": "mem_initialRows",
+          "line": 615
+        },
+        {
+          "kind": "def",
+          "name": "slicePerm",
+          "qualified_name_hint": "slicePerm",
+          "line": 623
+        },
+        {
+          "kind": "theorem",
+          "name": "slicePerm_mem",
+          "qualified_name_hint": "slicePerm_mem",
+          "line": 626
+        },
+        {
+          "kind": "def",
+          "name": "sliceWord",
+          "qualified_name_hint": "sliceWord",
+          "line": 632
+        },
+        {
+          "kind": "theorem",
+          "name": "splice_surjective_forces_eq",
+          "qualified_name_hint": "splice_surjective_forces_eq",
+          "line": 635
+        },
+        {
+          "kind": "theorem",
+          "name": "nisan_layer_width",
+          "qualified_name_hint": "nisan_layer_width",
+          "line": 648
+        },
+        {
+          "kind": "theorem",
+          "name": "nisan_ncPerm_layer_width",
+          "qualified_name_hint": "nisan_ncPerm_layer_width",
+          "line": 673
+        },
+        {
+          "kind": "theorem",
+          "name": "nisan_ncDet_layer_width",
+          "qualified_name_hint": "nisan_ncDet_layer_width",
+          "line": 676
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_width_ge",
+          "qualified_name_hint": "sum_width_ge",
+          "line": 679
+        },
+        {
+          "kind": "theorem",
+          "name": "nisan_ncPerm_total_size",
+          "qualified_name_hint": "nisan_ncPerm_total_size",
+          "line": 686
+        },
+        {
+          "kind": "theorem",
+          "name": "nisan_ncDet_total_size",
+          "qualified_name_hint": "nisan_ncDet_total_size",
+          "line": 689
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 6,
+        "def": 26,
+        "inductive": 1,
+        "structure": 1,
+        "theorem": 47
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "2ae6d489b9692387cc7cedbc45eb62bfe70bb7de7a657b8eded3627b50f09092": {
       "byte_size": 20580,
@@ -281699,6 +282497,181 @@
       },
       "print_axioms_commands": 0
     },
+    "5df8046842ea015f062bac4c259c74859fdb807807c07f552b6bbb862b930945": {
+      "byte_size": 9745,
+      "line_count": 196,
+      "imports": [
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumMultiBody.OperationalBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "ModeWord",
+          "qualified_name_hint": "AlgebraicCancellation.ModeWord",
+          "line": 11
+        },
+        {
+          "kind": "def",
+          "name": "orbitVector",
+          "qualified_name_hint": "AlgebraicCancellation.orbitVector",
+          "line": 17
+        },
+        {
+          "kind": "def",
+          "name": "orbitFactor",
+          "qualified_name_hint": "AlgebraicCancellation.orbitFactor",
+          "line": 20
+        },
+        {
+          "kind": "def",
+          "name": "signedWeight",
+          "qualified_name_hint": "AlgebraicCancellation.signedWeight",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "bosonicState",
+          "qualified_name_hint": "AlgebraicCancellation.bosonicState",
+          "line": 25
+        },
+        {
+          "kind": "def",
+          "name": "fermionicState",
+          "qualified_name_hint": "AlgebraicCancellation.fermionicState",
+          "line": 28
+        },
+        {
+          "kind": "def",
+          "name": "tensorPowerApply",
+          "qualified_name_hint": "AlgebraicCancellation.tensorPowerApply",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_orbitVector",
+          "qualified_name_hint": "AlgebraicCancellation.sum_orbitVector",
+          "line": 34
+        },
+        {
+          "kind": "theorem",
+          "name": "star_orbitVector",
+          "qualified_name_hint": "AlgebraicCancellation.star_orbitVector",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "orbitFactor_normalizes",
+          "qualified_name_hint": "AlgebraicCancellation.orbitFactor_normalizes",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_transition",
+          "qualified_name_hint": "AlgebraicCancellation.orbit_transition",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "bosonic_transition_eq_permanent",
+          "qualified_name_hint": "AlgebraicCancellation.bosonic_transition_eq_permanent",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "fermionic_transition_eq_det",
+          "qualified_name_hint": "AlgebraicCancellation.fermionic_transition_eq_det",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "tensorPowerApply_one",
+          "qualified_name_hint": "AlgebraicCancellation.tensorPowerApply_one",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "bosonicState_inner_self_eq_one",
+          "qualified_name_hint": "AlgebraicCancellation.bosonicState_inner_self_eq_one",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "bosonicState_norm_one",
+          "qualified_name_hint": "AlgebraicCancellation.bosonicState_norm_one",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "fermionicState_inner_self_eq_one",
+          "qualified_name_hint": "AlgebraicCancellation.fermionicState_inner_self_eq_one",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "fermionicState_norm_one",
+          "qualified_name_hint": "AlgebraicCancellation.fermionicState_norm_one",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_exchange",
+          "qualified_name_hint": "AlgebraicCancellation.orbit_exchange",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "bosonicState_exchange_symm",
+          "qualified_name_hint": "AlgebraicCancellation.bosonicState_exchange_symm",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "fermionicState_exchange_antisymm",
+          "qualified_name_hint": "AlgebraicCancellation.fermionicState_exchange_antisymm",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "hadamardBS",
+          "qualified_name_hint": "AlgebraicCancellation.hadamardBS",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardBS_isUnitary",
+          "qualified_name_hint": "AlgebraicCancellation.hadamardBS_isUnitary",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "hong_ou_mandel_interference",
+          "qualified_name_hint": "AlgebraicCancellation.hong_ou_mandel_interference",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "linear_optical_unitary_dpi_join",
+          "qualified_name_hint": "AlgebraicCancellation.linear_optical_unitary_dpi_join",
+          "line": 181
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 7,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5e129a93ca7545f0dd185ef0edc81b99f738c690a741ce4fc5f540997f6a6ab2": {
       "byte_size": 26001,
       "line_count": 454,
@@ -357050,6 +358023,23 @@
         "structure": 1,
         "theorem": 40
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "76a5abdc954c51a7d32f9c4700b615e71c41f67b9b818332a269f6ad9ebf5236": {
+      "byte_size": 11004,
+      "line_count": 208,
+      "imports": [
+        "AlgebraicCancellation"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -478631,6 +479621,73 @@
       },
       "print_axioms_commands": 0
     },
+    "a7c64d605942b8c0d6742d97c7e9f3bdc3d1c0842d30c9a6f84583098c6567d9": {
+      "byte_size": 4784,
+      "line_count": 89,
+      "imports": [
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
+        "AlgebraicCancellation.BosonSamplingPermanent",
+        "AlgebraicCancellation.AlgebraicBooleanFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "PolynomialSize",
+          "qualified_name_hint": "AlgebraicCancellation.PolynomialSize",
+          "line": 11
+        },
+        {
+          "kind": "def",
+          "name": "benchmarkPrefix",
+          "qualified_name_hint": "AlgebraicCancellation.benchmarkPrefix",
+          "line": 13
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_prefix_cannot_classify_superpolynomial_size",
+          "qualified_name_hint": "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size",
+          "line": 17
+        },
+        {
+          "kind": "structure",
+          "name": "AlgebraicBenchmark",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "AlgebraicBenchmark.vp",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark.vp",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "AlgebraicBenchmark.vnp",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicBenchmark.vnp",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_benchmark_prefix_cannot_certify_vp_ne_vnp",
+          "qualified_name_hint": "AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp",
+          "line": 64
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 1,
+        "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a7cd9d3d40402724a325e8e72397837e4f43d9d0f4aae318ed6206af15294483": {
       "byte_size": 10531,
       "line_count": 40,
@@ -584010,6 +585067,155 @@
         "abbrev": 1,
         "def": 3,
         "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ca9c9dff77f8c0849c96f24354057b13458949966f2fb3ffa86db800870fe34b": {
+      "byte_size": 7859,
+      "line_count": 153,
+      "imports": [
+        "AlgebraicCancellation.ArithmeticCircuits",
+        "AlgebraicCancellation.SignImpossibilityAndLowerBounds",
+        "AlgebraicCancellation.BosonSamplingPermanent",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "ProjectionAudit.Core",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ComplexityWorld",
+          "qualified_name_hint": "AlgebraicCancellation.ComplexityWorld",
+          "line": 13
+        },
+        {
+          "kind": "def",
+          "name": "BurgisserImplication",
+          "qualified_name_hint": "AlgebraicCancellation.BurgisserImplication",
+          "line": 19
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraic_sep_cannot_entail_boolean_sep",
+          "qualified_name_hint": "AlgebraicCancellation.algebraic_sep_cannot_entail_boolean_sep",
+          "line": 23
+        },
+        {
+          "kind": "theorem",
+          "name": "burgisser_and_vp_ne_vnp_not_sufficient_for_boolean",
+          "qualified_name_hint": "AlgebraicCancellation.burgisser_and_vp_ne_vnp_not_sufficient_for_boolean",
+          "line": 35
+        },
+        {
+          "kind": "structure",
+          "name": "FormalProofArtifact",
+          "qualified_name_hint": "AlgebraicCancellation.FormalProofArtifact",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "machineView",
+          "qualified_name_hint": "AlgebraicCancellation.machineView",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "IsFaithful",
+          "qualified_name_hint": "AlgebraicCancellation.IsFaithful",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "interpretedTruth",
+          "qualified_name_hint": "AlgebraicCancellation.interpretedTruth",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_verdict_situational_for_interpreted_truth",
+          "qualified_name_hint": "AlgebraicCancellation.kernel_verdict_situational_for_interpreted_truth",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "machine_view_cannot_certify_interpreted_truth",
+          "qualified_name_hint": "AlgebraicCancellation.machine_view_cannot_certify_interpreted_truth",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "machine_view_closed_classifier",
+          "qualified_name_hint": "AlgebraicCancellation.machine_view_closed_classifier",
+          "line": 75
+        },
+        {
+          "kind": "inductive",
+          "name": "CancellationExperiment",
+          "qualified_name_hint": "AlgebraicCancellation.CancellationExperiment",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "cancellationPrediction",
+          "qualified_name_hint": "AlgebraicCancellation.cancellationPrediction",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "AlgebraicCancellationLaw",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicCancellationLaw",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraicCancellationLaw_holds",
+          "qualified_name_hint": "AlgebraicCancellation.algebraicCancellationLaw_holds",
+          "line": 102
+        },
+        {
+          "kind": "structure",
+          "name": "AlgebraicCancellationSystem",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicCancellationSystem",
+          "line": 109
+        },
+        {
+          "kind": "structure",
+          "name": "AlgebraicSystemLaw",
+          "qualified_name_hint": "AlgebraicCancellation.AlgebraicSystemLaw",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "algebraicCancellationWitness",
+          "qualified_name_hint": "AlgebraicCancellation.algebraicCancellationWitness",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraic_cancellation_firewall_not_entails",
+          "qualified_name_hint": "AlgebraicCancellation.algebraic_cancellation_firewall_not_entails",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraic_cancellation_cannot_entail_target",
+          "qualified_name_hint": "AlgebraicCancellation.algebraic_cancellation_cannot_entail_target",
+          "line": 148
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],

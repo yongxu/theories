@@ -4100,6 +4100,22 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/acquired-perspective/verification/AcquiredPerspective.txt"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md": {
+      "title": "AlgebraicCancellation (CB3)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/algebraic-cancellation-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/check_algebraic_cancellation.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/test_algebraic_cancellation_tampers.py",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md": {
       "title": "Becoming: the formal core of the Theory of Becoming",
       "local_links": [
@@ -7275,6 +7291,48 @@
         "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
       ]
     },
+    "theories/becoming/ALGEBRAIC-CANCELLATION.md": {
+      "title": "What cancellation changes in a circuit and at a beamsplitter",
+      "local_links": [
+        "README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/algebraic-cancellation-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-03-algebraic-cancellation-vp-vnp-bridge.md",
+        "sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md",
+        "sources/15-codex-theory-conversations/2026-12-03-computational-arrow-np-hardness-postulate.md",
+        "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
+        "theories/becoming/KERNEL.md"
+      ]
+    },
+    "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md": {
+      "title": "同样的置换求和，为何在电路和分束器里有不同结果？",
+      "local_links": [
+        "README.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/ArithmeticCircuits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/BosonSamplingPermanent.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/HeadlineContracts.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/algebraic-cancellation-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-03-algebraic-cancellation-vp-vnp-bridge.md",
+        "sources/15-codex-theory-conversations/2026-12-03-complexity-barriers-p-vs-np-route-a.md",
+        "sources/15-codex-theory-conversations/2026-12-03-computational-arrow-np-hardness-postulate.md",
+        "sources/15-codex-theory-conversations/2026-12-03-inevitable-laws-complementarity-planck-gravity-primes.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
+        "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
+        "theories/becoming/KERNEL.zh.md"
+      ]
+    },
     "theories/becoming/ALIGNMENT-FOUNDATION.md": {
       "title": "Compositional AI Alignment: Structural Architecture & Diagnostic Grammar",
       "local_links": [
@@ -7353,6 +7411,7 @@
         "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
         "experiments/real-pipeline-audit/learned-receiver/score.py",
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
@@ -7432,6 +7491,7 @@
         "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
         "experiments/real-pipeline-audit/learned-receiver/score.py",
         "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
@@ -7523,6 +7583,7 @@
         "experiments/scale-irreducibility-lab/RESULTS.md",
         "sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md",
         "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
@@ -7573,6 +7634,7 @@
         "experiments/scale-irreducibility-lab/RESULTS.md",
         "sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md",
         "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
@@ -7700,6 +7762,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
@@ -7736,6 +7799,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "theories/becoming/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
