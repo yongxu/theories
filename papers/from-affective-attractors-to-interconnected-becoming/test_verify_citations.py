@@ -507,6 +507,43 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Disallowed Unicode whitespace"):
                 vc.verify_markdown_links(md)
 
+            # Leaving repo_root via `..` and re-entering by directory name, internal `..` after a
+            # named directory segment, case-mismatched paths, `.git` links, and malformed
+            # `.lean#...` / `.lean` / citation-ID labels must ALL fail!
+            sub_dir = td_path / "sub"
+            sub_dir.mkdir()
+            sub_md = sub_dir / "nested.md"
+            sub_md.write_text(f"[reenter](../../{td_path.name}/Sample.lean#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"escapes repository root during traversal"):
+                vc.verify_markdown_links(sub_md, repo_root=td_path)
+
+            md.write_text("[internal](sub/../Sample.lean#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Non-canonical '\.\.' after directory segment"):
+                vc.verify_markdown_links(md, repo_root=td_path)
+
+            md.write_text("[wrongcase](SaMpLe.LeAn#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"missing or wrong-case segment"):
+                vc.verify_markdown_links(md, repo_root=td_path)
+
+            (td_path / ".git").write_text("gitdir: /tmp/fake\n", encoding="utf-8")
+            md.write_text("[gitmeta](.git)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Link to \.git metadata disallowed"):
+                vc.verify_markdown_links(md, repo_root=td_path)
+            (td_path / ".git").unlink()
+
+            for bad_label_md, pat in (
+                ("[Sample.lean#L02](other.md)\n", r"Malformed Lean file-line label"),
+                ("[Sample.lean#L\u0662](other.md)\n", r"Malformed Lean file-line label"),
+                ("[Sample.lean#foo](other.md)\n", r"Malformed Lean file-line label"),
+                ("[Sample.lean](other.md)\n", r"must target 'Sample\.lean'"),
+                ("[S01.1](other.md)\n", r"Malformed citation ID label"),
+                ("[S\u0661.\u0661](other.md)\n", r"Malformed citation ID label"),
+                ("[s1.1](other.md)\n", r"Malformed citation ID label"),
+            ):
+                md.write_text(bad_label_md, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"lands on 'other_thm', expected 'real_thm'"):

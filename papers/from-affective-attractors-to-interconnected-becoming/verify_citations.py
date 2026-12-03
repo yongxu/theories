@@ -44,8 +44,10 @@ import hashlib
 from html import unescape as html_unescape
 from html.parser import HTMLParser
 import json
-from pathlib import Path
+import os
+from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import sys
 import unicodedata
 from urllib.parse import unquote
@@ -1819,10 +1821,55 @@ def parse_paper_audit_table(
     return rows
 
 
+_GIT_TRACKED_CACHE: dict[Path, tuple[set[str], set[str]] | None] = {}
+
+
+def _get_git_tracked(repo_root: Path) -> tuple[set[str], set[str]] | None:
+    """Return `(tracked_files, tracked_dirs)` from `git ls-files -z` (exact case-sensitive POSIX
+    paths, never including `.git` or untracked files) when `repo_root` is a Git checkout."""
+    root = repo_root.resolve()
+    if root in _GIT_TRACKED_CACHE:
+        return _GIT_TRACKED_CACHE[root]
+    if not (root / ".git").exists():
+        _GIT_TRACKED_CACHE[root] = None
+        return None
+    proc = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=str(root),
+        capture_output=True,
+        check=False,
+    )
+    require(
+        proc.returncode == 0,
+        f"git ls-files failed in {root}: {proc.stderr.decode('utf-8', 'replace')}",
+    )
+    files: set[str] = set()
+    dirs: set[str] = set()
+    for raw_entry in proc.stdout.split(b"\x00"):
+        if not raw_entry:
+            continue
+        rel_posix = raw_entry.decode("utf-8", "surrogateescape")
+        files.add(rel_posix)
+        p = PurePosixPath(rel_posix)
+        for par in p.parents:
+            ps = par.as_posix()
+            if ps != ".":
+                dirs.add(ps)
+    res = (files, dirs)
+    _GIT_TRACKED_CACHE[root] = res
+    return res
+
+
 def _resolve_repo_relative_path(base_dir: Path, rel: str, repo_root: Path, context: str) -> Path:
-    """Resolve a repository-relative link path while forbidding absolute paths (`/Users/...`),
-    scheme-relative paths (`//...`), home-relative paths (`~`), URI schemes (`file://...`),
-    backslashes, query strings, percent-encoded paths, and escapes outside `repo_root`."""
+    """Resolve a strictly repository-relative link path while forbidding:
+    - absolute (`/Users/...`), scheme-relative (`//...`), or home-relative (`~`) paths;
+    - URI schemes / colons, backslashes, query strings, percent-encoding, empty segments (`//`);
+    - any `..` traversal step that leaves `repo_root` (even if later segments re-enter it by name)
+      or any non-canonical `..` after a named directory segment;
+    - any `.git` path segment;
+    - case mismatches on case-insensitive filesystems (verified per segment via `os.listdir`);
+    - untracked / non-tree paths when `repo_root` is a Git checkout (`git ls-files -z`);
+    - symlink escapes outside `repo_root`."""
     require(bool(rel), f"Empty relative path in {context}")
     require(not rel.startswith("/"), f"Absolute or root-relative path disallowed in {context}: {rel!r}")
     require(not rel.startswith("~"), f"Home-relative path disallowed in {context}: {rel!r}")
@@ -1831,11 +1878,76 @@ def _resolve_repo_relative_path(base_dir: Path, rel: str, repo_root: Path, conte
     require("?" not in rel, f"Query string disallowed in relative path in {context}: {rel!r}")
     require("%" not in rel, f"Percent-encoding disallowed in relative path in {context}: {rel!r}")
     require(not Path(rel).is_absolute(), f"Absolute path disallowed in {context}: {rel!r}")
-    target = (base_dir / rel).resolve()
+
     root_resolved = repo_root.resolve()
+    base_resolved = base_dir.resolve()
+    require(
+        base_resolved == root_resolved or root_resolved in base_resolved.parents,
+        f"Base directory {base_resolved} is outside repository root {root_resolved} in {context}",
+    )
+    rel_base = base_resolved.relative_to(root_resolved)
+    stack: list[str] = list(rel_base.parts)
+
+    raw_parts = rel.split("/")
+    seen_named = False
+    for idx, seg in enumerate(raw_parts):
+        if seg == "":
+            require(idx == len(raw_parts) - 1, f"Empty path segment '//' disallowed in {context}: {rel!r}")
+            continue
+        if seg == ".":
+            continue
+        if seg == "..":
+            require(
+                not seen_named,
+                f"Non-canonical '..' after directory segment disallowed in {context}: {rel!r}",
+            )
+            require(
+                len(stack) > 0,
+                f"Relative link escapes repository root during traversal in {context}: {rel!r}",
+            )
+            stack.pop()
+            continue
+        require(seg != ".git", f"Link to .git metadata disallowed in {context}: {rel!r}")
+        seen_named = True
+        stack.append(seg)
+
+    require(len(stack) > 0, f"Relative link resolves to repository root directory in {context}: {rel!r}")
+
+    cur = root_resolved
+    for seg in stack:
+        require(cur.is_dir(), f"Broken relative link in {context}: {rel!r}")
+        try:
+            entries = os.listdir(cur)
+        except OSError as exc:
+            require(False, f"Cannot list directory {cur} for {context}: {exc}")
+        require(
+            seg in entries,
+            f"Broken relative link (missing or wrong-case segment {seg!r}) in {context}: {rel!r}",
+        )
+        cur = cur / seg
+
+    if rel.endswith("/"):
+        require(cur.is_dir(), f"Broken relative link (trailing '/' on non-directory) in {context}: {rel!r}")
+
+    rel_posix = "/".join(stack)
+    tracked = _get_git_tracked(root_resolved)
+    if tracked is not None:
+        tracked_files, tracked_dirs = tracked
+        if rel.endswith("/"):
+            require(
+                rel_posix in tracked_dirs,
+                f"Directory link is not in the Git-tracked tree in {context}: {rel!r} ({rel_posix})",
+            )
+        else:
+            require(
+                rel_posix in tracked_files or rel_posix in tracked_dirs,
+                f"Relative link target is not in the Git-tracked tree in {context}: {rel!r} ({rel_posix})",
+            )
+
+    target = cur.resolve()
     require(
         target == root_resolved or root_resolved in target.parents,
-        f"Relative link escapes repository root in {context}: {rel!r} -> {target}",
+        f"Relative link escapes repository root via symlink in {context}: {rel!r} -> {target}",
     )
     return target
 
@@ -1919,10 +2031,28 @@ def verify_markdown_links(
     validated_lean_decl_links = 0
     for label, raw_href in doc["links"]:
         rendered = _rendered_label(label)
-        is_cid_label = bool(re.fullmatch(r"S[0-9]+\.[0-9]+", rendered))
-        is_file_line_label = bool(re.fullmatch(r"[A-Za-z0-9_.-]+\.lean#L[1-9][0-9]*", rendered))
+        is_cid_label = bool(re.fullmatch(r"[Ss]\d+\.\d+", rendered))
+        is_file_line_label = bool(re.fullmatch(r"[^\s#]+\.lean\s*#.*", rendered, re.I))
+        is_bare_lean_file_label = bool(re.fullmatch(r"[^\s#]+\.lean", rendered, re.I))
+        if is_cid_label:
+            require(
+                re.fullmatch(r"S[1-9][0-9]*\.[1-9][0-9]*", rendered) is not None,
+                f"Malformed citation ID label [{label}]({raw_href}) in {md_path.name}",
+            )
+        if is_file_line_label:
+            require(
+                re.fullmatch(r"[A-Za-z0-9_.-]+\.lean#L[1-9][0-9]*", rendered) is not None,
+                f"Malformed Lean file-line label [{label}]({raw_href}) in {md_path.name}",
+            )
+        if is_bare_lean_file_label:
+            require(
+                re.fullmatch(r"[A-Za-z0-9_.-]+\.lean", rendered) is not None,
+                f"Malformed Lean file label [{label}]({raw_href}) in {md_path.name}",
+            )
         is_ident_label = bool(
             not is_cid_label
+            and not is_file_line_label
+            and not is_bare_lean_file_label
             and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", rendered)
             and not rendered.endswith(".lean")
         )
@@ -1942,6 +2072,11 @@ def verify_markdown_links(
             require(
                 bool(raw_href) and not is_external and not raw_href.startswith("#"),
                 f"Lean file-line link [{label}]({raw_href}) in {md_path.name} must target a .lean#L<line> file",
+            )
+        if is_bare_lean_file_label:
+            require(
+                bool(raw_href) and not is_external and not raw_href.startswith("#"),
+                f"Lean file link [{label}]({raw_href}) in {md_path.name} must target its matching .lean file",
             )
         if is_known_decl_label:
             require(
@@ -1973,6 +2108,11 @@ def verify_markdown_links(
             require(
                 target.suffix == ".lean" and bool(frag),
                 f"Lean file-line link [{label}]({raw_href}) in {md_path.name} must target a .lean#L<line> file",
+            )
+        if is_bare_lean_file_label:
+            require(
+                target.suffix == ".lean" and target.name == rendered,
+                f"Lean file link [{label}]({raw_href}) in {md_path.name} must target {rendered!r}",
             )
         if is_known_decl_label:
             require(
