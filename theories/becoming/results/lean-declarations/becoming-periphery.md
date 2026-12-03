@@ -11,13 +11,13 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 184 modules are listed on 3 parts of about equal size, the largest 575,008 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 186 modules are listed on 3 parts of about equal size, the largest 586,612 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 3](../lean-declarations/becoming-periphery-part-1.md) | 50, from AffectiveAttractorsCore.lean to ContinuousFEPBridge.lean | 1,564 |
-| [Part 2 of 3](../lean-declarations/becoming-periphery-part-2.md) | 60, from Core.lean to QuantumL3.lean | 1,583 |
-| [Part 3 of 3](../lean-declarations/becoming-periphery-part-3.md) | 74, from PureMarginalFactorization.lean to SlowingDown.lean | 1,723 |
+| [Part 2 of 3](../lean-declarations/becoming-periphery-part-2.md) | 61, from Core.lean to QuantumL3.lean | 1,611 |
+| [Part 3 of 3](../lean-declarations/becoming-periphery-part-3.md) | 75, from PureMarginalFactorization.lean to SlowingDown.lean | 1,747 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -82,6 +82,7 @@ This group's 184 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-dabe7d94b8f7"></a>[HumanAICoLearning.lean](../lean-declarations/becoming-periphery-part-2.md#module-dabe7d94b8f7) | part 2 | 0 |
 | <a id="module-e2af6f29a5b4"></a>[Core.lean](../lean-declarations/becoming-periphery-part-2.md#module-e2af6f29a5b4) | part 2 | 12 |
 | <a id="module-136ceb1e11e6"></a>[ImmanentChainCore.lean](../lean-declarations/becoming-periphery-part-2.md#module-136ceb1e11e6) | part 2 | 18 |
+| <a id="module-dd12eff2e8af"></a>[InterconnectedBecomingCore.lean](../lean-declarations/becoming-periphery-part-2.md#module-dd12eff2e8af) | part 2 | 28 |
 | <a id="module-faea6a3ebb58"></a>[InterfaceBits.lean](../lean-declarations/becoming-periphery-part-2.md#module-faea6a3ebb58) | part 2 | 55 |
 | <a id="module-01d78e1e953b"></a>[LearnedInternalModel.lean](../lean-declarations/becoming-periphery-part-2.md#module-01d78e1e953b) | part 2 | 20 |
 | <a id="module-162002c10e80"></a>[LinearInternalModel.lean](../lean-declarations/becoming-periphery-part-2.md#module-162002c10e80) | part 2 | 64 |
@@ -189,6 +190,7 @@ This group's 184 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-cf1c77411257"></a>[MindAndContext.lean](../lean-declarations/becoming-periphery-part-3.md#module-cf1c77411257) | part 3 | 28 |
 | <a id="module-0c0a68372f2a"></a>[NonDualityAndWay.lean](../lean-declarations/becoming-periphery-part-3.md#module-0c0a68372f2a) | part 3 | 14 |
 | <a id="module-5e3f97f06faa"></a>[SelectionAndShift.lean](../lean-declarations/becoming-periphery-part-3.md#module-5e3f97f06faa) | part 3 | 11 |
+| <a id="module-8090dbd456e8"></a>[SocietalAllostasisCore.lean](../lean-declarations/becoming-periphery-part-3.md#module-8090dbd456e8) | part 3 | 24 |
 | <a id="module-bb5aa3867ba2"></a>[SurvivalDistinguishability.lean](../lean-declarations/becoming-periphery-part-3.md#module-bb5aa3867ba2) | part 3 | 16 |
 | <a id="module-cfd6d23f54b4"></a>[SymbolicFlow.lean](../lean-declarations/becoming-periphery-part-3.md#module-cfd6d23f54b4) | part 3 | 0 |
 | <a id="module-509ab9a22634"></a>[Core.lean](../lean-declarations/becoming-periphery-part-3.md#module-509ab9a22634) | part 3 | 12 |

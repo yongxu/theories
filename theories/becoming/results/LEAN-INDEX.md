@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,635 `.lean` paths and 2,253 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,639 `.lean` paths and 2,257 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,635 `.lean` paths and 2,253 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,441 |
+| Working source | 1,445 |
 
-The working-source and audit entries contain **46,210 explicit theorem/lemma occurrences** and 69,521 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **46,286 explicit theorem/lemma occurrences** and 69,724 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -42,7 +42,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 |---|---:|
 | [Becoming pure core](#group-becoming-core) | 586 |
 | [Becoming instances and applications](#group-becoming-ring) | 19 |
-| [Becoming active periphery](#group-becoming-periphery) | 184 |
+| [Becoming active periphery](#group-becoming-periphery) | 186 |
 | [The ethics and the generative direction](#group-ethics) | 139 |
 | [Valuation development and liangzhi](#group-valuation) | 19 |
 | [Attainable inquiry, contact and process laws](#group-inquiry) | 71 |
@@ -51,7 +51,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Abstraction, applicability and constitution](#group-abstraction) | 45 |
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
-| [Generative core and relational structure](#group-core) | 176 |
+| [Generative core and relational structure](#group-core) | 178 |
 | [Other formal studies](#group-other) | 76 |
 
 <a id="group-becoming-core"></a>
@@ -752,6 +752,7 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [HumanAICoLearning](../../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-dabe7d94b8f7) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [Core](../../../experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-e2af6f29a5b4) | 12 | 11 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [ImmanentChainCore](../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-136ceb1e11e6) | 18 | 21 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [InterconnectedBecomingCore](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-dd12eff2e8af) | 28 | 40 | [Theory](../INTERCONNECTED-BECOMING.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [InterfaceBits](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-faea6a3ebb58) | 55 | 31 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [LearnedInternalModel](../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-01d78e1e953b) | 20 | 5 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [LinearInternalModel](../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean) · [Names](lean-declarations/becoming-periphery-part-2.md#module-162002c10e80) | 64 | 11 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp4-next-step-2026-11-30/README.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
@@ -859,6 +860,7 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [MindAndContext](../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/MindAndContext.lean) · [Names](lean-declarations/becoming-periphery-part-3.md#module-cf1c77411257) | 28 | 19 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [NonDualityAndWay](../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/NonDualityAndWay.lean) · [Names](lean-declarations/becoming-periphery-part-3.md#module-0c0a68372f2a) | 14 | 6 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [SelectionAndShift](../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/SelectionAndShift.lean) · [Names](lean-declarations/becoming-periphery-part-3.md#module-5e3f97f06faa) | 11 | 9 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [SocietalAllostasisCore](../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean) · [Names](lean-declarations/becoming-periphery-part-3.md#module-8090dbd456e8) | 24 | 66 | [Theory](../SOCIETAL-ALLOSTASIS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [SurvivalDistinguishability](../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean) · [Names](lean-declarations/becoming-periphery-part-3.md#module-bb5aa3867ba2) | 16 | 8 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [SymbolicFlow](../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean) · [Names](lean-declarations/becoming-periphery-part-3.md#module-cfd6d23f54b4) | 0 | 0 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [Core](../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean) · [Names](lean-declarations/becoming-periphery-part-3.md#module-509ab9a22634) | 12 | 6 | [Theory](../SYMBOLIC-FLOW-AND-LIVE-DUALITY.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
@@ -1565,6 +1567,7 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [EncounterEntry](../../../experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean) · [Names](lean-declarations/core-part-2.md#module-7de72fe3f5a0) | 35 | 56 | [Theory](../review/ALIGNMENT-ADDENDUM-2026-11.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/ROADMAP.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [RelSpanEncounterAdapter](../../../experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/RelSpanEncounterAdapter.lean) · [Names](lean-declarations/core-part-2.md#module-cfbb15fb39f6) | 7 | 6 | [Theory](../review/ALIGNMENT-ADDENDUM-2026-11.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [ImmanentChainDynamics](../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainDynamics.lean) · [Names](lean-declarations/core-part-2.md#module-bb97d8fc46dd) | 6 | 2 | [Theory](../IMMANENT-CAUSAL-CHAIN.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [InterconnectedBecomingPhaseTransitions](../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean) · [Names](lean-declarations/core-part-2.md#module-4ee6191d002b) | 10 | 13 | [Theory](../INTERCONNECTED-BECOMING.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [LayerJoins](../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean) · [Names](lean-declarations/core-part-2.md#module-f7e2e8968e2e) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md) |
 | [ActualRecovery](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/ActualRecovery.lean) · [Names](lean-declarations/core-part-2.md#module-6b8e6a0d66ac) | 21 | 13 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/README.md) · No direct module-documentation link found |
 | [EmbeddedEvaluation](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/EmbeddedEvaluation.lean) · [Names](lean-declarations/core-part-2.md#module-ce2fc7445eba) | 5 | 3 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/README.md) · No direct module-documentation link found |
@@ -1577,6 +1580,7 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [RegeneratingPersistence](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/RegeneratingPersistence.lean) · [Names](lean-declarations/core-part-2.md#module-d8a479331a75) | 10 | 3 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/README.md) · No direct module-documentation link found |
 | [WholeQualityNaturalism](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/WholeQualityNaturalism.lean) · [Names](lean-declarations/core-part-2.md#module-b4942b7409e4) | 25 | 18 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/README.md) · No direct module-documentation link found |
 | [ProbabilisticLearning](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean) · [Names](lean-declarations/core-part-2.md#module-6bb27513d46a) | 0 | 0 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md) |
+| [SocietalAllostasisDynamics](../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean) · [Names](lean-declarations/core-part-2.md#module-43dd6975e398) | 14 | 8 | [Theory](../SOCIETAL-ALLOSTASIS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 
 <a id="group-other"></a>
 

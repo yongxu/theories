@@ -7098,6 +7098,13 @@
         "experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/recipient-correction/transmission/renewal/formal/verification.json"
       ]
     },
+    "experiments/societal-allostasis-lab/PROTOCOL.md": {
+      "title": "SA1 societal allostasis stress lab",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean"
+      ]
+    },
     "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md": {
       "title": "Referee Audit Log (`experiments/symbolic-flow-lab/`)",
       "local_links": [
@@ -7350,8 +7357,10 @@
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/USES-EXAMPLES.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -7428,8 +7437,10 @@
         "theories/becoming/CANONICAL-MAP.zh.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/USES-EXAMPLES.zh.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -7518,8 +7529,10 @@
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/DAOLI-ROSETTA.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/THE-MAP-OF-WISDOM.md",
         "theories/becoming/WISDOM-KERNEL.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
@@ -7566,8 +7579,10 @@
         "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/DAOLI-ROSETTA.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/WISDOM-KERNEL.zh.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
@@ -7689,7 +7704,9 @@
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
         "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/README.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
@@ -7724,7 +7741,9 @@
         "theories/becoming/CANONICAL-MAP.zh.md",
         "theories/becoming/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/review/README.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
@@ -7781,6 +7800,40 @@
         "theories/becoming/DAOLI-ROSETTA.zh.md",
         "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
         "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+      ]
+    },
+    "theories/becoming/INTERCONNECTED-BECOMING.md": {
+      "title": "Interconnected Becoming: Non-Self Boundaries, Living Dance, and the Complete Picture of 生生不息",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md"
+      ]
+    },
+    "theories/becoming/INTERCONNECTED-BECOMING.zh.md": {
+      "title": "缘起共舞与生生不息：无我边界、动态稳定与完整图解",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-03-interconnectedness-non-self-dance-and-shengsheng.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
       ]
     },
@@ -7973,6 +8026,50 @@
         "theories/becoming/chapters/README.md",
         "theories/becoming/review/README.zh.md",
         "theories/meta-attractor/README.md"
+      ]
+    },
+    "theories/becoming/SOCIETAL-ALLOSTASIS.md": {
+      "title": "Societal allostasis: from Situation to revocable steering",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/societal-allostasis-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py",
+        "experiments/societal-allostasis-lab/PROTOCOL.md",
+        "experiments/societal-allostasis-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-03-societal-allostasis-situation-steering-closure.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/ONE-PAGE.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md",
+        "tools/daoli.py"
+      ]
+    },
+    "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md": {
+      "title": "社会的动态调适：从 Situation 到可撤回的转向",
+      "local_links": [
+        "COMMONS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/societal-allostasis-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py",
+        "experiments/societal-allostasis-lab/PROTOCOL.md",
+        "experiments/societal-allostasis-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-03-societal-allostasis-situation-steering-closure.md",
+        "theories/becoming/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/ONE-PAGE.zh.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md",
+        "tools/daoli.py"
       ]
     },
     "theories/becoming/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md": {

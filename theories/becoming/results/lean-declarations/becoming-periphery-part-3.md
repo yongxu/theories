@@ -3169,6 +3169,115 @@ Definitions and types:
 
 </details>
 
+<a id="module-8090dbd456e8"></a>
+
+<details>
+<summary>SocietalAllostasisCore.lean — 90 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean) · [Theory](../../SOCIETAL-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean`
+
+Imports: `ProjectionAudit.Core`, `ProjectionAudit.SeamAndTurn`, `ProjectionAudit.TwoProjections`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.Handoff`, `Becoming.EvaluativeIndependence`, `Becoming.PremiseRecognition`, `Becoming.Boundaries`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SocietalAllostasis.region_kernel_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L25) | 25 |
+| [SocietalAllostasis.five_axis_dance_each_coordinate_matters](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L74) | 74 |
+| [SocietalAllostasis.slogan_fiber_split_across_quadrants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L124) | 124 |
+| [SocietalAllostasis.slogan_split_localizes_situation_axis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L153) | 153 |
+| [SocietalAllostasis.situational_steering_certifies_both_quadrants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L162) | 162 |
+| [SocietalAllostasis.prescriptive_chain_sound_and_firewall2_honest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L206) | 206 |
+| [SocietalAllostasis.clock_progress_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L262) | 262 |
+| [SocietalAllostasis.static_homeostasis_breaks_under_environment_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L279) | 279 |
+| [SocietalAllostasis.monoculture_efficiency_collapses_on_first_offmodel_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L302) | 302 |
+| [SocietalAllostasis.allostatic_dance_tracks_drifting_viable_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L312) | 312 |
+| [SocietalAllostasis.static_vs_monoculture_vs_allostatic_dance_trichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L344) | 344 |
+| [SocietalAllostasis.top_down_moral_preaching_alienated_by_meso_amplifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L389) | 389 |
+| [SocietalAllostasis.institutional_rules_arbitraged_without_micro_deblinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L405) | 405 |
+| [SocietalAllostasis.three_scale_aligned_coupling_preserves_kernel_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L414) | 414 |
+| [SocietalAllostasis.nested_three_scale_necessity_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L435) | 435 |
+| [SocietalAllostasis.late_turn_exceeds_headroom_and_crashes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L458) | 458 |
+| [SocietalAllostasis.shock_therapy_crashes_where_staged_revocable_turn_succeeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L469) | 469 |
+| [SocietalAllostasis.staging_without_recovery_can_exhaust_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L494) | 494 |
+| [SocietalAllostasis.irrevocable_emergency_guardian_locks_vs_revocable_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L515) | 515 |
+| [SocietalAllostasis.single_guardian_blind_spot_refutes_central_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L553) | 553 |
+| [SocietalAllostasis.complementary_public_witnesses_eliminate_guardian_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L561) | 561 |
+| [SocietalAllostasis.public_infrastructure_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L602) | 602 |
+| [SocietalAllostasis.public_infrastructure_firewall2_and_shengsheng_boundary_seat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L614) | 614 |
+| [SocietalAllostasis.societal_allostasis_core_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L632) | 632 |
+
+Definitions and types:
+
+- `structure` [SocietalAllostasis.SocState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L34) (L34)
+- `def` [SocietalAllostasis.InDance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L42) (L42)
+- `def` [SocietalAllostasis.RigidQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L45) (L45)
+- `def` [SocietalAllostasis.FragQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L46) (L46)
+- `inductive` [SocietalAllostasis.SituationQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L48) (L48)
+- `def` [SocietalAllostasis.dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L52) (L52)
+- `def` [SocietalAllostasis.rigid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L53) (L53)
+- `def` [SocietalAllostasis.fragmented](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L54) (L54)
+- `def` [SocietalAllostasis.fatal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L55) (L55)
+- `def` [SocietalAllostasis.situationState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L56) (L56)
+- `def` [SocietalAllostasis.civicProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L64) (L64)
+- `def` [SocietalAllostasis.civicTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L66) (L66)
+- `def` [SocietalAllostasis.CivicSuccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L68) (L68)
+- `def` [SocietalAllostasis.dance_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L71) (L71)
+- `def` [SocietalAllostasis.dance_success](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L85) (L85)
+- `def` [SocietalAllostasis.trapped_not_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L94) (L94)
+- `def` [SocietalAllostasis.fatal_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L106) (L106)
+- `def` [SocietalAllostasis.centralizeCoordinate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L111) (L111)
+- `def` [SocietalAllostasis.deregulatePluralize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L113) (L113)
+- `def` [SocietalAllostasis.steer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L115) (L115)
+- `def` [SocietalAllostasis.verbal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L118) (L118)
+- `def` [SocietalAllostasis.centralWorks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L119) (L119)
+- `def` [SocietalAllostasis.pluralWorks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L121) (L121)
+- `def` [SocietalAllostasis.ShengSheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L183) (L183)
+- `def` [SocietalAllostasis.directedSteer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L184) (L184)
+- `def` [SocietalAllostasis.Situation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L186) (L186)
+- `def` [SocietalAllostasis.Prescription](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L187) (L187)
+- `def` [SocietalAllostasis.diagnosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L188) (L188)
+- `def` [SocietalAllostasis.protectedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L192) (L192)
+- `def` [SocietalAllostasis.audited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L197) (L197)
+- `def` [SocietalAllostasis.action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L201) (L201)
+- `def` [SocietalAllostasis.sub_below_positive_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L223) (L223)
+- `structure` [SocietalAllostasis.Environment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L235) (L235)
+- `def` [SocietalAllostasis.envCenter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L242) (L242)
+- `def` [SocietalAllostasis.natDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L243) (L243)
+- `structure` [SocietalAllostasis.TrackingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L246) (L246)
+- `def` [SocietalAllostasis.movingBand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L251) (L251)
+- `def` [SocietalAllostasis.trackingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L253) (L253)
+- `def` [SocietalAllostasis.trackingStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L257) (L257)
+- `def` [SocietalAllostasis.futureTimes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L258) (L258)
+- `structure` [SocietalAllostasis.NestedSociety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L367) (L367)
+- `def` [SocietalAllostasis.NestedSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L372) (L372)
+- `def` [SocietalAllostasis.NestedAligned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L373) (L373)
+- `def` [SocietalAllostasis.nestedDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L377) (L377)
+- `def` [SocietalAllostasis.nestedCrash](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L380) (L380)
+- `def` [SocietalAllostasis.nestedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L382) (L382)
+- `def` [SocietalAllostasis.nestedTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L386) (L386)
+- `def` [SocietalAllostasis.stagedReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L449) (L449)
+- `def` [SocietalAllostasis.remaining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L450) (L450)
+- `def` [SocietalAllostasis.delayedReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L451) (L451)
+- `def` [SocietalAllostasis.targetAfterShock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L452) (L452)
+- `def` [SocietalAllostasis.reformStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L455) (L455)
+- `def` [SocietalAllostasis.handoffProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L500) (L500)
+- `def` [SocietalAllostasis.handoffRegion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L502) (L502)
+- `def` [SocietalAllostasis.handoffInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L503) (L503)
+- `def` [SocietalAllostasis.handoffReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L509) (L509)
+- `def` [SocietalAllostasis.qA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L546) (L546)
+- `def` [SocietalAllostasis.qB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L547) (L547)
+- `def` [SocietalAllostasis.publicSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L548) (L548)
+- `def` [SocietalAllostasis.jointAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L549) (L549)
+- `def` [SocietalAllostasis.jointClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L550) (L550)
+- `def` [SocietalAllostasis.PublicFiniteCalm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L588) (L588)
+- `def` [SocietalAllostasis.majorityBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L606) (L606)
+- `def` [SocietalAllostasis.inclusiveBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L607) (L607)
+- `def` [SocietalAllostasis.minorityCounted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L608) (L608)
+- `def` [SocietalAllostasis.PublicBoundarySeat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L609) (L609)
+
+</details>
+
 <a id="module-bb5aa3867ba2"></a>
 
 <details>

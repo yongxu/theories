@@ -4452,6 +4452,48 @@ Definitions and types:
 
 </details>
 
+<a id="module-4ee6191d002b"></a>
+
+<details>
+<summary>InterconnectedBecomingPhaseTransitions.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean) · [Theory](../../INTERCONNECTED-BECOMING.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean`
+
+Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Archimedean`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [InterconnectedBecomingDynamics.coupledRealOrbit_partner_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L83) | 83 |
+| [InterconnectedBecomingDynamics.coupledRealOrbit_ego_upper_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L92) | 92 |
+| [InterconnectedBecomingDynamics.coupled_extraction_initial_gain_then_delayed_ego_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L108) | 108 |
+| [InterconnectedBecomingDynamics.coupled_extraction_vs_cooperation_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L155) | 155 |
+| [InterconnectedBecomingDynamics.monoculture_cycle_closed_form_and_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L203) | 203 |
+| [InterconnectedBecomingDynamics.diverse_dance_closed_form_and_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L230) | 230 |
+| [InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L263) | 263 |
+| [InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L299) | 299 |
+| [InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L398) | 398 |
+| [InterconnectedBecomingDynamics.interconnected_becoming_phase_transitions_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L454) | 454 |
+
+Definitions and types:
+
+- `def` [InterconnectedBecomingDynamics.coupledRealStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L71) (L71)
+- `def` [InterconnectedBecomingDynamics.coupledRealOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L78) (L78)
+- `def` [InterconnectedBecomingDynamics.monocultureCycleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L180) (L180)
+- `def` [InterconnectedBecomingDynamics.monocultureCycleOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L184) (L184)
+- `def` [InterconnectedBecomingDynamics.diverseDanceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L190) (L190)
+- `def` [InterconnectedBecomingDynamics.diverseDanceOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L194) (L194)
+- `def` [InterconnectedBecomingDynamics.pvCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L277) (L277)
+- `def` [InterconnectedBecomingDynamics.pvExtract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L283) (L283)
+- `def` [InterconnectedBecomingDynamics.betaCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L287) (L287)
+- `def` [InterconnectedBecomingDynamics.contDownstreamStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L375) (L375)
+- `def` [InterconnectedBecomingDynamics.contDownstreamOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L378) (L378)
+- `def` [InterconnectedBecomingDynamics.ContinuousOwnDanceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L383) (L383)
+- `def` [InterconnectedBecomingDynamics.ContinuousDownstreamSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L389) (L389)
+
+</details>
+
 <a id="module-f7e2e8968e2e"></a>
 
 <details>
@@ -4933,6 +4975,47 @@ Contains 25 textual `#print axioms` commands; their results belong to the origin
 Imports: `ProbabilisticLearning.Agnostic`, `ProbabilisticLearning.UpdatesKeepFree`, `ProbabilisticLearning.Hedge`, `ProbabilisticLearning.PosteriorConcentration`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-43dd6975e398"></a>
+
+<details>
+<summary>SocietalAllostasisDynamics.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean) · [Theory](../../SOCIETAL-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean`
+
+Imports: `Mathlib.Algebra.Order.Archimedean.Basic`, `ConstructiveSynthesis.VilleSupermartingale`, `ConstructiveSynthesis.WaldChernoffDetection`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SocietalAllostasisDynamics.tracker_lag_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L40) | 40 |
+| [SocietalAllostasisDynamics.static_homeostasis_unbounded_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L54) | 54 |
+| [SocietalAllostasisDynamics.allostatic_tracker_lag_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L68) | 68 |
+| [SocietalAllostasisDynamics.allostatic_viable_band_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L79) | 79 |
+| [SocietalAllostasisDynamics.anticipatory_allostasis_tightens_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L112) | 112 |
+| [SocietalAllostasisDynamics.ai_speedup_horizon_compression](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L137) | 137 |
+| [SocietalAllostasisDynamics.ai_speedup_reactive_failure_vs_precommit_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L149) | 149 |
+| [SocietalAllostasisDynamics.coupled_recurrence_closed_forms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L157) | 157 |
+| [SocietalAllostasisDynamics.three_scale_contraction_preserves_macro_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L178) | 178 |
+| [SocietalAllostasisDynamics.meso_amplifier_exponential_runaway_breaches_any_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L195) | 195 |
+| [SocietalAllostasisDynamics.safe_stage_count_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L217) | 217 |
+| [SocietalAllostasisDynamics.big_bang_vs_staged_reform_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L236) | 236 |
+| [SocietalAllostasisDynamics.guardian_free_active_probe_and_ville_safety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L281) | 281 |
+| [SocietalAllostasisDynamics.societal_allostasis_dynamics_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L297) | 297 |
+
+Definitions and types:
+
+- `def` [SocietalAllostasisDynamics.movingTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L15) (L15)
+- `def` [SocietalAllostasisDynamics.tracker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L17) (L17)
+- `def` [SocietalAllostasisDynamics.scaleError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L22) (L22)
+- `def` [SocietalAllostasisDynamics.reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L26) (L26)
+- `def` [SocietalAllostasisDynamics.stageReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L31) (L31)
+- `def` [SocietalAllostasisDynamics.stageNadir](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L35) (L35)
+- `def` [SocietalAllostasisDynamics.ActiveProbeSeparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L258) (L258)
+- `def` [SocietalAllostasisDynamics.AnytimeProbeSafety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L270) (L270)
 
 </details>
 

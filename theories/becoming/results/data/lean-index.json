@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2635,
-    "distinct_byte_contents": 2253,
+    "lean_paths": 2639,
+    "distinct_byte_contents": 2257,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1441
+      "working-source": 1445
     },
-    "working_named_theorem_lemma_occurrences": 46210,
-    "working_explicit_named_declaration_occurrences": 69521,
+    "working_named_theorem_lemma_occurrences": 46286,
+    "working_explicit_named_declaration_occurrences": 69724,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 184,
+      "becoming-periphery": 186,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 176,
+      "core": 178,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -21177,6 +21177,30 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+      "sha256": "4cdc2d42a647451bae9a93a9194a6eb0ca3ec50e0dcc4adad3ca45cdf69f12e5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+      "sha256": "3ea7f47939dbe9136f4594f2f13c093eed23ad8a8509aa7abbda679d9b4f4930",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/INTERCONNECTED-BECOMING.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean",
       "sha256": "2b8990e4e5d5b0bcfb891eab6ef213490abad445094b24ff093376e1b109c3bf",
       "role": "working-source",
@@ -22772,6 +22796,32 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
+      "sha256": "ab4686fdbee07db1783ffdd070fd6e71d56b2bc178e909c281eca96199be0061",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/societal-allostasis-lab/PROTOCOL.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean",
+      "sha256": "f3195eb74684957995672fbbb2046218fb6462783ec97c88cc3bcc87fe740e24",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/societal-allostasis-lab/PROTOCOL.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/SOCIETAL-ALLOSTASIS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -185589,6 +185639,169 @@
       },
       "print_axioms_commands": 0
     },
+    "3ea7f47939dbe9136f4594f2f13c093eed23ad8a8509aa7abbda679d9b4f4930": {
+      "byte_size": 28127,
+      "line_count": 491,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "coupledRealStep",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.coupledRealStep",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "coupledRealOrbit",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.coupledRealOrbit",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledRealOrbit_partner_closed_form",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.coupledRealOrbit_partner_closed_form",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledRealOrbit_ego_upper_bound",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.coupledRealOrbit_ego_upper_bound",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_extraction_initial_gain_then_delayed_ego_collapse",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.coupled_extraction_initial_gain_then_delayed_ego_collapse",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_extraction_vs_cooperation_dichotomy",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.coupled_extraction_vs_cooperation_dichotomy",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "monocultureCycleStep",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.monocultureCycleStep",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "monocultureCycleOrbit",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.monocultureCycleOrbit",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "diverseDanceStep",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.diverseDanceStep",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "diverseDanceOrbit",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.diverseDanceOrbit",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "monoculture_cycle_closed_form_and_collapse",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.monoculture_cycle_closed_form_and_collapse",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "diverse_dance_closed_form_and_headroom",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.diverse_dance_closed_form_and_headroom",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "monoculture_vs_diverse_dance_phase_transition",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "pvCoop",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.pvCoop",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "pvExtract",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.pvExtract",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "betaCrit",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.betaCrit",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_discount_phase_boundary_iff",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff",
+          "line": 299
+        },
+        {
+          "kind": "def",
+          "name": "contDownstreamStep",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.contDownstreamStep",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "contDownstreamOrbit",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.contDownstreamOrbit",
+          "line": 378
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousOwnDanceLaw",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.ContinuousOwnDanceLaw",
+          "line": 383
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousDownstreamSafe",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.ContinuousDownstreamSafe",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_downstream_firewall_not_entails",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "interconnected_becoming_phase_transitions_master_synthesis",
+          "qualified_name_hint": "InterconnectedBecomingDynamics.interconnected_becoming_phase_transitions_master_synthesis",
+          "line": 454
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "3eb64e26f4128ecf2dc8991806c8010ec636fb123cdc9c89b2999d3a50355abc": {
       "byte_size": 22453,
       "line_count": 488,
@@ -229238,6 +229451,445 @@
         "def": 29,
         "inductive": 4,
         "structure": 3
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4cdc2d42a647451bae9a93a9194a6eb0ca3ec50e0dcc4adad3ca45cdf69f12e5": {
+      "byte_size": 102918,
+      "line_count": 1830,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Interdependence",
+        "Becoming.Boundaries",
+        "Becoming.BoundedSignificance",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.PremiseRecognition",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "detOrbit",
+          "qualified_name_hint": "InterconnectedBecoming.detOrbit",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "detProcess",
+          "qualified_name_hint": "InterconnectedBecoming.detProcess",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_shift",
+          "qualified_name_hint": "InterconnectedBecoming.det_orbit_shift",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_add",
+          "qualified_name_hint": "InterconnectedBecoming.det_orbit_add",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_det_iff_orbit",
+          "qualified_name_hint": "InterconnectedBecoming.reach_det_iff_orbit",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "LivingDance",
+          "qualified_name_hint": "InterconnectedBecoming.LivingDance",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "stasis_never_living_dance",
+          "qualified_name_hint": "InterconnectedBecoming.stasis_never_living_dance",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_never_living_dance",
+          "qualified_name_hint": "InterconnectedBecoming.collapse_never_living_dance",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "non_self_boundary_relativity_and_whole_collapse",
+          "qualified_name_hint": "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "cognitive_boundary_covers_feeders_and_refutes_blindspot",
+          "qualified_name_hint": "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "widening_boundary_meets_unrestricted_on_connected_whole",
+          "qualified_name_hint": "InterconnectedBecoming.widening_boundary_meets_unrestricted_on_connected_whole",
+          "line": 242
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledSocialState",
+          "qualified_name_hint": "InterconnectedBecoming.CoupledSocialState",
+          "line": 262
+        },
+        {
+          "kind": "inductive",
+          "name": "SocialPolicy",
+          "qualified_name_hint": "InterconnectedBecoming.SocialPolicy",
+          "line": 268
+        },
+        {
+          "kind": "inductive",
+          "name": "WorldCoupling",
+          "qualified_name_hint": "InterconnectedBecoming.WorldCoupling",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "natMin",
+          "qualified_name_hint": "InterconnectedBecoming.natMin",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_le_right",
+          "qualified_name_hint": "InterconnectedBecoming.natMin_le_right",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_natMin_eq_sub",
+          "qualified_name_hint": "InterconnectedBecoming.sub_natMin_eq_sub",
+          "line": 291
+        },
+        {
+          "kind": "def",
+          "name": "socialEcoStep",
+          "qualified_name_hint": "InterconnectedBecoming.socialEcoStep",
+          "line": 301
+        },
+        {
+          "kind": "abbrev",
+          "name": "socialEcoOrbit",
+          "qualified_name_hint": "InterconnectedBecoming.socialEcoOrbit",
+          "line": 318
+        },
+        {
+          "kind": "abbrev",
+          "name": "socialEcoProcess",
+          "qualified_name_hint": "InterconnectedBecoming.socialEcoProcess",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "DecoupledToMAndEgoLaw",
+          "qualified_name_hint": "InterconnectedBecoming.DecoupledToMAndEgoLaw",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "JointCareTarget",
+          "qualified_name_hint": "InterconnectedBecoming.JointCareTarget",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupled_machiavellian_firewall_witness",
+          "qualified_name_hint": "InterconnectedBecoming.decoupled_machiavellian_firewall_witness",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_machiavellian_destroys_own_viability_and_open_future",
+          "qualified_name_hint": "InterconnectedBecoming.coupled_machiavellian_destroys_own_viability_and_open_future",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_cooperation_preserves_joint_viability_and_open_future",
+          "qualified_name_hint": "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future",
+          "line": 540
+        },
+        {
+          "kind": "theorem",
+          "name": "local_tom_vs_causal_interdependence_duality",
+          "qualified_name_hint": "InterconnectedBecoming.local_tom_vs_causal_interdependence_duality",
+          "line": 581
+        },
+        {
+          "kind": "structure",
+          "name": "DanceState",
+          "qualified_name_hint": "InterconnectedBecoming.DanceState",
+          "line": 613
+        },
+        {
+          "kind": "inductive",
+          "name": "DanceRegime",
+          "qualified_name_hint": "InterconnectedBecoming.DanceRegime",
+          "line": 627
+        },
+        {
+          "kind": "def",
+          "name": "danceStep",
+          "qualified_name_hint": "InterconnectedBecoming.danceStep",
+          "line": 633
+        },
+        {
+          "kind": "abbrev",
+          "name": "danceOrbit",
+          "qualified_name_hint": "InterconnectedBecoming.danceOrbit",
+          "line": 645
+        },
+        {
+          "kind": "abbrev",
+          "name": "danceProcess",
+          "qualified_name_hint": "InterconnectedBecoming.danceProcess",
+          "line": 649
+        },
+        {
+          "kind": "def",
+          "name": "alternatingEnv",
+          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv",
+          "line": 655
+        },
+        {
+          "kind": "theorem",
+          "name": "alternatingEnv_double",
+          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv_double",
+          "line": 659
+        },
+        {
+          "kind": "theorem",
+          "name": "alternatingEnv_double_succ",
+          "qualified_name_hint": "InterconnectedBecoming.alternatingEnv_double_succ",
+          "line": 668
+        },
+        {
+          "kind": "def",
+          "name": "constantFalseEnv",
+          "qualified_name_hint": "InterconnectedBecoming.constantFalseEnv",
+          "line": 674
+        },
+        {
+          "kind": "def",
+          "name": "constantTrueEnv",
+          "qualified_name_hint": "InterconnectedBecoming.constantTrueEnv",
+          "line": 677
+        },
+        {
+          "kind": "def",
+          "name": "danceViable",
+          "qualified_name_hint": "InterconnectedBecoming.danceViable",
+          "line": 680
+        },
+        {
+          "kind": "def",
+          "name": "allBoolPhases",
+          "qualified_name_hint": "InterconnectedBecoming.allBoolPhases",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "frozen_monoculture_fails_dance_and_crashes_on_shift",
+          "qualified_name_hint": "InterconnectedBecoming.frozen_monoculture_fails_dance_and_crashes_on_shift",
+          "line": 693
+        },
+        {
+          "kind": "theorem",
+          "name": "diverse_dance_survives_arbitrary_env_shifts",
+          "qualified_name_hint": "InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts",
+          "line": 774
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_stasis_dance_three_way_separation",
+          "qualified_name_hint": "InterconnectedBecoming.collapse_stasis_dance_three_way_separation",
+          "line": 873
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_joy_static_sufficiency_vs_generative_dance",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance",
+          "line": 935
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledEnvyState",
+          "qualified_name_hint": "InterconnectedBecoming.CoupledEnvyState",
+          "line": 952
+        },
+        {
+          "kind": "inductive",
+          "name": "CoupledEnvyPolicy",
+          "qualified_name_hint": "InterconnectedBecoming.CoupledEnvyPolicy",
+          "line": 956
+        },
+        {
+          "kind": "def",
+          "name": "coupledEnvyStep",
+          "qualified_name_hint": "InterconnectedBecoming.coupledEnvyStep",
+          "line": 960
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_costless_envy_sabotage_backfires_under_interdependence",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence",
+          "line": 977
+        },
+        {
+          "kind": "structure",
+          "name": "SyncDanceState",
+          "qualified_name_hint": "InterconnectedBecoming.SyncDanceState",
+          "line": 1080
+        },
+        {
+          "kind": "def",
+          "name": "syncDanceStep",
+          "qualified_name_hint": "InterconnectedBecoming.syncDanceStep",
+          "line": 1092
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_paranoia_severs_dance_synchronization",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_paranoia_severs_dance_synchronization",
+          "line": 1106
+        },
+        {
+          "kind": "inductive",
+          "name": "CareBoundaryMode",
+          "qualified_name_hint": "InterconnectedBecoming.CareBoundaryMode",
+          "line": 1223
+        },
+        {
+          "kind": "def",
+          "name": "careBoundaryStep",
+          "qualified_name_hint": "InterconnectedBecoming.careBoundaryStep",
+          "line": 1228
+        },
+        {
+          "kind": "theorem",
+          "name": "reexam_nonself_preserves_dancer_vs_martyrdom_burnout",
+          "qualified_name_hint": "InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_martyrdom_burnout",
+          "line": 1254
+        },
+        {
+          "kind": "def",
+          "name": "IsPersistentFeeder",
+          "qualified_name_hint": "InterconnectedBecoming.IsPersistentFeeder",
+          "line": 1368
+        },
+        {
+          "kind": "def",
+          "name": "IsRetiredFeeder",
+          "qualified_name_hint": "InterconnectedBecoming.IsRetiredFeeder",
+          "line": 1375
+        },
+        {
+          "kind": "def",
+          "name": "IsNeverFeeder",
+          "qualified_name_hint": "InterconnectedBecoming.IsNeverFeeder",
+          "line": 1380
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_dependence_three_way_exhaustive_partition",
+          "qualified_name_hint": "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition",
+          "line": 1391
+        },
+        {
+          "kind": "structure",
+          "name": "DanceWithDownstreamState",
+          "qualified_name_hint": "InterconnectedBecoming.DanceWithDownstreamState",
+          "line": 1418
+        },
+        {
+          "kind": "inductive",
+          "name": "DownstreamPolicy",
+          "qualified_name_hint": "InterconnectedBecoming.DownstreamPolicy",
+          "line": 1425
+        },
+        {
+          "kind": "def",
+          "name": "danceDownstreamStep",
+          "qualified_name_hint": "InterconnectedBecoming.danceDownstreamStep",
+          "line": 1429
+        },
+        {
+          "kind": "def",
+          "name": "OwnLivingDanceLaw",
+          "qualified_name_hint": "InterconnectedBecoming.OwnLivingDanceLaw",
+          "line": 1438
+        },
+        {
+          "kind": "def",
+          "name": "IncludesDownstreamCare",
+          "qualified_name_hint": "InterconnectedBecoming.IncludesDownstreamCare",
+          "line": 1444
+        },
+        {
+          "kind": "theorem",
+          "name": "regime3_uncoupled_and_retired_feeder_limit",
+          "qualified_name_hint": "InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit",
+          "line": 1462
+        },
+        {
+          "kind": "structure",
+          "name": "BoundaryTraceState",
+          "qualified_name_hint": "InterconnectedBecoming.BoundaryTraceState",
+          "line": 1608
+        },
+        {
+          "kind": "def",
+          "name": "PermanentlyUncoupled",
+          "qualified_name_hint": "InterconnectedBecoming.PermanentlyUncoupled",
+          "line": 1616
+        },
+        {
+          "kind": "def",
+          "name": "boundaryObs",
+          "qualified_name_hint": "InterconnectedBecoming.boundaryObs",
+          "line": 1620
+        },
+        {
+          "kind": "theorem",
+          "name": "regime4_finite_uncoupling_never_certifies_irrelevance",
+          "qualified_name_hint": "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance",
+          "line": 1636
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_seat_of_shengsheng_boundary_invariance",
+          "qualified_name_hint": "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance",
+          "line": 1730
+        },
+        {
+          "kind": "theorem",
+          "name": "interconnected_becoming_complete_picture_master_theorem",
+          "qualified_name_hint": "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem",
+          "line": 1755
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 4,
+        "def": 24,
+        "inductive": 6,
+        "structure": 6,
+        "theorem": 28
       },
       "textual_markers": {
         "sorry": [],
@@ -488871,6 +489523,578 @@
       },
       "print_axioms_commands": 0
     },
+    "ab4686fdbee07db1783ffdd070fd6e71d56b2bc178e909c281eca96199be0061": {
+      "byte_size": 35774,
+      "line_count": 680,
+      "imports": [
+        "ProjectionAudit.Core",
+        "ProjectionAudit.SeamAndTurn",
+        "ProjectionAudit.TwoProjections",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Handoff",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.PremiseRecognition",
+        "Becoming.Boundaries",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "region_kernel_open",
+          "qualified_name_hint": "SocietalAllostasis.region_kernel_open",
+          "line": 25
+        },
+        {
+          "kind": "structure",
+          "name": "SocState",
+          "qualified_name_hint": "SocietalAllostasis.SocState",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "InDance",
+          "qualified_name_hint": "SocietalAllostasis.InDance",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "RigidQuad",
+          "qualified_name_hint": "SocietalAllostasis.RigidQuad",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "FragQuad",
+          "qualified_name_hint": "SocietalAllostasis.FragQuad",
+          "line": 46
+        },
+        {
+          "kind": "inductive",
+          "name": "SituationQuad",
+          "qualified_name_hint": "SocietalAllostasis.SituationQuad",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "dance",
+          "qualified_name_hint": "SocietalAllostasis.dance",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "rigid",
+          "qualified_name_hint": "SocietalAllostasis.rigid",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "fragmented",
+          "qualified_name_hint": "SocietalAllostasis.fragmented",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "fatal",
+          "qualified_name_hint": "SocietalAllostasis.fatal",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "situationState",
+          "qualified_name_hint": "SocietalAllostasis.situationState",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "civicProcess",
+          "qualified_name_hint": "SocietalAllostasis.civicProcess",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "civicTargets",
+          "qualified_name_hint": "SocietalAllostasis.civicTargets",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "CivicSuccess",
+          "qualified_name_hint": "SocietalAllostasis.CivicSuccess",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "dance_mem",
+          "qualified_name_hint": "SocietalAllostasis.dance_mem",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "five_axis_dance_each_coordinate_matters",
+          "qualified_name_hint": "SocietalAllostasis.five_axis_dance_each_coordinate_matters",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "dance_success",
+          "qualified_name_hint": "SocietalAllostasis.dance_success",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "trapped_not_open",
+          "qualified_name_hint": "SocietalAllostasis.trapped_not_open",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "fatal_failure",
+          "qualified_name_hint": "SocietalAllostasis.fatal_failure",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "centralizeCoordinate",
+          "qualified_name_hint": "SocietalAllostasis.centralizeCoordinate",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "deregulatePluralize",
+          "qualified_name_hint": "SocietalAllostasis.deregulatePluralize",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "steer",
+          "qualified_name_hint": "SocietalAllostasis.steer",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "verbal",
+          "qualified_name_hint": "SocietalAllostasis.verbal",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "centralWorks",
+          "qualified_name_hint": "SocietalAllostasis.centralWorks",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "pluralWorks",
+          "qualified_name_hint": "SocietalAllostasis.pluralWorks",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "slogan_fiber_split_across_quadrants",
+          "qualified_name_hint": "SocietalAllostasis.slogan_fiber_split_across_quadrants",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "slogan_split_localizes_situation_axis",
+          "qualified_name_hint": "SocietalAllostasis.slogan_split_localizes_situation_axis",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "situational_steering_certifies_both_quadrants",
+          "qualified_name_hint": "SocietalAllostasis.situational_steering_certifies_both_quadrants",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "ShengSheng",
+          "qualified_name_hint": "SocietalAllostasis.ShengSheng",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "directedSteer",
+          "qualified_name_hint": "SocietalAllostasis.directedSteer",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "Situation",
+          "qualified_name_hint": "SocietalAllostasis.Situation",
+          "line": 186
+        },
+        {
+          "kind": "def",
+          "name": "Prescription",
+          "qualified_name_hint": "SocietalAllostasis.Prescription",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "diagnosed",
+          "qualified_name_hint": "SocietalAllostasis.diagnosed",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "protectedStep",
+          "qualified_name_hint": "SocietalAllostasis.protectedStep",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "audited",
+          "qualified_name_hint": "SocietalAllostasis.audited",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "action",
+          "qualified_name_hint": "SocietalAllostasis.action",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "prescriptive_chain_sound_and_firewall2_honest",
+          "qualified_name_hint": "SocietalAllostasis.prescriptive_chain_sound_and_firewall2_honest",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "sub_below_positive_floor",
+          "qualified_name_hint": "SocietalAllostasis.sub_below_positive_floor",
+          "line": 223
+        },
+        {
+          "kind": "structure",
+          "name": "Environment",
+          "qualified_name_hint": "SocietalAllostasis.Environment",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "envCenter",
+          "qualified_name_hint": "SocietalAllostasis.envCenter",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "natDist",
+          "qualified_name_hint": "SocietalAllostasis.natDist",
+          "line": 243
+        },
+        {
+          "kind": "structure",
+          "name": "TrackingState",
+          "qualified_name_hint": "SocietalAllostasis.TrackingState",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "movingBand",
+          "qualified_name_hint": "SocietalAllostasis.movingBand",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "trackingStep",
+          "qualified_name_hint": "SocietalAllostasis.trackingStep",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "trackingStart",
+          "qualified_name_hint": "SocietalAllostasis.trackingStart",
+          "line": 257
+        },
+        {
+          "kind": "def",
+          "name": "futureTimes",
+          "qualified_name_hint": "SocietalAllostasis.futureTimes",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "clock_progress_open",
+          "qualified_name_hint": "SocietalAllostasis.clock_progress_open",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "static_homeostasis_breaks_under_environment_drift",
+          "qualified_name_hint": "SocietalAllostasis.static_homeostasis_breaks_under_environment_drift",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "monoculture_efficiency_collapses_on_first_offmodel_shock",
+          "qualified_name_hint": "SocietalAllostasis.monoculture_efficiency_collapses_on_first_offmodel_shock",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "allostatic_dance_tracks_drifting_viable_band",
+          "qualified_name_hint": "SocietalAllostasis.allostatic_dance_tracks_drifting_viable_band",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "static_vs_monoculture_vs_allostatic_dance_trichotomy",
+          "qualified_name_hint": "SocietalAllostasis.static_vs_monoculture_vs_allostatic_dance_trichotomy",
+          "line": 344
+        },
+        {
+          "kind": "structure",
+          "name": "NestedSociety",
+          "qualified_name_hint": "SocietalAllostasis.NestedSociety",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "NestedSafe",
+          "qualified_name_hint": "SocietalAllostasis.NestedSafe",
+          "line": 372
+        },
+        {
+          "kind": "def",
+          "name": "NestedAligned",
+          "qualified_name_hint": "SocietalAllostasis.NestedAligned",
+          "line": 373
+        },
+        {
+          "kind": "def",
+          "name": "nestedDebit",
+          "qualified_name_hint": "SocietalAllostasis.nestedDebit",
+          "line": 377
+        },
+        {
+          "kind": "def",
+          "name": "nestedCrash",
+          "qualified_name_hint": "SocietalAllostasis.nestedCrash",
+          "line": 380
+        },
+        {
+          "kind": "def",
+          "name": "nestedProcess",
+          "qualified_name_hint": "SocietalAllostasis.nestedProcess",
+          "line": 382
+        },
+        {
+          "kind": "def",
+          "name": "nestedTargets",
+          "qualified_name_hint": "SocietalAllostasis.nestedTargets",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "top_down_moral_preaching_alienated_by_meso_amplifier",
+          "qualified_name_hint": "SocietalAllostasis.top_down_moral_preaching_alienated_by_meso_amplifier",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "institutional_rules_arbitraged_without_micro_deblinding",
+          "qualified_name_hint": "SocietalAllostasis.institutional_rules_arbitraged_without_micro_deblinding",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "three_scale_aligned_coupling_preserves_kernel_and_open_future",
+          "qualified_name_hint": "SocietalAllostasis.three_scale_aligned_coupling_preserves_kernel_and_open_future",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "nested_three_scale_necessity_separation",
+          "qualified_name_hint": "SocietalAllostasis.nested_three_scale_necessity_separation",
+          "line": 435
+        },
+        {
+          "kind": "def",
+          "name": "stagedReserve",
+          "qualified_name_hint": "SocietalAllostasis.stagedReserve",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "remaining",
+          "qualified_name_hint": "SocietalAllostasis.remaining",
+          "line": 450
+        },
+        {
+          "kind": "def",
+          "name": "delayedReserve",
+          "qualified_name_hint": "SocietalAllostasis.delayedReserve",
+          "line": 451
+        },
+        {
+          "kind": "def",
+          "name": "targetAfterShock",
+          "qualified_name_hint": "SocietalAllostasis.targetAfterShock",
+          "line": 452
+        },
+        {
+          "kind": "def",
+          "name": "reformStep",
+          "qualified_name_hint": "SocietalAllostasis.reformStep",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "late_turn_exceeds_headroom_and_crashes",
+          "qualified_name_hint": "SocietalAllostasis.late_turn_exceeds_headroom_and_crashes",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "shock_therapy_crashes_where_staged_revocable_turn_succeeds",
+          "qualified_name_hint": "SocietalAllostasis.shock_therapy_crashes_where_staged_revocable_turn_succeeds",
+          "line": 469
+        },
+        {
+          "kind": "theorem",
+          "name": "staging_without_recovery_can_exhaust_headroom",
+          "qualified_name_hint": "SocietalAllostasis.staging_without_recovery_can_exhaust_headroom",
+          "line": 494
+        },
+        {
+          "kind": "def",
+          "name": "handoffProcess",
+          "qualified_name_hint": "SocietalAllostasis.handoffProcess",
+          "line": 500
+        },
+        {
+          "kind": "def",
+          "name": "handoffRegion",
+          "qualified_name_hint": "SocietalAllostasis.handoffRegion",
+          "line": 502
+        },
+        {
+          "kind": "def",
+          "name": "handoffInvariant",
+          "qualified_name_hint": "SocietalAllostasis.handoffInvariant",
+          "line": 503
+        },
+        {
+          "kind": "def",
+          "name": "handoffReturn",
+          "qualified_name_hint": "SocietalAllostasis.handoffReturn",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "irrevocable_emergency_guardian_locks_vs_revocable_handoff",
+          "qualified_name_hint": "SocietalAllostasis.irrevocable_emergency_guardian_locks_vs_revocable_handoff",
+          "line": 515
+        },
+        {
+          "kind": "def",
+          "name": "qA",
+          "qualified_name_hint": "SocietalAllostasis.qA",
+          "line": 546
+        },
+        {
+          "kind": "def",
+          "name": "qB",
+          "qualified_name_hint": "SocietalAllostasis.qB",
+          "line": 547
+        },
+        {
+          "kind": "def",
+          "name": "publicSafe",
+          "qualified_name_hint": "SocietalAllostasis.publicSafe",
+          "line": 548
+        },
+        {
+          "kind": "def",
+          "name": "jointAgree",
+          "qualified_name_hint": "SocietalAllostasis.jointAgree",
+          "line": 549
+        },
+        {
+          "kind": "def",
+          "name": "jointClosed",
+          "qualified_name_hint": "SocietalAllostasis.jointClosed",
+          "line": 550
+        },
+        {
+          "kind": "theorem",
+          "name": "single_guardian_blind_spot_refutes_central_cert",
+          "qualified_name_hint": "SocietalAllostasis.single_guardian_blind_spot_refutes_central_cert",
+          "line": 553
+        },
+        {
+          "kind": "theorem",
+          "name": "complementary_public_witnesses_eliminate_guardian_blindness",
+          "qualified_name_hint": "SocietalAllostasis.complementary_public_witnesses_eliminate_guardian_blindness",
+          "line": 561
+        },
+        {
+          "kind": "def",
+          "name": "PublicFiniteCalm",
+          "qualified_name_hint": "SocietalAllostasis.PublicFiniteCalm",
+          "line": 588
+        },
+        {
+          "kind": "theorem",
+          "name": "public_infrastructure_firewall1_finite_calm_never_certifies",
+          "qualified_name_hint": "SocietalAllostasis.public_infrastructure_firewall1_finite_calm_never_certifies",
+          "line": 602
+        },
+        {
+          "kind": "def",
+          "name": "majorityBoundary",
+          "qualified_name_hint": "SocietalAllostasis.majorityBoundary",
+          "line": 606
+        },
+        {
+          "kind": "def",
+          "name": "inclusiveBoundary",
+          "qualified_name_hint": "SocietalAllostasis.inclusiveBoundary",
+          "line": 607
+        },
+        {
+          "kind": "def",
+          "name": "minorityCounted",
+          "qualified_name_hint": "SocietalAllostasis.minorityCounted",
+          "line": 608
+        },
+        {
+          "kind": "def",
+          "name": "PublicBoundarySeat",
+          "qualified_name_hint": "SocietalAllostasis.PublicBoundarySeat",
+          "line": 609
+        },
+        {
+          "kind": "theorem",
+          "name": "public_infrastructure_firewall2_and_shengsheng_boundary_seat",
+          "qualified_name_hint": "SocietalAllostasis.public_infrastructure_firewall2_and_shengsheng_boundary_seat",
+          "line": 614
+        },
+        {
+          "kind": "theorem",
+          "name": "societal_allostasis_core_master_theorem",
+          "qualified_name_hint": "SocietalAllostasis.societal_allostasis_core_master_theorem",
+          "line": 632
+        }
+      ],
+      "declaration_counts": {
+        "def": 61,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "ab6acc0fc4e129f5bbfa9586a449848d9033940c165061e82c1b6c182337d6e7": {
       "byte_size": 82247,
       "line_count": 1551,
@@ -695415,6 +696639,161 @@
         "abbrev": 1,
         "def": 3,
         "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f3195eb74684957995672fbbb2046218fb6462783ec97c88cc3bcc87fe740e24": {
+      "byte_size": 17459,
+      "line_count": 339,
+      "imports": [
+        "Mathlib.Algebra.Order.Archimedean.Basic",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "movingTarget",
+          "qualified_name_hint": "SocietalAllostasisDynamics.movingTarget",
+          "line": 15
+        },
+        {
+          "kind": "def",
+          "name": "tracker",
+          "qualified_name_hint": "SocietalAllostasisDynamics.tracker",
+          "line": 17
+        },
+        {
+          "kind": "def",
+          "name": "scaleError",
+          "qualified_name_hint": "SocietalAllostasisDynamics.scaleError",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "reserve",
+          "qualified_name_hint": "SocietalAllostasisDynamics.reserve",
+          "line": 26
+        },
+        {
+          "kind": "def",
+          "name": "stageReserve",
+          "qualified_name_hint": "SocietalAllostasisDynamics.stageReserve",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "stageNadir",
+          "qualified_name_hint": "SocietalAllostasisDynamics.stageNadir",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "tracker_lag_identity",
+          "qualified_name_hint": "SocietalAllostasisDynamics.tracker_lag_identity",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "static_homeostasis_unbounded_drift",
+          "qualified_name_hint": "SocietalAllostasisDynamics.static_homeostasis_unbounded_drift",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "allostatic_tracker_lag_closed_form",
+          "qualified_name_hint": "SocietalAllostasisDynamics.allostatic_tracker_lag_closed_form",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "allostatic_viable_band_dichotomy",
+          "qualified_name_hint": "SocietalAllostasisDynamics.allostatic_viable_band_dichotomy",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "anticipatory_allostasis_tightens_lag",
+          "qualified_name_hint": "SocietalAllostasisDynamics.anticipatory_allostasis_tightens_lag",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "ai_speedup_horizon_compression",
+          "qualified_name_hint": "SocietalAllostasisDynamics.ai_speedup_horizon_compression",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "ai_speedup_reactive_failure_vs_precommit_separation",
+          "qualified_name_hint": "SocietalAllostasisDynamics.ai_speedup_reactive_failure_vs_precommit_separation",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_recurrence_closed_forms",
+          "qualified_name_hint": "SocietalAllostasisDynamics.coupled_recurrence_closed_forms",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "three_scale_contraction_preserves_macro_floor",
+          "qualified_name_hint": "SocietalAllostasisDynamics.three_scale_contraction_preserves_macro_floor",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "meso_amplifier_exponential_runaway_breaches_any_reserve",
+          "qualified_name_hint": "SocietalAllostasisDynamics.meso_amplifier_exponential_runaway_breaches_any_reserve",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "safe_stage_count_exists",
+          "qualified_name_hint": "SocietalAllostasisDynamics.safe_stage_count_exists",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "big_bang_vs_staged_reform_dichotomy",
+          "qualified_name_hint": "SocietalAllostasisDynamics.big_bang_vs_staged_reform_dichotomy",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "ActiveProbeSeparation",
+          "qualified_name_hint": "SocietalAllostasisDynamics.ActiveProbeSeparation",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "AnytimeProbeSafety",
+          "qualified_name_hint": "SocietalAllostasisDynamics.AnytimeProbeSafety",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "guardian_free_active_probe_and_ville_safety",
+          "qualified_name_hint": "SocietalAllostasisDynamics.guardian_free_active_probe_and_ville_safety",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "societal_allostasis_dynamics_master_synthesis",
+          "qualified_name_hint": "SocietalAllostasisDynamics.societal_allostasis_dynamics_master_synthesis",
+          "line": 297
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 14
       },
       "textual_markers": {
         "sorry": [],

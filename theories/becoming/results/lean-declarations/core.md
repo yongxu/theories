@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 176 modules are listed on 2 parts of about equal size, the largest 588,510 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 178 modules are listed on 2 parts of about equal size, the largest 595,123 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 2](../lean-declarations/core-part-1.md) | 65, from AcquiredPerspective.lean to TaggedSoundness.lean | 1,724 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 111, from TaintLattice.lean to ProbabilisticLearning.lean | 1,688 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 113, from TaintLattice.lean to SocietalAllostasisDynamics.lean | 1,712 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -185,6 +185,7 @@ This group's 176 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-7de72fe3f5a0"></a>[EncounterEntry.lean](../lean-declarations/core-part-2.md#module-7de72fe3f5a0) | part 2 | 35 |
 | <a id="module-cfbb15fb39f6"></a>[RelSpanEncounterAdapter.lean](../lean-declarations/core-part-2.md#module-cfbb15fb39f6) | part 2 | 7 |
 | <a id="module-bb97d8fc46dd"></a>[ImmanentChainDynamics.lean](../lean-declarations/core-part-2.md#module-bb97d8fc46dd) | part 2 | 6 |
+| <a id="module-4ee6191d002b"></a>[InterconnectedBecomingPhaseTransitions.lean](../lean-declarations/core-part-2.md#module-4ee6191d002b) | part 2 | 10 |
 | <a id="module-f7e2e8968e2e"></a>[LayerJoins.lean](../lean-declarations/core-part-2.md#module-f7e2e8968e2e) | part 2 | 0 |
 | <a id="module-6b8e6a0d66ac"></a>[ActualRecovery.lean](../lean-declarations/core-part-2.md#module-6b8e6a0d66ac) | part 2 | 21 |
 | <a id="module-ce2fc7445eba"></a>[EmbeddedEvaluation.lean](../lean-declarations/core-part-2.md#module-ce2fc7445eba) | part 2 | 5 |
@@ -197,3 +198,4 @@ This group's 176 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-d8a479331a75"></a>[RegeneratingPersistence.lean](../lean-declarations/core-part-2.md#module-d8a479331a75) | part 2 | 10 |
 | <a id="module-b4942b7409e4"></a>[WholeQualityNaturalism.lean](../lean-declarations/core-part-2.md#module-b4942b7409e4) | part 2 | 25 |
 | <a id="module-6bb27513d46a"></a>[ProbabilisticLearning.lean](../lean-declarations/core-part-2.md#module-6bb27513d46a) | part 2 | 0 |
+| <a id="module-43dd6975e398"></a>[SocietalAllostasisDynamics.lean](../lean-declarations/core-part-2.md#module-43dd6975e398) | part 2 | 14 |
