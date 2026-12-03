@@ -13,10 +13,13 @@ Audits:
    `UniversalKernel` anywhere in Core's transitive import closure!), `Lean.isExtern`,
    `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict non-source-ranged inductive-parent /
    independently reviewed pinned equation-helper inventory matching `(mod_name, name, parent_user,
-   level_params, notation-free universe-explicit theorem type)` (never relying on `Meta.getEqnsFor?`
-   or `Meta.getUnfoldEqnFor?` for provenance, never granting helper allowance to any source-ranged
-   `theorem`/`def`/`inductive` declaration, and restricting Core's `[propext]` helper allowance
-   strictly to `parent_is_induct` + `.mk.injEq`).
+   level_params, readable_pretty_type, lossless_kernel_expr_encoding)` where the structural encoding
+   walks `ti.type : Lean.Expr` directly and retains every application argument (including implicit
+   typeclass instances), fully qualified constant name, binder info, de Bruijn index, literal,
+   projection, and universe level (never relying on `Meta.getEqnsFor?` or `Meta.getUnfoldEqnFor?`
+   for provenance, never relying on pretty-printed text alone, never granting helper allowance to
+   any source-ranged `theorem`/`def`/`inductive` declaration, and restricting Core's `[propext]`
+   helper allowance strictly to `parent_is_induct` + `.mk.injEq`).
 5. Frozen-path integrity check against `main` (NUL-delimited paths, including renames).
 6. Execution of `test_cognitive_attractors_tampers.py` under `-O` unless `--skip-tampers` is passed.
 7. Supports `--check-only` to validate live sources against the committed receipt WITHOUT overwriting
@@ -151,107 +154,128 @@ EXPECTED_PHASE_THEOREMS = frozenset({
 })
 
 # Independently reviewed exact equation-helper inventory for the two frozen modules:
-#   mod_name -> {full_const_name: (parent_user_name, level_params_csv, notation_free_universe_explicit_type)}
+#   mod_name -> {full_const_name: (parent_user_name, level_params_csv, readable_pretty_type, kernel_expr_encoding)}
 # Lean 4.30's `Meta.getEqnsFor?` (`alreadyGenerated?`) and `Meta.getUnfoldEqnFor?` discover existing
-# `.eq_1` / `.eq_def` declarations by name without checking compiler provenance, so equation helpers
-# are NEVER exempted by querying those APIs; only exact matches to this reviewed inventory are exempted.
-PINNED_EQ_HELPER_INVENTORY: dict[str, dict[str, tuple[str, str, str]]] = {
+# `.eq_1` / `.eq_def` declarations by name without checking compiler provenance, and pretty-printed
+# text omits implicit/typeclass arguments (e.g. `Real.instAdd`, `Real.instSub`). Therefore equation
+# helpers are NEVER exempted via those APIs or by pretty-print alone: only exact matches to BOTH the
+# readable review signature and the lossless alpha-canonical kernel `Expr` encoding are exempted.
+PINNED_EQ_HELPER_INVENTORY: dict[str, dict[str, tuple[str, str, str, str]]] = {
     "CognitiveAttractorsCore": {},
     "CognitiveAttractorsPhaseTransitions": {
         "CognitiveAttractorsDynamics.cravingRef.eq_1": (
             "CognitiveAttractorsDynamics.cravingRef",
             "",
             "∀ (ref₀ δ : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.cravingRef ref₀ δ t) (HAdd.hAdd.{0, 0, 0} ref₀ (HMul.hMul.{0, 0, 0} (↑t) δ))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(C("CognitiveAttractorsDynamics.cravingRef",[]),B(2)),B(1)),B(0))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),B(2)),A(A(A(A(A(A(C("HMul.hMul",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHMul",[Z]),C("Real",[])),C("Real.instMul",[]))),A(A(A(C("Nat.cast",[Z]),C("Real",[])),C("Real.instNatCast",[])),B(0))),B(1)))))))',
         ),
         "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_1": (
             "CognitiveAttractorsDynamics.cravingReserveOrbit",
             "",
             "∀ (r₀ ref₀ renew δ : Real), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ 0) r₀",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(A(C("CognitiveAttractorsDynamics.cravingReserveOrbit",[]),B(3)),B(2)),B(1)),B(0)),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0)))))),B(3))))))',
         ),
         "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_2": (
             "CognitiveAttractorsDynamics.cravingReserveOrbit",
             "",
             "∀ (r₀ ref₀ renew δ : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ (Nat.succ t)) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ t) renew) (CognitiveAttractorsDynamics.cravingRef ref₀ δ t))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(A(C("CognitiveAttractorsDynamics.cravingReserveOrbit",[]),B(4)),B(3)),B(2)),B(1)),A(C("Nat.succ",[]),B(0)))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),A(A(A(A(A(C("CognitiveAttractorsDynamics.cravingReserveOrbit",[]),B(4)),B(3)),B(2)),B(1)),B(0))),B(2))),A(A(A(C("CognitiveAttractorsDynamics.cravingRef",[]),B(3)),B(1)),B(0)))))))))',
         ),
         "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_def": (
             "CognitiveAttractorsDynamics.cravingReserveOrbit",
             "",
             "∀ (r₀ ref₀ renew δ : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Real) x (fun _ => r₀) fun t => HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ t) renew) (CognitiveAttractorsDynamics.cravingRef ref₀ δ t))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(A(C("CognitiveAttractorsDynamics.cravingReserveOrbit",[]),B(4)),B(3)),B(2)),B(1)),B(0))),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",[S(Z)]),Lam(d,C("Nat",[]),C("Real",[]))),B(0)),Lam(d,C("Unit",[]),B(5))),Lam(d,C("Nat",[]),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),A(A(A(A(A(C("CognitiveAttractorsDynamics.cravingReserveOrbit",[]),B(5)),B(4)),B(3)),B(2)),B(0))),B(3))),A(A(A(C("CognitiveAttractorsDynamics.cravingRef",[]),B(4)),B(2)),B(0)))))))))))',
         ),
         "CognitiveAttractorsDynamics.cravingReserveStep.eq_1": (
             "CognitiveAttractorsDynamics.cravingReserveStep",
             "",
             "∀ (renew δ : Real) (s : Prod.{0, 0} Real Real), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveStep renew δ s) (Prod.mk.{0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} s.1 renew) s.2) (HAdd.hAdd.{0, 0, 0} s.2 δ))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[])),A(A(A(C("Eq",[S(Z)]),A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[]))),A(A(A(C("CognitiveAttractorsDynamics.cravingReserveStep",[]),B(2)),B(1)),B(0))),A(A(A(A(C("Prod.mk",[Z,Z]),C("Real",[])),C("Real",[])),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),A(A(A(C("Prod.fst",[Z,Z]),C("Real",[])),C("Real",[])),B(0))),B(2))),A(A(A(C("Prod.snd",[Z,Z]),C("Real",[])),C("Real",[])),B(0)))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),A(A(A(C("Prod.snd",[Z,Z]),C("Real",[])),C("Real",[])),B(0))),B(1)))))))',
         ),
         "CognitiveAttractorsDynamics.pairReserveOrbit.eq_1": (
             "CognitiveAttractorsDynamics.pairReserveOrbit",
             "",
             "∀ (r₀A r₀B renew e_A e_B : Real), Eq.{1} (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B 0) (Prod.mk.{0, 0} r₀A r₀B)",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[]))),A(A(A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveOrbit",[]),B(4)),B(3)),B(2)),B(1)),B(0)),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0)))))),A(A(A(A(C("Prod.mk",[Z,Z]),C("Real",[])),C("Real",[])),B(4)),B(3))))))))',
         ),
         "CognitiveAttractorsDynamics.pairReserveOrbit.eq_2": (
             "CognitiveAttractorsDynamics.pairReserveOrbit",
             "",
             "∀ (r₀A r₀B renew e_A e_B : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B (Nat.succ t)) (CognitiveAttractorsDynamics.pairReserveStep renew e_A e_B (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B t))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[]))),A(A(A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveOrbit",[]),B(5)),B(4)),B(3)),B(2)),B(1)),A(C("Nat.succ",[]),B(0)))),A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveStep",[]),B(3)),B(2)),B(1)),A(A(A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveOrbit",[]),B(5)),B(4)),B(3)),B(2)),B(1)),B(0))))))))))',
         ),
         "CognitiveAttractorsDynamics.pairReserveOrbit.eq_def": (
             "CognitiveAttractorsDynamics.pairReserveOrbit",
             "",
             "∀ (r₀A r₀B renew e_A e_B : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Prod.{0, 0} Real Real) x (fun _ => Prod.mk.{0, 0} r₀A r₀B) fun t => CognitiveAttractorsDynamics.pairReserveStep renew e_A e_B (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B t))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[]))),A(A(A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveOrbit",[]),B(5)),B(4)),B(3)),B(2)),B(1)),B(0))),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",[S(Z)]),Lam(d,C("Nat",[]),A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[])))),B(0)),Lam(d,C("Unit",[]),A(A(A(A(C("Prod.mk",[Z,Z]),C("Real",[])),C("Real",[])),B(6)),B(5)))),Lam(d,C("Nat",[]),A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveStep",[]),B(4)),B(3)),B(2)),A(A(A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveOrbit",[]),B(6)),B(5)),B(4)),B(3)),B(2)),B(0))))))))))))',
         ),
         "CognitiveAttractorsDynamics.pairReserveStep.eq_1": (
             "CognitiveAttractorsDynamics.pairReserveStep",
             "",
             "∀ (renew e_A e_B : Real) (r : Prod.{0, 0} Real Real), Eq.{1} (CognitiveAttractorsDynamics.pairReserveStep renew e_A e_B r) (Prod.mk.{0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r.1 renew) e_A) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r.2 renew) e_B))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[])),A(A(A(C("Eq",[S(Z)]),A(A(C("Prod",[Z,Z]),C("Real",[])),C("Real",[]))),A(A(A(A(C("CognitiveAttractorsDynamics.pairReserveStep",[]),B(3)),B(2)),B(1)),B(0))),A(A(A(A(C("Prod.mk",[Z,Z]),C("Real",[])),C("Real",[])),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),A(A(A(C("Prod.fst",[Z,Z]),C("Real",[])),C("Real",[])),B(0))),B(3))),B(2))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),A(A(A(C("Prod.snd",[Z,Z]),C("Real",[])),C("Real",[])),B(0))),B(3))),B(1))))))))',
         ),
         "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_1": (
             "CognitiveAttractorsDynamics.sufficiencyReserveOrbit",
             "",
             "∀ (r₀ renew c : Real), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c 0) r₀",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit",[]),B(2)),B(1)),B(0)),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0)))))),B(2)))))',
         ),
         "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_2": (
             "CognitiveAttractorsDynamics.sufficiencyReserveOrbit",
             "",
             "∀ (r₀ renew c : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c (Nat.succ t)) (CognitiveAttractorsDynamics.sufficiencyReserveStep renew c (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c t))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit",[]),B(3)),B(2)),B(1)),A(C("Nat.succ",[]),B(0)))),A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveStep",[]),B(2)),B(1)),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit",[]),B(3)),B(2)),B(1)),B(0))))))))',
         ),
         "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_def": (
             "CognitiveAttractorsDynamics.sufficiencyReserveOrbit",
             "",
             "∀ (r₀ renew c : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Real) x (fun _ => r₀) fun t => CognitiveAttractorsDynamics.sufficiencyReserveStep renew c (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c t))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit",[]),B(3)),B(2)),B(1)),B(0))),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",[S(Z)]),Lam(d,C("Nat",[]),C("Real",[]))),B(0)),Lam(d,C("Unit",[]),B(4))),Lam(d,C("Nat",[]),A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveStep",[]),B(3)),B(2)),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit",[]),B(4)),B(3)),B(2)),B(0))))))))))',
         ),
         "CognitiveAttractorsDynamics.sufficiencyReserveStep.eq_1": (
             "CognitiveAttractorsDynamics.sufficiencyReserveStep",
             "",
             "∀ (renew c r : Real), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveStep renew c r) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r renew) c)",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveStep",[]),B(2)),B(1)),B(0))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),B(0)),B(2))),B(1))))))',
         ),
         "CognitiveAttractorsDynamics.tomOrbit.eq_1": (
             "CognitiveAttractorsDynamics.tomOrbit",
             "",
             "∀ (lam eta w_true m₀ : Real), Eq.{1} (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ 0) m₀",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(A(C("CognitiveAttractorsDynamics.tomOrbit",[]),B(3)),B(2)),B(1)),B(0)),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0)))))),B(0))))))',
         ),
         "CognitiveAttractorsDynamics.tomOrbit.eq_2": (
             "CognitiveAttractorsDynamics.tomOrbit",
             "",
             "∀ (lam eta w_true m₀ : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ (Nat.succ t)) (CognitiveAttractorsDynamics.tomStep lam eta (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ t) w_true)",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(A(C("CognitiveAttractorsDynamics.tomOrbit",[]),B(4)),B(3)),B(2)),B(1)),A(C("Nat.succ",[]),B(0)))),A(A(A(A(C("CognitiveAttractorsDynamics.tomStep",[]),B(4)),B(3)),A(A(A(A(A(C("CognitiveAttractorsDynamics.tomOrbit",[]),B(4)),B(3)),B(2)),B(1)),B(0))),B(2))))))))',
         ),
         "CognitiveAttractorsDynamics.tomOrbit.eq_def": (
             "CognitiveAttractorsDynamics.tomOrbit",
             "",
             "∀ (lam eta w_true m₀ : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Real) x (fun _ => m₀) fun t => CognitiveAttractorsDynamics.tomStep lam eta (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ t) w_true)",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Nat",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(A(C("CognitiveAttractorsDynamics.tomOrbit",[]),B(4)),B(3)),B(2)),B(1)),B(0))),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",[S(Z)]),Lam(d,C("Nat",[]),C("Real",[]))),B(0)),Lam(d,C("Unit",[]),B(2))),Lam(d,C("Nat",[]),A(A(A(A(C("CognitiveAttractorsDynamics.tomStep",[]),B(5)),B(4)),A(A(A(A(A(C("CognitiveAttractorsDynamics.tomOrbit",[]),B(5)),B(4)),B(3)),B(2)),B(0))),B(3))))))))))',
         ),
         "CognitiveAttractorsDynamics.tomStep.eq_1": (
             "CognitiveAttractorsDynamics.tomStep",
             "",
             "∀ (lam eta m w : Real), Eq.{1} (CognitiveAttractorsDynamics.tomStep lam eta m w) (HAdd.hAdd.{0, 0, 0} m (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} eta (HSub.hSub.{0, 0, 0} 1 lam)) (HSub.hSub.{0, 0, 0} w m)))",
+            'Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),Pi(d,C("Real",[]),A(A(A(C("Eq",[S(Z)]),C("Real",[])),A(A(A(A(C("CognitiveAttractorsDynamics.tomStep",[]),B(3)),B(2)),B(1)),B(0))),A(A(A(A(A(A(C("HAdd.hAdd",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHAdd",[Z]),C("Real",[])),C("Real.instAdd",[]))),B(1)),A(A(A(A(A(A(C("HMul.hMul",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHMul",[Z]),C("Real",[])),C("Real.instMul",[]))),A(A(A(A(A(A(C("HMul.hMul",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHMul",[Z]),C("Real",[])),C("Real.instMul",[]))),B(2)),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),A(A(A(C("OfNat.ofNat",[Z]),C("Real",[])),Lit(N(1))),A(A(C("One.toOfNat1",[Z]),C("Real",[])),C("Real.instOne",[])))),B(3)))),A(A(A(A(A(A(C("HSub.hSub",[Z,Z,Z]),C("Real",[])),C("Real",[])),C("Real",[])),A(A(C("instHSub",[Z]),C("Real",[])),C("Real.instSub",[]))),B(0)),B(1)))))))))',
         ),
         "_private.CognitiveAttractorsPhaseTransitions.0.CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.eq_1": (
             "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",
             "u_1",
             "∀ (motive : Nat → Sort u_1) (h_1 : Unit → motive 0) (h_2 : (t : Nat) → motive (Nat.succ t)), Eq.{u_1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{u_1} motive 0 h_1 h_2) (h_1 Unit.unit)",
+            'Pi(d,Pi(d,C("Nat",[]),Sort(P("u_1"))),Pi(d,Pi(d,C("Unit",[]),A(B(1),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0)))))),Pi(d,Pi(d,C("Nat",[]),A(B(2),A(C("Nat.succ",[]),B(0)))),A(A(A(C("Eq",[P("u_1")]),A(B(2),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0)))))),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",[P("u_1")]),B(2)),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0))))),B(1)),B(0))),A(B(1),C("Unit.unit",[]))))))',
         ),
         "_private.CognitiveAttractorsPhaseTransitions.0.CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.eq_2": (
             "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",
             "u_1",
             "∀ (motive : Nat → Sort u_1) (t : Nat) (h_1 : Unit → motive 0) (h_2 : (t : Nat) → motive (Nat.succ t)), Eq.{u_1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{u_1} motive (Nat.succ t) h_1 h_2) (h_2 t)",
+            'Pi(d,Pi(d,C("Nat",[]),Sort(P("u_1"))),Pi(d,C("Nat",[]),Pi(d,Pi(d,C("Unit",[]),A(B(2),A(A(A(C("OfNat.ofNat",[Z]),C("Nat",[])),Lit(N(0))),A(C("instOfNatNat",[]),Lit(N(0)))))),Pi(d,Pi(d,C("Nat",[]),A(B(3),A(C("Nat.succ",[]),B(0)))),A(A(A(C("Eq",[P("u_1")]),A(B(3),A(C("Nat.succ",[]),B(2)))),A(A(A(A(C("CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",[P("u_1")]),B(3)),A(C("Nat.succ",[]),B(2))),B(1)),B(0))),A(B(0),B(2)))))))',
         ),
     },
 }
@@ -370,10 +394,11 @@ def is_compiler_helper(
     parent_user: str = "",
     level_params: str = "",
     pretty_type: str = "",
+    kernel_expr: str = "",
 ) -> bool:
     """Only range-free kernel constructors/recursors, same-module inductive companions, and
     independently reviewed pinned equation helpers matching `(mod_name, name, parent_user,
-    level_params, notation-free universe-explicit theorem type)`."""
+    level_params, readable_pretty_type, lossless_kernel_expr_encoding)`."""
     if has_decl_range:
         return False
     if kind in ("ctor", "recursor"):
@@ -385,7 +410,7 @@ def is_compiler_helper(
     expected = PINNED_EQ_HELPER_INVENTORY.get(mod_name, {}).get(name)
     if expected is None:
         return False
-    return (parent_user, level_params, " ".join(pretty_type.split())) == expected
+    return (parent_user, level_params, " ".join(pretty_type.split()), kernel_expr) == expected
 
 
 def compile_and_audit_module(
@@ -420,7 +445,40 @@ import Lean.Compiler.ExternAttr
 import Lean.Compiler.ImplementedByAttr
 import {mod_name}
 
-open Lean Elab Command Meta in
+open Lean Elab Command Meta
+
+private def encodeLevel : Level → String
+  | .zero => "Z"
+  | .succ u => s!"S({{encodeLevel u}})"
+  | .max u v => s!"Max({{encodeLevel u}},{{encodeLevel v}})"
+  | .imax u v => s!"IMax({{encodeLevel u}},{{encodeLevel v}})"
+  | .param n => s!"P({{reprStr n.toString}})"
+  | .mvar id => s!"LM({{reprStr id.name.toString}})"
+
+private def encodeBI : BinderInfo → String
+  | .default => "d"
+  | .implicit => "i"
+  | .strictImplicit => "s"
+  | .instImplicit => "c"
+
+private def encodeLit : Literal → String
+  | .natVal n => s!"N({{n}})"
+  | .strVal s => s!"S({{reprStr s}})"
+
+private def encodeExpr : Expr → String
+  | .bvar i => s!"B({{i}})"
+  | .fvar id => s!"F({{reprStr id.name.toString}})"
+  | .mvar id => s!"M({{reprStr id.name.toString}})"
+  | .sort u => s!"Sort({{encodeLevel u}})"
+  | .const n us => s!"C({{reprStr n.toString}},[{{String.intercalate "," (us.map encodeLevel)}}])"
+  | .app f a => s!"A({{encodeExpr f}},{{encodeExpr a}})"
+  | .lam _ t b bi => s!"Lam({{encodeBI bi}},{{encodeExpr t}},{{encodeExpr b}})"
+  | .forallE _ t b bi => s!"Pi({{encodeBI bi}},{{encodeExpr t}},{{encodeExpr b}})"
+  | .letE _ t v b nd => s!"Let({{nd}},{{encodeExpr t}},{{encodeExpr v}},{{encodeExpr b}})"
+  | .lit l => s!"Lit({{encodeLit l}})"
+  | .proj tn idx s => s!"Proj({{reprStr tn.toString}},{{idx}},{{encodeExpr s}})"
+  | .mdata _ e => s!"MD({{encodeExpr e}})"
+
 #eval show CommandElabM Unit from do
   let env ← getEnv
   let some idx := env.getModuleIdx? `{mod_name} | throwError "missing module {mod_name}"
@@ -474,13 +532,13 @@ open Lean Elab Command Meta in
           let isImpl := (Lean.Compiler.getImplementedBy? env name).isSome
           let isUns := cinfo.isUnsafe
           let axStr := String.intercalate "," (axs.toList.map Name.toString)
-          let (lpsStr, flatType) ← match cinfo with
+          let (lpsStr, flatType, kernelExpr) ← match cinfo with
             | .thmInfo ti =>
               let lps := String.intercalate "," (ti.levelParams.map Name.toString)
               let fmt ← liftTermElabM <| withOptions (fun o => (o.setBool `pp.notation false).setBool `pp.universes true) <| Meta.ppExpr ti.type
               let s := ((fmt.pretty 100000).replace "\\t" " ").replace "\\n" " "
-              pure (lps, s)
-            | _ => pure ("", "")
+              pure (lps, s, encodeExpr ti.type)
+            | _ => pure ("", "", "")
           let kind := match cinfo with
             | .thmInfo _ => "theorem"
             | .defnInfo _ => "def"
@@ -490,7 +548,7 @@ open Lean Elab Command Meta in
             | .axiomInfo _ => "axiom"
             | .opaqueInfo _ => "opaque"
             | .quotInfo _ => "quot"
-          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{parentUser}}\\t{{lpsStr}}\\t{{axStr}}\\t{{flatType}}"
+          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{parentUser}}\\t{{lpsStr}}\\t{{axStr}}\\t{{flatType}}\\t{{kernelExpr}}"
 """,
             encoding="utf-8",
         )
@@ -533,10 +591,10 @@ open Lean Elab Command Meta in
             if not line.startswith("AUDIT_CONST\t"):
                 continue
             parts = line.split("\t")
-            require(len(parts) == 14, f"Malformed AUDIT_CONST line: {line!r}")
+            require(len(parts) == 15, f"Malformed AUDIT_CONST line: {line!r}")
             (_, kind, name, has_dr_str, parent_ind_str, parent_def_str,
              referenced_str, is_ext_str, is_impl_str, is_uns_str,
-             parent_user, level_params, ax_str, pretty_type) = parts
+             parent_user, level_params, ax_str, pretty_type, kernel_expr) = parts
             total_env_constants += 1
             require(all(flag in ("true", "false") for flag in parts[3:10]), f"Malformed audit flags: {line!r}")
             has_dr = has_dr_str == "true"
@@ -557,6 +615,7 @@ open Lean Elab Command Meta in
                 parent_user=parent_user,
                 level_params=level_params,
                 pretty_type=pretty_type,
+                kernel_expr=kernel_expr,
             ):
                 # Equation lemmas NEVER receive the compiler-only axiom allowance (e.g. propext in Core);
                 # only inductive constructor-injectivity helpers (`parent_is_induct` + `.mk.injEq`) do.

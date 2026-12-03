@@ -183,74 +183,86 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
                 )
             )
 
-        # PhaseTransitions pins exact (name, parent_user, level_params, pretty_type) tuples.
+        # PhaseTransitions pins exact (name, parent_user, level_params, pretty_type, kernel_expr) tuples.
         pinned_mod = "CognitiveAttractorsPhaseTransitions"
-        pinned_name = "CognitiveAttractorsDynamics.cravingRef.eq_1"
-        pinned_parent, pinned_lps, pinned_ty = checker.PINNED_EQ_HELPER_INVENTORY[pinned_mod][pinned_name]
+        pinned_name = "CognitiveAttractorsDynamics.sufficiencyReserveStep.eq_1"
+        pinned_parent, pinned_lps, pinned_ty, pinned_kexpr = checker.PINNED_EQ_HELPER_INVENTORY[pinned_mod][pinned_name]
+        self.assertIn('C("Real.instAdd",[])', pinned_kexpr)
+        self.assertIn('C("Real.instSub",[])', pinned_kexpr)
         self.assertTrue(
             helper(
                 pinned_name, "theorem", False, False, True,
                 mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty,
+                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
             )
         )
-        # Reject wrong module, wrong parent, wrong level_params, wrong type, decl range, wrong kind, or unlisted name:
+        # Same pretty_type, different implicit Add instance in kernel_expr -> MUST be rejected!
+        alt_kexpr = pinned_kexpr.replace('C("Real.instAdd",[])', 'C("CognitiveAttractorsDynamics.badRealAdd",[])', 1)
+        self.assertNotEqual(alt_kexpr, pinned_kexpr)
+        self.assertFalse(
+            helper(
+                pinned_name, "theorem", False, False, True,
+                mod_name=pinned_mod, parent_user=pinned_parent,
+                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=alt_kexpr,
+            )
+        )
+        # Reject wrong module, wrong parent, wrong level_params, wrong pretty_type, decl range, wrong kind, or unlisted name:
         self.assertFalse(
             helper(
                 pinned_name, "theorem", False, False, True,
                 mod_name="CognitiveAttractorsCore", parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty,
+                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
             )
         )
         self.assertFalse(
             helper(
                 pinned_name, "theorem", False, False, True,
                 mod_name=pinned_mod, parent_user="CognitiveAttractorsDynamics.other",
-                level_params=pinned_lps, pretty_type=pinned_ty,
+                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
             )
         )
         self.assertFalse(
             helper(
                 pinned_name, "theorem", False, False, True,
                 mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params="u_1", pretty_type=pinned_ty,
+                level_params="u_1", pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
             )
         )
         self.assertFalse(
             helper(
                 pinned_name, "theorem", False, False, True,
                 mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type="Eq.{1} True True",
+                level_params=pinned_lps, pretty_type="Eq.{1} True True", kernel_expr=pinned_kexpr,
             )
         )
         self.assertFalse(
             helper(
                 pinned_name, "theorem", True, False, True,
                 mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty,
+                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
             )
         )
         self.assertFalse(
             helper(
                 pinned_name, "def", False, False, True,
                 mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty,
+                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
             )
         )
         self.assertFalse(
             helper(
                 pinned_name, "theorem", False, True, False,
                 mod_name=pinned_mod, parent_user=pinned_parent,
-                level_params=pinned_lps, pretty_type=pinned_ty,
+                level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
             )
         )
         for suffix in ("._proof_1", "._match_1", "._simp_1", ".eq_10", ".eq_1.extra"):
             self.assertFalse(
                 helper(
-                    "CognitiveAttractorsDynamics.cravingRef" + suffix,
+                    "CognitiveAttractorsDynamics.sufficiencyReserveStep" + suffix,
                     "theorem", False, False, True,
                     mod_name=pinned_mod, parent_user=pinned_parent,
-                    level_params=pinned_lps, pretty_type=pinned_ty,
+                    level_params=pinned_lps, pretty_type=pinned_ty, kernel_expr=pinned_kexpr,
                 )
             )
 
@@ -427,6 +439,63 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(
                     RuntimeError, r"Unexpected authored theorems.*CognitiveAttractorsDynamics\.cravingRef\.eq_1"
+                ):
+                    checker.compile_and_audit_module(
+                        p,
+                        "CognitiveAttractorsPhaseTransitions",
+                        allowed_authored=checker.STANDARD_AXIOMS,
+                        allowed_compiler=checker.STANDARD_AXIOMS,
+                        forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset(),
+                    )
+
+            # 6. Implicit typeclass instance swap whose default AND notation-free pretty-print
+            #    are BYTE-FOR-BYTE IDENTICAL to `sufficiencyReserveStep.eq_1` (`badRealAdd` vs
+            #    `Real.instAdd`), proved inside Lean 4.30 itself before injecting the zero-axiom theorem:
+            with self.subTest(case="implicit_instance_mismatch_same_pretty_render"):
+                sub = td_path / "inst_spoof"
+                sub.mkdir()
+                p = sub / "CognitiveAttractorsPhaseTransitions.lean"
+                p.write_text(
+                    "import Lean.Elab.Command\n"
+                    "import Mathlib.Data.Real.Basic\n"
+                    "namespace CognitiveAttractorsDynamics\n"
+                    "@[implicit_reducible] def badRealAdd : Add ℝ := ⟨fun a _ => a⟩\n"
+                    "def sufficiencyReserveStep (renew c r : ℝ) : ℝ :=\n"
+                    "  @HSub.hSub ℝ ℝ ℝ (@instHSub ℝ Real.instSub)\n"
+                    "    (@HAdd.hAdd ℝ ℝ ℝ (@instHAdd ℝ badRealAdd) r renew) c\n"
+                    "end CognitiveAttractorsDynamics\n"
+                    "open Lean Elab Command Meta in\n"
+                    "run_elab do\n"
+                    "  let rTy := mkConst ``Real\n"
+                    "  let hSub := mkApp4 (mkConst ``HSub.hSub [Level.zero, Level.zero, Level.zero]) rTy rTy rTy\n"
+                    "    (mkApp2 (mkConst ``instHSub [Level.zero]) rTy (mkConst ``Real.instSub))\n"
+                    "  let hAddGood := mkApp4 (mkConst ``HAdd.hAdd [Level.zero, Level.zero, Level.zero]) rTy rTy rTy\n"
+                    "    (mkApp2 (mkConst ``instHAdd [Level.zero]) rTy (mkConst ``Real.instAdd))\n"
+                    "  let hAddBad := mkApp4 (mkConst ``HAdd.hAdd [Level.zero, Level.zero, Level.zero]) rTy rTy rTy\n"
+                    "    (mkApp2 (mkConst ``instHAdd [Level.zero]) rTy (mkConst ``CognitiveAttractorsDynamics.badRealAdd))\n"
+                    "  let lhs := mkApp3 (mkConst ``CognitiveAttractorsDynamics.sufficiencyReserveStep) (.bvar 2) (.bvar 1) (.bvar 0)\n"
+                    "  let mkEqTy (hAdd : Expr) : Expr :=\n"
+                    "    let rhs := mkApp2 hSub (mkApp2 hAdd (.bvar 0) (.bvar 2)) (.bvar 1)\n"
+                    "    let eq := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) rTy lhs rhs\n"
+                    "    Expr.forallE `renew rTy (Expr.forallE `c rTy (Expr.forallE `r rTy eq .default) .default) .default\n"
+                    "  let goodTy := mkEqTy hAddGood\n"
+                    "  let badTy := mkEqTy hAddBad\n"
+                    "  let pDefGood := (← Meta.ppExpr goodTy).pretty 100000\n"
+                    "  let pDefBad := (← Meta.ppExpr badTy).pretty 100000\n"
+                    "  if pDefGood != pDefBad then throwError (s!\"expected identical default render: {pDefGood} vs {pDefBad}\")\n"
+                    "  let pNoNotGood := (← withOptions (fun o => (o.setBool `pp.notation false).setBool `pp.universes true) <| Meta.ppExpr goodTy).pretty 100000\n"
+                    "  let pNoNotBad := (← withOptions (fun o => (o.setBool `pp.notation false).setBool `pp.universes true) <| Meta.ppExpr badTy).pretty 100000\n"
+                    "  if pNoNotGood != pNoNotBad then throwError (s!\"expected identical notation-free render: {pNoNotGood} vs {pNoNotBad}\")\n"
+                    "  let pf := Expr.lam `renew rTy (Expr.lam `c rTy (Expr.lam `r rTy\n"
+                    "    (mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) rTy lhs) .default) .default) .default\n"
+                    "  addDecl (.thmDecl { name := `CognitiveAttractorsDynamics.sufficiencyReserveStep.eq_1, "
+                    "levelParams := [], type := badTy, value := pf })\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    r"Unexpected authored theorems.*CognitiveAttractorsDynamics\.sufficiencyReserveStep\.eq_1",
                 ):
                     checker.compile_and_audit_module(
                         p,
