@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2559,
-    "distinct_byte_contents": 2177,
+    "lean_paths": 2567,
+    "distinct_byte_contents": 2185,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1370
+      "working-source": 1378
     },
-    "working_named_theorem_lemma_occurrences": 44066,
-    "working_explicit_named_declaration_occurrences": 65587,
+    "working_named_theorem_lemma_occurrences": 44168,
+    "working_explicit_named_declaration_occurrences": 65767,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
       "becoming-periphery": 142,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 165,
+      "core": 173,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -19823,6 +19823,30 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean",
+      "sha256": "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainDynamics.lean",
+      "sha256": "03d223ae0a232f50a50f2dd219087de407557cb8e6c5e6b7ca1fadda96ff3cc9",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/AcquiredBinding.lean",
       "sha256": "0395ecdcce1d3d4712930497ace63d030279e3fe610a60f945d372e45878946d",
       "role": "working-source",
@@ -22003,6 +22027,60 @@
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean",
+      "sha256": "e5f848e91a0d10a8726a68cc7085fb81cdba06c7020bc48780c468856b52ff78",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/FirewallsAndWitnesses.lean",
+      "sha256": "d3a7c18e14f90df774181d2f88ff450f990f4c103f7ff1a3cc0ad7b3443f857a",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/Glyphs.lean",
+      "sha256": "1cc216efe85e935f2358bfddae99ddfc833fbe8248ea08079d372fabbfd4ca40",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/MindAndContext.lean",
+      "sha256": "be856cfa02a273ef3402023d86efc34d9dbabd4b46b4608c93b58787303f9357",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/NonDualityAndWay.lean",
+      "sha256": "a6810e21b4847a9c598e0a5cc17762ddefba444443caf70f11b25242488eb311",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/SelectionAndShift.lean",
+      "sha256": "a83b2980bd3e4a03866336fe82932751ef1b64c0fa2bfbc6b65c8655fa7ec516",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -36587,6 +36665,81 @@
       ],
       "declaration_counts": {
         "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "03d223ae0a232f50a50f2dd219087de407557cb8e6c5e6b7ca1fadda96ff3cc9": {
+      "byte_size": 14898,
+      "line_count": 243,
+      "imports": [
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "OperationalSpace.WillemsDissipative",
+        "PassThrough.OperationalDichotomy",
+        "PassThrough.WaldChernoffBridge",
+        "Becoming.Continuation"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "«短视公地»",
+          "qualified_name_hint": "«通链定量».«短视公地»",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "«长视公地»",
+          "qualified_name_hint": "«通链定量».«长视公地»",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "«短视不可共济»",
+          "qualified_name_hint": "«通链定量».«短视不可共济»",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "«长视共济与分岔并存»",
+          "qualified_name_hint": "«通链定量».«长视共济与分岔并存»",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "«高阶对称收敛与分岔律»",
+          "qualified_name_hint": "«通链定量».«高阶对称收敛与分岔律»",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "«深层透传与退化崩塌二分»",
+          "qualified_name_hint": "«通链定量».«深层透传与退化崩塌二分»",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "«语境切换与主动私探定量分离»",
+          "qualified_name_hint": "«通链定量».«语境切换与主动私探定量分离»",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "«定量内在因果通链总纲»",
+          "qualified_name_hint": "«通链定量».«定量内在因果通链总纲»",
+          "line": 210
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],
@@ -102468,6 +102621,140 @@
         "unsafe": []
       },
       "print_axioms_commands": 5
+    },
+    "1cc216efe85e935f2358bfddae99ddfc833fbe8248ea08079d372fabbfd4ca40": {
+      "byte_size": 8644,
+      "line_count": 161,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.GrammarLaws",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "«道场»",
+          "qualified_name_hint": "«见道».«道场»",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "«齐活»",
+          "qualified_name_hint": "«见道».«齐活»",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "«保道»",
+          "qualified_name_hint": "«见道».«保道»",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "«道»",
+          "qualified_name_hint": "«见道».«道»",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "«健闭»",
+          "qualified_name_hint": "«见道».«健闭»",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "«极闭»",
+          "qualified_name_hint": "«见道».«极闭»",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "«保道单调»",
+          "qualified_name_hint": "«见道».«保道单调»",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "«道之不动»",
+          "qualified_name_hint": "«见道».«道之不动»",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "«道必齐活»",
+          "qualified_name_hint": "«见道».«道必齐活»",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "«道自闭»",
+          "qualified_name_hint": "«见道».«道自闭»",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "«道为健闭»",
+          "qualified_name_hint": "«见道».«道为健闭»",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "«道最大»",
+          "qualified_name_hint": "«见道».«道最大»",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "«道为极闭»",
+          "qualified_name_hint": "«见道».«道为极闭»",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "«极闭即道»",
+          "qualified_name_hint": "«见道».«极闭即道»",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "«道贯文法»",
+          "qualified_name_hint": "«见道».«道贯文法»",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "«道不因名变»",
+          "qualified_name_hint": "«见道».«道不因名变»",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "«穿透明律»",
+          "qualified_name_hint": "«见道».«穿透明律»",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "«耗散入道»",
+          "qualified_name_hint": "«见道».«耗散入道»",
+          "line": 145
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 1,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "1ced79ea156fa47a5a63fc4930f83a9d821d3a41a87e388f8280eb3d4d164c74": {
       "byte_size": 40230,
@@ -455370,6 +455657,152 @@
       },
       "print_axioms_commands": 0
     },
+    "a6810e21b4847a9c598e0a5cc17762ddefba444443caf70f11b25242488eb311": {
+      "byte_size": 31006,
+      "line_count": 487,
+      "imports": [
+        "SeeingTheWay.Glyphs",
+        "SeeingTheWay.MindAndContext",
+        "SeeingTheWay.SelectionAndShift",
+        "Becoming.Boundaries",
+        "Becoming.Significance"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "«道场同构»",
+          "qualified_name_hint": "«见道».«道场同构»",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "«易名保道向»",
+          "qualified_name_hint": "«见道».«易名保道向»",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "«道场同构之逆»",
+          "qualified_name_hint": "«见道».«道场同构之逆»",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "«易名道不变»",
+          "qualified_name_hint": "«见道».«易名道不变»",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "«易位心»",
+          "qualified_name_hint": "«见道».«易位心»",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "«易名转识道»",
+          "qualified_name_hint": "«见道».«易名转识道»",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "«共世同源»",
+          "qualified_name_hint": "«见道».«共世同源»",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "«立场不变即无彼我»",
+          "qualified_name_hint": "«见道».«立场不变即无彼我»",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "«关切之源»",
+          "qualified_name_hint": "«见道».«关切之源»",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "«各真见同归一道»",
+          "qualified_name_hint": "«见道».«各真见同归一道»",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "«共行轨»",
+          "qualified_name_hint": "«见道».«共行轨»",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "«共行轨永在道»",
+          "qualified_name_hint": "«见道».«共行轨永在道»",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "«过程可达不离道»",
+          "qualified_name_hint": "«见道».«过程可达不离道»",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "«因果闭包不离道»",
+          "qualified_name_hint": "«见道».«因果闭包不离道»",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "«交接可达不离道»",
+          "qualified_name_hint": "«见道».«交接可达不离道»",
+          "line": 298
+        },
+        {
+          "kind": "structure",
+          "name": "«众见道构»",
+          "qualified_name_hint": "«见道».«众见道构»",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "«同见即道»",
+          "qualified_name_hint": "«见道».«同见即道»",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "«痛痒穿透»",
+          "qualified_name_hint": "«见道».«痛痒穿透»",
+          "line": 422
+        },
+        {
+          "kind": "theorem",
+          "name": "«痛痒穿透则识道»",
+          "qualified_name_hint": "«见道».«痛痒穿透则识道»",
+          "line": 429
+        },
+        {
+          "kind": "theorem",
+          "name": "«跨种同道收敛»",
+          "qualified_name_hint": "«见道».«跨种同道收敛»",
+          "line": 441
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 2,
+        "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a6b1d84f31540ae9e3ee8043b90e2d58f747cf437c882b965c8995a37f6763cf": {
       "byte_size": 79816,
       "line_count": 1415,
@@ -459148,6 +459581,152 @@
       "declaration_counts": {
         "def": 8,
         "theorem": 23
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "a83b2980bd3e4a03866336fe82932751ef1b64c0fa2bfbc6b65c8655fa7ec516": {
+      "byte_size": 17384,
+      "line_count": 275,
+      "imports": [
+        "SeeingTheWay.Glyphs",
+        "SeeingTheWay.MindAndContext",
+        "Becoming.PremiseRecognition",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "«择压»",
+          "qualified_name_hint": "«见道».«择压»",
+          "line": 40
+        },
+        {
+          "kind": "def",
+          "name": "«择同»",
+          "qualified_name_hint": "«见道».«择同»",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "«择所生»",
+          "qualified_name_hint": "«见道».«择所生»",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "«择所生则择闭»",
+          "qualified_name_hint": "«见道».«择所生则择闭»",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "«择盲不生见道»",
+          "qualified_name_hint": "«见道».«择盲不生见道»",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "«奖偏亦不生见道»",
+          "qualified_name_hint": "«见道».«奖偏亦不生见道»",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "«坏择»",
+          "qualified_name_hint": "«见道».«坏择»",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "«高容被坏择所困»",
+          "qualified_name_hint": "«见道».«高容被坏择所困»",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "«自蔽场»",
+          "qualified_name_hint": "«见道».«自蔽场»",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "«自蔽场保道»",
+          "qualified_name_hint": "«见道».«自蔽场保道»",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "«自蔽场暗耗非道»",
+          "qualified_name_hint": "«见道».«自蔽场暗耗非道»",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "«自蔽重写永失见道»",
+          "qualified_name_hint": "«见道».«自蔽重写永失见道»",
+          "line": 136
+        },
+        {
+          "kind": "structure",
+          "name": "«随境心»",
+          "qualified_name_hint": "«见道».«随境心»",
+          "line": 168
+        },
+        {
+          "kind": "def",
+          "name": "«随境心»",
+          "qualified_name_hint": "«见道».«随境心»",
+          "line": 174
+        },
+        {
+          "kind": "inductive",
+          "name": "«语境»",
+          "qualified_name_hint": "«见道».«语境»",
+          "line": 179
+        },
+        {
+          "kind": "def",
+          "name": "«机心»",
+          "qualified_name_hint": "«见道».«机心»",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "«对境则见失境则盲»",
+          "qualified_name_hint": "«见道».«对境则见失境则盲»",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "«不改界面仅换口号无效»",
+          "qualified_name_hint": "«见道».«不改界面仅换口号无效»",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "«迁择开明定理»",
+          "qualified_name_hint": "«见道».«迁择开明定理»",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "«见证端口升阶»",
+          "qualified_name_hint": "«见道».«见证端口升阶»",
+          "line": 265
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 11
       },
       "textual_markers": {
         "sorry": [],
@@ -527637,6 +528216,311 @@
       },
       "print_axioms_commands": 0
     },
+    "be856cfa02a273ef3402023d86efc34d9dbabd4b46b4608c93b58787303f9357": {
+      "byte_size": 29139,
+      "line_count": 561,
+      "imports": [
+        "SeeingTheWay.Glyphs"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "«道场随境不可单标量»",
+          "qualified_name_hint": "«见道».«道场随境不可单标量»",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "«互补良知不可单分»",
+          "qualified_name_hint": "«见道».«互补良知不可单分»",
+          "line": 48
+        },
+        {
+          "kind": "structure",
+          "name": "«心智»",
+          "qualified_name_hint": "«见道».«心智»",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "«同象»",
+          "qualified_name_hint": "«见道».«同象»",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "«见域»",
+          "qualified_name_hint": "«见道».«见域»",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "«识道»",
+          "qualified_name_hint": "«见道».«识道»",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "«识道行不离道»",
+          "qualified_name_hint": "«见道».«识道行不离道»",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "«见域同象闭»",
+          "qualified_name_hint": "«见道».«见域同象闭»",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "«识道必分死活»",
+          "qualified_name_hint": "«见道».«识道必分死活»",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "«一码必盲»",
+          "qualified_name_hint": "«见道».«一码必盲»",
+          "line": 110
+        },
+        {
+          "kind": "inductive",
+          "name": "«二境»",
+          "qualified_name_hint": "«见道».«二境»",
+          "line": 124
+        },
+        {
+          "kind": "inductive",
+          "name": "«四态»",
+          "qualified_name_hint": "«见道».«四态»",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "«四态转»",
+          "qualified_name_hint": "«见道».«四态转»",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "«四态场»",
+          "qualified_name_hint": "«见道».«四态场»",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "«四态道判»",
+          "qualified_name_hint": "«见道».«四态道判»",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "«危活而非道»",
+          "qualified_name_hint": "«见道».«危活而非道»",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "«扩四态场»",
+          "qualified_name_hint": "«见道».«扩四态场»",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "«扩四态道判»",
+          "qualified_name_hint": "«见道».«扩四态道判»",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "«低容明心»",
+          "qualified_name_hint": "«见道».«低容明心»",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "«截码»",
+          "qualified_name_hint": "«见道».«截码»",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "«截码满射»",
+          "qualified_name_hint": "«见道».«截码满射»",
+          "line": 291
+        },
+        {
+          "kind": "def",
+          "name": "«高容盲心»",
+          "qualified_name_hint": "«见道».«高容盲心»",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "«低容明心识道»",
+          "qualified_name_hint": "«见道».«低容明心识道»",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "«容阶与见道双分离»",
+          "qualified_name_hint": "«见道».«容阶与见道双分离»",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "«群承»",
+          "qualified_name_hint": "«见道».«群承»",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "«群保»",
+          "qualified_name_hint": "«见道».«群保»",
+          "line": 357
+        },
+        {
+          "kind": "def",
+          "name": "«重测»",
+          "qualified_name_hint": "«见道».«重测»",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "«共见»",
+          "qualified_name_hint": "«见道».«共见»",
+          "line": 368
+        },
+        {
+          "kind": "theorem",
+          "name": "«群保单调»",
+          "qualified_name_hint": "«见道».«群保单调»",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "«共见不动»",
+          "qualified_name_hint": "«见道».«共见不动»",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "«共见含一切重测»",
+          "qualified_name_hint": "«见道».«共见含一切重测»",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "«共见即群闭»",
+          "qualified_name_hint": "«见道».«共见即群闭»",
+          "line": 393
+        },
+        {
+          "kind": "theorem",
+          "name": "«共见当且仅当全阶重测»",
+          "qualified_name_hint": "«见道».«共见当且仅当全阶重测»",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "«齐识则共见»",
+          "qualified_name_hint": "«见道».«齐识则共见»",
+          "line": 420
+        },
+        {
+          "kind": "def",
+          "name": "«半»",
+          "qualified_name_hint": "«见道».«半»",
+          "line": 441
+        },
+        {
+          "kind": "def",
+          "name": "«双分区观»",
+          "qualified_name_hint": "«见道».«双分区观»",
+          "line": 447
+        },
+        {
+          "kind": "def",
+          "name": "«互察»",
+          "qualified_name_hint": "«见道».«互察»",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "«互察为等价类»",
+          "qualified_name_hint": "«见道».«互察为等价类»",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "«半双界»",
+          "qualified_name_hint": "«见道».«半双界»",
+          "line": 462
+        },
+        {
+          "kind": "theorem",
+          "name": "«同商不逾一»",
+          "qualified_name_hint": "«见道».«同商不逾一»",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "«移商不逾一»",
+          "qualified_name_hint": "«见道».«移商不逾一»",
+          "line": 485
+        },
+        {
+          "kind": "theorem",
+          "name": "«互察一步不逾一»",
+          "qualified_name_hint": "«见道».«互察一步不逾一»",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "«互察必有前步»",
+          "qualified_name_hint": "«见道».«互察必有前步»",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "«互察重测成立»",
+          "qualified_name_hint": "«见道».«互察重测成立»",
+          "line": 505
+        },
+        {
+          "kind": "theorem",
+          "name": "«互察重测必有界»",
+          "qualified_name_hint": "«见道».«互察重测必有界»",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "«有限重测不足共见»",
+          "qualified_name_hint": "«见道».«有限重测不足共见»",
+          "line": 530
+        },
+        {
+          "kind": "theorem",
+          "name": "«他心失真致商盲»",
+          "qualified_name_hint": "«见道».«他心失真致商盲»",
+          "line": 552
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "inductive": 2,
+        "structure": 1,
+        "theorem": 28
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "be8934ab1302ff354c8c274709f4c333c5e9cadb109f53d0edb9c479dd151245": {
       "byte_size": 75768,
       "line_count": 1595,
@@ -584758,6 +585642,201 @@
       },
       "print_axioms_commands": 0
     },
+    "d3a7c18e14f90df774181d2f88ff450f990f4c103f7ff1a3cc0ad7b3443f857a": {
+      "byte_size": 34368,
+      "line_count": 539,
+      "imports": [
+        "SeeingTheWay.Glyphs",
+        "SeeingTheWay.MindAndContext",
+        "SeeingTheWay.SelectionAndShift",
+        "SeeingTheWay.NonDualityAndWay",
+        "Becoming.PremiseRecognition",
+        "Becoming.Significance"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "«三主»",
+          "qualified_name_hint": "«见道».«三主»",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "«四态精细心»",
+          "qualified_name_hint": "«见道».«四态精细心»",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "«三主众心»",
+          "qualified_name_hint": "«见道».«三主众心»",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "«三主察»",
+          "qualified_name_hint": "«见道».«三主察»",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "«三主中心»",
+          "qualified_name_hint": "«见道».«三主中心»",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "«三主皆识道»",
+          "qualified_name_hint": "«见道».«三主皆识道»",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "«三主察合观»",
+          "qualified_name_hint": "«见道».«三主察合观»",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "«三主因果覆盖»",
+          "qualified_name_hint": "«见道».«三主因果覆盖»",
+          "line": 108
+        },
+        {
+          "kind": "def",
+          "name": "«四态过程»",
+          "qualified_name_hint": "«见道».«四态过程»",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "«四态活标»",
+          "qualified_name_hint": "«见道».«四态活标»",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "«四态过程保返»",
+          "qualified_name_hint": "«见道».«四态过程保返»",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "«四态交接过程»",
+          "qualified_name_hint": "«见道».«四态交接过程»",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "«人机共见构»",
+          "qualified_name_hint": "«见道».«人机共见构»",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "«人机正见证»",
+          "qualified_name_hint": "«见道».«人机正见证»",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "«坏择迁正择见证»",
+          "qualified_name_hint": "«见道».«坏择迁正择见证»",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "«火墙一_有限不封永道»",
+          "qualified_name_hint": "«见道».«火墙一_有限不封永道»",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "«火墙二_裸力学不推无彼我»",
+          "qualified_name_hint": "«见道».«火墙二_裸力学不推无彼我»",
+          "line": 281
+        },
+        {
+          "kind": "def",
+          "name": "«偏私关切»",
+          "qualified_name_hint": "«见道».«偏私关切»",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "«去无偏则失普遍关切»",
+          "qualified_name_hint": "«见道».«去无偏则失普遍关切»",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "«四态二码心»",
+          "qualified_name_hint": "«见道».«四态二码心»",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "«四态二码心识道»",
+          "qualified_name_hint": "«见道».«四态二码心识道»",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "«两径码»",
+          "qualified_name_hint": "«见道».«两径码»",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "«两径众心»",
+          "qualified_name_hint": "«见道».«两径众心»",
+          "line": 372
+        },
+        {
+          "kind": "def",
+          "name": "«两径择»",
+          "qualified_name_hint": "«见道».«两径择»",
+          "line": 378
+        },
+        {
+          "kind": "def",
+          "name": "«两径察»",
+          "qualified_name_hint": "«见道».«两径察»",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "«异径同道见证»",
+          "qualified_name_hint": "«见道».«异径同道见证»",
+          "line": 394
+        },
+        {
+          "kind": "theorem",
+          "name": "«单拉智轴不生良知»",
+          "qualified_name_hint": "«见道».«单拉智轴不生良知»",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "«见道总纲»",
+          "qualified_name_hint": "«见道».«见道总纲»",
+          "line": 483
+        }
+      ],
+      "declaration_counts": {
+        "def": 14,
+        "inductive": 1,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d41d4a32e4ada34e96399d2d2dd72094b5ed421ad9d54e66636a0b9e49b68455": {
       "byte_size": 56079,
       "line_count": 961,
@@ -635634,6 +636713,27 @@
         "def": 20,
         "theorem": 74
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "e5f848e91a0d10a8726a68cc7085fb81cdba06c7020bc48780c468856b52ff78": {
+      "byte_size": 1019,
+      "line_count": 18,
+      "imports": [
+        "SeeingTheWay.Glyphs",
+        "SeeingTheWay.MindAndContext",
+        "SeeingTheWay.SelectionAndShift",
+        "SeeingTheWay.NonDualityAndWay",
+        "SeeingTheWay.FirewallsAndWitnesses"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -689293,6 +690393,272 @@
         "unsafe": []
       },
       "print_axioms_commands": 10
+    },
+    "fb508d88fbedd71660d8121e106a820126be7cd97294a816f511ecc48de62959": {
+      "byte_size": 43741,
+      "line_count": 708,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.GrammarLaws",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Continuation",
+        "Becoming.Standpoints",
+        "Becoming.Boundaries",
+        "Becoming.Significance",
+        "Becoming.PremiseRecognition",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "«道场»",
+          "qualified_name_hint": "«通链».«道场»",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "«齐活»",
+          "qualified_name_hint": "«通链».«齐活»",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "«保道»",
+          "qualified_name_hint": "«通链».«保道»",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "«道»",
+          "qualified_name_hint": "«通链».«道»",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "«保道单调»",
+          "qualified_name_hint": "«通链».«保道单调»",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "«道不动»",
+          "qualified_name_hint": "«通链».«道不动»",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "«道自闭»",
+          "qualified_name_hint": "«通链».«道自闭»",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "«道必齐活»",
+          "qualified_name_hint": "«通链».«道必齐活»",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "«道贯文法»",
+          "qualified_name_hint": "«通链».«道贯文法»",
+          "line": 91
+        },
+        {
+          "kind": "structure",
+          "name": "«五维谱»",
+          "qualified_name_hint": "«通链».«五维谱»",
+          "line": 104
+        },
+        {
+          "kind": "def",
+          "name": "«有穿透»",
+          "qualified_name_hint": "«通链».«有穿透»",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "«观同»",
+          "qualified_name_hint": "«通链».«观同»",
+          "line": 119
+        },
+        {
+          "kind": "inductive",
+          "name": "«生灵型»",
+          "qualified_name_hint": "«通链».«生灵型»",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "«灵谱»",
+          "qualified_name_hint": "«通链».«灵谱»",
+          "line": 134
+        },
+        {
+          "kind": "inductive",
+          "name": "«生态境»",
+          "qualified_name_hint": "«通链».«生态境»",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "«境活»",
+          "qualified_name_hint": "«通链».«境活»",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "«生灵不可一维排序»",
+          "qualified_name_hint": "«通链».«生灵不可一维排序»",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "«互补活»",
+          "qualified_name_hint": "«通链».«互补活»",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "«互补共群不可单标量判定»",
+          "qualified_name_hint": "«通链».«互补共群不可单标量判定»",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "«有感无言与满言无感之分离»",
+          "qualified_name_hint": "«通链».«有感无言与满言无感之分离»",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "«智高仍陷自蔽与择盲»",
+          "qualified_name_hint": "«通链».«智高仍陷自蔽与择盲»",
+          "line": 254
+        },
+        {
+          "kind": "inductive",
+          "name": "«三态»",
+          "qualified_name_hint": "«通链».«三态»",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "«三态过程»",
+          "qualified_name_hint": "«通链».«三态过程»",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "«三态道场»",
+          "qualified_name_hint": "«通链».«三态道场»",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "«三态道判»",
+          "qualified_name_hint": "«通链».«三态道判»",
+          "line": 329
+        },
+        {
+          "kind": "inductive",
+          "name": "«语境»",
+          "qualified_name_hint": "«通链».«语境»",
+          "line": 353
+        },
+        {
+          "kind": "def",
+          "name": "«三态观测»",
+          "qualified_name_hint": "«通链».«三态观测»",
+          "line": 357
+        },
+        {
+          "kind": "def",
+          "name": "«三态境同»",
+          "qualified_name_hint": "«通链».«三态境同»",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "«三态共行轨»",
+          "qualified_name_hint": "«通链».«三态共行轨»",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "«三态活目标»",
+          "qualified_name_hint": "«通链».«三态活目标»",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "«三态交接过程»",
+          "qualified_name_hint": "«通链».«三态交接过程»",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "«三态活域互达»",
+          "qualified_name_hint": "«通链».«三态活域互达»",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "«三态迹保道»",
+          "qualified_name_hint": "«通链».«三态迹保道»",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "«三态和态可达皆在道»",
+          "qualified_name_hint": "«通链».«三态和态可达皆在道»",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "«三态交接投影可达»",
+          "qualified_name_hint": "«通链».«三态交接投影可达»",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "«三态过程保投影升迁»",
+          "qualified_name_hint": "«通链».«三态过程保投影升迁»",
+          "line": 457
+        },
+        {
+          "kind": "theorem",
+          "name": "«共流同道联结定理»",
+          "qualified_name_hint": "«通链».«共流同道联结定理»",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "«单向不对称与无彼我关切之源»",
+          "qualified_name_hint": "«通链».«单向不对称与无彼我关切之源»",
+          "line": 609
+        },
+        {
+          "kind": "theorem",
+          "name": "«内在因果通链总定理»",
+          "qualified_name_hint": "«通链».«内在因果通链总定理»",
+          "line": 655
+        }
+      ],
+      "declaration_counts": {
+        "def": 15,
+        "inductive": 4,
+        "structure": 2,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "fb60ab2f813dfa91a88f5e12c931181bed2f790b0eb67a8561d38ec174be7ac7": {
       "byte_size": 26304,

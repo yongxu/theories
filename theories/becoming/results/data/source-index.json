@@ -7588,6 +7588,60 @@
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
+    "theories/becoming/IMMANENT-CAUSAL-CHAIN.md": {
+      "title": "The Seven-Link Immanent Causal Chain and Full Picture of *Seeing the Way* (`IMMANENT-CAUSAL-CHAIN` · Row `JD2`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/immanent-causal-chain-lab/PROTOCOL.md",
+        "experiments/immanent-causal-chain-lab/REFEREE-REVIEWS.md",
+        "experiments/immanent-causal-chain-lab/RESULTS.md",
+        "experiments/immanent-causal-chain-lab/daoli_audit.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/check_immanent_chain.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/immanent-chain-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
+        "sources/15-codex-theory-conversations/2026-12-03-immanent-causal-chain-full-picture.md",
+        "sources/15-codex-theory-conversations/2026-12-03-we-see-the-way-this-is-the-way.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/DAOLI-ROSETTA.md",
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.md"
+      ]
+    },
+    "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md": {
+      "title": "七环内在因果通链与“见道”全图（`IMMANENT-CAUSAL-CHAIN` · Row `JD2`）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/immanent-causal-chain-lab/PROTOCOL.md",
+        "experiments/immanent-causal-chain-lab/REFEREE-REVIEWS.md",
+        "experiments/immanent-causal-chain-lab/RESULTS.md",
+        "experiments/immanent-causal-chain-lab/daoli_audit.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/check_immanent_chain.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/immanent-chain-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py",
+        "sources/15-codex-theory-conversations/2026-12-02-immanent-causal-flow-and-pass-through.md",
+        "sources/15-codex-theory-conversations/2026-12-03-immanent-causal-chain-full-picture.md",
+        "sources/15-codex-theory-conversations/2026-12-03-we-see-the-way-this-is-the-way.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/CANONICAL-MAP.zh.md",
+        "theories/becoming/DAOLI-ROSETTA.zh.md",
+        "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/THE-MAP-OF-WISDOM.zh.md"
+      ]
+    },
     "theories/becoming/KERNEL.md": {
       "title": "The formal mathematical kernel",
       "local_links": [

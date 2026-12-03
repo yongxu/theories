@@ -706,8 +706,8 @@
     "theories/becoming/chapters/README.md": "c82039f20fbd600e2be6fab038e1451fa5b5669e42001cf76e36a626d30139b4",
     "theories/becoming/results/ARGUMENTS-A-L.md": "140a9dc07690fd01db3855b8095b5c1f8aca6aa1e33f464a90b2f0250da2a8dc",
     "theories/becoming/results/ARGUMENTS-M-Z.md": "66be730d6e970ca6d7031c3c31b91b970dceca719c038ff4b7529dca552c7371",
-    "theories/becoming/results/LEAN-DECLARATIONS.md": "1a134008c29aea610277a01cb82d04277b51c54b21ae2c6306b149a9cd3cfb23",
-    "theories/becoming/results/LEAN-INDEX.md": "f3434ddb5b4b37d9f501bd481694787f31aa010496b3b27feb93e489e5fc1216",
+    "theories/becoming/results/LEAN-DECLARATIONS.md": "78e4ef088fb093644aa25c376748d80ad94056f18c6d5c9600b0c370d82d9fab",
+    "theories/becoming/results/LEAN-INDEX.md": "6542efb117beac1a1a6b7749be4a9ed8f18f3ea5904d00b22bcfe85ea1316655",
     "theories/becoming/results/README.md": "5ff3ebd7094bc079e32a65b5d553608ce5a6194ab0a56175877a0903dd76f8ed",
     "theories/becoming/results/RESULT-REGISTER.md": "214c68911665e724bc3836b9342887efbe51fd85c02f34aee44e77226dae2172",
     "theories/becoming/results/ROADMAP.md": "df1ed2b896894bbd14bba619add1dd2b45d02ce230ff18ea1c954d2294383e12",
@@ -771,8 +771,8 @@
     "theories/becoming/results/atlas/terrain.svg": "7f2fdf49ab41e31524690d987490c35fc404a031e68e66400ed6cd22306a9329",
     "theories/becoming/results/completion/COMPLETION.md": "376bf30013eb43d016a018af0db132bc664f87f7c238ad9c7cefbd82e1ccfad8",
     "theories/becoming/results/data/atlas.json": "48e5a42249972b76dba95d24260e45b2537e5499ff6de6edea29d5eafa139e10",
-    "theories/becoming/results/data/lean-index.json": "ad854d25980e1b41e0f2ac0e707a031128f36fd65aef17914f4b429b475f37a8",
-    "theories/becoming/results/data/source-index.json": "6f2ea2fe318798d592dd94740640a68487f2ec2820f324391a0cd4fbcf6fb1a9",
+    "theories/becoming/results/data/lean-index.json": "3333ca21f286e71c4ae9970337044524a9da6edf01e41407dd993ea0dac385c2",
+    "theories/becoming/results/data/source-index.json": "c4875f78a0a919c856caac642b7c2be3ad15484eec39ad90c3249f7a972385be",
     "theories/becoming/results/data/theory-graph.json": "3080db66bc52b113ae9d6e662239156612297c4f1b3ea2a13064403e6ee29cc5",
     "theories/becoming/results/lean-declarations/abstraction.md": "ba340581b509801e9301d53c97d5e60bf167b138e558da4a411e45a95600ae00",
     "theories/becoming/results/lean-declarations/becoming-core-part-1.md": "c98b77c768c8420b81c95d0ac7053e6253b1fe7682dfd1be331f9f70b2cb9ef2",
@@ -785,7 +785,7 @@
     "theories/becoming/results/lean-declarations/becoming-core.md": "ebc837cbfa979779775e7db94dfefd70cb75b07c2fdbf5c7e3bf638f00b4ce3f",
     "theories/becoming/results/lean-declarations/becoming-ring.md": "c588894d4652cc95215a9d5fc17913cb54bd2dc9782751da3c462e82e69af996",
     "theories/becoming/results/lean-declarations/concern.md": "a68fef1cb507b0192c4e19e0031a507c25f78c4d6e2c9ce0de26f0c471eff4aa",
-    "theories/becoming/results/lean-declarations/core.md": "aaa9bb101b1c18b564ae55f1f391277a20e97589b8dfdcc5a0f7aa2c7506d339",
+    "theories/becoming/results/lean-declarations/core.md": "03717b88a66827f20d1b49e5728177ba38c82a1bebe29d7c3bfccd0edb951dd3",
     "theories/becoming/results/lean-declarations/ethics-part-1.md": "7b84a786e1c9534e70c91d63c7705f8fd61f971a34a246af105ac25e7c8edcdf",
     "theories/becoming/results/lean-declarations/ethics-part-2.md": "cb6fa652dd1f0d56ce96bdf836081ba07eb20bdc8a4649972128e3b3cc4aba01",
     "theories/becoming/results/lean-declarations/ethics.md": "5f9d9b29583c7491df957d2de5b373e4ee4a3287ebce9e3ee23ac4767368942f",
@@ -1613,7 +1613,7 @@
     "theories/becoming/results/records/wholes-whose-members-move.md": "2dab035e56417456be5be45f4cf01483432d7ba03790f998ada58c856fcc89a8",
     "theories/becoming/results/lean-declarations/other-part-1.md": "97952665ce0cddd02233f984fd3237798d5664251e84b51af2db672d8bd3fb47",
     "theories/becoming/results/lean-declarations/other-part-2.md": "92372de40013e258640dda6089d2af96eeeb5e1dac1603d3e4e55d71dcf4ddf0",
-    "theories/becoming/results/lean-declarations/core-part-1.md": "ed3cb70249e564cbcff1afd5438e2b55b31e51f1525d99f1b3971bd6c9237775",
-    "theories/becoming/results/lean-declarations/core-part-2.md": "bd7833ce648d3a17ac7b544a9dec2d15c002976fea91e5c0bba9dae12f9ad797"
+    "theories/becoming/results/lean-declarations/core-part-1.md": "7e0d5c6bd784cf87db4d4f56f5eba8336b50f8dd992d3e001187b36f64b2e97f",
+    "theories/becoming/results/lean-declarations/core-part-2.md": "ce17d1c0767918d107fb36924465bd17133bfb1e21a4b2c169db4bb202b1c553"
   }
 }

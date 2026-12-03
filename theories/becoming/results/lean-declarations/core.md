@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 165 modules are listed on 2 parts of about equal size, the largest 401,449 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 173 modules are listed on 2 parts of about equal size, the largest 422,213 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 87, from AcquiredPerspective.lean to ExplanatoryInfiniteBranches.lean | 1,110 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 78, from ExplanatoryInquiry.lean to Tripartite.lean | 1,159 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 89, from AcquiredPerspective.lean to ExplanatoryJoining.lean | 1,173 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 84, from ExplanatoryJoiningAnchors.lean to Tripartite.lean | 1,198 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -108,8 +108,8 @@ This group's 165 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-b2b10a251ed8"></a>[ExplanatoryGuardedPrograms.lean](../lean-declarations/core-part-1.md#module-b2b10a251ed8) | part 1 | 11 |
 | <a id="module-30511ba1bfe5"></a>[ExplanatoryHistoryInterfaces.lean](../lean-declarations/core-part-1.md#module-30511ba1bfe5) | part 1 | 11 |
 | <a id="module-1adaf59f3185"></a>[ExplanatoryInfiniteBranches.lean](../lean-declarations/core-part-1.md#module-1adaf59f3185) | part 1 | 22 |
-| <a id="module-3e255b443ce9"></a>[ExplanatoryInquiry.lean](../lean-declarations/core-part-2.md#module-3e255b443ce9) | part 2 | 40 |
-| <a id="module-a2d2a5eae5da"></a>[ExplanatoryJoining.lean](../lean-declarations/core-part-2.md#module-a2d2a5eae5da) | part 2 | 23 |
+| <a id="module-3e255b443ce9"></a>[ExplanatoryInquiry.lean](../lean-declarations/core-part-1.md#module-3e255b443ce9) | part 1 | 40 |
+| <a id="module-a2d2a5eae5da"></a>[ExplanatoryJoining.lean](../lean-declarations/core-part-1.md#module-a2d2a5eae5da) | part 1 | 23 |
 | <a id="module-72eb8e63e979"></a>[ExplanatoryJoiningAnchors.lean](../lean-declarations/core-part-2.md#module-72eb8e63e979) | part 2 | 12 |
 | <a id="module-f5c0fda732e0"></a>[ExplanatoryJoiningBranchWitnesses.lean](../lean-declarations/core-part-2.md#module-f5c0fda732e0) | part 2 | 10 |
 | <a id="module-8bda97ce9ae4"></a>[ExplanatoryJoiningBranches.lean](../lean-declarations/core-part-2.md#module-8bda97ce9ae4) | part 2 | 16 |
@@ -169,6 +169,8 @@ This group's 165 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-cfbb15fb39f6"></a>[RelSpanEncounterAdapter.lean](../lean-declarations/core-part-2.md#module-cfbb15fb39f6) | part 2 | 7 |
 | <a id="module-dabe7d94b8f7"></a>[HumanAICoLearning.lean](../lean-declarations/core-part-2.md#module-dabe7d94b8f7) | part 2 | 0 |
 | <a id="module-e2af6f29a5b4"></a>[Core.lean](../lean-declarations/core-part-2.md#module-e2af6f29a5b4) | part 2 | 12 |
+| <a id="module-136ceb1e11e6"></a>[ImmanentChainCore.lean](../lean-declarations/core-part-2.md#module-136ceb1e11e6) | part 2 | 18 |
+| <a id="module-bb97d8fc46dd"></a>[ImmanentChainDynamics.lean](../lean-declarations/core-part-2.md#module-bb97d8fc46dd) | part 2 | 6 |
 | <a id="module-f7e2e8968e2e"></a>[LayerJoins.lean](../lean-declarations/core-part-2.md#module-f7e2e8968e2e) | part 2 | 0 |
 | <a id="module-6b8e6a0d66ac"></a>[ActualRecovery.lean](../lean-declarations/core-part-2.md#module-6b8e6a0d66ac) | part 2 | 21 |
 | <a id="module-ce2fc7445eba"></a>[EmbeddedEvaluation.lean](../lean-declarations/core-part-2.md#module-ce2fc7445eba) | part 2 | 5 |
@@ -181,6 +183,12 @@ This group's 165 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-d8a479331a75"></a>[RegeneratingPersistence.lean](../lean-declarations/core-part-2.md#module-d8a479331a75) | part 2 | 10 |
 | <a id="module-b4942b7409e4"></a>[WholeQualityNaturalism.lean](../lean-declarations/core-part-2.md#module-b4942b7409e4) | part 2 | 25 |
 | <a id="module-6bb27513d46a"></a>[ProbabilisticLearning.lean](../lean-declarations/core-part-2.md#module-6bb27513d46a) | part 2 | 0 |
+| <a id="module-2abb180f4ce7"></a>[SeeingTheWay.lean](../lean-declarations/core-part-2.md#module-2abb180f4ce7) | part 2 | 0 |
+| <a id="module-8566f52b6fbb"></a>[FirewallsAndWitnesses.lean](../lean-declarations/core-part-2.md#module-8566f52b6fbb) | part 2 | 13 |
+| <a id="module-39a7fb6403d4"></a>[Glyphs.lean](../lean-declarations/core-part-2.md#module-39a7fb6403d4) | part 2 | 12 |
+| <a id="module-cf1c77411257"></a>[MindAndContext.lean](../lean-declarations/core-part-2.md#module-cf1c77411257) | part 2 | 28 |
+| <a id="module-0c0a68372f2a"></a>[NonDualityAndWay.lean](../lean-declarations/core-part-2.md#module-0c0a68372f2a) | part 2 | 14 |
+| <a id="module-5e3f97f06faa"></a>[SelectionAndShift.lean](../lean-declarations/core-part-2.md#module-5e3f97f06faa) | part 2 | 11 |
 | <a id="module-cfd6d23f54b4"></a>[SymbolicFlow.lean](../lean-declarations/core-part-2.md#module-cfd6d23f54b4) | part 2 | 0 |
 | <a id="module-509ab9a22634"></a>[Core.lean](../lean-declarations/core-part-2.md#module-509ab9a22634) | part 2 | 12 |
 | <a id="module-8ad52a34926d"></a>[Dynamics.lean](../lean-declarations/core-part-2.md#module-8ad52a34926d) | part 2 | 9 |
