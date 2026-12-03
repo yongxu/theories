@@ -20,17 +20,19 @@ Lean axioms `{propext, Classical.choice, Quot.sound}`, `0` custom axioms, `0` `s
 
 1. **Bistable Trust / Trauma Hysteresis (`affective_bistable_trust_hysteresis`,
    `concrete_trust_hysteresis_witness`):**
-   - A transient hostile shock pushes relational trust below `x*_benign`, and even after the
-     external environment returns 100% to benign parameters, the system stays trapped in the
-     distrust basin (`Viability.Kernel`) and collapses to `0`; symmetrically, a finite repair window
-     lifts trust above `x*_shock` so it survives a subsequent return to harsher parameters.
+   - Starting from `x_init`, a transient hostile shock pushes relational trust below `x*_benign`,
+     and even after the external environment returns 100% to benign parameters, the system stays
+     trapped in the distrust basin (`Viability.Kernel`) and collapses to `0`; symmetrically,
+     starting from `x_init`, a finite benign window lifts trust above `x*_shock` so it survives a
+     subsequent return to harsher parameters.
 2. **Dyadic Anger Escalation vs. Inhibitory Damping (`止`), Saturated `止戈`, & Forgiving
    Reconciliation Bifurcation (`affective_escalation_vs_damped_zhige_dichotomy`,
    `forgiving_reconciliation_ppe_bifurcation`):**
    - Undamped reciprocal reactivity `k₁ * k₂ > 1` escapes every finite positive-weight sublevel in
      `2k` steps; inhibitory damping `(1 - μ₁) * k₁ * ((1 - μ₂) * k₂) ≤ 1` restores eternal
      `Viability.Kernel` (`quadratic_small_gain_certifies_kernel`), and saturated deadband `zhigePush`
-     keeps `[-cap₁, cap₁] × [-cap₂, cap₂]` invariant even when raw `k₁ * k₂ > 1`.
+     keeps `[-cap₁, cap₁] × [-cap₂, cap₂]` invariant, stays zero inside the deadband, and deters
+     intrusions beyond `τ` even when raw `k₁ * k₂ > 1`.
    - In repeated interaction (`GuardedCommons2Spec`), once horizon `δ ≥ g / (1 - γ)`, both full
      cooperation `(1, 1)` and 1-step forgiving reconciliation `zhigeHoldVec = (δ, δ)` are guardian-free
      PPEs, while `(0, 0)` permanent defection ALSO coexists (`coexistence_preserves_not_entails`).
@@ -39,17 +41,18 @@ Lean axioms `{propext, Classical.choice, Quot.sound}`, `0` custom axioms, `0` `s
    `affective_recalibration_sharp_dichotomy`):**
    - Exact closed-form real tracking theorem: at `λ = 1` (zero external residual), affective
      appraisal freezes permanently at `θ₀` and diverges linearly `|θ_t - w_t| = t * Δ`; for any
-     live residual `0 ≤ λ < 1` and `0 < η`, `η * (1 - λ) ≤ 1`, letting `ρ = 1 - η * (1 - λ) ∈ [0, 1)`,
+     live residual `λ < 1` with `0 < η` and `η * (1 - λ) ≤ 1`, letting `ρ = 1 - η * (1 - λ) ∈ [0, 1)`,
      tracking error satisfies `|θ_t - w_t| ≤ ρ^t * |θ₀ - w₀| + Δ / (η * (1 - λ))` for all `t`,
      keeping the tracking tube invariant whenever `Δ / (η * (1 - λ)) ≤ R_track`.
-   - Joined with `PassThrough.passthrough_preserves_dist_yet_unaligned_ignores` (pass-through is
-     necessary for deep signal preservation yet insufficient if the upper gate ignores it).
-4. **Play & Curiosity as Budgeted Active Probing (`play_curiosity_probing_vs_passive_blindness`,
+   - Directly conjoined with `PassThrough.passthrough_preserves_dist_yet_unaligned_ignores` (pass-through
+     preserves full base-norm distinguishability `= 1`, yet remains insufficient if the upper selector
+     ignores it).
+4. **Play & Curiosity as Active Probing + Anytime Conditional-Null Control (`play_curiosity_probing_vs_passive_blindness`,
    `anytime_affective_alarm_false_positive_bound`):**
-   - Passive avoidance yields `maxActionKL = 0` and `α + β = 1` across every test and horizon;
-     1-step playful/curious active probing yields strictly positive KL separation and `α₁ = β₁ = 1/4`,
-     while Jeffreys/KT Ville e-processes bound anytime false-alarm probability `≤ α` uniformly across
-     all horizons `T`.
+   - Concrete channel witness where passive avoidance yields `maxActionKL = 0` and `α + β = 1` across
+     every test and horizon, whereas 1-step active probing yields strictly positive KL separation and
+     `α₁ = β₁ = 1/4`, while a single-origin Jeffreys/KT Ville e-process bounds conditional-null
+     crossing probability `≤ α` uniformly across all finite horizons `T`.
 5. **Unified Phase-Diagram Master Theorem (`affective_phase_transitions_master_synthesis`).**
 -/
 
@@ -174,7 +177,11 @@ theorem affective_escalation_vs_damped_zhige_dichotomy
       (fun x => smallGainStorage (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂))
         ((1 - μ₁) * k₁) ((1 - μ₂) * k₂) x ≤ R) p₀ ∧
     Becoming.Viability.Kernel (zhigeCoupledProcess cap₁ τ₁ k₁ cap₂ τ₂ k₂)
-      (fun p => |p.1| ≤ cap₁ ∧ |p.2| ≤ cap₂) p₀ := by
+      (fun p => |p.1| ≤ cap₁ ∧ |p.2| ≤ cap₂) p₀ ∧
+    (∀ p : ℝ × ℝ, |p.2| ≤ τ₁ → |p.1| ≤ τ₂ →
+      (zhigePush cap₁ τ₁ k₁ p.2, zhigePush cap₂ τ₂ k₂ p.1) = (0, 0)) ∧
+    (∀ x deter : ℝ, τ₁ < |x| → deter ≤ k₁ * |x| → deter ≤ cap₁ →
+      deter ≤ |zhigePush cap₁ τ₁ k₁ x|) := by
   have hUn := small_gain_gt_one_escapes_parametric hk₁ hk₂ hEsc hp₀Ne hw₁ hw₂ R
   have hγ₁ : 0 ≤ (1 - μ₁) * k₁ := mul_nonneg (sub_nonneg.mpr hμ₁) hk₁.le
   have hγ₂ : 0 ≤ (1 - μ₂) * k₂ := mul_nonneg (sub_nonneg.mpr hμ₂) hk₂.le
@@ -182,9 +189,9 @@ theorem affective_escalation_vs_damped_zhige_dichotomy
     (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂))
     ((1 - μ₁) * k₁) ((1 - μ₂) * k₂) R hγ₁ hγ₂ hDamped
     (fun u y => le_rfl) (fun u y => le_rfl) (fun _ h => h) hp₀Sub
-  have hZh := (saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop
-    (τ₁ := τ₁) (τ₂ := τ₂) hcap₁ hcap₂ hk₁ hk₂ hEsc hp₀Box hp₀Ne R).1
-  exact ⟨hUn, hK, hZh⟩
+  have hZh := saturated_zhige_pushback_deters_predator_and_bounds_mutual_loop
+    (τ₁ := τ₁) (τ₂ := τ₂) hcap₁ hcap₂ hk₁ hk₂ hEsc hp₀Box hp₀Ne R
+  exact ⟨hUn, hK, hZh.1, hZh.2.1, hZh.2.2.1⟩
 
 /-- **Theorem 2.2 (`forgiving_reconciliation_ppe_bifurcation`):**
 In repeated social coexistence (`GuardedCommons2Spec`), once patience/horizon satisfies
@@ -237,7 +244,7 @@ theorem rigid_affect_freezes_under_context_drift (eta theta₀ : ℝ) (w : ℕ �
   rw [hEq, abs_neg, abs_of_nonneg (mul_nonneg (Nat.cast_nonneg t) hΔ)]
 
 /-- **Theorem 3.2 (`residual_affect_tracks_moving_context`):**
-Whenever external reality pass-through `1 - λ > 0` is kept alive (`0 ≤ λ < 1`, `0 < η`,
+Whenever external reality pass-through `1 - λ > 0` is kept alive (`lam < 1`, `0 < η`,
 `η * (1 - λ) ≤ 1`) and world context drifts by at most `|w (t + 1) - w t| ≤ Δ` (`0 ≤ Δ`):
 1. Letting `ρ = 1 - η * (1 - λ) ∈ [0, 1)`, tracking error satisfies for ALL `t : ℕ`:
    `|θ_t - w_t| ≤ ρ^t * |θ₀ - w₀| + Δ / (η * (1 - λ))`;
@@ -320,9 +327,9 @@ theorem residual_affect_tracks_moving_context
   exact le_trans (hGeom t) hConvex
 
 /-- **Theorem 3.3 (`affective_recalibration_sharp_dichotomy`):**
-Combines rigid trauma freeze (`λ = 1`) vs. residual recalibration tracking (`1 - λ > 0`) with
-`PassThrough.passthrough_preserves_dist_yet_unaligned_ignores` (showing deep pass-through is
-necessary to avoid contractive collapse, yet insufficient if the upper affective gate ignores it). -/
+Combines rigid trauma freeze (`λ = 1`) vs. residual recalibration tracking (`1 - λ > 0`) directly
+with `PassThrough.passthrough_preserves_dist_yet_unaligned_ignores` (proving pass-through preserves
+full base-norm distinguishability `= 1`, yet remains insufficient if the upper selector ignores it). -/
 theorem affective_recalibration_sharp_dichotomy
     {lam eta Δ : ℝ} (hLamLt : lam < 1) (hEtaPos : 0 < eta) (hStepLe : eta * (1 - lam) ≤ 1)
     (hΔ : 0 < Δ) (theta₀ : ℝ) :
@@ -331,7 +338,14 @@ theorem affective_recalibration_sharp_dichotomy
         (theta₀ + (t : ℝ) * Δ)| = (t : ℝ) * Δ) ∧
     (∀ t : ℕ,
       |appraisalOrbit lam eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t -
-        (theta₀ + (t : ℝ) * Δ)| ≤ Δ / (eta * (1 - lam))) := by
+        (theta₀ + (t : ℝ) * Δ)| ≤ Δ / (eta * (1 - lam))) ∧
+    (let B := OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace Bool
+     let idStack := composeResidualStack B []
+     let ρ₁ := idStack.applyState (PassThrough.boolDirac true)
+     let ρ₀ := idStack.applyState (PassThrough.boolDirac false)
+     B.baseDist ρ₁.val ρ₀.val = 1 ∧
+     ¬ Becoming.GuardHorizon.UniformPolicy (fun _ : OperationalSpace.State B => ())
+         (fun s (a : Bool) => s = idStack.applyState (PassThrough.boolDirac a))) := by
   have hRigid := (rigid_affect_freezes_under_context_drift eta theta₀
     (fun n => theta₀ + (n : ℝ) * Δ)).2 Δ hΔ.le
   have hDrift : ∀ t : ℕ,
@@ -343,7 +357,7 @@ theorem affective_recalibration_sharp_dichotomy
   have hRes := residual_affect_tracks_moving_context
     (R_track := Δ / (eta * (1 - lam))) hLamLt hEtaPos hStepLe hΔ.le
     (fun n => theta₀ + (n : ℝ) * Δ) hDrift theta₀
-  refine ⟨hRigid, ?_⟩
+  refine ⟨hRigid, ?_, passthrough_preserves_dist_yet_unaligned_ignores⟩
   intro t
   have hB := hRes.2.1 t
   have hZero : |theta₀ - (theta₀ + ((0 : ℕ) : ℝ) * Δ)| = 0 := by simp
@@ -387,12 +401,12 @@ theorem anytime_affective_alarm_false_positive_bound
 /-! ## §5. Unified Affective Phase-Diagram Master Synthesis -/
 
 /-- **Theorem 5.1 (`affective_phase_transitions_master_synthesis`):**
-Unified quantitative L2 synthesis collecting all four affective phase transitions in one theorem:
-(1) bistable trust/trauma hysteresis at `1/3 < 1/2 < 2/3`,
-(2) undamped escalation (`k₁ = k₂ = 2`, `k₁ * k₂ = 4 > 1`) vs. damped stability (`μ = 1/2`) and
-    saturated `zhigePush` containment,
-(3) rigid freeze (`λ = 1`) vs. bounded residual tracking tube (`λ = 1/2, η = 1`), and
-(4) passive avoidance blindness vs. active playful probing. -/
+Selected quantitative L2 synthesis collecting concrete witnesses from all four sections:
+(1) bistable trust/trauma tipping points `1/3` and `2/3`,
+(2) damped small-gain stability (`μ = 1/2`, `R = 4`) and saturated `zhigePush` box containment
+    (`[-2, 2]²`),
+(3) rigid freeze (`λ = 1`) vs. bounded residual tracking (`λ = 1/2, η = 1, Δ = 1`), and
+(4) passive avoidance `maxActionKL = 0` vs. strictly positive active probing KL. -/
 theorem affective_phase_transitions_master_synthesis :
     (tippingPoint benignTrustRegime = (1 : ℝ) / 3 ∧
      tippingPoint shockedTrustRegime = (2 : ℝ) / 3) ∧
@@ -428,10 +442,10 @@ theorem affective_phase_transitions_master_synthesis :
     (lam := 1 / 2) (eta := 1) (Δ := 1) (theta₀ := 0)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have hPlay := play_curiosity_probing_vs_passive_blindness
-  refine ⟨⟨hH.1, hH.2.1⟩, ⟨hD.2.1, hD.2.2⟩, ?_, ⟨hPlay.1.1, hPlay.2.1⟩⟩
+  refine ⟨⟨hH.1, hH.2.1⟩, ⟨hD.2.1, hD.2.2.1⟩, ?_, ⟨hPlay.1.1, hPlay.2.1⟩⟩
   intro t
   have h1 := hRec.1 t
-  have h2 := hRec.2 t
+  have h2 := hRec.2.1 t
   simp only [zero_add, mul_one] at h1 h2
   have hDiv : (1 : ℝ) / (1 * (1 - 1 / 2)) = 2 := by norm_num
   rw [hDiv] at h2

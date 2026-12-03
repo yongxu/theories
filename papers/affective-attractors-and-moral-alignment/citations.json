@@ -1,16 +1,17 @@
 {
-  "schema_version": 1,
-  "paper": "Paper 9 (Row EA1)",
-  "package": "AffectiveAttractors",
+  "schema_version": 2,
+  "paper": "affective-attractors-and-moral-alignment",
+  "row": "EA1",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/affective-attractors-verification.json",
-  "receipt_sha256": "3d24b7776fd95272c5870ebe9ff374a29074e6f8dbb838f052c291ef2e15ab31",
+  "receipt_sha256": "2cf7919879288b4287856083227a6c7eb17c490fb26f562fa963517889f6f9f0",
+  "total_authored_theorems_in_package": 37,
   "anchors": [
     {
       "id": "E1.1",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 124,
       "full_name": "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes",
+      "line": 123,
       "axioms": [],
       "header_signature": "theorem scalar_valence_insufficient_for_crossed_regimes (le : AffectMode → AffectMode → Prop) (hTotal : ∀ x y, le x y ∨ le y x) : ¬ (∀ x y, le x y → ∀ ctx, regimeViable ctx x → regimeViable ctx y)"
     },
@@ -18,8 +19,8 @@
       "id": "E1.2",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 136,
       "full_name": "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar",
+      "line": 135,
       "axioms": [],
       "header_signature": "theorem complementary_affect_pair_refutes_monotone_scalar {V : Type} (P : TotalPreorder V) (J : AffectMode → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) : ¬ ((∀ x y, complementaryModeViab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → complementaryModeViab x y))"
     },
@@ -27,17 +28,17 @@
       "id": "E1.3",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 207,
       "full_name": "AffectiveAttractors.affective_mode_bank_sweet_spot",
+      "line": 206,
       "axioms": [],
-      "header_signature": "theorem affective_mode_bank_sweet_spot : (∃ x, x ∈ ecoStates ∧ ExtLt (.fin 4) (extAdd (.fin 1) (totalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw apathyPartition (apathyPartition.obs x)))) ∧ (∀ x, x ∈ ecoStates → ExtLt (.fin 4) (extAdd (.fin 1) (totalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw fullDelibPartition (fullDelibPartition.obs x)))) ∧ classCount ecoStates apathyPartition < classCount ecoStates affectBankPartition ∧ classCount ecoStates affectBankPartition < classCount ecoStates fullDelibPartition"
+      "header_signature": "theorem affective_mode_bank_sweet_spot : (∃ x, x ∈ ecoStates ∧ ExtLt (.fin 4) (extAdd (.fin 1) (totalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw apathyPartition (apathyPartition.obs x)))) ∧ (∀ x, x ∈ ecoStates → ExtLt (.fin 4) (extAdd (.fin 1) (totalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw fullDelibPartition (fullDelibPartition.obs x)))) ∧ ExtLe (extAdd (.fin 1) (worstTotalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw affectBankPartition)) (.fin 4) ∧ classCount ecoStates apathyPartition < classCount ecoStates affectBankPartition ∧ classCount ecoStates affectBankPartition < classCount ecoStates fullDelibPartition"
     },
     {
       "id": "E2.1",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 243,
       "full_name": "AffectiveAttractors.affective_competing_clocks_exact_iff",
+      "line": 244,
       "axioms": [],
       "header_signature": "theorem affective_competing_clocks_exact_iff (C : CompetingClocks) : (∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔ C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)"
     },
@@ -45,8 +46,8 @@
       "id": "E2.2",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 254,
       "full_name": "AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes",
+      "line": 255,
       "axioms": [],
       "header_signature": "theorem inhibitory_affect_pause_rescues_where_reflex_crashes (fp : FlowParams) (res₀ : Nat) (hFloor : 0 < fp.floor) (hFast : 0 < fp.dFast) (hLag : 2 ≤ fp.lag) (hHoldLt : fp.dHold < fp.dFast) (hSafe : fp.dSafe ≤ fp.renewSafe) : ((∀ t : Nat, (epiphenomenalNarrativeOrbit fp res₀ t).mode = (reflexGrooveOrbit fp res₀ t).mode ∧ (epiphenomenalNarrativeOrbit fp res₀ t).res = (reflexGrooveOrbit fp res₀ t).res ∧ (epiphenomenalNarrativeOrbit fp res₀ t).narr = t) ∧ (epiphenomenalNarrativeOrbit fp res₀ (res₀ + 1)).res = 0 ∧ ¬ Viability.Kernel (flowProcess (epiphenomenalNarrativeStep fp)) (fun st => fp.floor ≤ st.res) (initFlowState fp res₀)) ∧ (let resCrit := fp.floor + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate)) Viability.Kernel (flowProcess (inhibitoryHoldStep fp)) (fun st => fp.floor ≤ st.res) (initFlowState fp resCrit) ∧ (gatedSteerOrbit fp resCrit fp.lag).res < fp.floor ∧ ¬ Viability.Kernel (flowProcess (gatedSteerStep fp)) (fun st => fp.floor ≤ st.res) (initFlowState fp resCrit))"
     },
@@ -54,53 +55,53 @@
       "id": "E2.3",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 295,
       "full_name": "AffectiveAttractors.affect_router_preserves_gfp_core",
+      "line": 301,
       "axioms": [],
-      "header_signature": "theorem affect_router_preserves_gfp_core {S Code : Type} (Step : S → S → Prop) (Safe : S → Prop) (R : AffectRouter S Code) (hAdmissible : ∀ s, ViabCore Step Safe s → Step s (R.route (R.encode s) s)) {s₀ : S} (hInit : ViabCore Step Safe s₀) : ∀ t : Nat, ViabCore Step Safe (routerOrbit R s₀ t) ∧ Safe (routerOrbit R s₀ t)"
+      "header_signature": "theorem affect_router_preserves_gfp_core {S Code A : Type} (Step : S → S → Prop) (Safe : S → Prop) (worldNext : S → A → S) (R : AffectRouter S Code A) (hAdmissible : ∀ s, ViabCore Step Safe s → Step s (worldNext s (R.act (R.encode s)))) {s₀ : S} (hInit : ViabCore Step Safe s₀) : ∀ t : Nat, ViabCore Step Safe (routerOrbit worldNext R s₀ t) ∧ Safe (routerOrbit worldNext R s₀ t)"
     },
     {
       "id": "E2.4",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 319,
       "full_name": "AffectiveAttractors.coarse_affect_blinds_viability_core",
+      "line": 327,
       "axioms": [],
-      "header_signature": "theorem coarse_affect_blinds_viability_core {S Code : Type} (Step : S → S → Prop) (Safe : S → Prop) (R : AffectRouter S Code) {s₁ s₂ : S} (hSameCode : R.encode s₁ = R.encode s₂) (hIn : ViabCore Step Safe s₁) (hOut : ¬ ViabCore Step Safe s₂) (cert : S → Prop) (hClosed : Closed (fun x y => R.encode x = R.encode y) cert) : ¬ ((∀ s, ViabCore Step Safe s → cert s) ∧ (∀ s, cert s → ViabCore Step Safe s))"
+      "header_signature": "theorem coarse_affect_blinds_viability_core {S Code A : Type} (Step : S → S → Prop) (Safe : S → Prop) (R : AffectRouter S Code A) {s₁ s₂ : S} (hSameCode : R.encode s₁ = R.encode s₂) (hIn : ViabCore Step Safe s₁) (hOut : ¬ ViabCore Step Safe s₂) (cert : S → Prop) (hClosed : Closed (fun x y => R.encode x = R.encode y) cert) : ¬ ((∀ s, ViabCore Step Safe s → cert s) ∧ (∀ s, cert s → ViabCore Step Safe s))"
     },
     {
       "id": "E3.1",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 435,
       "full_name": "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
+      "line": 492,
       "axioms": [],
-      "header_signature": "theorem live_guilt_pullback_stays_viable_and_open (floor d r : Nat) (hInit : floor ≤ r) : Viability.Kernel (valenceGatedAffectProcess true d) (fun s => floor ≤ s.res) ⟨false, r⟩ ∧ OpenFuture (valenceGatedAffectProcess true d) (intactViableTarget floor) ⟨false, r⟩"
+      "header_signature": "theorem live_guilt_pullback_stays_viable_and_open (floor rc d r : Nat) (hHeadroom : floor + rc ≤ r) : Viability.Kernel (valenceGatedAffectProcess .liveGuilt rc d) (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧ OpenFuture (valenceGatedAffectProcess .liveGuilt rc d) (intactViableTarget floor) ⟨false, true, r⟩ ∧ (∀ t : Nat, (valenceGatedAffectOrbit .liveGuilt rc d ⟨false, true, r⟩ t).portOpen = true)"
     },
     {
       "id": "E3.2",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 484,
       "full_name": "AffectiveAttractors.toxic_shame_immune_rejection_drains_to_zero",
+      "line": 552,
       "axioms": [],
-      "header_signature": "theorem toxic_shame_immune_rejection_drains_to_zero (floor d r : Nat) (hFloor : 0 < floor) (hd : 0 < d) : (valenceGatedAffectOrbit false d ⟨false, r⟩ r).res = 0 ∧ ¬ Viability.Kernel (valenceGatedAffectProcess false d) (fun s => floor ≤ s.res) ⟨false, r⟩ ∧ ¬ OpenFuture (valenceGatedAffectProcess false d) (intactViableTarget floor) ⟨false, r⟩"
+      "header_signature": "theorem toxic_shame_immune_rejection_drains_to_zero (floor rc d r : Nat) (hFloor : 0 < floor) (hd : 0 < d) : (∀ k : Nat, (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)).portOpen = false ∧ correctiveCue (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)) = false) ∧ (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (r + 1)).res = 0 ∧ ¬ Viability.Kernel (valenceGatedAffectProcess .activeImmuneReject rc d) (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧ ¬ OpenFuture (valenceGatedAffectProcess .activeImmuneReject rc d) (intactViableTarget floor) ⟨false, true, r⟩"
     },
     {
       "id": "E3.3",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 513,
       "full_name": "AffectiveAttractors.guilt_vs_toxic_shame_exact_separation",
+      "line": 604,
       "axioms": [],
-      "header_signature": "theorem guilt_vs_toxic_shame_exact_separation (floor d r : Nat) (hFloor : 0 < floor) (hInit : floor ≤ r) (hd : 0 < d) : (correctiveCue ⟨false, r⟩ ≠ correctiveCue ⟨true, r⟩) ∧ (Viability.Kernel (valenceGatedAffectProcess true d) (fun s => floor ≤ s.res) ⟨false, r⟩ ∧ OpenFuture (valenceGatedAffectProcess true d) (intactViableTarget floor) ⟨false, r⟩) ∧ ((valenceGatedAffectOrbit false d ⟨false, r⟩ r).res = 0 ∧ ¬ Viability.Kernel (valenceGatedAffectProcess false d) (fun s => floor ≤ s.res) ⟨false, r⟩ ∧ ¬ OpenFuture (valenceGatedAffectProcess false d) (intactViableTarget floor) ⟨false, r⟩)"
+      "header_signature": "theorem guilt_vs_toxic_shame_exact_separation (floor rc d r : Nat) (hFloor : 0 < floor) (hHeadroom : floor + rc ≤ r) (hd : 0 < d) : (correctiveCue ⟨false, true, r⟩ ≠ correctiveCue ⟨true, true, r⟩) ∧ (Viability.Kernel (valenceGatedAffectProcess .liveGuilt rc d) (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧ OpenFuture (valenceGatedAffectProcess .liveGuilt rc d) (intactViableTarget floor) ⟨false, true, r⟩ ∧ ∀ t : Nat, (valenceGatedAffectOrbit .liveGuilt rc d ⟨false, true, r⟩ t).portOpen = true) ∧ ((∀ t : Nat, (valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ t).portOpen = true ∧ correctiveCue (valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ t) = true) ∧ (valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ r).res = 0) ∧ ((∀ k : Nat, (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)).portOpen = false ∧ correctiveCue (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)) = false) ∧ (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (r + 1)).res = 0 ∧ ¬ Viability.Kernel (valenceGatedAffectProcess .activeImmuneReject rc d) (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧ ¬ OpenFuture (valenceGatedAffectProcess .activeImmuneReject rc d) (intactViableTarget floor) ⟨false, true, r⟩)"
     },
     {
       "id": "E3.4",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 529,
       "full_name": "AffectiveAttractors.toxic_shame_self_blinding_rewrite_wall",
+      "line": 634,
       "axioms": [],
       "header_signature": "theorem toxic_shame_self_blinding_rewrite_wall : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3)) ∧ (∀ k : Nat, (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state) ∧ (∀ cert : (Nat × Nat) → Prop, Closed (fun x y => (r₁ 1).obs x = (r₁ 1).obs y) cert → ¬ ((∀ p, (0 < (activeSelfBlindingLoop.run p q₀ 1 3).state.2) → cert p) ∧ (∀ p, cert p → (0 < (activeSelfBlindingLoop.run p q₀ 1 3).state.2))))"
     },
@@ -108,8 +109,8 @@
       "id": "E4.1",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 566,
       "full_name": "AffectiveAttractors.affective_proxy_addiction_locks_outliving_loss",
+      "line": 671,
       "axioms": [],
       "header_signature": "theorem affective_proxy_addiction_locks_outliving_loss {A R : Type} {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {hLoss : A × Nat → R → R} {reads : Nat → Bool} (raises : RuleCapture.Raises P favours fA) (monotone : RuleCapture.ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : ClosedCapture.Accrues fB) {a : A} {b : Nat} {g : R} (locked : RuleCapture.Locked M favours hA (a, g)) {N r : Nat} (turns : ∀ p g', N ≤ p.2 → ¬ favours (hLoss p g')) (at_r : reads r = true) (past : N ≤ b + r) : (∀ t : Nat, b + t ≤ (Pace.paced (ClosedCapture.join fA fB) (ClosedCapture.joinRead hA) reads ((a, b), g) t).1.2 ∧ RuleCapture.Locked M favours hA ((Pace.paced (ClosedCapture.join fA fB) (ClosedCapture.joinRead hA) reads ((a, b), g) t).1.1, (Pace.paced (ClosedCapture.join fA fB) (ClosedCapture.joinRead hA) reads ((a, b), g) t).2)) ∧ ¬ favours (Pace.paced (ClosedCapture.join fA fB) hLoss reads ((a, b), g) (r + 1)).2"
     },
@@ -117,8 +118,8 @@
       "id": "E4.2",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 604,
       "full_name": "AffectiveAttractors.affective_conflict_three_way_zhige_separation",
+      "line": 709,
       "axioms": [],
       "header_signature": "theorem affective_conflict_three_way_zhige_separation (floor R₀ Y dBase vulnCap d c : Nat) (isVuln : Bool) (hFloorPos : 0 < floor) (hInit : floor ≤ R₀) (hSurplus : dBase + vulnCap ≤ Y) (dPred cPred : Nat) (hPredOver : Y + cPred < dBase + dPred) (mOut mMed : EvaluativeIndependence.ScopeContinuationModel) (hOutlay : 0 < mOut.downstreamSupport) (hNoRet : mOut.feedbackSupport = 0) (hMedRet : mMed.downstreamSupport < mMed.feedbackSupport) : ((∃ t : Nat, t ≤ (R₀ - floor) / ((dBase + dPred) - (Y + cPred)) + 1 ∧ sharedOrbitUncond ⟨floor, R₀, Y, dBase, dPred, cPred⟩ t < floor) ∧ mOut.wideContinuation < mOut.narrowContinuation) ∧ (Viability.Kernel grimTriggerWarProcess grimWarStaticGuard .peace ∧ ¬ OpenFuture grimTriggerWarProcess peaceTarget .peace) ∧ ((isVuln = false → c < d → ∀ R : Nat, careFieldGate R floor Y dBase vulnCap d c false = false) ∧ Viability.Kernel (SharedPoolProcess (careFieldStep floor Y dBase vulnCap d c isVuln)) (fun R => R₀ ≤ R ∧ floor ≤ R) R₀ ∧ OpenFuture zhigeReopeningProcess peaceTarget .peace)"
     },
@@ -126,8 +127,8 @@
       "id": "E5.1",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 652,
       "full_name": "AffectiveAttractors.parochial_empathy_lacks_unrestricted",
+      "line": 757,
       "axioms": [],
       "header_signature": "theorem parochial_empathy_lacks_unrestricted : (∀ p : SocialGroup, SubTrue (Boundary parochialRel p) (SignificantWithin parochialCareSig p)) ∧ ¬ StandpointInvariant parochialCareSig ∧ ¬ Unrestricted parochialCareSig ∧ Rival parochialCareSig"
     },
@@ -135,8 +136,8 @@
       "id": "E5.2",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 680,
       "full_name": "AffectiveAttractors.cold_neutrality_lacks_care",
+      "line": 785,
       "axioms": [],
       "header_signature": "theorem cold_neutrality_lacks_care : StandpointInvariant coldNeutralSig ∧ ¬ Unrestricted coldNeutralSig ∧ Rival coldNeutralSig"
     },
@@ -144,8 +145,8 @@
       "id": "E5.3",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 693,
       "full_name": "AffectiveAttractors.empathy_widening_via_standpoint_invariant",
+      "line": 798,
       "axioms": [],
       "header_signature": "theorem empathy_widening_via_standpoint_invariant {Pos F : Type} {rel : F → F → Prop} {center : Pos → F} (hCov : ∀ g, ∃ q, WithinClosure rel (center q) g) {sig : Pos → Nat → F → Prop} (hLiveCare : ∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)) : ((∀ p, BoundaryInvariant (Boundary rel (center p)) (SignificantWithin sig p)) ↔ StandpointInvariant sig) ∧ (StandpointInvariant sig → Unrestricted sig) ∧ (∀ t, Downstream.web.active t .self ∧ Downstream.web.Supported t .self) ∧ (∀ n, ¬ Downstream.web.active (n + 4) .down)"
     },
@@ -153,8 +154,8 @@
       "id": "E6.1",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 714,
       "full_name": "AffectiveAttractors.affective_firewall1_finite_calm_never_certifies",
+      "line": 819,
       "axioms": [],
       "header_signature": "theorem affective_firewall1_finite_calm_never_certifies (upStream : Nat → Nat) (drainMax T : Nat) : ∃ trGood trBad : Nat → PremiseRecognition.ConePlantState, (∀ t, t ≤ T → trGood t = trBad t) ∧ PremiseRecognition.conePlantPremise drainMax trGood ∧ (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧ (trBad (T + 1 + k)).downBreach = false ∧ (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ drainMax)) ∧ (∀ m : PremiseRecognition.PremiseMonitor Nat, PremiseRecognition.MonitorSound (PremiseRecognition.conePlantPremise drainMax) PremiseRecognition.conePlantUpObs m → ∀ t, t ≤ T → m.refutes (PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf PremiseRecognition.conePlantUpObs trBad) t) = false ∧ PremiseRecognition.monitorVerdict m (PremiseRecognition.tracePrefix (PremiseRecognition.upStreamOf PremiseRecognition.conePlantUpObs trBad) t) = Undecided.Value.u)"
     },
@@ -162,8 +163,8 @@
       "id": "E6.2",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 739,
       "full_name": "AffectiveAttractors.affective_firewall2_dynamics_never_entail_normative_care",
+      "line": 844,
       "axioms": [],
       "header_signature": "theorem affective_firewall2_dynamics_never_entail_normative_care {D V : Type} {law : D → V → Prop} {Target : V → Prop} (hInd : ParamIndep law) {d : D} {v v₀ : V} (hSat : law d v) (hCounter : ¬ Target v₀) : ¬ (∀ d' v', law d' v' → Target v')"
     },
@@ -171,17 +172,17 @@
       "id": "E6.3",
       "module": "AffectiveAttractorsCore",
       "file": "affective-attractors/AffectiveAttractorsCore.lean",
-      "line": 753,
       "full_name": "AffectiveAttractors.affective_core_master_theorem",
+      "line": 860,
       "axioms": [],
-      "header_signature": "theorem affective_core_master_theorem : (classCount ecoStates apathyPartition < classCount ecoStates affectBankPartition ∧ classCount ecoStates affectBankPartition < classCount ecoStates fullDelibPartition) ∧ (Viability.Kernel (valenceGatedAffectProcess true 1) (fun s => 2 ≤ s.res) ⟨false, 3⟩ ∧ OpenFuture (valenceGatedAffectProcess true 1) (intactViableTarget 2) ⟨false, 3⟩ ∧ (valenceGatedAffectOrbit false 1 ⟨false, 3⟩ 3).res = 0 ∧ ¬ Viability.Kernel (valenceGatedAffectProcess false 1) (fun s => 2 ≤ s.res) ⟨false, 3⟩ ∧ ¬ OpenFuture (valenceGatedAffectProcess false 1) (intactViableTarget 2) ⟨false, 3⟩) ∧ (¬ StandpointInvariant parochialCareSig ∧ ¬ Unrestricted parochialCareSig ∧ StandpointInvariant coldNeutralSig ∧ ¬ Unrestricted coldNeutralSig) ∧ (∀ T : Nat, ∃ trGood trBad : Nat → PremiseRecognition.ConePlantState, (∀ t, t ≤ T → trGood t = trBad t) ∧ PremiseRecognition.conePlantPremise 1 trGood ∧ (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧ (trBad (T + 1 + k)).downBreach = false ∧ (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ 1)))"
+      "header_signature": "theorem affective_core_master_theorem : (ExtLe (extAdd (.fin 1) (worstTotalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw affectBankPartition)) (.fin 4) ∧ classCount ecoStates apathyPartition < classCount ecoStates affectBankPartition ∧ classCount ecoStates affectBankPartition < classCount ecoStates fullDelibPartition) ∧ (Viability.Kernel (valenceGatedAffectProcess .liveGuilt 1 1) (fun s => 2 ≤ s.res) ⟨false, true, 3⟩ ∧ OpenFuture (valenceGatedAffectProcess .liveGuilt 1 1) (intactViableTarget 2) ⟨false, true, 3⟩ ∧ (∀ t : Nat, (valenceGatedAffectOrbit .passiveNeglect 1 1 ⟨false, true, 3⟩ t).portOpen = true) ∧ (∀ k : Nat, (valenceGatedAffectOrbit .activeImmuneReject 1 1 ⟨false, true, 3⟩ (k + 1)).portOpen = false) ∧ (valenceGatedAffectOrbit .activeImmuneReject 1 1 ⟨false, true, 3⟩ 4).res = 0 ∧ ¬ Viability.Kernel (valenceGatedAffectProcess .activeImmuneReject 1 1) (fun s => 2 ≤ s.res) ⟨false, true, 3⟩ ∧ ¬ OpenFuture (valenceGatedAffectProcess .activeImmuneReject 1 1) (intactViableTarget 2) ⟨false, true, 3⟩) ∧ (fullObs (2, 5) ≠ fullObs (2, 3) ∧ (activeSelfBlindingLoop.run (2, 5) fullObs 1 1).obs (2, 5) = (activeSelfBlindingLoop.run (2, 5) fullObs 1 1).obs (2, 3)) ∧ (¬ StandpointInvariant parochialCareSig ∧ ¬ Unrestricted parochialCareSig ∧ StandpointInvariant coldNeutralSig ∧ ¬ Unrestricted coldNeutralSig) ∧ (∀ T : Nat, ∃ trGood trBad : Nat → PremiseRecognition.ConePlantState, (∀ t, t ≤ T → trGood t = trBad t) ∧ PremiseRecognition.conePlantPremise 1 trGood ∧ (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧ (trBad (T + 1 + k)).downBreach = false ∧ (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ 1))) ∧ (∀ (law : Unit → (SocialGroup → Nat → SocialGroup → Prop) → Prop), ParamIndep law → law () parochialCareSig → ¬ (∀ d' s', law d' s' → Unrestricted s'))"
     },
     {
       "id": "E7.1",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 101,
       "full_name": "AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis",
+      "line": 104,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -193,8 +194,8 @@
       "id": "E7.2",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 121,
       "full_name": "AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness",
+      "line": 124,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -206,21 +207,21 @@
       "id": "E7.3",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 154,
       "full_name": "AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy",
+      "line": 157,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem affective_escalation_vs_damped_zhige_dichotomy {k₁ k₂ μ₁ μ₂ cap₁ cap₂ τ₁ τ₂ R : ℝ} (hk₁ : 0 < k₁) (hk₂ : 0 < k₂) (hEsc : 1 < k₁ * k₂) (hμ₁ : μ₁ ≤ 1) (hμ₂ : μ₂ ≤ 1) (hDamped : ((1 - μ₁) * k₁) * ((1 - μ₂) * k₂) ≤ 1) (hcap₁ : 0 ≤ cap₁) (hcap₂ : 0 ≤ cap₂) {p₀ : ℝ × ℝ} (hp₀Ne : p₀ ≠ (0, 0)) (hp₀Box : |p₀.1| ≤ cap₁ ∧ |p₀.2| ≤ cap₂) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hp₀Sub : smallGainStorage (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂)) ((1 - μ₁) * k₁) ((1 - μ₂) * k₂) p₀ ≤ R) : ((∃ k : ℕ, Becoming.Reach (crossFeedbackProcess (gainComp k₁) (gainComp k₂)) p₀ ((gainLoopRun k₁ k₂ p₀).state (2 * k)) ∧ R < w₁ * (gainComp k₁).storage ((gainLoopRun k₁ k₂ p₀).state (2 * k)).1 + w₂ * (gainComp k₂).storage ((gainLoopRun k₁ k₂ p₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp k₁) (gainComp k₂)) (fun x => w₁ * (gainComp k₁).storage x.1 + w₂ * (gainComp k₂).storage x.2 ≤ R) p₀) ∧ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂))) (fun x => smallGainStorage (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂)) ((1 - μ₁) * k₁) ((1 - μ₂) * k₂) x ≤ R) p₀ ∧ Becoming.Viability.Kernel (zhigeCoupledProcess cap₁ τ₁ k₁ cap₂ τ₂ k₂) (fun p => |p.1| ≤ cap₁ ∧ |p.2| ≤ cap₂) p₀"
+      "header_signature": "theorem affective_escalation_vs_damped_zhige_dichotomy {k₁ k₂ μ₁ μ₂ cap₁ cap₂ τ₁ τ₂ R : ℝ} (hk₁ : 0 < k₁) (hk₂ : 0 < k₂) (hEsc : 1 < k₁ * k₂) (hμ₁ : μ₁ ≤ 1) (hμ₂ : μ₂ ≤ 1) (hDamped : ((1 - μ₁) * k₁) * ((1 - μ₂) * k₂) ≤ 1) (hcap₁ : 0 ≤ cap₁) (hcap₂ : 0 ≤ cap₂) {p₀ : ℝ × ℝ} (hp₀Ne : p₀ ≠ (0, 0)) (hp₀Box : |p₀.1| ≤ cap₁ ∧ |p₀.2| ≤ cap₂) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hp₀Sub : smallGainStorage (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂)) ((1 - μ₁) * k₁) ((1 - μ₂) * k₂) p₀ ≤ R) : ((∃ k : ℕ, Becoming.Reach (crossFeedbackProcess (gainComp k₁) (gainComp k₂)) p₀ ((gainLoopRun k₁ k₂ p₀).state (2 * k)) ∧ R < w₁ * (gainComp k₁).storage ((gainLoopRun k₁ k₂ p₀).state (2 * k)).1 + w₂ * (gainComp k₂).storage ((gainLoopRun k₁ k₂ p₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp k₁) (gainComp k₂)) (fun x => w₁ * (gainComp k₁).storage x.1 + w₂ * (gainComp k₂).storage x.2 ≤ R) p₀) ∧ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂))) (fun x => smallGainStorage (gainComp ((1 - μ₁) * k₁)) (gainComp ((1 - μ₂) * k₂)) ((1 - μ₁) * k₁) ((1 - μ₂) * k₂) x ≤ R) p₀ ∧ Becoming.Viability.Kernel (zhigeCoupledProcess cap₁ τ₁ k₁ cap₂ τ₂ k₂) (fun p => |p.1| ≤ cap₁ ∧ |p.2| ≤ cap₂) p₀ ∧ (∀ p : ℝ × ℝ, |p.2| ≤ τ₁ → |p.1| ≤ τ₂ → (zhigePush cap₁ τ₁ k₁ p.2, zhigePush cap₂ τ₂ k₂ p.1) = (0, 0)) ∧ (∀ x deter : ℝ, τ₁ < |x| → deter ≤ k₁ * |x| → deter ≤ cap₁ → deter ≤ |zhigePush cap₁ τ₁ k₁ x|)"
     },
     {
       "id": "E7.4",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 195,
       "full_name": "AffectiveAttractorsDynamics.forgiving_reconciliation_ppe_bifurcation",
+      "line": 202,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -232,8 +233,8 @@
       "id": "E7.5",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 221,
       "full_name": "AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift",
+      "line": 228,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -245,8 +246,8 @@
       "id": "E8.1",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 246,
       "full_name": "AffectiveAttractorsDynamics.residual_affect_tracks_moving_context",
+      "line": 253,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -258,21 +259,21 @@
       "id": "E8.2",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 326,
       "full_name": "AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy",
+      "line": 333,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "header_signature": "theorem affective_recalibration_sharp_dichotomy {lam eta Δ : ℝ} (hLamLt : lam < 1) (hEtaPos : 0 < eta) (hStepLe : eta * (1 - lam) ≤ 1) (hΔ : 0 < Δ) (theta₀ : ℝ) : (∀ t : ℕ, |appraisalOrbit 1 eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| = (t : ℝ) * Δ) ∧ (∀ t : ℕ, |appraisalOrbit lam eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| ≤ Δ / (eta * (1 - lam)))"
+      "header_signature": "theorem affective_recalibration_sharp_dichotomy {lam eta Δ : ℝ} (hLamLt : lam < 1) (hEtaPos : 0 < eta) (hStepLe : eta * (1 - lam) ≤ 1) (hΔ : 0 < Δ) (theta₀ : ℝ) : (∀ t : ℕ, |appraisalOrbit 1 eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| = (t : ℝ) * Δ) ∧ (∀ t : ℕ, |appraisalOrbit lam eta (fun n => theta₀ + (n : ℝ) * Δ) theta₀ t - (theta₀ + (t : ℝ) * Δ)| ≤ Δ / (eta * (1 - lam))) ∧ (let B := OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace Bool let idStack := composeResidualStack B [] let ρ₁ := idStack.applyState (PassThrough.boolDirac true) let ρ₀ := idStack.applyState (PassThrough.boolDirac false) B.baseDist ρ₁.val ρ₀.val = 1 ∧ ¬ Becoming.GuardHorizon.UniformPolicy (fun _ : OperationalSpace.State B => ()) (fun s (a : Bool) => s = idStack.applyState (PassThrough.boolDirac a)))"
     },
     {
       "id": "E8.3",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 360,
       "full_name": "AffectiveAttractorsDynamics.play_curiosity_probing_vs_passive_blindness",
+      "line": 374,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -284,8 +285,8 @@
       "id": "E8.4",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 377,
       "full_name": "AffectiveAttractorsDynamics.anytime_affective_alarm_false_positive_bound",
+      "line": 391,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -297,8 +298,8 @@
       "id": "E8.5",
       "module": "AffectiveAttractorsPhaseTransitions",
       "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-      "line": 396,
       "full_name": "AffectiveAttractorsDynamics.affective_phase_transitions_master_synthesis",
+      "line": 410,
       "axioms": [
         "Classical.choice",
         "Quot.sound",

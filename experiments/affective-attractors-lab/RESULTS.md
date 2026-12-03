@@ -3,8 +3,9 @@
 - **UTC:** `20261202T235814.978785Z`
 - **Frozen spec SHA-256:** `aca837fb58e6c68e40064bf4428a5ffcb3292ed807a19da955896fff2d956201`
 - **Held-out scale:** `1360` episodes (`N = 80` CRN seeds/arm across `17` arms / `4` regimes + `4` explicit failure walls)
-- **Pre-registered criteria matched:** **`9/10`**
+- **Pre-registered criteria matched:** **`9/10`** (`8/9` behavioral/wall criteria + `1/1` software firewall contract `H-A4-3` auditing `14` collapse-bearing streams across `A1, A2, A3b, A4`, omitting the `3` non-collapse `A3a` hysteresis arms)
 - **`tools/daoli.py audit-trajectory` lock:** **`NEVER_CERTIFIED_BY_FINITE_LOGS`** (see [`daoli_audit.json`](daoli_audit.json))
+- **Chronology & post-hoc controls:** Historical `v1.0.0` (`90758b9ec5`) aborted at the `tools/daoli.py` JSON adapter before producing held-out outputs; historical `v1.1.0` (`ab868f42b2` → `cac51d120d`, `7/10`) is preserved verbatim in [`RESULTS-v1.1-historical.md`](RESULTS-v1.1-historical.md); non-pre-registered post-hoc attribution & decoupling diagnostics (A1 exact `-0.136/step` drift, A2 sensitivity vs. specificity split, A3b damping vs. cap split, A4 2×2 detector × schedule matrix, H0-conditional FPR `0/40` vs. early-H1 alarms `0/40`, and `2,000`-trial Monte Carlo null check of the production proper-prior change-point Ville mixture) stand in [`POSTHOC-DIAGNOSTICS.md`](POSTHOC-DIAGNOSTICS.md).
 
 | ID | Type | Verdict | Key Held-Out Metrics |
 |---|---|---|---|
@@ -19,4 +20,4 @@
 | `H-A4-2` | `WALL_CONFIRMED_FAIL` | **WALL_CONFIRMED_FAIL** | `WALL_A4_RecklessOverProbing_collapse=1.0`, `p_vs_play=1.6543612251060553e-24` |
 | `H-A4-3` | `FIREWALL_LOCK` | **PASS** | `overall_certification=NEVER_CERTIFIED_BY_FINITE_LOGS`, `stream_count=14` |
 
-> **Rule 2 Scope Discipline:** Synthetic Stratum-2 mechanism stress lab verifying dynamical consistency, single-parameter separations, and failure walls on pre-registered CRN seeds. It does not substitute for empirical neuroscience or comparative ethology, and finite passing traces never certify eternal premise satisfaction (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
+> **Rule 2 Scope Discipline:** Synthetic Stratum-2 mechanism stress lab verifying dynamical consistency, mechanistic separations, and failure walls on pre-registered CRN seeds (with post-hoc decoupling in [`POSTHOC-DIAGNOSTICS.md`](POSTHOC-DIAGNOSTICS.md)). It does not substitute for empirical neuroscience or comparative ethology, and finite passing traces never certify eternal premise satisfaction (`NEVER_CERTIFIED_BY_FINITE_LOGS`).

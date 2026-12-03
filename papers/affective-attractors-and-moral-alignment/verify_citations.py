@@ -9,10 +9,15 @@ Verifies all 29 anchored theorems cited in `paper-zh.md` against:
    `AffectiveAttractorsPhaseTransitions` `authored_union_axioms ⊆ STANDARD_AXIOMS`,
    and live SHA-256 of both `.lean` source files;
 2. Live `.lean` sources: exact unique declaration kind, exact 1-based line number,
-   complete untruncated normalized `header_signature` (up to top-level `:=` / `where`,
-   never stopping at blank lines or nested `let ... :=`), and zero `sorry`/`admit`/`axiom`;
+   complete untruncated normalized `header_signature` (up to top-level `:=`, skipping nested
+   `let ... :=`), and zero `sorry`/`admit`/`axiom`;
 3. `paper-zh.md`: exact 29 unique IDs (`E1.1`–`E8.5`) & 29 unique theorem names matching
-   `citations.json` and the §8 Audit Table 1-to-1, plus exact file/line links.
+   `citations.json` and the §8 Audit Table 1-to-1, exact target `.lean` filename + line anchor
+   matching `entry["file"]`, and existence of linked companion files (`README.md`,
+   `companion/REFEREE-AUDIT-LOG.md`).
+
+Supports both `--strict-lines` (default) and `--gate` (`papers/verify_collection.py` compatible;
+emits `"citations_verified"` in JSON stdout).
 """
 from __future__ import annotations
 
@@ -180,15 +185,17 @@ def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
     return rows
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict-lines", action="store_true", default=True)
-    args = ap.parse_args()
-    _ = args
+    ap.add_argument("--gate", action="store_true", default=False)
+    _args = ap.parse_args(argv)
 
     require(RECEIPT_PATH.exists(), f"Missing receipt {RECEIPT_PATH}")
     require(CITATIONS_PATH.exists(), f"Missing citations {CITATIONS_PATH}")
     require(PAPER_PATH.exists(), f"Missing paper {PAPER_PATH}")
+    require((HERE / "README.md").exists(), "Missing README.md")
+    require((HERE / "companion/REFEREE-AUDIT-LOG.md").exists(), "Missing companion/REFEREE-AUDIT-LOG.md")
 
     receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
     require(receipt.get("status") == "passed", "Receipt status != passed")
@@ -204,7 +211,6 @@ def main() -> int:
         f"PhaseTransitions non-standard axioms: {phase_mod['authored_union_axioms']}",
     )
 
-    # Verify live SHA-256 of both Lean sources
     sources: dict[str, str] = {}
     for mod_key, mod_info in receipt["modules"].items():
         fpath = LEAN_DIR / Path(mod_info["file"]).name
@@ -269,13 +275,18 @@ def main() -> int:
         require(row["line"] == int(entry["line"]), f"§8 line mismatch for {cid}: {row['line']} != {entry['line']}")
         expected_ax_tag = "[]" if entry["axioms"] == [] else "Std 3"
         require(row["ax_label"] == expected_ax_tag, f"§8 axiom label mismatch for {cid}: {row['ax_label']} != {expected_ax_tag}")
-        # Verify linked target file exists relative to paper directory
         rel_target = row["link_href"].split("#", 1)[0]
-        require((HERE / rel_target).exists(), f"Broken §8 link target in {cid}: {rel_target}")
+        resolved_target = (HERE / rel_target).resolve()
+        expected_target = (LEAN_DIR / Path(entry["file"]).name).resolve()
+        require(
+            resolved_target == expected_target,
+            f"§8 target file mismatch for {cid}: {resolved_target} != {expected_target}",
+        )
 
     print(json.dumps({
         "status": "passed",
         "python_optimize": not __debug__,
+        "citations_verified": len(entries),
         "verified_anchors": len(entries),
         "zero_axiom_anchors": sum(1 for e in entries if e["axioms"] == []),
         "mathlib_std3_anchors": sum(1 for e in entries if e["axioms"] != []),

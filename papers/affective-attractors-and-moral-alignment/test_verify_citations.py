@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Negative tamper tests for Paper 9's `verify_citations.py` (`-O`-safe, zero bare `assert`)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import verify_citations as vc  # noqa: E402
+
+
+class TestVerifyCitations(unittest.TestCase):
+    def test_1_comment_stripper_handles_nested_and_line_comments(self) -> None:
+        src = "/- outer /- inner -/ outer -/\n-- line /-\ntheorem ok : True := trivial\n"
+        cleaned = vc.strip_lean_comments(src)
+        self.assertIn("theorem ok", cleaned)
+        self.assertNotIn("inner", cleaned)
+
+    def test_2_extract_header_ignores_nested_let_assign(self) -> None:
+        src = "theorem foo :\n  let x := 1\n  x = 1 := rfl\n"
+        sig = vc.extract_complete_header_signature(src, 1)
+        self.assertEqual(sig, "theorem foo : let x := 1 x = 1")
+
+    def test_3_parse_paper_table_catches_duplicate_id(self) -> None:
+        dup = (
+            "| `E1.1` | `A.b` | `[]` | [f#L1](f#L1) | desc |\n"
+            "| `E1.1` | `A.b` | `[]` | [f#L1](f#L1) | desc |\n"
+        )
+        with self.assertRaises(RuntimeError):
+            vc.parse_paper_audit_table(dup)
+
+    def test_4_live_paper_passes_strict_lines(self) -> None:
+        rc = vc.main(["--strict-lines"])
+        self.assertEqual(rc, 0)
+        cits = json.loads((HERE / "citations.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cits["anchors"]), 29)
+
+
+if __name__ == "__main__":
+    unittest.main()

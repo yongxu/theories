@@ -4,17 +4,19 @@ and `AffectiveAttractorsPhaseTransitions.lean` (L2, standard Mathlib).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
-1. Stateful lexical comment & string stripper (`/- /- ... -/ -/`, `-- ...`, `"..."`).
+1. Stateful lexical comment & string stripper (`/- /- ... -/ -/`, `-- ...`, `"..."`, preserving newlines).
 2. Forbidden-token & multi-line import scanner (no `sorry`, `admit`, `axiom`, `unsafe`,
-   `implemented_by`, `extern`, `native_decide`, `skipKernelTC`, `opaque`, `partial`;
-   no `Mathlib` / `QuantumOperatorLayer` / `UniversalKernel` in Core).
+   `implemented_by`, `extern`, `native_decide`, `skipKernelTC`, `opaque`, `partial`).
 3. Unmodified `.olean` compilation under `leanprover/lean4:v4.30.0-rc2` (0 errors, 0 warnings).
 4. Full Lean kernel `Environment` audit via `Lean.collectAxioms`, `env.getModuleIdxFor?`,
-   `env.header.moduleData`, `Lean.isExtern`, `Lean.Compiler.getImplementedBy?`, `isUnsafe`,
-   and inductive-parent ownership across EVERY constant in each module.
-5. Frozen-path integrity check against `main` (`Becoming/Kernel/*`, `OperationalSpace/*`,
-   `QuantumOperatorLayer/*`, `lakefile.toml`).
+   **transitive** `env.header.moduleData` BFS check (forbidding `Mathlib`/`QuantumOperatorLayer`/
+   `UniversalKernel` anywhere in Core's transitive import closure!), `Lean.isExtern`,
+   `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict inductive-parent / internal-splitter
+   compiler-helper classification (never granting helper allowance solely from missing decl range).
+5. Frozen-path integrity check against `main` (handling git rename lines cleanly).
 6. Execution of `test_affective_attractors_tampers.py` under `-O` unless `--skip-tampers` is passed.
+7. Supports `--check-only` to validate live sources against the committed receipt WITHOUT overwriting
+   `utc` (keeping `verify_citations.py`'s `receipt_sha256` invariant intact across reproduction runs).
 """
 from __future__ import annotations
 
@@ -84,6 +86,8 @@ COMPILER_SUFFIXES = (
     ".eq_def",
 )
 
+INTERNAL_SPLITTER_MARKERS = ("._match_", ".match_", "._proof_", "._simp_", ".eq_def", ".eq_")
+
 EXPECTED_CORE_THEOREMS = frozenset({
     "AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes",
     "AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar",
@@ -95,7 +99,9 @@ EXPECTED_CORE_THEOREMS = frozenset({
     "AffectiveAttractors.valence_orbit_shift",
     "AffectiveAttractors.reach_valence_iff_orbit",
     "AffectiveAttractors.live_guilt_orbit_succ",
-    "AffectiveAttractors.toxic_shame_orbit_false",
+    "AffectiveAttractors.passive_neglect_orbit_false",
+    "AffectiveAttractors.toxic_shame_orbit_succ",
+    "AffectiveAttractors.le_sub_of_add_le_constructive",
     "AffectiveAttractors.live_guilt_pullback_stays_viable_and_open",
     "AffectiveAttractors.sub_eq_zero_of_le_constructive",
     "AffectiveAttractors.sub_mul_eq_zero_of_pos",
@@ -136,7 +142,7 @@ def sha256_file(path: Path) -> str:
 
 
 def strip_comments_lexical(src: str) -> str:
-    """State-machine comment & string stripper respecting nested `/- ... -/` and `--` order."""
+    """State-machine comment & string stripper preserving newlines in both comments and strings."""
     out: list[str] = []
     i = 0
     n = len(src)
@@ -163,6 +169,8 @@ def strip_comments_lexical(src: str) -> str:
                 in_string = False
                 i += 1
             else:
+                if ch == "\n":
+                    out.append("\n")
                 i += 1
         else:
             if ch == "-" and nxt == "-":
@@ -222,11 +230,12 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
 
 
 def is_compiler_helper(name: str, kind: str, has_decl_range: bool, parent_is_induct: bool) -> bool:
-    if not has_decl_range:
-        return True
+    """Strict compiler-helper classification: NEVER grants allowance solely from missing decl range."""
     if kind in ("ctor", "recursor"):
         return True
     if parent_is_induct and any(name.endswith(sfx) for sfx in COMPILER_SUFFIXES):
+        return True
+    if (not has_decl_range) and any(mark in name for mark in INTERNAL_SPLITTER_MARKERS):
         return True
     return False
 
@@ -239,7 +248,7 @@ def compile_and_audit_module(
     forbidden_imports: tuple[str, ...],
     expected_theorems: frozenset[str],
 ) -> dict:
-    """Compile unmodified `source_path` to a temp `.olean`, then audit every header import
+    """Compile unmodified `source_path` to a temp `.olean`, then audit direct + transitive imports
     and every constant registered to `mod_name` via the Lean kernel."""
     with tempfile.TemporaryDirectory(prefix="_ea1_olean_", dir=str(HERE)) as td:
         tmp_dir = Path(td)
@@ -269,6 +278,28 @@ open Lean Elab Command in
   if h : idx.toNat < env.header.moduleData.size then
     for imp in (env.header.moduleData[idx.toNat]'h).imports do
       IO.println s!"AUDIT_IMPORT\\t{{imp.module}}"
+  let mut nameToIdx : Lean.NameMap Nat := {{}}
+  for i in [:env.header.moduleNames.size] do
+    if hi : i < env.header.moduleNames.size then
+      nameToIdx := nameToIdx.insert (env.header.moduleNames[i]'hi) i
+  let mut visited : Array Bool := Array.replicate env.header.moduleNames.size false
+  let mut queue : List Nat := [idx.toNat]
+  visited := visited.set! idx.toNat true
+  while !queue.isEmpty do
+    match queue with
+    | [] => break
+    | cur :: rest =>
+      queue := rest
+      if hcur : cur < env.header.moduleData.size then
+        for imp in (env.header.moduleData[cur]'hcur).imports do
+          if let some ni := nameToIdx.find? imp.module then
+            if hni : ni < visited.size then
+              if !visited[ni]'hni then
+                visited := visited.set! ni true
+                IO.println s!"AUDIT_TRANS_IMPORT\\t{{imp.module}}"
+                queue := ni :: queue
+          else
+            IO.println s!"AUDIT_TRANS_IMPORT\\t{{imp.module}}"
   for (name, cinfo) in env.constants.map₁.toList do
     if env.getModuleIdxFor? name == some idx then
       let axs ← liftCoreM <| Lean.collectAxioms name
@@ -304,6 +335,7 @@ open Lean Elab Command in
         )
 
         header_imports: list[str] = []
+        transitive_imports: set[str] = set()
         authored_theorems: dict[str, list[str]] = {}
         authored_defs: dict[str, list[str]] = {}
         compiler_helpers: dict[str, list[str]] = {}
@@ -315,7 +347,16 @@ open Lean Elab Command in
                 for bad in forbidden_imports:
                     require(
                         not (imp_mod == bad or imp_mod.startswith(bad + ".")),
-                        f"Kernel-reported forbidden import {imp_mod!r} in {source_path.name}",
+                        f"Kernel-reported forbidden direct import {imp_mod!r} in {source_path.name}",
+                    )
+                continue
+            if line.startswith("AUDIT_TRANS_IMPORT\t"):
+                imp_mod = line.split("\t", 1)[1].strip()
+                transitive_imports.add(imp_mod)
+                for bad in forbidden_imports:
+                    require(
+                        not (imp_mod == bad or imp_mod.startswith(bad + ".")),
+                        f"Kernel-reported forbidden transitive import {imp_mod!r} in {source_path.name}",
                     )
                 continue
             if not line.startswith("AUDIT_CONST\t"):
@@ -351,6 +392,7 @@ open Lean Elab Command in
 
         return {
             "header_imports": sorted(header_imports),
+            "transitive_import_count": len(transitive_imports),
             "total_env_constants": total_env_constants,
             "authored_theorem_count": len(authored_theorems),
             "authored_def_and_type_count": len(authored_defs),
@@ -384,7 +426,13 @@ def check_frozen_untouched() -> list[str]:
     changed = set(line.strip() for line in proc.stdout.splitlines() if line.strip())
     for line in proc_wt.stdout.splitlines():
         if len(line) >= 4:
-            changed.add(line[3:].strip())
+            payload = line[3:].strip()
+            if " -> " in payload:
+                old_p, new_p = payload.split(" -> ", 1)
+                changed.add(old_p.strip())
+                changed.add(new_p.strip())
+            else:
+                changed.add(payload)
     violations = [p for p in sorted(changed) if any(p.startswith(pref) for pref in FROZEN_PREFIXES)]
     require(not violations, f"Frozen paths modified: {violations}")
     return sorted(changed)
@@ -410,10 +458,16 @@ def run_tampers() -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-tampers", action="store_true", help="Skip tamper execution (marks tampers_checked=false)")
+    ap.add_argument(
+        "--check-only",
+        action="store_true",
+        help="Verify sources, kernel audit, tampers, and existing receipt match without overwriting receipt UTC",
+    )
     args = ap.parse_args()
 
     core_path = HERE / "AffectiveAttractorsCore.lean"
     phase_path = HERE / "AffectiveAttractorsPhaseTransitions.lean"
+    out_path = HERE / "affective-attractors-verification.json"
     require(core_path.exists(), f"Missing {core_path}")
     require(phase_path.exists(), f"Missing {phase_path}")
 
@@ -440,8 +494,44 @@ def main() -> int:
 
     tampers_ok = False if args.skip_tampers else run_tampers()
 
+    new_modules = {
+        "AffectiveAttractorsCore": {
+            "file": "affective-attractors/AffectiveAttractorsCore.lean",
+            "sha256": sha256_file(core_path),
+            "axiom_policy": "zero-axiom-authored (Std transitive import via GenerativeCore; compiler .mk.injEq reported transparently; zero transitive Mathlib)",
+            **core_audit,
+        },
+        "AffectiveAttractorsPhaseTransitions": {
+            "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
+            "sha256": sha256_file(phase_path),
+            "axiom_policy": "standard-mathlib",
+            **phase_audit,
+        },
+    }
+
+    if args.check_only:
+        require(out_path.exists(), f"--check-only requires existing receipt {out_path}")
+        committed = json.loads(out_path.read_text(encoding="utf-8"))
+        require(committed.get("status") == "passed", "Committed receipt status != passed")
+        require(committed.get("tampers_checked") is True, "Committed receipt tampers_checked != True")
+        require(committed.get("modules") == new_modules, "Committed receipt modules differ from live kernel audit")
+        print(json.dumps({
+            "mode": "check-only",
+            "status": "passed",
+            "python_optimize": not __debug__,
+            "frozen_paths_checked_untouched": True,
+            "tampers_checked": tampers_ok,
+            "core_authored_theorems": core_audit["authored_theorem_count"],
+            "core_authored_axioms": core_audit["authored_union_axioms"],
+            "phase_authored_theorems": phase_audit["authored_theorem_count"],
+            "phase_authored_axioms": phase_audit["authored_union_axioms"],
+            "total_authored_theorems": core_audit["authored_theorem_count"] + phase_audit["authored_theorem_count"],
+            "receipt_preserved": True,
+        }, ensure_ascii=False, indent=2))
+        return 0
+
     receipt = {
-        "schema_version": 2,
+        "schema_version": 3,
         "package": "AffectiveAttractors",
         "row": "EA1",
         "status": "passed",
@@ -450,20 +540,7 @@ def main() -> int:
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "frozen_paths_checked_untouched": True,
         "tampers_checked": tampers_ok,
-        "modules": {
-            "AffectiveAttractorsCore": {
-                "file": "affective-attractors/AffectiveAttractorsCore.lean",
-                "sha256": sha256_file(core_path),
-                "axiom_policy": "zero-axiom-authored (Std transitive import via GenerativeCore; compiler .mk.injEq reported transparently)",
-                **core_audit,
-            },
-            "AffectiveAttractorsPhaseTransitions": {
-                "file": "affective-attractors/AffectiveAttractorsPhaseTransitions.lean",
-                "sha256": sha256_file(phase_path),
-                "axiom_policy": "standard-mathlib",
-                **phase_audit,
-            },
-        },
+        "modules": new_modules,
         "total_authored_theorems": core_audit["authored_theorem_count"] + phase_audit["authored_theorem_count"],
         "total_authored_declarations": (
             core_audit["authored_theorem_count"]
@@ -472,9 +549,9 @@ def main() -> int:
             + phase_audit["authored_def_and_type_count"]
         ),
     }
-    out_path = HERE / "affective-attractors-verification.json"
     out_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
+        "mode": "write-receipt",
         "status": receipt["status"],
         "python_optimize": receipt["python_optimize"],
         "frozen_paths_checked_untouched": receipt["frozen_paths_checked_untouched"],

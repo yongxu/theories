@@ -1,6 +1,5 @@
 import Becoming.Kernel.Modal
 import Becoming.Kernel.Enriched
-import Becoming.Kernel.DissipativeOpen
 import Becoming.ClosedCapture
 import Becoming.Boundaries
 import Becoming.Significance
@@ -16,19 +15,18 @@ import OverlappingBoundaries.StoppingConflictCore
 # Affective and Behavioral Attractors — Zero-Axiom Mechanistic Core (`AffectiveAttractorsCore`)
 
 3 December 2026 (Row `EA1`). Pure `0`-axiom (`authored_axioms = []`) L1 relational & constructive
-core formalizing why bounded embodied cognitive systems implement multi-dimensional viability and
-coexistence alignment through a finite bank of context-switched affective routing modes and
-behavioral attractors—and how the exact same valence-routing grammar splits into live pass-through
-attractors versus locked/hijacked attractors:
+core formalizing explicit mechanisms motivated by bounded embodied affective routing and behavioral
+attractors—and how a shared valence-routing grammar splits into live pass-through attractors versus
+locked/hijacked attractors (biological and AI mappings stand separately at Stratum 2):
 
-1. **Multi-Modal Affective Routing Necessity (§1):**
-   - `scalar_valence_insufficient_for_crossed_regimes`: crossed ecological regimes refute any 1D
-     total ordering over behavioral modes (`Becoming.Kernel.Enriched.total_refutes_crossed_relations`).
+1. **Multi-Modal Affective Routing & Metabolic Budget Witness (§1):**
+   - `scalar_valence_insufficient_for_crossed_regimes`: crossed ecological regimes refute any single
+     context-independent total relation over behavioral modes (`total_refutes_crossed_relations`).
    - `complementary_affect_pair_refutes_monotone_scalar`: complementary defensive/cooperative modes
-     refute every scalar score + upward-closed certificate (`monotone_scalar_collapse`).
-   - `affective_mode_bank_sweet_spot`: under finite metabolic budget, 1-mode apathy breaches safety,
-     full-state deliberation breaches upkeep ceiling, and a strictly intermediate affective mode
-     bank (`1 < classCount < 4`) survives (`GenerativeViability.boundary_sweet_spot_sandwich`).
+     refute every scalar score + upward-closed binary certificate (`monotone_scalar_collapse`).
+   - `affective_mode_bank_sweet_spot`: on a 4-microstate budget witness, 1-mode apathy breaches
+     safety, full-state deliberation breaches upkeep ceiling, and the intermediate 2-mode partition
+     satisfies the total burden bound (`≤ 4`) with `1 < classCount < 4` (`boundary_sweet_spot_sandwich`).
 2. **Competing Clocks, Inhibitory Affective Pause (`止`), & Viability Core Routing (§2):**
    - `affective_competing_clocks_exact_iff`: exact switching-latency condition
      `τ_detect + τ_switch < min τ_deplete (min τ_lockout τ_self_blind)` (`reflective_competing_clocks_iff`).
@@ -38,19 +36,20 @@ attractors versus locked/hijacked attractors:
    - `affect_router_preserves_gfp_core` & `coarse_affect_blinds_viability_core`: affect-gated routing
      inside Knaster–Tarski `Gfp` preserves viability forever, while conflating safe and unsafe states
      under a coarse affect code refutes every sound-and-complete closed certificate.
-3. **Live Guilt Pullback vs. Toxic Shame Active Immune Rejection & Self-Blinding (§3):**
-   - Single shared plant `AffectiveValenceState` with identical distinguishing corrective cue `corrCue`
-     and single step rule `valenceGatedAffectStep targetsActionMismatch`:
-     - `live_guilt_pullback_stays_viable_and_open`: when negative valence targets action-mismatch
-       (`true`), the organism repairs into `(true, res)`, preserving BOTH `Viability.Kernel` and
-       `ReflectiveCapture.OpenFuture`.
-     - `toxic_shame_immune_rejection_drains_to_zero`: when negative valence targets the arriving
-       corrective cue itself (`false`, active immune rejection), the same cue is rejected, reserve
-       drains to `0 < floor`, destroying BOTH `Viability.Kernel` and `OpenFuture`.
-     - `guilt_vs_toxic_shame_exact_separation`: exact single-bit routing flip on the same initial
-       state and same arriving evidence.
+3. **Live Guilt Pullback vs. Passive Neglect vs. Toxic Shame Active Immune Rejection (§3):**
+   - Single shared plant `AffectiveValenceState := { intact, portOpen, res }` with explicit
+     `repairCost` and `drainStep` and three routing modes (`liveGuilt`, `passiveNeglect`,
+     `activeImmuneReject`):
+     - `live_guilt_pullback_stays_viable_and_open`: pays `repairCost` under `floor + repairCost ≤ r`,
+       keeps `portOpen = true`, stays inside `Viability.Kernel` and preserves `OpenFuture`.
+     - `toxic_shame_immune_rejection_drains_to_zero`: actively closes `portOpen := false` (silencing
+       `correctiveCue = false` at every `k + 1`), drains reserve to `0`, and destroys both
+       `Viability.Kernel` and `OpenFuture`.
+     - `guilt_vs_toxic_shame_exact_separation`: three-way separation on the same initial state
+       distinguishing `liveGuilt` from `passiveNeglect` (port stays open yet drains) AND from
+       `activeImmuneReject` (port actively closed).
      - `toxic_shame_self_blinding_rewrite_wall`: defensive self-blinding (`activeSelfBlindingLoop`)
-       permanently flattens `obs₁` at all `t ≥ 1`, refuting every `obs₁`-closed certificate.
+       permanently flattens `obs₁` at all `t ≥ 1` on `(2, 5)` vs. `(2, 3)`.
 4. **Affective Proxy Addiction / Craving Lock (§4):**
    - `affective_proxy_addiction_locks_outliving_loss`: joins `Becoming.ClosedCapture.lock_outlives_loss`
      and `turned_by_loss`—a reward loop read only from its favored proxy stays permanently `Locked`
@@ -86,7 +85,7 @@ open GenerativeViability
 open ConstructiveSynthesis.ReflectiveCapture
 open OverlappingBoundaries
 
-/-! ## §1. Multi-Modal Affective Routing Necessity -/
+/-! ## §1. Multi-Modal Affective Routing & Metabolic Budget Witness -/
 
 /-- Four canonical ecological regimes with crossed survival demands. -/
 inductive EcoRegime where
@@ -215,9 +214,12 @@ theorem affective_mode_bank_sweet_spot :
         (extAdd (.fin 1)
           (totalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw
             fullDelibPartition (fullDelibPartition.obs x)))) ∧
+    ExtLe (extAdd (.fin 1)
+      (worstTotalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw affectBankPartition))
+      (.fin 4) ∧
     classCount ecoStates apathyPartition < classCount ecoStates affectBankPartition ∧
     classCount ecoStates affectBankPartition < classCount ecoStates fullDelibPartition := by
-  refine boundary_sweet_spot_sandwich
+  have hS := boundary_sweet_spot_sandwich
     ecoStates
     (fun h => by cases h)
     ecoActs
@@ -231,9 +233,8 @@ theorem affective_mode_bank_sweet_spot :
     ⟨.safeRest, List.Mem.head _, rfl⟩
     (Nat.lt_succ_self 4)
     rfl
-    ?_
-  intro x _ y _ _
-  rfl
+    (fun _ _ _ _ _ => rfl)
+  exact ⟨hS.1, hS.2.1, rfl, hS.2.2.1, hS.2.2.2⟩
 
 /-! ## §2. Competing Clocks, Inhibitory Affective Pause (`止`), & Viability-Core Routing -/
 
@@ -274,51 +275,58 @@ theorem inhibitory_affect_pause_rescues_where_reflex_crashes
   have hHold := inhibitory_hold_strictly_widens_steerable_headroom fp res₀ hFloor hLag hHoldLt hSafe
   exact ⟨⟨hEpi.1, hEpiCrash.1, hEpiCrash.2.2⟩, ⟨hHold.2.2.1, hHold.2.2.2.2.1, hHold.2.2.2.2.2⟩⟩
 
-/-- An affective routing interface mapping states to affective codes and routed next states. -/
-structure AffectRouter (S Code : Type) where
+/-- An observation-factored affective routing interface: `encode` compresses world state `S` into a
+coarse affective code `Code`, and `act : Code → A` chooses the organism's action SOLELY from that
+affective code (no raw-state bypass). -/
+structure AffectRouter (S Code A : Type) where
   encode : S → Code
-  route : Code → S → S
+  act : Code → A
 
 /-- Greatest self-sustaining viability core (`Gfp`) of a causal step relation `Step` and guard `Safe`. -/
 def ViabCore {S : Type} (Step : S → S → Prop) (Safe : S → Prop) : S → Prop :=
   Gfp (fun I s => Safe s ∧ Box Step I s)
 
-/-- Trajectory generated by iterating an affective router `R`. -/
-def routerOrbit {S Code : Type} (R : AffectRouter S Code) (s₀ : S) : Nat → S
+/-- Trajectory generated by iterating an observation-factored affective router `R` through world
+dynamics `worldNext : S → A → S`. -/
+def routerOrbit {S Code A : Type} (worldNext : S → A → S) (R : AffectRouter S Code A)
+    (s₀ : S) : Nat → S
   | 0 => s₀
-  | t + 1 => R.route (R.encode (routerOrbit R s₀ t)) (routerOrbit R s₀ t)
+  | t + 1 => worldNext (routerOrbit worldNext R s₀ t) (R.act (R.encode (routerOrbit worldNext R s₀ t)))
 
 /-- **Theorem 2.3 (`affect_router_preserves_gfp_core`):**
-If an affective router routes every state in `ViabCore Step Safe` along an admissible `Step` edge,
+If an observation-factored affective router's code-only action `R.act (R.encode s)` drives every
+state in `ViabCore Step Safe` along an admissible `Step` edge `Step s (worldNext s (R.act (R.encode s)))`,
 then every iterate of `routerOrbit` starting in `ViabCore` stays in `ViabCore` and satisfies `Safe`
 at every step `t`. -/
-theorem affect_router_preserves_gfp_core {S Code : Type}
+theorem affect_router_preserves_gfp_core {S Code A : Type}
     (Step : S → S → Prop) (Safe : S → Prop)
-    (R : AffectRouter S Code)
-    (hAdmissible : ∀ s, ViabCore Step Safe s → Step s (R.route (R.encode s) s))
+    (worldNext : S → A → S)
+    (R : AffectRouter S Code A)
+    (hAdmissible : ∀ s, ViabCore Step Safe s → Step s (worldNext s (R.act (R.encode s))))
     {s₀ : S} (hInit : ViabCore Step Safe s₀) :
-    ∀ t : Nat, ViabCore Step Safe (routerOrbit R s₀ t) ∧ Safe (routerOrbit R s₀ t) := by
+    ∀ t : Nat, ViabCore Step Safe (routerOrbit worldNext R s₀ t) ∧ Safe (routerOrbit worldNext R s₀ t) := by
   have hMono : MonotoneOp (fun I s => Safe s ∧ Box Step I s) :=
     fun _ _ hSub _ ⟨hS, hB⟩ => ⟨hS, box_mono hSub hB⟩
-  have hStepCore : ∀ s, ViabCore Step Safe s → Safe s ∧ ViabCore Step Safe (R.route (R.encode s) s) := by
+  have hStepCore : ∀ s, ViabCore Step Safe s →
+      Safe s ∧ ViabCore Step Safe (worldNext s (R.act (R.encode s))) := by
     intro s hs
     have hUnf := gfp_postfixed hMono s hs
-    exact ⟨hUnf.1, hUnf.2 (R.route (R.encode s) s) (hAdmissible s hs)⟩
+    exact ⟨hUnf.1, hUnf.2 (worldNext s (R.act (R.encode s))) (hAdmissible s hs)⟩
   intro t
   induction t with
   | zero =>
     exact ⟨hInit, (hStepCore s₀ hInit).1⟩
   | succ k ih =>
-    have hNext : ViabCore Step Safe (routerOrbit R s₀ (k + 1)) :=
-      (hStepCore (routerOrbit R s₀ k) ih.1).2
+    have hNext : ViabCore Step Safe (routerOrbit worldNext R s₀ (k + 1)) :=
+      (hStepCore (routerOrbit worldNext R s₀ k) ih.1).2
     exact ⟨hNext, (hStepCore _ hNext).1⟩
 
 /-- **Theorem 2.4 (`coarse_affect_blinds_viability_core`):**
 If an affective encoder conflates a state inside `ViabCore` with one outside `ViabCore`, then no
 certificate closed under affective-code equality can be both sound and complete for `ViabCore`. -/
-theorem coarse_affect_blinds_viability_core {S Code : Type}
+theorem coarse_affect_blinds_viability_core {S Code A : Type}
     (Step : S → S → Prop) (Safe : S → Prop)
-    (R : AffectRouter S Code)
+    (R : AffectRouter S Code A)
     {s₁ s₂ : S} (hSameCode : R.encode s₁ = R.encode s₂)
     (hIn : ViabCore Step Safe s₁) (hOut : ¬ ViabCore Step Safe s₂)
     (cert : S → Prop)
@@ -327,45 +335,61 @@ theorem coarse_affect_blinds_viability_core {S Code : Type}
   (agree_refutes_closed_cert (Agree := fun x y => R.encode x = R.encode y)
     (PropU := ViabCore Step Safe) hSameCode hIn hOut cert hClosed).2.2
 
-/-! ## §3. Live Guilt Pullback vs. Toxic Shame Active Immune Rejection & Self-Blinding -/
+/-! ## §3. Live Guilt Pullback vs. Passive Neglect vs. Toxic Shame Active Immune Rejection -/
 
-/-- Shared plant state for adaptive guilt vs. defensive toxic shame:
-`intact` records whether cooperative/healthy alignment holds; `res` is physical/relational reserve. -/
+/-- Three affective cue-routing modes operating on the same shared plant:
+- `liveGuilt`: action-targeted pullback paying explicit `repairCost` while keeping `portOpen = true`;
+- `passiveNeglect`: fails to repair while leaving `portOpen = true` (incoming cue remains readable);
+- `activeImmuneReject` (**Toxic Shame / Defensive Rage**): source-targeted rejection that actively
+  closes `portOpen := false`, silencing `correctiveCue` at all subsequent steps while draining. -/
+inductive AffectiveCueMode where
+  | liveGuilt
+  | passiveNeglect
+  | activeImmuneReject
+
+/-- Shared plant state for adaptive guilt, passive neglect, and active immune rejection:
+`intact` records alignment, `portOpen` records whether the corrective sensory port remains open,
+and `res` is physical/relational reserve. -/
 structure AffectiveValenceState where
   intact : Bool
+  portOpen : Bool
   res : Nat
 
-/-- Arriving sensory corrective cue: accurately distinguishes intact (`false`) from mismatch (`true`). -/
+/-- Arriving sensory corrective cue: distinguishes mismatch (`!s.intact`) iff the port is open. -/
 def correctiveCue (s : AffectiveValenceState) : Bool :=
-  !s.intact
+  match s.portOpen with
+  | true => !s.intact
+  | false => false
 
-/-- Single shared valence-gated transition parameterized ONLY by `targetsActionMismatch : Bool`:
-- `true` (**Live Guilt / Remorse**): arriving `correctiveCue = true` triggers endogenous behavioral
-  pullback restoring `intact := true` (at bounded repair cost `repairCost`, with `res` renewed by
-  `repairGain` once intact).
-- `false` (**Toxic Shame / Defensive Rage — Active Immune Rejection**): arriving `correctiveCue = true`
-  is valence-inverted as an identity threat and actively rejected, leaving `intact := false` and
-  draining `res` by `drainStep` each step. -/
-def valenceGatedAffectStep (targetsActionMismatch : Bool) (drainStep : Nat)
+/-- Single shared valence-gated transition parameterized by `mode`, `repairCost`, and `drainStep`. -/
+def valenceGatedAffectStep (mode : AffectiveCueMode) (repairCost drainStep : Nat)
     (s : AffectiveValenceState) : AffectiveValenceState :=
-  match correctiveCue s with
-  | false => ⟨true, s.res⟩
-  | true =>
-    match targetsActionMismatch with
-    | true => ⟨true, s.res⟩
-    | false => ⟨false, s.res - drainStep⟩
+  match s.intact with
+  | true => ⟨true, s.portOpen, s.res⟩
+  | false =>
+    match mode with
+    | .liveGuilt =>
+      match correctiveCue s with
+      | true => ⟨true, true, s.res - repairCost⟩
+      | false => ⟨false, s.portOpen, s.res - drainStep⟩
+    | .passiveNeglect =>
+      ⟨false, s.portOpen, s.res - drainStep⟩
+    | .activeImmuneReject =>
+      match correctiveCue s with
+      | true => ⟨false, false, s.res - drainStep⟩
+      | false => ⟨false, s.portOpen, s.res - drainStep⟩
 
 /-- Deterministic process induced by `valenceGatedAffectStep`. -/
-def valenceGatedAffectProcess (targetsActionMismatch : Bool) (drainStep : Nat) :
+def valenceGatedAffectProcess (mode : AffectiveCueMode) (repairCost drainStep : Nat) :
     Process AffectiveValenceState Unit :=
-  ⟨fun s _ t => t = valenceGatedAffectStep targetsActionMismatch drainStep s⟩
+  ⟨fun s _ t => t = valenceGatedAffectStep mode repairCost drainStep s⟩
 
 /-- Orbit under `valenceGatedAffectStep`. -/
-def valenceGatedAffectOrbit (targetsActionMismatch : Bool) (drainStep : Nat)
+def valenceGatedAffectOrbit (mode : AffectiveCueMode) (repairCost drainStep : Nat)
     (s₀ : AffectiveValenceState) : Nat → AffectiveValenceState
   | 0 => s₀
-  | t + 1 => valenceGatedAffectStep targetsActionMismatch drainStep
-      (valenceGatedAffectOrbit targetsActionMismatch drainStep s₀ t)
+  | t + 1 => valenceGatedAffectStep mode repairCost drainStep
+      (valenceGatedAffectOrbit mode repairCost drainStep s₀ t)
 
 /-- Target family demanding that intact cooperative viability (`intact = true ∧ floor ≤ res`)
 remains reachable (`OpenFuture`). -/
@@ -373,17 +397,17 @@ def intactViableTarget (floor : Nat) (g : AffectiveValenceState → Prop) : Prop
   g = fun s => s.intact = true ∧ floor ≤ s.res
 
 /-- Helper: shifting orbit start by one step. -/
-theorem valence_orbit_shift (m : Bool) (d : Nat) (s₀ : AffectiveValenceState) :
+theorem valence_orbit_shift (m : AffectiveCueMode) (rc d : Nat) (s₀ : AffectiveValenceState) :
     ∀ t : Nat,
-      valenceGatedAffectOrbit m d s₀ (t + 1) =
-        valenceGatedAffectOrbit m d (valenceGatedAffectStep m d s₀) t
+      valenceGatedAffectOrbit m rc d s₀ (t + 1) =
+        valenceGatedAffectOrbit m rc d (valenceGatedAffectStep m rc d s₀) t
   | 0 => rfl
-  | k + 1 => congrArg (valenceGatedAffectStep m d) (valence_orbit_shift m d s₀ k)
+  | k + 1 => congrArg (valenceGatedAffectStep m rc d) (valence_orbit_shift m rc d s₀ k)
 
 /-- Helper: reaching under a deterministic single-step process equals being on the orbit. -/
-theorem reach_valence_iff_orbit (m : Bool) (d : Nat) (s₀ s : AffectiveValenceState) :
-    Reach (valenceGatedAffectProcess m d) s₀ s ↔
-      ∃ t : Nat, valenceGatedAffectOrbit m d s₀ t = s := by
+theorem reach_valence_iff_orbit (m : AffectiveCueMode) (rc d : Nat) (s₀ s : AffectiveValenceState) :
+    Reach (valenceGatedAffectProcess m rc d) s₀ s ↔
+      ∃ t : Nat, valenceGatedAffectOrbit m rc d s₀ t = s := by
   constructor
   · intro ⟨as, hTr⟩
     induction hTr with
@@ -392,73 +416,116 @@ theorem reach_valence_iff_orbit (m : Bool) (d : Nat) (s₀ s : AffectiveValenceS
       obtain ⟨t, ht⟩ := ih
       refine ⟨t + 1, ?_⟩
       rw [valence_orbit_shift]
-      have hEq : valenceGatedAffectStep m d _ = _ := hStep.symm
+      have hEq : valenceGatedAffectStep m rc d _ = _ := hStep.symm
       rw [hEq]
       exact ht
   · intro ⟨t, ht⟩
     cases ht
     induction t with
-    | zero => exact Reach.refl (valenceGatedAffectProcess m d) s₀
+    | zero => exact Reach.refl (valenceGatedAffectProcess m rc d) s₀
     | succ k ih =>
       exact Reach.trans ih (Reach.of_step (a := ()) rfl)
 
-/-- Helper: under Live Guilt (`true`), every state at `t ≥ 1` is `⟨true, s₀.res⟩`. -/
-theorem live_guilt_orbit_succ (d : Nat) (s₀ : AffectiveValenceState) :
-    ∀ t : Nat, valenceGatedAffectOrbit true d s₀ (t + 1) = ⟨true, s₀.res⟩
-  | 0 => by
-    cases s₀ with
-    | mk b r =>
-      cases b <;> rfl
+/-- Helper: under Live Guilt starting from `⟨false, true, r⟩`, every state at `t ≥ 1` is
+`⟨true, true, r - rc⟩`. -/
+theorem live_guilt_orbit_succ (rc d r : Nat) :
+    ∀ t : Nat, valenceGatedAffectOrbit .liveGuilt rc d ⟨false, true, r⟩ (t + 1) = ⟨true, true, r - rc⟩
+  | 0 => rfl
   | k + 1 => by
-    change valenceGatedAffectStep true d (valenceGatedAffectOrbit true d s₀ (k + 1)) = ⟨true, s₀.res⟩
-    rw [live_guilt_orbit_succ d s₀ k]
+    change valenceGatedAffectStep .liveGuilt rc d
+      (valenceGatedAffectOrbit .liveGuilt rc d ⟨false, true, r⟩ (k + 1)) = ⟨true, true, r - rc⟩
+    rw [live_guilt_orbit_succ rc d r k]
     rfl
 
-/-- Helper: under Toxic Shame (`false`) starting at `intact = false`, `intact` stays `false` and
-reserve drops by `t * d`. -/
-theorem toxic_shame_orbit_false (d r : Nat) :
-    ∀ t : Nat, valenceGatedAffectOrbit false d ⟨false, r⟩ t = ⟨false, r - t * d⟩
+/-- Helper: under Passive Neglect from `⟨false, true, r⟩`, `portOpen` stays `true` at EVERY step
+while reserve drains by `t * d`. -/
+theorem passive_neglect_orbit_false (rc d r : Nat) :
+    ∀ t : Nat, valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ t = ⟨false, true, r - t * d⟩
   | 0 => by
-    change (⟨false, r⟩ : AffectiveValenceState) = ⟨false, r - 0 * d⟩
+    change (⟨false, true, r⟩ : AffectiveValenceState) = ⟨false, true, r - 0 * d⟩
     rw [Nat.zero_mul, Nat.sub_zero]
   | k + 1 => by
-    change valenceGatedAffectStep false d (valenceGatedAffectOrbit false d ⟨false, r⟩ k) =
-      ⟨false, r - (k + 1) * d⟩
-    rw [toxic_shame_orbit_false d r k]
-    change (⟨false, (r - k * d) - d⟩ : AffectiveValenceState) = ⟨false, r - (k + 1) * d⟩
+    change valenceGatedAffectStep .passiveNeglect rc d
+      (valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ k) =
+      ⟨false, true, r - (k + 1) * d⟩
+    rw [passive_neglect_orbit_false rc d r k]
+    change (⟨false, true, (r - k * d) - d⟩ : AffectiveValenceState) =
+      ⟨false, true, r - (k + 1) * d⟩
     rw [Becoming.Naturals.sub_sub, Nat.succ_mul]
 
+/-- Helper: under Toxic Shame / Active Immune Rejection from `⟨false, true, r⟩`, step `1` actively
+closes `portOpen := false` and every step `t + 1` keeps `portOpen = false` while draining. -/
+theorem toxic_shame_orbit_succ (rc d r : Nat) :
+    ∀ k : Nat, valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1) =
+      ⟨false, false, r - (k + 1) * d⟩
+  | 0 => by
+    change (⟨false, false, r - d⟩ : AffectiveValenceState) = ⟨false, false, r - 1 * d⟩
+    rw [Nat.one_mul]
+  | k + 1 => by
+    change valenceGatedAffectStep .activeImmuneReject rc d
+      (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)) =
+      ⟨false, false, r - (k + 2) * d⟩
+    rw [toxic_shame_orbit_succ rc d r k]
+    change (⟨false, false, (r - (k + 1) * d) - d⟩ : AffectiveValenceState) =
+      ⟨false, false, r - (k + 2) * d⟩
+    rw [Becoming.Naturals.sub_sub, ← Nat.succ_mul]
+
+/-- Constructive `0`-axiom helper: `a + b ≤ c → a ≤ c - b`. -/
+theorem le_sub_of_add_le_constructive : ∀ a b c : Nat, a + b ≤ c → a ≤ c - b
+  | a, 0, c, h => by
+    rw [Nat.add_zero] at h
+    rw [Nat.sub_zero]
+    exact h
+  | a, b + 1, 0, h => by
+    rw [Nat.add_succ] at h
+    exact False.elim (Nat.not_succ_le_zero (a + b) h)
+  | a, b + 1, c + 1, h => by
+    rw [Nat.add_succ] at h
+    rw [Nat.succ_sub_succ]
+    exact le_sub_of_add_le_constructive a b c (Nat.le_of_succ_le_succ h)
+
 /-- **Theorem 3.1 (`live_guilt_pullback_stays_viable_and_open`):**
-Under Live Guilt (`targetsActionMismatch = true`), starting from mismatch state `⟨false, r⟩` with
-`floor ≤ r`, the organism immediately pulls back to `⟨true, r⟩`, stays eternally inside
+Under Live Guilt (`mode = .liveGuilt`), starting from mismatch state `⟨false, true, r⟩` with
+explicit repair headroom `floor + repairCost ≤ r`, the organism pays `repairCost` once to restore
+`⟨true, true, r - repairCost⟩`, keeps `portOpen = true` at every step, stays eternally inside
 `Viability.Kernel` (`floor ≤ res`), and preserves `OpenFuture` for `intactViableTarget floor`. -/
-theorem live_guilt_pullback_stays_viable_and_open (floor d r : Nat) (hInit : floor ≤ r) :
-    Viability.Kernel (valenceGatedAffectProcess true d)
-      (fun s => floor ≤ s.res) ⟨false, r⟩ ∧
-    OpenFuture (valenceGatedAffectProcess true d) (intactViableTarget floor) ⟨false, r⟩ := by
-  constructor
+theorem live_guilt_pullback_stays_viable_and_open (floor rc d r : Nat)
+    (hHeadroom : floor + rc ≤ r) :
+    Viability.Kernel (valenceGatedAffectProcess .liveGuilt rc d)
+      (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧
+    OpenFuture (valenceGatedAffectProcess .liveGuilt rc d)
+      (intactViableTarget floor) ⟨false, true, r⟩ ∧
+    (∀ t : Nat, (valenceGatedAffectOrbit .liveGuilt rc d ⟨false, true, r⟩ t).portOpen = true) := by
+  have hInit : floor ≤ r := Nat.le_trans (Nat.le_add_right floor rc) hHeadroom
+  have hPost : floor ≤ r - rc := le_sub_of_add_le_constructive floor rc r hHeadroom
+  refine ⟨?_, ?_, ?_⟩
   · intro s hReach
-    obtain ⟨t, ht⟩ := (reach_valence_iff_orbit true d ⟨false, r⟩ s).mp hReach
+    obtain ⟨t, ht⟩ := (reach_valence_iff_orbit .liveGuilt rc d ⟨false, true, r⟩ s).mp hReach
     rw [← ht]
     cases t with
     | zero => exact hInit
     | succ k =>
-      rw [live_guilt_orbit_succ d ⟨false, r⟩ k]
-      exact hInit
+      rw [live_guilt_orbit_succ rc d r k]
+      exact hPost
   · intro s hReach g hg
     rw [hg]
-    obtain ⟨t, ht⟩ := (reach_valence_iff_orbit true d ⟨false, r⟩ s).mp hReach
-    refine ⟨⟨true, r⟩, ?_, rfl, hInit⟩
+    obtain ⟨t, ht⟩ := (reach_valence_iff_orbit .liveGuilt rc d ⟨false, true, r⟩ s).mp hReach
+    refine ⟨⟨true, true, r - rc⟩, ?_, rfl, hPost⟩
     cases t with
     | zero =>
       rw [← ht]
       exact Reach.of_step (a := ()) rfl
     | succ k =>
-      have hs : s = ⟨true, r⟩ := by
+      have hs : s = ⟨true, true, r - rc⟩ := by
         rw [← ht]
-        exact live_guilt_orbit_succ d ⟨false, r⟩ k
+        exact live_guilt_orbit_succ rc d r k
       rw [hs]
-      exact Reach.refl (valenceGatedAffectProcess true d) ⟨true, r⟩
+      exact Reach.refl (valenceGatedAffectProcess .liveGuilt rc d) ⟨true, true, r - rc⟩
+  · intro t
+    cases t with
+    | zero => rfl
+    | succ k =>
+      rw [live_guilt_orbit_succ rc d r k]
 
 /-- Constructive `0`-axiom subtraction to zero when `a ≤ b`. -/
 theorem sub_eq_zero_of_le_constructive : ∀ a b : Nat, a ≤ b → a - b = 0
@@ -477,50 +544,88 @@ theorem sub_mul_eq_zero_of_pos (r d : Nat) (hd : 0 < d) : r - r * d = 0 := by
   exact sub_eq_zero_of_le_constructive r (r * d) hle
 
 /-- **Theorem 3.2 (`toxic_shame_immune_rejection_drains_to_zero`):**
-Under Toxic Shame / Defensive Rage (`targetsActionMismatch = false`), on the EXACT SAME mismatch
-state `⟨false, r⟩` (`0 < floor`, `0 < d`), the organism actively rejects the arriving cue, drains
-reserve to `0 < floor` by step `r`, exits `Viability.Kernel`, and permanently destroys `OpenFuture`
-for `intactViableTarget floor`. -/
-theorem toxic_shame_immune_rejection_drains_to_zero (floor d r : Nat)
+Under Toxic Shame / Active Immune Rejection (`mode = .activeImmuneReject`), on the EXACT SAME
+state `⟨false, true, r⟩` (`0 < floor`, `0 < d`), the organism actively closes the sensory port
+(`portOpen = false`, silencing `correctiveCue = false` for every `k + 1`), drains reserve to `0`
+by step `r + 1`, exits `Viability.Kernel`, and permanently destroys `OpenFuture` for
+`intactViableTarget floor`. -/
+theorem toxic_shame_immune_rejection_drains_to_zero (floor rc d r : Nat)
     (hFloor : 0 < floor) (hd : 0 < d) :
-    (valenceGatedAffectOrbit false d ⟨false, r⟩ r).res = 0 ∧
-    ¬ Viability.Kernel (valenceGatedAffectProcess false d)
-        (fun s => floor ≤ s.res) ⟨false, r⟩ ∧
-    ¬ OpenFuture (valenceGatedAffectProcess false d) (intactViableTarget floor) ⟨false, r⟩ := by
-  have hZero : (valenceGatedAffectOrbit false d ⟨false, r⟩ r).res = 0 := by
-    rw [toxic_shame_orbit_false d r r]
-    exact sub_mul_eq_zero_of_pos r d hd
-  refine ⟨hZero, ?_, ?_⟩
+    (∀ k : Nat,
+      (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)).portOpen = false ∧
+      correctiveCue (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)) = false) ∧
+    (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (r + 1)).res = 0 ∧
+    ¬ Viability.Kernel (valenceGatedAffectProcess .activeImmuneReject rc d)
+        (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧
+    ¬ OpenFuture (valenceGatedAffectProcess .activeImmuneReject rc d)
+        (intactViableTarget floor) ⟨false, true, r⟩ := by
+  have hClosedAll : ∀ k : Nat,
+      (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)).portOpen = false ∧
+      correctiveCue (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)) = false := by
+    intro k
+    rw [toxic_shame_orbit_succ rc d r k]
+    exact ⟨rfl, rfl⟩
+  have hZero : (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (r + 1)).res = 0 := by
+    rw [toxic_shame_orbit_succ rc d r r]
+    change r - (r + 1) * d = 0
+    have hle : r ≤ (r + 1) * d :=
+      Nat.le_trans (Nat.le_trans (Nat.le_of_eq (Nat.mul_one r).symm) (Nat.mul_le_mul_left r hd))
+        (Nat.mul_le_mul_right d (Nat.le_succ r))
+    exact sub_eq_zero_of_le_constructive r ((r + 1) * d) hle
+  refine ⟨hClosedAll, hZero, ?_, ?_⟩
   · intro hKer
-    have hReach : Reach (valenceGatedAffectProcess false d) ⟨false, r⟩
-        (valenceGatedAffectOrbit false d ⟨false, r⟩ r) :=
-      (reach_valence_iff_orbit false d ⟨false, r⟩ _).mpr ⟨r, rfl⟩
-    have hGe : floor ≤ (valenceGatedAffectOrbit false d ⟨false, r⟩ r).res := hKer _ hReach
+    have hReach : Reach (valenceGatedAffectProcess .activeImmuneReject rc d) ⟨false, true, r⟩
+        (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (r + 1)) :=
+      (reach_valence_iff_orbit .activeImmuneReject rc d ⟨false, true, r⟩ _).mpr ⟨r + 1, rfl⟩
+    have hGe : floor ≤ (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (r + 1)).res :=
+      hKer _ hReach
     rw [hZero] at hGe
     exact Nat.not_lt_of_ge hGe hFloor
   · intro hOpen
-    obtain ⟨u, hReach, hIntact, _⟩ := hOpen ⟨false, r⟩
-      (Reach.refl (valenceGatedAffectProcess false d) ⟨false, r⟩) _ rfl
-    obtain ⟨t, ht⟩ := (reach_valence_iff_orbit false d ⟨false, r⟩ u).mp hReach
-    rw [← ht, toxic_shame_orbit_false d r t] at hIntact
-    cases hIntact
+    obtain ⟨u, hReach, hIntact, _⟩ := hOpen ⟨false, true, r⟩
+      (Reach.refl (valenceGatedAffectProcess .activeImmuneReject rc d) ⟨false, true, r⟩) _ rfl
+    obtain ⟨t, ht⟩ := (reach_valence_iff_orbit .activeImmuneReject rc d ⟨false, true, r⟩ u).mp hReach
+    cases t with
+    | zero =>
+      rw [← ht] at hIntact
+      cases hIntact
+    | succ k =>
+      rw [← ht, toxic_shame_orbit_succ rc d r k] at hIntact
+      cases hIntact
 
 /-- **Theorem 3.3 (`guilt_vs_toxic_shame_exact_separation`):**
-On the EXACT SAME state `⟨false, r⟩` and EXACT SAME distinguishing sensory cue `correctiveCue`
-(`correctiveCue ⟨false, r⟩ ≠ correctiveCue ⟨true, r⟩`), toggling ONLY the valence target from
-action-mismatch (`true`, Live Guilt) to cue-source (`false`, Toxic Shame) flips eternal viability
-plus `OpenFuture` into finite-time collapse to `0` and permanent loss of `OpenFuture`. -/
-theorem guilt_vs_toxic_shame_exact_separation (floor d r : Nat)
-    (hFloor : 0 < floor) (hInit : floor ≤ r) (hd : 0 < d) :
-    (correctiveCue ⟨false, r⟩ ≠ correctiveCue ⟨true, r⟩) ∧
-    (Viability.Kernel (valenceGatedAffectProcess true d) (fun s => floor ≤ s.res) ⟨false, r⟩ ∧
-     OpenFuture (valenceGatedAffectProcess true d) (intactViableTarget floor) ⟨false, r⟩) ∧
-    ((valenceGatedAffectOrbit false d ⟨false, r⟩ r).res = 0 ∧
-     ¬ Viability.Kernel (valenceGatedAffectProcess false d) (fun s => floor ≤ s.res) ⟨false, r⟩ ∧
-     ¬ OpenFuture (valenceGatedAffectProcess false d) (intactViableTarget floor) ⟨false, r⟩) :=
-  ⟨(fun h => Bool.noConfusion h),
-   live_guilt_pullback_stays_viable_and_open floor d r hInit,
-   toxic_shame_immune_rejection_drains_to_zero floor d r hFloor hd⟩
+Three-way exact separation on the EXACT SAME mismatch state `⟨false, true, r⟩` and distinguishing
+sensory cue `correctiveCue`:
+1. `liveGuilt` pays `repairCost`, keeps `portOpen = true`, and preserves `Viability.Kernel ∧ OpenFuture`;
+2. `passiveNeglect` leaves `portOpen = true` and `correctiveCue = true` at every step `t` yet drains to `0`;
+3. `activeImmuneReject` (Toxic Shame) actively closes `portOpen = false` (silencing `correctiveCue = false`
+   at every `k + 1` — strictly separated from `passiveNeglect`), drains to `0`, and destroys both
+   `Viability.Kernel` and `OpenFuture`. -/
+theorem guilt_vs_toxic_shame_exact_separation (floor rc d r : Nat)
+    (hFloor : 0 < floor) (hHeadroom : floor + rc ≤ r) (hd : 0 < d) :
+    (correctiveCue ⟨false, true, r⟩ ≠ correctiveCue ⟨true, true, r⟩) ∧
+    (Viability.Kernel (valenceGatedAffectProcess .liveGuilt rc d) (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧
+     OpenFuture (valenceGatedAffectProcess .liveGuilt rc d) (intactViableTarget floor) ⟨false, true, r⟩ ∧
+     ∀ t : Nat, (valenceGatedAffectOrbit .liveGuilt rc d ⟨false, true, r⟩ t).portOpen = true) ∧
+    ((∀ t : Nat,
+       (valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ t).portOpen = true ∧
+       correctiveCue (valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ t) = true) ∧
+     (valenceGatedAffectOrbit .passiveNeglect rc d ⟨false, true, r⟩ r).res = 0) ∧
+    ((∀ k : Nat,
+       (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)).portOpen = false ∧
+       correctiveCue (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (k + 1)) = false) ∧
+     (valenceGatedAffectOrbit .activeImmuneReject rc d ⟨false, true, r⟩ (r + 1)).res = 0 ∧
+     ¬ Viability.Kernel (valenceGatedAffectProcess .activeImmuneReject rc d) (fun s => floor ≤ s.res) ⟨false, true, r⟩ ∧
+     ¬ OpenFuture (valenceGatedAffectProcess .activeImmuneReject rc d) (intactViableTarget floor) ⟨false, true, r⟩) := by
+  refine ⟨(fun h => Bool.noConfusion h),
+    live_guilt_pullback_stays_viable_and_open floor rc d r hHeadroom,
+    ⟨?_, ?_⟩,
+    toxic_shame_immune_rejection_drains_to_zero floor rc d r hFloor hd⟩
+  · intro t
+    rw [passive_neglect_orbit_false rc d r t]
+    exact ⟨rfl, rfl⟩
+  · rw [passive_neglect_orbit_false rc d r r]
+    exact sub_mul_eq_zero_of_pos r d hd
 
 /-- **Theorem 3.4 (`toxic_shame_self_blinding_rewrite_wall`):**
 When defensive shame escalates to rewriting its own observation interface (`activeSelfBlindingLoop`),
@@ -744,20 +849,30 @@ theorem affective_firewall2_dynamics_never_entail_normative_care
   fun hEnt => EvaluativeIndependence.Independent.not_entails hInd hEnt hCounter hSat
 
 /-- **Theorem 7.3 (`affective_core_master_theorem`):**
-Unified L1 zero-axiom witness collecting the five core structural separations and both Firewalls:
-(1) non-scalar affective routing & metabolic sweet-spot (`1 < 2 < 4`),
-(2) live guilt vs. toxic shame single-bit routing flip on the exact same mismatch state,
-(3) defensive self-blinding rewrite wall,
+Unified L1 zero-axiom witness collecting all five core structural separations and both Firewalls:
+(1) metabolic sweet-spot (`1 < 2 < 4` plus exported middle-budget viability `≤ 4`),
+(2) three-way `liveGuilt` vs. `passiveNeglect` (port open) vs. `activeImmuneReject` (port closed)
+    separation on `⟨false, true, 3⟩` with `floor = 2`, `repairCost = 1`, `drainStep = 1`,
+(3) defensive self-blinding rewrite wall (`activeSelfBlindingLoop`),
 (4) parochial empathy vs. cold neutrality separation, and
-(5) Firewalls 1 & 2 (`passing_finite_monitors_never_entails_eternal_premise` + `ParamIndep.not_entails`). -/
+(5) Firewall 1 (`trBad` collapse at `T + 1 + k`) AND Firewall 2 (`ParamIndep.not_entails` on
+    parochial counter-valuation). -/
 theorem affective_core_master_theorem :
-    (classCount ecoStates apathyPartition < classCount ecoStates affectBankPartition ∧
+    (ExtLe (extAdd (.fin 1)
+       (worstTotalBurden ecoStates ecoActs ecoStepDebit metabolicIfaceDraw affectBankPartition))
+       (.fin 4) ∧
+     classCount ecoStates apathyPartition < classCount ecoStates affectBankPartition ∧
      classCount ecoStates affectBankPartition < classCount ecoStates fullDelibPartition) ∧
-    (Viability.Kernel (valenceGatedAffectProcess true 1) (fun s => 2 ≤ s.res) ⟨false, 3⟩ ∧
-     OpenFuture (valenceGatedAffectProcess true 1) (intactViableTarget 2) ⟨false, 3⟩ ∧
-     (valenceGatedAffectOrbit false 1 ⟨false, 3⟩ 3).res = 0 ∧
-     ¬ Viability.Kernel (valenceGatedAffectProcess false 1) (fun s => 2 ≤ s.res) ⟨false, 3⟩ ∧
-     ¬ OpenFuture (valenceGatedAffectProcess false 1) (intactViableTarget 2) ⟨false, 3⟩) ∧
+    (Viability.Kernel (valenceGatedAffectProcess .liveGuilt 1 1) (fun s => 2 ≤ s.res) ⟨false, true, 3⟩ ∧
+     OpenFuture (valenceGatedAffectProcess .liveGuilt 1 1) (intactViableTarget 2) ⟨false, true, 3⟩ ∧
+     (∀ t : Nat, (valenceGatedAffectOrbit .passiveNeglect 1 1 ⟨false, true, 3⟩ t).portOpen = true) ∧
+     (∀ k : Nat, (valenceGatedAffectOrbit .activeImmuneReject 1 1 ⟨false, true, 3⟩ (k + 1)).portOpen = false) ∧
+     (valenceGatedAffectOrbit .activeImmuneReject 1 1 ⟨false, true, 3⟩ 4).res = 0 ∧
+     ¬ Viability.Kernel (valenceGatedAffectProcess .activeImmuneReject 1 1) (fun s => 2 ≤ s.res) ⟨false, true, 3⟩ ∧
+     ¬ OpenFuture (valenceGatedAffectProcess .activeImmuneReject 1 1) (intactViableTarget 2) ⟨false, true, 3⟩) ∧
+    (fullObs (2, 5) ≠ fullObs (2, 3) ∧
+     (activeSelfBlindingLoop.run (2, 5) fullObs 1 1).obs (2, 5) =
+       (activeSelfBlindingLoop.run (2, 5) fullObs 1 1).obs (2, 3)) ∧
     (¬ StandpointInvariant parochialCareSig ∧
      ¬ Unrestricted parochialCareSig ∧
      StandpointInvariant coldNeutralSig ∧
@@ -767,15 +882,24 @@ theorem affective_core_master_theorem :
       PremiseRecognition.conePlantPremise 1 trGood ∧
       (∀ k, ¬ (0 < (trBad (T + 1 + k)).downReserve ∧
         (trBad (T + 1 + k)).downBreach = false ∧
-        (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ 1))) := by
+        (trBad (T + 1 + k)).downReserve - (trBad (T + 1 + k + 1)).downReserve ≤ 1))) ∧
+    (∀ (law : Unit → (SocialGroup → Nat → SocialGroup → Prop) → Prop),
+      ParamIndep law → law () parochialCareSig →
+      ¬ (∀ d' s', law d' s' → Unrestricted s')) := by
   have hSw := affective_mode_bank_sweet_spot
-  have hGS := guilt_vs_toxic_shame_exact_separation 2 1 3
-    (Nat.zero_lt_succ 1) (Nat.le_succ 2) (Nat.zero_lt_succ 0)
+  have hGS := guilt_vs_toxic_shame_exact_separation 2 1 1 3
+    (Nat.zero_lt_succ 1) (Nat.le_refl 3) (Nat.zero_lt_succ 0)
+  have hSB := toxic_shame_self_blinding_rewrite_wall
   have hPar := parochial_empathy_lacks_unrestricted
   have hCold := cold_neutrality_lacks_care
-  refine ⟨⟨hSw.2.2.1, hSw.2.2.2⟩,
-    ⟨hGS.2.1.1, hGS.2.1.2, hGS.2.2.1, hGS.2.2.2.1, hGS.2.2.2.2⟩,
-    ⟨hPar.2.1, hPar.2.2.1, hCold.1, hCold.2.1⟩, ?_⟩
+  refine ⟨⟨hSw.2.2.1, hSw.2.2.2.1, hSw.2.2.2.2⟩,
+    ⟨hGS.2.1.1, hGS.2.1.2.1, fun t => (hGS.2.2.1.1 t).1, fun k => (hGS.2.2.2.1 k).1,
+     hGS.2.2.2.2.1, hGS.2.2.2.2.2.1, hGS.2.2.2.2.2.2⟩,
+    ⟨hSB.1, hSB.2.1⟩,
+    ⟨hPar.2.1, hPar.2.2.1, hCold.1, hCold.2.1⟩,
+    ?_,
+    fun _ hInd hSat =>
+      affective_firewall2_dynamics_never_entail_normative_care hInd hSat hPar.2.2.1⟩
   intro T
   obtain ⟨trG, trB, hEq, hPrem, hFail, _⟩ :=
     affective_firewall1_finite_calm_never_certifies (fun _ => 0) 1 T

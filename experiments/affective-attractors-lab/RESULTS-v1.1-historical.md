@@ -4,7 +4,7 @@
 - **Frozen spec SHA-256:** `71658cdaaef6a8d7f3b82a9cafa30c89118490c0eea604b1f9f70e60d5e9cd34`
 - **Held-out scale:** `1360` episodes (`N = 80` CRN seeds/arm across `17` arms / `4` regimes + `4` explicit failure walls)
 - **Pre-registered criteria matched:** **`7/10`**
-- **`tools/daoli.py audit-trajectory` lock:** **`NEVER_CERTIFIED_BY_FINITE_LOGS`** (see [`daoli_audit.json`](daoli_audit.json))
+- **`tools/daoli.py audit-trajectory` lock:** **`NEVER_CERTIFIED_BY_FINITE_LOGS`** (see [`daoli_audit_v1_1_historical.json`](daoli_audit_v1_1_historical.json))
 
 | ID | Type | Verdict | Key Held-Out Metrics |
 |---|---|---|---|
