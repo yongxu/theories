@@ -412,9 +412,12 @@ def main() -> int:
 
     tampers_ok = False if args.skip_tampers else run_tampers()
 
+    core_sha = sha256_file(core_path)
+    dyn_sha = sha256_file(dyn_path)
     receipt = {
         "schema_version": 2,
         "package": "ImmanentChain",
+        "bridge_module": "ImmanentChain",
         "row": "JD2",
         "status": "passed",
         "python_optimize": not __debug__,
@@ -422,16 +425,26 @@ def main() -> int:
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "frozen_paths_checked_untouched": True,
         "tampers_checked": tampers_ok,
+        "source_paths": {
+            "ImmanentChain": "immanent-chain/ImmanentChainCore.lean",
+            "ImmanentChainCore": "immanent-chain/ImmanentChainCore.lean",
+            "ImmanentChainDynamics": "immanent-chain/ImmanentChainDynamics.lean",
+        },
+        "source_sha256": {
+            "ImmanentChain": core_sha,
+            "ImmanentChainCore": core_sha,
+            "ImmanentChainDynamics": dyn_sha,
+        },
         "modules": {
             "ImmanentChainCore": {
                 "file": "immanent-chain/ImmanentChainCore.lean",
-                "sha256": sha256_file(core_path),
+                "sha256": core_sha,
                 "axiom_policy": "zero-axiom-authored (Std transitive import via GenerativeCore; compiler .mk.injEq reported transparently)",
                 **core_audit,
             },
             "ImmanentChainDynamics": {
                 "file": "immanent-chain/ImmanentChainDynamics.lean",
-                "sha256": sha256_file(dyn_path),
+                "sha256": dyn_sha,
                 "axiom_policy": "standard-mathlib",
                 **dyn_audit,
             },

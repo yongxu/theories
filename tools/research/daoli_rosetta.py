@@ -53,11 +53,29 @@ def collect_verified_receipt_declarations(repo_root: Path = ROOT) -> set[str]:
             rj = json.loads(rp.read_text(encoding="utf-8"))
             if rj.get("status") != "passed":
                 continue
-            for m in rj.get("modules", []):
-                for d in m.get("declarations", []):
-                    name = d if isinstance(d, str) else str(d.get("name", ""))
-                    if name:
-                        decls.add(name)
+            raw_mods = rj.get("modules", [])
+            if isinstance(raw_mods, dict):
+                for mv in raw_mods.values():
+                    if not isinstance(mv, dict):
+                        continue
+                    for d in mv.get("declarations", []):
+                        name = d if isinstance(d, str) else str(d.get("name", ""))
+                        if name:
+                            decls.add(name)
+                    for key in ("authored_theorems", "authored_defs"):
+                        bucket = mv.get(key)
+                        if isinstance(bucket, dict):
+                            for d_name in bucket:
+                                if isinstance(d_name, str) and d_name:
+                                    decls.add(d_name)
+            elif isinstance(raw_mods, list):
+                for m in raw_mods:
+                    if not isinstance(m, dict):
+                        continue
+                    for d in m.get("declarations", []):
+                        name = d if isinstance(d, str) else str(d.get("name", ""))
+                        if name:
+                            decls.add(name)
 
     # 3. Local SharedGrammarCoordination 0-axiom receipt (validated against live source sha256)
     sgc_receipt = repo_root / "experiments/shared-grammar-coordination/lean-audit.json"
