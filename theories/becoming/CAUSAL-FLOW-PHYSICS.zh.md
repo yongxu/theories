@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
     U["整体可逆演化 (S ⊗ E, U)：熵与 traceDist 不变"]
-    A["桥一 · 内部观察（44 条定理）：乘积制备给出 Σ ≥ 0；贝尔反例给出 −log 2"]
+    A["桥一 · 内部观察（46 条定理）：乘积制备且 SupportLe ρ'_E ω（满秩浴如吉布斯态自动满足）给出 Σ ≥ 0；贝尔或 SWAP 反例给出 −log 2"]
     B["桥二 · 指针记录（20 条）：CZ 配 I/2 给出 pinch 及 Σ = I = log 2；有偏浴给出 c₀₁ = 1/2"]
     C["桥三 · 集体自旋（38 条）：有限零场均值为零；超过 βJ = 1 后赤道受抑，正外场择出一侧"]
     P["已有物理支柱：连续性流、因果过去、开放系统的外部补给"]
@@ -31,11 +31,13 @@ flowchart TD
 
 ### 桥一 · 熵去了哪里？
 
-这里的内部观察者是子系统，不是额外加入的测量者。制备 $\rho_S\otimes\omega_E$，经 $U$ 演化，只保留 $S$，就得到 $\Phi_{U,\omega}(\rho)=\operatorname{Tr}_E[U(\rho\otimes\omega)U^\dagger]$。同一步，在整体上可逆，在局部则是一个量子通道。用撇号表示末态，Reeb–Wolf / ELV 的精确熵收支为
+这里的内部观察者是子系统，不是额外加入的测量者。制备 $\rho_S\otimes\omega_E$，经 $U$ 演化，只保留 $S$，就得到 $\Phi_{U,\omega}(\rho)=\operatorname{Tr}_E[U(\rho\otimes\omega)U^\dagger]$。同一步，在整体上可逆，在局部则是一个量子通道。用撇号表示末态。还须满足 `SupportLe ρ'_E ω`：浴末态的支撑包含于初始浴态的支撑；满秩浴（`IsPosDef ω.mat`，如吉布斯态）自动满足此前提。此时 Reeb–Wolf / ELV 的精确熵收支为
 
 $$\Sigma=\Delta S_S+\underbrace{\operatorname{Re}\operatorname{Tr}[(\rho'_E-\omega_E)(-\log\omega_E)]}_{\text{热浴熵流}}=D(\rho'_{SE}\Vert\rho'_S\otimes\omega_E)=I(S':E')+D(\rho'_E\Vert\omega_E)\ge0.$$
 
-热浴熵流**不是**热浴冯诺依曼熵的简单前后差；其参照是**初始热浴态**。若为吉布斯热浴，该项等于 $\beta\Delta Q_E$，其中正热量指浴吸收的能量。系统熵若下降，浴就得以热量补足。贝尔反例解释了为什么必须说明如何制备：初始两个边缘态都是 $I/2$，联合态却是纯态。将它解纠缠至 $|00\rangle$，相对于原浴态的熵流为零，系统熵却下降 $\log 2$。原先藏在关联里的差别不只可以积累，也可以被消耗。
+热浴熵流**不是**热浴冯诺依曼熵的简单前后差；其参照是**初始热浴态**。若为吉布斯热浴，该项等于 $\beta\Delta Q_E$，其中正热量指浴吸收的能量。有符号界为 $\beta\Delta Q_E\ge-\Delta S_S$。系统熵严格下降时，若 $\beta>0$，浴必吸热（$\Delta Q_E>0$）；若 $\beta<0$，热量反号；若 $\beta=0$，系统熵不可能严格下降。`past_hypothesis_necessary_bell_countermodel` 的贝尔反例解释了为什么必须说明如何制备：初始两个边缘态都是 $I/2$，联合态却是纯态。将它解纠缠至 $|00\rangle$，相对于原浴态的熵流为零，系统熵却下降 $\log 2$。原先藏在关联里的差别不只可以积累，也可以被消耗。
+
+`singular_bath_support_necessary_swap_countermodel` 保留乘积制备：SWAP 交换 $I/2$ 和纯态浴 $|0\rangle\langle0|$，系统变纯，浴末态却占据初始浴态的核。全定义的 `matLog` 在特征值 0 和 1 上均为零，故浴熵流为零，$\Sigma=-\log 2$。这次失去的是支撑包含，而不是乘积制备。
 
 ### 桥二 · 何时可以把局部状态真正当作经典概率？
 
@@ -45,7 +47,7 @@ $$\Sigma=\Delta S_S+\underbrace{\operatorname{Re}\operatorname{Tr}[(\rho'_E-\ome
 
 ### 桥三 · 赤道附近几乎没有自旋组态的权重，均值为何仍为零？
 
-$k$ 个自旋向上时，$m=(2k-N)/N$。在零场中，$k$ 与 $N-k$ 的吉布斯权重相等、磁化相反，所以任何有限尺寸都精确抵消。平均场映射 $m\mapsto\tanh(\beta Jm)$ 也与反号变换可交换：即使零点**不稳定**，精确从零出发，也不会自行离开零。阈值以下偏差衰减；阈值以上微小正偏差被放大，且存在两个非零不动点。这两点都不意味着有限零场系综的磁化均值非零。
+$k$ 个自旋向上时，$m=(2k-N)/N$。在零场中，$k$ 与 $N-k$ 的吉布斯权重相等、磁化相反，所以任何有限尺寸都精确抵消。平均场映射 $m\mapsto\tanh(\beta Jm)$ 也与反号变换可交换：即使零点**不稳定**，精确从零出发，也不会自行离开零。在 $0\le\beta J<1$ 时偏差衰减；阈值以上微小正偏差被放大，且存在两个非零不动点。这两点都不意味着有限零场系综的磁化均值非零。
 
 随尺寸改变的是**概率质量的分布**。当 $N\ge1$、$p=k/N$ 时，二项式重数夹在 $e^{NH(p)}/(N+1)$ 与 $e^{NH(p)}$ 之间，$H$ 为二元熵。因此零场下每个自旋的对数权重由 $H((1+m)/2)+\beta Jm^2/2$ 控制；它在原点的曲率为 $\beta J-1$。超过阈值后，有一个远离零点的位置，比整个赤道带都高出一个正间隙。再加固定正外场，$\beta hm$ 项就使两侧权重失衡。固定 $J$，记 $M_N(h)=\mathbb E_{N,\beta,h}[m]$。在 $\beta>0$、$\beta J>1$ 时，**Lean 证明的次序分离**是
 
@@ -59,8 +61,8 @@ $$\forall N\ge1:\ \lim_{h\to0}M_N(h)=M_N(0)=0;\qquad \exists a>0\ \forall h>0:\ 
 
 | 来源 | 前提 | Lean 结论 | 边界或区分检验 |
 |---|---|---|---|
-| [InternalEntropyProduction · 44/60][entropy] | 有限维密度矩阵、联合幺正；比较相对熵时，两输入配同一乘积浴，输入态满足支撑包含 | `vonNeumannEnt_unitary_invariant`、`global_reversible_vs_local_arrow`：整体熵和可区分性不变；局部相对熵及迹距离不增 | 不要求每一通道都严格损失信息；没有整体熵箭头 |
-| 桥一 | 乘积制备；浴末态的支撑包含于初始浴态的支撑 | `exact_quantum_entropy_production`、`exact_quantum_entropy_production_eq_zero_iff`：上述精确收支成立；取零当且仅当联合末态等于系统末态与原浴态的乘积 | `past_hypothesis_necessary_bell_countermodel`：去掉乘积制备可得 $\Sigma=-\log 2$ |
+| [InternalEntropyProduction · 46/63][entropy] | 有限维密度矩阵、联合幺正；比较相对熵时，两输入配同一乘积浴，输入态满足支撑包含 | `vonNeumannEnt_unitary_invariant`、`global_reversible_vs_local_arrow`：整体熵和可区分性不变；局部相对熵及迹距离不增 | 不要求每一通道都严格损失信息；没有整体熵箭头 |
+| 桥一 | 乘积制备；浴末态的支撑包含于初始浴态的支撑 | `exact_quantum_entropy_production`、`exact_quantum_entropy_production_eq_zero_iff`：上述精确收支成立；取零当且仅当联合末态等于系统末态与原浴态的乘积 | `past_hypothesis_necessary_bell_countermodel`：去掉乘积制备；`singular_bath_support_necessary_swap_countermodel`：只去掉支撑包含。两例均得 $\Sigma=-\log 2$ |
 | 桥一 | 非空有限吉布斯浴，厄米 $H$，实数 $\beta$，乘积初态 | `quantum_landauer_thermal_bound`：$\beta\Delta Q_E\ge-\Delta S_S$；两侧之差正是互信息加浴相对熵 | 热量按给定浴哈密顿量的能量变化计算 |
 | 桥一 | 一族 Stinespring 通道；两态每步经同一选定通道，初始 `traceDist` 不超过 $\varepsilon$ | `stinespring_induces_willems_viability`：距离作 Willems 零供给储量（`WillemsDissipative`），态对属于距离约束的 `Becoming.Viability.Kernel` | 保住距离上界，不等于保住每对状态的可区分性 |
 | [DecoherenceAndClassicality · 20/27][pointer] | 受控幺正族；要完全去相干，还须 `OrthogonalEnvRecords` | `pointer_decoherence_entry_law`、`orthogonal_records_eq_pinch_apply`、`orthogonal_records_eq_pinch`：矩阵元规律适用于任何矩阵；态输出为 `diagState (diagDist ρ)` | `cz_partial_decoherence_wall`：$c_{01}=1/2$，输出非对角元 $1/4$，不同于 `LayerJoins.pinch` |
@@ -101,9 +103,9 @@ Ren 的第二个问题是：这些工作**合起来**能做什么？最值得交
 
 ## 6. 复核命令
 
-源码计数：**111 条定理／156 项作者声明**（44/60 + 20/27 + 38/52 + 9/17）。本地 Lean 审计得到 **0 条警告**，111 个定理的证明中有 **0 个闲置证明参数**；全包的公理并集恰为 `{Classical.choice, Quot.sound, propext}`，单项声明可使用更少。这不是零公理包。
+源码计数：**113 条定理／159 项作者声明**（46/63 + 20/27 + 38/52 + 9/17）。本地 Lean 审计得到 **0 条警告**，**零未使用的顶层定理前提**；全包的公理并集恰为 `{Classical.choice, Quot.sound, propext}`，单项声明可使用更少。这不是零公理包。
 
-从仓库根目录运行，使用上层 Lake 工程锁定的 Lean 工具链与已编译依赖。[检查器][checker]重建源码，拒绝导入闭包中任何 `UniversalKernel` 依赖，运行[篡改测试][tampers]并写出 [JSON 回执][receipt]。即使命令失败也应查看回执：Lean 无警告通过，不等于相对本地 `main` 的冻结路径检查通过。整包通过需同时满足退出码为零、`status: passed`、`tampers_checked: true`。
+从仓库根目录运行，使用上层 Lake 工程锁定的 Lean 工具链与已编译依赖。[检查器][checker]重建源码，拒绝导入闭包中任何 `UniversalKernel` 依赖，由 Lean 核对 36 份完整类型契约，运行 19 项具名[篡改与对照测试][tampers]，将四个模块及三个验证文件的 SHA-256 写入 [JSON 回执][receipt]。即使命令失败也应查看回执：Lean 无警告通过，不等于相对 `main` 合并基点的分支改动及工作树冻结路径检查（与 `main` 尖端的差异仅供参考）通过。整包通过需同时满足退出码为零、`status: passed`、`headline_contracts_verified: true`、`frozen_paths_checked_untouched: true`、`tampers_checked: true`。
 
 ```sh
 cd experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics

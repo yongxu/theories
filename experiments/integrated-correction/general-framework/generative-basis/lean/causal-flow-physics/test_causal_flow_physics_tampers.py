@@ -15,6 +15,14 @@ PRELUDE = '''import CausalFlowPhysics
 open CausalFlowPhysics QuantumOperatorLayer QuantumMultiBody LayerJoins
 '''
 WALLS = {
+    'singular_bath_support': (
+        '''let mixed := DensityState.maxMixed (Fin 2)
+          let out := (unitaryKrausChannel swapU swapU_isUnitary.1).applyDensity
+            (DensityState.kronecker mixed CausalFlowPhysics.ket0State)
+          0 ≤ localEntropyProduction mixed (partialTraceB_density out) (partialTraceA_density out) CausalFlowPhysics.ket0State''',
+        'exact not_le_of_gt singular_bath_support_necessary_swap_countermodel.2.2.2.2.2',
+        '''apply (exact_quantum_entropy_production swapU swapU_isUnitary _ CausalFlowPhysics.ket0State ?_).2.2
+  assumption''', r'SupportLe'),
     'product_preparation': (
         '''∀ (U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (hU : IsUnitary U)
           (ρ : DensityState (Fin 2 × Fin 2)),
@@ -79,9 +87,7 @@ def semantic_wall(context, build, fixture):
     lean_rejects(context, build, path, control.count('\n') + 1, diagnostic)
 
 
-def run_tests(build):
-    context = check.lean_context(build)
-    modules = check.compile_and_audit(build, context)
+def run_tests(build, context, modules):
     base = (build / 'CausalFlowPhysics.lean').read_text(encoding='utf-8')
     mutation = build / 'Mutation.lean'
 
@@ -101,7 +107,8 @@ def run_tests(build):
 
     def hygiene():
         for term in ('admit', 'unsafe', '@[inline, implemented_by bad]', '@[ extern "f" ]', 'native_decide',
-                     'skipKernelTC', 'opaque', 'partial', 'lemma', 'private', 'class', 'instance'):
+                     'skipKernelTC', 'opaque', 'partial', 'lemma', 'private', 'class', 'instance',
+                     'noncomputable instance', '@[simp] private'):
             rejects(lambda: scan(suffix='\n' + term + '\n'), 'forbidden source')
         rejects(lambda: scan(suffix='\ntheorem surplus (n : Nat) (_h : n = n) : True := trivial\n'),
                 'underscore hypothesis')
@@ -124,6 +131,39 @@ def run_tests(build):
         check.clean(check.lean(context, build, '-o', path.with_suffix('.olean'), path))
         audit_probe('import Foreign\ntheorem fake.proof_1 : False := foreignFact\n', 'disallowed axioms: fake.proof_1')
 
+    def char_literals():
+        source = r'''def quoteChar : Char := '"'
+def escapedChar : Char := '\''
+def slashChar : Char := '\\'
+def letter' : Char := 'a'
+'''
+        mutation.write_text(source, encoding='utf-8')
+        check.scan_source(mutation)
+        check.clean(check.lean(context, build, mutation))
+        rejects(lambda: scan(suffix=source + 'axiom concealed : False\n'), 'forbidden source: axiom')
+
+    def headline_drift():
+        subject = build / 'ContractFixture.lean'
+        contract = build / 'ContractTest.lean'
+        name = 'ContractFixture.headline'
+        contract.write_text(f'import ContractFixture\nexample : False → False := @{name}\n', encoding='utf-8')
+        def compile_subject(statement):
+            subject.write_text(f'theorem {name} : {statement}\n', encoding='utf-8')
+            check.clean(check.lean(context, build, '-o', subject.with_suffix('.olean'), subject))
+        compile_subject('False → False := id')
+        check.verify_contracts(build, context, contract, [name])
+        compile_subject('True := trivial')
+        rejects(lambda: check.verify_contracts(build, context, contract, [name]), 'Type mismatch')
+
+    def receipt_names():
+        passed = dict.fromkeys(check.MANDATORY_TAMPERS, 'passed')
+        check.validate_tamper_results(passed)
+        passed.pop('singular_bath_support')
+        rejects(lambda: check.validate_tamper_results(passed), 'tamper name mismatch')
+        rejects(lambda: check.validate_tamper_results({**passed, 'renamed': 'passed'}), 'tamper name mismatch')
+        rejects(lambda: check.validate_tamper_results({**passed, 'singular_bath_support': 'skipped'}),
+                'failed tamper controls')
+
     def positive():
         check.require(set(modules) == set(check.EXPECTED), 'missing audited module')
         for mod, entry in modules.items():
@@ -137,6 +177,13 @@ def run_tests(build):
                                                           'unused theorem premise: ignored'),
              'environment_attribute': lambda: audit_probe('@[extern "untrusted"] def badFlag : Nat := 0\n',
                                                          'forbidden constant flags: badFlag'),
+             'environment_extern': lambda: audit_probe('def lateFlag : Nat := 0\nattribute [extern "f"] lateFlag\n',
+                                                      'forbidden constant flags: lateFlag'),
+             'environment_implemented_by': lambda: audit_probe('def fast : Nat := 1\n@[implemented_by fast] def slow : Nat := 0\n',
+                                                               'forbidden constant flags: slow'),
+             'environment_unsafe': lambda: audit_probe('unsafe def risky : Nat := 0\n', 'forbidden constant flags: risky'),
+             'char_literal_positive_control': char_literals, 'headline_type_drift': headline_drift,
+             'missing_or_renamed_tamper_receipt': receipt_names,
              'positive_control': positive}
     results = {}
     for name, case in cases.items():
@@ -151,6 +198,8 @@ def run_tests(build):
 
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory(prefix='cfp1-controls-') as directory:
-        results = run_tests(Path(directory))
+        build = Path(directory)
+        context = check.lean_context(build)
+        results = run_tests(build, context, check.compile_and_audit(build, context))
     print(json.dumps(results))
-    raise SystemExit(int(any(result != 'passed' for result in results.values())))
+    check.validate_tamper_results(results)

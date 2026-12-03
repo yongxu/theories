@@ -4,18 +4,28 @@
     "Quot.sound",
     "propext"
   ],
+  "checker_files": {
+    "HeadlineContracts.lean": "c98e48790bc63ae2cf0df02d3033f97a9bc8ce2b8f8002c7deb179d12a2a63a4",
+    "check_causal_flow_physics.py": "0547cfb67c70662a2362dd27289307f50a34c029b73aed3256ae8ea790097d23",
+    "test_causal_flow_physics_tampers.py": "2e1316ec91b1647fa9858f9cdc31431afcf6fb68c23cfaba43c3eb377138d576"
+  },
   "counts": {
-    "def": 43,
-    "theorem": 111,
+    "def": 44,
+    "theorem": 113,
     "type": 2
   },
   "frozen": {
-    "diff_main": [],
-    "head": "10b4addc19c202ffe6bada65608f8c7e1eacb592",
-    "main": "83461d8f44f9884bce8e6de74f773b1a85ed6c32",
+    "diff_main_tip": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
+    ],
+    "diff_merge_base": [],
+    "head": "ea05151a70ac4607d0d44e29db7638b858986b62",
+    "main": "05ff7e9599f316106a5a4b746c6662805b1fab6a",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
+  "headline_contracts_verified": true,
   "modules": {
     "CausalFlowPhysics": {
       "authored": {
@@ -1815,6 +1825,14 @@
           ],
           "kind": "theorem"
         },
+        "CausalFlowPhysics.singular_bath_support_necessary_swap_countermodel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "CausalFlowPhysics.stinespringLocalChannel": {
           "axioms": [
             "Classical.choice",
@@ -1856,6 +1874,22 @@
           "kind": "theorem"
         },
         "CausalFlowPhysics.sum_prod_quadForm_partialTraceB": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.swapU": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CausalFlowPhysics.swapU_isUnitary": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -1984,8 +2018,8 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 16,
-      "authored_theorem_count": 44,
+      "authored_def_count": 17,
+      "authored_theorem_count": 46,
       "authored_type_count": 0,
       "expected_theorems": [
         "CausalFlowPhysics.vonNeumannEnt_unitary_invariant",
@@ -1998,7 +2032,8 @@
         "CausalFlowPhysics.exact_quantum_entropy_production_eq_zero_iff",
         "CausalFlowPhysics.quantum_landauer_thermal_bound",
         "CausalFlowPhysics.stinespring_induces_willems_viability",
-        "CausalFlowPhysics.past_hypothesis_necessary_bell_countermodel"
+        "CausalFlowPhysics.past_hypothesis_necessary_bell_countermodel",
+        "CausalFlowPhysics.singular_bath_support_necessary_swap_countermodel"
       ],
       "file": "CausalFlowPhysics/InternalEntropyProduction.lean",
       "header_imports": [
@@ -2013,6 +2048,14 @@
         "OperationalSpace.Models.QuantumL3"
       ],
       "other_constants": {
+        "CausalFlowPhysics.bathEntropyFlow.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "CausalFlowPhysics.bellDisentangleU._proof_1": {
           "axioms": [
             "propext"
@@ -2160,6 +2203,14 @@
           "kind": "theorem"
         },
         "CausalFlowPhysics.stinespringLocalChannel.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.swapU.eq_1": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -2328,7 +2379,7 @@
           "kind": "def"
         }
       },
-      "sha256": "c81d7bf9ff2829cd2b8f2d88ca70efa389213b2e2a252975791cbba3069cc0f2",
+      "sha256": "4f1750ec8de60a7774792a3208d9772352438fd4089462f3da67386ca5f1adca",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2342,14 +2393,21 @@
   "status": "passed",
   "tampers_checked": true,
   "tests": {
+    "char_literal_positive_control": "passed",
     "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
     "evaluative_independence": "passed",
     "finite_zero_field": "passed",
     "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
     "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
     "orthogonal_records": "passed",
     "positive_control": "passed",
     "product_preparation": "passed",
+    "singular_bath_support": "passed",
     "source_hygiene": "passed",
     "unreferenced_axiom_leak": "passed",
     "unused_kernel_premise": "passed",

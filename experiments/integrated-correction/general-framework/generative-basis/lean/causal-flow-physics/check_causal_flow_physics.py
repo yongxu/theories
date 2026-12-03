@@ -21,7 +21,8 @@ EXPECTED = {
         bipartite_supportLe_marginals quantumMutualInfo_nonneg vonNeumannEnt_subadditive
         global_reversible_vs_local_arrow exact_quantum_entropy_production
         exact_quantum_entropy_production_eq_zero_iff quantum_landauer_thermal_bound
-        stinespring_induces_willems_viability past_hypothesis_necessary_bell_countermodel'''.split(),
+        stinespring_induces_willems_viability past_hypothesis_necessary_bell_countermodel
+        singular_bath_support_necessary_swap_countermodel'''.split(),
     PACKAGE + '.DecoherenceAndClassicality': '''pointer_decoherence_entry_law pointer_decoherence_diag_preserved
         orthogonal_records_eq_pinch orthogonal_records_traceDist_eq_tvDist
         orthogonal_records_effects_joint_compatible orthogonal_records_states_broadcastable
@@ -36,17 +37,33 @@ EXPECTED = {
         causal_flow_physics_cannot_entail_target'''.split(),
 }
 STANDARD = {'Classical.choice', 'Quot.sound', 'propext'}
+CONTRACTS = 'HeadlineContracts.lean'
+CHECKER_FILES = ('check_causal_flow_physics.py', 'test_causal_flow_physics_tampers.py', CONTRACTS)
+MANDATORY_TAMPERS = frozenset('''lexical_injection forbidden_imports source_hygiene product_preparation
+    orthogonal_records finite_zero_field evaluative_independence unused_variable_warning
+    unreferenced_axiom_leak unused_kernel_premise environment_attribute positive_control
+    headline_type_drift missing_or_renamed_tamper_receipt singular_bath_support environment_extern
+    environment_implemented_by environment_unsafe char_literal_positive_control'''.split())
 FROZEN = ('becoming/Becoming/Kernel', 'operational-space/OperationalSpace', 'umegaki-dpi/UmegakiDPI',
           'quantum-operator-layer/QuantumOperatorLayer', 'quantum-multi-body/QuantumMultiBody',
           'layer-joins/LayerJoins', 'lakefile.toml', 'periphery-manifest.json')
 FORBIDDEN = (r'\b(?:sorry|admit|axiom|unsafe|native_decide|opaque|partial)\b', r'skipKernelTC',
-             r'@\s*\[[^\]]*\b(?:implemented_by|extern)\b', r'^\s*(?:lemma|private|class|instance)\b',
+             r'@\s*\[[^\]]*\b(?:implemented_by|extern)\b', r'\b(?:lemma|private|class|instance)\b',
              r'\bset_option\s+(?:warningAsError|linter\.)')
+CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 
 def require(condition, message):
     if not condition:
         raise RuntimeError(str(message))
+
+
+def validate_tamper_results(tampers: dict) -> None:
+    require(isinstance(tampers, dict), 'tamper results must be a dictionary')
+    missing, unknown = MANDATORY_TAMPERS - tampers.keys(), tampers.keys() - MANDATORY_TAMPERS
+    require(not missing and not unknown, f'tamper name mismatch: missing={sorted(missing)}, unknown={sorted(unknown)}')
+    failed = {name: status for name, status in tampers.items() if status != 'passed'}
+    require(not failed, f'failed tamper controls: {failed}')
 
 
 def strip_comments_lexical(source):
@@ -76,6 +93,8 @@ def strip_comments_lexical(source):
             width = 2
         elif char == '"':
             string = True
+        elif char == "'" and (literal := CHAR_LITERAL.match(source, index)):
+            width = literal.end() - index
         else:
             index += 1
             continue
@@ -114,14 +133,15 @@ def frozen_evidence():
     def git(*args):
         return checked(['git', *args], cwd=LEAN_ROOT)
     return {'main': git('rev-parse', 'main').strip(), 'head': git('rev-parse', 'HEAD').strip(),
-            'diff_main': git('diff', '--no-renames', '--name-only', '-z', 'main...HEAD', '--', *FROZEN).split('\0')[:-1],
+            'diff_merge_base': git('diff', '--no-renames', '--name-only', '-z', 'main...HEAD', '--', *FROZEN).split('\0')[:-1],
+            'diff_main_tip': git('diff', '--no-renames', '--name-only', '-z', 'main', 'HEAD', '--', *FROZEN).split('\0')[:-1],
             'status': git('status', '--porcelain=v1', '--no-renames', '-z', '--untracked-files=all',
                           '--', *FROZEN).split('\0')[:-1]}
 
 
 def check_frozen(evidence):
-    require(not evidence['diff_main'] and not evidence['status'],
-            f"frozen paths differ from main or are dirty: {evidence['diff_main'] + evidence['status']}")
+    require(not evidence['diff_merge_base'] and not evidence['status'],
+            f"branch edits or dirty frozen paths: {evidence['diff_merge_base'] + evidence['status']}")
 
 
 def lean_context(build):
@@ -135,7 +155,7 @@ def lean_context(build):
 
 def lean(context, build, *args):
     binary, env = context
-    return subprocess.run([binary, '-DwarningAsError=true', *args], cwd=build, env=env,
+    return subprocess.run([binary, '-j2', '-DwarningAsError=true', *args], cwd=build, env=env,
                           capture_output=True, text=True)
 
 
@@ -188,6 +208,20 @@ def relative(module):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_contracts(build, context, path, expected):
+    code = scan_source(path)
+    examples = re.split(r'^example\s*:\s*', code, flags=re.M)
+    require(all(not line.strip() or line.startswith(('import ', 'open ')) for line in examples[0].splitlines()),
+            'unexpected contract preamble')
+    names = []
+    for example in examples[1:]:
+        match = re.search(r':=\s*@([\w.]+)\s*\Z', example)
+        require(match is not None, 'expected a direct theorem reference in contract')
+        names.append(match[1])
+    require(sorted(names) == sorted(expected), 'headline contract coverage mismatch')
+    clean(lean(context, build, path))
 
 
 def compile_and_audit(build, context):
@@ -254,26 +288,33 @@ def main():
     args = parser.parse_args()
     receipt = {'row': 'CFP1', 'package': PACKAGE, 'status': 'failed', 'python_optimize': sys.flags.optimize,
                'toolchain': (LEAN_ROOT / 'lean-toolchain').read_text().strip(), 'allowed_axioms': sorted(STANDARD),
-               'frozen_paths_checked_untouched': False, 'tampers_checked': False}
+               'headline_contracts_verified': False, 'frozen_paths_checked_untouched': False, 'tampers_checked': False}
     try:
         with tempfile.TemporaryDirectory(prefix='cfp1-') as temp:
             build = Path(temp)
-            receipt['modules'] = compile_and_audit(build, lean_context(build))
+            context = lean_context(build)
+            receipt['checker_files'] = {name: digest(HERE / name) for name in CHECKER_FILES}
+            receipt['modules'] = compile_and_audit(build, context)
+            contracts = build / CONTRACTS
+            contracts.write_bytes((HERE / CONTRACTS).read_bytes())
+            verify_contracts(build, context, contracts, [name for mod in receipt['modules'].values()
+                                                         for name in mod['expected_theorems']])
+            require(digest(contracts) == receipt['checker_files'][CONTRACTS], 'contract snapshot mismatch')
+            receipt['headline_contracts_verified'] = True
             receipt['counts'] = {kind: sum(mod['authored_' + kind + '_count'] for mod in receipt['modules'].values())
                                  for kind in ('theorem', 'def', 'type')}
             if not args.skip_tampers:
-                proc = subprocess.run([sys.executable, '-B', '-O', str(HERE / 'test_causal_flow_physics_tampers.py')],
-                                      capture_output=True, text=True)
-                print(proc.stderr, end='', file=sys.stderr)
-                receipt['tests'] = json.loads(proc.stdout)
-                receipt['tampers_checked'] = (proc.returncode == 0 and len(receipt['tests']) >= 8 and
-                                              all(value == 'passed' for value in receipt['tests'].values()))
+                from test_causal_flow_physics_tampers import run_tests
+                receipt['tests'] = run_tests(build, context, receipt['modules'])
+                validate_tamper_results(receipt['tests'])
+                receipt['tampers_checked'] = True
+            for name, initial in receipt['checker_files'].items():
+                require(digest(HERE / name) == initial, f'verification harness changed: {name}')
             for mod, entry in receipt['modules'].items():
                 require(entry['sha256'] == digest(HERE / relative(mod)), f'source changed while checking: {mod}')
             receipt['frozen'] = frozen_evidence()
             check_frozen(receipt['frozen'])
             receipt['frozen_paths_checked_untouched'] = True
-            require(args.skip_tampers or receipt['tampers_checked'], 'tamper suite did not pass')
             receipt['status'] = 'passed'
     except (OSError, RuntimeError, ValueError, KeyError) as error:
         receipt['error'] = str(error)
@@ -286,4 +327,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if not sys.flags.optimize:
+        os.execv(sys.executable, [sys.executable, '-B', '-O', *sys.argv])
     raise SystemExit(main())

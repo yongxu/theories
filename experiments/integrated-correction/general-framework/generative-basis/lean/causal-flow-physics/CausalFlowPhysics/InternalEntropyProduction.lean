@@ -28,7 +28,7 @@ Part of `CausalFlowPhysics` (Row `CFP1`, 3 December 2026). Connects `UmegakiDPI`
 4. **Global Reversibility vs. Emergent Local Arrow of Time & Exact Reeb–Wolf / ELV Identity:**
    - Globally under unitary `U`, `umegakiRelEnt` and `traceDist` are conserved identically
      (`global_reversible_vs_local_arrow`).
-   - Locally under `stinespringLocalChannel U hU ω`, the entropy production satisfies the exact
+   - For a product input with `SupportLe ρ'E.mat ω.mat`, the entropy production satisfies the exact
      Reeb–Wolf (2014) / Esposito–Lindenberg–Van den Broeck (2010) identity
      `localEntropyProduction = D(ρ' ‖ ρ'_S ⊗ ω) = I(S':E') + D(ρ'_E ‖ ω) ≥ 0`
      (`exact_quantum_entropy_production`), vanishes iff `ρ' = ρ'_S ⊗ ω`
@@ -36,11 +36,12 @@ Part of `CausalFlowPhysics` (Row `CFP1`, 3 December 2026). Connects `UmegakiDPI`
      Landauer bound `β * Δ⟨H_E⟩ ≥ S(ρ_S) - S(ρ'_S)` (`quantum_landauer_thermal_bound`), and
      induces a zero-supply Willems dissipative pair system certifying `Becoming.Viability.Kernel`
      (`stinespring_induces_willems_viability`).
-5. **Past-Hypothesis Necessity Countermodel:**
+5. **Independent countermodels for preparation and support:**
    An explicit 2-qubit unitary `bellDisentangleU` mapping the entangled Bell state `|Φ⁺⟩⟨Φ⁺|`
    to `|00⟩⟨00|` against `ω_E = I/2` yields `localEntropyProduction = -Real.log 2 < 0`
-   (`past_hypothesis_necessary_bell_countermodel`), proving that low initial correlation cannot
-   be dropped.
+   (`past_hypothesis_necessary_bell_countermodel`). SWAP on `(I/2) ⊗ |0⟩⟨0|` retains product
+   preparation but violates bath support containment, with the same negative production
+   (`singular_bath_support_necessary_swap_countermodel`).
 
 All declarations are named and non-private, avoid `lemma`/`class`/`opaque`/`partial`/`sorry`/
 `admit`/`axiom`/`unsafe`/`native_decide`, and depend only on Lean's three standard axioms.
@@ -1146,7 +1147,7 @@ theorem quantum_landauer_thermal_bound {s e : Type*}
 Any family of Stinespring local channels derived from global unitary evolutions `U_k` and
 environments `ω_k` induces a zero-supply Willems dissipative pair system whose base-distance
 sublevels lie in the eternal viability kernel `Becoming.Viability.Kernel`. -/
-theorem stinespring_induces_willems_viability {s e κ : Type}
+theorem stinespring_induces_willems_viability {s e κ : Type*}
     [Fintype s] [DecidableEq s] [Fintype e] [DecidableEq e]
     (U : κ → Matrix (s × e) (s × e) ℂ) (hU : ∀ k, (U k)ᴴ * (U k) = 1)
     (ω : κ → DensityState e) (ε : ℝ) (ρ σ : DensityState s)
@@ -1281,5 +1282,57 @@ theorem past_hypothesis_necessary_bell_countermodel :
   rw [heq]
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   linarith
+
+/-- Exchange the two qubit coordinates in the computational basis. -/
+noncomputable def swapU : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
+  Matrix.of fun row col => if row.swap = col then 1 else 0
+
+theorem swapU_isUnitary : IsUnitary swapU := by
+  constructor <;> ext ⟨a, b⟩ ⟨c, d⟩ <;>
+    fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [swapU, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two]
+
+/-- Product preparation alone does not protect the sign for a singular reference bath:
+SWAP populates its kernel, where the totalized logarithm vanishes. -/
+theorem singular_bath_support_necessary_swap_countermodel :
+    let mixed := DensityState.maxMixed (Fin 2)
+    let out := (unitaryKrausChannel swapU swapU_isUnitary.1).applyDensity
+      (DensityState.kronecker mixed ket0State)
+    let sys := partialTraceB_density out
+    let bath := partialTraceA_density out
+    IsUnitary swapU ∧ sys = ket0State ∧ bath = mixed ∧ ¬ SupportLe bath.mat ket0State.mat ∧
+      localEntropyProduction mixed sys bath ket0State = -Real.log 2 ∧
+      localEntropyProduction mixed sys bath ket0State < 0 := by
+  let mixed := DensityState.maxMixed (Fin 2)
+  have exchanged : (unitaryKrausChannel swapU swapU_isUnitary.1).applyDensity
+      (DensityState.kronecker mixed ket0State) = DensityState.kronecker ket0State mixed := by
+    apply DensityState.ext
+    rw [show ((unitaryKrausChannel swapU swapU_isUnitary.1).applyDensity _).mat = _ from
+      unitaryKrausChannel_apply_eq ..]
+    ext ⟨a, b⟩ ⟨c, d⟩
+    fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+      norm_num [swapU, Matrix.mul_apply, Matrix.conjTranspose_apply, Fintype.sum_prod_type,
+        Fin.sum_univ_two, DensityState.kronecker, Matrix.kronecker_apply, mul_comm]
+  have unsupported : ¬ SupportLe mixed.mat ket0State.mat := by
+    intro contained
+    have zero := contained (![0, 1] : Fin 2 → ℂ) (by
+      norm_num [ket0State, ket0, DensityState.pure, Matrix.mulVec, dotProduct, Fin.sum_univ_two])
+    norm_num [mixed, DensityState.maxMixed, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
+      Matrix.one_apply] at zero
+  let spectrum : SpectralWitness ket0State.mat := {
+    U := 1, unitary := isUnitary_one, eigs := ![1, 0], decomp := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [ket0State, ket0, DensityState.pure] }
+  have logZero : matLog ket0State.isHermitian = 0 := by
+    change matFunc _ Real.log = _
+    rw [matFunc_eq_spectralWitness _ spectrum Real.log]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [spectrum, SpectralWitness.funcApply]
+  dsimp only
+  rw [exchanged, partialTraceB_kronecker, partialTraceA_kronecker]
+  refine ⟨swapU_isUnitary, rfl, rfl, unsupported, ?_⟩
+  simp [localEntropyProduction, bathEntropyFlow, logZero, show vonNeumannEnt ket0State = 0 from
+    vonNeumannEnt_pure .., vonNeumannEnt_maxMixed, Real.log_pos (by norm_num : (1 : ℝ) < 2)]
 
 end CausalFlowPhysics

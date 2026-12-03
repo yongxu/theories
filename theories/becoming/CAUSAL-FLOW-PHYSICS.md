@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
     U["Global reversible unfolding (S ⊗ E, U): entropy and traceDist preserved"]
-    A["Bridge 1 · Internal observer (44 theorems): product input gives Σ ≥ 0; Bell reversal gives −log 2"]
+    A["Bridge 1 · Internal observer (46 theorems): product input + SupportLe ρ'_E ω (automatic for full-rank baths, e.g. Gibbs) gives Σ ≥ 0; Bell or SWAP gives −log 2"]
     B["Bridge 2 · Pointer records (20): CZ and I/2 give pinch and Σ = I = log 2; biased bath gives c₀₁ = 1/2"]
     C["Bridge 3 · Collective spins (38): finite zero-field mean 0; above βJ = 1 the equator empties and a positive field selects a side"]
     P["Earlier physical pillars: continuity flows, causal past and open-system replenishment"]
@@ -31,11 +31,13 @@ The solid quantum link is one experiment: controlled-Z (`CZ`) gives both exact d
 
 ### Bridge 1 · Where did the entropy go?
 
-The internal observer is a subsystem, not an extra measuring agent. Prepare $\rho_S\otimes\omega_E$, evolve by $U$, and retain only $S$: $\Phi_{U,\omega}(\rho)=\operatorname{Tr}_E[U(\rho\otimes\omega)U^\dagger]$. On the joint state the evolution is reversible; on the marginal it is a channel. With primes denoting the final states, the exact Reeb–Wolf / ELV balance is
+The internal observer is a subsystem, not an extra measuring agent. Prepare $\rho_S\otimes\omega_E$, evolve by $U$, and retain only $S$: $\Phi_{U,\omega}(\rho)=\operatorname{Tr}_E[U(\rho\otimes\omega)U^\dagger]$. On the joint state the evolution is reversible; on the marginal it is a channel. With primes denoting final states, one further premise is `SupportLe ρ'_E ω`: the final bath support lies in the initial bath support. This holds automatically for a full-rank bath (`IsPosDef ω.mat`), including a Gibbs bath. Under these premises the exact Reeb–Wolf / ELV balance is
 
 $$\Sigma=\Delta S_S+\underbrace{\operatorname{Re}\operatorname{Tr}[(\rho'_E-\omega_E)(-\log\omega_E)]}_{\text{bath entropy flow}}=D(\rho'_{SE}\Vert\rho'_S\otimes\omega_E)=I(S':E')+D(\rho'_E\Vert\omega_E)\ge0.$$
 
-The bath term is **not** simply its change in von Neumann entropy. It measures displacement against the *initial reference*. For a Gibbs bath it is $\beta\Delta Q_E$, where positive heat is energy gained by the bath. If the system loses entropy, the bath must take up at least that much in thermal units. The Bell reversal explains why the preparation matters: both input marginals are $I/2$, yet the joint state is pure. Disentangle it to $|00\rangle$ and the reference-bath flow is zero while the system entropy falls by $\log 2$. An initially hidden correlation can be *spent* as well as created.
+The bath term is **not** simply its change in von Neumann entropy. It measures displacement against the *initial reference*. For a Gibbs bath it is $\beta\Delta Q_E$, where positive heat is energy gained by the bath. The signed bound is $\beta\Delta Q_E\ge-\Delta S_S$. If the system strictly loses entropy, the bath absorbs heat ($\Delta Q_E>0$) for $\beta>0$; for $\beta<0$ the heat sign reverses, and for $\beta=0$ strict system entropy loss is impossible. The Bell reversal (`past_hypothesis_necessary_bell_countermodel`) explains why the preparation matters: both input marginals are $I/2$, yet the joint state is pure. Disentangle it to $|00\rangle$ and the reference-bath flow is zero while the system entropy falls by $\log 2$. An initially hidden correlation can be *spent* as well as created.
+
+`singular_bath_support_necessary_swap_countermodel` keeps the product preparation: SWAP exchanges $I/2$ with a pure bath $|0\rangle\langle0|$. The system becomes pure, but the final bath now occupies the initial bath’s kernel. The totalized `matLog` is zero on both eigenvalues, 0 and 1, so the reference-bath flow vanishes and $\Sigma=-\log 2$. Here it is support containment, not preparation, that fails.
 
 ### Bridge 2 · When are the local states actually classical?
 
@@ -45,7 +47,7 @@ For `CZ` on $|+\rangle\langle+|\otimes I/2$, both final marginals are $I/2$. The
 
 ### Bridge 3 · How can the mean be zero when the equator is nearly empty?
 
-With $k$ up spins, $m=(2k-N)/N$. At zero field, $k$ and $N-k$ have the same Gibbs weight and opposite magnetizations. Cancellation is exact for every finite size. The mean-field map $m\mapsto\tanh(\beta Jm)$ also respects sign reversal: even an *unstable* zero does not leave zero without a perturbation. Below threshold deviations decay; above it small positive deviations grow and there are two nonzero fixed points. Neither result says a finite zero-field sample has a nonzero ensemble mean.
+With $k$ up spins, $m=(2k-N)/N$. At zero field, $k$ and $N-k$ have the same Gibbs weight and opposite magnetizations. Cancellation is exact for every finite size. The mean-field map $m\mapsto\tanh(\beta Jm)$ also respects sign reversal: even an *unstable* zero does not leave zero without a perturbation. For $0\le\beta J<1$ deviations decay; above it small positive deviations grow and there are two nonzero fixed points. Neither result says a finite zero-field sample has a nonzero ensemble mean.
 
 What changes with size is **probability mass**. For $N\ge1$, $p=k/N$, the binomial multiplicity is between $e^{NH(p)}/(N+1)$ and $e^{NH(p)}$, with $H$ binary entropy. Thus the zero-field log-weight per spin is governed by $H((1+m)/2)+\beta Jm^2/2$. Its curvature at zero is $\beta J-1$. Above threshold a point away from zero beats an entire equatorial band by a positive gap. A fixed positive field then tilts the two sides by $\beta hm$. Write $M_N(h)=\mathbb E_{N,\beta,h}[m]$ (with $J$ fixed). The **proved order-of-limits separation** for $\beta>0$, $\beta J>1$ is
 
@@ -59,8 +61,8 @@ Names in the table are in `CausalFlowPhysics`. Each module link opens the statem
 
 | Source | Premise | What Lean proves | Boundary or distinguishing test |
 |---|---|---|---|
-| [InternalEntropyProduction · 44/60][entropy] | Finite density matrices, joint unitary; same product bath and supported input pair for the relative-entropy comparison | `vonNeumannEnt_unitary_invariant`, `global_reversible_vs_local_arrow`: global entropy and distinguishability preserved; local relative entropy and trace distance cannot increase | No strict local loss for every channel; no global entropy arrow |
-| Bridge 1 | Product preparation; final bath support contained in initial bath support | `exact_quantum_entropy_production`, `exact_quantum_entropy_production_eq_zero_iff`: exact balance above; zero iff the final joint state is the product of its system marginal and the original bath | `past_hypothesis_necessary_bell_countermodel`: drop product preparation and $\Sigma=-\log 2$ |
+| [InternalEntropyProduction · 46/63][entropy] | Finite density matrices, joint unitary; same product bath and supported input pair for the relative-entropy comparison | `vonNeumannEnt_unitary_invariant`, `global_reversible_vs_local_arrow`: global entropy and distinguishability preserved; local relative entropy and trace distance cannot increase | No strict local loss for every channel; no global entropy arrow |
+| Bridge 1 | Product preparation; final bath support contained in initial bath support | `exact_quantum_entropy_production`, `exact_quantum_entropy_production_eq_zero_iff`: exact balance above; zero iff the final joint state is the product of its system marginal and the original bath | `past_hypothesis_necessary_bell_countermodel`: drop product preparation; `singular_bath_support_necessary_swap_countermodel`: drop only support containment. Both give $\Sigma=-\log 2$ |
 | Bridge 1 | Nonempty finite Gibbs bath, Hermitian $H$, real $\beta$, product input | `quantum_landauer_thermal_bound`: $\beta\Delta Q_E\ge-\Delta S_S$; slack is mutual information plus bath relative entropy | Energy change is evaluated for that bath Hamiltonian |
 | Bridge 1 | Family of Stinespring channels, same chosen channel on both states; initial `traceDist` at most $\varepsilon$ | `stinespring_induces_willems_viability`: distance is zero-supply Willems storage (`WillemsDissipative`); the pair lies in `Becoming.Viability.Kernel` for the distance bound | This preserves a bound, not the ability to distinguish every pair |
 | [DecoherenceAndClassicality · 20/27][pointer] | Controlled unitary family; add `OrthogonalEnvRecords` for full dephasing | `pointer_decoherence_entry_law`, `orthogonal_records_eq_pinch_apply`, `orthogonal_records_eq_pinch`: entry law on all matrices; output state is `diagState (diagDist ρ)` | `cz_partial_decoherence_wall`: $c_{01}=1/2$, output entry $1/4$, not `LayerJoins.pinch` |
@@ -101,9 +103,9 @@ Ren’s second question asks what the sessions can produce **together**. The use
 
 ## 6. Reproduce the verification
 
-Source inventory: **111 theorems / 156 authored declarations** (44/60 + 20/27 + 38/52 + 9/17). The local Lean audit reports **0 warnings**, **0 unused proof binders** across the 111 proofs, and aggregate axiom set exactly `{Classical.choice, Quot.sound, propext}` (individual declarations may use fewer). This is not an axiom-free package.
+Source inventory: **113 theorems / 159 authored declarations** (46/63 + 20/27 + 38/52 + 9/17). The local Lean audit reports **0 warnings**, **no unused leading theorem premises detected**, and aggregate axiom set exactly `{Classical.choice, Quot.sound, propext}` (individual declarations may use fewer). This is not an axiom-free package.
 
-From the repository root, use the parent Lake project’s pinned Lean toolchain and built dependencies. The [checker][checker] rebuilds the sources, rejects `UniversalKernel` anywhere in the import closure, runs the [tamper suite][tampers] and writes the [JSON receipt][receipt]. Read its verdict even if the command fails: clean elaboration is distinct from the frozen-path check against local `main`. A full pass requires exit zero, `status: passed` **and** `tampers_checked: true`.
+From the repository root, use the parent Lake project’s pinned Lean toolchain and built dependencies. The [checker][checker] rebuilds the sources, rejects `UniversalKernel` anywhere in the import closure, checks 36 complete type contracts in Lean, runs all 19 named [tamper and control cases][tampers], and records SHA-256 digests for the four modules and three verification files in the [JSON receipt][receipt]. Read its verdict even if the command fails: clean elaboration is distinct from the frozen-path gate on branch edits since the merge-base with `main` plus dirty paths (tip differences are informational). A full pass requires exit zero, `status: passed`, `headline_contracts_verified: true`, `frozen_paths_checked_untouched: true`, and `tampers_checked: true`.
 
 ```sh
 cd experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics
