@@ -131,6 +131,22 @@
       "manifest": "papers/seeing-the-way-cross-species-conjecture/citations.json",
       "verifier": "papers/seeing-the-way-cross-species-conjecture/verify_citations.py",
       "notes": "Companion Chinese paper on JD1 SeeingTheWay (40/40 citations verified against 0-axiom SeeingTheWay receipt, Codex 4-round ACCEPT); landed onto main via HC-TRAIN-3."
+    },
+    {
+      "id": "paper9",
+      "series_number": 9,
+      "title": "情绪与行为吸引子的动力学地图：多维认知对齐的形式机制、相变壁垒与可证伪神经—行为检验",
+      "language": "zh",
+      "row": "EA1",
+      "status": "on_main",
+      "directory": "papers/affective-attractors-and-moral-alignment",
+      "manuscripts": [
+        "papers/affective-attractors-and-moral-alignment/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/affective-attractors-and-moral-alignment/citations.json",
+      "verifier": "papers/affective-attractors-and-moral-alignment/verify_citations.py",
+      "notes": "EA1 AffectiveAttractors paper (29/29 citations verified against 37-theorem AffectiveAttractors receipt + pre-registered v2.0.0 lab 9/10, double independent ACCEPT: Codex R4 & Pro R2); landed onto main via HC-TRAIN-5."
     }
   ]
 }
