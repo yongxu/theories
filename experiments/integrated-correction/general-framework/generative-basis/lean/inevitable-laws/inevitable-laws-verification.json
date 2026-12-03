@@ -1,0 +1,4188 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checker_files": {
+    "HeadlineContracts.lean": "758040c5ee76d4d26e3c977571faf5c7a9899ccf4be9afaf26c6c18bc9b0c9ed",
+    "check_inevitable_laws.py": "c11325b931bae2c5e7872e7b3a0c1b28bda4deba518a6a84c170e217aa0254a6",
+    "test_inevitable_laws_tampers.py": "9311f43e508bbff31f905fe1f4a3b8ac184c371b3be60613b25b3f8dd8b706e7"
+  },
+  "counts": {
+    "def": 62,
+    "theorem": 137,
+    "type": 6
+  },
+  "frozen": {
+    "diff_main_tip": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
+      "papers/CATALOG.json",
+      "papers/README.md"
+    ],
+    "diff_merge_base": [],
+    "frozen_lean_paths": [
+      "becoming/Becoming/Kernel",
+      "operational-space/OperationalSpace",
+      "umegaki-dpi",
+      "quantum-operator-layer",
+      "quantum-multi-body",
+      "layer-joins",
+      "causal-flow-physics",
+      "projection-audit",
+      "lakefile.toml",
+      "periphery-manifest.json"
+    ],
+    "frozen_repo_paths": [
+      "papers/CATALOG.json",
+      "papers/README.md"
+    ],
+    "head": "53242ed042daa07b9f520c9e453a6157e6510183",
+    "main": "f5b49193f31e4e0bcc50bbda5d1d09c090c73240",
+    "repo_root": "/Users/ren/theories/.claude/worktrees/cfp3-inevitable-laws-and-loss",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contract_count": 74,
+  "headline_contracts_verified": true,
+  "modules": {
+    "InevitableLaws": {
+      "authored": {
+        "InevitableLaws.DimensionlessCoreLaws": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 191
+        },
+        "InevitableLaws.EmpiricalScaleAssignment": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 183
+        },
+        "InevitableLaws.InevitableLawsDomainLaws": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 281
+        },
+        "InevitableLaws.InevitableLawsSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 271
+        },
+        "InevitableLaws.ValidReducedStateLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 231
+        },
+        "InevitableLaws.cz_purified_bell_action": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 43
+        },
+        "InevitableLaws.cz_purified_records_situational_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 55
+        },
+        "InevitableLaws.dimensionlessCoreLaws_hold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 197
+        },
+        "InevitableLaws.empirical_dimension_and_preparation_firewall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 242
+        },
+        "InevitableLaws.empirical_scales_firewall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 206
+        },
+        "InevitableLaws.inevitableLawsDomainLaws_hold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 296
+        },
+        "InevitableLaws.inevitableLawsWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 307
+        },
+        "InevitableLaws.inevitable_laws_cannot_entail_evaluative_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 335
+        },
+        "InevitableLaws.inevitable_laws_firewall_not_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 326
+        },
+        "InevitableLaws.mean_energy_readout_situational_for_entropy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 117
+        },
+        "InevitableLaws.null_readout_situational_for_metric_shift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 168
+        },
+        "InevitableLaws.observation_exact_classifier_iff_not_situational": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 30
+        },
+        "InevitableLaws.simplexMeanEnergy3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 107
+        },
+        "InevitableLaws.simplexShannonEnt3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 111
+        },
+        "InevitableLaws.validReducedStateLaw_hold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 234
+        },
+        "InevitableLaws.z_readout_situational_for_x_outcome": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 76
+        }
+      },
+      "authored_def_count": 5,
+      "authored_theorem_count": 13,
+      "authored_type_count": 3,
+      "expected_theorems": [
+        "InevitableLaws.observation_exact_classifier_iff_not_situational",
+        "InevitableLaws.cz_purified_bell_action",
+        "InevitableLaws.cz_purified_records_situational_split",
+        "InevitableLaws.z_readout_situational_for_x_outcome",
+        "InevitableLaws.mean_energy_readout_situational_for_entropy",
+        "InevitableLaws.null_readout_situational_for_metric_shift",
+        "InevitableLaws.empirical_scales_firewall",
+        "InevitableLaws.empirical_dimension_and_preparation_firewall",
+        "InevitableLaws.inevitable_laws_firewall_not_entails",
+        "InevitableLaws.inevitable_laws_cannot_entail_evaluative_target"
+      ],
+      "file": "InevitableLaws.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "InevitableLaws.WaveParticleComplementarity",
+        "InevitableLaws.UncertaintyAndFourier",
+        "InevitableLaws.PlanckQuantizationAndRadiation",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "InevitableLaws.PrimesAndArithmeticIncompatibility",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core",
+        "OperationalSpace.Base"
+      ],
+      "other_constants": {
+        "InevitableLaws.DimensionlessCoreLaws._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.G": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.c": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.hbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.EmpiricalScaleAssignment.Λ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.arithmetic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.complementarity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.horizons": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.planckRadiation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsDomainLaws.uncertainty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsSystem._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.bath": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.hMod": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsSystem.hbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.horizon": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "InevitableLaws.InevitableLawsSystem.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsSystem.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsSystem.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.InevitableLawsSystem.modulus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.qubit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "InevitableLaws.InevitableLawsSystem.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.InevitableLawsSystem.β": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.inevitableLawsWitness._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.inevitableLawsWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.inevitableLawsWitness._proof_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "InevitableLaws.inevitableLawsWitness._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.inevitableLawsWitness._proof_5": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "InevitableLaws.simplexMeanEnergy3.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.simplexShannonEnt3.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "3e806215030f71b6b4ef3cd072952a34b314fe44356d24fc7f3d7740c241ad98",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "InevitableLaws.HorizonThermodynamicsAndGravity": {
+      "authored": {
+        "InevitableLaws.ExteriorRegister": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 35
+        },
+        "InevitableLaws.HorizonParameters": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 245
+        },
+        "InevitableLaws.IsNullVector": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 101
+        },
+        "InevitableLaws.MicroSpacetimeModel": {
+          "axioms": [],
+          "kind": "def",
+          "line": 241
+        },
+        "InevitableLaws.PositiveHorizonScale": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 243
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 253
+        },
+        "InevitableLaws.SpacetimeTensor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 97
+        },
+        "InevitableLaws.T_unruh": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 148
+        },
+        "InevitableLaws.boundaryBellEntropy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 26
+        },
+        "InevitableLaws.boundaryBellRegister": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 43
+        },
+        "InevitableLaws.boundary_bell_pair_entropy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 28
+        },
+        "InevitableLaws.boundary_bell_register_entropy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 51
+        },
+        "InevitableLaws.cubeBoundaryArea": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def",
+          "line": 24
+        },
+        "InevitableLaws.cubeVolume": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def",
+          "line": 21
+        },
+        "InevitableLaws.deltaQ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 152
+        },
+        "InevitableLaws.deltaS": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 154
+        },
+        "InevitableLaws.einsteinTensor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 198
+        },
+        "InevitableLaws.horizonNewtonConstant": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 201
+        },
+        "InevitableLaws.horizon_area_law_scales_below_volume": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 68
+        },
+        "InevitableLaws.horizon_crossing_positive_entropy_production": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 85
+        },
+        "InevitableLaws.jacobson_bianchi_fixes_newton_constant": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 204
+        },
+        "InevitableLaws.jacobson_clausius_iff_einstein_form": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 159
+        },
+        "InevitableLaws.locEnergyMin": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 218
+        },
+        "InevitableLaws.minkowskiEta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 99
+        },
+        "InevitableLaws.minkowskiTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 190
+        },
+        "InevitableLaws.minkowskiTrace_eta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 192
+        },
+        "InevitableLaws.null_cone_vanishing_iff_proportional_eta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 105
+        },
+        "InevitableLaws.planckLength": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 216
+        },
+        "InevitableLaws.planck_length_localization_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 222
+        },
+        "InevitableLaws.quantum_gravity_open_boundary_firewall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 310
+        },
+        "InevitableLaws.schwarzschildRadius": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 220
+        },
+        "InevitableLaws.semiclassical_horizon_cannot_entail": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 298
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 273
+        }
+      },
+      "authored_def_count": 18,
+      "authored_theorem_count": 12,
+      "authored_type_count": 3,
+      "expected_theorems": [
+        "InevitableLaws.boundary_bell_pair_entropy",
+        "InevitableLaws.boundary_bell_register_entropy",
+        "InevitableLaws.horizon_area_law_scales_below_volume",
+        "InevitableLaws.horizon_crossing_positive_entropy_production",
+        "InevitableLaws.null_cone_vanishing_iff_proportional_eta",
+        "InevitableLaws.jacobson_clausius_iff_einstein_form",
+        "InevitableLaws.jacobson_bianchi_fixes_newton_constant",
+        "InevitableLaws.planck_length_localization_wall",
+        "InevitableLaws.quantum_gravity_open_boundary_firewall"
+      ],
+      "file": "InevitableLaws/HorizonThermodynamicsAndGravity.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.Kernel.Modal",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "QuantumOperatorLayer"
+      ],
+      "other_constants": {
+        "InevitableLaws.ExteriorRegister._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.basis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.decidableBasis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.finiteBasis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "InevitableLaws.ExteriorRegister.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.ExteriorRegister.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.ExteriorRegister.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.ExteriorRegister.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "InevitableLaws.ExteriorRegister.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.ExteriorRegister.state": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.G": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.c": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.micro": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "InevitableLaws.HorizonParameters.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.HorizonParameters.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.HorizonParameters.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.HorizonParameters.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "InevitableLaws.HorizonParameters.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.HorizonParameters.Λ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.IsNullVector.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.areaScaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.balance": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.conserved": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.cutEntropy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.localization": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "InevitableLaws.SemiclassicalHorizonLaws.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.boundaryBellEntropy._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boundaryBellEntropy.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boundaryBellRegister._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.boundaryBellRegister._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boundaryBellRegister._sunfold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.boundaryBellRegister._unsafe_rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "InevitableLaws.boundaryBellRegister.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "InevitableLaws.cubeBoundaryArea.eq_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.cubeVolume.eq_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.deltaQ.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.deltaS.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.einsteinTensor.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.horizonNewtonConstant._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.horizonNewtonConstant.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.horizon_area_law_scales_below_volume._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.jacobson_bianchi_fixes_newton_constant._abel_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.jacobson_clausius_iff_einstein_form._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.jacobson_clausius_iff_einstein_form._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.jacobson_clausius_iff_einstein_form._simp_1_5": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "InevitableLaws.minkowskiEta.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.minkowskiTrace.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.semiclassical_horizon_laws_hold._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "50ab09d577edfcda8ffe8abd4d2705578a93179218c6e48bad048f004f935cb6",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "InevitableLaws.PlanckQuantizationAndRadiation": {
+      "authored": {
+        "InevitableLaws.boseEinsteinOcc": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 56
+        },
+        "InevitableLaws.boseEinsteinOcc_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 67
+        },
+        "InevitableLaws.dimensionlessPlanckLaws": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 285
+        },
+        "InevitableLaws.dimensionlessPlanckLaws_hold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 292
+        },
+        "InevitableLaws.energy_proportional_to_frequency": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 44
+        },
+        "InevitableLaws.oscillatorObjective": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 87
+        },
+        "InevitableLaws.phaseFlow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 19
+        },
+        "InevitableLaws.phaseFlow_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 30
+        },
+        "InevitableLaws.phaseFlow_hasDerivAt_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 37
+        },
+        "InevitableLaws.phaseFlow_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 22
+        },
+        "InevitableLaws.planckMeanEnergy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 59
+        },
+        "InevitableLaws.planckMeanEnergy_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 78
+        },
+        "InevitableLaws.planckPartition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 53
+        },
+        "InevitableLaws.planckPartition_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 61
+        },
+        "InevitableLaws.planckSpectralDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 209
+        },
+        "InevitableLaws.planck_classical_equipartition_limit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 158
+        },
+        "InevitableLaws.planck_cubic_exponential_envelope": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 228
+        },
+        "InevitableLaws.planck_exp_half_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 185
+        },
+        "InevitableLaws.planck_hbar_firewall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 299
+        },
+        "InevitableLaws.planck_high_freq_exponential_suppression": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 193
+        },
+        "InevitableLaws.planck_strictly_below_equipartition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 175
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 240
+        },
+        "InevitableLaws.rayleighJeansDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 208
+        },
+        "InevitableLaws.rayleighJeans_uv_catastrophe": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 211
+        },
+        "InevitableLaws.stefanBoltzmannConst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 225
+        },
+        "InevitableLaws.truncatedGibbs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 83
+        },
+        "InevitableLaws.truncated_oscillator_gibbs_unique_optimum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 94
+        },
+        "InevitableLaws.truncated_planck_tendsto_exact": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 134
+        }
+      },
+      "authored_def_count": 10,
+      "authored_theorem_count": 18,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "InevitableLaws.phaseFlow_isUnitary",
+        "InevitableLaws.phaseFlow_add",
+        "InevitableLaws.phaseFlow_hasDerivAt_zero",
+        "InevitableLaws.energy_proportional_to_frequency",
+        "InevitableLaws.planckPartition_eq",
+        "InevitableLaws.boseEinsteinOcc_eq",
+        "InevitableLaws.planckMeanEnergy_eq",
+        "InevitableLaws.truncated_oscillator_gibbs_unique_optimum",
+        "InevitableLaws.truncated_planck_tendsto_exact",
+        "InevitableLaws.planck_classical_equipartition_limit",
+        "InevitableLaws.planck_strictly_below_equipartition",
+        "InevitableLaws.planck_high_freq_exponential_suppression",
+        "InevitableLaws.rayleighJeans_uv_catastrophe",
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling",
+        "InevitableLaws.planck_hbar_firewall"
+      ],
+      "file": "InevitableLaws/PlanckQuantizationAndRadiation.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OperationalSpace.DonskerVaradhan",
+        "Becoming.Kernel.Modal",
+        "QuantumOperatorLayer",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "other_constants": {
+        "InevitableLaws.boseEinsteinOcc.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boseEinsteinOcc_eq._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boseEinsteinOcc_eq._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boseEinsteinOcc_eq._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boseEinsteinOcc_eq._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boseEinsteinOcc_eq._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boseEinsteinOcc_eq._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.boseEinsteinOcc_eq._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.oscillatorObjective.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.phaseFlow.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.phaseFlow.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.phaseFlow_isUnitary._simp_1_2": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.phaseFlow_isUnitary._simp_1_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.phaseFlow_isUnitary._simp_1_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planckMeanEnergy.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planckPartition.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planckSpectralDensity.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_cubic_exponential_envelope._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_high_freq_exponential_suppression._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncatedGibbs.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncated_oscillator_gibbs_unique_optimum._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncated_oscillator_gibbs_unique_optimum._simp_1_5": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncated_oscillator_gibbs_unique_optimum._simp_1_7": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncated_planck_tendsto_exact._simp_1_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncated_planck_tendsto_exact._simp_1_6": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncated_planck_tendsto_exact._simp_1_7": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.truncated_planck_tendsto_exact._simp_1_8": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "OperationalSpace.DonskerVaradhan.dvObjective.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "OperationalSpace.DonskerVaradhan.tiltedLaw.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "b3b788d1c23e0b99f302ddc2cc7d1d9f28619ca385cd6719edb48eb627daf248",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "InevitableLaws.PrimesAndArithmeticIncompatibility": {
+      "authored": {
+        "InevitableLaws.CoveredByPrimes": {
+          "axioms": [],
+          "kind": "def",
+          "line": 34
+        },
+        "InevitableLaws.distinct_primes_crt_fiber_independence": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 79
+        },
+        "InevitableLaws.euclidShift": {
+          "axioms": [],
+          "kind": "def",
+          "line": 36
+        },
+        "InevitableLaws.euclid_diagonal_escapes_finite_catalog": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 39
+        },
+        "InevitableLaws.euler_product_infinite_limit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 166
+        },
+        "InevitableLaws.finite_euler_product_exact": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 148
+        },
+        "InevitableLaws.nat_add_mul_hom_rigid": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 60
+        },
+        "InevitableLaws.periodic_additive_projection_blind_to_primality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 104
+        },
+        "InevitableLaws.primeResidues": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def",
+          "line": 75
+        },
+        "InevitableLaws.prime_catalog_lawvere_incomplete": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 52
+        },
+        "InevitableLaws.primes_inevitable_fundamental_theorem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 24
+        },
+        "InevitableLaws.riemann_fluctuation_open_firewall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 180
+        },
+        "InevitableLaws.smoothVal": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 120
+        },
+        "InevitableLaws.smoothVal_injective": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 124
+        },
+        "InevitableLaws.truncEulerProd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 141
+        },
+        "InevitableLaws.truncSmoothDirichlet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 144
+        }
+      },
+      "authored_def_count": 6,
+      "authored_theorem_count": 10,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "InevitableLaws.primes_inevitable_fundamental_theorem",
+        "InevitableLaws.euclid_diagonal_escapes_finite_catalog",
+        "InevitableLaws.prime_catalog_lawvere_incomplete",
+        "InevitableLaws.nat_add_mul_hom_rigid",
+        "InevitableLaws.distinct_primes_crt_fiber_independence",
+        "InevitableLaws.periodic_additive_projection_blind_to_primality",
+        "InevitableLaws.smoothVal_injective",
+        "InevitableLaws.finite_euler_product_exact",
+        "InevitableLaws.euler_product_infinite_limit",
+        "InevitableLaws.riemann_fluctuation_open_firewall"
+      ],
+      "file": "InevitableLaws/PrimesAndArithmeticIncompatibility.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Nat.Prime.Infinite",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "other_constants": {
+        "InevitableLaws.euclid_diagonal_escapes_finite_catalog._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.finite_euler_product_exact._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.periodic_additive_projection_blind_to_primality._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.primeResidues._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.primes_inevitable_fundamental_theorem._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "92e3fab67703f92c86f81f07a5033b170994dffdd1750e2bc7b4f664aeea2443",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "InevitableLaws.UncertaintyAndFourier": {
+      "authored": {
+        "InevitableLaws.DimensionlessUncertaintyLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 640
+        },
+        "InevitableLaws.binEnt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 406
+        },
+        "InevitableLaws.binEnt_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 407
+        },
+        "InevitableLaws.binEnt_ge_quad_log2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 499
+        },
+        "InevitableLaws.binEnt_half": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 580
+        },
+        "InevitableLaws.binEnt_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 578
+        },
+        "InevitableLaws.binEnt_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 576
+        },
+        "InevitableLaws.centeredOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 30
+        },
+        "InevitableLaws.centeredOp_comm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 47
+        },
+        "InevitableLaws.centeredOp_isHermitian": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 43
+        },
+        "InevitableLaws.centered_trace_re_im": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 97
+        },
+        "InevitableLaws.commutator_antiHermitian": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 193
+        },
+        "InevitableLaws.commuting_eigenstate_zero_variances": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 177
+        },
+        "InevitableLaws.commuting_observables_zero_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 173
+        },
+        "InevitableLaws.deltaZero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 365
+        },
+        "InevitableLaws.density_gram_trace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 114
+        },
+        "InevitableLaws.dft": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 244
+        },
+        "InevitableLaws.dft_delta_saturates": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 367
+        },
+        "InevitableLaws.dft_parseval": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 269
+        },
+        "InevitableLaws.dft_pointwise_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 299
+        },
+        "InevitableLaws.dft_succ_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 248
+        },
+        "InevitableLaws.dimensionless_uncertainty_law": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 647
+        },
+        "InevitableLaws.dimensionless_uncertainty_paramIndep": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 653
+        },
+        "InevitableLaws.donoho_stark_fourier_uncertainty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 338
+        },
+        "InevitableLaws.donoho_stark_fourier_uncertainty_nat": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 360
+        },
+        "InevitableLaws.entGap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 409
+        },
+        "InevitableLaws.entGapDeriv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 410
+        },
+        "InevitableLaws.entGapDeriv_concave": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 440
+        },
+        "InevitableLaws.entGapDeriv_hasDerivAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 427
+        },
+        "InevitableLaws.entGap_hasDerivAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 413
+        },
+        "InevitableLaws.entGap_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 458
+        },
+        "InevitableLaws.expVal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 28
+        },
+        "InevitableLaws.finSupport": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 286
+        },
+        "InevitableLaws.frobenius_cauchy_schwarz": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 71
+        },
+        "InevitableLaws.hbar_scale_firewall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 658
+        },
+        "InevitableLaws.heisenberg_robertson_uncertainty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 144
+        },
+        "InevitableLaws.ket0_measurement_probabilities": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 561
+        },
+        "InevitableLaws.ketPlusState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 603
+        },
+        "InevitableLaws.maassen_uffink_ket0_saturated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 605
+        },
+        "InevitableLaws.maassen_uffink_ketPlus_saturated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 611
+        },
+        "InevitableLaws.maassen_uffink_operational": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 618
+        },
+        "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 584
+        },
+        "InevitableLaws.obsCommExp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 40
+        },
+        "InevitableLaws.obsCommExp_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 92
+        },
+        "InevitableLaws.obsCommExp_real_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 86
+        },
+        "InevitableLaws.obsCov": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 36
+        },
+        "InevitableLaws.obsVar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 33
+        },
+        "InevitableLaws.obsVar_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 51
+        },
+        "InevitableLaws.pauli_xy_uncertainty_saturated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 157
+        },
+        "InevitableLaws.plus_measurement_probabilities": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 568
+        },
+        "InevitableLaws.pointer_decoherence_z_entropy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 627
+        },
+        "InevitableLaws.qubit_bloch_ball": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 545
+        },
+        "InevitableLaws.qubit_offdiag_norm_sq_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 517
+        },
+        "InevitableLaws.schrodinger_robertson_uncertainty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 123
+        },
+        "InevitableLaws.schrodinger_robertson_uncertainty_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 137
+        },
+        "InevitableLaws.stdAddChar_conj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 204
+        },
+        "InevitableLaws.sum_support_norm_sq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 291
+        },
+        "InevitableLaws.trace_density_reverse": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 80
+        },
+        "InevitableLaws.trace_inner_flat": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 57
+        },
+        "InevitableLaws.zmod_dft_parseval": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 209
+        }
+      },
+      "authored_def_count": 13,
+      "authored_theorem_count": 47,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "InevitableLaws.schrodinger_robertson_uncertainty",
+        "InevitableLaws.schrodinger_robertson_uncertainty_norm",
+        "InevitableLaws.heisenberg_robertson_uncertainty",
+        "InevitableLaws.pauli_xy_uncertainty_saturated",
+        "InevitableLaws.commuting_observables_zero_bound",
+        "InevitableLaws.dft_parseval",
+        "InevitableLaws.donoho_stark_fourier_uncertainty",
+        "InevitableLaws.donoho_stark_fourier_uncertainty_nat",
+        "InevitableLaws.dft_delta_saturates",
+        "InevitableLaws.binEnt_ge_quad_log2",
+        "InevitableLaws.qubit_bloch_ball",
+        "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty",
+        "InevitableLaws.maassen_uffink_ket0_saturated",
+        "InevitableLaws.maassen_uffink_operational",
+        "InevitableLaws.hbar_scale_firewall"
+      ],
+      "file": "InevitableLaws/UncertaintyAndFourier.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "Becoming.Kernel.Modal",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "Mathlib.Analysis.Fourier.ZMod",
+        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Algebra.QuadraticDiscriminant",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "CausalFlowPhysics.pointerControlledUnitary.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CausalFlowPhysics.stinespringLocalChannel.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.DimensionlessUncertaintyLaw._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.binEnt.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.centeredOp.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.commutator_antiHermitian._abel_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.commuting_eigenstate_zero_variances._simp_1_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.deltaZero.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_delta_saturates._simp_1_2": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_delta_saturates._simp_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_delta_saturates._simp_1_4": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_delta_saturates._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_delta_saturates._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.dft_parseval._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.entGap.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.entGapDeriv.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.expVal.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.finSupport.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.obsCommExp.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.obsCov._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.obsVar.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.zmod_dft_parseval._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "Real.binEntropy.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "1a29f3fa41866dbd103f211fc26f2bb59e4347441f632b65b93b0733f48c71a4",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "InevitableLaws.WaveParticleComplementarity": {
+      "authored": {
+        "InevitableLaws.biased_bath_duality_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 414
+        },
+        "InevitableLaws.cz_detectorState_biased": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 379
+        },
+        "InevitableLaws.decoherenceFactor_reverse": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 470
+        },
+        "InevitableLaws.density_has_pure_purification": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 608
+        },
+        "InevitableLaws.detectorState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 22
+        },
+        "InevitableLaws.detectorState_gram": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 295
+        },
+        "InevitableLaws.detector_guessing_probability_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 51
+        },
+        "InevitableLaws.englert_wave_particle_inequality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 343
+        },
+        "InevitableLaws.fringeVisibility": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 27
+        },
+        "InevitableLaws.fringeVisibility_eq_twice_offdiag": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 40
+        },
+        "InevitableLaws.full_interference_forbids_which_way": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 370
+        },
+        "InevitableLaws.full_which_way_eq_pinch": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 492
+        },
+        "InevitableLaws.full_which_way_kills_interference": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 363
+        },
+        "InevitableLaws.ketMinusState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 434
+        },
+        "InevitableLaws.ketMinusState_mat_entry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 437
+        },
+        "InevitableLaws.ketOuter_mul": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 143
+        },
+        "InevitableLaws.matrixKet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 267
+        },
+        "InevitableLaws.matrixKet_marginal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 280
+        },
+        "InevitableLaws.matrixKet_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 275
+        },
+        "InevitableLaws.matrixKet_overlap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 269
+        },
+        "InevitableLaws.matrixKet_unitary_action": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 288
+        },
+        "InevitableLaws.mixed_bath_joint_information": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 409
+        },
+        "InevitableLaws.pathDistinguishability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 31
+        },
+        "InevitableLaws.pathDistinguishability_le_sqrt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 316
+        },
+        "InevitableLaws.pureKetDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 36
+        },
+        "InevitableLaws.pureKetEffect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 500
+        },
+        "InevitableLaws.pure_bath_saturation_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 443
+        },
+        "InevitableLaws.pure_detector_overlap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 245
+        },
+        "InevitableLaws.pure_detector_wave_particle_equality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 251
+        },
+        "InevitableLaws.pure_ket_traceDist_eq_sqrt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 154
+        },
+        "InevitableLaws.purified_detector_overlap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 303
+        },
+        "InevitableLaws.screenEffect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 532
+        },
+        "InevitableLaws.screenKet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 513
+        },
+        "InevitableLaws.screenKet_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 516
+        },
+        "InevitableLaws.screenProb": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 535
+        },
+        "InevitableLaws.screenProb_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 542
+        },
+        "InevitableLaws.screenProb_neg_phase": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 602
+        },
+        "InevitableLaws.screen_fringe_attained": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 587
+        },
+        "InevitableLaws.screen_fringe_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 577
+        },
+        "InevitableLaws.spectral_function_entry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 66
+        },
+        "InevitableLaws.strict_mixed_bath_duality_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 392
+        },
+        "InevitableLaws.traceNormSplit_of_cubic": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 79
+        },
+        "InevitableLaws.unit_overlap_sq_le_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 210
+        },
+        "InevitableLaws.unitary_ket_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 229
+        },
+        "InevitableLaws.unitary_pureKetDensity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 234
+        },
+        "InevitableLaws.visibility_distinguishability_bounds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 353
+        },
+        "InevitableLaws.zero_visibility_eq_pinch": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 477
+        }
+      },
+      "authored_def_count": 10,
+      "authored_theorem_count": 37,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "InevitableLaws.fringeVisibility_eq_twice_offdiag",
+        "InevitableLaws.detector_guessing_probability_le",
+        "InevitableLaws.pure_ket_traceDist_eq_sqrt",
+        "InevitableLaws.pure_detector_wave_particle_equality",
+        "InevitableLaws.pathDistinguishability_le_sqrt",
+        "InevitableLaws.englert_wave_particle_inequality",
+        "InevitableLaws.full_which_way_kills_interference",
+        "InevitableLaws.full_interference_forbids_which_way",
+        "InevitableLaws.strict_mixed_bath_duality_witness",
+        "InevitableLaws.mixed_bath_joint_information",
+        "InevitableLaws.biased_bath_duality_witness",
+        "InevitableLaws.pure_bath_saturation_witness",
+        "InevitableLaws.full_which_way_eq_pinch",
+        "InevitableLaws.screen_fringe_bound",
+        "InevitableLaws.screen_fringe_attained"
+      ],
+      "file": "InevitableLaws/WaveParticleComplementarity.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "QuantumMultiBody.OperationalBridge",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "CausalFlowPhysics.DecoherenceAndClassicality"
+      ],
+      "other_constants": {
+        "InevitableLaws.detectorState._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.detectorState.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.fringeVisibility._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.fringeVisibility.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.ketMinusState._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.ketMinusState.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.matrixKet.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.pathDistinguishability.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.pureKetDensity.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.pureKetDensity.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.pureKetEffect._abel_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.pureKetEffect._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.pureKetEffect._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.pure_ket_traceDist_eq_sqrt._abel_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screenKet._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screenKet.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screenProb._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screenProb._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screenProb.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_6": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "InevitableLaws.screen_fringe_attained._simp_1_8": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "76b97b765e1bc6a55ee7127f342fc0201a54b721a05168cd4d0a060316a1b35b",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "InevitableLaws",
+  "projection_contract_count": 4,
+  "python_optimize": true,
+  "row": "CFP3",
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "bundle_field_drop": "passed",
+    "char_literal_positive_control": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence": "passed",
+    "forbidden_imports": "passed",
+    "frozen_paper_catalog_guard": "passed",
+    "hbar_scale_entailment": "passed",
+    "headline_type_drift": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "mixed_bath_saturation": "passed",
+    "null_cone_antisymmetric_wall": "passed",
+    "periodic_primality_classifier": "passed",
+    "positive_control": "passed",
+    "rayleigh_jeans_equipartition_cap": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed",
+    "upstream_cache_stale_and_cold": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "upstream_cache": {
+    "direct_upstream_targets": [
+      "Becoming.Kernel.Diagonal",
+      "Becoming.Kernel.Modal",
+      "CausalFlowPhysics.DecoherenceAndClassicality",
+      "CausalFlowPhysics.InternalEntropyProduction",
+      "OperationalSpace.Base",
+      "OperationalSpace.Classicality",
+      "OperationalSpace.DonskerVaradhan",
+      "OperationalSpace.Models.QuantumL3",
+      "ProjectionAudit.Core",
+      "QuantumMultiBody.OperationalBridge",
+      "QuantumOperatorLayer"
+    ],
+    "leaf_olean_bytes_matched_trace": false,
+    "mode": "temp_snapshot_rebuilt",
+    "rebuilt_workspace_modules": [
+      "AlignmentReals",
+      "Becoming.Acceptance",
+      "Becoming.Actuation",
+      "Becoming.AdaptiveLoops",
+      "Becoming.Admission",
+      "Becoming.Amounts",
+      "Becoming.Arising",
+      "Becoming.Attraction",
+      "Becoming.BandRest",
+      "Becoming.Blanket",
+      "Becoming.Boundaries",
+      "Becoming.BoundedSignificance",
+      "Becoming.Branching",
+      "Becoming.Bundles",
+      "Becoming.Capture",
+      "Becoming.CausalAbstraction",
+      "Becoming.CausalConeDownstream",
+      "Becoming.Change",
+      "Becoming.Clearing",
+      "Becoming.ClosedCapture",
+      "Becoming.CommonResponse",
+      "Becoming.Commuting",
+      "Becoming.Composition",
+      "Becoming.ConditionalWeights",
+      "Becoming.Context",
+      "Becoming.ContingentPlans",
+      "Becoming.Continuation",
+      "Becoming.ContinuedClasses",
+      "Becoming.ControlKernel",
+      "Becoming.CoreHelpers",
+      "Becoming.Correspondence",
+      "Becoming.Counterfactual",
+      "Becoming.CoupledDrawers",
+      "Becoming.Decidedness",
+      "Becoming.Dependence",
+      "Becoming.Dephasing",
+      "Becoming.Descent",
+      "Becoming.Description",
+      "Becoming.Diagonal",
+      "Becoming.Dissipation",
+      "Becoming.Distinguishing",
+      "Becoming.DownstreamFirewall",
+      "Becoming.DrawnBeyond",
+      "Becoming.DynamicSiteCapDiscovery",
+      "Becoming.EndogenousDetectionRace",
+      "Becoming.EndogenousHeadroomDP",
+      "Becoming.Enough",
+      "Becoming.Entropy",
+      "Becoming.EvaluativeIndependence",
+      "Becoming.EventualWidening",
+      "Becoming.Evolution",
+      "Becoming.Exclusion",
+      "Becoming.Experiment",
+      "Becoming.Extension",
+      "Becoming.FaultEnvelopes",
+      "Becoming.Feedback",
+      "Becoming.FinitePrefixFirewall",
+      "Becoming.Flow",
+      "Becoming.Frame",
+      "Becoming.FreeEnergyCounting",
+      "Becoming.FreeEnergyGuarantees",
+      "Becoming.Frontier",
+      "Becoming.Grammar",
+      "Becoming.GrammarLaws",
+      "Becoming.GrammarMap",
+      "Becoming.Granularity",
+      "Becoming.GroupEnding",
+      "Becoming.GuardHorizon",
+      "Becoming.HandoffOptionEntry",
+      "Becoming.HeldForReading",
+      "Becoming.Histories",
+      "Becoming.HistoryIdeals",
+      "Becoming.HistoryLanguages",
+      "Becoming.Horizon",
+      "Becoming.Ideals",
+      "Becoming.Identification",
+      "Becoming.Identity",
+      "Becoming.InAmounts",
+      "Becoming.Inquiry",
+      "Becoming.IntegerOrder",
+      "Becoming.Integers",
+      "Becoming.Interdependence",
+      "Becoming.Joining",
+      "Becoming.Joint",
+      "Becoming.JointKeeping",
+      "Becoming.JointPlans",
+      "Becoming.Junctures",
+      "Becoming.Keeping",
+      "Becoming.Kernel.Diagonal",
+      "Becoming.Kernel.DissipativeOpen",
+      "Becoming.Kernel.Enriched",
+      "Becoming.Kernel.FiniteCounting",
+      "Becoming.Kernel.Modal",
+      "Becoming.Labelled",
+      "Becoming.LastChange",
+      "Becoming.Lasting",
+      "Becoming.LawAlongRun",
+      "Becoming.Laws",
+      "Becoming.Learnable",
+      "Becoming.LearnableRuns",
+      "Becoming.Learning",
+      "Becoming.LearningRuns",
+      "Becoming.LeastLoss",
+      "Becoming.LevelsRelated",
+      "Becoming.Lexical",
+      "Becoming.Likeness",
+      "Becoming.LimitVerification",
+      "Becoming.Locality",
+      "Becoming.LumpingCore",
+      "Becoming.Mechanism",
+      "Becoming.Metaethics",
+      "Becoming.MultiScaleViability",
+      "Becoming.Narrowing",
+      "Becoming.Onward",
+      "Becoming.OpenComposition",
+      "Becoming.OpenEndedComposition",
+      "Becoming.OpenedCorrection",
+      "Becoming.Openness",
+      "Becoming.OplaxHistory",
+      "Becoming.OplaxHistoryBridges",
+      "Becoming.Optimum",
+      "Becoming.Pace",
+      "Becoming.PaceCore",
+      "Becoming.PacedStock",
+      "Becoming.Parting",
+      "Becoming.Persistence",
+      "Becoming.PolyComposition",
+      "Becoming.PolyCompositionCore",
+      "Becoming.PoolFromCourse",
+      "Becoming.Population",
+      "Becoming.PredicateIteration",
+      "Becoming.Prelude",
+      "Becoming.PremiseRecognition",
+      "Becoming.Premises",
+      "Becoming.ProjectedLaws",
+      "Becoming.Propagation",
+      "Becoming.PulseSiteCapDiscovery",
+      "Becoming.ReachableRanges",
+      "Becoming.ReadingLoop",
+      "Becoming.Readout",
+      "Becoming.Reconfiguration",
+      "Becoming.Recurrence",
+      "Becoming.Refinement",
+      "Becoming.RegimeMargin",
+      "Becoming.Regions",
+      "Becoming.Regulation",
+      "Becoming.RelSpan",
+      "Becoming.Renewal",
+      "Becoming.Reproduction",
+      "Becoming.Reserve",
+      "Becoming.Resolution",
+      "Becoming.Response",
+      "Becoming.Restoration",
+      "Becoming.Retaining",
+      "Becoming.Revision",
+      "Becoming.RevisionPlans",
+      "Becoming.RevisionRoutes",
+      "Becoming.Roles",
+      "Becoming.RuleCapture",
+      "Becoming.RuleShaping",
+      "Becoming.Sampling",
+      "Becoming.Seeking",
+      "Becoming.SeekingRuns",
+      "Becoming.Segmentation",
+      "Becoming.Selection",
+      "Becoming.SelectionGap",
+      "Becoming.SelectionLevels",
+      "Becoming.SelectionPool",
+      "Becoming.SelectionPoolCore",
+      "Becoming.SelectionReach",
+      "Becoming.SelectionTerm",
+      "Becoming.SetPointOptimum",
+      "Becoming.Settling",
+      "Becoming.ShownOrder",
+      "Becoming.Significance",
+      "Becoming.Space",
+      "Becoming.Standpoints",
+      "Becoming.Stock",
+      "Becoming.StrainWorldConeBridge",
+      "Becoming.StrainWorldCore",
+      "Becoming.Testing",
+      "Becoming.TimedResponse",
+      "Becoming.Transactions",
+      "Becoming.TreeSearch",
+      "Becoming.Typicality",
+      "Becoming.Undecided",
+      "Becoming.Unfolding",
+      "Becoming.ValuationFrames",
+      "Becoming.Verification",
+      "Becoming.Viability",
+      "Becoming.WayStepCore",
+      "Becoming.Weighted",
+      "Becoming.Weightings",
+      "Becoming.Witnesses",
+      "Becoming.World",
+      "CausalFlowPhysics.DecoherenceAndClassicality",
+      "CausalFlowPhysics.InternalEntropyProduction",
+      "FiniteProbKrylov",
+      "FreeEnergyReals",
+      "GenerativeCore",
+      "GenerativeViability.Core",
+      "InquirySufficiency",
+      "LayerJoins.ClassicalFamilies",
+      "LayerJoins.Dephasing",
+      "LayerJoins.DiagonalImage",
+      "LayerJoins.PauliCompatibility",
+      "LayerJoins.SharpCompatibility",
+      "Mathlib.Algebra.BigOperators.Field",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Module.LinearMap.Basic",
+      "Mathlib.Algebra.Module.LinearMap.Defs",
+      "Mathlib.Algebra.Module.Prod",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.Order.Field.GeomSum",
+      "Mathlib.Algebra.Order.Floor.Defs",
+      "Mathlib.Algebra.Order.Floor.Ring",
+      "Mathlib.Algebra.Order.Floor.Semiring",
+      "Mathlib.Algebra.Star.SelfAdjoint",
+      "Mathlib.Algebra.Star.StarProjection",
+      "Mathlib.Algebra.Star.Subalgebra",
+      "Mathlib.Analysis.Calculus.Deriv.Add",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.InnerProductSpace.JointEigenspace",
+      "Mathlib.Analysis.Matrix.Hermitian",
+      "Mathlib.Analysis.Matrix.Order",
+      "Mathlib.Analysis.Matrix.Spectrum",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Data.Complex.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.Data.Matrix.Basis",
+      "Mathlib.Data.Matrix.Diagonal",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.Data.Real.Archimedean",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+      "Mathlib.LinearAlgebra.Matrix.Block",
+      "Mathlib.LinearAlgebra.Matrix.ConjTranspose",
+      "Mathlib.LinearAlgebra.Matrix.Diagonal",
+      "Mathlib.LinearAlgebra.Matrix.Kronecker",
+      "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "Mathlib.LinearAlgebra.Matrix.Rank",
+      "Mathlib.LinearAlgebra.Matrix.Reindex",
+      "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv",
+      "Mathlib.LinearAlgebra.Matrix.Trace",
+      "Mathlib.Logic.Equiv.Fin.Basic",
+      "Mathlib.NumberTheory.LegendreSymbol.AddCharacter",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.RingTheory.RootsOfUnity.Complex",
+      "Mathlib.Tactic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+      "Mathlib.Topology.Order.Basic",
+      "ObservationalFidelity",
+      "OperationalSpace.Base",
+      "OperationalSpace.Classicality",
+      "OperationalSpace.CommutingBroadcast",
+      "OperationalSpace.DPIAsDissipation",
+      "OperationalSpace.DonskerVaradhan",
+      "OperationalSpace.Models.ClassicalL2",
+      "OperationalSpace.Models.QuantumL3",
+      "OperationalSpace.PureMarginalFactorization",
+      "OperationalSpace.RealScale",
+      "OperationalSpace.WillemsDissipative",
+      "ProjectionAudit.Core",
+      "QuantumMultiBody.HeisenbergWeyl",
+      "QuantumMultiBody.MultiQubitPauli",
+      "QuantumMultiBody.OperationalBridge",
+      "QuantumOperatorLayer",
+      "QuantumOperatorLayer.BellBlindness",
+      "QuantumOperatorLayer.EvaluativeFirewallBridge",
+      "QuantumOperatorLayer.IncompatibleObservables",
+      "QuantumOperatorLayer.PetzRecovery",
+      "QuantumOperatorLayer.QuantumCommutativeBridge",
+      "QuantumOperatorLayer.QuantumOperatorBase",
+      "QuantumOperatorLayer.SubalgebraBoundary",
+      "RelationalRenewal",
+      "Std",
+      "UmegakiDPI.Core",
+      "UmegakiDPI.Corollaries"
+    ],
+    "rehash_enabled": true
+  }
+}
