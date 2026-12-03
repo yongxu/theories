@@ -38,16 +38,24 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         s2 = 'theorem ex : "a  b" = "a  b" := rfl\n'
         s3 = 'theorem ex : "a\nb" = "a\nb" := rfl\n'
         s4 = 'theorem ex : "a\n\ntheorem inner\nb" = "a\n\ntheorem inner\nb" := rfl\n'
+        s5 = 'theorem ex : "a\u2028b" = "a\u2028b" := rfl\n'
+        s6 = 'theorem ex : "a\u0085b" = "a\u0085b" := rfl\n'
         sig1 = vc.extract_complete_header_signature(s1, 1)
         sig2 = vc.extract_complete_header_signature(s2, 1)
         sig3 = vc.extract_complete_header_signature(s3, 1)
         sig4 = vc.extract_complete_header_signature(s4, 1)
+        sig5 = vc.extract_complete_header_signature(s5, 1)
+        sig6 = vc.extract_complete_header_signature(s6, 1)
         self.assertNotEqual(sig1, sig2)
         self.assertNotEqual(sig1, sig3)
+        self.assertNotEqual(sig3, sig5)
+        self.assertNotEqual(sig3, sig6)
         self.assertIn('"a b"', sig1)
         self.assertIn('"a  b"', sig2)
         self.assertIn('"a\nb"', sig3)
         self.assertIn('"a\n\ntheorem inner\nb"', sig4)
+        self.assertIn('"a\u2028b"', sig5)
+        self.assertIn('"a\u0085b"', sig6)
 
     def test_4_parse_audit_table_rejects_duplicate_malformed_and_empty_summary(self) -> None:
         dup = (
@@ -128,24 +136,67 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("[Sample.lean](Sample.lean) · [`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md, min_lean_links=1), 2)
 
-            # Headings inside fenced code blocks must NOT satisfy `#fragment`,
-            # duplicate headings must accept `#title-1`, and cross-file `.md#fragment` must be validated!
-            other_md = td_path / "other.md"
-            other_md.write_text("# Target Heading\n", encoding="utf-8")
+            # Wrapping Lean citations in inline code spans must NOT count as live clickable links!
+            md.write_text("``[`real_thm`](Sample.lean#L2)`` · `[other_thm](Sample.lean#L3)`\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
 
+            # Links with optional quoted Markdown titles must still be parsed and validated!
+            md.write_text('[`real_thm`](Sample.lean#L2 "Real Theorem")\n', encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md, min_lean_links=1), 1)
+            md.write_text('[`real_thm`](Sample.lean#L3 "Wrong Target")\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"lands on 'other_thm', expected 'real_thm'"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
+            other_md = td_path / "other.md"
+            other_md.write_text("# Target Heading\nline 2\n", encoding="utf-8")
+
+            md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"lands on 'other_thm', expected 'real_thm'"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            md.write_text("[`S1.1`](other.md)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            # Unrecognized prose labels pointing to `.lean#L...` must NOT count toward `min_lean_links`.
+            md.write_text("[see proof here](Sample.lean#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            # Headings inside fenced code blocks must NOT satisfy `#fragment`,
+            # headings with inline code (`# `LivingDance``) MUST preserve visible text (`#livingdance`),
+            # YAML front-matter HTML IDs must NOT satisfy anchors, duplicate headings accept `#title-1`,
+            # cross-file `.md#fragment` and `#L...` line ranges must be bounds-checked!
             md.write_text("```md\n# Phantom\n```\n[bad](#phantom)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor #phantom"):
                 vc.verify_markdown_links(md)
+
+            md.write_text("---\ntitle: <a id=\"hidden\"></a>\n---\n# Real\n[bad](#hidden)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor #hidden"):
+                vc.verify_markdown_links(md)
+
+            md.write_text("# `LivingDance`\n[ok](#livingdance)\n", encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md), 1)
 
             md.write_text("[bad](other.md#absent-heading)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor other\.md#absent-heading"):
                 vc.verify_markdown_links(md)
 
+            md.write_text("[bad](other.md#L999999)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor other\.md#L999999"):
+                vc.verify_markdown_links(md)
+
+            md.write_text("[bad](other.md#L2-L1)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor other\.md#L2-L1"):
+                vc.verify_markdown_links(md)
+
             md.write_text(
-                "# Title\n## Title\n[dup](#title-1) · [cross](other.md#target-heading)\n",
+                "# Title\n## Title\n[dup](#title-1) · [cross](other.md#target-heading) · [line](other.md#L1-L2)\n",
                 encoding="utf-8",
             )
-            self.assertEqual(vc.verify_markdown_links(md), 2)
+            self.assertEqual(vc.verify_markdown_links(md), 3)
 
             md.write_text("[`real_thm`](Sample.lean#L2) · [`S1.1`](Sample.lean#L2)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, min_lean_links=2), 2)
