@@ -136,7 +136,7 @@ def working(path):
         return False
     if path.endswith('.lean'):
         return lean_catalogue.role(path, {'declarations': [True], 'print_axioms_commands': 0}) == 'working-source'
-    if parts[0] not in {'theories', '_process', 'tools', 'experiments'}:
+    if parts[0] not in {'theories', '_process', 'tools', 'experiments', 'papers'}:
         return len(parts) == 1 and path.endswith('.md')
     if any(x in parts for x in ['history', 'development', 'snapshots', 'verification-history']) or any(x.endswith(('-checks', '-verification', '-development')) for x in parts):
         return False

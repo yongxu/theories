@@ -1,0 +1,192 @@
+"""Guardrail test preventing Lean 4-way manifest drift (Row SH1 / Window A).
+
+Enforces that `lakefile.toml`, `lean-architecture.json`, `periphery-manifest.json`, and
+active verified directories under `experiments/integrated-correction/general-framework/generative-basis/lean/`
+stay synchronized on every landing. Pure Python stdlib (`-O`-safe, no Lean invocation).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import re
+import unittest
+
+REPO = Path(__file__).resolve().parents[3]
+LEAN_ROOT = REPO / "experiments/integrated-correction/general-framework/generative-basis/lean"
+LAKEFILE = LEAN_ROOT / "lakefile.toml"
+ARCH_FILE = LEAN_ROOT / "lean-architecture.json"
+MANIFEST_FILE = LEAN_ROOT / "periphery-manifest.json"
+
+# Core/foundation Lake libraries audited by check_becoming.py (not periphery-manifest.json).
+CORE_LAKE_LIBS = frozenset({
+    "GenerativeCore",
+    "RelationalRenewal",
+    "InquirySufficiency",
+    "ScientificInquiryNecessity",
+    "SupportNecessity",
+    "BecomingKernel",
+    "BecomingSpine",
+    "Becoming",
+})
+
+# Pre-spine October legacy folders and standalone non-periphery tracks with historical receipts.
+# Do NOT add new frontier packages here — register new packages in lakefile.toml,
+# lean-architecture.json, and periphery-manifest.json instead.
+FROZEN_LEGACY_RECEIPT_DIRS = frozenset({
+    "acquired-perspective",
+    "becoming-spec-check",
+    "conditional",
+    "deeper",
+    "encounter-entry",
+    "inquiry-root",
+    "learning",
+    "naturalism",
+    "systems-complexity",
+    "universal-ethics",
+})
+
+# Exact 7 recently landed packages actively being registered into lean-architecture.json &
+# periphery-manifest.json by the concurrent `p7-periphery-sync` session.
+# Once p7-periphery-sync lands on main, clear this set to empty; NEVER add new packages here.
+PENDING_P7_LEDGER_SYNC_LIBS = frozenset({
+    "HumanAICoLearning",
+    "SymbolicFlow",
+    "SeeingTheWay",
+    "OpenFrontier",
+    "AffectiveAttractors",
+    "ImmanentChain",
+    "DaoliL2",
+})
+PENDING_P7_LEDGER_SYNC_DIRS = frozenset({
+    "human-ai-colearning",
+    "symbolic-flow",
+    "seeing-the-way",
+    "open-frontier",
+    "affective-attractors",
+    "immanent-chain",
+    "daoli-l2",
+})
+
+
+def _parse_lake_libs(text: str) -> list[tuple[str, str]]:
+    """Return (name, srcDir) pairs for every [[lean_lib]] block in lakefile.toml."""
+    libs: list[tuple[str, str]] = []
+    for block in text.split("[[lean_lib]]")[1:]:
+        name_m = re.search(r'(?m)^name\s*=\s*"([^"]+)"', block)
+        src_m = re.search(r'(?m)^srcDir\s*=\s*"([^"]+)"', block)
+        if name_m and src_m:
+            libs.append((name_m.group(1), src_m.group(1)))
+    return libs
+
+
+class LeanManifestSyncTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.lake_libs = _parse_lake_libs(LAKEFILE.read_text(encoding="utf-8"))
+        cls.arch = json.loads(ARCH_FILE.read_text(encoding="utf-8"))
+        cls.manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+
+    def test_lakefile_libs_are_registered_in_architecture_and_periphery(self) -> None:
+        arch_libs: set[str] = set()
+        for layer_info in self.arch["layers"].values():
+            arch_libs.update(layer_info.get("lake_libs") or [])
+
+        manifest_src_dirs = {
+            entry["source"].split("/", 1)[0]
+            for entry in self.manifest["modules"]
+            if "/" in entry.get("source", "")
+        }
+
+        missing_from_arch: list[str] = []
+        missing_from_manifest: list[str] = []
+        for lib_name, src_dir in self.lake_libs:
+            # External experiment studies (srcDir outside lean/) and convenience views like BecomingSpine
+            if src_dir.startswith("..") or lib_name == "BecomingSpine":
+                continue
+            if lib_name in PENDING_P7_LEDGER_SYNC_LIBS:
+                continue
+            if lib_name not in arch_libs:
+                missing_from_arch.append(f"{lib_name} ({src_dir})")
+            if lib_name not in CORE_LAKE_LIBS:
+                top_dir = src_dir.split("/", 1)[0]
+                if top_dir not in manifest_src_dirs:
+                    missing_from_manifest.append(f"{lib_name} ({src_dir})")
+
+        self.assertEqual(
+            missing_from_arch,
+            [],
+            f"lakefile.toml libs missing from lean-architecture.json: {missing_from_arch}",
+        )
+        self.assertEqual(
+            missing_from_manifest,
+            [],
+            f"lakefile.toml periphery libs missing from periphery-manifest.json: {missing_from_manifest}",
+        )
+
+    def test_active_verified_lean_dirs_are_registered(self) -> None:
+        lake_top_dirs = {
+            src_dir.split("/", 1)[0]
+            for _, src_dir in self.lake_libs
+            if not src_dir.startswith("..")
+        }
+        manifest_top_dirs = {
+            entry["source"].split("/", 1)[0]
+            for entry in self.manifest["modules"]
+            if "/" in entry.get("source", "")
+        }
+
+        unregistered_lake: list[str] = []
+        unregistered_manifest: list[str] = []
+        for entry in sorted(LEAN_ROOT.iterdir()):
+            if not entry.is_dir():
+                continue
+            name = entry.name
+            if name in {".lake", "history", "becoming"} or name in FROZEN_LEGACY_RECEIPT_DIRS:
+                continue
+            if not list(entry.glob("*verification.json")):
+                continue
+            # lakefile.toml coverage is 100% strict with zero exemptions.
+            if name not in lake_top_dirs:
+                unregistered_lake.append(name)
+            if name not in manifest_top_dirs and name not in PENDING_P7_LEDGER_SYNC_DIRS:
+                unregistered_manifest.append(name)
+
+        self.assertEqual(
+            unregistered_lake,
+            [],
+            f"Active verified lean/ dirs missing from lakefile.toml: {unregistered_lake}",
+        )
+        self.assertEqual(
+            unregistered_manifest,
+            [],
+            f"Active verified lean/ dirs missing from periphery-manifest.json: {unregistered_manifest}",
+        )
+
+    def test_manifest_entries_exist_and_match_architecture_layers(self) -> None:
+        layers = self.arch["layers"]
+        seen_modules: set[str] = set()
+        for entry in self.manifest["modules"]:
+            mod = entry["module"]
+            self.assertNotIn(mod, seen_modules, f"Duplicate manifest module: {mod}")
+            seen_modules.add(mod)
+
+            layer = entry["layer"]
+            self.assertIn(layer, layers, f"{mod}: unknown layer {layer!r}")
+            arch_mods = set(layers[layer].get("modules") or [])
+            self.assertIn(
+                mod,
+                arch_mods,
+                f"{mod}: registered in periphery-manifest.json ({layer}) but missing from lean-architecture.json",
+            )
+
+            for field in ("source", "receipt", "checker"):
+                rel = entry.get(field)
+                self.assertIsInstance(rel, str, f"{mod}: missing {field}")
+                self.assertTrue(
+                    (LEAN_ROOT / rel).is_file(),
+                    f"{mod}: {field} path does not exist: {rel}",
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()
