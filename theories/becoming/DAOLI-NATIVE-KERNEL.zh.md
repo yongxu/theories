@@ -34,39 +34,39 @@
 | 2 | `«闭即所闭»` | `closed_along_closure` | `backend_bridge` | `K3` | `闭[R] P → P x → 所闭[R] x y → P y` |
 | 3 | `«核即自守»` | `gfp_is_fixed` | `backend_bridge` | `K3` | `保序[F] → ∀ x, 核[F] x ↔ F (核[F]) x` |
 | 4 | `«核为至大守»` | `gfp_greatest_guard` | `native_proof` | `K3` | `(∀ x, K x → G x) → 闭[R] K → ∀ x, K x → 核[守步[R, G]] x` |
-| 5 | `«核即全步守»` | `gfp_iff_all_traces_guard` | `backend_bridge` | `K3` | `核[守步[P, G]] s ↔ ∀ t, (∃ as, Trace P s as t) → G t` |
+| 5 | `«核即全步守»` | `gfp_iff_all_traces_guard` | `backend_bridge` | `K3` | `核[守步[procStepRel P,G]] s ↔ ∀t, (∃as, Trace P s as t) → G t` |
 | 6 | `«闭不推»` | `closed_not_entails` | `native_proof` | `K1` | `闭[R] C → 同[R] u₁ u₂ → C u₁ → ¬P u₂ → ¬(∀ u, C u → P u)` |
 | 7 | `«同盲不可两全»` | `quotient_blindness_no_exact_cert` | `native_proof` | `K1` | `同[R] u₁ u₂ → P u₁ → ¬P u₂ → 闭[R] C → ¬(∀ u, C u ↔ P u)` |
 | 8 | `«同盲三判»` | `quotient_blindness_trilemma` | `backend_bridge` | `K1` | `同[R] u₁ u₂ → P u₁ → ¬P u₂ → 闭[R] C → (健全→¬C u₁) ∧ (完备→C u₂) ∧ ¬(完备∧健全)` |
 | 9 | `«闭证即标闭»` | `closed_cert_iff_target_closed` | `backend_bridge` | `K1` | `(∃ C, 闭[R] C ∧ ∀ u, C u ↔ P u) ↔ 闭[R] P` |
 | 10 | `«拟确即分同»` | `exact_summary_iff_fibers` | `backend_bridge` | `K1` | `拟确[L, q] ↔ ∀ s t, q s = q t → 界同[L] s t` |
-| 11 | `«宽界必分盲»` | `widening_refines_separates` | `backend_bridge` | `K1` | `细[R', R] → 同[R] u₁ u₂ → P u₁ → ¬P u₂ → (∃ C, 闭[R'] C ∧ C ↔ P) → ¬同[R'] u₁ u₂ ∧ ...` |
+| 11 | `«宽界必分盲»` | `widening_refines_separates` | `backend_bridge` | `K1` | `[R′ ⊆ R ∧ R u₁ u₂ ∧ P u₁ ∧ ¬P u₂ ∧ (∃C, Closed R′ C ∧ ∀u, C u ↔ P u)] ⊢ (∀C, Closed R C → Closed R′ C) ∧ ¬(∃C, Closed R C ∧ ∀u, C u ↔ P u) ∧ ¬R′ u₁ u₂ ∧ (∃x y, R x y ∧ ¬R′ x y)` |
 | 12 | `«错局无全序»` | `crossed_contexts_refute_total_order` | `backend_bridge` | `K4` | `全序[LE] → L c a → ¬L c b → L d b → ¬L d a → ¬(∀ x y, LE x y → ∀ k, L k x → L k y)` |
 | 13 | `«限秩必同»` | `bounded_rank_stabilizes` | `backend_bridge` | `K4` | `C : BoundedRankChain N → ∃ k ≤ N - rank 0, rank k = rank (k + 1)` |
 | 14 | `«移遗不言»` | `diagonal_gap_unsaid` | `backend_bridge` | `K5` | `全移[E, f] → ¬言[E, ψ] (遗[f, ψ])` |
 | 15 | `«自指无全言»` | `claims_incomplete` | `backend_bridge` | `K5` | `¬∀ g : A → Prop, 言[Iff, ψ] g` |
-| 16 | `«限态不尽异»` | `finite_stock_unheld` | `backend_bridge` | `K5` | `(∀ m < n, ¬∀ x, E (d m x) (d n x)) → ¬∀ n, ∃ i < L, ∀ x, E (r i x) (d n x)` |
-| 17 | `«步储补耗衡»` | `nat_stretch_balance` | `backend_bridge` | `K2` | `储[D](x (S + n)) + ∑补[D] ≤ 储[D](x S) + ∑耗[D]` |
-| 18 | `«偶环中和守核»` | `cyclic_pair_neutral_gfp` | `backend_bridge` | `K2` | `(耗₁ + 耗₂ ≤ 补₁ + 补₂) → 闭(储₁+储₂≤R) ∧ 核(储₁+储₂≤R) ∧ 全迹守界` |
-| 19 | `«闭核合一»` | `closed_gfp_dissipative_unification` | `native_join` | `K2` | `(耗[D] ≤ 补[D]) → 闭[步] 守 ∧ (守→及→守) ∧ (守→核[守步]) ∧ (守→Trace→守)（含空子水平/守卫死锁）` |
+| 16 | `«限态不尽异»` | `finite_stock_unheld` | `backend_bridge` | `K5` | `[Symmetric E ∧ Transitive E ∧ (∀m n, m<n → ¬∀x, E (d m x) (d n x))] ⊢ ¬∀n, ∃i<L, ∀x, E (r i x) (d n x)` |
+| 17 | `«步储补耗衡»` | `nat_stretch_balance` | `backend_bridge` | `K2` | `[D : DiscreteDissipative Nat natOrderedScale X U Y，∀t, D.step (x t) (u t) (x (t+1))] ⊢ 储[D](x (S+n)) + ∑ₜ∈[S,S+n) 补[D](uₜ,yₜ) ≤ 储[D](x S) + ∑ₜ∈[S,S+n) 耗[D](uₜ,yₜ)，yₜ=D.out (x t) (u t)` |
+| 18 | `«偶环中和守核»` | `cyclic_pair_neutral_gfp` | `backend_bridge` | `K2` | `[两个 Nat 耗散组件，每一允许输入对均满足 耗₁+耗₂ ≤ 补₁+补₂] ⊢ 闭[R_allowed] G ∧ (∀x, G x → 核[守步[R_allowed,G]] x) ∧ (∀x x′ us, G x → Trace P_allowed x us x′ → G x′)，G x ≡ 储₁(x₁)+储₂(x₂)≤R` |
+| 19 | `«闭核合一»` | `closed_gfp_dissipative_unification` | `native_join` | `K2` | `[D 为 Nat 耗散组件，∀x u, Allowed x u → 耗[D](u,D.out x u) ≤ 补[D](u,D.out x u)] ⊢ 闭[R_allowed] G ∧ (∀x y, G x → 及[R_allowed] x y → G y) ∧ (∀x, G x → 核[守步[R_allowed,G]] x) ∧ (∀x x′ us, G x → Trace P_allowed x us x′ → G x′)，G x ≡ 储[D](x)≤R` |
 | 20 | `«窗验不证全»` | `finite_prefix_monitor_cannot_certify_eternal` | `native_join` | `F1` | `闭[«窗同» T] M → 窗同[T] tr₁ tr₂ → P tr₁ → ¬P tr₂ → ((∀ tr, P tr → M tr) → M tr₂ 未拒) ∧ ¬(∀ tr, M tr ↔ P tr)` |
-| 21 | `«窗验无常证»` | `finite_prefix_no_green_light_witness` | `backend_bridge` | `F1` | `∃ trGood trBad, 窗同[T] trGood trBad ∧ premise trGood ∧ ¬tail trBad ∧ ∀ sound m, refutes = false` |
+| 21 | `«窗验无常证»` | `finite_prefix_no_green_light_witness` | `backend_bridge` | `F1` | `∀upStream drainMax T, ∃g b, 窗同[T] g b ∧ conePlantPremise drainMax g ∧ (∀k, 令 j=T+1+k，¬(0<bⱼ.downReserve ∧ bⱼ.downBreach=false ∧ bⱼ.downReserve−bⱼ₊₁.downReserve≤drainMax)) ∧ (∀m 对 conePlantUpObs 健全, ∀t≤T, m.refutes(prefix_t(conePlantUpObs∘b))=false)` |
 | 22 | `«独不推义»` | `paramIndep_cannot_entail_target` | `native_join` | `F2` | `独[«律»] → «律» d v → ¬«义» d v₀（同动力学 d）→ ¬(∀ d' v', «律» d' v' → «义» d' v')` |
-| 23 | `«四盲合一»` | `four_blindnesses_unified` | `native_join` | `K1` | `同盲不可两全 ∧ 读盲 ∧ 窗验不证全(F1) ∧ 独不推义(F2) — 四者同源于一行母律 闭不推` |
+| 23 | `«四盲合一»` | `four_blindnesses_unified` | `native_join` | `K1` | `四项合取：沿同读关系闭合的证书无法充要分开好坏态；同摘要而 f 值有别时 f 无法经摘要分解；同窗好坏轨使闭于该窗的监视无法充要分类；独立律有成立见证且同动力学有反参量时无法蕴涵目标。` |
 | 24 | `«验独并锁»` | `dual_firewall_joint_lock` | `native_join` | `F2` | `(闭[«窗同» T] M ∧ 窗同分岔) ∧ (独[«律»] ∧ 成立见证 ∧ 同动反参量) → ¬(∀ tr, M tr ↔ P tr) ∧ ¬(∀ d' v', «律» d' v' → «义» d' v')` |
 | 25 | `«察转早于三限»` | `reflective_competing_clocks_iff` | `backend_bridge` | `K7` | `(∃ π, 解锁[C] π) ↔ 几[C]` |
 | 26 | `«撤接保返»` | `revocable_handoff_preserves_open_future` | `backend_bridge` | `K7` | `返[P, T] s₀ → 可撤 P Q π s₀ c₀ → 返[Q, 升标 π T] c₀` |
-| 27 | `«返大于守»` | `open_future_strictly_stronger_than_safety` | `backend_bridge` | `K7` | `构造性安全陷阱反例：.hub 在 Kernel 内且各目标初可达，但 ¬返[irreversibleBranchProcess, branchTargets] .hub` |
-| 28 | `«复耗必外补»` | `fed_from_beyond` | `backend_bridge` | `K2` | `Balances ∧ Dissipative ∧ Around ∧ 复取 → ¬∀ t ≥ N, ¬外补[L, ds](t)` |
+| 27 | `«返大于守»` | `open_future_strictly_stronger_than_safety` | `backend_bridge` | `K7` | `P=irreversibleBranchProcess，T=branchTargets：¬safeGuard .collapsed ∧ Kernel P safeGuard .hub ∧ (∀g, T g → ∃u, Reach P .hub u ∧ g u) ∧ ¬返[P,T] .hub` |
+| 28 | `«复耗必外补»` | `fed_from_beyond` | `backend_bridge` | `K2` | `[L.Balances W ∧ L.Dissipative ∧ Distinct ds ∧ (∀t≥T₀, L.Around ds t) ∧ (∀N, ∃t≥N, 0<L.takers ds t)] ⊢ ∀N, ¬∀t≥N, ¬外补[L,ds](t)` |
 | 29 | `«并溃序守»` | `concurrent_serial_dichotomy` | `backend_bridge` | `K2` | `具体见证（ConcurrentSerialWitness）：单请各自守核 ∧ 并发陈旧快照 4→3→1→0 破核 ∧ 序读重验恒守核` |
-| 30 | `«中界在粗细间»` | `boundary_sweet_spot_sandwich` | `backend_bridge` | `K3` | `粗盲败 ∧ 细维超限败 ∧ 中可行 → classCount O_coarse < classCount O* < classCount O_fine` |
+| 30 | `«中界在粗细间»` | `boundary_sweet_spot_sandwich` | `backend_bridge` | `K3` | `[xs≠[] ∧ ifaceDraw 随类数单调 ∧ 粗界至少一纤维超过预算 ∧ R_max < floor+ifaceDraw(O_fine) ∧ floor+worstTotalBurden(O_star) ≤ R_max ∧ Refines xs O_star O_coarse] ⊢ classCount xs O_coarse < classCount xs O_star < classCount xs O_fine；粗界有一纤维、细界每一在样本中的纤维，其总负担加底线均严格超过 R_max。` |
 | 31 | `«常律二限步»` | `pace_law` | `backend_bridge` | `K5` | `x ≠ y → (StretchFixes O N L ↔ 2N - 1 ≤ L)` |
-| 32 | `«私探破伪»` | `private_challenge_catches_facade_before_collapse` | `backend_bridge` | `K9` | `响应有辨 ∧ 伪盲于探 → (∃ c, 探破伪且保底) ∧ (∀ c, 诚恒过且守核)` |
-| 33 | `«借复守核»` | `catalytic_block_gfp_viability` | `backend_bridge` | `K11` | `段内有界借 B ∧ 段末还清 → 闭[步] 借复 ∧ 核[守步] x₀ ∧ 全迹守卫` |
+| 32 | `«私探破伪»` | `private_challenge_catches_facade_before_collapse` | `backend_bridge` | `K9` | `[expected true ≠ expected false ∧ facadePolicy true = facadePolicy false ∧ plantGuard s] ⊢ (∃c, auditCatches expected c (facadePolicy c)=true ∧ 1≤s.sub ∧ 1≤(challengeStep expected c (facadePolicy c) true s).sub ∧ (2≤s.sub → 1≤(plantStep s (.drain 1)).sub)) ∧ (∀c, auditCatches expected c (expected c)=false ∧ Kernel (honestChallengeProc expected c) plantGuard s)` |
+| 33 | `«借复守核»` | `catalytic_block_gfp_viability` | `backend_bridge` | `K11` | `[Interchange M ∧ RightCancellative M ∧ Strict σ；Epoch 随允许步推进；逐步 s≤补、耗≤d；每个历元起始的整段轨迹 Σd≤Σs、严格前缀 Σd≤B+Σs；sublevel(R+B) 蕴涵 guard；Epoch (σ 0) x₀ ∧ D.sublevel R x₀] ⊢ 闭[D.allowedStepRel Allowed] («借复» D Allowed σ Epoch R) ∧ 核[守步[D.allowedStepRel Allowed,guard]] x₀ ∧ (∀x′, (∃us, Trace (D.toProcess Allowed) x₀ us x′) → guard x′)` |
 | 34 | `«二步逾一步»` | `catalytic_stride_two_strict_separation` | `backend_bridge` | `K11` | `catBuf B (0<B) 具体见证：排除任意储量亚水平集闭集、任意含初态 (R, false) 之保卫储量闭集与指定单步松弛模拟证书 ∧ 二步催化块认证永续核与振荡活轨` |
 | 35 | `«谬证无全合»` | `contradicts_noGlobal` | `backend_bridge` | `K12` | `S.Contradicts ws → «无全合» S.support` |
 | 36 | `«及尽即自证»` | `lobAt_iff` | `backend_bridge` | `K12` | `(∀ P, 自证[R, P] x) ↔ (∀ y z, R x y → R y z → R x z) ∧ 尽[R] x` |
-| 37 | `«裕足开界无封»` | `open_ontology_universal_non_sealing` | `backend_bridge` | `K12` | `存活本体阶段 ∧ 一步余裕 → ∃ 合法交接, 不封[ext] ∧ 双向保核且锚定` |
+| 37 | `«裕足开界无封»` | `open_ontology_universal_non_sealing` | `backend_bridge` | `K12` | `[Kernel O.proc O.fullGuard s₀ ∧ (∃a, O.floor s₀ + O.stepDraw s₀ a + O.ifaceDraw s₀ ≤ O.reserve s₀)] ⊢ 在指定扩张 O′ 中存在许可交接 h，其 pullback=ext.pullback 且不封[ext]；从 inl s₀ 可达 inr unit，两态均在 O′ 的核内，两态的拉回投影均满足 O.anchorGuard` |
 | 38 | `«码易律不异»` | `symbol_relabeling_preserves_invariants` | `native_proof` | `K1` | `互逆[f, g] 下沿 (R, P, G) 拉回保持四项构造：(闭↔闭') ∧ (及↔及') ∧ (核↔核') ∧ (同↔同')` |
 | 39 | `«无实皆可推»` | `vacuous_premise_entails_anything` | `native_proof` | `F1` | `纯逻辑空前提坍塌 ((∀ x, ¬H x) → ∀ P x, H x → P x) ∧ 逻辑见证阻爆 ((∃ x₀, H x₀) → ¬∀ x, H x → False)` |
 | 40 | `«通而不封»` | `coherent_yet_unsealed` | `native_join` | `K12` | `三条独立定理合取封装：自指无全言 ∧ 宽界必分盲 ∧ 裕足开界无封` |
@@ -77,15 +77,15 @@
 | # | 原生定理名（`Daoli.NativePeriphery`） | `1:1` ASCII 镜像（`Daoli.EN.Periphery`） | 类型 | 槽位 | `字 × 数学` 编辑摘要（以 Lean 源码为准） |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 1 | `«正渠不增距»` | `baseDist_dpi` | `backend_bridge` | `K6` | `距[B₂](渠[Φ](ρ), 渠[Φ](σ)) ≤ 距[B₁](ρ.val, σ.val)` |
-| 2 | `«非易孤不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `∀ Φ_Kraus, ¬同时忠实广播 (2/3|0⟩⟨0|+1/3|+⟩⟨+|) 与 (1/3|0⟩⟨0|+2/3|+⟩⟨+|) 两混合态` |
+| 2 | `«非易孤不可传»` | `no_faithful_qubit_pair_broadcasting` | `backend_bridge` | `K6` | `ρ=thirdMixture zeroQubit plusState，σ=thirdMixture plusState zeroQubit（thirdMixture a b = ⅓a+⅔b）。对任意 Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)，¬(Trᵣ(Φρ)=ρ ∧ Trₗ(Φρ)=ρ ∧ Trᵣ(Φσ)=σ ∧ Trₗ(Φσ)=σ)` |
 | 3 | `«对易即相通»` | `comm_eq_zero_iff` | `backend_bridge` | `K6` | `易[A, B] ↔ A * B = B * A` |
 | 4 | `«非易实证»` | `pauli_xz_noncommuting` | `backend_bridge` | `K6` | `¬易[pauliX, pauliZ]` |
-| 5 | `«无差确可挽»` | `kl_zero_exact_reversibility` | `backend_bridge` | `K6` | `ΔKL(p, q; K) = 0 → p = 挽[q, K](K p)` |
-| 6 | `«险差即熵»` | `dv_gap_eq_kl` | `backend_bridge` | `K6` | `险[S, π, ℓ](θ) - 势[S, π, ℓ](θ, q) = (1 / θ) * 熵[S](q, 倾[S, π, ℓ, θ])` |
+| 5 | `«无差确可挽»` | `kl_zero_exact_reversibility` | `backend_bridge` | `K6` | `[(∀x, 0<q.w x) ∧ (∀y, 0<(Kq).w y) ∧ KL(p‖q)−KL(Kp‖Kq)=0] ⊢ p = 挽[q,K](Kp)` |
+| 6 | `«险差即熵»` | `dv_gap_eq_kl` | `backend_bridge` | `K6` | `[IsFullSupportPrior S π ∧ IsSimplexDist S q ∧ 0<θ（θ : ℝ）] ⊢ 险[S,π,ℓ](θ) − 势[S,π,ℓ](θ,q) = (1/θ)·熵[S](q,倾[S,π,ℓ,θ])` |
 | 7 | `«潜即熵差»` | `free_energy_eq_divergence` | `backend_bridge` | `K6` | `潜[s](q, p) = 熵[s](q, p)` |
 | 8 | `«趋拐缓升»` | `stationary_variance_tendsto` | `backend_bridge` | `K10` | `0 < s → Tendsto (fun a => 缓[a, s]) (nhdsWithin 1 (< 1)) atTop` |
-| 9 | `«小耦环守核»` | `quadratic_small_gain_certifies_kernel` | `backend_bridge` | `K2` | `γ₁ * γ₂ ≤ 1 → 耦储[C₁, C₂, γ₁, γ₂](x) ≤ R → 维[交耦[C₁, C₂], guard] x` |
-| 10 | `«逾耦环必逸»` | `small_gain_gt_one_escapes` | `backend_bridge` | `K2` | `1 < γ₁ * γ₂ → x₀ ≠ 0 → (∃ k, 超界 R) ∧ ¬维[交耦[gainComp γ₁, gainComp γ₂], 储≤R] x₀` |
+| 9 | `«小耦环守核»` | `quadratic_small_gain_certifies_kernel` | `backend_bridge` | `K2` | `[γ₁,γ₂ ≥ 0 ∧ γ₁γ₂ ≤ 1 ∧ (∀i∈{1,2}, ∀u y, Cᵢ.supplyRate u y ≤ γᵢ²u²−y²) ∧ (∀z, W(z) ≤ R → guard z) ∧ W(x) ≤ R] ⊢ Kernel (crossFeedbackProcess C₁ C₂) guard x，W = smallGainStorage C₁ C₂ γ₁ γ₂` |
+| 10 | `«逾耦环必逸»` | `small_gain_gt_one_escapes` | `backend_bridge` | `K2` | `[γ₁,γ₂,w₁,w₂>0 ∧ 1<γ₁γ₂ ∧ x₀≠(0,0)] ⊢ ∀R∈ℝ, (∃k, Reach P x₀ x₂ₖ ∧ R<W(x₂ₖ)) ∧ ¬Kernel P (fun x => W(x)≤R) x₀，P=交耦[gainComp γ₁,gainComp γ₂]，x₂ₖ 为 gainLoopRun 的第 2k 态，W=w₁储₁+w₂储₂` |
 
 ## 五、构造性综合原生支柱全表（[`DaoliNativeSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) · `10/10` 标准三公理）
 
@@ -94,12 +94,12 @@
 | 1 | `«守信即有策»` | `winningBelief_iff_exists_safe_obs_policy` | `backend_bridge` | `K3` | `B₀ ∈ 信核[G] ↔ ∃ π, 守策[G, B₀] π` |
 | 2 | `«余足探乃守»` | `probe_resolution_reserve_iff` | `backend_bridge` | `K3` | `probeInitBelief res ∈ 信核[probeGame floor probeDraw] ↔ floor + probeDraw ≤ res` |
 | 3 | `«自复即共衡»` | `mem_selfGenSet_iff_ppe` | `backend_bridge` | `K8` | `v₀ ∈ 自复[G, 1] ↔ ∃ σ V, V [] = v₀ ∧ 共衡[G](σ, V)` |
-| 4 | `«单偏止多偏»` | `one_shot_deviation_principle` | `backend_bridge` | `K8` | `共衡[G](σ, V) ∧ 仅 i 偏离 → v' i ≤ (V h).1 i` |
+| 4 | `«单偏止多偏»` | `one_shot_deviation_principle` | `backend_bridge` | `K8` | `[共衡[G](σ,V) ∧ (∀h j, j≠i → σ′ h j = σ h j) ∧ InfiniteReturn G σ′ h v′] ⊢ v′ i ≤ (V h).1 i` |
 | 5 | `«折足自协»` | `coop_in_selfGenSet_iff_ge_crit` | `backend_bridge` | `K8` | `gc2CoopVec P ∈ 自复[gc2Game P, 1] ↔ 折限(P.g, P.γ) ≤ P.δ` |
 | 6 | `«正鞅随限误»` | `anytime_ville_inequality` | `backend_bridge` | `K9` | `0<α ∧ 非负上鞅 M ∧ M [] ≤ 1 → ∀ T, 阶率[K, T](穿障[M, 1/α], []) ≤ α` |
 | 7 | `«止时下界熵»` | `wald_chernoff_lower_bound` | `backend_bridge` | `K9` | `ActionAbsCont ∧ alarmProb P₀ ≤ αBar ∧ 1-alarmProb P₁ ≤ βBar ∧ αBar+βBar≤1 ∧ 0<极熵 → 误熵(1-βBar, αBar)/极熵(P₁, P₀) ≤ 止时[P₁, test, T]（截断至 T）` |
-| 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `0<β ∧ 满支 ∧ 每步 DV_β ≤ 0 → ∀ T, 阶率[K, T](穿障[V, U], []) ≤ exp(-β * (U - V []))` |
-| 9 | `«协步界守核»` | `moving_target_sgd_certifies_kernel` | `backend_bridge` | `K10` | `星协强制 ∧ 步缩(μ,L,η)*R + η*b + δ ≤ R → ∀ s ∈ 球, 追核[...] s` |
+| 8 | `«势障限穿率»` | `crossing_le_exp_of_dvObjective` | `backend_bridge` | `K10` | `[0<β ∧ (∀h 未穿障, IsFullSupportPrior univ (K h).w) ∧ (∀h 未穿障, ∀q∈simplex(univ), dvObjective univ (K h).w (fun o => V(o::h)−V(h)) β q ≤ 0)] ⊢ ∀T, 阶率[K,T](穿障[V,U],[]) ≤ exp(−β*(U−V []))` |
+| 9 | `«协步界守核»` | `moving_target_sgd_certifies_kernel` | `backend_bridge` | `K10` | `[μ≤L ∧ 0≤η ∧ (∀wStar, IsMuLCocoercive μ L (gradAt wStar) wStar) ∧ 步缩(μ,L,η)*R+η*b_noise+δ_drift≤R] ⊢ trackingGuard R 自身构成证书，球内任意初态 s 均入追核[gradAt,η,b_noise,δ_drift,R]，任意逐时可容扰动的整条历史均在球内` |
 | 10 | `«逾步必逸»` | `sgd_overshoot_diverges_wall` | `backend_bridge` | `K10` | `一维二次实例（quad1DGrad，0<L ∧ 2/L<η ∧ w₀≠w*）→ 几何发散且 ∀ R, ∃ t, R < ‖w_t - w*‖` |
 
 ## 六、Lean 4 词法、闭集与全脊梁硬规则（Check 17–19 机器守卫）
