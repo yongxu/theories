@@ -34,13 +34,13 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         sig = vc.extract_complete_header_signature(src, 1)
         self.assertEqual(sig, "theorem demo (x : Nat) : let y := x + 1 y = x + 1")
 
-        s1 = 'theorem ex : "a" = "a" := rfl\n'
-        s2 = 'theorem ex : "b" = "b" := rfl\n'
+        s1 = 'theorem ex : "a b" = "a b" := rfl\n'
+        s2 = 'theorem ex : "a  b" = "a  b" := rfl\n'
         sig1 = vc.extract_complete_header_signature(s1, 1)
         sig2 = vc.extract_complete_header_signature(s2, 1)
         self.assertNotEqual(sig1, sig2)
-        self.assertIn('"a"', sig1)
-        self.assertIn('"b"', sig2)
+        self.assertIn('"a b"', sig1)
+        self.assertIn('"a  b"', sig2)
 
     def test_4_parse_audit_table_rejects_duplicate_malformed_and_empty_summary(self) -> None:
         dup = (
@@ -104,6 +104,16 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("[`S1.1`](Sample.lean#L3)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"points to wrong line L3 != L2"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            # Stripping `#L...` fragments must fail `min_lean_links`!
+            md.write_text("[`real_thm`](Sample.lean)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            # Broken internal `#fragment` must fail!
+            md.write_text("# Real Heading\n[bad](#missing-section)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken internal anchor #missing-section"):
+                vc.verify_markdown_links(md)
 
             md.write_text("[`real_thm`](Sample.lean#L2) · [`S1.1`](Sample.lean#L2)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, min_lean_links=2), 2)

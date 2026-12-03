@@ -236,6 +236,44 @@ def find_top_level_assign(text: str) -> int:
     return -1
 
 
+def normalize_header_preserving_strings(text: str) -> str:
+    """Collapse whitespace outside string literals while keeping string literal contents verbatim."""
+    out: list[str] = []
+    in_str = False
+    in_ws = False
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i : i + 2])
+                i += 2
+                continue
+            out.append(ch)
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            if in_ws and out:
+                out.append(" ")
+            in_ws = False
+            in_str = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch.isspace():
+            in_ws = True
+            i += 1
+            continue
+        if in_ws and out:
+            out.append(" ")
+        in_ws = False
+        out.append(ch)
+        i += 1
+    return "".join(out).strip()
+
+
 def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> str:
     cleaned_lines = strip_lean_comments(raw_src, strip_strings=False).splitlines()
     buf: list[str] = []
@@ -250,7 +288,7 @@ def extract_complete_header_signature(raw_src: str, start_line_1based: int) -> s
         joined = " ".join(buf)
         pos = find_top_level_assign(joined)
         if pos != -1:
-            header = re.sub(r"\s+", " ", joined[:pos]).strip()
+            header = normalize_header_preserving_strings(joined[:pos])
             require(bool(header) and not header.endswith(":"), f"Truncated header at L{start_line_1based}: {header!r}")
             return header
     raise RuntimeError(f"Could not locate top-level `:=` for declaration at line {start_line_1based}")
@@ -295,6 +333,15 @@ def parse_paper_audit_table(paper_text: str) -> dict[str, dict]:
     return rows
 
 
+def _extract_internal_anchors(md_text: str) -> set[str]:
+    anchors = set(re.findall(r'<a\s+id="([^"]+)"', md_text))
+    for heading in re.findall(r"^#{1,6}\s+(.+)$", md_text, re.M):
+        slug = re.sub(r"[^\w\u4e00-\u9fff\- ]+", "", heading.strip().lower()).replace(" ", "-")
+        if slug:
+            anchors.add(slug)
+    return anchors
+
+
 def verify_markdown_links(
     md_path: Path,
     by_id: dict[str, dict] | None = None,
@@ -303,19 +350,21 @@ def verify_markdown_links(
     min_lean_links: int = 0,
 ) -> int:
     """Verify every relative link and `#L...` anchor in `md_path`, binding named Lean links and
-    citation-ID links to their exact target declaration & file, and rejecting malformed `#L...` fragments."""
+    citation-ID links to their exact target declaration & file, validating internal `#fragment`
+    anchors, rejecting malformed `#L...` fragments, and counting only validated `#L<line>`
+    declaration links toward `min_lean_links`."""
     text = md_path.read_text(encoding="utf-8")
     require(bool(text.strip()), f"Empty markdown document: {md_path.name}")
+    internal_anchors = _extract_internal_anchors(text)
     links = re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", text)
     checked = 0
-    lean_links = 0
+    validated_lean_decl_links = 0
     for label, raw_href in links:
         if raw_href.startswith(("http://", "https://", "mailto:")):
             continue
         if raw_href.startswith("#"):
-            # Internal anchor link (only allow explicit HTML id or heading presence).
             frag = raw_href[1:]
-            require(bool(frag), f"Empty fragment link in {md_path.name}")
+            require(bool(frag) and frag in internal_anchors, f"Broken internal anchor {raw_href} in {md_path.name}")
             checked += 1
             continue
         if "#" in raw_href:
@@ -326,7 +375,6 @@ def verify_markdown_links(
         require(target.exists(), f"Broken relative link in {md_path.name}: {raw_href}")
         checked += 1
         if target.suffix == ".lean":
-            lean_links += 1
             if frag:
                 require(
                     re.fullmatch(r"L\d+", frag) is not None,
@@ -364,9 +412,10 @@ def verify_markdown_links(
                         actual_short == expected_short,
                         f"Lean link [{label}]({raw_href}) in {md_path.name} lands on {actual_short!r}, expected {expected_short!r}",
                     )
+                validated_lean_decl_links += 1
     require(
-        lean_links >= min_lean_links,
-        f"Too few Lean declaration links in {md_path.name}: {lean_links} < {min_lean_links}",
+        validated_lean_decl_links >= min_lean_links,
+        f"Too few validated Lean declaration links in {md_path.name}: {validated_lean_decl_links} < {min_lean_links}",
     )
     return checked
 
