@@ -130,12 +130,18 @@ class CitationTests(unittest.TestCase):
         relocated_indented = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'  ## 1. \n\n{stmt}\n\n', 1)
         relocated_single_hyphen_setext = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'下一节\n-\n\n{stmt}\n\n## 1. ', 1)
         relocated_multi_hyphen_setext = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'下一节\n---\n\n{stmt}\n\n## 1. ', 1)
+        relocated_after_comment_h2 = raw.replace(stmt, '（收据移出）', 1).replace('## 1. ', f'text <!-- note\n## 下一节 -->\n\n{stmt}\n\n## 1. ', 1)
         html_commented = raw.replace(stmt, f'<!-- {stmt} -->', 1)
         indented_code_block = raw.replace(stmt, f'\n\n    {stmt}\n\n', 1)
+        spaced_dash_hr_indented = raw.replace(stmt, f'\n\n- - -\n    {stmt}\n\n', 1)
+        spaced_star_hr_indented = raw.replace(stmt, f'\n\n* * *\n    {stmt}\n\n', 1)
         space_tab_code_block = raw.replace(stmt, f'\n\n \t{stmt}\n\n', 1)
         bq_fenced_code_block = raw.replace(stmt, f'\n\n> ```\n> {stmt}\n> ```\n\n', 1)
         bq_nested_fence_marker = raw.replace(stmt, f'\n\n> ~~~\n> > ~~~\n> {stmt}\n> ~~~\n\n', 1)
         list_fence_code_block = raw.replace(stmt, f'\n\n- ~~~\n  {stmt}\n  ~~~\n\n', 1)
+        ordered_01_dot_fence = raw.replace(stmt, f'\n\n前文一行\n01. ~~~\n    {stmt}\n    ~~~\n\n', 1)
+        ordered_01_paren_fence = raw.replace(stmt, f'\n\n前文一行\n01) ~~~\n    {stmt}\n    ~~~\n\n', 1)
+        link_ref_def_receipt = raw.replace(stmt, f'\n\n[ref]: /url "{stmt}"\n\n', 1)
         bq_lazy_code_span = raw.replace(stmt, f'\n\n> ``前缀\n{stmt}\n后缀``\n\n', 1)
         list_lazy_code_span = raw.replace(stmt, f'\n\n- ``前缀\n{stmt}\n后缀``\n\n', 1)
         multiline_code_span = raw.replace(stmt, f'``前缀\n{stmt}\n后缀``', 1)
@@ -161,12 +167,18 @@ class CitationTests(unittest.TestCase):
             ('relocated_to_indented_s1', relocated_indented, 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_after_single_hyphen_setext', relocated_single_hyphen_setext, 'Paper §0 receipt SHA-256 mismatch'),
             ('relocated_after_multi_hyphen_setext', relocated_multi_hyphen_setext, 'Paper §0 receipt SHA-256 mismatch'),
+            ('relocated_after_inline_comment_h2', relocated_after_comment_h2, 'Paper §0 receipt SHA-256 mismatch'),
             ('hidden_in_html_comment', html_commented, 'Paper §0 receipt SHA-256 mismatch'),
             ('indented_code_block_in_s0', indented_code_block, 'Paper §0 receipt SHA-256 mismatch'),
+            ('spaced_dash_hr_then_indented_code_in_s0', spaced_dash_hr_indented, 'Paper §0 receipt SHA-256 mismatch'),
+            ('spaced_star_hr_then_indented_code_in_s0', spaced_star_hr_indented, 'Paper §0 receipt SHA-256 mismatch'),
             ('space_tab_code_block_in_s0', space_tab_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('blockquote_fenced_code_in_s0', bq_fenced_code_block, 'Paper §0 receipt SHA-256 mismatch'),
             ('blockquote_nested_fence_marker_in_s0', bq_nested_fence_marker, 'Paper §0 receipt SHA-256 mismatch'),
             ('list_marker_fenced_code_in_s0', list_fence_code_block, 'Paper §0 receipt SHA-256 mismatch'),
+            ('ordered_01_dot_fenced_code_in_s0', ordered_01_dot_fence, 'Paper §0 receipt SHA-256 mismatch'),
+            ('ordered_01_paren_fenced_code_in_s0', ordered_01_paren_fence, 'Paper §0 receipt SHA-256 mismatch'),
+            ('link_ref_def_receipt_in_s0', link_ref_def_receipt, 'Paper §0 receipt SHA-256 mismatch'),
             ('blockquote_lazy_multiline_code_span_in_s0', bq_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('list_lazy_multiline_code_span_in_s0', list_lazy_code_span, 'Paper §0 receipt SHA-256 mismatch'),
             ('multiline_code_span_in_s0', multiline_code_span, 'Paper §0 receipt SHA-256 mismatch'),

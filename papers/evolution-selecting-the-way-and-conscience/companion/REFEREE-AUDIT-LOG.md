@@ -1,6 +1,6 @@
 # Paper 11 / ES1 — Referee audit log
 
-The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 8 decision (`f6d1e47b28`) was **REVISE** (0 Critical, 3 Moderate). The Round 9 decision (`e5f3336c69`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor — lazy continuation, single-hyphen Setext precedence, and flush-time comment closing in `verify_citations.py` only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 9 referee verdict and the fixes prepared for Round 10; a Round 10 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
+The Round 1 decision (`9bfe183e0f`) was **REVISE** (3 Critical, 6 Moderate, 4 Minor). The Round 2 decision (`4027342228`) was **REVISE** (0 Critical, 2 Moderate, 2 Minor). The Round 3 decision (`0e8d91139b`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 4 decision (`573ca5f8ea`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 5 decision (`b7d377fdf8`) was **REVISE** (0 Critical, 1 Moderate, 2 Minor). The Round 6 decision (`6b88cee37f`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 7 decision (`5d063d600a`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 8 decision (`f6d1e47b28`) was **REVISE** (0 Critical, 3 Moderate). The Round 9 decision (`e5f3336c69`) was **REVISE** (0 Critical, 2 Moderate, 1 Minor). The Round 10 decision (`2aed94a7b5`) was **REVISE** (0 Critical, 3 Moderate — Phase-1/inline comment separation, `01.`/`01)` ordered-list interruption, and spaced thematic-break precedence in `verify_citations.py` only; manuscript, Lean files, receipt, citations, and README unchanged). This log records the Round 10 referee verdict and the fixes prepared for Round 11; a Round 11 verdict is pending. Coordination belongs to Row `ES1` on the durable [workboard](../../../_process/BECOMING-WORKBOARD.md). Project authorship is recorded in [COMMONS.md](../../../COMMONS.md).
 
 ## Pre-commit author-side check, 4 December 2026
 
@@ -293,6 +293,31 @@ All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `REA
 | `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
 | `test_verify_citations.py` | `767932ef206619dd847923e36a8813cfcad5f30f4d269d8644b7c7a7db7b5650` |
 | `verify_citations.py` | `2911b0953c64749a0c11b5bbfa8ad4bb4cf4ed2a161c806d8c14b92cd5183e0e` |
+| `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
+| `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
+| `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
+
+## Round 10 — REVISE (`2aed94a7b5`)
+
+OpenAI Codex `gpt-6.2-astra/high`, session `01a23d21-60a4-72a1-88ef-674ad319a098`, 4 December 2026. Local run log `/Users/ren/.cache/cx/runs/20261204-035321-79782` contains the referee decision in `last.md`. Zero Critical findings; committed manuscript, all Round 9 regressions, all 125 relative links, and all eight snapshot hashes were verified. Three Moderate findings remained in `verify_citations.py` / `test_verify_citations.py` and are closed for Round 11 (zero changes to `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, or `README.md`):
+
+### Findings closed for Round 11
+
+1. **Moderate 1 — Phase-1 block boundaries separated from unmatched inline `<!--`.** [verify_citations.py:L437-L469](../verify_citations.py#L437-L469) separates Phase-1 Type 2 HTML comment blocks (`in_type2_comment`) from unmatched inline `<!--` (`raw_unclosed_comment`), so `text <!-- note` followed by `## 下一节 -->` resolves the level-2 heading boundary (ending §0) while still tracking raw comment closure across non-code text (`relocated_after_inline_comment_h2`, `comment_closed_on_heading_line`, and `unclosed_html_comment` in [test_verify_citations.py:L133-L227](../test_verify_citations.py#L133-L227)).
+2. **Moderate 2 — Numeric value `1` check for ordered-list interruption (`01.`, `01)`).** `_list_marker_can_interrupt` ([verify_citations.py:L401-L405](../verify_citations.py#L401-L405)) parses the ordered marker's integer value (`int(digits) == 1`) and is shared by both `_starts_paragraph_interrupt` and container-list opening, rejecting fenced receipts opened by `01.` or `01)` immediately after prose (`ordered_01_dot_fenced_code_in_s0`, `ordered_01_paren_fenced_code_in_s0` in [test_verify_citations.py:L143-L185](../test_verify_citations.py#L143-L185)).
+3. **Moderate 3 — Thematic breaks (`- - -`, `* * *`) take precedence over list items (plus link-reference definitions excluded).** [verify_citations.py:L577-L603](../verify_citations.py#L577-L603) checks `_is_thematic_break` after eligible Setext underlines and before `_consume_one_list` inside the container loop (so `- - -` and `* * *` followed by 4-space-indented code fail receipt validation), and [verify_citations.py:L691-L694](../verify_citations.py#L691-L694) excludes CommonMark §4.7 link-reference definitions (`[ref]: /url "..."`) from receipt prose (`spaced_dash_hr_then_indented_code_in_s0`, `spaced_star_hr_then_indented_code_in_s0`, `link_ref_def_receipt_in_s0`).
+
+## Round 11 verification & SHA-256 snapshot
+
+All files in `lean/evolutionary-way/`, `paper-zh.md`, `citations.json`, and `README.md` are byte-identical to Round 4 (`573ca5f8ea`). Both citation gates (`--strict-lines` and `--gate`), all 14 `-O` citation tests (covering 32 negative and 7 positive §0 cases), the 4-file AST check (`bare_asserts=0; files=4`), and `git diff --check` exited `0`.
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `39c27f6945bb6d17b8525b7e3a3d11f865c4878e8aded6efc66fdf9aebcda5a0` |
+| `citations.json` | `46bd729b94b8bd3ab91cd960874a14a540142b188ca3cb966e691034ff03856b` |
+| `paper-zh.md` | `97ca77885db5c7973defb7be9be96f245a12e7eaf04bb53e11b64d6e598e5265` |
+| `test_verify_citations.py` | `a20c2e9124e6d712efc87888592ed227f47b61fb4701638dc3fb3191e82aef64` |
+| `verify_citations.py` | `a556e95b3685523153a024cffd52c81630139fd9ab4160272b57a8367af6ae5e` |
 | `evolutionary-way-verification.json` | `78c3cf54f7ad79152b9840f01bc8c932267d9ff5990a429b93712d6aa468ff80` |
 | `EvolutionaryWayCore.lean` | `17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50` |
 | `EvolutionaryWayDynamics.lean` | `397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34` |
