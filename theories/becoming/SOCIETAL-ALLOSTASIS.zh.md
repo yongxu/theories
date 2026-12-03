@@ -2,7 +2,7 @@
 
 [English](SOCIETAL-ALLOSTASIS.md) · [一页](ONE-PAGE.zh.md) · [智慧之图](THE-MAP-OF-WISDOM.zh.md) · [形式内核](KERNEL.zh.md) · [生生](../../THEWAY.md)
 
-*2026 年 12 月 3 日 · SA1 全图闭合导读 · 正文约 8–10 分钟，定理索引供查阅。严格限于本机的工作版，尚未发布。[工作板](../../_process/BECOMING-WORKBOARD.md) · 项目署名统一见 [COMMONS](../../COMMONS.md)。*
+*2026 年 12 月 3 日 · SA1 全图闭合导读 · 正文约 8–10 分钟，定理索引供查阅。严格限于本机的工作版，尚未发布。[方向](../../_process/DIRECTION.md) · 项目署名统一见 [COMMONS](../../COMMONS.md)。*
 
 ## §1. 问题与四环处方逻辑链
 
@@ -17,7 +17,7 @@
 
 “统一”或“多元化”本身不能完成这条链。**言辞纤维分裂**指同一句描述把两种情势合并了，而某项主张在两处的真假不同。在 Core 的明确模型中，`verbal` 把三个象限映成同一个标签：协调在碎裂态成功，在僵化态失败；多元化的比较方向正好相反。`ProjectionAudit` 证明，仅靠这个标签不能给出精确证书。把被丢掉的象限补回，模型内的精确性才恢复。
 
-四环论证在 Lean 中通过 `diagnosed`、`protectedStep`、`audited`、`action` 四个前后对齐的推理步骤实现。前提是 `Situation s ∧ ShengSheng v`：前者指规定的僵化或碎裂象限，后者明确规定 `v = 1`。结论保留模型中的可存续性、开放未来与声音。保持描述性结果不变而令 `v = 0`，就能反驳“机制自己选出了谁有声音”的推断。**第二防火墙正是健全处方的一部分：**它标出“应该”所依靠的承诺，而不把承诺伪装成事实的产物。
+在 Core 中，四环逻辑接缝由 `diagnosed`、`protectedStep`、`audited`、`action` 四个前后对齐的 `ProjectionAudit` 步骤表达：它以给定的 `Situation s ∧ ShengSheng v`（规定的僵化或碎裂象限加上明确取值的 `v = 1`）为前提，串联推出 `CivicSuccess (directedSteer s v) ∧ (directedSteer s v).voice = 1`。这四步形式化的是“从前提导出结论”的接缝，并未在四步之内建模经验传感、审计日志或权力交还转移（这些分别建在第四、五支柱、Dynamics D4 与实验 S3–S4 中）。另须说明：`InDance` 本身已含 `voice = 1`，`steer` 也会重置到 `dance 1`；`directedSteer` 把声音坐标分离为独立参数 `v`，因此保持描述性结果 `Situation s ∧ CivicSuccess (steer s)` 不变而令 `v = 0`，就足以反驳“仅靠描述性前提就能推出 `(directedSteer s v).voice = 1`”。**第二防火墙正是健全处方的一部分：**它标出“应该”所依靠的承诺，而不把承诺伪装成事实的产物。
 
 全文区分四种地位：有明确模型前提的 **38 条 Lean 定理**；冻结协议下的**合成实验**；用于真实社会、仍须经验辨认的**结构性读法**；以及**公开提出的生生规范方向**。形式构造没有自动判定国家的分类器，也没有无条件通用的政策处方。
 
@@ -55,19 +55,19 @@ Core 第二支柱补上冲击韧性。其跟踪器直接到达下一时刻的环
 
 Core 第三支柱把两面障碍做成具体模型。底线为正时，标量竞赛制度即使从有微观扎根的状态出发，也会抽干储备并失去扎根；没有扎根的“合作规则”状态同样抽干储备。对齐状态则要求微观扎根、中观制度为 1 或 2、宏观存量足够；其转移关系保持存量，并使两种合作制度始终可达。这个必要性分离成立于该构造内，未证明每个社会只有这三种选择。
 
-Dynamics D2 考察 `e(t+1) = ρe(t)`、`r(t+1) = r(t) − e(t)`。若 `e₀ > 0`、`0 ≤ ρ < 1`，且 **`e₀/(1−ρ) ≤ r₀−floor`**，累计损耗就在余量内，底线得以保持。仅有收缩仍不够，还要有这份预算。若 `g ≥ 1`、`e₀ > 0`，没有补充的递推终会突破任何有限储备；`g = 1` 是线性消耗，`g > 1` 才是偏差指数放大。
+Dynamics D2 考察 `e(t+1) = ρe(t)`、`r(t+1) = r(t) − e(t)`。若 `e₀ > 0`、`0 ≤ ρ < 1`，且 **`e₀/(1−ρ) ≤ r₀−floor`**，累计损耗就在余量内，储备始终不低于底线（`floor ≤ reserve t`，含 `ρ = 0` 时的等号边界）。仅有收缩仍不够，还要有这份预算。若 `g ≥ 1`、`e₀ > 0`，没有补充的递推终会突破任何有限储备；`g = 1` 是线性消耗，`g > 1` 才是偏差指数放大。
 
 **建设性原则：**一起修正激励、扎根与基底反馈。S2 对齐臂的有效增益为 `.70`；`WALL_S2` 将其改为 `1.15`。模拟包含外源需求和恢复，检验的是该机制，不是 D2 递推的逐式复制。
 
 ### 维度三 · 活着完成转向，并交还控制
 
-终点可存续，不代表途中可存续。Core 第四支柱在正底线下证明：延误之后的储备若低于 `floor + entry shock`，转向就会崩溃。它也比较一次大冲击与余量内的分阶段冲击，明确假设阶段之间恢复储备。`staging_without_recovery_can_exhaust_headroom` 保留反例：一次承受得住，不代表累计承受得住。
+终点可存续，不代表途中可存续。Core 第四支柱在正底线下证明：延误之后的储备若低于 `floor + entry shock`，转向就会崩溃。其 `shock_therapy_crashes_where_staged_revocable_turn_succeeds` 将超过余量的一次大冲击，与处于余量内、阶段间明确恢复全部储备的分阶段冲击以及独立的 `Becoming.Handoff` 秩倒计时作对比；它并未把 `stages * stageShock = bigBangCost` 绑定在一起（即便 `stages = 0` 也满足前提），也未在该定理内证明交还控制——等总成本 `N * (C/N) = C`（`0 < N`）由下方 Dynamics D3 证明，可撤回性则由 `irrevocable_emergency_guardian_locks_vs_revocable_handoff` 单独证明。`staging_without_recovery_can_exhaust_headroom` 保留反例：一次承受得住，不代表累计承受得住。
 
-Dynamics D3 使用加性恢复模型。总成本 `C > 0`、余量 `H₀ = r₀−floor > 0`、每阶段恢复 `q > 0` 时，选正整数 `N`，满足 **`C/N ≤ H₀` 且 `C/N ≤ q`**，每次冲击之后、恢复之前的最低点就仍在底线之上，总共完成的变化为 `C`。若 `H₀ < C`，一次大冲击会失败。用于规划时可定义 `N* = ceil(max(C/H₀, C/q))`：在这些正性前提下，它是满足上述两个充分不等式的最小整数。Lean 证明的是存在性与充分性；它**没有**另外定义 `N*`，也没有证明这是一切可能安全日程中的最少阶段数。
+Dynamics D3 使用加性恢复模型。总成本 `C > 0`、余量 `H₀ = r₀−floor > 0`、每阶段恢复 `q > 0` 时，选正整数 `N`，满足 **`C/N ≤ H₀` 且 `C/N ≤ q`**，每次冲击之后、恢复之前的最低点就始终不低于底线（`floor ≤ stageNadir`，含边界等号），总共完成的变化为 `C`。若 `H₀ < C`，一次大冲击会失败。由于实验 S3 把剩余余量归零（`headroom ≤ 0`）视为崩溃，把 D3 应用到 S3 时须满足严格不等式 `C/N < H₀`。用于规划时可定义 `N* = ceil(max(C/H₀, C/q))`：在这些正性前提下，它是满足上述两个非严格充分不等式的最小整数。Lean 证明的是存在性与充分性；它**没有**另外定义 `N*`，也没有证明这是一切可能安全日程中的最少阶段数。
 
 可撤回性是另一项性质。`irrevocable_emergency_guardian_locks_vs_revocable_handoff` 比较僵化的吸收态与允许回到共舞区的扩展转移关系。后者保持储备底线和开放未来。这里的开放未来是 **AG EF**：每段可达历史之后，每个指定目标仍有路径可达；它不强制每条实际运行都完成交还。
 
-**AI 加速压缩定理**把时序写清。对 `H₀ > 0`、`v₀ > 0`、`κ > 1`，耗尽时限从 `H₀/v₀` 缩到 `H₀/(κv₀)`。若 `v₀τ < H₀ < κv₀τ`，同样的反应延迟在加速前存活、加速后失败；若 `κv₀τ_pre < H₀`，预先承诺的早期响应仍可存活。因此 **`κ * v₀ * τ > H₀`** 能使前瞻从余裕变成守住模型储备的必要条件。这是条件数学，不是已经测得的 AI 社会加速预测。
+**AI 加速压缩定理**把时间红线写清。对 `H₀ > 0`、`v₀ > 0`、`κ > 1`，耗尽时限从 `H₀/v₀` 缩到 `H₀/(κv₀)`。给定两个反应延迟 `τ` 与 `τ_pre`，若满足 `v₀τ < H₀ < κv₀τ` 且 `κv₀τ_pre < H₀`，较慢延迟 `τ` 在加速前留下正储备、加速后为负，而较短延迟 `τ_pre` 在加速后仍留正储备。Lean 定理比较的是这两个给定的延迟，本身不含观测模型或反应延迟下界（若反应式策略也能缩短到 `τ_pre`，会得到同样余量）；只有再附加上“制度的反应延迟 `τ` 无法被压缩到 `H₀/(κv₀)` 以下”的领域前提时，预先承诺的前瞻才成为保住模型储备的必要条件。这是条件数学，不是已经测得的 AI 社会加速预测。
 
 **建设性原则：**承诺之前算清延误与入场冲击；有可信恢复才分阶段；留出可用的返回路径。S3 检验两种及时且可撤回的方案、一次冲击失败，以及永久监护者失去开放未来。`WALL_S3` 则把行动排在加速消耗已经耗尽余量之后。
 
@@ -79,7 +79,7 @@ Dynamics D4 接合 `ConstructiveSynthesis.WaldChernoff` 与 `ConstructiveSynthes
 
 S4 在基底模式承诺之后，使用新鲜、未预告的探针，联合读取边际分布均匀但彼此互补的见证。监测器是对可能变化时刻混合的似然比过程，不是 Lean 中 Jeffreys 实现的直接调用。在其规定的零假设下，每个因子的条件期望为一，混合过程从一出发。配对良性回放的报警率为 `.0250`；有限样本本身不构成任意时域有效性的证明。
 
-**第一防火墙：**`PremiseRecognition` 构造任意有限平静前缀完全相同、之后却分岔的好坏延续。健全监测器不能凭此前缀认证永恒前提。实验将预先指定的一条轨迹送入 [tools/daoli.py](../../tools/daoli.py)；即便其 e-process 被精确重放，返回的认证字段仍为 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
+**第一防火墙：**对任意有限时域 `T` 与消耗界，`PremiseRecognition` 构造一对在 `0..T` 前缀完全相同、之后分岔的好坏延续。所有健全监测器到 `T` 为止均保持未决，不能凭有限平静前缀认证永恒前提。实验将预先指定的一条轨迹送入 [tools/daoli.py](../../tools/daoli.py)；即便其 e-process 被精确重放，返回的认证字段仍为 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 
 **第二防火墙：**`EvaluativeIndependence` 固定可满足的描述性命题，同时改变关切边界。Core 中，仅要求包含多数者时，“少数者也被计入”并非 `BoundaryInvariant`；明确要求多数与少数都被计入时，它才是 `SuperTrue`。这项要求正是公开生生承诺的位置。S4 中包容与仅保护核心的两个屏障，证据与报警完全相同，边缘存活却不同，**因为动作在设计中被如此规定**。该反模型揭示选择，没有从实验推出伦理。
 
@@ -102,13 +102,13 @@ S4 在基底模式承诺之后，使用新鲜、未预告的探针，联合读�
 | H-S4-3 | 指定轨迹运行时重放退出码 0，复现财富并返回有限日志锁 | 重放与锁 `1.0000` | PASS |
 | H-S4-4 | 被动记录无报警且核心崩溃 ≥ .90 | `1.0000` | PASS |
 
-**10/10 项通过，其中包括四种刻意保留的失败：**`WALL_S1_ExcessDriftVelocity` 越带；`WALL_S2_MesoAmplifierRunaway` 崩溃；`WALL_S3_AISpeedupReactiveCollapse` 行动太晚；`WALL_S4_PassiveUnchallengedMonitoring` 未检测便发生核心崩溃。失败墙标准通过，意味着预言的失败确实发生。
+**10/10 项通过，其中包括四种刻意保留的失败：**`WALL_S1_ExcessDriftVelocity` 越带；`WALL_S2_MesoAmplifierRunaway` 崩溃；`WALL_S3_AISpeedupReactiveCollapse` 行动太晚；`WALL_S4_PassiveUnchallengedMonitoring` 未检测便发生核心崩溃。失败墙标准通过，意味着预言的失败确实发生。两项轨迹细节特此明示：在 S4 中，`S4_DistributedPublicWitnesses_ShengSheng` 的共同存活为 `80/80`（`1.0000`），而变化后检测为 `79/80`（`0.9875`；种子 `98138` 在第 14 步变化前的第 5 步已提前报警，持久护盾保住了两项储备，而按 `PROTOCOL.md` 定义 `detected` 记为 `false`）；S1 的辅助指标 `restored_voice_steps` 统计的是僵化象限步（`voice = 0`）中获得正确转向的步数。
 
 H-S4-2 是**规定出来的第二防火墙反模型**，不是“中性观察在经验上必然排斥边缘者”的证据。规则 2 约束整份收据：有限的合成运行检验冻结模型中的机制，并不诊断真实社会的意识形态，也不保证现实政策效果。
 
 ## §5. 完整定理索引与本机复现
 
-源码包含 **Core 24 条 + Dynamics 14 条 = 38 条作者定理**。在 `leanprover/lean4:v4.30.0-rc2`（`-DwarningAsError=true`）下，硬化 `-O` [检查器](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py)与 [12 项实测反篡改套件](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py)验证 Core **全部 193 个声明**严格零公理（`authored_union_axioms: []` 且 `compiler_helpers_with_axioms: {}`），Dynamics 仅使用标准 Mathlib 三公理 `{Classical.choice, Quot.sound, propext}`（Std 3），全部 `14 + 25 = 39` 个非源范围生成定理均按无损 alpha-规范内核 `Expr` 编码锚定，验证收据保存在 [societal-allostasis-verification.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/societal-allostasis-verification.json)（`receipt_sha256: 502fa5118e2a4b64d1dab79726cc5d46bfbd3b215a771e71659db37ef00e49fa`）。
+源码包含 **Core 24 条 + Dynamics 14 条 = 38 条作者定理**。在 `leanprover/lean4:v4.30.0-rc2`（`-DwarningAsError=true`）下，硬化 `-O` [检查器](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py)与 [12 项实测反篡改套件](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py)验证 Core **全部 193 个声明**严格零公理（`authored_union_axioms: []` 且 `compiler_helpers_with_axioms: {}`），Dynamics 仅使用标准 Mathlib 三公理 `{Classical.choice, Quot.sound, propext}`（Std 3）；全部 `14 + 25 = 39` 个非源范围生成定理在 `check_societal_allostasis.py` 中按规范化内核 `Expr` 编码（省略绑定器名与 `.mdata` 负载，同时保留 `.mdata` 包装及全部应用实参、隐式实例、常量名与宇宙层级）进行双向锚定，并实施完整 `DefinitionVal.safety` 审计（`0` 个 `unsafe` 声明；`partial` 双向限定为 Dynamics 的 4 个 `._unsafe_rec` 辅助定义），审计结果保存在 [societal-allostasis-verification.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/societal-allostasis-verification.json)（`receipt_sha256: 3c38aa233b8eeb01c7a5710a988cc25f721793d91cef0fe848ff4ffeb47dbe90`）。
 
 下表列出每条作者定理的源码行与前提或模型范围。Core 命名空间为 `SocietalAllostasis`，Dynamics 为 `SocietalAllostasisDynamics`。
 
@@ -121,7 +121,7 @@ H-S4-2 是**规定出来的第二防火墙反模型**，不是“中性观察在
 | [`slogan_fiber_split_across_quadrants` · L124](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L124) | 规定的象限态、恒定言辞投影与重置策略：成功／失败相反，言辞无精确证书。 |
 | [`slogan_split_localizes_situation_axis` · L153](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L153) | 构造中的 centralWorks 分裂定位到 Fin 1 坐标族中遗漏的象限。 |
 | [`situational_steering_certifies_both_quadrants` · L162](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L162) | 补回象限恢复精确性；在 steer 下，每个僵化或碎裂象限态得到 CivicSuccess。 |
-| [`prescriptive_chain_sound_and_firewall2_honest` · L206](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L206) | 四步链对齐；Situation 与 v = 1 推出成功且有声音；描述性前提不能对所有 v 推出声音。 |
+| [`prescriptive_chain_sound_and_firewall2_honest` · L206](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L206) | 以给定的 Situation 与 v = 1 为前提的四步对齐接缝 ⇒ directedSteer 满足 CivicSuccess 且 voice = 1；仅靠描述性前提 Situation ∧ CivicSuccess (steer s) 不能对所有 v 推出 (directedSteer s v).voice = 1。 |
 | [`clock_progress_open` · L262](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L262) | 确定性步使时钟加一；存续核成员资格 ⇒ 任意晚安全目标的 AG EF。 |
 | [`static_homeostasis_breaks_under_environment_drift` · L279](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L279) | 给定时刻满足自然数 x + bandRadius < envCenter e t ⇒ 固定位置过程不在移动带存续核中。 |
 | [`monoculture_efficiency_collapses_on_first_offmodel_shock` · L302](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L302) | 正底线、首次正冲击、零冗余及规定补充步 ⇒ 首步储备越线且无存续核。 |
@@ -132,7 +132,7 @@ H-S4-2 是**规定出来的第二防火墙反模型**，不是“中性观察在
 | [`three_scale_aligned_coupling_preserves_kernel_and_open_future` · L414](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L414) | 初态 NestedAligned：扎根为真、制度为 1 或 2、存量 ≥ 底线 ⇒ 底线核与两种制度目标持续可达。 |
 | [`nested_three_scale_necessity_separation` · L435](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L435) | 正底线且存量 ≥ 底线 ⇒ 两种指定单尺度失败，与对齐状态的核及 AG EF 分离。 |
 | [`late_turn_exceeds_headroom_and_crashes` · L458](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L458) | 正底线；r0 − delay*preDrift < floor + stageShock ⇒ 入场冲击越线且目标过程无核。 |
-| [`shock_therapy_crashes_where_staged_revocable_turn_succeeds` · L469](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L469) | 正底线；floor + stageShock ≤ r0 < floor + bigBangCost；阶段间恢复至 r0 ⇒ 分阶段安全且秩在 stages 内归零。 |
+| [`shock_therapy_crashes_where_staged_revocable_turn_succeeds` · L469](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L469) | 正底线；floor + stageShock ≤ r0 < floor + bigBangCost；阶段间恢复至 r0（未约束 stages*stageShock = bigBangCost）⇒ 大冲击崩溃、分阶段守住底线，以及 Handoff 秩在 stages 内归零。 |
 | [`staging_without_recovery_can_exhaust_headroom` · L494](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L494) | 正底线；单阶段可承受但 r0 < floor + stages*cost ⇒ 首次扣减安全、未恢复的累计扣减不安全。 |
 | [`irrevocable_emergency_guardian_locks_vs_revocable_handoff` · L515](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L515) | 规定的僵化 civic 过程被锁定；规定的 handoff 关系增加返回路径并保持储备底线与 AG EF。 |
 | [`single_guardian_blind_spot_refutes_central_cert` · L553](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean#L553) | 对布尔观察上的任意谓词 cert，单独见证 A 不可能对双比特 publicSafe 同时健全且完备。 |
@@ -151,12 +151,12 @@ H-S4-2 是**规定出来的第二防火墙反模型**，不是“中性观察在
 | [`allostatic_viable_band_dichotomy` · L79](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L79) | v > 0、0 < η < 1：v ≤ ηR 保证每个有限时刻严格在带内；ηR < v 导致最终严格越带。 |
 | [`anticipatory_allostasis_tightens_lag` · L112](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L112) | v > 0、0 < η < 1、0 < anticipation ≤ v ⇒ 精确滞后、正时刻严格改善，anticipation = v 时零滞后。 |
 | [`ai_speedup_horizon_compression` · L137](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L137) | H₀ > 0、v₀ > 0、κ > 1 ⇒ 时限严格缩短，精确按 κ 的倒数缩放。 |
-| [`ai_speedup_reactive_failure_vs_precommit_separation` · L149](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L149) | v₀τ < H₀ < κv₀τ 且 κv₀τ_pre < H₀ ⇒ 原储备正、加速反应储备负、预先响应储备正；不另需符号前提。 |
+| [`ai_speedup_reactive_failure_vs_precommit_separation` · L149](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L149) | 给定延迟 τ、τ_pre 满足 v₀τ < H₀ < κv₀τ 且 κv₀τ_pre < H₀ ⇒ 原储备正、加速反应储备负、较短延迟储备正；不含观测模型或延迟下界。 |
 | [`coupled_recurrence_closed_forms` · L157](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L157) | 任意实数初始储备、误差、增益 ⇒ 几何误差；增益 ≠ 1 时另有累计损耗闭式。 |
-| [`three_scale_contraction_preserves_macro_floor` · L178](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L178) | e₀ > 0、0 ≤ ρ < 1、e₀/(1−ρ) ≤ r₀−floor ⇒ 闭式及所有自然数时刻底线保持。 |
+| [`three_scale_contraction_preserves_macro_floor` · L178](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L178) | e₀ > 0、0 ≤ ρ < 1、e₀/(1−ρ) ≤ r₀−floor ⇒ 闭式及所有自然数时刻储备不低于底线（floor ≤ reserve t）。 |
 | [`meso_amplifier_exponential_runaway_breaches_any_reserve` · L195](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L195) | g ≥ 1、e₀ > 0 ⇒ 误差 ≥ e₀；未补充递推对任意实数储备／底线组合最终越线。 |
 | [`safe_stage_count_exists` · L217](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L217) | C > 0、H₀ > 0、recovery > 0 ⇒ 存在正自然数 N，使 C/N 不超过余量与恢复量。 |
-| [`big_bang_vs_staged_reform_dichotomy` · L236](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L236) | C > 0、0 < r₀−floor < C、recovery > 0；满足两项阶段界的每个正 N 保持最低点并完成 C；这样的 N 存在。 |
+| [`big_bang_vs_staged_reform_dichotomy` · L236](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L236) | C > 0、0 < r₀−floor < C、recovery > 0；满足两项阶段界的每个正 N 使各阶段最低点不低于底线（floor ≤ stageNadir）并完成 C；这样的 N 存在。 |
 | [`guardian_free_active_probe_and_ville_safety` · L281](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L281) | 具体主动／被动分离，另加独立给定 K 的零假设：0 < α、0 < p₀ < 1、每段历史满足 K(h).w true ≤ p₀ ⇒ 有限时域 Ville 界。 |
 | [`societal_allostasis_dynamics_master_synthesis` · L297](../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean#L297) | 与上一行相同的 K、α、p₀ 零假设前提；接合具体跟踪、收缩、加速与四阶段见证，以及探针／安全两个结果。 |
 
@@ -174,4 +174,4 @@ python3 -B -O -m unittest experiments/societal-allostasis-lab/test_societal_allo
 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py --check-only
 ```
 
-`--check-only` 会调用 Lean、按无损内核 `Expr` 清单审计全部声明、在 `-O` 下运行 12 项反篡改测试，并在不覆写时间戳的前提下核验已提交收据（`receipt_preserved: true`）。若有意重跑留出实验，`python3 -B -O experiments/societal-allostasis-lab/run_lab.py --run-heldout` 会先要求冻结字节与已提交版本一致再运行模拟。应保留原冻结，不能为适应观察结果而重新冻结。
+`--check-only` 会调用 Lean、按规范化内核 `Expr` 清单与 `DefinitionVal.safety` 规则审计全部声明、在 `-O` 下运行 12 项实名反篡改测试，并在不覆写时间戳的前提下核验磁盘上的现有收据（`receipt_preserved: true`）。若有意重跑留出实验，`python3 -B -O experiments/societal-allostasis-lab/run_lab.py --run-heldout` 会先要求冻结字节与已提交版本一致再运行模拟。应保留原冻结，不能为适应观察结果而重新冻结。

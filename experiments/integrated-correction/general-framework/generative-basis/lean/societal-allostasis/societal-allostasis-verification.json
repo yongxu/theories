@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T175226.295752Z",
+  "utc": "20261203T184717.181553Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
@@ -32,6 +32,24 @@
       "authored_theorem_count": 24,
       "authored_def_and_type_count": 91,
       "compiler_helper_count": 78,
+      "pinned_generated_theorem_count": 14,
+      "pinned_generated_theorems": [
+        "SocietalAllostasis.Environment.mk.sizeOf_spec",
+        "SocietalAllostasis.NestedSociety.mk.sizeOf_spec",
+        "SocietalAllostasis.SituationQuad.balanced.sizeOf_spec",
+        "SocietalAllostasis.SituationQuad.fragmented.sizeOf_spec",
+        "SocietalAllostasis.SituationQuad.ofNat_ctorIdx",
+        "SocietalAllostasis.SituationQuad.rigid.sizeOf_spec",
+        "SocietalAllostasis.SocState.mk.sizeOf_spec",
+        "SocietalAllostasis.TrackingState.mk.sizeOf_spec",
+        "SocietalAllostasis.action._proof_1",
+        "SocietalAllostasis.audited._proof_1",
+        "SocietalAllostasis.diagnosed._proof_1",
+        "SocietalAllostasis.instDecidableEqSituationQuad._proof_1",
+        "SocietalAllostasis.instDecidableEqSituationQuad._proof_2",
+        "SocietalAllostasis.protectedStep._proof_1"
+      ],
+      "pinned_partial_rec_defs": [],
       "authored_theorems": {
         "SocietalAllostasis.allostatic_dance_tracks_drifting_viable_band": [],
         "SocietalAllostasis.clock_progress_open": [],
@@ -156,7 +174,7 @@
     },
     "SocietalAllostasisDynamics": {
       "file": "societal-allostasis/SocietalAllostasisDynamics.lean",
-      "sha256": "75c77491fddd9881a69c35b28096668e021db44b550009dd8c5e33f96cb5e5b3",
+      "sha256": "f3195eb74684957995672fbbb2046218fb6462783ec97c88cc3bcc87fe740e24",
       "axiom_policy": "standard-mathlib (zero QuantumOperatorLayer)",
       "header_imports": [
         "ConstructiveSynthesis.VilleSupermartingale",
@@ -170,6 +188,40 @@
       "authored_theorem_count": 14,
       "authored_def_and_type_count": 8,
       "compiler_helper_count": 39,
+      "pinned_generated_theorem_count": 25,
+      "pinned_generated_theorems": [
+        "SocietalAllostasisDynamics.ActiveProbeSeparation._proof_1",
+        "SocietalAllostasisDynamics.AnytimeProbeSafety._proof_1",
+        "SocietalAllostasisDynamics.AnytimeProbeSafety._proof_2",
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_10",
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_11",
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_12",
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_13",
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_7",
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_8",
+        "SocietalAllostasisDynamics.coupled_recurrence_closed_forms._simp_1_9",
+        "SocietalAllostasisDynamics.movingTarget.eq_1",
+        "SocietalAllostasisDynamics.reserve.eq_1",
+        "SocietalAllostasisDynamics.reserve.eq_2",
+        "SocietalAllostasisDynamics.reserve.eq_def",
+        "SocietalAllostasisDynamics.scaleError.eq_1",
+        "SocietalAllostasisDynamics.scaleError.eq_2",
+        "SocietalAllostasisDynamics.scaleError.eq_def",
+        "SocietalAllostasisDynamics.stageReserve.eq_1",
+        "SocietalAllostasisDynamics.stageReserve.eq_2",
+        "SocietalAllostasisDynamics.stageReserve.eq_def",
+        "SocietalAllostasisDynamics.tracker.eq_1",
+        "SocietalAllostasisDynamics.tracker.eq_2",
+        "SocietalAllostasisDynamics.tracker.eq_def",
+        "_private.SocietalAllostasisDynamics.0.SocietalAllostasisDynamics.tracker.match_1.eq_1",
+        "_private.SocietalAllostasisDynamics.0.SocietalAllostasisDynamics.tracker.match_1.eq_2"
+      ],
+      "pinned_partial_rec_defs": [
+        "SocietalAllostasisDynamics.reserve._unsafe_rec",
+        "SocietalAllostasisDynamics.scaleError._unsafe_rec",
+        "SocietalAllostasisDynamics.stageReserve._unsafe_rec",
+        "SocietalAllostasisDynamics.tracker._unsafe_rec"
+      ],
       "authored_theorems": {
         "SocietalAllostasisDynamics.ai_speedup_horizon_compression": [
           "Classical.choice",

@@ -174,7 +174,7 @@ theorem coupled_recurrence_closed_forms (r₀ e₀ gain : ℝ) :
 
 /-- For e₀ > 0, 0 ≤ ρ < 1 and e₀/(1-ρ) ≤ r₀-floor, the coupled
 recursive micro–meso error has the exact geometric form, its cumulative system
-drain has the exact closed form, and system reserve stays above floor at all times. -/
+drain has the exact closed form, and system reserve stays at or above floor at all times. -/
 theorem three_scale_contraction_preserves_macro_floor (r₀ e₀ ρ floor : ℝ)
     (he : 0 < e₀) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (hbudget : e₀ / (1 - ρ) ≤ r₀ - floor) :
@@ -231,7 +231,7 @@ theorem safe_stage_count_exists (C H₀ recovery : ℝ)
 
 /-- For C > 0, r₀-floor > 0, recovery > 0 and r₀-floor < C, one large
 shock breaches floor. Every positive natural N with C/N ≤ r₀-floor and
-C/N ≤ recovery keeps every stage k < N above floor at its post-shock nadir
+C/N ≤ recovery keeps every stage k < N at or above floor (`floor ≤ stageNadir`)
 and delivers N*(C/N)=C; such an N exists. Recovery is additive after each shock. -/
 theorem big_bang_vs_staged_reform_dichotomy (r₀ floor C recovery : ℝ)
     (hC : 0 < C) (hH : 0 < r₀ - floor) (hr : 0 < recovery)

@@ -272,10 +272,12 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                     expected_theorems=frozenset(),
                 )
 
-    def test_12_rejects_unpinned_eq_helpers_and_same_render_implicit_instance_swap_live(self) -> None:
+    def test_12_rejects_unpinned_partial_missing_pin_and_same_render_swap_live(self) -> None:
         """Live Lean 4.30 regressions covering `.eq_1` (`alreadyGenerated?`), `.eq_def`
-        (`getUnfoldEqnFor?`), unpinned `._unsafe_rec`, pinned-name wrong type, AND a self-proving
-        identical-render implicit-instance swap (`badRealAdd` vs `Real.instAdd` on `movingTarget.eq_1`)."""
+        (`getUnfoldEqnFor?`), missing pinned generated theorem (bidirectional check),
+        `unsafe def` AND unexpected `partial def` (full `DefinitionVal.safety`), pinned-name
+        wrong type, AND a self-proving identical-render implicit-instance swap (`badRealAdd`
+        vs `Real.instAdd` on `movingTarget.eq_1`)."""
         with tempfile.TemporaryDirectory(prefix="_sa1_tamper_") as td:
             td_path = Path(td)
 
@@ -321,8 +323,23 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                         forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS, expected_theorems=frozenset(),
                     )
 
-            # 3. Unpinned `._unsafe_rec` spoof even when allow_unsafe_rec_def=True:
-            with self.subTest(case="unpinned_unsafe_rec_rejected"):
+            # 3. Missing pinned generated theorem (bidirectional inventory enforcement):
+            with self.subTest(case="missing_pinned_generated_theorem_rejected"):
+                sub = td_path / "missing_pin"
+                sub.mkdir()
+                p = sub / "SocietalAllostasisCore.lean"
+                p.write_text("theorem ok : True := trivial\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, r"Pinned generated theorems missing"):
+                    checker.compile_and_audit_module(
+                        p, "SocietalAllostasisCore",
+                        allowed_authored=frozenset(), allowed_compiler=frozenset(),
+                        forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset({"ok"}),
+                        require_exact_pinned_generated=True,
+                    )
+
+            # 4a. Unpinned `unsafe def` rejected unconditionally:
+            with self.subTest(case="unsafe_def_rejected"):
                 sub = td_path / "uns_spoof"
                 sub.mkdir()
                 p = sub / "SocietalAllostasisDynamics.lean"
@@ -336,7 +353,26 @@ class TestSocietalAllostasisTampers(unittest.TestCase):
                         p, "SocietalAllostasisDynamics",
                         allowed_authored=checker.STANDARD_AXIOMS, allowed_compiler=checker.STANDARD_AXIOMS,
                         forbidden_imports=checker.DYNAMICS_FORBIDDEN_IMPORTS,
-                        expected_theorems=frozenset(), allow_unsafe_rec_def=True,
+                        expected_theorems=frozenset(), allow_partial_rec_def=True,
+                    )
+
+            # 4b. Unexpected `DefinitionSafety.partial` (`._unsafe_rec`) definition rejected even when allow_partial_rec_def=True:
+            with self.subTest(case="unexpected_partial_def_rejected"):
+                sub = td_path / "part_spoof"
+                sub.mkdir()
+                p = sub / "SocietalAllostasisDynamics.lean"
+                p.write_text(
+                    "def rogueWf : Nat → Nat\n"
+                    "  | 0 => 0\n"
+                    "  | n + 1 => rogueWf (n / 2)\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(RuntimeError, r"Forbidden partial constant rogueWf\._unsafe_rec"):
+                    checker.compile_and_audit_module(
+                        p, "SocietalAllostasisDynamics",
+                        allowed_authored=checker.STANDARD_AXIOMS, allowed_compiler=checker.STANDARD_AXIOMS,
+                        forbidden_imports=checker.DYNAMICS_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset(), allow_partial_rec_def=True,
                     )
 
             # 4. Pinned name with wrong theorem type:

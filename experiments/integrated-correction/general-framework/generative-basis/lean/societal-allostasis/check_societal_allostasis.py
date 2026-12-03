@@ -15,18 +15,22 @@ Audits:
    **transitive** `env.header.moduleData` DFS traversal (forbidding `Mathlib`/`QuantumOperatorLayer`/
    `UniversalKernel`/`OperationalSpace` anywhere in Core's transitive import closure and
    `QuantumOperatorLayer` anywhere in Dynamics), `Lean.isExtern`, `Lean.Compiler.getImplementedBy?`,
-   `isUnsafe`, and **100% pinned non-ranged generated theorem inventory** matching exact
-   `(mod_name, name, parent_user, level_params, readable_pretty_type, alpha_canonical_kernel_expr)`.
+   full `DefinitionVal.safety` (`safe` / `partial` / `unsafe` — forbidding ALL `unsafe` constants
+   and restricting `partial` strictly to the 4 pinned `._unsafe_rec` definitions in Dynamics), and
+   **exact bidirectional** pinned non-ranged generated theorem inventory matching `(mod_name, name,
+   parent_user, level_params, readable_pretty_type, normalized_kernel_expr)`.
    The structural encoder walks `ti.type : Lean.Expr` directly, omitting non-semantic binder names
    and `.mdata` payloads while retaining `.mdata` wrappers and every application argument (including
    implicit typeclass instances such as `Real.instAdd`, `Real.instMul`, `Real.instNatCast`), every
-   fully qualified constant name, binder info, de Bruijn index, literal, projection, `letE` nonDep
-   flag, and universe level. `SocietalAllostasisCore` allows ZERO axioms (`[]`) on BOTH authored
-   AND compiler-generated declarations.
-5. Frozen-path integrity check against `main` (NUL-delimited paths, including renames).
-6. Execution of `test_societal_allostasis_tampers.py` under `-O` unless `--skip-tampers` is passed.
-7. `--check-only` validates live sources, kernel audit, tampers, and committed receipt without
-   overwriting `utc` (`receipt_preserved: true`).
+   fully qualified constant name (via `Name.toString`), binder info, de Bruijn index, literal,
+   projection, `letE` nonDep flag, and universe level. `SocietalAllostasisCore` allows ZERO axioms
+   (`[]`) on BOTH authored AND compiler-generated declarations.
+5. Frozen-path integrity check against `main` (NUL-delimited paths, including renames and
+   `papers/CATALOG.json` / `papers/README.md`).
+6. Execution of `test_societal_allostasis_tampers.py` under `-O` with explicit verification of all
+   12 named test methods and zero skips unless `--skip-tampers` is passed.
+7. `--check-only` validates live sources, kernel audit, tampers, and the existing on-disk receipt
+   without overwriting `utc` (`receipt_preserved: true`).
 """
 from __future__ import annotations
 
@@ -84,6 +88,8 @@ FROZEN_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
     "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/",
+    "papers/CATALOG.json",
+    "papers/README.md",
 )
 
 NON_THM_COMPILER_SUFFIXES = (
@@ -110,12 +116,27 @@ NON_THM_COMPILER_SUFFIXES = (
     ".splitter",
 )
 
-ALLOWED_UNSAFE_REC_DEFS = frozenset({
+ALLOWED_PARTIAL_REC_DEFS = frozenset({
     "SocietalAllostasisDynamics.tracker._unsafe_rec",
     "SocietalAllostasisDynamics.scaleError._unsafe_rec",
     "SocietalAllostasisDynamics.reserve._unsafe_rec",
     "SocietalAllostasisDynamics.stageReserve._unsafe_rec",
 })
+
+EXPECTED_TAMPER_TESTS = (
+    "test_1_rejects_sorry_and_admit_tokens_and_zero_bare_asserts",
+    "test_2_rejects_private_axiom_and_native_decide",
+    "test_3_rejects_escape_and_delab_tokens",
+    "test_4_rejects_line_comment_masking_block_comment",
+    "test_5_rejects_forbidden_core_and_dynamics_imports",
+    "test_6_rejects_propext_in_strict_zero_axiom_core",
+    "test_7_rejects_custom_axiom_in_dynamics",
+    "test_8_rejects_missing_expected_theorem_in_core_and_dynamics",
+    "test_9_rejects_unclosed_block_comment",
+    "test_10_pinned_generated_theorem_inventory_strictness",
+    "test_11_rejects_programmatic_run_elab_proof_injection",
+    "test_12_rejects_unpinned_partial_missing_pin_and_same_render_swap_live",
+)
 
 EXPECTED_CORE_THEOREMS = frozenset({
     'SocietalAllostasis.allostatic_dance_tracks_drifting_viable_band',
@@ -575,7 +596,8 @@ def compile_and_audit_module(
     allowed_compiler: frozenset[str],
     forbidden_imports: tuple[str, ...],
     expected_theorems: frozenset[str],
-    allow_unsafe_rec_def: bool = False,
+    allow_partial_rec_def: bool = False,
+    require_exact_pinned_generated: bool = False,
 ) -> dict:
     """Compile unmodified `source_path` to a temp `.olean` with `-DwarningAsError=true`, then
     audit direct + transitive imports and every constant registered to `mod_name` via the kernel."""
@@ -686,7 +708,12 @@ private def encodeExpr : Expr → String
           let parentIsDef := isDefInMod parent || isDefInMod parentUser
           let isExt := Lean.isExtern env name
           let isImpl := (Lean.Compiler.getImplementedBy? env name).isSome
-          let isUns := cinfo.isUnsafe
+          let safetyStr := match cinfo with
+            | .defnInfo d => match d.safety with
+              | .safe => "safe"
+              | .partial => "partial"
+              | .unsafe => "unsafe"
+            | _ => if cinfo.isUnsafe then "unsafe" else "safe"
           let axStr := String.intercalate "," (axs.toList.map Name.toString)
           let (lpsStr, flatType, kernelExpr) ← match cinfo with
             | .thmInfo ti =>
@@ -704,7 +731,7 @@ private def encodeExpr : Expr → String
             | .axiomInfo _ => "axiom"
             | .opaqueInfo _ => "opaque"
             | .quotInfo _ => "quot"
-          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{parentUser}}\\t{{lpsStr}}\\t{{axStr}}\\t{{flatType}}\\t{{kernelExpr}}"
+          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{isExt}}\\t{{isImpl}}\\t{{safetyStr}}\\t{{parentUser}}\\t{{lpsStr}}\\t{{axStr}}\\t{{flatType}}\\t{{kernelExpr}}"
 """,
             encoding="utf-8",
         )
@@ -723,6 +750,8 @@ private def encodeExpr : Expr → String
         authored_theorems: dict[str, list[str]] = {}
         authored_defs: dict[str, list[str]] = {}
         compiler_helpers: dict[str, list[str]] = {}
+        observed_pinned_generated: set[str] = set()
+        observed_partial_rec_defs: set[str] = set()
         total_env_constants = 0
         for line in proc.stdout.splitlines():
             if line.startswith("AUDIT_IMPORT\t"):
@@ -748,27 +777,31 @@ private def encodeExpr : Expr → String
             parts = line.split("\t")
             require(len(parts) == 14, f"Malformed AUDIT_CONST line: {line!r}")
             (_, kind, name, has_dr_str, parent_ind_str, parent_def_str,
-             is_ext_str, is_impl_str, is_uns_str,
+             is_ext_str, is_impl_str, safety_str,
              parent_user, level_params, ax_str, pretty_type, kernel_expr) = parts
             total_env_constants += 1
-            require(all(flag in ("true", "false") for flag in parts[3:9]), f"Malformed audit flags: {line!r}")
+            require(all(flag in ("true", "false") for flag in parts[3:8]), f"Malformed audit flags: {line!r}")
+            require(safety_str in ("safe", "partial", "unsafe"), f"Malformed safety classification: {line!r}")
             has_dr = has_dr_str == "true"
             parent_is_induct = parent_ind_str == "true"
             parent_is_def = parent_def_str == "true"
             require(is_ext_str != "true", f"Forbidden @[extern] constant {name} in {source_path.name}")
             require(is_impl_str != "true", f"Forbidden @[implemented_by] constant {name} in {source_path.name}")
-            is_allowed_unsafe_rec = (
-                allow_unsafe_rec_def
-                and mod_name == "SocietalAllostasisDynamics"
-                and kind == "def"
-                and not has_dr
-                and parent_is_def
-                and name in ALLOWED_UNSAFE_REC_DEFS
-            )
-            require(
-                is_uns_str != "true" or is_allowed_unsafe_rec,
-                f"Forbidden unsafe constant {name} in {source_path.name}",
-            )
+            require(safety_str != "unsafe", f"Forbidden unsafe constant {name} in {source_path.name}")
+            if safety_str == "partial":
+                is_allowed_partial_rec = (
+                    allow_partial_rec_def
+                    and mod_name == "SocietalAllostasisDynamics"
+                    and kind == "def"
+                    and not has_dr
+                    and parent_is_def
+                    and name in ALLOWED_PARTIAL_REC_DEFS
+                )
+                require(
+                    is_allowed_partial_rec,
+                    f"Forbidden partial constant {name} in {source_path.name}",
+                )
+                observed_partial_rec_defs.add(name)
             axs = sorted([a for a in ax_str.split(",") if a])
             require(kind not in ("axiom", "opaque"), f"Forbidden {kind} declaration {name} in {source_path.name}")
             if is_compiler_helper(
@@ -786,6 +819,8 @@ private def encodeExpr : Expr → String
                 extra = set(axs) - set(allowed_compiler)
                 require(not extra, f"Disallowed axioms {sorted(extra)} on compiler helper {name}")
                 compiler_helpers[name] = axs
+                if kind == "theorem":
+                    observed_pinned_generated.add(name)
             else:
                 extra = set(axs) - set(allowed_authored)
                 require(
@@ -801,6 +836,24 @@ private def encodeExpr : Expr → String
         require(not missing, f"Expected theorems missing from environment in {source_path.name}: {sorted(missing)}")
         unexpected = set(authored_theorems) - expected_theorems
         require(not unexpected, f"Unexpected authored theorems in {source_path.name}: {sorted(unexpected)}")
+        if require_exact_pinned_generated:
+            expected_pinned = set(PINNED_GENERATED_THEOREM_INVENTORY.get(mod_name, {}).keys())
+            missing_pinned = expected_pinned - observed_pinned_generated
+            require(
+                not missing_pinned,
+                f"Pinned generated theorems missing from environment in {source_path.name}: {sorted(missing_pinned)}",
+            )
+            extra_pinned = observed_pinned_generated - expected_pinned
+            require(
+                not extra_pinned,
+                f"Unexpected pinned generated theorems in {source_path.name}: {sorted(extra_pinned)}",
+            )
+            if allow_partial_rec_def and mod_name == "SocietalAllostasisDynamics":
+                missing_partial = set(ALLOWED_PARTIAL_REC_DEFS) - observed_partial_rec_defs
+                require(
+                    not missing_partial,
+                    f"Pinned partial helper defs missing from environment in {source_path.name}: {sorted(missing_partial)}",
+                )
 
         return {
             "header_imports": sorted(header_imports),
@@ -809,6 +862,9 @@ private def encodeExpr : Expr → String
             "authored_theorem_count": len(authored_theorems),
             "authored_def_and_type_count": len(authored_defs),
             "compiler_helper_count": len(compiler_helpers),
+            "pinned_generated_theorem_count": len(observed_pinned_generated),
+            "pinned_generated_theorems": sorted(observed_pinned_generated),
+            "pinned_partial_rec_defs": sorted(observed_partial_rec_defs),
             "authored_theorems": dict(sorted(authored_theorems.items())),
             "authored_defs": dict(sorted(authored_defs.items())),
             "authored_union_axioms": sorted(
@@ -865,6 +921,17 @@ def run_tampers() -> bool:
         proc.returncode == 0,
         f"Negative tamper suite failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
     )
+    combined = proc.stdout + "\n" + proc.stderr
+    require(
+        f"Ran {len(EXPECTED_TAMPER_TESTS)} tests in " in combined,
+        f"Unexpected tamper test count (expected {len(EXPECTED_TAMPER_TESTS)}):\n{combined}",
+    )
+    require("skipped=" not in combined.lower(), f"Skipped tamper tests are forbidden:\n{combined}")
+    for test_name in EXPECTED_TAMPER_TESTS:
+        require(
+            re.search(rf"(?m)^{re.escape(test_name)}\b.*?\.{{3}} ok$", combined, re.DOTALL) is not None,
+            f"Expected passing tamper test {test_name!r} not observed in unittest output:\n{combined}",
+        )
     return True
 
 
@@ -874,7 +941,7 @@ def main() -> int:
     ap.add_argument(
         "--check-only",
         action="store_true",
-        help="Verify sources, kernel audit, tampers, and existing receipt match without overwriting receipt UTC",
+        help="Verify live sources, kernel audit, tampers, and existing on-disk receipt match without overwriting receipt UTC",
     )
     args = ap.parse_args()
     require(not (args.check_only and args.skip_tampers), "--check-only requires running tampers")
@@ -898,7 +965,8 @@ def main() -> int:
         allowed_compiler=frozenset(),
         forbidden_imports=CORE_FORBIDDEN_IMPORTS,
         expected_theorems=EXPECTED_CORE_THEOREMS,
-        allow_unsafe_rec_def=False,
+        allow_partial_rec_def=False,
+        require_exact_pinned_generated=True,
     )
     dyn_audit = compile_and_audit_module(
         dyn_path,
@@ -907,7 +975,8 @@ def main() -> int:
         allowed_compiler=STANDARD_AXIOMS,
         forbidden_imports=DYNAMICS_FORBIDDEN_IMPORTS,
         expected_theorems=EXPECTED_DYNAMICS_THEOREMS,
-        allow_unsafe_rec_def=True,
+        allow_partial_rec_def=True,
+        require_exact_pinned_generated=True,
     )
 
     tampers_ok = False if args.skip_tampers else run_tampers()
@@ -952,17 +1021,17 @@ def main() -> int:
         ),
     }
     if args.check_only:
-        require(preserved_receipt is not None, f"--check-only requires existing receipt {out_path}")
-        committed = json.loads(preserved_receipt)
-        require(isinstance(committed, dict), "Committed receipt must be a JSON object")
+        require(preserved_receipt is not None, f"--check-only requires existing on-disk receipt {out_path}")
+        existing = json.loads(preserved_receipt)
+        require(isinstance(existing, dict), "Existing on-disk receipt must be a JSON object")
         require(
-            isinstance(committed.get("utc"), str)
-            and re.fullmatch(r"\d{8}T\d{6}\.\d{6}Z", committed["utc"]) is not None,
-            "Committed receipt UTC missing or malformed",
+            isinstance(existing.get("utc"), str)
+            and re.fullmatch(r"\d{8}T\d{6}\.\d{6}Z", existing["utc"]) is not None,
+            "Existing on-disk receipt UTC missing or malformed",
         )
-        receipt["utc"] = committed["utc"]
-        require(committed == receipt, "Committed receipt differs from live sources, kernel audit, tampers, or metadata")
-        require(out_path.read_bytes() == preserved_receipt, "Receipt changed during --check-only")
+        receipt["utc"] = existing["utc"]
+        require(existing == receipt, "Existing on-disk receipt differs from live sources, kernel audit, tampers, or metadata")
+        require(out_path.read_bytes() == preserved_receipt, "On-disk receipt changed during --check-only")
     else:
         out_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
