@@ -506,10 +506,15 @@ def _is_escaped(text: str, idx: int) -> bool:
     return (bs % 2) == 1
 
 
+def _is_ascii_blank(line: str) -> bool:
+    """CommonMark blank line: contains ONLY ASCII spaces and tabs (never U+00A0 NBSP)."""
+    return line.strip(" \t") == ""
+
+
 def _split_gfm_row(line: str) -> list[str] | None:
     """Split a GFM §4.10 table row strictly on `|` BEFORE inline code spans, matching `cmark-gfm`
-    and `markdown-it-py` (any immediately preceding `\\` escapes `|`, including in `\\\\|`)."""
-    s = line.strip()
+    and `markdown-it-py` (ASCII space/tab trimming ONLY; any immediately preceding `\\` escapes `|`)."""
+    s = line.strip(" \t")
     if "|" not in s:
         return None
     cells: list[str] = []
@@ -522,13 +527,13 @@ def _split_gfm_row(line: str) -> list[str] | None:
             i += 2
             continue
         if ch == "|":
-            cells.append("".join(buf).strip())
+            cells.append("".join(buf).strip(" \t"))
             buf = []
             i += 1
             continue
         buf.append(ch)
         i += 1
-    cells.append("".join(buf).strip())
+    cells.append("".join(buf).strip(" \t"))
     if s.startswith("|") and cells and cells[0] == "":
         cells = cells[1:]
     if s.endswith("|") and not s.endswith(r"\|") and cells and cells[-1] == "":
@@ -568,7 +573,7 @@ def _is_close_fence(line: str, fence_char: str, min_len: int) -> bool:
     j = 0
     while j < len(s) and s[j] == fence_char:
         j += 1
-    return j >= min_len and not s[j:].strip()
+    return j >= min_len and _is_ascii_blank(s[j:])
 
 
 def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | None:
@@ -707,7 +712,7 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
 
 def _starts_paragraph_interrupt(lines: list[str], idx: int) -> bool:
     line = lines[idx]
-    if not line.strip():
+    if _is_ascii_blank(line):
         return True
     ind = _leading_columns(line)
     if ind <= 3:
@@ -742,22 +747,24 @@ def _parse_blocks(
     ref_defs: dict[str, str],
     *,
     top_level: bool = False,
+    allow_front_matter: bool = False,
 ) -> list[dict]:
     """Recursive CommonMark + GFM block parser producing rendered AST blocks and collecting
     document-wide link reference definitions (including inside blockquotes and lists)."""
     blocks: list[dict] = []
     i, n = 0, len(lines)
 
-    # Skip YAML front matter at top level only (not headings, not HTML IDs, not links).
-    if top_level and n > 0 and lines[0].strip() == "---":
+    # Skip YAML front matter ONLY when explicitly allowed (`not strict_canonical`) and delimited
+    # strictly at column 0 (`lines[0] == "---"`, closing `lines[k] in ("---", "...")` with zero indent).
+    if top_level and allow_front_matter and n > 0 and lines[0] == "---":
         for k in range(1, n):
-            if lines[k].strip() in ("---", "..."):
+            if lines[k] in ("---", "..."):
                 i = k + 1
                 break
 
     while i < n:
         line = lines[i]
-        if not line.strip():
+        if _is_ascii_blank(line):
             i += 1
             continue
 
@@ -766,7 +773,7 @@ def _parse_blocks(
         # 1. Indented code block (4+ leading columns at block start)
         if ind >= 4:
             k = i + 1
-            while k < n and (not lines[k].strip() or _leading_columns(lines[k]) >= 4):
+            while k < n and (_is_ascii_blank(lines[k]) or _leading_columns(lines[k]) >= 4):
                 k += 1
             blocks.append({"kind": "code_block", "subkind": "indented"})
             i = k
@@ -854,7 +861,7 @@ def _parse_blocks(
         if _HTML_TYPE6_OPEN_RE.match(line) or _HTML_TYPE7_OPEN_RE.match(line):
             chunk = [line]
             k = i + 1
-            while k < n and lines[k].strip():
+            while k < n and not _is_ascii_blank(lines[k]):
                 chunk.append(lines[k])
                 k += 1
             blocks.append({"kind": "html_raw", "text": "\n".join(chunk)})
@@ -864,7 +871,7 @@ def _parse_blocks(
         # 5. ATX heading
         m_atx = _MD_ATX_RE.match(line)
         if m_atx is not None:
-            blocks.append({"kind": "heading", "level": len(m_atx.group(1)), "text": (m_atx.group(2) or "").strip()})
+            blocks.append({"kind": "heading", "level": len(m_atx.group(1)), "text": (m_atx.group(2) or "").strip(" \t")})
             i += 1
             continue
 
@@ -890,10 +897,10 @@ def _parse_blocks(
             k = i + 1
             while k < n:
                 cur = lines[k]
-                if not cur.strip():
+                if _is_ascii_blank(cur):
                     # Include blank line only if another indented line of this item follows.
                     m_next = k + 1
-                    while m_next < n and not lines[m_next].strip():
+                    while m_next < n and _is_ascii_blank(lines[m_next]):
                         m_next += 1
                     if m_next < n and _leading_columns(lines[m_next]) >= content_col:
                         item_lines.append("")
@@ -928,10 +935,11 @@ def _parse_blocks(
             if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[i + 1], len(hdr)):
                 ncols = len(hdr)
                 body_rows: list[list[str]] = []
+                raw_table_lines = [line, lines[i + 1]]
                 k = i + 2
                 while k < n:
                     rline = lines[k]
-                    if not rline.strip() or _leading_columns(rline) > 3:
+                    if _is_ascii_blank(rline) or _leading_columns(rline) > 3:
                         break
                     if (
                         rline.lstrip(" ").startswith(">")
@@ -954,9 +962,10 @@ def _parse_blocks(
                         cells = cells + [""] * (ncols - len(cells))
                     elif len(cells) > ncols:
                         cells = cells[:ncols]
+                    raw_table_lines.append(rline)
                     body_rows.append(cells)
                     k += 1
-                blocks.append({"kind": "gfm_table", "header": hdr, "rows": body_rows})
+                blocks.append({"kind": "gfm_table", "header": hdr, "rows": body_rows, "raw_lines": raw_table_lines})
                 i = k
                 continue
 
@@ -966,7 +975,7 @@ def _parse_blocks(
         setext_level: int | None = None
         while k < n:
             cur = lines[k]
-            if not cur.strip():
+            if _is_ascii_blank(cur):
                 break
             sm = _MD_SETEXT_RE.match(cur)
             if sm is not None:
@@ -990,15 +999,21 @@ _AUTOLINK_RE = re.compile(r"<(?:[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*|[A-Za-z0-9
 
 
 def _inline_non_rendered_mask(text: str, *, mask_html_tags: bool = False) -> str:
-    """Mask inline code spans (respecting backslash-escaped opening backticks per CommonMark §6.1),
-    inline HTML comments, and optionally inline HTML tags & autolinks in left-to-right CommonMark
-    precedence order."""
+    """Mask inline code spans (respecting backslash-escaped opening backticks per CommonMark §6.1,
+    and skipping valid inline link destination/title spans `](...)` so a backtick inside a link
+    title cannot pair with a backtick after the link), inline HTML comments, and optionally inline
+    HTML tags & autolinks in left-to-right CommonMark precedence order."""
     out = list(text)
     i, n = 0, len(text)
     while i < n:
         if text[i] == "\\" and i + 1 < n and text[i + 1] in _ASCII_PUNCT:
             i += 2
             continue
+        if text[i : i + 2] == "](":
+            parsed = _parse_inline_dest(text, i + 2)
+            if parsed is not None:
+                i = parsed[1] + 1
+                continue
         if text[i : i + 4] == "<!--":
             end = text.find("-->", i + 4)
             stop = (end + 3) if end != -1 else n
@@ -1213,9 +1228,13 @@ def _parse_inline_dest(text: str, start_after_lparen: int) -> tuple[str, int] | 
                 pdepth -= 1
             k += 1
         dest = text[dest_start:k]
+    ws_before_title = False
     while k < n and text[k] in " \t\n":
+        ws_before_title = True
         k += 1
     if k < n and text[k] in ('"', "'", "("):
+        if not ws_before_title:
+            return None
         delim = ")" if text[k] == "(" else text[k]
         k += 1
         while k < n and text[k] != delim:
@@ -1455,20 +1474,92 @@ def _extract_inline_links_and_ids(
 _CANONICAL_HTML_RE = re.compile(
     r"<!--|-->|<!\[|<\?|<![A-Z]|</?[A-Za-z][A-Za-z0-9-]*(?:[\s/>]|$)|<[A-Za-z][A-Za-z0-9+.-]*:",
 )
-_CANONICAL_BS_ESCAPE_RE = re.compile(r"\\[\\|\[\]`<>!*_~()]")
 _CANONICAL_REF_LINE_RE = re.compile(r"^ {0,3}\[[^\]\n]+\]:", re.M)
+_DISALLOWED_UNICODE_WS = frozenset("\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u200b\u2028\u2029\u202f\u205f\ufeff\u0085\x0b\x0c")
+
+
+def _rendered_heading_text(htext: str, ref_defs: dict[str, str]) -> str:
+    """Render visible plain text of a Markdown heading, discarding link destinations and tooltips."""
+    scan_masked = _inline_non_rendered_mask(htext, mask_html_tags=True)
+    # Replace every inline link `[label](dest [title])` with its label only (outermost/leftmost).
+    out_parts: list[str] = []
+    n = len(htext)
+    pos = 0
+    cursor = 0
+    while True:
+        close_idx = scan_masked.find("](", pos)
+        if close_idx == -1:
+            break
+        pos = close_idx + 2
+        if _is_escaped(scan_masked, close_idx):
+            continue
+        depth = 0
+        open_idx = -1
+        j = close_idx - 1
+        while j >= cursor:
+            ch = scan_masked[j]
+            if ch == "]" and not _is_escaped(scan_masked, j):
+                depth += 1
+            elif ch == "[" and not _is_escaped(scan_masked, j):
+                if depth == 0:
+                    open_idx = j
+                    break
+                depth -= 1
+            j -= 1
+        if open_idx == -1:
+            continue
+        parsed = _parse_inline_dest(htext, close_idx + 2)
+        if parsed is None:
+            continue
+        _dest, end_paren = parsed
+        is_img = open_idx > 0 and scan_masked[open_idx - 1] == "!" and not _is_escaped(scan_masked, open_idx - 1)
+        out_parts.append(htext[cursor : (open_idx - 1 if is_img else open_idx)])
+        out_parts.append(htext[open_idx + 1 : close_idx])
+        cursor = end_paren + 1
+        pos = cursor
+    out_parts.append(htext[cursor:n])
+    collapsed = "".join(out_parts)
+    # Also collapse full/collapsed reference links `[label][ref]` if present (under strict_canonical=False).
+    if ref_defs:
+        collapsed = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", collapsed)
+    return _rendered_label(collapsed)
 
 
 def _check_canonical_inline(chunk: str, doc_name: str) -> None:
     """Enforce the unambiguous canonical inline-Markdown subset outside inline code spans:
-    forbids backslash-escaped Markdown punctuation, raw HTML tags/comments/autolinks, HTML
-    character entities, Markdown image syntax, and reference-link definitions."""
+    forbids backslash-escaped Markdown punctuation, non-ASCII layout whitespace (NBSP/U+2028/etc.),
+    raw HTML tags/comments/URI+email autolinks, HTML character entities, Markdown images, link
+    titles / `<dest>` / backticks inside `](...)`, and reference-link definitions."""
     outside_parts: list[str] = []
     i, n = 0, len(chunk)
     while i < n:
         ch = chunk[i]
+        if ch in _DISALLOWED_UNICODE_WS:
+            require(False, f"Disallowed Unicode whitespace {ch!r} in {doc_name}")
         if ch == "\\" and i + 1 < n and chunk[i + 1] in _ASCII_PUNCT and chunk[i + 1] not in "{}$%,;":
             require(False, f"Disallowed Markdown backslash escape {chunk[i : i + 2]!r} in {doc_name}")
+        if chunk[i : i + 2] == "](":
+            # In canonical subset, inline link destinations MUST be bare paths/URLs with NO `<dest>`,
+            # NO link titles, NO whitespace, NO quotes, and NO backticks inside `](...)`!
+            k = i + 2
+            pdepth = 0
+            while k < n:
+                c_dest = chunk[k]
+                if c_dest == "(":
+                    pdepth += 1
+                elif c_dest == ")":
+                    if pdepth == 0:
+                        break
+                    pdepth -= 1
+                elif c_dest in " \t\n<>\"'`":
+                    require(
+                        False,
+                        f"Disallowed link title, angle-bracket destination, or backtick in link target in {doc_name}: {chunk[i : min(n, i + 40)]!r}",
+                    )
+                k += 1
+            outside_parts.append(chunk[i : min(n, k + 1)])
+            i = min(n, k + 1)
+            continue
         if ch == "`":
             j = i
             while j < n and chunk[j] == "`":
@@ -1500,6 +1591,9 @@ def _check_canonical_inline(chunk: str, doc_name: str) -> None:
     m_html = _CANONICAL_HTML_RE.search(prose)
     if m_html is not None:
         require(False, f"Disallowed raw HTML/comment/autolink {m_html.group(0)!r} outside code spans in {doc_name}")
+    m_auto = _AUTOLINK_RE.search(prose)
+    if m_auto is not None:
+        require(False, f"Disallowed autolink {m_auto.group(0)!r} outside code spans in {doc_name}")
     m_ent = _HTML_ENTITY_RE.search(prose)
     if m_ent is not None:
         require(False, f"Disallowed HTML character entity {m_ent.group(0)!r} outside code spans in {doc_name}")
@@ -1521,7 +1615,7 @@ def parse_markdown_document(
     unambiguous canonical inline-Markdown subset outside fenced and inline code spans."""
     lines = _split_source_lines(md_text)
     ref_defs: dict[str, str] = {}
-    blocks = _parse_blocks(lines, ref_defs, top_level=True)
+    blocks = _parse_blocks(lines, ref_defs, top_level=True, allow_front_matter=not strict_canonical)
 
     if strict_canonical:
         require(not ref_defs, f"Disallowed reference-link definitions in {doc_name}: {sorted(ref_defs)}")
@@ -1554,7 +1648,7 @@ def parse_markdown_document(
             htext = blk["text"]
             if strict_canonical:
                 _check_canonical_inline(htext, doc_name)
-            rendered_h = _rendered_label(htext)
+            rendered_h = _rendered_heading_text(htext, ref_defs)
             headings.append((lvl, rendered_h))
             if lvl <= 2:
                 current_h2 = rendered_h if lvl == 2 else None
@@ -1573,18 +1667,17 @@ def parse_markdown_document(
             links.extend(p_links)
             anchors |= p_ids
         elif kind == "gfm_table":
+            if strict_canonical:
+                for raw_ln in blk.get("raw_lines", []):
+                    _check_canonical_inline(raw_ln, doc_name)
             parsed_rows: list[list[tuple[str, list[tuple[str, str]]]]] = []
             for hcell in blk["header"]:
-                if strict_canonical:
-                    _check_canonical_inline(hcell, doc_name)
                 c_links, c_ids = _extract_inline_links_and_ids(hcell, ref_defs)
                 links.extend(c_links)
                 anchors |= c_ids
             for row in blk["rows"]:
                 parsed_row: list[tuple[str, list[tuple[str, str]]]] = []
                 for cell in row:
-                    if strict_canonical:
-                        _check_canonical_inline(cell, doc_name)
                     c_links, c_ids = _extract_inline_links_and_ids(cell, ref_defs)
                     links.extend(c_links)
                     anchors |= c_ids

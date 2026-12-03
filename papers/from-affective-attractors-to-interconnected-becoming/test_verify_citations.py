@@ -204,6 +204,45 @@ class TestPaper11VerifyCitations(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Missing visible paper section 8 Audit Table"):
             vc.parse_paper_audit_table(no_h2_heading)
 
+        # Round 11 regressions: `<dest>"proof"` without space, NBSP in delimiter cell, link tooltip
+        # in `## 8.` heading, and single escaped pipe `\|` in header MUST ALL fail!
+        no_ws_title_src = hdr + '| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](<f.lean#L1>"proof") | note |\n'
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed link title"):
+            vc.parse_paper_audit_table(no_ws_title_src)
+        with self.assertRaisesRegex(RuntimeError, r"Expected exactly 1 rendered hyperlink in §8 row S1\.1 source cell"):
+            vc.parse_paper_audit_table(no_ws_title_src, strict_canonical=False)
+
+        nbsp_delim = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|\u00a0---\u00a0|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed Unicode whitespace|Missing rendered GFM table"):
+            vc.parse_paper_audit_table(nbsp_delim)
+        with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+            vc.parse_paper_audit_table(nbsp_delim, strict_canonical=False)
+
+        tooltip_heading = (
+            '## 8. [Notes](README.md "Audit Table")\n'
+            "| 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed link title"):
+            vc.parse_paper_audit_table(tooltip_heading)
+        with self.assertRaisesRegex(RuntimeError, r"Missing visible paper section 8 Audit Table"):
+            vc.parse_paper_audit_table(tooltip_heading, strict_canonical=False)
+
+        escaped_pipe_hdr = (
+            "## 8. 机器可核查总账（Audit Table）\n"
+            r"| 编号 \| 标题 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |" + "\n"
+            "|---|---|---|---|---|---|\n"
+            "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+        )
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed Markdown backslash escape"):
+            vc.parse_paper_audit_table(escaped_pipe_hdr)
+
     def test_5_verify_markdown_links_rejects_broken_wrong_decl_malformed_frag_and_empty(self) -> None:
         with tempfile.TemporaryDirectory(prefix="_p11_link_") as td:
             td_path = Path(td)
@@ -367,12 +406,32 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Lean declaration link .* must target its canonical \.lean#L<line>"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, decl_index=decl_index)
 
-            # Links with optional quoted Markdown titles must still be parsed and validated!
+            # Strict canonical mode rejects link titles, backtick-in-title smuggling, email
+            # autolinks, and 4-space-indented `---` pseudo-front-matter; non-canonical mode still
+            # parses valid titles while catching every smuggling attempt!
             md.write_text('[`real_thm`](Sample.lean#L2 "Real Theorem")\n', encoding="utf-8")
-            self.assertEqual(vc.verify_markdown_links(md, min_lean_links=1), 1)
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed link title"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+            self.assertEqual(vc.verify_markdown_links(md, min_lean_links=1, strict_canonical=False), 1)
             md.write_text('[`real_thm`](Sample.lean#L3 "Wrong Target")\n', encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"lands on 'other_thm', expected 'real_thm'"):
-                vc.verify_markdown_links(md, min_lean_links=1)
+                vc.verify_markdown_links(md, min_lean_links=1, strict_canonical=False)
+
+            md.write_text('[note](other.md "`") [S1.1](other.md) `\n', encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed link title"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, strict_canonical=False)
+
+            md.write_text("    ---\n\n[S1.1](other.md)\n\n    ---\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed indented code block"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, strict_canonical=False)
+
+            md.write_text("Contact <editor@example.org>\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed autolink"):
+                vc.verify_markdown_links(md)
 
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
@@ -407,7 +466,7 @@ class TestPaper11VerifyCitations(unittest.TestCase):
 
             md.write_text("---\ntitle: <a id=\"hidden\"></a>\n---\n# Real\n[bad](#hidden)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor #hidden"):
-                vc.verify_markdown_links(md)
+                vc.verify_markdown_links(md, strict_canonical=False)
 
             md.write_text("# `LivingDance`\n[ok](#livingdance)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md), 1)
