@@ -136,10 +136,42 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("[Sample.lean](Sample.lean) · [`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
             self.assertEqual(vc.verify_markdown_links(md, min_lean_links=1), 2)
 
-            # Wrapping Lean citations in inline code spans must NOT count as live clickable links!
+            # Wrapping Lean citations in inline code spans, HTML comments, or Markdown image syntax
+            # must NOT count as live clickable links!
             md.write_text("``[`real_thm`](Sample.lean#L2)`` · `[other_thm](Sample.lean#L3)`\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
+
+            md.write_text("<!-- [`real_thm`](Sample.lean#L2) -->\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            md.write_text("![`real_thm`](Sample.lean#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
+                vc.verify_markdown_links(md, min_lean_links=1)
+
+            # Reference-style links must be resolved and validated against canonical citation targets!
+            other_md = td_path / "other.md"
+            other_md.write_text("# Target Heading\nline 2\n", encoding="utf-8")
+
+            md.write_text("[`S1.1`][badref]\n\n[badref]: other.md\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            md.write_text("[`S1.1`](https://example.com)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path)
+
+            # Known definitions (via `decl_index`) and pinned theorems must reject same-page `#heading`,
+            # external URLs, and non-Lean files!
+            decl_index = {"real_thm": {(lean_file.resolve(), 2)}, "LivingDance": {(lean_file.resolve(), 3)}}
+            md.write_text("# Heading\n[`real_thm`](#heading)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Lean declaration link .* must target its canonical \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, decl_index=decl_index)
+
+            md.write_text("[`LivingDance`](other.md)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Lean declaration link .* must target its canonical \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, decl_index=decl_index)
 
             # Links with optional quoted Markdown titles must still be parsed and validated!
             md.write_text('[`real_thm`](Sample.lean#L2 "Real Theorem")\n', encoding="utf-8")
@@ -149,9 +181,6 @@ class TestPaper11VerifyCitations(unittest.TestCase):
                 vc.verify_markdown_links(md, min_lean_links=1)
 
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
-            other_md = td_path / "other.md"
-            other_md.write_text("# Target Heading\nline 2\n", encoding="utf-8")
-
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"lands on 'other_thm', expected 'real_thm'"):
                 vc.verify_markdown_links(md, min_lean_links=1)
@@ -164,6 +193,15 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             md.write_text("[see proof here](Sample.lean#L2)\n", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, r"Too few validated Lean declaration links"):
                 vc.verify_markdown_links(md, min_lean_links=1)
+
+            # Markdown `#L...` line bounds must NOT count U+2028 as a newline!
+            u2028_md = td_path / "one_line.md"
+            u2028_md.write_text("alpha\u2028beta\n", encoding="utf-8")
+            md.write_text("[bad](one_line.md#L2)\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Broken markdown anchor one_line\.md#L2"):
+                vc.verify_markdown_links(md)
+            md.write_text("[ok](one_line.md#L1)\n", encoding="utf-8")
+            self.assertEqual(vc.verify_markdown_links(md), 1)
 
             # Headings inside fenced code blocks must NOT satisfy `#fragment`,
             # headings with inline code (`# `LivingDance``) MUST preserve visible text (`#livingdance`),
