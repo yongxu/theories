@@ -85,8 +85,9 @@ def require(cond: bool, msg: object = "") -> None:
 
 
 def compiler_private_re(target: str) -> re.Pattern[str]:
+    # Lean identifiers include Unicode letters and subscripts (for example pingV₁).
     return re.compile(
-        rf"^_private\.{re.escape(target)}\.0\.[A-Za-z0-9_.']+\.match_\d+\.(?:eq_\d+|splitter)$"
+        rf"^_private\.{re.escape(target)}\.0\.[\w.']+\.match_\d+\.(?:eq_\d+|splitter)$"
     )
 
 
@@ -353,6 +354,25 @@ def regression_self_test(target: str = "Module") -> None:
     )
     env_res = audit_environment(priv_env, pub_modern, target=target, private_registry=priv_modern)
     require(env_res["source_private_declarations"] == 2, env_res)
+
+    # M0's coin-dependent pingV₁ produces Unicode-named private match auxiliaries.
+    # Their names alone never exempt source declarations, instances, or forbidden axioms.
+    for parent in ("Demo.pingV₁", "Demo.观"):
+        registry = [{"kind": "def", "name": parent}]
+        prefix = f"ENV_CONST\t{parent}\t[]\tfalse\ttrue\tfalse\n"
+        for suffix in ("eq_1", "splitter"):
+            auxiliary = f"_private.{target}.0.{parent}.match_1.{suffix}"
+            def fixture(axioms: str, instance: str, source: str) -> str:
+                return (prefix + f"ENV_CONST\t{auxiliary}\t[{axioms}]\t{instance}\t{source}\tfalse\n"
+                        + "ENV_AUDIT_DONE COUNT=2\n")
+            audit_environment(fixture("", "false", "false"), registry, target=target)
+            for flags in (("", "false", "true"), ("", "true", "false"), ("sorryAx", "false", "false")):
+                rejected = False
+                try:
+                    audit_environment(fixture(*flags), registry, target=target)
+                except ValueError:
+                    rejected = True
+                require(rejected, ("Expected Unicode auxiliary tamper rejection", auxiliary, flags))
 
     # Negative source syntax cases: anonymous instances and all disallowed proof-escape tokens.
     for bad_src in [
