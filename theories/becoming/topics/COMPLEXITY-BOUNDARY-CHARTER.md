@@ -32,7 +32,7 @@ An earlier draft proposed reading `Becoming.LinearGluing.support_exchange` as an
 
 ---
 
-## 3. Post-Convergence Surgical Milestone (Target Scope for [`CB1`](../../../_process/board/rows/CB1.md))
+## 3. Post-Convergence Surgical Milestone (Target Scope for [`CB1`](../../../_process/BECOMING-WORKBOARD.md))
 
 **Mission-native question:** *When an alignment checker cannot decide, would seeing more evidence help (`Ker ≠ 0`), or would more computation on the evidence already present suffice (`Ker = 0`)?*
 
