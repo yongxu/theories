@@ -2941,6 +2941,96 @@ Imports: `KolmogorovCodes`, `Becoming.DescriptionPairing`
 
 </details>
 
+<a id="module-05d75a002e6a"></a>
+
+<details>
+<summary>EvolutionaryWayCore.lean — 71 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Evolution`, `Becoming.Interdependence`, `Becoming.BoundedSignificance`, `Becoming.Boundaries`, `Becoming.DownstreamConcernAndMediatedReturn`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EvolutionaryWay.det_orbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L136) | 136 |
+| [EvolutionaryWay.det_orbit_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L142) | 142 |
+| [EvolutionaryWay.reach_det_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L148) | 148 |
+| [EvolutionaryWay.nat_sub_add_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L168) | 168 |
+| [EvolutionaryWay.nat_add_sub_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L174) | 174 |
+| [EvolutionaryWay.nat_add_sub_eq_sub_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L181) | 181 |
+| [EvolutionaryWay.nat_add_lt_add_of_le_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L189) | 189 |
+| [EvolutionaryWay.nat_mul_lt_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L194) | 194 |
+| [EvolutionaryWay.keystone_orbit_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L255) | 255 |
+| [EvolutionaryWay.short_horizon_favors_extractor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L318) | 318 |
+| [EvolutionaryWay.long_horizon_eliminates_extractor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L401) | 401 |
+| [EvolutionaryWay.horizon_crossover_phase_flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L510) | 510 |
+| [EvolutionaryWay.diverse_keystone_survives_changing_shocks_vs_monoculture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L597) | 597 |
+| [EvolutionaryWay.join_evolution_selection_and_interdependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L734) | 734 |
+| [EvolutionaryWay.reactive_post_hoc_selection_dies_on_single_biosphere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L801) | 801 |
+| [EvolutionaryWay.parallel_ensemble_vs_single_biosphere_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L943) | 943 |
+| [EvolutionaryWay.anticipatory_jiandao_preserves_single_biosphere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L991) | 991 |
+| [EvolutionaryWay.join_mediated_latency_overshoot_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1058) | 1058 |
+| [EvolutionaryWay.infinite_horizon_selection_retains_clearer_over_dweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1091) | 1091 |
+| [EvolutionaryWay.retired_feeder_excluded_by_dynamic_dependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1113) | 1113 |
+| [EvolutionaryWay.evolutionary_screening_paramIndep_of_uncoupled_stranger](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1169) | 1169 |
+| [EvolutionaryWay.boundaries_decompose_exact_step_to_shengsheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1242) | 1242 |
+| [EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1281) | 1281 |
+| [EvolutionaryWay.conscience_selection_across_generations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1303) | 1303 |
+| [EvolutionaryWay.substrate_universal_conscience_simulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1358) | 1358 |
+| [EvolutionaryWay.configMode_keystone_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1419) | 1419 |
+| [EvolutionaryWay.alienation_by_proxy_override_reopens_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1448) | 1448 |
+| [EvolutionaryWay.alienation_by_scale_mismatch_blinds_ancestral_conscience](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1480) | 1480 |
+| [EvolutionaryWay.alienation_by_sealed_feedback_silences_conscience](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1512) | 1512 |
+| [EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1540) | 1540 |
+| [EvolutionaryWay.de_alienation_recovery_requires_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1600) | 1600 |
+| [EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1785) | 1785 |
+| [EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1874) | 1874 |
+| [EvolutionaryWay.evolutionary_way_core_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1891) | 1891 |
+
+Definitions and types:
+
+- `def` [EvolutionaryWay.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L127) (L127)
+- `def` [EvolutionaryWay.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L131) (L131)
+- `structure` [EvolutionaryWay.EcoLineageState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L209) (L209)
+- `inductive` [EvolutionaryWay.EcoMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L216) (L216)
+- `def` [EvolutionaryWay.ecoStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L223) (L223)
+- `abbrev` [EvolutionaryWay.ecoProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L233) (L233)
+- `abbrev` [EvolutionaryWay.ecoOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L238) (L238)
+- `def` [EvolutionaryWay.ecoViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L243) (L243)
+- `def` [EvolutionaryWay.ecoFlourishTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L247) (L247)
+- `inductive` [EvolutionaryWay.DiversityMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L555) (L555)
+- `structure` [EvolutionaryWay.ShockState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L560) (L560)
+- `def` [EvolutionaryWay.shockStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L565) (L565)
+- `abbrev` [EvolutionaryWay.shockProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L581) (L581)
+- `abbrev` [EvolutionaryWay.shockOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L586) (L586)
+- `structure` [EvolutionaryWay.BiosphereState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L752) (L752)
+- `inductive` [EvolutionaryWay.BiospherePolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L761) (L761)
+- `def` [EvolutionaryWay.biosphereStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L766) (L766)
+- `abbrev` [EvolutionaryWay.biosphereProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L782) (L782)
+- `abbrev` [EvolutionaryWay.biosphereOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L787) (L787)
+- `def` [EvolutionaryWay.biosphereOpenTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L792) (L792)
+- `structure` [EvolutionaryWay.UncoupledBiosphereState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1126) (L1126)
+- `inductive` [EvolutionaryWay.StrangerPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1133) (L1133)
+- `def` [EvolutionaryWay.strangerStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1138) (L1138)
+- `abbrev` [EvolutionaryWay.strangerOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1147) (L1147)
+- `def` [EvolutionaryWay.InfiniteHorizonCoreViabilityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1152) (L1152)
+- `def` [EvolutionaryWay.ProtectUncoupledStranger](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1159) (L1159)
+- `structure` [EvolutionaryWay.InternalConscience](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1259) (L1259)
+- `def` [EvolutionaryWay.conscienceSelectedMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1264) (L1264)
+- `def` [EvolutionaryWay.UnalienatedConscience](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1273) (L1273)
+- `structure` [EvolutionaryWay.SubstrateMorphism](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1346) (L1346)
+- `structure` [EvolutionaryWay.ConscienceConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1391) (L1391)
+- `def` [EvolutionaryWay.UnalienatedConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1401) (L1401)
+- `def` [EvolutionaryWay.configMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1407) (L1407)
+- `structure` [EvolutionaryWay.RecoveryState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1573) (L1573)
+- `def` [EvolutionaryWay.recoveryStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1578) (L1578)
+- `abbrev` [EvolutionaryWay.recoveryProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1587) (L1587)
+- `abbrev` [EvolutionaryWay.recoveryOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean#L1591) (L1591)
+
+</details>
+
 <a id="module-df9d4f725566"></a>
 
 <details>

@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2659,
-    "distinct_byte_contents": 2277,
+    "lean_paths": 2661,
+    "distinct_byte_contents": 2279,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1465
+      "working-source": 1467
     },
-    "working_named_theorem_lemma_occurrences": 46661,
-    "working_explicit_named_declaration_occurrences": 70340,
+    "working_named_theorem_lemma_occurrences": 46706,
+    "working_explicit_named_declaration_occurrences": 70430,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 203,
+      "becoming-periphery": 204,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 181,
+      "core": 182,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -20079,6 +20079,24 @@
       "direct_documentation_links_from": [
         "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean",
+      "sha256": "17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean",
+      "sha256": "397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -90653,6 +90671,464 @@
         "def": 15,
         "structure": 1,
         "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "17f8b67ee41e5c29ee837c8c64d56e9bac722fd7499ce77400dc8c5a75c47a50": {
+      "byte_size": 105064,
+      "line_count": 1974,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Evolution",
+        "Becoming.Interdependence",
+        "Becoming.BoundedSignificance",
+        "Becoming.Boundaries",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.PremiseRecognition",
+        "Becoming.EvaluativeIndependence",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "detProcess",
+          "qualified_name_hint": "EvolutionaryWay.detProcess",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "detOrbit",
+          "qualified_name_hint": "EvolutionaryWay.detOrbit",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_shift",
+          "qualified_name_hint": "EvolutionaryWay.det_orbit_shift",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "det_orbit_add",
+          "qualified_name_hint": "EvolutionaryWay.det_orbit_add",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_det_iff_orbit",
+          "qualified_name_hint": "EvolutionaryWay.reach_det_iff_orbit",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_add_eq",
+          "qualified_name_hint": "EvolutionaryWay.nat_sub_add_eq",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_assoc",
+          "qualified_name_hint": "EvolutionaryWay.nat_add_sub_assoc",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_eq_sub_sub",
+          "qualified_name_hint": "EvolutionaryWay.nat_add_sub_eq_sub_sub",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_lt_add_of_le_of_lt",
+          "qualified_name_hint": "EvolutionaryWay.nat_add_lt_add_of_le_of_lt",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_lt_mul_left",
+          "qualified_name_hint": "EvolutionaryWay.nat_mul_lt_mul_left",
+          "line": 194
+        },
+        {
+          "kind": "structure",
+          "name": "EcoLineageState",
+          "qualified_name_hint": "EvolutionaryWay.EcoLineageState",
+          "line": 209
+        },
+        {
+          "kind": "inductive",
+          "name": "EcoMode",
+          "qualified_name_hint": "EvolutionaryWay.EcoMode",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "ecoStep",
+          "qualified_name_hint": "EvolutionaryWay.ecoStep",
+          "line": 223
+        },
+        {
+          "kind": "abbrev",
+          "name": "ecoProcess",
+          "qualified_name_hint": "EvolutionaryWay.ecoProcess",
+          "line": 233
+        },
+        {
+          "kind": "abbrev",
+          "name": "ecoOrbit",
+          "qualified_name_hint": "EvolutionaryWay.ecoOrbit",
+          "line": 238
+        },
+        {
+          "kind": "def",
+          "name": "ecoViable",
+          "qualified_name_hint": "EvolutionaryWay.ecoViable",
+          "line": 243
+        },
+        {
+          "kind": "def",
+          "name": "ecoFlourishTarget",
+          "qualified_name_hint": "EvolutionaryWay.ecoFlourishTarget",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "keystone_orbit_closed_form",
+          "qualified_name_hint": "EvolutionaryWay.keystone_orbit_closed_form",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "short_horizon_favors_extractor",
+          "qualified_name_hint": "EvolutionaryWay.short_horizon_favors_extractor",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "long_horizon_eliminates_extractor",
+          "qualified_name_hint": "EvolutionaryWay.long_horizon_eliminates_extractor",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_crossover_phase_flip",
+          "qualified_name_hint": "EvolutionaryWay.horizon_crossover_phase_flip",
+          "line": 510
+        },
+        {
+          "kind": "inductive",
+          "name": "DiversityMode",
+          "qualified_name_hint": "EvolutionaryWay.DiversityMode",
+          "line": 555
+        },
+        {
+          "kind": "structure",
+          "name": "ShockState",
+          "qualified_name_hint": "EvolutionaryWay.ShockState",
+          "line": 560
+        },
+        {
+          "kind": "def",
+          "name": "shockStep",
+          "qualified_name_hint": "EvolutionaryWay.shockStep",
+          "line": 565
+        },
+        {
+          "kind": "abbrev",
+          "name": "shockProcess",
+          "qualified_name_hint": "EvolutionaryWay.shockProcess",
+          "line": 581
+        },
+        {
+          "kind": "abbrev",
+          "name": "shockOrbit",
+          "qualified_name_hint": "EvolutionaryWay.shockOrbit",
+          "line": 586
+        },
+        {
+          "kind": "theorem",
+          "name": "diverse_keystone_survives_changing_shocks_vs_monoculture",
+          "qualified_name_hint": "EvolutionaryWay.diverse_keystone_survives_changing_shocks_vs_monoculture",
+          "line": 597
+        },
+        {
+          "kind": "theorem",
+          "name": "join_evolution_selection_and_interdependence",
+          "qualified_name_hint": "EvolutionaryWay.join_evolution_selection_and_interdependence",
+          "line": 734
+        },
+        {
+          "kind": "structure",
+          "name": "BiosphereState",
+          "qualified_name_hint": "EvolutionaryWay.BiosphereState",
+          "line": 752
+        },
+        {
+          "kind": "inductive",
+          "name": "BiospherePolicy",
+          "qualified_name_hint": "EvolutionaryWay.BiospherePolicy",
+          "line": 761
+        },
+        {
+          "kind": "def",
+          "name": "biosphereStep",
+          "qualified_name_hint": "EvolutionaryWay.biosphereStep",
+          "line": 766
+        },
+        {
+          "kind": "abbrev",
+          "name": "biosphereProcess",
+          "qualified_name_hint": "EvolutionaryWay.biosphereProcess",
+          "line": 782
+        },
+        {
+          "kind": "abbrev",
+          "name": "biosphereOrbit",
+          "qualified_name_hint": "EvolutionaryWay.biosphereOrbit",
+          "line": 787
+        },
+        {
+          "kind": "def",
+          "name": "biosphereOpenTarget",
+          "qualified_name_hint": "EvolutionaryWay.biosphereOpenTarget",
+          "line": 792
+        },
+        {
+          "kind": "theorem",
+          "name": "reactive_post_hoc_selection_dies_on_single_biosphere",
+          "qualified_name_hint": "EvolutionaryWay.reactive_post_hoc_selection_dies_on_single_biosphere",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "parallel_ensemble_vs_single_biosphere_separation",
+          "qualified_name_hint": "EvolutionaryWay.parallel_ensemble_vs_single_biosphere_separation",
+          "line": 943
+        },
+        {
+          "kind": "theorem",
+          "name": "anticipatory_jiandao_preserves_single_biosphere",
+          "qualified_name_hint": "EvolutionaryWay.anticipatory_jiandao_preserves_single_biosphere",
+          "line": 991
+        },
+        {
+          "kind": "theorem",
+          "name": "join_mediated_latency_overshoot_wall",
+          "qualified_name_hint": "EvolutionaryWay.join_mediated_latency_overshoot_wall",
+          "line": 1058
+        },
+        {
+          "kind": "theorem",
+          "name": "infinite_horizon_selection_retains_clearer_over_dweller",
+          "qualified_name_hint": "EvolutionaryWay.infinite_horizon_selection_retains_clearer_over_dweller",
+          "line": 1091
+        },
+        {
+          "kind": "theorem",
+          "name": "retired_feeder_excluded_by_dynamic_dependence",
+          "qualified_name_hint": "EvolutionaryWay.retired_feeder_excluded_by_dynamic_dependence",
+          "line": 1113
+        },
+        {
+          "kind": "structure",
+          "name": "UncoupledBiosphereState",
+          "qualified_name_hint": "EvolutionaryWay.UncoupledBiosphereState",
+          "line": 1126
+        },
+        {
+          "kind": "inductive",
+          "name": "StrangerPolicy",
+          "qualified_name_hint": "EvolutionaryWay.StrangerPolicy",
+          "line": 1133
+        },
+        {
+          "kind": "def",
+          "name": "strangerStep",
+          "qualified_name_hint": "EvolutionaryWay.strangerStep",
+          "line": 1138
+        },
+        {
+          "kind": "abbrev",
+          "name": "strangerOrbit",
+          "qualified_name_hint": "EvolutionaryWay.strangerOrbit",
+          "line": 1147
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteHorizonCoreViabilityLaw",
+          "qualified_name_hint": "EvolutionaryWay.InfiniteHorizonCoreViabilityLaw",
+          "line": 1152
+        },
+        {
+          "kind": "def",
+          "name": "ProtectUncoupledStranger",
+          "qualified_name_hint": "EvolutionaryWay.ProtectUncoupledStranger",
+          "line": 1159
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_screening_paramIndep_of_uncoupled_stranger",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_screening_paramIndep_of_uncoupled_stranger",
+          "line": 1169
+        },
+        {
+          "kind": "theorem",
+          "name": "boundaries_decompose_exact_step_to_shengsheng",
+          "qualified_name_hint": "EvolutionaryWay.boundaries_decompose_exact_step_to_shengsheng",
+          "line": 1242
+        },
+        {
+          "kind": "structure",
+          "name": "InternalConscience",
+          "qualified_name_hint": "EvolutionaryWay.InternalConscience",
+          "line": 1259
+        },
+        {
+          "kind": "def",
+          "name": "conscienceSelectedMode",
+          "qualified_name_hint": "EvolutionaryWay.conscienceSelectedMode",
+          "line": 1264
+        },
+        {
+          "kind": "def",
+          "name": "UnalienatedConscience",
+          "qualified_name_hint": "EvolutionaryWay.UnalienatedConscience",
+          "line": 1273
+        },
+        {
+          "kind": "theorem",
+          "name": "evolved_conscience_internalizes_long_horizon_viability",
+          "qualified_name_hint": "EvolutionaryWay.evolved_conscience_internalizes_long_horizon_viability",
+          "line": 1281
+        },
+        {
+          "kind": "theorem",
+          "name": "conscience_selection_across_generations",
+          "qualified_name_hint": "EvolutionaryWay.conscience_selection_across_generations",
+          "line": 1303
+        },
+        {
+          "kind": "structure",
+          "name": "SubstrateMorphism",
+          "qualified_name_hint": "EvolutionaryWay.SubstrateMorphism",
+          "line": 1346
+        },
+        {
+          "kind": "theorem",
+          "name": "substrate_universal_conscience_simulation",
+          "qualified_name_hint": "EvolutionaryWay.substrate_universal_conscience_simulation",
+          "line": 1358
+        },
+        {
+          "kind": "structure",
+          "name": "ConscienceConfig",
+          "qualified_name_hint": "EvolutionaryWay.ConscienceConfig",
+          "line": 1391
+        },
+        {
+          "kind": "def",
+          "name": "UnalienatedConfig",
+          "qualified_name_hint": "EvolutionaryWay.UnalienatedConfig",
+          "line": 1401
+        },
+        {
+          "kind": "def",
+          "name": "configMode",
+          "qualified_name_hint": "EvolutionaryWay.configMode",
+          "line": 1407
+        },
+        {
+          "kind": "theorem",
+          "name": "configMode_keystone_iff",
+          "qualified_name_hint": "EvolutionaryWay.configMode_keystone_iff",
+          "line": 1419
+        },
+        {
+          "kind": "theorem",
+          "name": "alienation_by_proxy_override_reopens_collapse",
+          "qualified_name_hint": "EvolutionaryWay.alienation_by_proxy_override_reopens_collapse",
+          "line": 1448
+        },
+        {
+          "kind": "theorem",
+          "name": "alienation_by_scale_mismatch_blinds_ancestral_conscience",
+          "qualified_name_hint": "EvolutionaryWay.alienation_by_scale_mismatch_blinds_ancestral_conscience",
+          "line": 1480
+        },
+        {
+          "kind": "theorem",
+          "name": "alienation_by_sealed_feedback_silences_conscience",
+          "qualified_name_hint": "EvolutionaryWay.alienation_by_sealed_feedback_silences_conscience",
+          "line": 1512
+        },
+        {
+          "kind": "theorem",
+          "name": "three_way_alienation_and_de_alienation_dichotomy",
+          "qualified_name_hint": "EvolutionaryWay.three_way_alienation_and_de_alienation_dichotomy",
+          "line": 1540
+        },
+        {
+          "kind": "structure",
+          "name": "RecoveryState",
+          "qualified_name_hint": "EvolutionaryWay.RecoveryState",
+          "line": 1573
+        },
+        {
+          "kind": "def",
+          "name": "recoveryStep",
+          "qualified_name_hint": "EvolutionaryWay.recoveryStep",
+          "line": 1578
+        },
+        {
+          "kind": "abbrev",
+          "name": "recoveryProcess",
+          "qualified_name_hint": "EvolutionaryWay.recoveryProcess",
+          "line": 1587
+        },
+        {
+          "kind": "abbrev",
+          "name": "recoveryOrbit",
+          "qualified_name_hint": "EvolutionaryWay.recoveryOrbit",
+          "line": 1591
+        },
+        {
+          "kind": "theorem",
+          "name": "de_alienation_recovery_requires_headroom",
+          "qualified_name_hint": "EvolutionaryWay.de_alienation_recovery_requires_headroom",
+          "line": 1600
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_firewall1_finite_calm_never_certifies",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_firewall1_finite_calm_never_certifies",
+          "line": 1785
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_firewall2_conscience_selection_never_entails_transcendent_universality",
+          "line": 1874
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_way_core_master_theorem",
+          "qualified_name_hint": "EvolutionaryWay.evolutionary_way_core_master_theorem",
+          "line": 1891
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 9,
+        "def": 16,
+        "inductive": 4,
+        "structure": 8,
+        "theorem": 34
       },
       "textual_markers": {
         "sorry": [],
@@ -175681,6 +176157,148 @@
         "def": 16,
         "inductive": 1,
         "theorem": 40
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "397c65128edc0e07cc8134030a53451350d495c72693d59f0fb3f9c0b8caed34": {
+      "byte_size": 16800,
+      "line_count": 319,
+      "imports": [
+        "OperationalSpace.Base",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "V_ext",
+          "qualified_name_hint": "EvolutionaryWayDynamics.V_ext",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "V_key",
+          "qualified_name_hint": "EvolutionaryWayDynamics.V_key",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "V_ext_penalized",
+          "qualified_name_hint": "EvolutionaryWayDynamics.V_ext_penalized",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "geometric_sum_identity",
+          "qualified_name_hint": "EvolutionaryWayDynamics.geometric_sum_identity",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_discounted_fitness_crossover",
+          "qualified_name_hint": "EvolutionaryWayDynamics.horizon_discounted_fitness_crossover",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_horizon_crossover_witness",
+          "qualified_name_hint": "EvolutionaryWayDynamics.concrete_horizon_crossover_witness",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "monoPop",
+          "qualified_name_hint": "EvolutionaryWayDynamics.monoPop",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "diversePop",
+          "qualified_name_hint": "EvolutionaryWayDynamics.diversePop",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "monoculture_vs_diverse_keystone_multiplicative_viability",
+          "qualified_name_hint": "EvolutionaryWayDynamics.monoculture_vs_diverse_keystone_multiplicative_viability",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "precommit_reserve_closed_form",
+          "qualified_name_hint": "EvolutionaryWayDynamics.precommit_reserve_closed_form",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "fast_iteration_latency_overshoot_wall",
+          "qualified_name_hint": "EvolutionaryWayDynamics.fast_iteration_latency_overshoot_wall",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "conscience_horizon_compression_bound",
+          "qualified_name_hint": "EvolutionaryWayDynamics.conscience_horizon_compression_bound",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "quantitative_alienation_threshold_dichotomy",
+          "qualified_name_hint": "EvolutionaryWayDynamics.quantitative_alienation_threshold_dichotomy",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "recoveryReserve",
+          "qualified_name_hint": "EvolutionaryWayDynamics.recoveryReserve",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "de_alienation_continuous_headroom_window",
+          "qualified_name_hint": "EvolutionaryWayDynamics.de_alienation_continuous_headroom_window",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "ProbeSeparation",
+          "qualified_name_hint": "EvolutionaryWayDynamics.ProbeSeparation",
+          "line": 256
+        },
+        {
+          "kind": "def",
+          "name": "AnytimeBound",
+          "qualified_name_hint": "EvolutionaryWayDynamics.AnytimeBound",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "anytime_alienation_monitoring_bridge",
+          "qualified_name_hint": "EvolutionaryWayDynamics.anytime_alienation_monitoring_bridge",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "evolutionary_way_dynamics_master_synthesis",
+          "qualified_name_hint": "EvolutionaryWayDynamics.evolutionary_way_dynamics_master_synthesis",
+          "line": 281
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 11
       },
       "textual_markers": {
         "sorry": [],

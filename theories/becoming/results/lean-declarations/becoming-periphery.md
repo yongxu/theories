@@ -11,13 +11,13 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 203 modules are listed on 3 parts of about equal size, the largest 645,360 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 204 modules are listed on 3 parts of about equal size, the largest 640,094 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 3](../lean-declarations/becoming-periphery-part-1.md) | 55, from AffectiveAttractorsCore.lean to PostQuantumUniversality.lean | 1,683 |
-| [Part 2 of 3](../lean-declarations/becoming-periphery-part-2.md) | 69, from RevealedPreferenceCore.lean to CommutingBroadcast.lean | 1,750 |
-| [Part 3 of 3](../lean-declarations/becoming-periphery-part-3.md) | 79, from DPIAsDissipation.lean to SlowingDown.lean | 1,864 |
+| [Part 1 of 3](../lean-declarations/becoming-periphery-part-1.md) | 56, from AffectiveAttractorsCore.lean to PostQuantumUniversality.lean | 1,717 |
+| [Part 2 of 3](../lean-declarations/becoming-periphery-part-2.md) | 68, from RevealedPreferenceCore.lean to Classicality.lean | 1,692 |
+| [Part 3 of 3](../lean-declarations/becoming-periphery-part-3.md) | 80, from CommutingBroadcast.lean to SlowingDown.lean | 1,922 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -66,6 +66,7 @@ This group's 203 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-0913964b6b4f"></a>[KolmogorovCodes.lean](../lean-declarations/becoming-periphery-part-1.md#module-0913964b6b4f) | part 1 | 28 |
 | <a id="module-57b6e157df78"></a>[KolmogorovHalting.lean](../lean-declarations/becoming-periphery-part-1.md#module-57b6e157df78) | part 1 | 15 |
 | <a id="module-6cdada0e9f52"></a>[KolmogorovPairing.lean](../lean-declarations/becoming-periphery-part-1.md#module-6cdada0e9f52) | part 1 | 4 |
+| <a id="module-05d75a002e6a"></a>[EvolutionaryWayCore.lean](../lean-declarations/becoming-periphery-part-1.md#module-05d75a002e6a) | part 1 | 34 |
 | <a id="module-df9d4f725566"></a>[FiniteProbKrylov.lean](../lean-declarations/becoming-periphery-part-1.md#module-df9d4f725566) | part 1 | 21 |
 | <a id="module-e6f287b466f6"></a>[PlaneFixedPoint.lean](../lean-declarations/becoming-periphery-part-1.md#module-e6f287b466f6) | part 1 | 13 |
 | <a id="module-f20bca7415be"></a>[CellsUnderNoise.lean](../lean-declarations/becoming-periphery-part-1.md#module-f20bca7415be) | part 1 | 57 |
@@ -144,7 +145,7 @@ This group's 203 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-0cf9bf6190ee"></a>[OperationalSpace.lean](../lean-declarations/becoming-periphery-part-2.md#module-0cf9bf6190ee) | part 2 | 0 |
 | <a id="module-29357bbaa4bf"></a>[Base.lean](../lean-declarations/becoming-periphery-part-2.md#module-29357bbaa4bf) | part 2 | 38 |
 | <a id="module-a621c0438125"></a>[Classicality.lean](../lean-declarations/becoming-periphery-part-2.md#module-a621c0438125) | part 2 | 31 |
-| <a id="module-bce8c02e6fe8"></a>[CommutingBroadcast.lean](../lean-declarations/becoming-periphery-part-2.md#module-bce8c02e6fe8) | part 2 | 58 |
+| <a id="module-bce8c02e6fe8"></a>[CommutingBroadcast.lean](../lean-declarations/becoming-periphery-part-3.md#module-bce8c02e6fe8) | part 3 | 58 |
 | <a id="module-723e6969af29"></a>[DPIAsDissipation.lean](../lean-declarations/becoming-periphery-part-3.md#module-723e6969af29) | part 3 | 10 |
 | <a id="module-651ebcb47f41"></a>[DonskerVaradhan.lean](../lean-declarations/becoming-periphery-part-3.md#module-651ebcb47f41) | part 3 | 32 |
 | <a id="module-aa9e3ab90760"></a>[ClassicalL2.lean](../lean-declarations/becoming-periphery-part-3.md#module-aa9e3ab90760) | part 3 | 23 |

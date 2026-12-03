@@ -4425,6 +4425,44 @@ Definitions and types:
 
 </details>
 
+<a id="module-a3e90aac7f68"></a>
+
+<details>
+<summary>EvolutionaryWayDynamics.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean`
+
+Imports: `OperationalSpace.Base`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Positivity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EvolutionaryWayDynamics.geometric_sum_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L66) | 66 |
+| [EvolutionaryWayDynamics.horizon_discounted_fitness_crossover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L76) | 76 |
+| [EvolutionaryWayDynamics.concrete_horizon_crossover_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L98) | 98 |
+| [EvolutionaryWayDynamics.monoculture_vs_diverse_keystone_multiplicative_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L113) | 113 |
+| [EvolutionaryWayDynamics.precommit_reserve_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L133) | 133 |
+| [EvolutionaryWayDynamics.fast_iteration_latency_overshoot_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L161) | 161 |
+| [EvolutionaryWayDynamics.conscience_horizon_compression_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L181) | 181 |
+| [EvolutionaryWayDynamics.quantitative_alienation_threshold_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L196) | 196 |
+| [EvolutionaryWayDynamics.de_alienation_continuous_headroom_window](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L214) | 214 |
+| [EvolutionaryWayDynamics.anytime_alienation_monitoring_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L274) | 274 |
+| [EvolutionaryWayDynamics.evolutionary_way_dynamics_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L281) | 281 |
+
+Definitions and types:
+
+- `def` [EvolutionaryWayDynamics.V_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L60) (L60)
+- `def` [EvolutionaryWayDynamics.V_key](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L62) (L62)
+- `def` [EvolutionaryWayDynamics.V_ext_penalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L64) (L64)
+- `def` [EvolutionaryWayDynamics.monoPop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L106) (L106)
+- `def` [EvolutionaryWayDynamics.diversePop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L108) (L108)
+- `def` [EvolutionaryWayDynamics.recoveryReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L208) (L208)
+- `def` [EvolutionaryWayDynamics.ProbeSeparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L256) (L256)
+- `def` [EvolutionaryWayDynamics.AnytimeBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean#L269) (L269)
+
+</details>
+
 <a id="module-bb97d8fc46dd"></a>
 
 <details>
