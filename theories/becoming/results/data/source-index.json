@@ -2659,6 +2659,23 @@
         "theories/becoming/chapters/05-COLLECTIVES.md"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md": {
+      "title": "Deeper Open Frontier Synthesis (`OF1`–`OF6`): Exploring `_process/DIRECTION.md` §\"What we do not know\"",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/ConcernMorphogenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificates.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/Synthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
+        "experiments/rlhf-nonmarkov-drift-lab/RESULTS.md"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3f-activity-laws/lineage/review/REVIEW-LINEAGE.md": {
       "title": "Review: OU3f's lineage part (the bridge and the six lineage laws)",
       "local_links": [

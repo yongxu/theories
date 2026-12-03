@@ -227,6 +227,11 @@ srcDir = "seeing-the-way"
 roots = ["SeeingTheWay"]
 
 [[lean_lib]]
+name = "OpenFrontier"
+srcDir = "open-frontier"
+roots = ["OpenFrontier"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]

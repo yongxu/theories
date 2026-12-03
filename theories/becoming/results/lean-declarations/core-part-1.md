@@ -3670,5 +3670,288 @@ Contains 23 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-72eb8e63e979"></a>
+
+<details>
+<summary>ExplanatoryJoiningAnchors.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean`
+
+Imports: `ExplanatoryJoiningRefinement`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningAnchors.units_role_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L16) | 16 |
+| [Generative.ExplanatoryJoiningAnchors.role_total_collapse_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L31) | 31 |
+| [Generative.ExplanatoryJoiningAnchors.units_collapse_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L38) | 38 |
+| [Generative.ExplanatoryJoiningAnchors.units_same_incidence_questions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L41) | 41 |
+| [Generative.ExplanatoryJoiningAnchors.coarse_account_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L50) | 50 |
+| [Generative.ExplanatoryJoiningAnchors.coarse_account_reduced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L55) | 55 |
+| [Generative.ExplanatoryJoiningAnchors.every_admitted_history_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L58) | 58 |
+| [Generative.ExplanatoryJoiningAnchors.spent_has_no_self_result](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L64) | 64 |
+| [Generative.ExplanatoryJoiningAnchors.coarse_self_join_loses_real_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L68) | 68 |
+| [Generative.ExplanatoryJoiningAnchors.open_map_does_not_force_pair_lifting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L78) | 78 |
+| [Generative.ExplanatoryJoiningAnchors.same_incidence_distinct_boundary_probes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L86) | 86 |
+| [Generative.ExplanatoryJoiningAnchors.retained_anchor_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L97) | 97 |
+
+Definitions and types:
+
+- `def` [Generative.ExplanatoryJoiningAnchors.RoleTotal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L13) (L13)
+- `def` [Generative.ExplanatoryJoiningAnchors.coarseJoin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L14) (L14)
+- `def` [Generative.ExplanatoryJoiningAnchors.coarseAccount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L46) (L46)
+- `def` [Generative.ExplanatoryJoiningAnchors.spent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L62) (L62)
+- `def` [Generative.ExplanatoryJoiningAnchors.PairLifting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L75) (L75)
+- `def` [Generative.ExplanatoryJoiningAnchors.SelfJoinable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L95) (L95)
+
+Contains 12 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-f5c0fda732e0"></a>
+
+<details>
+<summary>ExplanatoryJoiningBranchWitnesses.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean`
+
+Imports: `ExplanatoryJoiningBranches`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningBranchWitnesses.finite_outcomes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L25) | 25 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.genuinely_multivalued](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L27) | 27 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.shared_retains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L40) | 40 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.split_loses_shared_continuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L43) | 43 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.both_linear_alternatives_remain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L46) | 46 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.roots_branch_distinguished](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L51) | 51 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.outcomes_branch_distinguished](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L54) | 54 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.every_exact_account_distinguishes_outcomes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L62) | 62 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.canonical_operation_still_multivalued](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L69) | 69 |
+| [Generative.ExplanatoryJoiningBranchWitnesses.canonical_outcomes_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L80) | 80 |
+
+Definitions and types:
+
+- `inductive` [Generative.ExplanatoryJoiningBranchWitnesses.Piece](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L10) (L10)
+- `def` [Generative.ExplanatoryJoiningBranchWitnesses.results](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L14) (L14)
+- `def` [Generative.ExplanatoryJoiningBranchWitnesses.joining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L23) (L23)
+- `def` [Generative.ExplanatoryJoiningBranchWitnesses.retained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L33) (L33)
+- `def` [Generative.ExplanatoryJoiningBranchWitnesses.path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L37) (L37)
+
+Contains 10 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-8bda97ce9ae4"></a>
+
+<details>
+<summary>ExplanatoryJoiningBranches.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean`
+
+Imports: `ExplanatoryJoiningContexts`, `ExplanatoryBranching`, `ExplanatoryUniversality`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningBranches.finite_outcomes_image_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L29) | 29 |
+| [Generative.ExplanatoryJoiningBranches.bisimulation_iff_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L36) | 36 |
+| [Generative.ExplanatoryJoiningBranches.branch_same_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L55) | 55 |
+| [Generative.ExplanatoryJoiningBranches.compatible_refines_branch_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L60) | 60 |
+| [Generative.ExplanatoryJoiningBranches.branch_same_iff_compatible_relation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L64) | 64 |
+| [Generative.ExplanatoryJoiningBranches.holds_ask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L75) | 75 |
+| [Generative.ExplanatoryJoiningBranches.branch_same_refines_context_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L95) | 95 |
+| [Generative.ExplanatoryJoiningBranches.join_result_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L104) | 104 |
+| [Generative.ExplanatoryJoiningBranches.operation_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L112) | 112 |
+| [Generative.ExplanatoryJoiningBranches.canonical_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L128) | 128 |
+| [Generative.ExplanatoryJoiningBranches.canonical_reduced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L129) | 129 |
+| [Generative.ExplanatoryJoiningBranches.every_exact_account_has_canonical_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L134) | 134 |
+| [Generative.ExplanatoryJoiningBranches.matching_preserves_operation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L148) | 148 |
+| [Generative.ExplanatoryJoiningBranches.common_multivalued_structure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L165) | 165 |
+| [Generative.ExplanatoryJoiningBranches.questions_survive_encoding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L188) | 188 |
+| [Generative.ExplanatoryJoiningBranches.tree_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L230) | 230 |
+
+Definitions and types:
+
+- `inductive` [Generative.ExplanatoryJoiningBranches.Side](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L15) (L15)
+- `def` [Generative.ExplanatoryJoiningBranches.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L17) (L17)
+- `abbrev` [Generative.ExplanatoryJoiningBranches.Question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L23) (L23)
+- `def` [Generative.ExplanatoryJoiningBranches.target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L24) (L24)
+- `def` [Generative.ExplanatoryJoiningBranches.BranchSame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L25) (L25)
+- `def` [Generative.ExplanatoryJoiningBranches.FiniteOutcomes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L26) (L26)
+- `def` [Generative.ExplanatoryJoiningBranches.ask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L70) (L70)
+- `def` [Generative.ExplanatoryJoiningBranches.canonical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L124) (L124)
+- `def` [Generative.ExplanatoryJoiningBranches.mapQuestion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L179) (L179)
+- `inductive` [Generative.ExplanatoryJoiningBranches.Tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L215) (L215)
+- `def` [Generative.ExplanatoryJoiningBranches.Tree.map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L219) (L219)
+- `def` [Generative.ExplanatoryJoiningBranches.Tree.Realizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L223) (L223)
+
+Contains 16 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-769a5201bf7b"></a>
+
+<details>
+<summary>ExplanatoryJoiningContexts.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean) · [Theory](../../history/ARGUMENTS-A-L-2026-10-08.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean`
+
+Imports: `ExplanatoryLocalUnits`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningContexts.realizes_splice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L30) | 30 |
+| [Generative.ExplanatoryJoiningContexts.possible_splice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L50) | 50 |
+| [Generative.ExplanatoryJoiningContexts.realizes_functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L59) | 59 |
+| [Generative.ExplanatoryJoiningContexts.continuation_after_realization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L76) | 76 |
+| [Generative.ExplanatoryJoiningContexts.same_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L86) | 86 |
+| [Generative.ExplanatoryJoiningContexts.same_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L88) | 88 |
+| [Generative.ExplanatoryJoiningContexts.same_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L91) | 91 |
+| [Generative.ExplanatoryJoiningContexts.possible_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L94) | 94 |
+| [Generative.ExplanatoryJoiningContexts.possible_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L102) | 102 |
+| [Generative.ExplanatoryJoiningContexts.same_preserves_joinability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L110) | 110 |
+| [Generative.ExplanatoryJoiningContexts.same_continuation_results](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L116) | 116 |
+| [Generative.ExplanatoryJoiningContexts.same_join_results](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L123) | 123 |
+| [Generative.ExplanatoryJoiningContexts.compatible_transports_realization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L140) | 140 |
+| [Generative.ExplanatoryJoiningContexts.compatible_refines_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L168) | 168 |
+| [Generative.ExplanatoryJoiningContexts.same_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L175) | 175 |
+| [Generative.ExplanatoryJoiningContexts.same_iff_compatible_relation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L191) | 191 |
+
+Definitions and types:
+
+- `inductive` [Generative.ExplanatoryJoiningContexts.Context](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L11) (L11)
+- `def` [Generative.ExplanatoryJoiningContexts.Realizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L16) (L16)
+- `def` [Generative.ExplanatoryJoiningContexts.Possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L21) (L21)
+- `def` [Generative.ExplanatoryJoiningContexts.Same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L23) (L23)
+- `def` [Generative.ExplanatoryJoiningContexts.splice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L25) (L25)
+- `def` [Generative.ExplanatoryJoiningContexts.Compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean#L133) (L133)
+
+Contains 16 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-18f2f6c6cd8b"></a>
+
+<details>
+<summary>ExplanatoryJoiningIncidence.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean`
+
+Imports: `ExplanatoryBranching`, `ExplanatoryLocalUnits`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningIncidence.locally_finite_image_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L48) | 48 |
+| [Generative.ExplanatoryJoiningIncidence.leave_question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L68) | 68 |
+| [Generative.ExplanatoryJoiningIncidence.occurrence_same_matches_slots](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L78) | 78 |
+| [Generative.ExplanatoryJoiningIncidence.fragment_not_occurrence_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L85) | 85 |
+| [Generative.ExplanatoryJoiningIncidence.match_incident](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L95) | 95 |
+| [Generative.ExplanatoryJoiningIncidence.related_covers_connected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L110) | 110 |
+| [Generative.ExplanatoryJoiningIncidence.span_left_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L134) | 134 |
+| [Generative.ExplanatoryJoiningIncidence.span_right_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L144) | 144 |
+| [Generative.ExplanatoryJoiningIncidence.connected_common_refinement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L154) | 154 |
+
+Definitions and types:
+
+- `inductive` [Generative.ExplanatoryJoiningIncidence.Role](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L13) (L13)
+- `structure` [Generative.ExplanatoryJoiningIncidence.Occurrence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L16) (L16)
+- `def` [Generative.ExplanatoryJoiningIncidence.Occurrence.at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L22) (L22)
+- `abbrev` [Generative.ExplanatoryJoiningIncidence.Position](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L27) (L27)
+- `inductive` [Generative.ExplanatoryJoiningIncidence.Move](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L28) (L28)
+- `def` [Generative.ExplanatoryJoiningIncidence.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L30) (L30)
+- `def` [Generative.ExplanatoryJoiningIncidence.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L35) (L35)
+- `abbrev` [Generative.ExplanatoryJoiningIncidence.Question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L39) (L39)
+- `def` [Generative.ExplanatoryJoiningIncidence.Related](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L40) (L40)
+- `def` [Generative.ExplanatoryJoiningIncidence.LocallyFinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L45) (L45)
+- `def` [Generative.ExplanatoryJoiningIncidence.ConnectedFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L107) (L107)
+- `abbrev` [Generative.ExplanatoryJoiningIncidence.Span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L122) (L122)
+- `def` [Generative.ExplanatoryJoiningIncidence.spanJoin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L124) (L124)
+- `def` [Generative.ExplanatoryJoiningIncidence.OpenMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningIncidence.lean#L129) (L129)
+
+Contains 9 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-265da669f721"></a>
+
+<details>
+<summary>ExplanatoryJoiningRefinement.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean`
+
+Imports: `ExplanatoryJoiningIncidence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningRefinement.occurrence_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L11) | 11 |
+| [Generative.ExplanatoryJoiningRefinement.ofTuple_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L24) | 24 |
+| [Generative.ExplanatoryJoiningRefinement.mapOccurrence_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L32) | 32 |
+| [Generative.ExplanatoryJoiningRefinement.map_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L42) | 42 |
+| [Generative.ExplanatoryJoiningRefinement.open_map_lifts_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L51) | 51 |
+| [Generative.ExplanatoryJoiningRefinement.open_map_bisimulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L80) | 80 |
+| [Generative.ExplanatoryJoiningRefinement.open_map_preserves_questions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L93) | 93 |
+| [Generative.ExplanatoryJoiningRefinement.identity_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L97) | 97 |
+| [Generative.ExplanatoryJoiningRefinement.common_factor_preserves_joins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L108) | 108 |
+| [Generative.ExplanatoryJoiningRefinement.common_factor_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L116) | 116 |
+| [Generative.ExplanatoryJoiningRefinement.universal_common_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L124) | 124 |
+
+Definitions and types:
+
+- `def` [Generative.ExplanatoryJoiningRefinement.ofTuple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L21) (L21)
+- `def` [Generative.ExplanatoryJoiningRefinement.mapOccurrence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L28) (L28)
+- `def` [Generative.ExplanatoryJoiningRefinement.mapPosition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L37) (L37)
+- `def` [Generative.ExplanatoryJoiningRefinement.commonFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRefinement.lean#L102) (L102)
+
+Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-c9449a4a2cad"></a>
+
+<details>
+<summary>ExplanatoryJoiningRegisters.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean`
+
+Imports: `ExplanatoryJoiningAnchors`, `ExplanatoryJoiningBranches`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryJoiningRegisters.finite_outcomes_image_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L26) | 26 |
+| [Generative.ExplanatoryJoiningRegisters.retained_pair_result_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L53) | 53 |
+| [Generative.ExplanatoryJoiningRegisters.step_retains_configuration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L64) | 64 |
+| [Generative.ExplanatoryJoiningRegisters.trace_retains_configuration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L69) | 69 |
+| [Generative.ExplanatoryJoiningRegisters.trace_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L78) | 78 |
+| [Generative.ExplanatoryJoiningRegisters.retained_history_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L88) | 88 |
+| [Generative.ExplanatoryJoiningRegisters.singleton_self_question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L101) | 101 |
+| [Generative.ExplanatoryJoiningRegisters.retained_question_corrects_coarse_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L113) | 113 |
+| [Generative.ExplanatoryJoiningRegisters.coarse_failure_not_related](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L122) | 122 |
+| [Generative.ExplanatoryJoiningRegisters.idle_self_question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L129) | 129 |
+| [Generative.ExplanatoryJoiningRegisters.every_exact_account_retains_real_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L136) | 136 |
+
+Definitions and types:
+
+- `abbrev` [Generative.ExplanatoryJoiningRegisters.Command](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L15) (L15)
+- `def` [Generative.ExplanatoryJoiningRegisters.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L17) (L17)
+- `def` [Generative.ExplanatoryJoiningRegisters.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L20) (L20)
+- `def` [Generative.ExplanatoryJoiningRegisters.Related](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningRegisters.lean#L24) (L24)
+
+Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Generative core and relational structure, all parts](../lean-declarations/core.md) · [part 2](../lean-declarations/core-part-2.md)
 

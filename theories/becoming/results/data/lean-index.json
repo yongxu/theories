@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2567,
-    "distinct_byte_contents": 2185,
+    "lean_paths": 2576,
+    "distinct_byte_contents": 2194,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1378
+      "working-source": 1387
     },
-    "working_named_theorem_lemma_occurrences": 44168,
-    "working_explicit_named_declaration_occurrences": 65767,
+    "working_named_theorem_lemma_occurrences": 44335,
+    "working_explicit_named_declaration_occurrences": 66079,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
       "becoming-periphery": 142,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 173,
+      "core": 182,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -21301,6 +21301,105 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
+      "sha256": "c5e4076774595dabe78d18411e02969fc666fc8ed3dea72c0247e57c4128a3f5",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean",
+      "sha256": "3ffd1d54336db3ef4a10b34c83dd1ea99e472ce4f99c714bdac1eea35dede4ce",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean",
+      "sha256": "2db90a569dea9436fd697e67ac6abafcdb5e813e1d42f1a9c3a95ca6493d9869",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/ConcernMorphogenesis.lean",
+      "sha256": "3c4dda1415592d1cd595353d04de12955cfa0eac252774d300dc4b220318c7a2",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificates.lean",
+      "sha256": "154e0e4b51d34d45ef3b81d01bc23329c5828356d4955f9a35f8ac0dfe660666",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCore.lean",
+      "sha256": "cb689a8d4b7e3c2c12d3301d83557e804fc5e2fd477f95e86fb95e1be7a54448",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean",
+      "sha256": "23fea1ae00ee4934676e44573f8e692e3f0d5c7c5ff0d5f73fabe1084812ca0d",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean",
+      "sha256": "193b63049c4918a0d5962d87e726dcf58cd2b8b0080202b22abefc2f9eecda09",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/Synthesis.lean",
+      "sha256": "b6c3d6165b70c5f2325dab00be8109b73a9290255f82a692b36cec3d1f4b5b44",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -80755,6 +80854,134 @@
       },
       "print_axioms_commands": 0
     },
+    "154e0e4b51d34d45ef3b81d01bc23329c5828356d4955f9a35f8ac0dfe660666": {
+      "byte_size": 35098,
+      "line_count": 607,
+      "imports": [
+        "OperationalSpace.WillemsDissipative",
+        "OpenConcern.NetworkHandoffs",
+        "OpenConcern.MeasuredHandoffs",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "small_gain_supply_nonneg_of_one_le",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.small_gain_supply_nonneg_of_one_le",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "step_one_first_increases_pre_storage",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.step_one_first_increases_pre_storage",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "step_two_first_increases_pre_storage",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.step_two_first_increases_pre_storage",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "naive_async_cyclic_small_gain_breach",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "naive_async_cyclic_small_gain_breach_witness",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.naive_async_cyclic_small_gain_breach_witness",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "bridgedPhase1Process",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.bridgedPhase1Process",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "bridgedPhase2Process",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.bridgedPhase2Process",
+          "line": 235
+        },
+        {
+          "kind": "inductive",
+          "name": "TwoPhaseGainAct",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.TwoPhaseGainAct",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "twoPhaseSmallGainProcess",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.twoPhaseSmallGainProcess",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "bridgeLyapunov",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.bridgeLyapunov",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "bridgeLyapunov_scale_pos",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.bridgeLyapunov_scale_pos",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "crossFeedback_monotone_storage_le",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.crossFeedback_monotone_storage_le",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "hysteretic_small_gain_upgrade_theorem",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.hysteretic_small_gain_upgrade_theorem",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "compositeDriftMargin",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.compositeDriftMargin",
+          "line": 501
+        },
+        {
+          "kind": "theorem",
+          "name": "floor_add_compositeDriftMargin",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.floor_add_compositeDriftMargin",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "reserveErrorBound_const_closed_form",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.reserveErrorBound_const_closed_form",
+          "line": 511
+        },
+        {
+          "kind": "theorem",
+          "name": "simultaneous_drift_headroom_margin",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificates.simultaneous_drift_headroom_margin",
+          "line": 542
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "inductive": 1,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "155d4239aa948c70318349e5dbd9173fe3b9b86dce07b90c827a782b1008ed82": {
       "byte_size": 14768,
       "line_count": 329,
@@ -91456,6 +91683,188 @@
         "def": 23,
         "inductive": 1,
         "theorem": 80
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "193b63049c4918a0d5962d87e726dcf58cd2b8b0080202b22abefc2f9eecda09": {
+      "byte_size": 59891,
+      "line_count": 1034,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.NonStationarySGDTracking",
+        "Becoming.PremiseRecognition"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "IsDriftBiasedSupermartingale",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.IsDriftBiasedSupermartingale",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "naive_ville_breaks_under_positive_drift_bias",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "driftDeflator",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.driftDeflator",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "driftDeflator_nil",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.driftDeflator_nil",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "driftDeflator_cons",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.driftDeflator_cons",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "driftDeflator_pos",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.driftDeflator_pos",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "driftDeflator_const_eq",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.driftDeflator_const_eq",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "deflatedProcess",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.deflatedProcess",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "deflatedProcess_nil",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.deflatedProcess_nil",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "deflatedProcess_cons",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.deflatedProcess_cons",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "deflatedProcess_isNonnegSupermartingale",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.deflatedProcess_isNonnegSupermartingale",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "deflated_ville_restores_anytime_validity",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "stepLogGrowth",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.stepLogGrowth",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "deflatedStepLogGrowth",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.deflatedStepLogGrowth",
+          "line": 255
+        },
+        {
+          "kind": "def",
+          "name": "likelihoodRatio",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.likelihoodRatio",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "deflatedStepLogGrowth_eq_sub",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.deflatedStepLogGrowth_eq_sub",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "stepLogGrowth_likelihoodRatio_eq_actionKL",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.stepLogGrowth_likelihoodRatio_eq_actionKL",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "drift_exceeds_signal_erases_detection_power",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "correlated_mixing_detection_clock_inflation",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_eucDot_le_sqrt_mul_sqrt",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.weighted_eucDot_le_sqrt_mul_sqrt",
+          "line": 553
+        },
+        {
+          "kind": "theorem",
+          "name": "correlated_shock_rms_step",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.correlated_shock_rms_step",
+          "line": 628
+        },
+        {
+          "kind": "def",
+          "name": "corrIterPair",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.corrIterPair",
+          "line": 761
+        },
+        {
+          "kind": "theorem",
+          "name": "corrIterPair_sub",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.corrIterPair_sub",
+          "line": 769
+        },
+        {
+          "kind": "theorem",
+          "name": "correlated_shock_sgd_tracking_radius",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius",
+          "line": 816
+        },
+        {
+          "kind": "def",
+          "name": "DriftEnvelopePremise",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.DriftEnvelopePremise",
+          "line": 992
+        },
+        {
+          "kind": "theorem",
+          "name": "nonmarkov_premise_no_green_light",
+          "qualified_name_hint": "OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light",
+          "line": 1002
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],
@@ -121672,6 +122081,453 @@
       },
       "print_axioms_commands": 0
     },
+    "23fea1ae00ee4934676e44573f8e692e3f0d5c7c5ff0d5f73fabe1084812ca0d": {
+      "byte_size": 68877,
+      "line_count": 1242,
+      "imports": [
+        "Mathlib.Analysis.Normed.Lp.lpSpace",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.DonskerVaradhan",
+        "OperationalSpace.Models.ClassicalL2"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "PositiveContractiveMap",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.PositiveContractiveMap",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "PositiveContractiveMap.id",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.PositiveContractiveMap.id",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "PositiveContractiveMap.comp",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.PositiveContractiveMap.comp",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "OperationalChannel.toPositiveContractiveMap",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OperationalChannel.toPositiveContractiveMap",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "general_baseNorm_dpi",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.general_baseNorm_dpi",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "general_baseDist_dpi",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.general_baseDist_dpi",
+          "line": 134
+        },
+        {
+          "kind": "structure",
+          "name": "OrderUnitElement",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "OrderUnitElement.ofEffect",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.ofEffect",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "OrderUnitElement.normSet",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.normSet",
+          "line": 163
+        },
+        {
+          "kind": "def",
+          "name": "OrderUnitElement.orderUnitNorm",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.orderUnitNorm",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "OrderUnitElement.normSet_nonempty",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.normSet_nonempty",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "OrderUnitElement.normSet_bddBelow",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.normSet_bddBelow",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "OrderUnitElement.orderUnitNorm_nonneg",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.orderUnitNorm_nonneg",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "OrderUnitElement.orderUnitNorm_le",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.orderUnitNorm_le",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "OrderUnitElement.abs_eval_le_orderUnitNorm_unit",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.abs_eval_le_orderUnitNorm_unit",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_eval_le_orderUnitNorm_baseNorm",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.abs_eval_le_orderUnitNorm_baseNorm",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "OrderUnitElement.pullback",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.OrderUnitElement.pullback",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_orderUnit_contraction_dpi",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.dual_orderUnit_contraction_dpi",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_pullback_diff_le_baseDist",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.abs_pullback_diff_le_baseDist",
+          "line": 261
+        },
+        {
+          "kind": "abbrev",
+          "name": "L1Seq",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.L1Seq",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Seq_mem_iff_summable_abs",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1Seq_mem_iff_summable_abs",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Seq_summable_abs",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1Seq_summable_abs",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Seq_summable",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1Seq_summable",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "l1PosPart",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1PosPart",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "l1NegPart",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1NegPart",
+          "line": 307
+        },
+        {
+          "kind": "def",
+          "name": "l1Unit",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1Unit",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Unit_apply",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1Unit_apply",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "l1BaseNormSpace",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace",
+          "line": 325
+        },
+        {
+          "kind": "abbrev",
+          "name": "l1StateSpace",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1StateSpace",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_baseNorm_eq_tsum",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1_baseNorm_eq_tsum",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_baseNorm_eq_lp_norm",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1_baseNorm_eq_lp_norm",
+          "line": 368
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_isSeparated",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1_isSeparated",
+          "line": 374
+        },
+        {
+          "kind": "def",
+          "name": "l1BasisVec",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1BasisVec",
+          "line": 380
+        },
+        {
+          "kind": "theorem",
+          "name": "l1BasisVec_apply",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1BasisVec_apply",
+          "line": 383
+        },
+        {
+          "kind": "theorem",
+          "name": "l1BasisVec_linearIndependent",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1BasisVec_linearIndependent",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "l1BaseNormSpace_infinite_dim",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1BaseNormSpace_infinite_dim",
+          "line": 401
+        },
+        {
+          "kind": "def",
+          "name": "geometricL1Seq",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.geometricL1Seq",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "geometricL1Seq_apply",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.geometricL1Seq_apply",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "geometricL1Seq_tsum",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.geometricL1Seq_tsum",
+          "line": 425
+        },
+        {
+          "kind": "def",
+          "name": "geometricState",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.geometricState",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "geometricState_infinite_support",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.geometricState_infinite_support",
+          "line": 443
+        },
+        {
+          "kind": "structure",
+          "name": "NatMarkovKernel",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel",
+          "line": 454
+        },
+        {
+          "kind": "theorem",
+          "name": "NatMarkovKernel.le_one",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.le_one",
+          "line": 460
+        },
+        {
+          "kind": "theorem",
+          "name": "NatMarkovKernel.prod_abs_summable",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.prod_abs_summable",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "NatMarkovKernel.prod_summable",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.prod_summable",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "NatMarkovKernel.col_abs_summable",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.col_abs_summable",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "NatMarkovKernel.col_summable",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.col_summable",
+          "line": 493
+        },
+        {
+          "kind": "theorem",
+          "name": "NatMarkovKernel.push_memℓp",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.push_memℓp",
+          "line": 497
+        },
+        {
+          "kind": "def",
+          "name": "NatMarkovKernel.push",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.push",
+          "line": 535
+        },
+        {
+          "kind": "def",
+          "name": "NatMarkovKernel.toChannel",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.NatMarkovKernel.toChannel",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_nat_infinite_dim_operational_dpi",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_operational_dpi",
+          "line": 578
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_nat_infinite_dim_tsum_dpi",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.l1_nat_infinite_dim_tsum_dpi",
+          "line": 585
+        },
+        {
+          "kind": "def",
+          "name": "petzBayesKernel",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petzBayesKernel",
+          "line": 607
+        },
+        {
+          "kind": "theorem",
+          "name": "petzBayesKernel_apply_pos",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petzBayesKernel_apply_pos",
+          "line": 624
+        },
+        {
+          "kind": "def",
+          "name": "petzBayesChannel",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petzBayesChannel",
+          "line": 632
+        },
+        {
+          "kind": "def",
+          "name": "petzBayesRecovery",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petzBayesRecovery",
+          "line": 638
+        },
+        {
+          "kind": "theorem",
+          "name": "finDist_eq_of_w",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.finDist_eq_of_w",
+          "line": 644
+        },
+        {
+          "kind": "theorem",
+          "name": "petzBayesRecovery_fixes_prior",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petzBayesRecovery_fixes_prior",
+          "line": 652
+        },
+        {
+          "kind": "def",
+          "name": "IsSufficientFor",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.IsSufficientFor",
+          "line": 677
+        },
+        {
+          "kind": "theorem",
+          "name": "petzBayesRecovery_exact_on_sufficient",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petzBayesRecovery_exact_on_sufficient",
+          "line": 687
+        },
+        {
+          "kind": "theorem",
+          "name": "log_sum_ineq_finset",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.log_sum_ineq_finset",
+          "line": 731
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_pinsker_ineq",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.binary_pinsker_ineq",
+          "line": 779
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_pinsker_divergence",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.classical_pinsker_divergence",
+          "line": 892
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_kl_chain_ineq",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petz_kl_chain_ineq",
+          "line": 993
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_approximate_recovery_bound",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petz_approximate_recovery_bound",
+          "line": 1097
+        },
+        {
+          "kind": "theorem",
+          "name": "petz_zero_kl_loss_exact",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.petz_zero_kl_loss_exact",
+          "line": 1153
+        },
+        {
+          "kind": "def",
+          "name": "chi2Div",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.chi2Div",
+          "line": 1171
+        },
+        {
+          "kind": "theorem",
+          "name": "chi2_bounds_l1_sq",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.chi2_bounds_l1_sq",
+          "line": 1176
+        },
+        {
+          "kind": "theorem",
+          "name": "epsilon_passthrough_stability",
+          "qualified_name_hint": "OpenFrontier.InfiniteDimAndRecovery.epsilon_passthrough_stability",
+          "line": 1202
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 21,
+        "structure": 3,
+        "theorem": 43
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "241cb12181993b93e7732049ba86966c2fc96d3135cfbdbd5d733b6aef79f702": {
       "byte_size": 142675,
       "line_count": 2523,
@@ -139654,6 +140510,386 @@
       "declaration_counts": {
         "def": 6,
         "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "2db90a569dea9436fd697e67ac6abafcdb5e813e1d42f1a9c3a95ca6493d9869": {
+      "byte_size": 66221,
+      "line_count": 1238,
+      "imports": [
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "OpenConcern.ReplicatorThresholds",
+        "Becoming.EvaluativeIndependence",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "StagePayoffCore",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.StagePayoffCore",
+          "line": 75
+        },
+        {
+          "kind": "structure",
+          "name": "InterfaceKnobs",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.InterfaceKnobs",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "toGC2Spec",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.toGC2Spec",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "stageReturn_invariant_under_interface",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "uCC",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.uCC",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "uDC",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.uDC",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "uCD",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.uCD",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "uDD",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.uDD",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "coopSurplus",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coopSurplus",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "defectRisk",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.defectRisk",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "defectRisk_eq",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.defectRisk_eq",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "defectRisk_pos",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.defectRisk_pos",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "uCC_ge_one",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.uCC_ge_one",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "uDC_pos",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.uDC_pos",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "coopSurplus_baseline_eq",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coopSurplus_baseline_eq",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "coopSurplus_pos_of_aps_strict",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coopSurplus_pos_of_aps_strict",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "coopSurplus_pos_of_zhige",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coopSurplus_pos_of_zhige",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "coopExpectedPayoff",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coopExpectedPayoff",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "defectExpectedPayoff",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.defectExpectedPayoff",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "tippingThreshold",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.tippingThreshold",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "tippingThreshold_mem_Ioo",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.tippingThreshold_mem_Ioo",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "payoffGap_eq",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.payoffGap_eq",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "tippingThreshold_strictMono_q",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_q",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "tippingThreshold_strictMono_r",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_r",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "tippingThreshold_strictMono_rho",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_rho",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "interface_knobs_shift_basin_threshold",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "interface_knobs_flip_risk_dominance",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.interface_knobs_flip_risk_dominance",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "zhige_threshold_decreases_with_clarity",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.zhige_threshold_decreases_with_clarity",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "toBistableSynergyParams",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.toBistableSynergyParams",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "toBistableSynergyParams_tippingPoint",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.toBistableSynergyParams_tippingPoint",
+          "line": 431
+        },
+        {
+          "kind": "theorem",
+          "name": "affineReplicator_eq_payoffGap",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.affineReplicator_eq_payoffGap",
+          "line": 437
+        },
+        {
+          "kind": "def",
+          "name": "coordReplicatorStep",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coordReplicatorStep",
+          "line": 444
+        },
+        {
+          "kind": "def",
+          "name": "coordReplicatorOrbit",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coordReplicatorOrbit",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "coordCoopFitness_pos",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coordCoopFitness_pos",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "coordDefectFitness_pos",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coordDefectFitness_pos",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "coordReplicatorOrbit_mem_Ioo",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.coordReplicatorOrbit_mem_Ioo",
+          "line": 479
+        },
+        {
+          "kind": "theorem",
+          "name": "replicator_flows_to_coop_above_threshold",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.replicator_flows_to_coop_above_threshold",
+          "line": 499
+        },
+        {
+          "kind": "def",
+          "name": "resistanceToCoop",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.resistanceToCoop",
+          "line": 832
+        },
+        {
+          "kind": "def",
+          "name": "resistanceToDefect",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.resistanceToDefect",
+          "line": 837
+        },
+        {
+          "kind": "def",
+          "name": "fwPotential",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.fwPotential",
+          "line": 842
+        },
+        {
+          "kind": "theorem",
+          "name": "fwPotential_hasDerivAt",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.fwPotential_hasDerivAt",
+          "line": 845
+        },
+        {
+          "kind": "def",
+          "name": "fwPotentialToCoop",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.fwPotentialToCoop",
+          "line": 863
+        },
+        {
+          "kind": "def",
+          "name": "fwPotentialToDefect",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.fwPotentialToDefect",
+          "line": 867
+        },
+        {
+          "kind": "theorem",
+          "name": "fwPotentialToCoop_eq",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.fwPotentialToCoop_eq",
+          "line": 870
+        },
+        {
+          "kind": "theorem",
+          "name": "fwPotentialToDefect_eq",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.fwPotentialToDefect_eq",
+          "line": 876
+        },
+        {
+          "kind": "def",
+          "name": "kmrMinMutToCoop",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.kmrMinMutToCoop",
+          "line": 884
+        },
+        {
+          "kind": "def",
+          "name": "kmrMinMutToDefect",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.kmrMinMutToDefect",
+          "line": 889
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrMinMutToCoop_is_least",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.kmrMinMutToCoop_is_least",
+          "line": 892
+        },
+        {
+          "kind": "theorem",
+          "name": "kmrMinMutToDefect_is_least",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.kmrMinMutToDefect_is_least",
+          "line": 908
+        },
+        {
+          "kind": "theorem",
+          "name": "low_noise_resistance_dominates",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.low_noise_resistance_dominates",
+          "line": 915
+        },
+        {
+          "kind": "theorem",
+          "name": "kmr_eventual_coop_lt_defect_iff",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.kmr_eventual_coop_lt_defect_iff",
+          "line": 931
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_stability_cooperative_basin_iff",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff",
+          "line": 975
+        },
+        {
+          "kind": "theorem",
+          "name": "below_structural_threshold_defect_stochastically_stable",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.below_structural_threshold_defect_stochastically_stable",
+          "line": 1026
+        },
+        {
+          "kind": "def",
+          "name": "fixedStageCore",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.fixedStageCore",
+          "line": 1078
+        },
+        {
+          "kind": "def",
+          "name": "subcriticalKnobs",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.subcriticalKnobs",
+          "line": 1088
+        },
+        {
+          "kind": "def",
+          "name": "supercriticalKnobs",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.supercriticalKnobs",
+          "line": 1100
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_fixed_payoff_interface_steering_witness",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.concrete_fixed_payoff_interface_steering_witness",
+          "line": 1116
+        },
+        {
+          "kind": "def",
+          "name": "StructuralSteersToCoop",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.StructuralSteersToCoop",
+          "line": 1170
+        },
+        {
+          "kind": "theorem",
+          "name": "basin_steering_preserves_evaluative_independence",
+          "qualified_name_hint": "OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence",
+          "line": 1188
+        }
+      ],
+      "declaration_counts": {
+        "def": 24,
+        "structure": 2,
+        "theorem": 33
       },
       "textual_markers": {
         "sorry": [],
@@ -173685,6 +174921,373 @@
       },
       "print_axioms_commands": 5
     },
+    "3c4dda1415592d1cd595353d04de12955cfa0eac252774d300dc4b220318c7a2": {
+      "byte_size": 51503,
+      "line_count": 973,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Viability",
+        "Becoming.GuardHorizon",
+        "Becoming.PassThroughDiscovery",
+        "Becoming.Clearing",
+        "Becoming.Standpoints",
+        "Becoming.Weightings",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "RefluxState",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxState",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "refluxFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxFloor",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "aboveFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.aboveFloor",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "coarseObs",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coarseObs",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "historySplitObs",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.historySplitObs",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "splitReserveObs",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitReserveObs",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "refluxStep",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxStep",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "refluxProc",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxProc",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "refluxGood",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxGood",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "refluxLive",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxLive",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "nomSteady",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.nomSteady",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "coupledInit",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledInit",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "coupledWarn",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledWarn",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "coupledAdapted",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledAdapted",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "InPreExtinction",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.InPreExtinction",
+          "line": 153
+        },
+        {
+          "kind": "abbrev",
+          "name": "PreExtinctionState",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.PreExtinctionState",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "inPreExtinction_aboveFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.inPreExtinction_aboveFloor",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "endogenousSplitPolicy",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.endogenousSplitPolicy",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "splitClosedProc",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitClosedProc",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "splitClosed_certificate",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitClosed_certificate",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "pre_extinction_history_split_before_death",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.pre_extinction_history_split_before_death",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_refutes_exactSummary_and_uniform",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coarse_refutes_exactSummary_and_uniform",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "preExtinction_good_of_same_reserve",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.preExtinction_good_of_same_reserve",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_split_restores_viability_pre_extinction",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.endogenous_split_restores_viability_pre_extinction",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "reflux_forces_partition_split",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split",
+          "line": 427
+        },
+        {
+          "kind": "structure",
+          "name": "RefluxUpdater",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater",
+          "line": 480
+        },
+        {
+          "kind": "def",
+          "name": "refluxHitCount",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount",
+          "line": 488
+        },
+        {
+          "kind": "def",
+          "name": "RefluxUpdater.posAt",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "RefluxUpdater.ranksAt",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.ranksAt",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "refluxHitCount_add",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount_add",
+          "line": 503
+        },
+        {
+          "kind": "theorem",
+          "name": "refluxHitCount_mono",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount_mono",
+          "line": 508
+        },
+        {
+          "kind": "theorem",
+          "name": "RefluxUpdater.posAt_eq_init_add_mul",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt_eq_init_add_mul",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "RefluxUpdater.posAt_mono",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt_mono",
+          "line": 524
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksNet_increasingInOwn_of_bounds",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.ranksNet_increasingInOwn_of_bounds",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_reflux_induces_increasingInOwn_on_closure",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupled_reflux_induces_increasingInOwn_on_closure",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "reflux_closure_ranksNet_increasingInOwn",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.reflux_closure_ranksNet_increasingInOwn",
+          "line": 621
+        },
+        {
+          "kind": "def",
+          "name": "clearingAll",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingAll",
+          "line": 638
+        },
+        {
+          "kind": "def",
+          "name": "clearingRefluxClosure",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingRefluxClosure",
+          "line": 645
+        },
+        {
+          "kind": "def",
+          "name": "clearingItems",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingItems",
+          "line": 651
+        },
+        {
+          "kind": "theorem",
+          "name": "one_way_dependent_never_forced_by_reflux",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.one_way_dependent_never_forced_by_reflux",
+          "line": 669
+        },
+        {
+          "kind": "theorem",
+          "name": "morphogenesis_respects_firewall2",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
+          "line": 753
+        },
+        {
+          "kind": "structure",
+          "name": "TowerState",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.TowerState",
+          "line": 807
+        },
+        {
+          "kind": "def",
+          "name": "towerFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerFloor",
+          "line": 812
+        },
+        {
+          "kind": "def",
+          "name": "towerAboveFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerAboveFloor",
+          "line": 815
+        },
+        {
+          "kind": "def",
+          "name": "towerStep",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerStep",
+          "line": 820
+        },
+        {
+          "kind": "def",
+          "name": "towerSplitProc",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerSplitProc",
+          "line": 827
+        },
+        {
+          "kind": "def",
+          "name": "towerLive",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerLive",
+          "line": 832
+        },
+        {
+          "kind": "def",
+          "name": "towerGood",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerGood",
+          "line": 837
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_of_mem_upto",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.lt_of_mem_upto",
+          "line": 841
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_upto_distinctUnder_contextEq",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_upto_distinctUnder_contextEq",
+          "line": 849
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_upto_distinctUnder_eq",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_upto_distinctUnder_eq",
+          "line": 860
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_stage_split_viable",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_stage_split_viable",
+          "line": 870
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_escapes_finite_bound",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_escapes_finite_bound",
+          "line": 898
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_beq_refl",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.nat_beq_refl",
+          "line": 928
+        },
+        {
+          "kind": "theorem",
+          "name": "eq_of_nat_beq_true",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.eq_of_nat_beq_true",
+          "line": 932
+        },
+        {
+          "kind": "theorem",
+          "name": "unbounded_morphogenetic_tower",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower",
+          "line": 947
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 28,
+        "structure": 3,
+        "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479": {
       "byte_size": 19684,
       "line_count": 333,
@@ -186726,6 +188329,94 @@
         "def": 16,
         "inductive": 1,
         "structure": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3ffd1d54336db3ef4a10b34c83dd1ea99e472ce4f99c714bdac1eea35dede4ce": {
+      "byte_size": 42795,
+      "line_count": 662,
+      "imports": [
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "ResourceSpectrum.AsymptoticSpectrum",
+        "ResourceSpectrum.SharedObservationGeometry",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "Becoming.EvaluativeIndependence",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "architectural_legibility_beats_spoofing_clock",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.architectural_legibility_beats_spoofing_clock",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_use_spoofing_indistinguishability_wall",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.dual_use_spoofing_indistinguishability_wall",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "c1WidenedTemptation",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.c1WidenedTemptation",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_c1_discovery_flips_zerosum_to_positive_sum",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.endogenous_c1_discovery_flips_zerosum_to_positive_sum",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "c1_widening_lowers_zhige_reopen_threshold",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold",
+          "line": 338
+        },
+        {
+          "kind": "def",
+          "name": "asymmetryHorizon",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.asymmetryHorizon",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "netPredationGain",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.netPredationGain",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "interdependence_restores_deterrence_below_asymmetry_horizon",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.interdependence_restores_deterrence_below_asymmetry_horizon",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "radical_asymmetry_exhausts_mechanics_hits_firewall2",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetric_zhige_concrete_witness",
+          "qualified_name_hint": "OpenFrontier.AsymmetricZhige.asymmetric_zhige_concrete_witness",
+          "line": 600
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],
@@ -507245,6 +508936,65 @@
       },
       "print_axioms_commands": 0
     },
+    "b6c3d6165b70c5f2325dab00be8109b73a9290255f82a692b36cec3d1f4b5b44": {
+      "byte_size": 12133,
+      "line_count": 187,
+      "imports": [
+        "OpenFrontier.ConcernMorphogenesis",
+        "OpenFrontier.EvolvingCertificatesCore",
+        "OpenFrontier.EvolvingCertificates",
+        "OpenFrontier.NonMarkovRobustness",
+        "OpenFrontier.BasinSelectionFirewall",
+        "OpenFrontier.InfiniteDimAndRecovery",
+        "OpenFrontier.AsymmetricZhige",
+        "PassThrough.OperationalDichotomy"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "L1MarkovResidualSpec",
+          "qualified_name_hint": "OpenFrontier.Synthesis.L1MarkovResidualSpec",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "L1MarkovResidualSpec.toResidualLayer",
+          "qualified_name_hint": "OpenFrontier.Synthesis.L1MarkovResidualSpec.toResidualLayer",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_infinite_dim_residual_stack_passthrough",
+          "qualified_name_hint": "OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "evolving_certificates_l1_l2_bridge",
+          "qualified_name_hint": "OpenFrontier.Synthesis.evolving_certificates_l1_l2_bridge",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "open_frontier_six_questions_witness",
+          "qualified_name_hint": "OpenFrontier.Synthesis.open_frontier_six_questions_witness",
+          "line": 130
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "structure": 1,
+        "theorem": 3
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b6d4d1772f4c923833bc713f3b9f170a10ef362d699f4b854401adb21fe22f57": {
       "byte_size": 3312,
       "line_count": 63,
@@ -549532,6 +551282,30 @@
       },
       "print_axioms_commands": 9
     },
+    "c5e4076774595dabe78d18411e02969fc666fc8ed3dea72c0247e57c4128a3f5": {
+      "byte_size": 1239,
+      "line_count": 24,
+      "imports": [
+        "OpenFrontier.ConcernMorphogenesis",
+        "OpenFrontier.EvolvingCertificatesCore",
+        "OpenFrontier.EvolvingCertificates",
+        "OpenFrontier.NonMarkovRobustness",
+        "OpenFrontier.BasinSelectionFirewall",
+        "OpenFrontier.InfiniteDimAndRecovery",
+        "OpenFrontier.AsymmetricZhige",
+        "OpenFrontier.Synthesis"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c5fb210a43741b63d620aba550e4d090657f16b9139a1ec261694440915526e0": {
       "byte_size": 36637,
       "line_count": 712,
@@ -563646,6 +565420,451 @@
       ],
       "declaration_counts": {
         "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "cb689a8d4b7e3c2c12d3301d83557e804fc5e2fd477f95e86fb95e1be7a54448": {
+      "byte_size": 59179,
+      "line_count": 1189,
+      "imports": [
+        "Becoming.Viability",
+        "Becoming.OpenComposition",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "bool_or_eq_false_left",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.bool_or_eq_false_left",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_or_eq_false_right",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.bool_or_eq_false_right",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_eq_true_left",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.bool_and_eq_true_left",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_eq_true_right",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.bool_and_eq_true_right",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "sumFinAux",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.sumFinAux",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinAux_le",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.sumFinAux_le",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "sumFin",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.sumFin",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_le",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.sumFin_le",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_two",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.sumFin_two",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_three",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.sumFin_three",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "existsFinAux",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.existsFinAux",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "existsFinAux_false_elim",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.existsFinAux_false_elim",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "existsFinAux_true_witness",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.existsFinAux_true_witness",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "substrate_step_ge_of_draw_le_supply",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.substrate_step_ge_of_draw_le_supply",
+          "line": 115
+        },
+        {
+          "kind": "inductive",
+          "name": "UpgradePhase",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.UpgradePhase",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "UpgradePhase.eqBool",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.UpgradePhase.eqBool",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "UpgradePhase.eqBool_true_iff",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.UpgradePhase.eqBool_true_iff",
+          "line": 148
+        },
+        {
+          "kind": "structure",
+          "name": "ComponentProfile",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.ComponentProfile",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "clampProfile",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.clampProfile",
+          "line": 177
+        },
+        {
+          "kind": "structure",
+          "name": "MultiAgentUpgrade",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.MultiAgentUpgrade",
+          "line": 213
+        },
+        {
+          "kind": "def",
+          "name": "AgentConfig",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.AgentConfig",
+          "line": 222
+        },
+        {
+          "kind": "structure",
+          "name": "JointState",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.JointState",
+          "line": 226
+        },
+        {
+          "kind": "def",
+          "name": "JointState.phase",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.JointState.phase",
+          "line": 230
+        },
+        {
+          "kind": "def",
+          "name": "JointState.localState",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.JointState.localState",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "setAgent",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.setAgent",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "setAgent_self",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.setAgent_self",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "setAgent_ne",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.setAgent_ne",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "initJointState",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.initJointState",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "totalDraw",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.totalDraw",
+          "line": 265
+        },
+        {
+          "kind": "def",
+          "name": "totalDrawCap",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.totalDrawCap",
+          "line": 270
+        },
+        {
+          "kind": "def",
+          "name": "totalSupply",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.totalSupply",
+          "line": 275
+        },
+        {
+          "kind": "inductive",
+          "name": "UpgradeAct",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.UpgradeAct",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "opsStep",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.opsStep",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "opsAdm",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.opsAdm",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "asyncProcess",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.asyncProcess",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "jointGuard",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.jointGuard",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "naiveAllow",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.naiveAllow",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "opsStep_preserves_K",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.opsStep_preserves_K",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "totalDraw_le_totalDrawCap",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.totalDraw_le_totalDrawCap",
+          "line": 341
+        },
+        {
+          "kind": "def",
+          "name": "i0",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.i0",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "i1",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.i1",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "fin2_cases",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fin2_cases",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "fin2_cases2",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fin2_cases2",
+          "line": 360
+        },
+        {
+          "kind": "def",
+          "name": "constComp",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.constComp",
+          "line": 371
+        },
+        {
+          "kind": "def",
+          "name": "constContract",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.constContract",
+          "line": 379
+        },
+        {
+          "kind": "def",
+          "name": "mkProfile",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.mkProfile",
+          "line": 401
+        },
+        {
+          "kind": "def",
+          "name": "cyclicModel",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.cyclicModel",
+          "line": 412
+        },
+        {
+          "kind": "def",
+          "name": "xCrit",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.xCrit",
+          "line": 427
+        },
+        {
+          "kind": "def",
+          "name": "xInit",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.xInit",
+          "line": 428
+        },
+        {
+          "kind": "def",
+          "name": "fixedPhaseProcess",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixedPhaseProcess",
+          "line": 431
+        },
+        {
+          "kind": "def",
+          "name": "fixedInitState",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixedInitState",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_pre_viable",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixed_pre_viable",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_post_viable",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixed_post_viable",
+          "line": 494
+        },
+        {
+          "kind": "def",
+          "name": "opsDummy",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.opsDummy",
+          "line": 552
+        },
+        {
+          "kind": "theorem",
+          "name": "naive_async_one_step_leaves_kernel",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.CyclicWitness.naive_async_one_step_leaves_kernel",
+          "line": 555
+        },
+        {
+          "kind": "theorem",
+          "name": "async_cycle_breaks_naive_upgrade",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.async_cycle_breaks_naive_upgrade",
+          "line": 602
+        },
+        {
+          "kind": "def",
+          "name": "dagAllow",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.dagAllow",
+          "line": 621
+        },
+        {
+          "kind": "def",
+          "name": "DAGClosed",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.DAGClosed",
+          "line": 629
+        },
+        {
+          "kind": "def",
+          "name": "DAGInv",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.DAGInv",
+          "line": 634
+        },
+        {
+          "kind": "structure",
+          "name": "DAGCouplingConditions",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.DAGCouplingConditions",
+          "line": 644
+        },
+        {
+          "kind": "theorem",
+          "name": "dagClosed_site_balanced",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.dagClosed_site_balanced",
+          "line": 662
+        },
+        {
+          "kind": "theorem",
+          "name": "dag_upgrades_async_safe",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe",
+          "line": 773
+        },
+        {
+          "kind": "def",
+          "name": "twoPhaseAllow",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.twoPhaseAllow",
+          "line": 880
+        },
+        {
+          "kind": "def",
+          "name": "EdgeConsistent",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.EdgeConsistent",
+          "line": 886
+        },
+        {
+          "kind": "def",
+          "name": "BridgeInv",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.BridgeInv",
+          "line": 890
+        },
+        {
+          "kind": "structure",
+          "name": "TwoPhaseBridgeConditions",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.TwoPhaseBridgeConditions",
+          "line": 899
+        },
+        {
+          "kind": "theorem",
+          "name": "clampProfile_clamp_bounds",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.clampProfile_clamp_bounds",
+          "line": 920
+        },
+        {
+          "kind": "theorem",
+          "name": "edgeConsistent_site_balanced",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.edgeConsistent_site_balanced",
+          "line": 929
+        },
+        {
+          "kind": "theorem",
+          "name": "two_phase_bridge_restores_all_interleavings_safe",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe",
+          "line": 1003
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclic_witness_restored_by_two_phase_bridge",
+          "qualified_name_hint": "OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge",
+          "line": 1137
+        }
+      ],
+      "declaration_counts": {
+        "def": 35,
+        "inductive": 2,
+        "structure": 5,
+        "theorem": 28
       },
       "textual_markers": {
         "sorry": [],
