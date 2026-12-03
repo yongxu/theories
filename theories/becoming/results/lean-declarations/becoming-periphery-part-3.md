@@ -11,6 +11,158 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 3
 
+<a id="module-723e6969af29"></a>
+
+<details>
+<summary>DPIAsDissipation.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean`
+
+Imports: `OperationalSpace.Base`, `OperationalSpace.WillemsDissipative`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L52) | 52 |
+| [OperationalSpace.DPIAsDissipation.pair_dist_trace_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L60) | 60 |
+| [OperationalSpace.DPIAsDissipation.within_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L70) | 70 |
+| [OperationalSpace.DPIAsDissipation.within_stays_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L79) | 79 |
+| [OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L105) | 105 |
+| [OperationalSpace.DPIAsDissipation.channel_dist_trace_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L113) | 113 |
+| [OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L121) | 121 |
+| [OperationalSpace.DPIAsDissipation.state_indistinguishable_stays_indistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L133) | 133 |
+| [OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L147) | 147 |
+| [OperationalSpace.DPIAsDissipation.contracting_summed_dist_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L179) | 179 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.DPIAsDissipation.pairStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L38) (L38)
+- `def` [OperationalSpace.DPIAsDissipation.allInputs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L42) (L42)
+- `def` [OperationalSpace.DPIAsDissipation.pairSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L46) (L46)
+- `def` [OperationalSpace.DPIAsDissipation.channelMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L94) (L94)
+- `def` [OperationalSpace.DPIAsDissipation.channelPairSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L98) (L98)
+- `def` [OperationalSpace.DPIAsDissipation.statePairSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L128) (L128)
+- `def` [OperationalSpace.DPIAsDissipation.contractingPairSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L166) (L166)
+
+</details>
+
+<a id="module-651ebcb47f41"></a>
+
+<details>
+<summary>DonskerVaradhan.lean — 38 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean`
+
+Imports: `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.Calculus.Deriv.Add`, `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Slope`, `Mathlib.Topology.Order.Basic`, `Mathlib.Order.Filter.AtTopBot.Basic`, `Mathlib.Tactic`, `FreeEnergyReals`, `GenerativeViability.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.DonskerVaradhan.isSimplexDist_of_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L69) | 69 |
+| [OperationalSpace.DonskerVaradhan.nonempty_of_isSimplexDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L74) | 74 |
+| [OperationalSpace.DonskerVaradhan.nonempty_of_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L83) | 83 |
+| [OperationalSpace.DonskerVaradhan.partitionFn_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L107) | 107 |
+| [OperationalSpace.DonskerVaradhan.tiltedLaw_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L117) | 117 |
+| [OperationalSpace.DonskerVaradhan.sum_tiltedLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L123) | 123 |
+| [OperationalSpace.DonskerVaradhan.tiltedLaw_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L131) | 131 |
+| [OperationalSpace.DonskerVaradhan.tiltedLaw_isSimplexDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L137) | 137 |
+| [OperationalSpace.DonskerVaradhan.dv_gap_eq_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L146) | 146 |
+| [OperationalSpace.DonskerVaradhan.dvObjective_le_riskSensitiveValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L177) | 177 |
+| [OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L192) | 192 |
+| [OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L213) | 213 |
+| [OperationalSpace.DonskerVaradhan.donsker_varadhan_isLUB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L221) | 221 |
+| [OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L233) | 233 |
+| [OperationalSpace.DonskerVaradhan.expected_le_riskSensitiveValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L244) | 244 |
+| [OperationalSpace.DonskerVaradhan.riskSensitiveValue_mono_theta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L257) | 257 |
+| [OperationalSpace.DonskerVaradhan.le_riskSensitiveValue_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L278) | 278 |
+| [OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L299) | 299 |
+| [OperationalSpace.DonskerVaradhan.riskSensitiveValue_sandwich_sup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L325) | 325 |
+| [OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L335) | 335 |
+| [OperationalSpace.DonskerVaradhan.partitionFn_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L358) | 358 |
+| [OperationalSpace.DonskerVaradhan.hasDerivAt_partitionFn_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L365) | 365 |
+| [OperationalSpace.DonskerVaradhan.hasDerivAt_log_partitionFn_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L380) | 380 |
+| [OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L391) | 391 |
+| [OperationalSpace.DonskerVaradhan.interpolation_strict_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L406) | 406 |
+| [OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L463) | 463 |
+| [OperationalSpace.DonskerVaradhan.listToFinset_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L492) | 492 |
+| [OperationalSpace.DonskerVaradhan.le_foldExtMin_of_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L499) | 499 |
+| [OperationalSpace.DonskerVaradhan.foldExtMax_eq_fin_sup'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L513) | 513 |
+| [OperationalSpace.DonskerVaradhan.foldExtMin_eq_fin_inf'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L529) | 529 |
+| [OperationalSpace.DonskerVaradhan.tendsto_finset_inf'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L544) | 544 |
+| [OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L562) | 562 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.DonskerVaradhan.IsSimplexDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L61) (L61)
+- `def` [OperationalSpace.DonskerVaradhan.IsFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L65) (L65)
+- `def` [OperationalSpace.DonskerVaradhan.partitionFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L88) (L88)
+- `def` [OperationalSpace.DonskerVaradhan.tiltedLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L92) (L92)
+- `def` [OperationalSpace.DonskerVaradhan.riskSensitiveValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L97) (L97)
+- `def` [OperationalSpace.DonskerVaradhan.dvObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean#L101) (L101)
+
+</details>
+
+<a id="module-aa9e3ab90760"></a>
+
+<details>
+<summary>ClassicalL2.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean`
+
+Imports: `OperationalSpace.Base`, `OperationalSpace.Classicality`, `ObservationalFidelity`, `Becoming.HandoffOptionEntry`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Models.ClassicalL2.real_eq_pos_sub_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L49) | 49 |
+| [OperationalSpace.Models.ClassicalL2.abs_eq_pos_add_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L55) | 55 |
+| [OperationalSpace.Models.ClassicalL2.classicalUnit_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L67) | 67 |
+| [OperationalSpace.Models.ClassicalL2.classical_baseNorm_eq_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L87) | 87 |
+| [OperationalSpace.Models.ClassicalL2.classical_isSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L111) | 111 |
+| [OperationalSpace.Models.ClassicalL2.stateToFinDist_finDistToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L136) | 136 |
+| [OperationalSpace.Models.ClassicalL2.finDistToState_stateToFinDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L141) | 141 |
+| [OperationalSpace.Models.ClassicalL2.classical_baseDist_eq_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L147) | 147 |
+| [OperationalSpace.Models.ClassicalL2.finKernelChannel_applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L179) | 179 |
+| [OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L188) | 188 |
+| [OperationalSpace.Models.ClassicalL2.vec_eq_sum_dirac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L214) | 214 |
+| [OperationalSpace.Models.ClassicalL2.linearMap_classical_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L228) | 228 |
+| [OperationalSpace.Models.ClassicalL2.l2_all_effects_joint_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L247) | 247 |
+| [OperationalSpace.Models.ClassicalL2.classicalReadoutInstrument_totalChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L320) | 320 |
+| [OperationalSpace.Models.ClassicalL2.l2_projective_instrument_nondisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L332) | 332 |
+| [OperationalSpace.Models.ClassicalL2.l2_bipartite_chsh_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L457) | 457 |
+| [OperationalSpace.Models.ClassicalL2.l2_universal_broadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L508) | 508 |
+| [OperationalSpace.Models.ClassicalL2.two_mul_max_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L554) | 554 |
+| [OperationalSpace.Models.ClassicalL2.two_mul_optSurplus_eq_baseNorm_add_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L560) | 560 |
+| [OperationalSpace.Models.ClassicalL2.optionValue_loss_eq_half_baseNorm_drop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L572) | 572 |
+| [OperationalSpace.Models.ClassicalL2.coarse_graining_optSurplus_le_via_baseNorm_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L587) | 587 |
+| [OperationalSpace.Models.ClassicalL2.nat_sub_cast_eq_max_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L596) | 596 |
+| [OperationalSpace.Models.ClassicalL2.handoffOptionEntry_netVec_baseNorm_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L608) | 608 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Models.ClassicalL2.classicalUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L61) (L61)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L73) (L73)
+- `def` [OperationalSpace.Models.ClassicalL2.finDistToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L123) (L123)
+- `def` [OperationalSpace.Models.ClassicalL2.stateToFinDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L130) (L130)
+- `def` [OperationalSpace.Models.ClassicalL2.finKernelChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L157) (L157)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalDiracVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L199) (L199)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalDiracState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L203) (L203)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalWeightForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L237) (L237)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalReadoutInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L298) (L298)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalMargLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L341) (L341)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalMargRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L354) (L354)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalProdState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L368) (L368)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalProdForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L387) (L387)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalBipartiteComposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L405) (L405)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalBroadcastChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L484) (L484)
+- `def` [OperationalSpace.Models.ClassicalL2.coarsePushChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L526) (L526)
+- `def` [OperationalSpace.Models.ClassicalL2.optSurplus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean#L550) (L550)
+
+</details>
+
 <a id="module-08557fbeffed"></a>
 
 <details>

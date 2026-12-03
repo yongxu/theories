@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2645,
-    "distinct_byte_contents": 2263,
+    "lean_paths": 2659,
+    "distinct_byte_contents": 2277,
     "byte_identical_duplicate_groups": 116,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1451
+      "working-source": 1465
     },
-    "working_named_theorem_lemma_occurrences": 46373,
-    "working_explicit_named_declaration_occurrences": 69885,
+    "working_named_theorem_lemma_occurrences": 46661,
+    "working_explicit_named_declaration_occurrences": 70340,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 586,
-      "becoming-periphery": 191,
+      "becoming-periphery": 203,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 179,
+      "core": 181,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -18113,6 +18113,69 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean",
+      "sha256": "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean",
+      "sha256": "23fb5293419ae2349882439f844737a38b4ce2ff282c5cda053d6a0767d55c43",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "sha256": "5028a3253bea75a8c3e764b93132c836391d91119c5955d1adc81125a4bf2aba",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/RenouNetwork.lean",
+      "sha256": "5109b40248673de16fd92d7a467b86abe1e2022c523c5e1eeb83bc9b3e2e5fb3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SituationalDiscrimination.lean",
+      "sha256": "17dca0d5f997faecfda3115ac6e7e096cd6f4374176c8a023a9705aa621c1818",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SpaceHierarchy.lean",
+      "sha256": "73d7d8910851fba6541bea00a556edc48d91e8dbc0bf829b74ab67b94cbabb21",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/HeadlineContracts.lean",
+      "sha256": "60891acb85707a5d00fc836a1334e9da649fe61a49bf1c819ed046ad3d2a0fae",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/CognitiveAttractorsCore.lean",
       "sha256": "bec22a0be4342d611aeff47f632827ffa4c039d4fc4ab77ad829e724bd41a2ee",
       "role": "working-source",
@@ -20462,6 +20525,87 @@
       "direct_documentation_links_from": [
         "theories/becoming/IMMANENT-CAUSAL-CHAIN.md",
         "theories/becoming/IMMANENT-CAUSAL-CHAIN.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/HeadlineContracts.lean",
+      "sha256": "758040c5ee76d4d26e3c977571faf5c7a9899ccf4be9afaf26c6c18bc9b0c9ed",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean",
+      "sha256": "3e806215030f71b6b4ef3cd072952a34b314fe44356d24fc7f3d7740c241ad98",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean",
+      "sha256": "50ab09d577edfcda8ffe8abd4d2705578a93179218c6e48bad048f004f935cb6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
+      "sha256": "b3b788d1c23e0b99f302ddc2cc7d1d9f28619ca385cd6719edb48eb627daf248",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean",
+      "sha256": "92e3fab67703f92c86f81f07a5033b170994dffdd1750e2bc7b4f664aeea2443",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean",
+      "sha256": "1a29f3fa41866dbd103f211fc26f2bb59e4347441f632b65b93b0733f48c71a4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
+      "sha256": "76b97b765e1bc6a55ee7127f342fc0201a54b721a05168cd4d0a060316a1b35b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.md",
+        "theories/becoming/INEVITABLE-LAWS-AND-LOSS.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -90088,6 +90232,156 @@
       },
       "print_axioms_commands": 0
     },
+    "17dca0d5f997faecfda3115ac6e7e096cd6f4374176c8a023a9705aa621c1818": {
+      "byte_size": 26542,
+      "line_count": 438,
+      "imports": [
+        "CausalSpaceProjection.ComplexNecessity",
+        "CausalSpaceProjection.RenouNetwork",
+        "CausalSpaceProjection.SpaceHierarchy",
+        "CausalSpaceProjection.ProjectionTaxonomy",
+        "FrontierB.PostQuantumUniversality",
+        "OperationalSpace.CommutingBroadcast",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "OperationalSituationSplit",
+          "qualified_name_hint": "CausalSpaceProjection.OperationalSituationSplit",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "operationalSplit_refutes_coarse_and_widening_separates",
+          "qualified_name_hint": "CausalSpaceProjection.operationalSplit_refutes_coarse_and_widening_separates",
+          "line": 72
+        },
+        {
+          "kind": "abbrev",
+          "name": "BinarySCM",
+          "qualified_name_hint": "CausalSpaceProjection.BinarySCM",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "scmPassiveJoint",
+          "qualified_name_hint": "CausalSpaceProjection.scmPassiveJoint",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "scmDoXFalseY",
+          "qualified_name_hint": "CausalSpaceProjection.scmDoXFalseY",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "scmYRespondsToX",
+          "qualified_name_hint": "CausalSpaceProjection.scmYRespondsToX",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "rung1ClassicalSplit",
+          "qualified_name_hint": "CausalSpaceProjection.rung1ClassicalSplit",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "rung1_passive_prefix_vs_causal_intervention",
+          "qualified_name_hint": "CausalSpaceProjection.rung1_passive_prefix_vs_causal_intervention",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "rung2_classical_vs_quantum_four_criteria",
+          "qualified_name_hint": "CausalSpaceProjection.rung2_classical_vs_quantum_four_criteria",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "realProductReadout",
+          "qualified_name_hint": "CausalSpaceProjection.realProductReadout",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "rung3RealLocalTomographySplit",
+          "qualified_name_hint": "CausalSpaceProjection.rung3RealLocalTomographySplit",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "rung3_real_vs_complex_quantum",
+          "qualified_name_hint": "CausalSpaceProjection.rung3_real_vs_complex_quantum",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "rung4_quantum_vs_postquantum_gpt",
+          "qualified_name_hint": "CausalSpaceProjection.rung4_quantum_vs_postquantum_gpt",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "rung5PureVsMixedSplit",
+          "qualified_name_hint": "CausalSpaceProjection.rung5PureVsMixedSplit",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "rung5_pure_wavefunction_vs_open_mixed",
+          "qualified_name_hint": "CausalSpaceProjection.rung5_pure_wavefunction_vs_open_mixed",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "xPinchApply",
+          "qualified_name_hint": "CausalSpaceProjection.xPinchApply",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardU_hermitian",
+          "qualified_name_hint": "CausalSpaceProjection.hadamardU_hermitian",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "xPinchApply_maxMixed",
+          "qualified_name_hint": "CausalSpaceProjection.xPinchApply_maxMixed",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "xPinchApply_ket0State",
+          "qualified_name_hint": "CausalSpaceProjection.xPinchApply_ket0State",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "rung6_isolated_basis_symmetry_vs_einselection",
+          "qualified_name_hint": "CausalSpaceProjection.rung6_isolated_basis_symmetry_vs_einselection",
+          "line": 384
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 8,
+        "structure": 1,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "17e241e3301af75312e9e921205a9905e85af5e2ba29bf9d38b1a0d523e694a7": {
       "byte_size": 11607,
       "line_count": 191,
@@ -96216,6 +96510,397 @@
         "def": 19,
         "inductive": 1,
         "theorem": 21
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1a29f3fa41866dbd103f211fc26f2bb59e4347441f632b65b93b0733f48c71a4": {
+      "byte_size": 29394,
+      "line_count": 666,
+      "imports": [
+        "QuantumOperatorLayer",
+        "OperationalSpace.Models.QuantumL3",
+        "Becoming.Kernel.Modal",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "Mathlib.Analysis.Fourier.ZMod",
+        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Algebra.QuadraticDiscriminant",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "expVal",
+          "qualified_name_hint": "InevitableLaws.expVal",
+          "line": 28
+        },
+        {
+          "kind": "def",
+          "name": "centeredOp",
+          "qualified_name_hint": "InevitableLaws.centeredOp",
+          "line": 30
+        },
+        {
+          "kind": "def",
+          "name": "obsVar",
+          "qualified_name_hint": "InevitableLaws.obsVar",
+          "line": 33
+        },
+        {
+          "kind": "def",
+          "name": "obsCov",
+          "qualified_name_hint": "InevitableLaws.obsCov",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "obsCommExp",
+          "qualified_name_hint": "InevitableLaws.obsCommExp",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "centeredOp_isHermitian",
+          "qualified_name_hint": "InevitableLaws.centeredOp_isHermitian",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "centeredOp_comm",
+          "qualified_name_hint": "InevitableLaws.centeredOp_comm",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "obsVar_nonneg",
+          "qualified_name_hint": "InevitableLaws.obsVar_nonneg",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_inner_flat",
+          "qualified_name_hint": "InevitableLaws.trace_inner_flat",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "frobenius_cauchy_schwarz",
+          "qualified_name_hint": "InevitableLaws.frobenius_cauchy_schwarz",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_density_reverse",
+          "qualified_name_hint": "InevitableLaws.trace_density_reverse",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "obsCommExp_real_zero",
+          "qualified_name_hint": "InevitableLaws.obsCommExp_real_zero",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "obsCommExp_norm",
+          "qualified_name_hint": "InevitableLaws.obsCommExp_norm",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "centered_trace_re_im",
+          "qualified_name_hint": "InevitableLaws.centered_trace_re_im",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "density_gram_trace",
+          "qualified_name_hint": "InevitableLaws.density_gram_trace",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "schrodinger_robertson_uncertainty",
+          "qualified_name_hint": "InevitableLaws.schrodinger_robertson_uncertainty",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "schrodinger_robertson_uncertainty_norm",
+          "qualified_name_hint": "InevitableLaws.schrodinger_robertson_uncertainty_norm",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "heisenberg_robertson_uncertainty",
+          "qualified_name_hint": "InevitableLaws.heisenberg_robertson_uncertainty",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "pauli_xy_uncertainty_saturated",
+          "qualified_name_hint": "InevitableLaws.pauli_xy_uncertainty_saturated",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "commuting_observables_zero_bound",
+          "qualified_name_hint": "InevitableLaws.commuting_observables_zero_bound",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "commuting_eigenstate_zero_variances",
+          "qualified_name_hint": "InevitableLaws.commuting_eigenstate_zero_variances",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "commutator_antiHermitian",
+          "qualified_name_hint": "InevitableLaws.commutator_antiHermitian",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "stdAddChar_conj",
+          "qualified_name_hint": "InevitableLaws.stdAddChar_conj",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod_dft_parseval",
+          "qualified_name_hint": "InevitableLaws.zmod_dft_parseval",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "dft",
+          "qualified_name_hint": "InevitableLaws.dft",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_succ_eq",
+          "qualified_name_hint": "InevitableLaws.dft_succ_eq",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_parseval",
+          "qualified_name_hint": "InevitableLaws.dft_parseval",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "finSupport",
+          "qualified_name_hint": "InevitableLaws.finSupport",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_support_norm_sq",
+          "qualified_name_hint": "InevitableLaws.sum_support_norm_sq",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_pointwise_bound",
+          "qualified_name_hint": "InevitableLaws.dft_pointwise_bound",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "donoho_stark_fourier_uncertainty",
+          "qualified_name_hint": "InevitableLaws.donoho_stark_fourier_uncertainty",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "donoho_stark_fourier_uncertainty_nat",
+          "qualified_name_hint": "InevitableLaws.donoho_stark_fourier_uncertainty_nat",
+          "line": 360
+        },
+        {
+          "kind": "def",
+          "name": "deltaZero",
+          "qualified_name_hint": "InevitableLaws.deltaZero",
+          "line": 365
+        },
+        {
+          "kind": "theorem",
+          "name": "dft_delta_saturates",
+          "qualified_name_hint": "InevitableLaws.dft_delta_saturates",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "binEnt",
+          "qualified_name_hint": "InevitableLaws.binEnt",
+          "line": 406
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_eq",
+          "qualified_name_hint": "InevitableLaws.binEnt_eq",
+          "line": 407
+        },
+        {
+          "kind": "def",
+          "name": "entGap",
+          "qualified_name_hint": "InevitableLaws.entGap",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "entGapDeriv",
+          "qualified_name_hint": "InevitableLaws.entGapDeriv",
+          "line": 410
+        },
+        {
+          "kind": "theorem",
+          "name": "entGap_hasDerivAt",
+          "qualified_name_hint": "InevitableLaws.entGap_hasDerivAt",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "entGapDeriv_hasDerivAt",
+          "qualified_name_hint": "InevitableLaws.entGapDeriv_hasDerivAt",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "entGapDeriv_concave",
+          "qualified_name_hint": "InevitableLaws.entGapDeriv_concave",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "entGap_nonneg",
+          "qualified_name_hint": "InevitableLaws.entGap_nonneg",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_ge_quad_log2",
+          "qualified_name_hint": "InevitableLaws.binEnt_ge_quad_log2",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "qubit_offdiag_norm_sq_le",
+          "qualified_name_hint": "InevitableLaws.qubit_offdiag_norm_sq_le",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "qubit_bloch_ball",
+          "qualified_name_hint": "InevitableLaws.qubit_bloch_ball",
+          "line": 545
+        },
+        {
+          "kind": "theorem",
+          "name": "ket0_measurement_probabilities",
+          "qualified_name_hint": "InevitableLaws.ket0_measurement_probabilities",
+          "line": 561
+        },
+        {
+          "kind": "theorem",
+          "name": "plus_measurement_probabilities",
+          "qualified_name_hint": "InevitableLaws.plus_measurement_probabilities",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_zero",
+          "qualified_name_hint": "InevitableLaws.binEnt_zero",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_one",
+          "qualified_name_hint": "InevitableLaws.binEnt_one",
+          "line": 578
+        },
+        {
+          "kind": "theorem",
+          "name": "binEnt_half",
+          "qualified_name_hint": "InevitableLaws.binEnt_half",
+          "line": 580
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_qubit_entropic_uncertainty",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty",
+          "line": 584
+        },
+        {
+          "kind": "abbrev",
+          "name": "ketPlusState",
+          "qualified_name_hint": "InevitableLaws.ketPlusState",
+          "line": 603
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_ket0_saturated",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_ket0_saturated",
+          "line": 605
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_ketPlus_saturated",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_ketPlus_saturated",
+          "line": 611
+        },
+        {
+          "kind": "theorem",
+          "name": "maassen_uffink_operational",
+          "qualified_name_hint": "InevitableLaws.maassen_uffink_operational",
+          "line": 618
+        },
+        {
+          "kind": "theorem",
+          "name": "pointer_decoherence_z_entropy",
+          "qualified_name_hint": "InevitableLaws.pointer_decoherence_z_entropy",
+          "line": 627
+        },
+        {
+          "kind": "def",
+          "name": "DimensionlessUncertaintyLaw",
+          "qualified_name_hint": "InevitableLaws.DimensionlessUncertaintyLaw",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionless_uncertainty_law",
+          "qualified_name_hint": "InevitableLaws.dimensionless_uncertainty_law",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionless_uncertainty_paramIndep",
+          "qualified_name_hint": "InevitableLaws.dimensionless_uncertainty_paramIndep",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "hbar_scale_firewall",
+          "qualified_name_hint": "InevitableLaws.hbar_scale_firewall",
+          "line": 658
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 12,
+        "theorem": 47
       },
       "textual_markers": {
         "sorry": [],
@@ -125969,6 +126654,566 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "23fb5293419ae2349882439f844737a38b4ce2ff282c5cda053d6a0767d55c43": {
+      "byte_size": 38567,
+      "line_count": 787,
+      "imports": [
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "Mathlib.Data.Sym.Card"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "realRotGen",
+          "qualified_name_hint": "CausalSpaceProjection.realRotGen",
+          "line": 18
+        },
+        {
+          "kind": "theorem",
+          "name": "realRotGen_skew",
+          "qualified_name_hint": "CausalSpaceProjection.realRotGen_skew",
+          "line": 20
+        },
+        {
+          "kind": "theorem",
+          "name": "realRotGen_sq",
+          "qualified_name_hint": "CausalSpaceProjection.realRotGen_sq",
+          "line": 24
+        },
+        {
+          "kind": "theorem",
+          "name": "realRotGen_no_real_eigenvalue",
+          "qualified_name_hint": "CausalSpaceProjection.realRotGen_no_real_eigenvalue",
+          "line": 28
+        },
+        {
+          "kind": "def",
+          "name": "realRot2D",
+          "qualified_name_hint": "CausalSpaceProjection.realRot2D",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "realRot2D_orthogonal",
+          "qualified_name_hint": "CausalSpaceProjection.realRot2D_orthogonal",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "realRot2D_add",
+          "qualified_name_hint": "CausalSpaceProjection.realRot2D_add",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "complex_generator_observable_bijection",
+          "qualified_name_hint": "CausalSpaceProjection.complex_generator_observable_bijection",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "qubitPhaseUnitary",
+          "qualified_name_hint": "CausalSpaceProjection.qubitPhaseUnitary",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "qubitPhaseUnitary_isUnitary",
+          "qualified_name_hint": "CausalSpaceProjection.qubitPhaseUnitary_isUnitary",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "qubitPhaseUnitary_continuous",
+          "qualified_name_hint": "CausalSpaceProjection.qubitPhaseUnitary_continuous",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "qubitPhaseUnitary_add",
+          "qualified_name_hint": "CausalSpaceProjection.qubitPhaseUnitary_add",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "realSymSubmodule",
+          "qualified_name_hint": "CausalSpaceProjection.realSymSubmodule",
+          "line": 90
+        },
+        {
+          "kind": "abbrev",
+          "name": "RealSymMat",
+          "qualified_name_hint": "CausalSpaceProjection.RealSymMat",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "RealIsPosSemidef",
+          "qualified_name_hint": "CausalSpaceProjection.RealIsPosSemidef",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "real_gram_psd",
+          "qualified_name_hint": "CausalSpaceProjection.real_gram_psd",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "real_psd_smul",
+          "qualified_name_hint": "CausalSpaceProjection.real_psd_smul",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "realQuantumBaseNormSpace",
+          "qualified_name_hint": "CausalSpaceProjection.realQuantumBaseNormSpace",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "realifyMat",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyMat_injective",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat_injective",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyMat_mul",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat_mul",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyMat_conjTranspose",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat_conjTranspose",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyMat_trace",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat_trace",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyMat_one",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat_one",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyMat_sub",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat_sub",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyMat_preserves_psd",
+          "qualified_name_hint": "CausalSpaceProjection.realifyMat_preserves_psd",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "realifyState",
+          "qualified_name_hint": "CausalSpaceProjection.realifyState",
+          "line": 193
+        },
+        {
+          "kind": "abbrev",
+          "name": "realifyEffect",
+          "qualified_name_hint": "CausalSpaceProjection.realifyEffect",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyEffect_valid",
+          "qualified_name_hint": "CausalSpaceProjection.realifyEffect_valid",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "realifyUnitary_orthogonal",
+          "qualified_name_hint": "CausalSpaceProjection.realifyUnitary_orthogonal",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "single_system_real_reproduces_complex",
+          "qualified_name_hint": "CausalSpaceProjection.single_system_real_reproduces_complex",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "single_system_real_probability_bounds",
+          "qualified_name_hint": "CausalSpaceProjection.single_system_real_probability_bounds",
+          "line": 230
+        },
+        {
+          "kind": "def",
+          "name": "realSymDim",
+          "qualified_name_hint": "CausalSpaceProjection.realSymDim",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "complexHermDim",
+          "qualified_name_hint": "CausalSpaceProjection.complexHermDim",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "quatHermDim",
+          "qualified_name_hint": "CausalSpaceProjection.quatHermDim",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "realSymCoordinates",
+          "qualified_name_hint": "CausalSpaceProjection.realSymCoordinates",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_realSymMat",
+          "qualified_name_hint": "CausalSpaceProjection.finrank_realSymMat",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "complexHermCoordinates",
+          "qualified_name_hint": "CausalSpaceProjection.complexHermCoordinates",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "finrank_complexHermMat",
+          "qualified_name_hint": "CausalSpaceProjection.finrank_complexHermMat",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "realSymDim_strict_excess",
+          "qualified_name_hint": "CausalSpaceProjection.realSymDim_strict_excess",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "complexHermDim_exact_product",
+          "qualified_name_hint": "CausalSpaceProjection.complexHermDim_exact_product",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "quatHermDim_strict_deficit",
+          "qualified_name_hint": "CausalSpaceProjection.quatHermDim_strict_deficit",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "complex_unique_local_tomography_dim",
+          "qualified_name_hint": "CausalSpaceProjection.complex_unique_local_tomography_dim",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "linearProbe_single_zero",
+          "qualified_name_hint": "CausalSpaceProjection.linearProbe_single_zero",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "complex_local_tomography_holds",
+          "qualified_name_hint": "CausalSpaceProjection.complex_local_tomography_holds",
+          "line": 359
+        },
+        {
+          "kind": "def",
+          "name": "realSigmaYTensorSigmaY",
+          "qualified_name_hint": "CausalSpaceProjection.realSigmaYTensorSigmaY",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "realSigmaYTensorSigmaY_symm",
+          "qualified_name_hint": "CausalSpaceProjection.realSigmaYTensorSigmaY_symm",
+          "line": 393
+        },
+        {
+          "kind": "theorem",
+          "name": "realSigmaYTensorSigmaY_sq",
+          "qualified_name_hint": "CausalSpaceProjection.realSigmaYTensorSigmaY_sq",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "realSigmaYTensorSigmaY_trace",
+          "qualified_name_hint": "CausalSpaceProjection.realSigmaYTensorSigmaY_trace",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "realBlindStatePlus",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStatePlus",
+          "line": 410
+        },
+        {
+          "kind": "def",
+          "name": "realBlindStateMinus",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStateMinus",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "real_one_add_involution_psd",
+          "qualified_name_hint": "CausalSpaceProjection.real_one_add_involution_psd",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindStates_valid",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStates_valid",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindStates_global_separation",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStates_global_separation",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindStates_ne",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStates_ne",
+          "line": 443
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindStates_product_blind",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStates_product_blind",
+          "line": 449
+        },
+        {
+          "kind": "theorem",
+          "name": "real_local_tomography_fails_sigmaY_witness",
+          "qualified_name_hint": "CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness",
+          "line": 462
+        },
+        {
+          "kind": "abbrev",
+          "name": "complexifyReal",
+          "qualified_name_hint": "CausalSpaceProjection.complexifyReal",
+          "line": 480
+        },
+        {
+          "kind": "theorem",
+          "name": "complexifyReal_injective",
+          "qualified_name_hint": "CausalSpaceProjection.complexifyReal_injective",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "complexifyReal_trace",
+          "qualified_name_hint": "CausalSpaceProjection.complexifyReal_trace",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "complexifyReal_transpose",
+          "qualified_name_hint": "CausalSpaceProjection.complexifyReal_transpose",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "complexifyReal_kronecker",
+          "qualified_name_hint": "CausalSpaceProjection.complexifyReal_kronecker",
+          "line": 496
+        },
+        {
+          "kind": "theorem",
+          "name": "real_psd_of_complexify",
+          "qualified_name_hint": "CausalSpaceProjection.real_psd_of_complexify",
+          "line": 502
+        },
+        {
+          "kind": "def",
+          "name": "realBellPhiPlus",
+          "qualified_name_hint": "CausalSpaceProjection.realBellPhiPlus",
+          "line": 509
+        },
+        {
+          "kind": "def",
+          "name": "realChshA₀",
+          "qualified_name_hint": "CausalSpaceProjection.realChshA₀",
+          "line": 512
+        },
+        {
+          "kind": "def",
+          "name": "realChshA₁",
+          "qualified_name_hint": "CausalSpaceProjection.realChshA₁",
+          "line": 513
+        },
+        {
+          "kind": "def",
+          "name": "realChshB₀",
+          "qualified_name_hint": "CausalSpaceProjection.realChshB₀",
+          "line": 514
+        },
+        {
+          "kind": "def",
+          "name": "realChshB₁",
+          "qualified_name_hint": "CausalSpaceProjection.realChshB₁",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "realBellPhiPlus_complexify",
+          "qualified_name_hint": "CausalSpaceProjection.realBellPhiPlus_complexify",
+          "line": 517
+        },
+        {
+          "kind": "theorem",
+          "name": "realBellPhiPlus_valid",
+          "qualified_name_hint": "CausalSpaceProjection.realBellPhiPlus_valid",
+          "line": 523
+        },
+        {
+          "kind": "theorem",
+          "name": "realBellPhiPlus_pure",
+          "qualified_name_hint": "CausalSpaceProjection.realBellPhiPlus_pure",
+          "line": 530
+        },
+        {
+          "kind": "theorem",
+          "name": "realChsh_complexify",
+          "qualified_name_hint": "CausalSpaceProjection.realChsh_complexify",
+          "line": 540
+        },
+        {
+          "kind": "def",
+          "name": "RealSymmetricInvolution",
+          "qualified_name_hint": "CausalSpaceProjection.RealSymmetricInvolution",
+          "line": 547
+        },
+        {
+          "kind": "theorem",
+          "name": "realChsh_involutions",
+          "qualified_name_hint": "CausalSpaceProjection.realChsh_involutions",
+          "line": 550
+        },
+        {
+          "kind": "theorem",
+          "name": "single_source_chsh_real_attains_tsirelson",
+          "qualified_name_hint": "CausalSpaceProjection.single_source_chsh_real_attains_tsirelson",
+          "line": 563
+        },
+        {
+          "kind": "theorem",
+          "name": "isPosSemidef_le_trace_add_one_mul_one",
+          "qualified_name_hint": "CausalSpaceProjection.isPosSemidef_le_trace_add_one_mul_one",
+          "line": 578
+        },
+        {
+          "kind": "theorem",
+          "name": "positive_matrix_effect_rescaling",
+          "qualified_name_hint": "CausalSpaceProjection.positive_matrix_effect_rescaling",
+          "line": 613
+        },
+        {
+          "kind": "theorem",
+          "name": "complex_local_tomography_holds_effects",
+          "qualified_name_hint": "CausalSpaceProjection.complex_local_tomography_holds_effects",
+          "line": 631
+        },
+        {
+          "kind": "def",
+          "name": "realBlindPOVMPlus",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindPOVMPlus",
+          "line": 673
+        },
+        {
+          "kind": "def",
+          "name": "realBlindPOVMMinus",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindPOVMMinus",
+          "line": 674
+        },
+        {
+          "kind": "def",
+          "name": "realBlindStatePlusState",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStatePlusState",
+          "line": 676
+        },
+        {
+          "kind": "def",
+          "name": "realBlindStateMinusState",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStateMinusState",
+          "line": 681
+        },
+        {
+          "kind": "theorem",
+          "name": "real_gram_trace_nonneg",
+          "qualified_name_hint": "CausalSpaceProjection.real_gram_trace_nonneg",
+          "line": 687
+        },
+        {
+          "kind": "theorem",
+          "name": "real_half_involution_gram",
+          "qualified_name_hint": "CausalSpaceProjection.real_half_involution_gram",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindPOVM_gram",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindPOVM_gram",
+          "line": 713
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindPOVM_sum",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindPOVM_sum",
+          "line": 721
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindPOVM_trace_nonneg",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindPOVM_trace_nonneg",
+          "line": 727
+        },
+        {
+          "kind": "def",
+          "name": "realBlindEffectPlus",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindEffectPlus",
+          "line": 736
+        },
+        {
+          "kind": "theorem",
+          "name": "realBlindStates_povm_and_baseDist_one",
+          "qualified_name_hint": "CausalSpaceProjection.realBlindStates_povm_and_baseDist_one",
+          "line": 755
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 27,
+        "theorem": 59
       },
       "textual_markers": {
         "sorry": [],
@@ -186437,6 +187682,161 @@
       },
       "print_axioms_commands": 0
     },
+    "3e806215030f71b6b4ef3cd072952a34b314fe44356d24fc7f3d7740c241ad98": {
+      "byte_size": 17649,
+      "line_count": 344,
+      "imports": [
+        "InevitableLaws.WaveParticleComplementarity",
+        "InevitableLaws.UncertaintyAndFourier",
+        "InevitableLaws.PlanckQuantizationAndRadiation",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "InevitableLaws.PrimesAndArithmeticIncompatibility",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "observation_exact_classifier_iff_not_situational",
+          "qualified_name_hint": "InevitableLaws.observation_exact_classifier_iff_not_situational",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "cz_purified_bell_action",
+          "qualified_name_hint": "InevitableLaws.cz_purified_bell_action",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "cz_purified_records_situational_split",
+          "qualified_name_hint": "InevitableLaws.cz_purified_records_situational_split",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "z_readout_situational_for_x_outcome",
+          "qualified_name_hint": "InevitableLaws.z_readout_situational_for_x_outcome",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "simplexMeanEnergy3",
+          "qualified_name_hint": "InevitableLaws.simplexMeanEnergy3",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "simplexShannonEnt3",
+          "qualified_name_hint": "InevitableLaws.simplexShannonEnt3",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "mean_energy_readout_situational_for_entropy",
+          "qualified_name_hint": "InevitableLaws.mean_energy_readout_situational_for_entropy",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "null_readout_situational_for_metric_shift",
+          "qualified_name_hint": "InevitableLaws.null_readout_situational_for_metric_shift",
+          "line": 168
+        },
+        {
+          "kind": "structure",
+          "name": "EmpiricalScaleAssignment",
+          "qualified_name_hint": "InevitableLaws.EmpiricalScaleAssignment",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "DimensionlessCoreLaws",
+          "qualified_name_hint": "InevitableLaws.DimensionlessCoreLaws",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionlessCoreLaws_hold",
+          "qualified_name_hint": "InevitableLaws.dimensionlessCoreLaws_hold",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_scales_firewall",
+          "qualified_name_hint": "InevitableLaws.empirical_scales_firewall",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "ValidReducedStateLaw",
+          "qualified_name_hint": "InevitableLaws.ValidReducedStateLaw",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "validReducedStateLaw_hold",
+          "qualified_name_hint": "InevitableLaws.validReducedStateLaw_hold",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_dimension_and_preparation_firewall",
+          "qualified_name_hint": "InevitableLaws.empirical_dimension_and_preparation_firewall",
+          "line": 242
+        },
+        {
+          "kind": "structure",
+          "name": "InevitableLawsSystem",
+          "qualified_name_hint": "InevitableLaws.InevitableLawsSystem",
+          "line": 271
+        },
+        {
+          "kind": "structure",
+          "name": "InevitableLawsDomainLaws",
+          "qualified_name_hint": "InevitableLaws.InevitableLawsDomainLaws",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "inevitableLawsDomainLaws_hold",
+          "qualified_name_hint": "InevitableLaws.inevitableLawsDomainLaws_hold",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "inevitableLawsWitness",
+          "qualified_name_hint": "InevitableLaws.inevitableLawsWitness",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "inevitable_laws_firewall_not_entails",
+          "qualified_name_hint": "InevitableLaws.inevitable_laws_firewall_not_entails",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "inevitable_laws_cannot_entail_evaluative_target",
+          "qualified_name_hint": "InevitableLaws.inevitable_laws_cannot_entail_evaluative_target",
+          "line": 335
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 3,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "3ea7f47939dbe9136f4594f2f13c093eed23ad8a8509aa7abbda679d9b4f4930": {
       "byte_size": 28127,
       "line_count": 491,
@@ -242507,6 +243907,209 @@
       },
       "print_axioms_commands": 0
     },
+    "5028a3253bea75a8c3e764b93132c836391d91119c5955d1adc81125a4bf2aba": {
+      "byte_size": 27460,
+      "line_count": 479,
+      "imports": [
+        "OperationalSpace.Base",
+        "OperationalSpace.Models.QuantumL3",
+        "LayerJoins.Dephasing",
+        "CausalFlowPhysics",
+        "ProjectionAudit",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "stage1_unitary_projection_zero_loss",
+          "qualified_name_hint": "CausalSpaceProjection.stage1_unitary_projection_zero_loss",
+          "line": 23
+        },
+        {
+          "kind": "def",
+          "name": "mixedPair",
+          "qualified_name_hint": "CausalSpaceProjection.mixedPair",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "stage2_partial_trace_collapses_distinguishability",
+          "qualified_name_hint": "CausalSpaceProjection.stage2_partial_trace_collapses_distinguishability",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "stage2_partial_trace_lossy_and_entropy_accounting",
+          "qualified_name_hint": "CausalSpaceProjection.stage2_partial_trace_lossy_and_entropy_accounting",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "ketMinusState",
+          "qualified_name_hint": "CausalSpaceProjection.ketMinusState",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "stage3_pinching_idempotent_and_classical",
+          "qualified_name_hint": "CausalSpaceProjection.stage3_pinching_idempotent_and_classical",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "stage3_orthogonal_phase_collision",
+          "qualified_name_hint": "CausalSpaceProjection.stage3_orthogonal_phase_collision",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "stage3_biased_records_not_idempotent",
+          "qualified_name_hint": "CausalSpaceProjection.stage3_biased_records_not_idempotent",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "stage3_orthogonal_records_classical_interface",
+          "qualified_name_hint": "CausalSpaceProjection.stage3_orthogonal_records_classical_interface",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "ludersConditionedState",
+          "qualified_name_hint": "CausalSpaceProjection.ludersConditionedState",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "projective_born_one_iff_supported",
+          "qualified_name_hint": "CausalSpaceProjection.projective_born_one_iff_supported",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "stage4_luders_distance_and_coincidence",
+          "qualified_name_hint": "CausalSpaceProjection.stage4_luders_distance_and_coincidence",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "pauliZ_plus_born",
+          "qualified_name_hint": "CausalSpaceProjection.pauliZ_plus_born",
+          "line": 289
+        },
+        {
+          "kind": "def",
+          "name": "plusZBranch",
+          "qualified_name_hint": "CausalSpaceProjection.plusZBranch",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "plusZBranch_eq",
+          "qualified_name_hint": "CausalSpaceProjection.plusZBranch_eq",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "stage4_strictly_separated_from_stage3_decoherence",
+          "qualified_name_hint": "CausalSpaceProjection.stage4_strictly_separated_from_stage3_decoherence",
+          "line": 323
+        },
+        {
+          "kind": "abbrev",
+          "name": "MeasurementInterpretation",
+          "qualified_name_hint": "CausalSpaceProjection.MeasurementInterpretation",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "MeasurementInterpretation.collapse",
+          "qualified_name_hint": "CausalSpaceProjection.MeasurementInterpretation.collapse",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "MeasurementInterpretation.everett",
+          "qualified_name_hint": "CausalSpaceProjection.MeasurementInterpretation.everett",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "MeasurementInterpretation.hiddenVariable",
+          "qualified_name_hint": "CausalSpaceProjection.MeasurementInterpretation.hiddenVariable",
+          "line": 367
+        },
+        {
+          "kind": "def",
+          "name": "OperationalMeasurementLaw",
+          "qualified_name_hint": "CausalSpaceProjection.OperationalMeasurementLaw",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "operationalMeasurementLaw_holds",
+          "qualified_name_hint": "CausalSpaceProjection.operationalMeasurementLaw_holds",
+          "line": 380
+        },
+        {
+          "kind": "theorem",
+          "name": "stage4_measurement_interpretation_firewall",
+          "qualified_name_hint": "CausalSpaceProjection.stage4_measurement_interpretation_firewall",
+          "line": 390
+        },
+        {
+          "kind": "structure",
+          "name": "CWSystem",
+          "qualified_name_hint": "CausalSpaceProjection.CWSystem",
+          "line": 404
+        },
+        {
+          "kind": "def",
+          "name": "CWSystem.zeroFieldMean",
+          "qualified_name_hint": "CausalSpaceProjection.CWSystem.zeroFieldMean",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "CWSystem.centralMode",
+          "qualified_name_hint": "CausalSpaceProjection.CWSystem.centralMode",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "stage5_macro_mean_projection_hides_bimodal_peaks",
+          "qualified_name_hint": "CausalSpaceProjection.stage5_macro_mean_projection_hides_bimodal_peaks",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "stage5_unified_two_projection_bridge",
+          "qualified_name_hint": "CausalSpaceProjection.stage5_unified_two_projection_bridge",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "stage5_bell_release_verbal_ceiling",
+          "qualified_name_hint": "CausalSpaceProjection.stage5_bell_release_verbal_ceiling",
+          "line": 464
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 10,
+        "structure": 1,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "505da707b73b22de02a06e8a1e3c3d3edbb0f06742d184ec30fae0991f6ff585": {
       "byte_size": 163863,
       "line_count": 2788,
@@ -244871,6 +246474,229 @@
       },
       "print_axioms_commands": 0
     },
+    "50ab09d577edfcda8ffe8abd4d2705578a93179218c6e48bad048f004f935cb6": {
+      "byte_size": 16428,
+      "line_count": 335,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "QuantumOperatorLayer"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "cubeVolume",
+          "qualified_name_hint": "InevitableLaws.cubeVolume",
+          "line": 21
+        },
+        {
+          "kind": "def",
+          "name": "cubeBoundaryArea",
+          "qualified_name_hint": "InevitableLaws.cubeBoundaryArea",
+          "line": 24
+        },
+        {
+          "kind": "def",
+          "name": "boundaryBellEntropy",
+          "qualified_name_hint": "InevitableLaws.boundaryBellEntropy",
+          "line": 26
+        },
+        {
+          "kind": "theorem",
+          "name": "boundary_bell_pair_entropy",
+          "qualified_name_hint": "InevitableLaws.boundary_bell_pair_entropy",
+          "line": 28
+        },
+        {
+          "kind": "structure",
+          "name": "ExteriorRegister",
+          "qualified_name_hint": "InevitableLaws.ExteriorRegister",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "boundaryBellRegister",
+          "qualified_name_hint": "InevitableLaws.boundaryBellRegister",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "boundary_bell_register_entropy",
+          "qualified_name_hint": "InevitableLaws.boundary_bell_register_entropy",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_area_law_scales_below_volume",
+          "qualified_name_hint": "InevitableLaws.horizon_area_law_scales_below_volume",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_crossing_positive_entropy_production",
+          "qualified_name_hint": "InevitableLaws.horizon_crossing_positive_entropy_production",
+          "line": 85
+        },
+        {
+          "kind": "abbrev",
+          "name": "SpacetimeTensor",
+          "qualified_name_hint": "InevitableLaws.SpacetimeTensor",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiEta",
+          "qualified_name_hint": "InevitableLaws.minkowskiEta",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "IsNullVector",
+          "qualified_name_hint": "InevitableLaws.IsNullVector",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "null_cone_vanishing_iff_proportional_eta",
+          "qualified_name_hint": "InevitableLaws.null_cone_vanishing_iff_proportional_eta",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "T_unruh",
+          "qualified_name_hint": "InevitableLaws.T_unruh",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "deltaQ",
+          "qualified_name_hint": "InevitableLaws.deltaQ",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "deltaS",
+          "qualified_name_hint": "InevitableLaws.deltaS",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "jacobson_clausius_iff_einstein_form",
+          "qualified_name_hint": "InevitableLaws.jacobson_clausius_iff_einstein_form",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiTrace",
+          "qualified_name_hint": "InevitableLaws.minkowskiTrace",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiTrace_eta",
+          "qualified_name_hint": "InevitableLaws.minkowskiTrace_eta",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "einsteinTensor",
+          "qualified_name_hint": "InevitableLaws.einsteinTensor",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "horizonNewtonConstant",
+          "qualified_name_hint": "InevitableLaws.horizonNewtonConstant",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "jacobson_bianchi_fixes_newton_constant",
+          "qualified_name_hint": "InevitableLaws.jacobson_bianchi_fixes_newton_constant",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "planckLength",
+          "qualified_name_hint": "InevitableLaws.planckLength",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "locEnergyMin",
+          "qualified_name_hint": "InevitableLaws.locEnergyMin",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRadius",
+          "qualified_name_hint": "InevitableLaws.schwarzschildRadius",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_length_localization_wall",
+          "qualified_name_hint": "InevitableLaws.planck_length_localization_wall",
+          "line": 222
+        },
+        {
+          "kind": "abbrev",
+          "name": "MicroSpacetimeModel",
+          "qualified_name_hint": "InevitableLaws.MicroSpacetimeModel",
+          "line": 241
+        },
+        {
+          "kind": "abbrev",
+          "name": "PositiveHorizonScale",
+          "qualified_name_hint": "InevitableLaws.PositiveHorizonScale",
+          "line": 243
+        },
+        {
+          "kind": "structure",
+          "name": "HorizonParameters",
+          "qualified_name_hint": "InevitableLaws.HorizonParameters",
+          "line": 245
+        },
+        {
+          "kind": "structure",
+          "name": "SemiclassicalHorizonLaws",
+          "qualified_name_hint": "InevitableLaws.SemiclassicalHorizonLaws",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "semiclassical_horizon_laws_hold",
+          "qualified_name_hint": "InevitableLaws.semiclassical_horizon_laws_hold",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "semiclassical_horizon_cannot_entail",
+          "qualified_name_hint": "InevitableLaws.semiclassical_horizon_cannot_entail",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_gravity_open_boundary_firewall",
+          "qualified_name_hint": "InevitableLaws.quantum_gravity_open_boundary_firewall",
+          "line": 310
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 15,
+        "structure": 3,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "50b891a9e3918e9b54f15144d01c9cd16aca4d7688abe93423f855e466cd0d1c": {
       "byte_size": 116917,
       "line_count": 2016,
@@ -246256,6 +248082,453 @@
       "declaration_counts": {
         "def": 8,
         "theorem": 32
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5109b40248673de16fd92d7a467b86abe1e2022c523c5e1eeb83bc9b3e2e5fb3": {
+      "byte_size": 42687,
+      "line_count": 802,
+      "imports": [
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.Tactic.Module",
+        "Mathlib.Tactic.NoncommRing"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "renouSignZ",
+          "qualified_name_hint": "CausalSpaceProjection.renouSignZ",
+          "line": 16
+        },
+        {
+          "kind": "def",
+          "name": "renouSignX",
+          "qualified_name_hint": "CausalSpaceProjection.renouSignX",
+          "line": 17
+        },
+        {
+          "kind": "def",
+          "name": "renouSignY",
+          "qualified_name_hint": "CausalSpaceProjection.renouSignY",
+          "line": 18
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_sign_table",
+          "qualified_name_hint": "CausalSpaceProjection.renou_sign_table",
+          "line": 20
+        },
+        {
+          "kind": "abbrev",
+          "name": "Op",
+          "qualified_name_hint": "CausalSpaceProjection.Op",
+          "line": 25
+        },
+        {
+          "kind": "structure",
+          "name": "NetworkModel",
+          "qualified_name_hint": "CausalSpaceProjection.NetworkModel",
+          "line": 30
+        },
+        {
+          "kind": "abbrev",
+          "name": "RealNetworkModel",
+          "qualified_name_hint": "CausalSpaceProjection.RealNetworkModel",
+          "line": 48
+        },
+        {
+          "kind": "abbrev",
+          "name": "ComplexNetworkModel",
+          "qualified_name_hint": "CausalSpaceProjection.ComplexNetworkModel",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceB_real",
+          "qualified_name_hint": "CausalSpaceProjection.partialTraceB_real",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceA_real",
+          "qualified_name_hint": "CausalSpaceProjection.partialTraceA_real",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "postBobState",
+          "qualified_name_hint": "CausalSpaceProjection.postBobState",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "postBobState_sum",
+          "qualified_name_hint": "CausalSpaceProjection.postBobState_sum",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "postBobState_posSemidef",
+          "qualified_name_hint": "CausalSpaceProjection.postBobState_posSemidef",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_marginal_traces",
+          "qualified_name_hint": "CausalSpaceProjection.renou_marginal_traces",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "renouScale",
+          "qualified_name_hint": "CausalSpaceProjection.renouScale",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "renouScale_sq",
+          "qualified_name_hint": "CausalSpaceProjection.renouScale_sq",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "renouScale_pos",
+          "qualified_name_hint": "CausalSpaceProjection.renouScale_pos",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "chshOp",
+          "qualified_name_hint": "CausalSpaceProjection.chshOp",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "leftLift",
+          "qualified_name_hint": "CausalSpaceProjection.leftLift",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "rightLift",
+          "qualified_name_hint": "CausalSpaceProjection.rightLift",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "lift_cross",
+          "qualified_name_hint": "CausalSpaceProjection.lift_cross",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "renouSign",
+          "qualified_name_hint": "CausalSpaceProjection.renouSign",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "renouSign_square",
+          "qualified_name_hint": "CausalSpaceProjection.renouSign_square",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "signedAlice",
+          "qualified_name_hint": "CausalSpaceProjection.signedAlice",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "renouPair",
+          "qualified_name_hint": "CausalSpaceProjection.renouPair",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "renouBlockOp",
+          "qualified_name_hint": "CausalSpaceProjection.renouBlockOp",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "renouScore",
+          "qualified_name_hint": "CausalSpaceProjection.renouScore",
+          "line": 140
+        },
+        {
+          "kind": "abbrev",
+          "name": "renouRealScore",
+          "qualified_name_hint": "CausalSpaceProjection.renouRealScore",
+          "line": 143
+        },
+        {
+          "kind": "abbrev",
+          "name": "renouComplexScore",
+          "qualified_name_hint": "CausalSpaceProjection.renouComplexScore",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "chshSlack",
+          "qualified_name_hint": "CausalSpaceProjection.chshSlack",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_chsh_sos_left",
+          "qualified_name_hint": "CausalSpaceProjection.renou_chsh_sos_left",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_chsh_sos_right",
+          "qualified_name_hint": "CausalSpaceProjection.renou_chsh_sos_right",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_trace_gram_zero",
+          "qualified_name_hint": "CausalSpaceProjection.renou_trace_gram_zero",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_trace_psd_zero",
+          "qualified_name_hint": "CausalSpaceProjection.renou_trace_psd_zero",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "expectation",
+          "qualified_name_hint": "CausalSpaceProjection.expectation",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "expectation_add",
+          "qualified_name_hint": "CausalSpaceProjection.expectation_add",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "expectation_sub",
+          "qualified_name_hint": "CausalSpaceProjection.expectation_sub",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "expectation_smul",
+          "qualified_name_hint": "CausalSpaceProjection.expectation_smul",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_trace_product_nonneg",
+          "qualified_name_hint": "CausalSpaceProjection.renou_trace_product_nonneg",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "expectation_nonneg",
+          "qualified_name_hint": "CausalSpaceProjection.expectation_nonneg",
+          "line": 213
+        },
+        {
+          "kind": "structure",
+          "name": "ChshFrame",
+          "qualified_name_hint": "CausalSpaceProjection.ChshFrame",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "ChshFrame.gap",
+          "qualified_name_hint": "CausalSpaceProjection.ChshFrame.gap",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "ChshFrame.gap_expansion",
+          "qualified_name_hint": "CausalSpaceProjection.ChshFrame.gap_expansion",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "hermitian_square_psd",
+          "qualified_name_hint": "CausalSpaceProjection.hermitian_square_psd",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "ChshFrame.gap_nonneg",
+          "qualified_name_hint": "CausalSpaceProjection.ChshFrame.gap_nonneg",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "ChshFrame.zero_terms",
+          "qualified_name_hint": "CausalSpaceProjection.ChshFrame.zero_terms",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "networkFrame",
+          "qualified_name_hint": "CausalSpaceProjection.networkFrame",
+          "line": 290
+        },
+        {
+          "kind": "def",
+          "name": "blockGap",
+          "qualified_name_hint": "CausalSpaceProjection.blockGap",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "blockGap_nonneg",
+          "qualified_name_hint": "CausalSpaceProjection.blockGap_nonneg",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_total_gap",
+          "qualified_name_hint": "CausalSpaceProjection.renou_total_gap",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_network_le_six_sqrt_two",
+          "qualified_name_hint": "CausalSpaceProjection.renou_network_le_six_sqrt_two",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "ChshFrame.rigidity",
+          "qualified_name_hint": "CausalSpaceProjection.ChshFrame.rigidity",
+          "line": 347
+        },
+        {
+          "kind": "theorem",
+          "name": "kronecker_sub_right",
+          "qualified_name_hint": "CausalSpaceProjection.kronecker_sub_right",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_real_network_lt_six_sqrt_two",
+          "qualified_name_hint": "CausalSpaceProjection.renou_real_network_lt_six_sqrt_two",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_real_network_strictly_below_six_sqrt_two",
+          "qualified_name_hint": "CausalSpaceProjection.renou_real_network_strictly_below_six_sqrt_two",
+          "line": 587
+        },
+        {
+          "kind": "def",
+          "name": "bellVec",
+          "qualified_name_hint": "CausalSpaceProjection.bellVec",
+          "line": 593
+        },
+        {
+          "kind": "def",
+          "name": "bellProj",
+          "qualified_name_hint": "CausalSpaceProjection.bellProj",
+          "line": 601
+        },
+        {
+          "kind": "theorem",
+          "name": "bellProj_posSemidef",
+          "qualified_name_hint": "CausalSpaceProjection.bellProj_posSemidef",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "bellProj_sum_one",
+          "qualified_name_hint": "CausalSpaceProjection.bellProj_sum_one",
+          "line": 612
+        },
+        {
+          "kind": "theorem",
+          "name": "bellProj_zero_eq_bellPhiPlus",
+          "qualified_name_hint": "CausalSpaceProjection.bellProj_zero_eq_bellPhiPlus",
+          "line": 622
+        },
+        {
+          "kind": "theorem",
+          "name": "bellProj0_trace",
+          "qualified_name_hint": "CausalSpaceProjection.bellProj0_trace",
+          "line": 631
+        },
+        {
+          "kind": "def",
+          "name": "renouComplexA",
+          "qualified_name_hint": "CausalSpaceProjection.renouComplexA",
+          "line": 634
+        },
+        {
+          "kind": "def",
+          "name": "renouComplexC",
+          "qualified_name_hint": "CausalSpaceProjection.renouComplexC",
+          "line": 637
+        },
+        {
+          "kind": "theorem",
+          "name": "renouComplexA_herm_and_sq",
+          "qualified_name_hint": "CausalSpaceProjection.renouComplexA_herm_and_sq",
+          "line": 646
+        },
+        {
+          "kind": "theorem",
+          "name": "renouComplexC_herm_and_sq",
+          "qualified_name_hint": "CausalSpaceProjection.renouComplexC_herm_and_sq",
+          "line": 653
+        },
+        {
+          "kind": "def",
+          "name": "renouComplexWitness",
+          "qualified_name_hint": "CausalSpaceProjection.renouComplexWitness",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "bellVec_star",
+          "qualified_name_hint": "CausalSpaceProjection.bellVec_star",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "renouComplexWitness_postBob",
+          "qualified_name_hint": "CausalSpaceProjection.renouComplexWitness_postBob",
+          "line": 687
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_complex_network_attains_six_sqrt_two",
+          "qualified_name_hint": "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two",
+          "line": 717
+        },
+        {
+          "kind": "theorem",
+          "name": "renou_complex_strictly_beats_every_real_network",
+          "qualified_name_hint": "CausalSpaceProjection.renou_complex_strictly_beats_every_real_network",
+          "line": 796
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 5,
+        "def": 25,
+        "structure": 2,
+        "theorem": 38
       },
       "textual_markers": {
         "sorry": [],
@@ -251008,6 +253281,80 @@
         "unsafe": []
       },
       "print_axioms_commands": 28
+    },
+    "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a": {
+      "byte_size": 6424,
+      "line_count": 114,
+      "imports": [
+        "CausalSpaceProjection.ComplexNecessity",
+        "CausalSpaceProjection.RenouNetwork",
+        "CausalSpaceProjection.SpaceHierarchy",
+        "CausalSpaceProjection.ProjectionTaxonomy",
+        "CausalSpaceProjection.SituationalDiscrimination"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CausalSpaceSystem",
+          "qualified_name_hint": "CausalSpaceProjection.CausalSpaceSystem",
+          "line": 36
+        },
+        {
+          "kind": "structure",
+          "name": "CausalSpaceProjectionLaw",
+          "qualified_name_hint": "CausalSpaceProjection.CausalSpaceProjectionLaw",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "causalSpaceSystemWitness",
+          "qualified_name_hint": "CausalSpaceProjection.causalSpaceSystemWitness",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "causalSpaceProjectionLaw_inhabited",
+          "qualified_name_hint": "CausalSpaceProjection.causalSpaceProjectionLaw_inhabited",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_space_projection_firewall1_prefix_wall",
+          "qualified_name_hint": "CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "causalSpaceFirewallWitness",
+          "qualified_name_hint": "CausalSpaceProjection.causalSpaceFirewallWitness",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_space_projection_firewall2_not_entails",
+          "qualified_name_hint": "CausalSpaceProjection.causal_space_projection_firewall2_not_entails",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_space_projection_cannot_entail_target",
+          "qualified_name_hint": "CausalSpaceProjection.causal_space_projection_cannot_entail_target",
+          "line": 105
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 2,
+        "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "5357953ee4b838da22d426e831a0a04b782042cb3eb736ed81960110e98799eb": {
       "byte_size": 9229,
@@ -290557,6 +292904,23 @@
         "def": 18,
         "theorem": 52
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "60891acb85707a5d00fc836a1334e9da649fe61a49bf1c819ed046ad3d2a0fae": {
+      "byte_size": 26573,
+      "line_count": 468,
+      "imports": [
+        "CausalSpaceProjection"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -347158,6 +349522,244 @@
       },
       "print_axioms_commands": 0
     },
+    "73d7d8910851fba6541bea00a556edc48d91e8dbc0bf829b74ab67b94cbabb21": {
+      "byte_size": 30628,
+      "line_count": 580,
+      "imports": [
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.ClassicalL2",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "CausalFlowPhysics.DecoherenceAndClassicality",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "Mathlib.LinearAlgebra.Matrix.Vec",
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.Convex.Extreme",
+        "Mathlib.Analysis.Convex.StdSimplex"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "ActsLocallyOnRight",
+          "qualified_name_hint": "CausalSpaceProjection.ActsLocallyOnRight",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "MarginalCompatibleLeft",
+          "qualified_name_hint": "CausalSpaceProjection.MarginalCompatibleLeft",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "causality_implies_no_signaling_effects",
+          "qualified_name_hint": "CausalSpaceProjection.causality_implies_no_signaling_effects",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "classicalRightChannel",
+          "qualified_name_hint": "CausalSpaceProjection.classicalRightChannel",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_local_channel_no_signaling",
+          "qualified_name_hint": "CausalSpaceProjection.classical_local_channel_no_signaling",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_marginal_compatible_left",
+          "qualified_name_hint": "CausalSpaceProjection.quantum_marginal_compatible_left",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "idTensorKraus",
+          "qualified_name_hint": "CausalSpaceProjection.idTensorKraus",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "idTensorKraus_apply_block",
+          "qualified_name_hint": "CausalSpaceProjection.idTensorKraus_apply_block",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_local_channel_no_signaling",
+          "qualified_name_hint": "CausalSpaceProjection.quantum_local_channel_no_signaling",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "idTensorKraus_acts_locally",
+          "qualified_name_hint": "CausalSpaceProjection.idTensorKraus_acts_locally",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_composite_marginal_no_signaling",
+          "qualified_name_hint": "CausalSpaceProjection.quantum_composite_marginal_no_signaling",
+          "line": 167
+        },
+        {
+          "kind": "abbrev",
+          "name": "pureKetDensity",
+          "qualified_name_hint": "CausalSpaceProjection.pureKetDensity",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "pureKetDensity_marginal_gram",
+          "qualified_name_hint": "CausalSpaceProjection.pureKetDensity_marginal_gram",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_purification_exists",
+          "qualified_name_hint": "CausalSpaceProjection.quantum_purification_exists",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "bellPhiPlus_has_pure_ket",
+          "qualified_name_hint": "CausalSpaceProjection.bellPhiPlus_has_pure_ket",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_unitary_of_mul_conjTranspose_eq",
+          "qualified_name_hint": "CausalSpaceProjection.exists_unitary_of_mul_conjTranspose_eq",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_purification_unique_unitary",
+          "qualified_name_hint": "CausalSpaceProjection.quantum_purification_unique_unitary",
+          "line": 288
+        },
+        {
+          "kind": "def",
+          "name": "IsExtremeOpState",
+          "qualified_name_hint": "CausalSpaceProjection.IsExtremeOpState",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_extreme_iff_dirac",
+          "qualified_name_hint": "CausalSpaceProjection.classical_extreme_iff_dirac",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_bipartite_extreme_marginal_is_extreme",
+          "qualified_name_hint": "CausalSpaceProjection.classical_bipartite_extreme_marginal_is_extreme",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_mixed_no_purification",
+          "qualified_name_hint": "CausalSpaceProjection.classical_mixed_no_purification",
+          "line": 389
+        },
+        {
+          "kind": "def",
+          "name": "classicalFairCoin",
+          "qualified_name_hint": "CausalSpaceProjection.classicalFairCoin",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_fair_coin_no_purification",
+          "qualified_name_hint": "CausalSpaceProjection.classical_fair_coin_no_purification",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "purification_dichotomy_fair_coin",
+          "qualified_name_hint": "CausalSpaceProjection.purification_dichotomy_fair_coin",
+          "line": 421
+        },
+        {
+          "kind": "structure",
+          "name": "BasisRepresentation",
+          "qualified_name_hint": "CausalSpaceProjection.BasisRepresentation",
+          "line": 437
+        },
+        {
+          "kind": "def",
+          "name": "wavefunctionCoords",
+          "qualified_name_hint": "CausalSpaceProjection.wavefunctionCoords",
+          "line": 442
+        },
+        {
+          "kind": "def",
+          "name": "basisReprChannel",
+          "qualified_name_hint": "CausalSpaceProjection.basisReprChannel",
+          "line": 446
+        },
+        {
+          "kind": "theorem",
+          "name": "wavefunction_basis_preserves_inner",
+          "qualified_name_hint": "CausalSpaceProjection.wavefunction_basis_preserves_inner",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "wavefunction_basis_lossless_traceDist",
+          "qualified_name_hint": "CausalSpaceProjection.wavefunction_basis_lossless_traceDist",
+          "line": 459
+        },
+        {
+          "kind": "def",
+          "name": "hadamardU",
+          "qualified_name_hint": "CausalSpaceProjection.hadamardU",
+          "line": 470
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamardU_isUnitary",
+          "qualified_name_hint": "CausalSpaceProjection.hadamardU_isUnitary",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "hadamard_position_momentum_equiv",
+          "qualified_name_hint": "CausalSpaceProjection.hadamard_position_momentum_equiv",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_no_privileged_basis",
+          "qualified_name_hint": "CausalSpaceProjection.isolated_no_privileged_basis",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "coupling_breaks_basis_symmetry",
+          "qualified_name_hint": "CausalSpaceProjection.coupling_breaks_basis_symmetry",
+          "line": 527
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 9,
+        "structure": 1,
+        "theorem": 23
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "73d92912747d5a4de648aecfb818e619ae95af48f5303b0516f689c9dd49450b": {
       "byte_size": 21594,
       "line_count": 425,
@@ -354046,6 +356648,23 @@
       },
       "print_axioms_commands": 0
     },
+    "758040c5ee76d4d26e3c977571faf5c7a9899ccf4be9afaf26c6c18bc9b0c9ed": {
+      "byte_size": 25437,
+      "line_count": 515,
+      "imports": [
+        "InevitableLaws"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "75e43506e78e2f629af51e953696f610940f7663ae8e978ff4ac5a8a99ca428a": {
       "byte_size": 32819,
       "line_count": 663,
@@ -358040,6 +360659,315 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "76b97b765e1bc6a55ee7127f342fc0201a54b721a05168cd4d0a060316a1b35b": {
+      "byte_size": 32004,
+      "line_count": 615,
+      "imports": [
+        "OperationalSpace.Base",
+        "OperationalSpace.Classicality",
+        "OperationalSpace.Models.QuantumL3",
+        "QuantumOperatorLayer",
+        "QuantumMultiBody.OperationalBridge",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "CausalFlowPhysics.DecoherenceAndClassicality"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "detectorState",
+          "qualified_name_hint": "InevitableLaws.detectorState",
+          "line": 22
+        },
+        {
+          "kind": "def",
+          "name": "fringeVisibility",
+          "qualified_name_hint": "InevitableLaws.fringeVisibility",
+          "line": 27
+        },
+        {
+          "kind": "def",
+          "name": "pathDistinguishability",
+          "qualified_name_hint": "InevitableLaws.pathDistinguishability",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "pureKetDensity",
+          "qualified_name_hint": "InevitableLaws.pureKetDensity",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "fringeVisibility_eq_twice_offdiag",
+          "qualified_name_hint": "InevitableLaws.fringeVisibility_eq_twice_offdiag",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "detector_guessing_probability_le",
+          "qualified_name_hint": "InevitableLaws.detector_guessing_probability_le",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "spectral_function_entry",
+          "qualified_name_hint": "InevitableLaws.spectral_function_entry",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "traceNormSplit_of_cubic",
+          "qualified_name_hint": "InevitableLaws.traceNormSplit_of_cubic",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "ketOuter_mul",
+          "qualified_name_hint": "InevitableLaws.ketOuter_mul",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_ket_traceDist_eq_sqrt",
+          "qualified_name_hint": "InevitableLaws.pure_ket_traceDist_eq_sqrt",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "unit_overlap_sq_le_one",
+          "qualified_name_hint": "InevitableLaws.unit_overlap_sq_le_one",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "unitary_ket_norm",
+          "qualified_name_hint": "InevitableLaws.unitary_ket_norm",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "unitary_pureKetDensity",
+          "qualified_name_hint": "InevitableLaws.unitary_pureKetDensity",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_detector_overlap",
+          "qualified_name_hint": "InevitableLaws.pure_detector_overlap",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_detector_wave_particle_equality",
+          "qualified_name_hint": "InevitableLaws.pure_detector_wave_particle_equality",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "matrixKet",
+          "qualified_name_hint": "InevitableLaws.matrixKet",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixKet_overlap",
+          "qualified_name_hint": "InevitableLaws.matrixKet_overlap",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixKet_norm",
+          "qualified_name_hint": "InevitableLaws.matrixKet_norm",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixKet_marginal",
+          "qualified_name_hint": "InevitableLaws.matrixKet_marginal",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixKet_unitary_action",
+          "qualified_name_hint": "InevitableLaws.matrixKet_unitary_action",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "detectorState_gram",
+          "qualified_name_hint": "InevitableLaws.detectorState_gram",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "purified_detector_overlap",
+          "qualified_name_hint": "InevitableLaws.purified_detector_overlap",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "pathDistinguishability_le_sqrt",
+          "qualified_name_hint": "InevitableLaws.pathDistinguishability_le_sqrt",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "englert_wave_particle_inequality",
+          "qualified_name_hint": "InevitableLaws.englert_wave_particle_inequality",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "visibility_distinguishability_bounds",
+          "qualified_name_hint": "InevitableLaws.visibility_distinguishability_bounds",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "full_which_way_kills_interference",
+          "qualified_name_hint": "InevitableLaws.full_which_way_kills_interference",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "full_interference_forbids_which_way",
+          "qualified_name_hint": "InevitableLaws.full_interference_forbids_which_way",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "cz_detectorState_biased",
+          "qualified_name_hint": "InevitableLaws.cz_detectorState_biased",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_mixed_bath_duality_witness",
+          "qualified_name_hint": "InevitableLaws.strict_mixed_bath_duality_witness",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_bath_joint_information",
+          "qualified_name_hint": "InevitableLaws.mixed_bath_joint_information",
+          "line": 409
+        },
+        {
+          "kind": "theorem",
+          "name": "biased_bath_duality_witness",
+          "qualified_name_hint": "InevitableLaws.biased_bath_duality_witness",
+          "line": 414
+        },
+        {
+          "kind": "def",
+          "name": "ketMinusState",
+          "qualified_name_hint": "InevitableLaws.ketMinusState",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "ketMinusState_mat_entry",
+          "qualified_name_hint": "InevitableLaws.ketMinusState_mat_entry",
+          "line": 437
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_bath_saturation_witness",
+          "qualified_name_hint": "InevitableLaws.pure_bath_saturation_witness",
+          "line": 443
+        },
+        {
+          "kind": "theorem",
+          "name": "decoherenceFactor_reverse",
+          "qualified_name_hint": "InevitableLaws.decoherenceFactor_reverse",
+          "line": 470
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_visibility_eq_pinch",
+          "qualified_name_hint": "InevitableLaws.zero_visibility_eq_pinch",
+          "line": 477
+        },
+        {
+          "kind": "theorem",
+          "name": "full_which_way_eq_pinch",
+          "qualified_name_hint": "InevitableLaws.full_which_way_eq_pinch",
+          "line": 492
+        },
+        {
+          "kind": "def",
+          "name": "pureKetEffect",
+          "qualified_name_hint": "InevitableLaws.pureKetEffect",
+          "line": 500
+        },
+        {
+          "kind": "def",
+          "name": "screenKet",
+          "qualified_name_hint": "InevitableLaws.screenKet",
+          "line": 513
+        },
+        {
+          "kind": "theorem",
+          "name": "screenKet_norm",
+          "qualified_name_hint": "InevitableLaws.screenKet_norm",
+          "line": 516
+        },
+        {
+          "kind": "def",
+          "name": "screenEffect",
+          "qualified_name_hint": "InevitableLaws.screenEffect",
+          "line": 532
+        },
+        {
+          "kind": "def",
+          "name": "screenProb",
+          "qualified_name_hint": "InevitableLaws.screenProb",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "screenProb_eq",
+          "qualified_name_hint": "InevitableLaws.screenProb_eq",
+          "line": 542
+        },
+        {
+          "kind": "theorem",
+          "name": "screen_fringe_bound",
+          "qualified_name_hint": "InevitableLaws.screen_fringe_bound",
+          "line": 577
+        },
+        {
+          "kind": "theorem",
+          "name": "screen_fringe_attained",
+          "qualified_name_hint": "InevitableLaws.screen_fringe_attained",
+          "line": 587
+        },
+        {
+          "kind": "theorem",
+          "name": "screenProb_neg_phase",
+          "qualified_name_hint": "InevitableLaws.screenProb_neg_phase",
+          "line": 602
+        },
+        {
+          "kind": "theorem",
+          "name": "density_has_pure_purification",
+          "qualified_name_hint": "InevitableLaws.density_has_pure_purification",
+          "line": 608
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "theorem": 37
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -428608,6 +431536,130 @@
       "declaration_counts": {
         "def": 14,
         "theorem": 38
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "92e3fab67703f92c86f81f07a5033b170994dffdd1750e2bc7b4f664aeea2443": {
+      "byte_size": 10437,
+      "line_count": 197,
+      "imports": [
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Modal",
+        "ProjectionAudit.Core",
+        "Mathlib.Data.Nat.Factorization.Basic",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Nat.Prime.Infinite",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "primes_inevitable_fundamental_theorem",
+          "qualified_name_hint": "InevitableLaws.primes_inevitable_fundamental_theorem",
+          "line": 24
+        },
+        {
+          "kind": "def",
+          "name": "CoveredByPrimes",
+          "qualified_name_hint": "InevitableLaws.CoveredByPrimes",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "euclidShift",
+          "qualified_name_hint": "InevitableLaws.euclidShift",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "euclid_diagonal_escapes_finite_catalog",
+          "qualified_name_hint": "InevitableLaws.euclid_diagonal_escapes_finite_catalog",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "prime_catalog_lawvere_incomplete",
+          "qualified_name_hint": "InevitableLaws.prime_catalog_lawvere_incomplete",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_mul_hom_rigid",
+          "qualified_name_hint": "InevitableLaws.nat_add_mul_hom_rigid",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "primeResidues",
+          "qualified_name_hint": "InevitableLaws.primeResidues",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_primes_crt_fiber_independence",
+          "qualified_name_hint": "InevitableLaws.distinct_primes_crt_fiber_independence",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "periodic_additive_projection_blind_to_primality",
+          "qualified_name_hint": "InevitableLaws.periodic_additive_projection_blind_to_primality",
+          "line": 104
+        },
+        {
+          "kind": "def",
+          "name": "smoothVal",
+          "qualified_name_hint": "InevitableLaws.smoothVal",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "smoothVal_injective",
+          "qualified_name_hint": "InevitableLaws.smoothVal_injective",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "truncEulerProd",
+          "qualified_name_hint": "InevitableLaws.truncEulerProd",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "truncSmoothDirichlet",
+          "qualified_name_hint": "InevitableLaws.truncSmoothDirichlet",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_euler_product_exact",
+          "qualified_name_hint": "InevitableLaws.finite_euler_product_exact",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "euler_product_infinite_limit",
+          "qualified_name_hint": "InevitableLaws.euler_product_infinite_limit",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "riemann_fluctuation_open_firewall",
+          "qualified_name_hint": "InevitableLaws.riemann_fluctuation_open_firewall",
+          "line": 180
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],
@@ -515946,6 +518998,200 @@
         "abbrev": 1,
         "def": 10,
         "theorem": 25
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "b3b788d1c23e0b99f302ddc2cc7d1d9f28619ca385cd6719edb48eb627daf248": {
+      "byte_size": 16487,
+      "line_count": 317,
+      "imports": [
+        "OperationalSpace.DonskerVaradhan",
+        "Becoming.Kernel.Modal",
+        "QuantumOperatorLayer",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "phaseFlow",
+          "qualified_name_hint": "InevitableLaws.phaseFlow",
+          "line": 19
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseFlow_isUnitary",
+          "qualified_name_hint": "InevitableLaws.phaseFlow_isUnitary",
+          "line": 22
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseFlow_add",
+          "qualified_name_hint": "InevitableLaws.phaseFlow_add",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseFlow_hasDerivAt_zero",
+          "qualified_name_hint": "InevitableLaws.phaseFlow_hasDerivAt_zero",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "energy_proportional_to_frequency",
+          "qualified_name_hint": "InevitableLaws.energy_proportional_to_frequency",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "planckPartition",
+          "qualified_name_hint": "InevitableLaws.planckPartition",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "boseEinsteinOcc",
+          "qualified_name_hint": "InevitableLaws.boseEinsteinOcc",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "planckMeanEnergy",
+          "qualified_name_hint": "InevitableLaws.planckMeanEnergy",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "planckPartition_eq",
+          "qualified_name_hint": "InevitableLaws.planckPartition_eq",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "boseEinsteinOcc_eq",
+          "qualified_name_hint": "InevitableLaws.boseEinsteinOcc_eq",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "planckMeanEnergy_eq",
+          "qualified_name_hint": "InevitableLaws.planckMeanEnergy_eq",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "truncatedGibbs",
+          "qualified_name_hint": "InevitableLaws.truncatedGibbs",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "oscillatorObjective",
+          "qualified_name_hint": "InevitableLaws.oscillatorObjective",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "truncated_oscillator_gibbs_unique_optimum",
+          "qualified_name_hint": "InevitableLaws.truncated_oscillator_gibbs_unique_optimum",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "truncated_planck_tendsto_exact",
+          "qualified_name_hint": "InevitableLaws.truncated_planck_tendsto_exact",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_classical_equipartition_limit",
+          "qualified_name_hint": "InevitableLaws.planck_classical_equipartition_limit",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_strictly_below_equipartition",
+          "qualified_name_hint": "InevitableLaws.planck_strictly_below_equipartition",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_exp_half_bound",
+          "qualified_name_hint": "InevitableLaws.planck_exp_half_bound",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_high_freq_exponential_suppression",
+          "qualified_name_hint": "InevitableLaws.planck_high_freq_exponential_suppression",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "rayleighJeansDensity",
+          "qualified_name_hint": "InevitableLaws.rayleighJeansDensity",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "planckSpectralDensity",
+          "qualified_name_hint": "InevitableLaws.planckSpectralDensity",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "rayleighJeans_uv_catastrophe",
+          "qualified_name_hint": "InevitableLaws.rayleighJeans_uv_catastrophe",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "stefanBoltzmannConst",
+          "qualified_name_hint": "InevitableLaws.stefanBoltzmannConst",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_cubic_exponential_envelope",
+          "qualified_name_hint": "InevitableLaws.planck_cubic_exponential_envelope",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_uv_finite_and_stefan_boltzmann_scaling",
+          "qualified_name_hint": "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "dimensionlessPlanckLaws",
+          "qualified_name_hint": "InevitableLaws.dimensionlessPlanckLaws",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "dimensionlessPlanckLaws_hold",
+          "qualified_name_hint": "InevitableLaws.dimensionlessPlanckLaws_hold",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "planck_hbar_firewall",
+          "qualified_name_hint": "InevitableLaws.planck_hbar_firewall",
+          "line": 299
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],

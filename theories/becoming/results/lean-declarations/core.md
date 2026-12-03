@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 179 modules are listed on 2 parts of about equal size, the largest 595,123 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 181 modules are listed on 2 parts of about equal size, the largest 595,777 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 66, from AcquiredPerspective.lean to TaggedSoundness.lean | 1,724 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 113, from TaintLattice.lean to SocietalAllostasisDynamics.lean | 1,712 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 67, from AcquiredPerspective.lean to TaggedSoundness.lean | 1,724 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 114, from TaintLattice.lean to SocietalAllostasisDynamics.lean | 1,712 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -63,6 +63,7 @@ This group's 179 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-4de3829368f3"></a>[Targets.lean](../lean-declarations/core-part-1.md#module-4de3829368f3) | part 1 | 0 |
 | <a id="module-63f487b09b00"></a>[Targets.lean](../lean-declarations/core-part-1.md#module-63f487b09b00) | part 1 | 0 |
 | <a id="module-dcca45f78005"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-dcca45f78005) | part 1 | 0 |
+| <a id="module-fdeabe990248"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-fdeabe990248) | part 1 | 0 |
 | <a id="module-22a062c95633"></a>[CognitiveAttractorsPhaseTransitions.lean](../lean-declarations/core-part-1.md#module-22a062c95633) | part 1 | 12 |
 | <a id="module-cb48109db1d1"></a>[ConsequenceDuality.lean](../lean-declarations/core-part-1.md#module-cb48109db1d1) | part 1 | 30 |
 | <a id="module-5d64e090ca32"></a>[DualityBridges.lean](../lean-declarations/core-part-1.md#module-5d64e090ca32) | part 1 | 17 |
@@ -186,6 +187,7 @@ This group's 179 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-7de72fe3f5a0"></a>[EncounterEntry.lean](../lean-declarations/core-part-2.md#module-7de72fe3f5a0) | part 2 | 35 |
 | <a id="module-cfbb15fb39f6"></a>[RelSpanEncounterAdapter.lean](../lean-declarations/core-part-2.md#module-cfbb15fb39f6) | part 2 | 7 |
 | <a id="module-bb97d8fc46dd"></a>[ImmanentChainDynamics.lean](../lean-declarations/core-part-2.md#module-bb97d8fc46dd) | part 2 | 6 |
+| <a id="module-6c7f262a3d2d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-6c7f262a3d2d) | part 2 | 0 |
 | <a id="module-4ee6191d002b"></a>[InterconnectedBecomingPhaseTransitions.lean](../lean-declarations/core-part-2.md#module-4ee6191d002b) | part 2 | 10 |
 | <a id="module-f7e2e8968e2e"></a>[LayerJoins.lean](../lean-declarations/core-part-2.md#module-f7e2e8968e2e) | part 2 | 0 |
 | <a id="module-6b8e6a0d66ac"></a>[ActualRecovery.lean](../lean-declarations/core-part-2.md#module-6b8e6a0d66ac) | part 2 | 21 |
