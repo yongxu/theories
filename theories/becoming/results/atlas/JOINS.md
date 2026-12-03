@@ -19,7 +19,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Dynamics with no exit | 54 of 262 |
 | Transitions that name what they lie between | 105 of 121 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 335 of 497 |
-| Dynamics read for the premises their laws take | 256 of 262 |
+| Dynamics read for the premises their laws take | 262 of 262 |
 | Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 101 |
 | Tests joined to records exactly: a record cites a file in a folder holding that test alone | 17 of 101 |
 | Tests joined to records only through a folder other tests share | 31 of 101 |

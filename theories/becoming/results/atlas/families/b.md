@@ -1669,6 +1669,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **How far seen.** argued, with no record
 - **Declarations.** `CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation`, `CognitiveAttractors.desire_loop_locks_when_reading_craving_share`, `CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy`
 - **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
 - **Forbids.** In these models, survival at a floor does not imply reachable headroom, and finite early reserve growth does not imply that a positive reference ratchet can be sustained.
 - **Exits.**
   - To a state, in words: “a rule that no longer favours the locked craving option”: sufficient, by `CognitiveAttractors.desire_loop_locks_when_reading_craving_share`. Its edge: C1.5 requires an alternative loss-responsive update turning past threshold N and an actual scheduled read at r with reads r = true and N <= b + r; its orbit leaves favour at r + 1. It does not prove a return to reserve viability.. ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))

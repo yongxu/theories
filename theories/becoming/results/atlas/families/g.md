@@ -983,6 +983,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Declarations.** `AffectiveAttractorsDynamics.affective_bistable_trust_hysteresis`, `AffectiveAttractorsDynamics.concrete_trust_hysteresis_witness`, `AffectiveAttractorsDynamics.rigid_affect_freezes_under_context_drift`, `AffectiveAttractorsDynamics.residual_affect_tracks_moving_context`, `AffectiveAttractorsDynamics.affective_recalibration_sharp_dichotomy`, `AffectiveAttractorsDynamics.affective_escalation_vs_damped_zhige_dichotomy`
 - **Hypotheses, quoted from the records.**
   - [affective-attractors-and-moral-alignment](../../records/affective-attractors-and-moral-alignment.md), hypothesis 1: AffectiveAttractorsCore compiles all 27 authored theorems with zero authored axioms and zero transitive Mathlib imports; AffectiveAttractorsPhaseTransitions compiles all 10 real-valued dynamical theorems under the standard three Mathlib axioms (propext, Classical.choice, Quot.sound).
+- **Premises, by law.** None.
 - **Forbids.** Automatic recovery to high trust after a transient shock pushes state below x*_benign without an exogenous push crossing x*, bounded tracking of positive drift Delta > 0 at lam = 1, or bounded sublevel containment under undamped reciprocal gain k1 * k2 > 1.
 - **Exits.**
   - To a state, in words: “invariant bounded tracking tube |theta_t - w_t| <= R_track for all t under moving world context |w_{t+1} - w_t| <= Delta”: sufficient, by `AffectiveAttractorsDynamics.residual_affect_tracks_moving_context`. Its edge: Requires live external residual lam < 1, 0 < eta, eta(1 - lam) <= 1, tube bound Delta / (eta(1 - lam)) <= R_track, and initial error |theta_0 - w_0| <= R_track (still requiring an aligned upper selector per PassThrough).. Records: [affective-attractors-and-moral-alignment](../../records/affective-attractors-and-moral-alignment.md) recorded-checked (theorem). ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
@@ -1006,6 +1007,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **How far seen.** argued, with no record
 - **Declarations.** `CognitiveAttractors.tom_nesting_depth_sweet_spot`, `CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation`, `CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care`, `CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy`, `CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent`, `CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation`
 - **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
 - **Forbids.** More nesting need not fit the reserve budget; an open port without corrective action need not save it; accurate theory of mind alone does not entail care for the partner.
 - **Exits.** None.
 - **Transitions.**

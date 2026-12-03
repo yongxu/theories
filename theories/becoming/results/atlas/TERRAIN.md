@@ -229,7 +229,7 @@ flowchart LR
 
 ## B. Drains beyond what couples in
 
-36 dynamics (35 read for premises, 1 pending premise extraction), 84 exits.
+36 dynamics, 84 exits.
 
 ```mermaid
 flowchart LR
@@ -662,7 +662,7 @@ flowchart LR
 
 ## D. Locks of knowing
 
-45 dynamics (44 read for premises, 1 pending premise extraction), 91 exits.
+45 dynamics, 91 exits.
 
 ```mermaid
 flowchart LR
@@ -1108,7 +1108,7 @@ flowchart LR
 
 ## G. Closure and stagnation
 
-20 dynamics (18 read for premises, 2 pending premise extraction), 62 exits.
+20 dynamics, 62 exits.
 
 ```mermaid
 flowchart LR
@@ -1337,7 +1337,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-71 dynamics (69 read for premises, 2 pending premise extraction), 145 exits.
+71 dynamics, 145 exits.
 
 ```mermaid
 flowchart LR

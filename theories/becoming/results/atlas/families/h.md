@@ -2885,6 +2885,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Declarations.** `AffectiveAttractors.scalar_valence_insufficient_for_crossed_regimes`, `AffectiveAttractors.complementary_affect_pair_refutes_monotone_scalar`, `AffectiveAttractors.affective_mode_bank_sweet_spot`, `AffectiveAttractors.affective_competing_clocks_exact_iff`, `AffectiveAttractors.inhibitory_affect_pause_rescues_where_reflex_crashes`, `AffectiveAttractors.AffectRouter`, `AffectiveAttractors.ViabCore`, `AffectiveAttractors.affect_router_preserves_gfp_core`, `AffectiveAttractors.coarse_affect_blinds_viability_core`
 - **Hypotheses, quoted from the records.**
   - [affective-attractors-and-moral-alignment](../../records/affective-attractors-and-moral-alignment.md), hypothesis 1: AffectiveAttractorsCore compiles all 27 authored theorems with zero authored axioms and zero transitive Mathlib imports; AffectiveAttractorsPhaseTransitions compiles all 10 real-valued dynamical theorems under the standard three Mathlib axioms (propext, Classical.choice, Quot.sound).
+- **Premises, by law.** None.
 - **Forbids.** Preserving viability across crossed ecological regimes via any context-independent total preorder, certifying complementary mode coexistence via a 1D scalar with an upward-closed binary certificate, or certifying ViabCore with a code-closed predicate once encode conflates an in-core and out-of-core state.
 - **Exits.**
   - To a state, in words: “leaving ViabCore or failing to escape a disturbance when switching latency meets or exceeds the tightest of depletion, lockout, and self-blinding deadlines”: exact, by `AffectiveAttractors.affective_competing_clocks_exact_iff`. Its edge: Exact necessary-and-sufficient switching condition: a causal policy escapes every admissible disturbance iff tau_detect + tau_switch < min(tau_deplete, tau_lockout, tau_self_blind).. Records: [affective-attractors-and-moral-alignment](../../records/affective-attractors-and-moral-alignment.md) recorded-checked (theorem). ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
@@ -2908,6 +2909,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **How far seen.** argued, with no record
 - **Declarations.** `CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth`, `CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation`, `CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium`, `CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy`, `CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness`
 - **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
 - **Forbids.** Neither an improved relative position nor a symmetric best-response equilibrium certifies joint viability; emulation itself needs learning-cost headroom.
 - **Exits.** None.
 - **Transitions.**
