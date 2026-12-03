@@ -93,6 +93,7 @@ OPENING = 12  # the line stands among a front's opening lines, under its title
 # Hand-written translated fronts that use custom short navigation lines (not the 13-item WAYS bar)
 # but still track English-edition freshness in _process/navigation/zh-editions.json.
 EXTRA_EDITIONS = {
+    'theories/becoming/ALGEBRAIC-CANCELLATION.zh.md': 'theories/becoming/ALGEBRAIC-CANCELLATION.md',
     'theories/becoming/INTERCONNECTED-BECOMING.zh.md': 'theories/becoming/INTERCONNECTED-BECOMING.md',
     'theories/becoming/SOCIETAL-ALLOSTASIS.zh.md': 'theories/becoming/SOCIETAL-ALLOSTASIS.md',
     'theories/becoming/CANONICAL-MAP.zh.md': 'theories/becoming/CANONICAL-MAP.md',

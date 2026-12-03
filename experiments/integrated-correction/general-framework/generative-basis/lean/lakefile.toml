@@ -284,6 +284,11 @@ srcDir = "causal-flow-physics"
 roots = ["CausalFlowPhysics"]
 
 [[lean_lib]]
+name = "AlgebraicCancellation"
+srcDir = "algebraic-cancellation"
+roots = ["AlgebraicCancellation"]
+
+[[lean_lib]]
 name = "Representation"
 srcDir = "representation"
 roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive", "Representation.PerronIrreducible"]
