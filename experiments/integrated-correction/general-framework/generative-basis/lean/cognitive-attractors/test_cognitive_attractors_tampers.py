@@ -157,7 +157,7 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"Unclosed block comment"):
                 checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
 
-    def test_10_compiler_helper_requires_both_no_decl_range_and_known_pattern(self) -> None:
+    def test_10_compiler_helper_requires_both_no_decl_range_and_pinned_inventory(self) -> None:
         helper = checker.is_compiler_helper
         for kind in ("ctor", "recursor"):
             self.assertTrue(helper("T.mk", kind, False, True, False))
@@ -165,14 +165,94 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
         self.assertTrue(helper("T.mk.injEq", "theorem", False, True, False))
         self.assertFalse(helper("T.mk.injEq", "theorem", True, True, False))
         self.assertFalse(helper("T.mk.injEq", "theorem", False, False, True))
+
+        # Core allows ZERO equation helpers.
+        self.assertEqual(checker.PINNED_EQ_HELPER_INVENTORY["CognitiveAttractorsCore"], {})
         for suffix in checker.DEF_EQ_SUFFIXES:
-            self.assertTrue(helper("f" + suffix, "theorem", False, False, True, True))
-            self.assertFalse(helper("f" + suffix, "theorem", False, False, True, False))
-            self.assertFalse(helper("f" + suffix, "theorem", False, True, False, True))
-            self.assertFalse(helper("f" + suffix, "def", False, False, True, True))
-            self.assertFalse(helper("f" + suffix, "theorem", True, False, True, True))
+            self.assertFalse(
+                helper(
+                    "CognitiveAttractors.f" + suffix,
+                    "theorem",
+                    False,
+                    False,
+                    True,
+                    mod_name="CognitiveAttractorsCore",
+                    parent_user="CognitiveAttractors.f",
+                    level_params="",
+                    pretty_type="Eq.{1} True True",
+                )
+            )
+
+        # PhaseTransitions pins exact (name, parent_user, level_params, pretty_type) tuples.
+        pinned_mod = "CognitiveAttractorsPhaseTransitions"
+        pinned_name = "CognitiveAttractorsDynamics.cravingRef.eq_1"
+        pinned_parent, pinned_lps, pinned_ty = checker.PINNED_EQ_HELPER_INVENTORY[pinned_mod][pinned_name]
+        self.assertTrue(
+            helper(
+                pinned_name, "theorem", False, False, True,
+                mod_name=pinned_mod, parent_user=pinned_parent,
+                level_params=pinned_lps, pretty_type=pinned_ty,
+            )
+        )
+        # Reject wrong module, wrong parent, wrong level_params, wrong type, decl range, wrong kind, or unlisted name:
+        self.assertFalse(
+            helper(
+                pinned_name, "theorem", False, False, True,
+                mod_name="CognitiveAttractorsCore", parent_user=pinned_parent,
+                level_params=pinned_lps, pretty_type=pinned_ty,
+            )
+        )
+        self.assertFalse(
+            helper(
+                pinned_name, "theorem", False, False, True,
+                mod_name=pinned_mod, parent_user="CognitiveAttractorsDynamics.other",
+                level_params=pinned_lps, pretty_type=pinned_ty,
+            )
+        )
+        self.assertFalse(
+            helper(
+                pinned_name, "theorem", False, False, True,
+                mod_name=pinned_mod, parent_user=pinned_parent,
+                level_params="u_1", pretty_type=pinned_ty,
+            )
+        )
+        self.assertFalse(
+            helper(
+                pinned_name, "theorem", False, False, True,
+                mod_name=pinned_mod, parent_user=pinned_parent,
+                level_params=pinned_lps, pretty_type="Eq.{1} True True",
+            )
+        )
+        self.assertFalse(
+            helper(
+                pinned_name, "theorem", True, False, True,
+                mod_name=pinned_mod, parent_user=pinned_parent,
+                level_params=pinned_lps, pretty_type=pinned_ty,
+            )
+        )
+        self.assertFalse(
+            helper(
+                pinned_name, "def", False, False, True,
+                mod_name=pinned_mod, parent_user=pinned_parent,
+                level_params=pinned_lps, pretty_type=pinned_ty,
+            )
+        )
+        self.assertFalse(
+            helper(
+                pinned_name, "theorem", False, True, False,
+                mod_name=pinned_mod, parent_user=pinned_parent,
+                level_params=pinned_lps, pretty_type=pinned_ty,
+            )
+        )
         for suffix in ("._proof_1", "._match_1", "._simp_1", ".eq_10", ".eq_1.extra"):
-            self.assertFalse(helper("f" + suffix, "theorem", False, False, True, True))
+            self.assertFalse(
+                helper(
+                    "CognitiveAttractorsDynamics.cravingRef" + suffix,
+                    "theorem", False, False, True,
+                    mod_name=pinned_mod, parent_user=pinned_parent,
+                    level_params=pinned_lps, pretty_type=pinned_ty,
+                )
+            )
 
     def test_11_rejects_programmatic_run_elab_proof_injection(self) -> None:
         name = "CognitiveAttractors.fake._proof_1"
@@ -211,55 +291,151 @@ class TestCognitiveAttractorsTampers(unittest.TestCase):
                     expected_theorems=frozenset(),
                 )
 
-    def test_12_rejects_unregistered_eq_suffix_with_valid_same_module_def(self) -> None:
-        """Distinguishes a kernel-registered equation companion from an unregistered range-free
-        declaration sharing the exact `.eq_2` suffix and a real same-module `def` parent."""
+    def test_12_rejects_unpinned_and_mismatched_eq_helpers_live(self) -> None:
+        """Live Lean 4.30 regressions covering both `Lean/Meta/Eqns.lean` existing-name paths
+        (`.eq_1` numbered `alreadyGenerated?` and `.eq_def` `getUnfoldEqnFor?`), Core's `[propext]`
+        restriction on `.eq_*`, Core's empty equation inventory, and type-mismatch spoofing of a
+        pinned `CognitiveAttractorsPhaseTransitions` equation helper name."""
         with tempfile.TemporaryDirectory(prefix="_ea2_tamper_") as td:
-            live_eq_attack = Path(td) / "LiveEqSpoof.lean"
-            live_eq_attack.write_text(
-                "import Lean.Elab.Command\n"
-                "def realParent (n : Nat) : Nat := n\n"
-                "open Lean in\n"
-                "run_elab do\n"
-                "  let t := mkConst ``True\n"
-                "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
-                "  let pf := mkApp3 (mkConst ``propext) t t (mkApp (mkConst ``Iff.rfl) t)\n"
-                "  addDecl (.thmDecl { name := `realParent.eq_2, "
-                "levelParams := [], type := ty, value := pf })\n",
-                encoding="utf-8",
-            )
-            with self.assertRaisesRegex(RuntimeError, r"Disallowed axioms.*propext.*realParent\.eq_2"):
-                checker.compile_and_audit_module(
-                    live_eq_attack,
-                    "LiveEqSpoof",
-                    allowed_authored=frozenset(),
-                    allowed_compiler=frozenset({"propext"}),
-                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
-                    expected_theorems=frozenset(),
+            td_path = Path(td)
+
+            # 1. Zero-axiom `.eq_1` spoof (the exact `alreadyGenerated?` numbered lookup path):
+            with self.subTest(case="numbered_eq_1_zero_axiom"):
+                p = td_path / "LiveEq1Zero.lean"
+                p.write_text(
+                    "import Lean.Elab.Command\n"
+                    "def realParent (n : Nat) : Nat := n\n"
+                    "open Lean in\n"
+                    "run_elab do\n"
+                    "  let t := mkConst ``True\n"
+                    "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                    "  let pf := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) (mkSort Level.zero) t\n"
+                    "  addDecl (.thmDecl { name := `realParent.eq_1, "
+                    "levelParams := [], type := ty, value := pf })\n",
+                    encoding="utf-8",
                 )
-            # Even with 0 axioms, unregistered `realParent.eq_2` must NOT hide as a compiler helper:
-            live_eq_zero = Path(td) / "LiveEqSpoofZero.lean"
-            live_eq_zero.write_text(
-                "import Lean.Elab.Command\n"
-                "def realParent (n : Nat) : Nat := n\n"
-                "open Lean in\n"
-                "run_elab do\n"
-                "  let t := mkConst ``True\n"
-                "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
-                "  let pf := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) (mkSort Level.zero) t\n"
-                "  addDecl (.thmDecl { name := `realParent.eq_2, "
-                "levelParams := [], type := ty, value := pf })\n",
-                encoding="utf-8",
-            )
-            with self.assertRaisesRegex(RuntimeError, r"Unexpected authored theorems.*realParent\.eq_2"):
-                checker.compile_and_audit_module(
-                    live_eq_zero,
-                    "LiveEqSpoofZero",
-                    allowed_authored=frozenset(),
-                    allowed_compiler=frozenset({"propext"}),
-                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
-                    expected_theorems=frozenset(),
+                with self.assertRaisesRegex(RuntimeError, r"Unexpected authored theorems.*realParent\.eq_1"):
+                    checker.compile_and_audit_module(
+                        p,
+                        "LiveEq1Zero",
+                        allowed_authored=frozenset(),
+                        allowed_compiler=frozenset({"propext"}),
+                        forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset(),
+                    )
+
+            # 2. Zero-axiom `.eq_def` spoof (the exact `getUnfoldEqnFor?` unfold lookup path):
+            with self.subTest(case="unfold_eq_def_zero_axiom"):
+                p = td_path / "LiveEqDefZero.lean"
+                p.write_text(
+                    "import Lean.Elab.Command\n"
+                    "def realParent (n : Nat) : Nat := n\n"
+                    "open Lean in\n"
+                    "run_elab do\n"
+                    "  let t := mkConst ``True\n"
+                    "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                    "  let pf := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) (mkSort Level.zero) t\n"
+                    "  addDecl (.thmDecl { name := `realParent.eq_def, "
+                    "levelParams := [], type := ty, value := pf })\n",
+                    encoding="utf-8",
                 )
+                with self.assertRaisesRegex(RuntimeError, r"Unexpected authored theorems.*realParent\.eq_def"):
+                    checker.compile_and_audit_module(
+                        p,
+                        "LiveEqDefZero",
+                        allowed_authored=frozenset(),
+                        allowed_compiler=frozenset({"propext"}),
+                        forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset(),
+                    )
+
+            # 3. `[propext]` spoof on `.eq_2` under a real same-module `def`:
+            with self.subTest(case="eq_2_propext_spoof"):
+                p = td_path / "LiveEqSpoof.lean"
+                p.write_text(
+                    "import Lean.Elab.Command\n"
+                    "def realParent (n : Nat) : Nat := n\n"
+                    "open Lean in\n"
+                    "run_elab do\n"
+                    "  let t := mkConst ``True\n"
+                    "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                    "  let pf := mkApp3 (mkConst ``propext) t t (mkApp (mkConst ``Iff.rfl) t)\n"
+                    "  addDecl (.thmDecl { name := `realParent.eq_2, "
+                    "levelParams := [], type := ty, value := pf })\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(RuntimeError, r"Disallowed axioms.*propext.*realParent\.eq_2"):
+                    checker.compile_and_audit_module(
+                        p,
+                        "LiveEqSpoof",
+                        allowed_authored=frozenset(),
+                        allowed_compiler=frozenset({"propext"}),
+                        forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset(),
+                    )
+
+            # 4. Zero-axiom spoof inside `CognitiveAttractorsCore` (empty pinned equation inventory):
+            with self.subTest(case="core_empty_eq_inventory_zero_axiom"):
+                sub = td_path / "core_spoof"
+                sub.mkdir()
+                p = sub / "CognitiveAttractorsCore.lean"
+                p.write_text(
+                    "import Lean.Elab.Command\n"
+                    "namespace CognitiveAttractors\n"
+                    "def realParent (n : Nat) : Nat := n\n"
+                    "end CognitiveAttractors\n"
+                    "open Lean in\n"
+                    "run_elab do\n"
+                    "  let t := mkConst ``True\n"
+                    "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                    "  let pf := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) (mkSort Level.zero) t\n"
+                    "  addDecl (.thmDecl { name := `CognitiveAttractors.realParent.eq_1, "
+                    "levelParams := [], type := ty, value := pf })\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(
+                    RuntimeError, r"Unexpected authored theorems.*CognitiveAttractors\.realParent\.eq_1"
+                ):
+                    checker.compile_and_audit_module(
+                        p,
+                        "CognitiveAttractorsCore",
+                        allowed_authored=frozenset(),
+                        allowed_compiler=frozenset({"propext"}),
+                        forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset(),
+                    )
+
+            # 5. Exact pinned name + matching module/parent/levelParams in `CognitiveAttractorsPhaseTransitions`,
+            #    but WRONG theorem type (`True = True` instead of the pinned `cravingRef` equation):
+            with self.subTest(case="pinned_name_type_mismatch_zero_axiom"):
+                sub = td_path / "phase_spoof"
+                sub.mkdir()
+                p = sub / "CognitiveAttractorsPhaseTransitions.lean"
+                p.write_text(
+                    "import Lean.Elab.Command\n"
+                    "namespace CognitiveAttractorsDynamics\n"
+                    "def cravingRef (n : Nat) : Nat := n\n"
+                    "end CognitiveAttractorsDynamics\n"
+                    "open Lean in\n"
+                    "run_elab do\n"
+                    "  let t := mkConst ``True\n"
+                    "  let ty := mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkSort Level.zero) t t\n"
+                    "  let pf := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) (mkSort Level.zero) t\n"
+                    "  addDecl (.thmDecl { name := `CognitiveAttractorsDynamics.cravingRef.eq_1, "
+                    "levelParams := [], type := ty, value := pf })\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(
+                    RuntimeError, r"Unexpected authored theorems.*CognitiveAttractorsDynamics\.cravingRef\.eq_1"
+                ):
+                    checker.compile_and_audit_module(
+                        p,
+                        "CognitiveAttractorsPhaseTransitions",
+                        allowed_authored=checker.STANDARD_AXIOMS,
+                        allowed_compiler=checker.STANDARD_AXIOMS,
+                        forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset(),
+                    )
 
 
 if __name__ == "__main__":

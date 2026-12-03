@@ -63,8 +63,8 @@ Lean axioms `{propext, Classical.choice, Quot.sound}`, `0` custom axioms, `0` `s
    - Conjoins two separate results: `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation`
      (concrete passive `maxActionKL = 0`, `α + β = 1` vs. 1-step active clarifying probe `α₁ = β₁ = 1/4`)
      and `ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid` (proved for any separately
-     supplied kernel `K` meeting the conditional null `(K h).w true ≤ p₀`, bounding false alarms
-     `≤ α` at every finite horizon `T`), with selected witnesses collected in the L2 master theorem.
+     supplied kernel `K` with `0 < α`, `0 < p₀ < 1`, and `∀ h, (K h).w true ≤ p₀`, bounding false
+     alarms `≤ α` at every finite horizon `T`), with selected witnesses collected in the L2 master theorem.
 -/
 
 namespace CognitiveAttractorsDynamics

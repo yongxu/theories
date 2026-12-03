@@ -12,9 +12,11 @@ Audits:
    **transitive** `env.header.moduleData` DFS traversal (forbidding `Mathlib`/`QuantumOperatorLayer`/
    `UniversalKernel` anywhere in Core's transitive import closure!), `Lean.isExtern`,
    `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict non-source-ranged inductive-parent /
-   same-module equation-lemma classification (handling kernel `ctor`/`recursor` kinds
-   only without declaration ranges, while never granting helper allowance to any source-ranged `theorem`/`def`/`inductive`
-   declaration or solely from missing decl range).
+   independently reviewed pinned equation-helper inventory matching `(mod_name, name, parent_user,
+   level_params, notation-free universe-explicit theorem type)` (never relying on `Meta.getEqnsFor?`
+   or `Meta.getUnfoldEqnFor?` for provenance, never granting helper allowance to any source-ranged
+   `theorem`/`def`/`inductive` declaration, and restricting Core's `[propext]` helper allowance
+   strictly to `parent_is_induct` + `.mk.injEq`).
 5. Frozen-path integrity check against `main` (NUL-delimited paths, including renames).
 6. Execution of `test_cognitive_attractors_tampers.py` under `-O` unless `--skip-tampers` is passed.
 7. Supports `--check-only` to validate live sources against the committed receipt WITHOUT overwriting
@@ -61,6 +63,9 @@ FORBIDDEN_TOKENS = (
     r"\belab_rules\b",
     r"\belab\b",
     r"\bsyntax\b",
+    r"\bnotation\b",
+    r"\bapp_unexpander\b",
+    r"\bapp_delab\b",
 )
 CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel")
 PHASE_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer",)
@@ -144,6 +149,112 @@ EXPECTED_PHASE_THEOREMS = frozenset({
     "CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation",
     "CognitiveAttractorsDynamics.cognitive_phase_transitions_master_synthesis",
 })
+
+# Independently reviewed exact equation-helper inventory for the two frozen modules:
+#   mod_name -> {full_const_name: (parent_user_name, level_params_csv, notation_free_universe_explicit_type)}
+# Lean 4.30's `Meta.getEqnsFor?` (`alreadyGenerated?`) and `Meta.getUnfoldEqnFor?` discover existing
+# `.eq_1` / `.eq_def` declarations by name without checking compiler provenance, so equation helpers
+# are NEVER exempted by querying those APIs; only exact matches to this reviewed inventory are exempted.
+PINNED_EQ_HELPER_INVENTORY: dict[str, dict[str, tuple[str, str, str]]] = {
+    "CognitiveAttractorsCore": {},
+    "CognitiveAttractorsPhaseTransitions": {
+        "CognitiveAttractorsDynamics.cravingRef.eq_1": (
+            "CognitiveAttractorsDynamics.cravingRef",
+            "",
+            "∀ (ref₀ δ : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.cravingRef ref₀ δ t) (HAdd.hAdd.{0, 0, 0} ref₀ (HMul.hMul.{0, 0, 0} (↑t) δ))",
+        ),
+        "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_1": (
+            "CognitiveAttractorsDynamics.cravingReserveOrbit",
+            "",
+            "∀ (r₀ ref₀ renew δ : Real), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ 0) r₀",
+        ),
+        "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_2": (
+            "CognitiveAttractorsDynamics.cravingReserveOrbit",
+            "",
+            "∀ (r₀ ref₀ renew δ : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ (Nat.succ t)) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ t) renew) (CognitiveAttractorsDynamics.cravingRef ref₀ δ t))",
+        ),
+        "CognitiveAttractorsDynamics.cravingReserveOrbit.eq_def": (
+            "CognitiveAttractorsDynamics.cravingReserveOrbit",
+            "",
+            "∀ (r₀ ref₀ renew δ : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Real) x (fun _ => r₀) fun t => HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (CognitiveAttractorsDynamics.cravingReserveOrbit r₀ ref₀ renew δ t) renew) (CognitiveAttractorsDynamics.cravingRef ref₀ δ t))",
+        ),
+        "CognitiveAttractorsDynamics.cravingReserveStep.eq_1": (
+            "CognitiveAttractorsDynamics.cravingReserveStep",
+            "",
+            "∀ (renew δ : Real) (s : Prod.{0, 0} Real Real), Eq.{1} (CognitiveAttractorsDynamics.cravingReserveStep renew δ s) (Prod.mk.{0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} s.1 renew) s.2) (HAdd.hAdd.{0, 0, 0} s.2 δ))",
+        ),
+        "CognitiveAttractorsDynamics.pairReserveOrbit.eq_1": (
+            "CognitiveAttractorsDynamics.pairReserveOrbit",
+            "",
+            "∀ (r₀A r₀B renew e_A e_B : Real), Eq.{1} (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B 0) (Prod.mk.{0, 0} r₀A r₀B)",
+        ),
+        "CognitiveAttractorsDynamics.pairReserveOrbit.eq_2": (
+            "CognitiveAttractorsDynamics.pairReserveOrbit",
+            "",
+            "∀ (r₀A r₀B renew e_A e_B : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B (Nat.succ t)) (CognitiveAttractorsDynamics.pairReserveStep renew e_A e_B (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B t))",
+        ),
+        "CognitiveAttractorsDynamics.pairReserveOrbit.eq_def": (
+            "CognitiveAttractorsDynamics.pairReserveOrbit",
+            "",
+            "∀ (r₀A r₀B renew e_A e_B : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Prod.{0, 0} Real Real) x (fun _ => Prod.mk.{0, 0} r₀A r₀B) fun t => CognitiveAttractorsDynamics.pairReserveStep renew e_A e_B (CognitiveAttractorsDynamics.pairReserveOrbit r₀A r₀B renew e_A e_B t))",
+        ),
+        "CognitiveAttractorsDynamics.pairReserveStep.eq_1": (
+            "CognitiveAttractorsDynamics.pairReserveStep",
+            "",
+            "∀ (renew e_A e_B : Real) (r : Prod.{0, 0} Real Real), Eq.{1} (CognitiveAttractorsDynamics.pairReserveStep renew e_A e_B r) (Prod.mk.{0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r.1 renew) e_A) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r.2 renew) e_B))",
+        ),
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_1": (
+            "CognitiveAttractorsDynamics.sufficiencyReserveOrbit",
+            "",
+            "∀ (r₀ renew c : Real), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c 0) r₀",
+        ),
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_2": (
+            "CognitiveAttractorsDynamics.sufficiencyReserveOrbit",
+            "",
+            "∀ (r₀ renew c : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c (Nat.succ t)) (CognitiveAttractorsDynamics.sufficiencyReserveStep renew c (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c t))",
+        ),
+        "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.eq_def": (
+            "CognitiveAttractorsDynamics.sufficiencyReserveOrbit",
+            "",
+            "∀ (r₀ renew c : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Real) x (fun _ => r₀) fun t => CognitiveAttractorsDynamics.sufficiencyReserveStep renew c (CognitiveAttractorsDynamics.sufficiencyReserveOrbit r₀ renew c t))",
+        ),
+        "CognitiveAttractorsDynamics.sufficiencyReserveStep.eq_1": (
+            "CognitiveAttractorsDynamics.sufficiencyReserveStep",
+            "",
+            "∀ (renew c r : Real), Eq.{1} (CognitiveAttractorsDynamics.sufficiencyReserveStep renew c r) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r renew) c)",
+        ),
+        "CognitiveAttractorsDynamics.tomOrbit.eq_1": (
+            "CognitiveAttractorsDynamics.tomOrbit",
+            "",
+            "∀ (lam eta w_true m₀ : Real), Eq.{1} (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ 0) m₀",
+        ),
+        "CognitiveAttractorsDynamics.tomOrbit.eq_2": (
+            "CognitiveAttractorsDynamics.tomOrbit",
+            "",
+            "∀ (lam eta w_true m₀ : Real) (t : Nat), Eq.{1} (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ (Nat.succ t)) (CognitiveAttractorsDynamics.tomStep lam eta (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ t) w_true)",
+        ),
+        "CognitiveAttractorsDynamics.tomOrbit.eq_def": (
+            "CognitiveAttractorsDynamics.tomOrbit",
+            "",
+            "∀ (lam eta w_true m₀ : Real) (x : Nat), Eq.{1} (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ x) (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{1} (fun x => Real) x (fun _ => m₀) fun t => CognitiveAttractorsDynamics.tomStep lam eta (CognitiveAttractorsDynamics.tomOrbit lam eta w_true m₀ t) w_true)",
+        ),
+        "CognitiveAttractorsDynamics.tomStep.eq_1": (
+            "CognitiveAttractorsDynamics.tomStep",
+            "",
+            "∀ (lam eta m w : Real), Eq.{1} (CognitiveAttractorsDynamics.tomStep lam eta m w) (HAdd.hAdd.{0, 0, 0} m (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} eta (HSub.hSub.{0, 0, 0} 1 lam)) (HSub.hSub.{0, 0, 0} w m)))",
+        ),
+        "_private.CognitiveAttractorsPhaseTransitions.0.CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.eq_1": (
+            "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",
+            "u_1",
+            "∀ (motive : Nat → Sort u_1) (h_1 : Unit → motive 0) (h_2 : (t : Nat) → motive (Nat.succ t)), Eq.{u_1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{u_1} motive 0 h_1 h_2) (h_1 Unit.unit)",
+        ),
+        "_private.CognitiveAttractorsPhaseTransitions.0.CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.eq_2": (
+            "CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1",
+            "u_1",
+            "∀ (motive : Nat → Sort u_1) (t : Nat) (h_1 : Unit → motive 0) (h_2 : (t : Nat) → motive (Nat.succ t)), Eq.{u_1} (CognitiveAttractorsDynamics.sufficiencyReserveOrbit.match_1.{u_1} motive (Nat.succ t) h_1 h_2) (h_2 t)",
+        ),
+    },
+}
 
 
 def require(cond: bool, msg: str) -> None:
@@ -255,22 +366,26 @@ def is_compiler_helper(
     has_decl_range: bool,
     parent_is_induct: bool,
     parent_is_def: bool,
-    registered_eq_companion: bool = False,
+    mod_name: str = "",
+    parent_user: str = "",
+    level_params: str = "",
+    pretty_type: str = "",
 ) -> bool:
     """Only range-free kernel constructors/recursors, same-module inductive companions, and
-    kernel-registered equation lemmas (`Meta.getEqnsFor?` / `getUnfoldEqnFor?` / `Match.getEquationsFor`)."""
+    independently reviewed pinned equation helpers matching `(mod_name, name, parent_user,
+    level_params, notation-free universe-explicit theorem type)`."""
     if has_decl_range:
         return False
     if kind in ("ctor", "recursor"):
         return True
     if parent_is_induct and name.endswith(INDUCT_COMPILER_SUFFIXES):
         return True
-    return (
-        kind == "theorem"
-        and parent_is_def
-        and registered_eq_companion
-        and name.endswith(DEF_EQ_SUFFIXES)
-    )
+    if not (kind == "theorem" and parent_is_def and name.endswith(DEF_EQ_SUFFIXES)):
+        return False
+    expected = PINNED_EQ_HELPER_INVENTORY.get(mod_name, {}).get(name)
+    if expected is None:
+        return False
+    return (parent_user, level_params, " ".join(pretty_type.split())) == expected
 
 
 def compile_and_audit_module(
@@ -303,8 +418,6 @@ import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 import Lean.Compiler.ExternAttr
 import Lean.Compiler.ImplementedByAttr
-import Lean.Meta.Eqns
-import Lean.Meta.Match.MatchEqs
 import {mod_name}
 
 open Lean Elab Command Meta in
@@ -337,19 +450,6 @@ open Lean Elab Command Meta in
           else
             IO.println s!"AUDIT_TRANS_IMPORT\\t{{imp.module}}"
   if hmod : idx.toNat < env.header.moduleData.size then
-    let mut registeredEqs : Lean.NameHashSet := {{}}
-    for name in (env.header.moduleData[idx.toNat]'hmod).constNames do
-      if let some (.defnInfo d) := env.find? name then
-        if env.getModuleIdxFor? name == some idx && d.safety == .safe then
-          if let some eqns ← liftTermElabM <| Meta.getEqnsFor? name then
-            for e in eqns do registeredEqs := registeredEqs.insert e
-          if let some u ← liftTermElabM <| Meta.getUnfoldEqnFor? name then
-            registeredEqs := registeredEqs.insert u
-          if ← liftTermElabM <| Meta.isMatcher name then
-            let me ← liftTermElabM <| Meta.Match.getEquationsFor name
-            for e in me.eqnNames do
-              registeredEqs := registeredEqs.insert e
-              registeredEqs := registeredEqs.insert (Lean.privateToUserName e)
     for name in (env.header.moduleData[idx.toNat]'hmod).constNames do
       if let some cinfo := env.find? name then
         if env.getModuleIdxFor? name == some idx then
@@ -367,7 +467,6 @@ open Lean Elab Command Meta in
             | some (.defnInfo _) => true
             | _ => false)
           let parentIsDef := isDefInMod parent || isDefInMod parentUser
-          let regEq := registeredEqs.contains name || registeredEqs.contains (Lean.privateToUserName name)
           let referencedByParent := parentIsDef && (match env.find? parent with
             | some (.defnInfo d) => d.value.getUsedConstants.contains name
             | _ => false)
@@ -375,6 +474,13 @@ open Lean Elab Command Meta in
           let isImpl := (Lean.Compiler.getImplementedBy? env name).isSome
           let isUns := cinfo.isUnsafe
           let axStr := String.intercalate "," (axs.toList.map Name.toString)
+          let (lpsStr, flatType) ← match cinfo with
+            | .thmInfo ti =>
+              let lps := String.intercalate "," (ti.levelParams.map Name.toString)
+              let fmt ← liftTermElabM <| withOptions (fun o => (o.setBool `pp.notation false).setBool `pp.universes true) <| Meta.ppExpr ti.type
+              let s := ((fmt.pretty 100000).replace "\\t" " ").replace "\\n" " "
+              pure (lps, s)
+            | _ => pure ("", "")
           let kind := match cinfo with
             | .thmInfo _ => "theorem"
             | .defnInfo _ => "def"
@@ -384,7 +490,7 @@ open Lean Elab Command Meta in
             | .axiomInfo _ => "axiom"
             | .opaqueInfo _ => "opaque"
             | .quotInfo _ => "quot"
-          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{regEq}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{axStr}}"
+          IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInductSameMod}}\\t{{parentIsDef}}\\t{{referencedByParent}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{parentUser}}\\t{{lpsStr}}\\t{{axStr}}\\t{{flatType}}"
 """,
             encoding="utf-8",
         )
@@ -427,21 +533,31 @@ open Lean Elab Command Meta in
             if not line.startswith("AUDIT_CONST\t"):
                 continue
             parts = line.split("\t")
-            require(len(parts) == 12, f"Malformed AUDIT_CONST line: {line!r}")
-            (_, kind, name, has_dr_str, parent_ind_str, parent_def_str, reg_eq_str,
-             referenced_str, is_ext_str, is_impl_str, is_uns_str, ax_str) = parts
+            require(len(parts) == 14, f"Malformed AUDIT_CONST line: {line!r}")
+            (_, kind, name, has_dr_str, parent_ind_str, parent_def_str,
+             referenced_str, is_ext_str, is_impl_str, is_uns_str,
+             parent_user, level_params, ax_str, pretty_type) = parts
             total_env_constants += 1
-            require(all(flag in ("true", "false") for flag in parts[3:11]), f"Malformed audit flags: {line!r}")
+            require(all(flag in ("true", "false") for flag in parts[3:10]), f"Malformed audit flags: {line!r}")
             has_dr = has_dr_str == "true"
             parent_is_induct = parent_ind_str == "true"
             parent_is_def = parent_def_str == "true"
-            registered_eq = reg_eq_str == "true"
             require(is_ext_str != "true", f"Forbidden @[extern] constant {name} in {source_path.name}")
             require(is_impl_str != "true", f"Forbidden @[implemented_by] constant {name} in {source_path.name}")
             require(is_uns_str != "true", f"Forbidden unsafe constant {name} in {source_path.name}")
             axs = sorted([a for a in ax_str.split(",") if a])
             require(kind not in ("axiom", "opaque"), f"Forbidden {kind} declaration {name} in {source_path.name}")
-            if is_compiler_helper(name, kind, has_dr, parent_is_induct, parent_is_def, registered_eq):
+            if is_compiler_helper(
+                name,
+                kind,
+                has_dr,
+                parent_is_induct,
+                parent_is_def,
+                mod_name=mod_name,
+                parent_user=parent_user,
+                level_params=level_params,
+                pretty_type=pretty_type,
+            ):
                 # Equation lemmas NEVER receive the compiler-only axiom allowance (e.g. propext in Core);
                 # only inductive constructor-injectivity helpers (`parent_is_induct` + `.mk.injEq`) do.
                 helper_allowed = (

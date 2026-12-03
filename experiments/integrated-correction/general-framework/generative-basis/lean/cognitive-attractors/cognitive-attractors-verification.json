@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261203T125827.575913Z",
+  "utc": "20261203T131855.617430Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "modules": {
@@ -257,7 +257,7 @@
     },
     "CognitiveAttractorsPhaseTransitions": {
       "file": "cognitive-attractors/CognitiveAttractorsPhaseTransitions.lean",
-      "sha256": "b4b9aa98fbd2b5ae325e63418de984550f5b7c0d7a639a301577379e8ff1b5fa",
+      "sha256": "867aa1b5e373d40c720610755250d40813a5c8ff58f35b231898a732e199c4e1",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
         "ConstructiveSynthesis.VilleSupermartingale",
