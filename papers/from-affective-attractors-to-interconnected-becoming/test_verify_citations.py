@@ -193,7 +193,9 @@ class TestPaper11VerifyCitations(unittest.TestCase):
             + "- Notes | Sources\n"
             + "| `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
         )
-        self.assertEqual(vc.parse_paper_audit_table(list_ends_table), {})
+        with self.assertRaisesRegex(RuntimeError, r"Disallowed lazy continuation line"):
+            vc.parse_paper_audit_table(list_ends_table, strict_canonical=True)
+        self.assertEqual(vc.parse_paper_audit_table(list_ends_table, strict_canonical=False), {})
 
         no_h2_heading = (
             "### 8. 机器可核查总账（Audit Table）\n"
@@ -565,8 +567,63 @@ class TestPaper11VerifyCitations(unittest.TestCase):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
 
             md.write_text("> [S1.1\n](other.md)\n", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, r"(?s)Citation ID link .* must target its pinned \.lean#L<line>"):
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed lazy continuation line"):
                 vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+            with self.assertRaisesRegex(RuntimeError, r"(?s)Citation ID link .* must target its pinned \.lean#L<line>"):
+                vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            # Unprefixed `===` lazy line inside blockquote or list item must fail under BOTH
+            # strict_canonical=True (disallowed lazy continuation) and strict_canonical=False
+            # (kept as literal paragraph text, never a Setext heading, so broken/mismatched links are caught!).
+            for lazy_eq_md, pat_noncanon in (
+                ("> [proof\n===\nhere](missing-proof.md)\n", r"Broken relative link"),
+                ("- [proof\n===\nhere](missing-proof.md)\n", r"Broken relative link"),
+                ("> `\n===\n` [S1.1](other.md) `\n", r"Citation ID link .* must target its pinned \.lean#L<line>"),
+                ("- `\n===\n` [S1.1](other.md) `\n", r"Citation ID link .* must target its pinned \.lean#L<line>"),
+            ):
+                md.write_text(lazy_eq_md, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, r"Disallowed lazy continuation line"):
+                    vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path)
+                with self.assertRaisesRegex(RuntimeError, pat_noncanon):
+                    vc.verify_markdown_links(md, by_id=by_id, lean_root=td_path, repo_root=td_path, strict_canonical=False)
+
+            # Quoted/list §8 table with unquoted/unindented delimiter MUST fail under BOTH
+            # strict_canonical=True and strict_canonical=False (zero rendered GFM table rows!).
+            for bad_lazy_tbl in (
+                (
+                    "## 8. 机器可核查总账（Audit Table）\n"
+                    "> | 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+                    "|---|---|---|---|---|---|\n"
+                    "> | `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+                ),
+                (
+                    "## 8. 机器可核查总账（Audit Table）\n"
+                    "- | 编号 | 包 | 完整定理名 | 公理 | 源码锚点 | 精确前提与已证核心结论 |\n"
+                    "|---|---|---|---|---|---|\n"
+                    "  | `S1.1` | `EA1` | `A.t` | `[]` | [f.lean#L1](f.lean#L1) | note |\n"
+                ),
+            ):
+                with self.assertRaisesRegex(RuntimeError, r"Disallowed lazy continuation line"):
+                    vc.parse_paper_audit_table(bad_lazy_tbl, strict_canonical=True)
+                with self.assertRaisesRegex(RuntimeError, r"Missing rendered GFM table"):
+                    vc.parse_paper_audit_table(bad_lazy_tbl, strict_canonical=False)
+
+            # Deeply nested blockquote with 20 lazy continuation lines must stay O(N) (no exponential reparse!).
+            deep_bq = "> > > > start\n" + "".join(f"cont line {k}\n" for k in range(20))
+            orig_parse_blocks = vc._parse_blocks
+            calls = [0]
+
+            def counted_parse_blocks(*args, **kwargs):
+                calls[0] += 1
+                return orig_parse_blocks(*args, **kwargs)
+
+            vc._parse_blocks = counted_parse_blocks
+            try:
+                doc_deep = vc.parse_markdown_document(deep_bq, strict_canonical=False)
+            finally:
+                vc._parse_blocks = orig_parse_blocks
+            self.assertLessEqual(calls[0], 10)
+            self.assertEqual(len(doc_deep["links"]), 0)
 
             # Formatted labels (`**`LivingDance`**`) and redirected citation IDs (`[S1.1](other.md)`) must fail!
             md.write_text("[**`real_thm`**](Sample.lean#L3)\n", encoding="utf-8")

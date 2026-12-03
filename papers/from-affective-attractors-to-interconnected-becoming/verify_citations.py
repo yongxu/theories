@@ -743,8 +743,42 @@ def _try_parse_ref_def(lines: list[str], start: int) -> tuple[str, str, int] | N
     return _norm_ref_label(raw_label), _unescape_md_dest(raw_dest), next_idx
 
 
-def _starts_paragraph_interrupt(lines: list[str], idx: int) -> bool:
-    line = lines[idx]
+def _list_marker_kind(marker: str) -> str:
+    return marker if marker in ("-", "*", "+") else marker[-1]
+
+
+def _extract_list_marker(line: str) -> tuple[str, int, str] | None:
+    """If `line` opens a CommonMark list item at indent <= 3, return
+    `(marker_kind, content_col, first_body)` per §5.2; else None."""
+    if _leading_columns(line) > 3:
+        return None
+    lm = _MD_LIST_RE.match(line)
+    if lm is None:
+        return None
+    marker_end = _leading_columns(lm.group(1)) + len(lm.group(2))
+    after = lm.group(3)
+    rest_after = line[lm.end() :]
+    if after and not _is_ascii_blank(rest_after):
+        col = marker_end
+        expanded_after: list[str] = []
+        for ch in after:
+            if ch == " ":
+                expanded_after.append(" ")
+                col += 1
+            elif ch == "\t":
+                tw = 4 - (col % 4)
+                expanded_after.append(" " * tw)
+                col += tw
+        pad = col - marker_end
+        content_col = marker_end + (1 if pad >= 5 else pad)
+        first_body = "".join(expanded_after)[content_col - marker_end :] + rest_after
+    else:
+        content_col = marker_end + 1
+        first_body = ""
+    return _list_marker_kind(lm.group(2)), content_col, first_body
+
+
+def _starts_single_line_interrupt(line: str) -> bool:
     if _is_ascii_blank(line):
         return True
     ind = _leading_columns(line)
@@ -768,34 +802,209 @@ def _starts_paragraph_interrupt(lines: list[str], idx: int) -> bool:
         if lm is not None and (lm.group(2) in ("-", "*", "+") or lm.group(2) in ("1.", "1)")):
             if not _is_ascii_blank(line[lm.end() :]):
                 return True
-        if idx + 1 < len(lines):
+    return False
+
+
+def _starts_paragraph_interrupt(
+    lines: list[str],
+    idx: int,
+    lazy_flags: list[bool] | None = None,
+) -> bool:
+    line = lines[idx]
+    if _starts_single_line_interrupt(line):
+        return True
+    if _leading_columns(line) <= 3 and idx + 1 < len(lines):
+        if lazy_flags is None or (not lazy_flags[idx] and not lazy_flags[idx + 1]):
             hdr = _split_gfm_row(line)
             if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[idx + 1], len(hdr)):
                 return True
     return False
 
 
-def _ends_in_open_paragraph(container_lines: list[str]) -> bool:
-    """Return True iff `container_lines` currently ends inside an open paragraph (CommonMark §5.1/§5.2
-    prerequisite for lazy continuation lines in blockquotes and list items — NEVER true after a
-    fenced/indented code block, HTML block, heading, thematic break, GFM table, ref def, or blank line)."""
-    if not container_lines or _is_ascii_blank(container_lines[-1]):
-        return False
-    sub_blocks = _parse_blocks(container_lines, {}, top_level=False)
-    return bool(sub_blocks) and sub_blocks[-1]["kind"] == "paragraph"
+class _ContainerTipState:
+    """O(1)-per-line incremental open-block tracker for a blockquote or list item container.
+    Eliminates quadratic/exponential prefix reparsing while accurately distinguishing lazy
+    continuation lines (which never form GFM tables, Setext headings, or fences) from genuine
+    structural container lines."""
+
+    def __init__(self) -> None:
+        self.containers: list[list] = []
+        self.leaf: tuple | None = None
+
+    def is_open_para(self) -> bool:
+        return self.leaf is not None and self.leaf[0] == "para"
+
+    def feed(self, s: str, *, is_lazy: bool = False) -> None:
+        if is_lazy:
+            if self.leaf is not None and self.leaf[0] == "para":
+                self.leaf = ("para", self.leaf[1] + 1, self.leaf[2])
+            return
+
+        # 1. Match existing nested containers from outer to inner.
+        matched = 0
+        rem = s
+        for frame in self.containers:
+            kind = frame[0]
+            if kind == "bq":
+                if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
+                    rem = _strip_bq_prefix(rem)
+                    matched += 1
+                    continue
+                break
+            else:  # ("list", list_kind, content_col, empty_first)
+                if _is_ascii_blank(rem):
+                    if frame[3]:
+                        break
+                    matched += 1
+                    continue
+                if _leading_columns(rem) >= frame[2]:
+                    rem = _strip_columns(rem, frame[2])
+                    frame[3] = False
+                    matched += 1
+                    continue
+                break
+
+        if matched < len(self.containers):
+            unmatched_first = self.containers[matched]
+            is_sibling = False
+            if unmatched_first[0] == "list" and _leading_columns(rem) <= 3:
+                lm = _MD_LIST_RE.match(rem)
+                if lm is not None and _list_marker_kind(lm.group(2)) == unmatched_first[1]:
+                    is_sibling = True
+            if (
+                self.is_open_para()
+                and not _is_ascii_blank(rem)
+                and not is_sibling
+                and not _starts_single_line_interrupt(rem)
+            ):
+                self.leaf = ("para", self.leaf[1] + 1, self.leaf[2])
+                return
+            self.containers = self.containers[:matched]
+            self.leaf = None
+
+        # 2. Advance currently open leaf block at the matched container depth.
+        if self.leaf is not None:
+            lkind = self.leaf[0]
+            if lkind == "fence":
+                if _is_close_fence(rem, self.leaf[1], self.leaf[2]):
+                    self.leaf = None
+                return
+            if lkind == "html_end":
+                if self.leaf[1].search(rem):
+                    self.leaf = None
+                return
+            if lkind == "html_substr":
+                if self.leaf[1] in rem:
+                    self.leaf = None
+                return
+            if lkind == "html_blank":
+                if _is_ascii_blank(rem):
+                    self.leaf = None
+                return
+            if lkind == "indented":
+                if _is_ascii_blank(rem) or _leading_columns(rem) >= 4:
+                    return
+                self.leaf = None
+            elif lkind == "table":
+                if (
+                    _is_ascii_blank(rem)
+                    or _leading_columns(rem) > 3
+                    or _starts_single_line_interrupt(rem)
+                    or _MD_LIST_RE.match(rem) is not None
+                    or _split_gfm_row(rem) is None
+                ):
+                    self.leaf = None
+                else:
+                    return
+            elif lkind == "para":
+                if _is_ascii_blank(rem):
+                    self.leaf = None
+                    return
+                if _MD_SETEXT_RE.match(rem):
+                    self.leaf = None
+                    return
+                if self.leaf[1] == 1:
+                    hdr = _split_gfm_row(self.leaf[2])
+                    if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(rem, len(hdr)):
+                        self.leaf = ("table", len(hdr))
+                        return
+                if _starts_single_line_interrupt(rem):
+                    self.leaf = None
+                else:
+                    self.leaf = ("para", self.leaf[1] + 1, self.leaf[2])
+                    return
+
+        # 3. Open any nested containers (`>` or list markers) then the new leaf block.
+        if _is_ascii_blank(rem):
+            return
+        while True:
+            if _leading_columns(rem) <= 3 and rem.lstrip(" ").startswith(">"):
+                self.containers.append(["bq"])
+                rem = _strip_bq_prefix(rem)
+                continue
+            lm_info = _extract_list_marker(rem)
+            if lm_info is not None:
+                lkind, ccol, fbody = lm_info
+                self.containers.append(["list", lkind, ccol, _is_ascii_blank(fbody)])
+                rem = fbody
+                continue
+            break
+
+        if _is_ascii_blank(rem):
+            self.leaf = None
+            return
+        if _leading_columns(rem) >= 4:
+            self.leaf = ("indented",)
+            return
+        fence = _match_open_fence(rem)
+        if fence is not None:
+            self.leaf = ("fence", fence[0], fence[1])
+            return
+        m_t1 = _HTML_TYPE1_OPEN_RE.match(rem)
+        if m_t1 is not None:
+            end_re = re.compile(rf"</{m_t1.group(1).lower()}>", re.I)
+            self.leaf = None if end_re.search(rem) else ("html_end", end_re)
+            return
+        if _HTML_TYPE2_OPEN_RE.match(rem):
+            self.leaf = None if "-->" in rem else ("html_substr", "-->")
+            return
+        if _HTML_TYPE3_OPEN_RE.match(rem):
+            self.leaf = None if "?>" in rem else ("html_substr", "?>")
+            return
+        if _HTML_TYPE4_OPEN_RE.match(rem):
+            self.leaf = None if ">" in rem else ("html_substr", ">")
+            return
+        if _HTML_TYPE5_OPEN_RE.match(rem):
+            self.leaf = None if "]]>" in rem else ("html_substr", "]]>")
+            return
+        if _HTML_TYPE6_OPEN_RE.match(rem) or _HTML_TYPE7_OPEN_RE.match(rem):
+            self.leaf = ("html_blank",)
+            return
+        if _MD_ATX_RE.match(rem) or _MD_THEMATIC_RE.match(rem):
+            self.leaf = None
+            return
+        if _try_parse_ref_def([rem], 0) is not None:
+            self.leaf = None
+            return
+        self.leaf = ("para", 1, rem)
 
 
 def _parse_blocks(
     lines: list[str],
     ref_defs: dict[str, str],
     *,
+    lazy_flags: list[bool] | None = None,
+    lazy_seen: list[str] | None = None,
     top_level: bool = False,
     allow_front_matter: bool = False,
 ) -> list[dict]:
     """Recursive CommonMark + GFM block parser producing rendered AST blocks and collecting
-    document-wide link reference definitions (including inside blockquotes and lists)."""
+    document-wide link reference definitions (including inside blockquotes and lists) in linear
+    time with explicit `lazy_flags` tracking."""
     blocks: list[dict] = []
     i, n = 0, len(lines)
+    if lazy_flags is None:
+        lazy_flags = [False] * n
 
     # Skip YAML front matter ONLY when explicitly allowed (`not strict_canonical`) and delimited
     # strictly at column 0 (`lines[0] == "---"`, closing `lines[k] in ("---", "...")` with zero indent).
@@ -822,28 +1031,44 @@ def _parse_blocks(
             i = k
             continue
 
-        # 2. Blockquote container (`^ {0,3}>`) — strip prefix (plus lazy paragraph continuations only) and recurse!
+        # 2. Blockquote container (`^ {0,3}>`) — O(1)-per-line incremental open-paragraph tracking!
         if line.lstrip(" ").startswith(">"):
             bq_lines: list[str] = []
+            bq_lazy: list[bool] = []
+            tip = _ContainerTipState()
             k = i
             while k < n:
                 cur = lines[k]
-                if _leading_columns(cur) <= 3 and cur.lstrip(" ").startswith(">"):
-                    bq_lines.append(_strip_bq_prefix(cur))
+                cur_outer_lazy = lazy_flags[k]
+                if not cur_outer_lazy and _leading_columns(cur) <= 3 and cur.lstrip(" ").startswith(">"):
+                    stripped = _strip_bq_prefix(cur)
+                    bq_lines.append(stripped)
+                    bq_lazy.append(False)
+                    tip.feed(stripped, is_lazy=False)
                     k += 1
                     continue
                 if (
                     not _is_ascii_blank(cur)
-                    and not _starts_paragraph_interrupt(lines, k)
-                    and not _MD_LIST_RE.match(cur)
-                    and not _MD_SETEXT_RE.match(cur)
-                    and _ends_in_open_paragraph(bq_lines)
+                    and (cur_outer_lazy or not _starts_paragraph_interrupt(lines, k, lazy_flags))
+                    and tip.is_open_para()
                 ):
                     bq_lines.append(cur)
+                    bq_lazy.append(True)
+                    tip.feed(cur, is_lazy=True)
+                    if lazy_seen is not None:
+                        lazy_seen.append(cur)
                     k += 1
                     continue
                 break
-            blocks.extend(_parse_blocks(bq_lines, ref_defs, top_level=False))
+            blocks.extend(
+                _parse_blocks(
+                    bq_lines,
+                    ref_defs,
+                    lazy_flags=bq_lazy,
+                    lazy_seen=lazy_seen,
+                    top_level=False,
+                )
+            )
             i = k
             continue
 
@@ -938,75 +1163,83 @@ def _parse_blocks(
             i += 1
             continue
 
-        # 7. List item container (`- `, `* `, `+ `, `1. `, `1) `) — strip item indent and recurse!
-        lm = _MD_LIST_RE.match(line)
-        if lm is not None:
-            marker_end = _leading_columns(lm.group(1)) + len(lm.group(2))
-            after = lm.group(3)
-            rest_after = line[lm.end() :]
-            if after and not _is_ascii_blank(rest_after):
-                col = marker_end
-                expanded_after: list[str] = []
-                for ch in after:
-                    if ch == " ":
-                        expanded_after.append(" ")
-                        col += 1
-                    elif ch == "\t":
-                        tw = 4 - (col % 4)
-                        expanded_after.append(" " * tw)
-                        col += tw
-                pad = col - marker_end
-                content_col = marker_end + (1 if pad >= 5 else pad)
-                first_body = "".join(expanded_after)[content_col - marker_end :] + rest_after
-            else:
-                content_col = marker_end + 1
-                first_body = ""
+        # 7. List item container (`- `, `* `, `+ `, `1. `, `1) `) — O(1)-per-line incremental open-paragraph tracking!
+        lm_info = _extract_list_marker(line)
+        if lm_info is not None:
+            open_list_kind, content_col, first_body = lm_info
             item_lines = [first_body]
+            item_lazy = [False]
+            tip = _ContainerTipState()
+            tip.feed(first_body, is_lazy=False)
             k = i + 1
             while k < n:
                 cur = lines[k]
-                if _is_ascii_blank(cur):
+                cur_outer_lazy = lazy_flags[k]
+                if not cur_outer_lazy and _is_ascii_blank(cur):
                     # CommonMark §5.2 Rule 3: an item starting with a blank line ends at a second blank line.
                     if len(item_lines) == 1 and _is_ascii_blank(item_lines[0]):
                         break
                     # Include blank line only if another indented line of this item follows.
                     m_next = k + 1
-                    while m_next < n and _is_ascii_blank(lines[m_next]):
+                    while m_next < n and not lazy_flags[m_next] and _is_ascii_blank(lines[m_next]):
                         m_next += 1
-                    if m_next < n and _leading_columns(lines[m_next]) >= content_col:
+                    if m_next < n and not lazy_flags[m_next] and _leading_columns(lines[m_next]) >= content_col:
                         item_lines.append("")
+                        item_lazy.append(False)
+                        tip.feed("", is_lazy=False)
                         k += 1
                         continue
                     break
-                if _leading_columns(cur) >= content_col:
-                    item_lines.append(_strip_columns(cur, content_col))
+                if not cur_outer_lazy and _leading_columns(cur) >= content_col:
+                    stripped = _strip_columns(cur, content_col)
+                    item_lines.append(stripped)
+                    item_lazy.append(False)
+                    tip.feed(stripped, is_lazy=False)
                     k += 1
                     continue
+                cur_lm = None if cur_outer_lazy else _MD_LIST_RE.match(cur)
+                is_sibling = (
+                    cur_lm is not None
+                    and _leading_columns(cur) <= 3
+                    and _list_marker_kind(cur_lm.group(2)) == open_list_kind
+                )
                 if (
-                    not _starts_paragraph_interrupt(lines, k)
-                    and not _MD_LIST_RE.match(cur)
-                    and not _MD_SETEXT_RE.match(cur)
-                    and _ends_in_open_paragraph(item_lines)
+                    not _is_ascii_blank(cur)
+                    and (cur_outer_lazy or (not is_sibling and not _starts_paragraph_interrupt(lines, k, lazy_flags)))
+                    and tip.is_open_para()
                 ):
-                    item_lines.append(cur.lstrip(" "))
+                    stripped_lazy = cur.lstrip(" ")
+                    item_lines.append(stripped_lazy)
+                    item_lazy.append(True)
+                    tip.feed(stripped_lazy, is_lazy=True)
+                    if lazy_seen is not None:
+                        lazy_seen.append(cur)
                     k += 1
                     continue
                 break
-            blocks.extend(_parse_blocks(item_lines, ref_defs, top_level=False))
+            blocks.extend(
+                _parse_blocks(
+                    item_lines,
+                    ref_defs,
+                    lazy_flags=item_lazy,
+                    lazy_seen=lazy_seen,
+                    top_level=False,
+                )
+            )
             i = k
             continue
 
         # 8. Link reference definition (`[label]: dest [title]`)
-        ref_parsed = _try_parse_ref_def(lines, i)
-        if ref_parsed is not None:
+        ref_parsed = _try_parse_ref_def(lines, i) if not lazy_flags[i] else None
+        if ref_parsed is not None and not any(lazy_flags[j] for j in range(i, ref_parsed[2])):
             rkey, rdest, next_i = ref_parsed
             if rkey not in ref_defs:
                 ref_defs[rkey] = rdest
             i = next_i
             continue
 
-        # 9. GFM §4.10 Table (`header` + matching delimiter row)
-        if i + 1 < n:
+        # 9. GFM §4.10 Table (`header` + matching delimiter row — never formed by lazy continuation lines!)
+        if i + 1 < n and not lazy_flags[i] and not lazy_flags[i + 1]:
             hdr = _split_gfm_row(line)
             if hdr is not None and len(hdr) >= 2 and _is_gfm_delimiter_row(lines[i + 1], len(hdr)):
                 ncols = len(hdr)
@@ -1015,7 +1248,7 @@ def _parse_blocks(
                 k = i + 2
                 while k < n:
                     rline = lines[k]
-                    if _is_ascii_blank(rline) or _leading_columns(rline) > 3:
+                    if lazy_flags[k] or _is_ascii_blank(rline) or _leading_columns(rline) > 3:
                         break
                     if (
                         rline.lstrip(" ").startswith(">")
@@ -1045,7 +1278,7 @@ def _parse_blocks(
                 i = k
                 continue
 
-        # 10. Paragraph or Setext heading
+        # 10. Paragraph or Setext heading (lazy continuation lines stay literal text — never Setext underlines!)
         para_lines = [line]
         k = i + 1
         setext_level: int | None = None
@@ -1053,13 +1286,14 @@ def _parse_blocks(
             cur = lines[k]
             if _is_ascii_blank(cur):
                 break
-            sm = _MD_SETEXT_RE.match(cur)
-            if sm is not None:
-                setext_level = 1 if sm.group(1)[0] == "=" else 2
-                k += 1
-                break
-            if _starts_paragraph_interrupt(lines, k):
-                break
+            if not lazy_flags[k]:
+                sm = _MD_SETEXT_RE.match(cur)
+                if sm is not None:
+                    setext_level = 1 if sm.group(1)[0] == "=" else 2
+                    k += 1
+                    break
+                if _starts_paragraph_interrupt(lines, k, lazy_flags):
+                    break
             para_lines.append(cur)
             k += 1
         if setext_level is not None:
@@ -1702,10 +1936,22 @@ def parse_markdown_document(
         if first_trimmed in ("---", "+++"):
             require(False, f"Disallowed YAML/TOML front matter / leading {first_trimmed!r} in {doc_name}")
     ref_defs: dict[str, str] = {}
-    blocks = _parse_blocks(lines, ref_defs, top_level=True, allow_front_matter=not strict_canonical)
+    lazy_seen: list[str] = []
+    blocks = _parse_blocks(
+        lines,
+        ref_defs,
+        lazy_seen=lazy_seen,
+        top_level=True,
+        allow_front_matter=not strict_canonical,
+    )
 
     if strict_canonical:
         require(not ref_defs, f"Disallowed reference-link definitions in {doc_name}: {sorted(ref_defs)}")
+        if lazy_seen:
+            require(
+                False,
+                f"Disallowed lazy continuation line in blockquote/list in {doc_name}: {lazy_seen[0]!r}",
+            )
 
     anchors: set[str] = set()
     slug_counts: dict[str, int] = {}
